@@ -11088,4 +11088,34 @@ RiShade فعال شود؟</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>پیوند دعوت جدید ساخته شود؟ پیوند فعلی از کار می‌افتد.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>تنظیمات NVIDIA اعمال شد. اگر Roblox در حال اجراست، آن را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>همه تنظیمات NVIDIA برای Roblox به پیش‌فرض درایور برگشت.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>برخی از تنظیمات NVIDIA تغییر نکرد:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>به دسترسی مدیر نیاز دارد</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>این درایور پشتیبانی نمی‌کند</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>تنظیم نامعتبر یا تکراری</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>تنظیمات درایور NVIDIA باز نشد. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>این یک پروفایل NIP معتبر نیست.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>تنظیمات NVIDIA خود را با یک فایل NIP جایگزین کنید و آن را روی Roblox اعمال کنید.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>همه تنظیمات NVIDIA برای Roblox را به پیش‌فرض درایور برگردانید و فهرست ذخیره‌شده خود را پاک کنید.</value>
+  </data>
 </root>

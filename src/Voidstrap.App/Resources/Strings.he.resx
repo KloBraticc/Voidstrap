@@ -10777,4 +10777,34 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>ליצור קישור הזמנה חדש? הקישור הנוכחי יפסיק לעבוד.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>הגדרות NVIDIA הוחלו. הפעל מחדש את Roblox אם הוא פועל.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>כל הגדרות NVIDIA עבור Roblox חזרו לברירת המחדל של מנהל ההתקן.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>לא ניתן היה לשנות חלק מהגדרות NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>נדרשת גישת מנהל מערכת</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>לא נתמך על ידי מנהל התקן זה</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>הגדרה לא חוקית או כפולה</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>לא ניתן היה לפתוח את הגדרות מנהל ההתקן של NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>זה אינו פרופיל NIP חוקי.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>החלף את הגדרות NVIDIA שלך בקובץ NIP והחל אותו על Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>החזר את כל הגדרות NVIDIA עבור Roblox לברירת המחדל של מנהל ההתקן ונקה את הרשימה השמורה שלך.</value>
+  </data>
 </root>

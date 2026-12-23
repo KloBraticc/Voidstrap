@@ -693,16 +693,7 @@ internal sealed partial class Installer
                 item.Dispose();
             }
         }
-        Voidstrap.Integrations.Nvidia.NvidiaApplyResult cleanup;
-        try
-        {
-            cleanup = await Voidstrap.Integrations.NvidiaProfileManager.RestoreForUninstallAsync();
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException(LOG_IDENT, ex);
-            cleanup = new Voidstrap.Integrations.Nvidia.NvidiaApplyResult { Ok = false, Message = ex.Message };
-        }
+        NvidiaApplyResult cleanup = await Voidstrap.Integrations.Nvidia.NvidiaProfileManager.RestoreForUninstallAsync();
         if (!cleanup.Ok)
         {
             if (

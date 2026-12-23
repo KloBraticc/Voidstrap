@@ -11088,4 +11088,34 @@ Ejemplo:
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>¿Crear un nuevo enlace de invitación? El enlace actual dejará de funcionar.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Ajustes de NVIDIA aplicados. Reinicia Roblox si está abierto.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Todos los ajustes de NVIDIA para Roblox han vuelto a los valores predeterminados del controlador.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>No se han podido cambiar algunos ajustes de NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Necesita acceso de administrador</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>No compatible con este controlador</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ajuste no válido o duplicado</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>No se han podido abrir los ajustes del controlador de NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Este no es un perfil NIP válido.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Sustituye tus ajustes de NVIDIA por un archivo NIP y aplícalo a Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Devuelve todos los ajustes de NVIDIA para Roblox a los valores predeterminados del controlador y borra tu lista guardada.</value>
+  </data>
 </root>

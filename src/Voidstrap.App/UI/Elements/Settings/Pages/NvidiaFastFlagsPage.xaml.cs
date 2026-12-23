@@ -1,9 +1,5 @@
-using System;
-using System.CodeDom.Compiler;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
-using System.Windows.Markup;
+using Voidstrap.Integrations.Nvidia;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
 
@@ -11,44 +7,47 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class NvidiaFastFlagsPage : UiPage
 {
-    private readonly NvidiaFastFlagsViewModel _viewModel;
+    private readonly NvidiaFastFlagsViewModel _viewModel = new();
 
     public NvidiaFastFlagsPage()
     {
-        _viewModel = new NvidiaFastFlagsViewModel();
-        base.DataContext = _viewModel;
+        DataContext = _viewModel;
         InitializeComponent();
     }
 
-    private void OpenRawEditor_Click(object sender, RoutedEventArgs e)
-    {
-        base.NavigationService?.Navigate(new NvidiaFFlagEditorPage());
-    }
+    private void Page_Loaded(object sender, RoutedEventArgs e) => _viewModel.Reload();
 
-    private bool _applying;
+    private void OpenRawEditor_Click(object sender, RoutedEventArgs e) => NavigationService?.Navigate(new NvidiaFFlagEditorPage());
 
-    private async void Apply_Click(object sender, RoutedEventArgs e)
+    private async void Apply_Click(object sender, RoutedEventArgs e) => await NvidiaApplyFlow.ApplyAsync(sender, _viewModel.Entries);
+
+    private async void Import_Click(object sender, RoutedEventArgs e)
     {
-        if (_applying)
+        const string LOG_IDENT = "NvidiaFastFlagsPage::Import_Click";
+        if (!NvidiaApplyFlow.TryChooseNip(out string path))
             return;
-        _applying = true;
-        System.Windows.Controls.Control? button = sender as System.Windows.Controls.Control;
-        if (button != null)
-            button.IsEnabled = false;
         try
         {
-            System.Collections.Generic.List<Voidstrap.Models.NvidiaEditorEntry> staged = _viewModel.StageEntries();
-            await NvidiaApplyFlow.RunAsync(staged);
+            if (!NvidiaNip.TryLoad(path, out List<NvidiaEditorEntry> entries) || entries.Count == 0)
+            {
+                Frontend.ShowMessageBox(Strings.Nvidia_InvalidNip, MessageBoxImage.Exclamation);
+                return;
+            }
+            NvidiaNip.Save(NvidiaNip.DefaultPath, entries);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Frontend.ShowMessageBox("Failed to apply NVIDIA settings:\n" + ex.Message, MessageBoxImage.Error);
+            App.Logger.WriteException(LOG_IDENT, ex);
+            Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+            return;
         }
-        finally
-        {
-            _applying = false;
-            if (button != null)
-                button.IsEnabled = true;
-        }
+        _viewModel.Reload();
+        await NvidiaApplyFlow.ApplyAsync(sender, _viewModel.Entries);
+    }
+
+    private async void Reset_Click(object sender, RoutedEventArgs e)
+    {
+        if (await NvidiaApplyFlow.ResetAsync(sender))
+            _viewModel.Reload();
     }
 }

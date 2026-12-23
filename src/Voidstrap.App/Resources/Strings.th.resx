@@ -11088,4 +11088,34 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>สร้างลิงก์คำเชิญใหม่ไหม ลิงก์ปัจจุบันจะใช้งานไม่ได้อีก</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>ใช้การตั้งค่า NVIDIA แล้ว รีสตาร์ท Roblox หากกำลังทำงานอยู่</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>การตั้งค่า NVIDIA ทั้งหมดสำหรับ Roblox กลับเป็นค่าเริ่มต้นของไดรเวอร์แล้ว</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>ไม่สามารถเปลี่ยนการตั้งค่า NVIDIA บางรายการได้:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>ต้องใช้สิทธิ์ผู้ดูแลระบบ</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>ไดรเวอร์นี้ไม่รองรับ</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>การตั้งค่าไม่ถูกต้องหรือซ้ำกัน</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>ไม่สามารถเปิดการตั้งค่าไดรเวอร์ NVIDIA ได้ {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>นี่ไม่ใช่โปรไฟล์ NIP ที่ถูกต้อง</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>แทนที่การตั้งค่า NVIDIA ของคุณด้วยไฟล์ NIP แล้วใช้กับ Roblox</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>คืนการตั้งค่า NVIDIA ทั้งหมดสำหรับ Roblox เป็นค่าเริ่มต้นของไดรเวอร์และล้างรายการที่คุณบันทึกไว้</value>
+  </data>
 </root>

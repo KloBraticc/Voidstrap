@@ -11088,4 +11088,34 @@ Bật RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Tạo liên kết mời mới? Liên kết hiện tại sẽ ngừng hoạt động.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Đã áp dụng cài đặt NVIDIA. Hãy khởi động lại Roblox nếu đang chạy.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Mọi cài đặt NVIDIA cho Roblox đã trở về mặc định của trình điều khiển.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Không thể thay đổi một số cài đặt NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Cần quyền quản trị viên</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Trình điều khiển này không hỗ trợ</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Cài đặt không hợp lệ hoặc bị trùng</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Không thể mở cài đặt trình điều khiển NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Đây không phải là cấu hình NIP hợp lệ.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Thay cài đặt NVIDIA của bạn bằng một tệp NIP và áp dụng cho Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Đưa mọi cài đặt NVIDIA cho Roblox về mặc định của trình điều khiển và xóa danh sách đã lưu của bạn.</value>
+  </data>
 </root>

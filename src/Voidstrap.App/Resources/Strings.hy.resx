@@ -10783,4 +10783,34 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Ստեղծե՞լ հրավերի նոր հղում։ Ընթացիկ հղումը կդադարի աշխատել։</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-ի կարգավորումները կիրառվեցին։ Վերագործարկեք Roblox-ը, եթե այն աշխատում է։</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox-ի բոլոր NVIDIA կարգավորումները վերադարձվել են դրայվերի լռելյայն արժեքներին։</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>NVIDIA-ի որոշ կարգավորումներ հնարավոր չեղավ փոխել՝</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Պահանջվում է ադմինիստրատորի թույլտվություն</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Չի աջակցվում այս դրայվերի կողմից</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Անվավեր կամ կրկնվող կարգավորում</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Հնարավոր չեղավ բացել NVIDIA դրայվերի կարգավորումները։ {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Սա վավեր NIP պրոֆիլ չէ։</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Փոխարինեք ձեր NVIDIA կարգավորումները NIP ֆայլով և կիրառեք այն Roblox-ում։</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Վերադարձրեք Roblox-ի բոլոր NVIDIA կարգավորումները դրայվերի լռելյայն արժեքներին և մաքրեք ձեր պահված ցանկը։</value>
+  </data>
 </root>

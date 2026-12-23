@@ -10783,4 +10783,34 @@ Omogočim RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Želite ustvariti novo povezavo za povabilo? Trenutna povezava bo prenehala delovati.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Nastavitve NVIDIA so uveljavljene. Znova zaženite Roblox, če se izvaja.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Vse nastavitve NVIDIA za Roblox so spet na privzetih vrednostih gonilnika.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Nekaterih nastavitev NVIDIA ni bilo mogoče spremeniti:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Zahteva skrbniški dostop</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ta gonilnik tega ne podpira</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Neveljavna ali podvojena nastavitev</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Nastavitev gonilnika NVIDIA ni bilo mogoče odpreti. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>To ni veljaven profil NIP.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Zamenjajte svoje nastavitve NVIDIA z datoteko NIP in jo uveljavite za Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Povrnite vse nastavitve NVIDIA za Roblox na privzete vrednosti gonilnika in počistite shranjeni seznam.</value>
+  </data>
 </root>

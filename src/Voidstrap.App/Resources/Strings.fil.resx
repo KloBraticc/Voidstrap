@@ -11087,4 +11087,34 @@ I-enable ang RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Gumawa ng bagong link ng imbitasyon? Hihinto sa paggana ang kasalukuyang link.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Nailapat na ang mga setting ng NVIDIA. I-restart ang Roblox kung tumatakbo ito.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Naibalik na sa default ng driver ang lahat ng setting ng NVIDIA para sa Roblox.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Hindi mabago ang ilang setting ng NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Kailangan ng access ng administrator</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Hindi suportado ng driver na ito</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Hindi wasto o dobleng setting</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Hindi mabuksan ang mga setting ng driver ng NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Hindi ito wastong NIP profile.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Palitan ang mga setting mo ng NVIDIA ng isang NIP file at ilapat ito sa Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Ibalik sa default ng driver ang lahat ng setting ng NVIDIA para sa Roblox at burahin ang naka-save mong listahan.</value>
+  </data>
 </root>

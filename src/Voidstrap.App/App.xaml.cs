@@ -1060,7 +1060,6 @@ public partial class App : Application
         bool headlessLaunch =
             cli
             || LaunchSettings.NvApplyFlag.Active
-            || LaunchSettings.NvResetFlag.Active
             || LaunchSettings.WindowAuditFlag.Active
             || LaunchSettings.TelemetryBlockFlag.Active
             || LaunchSettings.FleasionUninstallFlag.Active;
@@ -1150,7 +1149,6 @@ public partial class App : Application
         }
         if (
             LaunchSettings.NvApplyFlag.Active
-            || LaunchSettings.NvResetFlag.Active
             || LaunchSettings.TelemetryBlockFlag.Active
             || LaunchSettings.FleasionUninstallFlag.Active
         )

@@ -10782,4 +10782,34 @@ Ekzemplo:
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Ĉu krei novan invitan ligilon? La nuna ligilo ĉesos funkcii.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>La NVIDIA-agordoj estas aplikitaj. Restartigu Roblox, se ĝi funkcias.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Ĉiuj NVIDIA-agordoj por Roblox revenis al la defaŭltoj de la pelilo.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Kelkaj NVIDIA-agordoj ne povis esti ŝanĝitaj:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Bezonas administrantan aliron</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ne subtenata de ĉi tiu pelilo</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Nevalida aŭ duobla agordo</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>La agordoj de la NVIDIA-pelilo ne povis esti malfermitaj. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ĉi tio ne estas valida NIP-profilo.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Anstataŭigu viajn NVIDIA-agordojn per NIP-dosiero kaj apliku ĝin al Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Revenigu ĉiujn NVIDIA-agordojn por Roblox al la defaŭltoj de la pelilo kaj malplenigu vian konservitan liston.</value>
+  </data>
 </root>

@@ -10783,4 +10783,34 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>បង្កើតតំណអញ្ជើញថ្មីឬ? តំណបច្ចុប្បន្ននឹងឈប់ដំណើរការ។</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>បានអនុវត្តការកំណត់ NVIDIA។ ចាប់ផ្តើម Roblox ឡើងវិញ ប្រសិនបើវាកំពុងដំណើរការ។</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>ការកំណត់ NVIDIA ទាំងអស់សម្រាប់ Roblox បានត្រឡប់ទៅលំនាំដើមរបស់កម្មវិធីបញ្ជាវិញ។</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>មិនអាចផ្លាស់ប្តូរការកំណត់ NVIDIA មួយចំនួនបានទេ៖</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>ត្រូវការសិទ្ធិអ្នកគ្រប់គ្រង</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>មិនគាំទ្រដោយកម្មវិធីបញ្ជានេះទេ</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>ការកំណត់មិនត្រឹមត្រូវ ឬស្ទួន</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>មិនអាចបើកការកំណត់កម្មវិធីបញ្ជា NVIDIA បានទេ។ {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>នេះមិនមែនជាប្រវត្តិរូប NIP ត្រឹមត្រូវទេ។</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>ជំនួសការកំណត់ NVIDIA របស់អ្នកដោយឯកសារ NIP ហើយអនុវត្តវាទៅ Roblox។</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>ដាក់ការកំណត់ NVIDIA ទាំងអស់សម្រាប់ Roblox ត្រឡប់ទៅលំនាំដើមរបស់កម្មវិធីបញ្ជាវិញ ហើយសម្អាតបញ្ជីដែលអ្នកបានរក្សាទុក។</value>
+  </data>
 </root>

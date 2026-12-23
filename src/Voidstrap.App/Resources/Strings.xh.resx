@@ -10782,4 +10782,34 @@ Vula i-RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Wenze ikhonkco lesimemo elitsha? Ikhonkco langoku liza kuyeka ukusebenza.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Iisetingi ze-NVIDIA zisetyenzisiwe. Phinda uqalise i-Roblox ukuba iyasebenza.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Zonke iisetingi ze-NVIDIA ze-Roblox zibuyele kokumiselweyo komqhubi.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Ezinye iisetingi ze-NVIDIA azikwazanga kutshintshwa:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Ifuna ufikelelo lomlawuli</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ayixhaswa ngulo mqhubi</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Isetingi engasebenziyo okanye ephindiweyo</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Iisetingi zomqhubi we-NVIDIA azikwazanga kuvulwa. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Le ayiyoprofayile ye-NIP esebenzayo.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Buyisela iisetingi zakho ze-NVIDIA ngefayile ye-NIP uze uyisebenzise kwi-Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Buyisela zonke iisetingi ze-NVIDIA ze-Roblox kokumiselweyo komqhubi uze ucime uluhlu lwakho olugciniweyo.</value>
+  </data>
 </root>

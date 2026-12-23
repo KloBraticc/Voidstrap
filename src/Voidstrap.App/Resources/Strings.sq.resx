@@ -10783,4 +10783,34 @@ Të aktivizohet RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Të krijohet një lidhje e re ftese? Lidhja aktuale do të ndalojë së funksionuari.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Cilësimet e NVIDIA u aplikuan. Rinise Roblox nëse po ekzekutohet.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Të gjitha cilësimet e NVIDIA për Roblox u kthyen te parazgjedhjet e drejtuesit.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Disa cilësime të NVIDIA nuk mund të ndryshoheshin:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Kërkon qasje administratori</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Nuk mbështetet nga ky drejtues</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Cilësim i pavlefshëm ose i dyfishuar</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Cilësimet e drejtuesit NVIDIA nuk mund të hapeshin. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ky nuk është një profil NIP i vlefshëm.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Zëvendëso cilësimet e tua të NVIDIA me një skedar NIP dhe aplikoje te Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Ktheji të gjitha cilësimet e NVIDIA për Roblox te parazgjedhjet e drejtuesit dhe pastro listën tënde të ruajtur.</value>
+  </data>
 </root>

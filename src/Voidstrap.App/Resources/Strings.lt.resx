@@ -11089,4 +11089,34 @@ Pavyzdys:
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Sukurti naują pakvietimo nuorodą? Dabartinė nuoroda nustos veikti.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA nustatymai pritaikyti. Paleiskite Roblox iš naujo, jei jis veikia.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Visi Roblox NVIDIA nustatymai grąžinti į tvarkyklės numatytuosius.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Kai kurių NVIDIA nustatymų pakeisti nepavyko:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Reikia administratoriaus teisių</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ši tvarkyklė to nepalaiko</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Netinkamas arba pasikartojantis nustatymas</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Nepavyko atidaryti NVIDIA tvarkyklės nustatymų. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Tai nėra tinkamas NIP profilis.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Pakeiskite savo NVIDIA nustatymus NIP failu ir pritaikykite jį Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Grąžinkite visus Roblox NVIDIA nustatymus į tvarkyklės numatytuosius ir išvalykite išsaugotą sąrašą.</value>
+  </data>
 </root>

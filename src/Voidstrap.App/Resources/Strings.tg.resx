@@ -10784,4 +10784,34 @@ RiShade фаъол карда шавад?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Пайванди нави даъват сохта шавад? Пайванди ҷорӣ дигар кор намекунад.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Танзимоти NVIDIA татбиқ шуданд. Агар Roblox кор карда истода бошад, онро аз нав оғоз кунед.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Ҳамаи танзимоти NVIDIA барои Roblox ба қиматҳои пешфарзи драйвер баргаштанд.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Баъзе танзимоти NVIDIA-ро тағйир додан нашуд:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Дастрасии маъмур лозим аст</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ин драйвер онро дастгирӣ намекунад</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Танзими нодуруст ё такрорӣ</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Танзимоти драйвери NVIDIA-ро кушодан нашуд. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ин профили дурусти NIP нест.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Танзимоти NVIDIA-и худро бо файли NIP иваз кунед ва онро ба Roblox татбиқ намоед.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Ҳамаи танзимоти NVIDIA барои Roblox-ро ба қиматҳои пешфарзи драйвер баргардонед ва рӯйхати захирашудаи худро тоза кунед.</value>
+  </data>
 </root>

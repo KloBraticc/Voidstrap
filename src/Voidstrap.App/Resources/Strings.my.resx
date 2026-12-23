@@ -10782,4 +10782,34 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>ဖိတ်ကြားချက် လင့်ခ်အသစ် ပြုလုပ်မလား။ လက်ရှိလင့်ခ် အလုပ်မလုပ်တော့ပါ။</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA ဆက်တင်များကို အသုံးပြုပြီးပါပြီ။ Roblox ဖွင့်ထားပါက ပြန်လည်စတင်ပါ။</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox အတွက် NVIDIA ဆက်တင်အားလုံးသည် ဒရိုင်ဘာ၏ မူလတန်ဖိုးသို့ ပြန်ရောက်ပါပြီ။</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>အချို့ NVIDIA ဆက်တင်များကို ပြောင်း၍မရပါ-</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>စီမံခန့်ခွဲသူ ခွင့်ပြုချက် လိုအပ်သည်</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>ဤဒရိုင်ဘာက မပံ့ပိုးပါ</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>မမှန်ကန်သော သို့မဟုတ် ထပ်နေသော ဆက်တင်</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ဒရိုင်ဘာ ဆက်တင်များကို ဖွင့်၍မရပါ။ {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>ဤသည်မှာ မှန်ကန်သော NIP ပရိုဖိုင် မဟုတ်ပါ။</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>သင့် NVIDIA ဆက်တင်များကို NIP ဖိုင်ဖြင့် အစားထိုးပြီး Roblox တွင် အသုံးပြုပါ။</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox အတွက် NVIDIA ဆက်တင်အားလုံးကို ဒရိုင်ဘာ၏ မူလတန်ဖိုးသို့ ပြန်ထားပြီး သင်သိမ်းထားသော စာရင်းကို ရှင်းလင်းပါ။</value>
+  </data>
 </root>

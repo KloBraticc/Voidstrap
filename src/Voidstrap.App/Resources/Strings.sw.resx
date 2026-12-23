@@ -10778,4 +10778,34 @@ Washa RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Utengeneze kiungo kipya cha mwaliko? Kiungo cha sasa kitaacha kufanya kazi.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Mipangilio ya NVIDIA imetumika. Anzisha upya Roblox ikiwa inaendelea.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Mipangilio yote ya NVIDIA ya Roblox imerudi kwenye chaguomsingi la kiendeshi.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Baadhi ya mipangilio ya NVIDIA haikuweza kubadilishwa:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Inahitaji ruhusa ya msimamizi</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Haitumiki na kiendeshi hiki</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Mpangilio batili au uliorudiwa</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Mipangilio ya kiendeshi cha NVIDIA haikuweza kufunguliwa. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Huu si wasifu halali wa NIP.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Badilisha mipangilio yako ya NVIDIA kwa faili ya NIP na uitumie kwenye Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Rudisha mipangilio yote ya NVIDIA ya Roblox kwenye chaguomsingi la kiendeshi na ufute orodha yako iliyohifadhiwa.</value>
+  </data>
 </root>

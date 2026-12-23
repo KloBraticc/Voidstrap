@@ -10783,4 +10783,34 @@ RiShade सक्षम गर्ने?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>नयाँ निमन्त्रणा लिङ्क बनाउने? हालको लिङ्कले काम गर्न छोड्नेछ।</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA सेटिङहरू लागू गरियो। Roblox चलिरहेको छ भने पुनः सुरु गर्नुहोस्।</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox का सबै NVIDIA सेटिङहरू ड्राइभरको पूर्वनिर्धारितमा फर्किए।</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>केही NVIDIA सेटिङहरू परिवर्तन गर्न सकिएन:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>प्रशासक पहुँच चाहिन्छ</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>यो ड्राइभरले समर्थन गर्दैन</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>अमान्य वा दोहोरिएको सेटिङ</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ड्राइभर सेटिङहरू खोल्न सकिएन। {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>यो मान्य NIP प्रोफाइल होइन।</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>आफ्ना NVIDIA सेटिङहरू NIP फाइलले बदल्नुहोस् र Roblox मा लागू गर्नुहोस्।</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox का सबै NVIDIA सेटिङहरू ड्राइभरको पूर्वनिर्धारितमा फर्काउनुहोस् र आफ्नो सुरक्षित सूची खाली गर्नुहोस्।</value>
+  </data>
 </root>

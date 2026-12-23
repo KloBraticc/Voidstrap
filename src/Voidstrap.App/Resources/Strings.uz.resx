@@ -10784,4 +10784,34 @@ RiShade yoqilsinmi?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Yangi taklif havolasi yaratilsinmi? Joriy havola ishlamay qoladi.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA sozlamalari qoʻllandi. Roblox ishlayotgan boʻlsa, uni qayta ishga tushiring.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox uchun barcha NVIDIA sozlamalari drayverning standart qiymatlariga qaytarildi.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Ayrim NVIDIA sozlamalarini oʻzgartirib boʻlmadi:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Administrator ruxsati kerak</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Bu drayver qoʻllab-quvvatlamaydi</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Notoʻgʻri yoki takroriy sozlama</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA drayveri sozlamalarini ochib boʻlmadi. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Bu yaroqli NIP profili emas.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>NVIDIA sozlamalaringizni NIP fayli bilan almashtiring va uni Roblox uchun qoʻllang.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox uchun barcha NVIDIA sozlamalarini drayverning standart qiymatlariga qaytaring va saqlangan roʻyxatingizni tozalang.</value>
+  </data>
 </root>

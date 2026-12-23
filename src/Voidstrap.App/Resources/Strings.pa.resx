@@ -10783,4 +10783,34 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>ਨਵਾਂ ਸੱਦਾ ਲਿੰਕ ਬਣਾਉਣਾ ਹੈ? ਮੌਜੂਦਾ ਲਿੰਕ ਕੰਮ ਕਰਨਾ ਬੰਦ ਕਰ ਦੇਵੇਗਾ।</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA ਸੈਟਿੰਗਾਂ ਲਾਗੂ ਹੋ ਗਈਆਂ। ਜੇ Roblox ਚੱਲ ਰਿਹਾ ਹੈ ਤਾਂ ਇਸਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ।</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox ਲਈ ਸਾਰੀਆਂ NVIDIA ਸੈਟਿੰਗਾਂ ਡਰਾਈਵਰ ਦੇ ਡਿਫੌਲਟ 'ਤੇ ਵਾਪਸ ਆ ਗਈਆਂ।</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>ਕੁਝ NVIDIA ਸੈਟਿੰਗਾਂ ਬਦਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>ਪ੍ਰਸ਼ਾਸਕ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>ਇਹ ਡਰਾਈਵਰ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦਾ</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>ਅਵੈਧ ਜਾਂ ਡੁਪਲੀਕੇਟ ਸੈਟਿੰਗ</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ਡਰਾਈਵਰ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>ਇਹ ਵੈਧ NIP ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਹੈ।</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>ਆਪਣੀਆਂ NVIDIA ਸੈਟਿੰਗਾਂ ਨੂੰ NIP ਫਾਈਲ ਨਾਲ ਬਦਲੋ ਅਤੇ ਇਸਨੂੰ Roblox 'ਤੇ ਲਾਗੂ ਕਰੋ।</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox ਲਈ ਸਾਰੀਆਂ NVIDIA ਸੈਟਿੰਗਾਂ ਨੂੰ ਡਰਾਈਵਰ ਦੇ ਡਿਫੌਲਟ 'ਤੇ ਵਾਪਸ ਲਿਆਓ ਅਤੇ ਆਪਣੀ ਸੁਰੱਖਿਅਤ ਸੂਚੀ ਸਾਫ਼ ਕਰੋ।</value>
+  </data>
 </root>

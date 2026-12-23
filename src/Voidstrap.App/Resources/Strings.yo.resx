@@ -10778,4 +10778,34 @@ Apeere:
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Ṣé kí a ṣe ìjápọ̀ ìpè tuntun? Ìjápọ̀ ti ìsinsìnyí yóò dẹ́kun iṣẹ́.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>A ti lo àwọn ètò NVIDIA. Tún Roblox bẹ̀rẹ̀ bí ó bá ń ṣiṣẹ́.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Gbogbo ètò NVIDIA fún Roblox ti padà sí ti àkọ́kọ́ awakọ̀.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>A kò lè yí àwọn ètò NVIDIA kan padà:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Ó nílò àyè alákòóso</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Awakọ̀ yìí kò ṣe àtìlẹ́yìn rẹ̀</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ètò tí kò tọ́ tàbí tí ó jẹ́ àdàkọ</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>A kò lè ṣí àwọn ètò awakọ̀ NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Èyí kì í ṣe profaili NIP tó tọ́.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Fi fáìlì NIP rọ́pò àwọn ètò NVIDIA rẹ kí o sì lò ó fún Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Dá gbogbo ètò NVIDIA fún Roblox padà sí ti àkọ́kọ́ awakọ̀ kí o sì nu àtòkọ tí o fi pamọ́.</value>
+  </data>
 </root>

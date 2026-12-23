@@ -10782,4 +10782,34 @@ Kas lubada RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Kas luua uus kutse link? Praegune link lakkab töötamast.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA sätted on rakendatud. Kui Roblox töötab, taaskäivita see.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Kõik Robloxi NVIDIA sätted on tagasi draiveri vaikeväärtustel.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Mõnda NVIDIA sätet ei saanud muuta:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Vajab administraatori õigusi</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>See draiver ei toeta seda</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Vigane või korduv säte</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA draiveri sätteid ei saanud avada. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>See ei ole kehtiv NIP-profiil.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Asenda oma NVIDIA sätted NIP-failiga ja rakenda see Robloxile.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Taasta kõik Robloxi NVIDIA sätted draiveri vaikeväärtustele ja tühjenda salvestatud loend.</value>
+  </data>
 </root>

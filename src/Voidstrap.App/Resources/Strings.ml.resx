@@ -10783,4 +10783,34 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>പുതിയ ക്ഷണ ലിങ്ക് ഉണ്ടാക്കണോ? നിലവിലെ ലിങ്ക് പ്രവർത്തിക്കാതാകും.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA ക്രമീകരണങ്ങൾ പ്രയോഗിച്ചു. Roblox പ്രവർത്തിക്കുന്നുണ്ടെങ്കിൽ അത് പുനരാരംഭിക്കുക.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox-നുള്ള എല്ലാ NVIDIA ക്രമീകരണങ്ങളും ഡ്രൈവറിന്റെ ഡിഫോൾട്ടിലേക്ക് മടങ്ങി.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>ചില NVIDIA ക്രമീകരണങ്ങൾ മാറ്റാനായില്ല:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>അഡ്മിനിസ്ട്രേറ്റർ ആക്‌സസ് ആവശ്യമാണ്</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>ഈ ഡ്രൈവർ പിന്തുണയ്ക്കുന്നില്ല</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>അസാധുവായ അല്ലെങ്കിൽ ആവർത്തിച്ച ക്രമീകരണം</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ഡ്രൈവർ ക്രമീകരണങ്ങൾ തുറക്കാനായില്ല. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>ഇത് സാധുവായ NIP പ്രൊഫൈൽ അല്ല.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>നിങ്ങളുടെ NVIDIA ക്രമീകരണങ്ങൾ ഒരു NIP ഫയൽ ഉപയോഗിച്ച് മാറ്റി Roblox-ൽ പ്രയോഗിക്കുക.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox-നുള്ള എല്ലാ NVIDIA ക്രമീകരണങ്ങളും ഡ്രൈവറിന്റെ ഡിഫോൾട്ടിലേക്ക് മാറ്റി നിങ്ങളുടെ സംരക്ഷിച്ച ലിസ്റ്റ് മായ്ക്കുക.</value>
+  </data>
 </root>

@@ -10783,4 +10783,34 @@ RiShade فعال شي؟</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>نوی د بلنې لینک جوړ شي؟ اوسنی لینک به کار پرېږدي.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>د NVIDIA امستنې پلي شوې. که Roblox روان وي، بیا یې پیل کړئ.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>د Roblox ټولې NVIDIA امستنې د ډرایور اصلي حالت ته راوګرځېدې.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>د NVIDIA ځینې امستنې بدلې نه شوې:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>د مدیر لاسرسي ته اړتیا لري</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>دا ډرایور یې ملاتړ نه کوي</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>ناسمه یا تکراري امستنه</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>د NVIDIA ډرایور امستنې پرانیستل نه شوې. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>دا سم NIP پروفایل نه دی.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>خپلې NVIDIA امستنې په یوه NIP فایل بدلې کړئ او پر Roblox یې پلي کړئ.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>د Roblox ټولې NVIDIA امستنې د ډرایور اصلي حالت ته راوګرځوئ او خپل خوندي شوی لېست پاک کړئ.</value>
+  </data>
 </root>

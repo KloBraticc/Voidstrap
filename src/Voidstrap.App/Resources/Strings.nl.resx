@@ -11089,4 +11089,34 @@ RiShade inschakelen?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Een nieuwe uitnodigingslink maken? De huidige link werkt dan niet meer.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-instellingen toegepast. Start Roblox opnieuw als het actief is.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Alle NVIDIA-instellingen voor Roblox staan weer op de standaard van het stuurprogramma.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Sommige NVIDIA-instellingen konden niet worden gewijzigd:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Vereist beheerderstoegang</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Niet ondersteund door dit stuurprogramma</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ongeldige of dubbele instelling</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>De instellingen van het NVIDIA-stuurprogramma konden niet worden geopend. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Dit is geen geldig NIP-profiel.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Vervang je NVIDIA-instellingen door een NIP-bestand en pas het toe op Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Zet alle NVIDIA-instellingen voor Roblox terug naar de standaard van het stuurprogramma en wis je opgeslagen lijst.</value>
+  </data>
 </root>

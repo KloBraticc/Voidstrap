@@ -10777,4 +10777,34 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Mepụta njikọ ọkpụkpọ oku ọhụrụ? Njikọ dị ugbu a ga-akwụsị ịrụ ọrụ.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Etinyela ntọala NVIDIA n'ọrụ. Malitegharịa Roblox ma ọ bụrụ na ọ na-arụ ọrụ.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Ntọala NVIDIA niile maka Roblox alaghachila na nke ndabara draịva.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Enweghị ike ịgbanwe ụfọdụ ntọala NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Chọrọ ikike onye nchịkwa</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Draịva a anaghị akwado ya</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ntọala na-ezighi ezi ma ọ bụ megharịrị</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Enweghị ike imepe ntọala draịva NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Nke a abụghị profaịlụ NIP ziri ezi.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Jiri faịlụ NIP dochie ntọala NVIDIA gị ma tinye ya na Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Weghachi ntọala NVIDIA niile maka Roblox na nke ndabara draịva ma kpochapụ ndepụta echekwara gị.</value>
+  </data>
 </root>

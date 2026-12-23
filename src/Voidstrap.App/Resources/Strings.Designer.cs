@@ -8917,5 +8917,15 @@ namespace Voidstrap.Resources {
         public static string PrivateServers_ShutDown => ResourceManager.GetString("PrivateServers.ShutDown", resourceCulture);
         public static string PrivateServers_ShutDown_Confirm => ResourceManager.GetString("PrivateServers.ShutDown.Confirm", resourceCulture);
         public static string Library_PrivateServers_Settings_NewLink_Confirm => ResourceManager.GetString("Library.PrivateServers.Settings.NewLink.Confirm", resourceCulture);
+        public static string Nvidia_Applied => ResourceManager.GetString("Nvidia.Applied", resourceCulture);
+        public static string Nvidia_ResetDone => ResourceManager.GetString("Nvidia.ResetDone", resourceCulture);
+        public static string Nvidia_Partial => ResourceManager.GetString("Nvidia.Partial", resourceCulture);
+        public static string Nvidia_NeedsAdmin => ResourceManager.GetString("Nvidia.NeedsAdmin", resourceCulture);
+        public static string Nvidia_Unsupported => ResourceManager.GetString("Nvidia.Unsupported", resourceCulture);
+        public static string Nvidia_InvalidValue => ResourceManager.GetString("Nvidia.InvalidValue", resourceCulture);
+        public static string Nvidia_Unavailable => ResourceManager.GetString("Nvidia.Unavailable", resourceCulture);
+        public static string Nvidia_InvalidNip => ResourceManager.GetString("Nvidia.InvalidNip", resourceCulture);
+        public static string Nvidia_ImportDescription => ResourceManager.GetString("Nvidia.ImportDescription", resourceCulture);
+        public static string Nvidia_ResetDescription => ResourceManager.GetString("Nvidia.ResetDescription", resourceCulture);
 }
 }

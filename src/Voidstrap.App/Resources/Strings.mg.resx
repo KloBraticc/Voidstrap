@@ -10777,4 +10777,34 @@ Alefa ve ny RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Hamorona rohy fanasana vaovao? Tsy handeha intsony ny rohy ankehitriny.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Nampiharina ny fikirana NVIDIA. Avereno alefa ny Roblox raha mandeha izy.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Niverina amin'ny fanaovan'ny mpamily ny fikirana NVIDIA rehetra ho an'ny Roblox.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Tsy azo novaina ny fikirana NVIDIA sasany:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Mila alalan'ny mpitantana</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Tsy zakan'ity mpamily ity</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Fikirana tsy mety na miverina</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Tsy azo nosokafana ny fikiran'ny mpamily NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Tsy mombamomba NIP mety ity.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Soloy rakitra NIP ny fikirana NVIDIA anao ary ampiharo amin'ny Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Avereno amin'ny fanaovan'ny mpamily ny fikirana NVIDIA rehetra ho an'ny Roblox ary fafao ny lisitra voatahirinao.</value>
+  </data>
 </root>

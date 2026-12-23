@@ -1,451 +1,206 @@
-using System;
-using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
-using System.Text;
 
 namespace Voidstrap.Integrations.Nvidia;
 
-public enum NvStatus
+internal enum NvStatus
 {
     Ok = 0,
     Error = -1,
     LibraryNotFound = -2,
     NoImplementation = -3,
-    ApiNotInitialized = -4,
-    InvalidArgument = -5,
-    NvidiaDeviceNotFound = -6,
     EndEnumeration = -7,
-    InvalidHandle = -8,
-    IncompatibleStructVersion = -9,
-    InvalidPointer = -14,
     InvalidUserPrivilege = -137,
     SettingNotFound = -160,
-    SettingSizeTooLarge = -161,
     ProfileNotFound = -163,
-    ProfileNameEmpty = -164,
     ExecutableNotFound = -166,
-    ExecutableAlreadyInProfile = -167,
 }
 
-public enum NvSettingType
+internal static unsafe partial class NvApi
 {
-    Dword = 0,
-    Binary = 1,
-    AnsiString = 2,
-    UnicodeString = 3,
-}
+    internal const int StringLength = 2048;
 
-internal static class NvApi
-{
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate IntPtr QueryInterfaceDelegate(uint id);
+    internal const int BinaryLength = 4096;
 
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus NoArgs();
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus OutHandle(out IntPtr handle);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus WithHandle(IntPtr handle);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus FindProfile(IntPtr session, IntPtr name, out IntPtr profile);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus CreateProfileDelegate(IntPtr session, IntPtr profile, out IntPtr handle);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus SessionProfileBuffer(IntPtr session, IntPtr profile, IntPtr buffer);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus DeleteSettingDelegate(IntPtr session, IntPtr profile, uint settingId);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus FindAppDelegate(IntPtr session, IntPtr name, out IntPtr profile, IntPtr app);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate NvStatus EnumSettingsDelegate(IntPtr session, IntPtr profile, uint startIndex, ref uint count, IntPtr buffer);
-
-    private const int UnicodeStringMax = 2048;
-
-    private const int SettingOffsetVersion = 0;
-    private const int SettingOffsetName = 4;
-    private const int SettingOffsetId = 4100;
-    private const int SettingOffsetType = 4104;
-    private const int SettingOffsetIsCurrentPredefined = 4112;
-    private const int SettingOffsetCurrentUnion = 8220;
-    internal const int SettingSize = 12320;
-
-    private const int ProfileOffsetVersion = 0;
-    private const int ProfileOffsetName = 4;
-    private const int ProfileOffsetGpuSupport = 4100;
-    internal const int ProfileSize = 4116;
-
-    private const int AppOffsetVersion = 0;
-    private const int AppOffsetIsPredefined = 4;
-    private const int AppOffsetAppName = 8;
-    private const int AppOffsetUserFriendlyName = 4104;
-    private const int AppOffsetLauncher = 8200;
-    internal const int AppSize = 12296;
-
-    internal static readonly int SettingVersion = MakeVersion(SettingSize, 1);
-
-    internal static readonly int ProfileVersion = MakeVersion(ProfileSize, 1);
-
-    internal static readonly int AppVersion = MakeVersion(AppSize, 1);
-
-    private const uint IdInitialize = 0x0150E828u;
-    private const uint IdCreateSession = 0x0694D52Eu;
-    private const uint IdDestroySession = 0xDAD9CFF8u;
-    private const uint IdLoadSettings = 0x375DBD6Bu;
-    private const uint IdSaveSettings = 0xFCBC7E14u;
-    private const uint IdFindProfileByName = 0x7E4A9A0Bu;
-    private const uint IdCreateProfile = 0xCC176068u;
-    private const uint IdSetSetting = 0x577DD202u;
-    private const uint IdDeleteProfileSetting = 0xE4A26362u;
-    private const uint IdFindApplicationByName = 0xEEE566B2u;
-    private const uint IdCreateApplication = 0x4347A9DEu;
-    private const uint IdEnumSettings = 0xAE3039DAu;
-    private const uint IdGetProfileInfo = 0x61CD6FD6u;
-
-    private static readonly object Gate = new object();
-
-    private static readonly ConcurrentDictionary<uint, Delegate?> _resolved = new ConcurrentDictionary<uint, Delegate?>();
-
-    private static IntPtr _library = IntPtr.Zero;
-
-    private static QueryInterfaceDelegate? _queryInterface;
-
-    private static bool _initialized;
-
-    private static bool _probed;
-
-    private static string _failure = string.Empty;
-
-    internal static string Failure => _failure;
-
-    internal static bool IsAvailable
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    internal struct Setting
     {
-        get
-        {
-            lock (Gate)
-            {
-                Probe();
-                return _initialized;
-            }
-        }
+        public uint Version;
+        public fixed char Name[StringLength];
+        public uint Id;
+        public uint Type;
+        public uint Location;
+        public uint IsCurrentPredefined;
+        public uint IsPredefinedValid;
+        public fixed byte Predefined[BinaryLength + 4];
+        public fixed byte Current[BinaryLength + 4];
     }
 
-    private static int MakeVersion(int structSize, int version) => structSize | (version << 16);
-
-    private static void Probe()
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    internal struct Profile
     {
-        if (_probed)
-            return;
-        _probed = true;
+        public uint Version;
+        public fixed char Name[StringLength];
+        public uint GpuSupport;
+        public uint IsPredefined;
+        public uint ApplicationCount;
+        public uint SettingCount;
+    }
 
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    internal struct Application
+    {
+        public uint Version;
+        public uint IsPredefined;
+        public fixed char Name[StringLength];
+        public fixed char FriendlyName[StringLength];
+        public fixed char Launcher[StringLength];
+    }
+
+    private static readonly Lazy<NvStatus> Initialized = new(Initialize);
+
+    internal static NvStatus Status => Initialized.Value;
+
+    [LibraryImport("nvapi64.dll", EntryPoint = "nvapi_QueryInterface")]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    private static partial void* QueryInterface(uint id);
+
+    internal static uint VersionOf<T>() where T : unmanaged => (uint)sizeof(T) | (1u << 16);
+
+    private static NvStatus Initialize()
+    {
         if (!OperatingSystem.IsWindows())
-        {
-            _failure = "NVAPI is only available on Windows";
-            return;
-        }
-
-        string name = Environment.Is64BitProcess ? "nvapi64.dll" : "nvapi.dll";
-        if (!NativeLibrary.TryLoad(name, out _library))
-        {
-            _failure = name + " could not be loaded, the NVIDIA driver may not be installed";
-            return;
-        }
-
-        if (!NativeLibrary.TryGetExport(_library, "nvapi_QueryInterface", out IntPtr address))
-        {
-            _failure = "nvapi_QueryInterface was not found in " + name;
-            Unload();
-            return;
-        }
-
-        _queryInterface = Marshal.GetDelegateForFunctionPointer<QueryInterfaceDelegate>(address);
-
-        NoArgs? initialize = ResolveRaw<NoArgs>(IdInitialize);
-        if (initialize == null)
-        {
-            _failure = "NvAPI_Initialize was not exposed by the driver";
-            Unload();
-            return;
-        }
-
-        NvStatus status = initialize();
-        if (status != NvStatus.Ok)
-        {
-            _failure = "NvAPI_Initialize failed with " + status;
-            Unload();
-            return;
-        }
-
-        _initialized = true;
-    }
-
-    private static void Unload()
-    {
-        _queryInterface = null;
-        if (_library == IntPtr.Zero)
-            return;
+            return NvStatus.LibraryNotFound;
         try
         {
-            NativeLibrary.Free(_library);
+            var initialize = (delegate* unmanaged[Cdecl]<NvStatus>)QueryInterface(0x0150E828);
+            return initialize == null ? NvStatus.NoImplementation : initialize();
         }
-        catch
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
         {
-        }
-        _library = IntPtr.Zero;
-    }
-
-    private static T? Resolve<T>(uint id) where T : Delegate
-    {
-        if (_resolved.TryGetValue(id, out Delegate? cached))
-            return cached as T;
-        lock (Gate)
-        {
-            Probe();
-            if (!_initialized)
-                return null;
-            T? resolved = ResolveRaw<T>(id);
-            _resolved[id] = resolved;
-            return resolved;
+            return NvStatus.LibraryNotFound;
         }
     }
 
-    private static T? ResolveRaw<T>(uint id) where T : Delegate
+    internal static NvStatus CreateSession(out nint session)
     {
-        QueryInterfaceDelegate? query = _queryInterface;
-        if (query == null)
-            return null;
-        IntPtr pointer = query(id);
-        return pointer == IntPtr.Zero ? null : Marshal.GetDelegateForFunctionPointer<T>(pointer);
+        session = 0;
+        var call = (delegate* unmanaged[Cdecl]<nint*, NvStatus>)QueryInterface(0x0694D52E);
+        fixed (nint* handle = &session)
+            return call == null ? NvStatus.NoImplementation : call(handle);
     }
 
-    internal static NvStatus CreateSession(out IntPtr session)
+    internal static NvStatus DestroySession(nint session) => CallSession(0xDAD9CFF8, session);
+
+    internal static NvStatus LoadSettings(nint session) => CallSession(0x375DBD6B, session);
+
+    internal static NvStatus SaveSettings(nint session) => CallSession(0xFCBC7E14, session);
+
+    internal static NvStatus RestoreProfile(nint session, nint profile)
     {
-        session = IntPtr.Zero;
-        OutHandle? create = Resolve<OutHandle>(IdCreateSession);
-        return create == null ? NvStatus.NoImplementation : create(out session);
+        var call = (delegate* unmanaged[Cdecl]<nint, nint, NvStatus>)QueryInterface(0xFA5F6134);
+        return call == null ? NvStatus.NoImplementation : call(session, profile);
     }
 
-    internal static void DestroySession(IntPtr session)
+    internal static NvStatus RestoreSetting(nint session, nint profile, uint id)
     {
-        if (session == IntPtr.Zero)
-            return;
-        Resolve<WithHandle>(IdDestroySession)?.Invoke(session);
+        NvStatus status = CallSetting(0x53F0381E, 0, session, profile, id);
+        return status == NvStatus.SettingNotFound ? CallSetting(0xD20D29DF, 0xE4A26362, session, profile, id) : status;
     }
 
-    internal static NvStatus LoadSettings(IntPtr session)
+    internal static NvStatus FindProfile(nint session, string name, out nint profile)
     {
-        WithHandle? load = Resolve<WithHandle>(IdLoadSettings);
-        return load == null ? NvStatus.NoImplementation : load(session);
+        profile = 0;
+        var call = (delegate* unmanaged[Cdecl]<nint, char*, nint*, NvStatus>)QueryInterface(0x7E4A9A0B);
+        char* text = stackalloc char[StringLength];
+        CopyText(name, text);
+        fixed (nint* handle = &profile)
+            return call == null ? NvStatus.NoImplementation : call(session, text, handle);
     }
 
-    internal static NvStatus SaveSettings(IntPtr session)
+    internal static NvStatus FindApplication(nint session, string executable, out nint profile)
     {
-        WithHandle? save = Resolve<WithHandle>(IdSaveSettings);
-        return save == null ? NvStatus.NoImplementation : save(session);
+        profile = 0;
+        var call = (delegate* unmanaged[Cdecl]<nint, char*, nint*, Application*, NvStatus>)QueryInterface(0xEEE566B2);
+        char* text = stackalloc char[StringLength];
+        CopyText(executable, text);
+        Application application = default;
+        application.Version = VersionOf<Application>();
+        fixed (nint* handle = &profile)
+            return call == null ? NvStatus.NoImplementation : call(session, text, handle, &application);
     }
 
-    internal static NvStatus FindProfileByName(IntPtr session, string name, out IntPtr profile)
+    internal static NvStatus CreateProfile(nint session, string name, out nint profile)
     {
-        profile = IntPtr.Zero;
-        FindProfile? find = Resolve<FindProfile>(IdFindProfileByName);
-        if (find == null)
-            return NvStatus.NoImplementation;
-        IntPtr buffer = AllocUnicodeString(name);
-        try
-        {
-            return find(session, buffer, out profile);
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(buffer);
-        }
+        profile = 0;
+        var call = (delegate* unmanaged[Cdecl]<nint, Profile*, nint*, NvStatus>)QueryInterface(0xCC176068);
+        Profile info = default;
+        info.Version = VersionOf<Profile>();
+        CopyText(name, info.Name);
+        fixed (nint* handle = &profile)
+            return call == null ? NvStatus.NoImplementation : call(session, &info, handle);
     }
 
-    internal static NvStatus CreateProfile(IntPtr session, string name, out IntPtr profile)
+    internal static NvStatus CreateApplication(nint session, nint profile, string executable)
     {
-        profile = IntPtr.Zero;
-        CreateProfileDelegate? create = Resolve<CreateProfileDelegate>(IdCreateProfile);
-        if (create == null)
-            return NvStatus.NoImplementation;
-        IntPtr buffer = Marshal.AllocHGlobal(ProfileSize);
-        try
-        {
-            Zero(buffer, ProfileSize);
-            Marshal.WriteInt32(buffer, ProfileOffsetVersion, ProfileVersion);
-            WriteUnicodeString(buffer, ProfileOffsetName, name);
-            Marshal.WriteInt32(buffer, ProfileOffsetGpuSupport, 0);
-            return create(session, buffer, out profile);
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(buffer);
-        }
+        var call = (delegate* unmanaged[Cdecl]<nint, nint, Application*, NvStatus>)QueryInterface(0x4347A9DE);
+        Application application = default;
+        application.Version = VersionOf<Application>();
+        CopyText(executable, application.Name);
+        CopyText(executable, application.FriendlyName);
+        return call == null ? NvStatus.NoImplementation : call(session, profile, &application);
     }
 
-    internal static NvStatus SetDwordSetting(IntPtr session, IntPtr profile, uint settingId, uint value)
+    internal static NvStatus GetProfileName(nint session, nint profile, out string name)
     {
-        SessionProfileBuffer? set = Resolve<SessionProfileBuffer>(IdSetSetting);
-        if (set == null)
-            return NvStatus.NoImplementation;
-        IntPtr buffer = Marshal.AllocHGlobal(SettingSize);
-        try
-        {
-            Zero(buffer, SettingSize);
-            Marshal.WriteInt32(buffer, SettingOffsetVersion, SettingVersion);
-            Marshal.WriteInt32(buffer, SettingOffsetId, unchecked((int)settingId));
-            Marshal.WriteInt32(buffer, SettingOffsetType, 0);
-            Marshal.WriteInt32(buffer, SettingOffsetCurrentUnion, unchecked((int)value));
-            return set(session, profile, buffer);
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(buffer);
-        }
+        name = "";
+        var call = (delegate* unmanaged[Cdecl]<nint, nint, Profile*, NvStatus>)QueryInterface(0x61CD6FD6);
+        Profile info = default;
+        info.Version = VersionOf<Profile>();
+        NvStatus status = call == null ? NvStatus.NoImplementation : call(session, profile, &info);
+        if (status == NvStatus.Ok)
+            name = new string(info.Name);
+        return status;
     }
 
-    internal static NvStatus DeleteSetting(IntPtr session, IntPtr profile, uint settingId)
+    internal static NvStatus SetSetting(nint session, nint profile, Setting* setting)
     {
-        DeleteSettingDelegate? del = Resolve<DeleteSettingDelegate>(IdDeleteProfileSetting);
-        return del == null ? NvStatus.NoImplementation : del(session, profile, settingId);
+        var current = (delegate* unmanaged[Cdecl]<nint, nint, Setting*, uint, uint, NvStatus>)QueryInterface(0x8A2CF5F5);
+        if (current != null)
+            return current(session, profile, setting, 0, 0);
+        var legacy = (delegate* unmanaged[Cdecl]<nint, nint, Setting*, NvStatus>)QueryInterface(0x577DD202);
+        return legacy == null ? NvStatus.NoImplementation : legacy(session, profile, setting);
     }
 
-    internal static NvStatus CreateApplication(IntPtr session, IntPtr profile, string executable)
+    internal static NvStatus EnumSettings(nint session, nint profile, uint start, ref uint count, Setting* settings)
     {
-        SessionProfileBuffer? create = Resolve<SessionProfileBuffer>(IdCreateApplication);
-        if (create == null)
-            return NvStatus.NoImplementation;
-        IntPtr buffer = Marshal.AllocHGlobal(AppSize);
-        try
-        {
-            Zero(buffer, AppSize);
-            Marshal.WriteInt32(buffer, AppOffsetVersion, AppVersion);
-            Marshal.WriteInt32(buffer, AppOffsetIsPredefined, 0);
-            WriteUnicodeString(buffer, AppOffsetAppName, executable);
-            WriteUnicodeString(buffer, AppOffsetUserFriendlyName, executable);
-            WriteUnicodeString(buffer, AppOffsetLauncher, string.Empty);
-            return create(session, profile, buffer);
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(buffer);
-        }
+        void* address = Query(0xCFD6983E, 0xAE3039DA);
+        var call = (delegate* unmanaged[Cdecl]<nint, nint, uint, uint*, Setting*, NvStatus>)address;
+        fixed (uint* total = &count)
+            return call == null ? NvStatus.NoImplementation : call(session, profile, start, total, settings);
     }
 
-    internal static NvStatus FindApplication(IntPtr session, string executable, out IntPtr profile)
+    private static void* Query(uint id, uint fallback)
     {
-        profile = IntPtr.Zero;
-        FindAppDelegate? find = Resolve<FindAppDelegate>(IdFindApplicationByName);
-        if (find == null)
-            return NvStatus.NoImplementation;
-        IntPtr name = AllocUnicodeString(executable);
-        IntPtr app = Marshal.AllocHGlobal(AppSize);
-        try
-        {
-            Zero(app, AppSize);
-            Marshal.WriteInt32(app, AppOffsetVersion, AppVersion);
-            return find(session, name, out profile, app);
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(app);
-            Marshal.FreeHGlobal(name);
-        }
+        void* address = QueryInterface(id);
+        return address == null && fallback != 0 ? QueryInterface(fallback) : address;
     }
 
-    internal static string GetProfileName(IntPtr session, IntPtr profile, string fallback)
+    private static NvStatus CallSession(uint id, nint session)
     {
-        SessionProfileBuffer? info = Resolve<SessionProfileBuffer>(IdGetProfileInfo);
-        if (info == null || profile == IntPtr.Zero)
-            return fallback;
-        IntPtr buffer = Marshal.AllocHGlobal(ProfileSize);
-        try
-        {
-            Zero(buffer, ProfileSize);
-            Marshal.WriteInt32(buffer, ProfileOffsetVersion, ProfileVersion);
-            if (info(session, profile, buffer) != NvStatus.Ok)
-                return fallback;
-            string name = ReadUnicodeString(buffer, ProfileOffsetName);
-            return name.Length > 0 ? name : fallback;
-        }
-        catch
-        {
-            return fallback;
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(buffer);
-        }
+        var call = (delegate* unmanaged[Cdecl]<nint, NvStatus>)QueryInterface(id);
+        return call == null ? NvStatus.NoImplementation : call(session);
     }
 
-    internal static NvStatus EnumSettings(IntPtr session, IntPtr profile, uint startIndex, ref uint count, IntPtr buffer)
+    private static NvStatus CallSetting(uint id, uint fallback, nint session, nint profile, uint setting)
     {
-        EnumSettingsDelegate? enumerate = Resolve<EnumSettingsDelegate>(IdEnumSettings);
-        return enumerate == null ? NvStatus.NoImplementation : enumerate(session, profile, startIndex, ref count, buffer);
+        var call = (delegate* unmanaged[Cdecl]<nint, nint, uint, NvStatus>)Query(id, fallback);
+        return call == null ? NvStatus.SettingNotFound : call(session, profile, setting);
     }
 
-    internal static uint ReadSettingId(IntPtr buffer, int index) =>
-        unchecked((uint)Marshal.ReadInt32(buffer, (index * SettingSize) + SettingOffsetId));
-
-    internal static uint ReadSettingValue(IntPtr buffer, int index) =>
-        unchecked((uint)Marshal.ReadInt32(buffer, (index * SettingSize) + SettingOffsetCurrentUnion));
-
-    internal static NvSettingType ReadSettingType(IntPtr buffer, int index) =>
-        (NvSettingType)Marshal.ReadInt32(buffer, (index * SettingSize) + SettingOffsetType);
-
-    internal static bool ReadSettingIsPredefined(IntPtr buffer, int index) =>
-        Marshal.ReadInt32(buffer, (index * SettingSize) + SettingOffsetIsCurrentPredefined) != 0;
-
-    internal static string ReadSettingName(IntPtr buffer, int index) =>
-        ReadUnicodeString(buffer, (index * SettingSize) + SettingOffsetName);
-
-    internal static void WriteSettingVersion(IntPtr buffer, int index) =>
-        Marshal.WriteInt32(buffer, index * SettingSize, SettingVersion);
-
-    private static IntPtr AllocUnicodeString(string value)
+    private static void CopyText(string text, char* target)
     {
-        IntPtr buffer = Marshal.AllocHGlobal(UnicodeStringMax * 2);
-        Zero(buffer, UnicodeStringMax * 2);
-        WriteUnicodeString(buffer, 0, value);
-        return buffer;
-    }
-
-    private static void WriteUnicodeString(IntPtr buffer, int offset, string value)
-    {
-        string text = value ?? string.Empty;
-        int max = UnicodeStringMax - 1;
-        if (text.Length > max)
-            text = text.Substring(0, max);
-        for (int i = 0; i < text.Length; i++)
-            Marshal.WriteInt16(buffer, offset + (i * 2), (short)text[i]);
-        Marshal.WriteInt16(buffer, offset + (text.Length * 2), 0);
-    }
-
-    private static string ReadUnicodeString(IntPtr buffer, int offset)
-    {
-        StringBuilder builder = new StringBuilder(64);
-        for (int i = 0; i < UnicodeStringMax; i++)
-        {
-            short ch = Marshal.ReadInt16(buffer, offset + (i * 2));
-            if (ch == 0)
-                break;
-            builder.Append((char)ch);
-        }
-        return builder.ToString();
-    }
-
-    private static void Zero(IntPtr buffer, int length)
-    {
-        int whole = length - (length % 4);
-        for (int i = 0; i < whole; i += 4)
-            Marshal.WriteInt32(buffer, i, 0);
-        for (int i = whole; i < length; i++)
-            Marshal.WriteByte(buffer, i, 0);
+        Span<char> destination = new(target, StringLength);
+        destination.Clear();
+        text.AsSpan(0, Math.Min(text.Length, StringLength - 1)).CopyTo(destination);
     }
 }

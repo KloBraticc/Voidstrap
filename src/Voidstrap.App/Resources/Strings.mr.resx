@@ -10783,4 +10783,34 @@ RiShade सुरू करायचे?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>नवीन आमंत्रण दुवा तयार करायचा? सध्याचा दुवा काम करणे थांबवेल.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA सेटिंग्ज लागू केल्या. Roblox सुरू असल्यास ते पुन्हा सुरू करा.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox साठीच्या सर्व NVIDIA सेटिंग्ज ड्रायव्हरच्या डीफॉल्टवर परत आल्या.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>काही NVIDIA सेटिंग्ज बदलता आल्या नाहीत:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>प्रशासक प्रवेश आवश्यक आहे</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>हा ड्रायव्हर याला समर्थन देत नाही</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>अवैध किंवा डुप्लिकेट सेटिंग</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ड्रायव्हर सेटिंग्ज उघडता आल्या नाहीत. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>हे वैध NIP प्रोफाइल नाही.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>तुमच्या NVIDIA सेटिंग्ज NIP फाइलने बदला आणि ती Roblox वर लागू करा.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox साठीच्या सर्व NVIDIA सेटिंग्ज ड्रायव्हरच्या डीफॉल्टवर परत आणा आणि तुमची जतन केलेली यादी साफ करा.</value>
+  </data>
 </root>

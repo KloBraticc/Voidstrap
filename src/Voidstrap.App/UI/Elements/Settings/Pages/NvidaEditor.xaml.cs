@@ -1,643 +1,284 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
-using System.Windows.Media.Animation;
 using System.Windows.Threading;
-using System.Xml;
-using Voidstrap.Integrations;
 using Voidstrap.Integrations.Nvidia;
-using Voidstrap.Models;
 using Voidstrap.UI.Elements.Dialogs;
+using Voidstrap.UI.Elements.Editor;
 using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class NvidiaFFlagEditorPage : UiPage
 {
-    private sealed class NvidiaHistoryEntry
+    private sealed record HistoryEntry(string Message, List<NvidiaEditorEntry> Snapshot, DateTime Timestamp)
     {
-        public string Message { get; init; } = string.Empty;
-        public List<NvidiaEditorEntry> Snapshot { get; init; } = [];
-        public DateTime Timestamp { get; init; }
-
-        public override string ToString()
-        {
-            return Timestamp.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + "  " + Message;
-        }
+        public override string ToString() => Timestamp.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + "  " + Message;
     }
 
     private const int MaxHistoryEntries = 100;
-    private const int SearchDebounceMs = 180;
-    private static readonly string NipDirectory = Paths.NipProfiles;
-    private static readonly string NipPath = Path.Combine(NipDirectory, "Voidstrap.nip");
 
-    private readonly DispatcherTimer _searchDebounce;
-    private readonly ObservableCollection<NvidiaHistoryEntry> _history = [];
-    private ICollectionView _entriesView = null!;
-    private FileSystemWatcher? _watcher;
+    private readonly ObservableCollection<HistoryEntry> _history = [];
+
+    private readonly ListCollectionView _view;
+
     private List<NvidiaEditorEntry>? _editSnapshot;
-    private string _searchFilter = string.Empty;
-    private bool _pageActive;
-    private bool _pendingSave;
-    private bool _saveQueued;
-    private bool _loading;
-    private bool _suppressSearchChanged;
-    private bool _applying;
-    private long _internalWriteUntil;
+
+    private bool _editCommitted;
 
     public ObservableCollection<NvidiaEditorEntry> Entries { get; } = [];
 
-    public ObservableCollection<string> ValueTypes { get; } =
-    [
-        "Dword",
-        "Boolean",
-        "Hex",
-        "String",
-        "Binary",
-    ];
-
-    public ICollectionView EntriesView
-    {
-        get => _entriesView;
-        private set => _entriesView = value;
-    }
+    public IReadOnlyList<string> ValueTypes { get; } = Enum.GetNames<NvSettingType>();
 
     public NvidiaFFlagEditorPage()
     {
         DataContext = this;
         InitializeComponent();
-        EntriesView = CollectionViewSource.GetDefaultView(Entries);
-        EntriesView.Filter = FilterEntries;
-        DataGridRef.ItemsSource = EntriesView;
-        _searchDebounce = new DispatcherTimer(DispatcherPriority.Background)
-        {
-            Interval = TimeSpan.FromMilliseconds(SearchDebounceMs),
-        };
+        _view = (ListCollectionView)CollectionViewSource.GetDefaultView(Entries);
+        _view.Filter = MatchesSearch;
+        DataGridRef.ItemsSource = _view;
         HistoryListBox.ItemsSource = _history;
-        UpdateHistoryCount();
-        UpdateCounters();
-        UpdateEmptyState();
     }
 
     private void EditorSettings_Click(object sender, RoutedEventArgs e) =>
-        new Voidstrap.UI.Elements.Editor.EditorSettingsWindow(DataGridRef, App.Settings.Prop.NvidiaEditorAppearance).ShowOwnedDialog();
+        new EditorSettingsWindow(DataGridRef, App.Settings.Prop.NvidiaEditorAppearance).ShowOwnedDialog();
 
     private void Page_Loaded(object sender, RoutedEventArgs e)
     {
-        Voidstrap.UI.Elements.Editor.EditorAppearance.Apply(DataGridRef, App.Settings.Prop.NvidiaEditorAppearance);
-        if (_pageActive)
-            return;
-
-        _pageActive = true;
-        _searchDebounce.Tick += SearchDebounce_Tick;
-        Entries.CollectionChanged += OnEntriesChanged;
-        EnsureNipIsValid();
-        SetupFileWatcher();
-        LoadFromNipSafe();
+        const string LOG_IDENT = "NvidiaFFlagEditorPage::Page_Loaded";
+        EditorAppearance.Apply(DataGridRef, App.Settings.Prop.NvidiaEditorAppearance);
+        try
+        {
+            ReplaceEntries(NvidiaNip.LoadDefault().OrderBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+            Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+        }
     }
 
-    private void Page_Unloaded(object sender, RoutedEventArgs e)
+    private void Page_Unloaded(object sender, RoutedEventArgs e) => CommitEdit();
+
+    private bool MatchesSearch(object item)
     {
-        if (!_pageActive)
-            return;
-
-        _pageActive = false;
-        _searchDebounce.Stop();
-        _searchDebounce.Tick -= SearchDebounce_Tick;
-        Entries.CollectionChanged -= OnEntriesChanged;
-        DisposeFileWatcher();
-        CancelPendingEdit();
-    }
-
-    private void OnEntriesChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        if (!_loading)
-            ScheduleSave();
-
-        UpdateCounters();
-        UpdateEmptyState();
-    }
-
-    private void ScheduleSave()
-    {
-        if (_saveQueued)
-            return;
-
-        _saveQueued = true;
-        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(CompleteQueuedSave));
-    }
-
-    private void CompleteQueuedSave()
-    {
-        _saveQueued = false;
-        SaveEntries();
-    }
-
-    private bool FilterEntries(object obj)
-    {
-        if (obj is not NvidiaEditorEntry entry)
-            return false;
-
-        if (_searchFilter.Length == 0)
-            return true;
-
-        return entry.Name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase)
-            || entry.SettingId.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase)
-            || entry.Value.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase)
-            || entry.ValueType.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase);
+        string search = SearchTextBox.Text.Trim();
+        return item is NvidiaEditorEntry entry
+            && (search.Length == 0
+                || entry.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || entry.SettingId.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || entry.Value.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || entry.ValueType.Contains(search, StringComparison.OrdinalIgnoreCase));
     }
 
     private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
     {
-        if (_suppressSearchChanged)
+        CommitEdit();
+        RefreshView();
+    }
+
+    private void DataGrid_BeginningEdit(object sender, DataGridBeginningEditEventArgs e) => _editSnapshot ??= Snapshot();
+
+    private void DataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e) =>
+        _editCommitted |= e.EditAction == DataGridEditAction.Commit;
+
+    private void DataGrid_RowEditEnding(object sender, DataGridRowEditEndingEventArgs e) =>
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, FinishEdit);
+
+    private void CommitEdit()
+    {
+        if (_editSnapshot is null)
+            return;
+        if (!DataGridRef.CommitEdit(DataGridEditingUnit.Row, true))
+            DataGridRef.CancelEdit(DataGridEditingUnit.Row);
+        FinishEdit();
+    }
+
+    private void FinishEdit()
+    {
+        if (_editSnapshot is not { } snapshot || _view.IsEditingItem)
             return;
 
-        _searchDebounce.Stop();
-        _searchDebounce.Start();
-    }
-
-    private void SearchDebounce_Tick(object? sender, EventArgs e)
-    {
-        _searchDebounce.Stop();
-        string search = SearchTextBox.Text.Trim();
-        if (search == _searchFilter)
-            return;
-
-        _searchFilter = search;
-        EntriesView.Refresh();
-        ShowSearchSuggestion(search);
-        UpdateEmptyState();
-    }
-
-    private void ShowSearchSuggestion(string search)
-    {
-        if (search.Length == 0)
-        {
-            SetSuggestionVisibility(false);
-            return;
-        }
-
-        string? best = Entries
-            .Select(entry => entry.Name)
-            .Where(name => name.Contains(search, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(name => name.StartsWith(search, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
-            .ThenBy(name => name.IndexOf(search, StringComparison.OrdinalIgnoreCase))
-            .ThenBy(name => name.Length)
-            .FirstOrDefault();
-
-        if (string.IsNullOrEmpty(best) || string.Equals(best, search, StringComparison.OrdinalIgnoreCase))
-        {
-            SetSuggestionVisibility(false);
-            return;
-        }
-
-        SuggestionKeywordRun.Text = best;
-        SetSuggestionVisibility(true);
-    }
-
-    private void SetSuggestionVisibility(bool visible)
-    {
-        SuggestionTextBlock.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-        SuggestionTextBlock.BeginAnimation(OpacityProperty, new DoubleAnimation
-        {
-            To = visible ? 1 : 0,
-            Duration = TimeSpan.FromMilliseconds(250),
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
-        });
-        SuggestionTranslateTransform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, new DoubleAnimation
-        {
-            To = visible ? 0 : 10,
-            Duration = TimeSpan.FromMilliseconds(250),
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
-        });
-    }
-
-    private void SuggestionTextBlock_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-    {
-        string suggestion = SuggestionKeywordRun.Text;
-        if (suggestion.Length == 0)
-            return;
-
-        SearchTextBox.Text = suggestion;
-        SearchTextBox.CaretIndex = suggestion.Length;
-    }
-
-    private void ClearSearchBox()
-    {
-        _searchDebounce.Stop();
-        _suppressSearchChanged = true;
-        SearchTextBox.Text = string.Empty;
-        _suppressSearchChanged = false;
-        _searchFilter = string.Empty;
-        EntriesView.Refresh();
-        SetSuggestionVisibility(false);
-    }
-
-    private void DataGrid_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
-    {
-        _editSnapshot = SnapshotEntries();
-    }
-
-    private void DataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
-    {
-        if (e.EditAction == DataGridEditAction.Commit)
-            _pendingSave = true;
-        else
-            _editSnapshot = null;
-    }
-
-    private void DataGrid_CurrentCellChanged(object sender, EventArgs e)
-    {
-        if (!_pendingSave)
-            return;
-
-        _pendingSave = false;
-        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(CompleteCellEdit));
-    }
-
-    private void CompleteCellEdit()
-    {
-        if (_editSnapshot != null)
-            RecordHistory("Edited a flag", _editSnapshot);
-
+        bool committed = _editCommitted;
         _editSnapshot = null;
-        SaveEntries();
-        EntriesView.Refresh();
-        UpdateCounters();
+        _editCommitted = false;
+        if (!committed)
+            return;
+
+        if (Normalize())
+        {
+            RecordHistory("Edited a flag", snapshot);
+            Save();
+            RefreshView();
+            return;
+        }
+        ReplaceEntries(snapshot);
+        Frontend.ShowMessageBox(Strings.Nvidia_InvalidValue, MessageBoxImage.Exclamation);
     }
 
-    private void CancelPendingEdit()
+    private bool Normalize()
     {
-        try
+        HashSet<uint> ids = [];
+        foreach (NvidiaEditorEntry entry in Entries)
         {
-            DataGridRef.CommitEdit(DataGridEditingUnit.Cell, true);
-            DataGridRef.CommitEdit(DataGridEditingUnit.Row, true);
+            if (
+                !NvidiaNip.TryParseId(entry.SettingId, out uint id)
+                || !ids.Add(id)
+                || !NvidiaValue.TryParse(entry.Value, entry.ValueType, out NvidiaValue? value)
+            )
+                return false;
+            entry.SettingId = id.ToString(CultureInfo.InvariantCulture);
+            entry.Value = value.Text;
         }
-        catch
-        {
-            try
-            {
-                DataGridRef.CancelEdit(DataGridEditingUnit.Row);
-            }
-            catch
-            {
-            }
-        }
+        return true;
     }
 
-    private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateCounters();
+
+    private void RefreshView()
     {
+        if (!_view.IsEditingItem)
+            _view.Refresh();
         UpdateCounters();
     }
 
     private void UpdateCounters()
     {
-        if (TotalFlagsTextBlock == null || SelectedFlagsTextBlock == null || DataGridRef == null)
-            return;
-
         TotalFlagsTextBlock.Text = string.Format(Strings.Ui_FlagsAdded, Entries.Count);
         SelectedFlagsTextBlock.Text = string.Format(Strings.Ui_SelectedCount, DataGridRef.SelectedItems.Count);
+        EmptyStatePanel.Visibility = _view.IsEmpty ? Visibility.Visible : Visibility.Collapsed;
+        EmptyStateTextBlock.Text = Entries.Count == 0 ? Strings.Ui_Pages_AddAnNVIDIASettingToGet : "No NVIDIA flags match your search.";
     }
 
-    private void UpdateEmptyState()
-    {
-        if (EmptyStatePanel == null)
-            return;
+    private List<NvidiaEditorEntry> Snapshot() => [.. Entries.Select(entry => entry.Clone())];
 
-        bool empty = EntriesView.IsEmpty;
-        EmptyStatePanel.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
-        if (empty)
-        {
-            EmptyStateTextBlock.Text = _searchFilter.Length == 0
-                ? "Add an NVIDIA setting to get started."
-                : "No NVIDIA flags match your search.";
-        }
+    private void ReplaceEntries(IEnumerable<NvidiaEditorEntry> entries)
+    {
+        List<NvidiaEditorEntry> replacement = [.. entries];
+        Entries.Clear();
+        foreach (NvidiaEditorEntry entry in replacement)
+            Entries.Add(entry);
+        RefreshView();
     }
 
-    private void SaveEntries()
+    private void ChangeEntries(string message, IEnumerable<NvidiaEditorEntry> entries)
     {
+        List<NvidiaEditorEntry> snapshot = Snapshot();
+        ReplaceEntries(entries);
+        RecordHistory(message, snapshot);
+        Save();
+    }
+
+    private void Save()
+    {
+        const string LOG_IDENT = "NvidiaFFlagEditorPage::Save";
         try
         {
-            _internalWriteUntil = Environment.TickCount64 + 1500;
-            NvidiaProfileManager.SaveToNip(NipPath, Entries.ToList());
+            NvidiaNip.Save(NvidiaNip.DefaultPath, Entries);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Frontend.ShowMessageBox("Failed to save NIP file:\n" + ex.Message);
+            App.Logger.WriteException(LOG_IDENT, ex);
+            Frontend.ShowMessageBox("Failed to save NIP file:\n" + ex.Message, MessageBoxImage.Error);
         }
     }
 
     private void Add_Click(object sender, RoutedEventArgs e)
     {
-        AddNvidiaFFlagWindow dialog = new AddNvidiaFFlagWindow(Entries.Select(entry => entry.SettingId))
-        {
-            Owner = Window.GetWindow(this),
-        };
-
+        CommitEdit();
+        AddNvidiaFFlagWindow dialog = new() { Owner = Window.GetWindow(this) };
         if (dialog.ShowOwnedDialog() != true)
             return;
 
-        List<NvidiaEditorEntry> snapshot = SnapshotEntries();
-        HashSet<uint> existing = new HashSet<uint>(ParseSettingIds(Entries.Select(entry => entry.SettingId)));
-        int added = 0;
-
-        foreach (NvidiaEditorEntry entry in dialog.ResultEntries)
-        {
-            List<uint> parsed = ParseSettingIds([entry.SettingId]);
-            if (parsed.Count == 0 || !existing.Add(parsed[0]))
-                continue;
-
-            Entries.Add(entry);
-            added++;
-        }
-
-        if (added == 0)
-            return;
-
-        RecordHistory(added == 1 ? "Added 1 flag" : "Added " + added.ToString(CultureInfo.InvariantCulture) + " flags", snapshot);
-        ClearSearchBox();
-        SaveEntries();
-        SelectEntry(dialog.ResultEntries[0].SettingId);
-    }
-
-    private void SelectEntry(string settingId)
-    {
-        NvidiaEditorEntry? entry = Entries.FirstOrDefault(item => string.Equals(item.SettingId, settingId, StringComparison.OrdinalIgnoreCase));
-        if (entry == null || !EntriesView.Contains(entry))
-            return;
-
-        DataGridRef.SelectedItem = entry;
-        DataGridRef.ScrollIntoView(entry);
+        HashSet<string> added = [.. dialog.ResultEntries.Select(entry => entry.SettingId)];
+        SearchTextBox.Text = string.Empty;
+        ChangeEntries(
+            added.Count == 1 ? "Added 1 flag" : "Added " + added.Count + " flags",
+            Entries.Where(entry => !added.Contains(entry.SettingId)).Concat(dialog.ResultEntries)
+        );
+        DataGridRef.SelectedItem = dialog.ResultEntries[0];
+        DataGridRef.ScrollIntoView(dialog.ResultEntries[0]);
     }
 
     private void DeleteSelected_Click(object sender, RoutedEventArgs e)
     {
-        List<NvidiaEditorEntry> selected = DataGridRef.SelectedItems.OfType<NvidiaEditorEntry>().ToList();
-        if (selected.Count == 0)
-            return;
-
-        List<NvidiaEditorEntry> snapshot = SnapshotEntries();
-        CancelPendingEdit();
-        foreach (NvidiaEditorEntry entry in selected)
-            Entries.Remove(entry);
-
-        RecordHistory(selected.Count == 1 ? "Deleted 1 flag" : "Deleted " + selected.Count.ToString(CultureInfo.InvariantCulture) + " flags", snapshot);
-        SaveEntries();
+        CommitEdit();
+        List<NvidiaEditorEntry> selected = [.. DataGridRef.SelectedItems.OfType<NvidiaEditorEntry>()];
+        if (selected.Count > 0)
+            ChangeEntries(selected.Count == 1 ? "Deleted 1 flag" : "Deleted " + selected.Count + " flags", Entries.Except(selected));
     }
 
     private void DeleteAll_Click(object sender, RoutedEventArgs e)
     {
+        CommitEdit();
         if (Entries.Count == 0)
-        {
-            ShowInfoMessage(Strings.Ui_NoFlagsToDelete);
-            return;
-        }
-
-        if (Frontend.ShowMessageBox("Are you sure you want to delete all flags?", MessageBoxImage.Exclamation, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
-            return;
-
-        List<NvidiaEditorEntry> snapshot = SnapshotEntries();
-        Entries.Clear();
-        RecordHistory("Deleted all flags", snapshot);
-        SaveEntries();
+            ShowInfo(Strings.Ui_NoFlagsToDelete);
+        else if (
+            Frontend.ShowMessageBox("Are you sure you want to delete all flags?", MessageBoxImage.Exclamation, MessageBoxButton.YesNo)
+            == MessageBoxResult.Yes
+        )
+            ChangeEntries("Deleted all flags", []);
     }
 
     private void ExportNip_Click(object sender, RoutedEventArgs e)
     {
+        const string LOG_IDENT = "NvidiaFFlagEditorPage::ExportNip_Click";
+        CommitEdit();
         if (Entries.Count == 0)
         {
-            ShowInfoMessage(Strings.Ui_NoNvidiaSettingsToExport);
+            ShowInfo(Strings.Ui_NoNvidiaSettingsToExport);
             return;
         }
 
-        Microsoft.Win32.SaveFileDialog dialog = new Microsoft.Win32.SaveFileDialog
+        Microsoft.Win32.SaveFileDialog dialog = new()
         {
             Title = Strings.Ui_ExportNvidiaProfile,
             Filter = "NVIDIA Profile (*.nip)|*.nip",
             FileName = "Voidstrap.nip",
         };
-
         if (dialog.ShowDialog() != true)
             return;
 
         try
         {
-            NvidiaProfileManager.SaveToNip(dialog.FileName, Entries.ToList());
-            ShowInfoMessage(Strings.Ui_NvidiaProfileExported);
+            NvidiaNip.Save(dialog.FileName, Entries);
+            ShowInfo(Strings.Ui_NvidiaProfileExported);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
+            App.Logger.WriteException(LOG_IDENT, ex);
             Frontend.ShowMessageBox("Failed to export NIP file:\n\n" + ex.Message, MessageBoxImage.Error);
         }
     }
 
-    private void CopySelected_Click(object sender, RoutedEventArgs e)
+    private void Copy_Click(object sender, RoutedEventArgs e)
     {
+        CommitEdit();
         if (Entries.Count == 0)
-        {
-            ShowInfoMessage(Strings.Ui_NoFlagsToCopy);
-            return;
-        }
-
-        SaveEntries();
-        CopyNvidiaSettingsDialog dialog = new CopyNvidiaSettingsDialog(Entries.Count)
-        {
-            Owner = Window.GetWindow(this),
-        };
-
-        if (dialog.ShowOwnedDialog() != true)
-            return;
-
-        try
-        {
-            string nip = File.ReadAllText(NipPath);
-            string payload;
-            string format;
-
-            switch (dialog.SelectedFormat)
-            {
-                case CopyNvidiaSettingsFormat.SettingRows:
-                    payload = string.Join(Environment.NewLine, Entries.Select(BuildSettingRow));
-                    format = "setting rows";
-                    break;
-                case CopyNvidiaSettingsFormat.Base64Nip:
-                    payload = Convert.ToBase64String(Encoding.Unicode.GetBytes(nip));
-                    format = "Base64 NIP";
-                    break;
-                default:
-                    payload = nip;
-                    format = "a NIP profile";
-                    break;
-            }
-
-            if (Voidstrap.Utility.ClipboardService.SetText(payload))
-                ShowInfoMessage(string.Format(Strings.Ui_CopiedNvidia, Entries.Count, format));
-        }
-        catch (Exception ex)
-        {
-            Frontend.ShowMessageBox(string.Format(Strings.Ui_ClipboardUnavailable, ex.Message), MessageBoxImage.Hand);
-        }
-    }
-
-    private static string BuildSettingRow(NvidiaEditorEntry entry)
-    {
-        return entry.Name.Replace('|', ' ') + " | " + entry.SettingId + " | " + entry.Value + " | " + entry.ValueType;
+            ShowInfo(Strings.Ui_NoFlagsToCopy);
+        else if (ClipboardService.SetText(NvidiaNip.Serialize(Entries)))
+            ShowInfo(string.Format(Strings.Ui_CopiedNvidia, Entries.Count, "a NIP profile"));
     }
 
     private async void Apply_Click(object sender, RoutedEventArgs e)
     {
-        if (_applying)
-            return;
-
-        _applying = true;
-        Control? button = sender as Control;
-        if (button != null)
-            button.IsEnabled = false;
-
-        try
-        {
-            SaveEntries();
-            if (await NvidiaApplyFlow.RunAsync(Entries.ToList()))
-                LoadFromDriverSafe();
-        }
-        catch (Exception ex)
-        {
-            Frontend.ShowMessageBox("Failed to apply NVIDIA profile:\n" + ex.Message, MessageBoxImage.Error);
-        }
-        finally
-        {
-            _applying = false;
-            if (button != null)
-                button.IsEnabled = true;
-        }
+        CommitEdit();
+        await NvidiaApplyFlow.ApplyAsync(sender, Entries);
     }
 
-    private void LoadFromDriverSafe()
+    private async void Reset_Click(object sender, RoutedEventArgs e)
     {
-        _loading = true;
-        try
-        {
-            if (!NvidiaProfileInspector.IsAvailable)
-                return;
-
-            int refreshed = NvidiaProfileManager.RefreshValuesFromDriver(Entries);
-            if (refreshed > 0)
-                App.Logger.WriteLine("NvidiaFFlagEditorPage", "Driver read-back corrected " + refreshed + " value(s)");
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("NvidiaFFlagEditorPage::LoadFromDriverSafe", ex);
-        }
-        finally
-        {
-            _loading = false;
-            SaveEntries();
-            EntriesView.Refresh();
-            UpdateCounters();
-            UpdateEmptyState();
-        }
-    }
-
-    private void LoadFromNipSafe()
-    {
-        _loading = true;
-        try
-        {
-            Entries.Clear();
-            List<NvidiaEditorEntry> loaded = NvidiaProfileManager.LoadFromNip(NipPath)
-                .GroupBy(entry => entry.SettingId)
-                .Select(group => group.First())
-                .OrderBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase)
-                .ToList();
-
-            foreach (NvidiaEditorEntry entry in loaded)
-                Entries.Add(entry);
-        }
-        catch (XmlException)
-        {
-            RecreateNipFile();
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(LoadFromNipSafe));
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("NvidiaFFlagEditorPage::LoadFromNipSafe", ex);
-        }
-        finally
-        {
-            _loading = false;
-            EntriesView.Refresh();
-            UpdateCounters();
-            UpdateEmptyState();
-        }
-    }
-
-    private async void ResetNipFile_Click(object sender, RoutedEventArgs e)
-    {
-        if (_applying)
-            return;
-
-        bool driverAvailable = NvidiaProfileInspector.IsAvailable;
-        if (Entries.Count == 0 && !driverAvailable)
-        {
-            ShowInfoMessage(Strings.Ui_NoNvidiaFlagsToReset);
-            return;
-        }
-
-        string question = driverAvailable
-            ? "Reset every NVIDIA flag? This clears your list and puts every NVIDIA driver setting for Roblox back to the driver default."
-            : "Reset every NVIDIA flag? This clears your list.";
-        if (Frontend.ShowMessageBox(question, MessageBoxImage.Exclamation, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
-            return;
-
-        _applying = true;
-        Control? button = sender as Control;
-        if (button != null)
-            button.IsEnabled = false;
-
-        try
-        {
-            NvidiaApplyResult? result = null;
-            if (driverAvailable)
-            {
-                result = await NvidiaProfileManager.ResetDriverAsync();
-                if (!result.Ok)
-                {
-                    Frontend.ShowMessageBox(NvidiaApplyFlow.Describe(result) + "\n\nYour flag list was kept, so you can try again.", MessageBoxImage.Warning);
-                    return;
-                }
-            }
-
-            List<NvidiaEditorEntry> snapshot = SnapshotEntries();
-            Entries.Clear();
-            SaveEntries();
-            RecordHistory("Reset every NVIDIA flag", snapshot);
-            ShowInfoMessage(result != null ? NvidiaApplyFlow.Describe(result) : "Your NVIDIA flag list was cleared.");
-        }
-        catch (Exception ex)
-        {
-            Frontend.ShowMessageBox("Error while resetting NVIDIA flags: " + ex.Message, MessageBoxImage.Error);
-        }
-        finally
-        {
-            _applying = false;
-            if (button != null)
-                button.IsEnabled = true;
-        }
+        CommitEdit();
+        if (await NvidiaApplyFlow.ResetAsync(sender))
+            ChangeEntries("Reset every NVIDIA flag", []);
     }
 
     private void BackButton(object sender, RoutedEventArgs e)
     {
-        if (NavigationService != null && NavigationService.CanGoBack)
+        if (NavigationService?.CanGoBack == true)
             NavigationService.GoBack();
         else
             NavigationService?.Navigate(new NvidiaFastFlagsPage());
@@ -645,34 +286,23 @@ public partial class NvidiaFFlagEditorPage : UiPage
 
     private void RecordHistory(string message, List<NvidiaEditorEntry> snapshot)
     {
-        _history.Insert(0, new NvidiaHistoryEntry
-        {
-            Message = message,
-            Snapshot = snapshot,
-            Timestamp = DateTime.Now,
-        });
-
-        while (_history.Count > MaxHistoryEntries)
-            _history.RemoveAt(_history.Count - 1);
-
+        _history.Insert(0, new HistoryEntry(message, snapshot, DateTime.Now));
+        if (_history.Count > MaxHistoryEntries)
+            _history.RemoveAt(MaxHistoryEntries);
         UpdateHistoryCount();
     }
 
-    private void UndoHistoryButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (HistoryListBox.SelectedItem is NvidiaHistoryEntry entry)
-            UndoHistory(entry);
-    }
+    private void UndoHistoryButton_Click(object sender, RoutedEventArgs e) => UndoSelected();
 
-    private void HistoryListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-    {
-        if (HistoryListBox.SelectedItem is NvidiaHistoryEntry entry)
-            UndoHistory(entry);
-    }
+    private void HistoryListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e) => UndoSelected();
 
-    private void UndoHistory(NvidiaHistoryEntry entry)
+    private void UndoSelected()
     {
-        RestoreSnapshot(entry.Snapshot);
+        CommitEdit();
+        if (HistoryListBox.SelectedItem is not HistoryEntry entry)
+            return;
+        ReplaceEntries(entry.Snapshot);
+        Save();
         _history.Remove(entry);
         UpdateHistoryCount();
     }
@@ -683,149 +313,13 @@ public partial class NvidiaFFlagEditorPage : UiPage
         UpdateHistoryCount();
     }
 
-    private void UpdateHistoryCount()
-    {
-        if (HistoryCountTextBlock == null)
-            return;
-
-        HistoryCountTextBlock.Text = _history.Count == 0
-            ? "No changes recorded"
-            : _history.Count.ToString(CultureInfo.InvariantCulture) + (_history.Count == 1 ? " change recorded" : " changes recorded");
-    }
-
-    private List<NvidiaEditorEntry> SnapshotEntries()
-    {
-        return Entries.Select(CloneEntry).ToList();
-    }
-
-    private void RestoreSnapshot(IEnumerable<NvidiaEditorEntry> snapshot)
-    {
-        _loading = true;
-        try
+    private void UpdateHistoryCount() =>
+        HistoryCountTextBlock.Text = _history.Count switch
         {
-            Entries.Clear();
-            foreach (NvidiaEditorEntry entry in snapshot)
-                Entries.Add(CloneEntry(entry));
-        }
-        finally
-        {
-            _loading = false;
-        }
-
-        SaveEntries();
-        EntriesView.Refresh();
-        UpdateCounters();
-        UpdateEmptyState();
-    }
-
-    private static NvidiaEditorEntry CloneEntry(NvidiaEditorEntry entry)
-    {
-        return new NvidiaEditorEntry
-        {
-            Name = entry.Name,
-            SettingId = entry.SettingId,
-            Value = entry.Value,
-            ValueType = entry.ValueType,
+            0 => Strings.Ui_Pages_NoChangesRecorded,
+            1 => "1 change recorded",
+            int count => count + " changes recorded",
         };
-    }
 
-    private void SetupFileWatcher()
-    {
-        DisposeFileWatcher();
-        Directory.CreateDirectory(NipDirectory);
-        _watcher = new FileSystemWatcher(NipDirectory, "Voidstrap.nip")
-        {
-            NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size,
-        };
-        _watcher.Changed += OnNipFileChanged;
-        _watcher.Error += OnNipWatchError;
-        _watcher.EnableRaisingEvents = true;
-    }
-
-    private void DisposeFileWatcher()
-    {
-        if (_watcher == null)
-            return;
-
-        _watcher.EnableRaisingEvents = false;
-        _watcher.Changed -= OnNipFileChanged;
-        _watcher.Error -= OnNipWatchError;
-        _watcher.Dispose();
-        _watcher = null;
-    }
-
-    private void OnNipWatchError(object sender, ErrorEventArgs e)
-    {
-        App.Logger.WriteLine("NvidaEditor::SetupFileWatcher", "The NVIDIA profile watch hit an error: " + e.GetException().Message);
-    }
-
-    private void OnNipFileChanged(object sender, FileSystemEventArgs e)
-    {
-        if (!_pageActive || Environment.TickCount64 < _internalWriteUntil)
-            return;
-
-        try
-        {
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(LoadFromNipSafe));
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("NvidaEditor::OnNipFileChanged", ex);
-        }
-    }
-
-    private static List<uint> ParseSettingIds(IEnumerable<string> raw)
-    {
-        List<uint> parsed = [];
-        foreach (string id in raw)
-        {
-            string text = (id ?? string.Empty).Trim();
-            if (text.Length == 0)
-                continue;
-
-            bool hex = text.StartsWith("0x", StringComparison.OrdinalIgnoreCase);
-            if (uint.TryParse(
-                    hex ? text[2..] : text,
-                    hex ? NumberStyles.HexNumber : NumberStyles.Integer,
-                    CultureInfo.InvariantCulture,
-                    out uint value))
-            {
-                parsed.Add(value);
-            }
-        }
-        return parsed;
-    }
-
-    private static void EnsureNipIsValid()
-    {
-        Directory.CreateDirectory(NipDirectory);
-        if (!File.Exists(NipPath))
-        {
-            RecreateNipFile();
-            return;
-        }
-
-        try
-        {
-            using XmlReader reader = XmlReader.Create(NipPath);
-            while (reader.Read())
-            {
-            }
-        }
-        catch
-        {
-            RecreateNipFile();
-        }
-    }
-
-    private static void RecreateNipFile()
-    {
-        Directory.CreateDirectory(NipDirectory);
-        NvidiaProfileManager.SaveToNip(NipPath, []);
-    }
-
-    private static void ShowInfoMessage(string message)
-    {
-        Frontend.ShowMessageBox(message, MessageBoxImage.Asterisk);
-    }
+    private static void ShowInfo(string message) => Frontend.ShowMessageBox(message, MessageBoxImage.Asterisk);
 }

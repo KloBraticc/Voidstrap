@@ -10782,4 +10782,34 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>يېڭى تەكلىپ ئۇلىنىشى قۇرۇلسۇنمۇ؟ ھازىرقى ئۇلىنىش ئىشلىمەيدۇ.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA تەڭشەكلىرى قوللىنىلدى. Roblox ئىجرا بولۇۋاتقان بولسا قايتا قوزغىتىڭ.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox نىڭ بارلىق NVIDIA تەڭشەكلىرى قوزغاتقۇنىڭ كۆڭۈلدىكى قىممىتىگە قايتتى.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>بەزى NVIDIA تەڭشەكلىرىنى ئۆزگەرتكىلى بولمىدى:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>باشقۇرغۇچى ھوقۇقى كېرەك</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>بۇ قوزغاتقۇ قوللىمايدۇ</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>ئىناۋەتسىز ياكى تەكرار تەڭشەك</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA قوزغاتقۇ تەڭشەكلىرىنى ئاچقىلى بولمىدى. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>بۇ ئىناۋەتلىك NIP سەپلىمىسى ئەمەس.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>NVIDIA تەڭشەكلىرىڭىزنى NIP ھۆججىتى بىلەن ئالماشتۇرۇپ، Roblox قا قوللىنىڭ.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox نىڭ بارلىق NVIDIA تەڭشەكلىرىنى قوزغاتقۇنىڭ كۆڭۈلدىكى قىممىتىگە قايتۇرۇپ، ساقلانغان تىزىملىكىڭىزنى تازىلاڭ.</value>
+  </data>
 </root>

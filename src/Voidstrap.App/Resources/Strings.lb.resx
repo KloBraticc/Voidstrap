@@ -10783,4 +10783,34 @@ RiShade aktivéieren?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>En neien Invitatiounslink maachen? Den aktuelle Link funktionéiert dann net méi.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-Astellunge sinn ugewannt. Start Roblox nei, wann et leeft.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>All NVIDIA-Astellunge fir Roblox sinn erëm um Standard vum Treiber.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>E puer NVIDIA-Astellunge konnten net geännert ginn:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Brauch Administrateurszougang</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Gëtt vun dësem Treiber net ënnerstëtzt</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ongëlteg oder duebel Astellung</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>D'Astellunge vum NVIDIA-Treiber konnten net opgemaach ginn. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Dat ass kee gëltegen NIP-Profil.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Ersetz deng NVIDIA-Astellungen duerch eng NIP-Datei a wend se op Roblox un.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Setz all NVIDIA-Astellunge fir Roblox op de Standard vum Treiber zréck a maach deng gespäichert Lëscht eidel.</value>
+  </data>
 </root>

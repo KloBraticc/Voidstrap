@@ -10782,4 +10782,34 @@ RiShade açylsynmy?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Täze çakylyk baglanyşygy döredilsinmi? Häzirki baglanyşyk işlemegini bes eder.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA sazlamalary ulanyldy. Roblox işleýän bolsa, ony täzeden başladyň.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox üçin ähli NVIDIA sazlamalary draýweriň deslapky bahalaryna gaýtaryldy.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Käbir NVIDIA sazlamalaryny üýtgedip bolmady:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Administrator rugsady gerek</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Bu draýwer goldamaýar</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Nädogry ýa-da gaýtalanan sazlama</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA draýweriniň sazlamalaryny açyp bolmady. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Bu dogry NIP profili däl.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>NVIDIA sazlamalaryňyzy NIP faýly bilen çalşyň we ony Roblox üçin ulanyň.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox üçin ähli NVIDIA sazlamalaryny draýweriň deslapky bahalaryna gaýtaryň we saklanan sanawyňyzy arassalaň.</value>
+  </data>
 </root>

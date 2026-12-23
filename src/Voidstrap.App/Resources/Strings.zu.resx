@@ -10780,4 +10780,34 @@ Vula i-RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Wenze isixhumanisi sesimemo esisha? Isixhumanisi samanje sizoyeka ukusebenza.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Izilungiselelo ze-NVIDIA zisetshenzisiwe. Qala kabusha i-Roblox uma isebenza.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Zonke izilungiselelo ze-NVIDIA ze-Roblox zibuyele kokuzenzakalelayo komshayeli.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Ezinye izilungiselelo ze-NVIDIA azikwazanga ukushintshwa:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Idinga ukufinyelela komlawuli</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ayisekelwa yilo mshayeli</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Isilungiselelo esingavumelekile noma esiphindiwe</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Izilungiselelo zomshayeli we-NVIDIA azikwazanga ukuvulwa. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Lena akuyona iphrofayela ye-NIP evumelekile.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Faka ifayela le-NIP esikhundleni sezilungiselelo zakho ze-NVIDIA bese uyisebenzisa ku-Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Buyisela zonke izilungiselelo ze-NVIDIA ze-Roblox kokuzenzakalelayo komshayeli bese usula uhlu lwakho olulondoloziwe.</value>
+  </data>
 </root>

@@ -10783,4 +10783,34 @@ RiShade चालू करें?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>नया आमंत्रण लिंक बनाएँ? मौजूदा लिंक काम करना बंद कर देगा.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA सेटिंग्स लागू हो गईं। अगर Roblox चल रहा है, तो उसे फिर से शुरू करें।</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox की सभी NVIDIA सेटिंग्स ड्राइवर के डिफ़ॉल्ट पर वापस आ गईं।</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>कुछ NVIDIA सेटिंग्स बदली नहीं जा सकीं:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>एडमिनिस्ट्रेटर एक्सेस चाहिए</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>यह ड्राइवर इसका समर्थन नहीं करता</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>अमान्य या डुप्लिकेट सेटिंग</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ड्राइवर सेटिंग्स नहीं खोली जा सकीं। {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>यह मान्य NIP प्रोफ़ाइल नहीं है।</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>अपनी NVIDIA सेटिंग्स को NIP फ़ाइल से बदलें और उसे Roblox पर लागू करें।</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox की सभी NVIDIA सेटिंग्स को ड्राइवर के डिफ़ॉल्ट पर वापस लाएं और अपनी सहेजी गई सूची साफ़ करें।</value>
+  </data>
 </root>

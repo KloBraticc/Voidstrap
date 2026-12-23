@@ -10783,4 +10783,34 @@ Cumasaigh RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Cruthaigh nasc cuireadh nua? Stopfaidh an nasc reatha ag obair.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Cuireadh socruithe NVIDIA i bhfeidhm. Atosaigh Roblox má tá sé ag rith.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Tá gach socrú NVIDIA do Roblox ar ais ag réamhshocrú an tiománaí.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Níorbh fhéidir roinnt socruithe NVIDIA a athrú:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Teastaíonn rochtain riarthóra</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ní thacaíonn an tiománaí seo leis</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Socrú neamhbhailí nó dúblach</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Níorbh fhéidir socruithe an tiománaí NVIDIA a oscailt. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ní próifíl NIP bhailí í seo.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Cuir comhad NIP in ionad do shocruithe NVIDIA agus cuir i bhfeidhm ar Roblox é.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Cuir gach socrú NVIDIA do Roblox ar ais go réamhshocrú an tiománaí agus glan do liosta sábháilte.</value>
+  </data>
 </root>

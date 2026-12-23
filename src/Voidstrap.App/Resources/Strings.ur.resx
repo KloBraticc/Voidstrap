@@ -10782,4 +10782,34 @@ RiShade فعال کریں؟</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>نیا دعوتی لنک بنائیں؟ موجودہ لنک کام کرنا بند کر دے گا۔</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA کی ترتیبات لاگو ہو گئیں۔ اگر Roblox چل رہا ہے تو اسے دوبارہ شروع کریں۔</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox کی تمام NVIDIA ترتیبات ڈرائیور کے ڈیفالٹ پر واپس آ گئیں۔</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>NVIDIA کی کچھ ترتیبات تبدیل نہیں ہو سکیں:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>منتظم کی رسائی درکار ہے</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>یہ ڈرائیور اس کی حمایت نہیں کرتا</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>غلط یا دہری ترتیب</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ڈرائیور کی ترتیبات نہیں کھل سکیں۔ {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>یہ درست NIP پروفائل نہیں ہے۔</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>اپنی NVIDIA ترتیبات کو NIP فائل سے بدلیں اور اسے Roblox پر لاگو کریں۔</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox کی تمام NVIDIA ترتیبات کو ڈرائیور کے ڈیفالٹ پر واپس لائیں اور اپنی محفوظ فہرست صاف کریں۔</value>
+  </data>
 </root>

@@ -141,41 +141,9 @@ public static class LaunchHandler
         }
         if (App.LaunchSettings.NvApplyFlag.Active)
         {
-            string staged = App.LaunchSettings.NvApplyFlag.Data ?? "";
-            App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "Applying staged NVIDIA profile: " + staged);
-            bool applied = false;
-            try
-            {
-                applied = Voidstrap.Integrations.NvidiaProfileManager.ApplyStagedFile(staged);
-            }
-            catch (Exception nvEx)
-            {
-                App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "Staged NVIDIA apply threw: " + nvEx.Message);
-            }
+            bool applied = Voidstrap.Integrations.Nvidia.NvidiaProfileManager.RunElevatedChanges(App.LaunchSettings.NvApplyFlag.Data);
             Environment.ExitCode = applied ? 0 : 1;
             App.Terminate(applied ? ErrorCode.ERROR_SUCCESS : ErrorCode.ERROR_INSTALL_FAILURE);
-            return;
-        }
-        if (App.LaunchSettings.NvResetFlag.Active)
-        {
-            bool reset = false;
-            try
-            {
-                Voidstrap.Integrations.Nvidia.NvidiaApplyResult result =
-                    App.LaunchSettings.NvResetFlag.Data == "uninstall"
-                        ? Voidstrap.Integrations.Nvidia.NvidiaProfileInspector.RestoreAppliedSettings()
-                        : Voidstrap.Integrations.Nvidia.NvidiaProfileInspector.ResetAll();
-                reset = result.Ok;
-                App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", result.Message);
-                foreach (string failure in result.Failures)
-                    App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "  " + failure);
-            }
-            catch (Exception nvEx)
-            {
-                App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "NVIDIA reset threw: " + nvEx.Message);
-            }
-            Environment.ExitCode = reset ? 0 : 1;
-            App.Terminate(reset ? ErrorCode.ERROR_SUCCESS : ErrorCode.ERROR_INSTALL_FAILURE);
             return;
         }
         if (App.LaunchSettings.TelemetryBlockFlag.Active)

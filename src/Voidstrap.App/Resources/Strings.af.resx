@@ -10782,4 +10782,34 @@ Aktiveer RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Maak 'n nuwe uitnodigingskakel? Die huidige skakel sal ophou werk.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-instellings is toegepas. Herbegin Roblox as dit loop.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Elke NVIDIA-instelling vir Roblox is terug na die drywer se verstek.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Sommige NVIDIA-instellings kon nie verander word nie:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Benodig administrateurtoegang</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Nie deur hierdie drywer ondersteun nie</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ongeldige of duplikaatinstelling</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Die NVIDIA-drywerinstellings kon nie oopgemaak word nie. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Dit is nie 'n geldige NIP-profiel nie.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Vervang jou NVIDIA-instellings met 'n NIP-lêer en pas dit op Roblox toe.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Stel elke NVIDIA-instelling vir Roblox terug na die drywer se verstek en maak jou gestoorde lys skoon.</value>
+  </data>
 </root>

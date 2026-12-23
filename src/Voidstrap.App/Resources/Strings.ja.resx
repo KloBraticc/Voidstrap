@@ -11089,4 +11089,34 @@ RiShade を有効にしますか?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>新しい招待リンクを作成しますか？現在のリンクは使えなくなります。</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA の設定を適用しました。Roblox が実行中の場合は再起動してください。</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox のすべての NVIDIA 設定をドライバーの既定値に戻しました。</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>一部の NVIDIA 設定を変更できませんでした:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>管理者権限が必要です</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>このドライバーでは対応していません</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>無効または重複した設定です</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ドライバーの設定を開けませんでした。{0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>有効な NIP プロファイルではありません。</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>NVIDIA の設定を NIP ファイルで置き換え、Roblox に適用します。</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox のすべての NVIDIA 設定をドライバーの既定値に戻し、保存したリストを消去します。</value>
+  </data>
 </root>

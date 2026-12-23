@@ -10783,4 +10783,34 @@ Gufungura RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Gukora ihuza rishya ry'ubutumire? Ihuza ririho rizahagarika gukora.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Igenamiterere rya NVIDIA ryashyizweho. Ongera utangize Roblox niba irimo gukora.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Igenamiterere ryose rya NVIDIA rya Roblox ryasubiye ku risanzwe rya porogaramu y'ikarita.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Hari igenamiterere rya NVIDIA ritashoboye guhindurwa:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Bisaba uburenganzira bw'umuyobozi</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ntibishyigikiwe n'iyi porogaramu y'ikarita</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Igenamiterere ritari ryo cyangwa ryisubiyemo</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Igenamiterere rya porogaramu ya NVIDIA ntiryashoboye gufungurwa. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Iyi si umwirondoro wa NIP wemewe.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Simbuza igenamiterere ryawe rya NVIDIA dosiye ya NIP maze uyikoreshe kuri Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Subiza igenamiterere ryose rya NVIDIA rya Roblox ku risanzwe rya porogaramu y'ikarita kandi usibe urutonde rwawe rwabitswe.</value>
+  </data>
 </root>

@@ -10784,4 +10784,34 @@ RiShade aktiv edilsin?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Yeni dəvət linki yaradılsın? Hazırkı link işləməyəcək.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA parametrləri tətbiq olundu. Roblox işləyirsə, onu yenidən başladın.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox üçün bütün NVIDIA parametrləri drayverin standart dəyərinə qaytarıldı.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Bəzi NVIDIA parametrlərini dəyişmək mümkün olmadı:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Administrator icazəsi tələb olunur</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Bu drayver tərəfindən dəstəklənmir</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Yanlış və ya təkrarlanan parametr</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA drayver parametrlərini açmaq mümkün olmadı. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Bu, etibarlı NIP profili deyil.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>NVIDIA parametrlərinizi NIP faylı ilə əvəz edin və Roblox-a tətbiq edin.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox üçün bütün NVIDIA parametrlərini drayverin standart dəyərinə qaytarın və saxlanmış siyahınızı təmizləyin.</value>
+  </data>
 </root>

@@ -10785,4 +10785,34 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Направити нови линк за позивницу? Тренутни линк ће престати да ради.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA подешавања су примењена. Поново покрените Roblox ако је покренут.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Сва NVIDIA подешавања за Roblox враћена су на подразумеване вредности драјвера.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Нека NVIDIA подешавања није могуће променити:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Потребан је администраторски приступ</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Овај драјвер то не подржава</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Неважеће или дуплирано подешавање</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Није могуће отворити подешавања NVIDIA драјвера. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ово није важећи NIP профил.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Замените своја NVIDIA подешавања NIP датотеком и примените је на Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Вратите сва NVIDIA подешавања за Roblox на подразумеване вредности драјвера и обришите сачувану листу.</value>
+  </data>
 </root>

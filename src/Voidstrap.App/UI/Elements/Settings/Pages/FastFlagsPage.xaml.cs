@@ -1,21 +1,7 @@
-using System;
-using System.CodeDom.Compiler;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Markup;
 using System.Windows.Navigation;
 using System.Windows.Threading;
 using Voidstrap.UI.ViewModels.Settings;
@@ -28,58 +14,6 @@ public partial class FastFlagsPage : UiPage
 {
     [GeneratedRegex("^[\\+\\-]?[0-9]*$")]
     private static partial Regex SignedIntegerInputPattern { get; }
-
-    public class NvidiaFFlag : INotifyPropertyChanged, IDataErrorInfo
-    {
-        private string _name = string.Empty;
-
-        private string _value = string.Empty;
-
-        public string Name
-        {
-            get { return _name; }
-            set
-            {
-                _name = value;
-                OnPropertyChanged("Name");
-            }
-        }
-
-        public string Value
-        {
-            get { return _value; }
-            set
-            {
-                _value = value;
-                OnPropertyChanged("Value");
-            }
-        }
-
-        public string Error => string.Empty;
-
-        public string this[string columnName]
-        {
-            get
-            {
-                if (columnName == "Name" && string.IsNullOrWhiteSpace(Name))
-                {
-                    return "Flag name is required";
-                }
-                if (columnName == "Value" && string.IsNullOrWhiteSpace(Value))
-                {
-                    return "Value is required";
-                }
-                return string.Empty;
-            }
-        }
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        protected void OnPropertyChanged(string prop)
-        {
-            this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
-        }
-    }
 
     public class FFlagItem
     {
@@ -101,8 +35,6 @@ public partial class FastFlagsPage : UiPage
     private static readonly HttpClient _httpClient = Voidstrap.Utility.VpnHttpClient.Create(TimeSpan.FromSeconds(25L));
 
     public ObservableCollection<FFlagItem> FFlags { get; } = new ObservableCollection<FFlagItem>();
-
-    public ObservableCollection<NvidiaFFlag> CustomFFlags { get; } = new ObservableCollection<NvidiaFFlag>();
 
     private void ValidateInt(object sender, TextCompositionEventArgs e)
     {

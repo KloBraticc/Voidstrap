@@ -11089,4 +11089,34 @@ Dayakan RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Buat pautan jemputan baharu? Pautan semasa akan berhenti berfungsi.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Tetapan NVIDIA telah digunakan. Mulakan semula Roblox jika ia sedang berjalan.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Semua tetapan NVIDIA untuk Roblox telah kembali kepada lalai pemacu.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Sesetengah tetapan NVIDIA tidak dapat diubah:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Memerlukan akses pentadbir</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Tidak disokong oleh pemacu ini</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Tetapan tidak sah atau pendua</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Tetapan pemacu NVIDIA tidak dapat dibuka. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ini bukan profil NIP yang sah.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Gantikan tetapan NVIDIA anda dengan fail NIP dan gunakannya pada Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Kembalikan semua tetapan NVIDIA untuk Roblox kepada lalai pemacu dan kosongkan senarai anda yang disimpan.</value>
+  </data>
 </root>

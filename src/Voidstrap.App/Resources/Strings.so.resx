@@ -10779,4 +10779,34 @@ Ma la shidaa RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Ma samaysaa xiriir casuumaad oo cusub? Xiriirka hadda wuu joogsan doonaa.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Dejinta NVIDIA waa la dabaqay. Dib u bilow Roblox haddii uu shaqaynayo.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Dhammaan dejinta NVIDIA ee Roblox waxay ku noqdeen kuwii caadiga ahaa ee darawalka.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Qaar ka mid ah dejinta NVIDIA lama beddeli karin:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Waxay u baahan tahay oggolaanshaha maamulaha</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Darawalkani ma taageero</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Dejin aan sax ahayn ama soo noqnoqotay</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Dejinta darawalka NVIDIA lama furi karin. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Kani maaha borofayl NIP oo sax ah.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Ku beddel dejintaada NVIDIA fayl NIP ah oo ku dabaq Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Dhammaan dejinta NVIDIA ee Roblox ku celi kuwii caadiga ahaa ee darawalka oo nadiifi liiskaaga kaydsan.</value>
+  </data>
 </root>

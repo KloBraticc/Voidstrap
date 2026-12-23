@@ -10783,4 +10783,34 @@ Virkja RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Búa til nýjan boðstengil? Núverandi tengill hættir að virka.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-stillingum var beitt. Endurræstu Roblox ef það er í gangi.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Allar NVIDIA-stillingar fyrir Roblox eru aftur á sjálfgefnum gildum rekilsins.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Ekki tókst að breyta sumum NVIDIA-stillingum:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Krefst stjórnandaaðgangs</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ekki stutt af þessum rekli</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ógild eða tvítekin stilling</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Ekki tókst að opna stillingar NVIDIA-rekilsins. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Þetta er ekki gildur NIP-prófíll.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Skiptu NVIDIA-stillingunum þínum út fyrir NIP-skrá og beittu henni á Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Settu allar NVIDIA-stillingar fyrir Roblox aftur á sjálfgefin gildi rekilsins og hreinsaðu vistaða listann þinn.</value>
+  </data>
 </root>

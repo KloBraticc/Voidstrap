@@ -10784,4 +10784,34 @@ Enable RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Make a new invite link? The current link will stop working.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA settings applied. Restart Roblox if it is running.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Every NVIDIA setting for Roblox is back to the driver default.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Some NVIDIA settings could not be changed:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Needs administrator access</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Not supported by this driver</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Invalid or duplicate setting</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>The NVIDIA driver settings could not be opened. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>This is not a valid NIP profile.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Replace your NVIDIA settings with a NIP file and apply it to Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Put every NVIDIA setting for Roblox back to the driver default and clear your saved list.</value>
+  </data>
 </root>

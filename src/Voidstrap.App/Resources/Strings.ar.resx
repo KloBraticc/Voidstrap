@@ -11088,4 +11088,34 @@
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>هل تريد إنشاء رابط دعوة جديد؟ سيتوقف الرابط الحالي عن العمل.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>تم تطبيق إعدادات NVIDIA. أعد تشغيل Roblox إذا كان يعمل.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>عادت جميع إعدادات NVIDIA الخاصة بـ Roblox إلى الوضع الافتراضي لبرنامج التشغيل.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>تعذر تغيير بعض إعدادات NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>يتطلب صلاحيات المسؤول</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>غير مدعوم في برنامج التشغيل هذا</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>إعداد غير صالح أو مكرر</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>تعذر فتح إعدادات برنامج تشغيل NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>هذا ليس ملف NIP صالحًا.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>استبدل إعدادات NVIDIA لديك بملف NIP وطبّقه على Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>أعد جميع إعدادات NVIDIA الخاصة بـ Roblox إلى الوضع الافتراضي لبرنامج التشغيل وامسح قائمتك المحفوظة.</value>
+  </data>
 </root>

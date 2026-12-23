@@ -10785,4 +10785,34 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Шинэ урилгын холбоос үүсгэх үү? Одоогийн холбоос ажиллахаа болино.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA тохиргоог хэрэгжүүллээ. Roblox ажиллаж байвал дахин эхлүүлнэ үү.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox-ын бүх NVIDIA тохиргоо драйверын анхдагч утгад буцлаа.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Зарим NVIDIA тохиргоог өөрчилж чадсангүй:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Администраторын эрх шаардлагатай</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Энэ драйвер дэмждэггүй</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Буруу эсвэл давхардсан тохиргоо</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA драйверын тохиргоог нээж чадсангүй. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Энэ хүчинтэй NIP профайл биш байна.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>NVIDIA тохиргоогоо NIP файлаар сольж, Roblox-д хэрэгжүүлнэ үү.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox-ын бүх NVIDIA тохиргоог драйверын анхдагч утгад буцааж, хадгалсан жагсаалтаа цэвэрлэнэ үү.</value>
+  </data>
 </root>

@@ -11088,4 +11088,34 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Luodaanko uusi kutsulinkki? Nykyinen linkki lakkaa toimimasta.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-asetukset otettu käyttöön. Käynnistä Roblox uudelleen, jos se on käynnissä.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Kaikki Robloxin NVIDIA-asetukset on palautettu ajurin oletuksiin.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Joitakin NVIDIA-asetuksia ei voitu muuttaa:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Vaatii järjestelmänvalvojan oikeudet</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Tämä ajuri ei tue asetusta</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Virheellinen tai päällekkäinen asetus</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA-ajurin asetuksia ei voitu avata. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Tämä ei ole kelvollinen NIP-profiili.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Korvaa NVIDIA-asetuksesi NIP-tiedostolla ja ota se käyttöön Robloxissa.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Palauta kaikki Robloxin NVIDIA-asetukset ajurin oletuksiin ja tyhjennä tallennettu luettelosi.</value>
+  </data>
 </root>

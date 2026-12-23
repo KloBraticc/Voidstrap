@@ -10783,4 +10783,34 @@ Activar RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Crear unha nova ligazón de convite? A ligazón actual deixará de funcionar.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Aplicouse a configuración de NVIDIA. Reinicia Roblox se se está a executar.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Toda a configuración de NVIDIA para Roblox volveu aos valores predeterminados do controlador.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Non se puideron cambiar algúns axustes de NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Necesita acceso de administrador</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Este controlador non o admite</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Axuste non válido ou duplicado</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Non se puido abrir a configuración do controlador de NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Este non é un perfil NIP válido.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Substitúe a túa configuración de NVIDIA por un ficheiro NIP e aplícao a Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Devolve toda a configuración de NVIDIA para Roblox aos valores predeterminados do controlador e borra a túa lista gardada.</value>
+  </data>
 </root>

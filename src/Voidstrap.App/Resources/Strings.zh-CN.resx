@@ -11088,4 +11088,34 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>要创建新的邀请链接吗？当前链接将失效。</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>已应用 NVIDIA 设置。如果 Roblox 正在运行，请重新启动它。</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox 的所有 NVIDIA 设置均已恢复为驱动程序默认值。</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>部分 NVIDIA 设置无法更改：</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>需要管理员权限</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>此驱动程序不支持</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>设置无效或重复</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>无法打开 NVIDIA 驱动程序设置。{0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>这不是有效的 NIP 配置文件。</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>用 NIP 文件替换您的 NVIDIA 设置，并将其应用到 Roblox。</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>将 Roblox 的所有 NVIDIA 设置恢复为驱动程序默认值，并清空您保存的列表。</value>
+  </data>
 </root>

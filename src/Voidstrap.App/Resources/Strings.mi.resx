@@ -10782,4 +10782,34 @@ Whakahohe i a RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Hangaia he hono pōwhiri hou? Ka mutu te mahi a te hono o nāianei.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Kua hoatu ngā tautuhinga NVIDIA. Whakaarahia anō a Roblox mēnā kei te rere.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Kua hoki ngā tautuhinga NVIDIA katoa mō Roblox ki te taunoa a te taraiwa.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Kāore i taea ētahi tautuhinga NVIDIA te huri:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Me whai mana kaiwhakahaere</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Kāore e tautokona ana e tēnei taraiwa</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>He tautuhinga muhu, tārua rānei</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Kāore i taea ngā tautuhinga taraiwa NVIDIA te huaki. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ehara tēnei i te kōtaha NIP whaimana.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Whakakapia ō tautuhinga NVIDIA ki tētahi kōnae NIP ka hoatu ai ki a Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Whakahokia ngā tautuhinga NVIDIA katoa mō Roblox ki te taunoa a te taraiwa, ka ūkui i tō rārangi kua tiakina.</value>
+  </data>
 </root>

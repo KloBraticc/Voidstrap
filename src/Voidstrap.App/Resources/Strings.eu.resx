@@ -10782,4 +10782,34 @@ RiShade gaitu?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Gonbidapen-esteka berria sortu? Uneko estekak funtzionatzeari utziko dio.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA ezarpenak aplikatu dira. Berrabiarazi Roblox martxan badago.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox-erako NVIDIA ezarpen guztiak kontrolatzailearen lehenetsietara itzuli dira.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>NVIDIA ezarpen batzuk ezin izan dira aldatu:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Administratzaile baimena behar du</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Kontrolatzaile honek ez du onartzen</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ezarpen baliogabea edo bikoiztua</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Ezin izan dira NVIDIA kontrolatzailearen ezarpenak ireki. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Hau ez da baliozko NIP profil bat.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Ordeztu zure NVIDIA ezarpenak NIP fitxategi batekin eta aplikatu Roblox-en.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Itzuli Roblox-erako NVIDIA ezarpen guztiak kontrolatzailearen lehenetsietara eta garbitu gordetako zerrenda.</value>
+  </data>
 </root>

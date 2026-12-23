@@ -11087,4 +11087,34 @@ Aktivera RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Skapa en ny inbjudningslänk? Den nuvarande länken slutar fungera.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-inställningarna har tillämpats. Starta om Roblox om det körs.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Alla NVIDIA-inställningar för Roblox är tillbaka på drivrutinens standard.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Vissa NVIDIA-inställningar kunde inte ändras:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Kräver administratörsåtkomst</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Stöds inte av den här drivrutinen</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Ogiltig eller dubblerad inställning</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA-drivrutinens inställningar kunde inte öppnas. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Det här är inte en giltig NIP-profil.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Ersätt dina NVIDIA-inställningar med en NIP-fil och tillämpa den på Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Återställ alla NVIDIA-inställningar för Roblox till drivrutinens standard och rensa din sparade lista.</value>
+  </data>
 </root>

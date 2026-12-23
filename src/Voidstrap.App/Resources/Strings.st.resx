@@ -10778,4 +10778,34 @@ Bulela RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Na u etsa lehokela le lecha la memo? Lehokela la hajoale le tla emisa ho sebetsa.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Di-setting tsa NVIDIA di sebedisitswe. Qala Roblox hape haeba e ntse e sebetsa.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Di-setting tsohle tsa NVIDIA tsa Roblox di kgutletse ho tsa kamehla tsa draevara.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Di-setting tse ding tsa NVIDIA ha di a kgona ho fetolwa:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>E hloka tumello ya molaodi</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ha e tshehetswe ke draevara ena</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Setting e sa nepahalang kapa e phetilweng</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Di-setting tsa draevara ya NVIDIA ha di a kgona ho bulwa. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ena ha se profaele ya NIP e nepahetseng.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Nkela di-setting tsa hao tsa NVIDIA sebaka ka faele ya NIP mme o e sebedise ho Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Kgutlisetsa di-setting tsohle tsa NVIDIA tsa Roblox ho tsa kamehla tsa draevara mme o hlakole lenane la hao le bolokilweng.</value>
+  </data>
 </root>

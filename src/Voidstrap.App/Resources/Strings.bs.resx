@@ -10782,4 +10782,34 @@ Omogućiti RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Napraviti novi link za poziv? Trenutni link će prestati raditi.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA postavke su primijenjene. Ponovo pokreni Roblox ako je pokrenut.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Sve NVIDIA postavke za Roblox vraćene su na zadane vrijednosti drajvera.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Neke NVIDIA postavke nije moguće promijeniti:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Potreban je administratorski pristup</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ovaj drajver to ne podržava</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Nevažeća ili duplirana postavka</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Nije moguće otvoriti postavke NVIDIA drajvera. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ovo nije važeći NIP profil.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Zamijeni svoje NVIDIA postavke NIP datotekom i primijeni je na Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Vrati sve NVIDIA postavke za Roblox na zadane vrijednosti drajvera i obriši sačuvanu listu.</value>
+  </data>
 </root>

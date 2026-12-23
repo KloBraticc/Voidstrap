@@ -10783,4 +10783,34 @@ Iespējot RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Vai izveidot jaunu uzaicinājuma saiti? Pašreizējā saite pārstās darboties.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA iestatījumi lietoti. Restartē Roblox, ja tas darbojas.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Visi Roblox NVIDIA iestatījumi ir atjaunoti uz draivera noklusējumu.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Dažus NVIDIA iestatījumus neizdevās mainīt:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Nepieciešama administratora piekļuve</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Šis draiveris to neatbalsta</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Nederīgs vai dublēts iestatījums</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Neizdevās atvērt NVIDIA draivera iestatījumus. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Šis nav derīgs NIP profils.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Aizstāj savus NVIDIA iestatījumus ar NIP failu un lieto to Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Atjauno visus Roblox NVIDIA iestatījumus uz draivera noklusējumu un notīri saglabāto sarakstu.</value>
+  </data>
 </root>

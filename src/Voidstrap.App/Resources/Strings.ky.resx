@@ -10785,4 +10785,34 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Жаңы чакыруу шилтемеси түзүлсүнбү? Учурдагы шилтеме иштебей калат.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA жөндөөлөрү колдонулду. Roblox иштеп жатса, аны кайра иштетиңиз.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox үчүн бардык NVIDIA жөндөөлөрү драйвердин демейки маанилерине кайтарылды.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Айрым NVIDIA жөндөөлөрүн өзгөртүү мүмкүн болгон жок:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Администратор уруксаты керек</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Бул драйвер колдобойт</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Жараксыз же кайталанган жөндөө</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA драйверинин жөндөөлөрүн ачуу мүмкүн болгон жок. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Бул жарактуу NIP профили эмес.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>NVIDIA жөндөөлөрүңүздү NIP файлы менен алмаштырып, аны Roblox үчүн колдонуңуз.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox үчүн бардык NVIDIA жөндөөлөрүн драйвердин демейки маанилерине кайтарып, сакталган тизмеңизди тазалаңыз.</value>
+  </data>
 </root>

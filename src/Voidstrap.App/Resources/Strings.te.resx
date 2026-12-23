@@ -10782,4 +10782,34 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>కొత్త ఆహ్వాన లింక్‌ను సృష్టించాలా? ప్రస్తుత లింక్ పనిచేయడం ఆగిపోతుంది.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA సెట్టింగ్‌లు వర్తింపజేయబడ్డాయి. Roblox నడుస్తుంటే దాన్ని పునఃప్రారంభించండి.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox కోసం అన్ని NVIDIA సెట్టింగ్‌లు డ్రైవర్ డిఫాల్ట్‌కు తిరిగి వచ్చాయి.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>కొన్ని NVIDIA సెట్టింగ్‌లను మార్చడం సాధ్యం కాలేదు:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>నిర్వాహకుడి యాక్సెస్ అవసరం</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>ఈ డ్రైవర్ దీనికి మద్దతు ఇవ్వదు</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>చెల్లని లేదా నకిలీ సెట్టింగ్</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA డ్రైవర్ సెట్టింగ్‌లను తెరవడం సాధ్యం కాలేదు. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>ఇది చెల్లుబాటు అయ్యే NIP ప్రొఫైల్ కాదు.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>మీ NVIDIA సెట్టింగ్‌లను NIP ఫైల్‌తో భర్తీ చేసి, దాన్ని Roblox కు వర్తింపజేయండి.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox కోసం అన్ని NVIDIA సెట్టింగ్‌లను డ్రైవర్ డిఫాల్ట్‌కు తిరిగి మార్చి, మీరు సేవ్ చేసిన జాబితాను క్లియర్ చేయండి.</value>
+  </data>
 </root>

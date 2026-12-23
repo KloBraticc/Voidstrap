@@ -10777,4 +10777,34 @@ A kunna RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>A ƙirƙiri sabuwar hanyar gayyata? Hanyar yanzu za ta daina aiki.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>An yi amfani da saitunan NVIDIA. Sake kunna Roblox idan yana aiki.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Duk saitunan NVIDIA na Roblox sun koma na asali na direba.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Ba a iya canza wasu saitunan NVIDIA ba:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Yana buƙatar izinin mai gudanarwa</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Wannan direba bai goyi bayansa ba</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Saiti mara inganci ko mai maimaitawa</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Ba a iya buɗe saitunan direban NVIDIA ba. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Wannan ba ingantaccen bayanin NIP ba ne.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Maye gurbin saitunan NVIDIA naka da fayil ɗin NIP kuma ka yi amfani da shi a Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Mayar da duk saitunan NVIDIA na Roblox zuwa na asali na direba kuma ka share jerin da ka adana.</value>
+  </data>
 </root>

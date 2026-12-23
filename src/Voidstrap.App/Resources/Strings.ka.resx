@@ -10783,4 +10783,34 @@ Uptime: {1}
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>შეიქმნას მოწვევის ახალი ბმული? მიმდინარე ბმული აღარ იმუშავებს.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA-ს პარამეტრები გამოყენებულია. თუ Roblox გაშვებულია, გადატვირთეთ.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox-ის ყველა NVIDIA პარამეტრი დაბრუნდა დრაივერის ნაგულისხმევ მნიშვნელობებზე.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>NVIDIA-ს ზოგიერთი პარამეტრის შეცვლა ვერ მოხერხდა:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>საჭიროა ადმინისტრატორის წვდომა</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>ეს დრაივერი მხარს არ უჭერს</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>არასწორი ან გამეორებული პარამეტრი</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA-ს დრაივერის პარამეტრების გახსნა ვერ მოხერხდა. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>ეს არ არის სწორი NIP პროფილი.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>ჩაანაცვლეთ თქვენი NVIDIA პარამეტრები NIP ფაილით და გამოიყენეთ Roblox-ში.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>დააბრუნეთ Roblox-ის ყველა NVIDIA პარამეტრი დრაივერის ნაგულისხმევ მნიშვნელობებზე და გაასუფთავეთ შენახული სია.</value>
+  </data>
 </root>

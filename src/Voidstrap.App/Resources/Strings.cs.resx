@@ -11088,4 +11088,34 @@ Zapnout RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Vytvořit nový odkaz s pozvánkou? Stávající odkaz přestane fungovat.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Nastavení NVIDIA bylo použito. Pokud Roblox běží, restartujte ho.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Všechna nastavení NVIDIA pro Roblox jsou zpět na výchozích hodnotách ovladače.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Některá nastavení NVIDIA se nepodařilo změnit:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Vyžaduje oprávnění správce</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Tento ovladač to nepodporuje</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Neplatné nebo duplicitní nastavení</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Nastavení ovladače NVIDIA se nepodařilo otevřít. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Toto není platný profil NIP.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Nahraďte svá nastavení NVIDIA souborem NIP a použijte ho pro Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Vraťte všechna nastavení NVIDIA pro Roblox na výchozí hodnoty ovladače a vymažte uložený seznam.</value>
+  </data>
 </root>

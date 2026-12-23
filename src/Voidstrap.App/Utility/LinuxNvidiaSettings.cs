@@ -1,25 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using Voidstrap.Integrations;
-using Voidstrap.Models;
+using Voidstrap.Integrations.Nvidia;
 
 namespace Voidstrap.Utility;
 
 internal static class LinuxNvidiaSettings
 {
-    public const string OverlayId = "2945366";
-
-    public const string FrameRateLimitId = "277041154";
-
-    public const string LowLatencyId = "390467";
-
-    public const string FxaaId = "276089202";
-
-    public const string FxaaModeId = "276757595";
-
     public const int OverlayOff = 0;
 
     public const int OverlayFps = 1;
@@ -33,30 +17,21 @@ internal static class LinuxNvidiaSettings
         public static Choices None { get; } = new(0, OverlayOff, false, false);
     }
 
-    public static string NipPath => Path.Combine(Paths.NipProfiles, "Voidstrap.nip");
-
     public static bool Applies => Platform.UsesLinuxHost && GpuInventory.HasNvidia;
 
     public static Choices Read()
     {
-        if (!Applies || !File.Exists(NipPath))
+        if (!Applies)
             return Choices.None;
 
         try
         {
-            Dictionary<string, string> values = new(StringComparer.Ordinal);
-            foreach (NvidiaEditorEntry entry in NvidiaProfileManager.LoadFromNip(NipPath))
-            {
-                string id = NormalizeId(entry.SettingId);
-                if (id.Length > 0 && !values.ContainsKey(id))
-                    values[id] = (entry.Value ?? string.Empty).Trim();
-            }
-
+            List<NvidiaEditorEntry> entries = NvidiaNip.LoadDefault();
             return new Choices(
-                Math.Clamp(ReadInt(values, FrameRateLimitId), 0, 1000),
-                NormalizeOverlay(ReadInt(values, OverlayId)),
-                ReadInt(values, LowLatencyId) > 0,
-                ReadInt(values, FxaaId) == 1 && ReadInt(values, FxaaModeId) == 1);
+                Math.Clamp(ReadInt(entries, NvidiaSettingId.FrameRateLimit), 0, 1000),
+                NormalizeOverlay(ReadInt(entries, NvidiaSettingId.BenchmarkOverlay)),
+                ReadInt(entries, NvidiaSettingId.LowLatencyState) > 0,
+                ReadInt(entries, NvidiaSettingId.Fxaa) == 1);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or FormatException)
         {
@@ -146,21 +121,10 @@ internal static class LinuxNvidiaSettings
         }
     }
 
-    private static int ReadInt(Dictionary<string, string> values, string id)
+    private static int ReadInt(List<NvidiaEditorEntry> entries, uint id)
     {
-        if (!values.TryGetValue(id, out string? raw))
-            return 0;
-        if (int.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out int signed))
-            return signed;
-        return uint.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out uint unsigned) ? unchecked((int)unsigned) : 0;
-    }
-
-    private static string NormalizeId(string? id)
-    {
-        string text = (id ?? string.Empty).Trim();
-        if (text.StartsWith("0x", StringComparison.OrdinalIgnoreCase)
-            && uint.TryParse(text.AsSpan(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint parsed))
-            return parsed.ToString(CultureInfo.InvariantCulture);
-        return text;
+        string settingId = id.ToString(CultureInfo.InvariantCulture);
+        string? raw = entries.Find(entry => entry.SettingId == settingId)?.Value;
+        return uint.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out uint value) ? unchecked((int)value) : 0;
     }
 }

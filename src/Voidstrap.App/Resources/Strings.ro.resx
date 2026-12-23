@@ -11089,4 +11089,34 @@ Activezi RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Creezi un nou link de invitație? Linkul actual nu va mai funcționa.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Setările NVIDIA au fost aplicate. Repornește Roblox dacă rulează.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Toate setările NVIDIA pentru Roblox au revenit la valorile implicite ale driverului.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Unele setări NVIDIA nu au putut fi modificate:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Necesită acces de administrator</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Nu este acceptată de acest driver</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Setare nevalidă sau duplicată</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Setările driverului NVIDIA nu au putut fi deschise. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Acesta nu este un profil NIP valid.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Înlocuiește setările tale NVIDIA cu un fișier NIP și aplică-l pentru Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Readu toate setările NVIDIA pentru Roblox la valorile implicite ale driverului și golește lista salvată.</value>
+  </data>
 </root>

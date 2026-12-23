@@ -10783,4 +10783,34 @@ Tixgħel RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Toħloq link tal-istedina ġdid? Il-link attwali ma jibqax jaħdem.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Is-settings ta' NVIDIA ġew applikati. Erġa' ibda Roblox jekk qed jaħdem.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Is-settings kollha ta' NVIDIA għal Roblox reġgħu għad-default tad-driver.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Xi settings ta' NVIDIA ma setgħux jinbidlu:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Jeħtieġ aċċess ta' amministratur</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Mhux appoġġjat minn dan id-driver</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Setting mhux validu jew duplikat</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Is-settings tad-driver ta' NVIDIA ma setgħux jinfetħu. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Dan mhux profil NIP validu.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Ibdel is-settings ta' NVIDIA tiegħek b'fajl NIP u applikah għal Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Reġġa' s-settings kollha ta' NVIDIA għal Roblox għad-default tad-driver u ħassar il-lista ssejvjata tiegħek.</value>
+  </data>
 </root>

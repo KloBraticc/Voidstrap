@@ -11089,4 +11089,34 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Új meghívó linket hozol létre? A jelenlegi link nem fog többé működni.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Az NVIDIA beállítások alkalmazva. Indítsd újra a Robloxot, ha fut.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>A Roblox összes NVIDIA beállítása visszaállt az illesztőprogram alapértékére.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Néhány NVIDIA beállítást nem sikerült módosítani:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Rendszergazdai hozzáférés szükséges</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Ez az illesztőprogram nem támogatja</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Érvénytelen vagy ismétlődő beállítás</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Az NVIDIA illesztőprogram beállításait nem sikerült megnyitni. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ez nem érvényes NIP profil.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Cseréld le az NVIDIA beállításaidat egy NIP fájlra, és alkalmazd a Robloxra.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Állítsd vissza a Roblox összes NVIDIA beállítását az illesztőprogram alapértékére, és töröld a mentett listádat.</value>
+  </data>
 </root>

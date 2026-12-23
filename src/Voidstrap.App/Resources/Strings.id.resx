@@ -11089,4 +11089,34 @@ Aktifkan RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Buat tautan undangan baru? Tautan saat ini akan berhenti berfungsi.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Pengaturan NVIDIA diterapkan. Mulai ulang Roblox jika sedang berjalan.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Semua pengaturan NVIDIA untuk Roblox sudah kembali ke default driver.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Beberapa pengaturan NVIDIA tidak dapat diubah:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Memerlukan akses administrator</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Tidak didukung oleh driver ini</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Pengaturan tidak valid atau duplikat</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Pengaturan driver NVIDIA tidak dapat dibuka. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Ini bukan profil NIP yang valid.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Ganti pengaturan NVIDIA Anda dengan file NIP dan terapkan ke Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Kembalikan semua pengaturan NVIDIA untuk Roblox ke default driver dan hapus daftar tersimpan Anda.</value>
+  </data>
 </root>

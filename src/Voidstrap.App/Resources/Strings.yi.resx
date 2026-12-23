@@ -10782,4 +10782,34 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>מאכן א נייעם פארבעטונג לינק? דער איצטיקער לינק וועט אויפהערן ארבעטן.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>די NVIDIA אײַנשטעלונגען זענען אָנגעווענדט. סטאַרט Roblox איבער אויב עס לויפֿט.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>אַלע NVIDIA אײַנשטעלונגען פֿאַר Roblox זענען צוריק צום דרייווערס סטאַנדאַרט.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>עטלעכע NVIDIA אײַנשטעלונגען האָט מען נישט געקענט ענדערן:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>דאַרף אַדמיניסטראַטאָר צוטריט</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>נישט געשטיצט פֿון דעם דרייווער</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>אומגילטיקע אָדער טאָפּלטע אײַנשטעלונג</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>די אײַנשטעלונגען פֿון NVIDIA דרייווער האָט מען נישט געקענט עפֿענען. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>דאָס איז נישט קיין גילטיקער NIP פּראָפֿיל.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>פֿאַרבײַט דײַנע NVIDIA אײַנשטעלונגען מיט אַ NIP טעקע און ווענד זי אָן צו Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>שטעל צוריק אַלע NVIDIA אײַנשטעלונגען פֿאַר Roblox צום דרייווערס סטאַנדאַרט און מעק אָפּ דײַן געהיטע רשימה.</value>
+  </data>
 </root>

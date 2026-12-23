@@ -10783,4 +10783,34 @@ RiShade فعال ڪجي؟</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>دعوت جي نئين لنڪ ٺاهجي؟ موجوده لنڪ ڪم ڪرڻ بند ڪندي.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA سيٽنگون لاڳو ٿي ويون. جيڪڏهن Roblox هلي رهيو آهي ته ان کي ٻيهر شروع ڪريو.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox لاءِ سڀ NVIDIA سيٽنگون ڊرائيور جي ڊفالٽ تي واپس اچي ويون.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>ڪجهه NVIDIA سيٽنگون تبديل نه ٿي سگهيون:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>منتظم جي رسائي گهربل آهي</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>هي ڊرائيور ان جي سهائتا نٿو ڪري</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>غلط يا ٻٽي سيٽنگ</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ڊرائيور جون سيٽنگون کلي نه سگهيون. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>هي صحيح NIP پروفائيل ناهي.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>پنهنجون NVIDIA سيٽنگون هڪ NIP فائل سان مٽايو ۽ ان کي Roblox تي لاڳو ڪريو.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox لاءِ سڀ NVIDIA سيٽنگون ڊرائيور جي ڊفالٽ تي واپس آڻيو ۽ پنهنجي محفوظ ڪيل فهرست صاف ڪريو.</value>
+  </data>
 </root>

@@ -10782,4 +10782,34 @@ RiShade ይንቃ?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>አዲስ የግብዣ አገናኝ ይፈጠር? የአሁኑ አገናኝ መስራት ያቆማል።</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>የNVIDIA ቅንብሮች ተተግብረዋል። Roblox እየሰራ ከሆነ እንደገና ያስጀምሩት።</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>ለRoblox ያሉ ሁሉም የNVIDIA ቅንብሮች ወደ ድራይቨሩ ነባሪ ተመልሰዋል።</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>አንዳንድ የNVIDIA ቅንብሮችን መቀየር አልተቻለም፦</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>የአስተዳዳሪ ፈቃድ ያስፈልጋል</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>በዚህ ድራይቨር አይደገፍም</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>ልክ ያልሆነ ወይም የተደገመ ቅንብር</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>የNVIDIA ድራይቨር ቅንብሮችን መክፈት አልተቻለም። {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>ይህ ትክክለኛ የNIP መገለጫ አይደለም።</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>የNVIDIA ቅንብሮችዎን በNIP ፋይል ይተኩና በRoblox ላይ ይተግብሩ።</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>ለRoblox ያሉ ሁሉንም የNVIDIA ቅንብሮች ወደ ድራይቨሩ ነባሪ ይመልሱና የተቀመጠውን ዝርዝርዎን ያጽዱ።</value>
+  </data>
 </root>

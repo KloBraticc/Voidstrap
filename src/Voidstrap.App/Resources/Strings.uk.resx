@@ -11088,4 +11088,34 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Створити нове посилання-запрошення? Поточне посилання перестане працювати.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Налаштування NVIDIA застосовано. Перезапустіть Roblox, якщо він запущений.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Усі налаштування NVIDIA для Roblox повернуто до стандартних значень драйвера.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Не вдалося змінити деякі налаштування NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Потрібні права адміністратора</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Не підтримується цим драйвером</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Неприпустиме або повторюване налаштування</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Не вдалося відкрити налаштування драйвера NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Це недійсний профіль NIP.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Замініть свої налаштування NVIDIA файлом NIP і застосуйте його до Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Повернути всі налаштування NVIDIA для Roblox до стандартних значень драйвера й очистити збережений список.</value>
+  </data>
 </root>

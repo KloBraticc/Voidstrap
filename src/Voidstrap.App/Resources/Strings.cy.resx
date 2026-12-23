@@ -10782,4 +10782,34 @@ Galluogi RiShade?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>Creu dolen wahodd newydd? Bydd y ddolen bresennol yn peidio â gweithio.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>Gosodiadau NVIDIA wedi'u rhoi ar waith. Ailgychwyn Roblox os yw'n rhedeg.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Mae pob gosodiad NVIDIA ar gyfer Roblox yn ôl i ragosodiad y gyrrwr.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>Nid oedd modd newid rhai gosodiadau NVIDIA:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>Angen mynediad gweinyddwr</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>Heb ei gefnogi gan y gyrrwr hwn</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>Gosodiad annilys neu ddyblyg</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>Nid oedd modd agor gosodiadau gyrrwr NVIDIA. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>Nid yw hwn yn broffil NIP dilys.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>Disodli dy osodiadau NVIDIA â ffeil NIP a'i rhoi ar waith yn Roblox.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Rhoi pob gosodiad NVIDIA ar gyfer Roblox yn ôl i ragosodiad y gyrrwr a chlirio dy restr sydd wedi'i chadw.</value>
+  </data>
 </root>

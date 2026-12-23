@@ -10783,4 +10783,34 @@ RiShade සබල කරන්නද?</value>
   <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
     <value>නව ආරාධනා සබැඳියක් සාදන්නද? වත්මන් සබැඳිය ක්‍රියා කිරීම නවත්වනු ඇත.</value>
   </data>
+  <data name="Nvidia.Applied" xml:space="preserve">
+    <value>NVIDIA සැකසීම් යෙදුවා. Roblox ක්‍රියාත්මක නම් එය නැවත ආරම්භ කරන්න.</value>
+  </data>
+  <data name="Nvidia.ResetDone" xml:space="preserve">
+    <value>Roblox සඳහා සියලු NVIDIA සැකසීම් ධාවකයේ පෙරනිමියට ආපසු ගියා.</value>
+  </data>
+  <data name="Nvidia.Partial" xml:space="preserve">
+    <value>සමහර NVIDIA සැකසීම් වෙනස් කළ නොහැකි විය:</value>
+  </data>
+  <data name="Nvidia.NeedsAdmin" xml:space="preserve">
+    <value>පරිපාලක ප්‍රවේශය අවශ්‍යයි</value>
+  </data>
+  <data name="Nvidia.Unsupported" xml:space="preserve">
+    <value>මෙම ධාවකය සහාය නොදක්වයි</value>
+  </data>
+  <data name="Nvidia.InvalidValue" xml:space="preserve">
+    <value>වලංගු නොවන හෝ අනුපිටපත් සැකසීමක්</value>
+  </data>
+  <data name="Nvidia.Unavailable" xml:space="preserve">
+    <value>NVIDIA ධාවක සැකසීම් විවෘත කළ නොහැකි විය. {0}</value>
+  </data>
+  <data name="Nvidia.InvalidNip" xml:space="preserve">
+    <value>මෙය වලංගු NIP පැතිකඩක් නොවේ.</value>
+  </data>
+  <data name="Nvidia.ImportDescription" xml:space="preserve">
+    <value>ඔබේ NVIDIA සැකසීම් NIP ගොනුවකින් ප්‍රතිස්ථාපනය කර එය Roblox වෙත යොදන්න.</value>
+  </data>
+  <data name="Nvidia.ResetDescription" xml:space="preserve">
+    <value>Roblox සඳහා සියලු NVIDIA සැකසීම් ධාවකයේ පෙරනිමියට ආපසු ගෙන ඔබේ සුරැකි ලැයිස්තුව හිස් කරන්න.</value>
+  </data>
 </root>
