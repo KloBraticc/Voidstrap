@@ -788,7 +788,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         GlobalBackground.Changed += OnGlobalBackgroundChanged;
         Voidstrap.Resources.LocalizedStrings.Instance.PropertyChanged += OnLocalizedStringsChanged;
         ApplyBackgroundSettings();
-        PopulateTopSearch();
         ContentRendered += OnStartupContentRendered;
         _visibilityTimer.Interval = TimeSpan.FromSeconds(0.8);
         _visibilityTimer.Tick += VisibilityTimer_Tick;
@@ -3228,6 +3227,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         try
         {
             SetFriendsBadge(await Task.Run(() => RobloxFriends.GetRequestCountAsync(CancellationToken.None)));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            if (_isClosed)
+                return;
             if (_friendsPage == null)
             {
                 _friendsPage = new FriendsPage();
