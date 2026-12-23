@@ -66,7 +66,7 @@
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <ui:CardAction Margin="0,0,12,12" Padding="16,0" VerticalAlignment="Stretch" IsChevronVisible="False" HorizontalContentAlignment="Center" Style="{StaticResource GameCard}" ToolTip="{Binding Name}" AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Status}" Click="Game_Click">
-                <StackPanel HorizontalAlignment="Center">
+                <StackPanel MaxWidth="212" HorizontalAlignment="Center">
                   <Grid Width="56" Height="56" HorizontalAlignment="Center" util:RoundedClip.Radius="12">
                     <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
                     <ui:SymbolIcon Symbol="Games24" FontSize="24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
