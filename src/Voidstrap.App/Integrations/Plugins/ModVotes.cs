@@ -68,6 +68,7 @@ internal static class ModVotes
                 return;
             _lastRefresh = DateTime.UtcNow;
         }
+        bool loaded = false;
         try
         {
             using HttpRequestMessage request = new(HttpMethod.Get, App.ProjectWebsite + "/api/mod-votes");
@@ -98,6 +99,7 @@ internal static class ModVotes
                     Tallies[id] = tally;
             }
             Available = root["siteKey"] is JsonValue siteKey && siteKey.TryGetValue(out string? key) && !string.IsNullOrEmpty(key);
+            loaded = true;
             Changed?.Invoke();
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
@@ -105,6 +107,12 @@ internal static class ModVotes
         {
             App.Logger.WriteLine(LOG_IDENT, "Could not load mod votes: " + ex.Message);
             MarkUnavailable();
+        }
+        finally
+        {
+            if (!loaded)
+                lock (Tallies)
+                    _lastRefresh = DateTime.MinValue;
         }
     }
 
