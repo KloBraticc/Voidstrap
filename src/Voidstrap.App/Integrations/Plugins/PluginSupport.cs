@@ -59,7 +59,8 @@ internal static class PluginConsent
         {
             Dictionary<string, bool> consent = new(App.Settings.Prop.PluginConsent ?? [], StringComparer.Ordinal);
             consent.Remove(name);
-            consent.Remove(PermissionKey(name, PluginManifest.RobloxAccountPermission));
+            foreach (string key in consent.Keys.Where(key => key.StartsWith(name + "#", StringComparison.Ordinal)).ToList())
+                consent.Remove(key);
             App.Settings.Prop.PluginConsent = consent;
         }
     }
@@ -81,17 +82,44 @@ internal static class PluginConsent
         }
     }
 
-    public static bool IsAllowed(PluginManifest manifest)
+    internal enum Answer
     {
-        Task<bool> task = IsAllowedAsync(manifest);
-        try
+        Unanswered,
+        Denied,
+        Allowed,
+    }
+
+    public static Answer GetAnswer(PluginManifest manifest)
+    {
+        Dictionary<string, bool> consent = App.Settings.Prop.PluginConsent ??= [];
+        lock (Gate)
         {
-            return task.GetAwaiter().GetResult();
+            if (!consent.TryGetValue(manifest.Name, out bool allowed))
+                return Answer.Unanswered;
+            if (!allowed)
+                return Answer.Denied;
+            if (manifest.HasPermission(PluginManifest.RobloxAccountPermission))
+            {
+                if (!consent.TryGetValue(PermissionKey(manifest.Name, PluginManifest.RobloxAccountPermission), out bool account))
+                    return Answer.Unanswered;
+                if (!account)
+                    return Answer.Denied;
+            }
         }
-        catch
-        {
+        if (!PluginNative.IsPowerful(manifest))
+            return Answer.Allowed;
+        if (IsRefused(manifest))
+            return Answer.Denied;
+        return PluginNative.IsApproved(manifest) ? Answer.Allowed : Answer.Unanswered;
+    }
+
+    private static bool IsRefused(PluginManifest manifest)
+    {
+        if (PluginNative.RefusalReason(manifest) is not { } refusal)
             return false;
-        }
+        App.Logger.WriteLine("VoidstrapMods", manifest.Name + ": refused: " + refusal);
+        PluginHost.Problem(manifest.Name, refusal);
+        return true;
     }
 
     private static readonly HashSet<string> PendingPowerful = new(StringComparer.Ordinal);
@@ -101,12 +129,8 @@ internal static class PluginConsent
         bool allowed = await IsBaseAllowedAsync(manifest).ConfigureAwait(true);
         if (!allowed || !PluginNative.IsPowerful(manifest))
             return allowed;
-        if (PluginNative.RefusalReason(manifest) is { } refusal)
-        {
-            App.Logger.WriteLine("VoidstrapMods", manifest.Name + ": refused: " + refusal);
-            PluginHost.Problem(manifest.Name, refusal);
+        if (IsRefused(manifest))
             return false;
-        }
         if (PluginNative.IsApproved(manifest))
             return true;
         return await ConfirmPowerfulAsync(manifest).ConfigureAwait(true);
@@ -120,11 +144,13 @@ internal static class PluginConsent
                 return false;
         }
         bool answer = false;
+        string grant = "";
         try
         {
             System.Windows.Threading.Dispatcher? dispatcher = Application.Current?.Dispatcher;
             if (dispatcher == null || dispatcher.HasShutdownStarted)
                 return false;
+            grant = PluginNative.GrantName(manifest);
             answer = await dispatcher
                 .InvokeAsync(() =>
                 {
@@ -150,7 +176,7 @@ internal static class PluginConsent
                 updated.Remove(key);
             updated[manifest.Name] = answer;
             if (answer)
-                updated[PermissionKey(manifest.Name, PluginNative.GrantName(manifest))] = true;
+                updated[PermissionKey(manifest.Name, grant)] = true;
             App.Settings.Prop.PluginConsent = updated;
         }
         App.Settings.SaveDeferred();
@@ -353,6 +379,13 @@ internal static partial class PluginSettings
         return node?.ToJsonString() ?? "null";
     }
 
+    private static object ParseOption(string setting, Type type, string text)
+    {
+        if (!Enum.TryParse(type, text, ignoreCase: true, out object? option) || (!Enum.IsDefined(type, option) && !type.IsDefined(typeof(FlagsAttribute), false)))
+            throw new InvalidOperationException(text + " is not a valid value for the setting " + setting);
+        return option;
+    }
+
     public static void Set(string plugin, string name, string json)
     {
         PropertyInfo property =
@@ -360,9 +393,13 @@ internal static partial class PluginSettings
         JsonNode? parsed = JsonNode.Parse(json);
         if (parsed is JsonValue textValue && textValue.TryGetValue(out string? text))
             RejectRemote(text);
-        Type type = property.PropertyType;
+        Type type = Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType;
         object? converted;
-        if (
+        if (parsed == null && type != property.PropertyType)
+        {
+            converted = null;
+        }
+        else if (
             parsed is JsonValue value
             && (
                 type == typeof(bool)
@@ -380,7 +417,7 @@ internal static partial class PluginSettings
                 : type == typeof(long) ? (long)value.GetValue<double>()
                 : type == typeof(double) ? value.GetValue<double>()
                 : type == typeof(string) ? value.GetValue<string>()
-                : Enum.Parse(type, value.GetValue<string>(), ignoreCase: true);
+                : ParseOption(property.Name, type, value.GetValue<string>());
         }
         else
         {
@@ -490,6 +527,25 @@ internal static class PluginOptions
             File.Delete(PathFor(plugin));
     }
 
+    private static TextBlock CreateHint(string text, double gap)
+    {
+        TextBlock hint = new()
+        {
+            Text = text,
+            FontSize = 12,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 0, 0, gap),
+        };
+        hint.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
+        return hint;
+    }
+
+    private static bool TryReadNumber(string text, out double number) =>
+        (
+            double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out number)
+            || double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out number)
+        ) && double.IsFinite(number);
+
     public static void ShowEditor(PluginManifest manifest)
     {
         JsonObject current = Effective(manifest);
@@ -520,22 +576,18 @@ internal static class PluginOptions
                     Margin = new Thickness(0, 0, 0, 12),
                 };
                 fields.Children.Add(box);
+                if (spec["description"]?.ToString() is string note)
+                {
+                    box.Margin = new Thickness(0, 0, 0, 4);
+                    fields.Children.Add(CreateHint(note, 12));
+                }
                 readers.Add((field.Key, () => JsonValue.Create(box.IsChecked == true)));
                 continue;
             }
             fields.Children.Add(new TextBlock { Text = label, Margin = new Thickness(0, 0, 0, 4) });
             if (spec["description"]?.ToString() is string description)
-            {
-                TextBlock hint = new()
-                {
-                    Text = description,
-                    FontSize = 12,
-                    TextWrapping = TextWrapping.Wrap,
-                    Margin = new Thickness(0, 0, 0, 4),
-                };
-                hint.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
-                fields.Children.Add(hint);
-            }
+                fields.Children.Add(CreateHint(description, 4));
+            JsonNode? fallback = value?.DeepClone();
             if (spec["options"] is JsonArray options)
             {
                 ComboBox combo = new() { Margin = new Thickness(0, 0, 0, 12) };
@@ -543,19 +595,17 @@ internal static class PluginOptions
                     combo.Items.Add(option?.ToString() ?? "");
                 combo.SelectedItem = value?.ToString();
                 fields.Children.Add(combo);
-                readers.Add((field.Key, () => JsonValue.Create(combo.SelectedItem as string)));
+                readers.Add((field.Key, () => (combo.SelectedIndex >= 0 ? options[combo.SelectedIndex] : fallback)?.DeepClone()));
                 continue;
             }
             System.Windows.Controls.TextBox input = new() { Text = value?.ToString() ?? "", Margin = new Thickness(0, 0, 0, 12) };
             fields.Children.Add(input);
-            JsonNode? fallback = value?.DeepClone();
             readers.Add(
                 (
                     field.Key,
                     () =>
                         type != "number" ? JsonValue.Create(input.Text)
-                        : double.TryParse(input.Text, System.Globalization.CultureInfo.InvariantCulture, out double number)
-                        && double.IsFinite(number)
+                        : TryReadNumber(input.Text, out double number)
                             ? JsonValue.Create(number)
                         : fallback?.DeepClone()
                 )
@@ -665,9 +715,13 @@ internal sealed class PluginStore
         {
             _values = File.Exists(_path) ? JsonNode.Parse(File.ReadAllText(_path)) as JsonObject : null;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        catch (JsonException ex)
         {
-            _values = null;
+            App.Logger.WriteLine("VoidstrapMods", "The saved data in " + Path.GetFileName(_path) + " is damaged and starts empty: " + ex.Message);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new InvalidOperationException("the mod store could not be read: " + ex.Message);
         }
         return _values ??= new JsonObject();
     }
@@ -675,7 +729,7 @@ internal sealed class PluginStore
     public string? Get(string key)
     {
         lock (_gate)
-            return Values()[key]?.ToJsonString();
+            return Values().TryGetPropertyValue(key, out JsonNode? value) ? value?.ToJsonString() ?? "null" : null;
     }
 
     public void Set(string key, string json)
@@ -683,11 +737,14 @@ internal sealed class PluginStore
         lock (_gate)
         {
             JsonObject values = Values();
+            bool existed = values.TryGetPropertyValue(key, out JsonNode? previous);
             values[key] = JsonNode.Parse(json);
             string text = values.ToJsonString();
             if (text.Length > MaxBytes)
             {
                 values.Remove(key);
+                if (existed)
+                    values[key] = previous;
                 throw new InvalidOperationException("the mod store is limited to 1 MB");
             }
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
@@ -858,7 +915,7 @@ public static class PluginSidebar
                 .ToList();
         if (layout["names"] is JsonObject names)
         {
-            Dictionary<string, string> target = settings.SidebarNames ??= [];
+            Dictionary<string, string> target = new(settings.SidebarNames ?? [], StringComparer.Ordinal);
             foreach (KeyValuePair<string, JsonNode?> pair in names)
             {
                 if (!definitions.ContainsKey(pair.Key) && !customKeys.Contains(pair.Key))
@@ -869,10 +926,11 @@ public static class PluginSidebar
                 else
                     target[pair.Key] = MainWindow.NormalizeSidebarName(val, pair.Key);
             }
+            settings.SidebarNames = target;
         }
         if (layout["icons"] is JsonObject icons)
         {
-            Dictionary<string, string> target = settings.SidebarIcons ??= [];
+            Dictionary<string, string> target = new(settings.SidebarIcons ?? [], StringComparer.Ordinal);
             foreach (KeyValuePair<string, JsonNode?> pair in icons)
             {
                 if (!definitions.ContainsKey(pair.Key) && !customKeys.Contains(pair.Key))
@@ -883,6 +941,7 @@ public static class PluginSidebar
                 else
                     target[pair.Key] = val;
             }
+            settings.SidebarIcons = target;
         }
         App.Settings.SaveDeferred();
         App.Logger.WriteLine("VoidstrapMods", plugin + ": changed the sidebar layout");
@@ -1030,7 +1089,7 @@ public static class PluginModPages
         lock (Gate)
         {
             int existing = Entries.FindIndex(p => p.Plugin == plugin && p.Id == id);
-            changed = existing < 0 || Entries[existing].Title != title || Entries[existing].Icon != icon;
+            changed = existing < 0 || Entries[existing] != entry;
             if (existing >= 0)
                 Entries[existing] = entry;
             else
@@ -1194,9 +1253,11 @@ internal static class PluginTheme
 {
     private static readonly object Gate = new();
 
-    private static readonly Dictionary<string, object?> OriginalResources = new(StringComparer.Ordinal);
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ResourceDictionary, Dictionary<string, object>> Originals = [];
 
-    private static readonly Dictionary<string, string> ActiveBrushOverrides = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, List<BrushOverride>> Overrides = new(StringComparer.Ordinal);
+
+    private sealed record BrushOverride(string Plugin, string Hex);
 
     private static readonly string[] CommonBrushKeys =
     [
@@ -1229,8 +1290,8 @@ internal static class PluginTheme
         JsonObject brushes = new();
         lock (Gate)
         {
-            foreach (KeyValuePair<string, string> pair in ActiveBrushOverrides)
-                brushes[pair.Key] = pair.Value;
+            foreach (KeyValuePair<string, List<BrushOverride>> pair in Overrides)
+                brushes[pair.Key] = pair.Value[^1].Hex;
         }
         return new JsonObject
         {
@@ -1257,9 +1318,13 @@ internal static class PluginTheme
         bool changedTheme = false;
         bool changedZoom = false;
         bool changedBackground = false;
+        foreach (string colorKey in new[] { "customThemeColor", "accentColor" })
+            if (spec[colorKey]?.ToString() is { Length: > 0 } color)
+                ParseColor(color);
         if (
             spec["theme"]?.ToString() is { Length: > 0 } themeStr
             && Enum.TryParse(themeStr, ignoreCase: true, out Voidstrap.Enums.Theme parsedTheme)
+            && Enum.IsDefined(parsedTheme)
         )
         {
             prop.Theme2 = parsedTheme;
@@ -1268,6 +1333,7 @@ internal static class PluginTheme
         if (
             spec["backdrop"]?.ToString() is { Length: > 0 } backdropStr
             && Enum.TryParse(backdropStr, ignoreCase: true, out Voidstrap.Models.BackdropType parsedBackdrop)
+            && Enum.IsDefined(parsedBackdrop)
         )
         {
             prop.WindowBackdrop = parsedBackdrop;
@@ -1338,8 +1404,8 @@ internal static class PluginTheme
             return null;
         lock (Gate)
         {
-            if (ActiveBrushOverrides.TryGetValue(key, out string? activeHex))
-                return activeHex;
+            if (Overrides.TryGetValue(key, out List<BrushOverride>? active))
+                return active[^1].Hex;
         }
         return PluginNavigation.InvokeUiBounded(() => ReadResourceHex(key), null);
     }
@@ -1357,8 +1423,8 @@ internal static class PluginTheme
                 }
                 lock (Gate)
                 {
-                    foreach (KeyValuePair<string, string> pair in ActiveBrushOverrides)
-                        obj[pair.Key] = pair.Value;
+                    foreach (KeyValuePair<string, List<BrushOverride>> pair in Overrides)
+                        obj[pair.Key] = pair.Value[^1].Hex;
                 }
                 return obj.ToJsonString();
             },
@@ -1383,103 +1449,151 @@ internal static class PluginTheme
 
     private static string FormatColor(Color c) => c.A == 255 ? $"#{c.R:X2}{c.G:X2}{c.B:X2}" : $"#{c.A:X2}{c.R:X2}{c.G:X2}{c.B:X2}";
 
+    private static Color ParseColor(string text)
+    {
+        try
+        {
+            if (ColorConverter.ConvertFromString(text.Trim()) is Color color)
+                return color;
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("invalid color " + text + ": " + ex.Message);
+        }
+        throw new InvalidOperationException("invalid color " + text);
+    }
+
     public static void SetBrush(string plugin, string key, string hexColor)
     {
         if (string.IsNullOrWhiteSpace(key) || string.IsNullOrWhiteSpace(hexColor))
             return;
-        Color parsed;
-        try
-        {
-            if (ColorConverter.ConvertFromString(hexColor.Trim()) is not Color c)
-                throw new InvalidOperationException("invalid color " + hexColor);
-            parsed = c;
-        }
-        catch (Exception ex)
-        {
-            throw new InvalidOperationException("invalid color " + hexColor + ": " + ex.Message);
-        }
-        string formatted = FormatColor(parsed);
+        BrushOverride entry = new(plugin, FormatColor(ParseColor(hexColor)));
         lock (Gate)
-            ActiveBrushOverrides[key] = formatted;
-        Application.Current?.Dispatcher.BeginInvoke(
-            new Action(() =>
-            {
-                if (Application.Current == null)
-                    return;
-                lock (Gate)
-                {
-                    if (!OriginalResources.ContainsKey(key))
-                        OriginalResources[key] = Application.Current.Resources.Contains(key)
-                            ? Application.Current.Resources[key]
-                            : Application.Current.TryFindResource(key);
-                }
-                object? existing = Application.Current.TryFindResource(key);
-                if (
-                    existing is Color
-                    || (key.EndsWith("Color", StringComparison.Ordinal) && !key.EndsWith("Brush", StringComparison.Ordinal))
-                    || key.Contains("WindowBackgroundColor", StringComparison.Ordinal)
-                )
-                {
-                    Application.Current.Resources[key] = parsed;
-                    foreach (MainWindow window in Application.Current.Windows.OfType<MainWindow>())
-                    {
-                        if (window.Resources.Contains(key))
-                            window.Resources[key] = parsed;
-                        window.ApplyBackdropSurface();
-                    }
-                }
-                else
-                {
-                    SolidColorBrush brush = new(parsed);
-                    brush.Freeze();
-                    Application.Current.Resources[key] = brush;
-                    foreach (MainWindow window in Application.Current.Windows.OfType<MainWindow>())
-                    {
-                        if (window.Resources.Contains(key))
-                            window.Resources[key] = brush;
-                    }
-                }
-            })
-        );
+        {
+            if (!Overrides.TryGetValue(key, out List<BrushOverride>? active))
+                Overrides[key] = active = [];
+            active.RemoveAll(existing => existing.Plugin == plugin);
+            active.Add(entry);
+        }
+        Application.Current?.Dispatcher.BeginInvoke(new Action(() => ApplyOverride(key)));
+    }
+
+    private static void ApplyOverride(string key)
+    {
+        if (Application.Current == null)
+            return;
+        string hex;
+        lock (Gate)
+        {
+            if (!Overrides.TryGetValue(key, out List<BrushOverride>? active))
+                return;
+            hex = active[^1].Hex;
+        }
+        Color parsed = ParseColor(hex);
+        bool isColor =
+            Application.Current.TryFindResource(key) is Color
+            || (key.EndsWith("Color", StringComparison.Ordinal) && !key.EndsWith("Brush", StringComparison.Ordinal))
+            || key.Contains("WindowBackgroundColor", StringComparison.Ordinal);
+        object value = parsed;
+        if (!isColor)
+        {
+            SolidColorBrush brush = new(parsed);
+            brush.Freeze();
+            value = brush;
+        }
+        Override(Application.Current.Resources, key, value);
+        foreach (MainWindow window in Application.Current.Windows.OfType<MainWindow>())
+        {
+            if (window.Resources.Contains(key))
+                Override(window.Resources, key, value);
+            if (isColor)
+                window.ApplyBackdropSurface();
+        }
+    }
+
+    internal static bool HasOwnKey(ResourceDictionary dictionary, object key)
+    {
+        foreach (object existing in dictionary.Keys)
+            if (Equals(existing, key))
+                return true;
+        return false;
+    }
+
+    private static void Override(ResourceDictionary dictionary, string key, object value)
+    {
+        Dictionary<string, object> saved = Originals.GetOrCreateValue(dictionary);
+        if (!saved.ContainsKey(key))
+            saved[key] = HasOwnKey(dictionary, key) ? dictionary[key] : DependencyProperty.UnsetValue;
+        dictionary[key] = value;
+    }
+
+    private static void RestoreOriginal(ResourceDictionary dictionary, string key)
+    {
+        if (!Originals.TryGetValue(dictionary, out Dictionary<string, object>? saved) || !saved.Remove(key, out object? original))
+            return;
+        if (original == DependencyProperty.UnsetValue)
+            dictionary.Remove(key);
+        else
+            dictionary[key] = original;
     }
 
     public static void ResetBrushes(string plugin)
     {
-        Dictionary<string, object?> snapshot;
+        List<string> affected = [];
         lock (Gate)
         {
-            snapshot = new Dictionary<string, object?>(OriginalResources, StringComparer.Ordinal);
-            OriginalResources.Clear();
-            ActiveBrushOverrides.Clear();
-        }
-        App.Logger.WriteLine("VoidstrapMods", plugin + ": restored default theme brushes");
-        Application.Current?.Dispatcher.BeginInvoke(
-            new Action(() =>
+            foreach (KeyValuePair<string, List<BrushOverride>> pair in Overrides.ToArray())
             {
-                if (Application.Current == null)
-                    return;
-                foreach (KeyValuePair<string, object?> pair in snapshot)
-                {
-                    if (pair.Value == null)
-                        Application.Current.Resources.Remove(pair.Key);
-                    else
-                        Application.Current.Resources[pair.Key] = pair.Value;
-                }
-                foreach (MainWindow window in Application.Current.Windows.OfType<MainWindow>())
-                    window.ApplyTheme();
-            })
-        );
+                if (pair.Value.RemoveAll(entry => entry.Plugin == plugin) == 0)
+                    continue;
+                affected.Add(pair.Key);
+                if (pair.Value.Count == 0)
+                    Overrides.Remove(pair.Key);
+            }
+        }
+        if (affected.Count == 0)
+            return;
+        App.Logger.WriteLine("VoidstrapMods", plugin + ": restored default theme brushes");
+        Application.Current?.Dispatcher.BeginInvoke(new Action(() => RestoreBrushes(affected)));
+    }
+
+    private static void RestoreBrushes(List<string> keys)
+    {
+        if (Application.Current == null)
+            return;
+        List<MainWindow> windows = Application.Current.Windows.OfType<MainWindow>().ToList();
+        foreach (string key in keys)
+        {
+            bool stillOverridden;
+            lock (Gate)
+                stillOverridden = Overrides.ContainsKey(key);
+            if (stillOverridden)
+            {
+                ApplyOverride(key);
+                continue;
+            }
+            RestoreOriginal(Application.Current.Resources, key);
+            foreach (MainWindow window in windows)
+                RestoreOriginal(window.Resources, key);
+        }
+        foreach (MainWindow window in windows)
+            window.ApplyTheme();
     }
 
     public static void ReapplyActiveBrushes()
     {
-        Dictionary<string, string> snapshot;
+        List<string> keys;
         lock (Gate)
-            snapshot = new Dictionary<string, string>(ActiveBrushOverrides, StringComparer.Ordinal);
-        if (snapshot.Count == 0)
+            keys = Overrides.Keys.ToList();
+        if (keys.Count == 0)
             return;
-        foreach (KeyValuePair<string, string> pair in snapshot)
-            SetBrush("system", pair.Key, pair.Value);
+        Application.Current?.Dispatcher.BeginInvoke(
+            new Action(() =>
+            {
+                foreach (string key in keys)
+                    ApplyOverride(key);
+            })
+        );
     }
 
     public static void RefreshWindowsIfVisualSetting(string propertyName)
@@ -1515,6 +1629,7 @@ internal static class PluginWindow
     private static readonly object Gate = new();
     private static JsonObject? _lastSpec;
     private static readonly Dictionary<string, string> Owners = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, object> Originals = new(StringComparer.Ordinal);
 
     public static void ClearAll()
     {
@@ -1527,12 +1642,34 @@ internal static class PluginWindow
 
     internal static void RemovePlugins(IReadOnlySet<string> plugins)
     {
+        string[] released;
         lock (Gate)
-            foreach (string key in Owners.Where(pair => plugins.Contains(pair.Value)).Select(pair => pair.Key).ToArray())
+        {
+            released = Owners.Where(pair => plugins.Contains(pair.Value)).Select(pair => pair.Key).ToArray();
+            foreach (string key in released)
             {
                 _lastSpec?.Remove(key);
                 Owners.Remove(key);
             }
+        }
+        if (released.Length > 0)
+            Application.Current?.Dispatcher.BeginInvoke(new Action(() => RestoreOriginals(released)));
+    }
+
+    private static void RestoreOriginals(string[] keys)
+    {
+        MainWindow? window = Application.Current?.Windows.OfType<MainWindow>().FirstOrDefault();
+        foreach (string key in keys)
+        {
+            if (!Originals.Remove(key, out object? original) || window == null)
+                continue;
+            if (key == "title")
+                window.Title = (string)original;
+            else if (key == "topMost")
+                window.Topmost = (bool)original;
+            else if (key == "opacity")
+                window.Opacity = (double)original;
+        }
     }
 
     public static void ApplyPending(MainWindow window)
@@ -1592,7 +1729,10 @@ internal static class PluginWindow
     private static void ApplyToWindow(MainWindow window, JsonObject spec)
     {
         if (spec["title"]?.ToString() is { Length: > 0 } title)
+        {
+            Originals.TryAdd("title", window.Title ?? "");
             window.Title = title;
+        }
         if (spec["width"] is JsonValue wVal && wVal.TryGetValue(out double w) && w >= 640 && w <= 4000)
             window.Width = w;
         if (spec["height"] is JsonValue hVal && hVal.TryGetValue(out double h) && h >= 480 && h <= 3000)
@@ -1607,9 +1747,15 @@ internal static class PluginWindow
         )
             window.WindowState = ws;
         if (spec["topMost"] is JsonValue tmVal && tmVal.TryGetValue(out bool topMost))
+        {
+            Originals.TryAdd("topMost", window.Topmost);
             window.Topmost = topMost;
+        }
         if (spec["opacity"] is JsonValue opVal && opVal.TryGetValue(out double op))
+        {
+            Originals.TryAdd("opacity", window.Opacity);
             window.Opacity = Math.Clamp(op, 0.25, 1.0);
+        }
     }
 }
 
@@ -1759,6 +1905,7 @@ internal static class PluginDialogManager
                     RenderDialogContent(existing, plugin, id);
                     return;
                 }
+                MainWindow? owner = Application.Current?.Windows.OfType<MainWindow>().FirstOrDefault(window => window.IsVisible);
                 ModDialogWindow win = new()
                 {
                     Title = title,
@@ -1766,9 +1913,9 @@ internal static class PluginDialogManager
                     Height = height,
                     MinWidth = 280,
                     MinHeight = 200,
-                    WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                    WindowStartupLocation = owner == null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner,
                     ExtendsContentIntoTitleBar = true,
-                    Owner = Application.Current?.Windows.OfType<MainWindow>().FirstOrDefault(),
+                    Owner = owner,
                 };
                 win.SetResourceReference(Control.BackgroundProperty, "ApplicationBackgroundBrush");
                 Grid root = new();
@@ -1879,7 +2026,7 @@ internal static class PluginDialogManager
                     MessageBoxResult.No
                 ) == MessageBoxResult.Yes,
             false,
-            30000
+            300000
         );
     }
 }

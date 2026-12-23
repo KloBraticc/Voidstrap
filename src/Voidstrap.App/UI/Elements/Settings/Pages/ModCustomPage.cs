@@ -37,6 +37,8 @@ public sealed class ModCustomPage : UiPage
         Unloaded += OnPageUnloaded;
     }
 
+    public bool IsCurrent(PluginSidebar.ModPageInfo info) => _info == info;
+
     public void UpdateDefinition(PluginSidebar.ModPageInfo info)
     {
         _info = info;
@@ -109,7 +111,7 @@ public sealed class ModCustomPage : UiPage
             return;
         try
         {
-            _host.Child = tree == null ? null : PluginUiRenderer.BuildTree(tree, dir);
+            _host.Child = tree == null ? null : PluginUiRenderer.BuildTree(tree, dir, _host.Child);
         }
         catch (Exception ex)
         {

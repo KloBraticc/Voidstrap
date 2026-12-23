@@ -41,7 +41,7 @@ internal static partial class PluginRestyle
 
     private sealed record Listener(string Plugin, string Id, JsonObject Target);
 
-    private sealed record MoveOrigin(DependencyObject Parent, int Index);
+    private sealed record MoveOrigin(DependencyObject Parent, int Index, long Order);
 
     private sealed record ResourceOrigin(bool Existed, object? Value);
 
@@ -71,6 +71,8 @@ internal static partial class PluginRestyle
     private static readonly ConditionalWeakTable<FrameworkElement, Dictionary<DependencyProperty, object>> Originals = new();
 
     private static readonly ConditionalWeakTable<FrameworkElement, MoveOrigin> MoveOrigins = new();
+
+    private static long _moveOrder;
 
     private static readonly HashSet<string> DeniedProperties = new(StringComparer.Ordinal)
     {
@@ -401,6 +403,16 @@ internal static partial class PluginRestyle
     private static bool IsProtectedPage(FrameworkElement element) =>
         element.GetType().Name is "VoidstrapModsPage" or "AccountsPage";
 
+    private static bool IsProtectedElement(FrameworkElement element)
+    {
+        if (Window.GetWindow(element) is { } window && IsProtectedWindow(window))
+            return true;
+        for (DependencyObject? current = element; current != null; current = VisualTreeHelper.GetParent(current) ?? LogicalTreeHelper.GetParent(current))
+            if (current is FrameworkElement ancestor && IsProtectedPage(ancestor))
+                return true;
+        return false;
+    }
+
     private static List<FrameworkElement> Snapshot()
     {
         List<FrameworkElement> all = AllWindows()
@@ -502,7 +514,7 @@ internal static partial class PluginRestyle
 
     private static void OnAnyClick(object sender, RoutedEventArgs e)
     {
-        if (Listeners.Count == 0 || sender is not FrameworkElement element)
+        if (Listeners.Count == 0 || sender is not FrameworkElement element || IsProtectedElement(element))
             return;
         List<FrameworkElement> single = [element];
         foreach (Listener listener in Listeners)
@@ -698,7 +710,7 @@ internal static partial class PluginRestyle
 
     private static void RestoreMoves()
     {
-        foreach (KeyValuePair<FrameworkElement, MoveOrigin> entry in MoveOrigins.ToList())
+        foreach (KeyValuePair<FrameworkElement, MoveOrigin> entry in MoveOrigins.OrderByDescending(entry => entry.Value.Order).ToList())
         {
             if (Detach(entry.Key))
                 Attach(entry.Key, entry.Value.Parent, entry.Value.Index);
@@ -714,6 +726,11 @@ internal static partial class PluginRestyle
             report.Error("rule " + rule.Id + " matched nothing yet, it applies again whenever the element appears");
         foreach (FrameworkElement element in matches)
         {
+            if (element is Frame)
+            {
+                report.Error("mods cannot change navigation frames");
+                continue;
+            }
             foreach (KeyValuePair<string, JsonNode?> entry in rule.Set)
                 ApplyProperty(element, entry.Key, entry.Value, report);
             ApplyTransform(element, rule.Set, report);
@@ -730,11 +747,6 @@ internal static partial class PluginRestyle
         {
             bool hidden = value is JsonValue flag && flag.TryGetValue(out bool parsed) && parsed;
             SetTracked(element, UIElement.VisibilityProperty, hidden ? Visibility.Collapsed : Visibility.Visible);
-            return;
-        }
-        if (element is Frame)
-        {
-            report.Error("mods cannot change navigation frames");
             return;
         }
         DependencyProperty? property = ResolveProperty(element, name);
@@ -902,7 +914,7 @@ internal static partial class PluginRestyle
             return;
         }
         if (!MoveOrigins.TryGetValue(element, out _))
-            MoveOrigins.Add(element, new MoveOrigin(parent, index));
+            MoveOrigins.Add(element, new MoveOrigin(parent, index, ++_moveOrder));
         int count = destination.Children.Count;
         destination.Children.Insert(move.Index < 0 || move.Index > count ? count : move.Index, element);
     }
@@ -964,7 +976,7 @@ internal static partial class PluginRestyle
         {
             if (!ResourceOrigins.ContainsKey(entry.Key))
             {
-                bool existed = target.Contains(entry.Key);
+                bool existed = PluginTheme.HasOwnKey(target, entry.Key);
                 ResourceOrigins[entry.Key] = new ResourceOrigin(existed, existed ? target[entry.Key] : null);
             }
             object? converted = ConvertResource(entry.Key, entry.Value, ignored);

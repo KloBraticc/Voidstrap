@@ -856,9 +856,10 @@ public partial class VoidstrapModsPage : UiPage
                 RenderLibrary();
             }
             ReportTakedowns(fresh);
-            await knownIcons;
             if (changed)
-                await LoadLibraryIconsAsync(fresh, token);
+                await Task.WhenAll(LoadLibraryIconsAsync(fresh, token), knownIcons);
+            else
+                await knownIcons;
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
@@ -1864,6 +1865,10 @@ public partial class VoidstrapModsPage : UiPage
         }
         if (generation != _panesGeneration)
             return;
+        Dictionary<string, UIElement> previous = PanesHost
+            .Children.OfType<Border>()
+            .Where(card => card.Tag is string && card.Child is StackPanel { Children.Count: > 1 })
+            .ToDictionary(card => (string)card.Tag, card => ((StackPanel)card.Child).Children[1]);
         PanesHost.Children.Clear();
         foreach (var (pane, tree) in rendered)
         {
@@ -1881,7 +1886,7 @@ public partial class VoidstrapModsPage : UiPage
             try
             {
                 string dir = Path.Combine(Paths.Plugins, pane.Plugin);
-                content = tree == null ? null : PluginUiRenderer.BuildTree(tree, dir);
+                content = tree == null ? null : PluginUiRenderer.BuildTree(tree, dir, previous.GetValueOrDefault(pane.Plugin + "|" + pane.Id));
             }
             catch (Exception ex)
             {
@@ -1892,6 +1897,7 @@ public partial class VoidstrapModsPage : UiPage
             Border card = new()
             {
                 Child = body,
+                Tag = pane.Plugin + "|" + pane.Id,
                 Padding = new Thickness(16),
                 Margin = new Thickness(0, 0, 0, 12),
                 CornerRadius = new CornerRadius(8),

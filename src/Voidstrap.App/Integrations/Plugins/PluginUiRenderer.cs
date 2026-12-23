@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
@@ -26,14 +27,30 @@ internal static class PluginUiRenderer
 
     private const long MaxImageCacheBytes = 32L * 1024 * 1024;
 
-    private static readonly Dictionary<Wpf.Ui.Controls.TextBox, (string Handler, string Sent)> PendingChangeInputs = [];
+    private sealed class InputState
+    {
+        public string? ChangeHandler { get; init; }
 
-    public static UIElement? BuildTree(JsonNode? node, string? pluginDirectory = null)
+        public string Initial { get; init; } = "";
+
+        public string Sent { get; set; } = "";
+
+        public string? Submitted { get; set; }
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Wpf.Ui.Controls.TextBox, InputState> InputStates = [];
+
+    private static readonly HashSet<Wpf.Ui.Controls.TextBox> LiveInputs = [];
+
+    public static UIElement? BuildTree(JsonNode? node, string? pluginDirectory = null, UIElement? previous = null)
     {
         try
         {
             int rendered = 0;
-            return BuildNode(node, pluginDirectory, ref rendered);
+            UIElement? built = BuildNode(node, pluginDirectory, ref rendered);
+            if (built != null && previous != null)
+                CarryState(previous, built);
+            return built;
         }
         catch
         {
@@ -43,19 +60,92 @@ internal static class PluginUiRenderer
 
     public static void FlushPendingInputs()
     {
-        foreach (KeyValuePair<Wpf.Ui.Controls.TextBox, (string Handler, string Sent)> entry in PendingChangeInputs.ToArray())
+        foreach (Wpf.Ui.Controls.TextBox input in LiveInputs.ToArray())
+            SendChange(input);
+    }
+
+    private static void SendChange(Wpf.Ui.Controls.TextBox input)
+    {
+        if (!InputStates.TryGetValue(input, out InputState? state) || state.ChangeHandler == null)
+            return;
+        string current = input.Text ?? "";
+        if (string.Equals(current, state.Sent, StringComparison.Ordinal))
+            return;
+        state.Sent = current;
+        PluginHost.InvokeHandler(state.ChangeHandler, JsonValue.Create(current));
+    }
+
+    private static void CarryState(UIElement previous, UIElement built)
+    {
+        Dictionary<string, FrameworkElement> old = [];
+        CollectByPath(previous, "", old);
+        Dictionary<string, FrameworkElement> fresh = [];
+        CollectByPath(built, "", fresh);
+        foreach (KeyValuePair<string, FrameworkElement> entry in fresh)
         {
-            if (!entry.Key.IsLoaded)
-            {
-                PendingChangeInputs.Remove(entry.Key);
+            if (!old.TryGetValue(entry.Key, out FrameworkElement? before) || before.GetType() != entry.Value.GetType())
                 continue;
-            }
-            string current = entry.Key.Text ?? "";
-            if (!string.Equals(current, entry.Value.Sent, StringComparison.Ordinal))
+            switch (entry.Value)
             {
-                PendingChangeInputs[entry.Key] = (entry.Value.Handler, current);
-                PluginHost.InvokeHandler(entry.Value.Handler, JsonValue.Create(current));
+                case TabControl tabs when before is TabControl oldTabs:
+                    if (Equals(tabs.Tag, oldTabs.Tag) && oldTabs.SelectedIndex >= 0 && oldTabs.SelectedIndex < tabs.Items.Count)
+                        tabs.SelectedIndex = oldTabs.SelectedIndex;
+                    break;
+                case Expander expander when before is Expander oldExpander:
+                    if (Equals(expander.Tag, oldExpander.Tag))
+                        expander.IsExpanded = oldExpander.IsExpanded;
+                    break;
+                case ScrollViewer viewer when before is ScrollViewer oldViewer:
+                    viewer.ScrollToVerticalOffset(oldViewer.VerticalOffset);
+                    viewer.ScrollToHorizontalOffset(oldViewer.HorizontalOffset);
+                    break;
+                case Wpf.Ui.Controls.TextBox input when before is Wpf.Ui.Controls.TextBox oldInput:
+                    CarryInput(oldInput, input);
+                    break;
             }
+            if (before.IsKeyboardFocused)
+                entry.Value.Loaded += RestoreFocus_Loaded;
+        }
+    }
+
+    private static void CarryInput(Wpf.Ui.Controls.TextBox before, Wpf.Ui.Controls.TextBox input)
+    {
+        if (!InputStates.TryGetValue(before, out InputState? old) || !InputStates.TryGetValue(input, out InputState? state))
+            return;
+        string typed = before.Text ?? "";
+        if (state.Initial == old.Initial && typed != old.Initial && typed != old.Submitted)
+        {
+            input.Text = typed;
+            state.Sent = old.Sent;
+            LiveInputs.Remove(before);
+            InputStates.Remove(before);
+        }
+        if (before.IsKeyboardFocused)
+            input.Select(Math.Min(before.SelectionStart, input.Text.Length), Math.Min(before.SelectionLength, input.Text.Length - Math.Min(before.SelectionStart, input.Text.Length)));
+    }
+
+    private static void RestoreFocus_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement element)
+            return;
+        element.Loaded -= RestoreFocus_Loaded;
+        element.Focus();
+    }
+
+    private static void CollectByPath(DependencyObject node, string path, Dictionary<string, FrameworkElement> found)
+    {
+        if (node is FrameworkElement element)
+            found.TryAdd(path, element);
+        if (node is ComboBox or Slider)
+            return;
+        int index = 0;
+        foreach (object child in LogicalTreeHelper.GetChildren(node))
+        {
+            if (child is not DependencyObject dependency)
+                continue;
+            string segment = dependency is UIElement { Uid.Length: > 0 } keyed ? "#" + keyed.Uid : index.ToString(CultureInfo.InvariantCulture);
+            CollectByPath(dependency, path + "/" + segment, found);
+            index++;
         }
     }
 
@@ -109,6 +199,8 @@ internal static class PluginUiRenderer
                 "Wrap" => MakeWrap(children, props, pluginDirectory, ref rendered),
                 _ => BuildChildren(children, props, pluginDirectory, ref rendered),
             };
+            if (built is Panel && NeedsFrame(props))
+                built = new Border { Child = built };
             if (built is FrameworkElement fe)
                 ApplyCommonProps(fe, props);
             return built;
@@ -117,6 +209,15 @@ internal static class PluginUiRenderer
         {
             return null;
         }
+    }
+
+    private static bool NeedsFrame(JsonObject props) =>
+        props["cornerRadius"] != null || props["padding"] != null || props["borderBrush"] != null || props["borderThickness"] != null;
+
+    private static void AddWrapGap(UIElement built, double gap)
+    {
+        if (gap > 0 && built is FrameworkElement element)
+            element.Margin = new Thickness(element.Margin.Left, element.Margin.Top, element.Margin.Right + gap, element.Margin.Bottom + gap);
     }
 
     private static Panel BuildChildren(JsonArray children, JsonObject props, string? pluginDirectory, ref int rendered)
@@ -133,7 +234,11 @@ internal static class PluginUiRenderer
         {
             if (BuildNode(child, pluginDirectory, ref rendered) is UIElement built)
             {
-                if (gap > 0 && index > 0 && built is FrameworkElement fe)
+                if (panel is WrapPanel)
+                {
+                    AddWrapGap(built, gap);
+                }
+                else if (gap > 0 && index > 0 && built is FrameworkElement fe)
                 {
                     Thickness m = fe.Margin;
                     fe.Margin = row
@@ -159,9 +264,14 @@ internal static class PluginUiRenderer
             wrap.ItemWidth = iw;
         if (ReadDouble(props, "itemHeight", double.NaN) is double ih && !double.IsNaN(ih) && ih > 0)
             wrap.ItemHeight = ih;
+        double gap = ReadDouble(props, "gap", 0);
         foreach (JsonNode? child in children)
-            if (BuildNode(child, pluginDirectory, ref rendered) is UIElement built)
-                wrap.Children.Add(built);
+        {
+            if (BuildNode(child, pluginDirectory, ref rendered) is not UIElement built)
+                continue;
+            AddWrapGap(built, gap);
+            wrap.Children.Add(built);
+        }
         return wrap;
     }
 
@@ -185,7 +295,7 @@ internal static class PluginUiRenderer
     {
         Grid grid = new();
         int autoColumns = 1;
-        if (props["columns"] is JsonValue colVal && colVal.TryGetValue(out int colCount) && colCount > 0)
+        if (props["columns"] is JsonValue && ReadInt(props, "columns", 0) is int colCount && colCount > 0)
         {
             autoColumns = Math.Clamp(colCount, 1, 16);
             for (int i = 0; i < autoColumns; i++)
@@ -199,7 +309,7 @@ internal static class PluginUiRenderer
         }
         else
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        if (props["rows"] is JsonValue rowVal && rowVal.TryGetValue(out int rowCount) && rowCount > 0)
+        if (props["rows"] is JsonValue && ReadInt(props, "rows", 0) is int rowCount && rowCount > 0)
         {
             for (int i = 0; i < Math.Clamp(rowCount, 1, 32); i++)
                 grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -241,8 +351,13 @@ internal static class PluginUiRenderer
                 Grid.SetRowSpan(built, rs);
             if (ReadInt(childProps, "columnSpan", 1) is int cs && cs > 1)
                 Grid.SetColumnSpan(built, cs);
-            if (gap > 0 && built is FrameworkElement fe && explicitCol > 0)
-                fe.Margin = new Thickness(fe.Margin.Left + gap, fe.Margin.Top, fe.Margin.Right, fe.Margin.Bottom);
+            if (gap > 0 && built is FrameworkElement fe)
+                fe.Margin = new Thickness(
+                    fe.Margin.Left + (explicitCol > 0 ? gap : 0),
+                    fe.Margin.Top + (explicitRow > 0 ? gap : 0),
+                    fe.Margin.Right,
+                    fe.Margin.Bottom
+                );
             grid.Children.Add(built);
             cellIndex++;
         }
@@ -274,18 +389,16 @@ internal static class PluginUiRenderer
 
     private static GridLength ParseGridLength(JsonNode? spec)
     {
-        if (spec is JsonValue val && val.TryGetValue(out double pixels) && pixels > 0)
-            return new GridLength(pixels, GridUnitType.Pixel);
         string text = spec?.ToString().Trim() ?? "*";
         if (text.Equals("auto", StringComparison.OrdinalIgnoreCase))
             return GridLength.Auto;
         if (text.EndsWith('*'))
         {
             string prefix = text[..^1].Trim();
-            double weight = prefix.Length == 0 ? 1 : (double.TryParse(prefix, out double w) && w > 0 ? w : 1);
+            double weight = prefix.Length == 0 ? 1 : (TryParseNumber(prefix, out double w) && w > 0 ? w : 1);
             return new GridLength(weight, GridUnitType.Star);
         }
-        return double.TryParse(text, out double px) && px >= 0
+        return TryParseNumber(text, out double px) && px >= 0
             ? new GridLength(px, GridUnitType.Pixel)
             : new GridLength(1, GridUnitType.Star);
     }
@@ -326,6 +439,7 @@ internal static class PluginUiRenderer
         {
             Header = title.Length > 0 ? title : "Details",
             IsExpanded = expanded,
+            Tag = expanded,
             Margin = new Thickness(0, 0, 0, 8),
             Content = BuildChildren(children, props, pluginDirectory, ref rendered),
         };
@@ -340,9 +454,10 @@ internal static class PluginUiRenderer
         {
             if (child is not JsonObject tabObj)
                 continue;
+            index++;
             JsonObject tabProps = tabObj["props"] as JsonObject ?? new JsonObject();
             JsonArray tabChildren = tabObj["children"] as JsonArray ?? new JsonArray();
-            string header = tabProps["title"]?.ToString() ?? tabProps["label"]?.ToString() ?? ("Tab " + (++index));
+            string header = tabProps["title"]?.ToString() ?? tabProps["label"]?.ToString() ?? ("Tab " + index);
             TabItem item = new()
             {
                 Header = header,
@@ -354,7 +469,9 @@ internal static class PluginUiRenderer
             };
             tabs.Items.Add(item);
         }
-        if (ReadInt(props, "selectedIndex", 0) is int sel && sel >= 0 && sel < tabs.Items.Count)
+        int sel = ReadInt(props, "selectedIndex", 0);
+        tabs.Tag = sel;
+        if (sel >= 0 && sel < tabs.Items.Count)
             tabs.SelectedIndex = sel;
         return tabs;
     }
@@ -428,7 +545,7 @@ internal static class PluginUiRenderer
             block.FontStyle = FontStyles.Italic;
         if (props["mono"] is JsonValue mono && mono.TryGetValue(out bool isMono) && isMono)
             block.FontFamily = new System.Windows.Media.FontFamily("Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace");
-        if (props["size"] is JsonValue size && size.TryGetValue(out double points))
+        if (ReadDouble(props, "size", double.NaN) is double points && !double.IsNaN(points))
             block.FontSize = Math.Clamp(points, 8, 64);
         string align = props["align"]?.ToString() ?? "";
         if (align.Equals("center", StringComparison.OrdinalIgnoreCase))
@@ -519,25 +636,27 @@ internal static class PluginUiRenderer
             box.Background = brush;
         string label = props["label"]?.ToString() ?? "";
         string? handler = Handler(props, "onPress");
-        if (handler != null)
-        {
-            box.Cursor = Cursors.Hand;
-            box.Tag = handler;
-            box.MouseLeftButtonUp += Swatch_MouseLeftButtonUp;
-        }
         if (label.Length == 0)
+        {
+            MakePressable(box, handler);
             return box;
+        }
         StackPanel row = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 8, 6) };
         box.Margin = new Thickness(0, 0, 6, 0);
         row.Children.Add(box);
         row.Children.Add(new System.Windows.Controls.TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center });
-        if (handler != null)
-        {
-            row.Cursor = Cursors.Hand;
-            row.Tag = handler;
-            row.MouseLeftButtonUp += Swatch_MouseLeftButtonUp;
-        }
+        row.Background = Brushes.Transparent;
+        MakePressable(row, handler);
         return row;
+    }
+
+    private static void MakePressable(FrameworkElement element, string? handler)
+    {
+        if (handler == null)
+            return;
+        element.Cursor = Cursors.Hand;
+        element.Tag = handler;
+        element.MouseLeftButtonUp += Swatch_MouseLeftButtonUp;
     }
 
     private static Wpf.Ui.Controls.Button MakeButton(JsonObject props, JsonArray children)
@@ -620,10 +739,19 @@ internal static class PluginUiRenderer
         if (props["disabled"] is JsonValue dis && dis.TryGetValue(out bool isDisabled) && isDisabled)
             input.IsEnabled = false;
         input.KeyDown += Input_KeyDown;
+        InputStates.Add(
+            input,
+            new InputState
+            {
+                ChangeHandler = onChange,
+                Initial = initial,
+                Sent = initial,
+            }
+        );
         if (onChange != null)
         {
-            PendingChangeInputs[input] = (onChange, initial);
             input.LostFocus += Input_LostFocus;
+            input.Loaded += Input_Loaded;
             input.Unloaded += Input_Unloaded;
         }
         return input;
@@ -633,8 +761,8 @@ internal static class PluginUiRenderer
     {
         double min = ReadDouble(props, "min", 0);
         double max = ReadDouble(props, "max", 100);
-        if (max <= min)
-            max = min + 100;
+        if (max < min)
+            (min, max) = (max, min);
         double step = ReadDouble(props, "step", 1);
         double val = Math.Clamp(ReadDouble(props, "value", min), min, max);
         string label = props["label"]?.ToString() ?? "";
@@ -647,6 +775,7 @@ internal static class PluginUiRenderer
             IsSnapToTickEnabled = step > 0,
             VerticalAlignment = VerticalAlignment.Center,
             Tag = Handler(props, "onChange"),
+            IsEnabled = !ReadBool(props, "disabled"),
         };
         System.Windows.Controls.TextBlock readout = new()
         {
@@ -692,6 +821,7 @@ internal static class PluginUiRenderer
             Margin = new Thickness(0, 0, 6, 6),
             MinWidth = 140,
             Tag = Handler(props, "onChange"),
+            IsEnabled = !ReadBool(props, "disabled"),
         };
         string selected = props["selected"]?.ToString() ?? props["value"]?.ToString() ?? "";
         int selectedIdx = -1;
@@ -872,6 +1002,8 @@ internal static class PluginUiRenderer
 
     private static void ApplyCommonProps(FrameworkElement element, JsonObject props)
     {
+        if (props["key"]?.ToString() is { Length: > 0 } key)
+            element.Uid = key;
         if (props["hitTestVisible"] is JsonValue htv && htv.TryGetValue(out bool hitTest))
             element.IsHitTestVisible = hitTest;
         if (props["tooltip"]?.ToString() is { Length: > 0 } tip)
@@ -988,28 +1120,23 @@ internal static class PluginUiRenderer
         thickness = default;
         if (node == null)
             return false;
-        if (node is JsonValue val && val.TryGetValue(out double uniform))
-        {
-            thickness = new Thickness(uniform);
-            return true;
-        }
         string[] parts = node.ToString().Split(new[] { ',', ' ' }, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 1 && double.TryParse(parts[0], out double u))
+        if (parts.Length == 1 && TryParseNumber(parts[0], out double u))
         {
             thickness = new Thickness(u);
             return true;
         }
-        if (parts.Length == 2 && double.TryParse(parts[0], out double h) && double.TryParse(parts[1], out double v))
+        if (parts.Length == 2 && TryParseNumber(parts[0], out double h) && TryParseNumber(parts[1], out double v))
         {
             thickness = new Thickness(h, v, h, v);
             return true;
         }
         if (
             parts.Length == 4
-            && double.TryParse(parts[0], out double l)
-            && double.TryParse(parts[1], out double t)
-            && double.TryParse(parts[2], out double r)
-            && double.TryParse(parts[3], out double b)
+            && TryParseNumber(parts[0], out double l)
+            && TryParseNumber(parts[1], out double t)
+            && TryParseNumber(parts[2], out double r)
+            && TryParseNumber(parts[3], out double b)
         )
         {
             thickness = new Thickness(l, t, r, b);
@@ -1026,33 +1153,18 @@ internal static class PluginUiRenderer
         return string.Concat(children.Select(child => child is JsonValue text ? text.ToString() : ""));
     }
 
-    private static double ReadDouble(JsonObject? props, string key, double fallback)
-    {
-        if (props?[key] is JsonValue val)
-        {
-            if (val.TryGetValue(out double d) && double.IsFinite(d))
-                return d;
-            if (val.TryGetValue(out int i))
-                return i;
-            if (double.TryParse(val.ToString(), out double parsed) && double.IsFinite(parsed))
-                return parsed;
-        }
-        return fallback;
-    }
+    private static bool TryParseNumber(string text, out double number) =>
+        double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out number) && double.IsFinite(number);
 
-    private static int ReadInt(JsonObject? props, string key, int fallback)
-    {
-        if (props?[key] is JsonValue val)
-        {
-            if (val.TryGetValue(out int i))
-                return i;
-            if (val.TryGetValue(out double d) && double.IsFinite(d))
-                return (int)d;
-            if (int.TryParse(val.ToString(), out int parsed))
-                return parsed;
-        }
-        return fallback;
-    }
+    private static bool ReadBool(JsonObject props, string key) => props[key] is JsonValue flag && flag.TryGetValue(out bool on) && on;
+
+    private static double ReadDouble(JsonObject? props, string key, double fallback) =>
+        props?[key] is JsonValue value && TryParseNumber(value.ToString(), out double number) ? number : fallback;
+
+    private static int ReadInt(JsonObject? props, string key, int fallback) =>
+        props?[key] is JsonValue value && TryParseNumber(value.ToString(), out double number)
+            ? (int)Math.Clamp(number, int.MinValue, int.MaxValue)
+            : fallback;
 
     private static string? Handler(JsonObject props, string name) => (props[name] as JsonObject)?["$handler"]?.ToString();
 
@@ -1089,29 +1201,34 @@ internal static class PluginUiRenderer
         if (e.Key == Key.Enter && sender is Wpf.Ui.Controls.TextBox { AcceptsReturn: false, Tag: string handler } input)
         {
             string text = input.Text ?? "";
-            if (PendingChangeInputs.ContainsKey(input))
-                PendingChangeInputs[input] = (handler, text);
+            if (InputStates.TryGetValue(input, out InputState? state))
+            {
+                if (state.ChangeHandler == handler)
+                    state.Sent = text;
+                else
+                    SendChange(input);
+                state.Submitted = text;
+            }
             PluginHost.InvokeHandler(handler, JsonValue.Create(text));
         }
     }
 
     private static void Input_LostFocus(object sender, RoutedEventArgs e)
     {
-        if (sender is Wpf.Ui.Controls.TextBox input && PendingChangeInputs.TryGetValue(input, out (string Handler, string Sent) entry))
-        {
-            string current = input.Text ?? "";
-            if (!string.Equals(current, entry.Sent, StringComparison.Ordinal))
-            {
-                PendingChangeInputs[input] = (entry.Handler, current);
-                PluginHost.InvokeHandler(entry.Handler, JsonValue.Create(current));
-            }
-        }
+        if (sender is Wpf.Ui.Controls.TextBox input)
+            SendChange(input);
+    }
+
+    private static void Input_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is Wpf.Ui.Controls.TextBox input)
+            LiveInputs.Add(input);
     }
 
     private static void Input_Unloaded(object sender, RoutedEventArgs e)
     {
         if (sender is Wpf.Ui.Controls.TextBox input)
-            PendingChangeInputs.Remove(input);
+            LiveInputs.Remove(input);
     }
 
     private static void Slider_Released(object sender, MouseButtonEventArgs e)
@@ -1122,6 +1239,8 @@ internal static class PluginUiRenderer
 
     private static void Slider_KeyUp(object sender, KeyEventArgs e)
     {
+        if (e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down or Key.PageUp or Key.PageDown or Key.Home or Key.End))
+            return;
         if (sender is Slider { Tag: string handler } slider)
             PluginHost.InvokeHandler(handler, JsonValue.Create(slider.Value));
     }

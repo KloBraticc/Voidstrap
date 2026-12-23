@@ -1103,10 +1103,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             DispatcherPriority.Loaded,
             new Action(() =>
             {
-                Voidstrap.Integrations.Plugins.PluginHost.Invoke(
-                    "page.navigate",
-                    new System.Text.Json.Nodes.JsonObject { ["page"] = DescribePage(content) }
-                );
+                System.Text.Json.Nodes.JsonObject navigated = new() { ["page"] = DescribePage(content) };
+                _ = Task.Run(() => Voidstrap.Integrations.Plugins.PluginHost.Invoke("page.navigate", navigated));
                 Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
             })
         );
@@ -1376,6 +1374,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             });
         if (generation != _modBannerRenderGeneration || Dispatcher.HasShutdownStarted)
             return;
+        Dictionary<string, UIElement> previous = ModTopBannerHost
+            .Children.OfType<Border>()
+            .Concat(ModBottomBannerHost.Children.OfType<Border>())
+            .Where(container => container.Tag is string)
+            .ToDictionary(container => (string)container.Tag, container => container.Child);
         ModTopBannerHost.Children.Clear();
         ModBottomBannerHost.Children.Clear();
         foreach (var (banner, tree) in rendered)
@@ -1385,7 +1388,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             try
             {
                 string dir = System.IO.Path.Combine(Paths.Plugins, banner.Plugin);
-                UIElement? built = Voidstrap.Integrations.Plugins.PluginUiRenderer.BuildTree(tree, dir);
+                UIElement? built = Voidstrap.Integrations.Plugins.PluginUiRenderer.BuildTree(
+                    tree,
+                    dir,
+                    previous.GetValueOrDefault(banner.Plugin + "|" + banner.Id)
+                );
                 if (built != null)
                 {
                     Border container = new Border
@@ -1394,6 +1401,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                         Margin = new Thickness(0, 0, 0, 6),
                         CornerRadius = new CornerRadius(6),
                         BorderThickness = new Thickness(1),
+                        Tag = banner.Plugin + "|" + banner.Id,
                         Child = built,
                     };
                     container.SetResourceReference(Border.BackgroundProperty, "CardBackgroundFillColorDefaultBrush");
@@ -1445,14 +1453,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                         || string.Equals(p.Key, rest, StringComparison.OrdinalIgnoreCase)
                     );
                 if (menuMatch != null)
-                    match = new Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo(
-                        menuMatch.Plugin,
-                        menuMatch.Id,
-                        menuMatch.Key,
-                        menuMatch.Title,
-                        "Core",
-                        menuMatch.Icon
-                    );
+                    match = ToPageInfo(menuMatch);
             }
             if (match != null)
             {
@@ -1746,10 +1747,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         if (IsLoaded)
         {
-            if (RootFrame?.Content is Pages.ModCustomPage activeModPage && !items.ContainsKey(activeModPage.PageKey))
-            {
-                RootNavigation.Navigate(typeof(HomePage));
-            }
+            LeaveRemovedModPage();
             SynchronizeCurrentSidebarSelection();
             PopulateTopSearch();
         }
@@ -2621,6 +2619,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         if (ModPagesMenuButton == null || ModPagesMenuPanel == null)
             return;
+        if (IsLoaded)
+            LeaveRemovedModPage();
         IReadOnlyList<Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry> entries =
             Voidstrap.Integrations.Plugins.PluginModPages.GetEntries();
         ModPagesMenuButton.Visibility = entries.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -2663,16 +2663,27 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         if (sender is FrameworkElement { Tag: Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry entry })
-            OpenModCustomPage(
-                new Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo(
-                    entry.Plugin,
-                    entry.Id,
-                    entry.Key,
-                    entry.Title,
-                    "Core",
-                    entry.Icon
-                )
-            );
+            OpenModCustomPage(ToPageInfo(entry));
+    }
+
+    private static Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo ToPageInfo(Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry entry) =>
+        new(entry.Plugin, entry.Id, entry.Key, entry.Title, "Core", entry.Icon);
+
+    private void LeaveRemovedModPage()
+    {
+        if (RootFrame?.Content is not Pages.ModCustomPage active || Voidstrap.Integrations.Plugins.PluginHost.IsReplacingMods)
+            return;
+        Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo? current =
+            Voidstrap.Integrations.Plugins.PluginSidebar.GetModPages().FirstOrDefault(page => page.Key == active.PageKey)
+            ?? Voidstrap
+                .Integrations.Plugins.PluginModPages.GetEntries()
+                .Where(entry => entry.Key == active.PageKey && !entry.IsAction)
+                .Select(ToPageInfo)
+                .FirstOrDefault();
+        if (current == null)
+            RootNavigation.Navigate(typeof(HomePage));
+        else if (!active.IsCurrent(current))
+            active.UpdateDefinition(current);
     }
 
     private void OnModPagesChanged()

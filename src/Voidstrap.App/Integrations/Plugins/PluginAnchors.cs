@@ -273,7 +273,7 @@ internal static class PluginAnchors
     private static void ApplyGridPlacement(Attached item, Grid grid)
     {
         ContentControl host = item.Host!;
-        if (item.DirectGridTarget && host.Content is Canvas)
+        if (item.DirectGridTarget && IsCanvas(host.Content))
         {
             host.Margin = new Thickness(0);
             host.HorizontalAlignment = HorizontalAlignment.Stretch;
@@ -301,40 +301,45 @@ internal static class PluginAnchors
             Grid.SetRowSpan(host, Math.Max(1, grid.RowDefinitions.Count));
             return;
         }
-        if (item.DirectGridTarget || item.Row != null || host.Content is Canvas)
+        if (item.DirectGridTarget || item.Row != null || IsCanvas(host.Content))
         {
-            if (grid.RowDefinitions.Count == 0)
-                grid.RowDefinitions.Add(new RowDefinition());
-            UIElement? child = item.Sibling;
-            int row = item.Placement switch
-            {
-                "start" => 0,
-                "end" => grid.RowDefinitions.Count,
-                "before" => child != null && !item.DirectGridTarget ? Grid.GetRow(child) : 0,
-                _ => child != null && !item.DirectGridTarget ? Grid.GetRow(child) + Grid.GetRowSpan(child) : grid.RowDefinitions.Count,
-            };
-            row = Math.Clamp(row, 0, grid.RowDefinitions.Count);
-            foreach (UIElement existing in grid.Children)
-            {
-                if (ReferenceEquals(existing, host))
-                    continue;
-                int existingRow = Grid.GetRow(existing);
-                if (existingRow >= row)
-                    Grid.SetRow(existing, existingRow + 1);
-                else if (existingRow + Grid.GetRowSpan(existing) > row)
-                    Grid.SetRowSpan(existing, Grid.GetRowSpan(existing) + 1);
-            }
             if (item.Row == null)
-            {
-                item.Row = new RowDefinition { Height = GridLength.Auto };
-                grid.RowDefinitions.Insert(row, item.Row);
-            }
-            Grid.SetRow(host, grid.RowDefinitions.IndexOf(item.Row));
+                InsertRow(item, grid);
+            Grid.SetRow(host, grid.RowDefinitions.IndexOf(item.Row!));
             Grid.SetColumn(host, 0);
             Grid.SetColumnSpan(host, Math.Max(1, grid.ColumnDefinitions.Count));
             host.HorizontalAlignment = HorizontalAlignment.Stretch;
         }
     }
+
+    private static void InsertRow(Attached item, Grid grid)
+    {
+        if (grid.RowDefinitions.Count == 0)
+            grid.RowDefinitions.Add(new RowDefinition());
+        UIElement? child = item.Sibling;
+        int row = item.Placement switch
+        {
+            "start" => 0,
+            "end" => grid.RowDefinitions.Count,
+            "before" => child != null && !item.DirectGridTarget ? Grid.GetRow(child) : 0,
+            _ => child != null && !item.DirectGridTarget ? Grid.GetRow(child) + Grid.GetRowSpan(child) : grid.RowDefinitions.Count,
+        };
+        row = Math.Clamp(row, 0, grid.RowDefinitions.Count);
+        foreach (UIElement existing in grid.Children)
+        {
+            if (ReferenceEquals(existing, item.Host))
+                continue;
+            int existingRow = Grid.GetRow(existing);
+            if (existingRow >= row)
+                Grid.SetRow(existing, existingRow + 1);
+            else if (existingRow + Grid.GetRowSpan(existing) > row)
+                Grid.SetRowSpan(existing, Grid.GetRowSpan(existing) + 1);
+        }
+        item.Row = new RowDefinition { Height = GridLength.Auto };
+        grid.RowDefinitions.Insert(row, item.Row);
+    }
+
+    private static bool IsCanvas(object? content) => content is Canvas or Border { Child: Canvas };
 
     private static void Render(Attached item)
     {
@@ -370,7 +375,7 @@ internal static class PluginAnchors
                         {
                             if (!ReferenceEquals(item.Host, host))
                                 return;
-                            item.Host.Content = tree == null ? null : PluginUiRenderer.BuildTree(tree, dir);
+                            item.Host.Content = tree == null ? null : PluginUiRenderer.BuildTree(tree, dir, item.Host.Content as UIElement);
                             if (item.Host.Parent is Grid hostGrid)
                                 ApplyGridPlacement(item, hostGrid);
                             if (item.Host.Content is UIElement elem && !elem.IsHitTestVisible)
@@ -379,24 +384,8 @@ internal static class PluginAnchors
                                 item.Host.IsHitTestVisible = false;
                             else
                                 item.Host.IsHitTestVisible = true;
-                            if (item.Host.Parent is Canvas)
-                            {
-                                if (item.Host.Content is FrameworkElement fe)
-                                {
-                                    double l = Canvas.GetLeft(fe);
-                                    if (!double.IsNaN(l))
-                                        Canvas.SetLeft(item.Host, l);
-                                    double t2 = Canvas.GetTop(fe);
-                                    if (!double.IsNaN(t2))
-                                        Canvas.SetTop(item.Host, t2);
-                                    double r = Canvas.GetRight(fe);
-                                    if (!double.IsNaN(r))
-                                        Canvas.SetRight(item.Host, r);
-                                    double b = Canvas.GetBottom(fe);
-                                    if (!double.IsNaN(b))
-                                        Canvas.SetBottom(item.Host, b);
-                                }
-                            }
+                            if (item.Host.Parent is Canvas && item.Host.Content is FrameworkElement placed)
+                                CopyCanvasPosition(placed, item.Host);
                         }
                         catch (Exception ex)
                         {
@@ -411,6 +400,18 @@ internal static class PluginAnchors
                     })
                 );
             });
+    }
+
+    private static void CopyCanvasPosition(FrameworkElement from, FrameworkElement to)
+    {
+        double left = Canvas.GetLeft(from);
+        double top = Canvas.GetTop(from);
+        double right = Canvas.GetRight(from);
+        double bottom = Canvas.GetBottom(from);
+        Canvas.SetLeft(to, double.IsNaN(left) && double.IsNaN(right) ? 0 : left);
+        Canvas.SetTop(to, double.IsNaN(top) && double.IsNaN(bottom) ? 0 : top);
+        Canvas.SetRight(to, right);
+        Canvas.SetBottom(to, bottom);
     }
 
     private static void Remove(Attached item)

@@ -106,7 +106,10 @@ internal static class PluginFiles
         string root = RootOf(mod);
         Directory.CreateDirectory(root);
         FileInfo[] existing = new DirectoryInfo(root).GetFiles("*", SearchOption.AllDirectories);
-        if (existing.Length >= MaxFiles || existing.Sum(file => file.Length) + bytes.Length > MaxTotalBytes)
+        FileInfo? replaced = existing.FirstOrDefault(file => string.Equals(file.FullName, path, Paths.PathComparison));
+        int count = existing.Length + (replaced == null ? 1 : 0);
+        long total = existing.Sum(file => file.Length) - (replaced?.Length ?? 0) + bytes.Length;
+        if (count > MaxFiles || total > MaxTotalBytes)
             throw new InvalidOperationException("this mod's folder is full, the limit is 256 MB and 4096 files");
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllBytes(path, bytes);

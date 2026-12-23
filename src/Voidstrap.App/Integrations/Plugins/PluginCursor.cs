@@ -193,6 +193,33 @@ public static class PluginCursor
         };
     }
 
+    private static Task _dispatched = Task.CompletedTask;
+
+    private static JsonObject LockedSnapshot()
+    {
+        lock (Gate)
+            return Snapshot();
+    }
+
+    private static void Dispatch(string eventName)
+    {
+        JsonObject snapshot = LockedSnapshot();
+        lock (Gate)
+            _dispatched = _dispatched.ContinueWith(_ => InvokeSafely(eventName, snapshot), TaskScheduler.Default);
+    }
+
+    private static void InvokeSafely(string eventName, JsonObject snapshot)
+    {
+        try
+        {
+            PluginHost.Invoke(eventName, snapshot);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine("PluginCursor::InvokeSafely", ex.Message);
+        }
+    }
+
     private static void OnWindowMouseMove(object sender, MouseEventArgs e)
     {
         if (sender is not Window window)
@@ -258,7 +285,7 @@ public static class PluginCursor
         UpdateState(window, pos, true, button);
 
         if (_hasDownHook)
-            PluginHost.Invoke("cursor.down", Snapshot());
+            Dispatch("cursor.down");
     }
 
     private static void OnWindowMouseUp(object sender, MouseButtonEventArgs e)
@@ -277,7 +304,7 @@ public static class PluginCursor
         UpdateState(window, pos, false, button);
 
         if (_hasUpHook)
-            PluginHost.Invoke("cursor.up", Snapshot());
+            Dispatch("cursor.up");
     }
 
     private static void OnWindowMouseEnter(object sender, MouseEventArgs e)
@@ -289,7 +316,7 @@ public static class PluginCursor
         UpdateState(window, pos, e.LeftButton == MouseButtonState.Pressed, ResolveButton(e.LeftButton, e.RightButton, e.MiddleButton));
 
         if (_hasEnterHook)
-            PluginHost.Invoke("cursor.enter", Snapshot());
+            Dispatch("cursor.enter");
     }
 
     private static void OnWindowMouseLeave(object sender, MouseEventArgs e)
@@ -303,7 +330,7 @@ public static class PluginCursor
         }
 
         if (_hasLeaveHook)
-            PluginHost.Invoke("cursor.leave", Snapshot());
+            Dispatch("cursor.leave");
     }
 
     private static void OnWindowMouseWheel(object sender, MouseWheelEventArgs e)
@@ -323,7 +350,7 @@ public static class PluginCursor
         if (Interlocked.CompareExchange(ref _scrollInFlight, 1, 0) != 0)
             return;
         _lastScrollDispatched = now;
-        JsonObject snapshot = Snapshot();
+        JsonObject snapshot = LockedSnapshot();
         snapshot["delta"] = e.Delta;
         _ = Task.Run(() =>
         {

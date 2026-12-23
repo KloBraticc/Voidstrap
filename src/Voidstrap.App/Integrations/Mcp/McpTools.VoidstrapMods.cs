@@ -355,8 +355,8 @@ public static partial class McpTools
                         );
                     if (content.Length > MaxModFileBytes)
                         return new McpToolResult("Mod files are limited to 512 KB.", true);
-                    string? before = File.Exists(path) ? File.ReadAllText(path) : null;
-                    if (before == content)
+                    byte[]? before = File.Exists(path) ? File.ReadAllBytes(path) : null;
+                    if (before != null && File.ReadAllText(path) == content)
                         return new McpToolResult("The mod file already has these contents. No files were changed.");
                     Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                     File.WriteAllText(path, content);
@@ -367,7 +367,7 @@ public static partial class McpTools
                             if (before == null)
                                 File.Delete(path);
                             else
-                                File.WriteAllText(path, before);
+                                File.WriteAllBytes(path, before);
                         }
                     );
                     return new McpToolResult("Wrote " + mod + "/" + relative.Replace('\\', '/') + ". Call validate, then test, then reload.");
@@ -377,14 +377,14 @@ public static partial class McpTools
                     string? path = ModFilePath(folder, McpArgs.Trimmed(args, "path"));
                     if (path == null || !File.Exists(path))
                         return new McpToolResult("That file does not exist in the mod.", true);
-                    string before = File.ReadAllText(path);
+                    byte[] before = File.ReadAllBytes(path);
                     File.Delete(path);
                     PushUndo(
                         "delete " + mod + " file",
                         () =>
                         {
                             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                            File.WriteAllText(path, before);
+                            File.WriteAllBytes(path, before);
                         }
                     );
                     return new McpToolResult("Deleted the file.");
@@ -509,7 +509,7 @@ public static partial class McpTools
                 }
             default:
                 return new McpToolResult(
-                    "Unknown action. Use list, guide, ui_tree, types, files, read_file, write_file, delete_file, delete_mod, validate, test, reload, enable, disable, problems, preflight, library_search, library_install, or publish.",
+                    "Unknown action. Use list, guide, ui_map, ui_tree, types, files, read_file, write_file, delete_file, delete_mod, validate, test, reload, enable, disable, problems, preflight, library_search, library_install, or publish.",
                     true
                 );
         }

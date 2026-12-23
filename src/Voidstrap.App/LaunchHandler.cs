@@ -586,6 +586,7 @@ public static class LaunchHandler
             StartPlayerBesideSettings();
             return;
         }
+        Voidstrap.Integrations.Plugins.PluginHost.WaitForFirstLoad();
         if (
             Voidstrap.Integrations.Plugins.PluginHost.Invoke(
                 "roblox.launch",
