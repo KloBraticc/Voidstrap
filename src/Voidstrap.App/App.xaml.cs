@@ -44,7 +44,7 @@ public partial class App : Application
 
     internal const string ManagerSmoothiePosterUri = "pack://application:,,,/Resources/SmoothiePoster.jpg";
 
-    public static readonly bool RiShadeAvailable = Voidstrap.Utility.Platform.UsesLinuxHost;
+    public static readonly bool RiShadeAvailable = false;
 
     public static readonly bool LinuxReShadeAvailable = false;
 
