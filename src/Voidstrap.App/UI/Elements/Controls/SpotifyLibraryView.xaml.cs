@@ -377,18 +377,12 @@ public partial class SpotifyLibraryView : UserControl
         {
             _nowImage = state.Image;
             string? imageUrl = state.Image;
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                BitmapSource? image = string.IsNullOrWhiteSpace(imageUrl)
-                    ? null
-                    : await Voidstrap.Utility.AppImage.LoadAsync(imageUrl, 160);
-                if (_nowImage == imageUrl)
-                    NowImage.Source = image;
-            }
-            else
-            {
-                NowImage.Source = Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new BitmapImage(uri) : null;
-            }
+            BitmapSource? image =
+                Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps
+                    ? await Voidstrap.Utility.DynamicRenderSystem.LoadWebImageAsync(uri.AbsoluteUri, 160)
+                    : null;
+            if (_nowImage == imageUrl)
+                NowImage.Source = image;
         }
     }
 

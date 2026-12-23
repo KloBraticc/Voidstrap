@@ -21,7 +21,7 @@
             <DockPanel>
               <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
                 <Grid Width="40" Height="40" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                  <Image Source="{Binding IconUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding IconUrl}" Visibility="{Binding IconUrl, Converter={StaticResource TextToVisibility}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
+                  <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" Visibility="{Binding IconUrl, Converter={StaticResource TextToVisibility}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
                 </Grid>
                 <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                   <TextBlock FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
@@ -29,7 +29,7 @@
                 </StackPanel>
               </DockPanel>
               <Grid util:RoundedClip.Radius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                <Image Source="{Binding ThumbnailUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding ThumbnailUrl}" Visibility="{Binding ThumbnailUrl, Converter={StaticResource TextToVisibility}}" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
+                <Image util:DynamicRenderSystem.LazyImageSource="{Binding ThumbnailUrl}" Visibility="{Binding ThumbnailUrl, Converter={StaticResource TextToVisibility}}" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
               </Grid>
             </DockPanel>
           </ControlTemplate>

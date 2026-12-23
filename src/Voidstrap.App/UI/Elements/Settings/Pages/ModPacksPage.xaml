@@ -260,7 +260,7 @@
                           <Border.Clip>
                             <RectangleGeometry Rect="0,0,40,40" RadiusX="6" RadiusY="6" />
                           </Border.Clip>
-                          <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" Source="{Binding Author.AvatarUrl}" />
+                          <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Author.AvatarUrl}" />
                         </Border>
                         <StackPanel Grid.Column="1">
                           <TextBlock TextWrapping="Wrap">
@@ -339,7 +339,7 @@
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Border Width="42" Height="42" Margin="0,0,10,0" CornerRadius="6" ClipToBounds="True" util:RoundedClip.Radius="6" Background="{DynamicResource ControlFillColorDefaultBrush}">
-              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" Source="{Binding SelectedMod.Submitter.AvatarUrl}" />
+              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedMod.Submitter.AvatarUrl}" />
             </Border>
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
               <TextBlock FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding SelectedMod.Submitter.Name}" />

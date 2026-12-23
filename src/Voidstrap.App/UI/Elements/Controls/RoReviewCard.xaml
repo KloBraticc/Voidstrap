@@ -49,7 +49,7 @@
             </Style>
           </ui:SymbolIcon.Style>
         </ui:SymbolIcon>
-        <Image x:Name="AvatarImage" Source="{Binding AvatarUrl, Mode=OneWay, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding AvatarUrl, Mode=OneWay}" Visibility="{Binding AvatarUrl, Mode=OneWay, Converter={StaticResource TextToVisibility}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
+        <Image x:Name="AvatarImage" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarUrl, Mode=OneWay}" Visibility="{Binding AvatarUrl, Mode=OneWay, Converter={StaticResource TextToVisibility}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
           <Image.Clip>
             <EllipseGeometry Center="18,18" RadiusX="18" RadiusY="18" />
           </Image.Clip>

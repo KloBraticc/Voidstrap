@@ -83,7 +83,6 @@
         <Setter Property="DataGrid.CanUserResizeColumns" Value="True" />
       </Style>
       <converters:StringFormatConverter x:Key="StringFormatConverter" />
-      <converters:WindowsOnlyImageSourceConverter x:Key="WindowsOnlyImageSourceConverter" />
       <converters:StatusLineConverter x:Key="StatusLineConverter" />
       <converters:RangeConverter x:Key="RangeConverter" />
       <converters:EnumNameConverter x:Key="EnumNameConverter" />

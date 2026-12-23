@@ -48,13 +48,6 @@ namespace Voidstrap.Utility
             new PropertyMetadata(null, OnLazyImageSourceChanged)
         );
 
-        public static readonly DependencyProperty LinuxImageSourceProperty = DependencyProperty.RegisterAttached(
-            "LinuxImageSource",
-            typeof(string),
-            typeof(DynamicRenderSystem),
-            new PropertyMetadata(null, OnLinuxImageSourceChanged)
-        );
-
         public static readonly DependencyProperty LinuxImageBrushSourceProperty = DependencyProperty.RegisterAttached(
             "LinuxImageBrushSource",
             typeof(string),
@@ -430,10 +423,6 @@ namespace Voidstrap.Utility
 
         public static string GetLazyImageSource(DependencyObject element) => (string)element.GetValue(LazyImageSourceProperty);
 
-        public static void SetLinuxImageSource(DependencyObject element, string value) => element.SetValue(LinuxImageSourceProperty, value);
-
-        public static string GetLinuxImageSource(DependencyObject element) => (string)element.GetValue(LinuxImageSourceProperty);
-
         public static void SetLinuxImageBrushSource(DependencyObject element, string value) =>
             element.SetValue(LinuxImageBrushSourceProperty, value);
 
@@ -442,63 +431,6 @@ namespace Voidstrap.Utility
         public static void SetLinuxImageBytes(DependencyObject element, object? value) => element.SetValue(LinuxImageBytesProperty, value);
 
         public static object? GetLinuxImageBytes(DependencyObject element) => element.GetValue(LinuxImageBytesProperty);
-
-        private static void OnLinuxImageSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-        {
-            if (!Platform.UsesPortableUi || d is not Image image)
-                return;
-            string? uri = e.NewValue as string;
-            LinuxImageState state = LinuxImageStates.GetOrCreateValue(image);
-            CancelLinuxImageLoad(state);
-            int generation = ++state.Generation;
-            if (string.IsNullOrWhiteSpace(uri))
-                return;
-            state.Cancellation = new CancellationTokenSource();
-            _ = LoadLinuxImageSourceAsync(image, state, uri, LinuxDecodeWidthFor(image), generation, state.Cancellation.Token);
-        }
-
-        private static async Task LoadLinuxImageSourceAsync(
-            Image image,
-            LinuxImageState state,
-            string uri,
-            int decodeWidth,
-            int generation,
-            CancellationToken token
-        )
-        {
-            try
-            {
-                BitmapSource? decoded = await AppImage.LoadAsync(uri, decodeWidth, token).ConfigureAwait(false);
-                if (
-                    decoded == null
-                    || token.IsCancellationRequested
-                    || image.Dispatcher.HasShutdownStarted
-                    || image.Dispatcher.HasShutdownFinished
-                )
-                    return;
-                await image.Dispatcher.InvokeAsync(
-                    () =>
-                    {
-                        if (
-                            state.Generation == generation
-                            && !token.IsCancellationRequested
-                            && string.Equals(GetLinuxImageSource(image), uri, StringComparison.Ordinal)
-                        )
-                            image.Source = decoded;
-                    },
-                    DispatcherPriority.Background,
-                    token
-                );
-            }
-            catch (OperationCanceledException) { }
-            catch (Exception ex)
-            {
-                App.Logger?.WriteLine(
-                    "DynamicRenderSystem::LinuxImageSource",
-                    "Image load failed for " + uri + ": " + ex.Message.Split('\n')[0]
-                );
-            }
-        }
 
         private static void OnLinuxImageBrushSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {

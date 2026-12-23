@@ -1,4 +1,4 @@
-﻿<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.ContextMenu.ServerHistory" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Voidstrap.UI.Elements.ContextMenu" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels.ContextMenu" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:enums="clr-namespace:Voidstrap.Enums" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:appUi="clr-namespace:Voidstrap.UI" Title="{resources:Loc ContextMenu_GameHistory_Title}" MinWidth="640" MinHeight="420" Width="820" Height="600" ExtendsContentIntoTitleBar="True" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+﻿<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.ContextMenu.ServerHistory" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Voidstrap.UI.Elements.ContextMenu" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels.ContextMenu" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:enums="clr-namespace:Voidstrap.Enums" xmlns:util="clr-namespace:Voidstrap.Utility" Title="{resources:Loc ContextMenu_GameHistory_Title}" MinWidth="640" MinHeight="420" Width="820" Height="600" ExtendsContentIntoTitleBar="True" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
   <Window.InputBindings>
     <KeyBinding Key="Escape" Command="{Binding CloseWindowCommand}" />
   </Window.InputBindings>
@@ -102,10 +102,7 @@
             </Grid.ColumnDefinitions>
             <Border Width="80" Height="80" VerticalAlignment="Top" CornerRadius="8" ClipToBounds="True" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
               <Grid>
-                <Grid.Background>
-                  <ImageBrush Stretch="UniformToFill" ImageSource="{Binding UniverseDetails.Thumbnail.ImageUrl, Converter={StaticResource WindowsOnlyImageSourceConverter}, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
-                </Grid.Background>
-                <Image util:DynamicRenderSystem.LinuxImageSource="{Binding UniverseDetails.Thumbnail.ImageUrl}" Stretch="UniformToFill" Visibility="{x:Static appUi:PlatformFeatureVisibility.PortableImages}" />
+                <Image util:DynamicRenderSystem.LazyImageSource="{Binding UniverseDetails.Thumbnail.ImageUrl}" Stretch="UniformToFill" />
               </Grid>
             </Border>
             <StackPanel Grid.Column="1" Margin="16,0,12,0" VerticalAlignment="Center">

@@ -77,7 +77,7 @@
                   <DataTemplate>
                     <StackPanel Width="58" Margin="0,0,6,0" Background="Transparent" ToolTip="{Binding ToolTipText, Mode=OneWay}">
                       <Border Width="40" Height="40" HorizontalAlignment="Center" CornerRadius="8" ClipToBounds="True" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                        <Image Width="40" Height="40" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding HeadshotUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding HeadshotUrl}" />
+                        <Image Width="40" Height="40" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding HeadshotUrl}" />
                       </Border>
                       <TextBlock Margin="0,4,0,0" MaxWidth="58" HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="11" FontWeight="SemiBold" Text="{Binding Label, Mode=OneWay}" />
                     </StackPanel>

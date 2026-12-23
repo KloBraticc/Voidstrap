@@ -92,7 +92,7 @@
         <DataGridTemplateColumn Header="{resources:Loc Menu_Appearance_Icon_Title}" Width="64">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate>
-              <Image Width="48" Height="48" Stretch="UniformToFill" Margin="4" ClipToBounds="True" Source="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding IconUrl}" />
+              <Image Width="48" Height="48" Stretch="UniformToFill" Margin="4" ClipToBounds="True" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>
         </DataGridTemplateColumn>

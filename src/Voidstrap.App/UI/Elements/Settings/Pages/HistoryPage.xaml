@@ -63,7 +63,7 @@
                   <Border Height="112" CornerRadius="8,8,0,0" ClipToBounds="True" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
                     <Grid>
                       <ui:SymbolIcon Symbol="Games28" FontSize="30" Opacity="0.4" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                      <Image Stretch="UniformToFill" Source="{Binding ThumbnailUrl, Converter={StaticResource WindowsOnlyImageSourceConverter}, TargetNullValue={x:Null}, FallbackValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding ThumbnailUrl}">
+                      <Image Stretch="UniformToFill" util:DynamicRenderSystem.LazyImageSource="{Binding ThumbnailUrl}">
                         <FrameworkElement.Style>
                           <Style TargetType="{x:Type Image}">
                             <Setter Property="Visibility" Value="Visible" />

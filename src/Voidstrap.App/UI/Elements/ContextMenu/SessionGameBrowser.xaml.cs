@@ -718,30 +718,11 @@ public sealed class GameBrowserTile : System.ComponentModel.INotifyPropertyChang
             _thumbnailResolved = true;
             if (!Uri.TryCreate(ThumbnailUrl, UriKind.Absolute, out Uri? uri) || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
                 return null;
-            if (Voidstrap.Utility.Platform.UsesPortableUi)
-            {
-                _ = LoadPortableThumbnailAsync(uri, Dispatcher.CurrentDispatcher);
-                return _thumbnail;
-            }
-            try
-            {
-                BitmapImage image = new();
-                image.BeginInit();
-                image.UriSource = uri;
-                image.DecodePixelWidth = 320;
-                image.CacheOption = BitmapCacheOption.OnLoad;
-                image.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
-                image.EndInit();
-                _thumbnail = image;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("SessionGameBrowser", "A game thumbnail could not be loaded: " + ex.Message);
-            }
+            _ = LoadThumbnailAsync(uri, Dispatcher.CurrentDispatcher);
             return _thumbnail;
         }
     }
-    private async Task LoadPortableThumbnailAsync(Uri uri, Dispatcher dispatcher)
+    private async Task LoadThumbnailAsync(Uri uri, Dispatcher dispatcher)
     {
         try
         {

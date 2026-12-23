@@ -137,7 +137,7 @@ public partial class SessionWebBrowser : Window
                 if (!restored.IsNewTab)
                 {
                     restored.IsHibernated = true;
-                    restored.Icon = WebIcon(restored.Url);
+                    _ = LoadWebIconAsync(restored);
                 }
                 return restored;
             })
@@ -1175,26 +1175,25 @@ public partial class SessionWebBrowser : Window
     private static string HostOf(string url) =>
         Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) && uri.Host.Length > 0 ? uri.Host : "New tab";
 
-    // A site's icon for tabs that have not loaded yet, fetched in the background by the image itself
-    private ImageSource? WebIcon(string url)
+    private async Task LoadWebIconAsync(BrowserTab tab)
     {
-        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) || !IsWebAddress(url))
-            return null;
-        if (_icons.TryGetValue(uri.Host, out ImageSource? cached))
-            return cached;
+        if (!IsWebAddress(tab.Url))
+            return;
+        Uri address = new(tab.Url);
+        if (_icons.TryGetValue(address.Host, out ImageSource? cached))
+        {
+            tab.Icon = cached;
+            return;
+        }
         try
         {
-            BitmapImage image = new();
-            image.BeginInit();
-            image.UriSource = new Uri(uri.GetLeftPart(UriPartial.Authority) + "/favicon.ico");
-            image.DecodePixelWidth = 32;
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.EndInit();
-            return image;
+            ImageSource? icon = await Voidstrap.Utility.DynamicRenderSystem.LoadWebImageAsync(address.GetLeftPart(UriPartial.Authority) + "/favicon.ico", 32);
+            if (icon != null && !_closed && !tab.Closed)
+                tab.Icon ??= icon;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            return null;
+            App.Logger?.WriteLine(LogIdent, "A site icon could not be loaded: " + ex.Message);
         }
     }
 
