@@ -66,6 +66,12 @@ public sealed class GameVideoView : ContentControl
 
     private static readonly TimeSpan FirstFrameLimit = TimeSpan.FromSeconds(20);
 
+    private static readonly TimeSpan BackgroundReleaseDelay = TimeSpan.FromSeconds(30);
+
+    private DispatcherTimer? _backgroundTimer;
+
+    private bool _inBackground;
+
     private string? _playingPath;
 
     private long _videoStartTicks;
@@ -145,13 +151,87 @@ public sealed class GameVideoView : ContentControl
         if (ReferenceEquals(_hostWindow, window))
             return;
         if (_hostWindow != null)
+        {
             _hostWindow.StateChanged -= HostWindow_StateChanged;
+            _hostWindow.Activated -= HostWindow_Activated;
+            _hostWindow.Deactivated -= HostWindow_Deactivated;
+        }
+        LeaveBackground();
         _hostWindow = window;
         if (_hostWindow != null)
+        {
             _hostWindow.StateChanged += HostWindow_StateChanged;
+            _hostWindow.Activated += HostWindow_Activated;
+            _hostWindow.Deactivated += HostWindow_Deactivated;
+        }
     }
 
     private void HostWindow_StateChanged(object? sender, EventArgs e) => Restart();
+
+    private void HostWindow_Activated(object? sender, EventArgs e)
+    {
+        if (!_inBackground)
+            return;
+        LeaveBackground();
+        SetPlaying(true);
+        Restart();
+    }
+
+    private void HostWindow_Deactivated(object? sender, EventArgs e)
+    {
+        _inBackground = true;
+        SetPlaying(false);
+        _backgroundTimer ??= new DispatcherTimer(DispatcherPriority.Background) { Interval = BackgroundReleaseDelay };
+        _backgroundTimer.Stop();
+        _backgroundTimer.Tick -= BackgroundTimer_Tick;
+        _backgroundTimer.Tick += BackgroundTimer_Tick;
+        _backgroundTimer.Start();
+    }
+
+    private void BackgroundTimer_Tick(object? sender, EventArgs e)
+    {
+        StopBackgroundTimer();
+        Teardown();
+    }
+
+    private void LeaveBackground()
+    {
+        _inBackground = false;
+        StopBackgroundTimer();
+    }
+
+    private void StopBackgroundTimer()
+    {
+        if (_backgroundTimer == null)
+            return;
+        _backgroundTimer.Stop();
+        _backgroundTimer.Tick -= BackgroundTimer_Tick;
+    }
+
+    private void SetPlaying(bool playing)
+    {
+        if (_view?.CoreWebView2 is { } core)
+        {
+            _ = SetPlayingAsync(core, playing);
+        }
+        else if (!playing && _media != null)
+        {
+            StopDecoder();
+            SetVideoLoading(false);
+        }
+    }
+
+    private static async Task SetPlayingAsync(CoreWebView2 core, bool playing)
+    {
+        try
+        {
+            await core.ExecuteScriptAsync(playing ? "document.querySelector('video')?.play()" : "document.querySelector('video')?.pause()");
+        }
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The game video could not be " + (playing ? "resumed: " : "paused: ") + ex.Message);
+        }
+    }
 
     private void Control_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => Restart();
 
@@ -168,6 +248,11 @@ public sealed class GameVideoView : ContentControl
             return;
         if (!IsVisible || string.IsNullOrEmpty(VideoPath) || _hostWindow?.WindowState == System.Windows.WindowState.Minimized)
             Teardown();
+        else if (_inBackground)
+        {
+            if (_playingPath != VideoPath)
+                Teardown();
+        }
         else if (Voidstrap.Utility.Platform.UsesPortableUi || _webViewUnavailable || GpuInventory.IsVirtualMachine)
             StartPortable(VideoPath);
         else
@@ -239,14 +324,17 @@ public sealed class GameVideoView : ContentControl
     {
         if (_media != null && _playingPath == path)
             return;
-        Teardown();
-        SetVideoLoading(true);
-        _playingPath = path;
+        if (_bitmap == null || _playingPath != path)
+        {
+            Teardown();
+            SetVideoLoading(true);
+            _playingPath = path;
+            _image = new Image { Stretch = Stretch.UniformToFill, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            RenderOptions.SetBitmapScalingMode(_image, BitmapScalingMode.HighQuality);
+            Content = _image;
+        }
         _frameVersion = 0;
         _portableStarted = DateTime.UtcNow;
-        _image = new Image { Stretch = Stretch.UniformToFill, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        RenderOptions.SetBitmapScalingMode(_image, BitmapScalingMode.HighQuality);
-        Content = _image;
         _media = new HomepageBackgroundMedia(path, 30d, 960, 540);
         _frameTimer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(1000d / 30d) };
         _frameTimer.Tick += FrameTimer_Tick;
@@ -401,6 +489,8 @@ public sealed class GameVideoView : ContentControl
                 if (ReferenceEquals(_view?.CoreWebView2, sender) && VideoPath == path)
                 {
                     SetVideoLoading(false);
+                    if (_inBackground)
+                        SetPlaying(false);
                     long now = Environment.TickCount64;
                     App.Logger.WriteLine(
                         LOG_IDENT,
@@ -420,9 +510,8 @@ public sealed class GameVideoView : ContentControl
         }));
     }
 
-    private void Teardown()
+    private void StopDecoder()
     {
-        SetVideoLoading(false);
         if (_frameTimer != null)
         {
             _frameTimer.Stop();
@@ -431,6 +520,12 @@ public sealed class GameVideoView : ContentControl
         }
         _media?.Dispose();
         _media = null;
+    }
+
+    private void Teardown()
+    {
+        SetVideoLoading(false);
+        StopDecoder();
         _playingPath = null;
         _bitmap = null;
         _image = null;
