@@ -50,6 +50,12 @@ public class FastFlagManager : JsonManager<Dictionary<string, object>>
 
     public override string BackupsLocation => Paths.SavedBackups;
 
+    private static readonly TimeSpan ChangeLogDelay = TimeSpan.FromMilliseconds(600);
+
+    private readonly Dictionary<string, (string? From, string? To)> _changes = new(StringComparer.Ordinal);
+
+    private System.Threading.Timer? _changeLog;
+
     public override string FileLocation => Path.Combine(Paths.Mods, "ClientSettings", "ClientAppSettings.json");
 
     public bool Changed
@@ -142,10 +148,8 @@ public class FastFlagManager : JsonManager<Dictionary<string, object>>
     {
         if (value == null)
         {
-            if (base.Prop.Remove(key))
-            {
-                App.Logger.WriteLine("FastFlagManager::SetValue", "Deletion of '" + key + "' is pending");
-            }
+            if (base.Prop.Remove(key, out object? removed))
+                NoteChange(key, removed?.ToString() ?? string.Empty, null);
             return;
         }
         string newValue = value.ToString() ?? string.Empty;
@@ -155,13 +159,43 @@ public class FastFlagManager : JsonManager<Dictionary<string, object>>
             {
                 return;
             }
-            App.Logger.WriteLine("FastFlagManager::SetValue", $"Changing of '{key}' from '{existing}' to '{newValue}' is pending");
         }
-        else
-        {
-            App.Logger.WriteLine("FastFlagManager::SetValue", $"Setting of '{key}' to '{newValue}' is pending");
-        }
+        NoteChange(key, existing?.ToString(), newValue);
         base.Prop[key] = newValue;
+    }
+
+    private void NoteChange(string key, string? from, string? to)
+    {
+        lock (_changes)
+        {
+            if (_changes.TryGetValue(key, out (string? From, string? To) earlier))
+                from = earlier.From;
+            _changes[key] = (from, to);
+            _changeLog ??= new System.Threading.Timer(static state => ((FastFlagManager)state!).LogChanges(), this, Timeout.Infinite, Timeout.Infinite);
+            _changeLog.Change(ChangeLogDelay, Timeout.InfiniteTimeSpan);
+        }
+    }
+
+    private void LogChanges()
+    {
+        const string LOG_IDENT = "FastFlagManager::SetValue";
+        KeyValuePair<string, (string? From, string? To)>[] changes;
+        lock (_changes)
+        {
+            changes = _changes.ToArray();
+            _changes.Clear();
+        }
+        foreach ((string key, (string? from, string? to)) in changes)
+        {
+            if (from == to)
+                continue;
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                to == null ? $"Deletion of '{key}' is pending"
+                    : from == null ? $"Setting of '{key}' to '{to}' is pending"
+                    : $"Changing of '{key}' from '{from}' to '{to}' is pending"
+            );
+        }
     }
 
     public string? GetValue(string key)
@@ -229,6 +263,7 @@ public class FastFlagManager : JsonManager<Dictionary<string, object>>
 
     public override void Save()
     {
+        LogChanges();
         foreach (string key in base.Prop.Keys.ToList())
         {
             base.Prop[key] = base.Prop[key]?.ToString() ?? string.Empty;
