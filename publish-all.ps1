@@ -414,16 +414,21 @@ then run this script again.
     return $null
 }
 
-function Test-AndroidToolchain {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root 'android') -PathType Container)) { return $false }
+function Get-AndroidToolchainError {
+    $androidRoot = Join-Path $Root 'android'
+    if (-not (Test-Path -LiteralPath $androidRoot -PathType Container)) { return "The Android project folder is missing: $androidRoot" }
     try {
         $null = Resolve-AndroidJdk
         $sdk = Resolve-AndroidSdk
         $null = Resolve-ApkSigner $sdk
     } catch {
-        return $false
+        return $_.Exception.Message
     }
-    return ($null -eq (Get-AndroidKeystoreError (Get-AndroidGradlePropertiesPath)))
+    return (Get-AndroidKeystoreError (Get-AndroidGradlePropertiesPath))
+}
+
+function Test-AndroidSigningConfigured {
+    return -not [string]::IsNullOrWhiteSpace((Get-AndroidSigningProperty (Get-AndroidGradlePropertiesPath) 'voidstrap.storeFile'))
 }
 
 $script:AndroidBuild = $null
@@ -919,6 +924,49 @@ function Get-PackageFiles {
         $name = $_.Name
         @($tokens | Where-Object { $name.Contains($_) }).Count -gt 0
     })
+}
+
+function Get-ExpectedPackageNames {
+    param(
+        [Parameter(Mandatory)] [string]$Rid,
+        [Parameter(Mandatory)] [string]$Version
+    )
+
+    if ($Rid.StartsWith('osx-', [System.StringComparison]::Ordinal)) {
+        if ($IsWindowsHost -and -not $script:PackageContext.Shell.Wsl) { return @("Voidstrap-$Rid.tar.gz") }
+        if ($IsWindowsHost -or $IsLinuxHost) { return @("Voidstrap-$Rid.dmg", "Voidstrap-$Rid.tar.gz") }
+        return @("Voidstrap-$Rid.dmg", "Voidstrap-$Rid.zip")
+    }
+    $names = @("Voidstrap_${Version}_$Rid.tar.gz")
+    $architectures = switch ($Rid) {
+        'linux-x64' { @('amd64', 'x86_64') }
+        'linux-arm64' { @('arm64', 'aarch64') }
+        default { @() }
+    }
+    if ($architectures.Count -gt 0) {
+        $names += "Voidstrap_${Version}_$($architectures[0]).deb"
+        foreach ($extension in @('rpm', 'pkg.tar.zst', 'flatpak')) { $names += "Voidstrap_${Version}_$($architectures[1]).$extension" }
+        if ($appImageTool) {
+            foreach ($extension in @('AppImage', 'AppImage.zsync')) { $names += "Voidstrap_${Version}_$($architectures[1]).$extension" }
+        }
+    }
+    return $names
+}
+
+function Assert-PackagesComplete {
+    param(
+        [Parameter(Mandatory)] [AllowEmptyCollection()] [object[]]$Jobs,
+        [Parameter(Mandatory)] [string]$Version
+    )
+
+    $missing = @(foreach ($job in $Jobs) {
+        $directory = Get-PlatformOutput $job.Target.Rid
+        foreach ($name in @(Get-ExpectedPackageNames $job.Target.Rid $Version)) {
+            $file = Get-Item -LiteralPath (Join-Path $directory $name) -ErrorAction SilentlyContinue
+            if (-not $file -or $file.Length -eq 0) { $name }
+        }
+    })
+    if ($missing.Count -gt 0) { throw "These packages were not built: $($missing -join ', ')" }
 }
 
 function Test-PackageCache {
@@ -2013,6 +2061,15 @@ $FreeBSDExplicit = $Only -contains 'freebsd-x64'
 $script:FreeBSDKit = $null
 $PackageNotes = [System.Collections.Generic.List[string]]::new()
 
+if ($BuildAndroid) {
+    $androidError = Get-AndroidToolchainError
+    if ($androidError) {
+        if ($AndroidExplicit -or (Test-AndroidSigningConfigured)) { throw $androidError }
+        $BuildAndroid = $false
+        $PackageNotes.Add("Android APKs: $androidError")
+    }
+}
+
 if (@($Only | Where-Object { $_ -ne 'nix' }).Count -eq 0) {
     Update-NixPackage
     foreach ($note in $PackageNotes) {
@@ -2172,7 +2229,7 @@ if (@($Targets | Where-Object { $_.Rid.StartsWith('osx-', [System.StringComparis
     $macDiskImagesAvailable = $packagingShell -and ($packagingShell.Wsl -or $IsLinuxHost)
     $plannedPackages.Add($(if ($macDiskImagesAvailable) { 'macOS: Voidstrap.app disk images and archives' } elseif ($packagingShell) { 'macOS: Voidstrap.app archives' } else { 'macOS: plain executables' }))
 }
-if ($BuildAndroid) { $plannedPackages.Add('Android: play and direct APKs') }
+if ($BuildAndroid) { $plannedPackages.Add('Android: play and direct APKs, Play bundle') }
 if (@($Targets | Where-Object { $_.Rid.StartsWith('freebsd-', [System.StringComparison]::Ordinal) }).Count -gt 0) {
     $plannedPackages.Add($(if ($packagingShell) { 'FreeBSD: tar.gz' } else { 'FreeBSD: plain executable' }))
 }
@@ -2235,14 +2292,7 @@ try {
             $Targets = @($Targets | Where-Object { $_.Key -ne 'freebsd-x64' })
         }
     }
-    if ($BuildAndroid) {
-        if ($AndroidExplicit -or (Test-AndroidToolchain)) {
-            Start-AndroidBuild
-        } else {
-            Write-Host '  Skipping Android APKs: no Android JDK, SDK, or signing keystore is configured on this host.' -ForegroundColor DarkYellow
-            $PackageNotes.Add('Android APKs: configure the JDK, SDK and signing keystore, or run with -Only android to see the exact error.')
-        }
-    }
+    if ($BuildAndroid) { Start-AndroidBuild }
     if ($Targets.Count -gt 0) {
         Stop-ProcessesUsingPath @($Targets | ForEach-Object { $_.OutDir })
     }
@@ -2464,6 +2514,7 @@ try {
             $aurArgs = @('build/Packaging/Arch/pkgbuild.sh', $packageVersion, (Get-RootRelativePath $aurStage), (Get-RootRelativePath $x64Archive), (Get-RootRelativePath $arm64Archive), (Get-RootRelativePath (Join-Path $packageOutput 'Voidstrap_AUR_metadata.tar.gz')))
             Invoke-PackagingScript $shell 'AUR metadata' $aurArgs
         }
+        if ($glibcLinuxTargets.Count -eq 2) { Assert-FileExists $aurMetadata 'The AUR metadata archive' }
     }
     elseif ($wantAppImageOnly) {
         $appImageOutput = $LinuxOut
@@ -2478,6 +2529,12 @@ try {
                 throw 'The AppImage output is unexpectedly small.'
             }
         }
+    }
+
+    if ($shell) {
+        Assert-PackagesComplete @($jobs | Where-Object {
+            $_.PackagingStarted -and ($wantLinuxPackages -or -not $_.Target.Rid.StartsWith('linux-', [System.StringComparison]::Ordinal))
+        }) $packageVersion
     }
 
     foreach ($job in @($linuxPackageJobs) + @($macPackageJobs) + @($freeBsdPackageJobs)) {
