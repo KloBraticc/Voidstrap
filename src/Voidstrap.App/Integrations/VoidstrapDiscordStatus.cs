@@ -89,7 +89,8 @@ internal static class VoidstrapDiscordStatus
         _settleTimer = new DispatcherTimer(DispatcherPriority.Background, dispatcher) { Interval = SettleDelay };
         _settleTimer.Tick += SettleTimer_Tick;
         dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
-        _ = SuperviseAsync(_lifetime.Token);
+        CancellationToken token = _lifetime.Token;
+        _ = Task.Run(() => SuperviseAsync(token), token);
         if (window is not (Voidstrap.UI.Elements.Settings.MainWindow or Voidstrap.UI.Elements.Dialogs.LaunchMenuDialog))
             _ = LoadAccountAsync(_lifetime.Token);
     }
@@ -170,7 +171,14 @@ internal static class VoidstrapDiscordStatus
             while (!token.IsCancellationRequested)
             {
                 if (_enabled && _client == null && DateTime.UtcNow >= _retryAtUtc && DiscordIpc.TryFindPipe(out int pipe))
+                {
+                    if (Voidstrap.Utility.Platform.UsesLinuxHost && Interlocked.Exchange(ref _robloxCheckRunning, 1) == 0)
+                    {
+                        RefreshRobloxRunning();
+                        _lastRobloxCheck = DateTime.UtcNow;
+                    }
                     await dispatcher.InvokeAsync(() => CreateClient(pipe), DispatcherPriority.Background, token);
+                }
 
                 if (_enabled && _ready)
                     await dispatcher.InvokeAsync(Update, DispatcherPriority.Background, token);
@@ -194,6 +202,7 @@ internal static class VoidstrapDiscordStatus
             static () => Voidstrap.Utility.Branding.Name + " " + VoidstrapPresence.PlatformName,
             logger
         );
+        client.SkipIdenticalPresence = false;
         client.OnReady += Client_OnReady;
         client.OnError += Client_OnError;
         client.OnConnectionFailed += Client_OnConnectionFailed;
@@ -316,6 +325,7 @@ internal static class VoidstrapDiscordStatus
                 ? (
                     Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
                     || Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
+                    || IsLinuxStudioRunning()
                 )
                 : (
                     Voidstrap.Utility.Platform.IsMacOS
@@ -331,6 +341,17 @@ internal static class VoidstrapDiscordStatus
         {
             Interlocked.Exchange(ref _robloxCheckRunning, 0);
         }
+    }
+
+    private static bool IsLinuxStudioRunning()
+    {
+        if (!Voidstrap.Platform.Linux.LinuxFlatpakHost.IsSandboxed)
+            return Voidstrap.Platform.Linux.LinuxVinegarProcessProbe.HasStudioProcess();
+        using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(2));
+        return new Voidstrap.Platform.Linux.LinuxVinegarProcessProbe(new Voidstrap.Core.SystemProcessService())
+            .IsRunningAsync(timeout.Token)
+            .GetAwaiter()
+            .GetResult();
     }
 
     private static VoidstrapPresenceContext Describe(Window? window)

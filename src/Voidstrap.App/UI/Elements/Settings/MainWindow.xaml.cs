@@ -373,6 +373,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["ModGeneratorPage"] = "Mod Generator",
         ["EmoteManagerPage"] = "Emote Manager",
         ["AdvancedMatchmakerPage"] = "Advanced Matchmaker",
+        ["AdvancedGeneralPage"] = "Advanced General",
+        ["DeploymentControllerPage"] = "Controller",
+        ["OverlaysPage"] = "Overlays",
+        ["KeybindingsPage"] = "Keybindings",
     };
 
     private AppearanceViewModel.BackgroundSettings _backgroundSettings;
