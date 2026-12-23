@@ -224,7 +224,7 @@ internal static class MocktailConfiguration
 			{
 				changed |= SetYamlIfDifferent(yaml, "graphics.frame_rate_limit", "-1");
 				changed |= SetYamlIfDifferent(yaml, "graphics.vsync", "off");
-				changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "auto");
+				changed |= SetYamlDefault(yaml, "graphics.present_mode", "auto");
 			}
 			else if (string.Equals(yaml.Get("graphics.frame_rate_limit"), "unlimited", StringComparison.OrdinalIgnoreCase))
 			{
@@ -288,15 +288,15 @@ internal static class MocktailConfiguration
 
 		if (MocktailPerformanceEngine.IsEnabled(App.Settings.Prop))
 		{
-			changed |= SetYamlIfDifferent(yaml, "performance.multithreaded_rendering", "false");
+			changed |= SetYamlDefault(yaml, "performance.multithreaded_rendering", "false");
 			changed |= SetYamlIfDifferent(yaml, "performance.physics_worker_mode", "auto");
-			changed |= SetYamlIfDifferent(yaml, "performance.memory_limit_mb", "0");
+			changed |= SetYamlDefault(yaml, "performance.memory_limit_mb", "0");
 			if (App.Settings.Prop.MocktailHighPerformancePowerBoost)
 				changed |= SetYamlIfDifferent(yaml, "performance.gamemode", "on");
 			if (App.Settings.Prop.MocktailHighPerformanceLowLatency)
 			{
 				changed |= SetYamlIfDifferent(yaml, "graphics.vsync", "off");
-				changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "auto");
+				changed |= SetYamlDefault(yaml, "graphics.present_mode", "auto");
 				if (MocktailPerformanceEngine.Hardware.HasNvidia)
 					perfEnv["__GL_SYNC_TO_VBLANK"] = "0";
 			}
@@ -313,7 +313,7 @@ internal static class MocktailConfiguration
 			if (!string.Equals(yaml.Get("graphics.frame_rate_limit"), "unlimited", StringComparison.OrdinalIgnoreCase))
 				changed |= SetYamlIfDifferent(yaml, "graphics.frame_rate_limit", "-1");
 			changed |= SetYamlIfDifferent(yaml, "graphics.vsync", "off");
-			changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "auto");
+			changed |= SetYamlDefault(yaml, "graphics.present_mode", "auto");
 			perfEnv["MOCKTAIL_FRAME_RATE_LIMIT"] = "-1";
 			perfEnv["MOCKTAIL_VSYNC"] = "off";
 			perfEnv["MOCKTAIL_PRESENT_MODE"] = "auto";
@@ -343,6 +343,9 @@ internal static class MocktailConfiguration
 			App.Logger?.WriteLine("MocktailConfiguration", "Mocktail FastFlags could not be synchronized: " + ex.Message);
 		}
 	}
+
+	private static bool SetYamlDefault(MocktailYaml yaml, string path, string value) =>
+		yaml.Get(path) is not null && SetYamlIfDifferent(yaml, path, value);
 
 	private static bool SetYamlIfDifferent(MocktailYaml yaml, string path, string value)
 	{
@@ -410,18 +413,9 @@ internal static class MocktailConfiguration
 
 		string managedPath = Path.Combine(location.Root, "voidstrap-fastflags.json");
 		HashSet<string> previouslyManaged = ReadManagedKeys(managedPath);
-		if (activeFlags.Count == 0 && previouslyManaged.Count == 0 && !fpsUncapped)
+		(JsonObject merged, bool repaired) = await ReadFlagsFileAsync(location.FlagsPath, cancellationToken).ConfigureAwait(false);
+		if (activeFlags.Count == 0 && previouslyManaged.Count == 0 && !fpsUncapped && !repaired)
 			return;
-
-		JsonObject merged = new();
-		if (File.Exists(location.FlagsPath))
-		{
-			FileInfo info = new(location.FlagsPath);
-			if (info.Length > MaximumConfigurationBytes)
-				throw new InvalidDataException("Mocktail's fflags.json exceeds the safe size limit.");
-			JsonNode? parsed = JsonNode.Parse(await File.ReadAllTextAsync(location.FlagsPath, cancellationToken).ConfigureAwait(false));
-			merged = parsed as JsonObject ?? throw new InvalidDataException("Mocktail's fflags.json must contain a JSON object.");
-		}
 
 		foreach (string key in previouslyManaged)
 			if (!activeFlags.ContainsKey(key))
@@ -436,6 +430,34 @@ internal static class MocktailConfiguration
 		byte[] state = JsonSerializer.SerializeToUtf8Bytes(activeFlags.Keys.Order(StringComparer.Ordinal), JsonOptions);
 		await WritePrivateFileAsync(managedPath, state, cancellationToken).ConfigureAwait(false);
 		App.Logger?.WriteLine("MocktailConfiguration", $"Synchronized {activeFlags.Count} Voidstrap FastFlags to Mocktail");
+	}
+
+	private static async Task<(JsonObject Flags, bool Repaired)> ReadFlagsFileAsync(string path, CancellationToken cancellationToken)
+	{
+		const string LOG_IDENT = "MocktailConfiguration::ReadFlagsFile";
+
+		if (!File.Exists(path))
+			return (new JsonObject(), false);
+		if (new FileInfo(path).Length > MaximumConfigurationBytes)
+			throw new InvalidDataException("Mocktail's fflags.json exceeds the safe size limit.");
+
+		string text = await File.ReadAllTextAsync(path, cancellationToken).ConfigureAwait(false);
+		foreach (bool allowTrailingCommas in new[] { false, true })
+		{
+			JsonDocumentOptions options = new() { AllowTrailingCommas = allowTrailingCommas, CommentHandling = JsonCommentHandling.Skip };
+			try
+			{
+				if (JsonNode.Parse(text, documentOptions: options) is JsonObject flags)
+					return (flags, allowTrailingCommas);
+			}
+			catch (JsonException)
+			{
+			}
+		}
+
+		File.Copy(path, path + ".invalid", true);
+		App.Logger?.WriteLine(LOG_IDENT, "Mocktail's fflags.json was not valid JSON, kept a copy as fflags.json.invalid and started a new file");
+		return (new JsonObject(), true);
 	}
 
 	private static void StripConflictingPolicyFlags(Dictionary<string, string> flags, MocktailYaml? yaml, bool fpsUncapped)
