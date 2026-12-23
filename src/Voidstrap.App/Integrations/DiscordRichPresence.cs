@@ -845,8 +845,11 @@ public partial class DiscordRichPresence : IDisposable
         {
             try
             {
-                Voidstrap.Platform.Linux.LinuxVinegarProcessProbe probe = new(new Voidstrap.Core.SystemProcessService());
-                _linuxStudioRunning = await probe.IsRunningAsync(_lifetimeToken).ConfigureAwait(false);
+                _linuxStudioRunning = Voidstrap.Platform.Linux.LinuxFlatpakHost.IsSandboxed
+                    ? await new Voidstrap.Platform.Linux.LinuxVinegarProcessProbe(new Voidstrap.Core.SystemProcessService())
+                        .IsRunningAsync(_lifetimeToken)
+                        .ConfigureAwait(false)
+                    : Voidstrap.Platform.Linux.LinuxVinegarProcessProbe.HasStudioProcess();
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
