@@ -220,15 +220,37 @@ public static partial class ModFiles
         {
             string target = Path.Combine(Paths.Plugins, package.Manifest.Name);
             Directory.CreateDirectory(Paths.Plugins);
-            if (Directory.Exists(target))
-                Directory.Delete(target, true);
-            CopyDirectory(package.ModFolder, target);
+            string? backup = MoveAside(target);
+            try
+            {
+                CopyDirectory(package.ModFolder, target);
+            }
+            catch
+            {
+                TryDelete(target);
+                if (backup != null && !Directory.Exists(target))
+                    Directory.Move(backup, target);
+                throw;
+            }
+            if (backup != null)
+                TryDelete(backup);
             ModTypes.Write(target);
         }
         finally
         {
             TryDelete(package.StagingFolder);
         }
+    }
+
+    private static string? MoveAside(string folder)
+    {
+        if (!Directory.Exists(folder))
+            return null;
+        string parent = Path.Combine(Path.GetDirectoryName(Paths.Plugins) ?? Paths.Plugins, "ModBackup");
+        Directory.CreateDirectory(parent);
+        string backup = Path.Combine(parent, Path.GetFileName(folder) + "_" + Guid.NewGuid().ToString("N"));
+        Directory.Move(folder, backup);
+        return backup;
     }
 
     public static void TryDelete(string folder)

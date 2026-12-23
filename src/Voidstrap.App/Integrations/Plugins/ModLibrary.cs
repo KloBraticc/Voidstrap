@@ -42,6 +42,8 @@ public static partial class ModLibrary
 
     private static string? _indexSha;
 
+    private static string? _cachedSha;
+
     private static string? _indexShaEtag;
 
     private static readonly HttpClient Client = CreateClient();
@@ -127,9 +129,8 @@ public static partial class ModLibrary
             TimeSpan age = DateTime.UtcNow - _cachedAt;
             if (_cached != null && age < (refresh ? RefreshCooldown : CacheLifetime))
                 return _cached;
-            string? previousSha = _indexSha;
             string? sha = await GetIndexShaAsync(token).ConfigureAwait(false);
-            if (_cached != null && sha != null && sha == previousSha)
+            if (_cached != null && sha != null && sha == _cachedSha)
             {
                 _cachedAt = DateTime.UtcNow;
                 return _cached;
@@ -139,6 +140,7 @@ public static partial class ModLibrary
             Index index = ParseIndex(bytes);
             SaveIndexCopy(bytes);
             _cached = index;
+            _cachedSha = sha;
             _cachedAt = DateTime.UtcNow;
             App.Logger.WriteLine(LogIdent, "Loaded " + index.Mods.Count + " library mods at " + index.Commit[..12]);
             return index;
