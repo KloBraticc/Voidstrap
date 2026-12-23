@@ -23,6 +23,10 @@ internal static partial class HiddenErrorLog
 
     private static readonly TimeSpan WatchdogInterval = TimeSpan.FromMilliseconds(500);
 
+    private static readonly TimeSpan HiddenWatchdogInterval = TimeSpan.FromSeconds(2);
+
+    private static readonly TimeSpan StartupTime = TimeSpan.FromMinutes(1);
+
     private static readonly long FreezeThreshold = TimeSpan.FromSeconds(2).Ticks;
 
     private static readonly long StuckThreshold = TimeSpan.FromSeconds(5).Ticks;
@@ -43,6 +47,8 @@ internal static partial class HiddenErrorLog
     private static Dispatcher? _dispatcher;
 
     private static Timer? _watchdog;
+
+    private static TimeSpan _watchdogInterval = WatchdogInterval;
 
     private static long _probeSentTicks;
 
@@ -356,7 +362,7 @@ internal static partial class HiddenErrorLog
             "Background work is backing up, "
                 + queued
                 + " item(s) queued for over "
-                + (StarvationTicksBeforeReport * (int)WatchdogInterval.TotalMilliseconds)
+                + (StarvationTicksBeforeReport * (int)_watchdogInterval.TotalMilliseconds)
                 + " ms, something is blocking pool threads"
                 + DescribeProcessState()
         );
@@ -485,6 +491,16 @@ internal static partial class HiddenErrorLog
 #endif
     }
 
+    private static void PaceWatchdog()
+    {
+        TimeSpan interval =
+            _activeWindow.Length > 0 || DateTime.UtcNow - SessionStarted < StartupTime ? WatchdogInterval : HiddenWatchdogInterval;
+        if (interval == _watchdogInterval)
+            return;
+        _watchdogInterval = interval;
+        _watchdog?.Change(interval, interval);
+    }
+
     private static void OnProbeAnswered()
     {
         long waited = DateTime.UtcNow.Ticks - Interlocked.Read(ref _probeSentTicks);
@@ -492,6 +508,7 @@ internal static partial class HiddenErrorLog
         _lastSlowWork = "";
         string frozenWindow = _activeWindow;
         _activeWindow = DescribeActiveWindow();
+        PaceWatchdog();
         string stack = Interlocked.Exchange(ref _frozenStack, "");
         Volatile.Write(ref _stackCapturedForProbe, 0);
         Volatile.Write(ref _probePending, 0);
