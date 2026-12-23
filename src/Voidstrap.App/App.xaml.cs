@@ -875,6 +875,8 @@ public partial class App : Application
 
     private static DateTime _appBuiltUtc;
 
+    private static TimeSpan _upgradeCheckTime;
+
     internal static void NoteMainEntered() => _mainEnteredUtc = DateTime.UtcNow;
 
     internal static void NoteAppBuilt() => _appBuiltUtc = DateTime.UtcNow;
@@ -891,6 +893,8 @@ public partial class App : Application
                 + (int)(_mainEnteredUtc - started).TotalMilliseconds
                 + " ms, app styles "
                 + (int)(_appBuiltUtc - _mainEnteredUtc).TotalMilliseconds
+                + " ms, installed copy check "
+                + (int)_upgradeCheckTime.TotalMilliseconds
                 + " ms, first window idle "
                 + (int)(DateTime.UtcNow - started).TotalMilliseconds
                 + " ms after process start"
@@ -1288,6 +1292,7 @@ public partial class App : Application
             {
                 Logger.WriteException("App::OnStartup::Upgrade", ex);
             }
+            _upgradeCheckTime = Stopwatch.GetElapsedTime(upgradeStarted);
             LinuxUiPerformance.Duration("Installed copy upgrade", upgradeStarted);
         }
         TryStartup("API registration", WindowsRegistry.RegisterApis);
