@@ -1305,8 +1305,6 @@ public partial class App : Application
             {
                 TryStartup("Homepage warm up", () => Voidstrap.Utility.HomePageWarmup.Start(_lifetimeCancellation.SafeToken()));
                 TryStartup("Game video warm up", Voidstrap.UI.Elements.Controls.GameVideoView.Prewarm);
-                if (!Voidstrap.Utility.Platform.IsWindows)
-                    TryStartup("Fast flag preview warm up", Voidstrap.Integrations.FastFlagPreview.PreviewWarmup.Schedule);
             }
         }
         _ = Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(LogStartupTimeline));

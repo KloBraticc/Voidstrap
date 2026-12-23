@@ -12,9 +12,11 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private const string PlaceResource = "Voidstrap.Resources.FastFlagPreview.rbxl.gz";
         private const string GrassPlaceResource = "Voidstrap.Resources.FastFlagPreviewGrass.rbxl.gz";
         private const int MaxFailures = 3;
+        private const int SceneIdleMs = 5000;
         private static readonly int ProcessorCount = Environment.ProcessorCount;
         public static readonly bool LowEnd = ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
         private static readonly SemaphoreSlim SceneGate = new(1, 1);
+        private static readonly Timer SceneRelease = new(ReleaseIdleScenes);
         private static readonly Dictionary<string, BitmapSource> Frames = new();
         private static readonly Dictionary<string, FastFlagPreviewFrame> FrameParams = new();
         private static IntPtr _scene;
@@ -163,8 +165,43 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
             finally
             {
+                SceneRelease.Change(SceneIdleMs, Timeout.Infinite);
                 SceneGate.Release();
             }
+        }
+
+        private static void ReleaseIdleScenes(object? state)
+        {
+            const string LOG_IDENT = "VoidRenderPreview::ReleaseIdleScenes";
+            if (!SceneGate.Wait(0))
+                return;
+            try
+            {
+                if (_scene != IntPtr.Zero || _grassScene != IntPtr.Zero)
+                    App.Logger.WriteLine(LOG_IDENT, "Closing the preview places until the next preview");
+                CloseScene(ref _scene);
+                CloseScene(ref _grassScene);
+                lock (Frames)
+                {
+                    foreach (string key in FrameParams.Where(frame => frame.Value.Large).Select(frame => frame.Key).ToArray())
+                    {
+                        Frames.Remove(key);
+                        FrameParams.Remove(key);
+                    }
+                }
+            }
+            finally
+            {
+                SceneGate.Release();
+            }
+        }
+
+        private static void CloseScene(ref IntPtr scene)
+        {
+            if (scene == IntPtr.Zero)
+                return;
+            VoidRenderNative.Close(scene);
+            scene = IntPtr.Zero;
         }
 
         private static BitmapSource RenderFrame(FastFlagPreviewFrame frame)
