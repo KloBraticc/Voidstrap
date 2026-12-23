@@ -105,6 +105,7 @@ jobs:
           ./build/GenerateWingetManifest.ps1 -Version $env:VERSION -OutputDirectory 'staging'
           winget validate --manifest "staging/KloBraticc/Voidstrap/$env:VERSION" --disable-interactivity
           if ($LASTEXITCODE -notin 0, 0x8A150028) { throw 'Manifest validation failed' }
+          exit 0
 
       - name: Prepare winget fork
         shell: pwsh
