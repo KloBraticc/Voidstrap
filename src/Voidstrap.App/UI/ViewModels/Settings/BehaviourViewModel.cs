@@ -2934,27 +2934,8 @@ public class BehaviourViewModel : NotifyPropertyChangedViewModel
         {
             try
             {
-                using System.Net.Http.HttpResponseMessage gameResp = await App
-                    .HttpClient.GetAsync(
-                        "https://games.roblox.com/v1/games?universeIds=" + item.UniverseId.ToString(CultureInfo.InvariantCulture),
-                        token
-                    )
-                    .ConfigureAwait(false);
-                if (gameResp.IsSuccessStatusCode)
-                {
-                    using JsonDocument gameDoc = JsonDocument.Parse(await gameResp.Content.ReadAsStringAsync(token).ConfigureAwait(false));
-                    if (
-                        gameDoc.RootElement.ValueKind == JsonValueKind.Object
-                        && gameDoc.RootElement.TryGetProperty("data", out JsonElement dataArr)
-                        && dataArr.ValueKind == JsonValueKind.Array
-                        && dataArr.GetArrayLength() > 0
-                    )
-                    {
-                        JsonElement g = dataArr[0];
-                        if (g.TryGetProperty("name", out JsonElement nameEl) && nameEl.ValueKind == JsonValueKind.String)
-                            item.Name = nameEl.GetString() ?? "";
-                    }
-                }
+                if (await Integrations.RobloxGamesApi.GetAsync(item.UniverseId, token).ConfigureAwait(false) is { Name.Length: > 0 } game)
+                    item.Name = game.Name;
             }
             catch (Exception ex) when (ex is not OperationCanceledException) { }
         }

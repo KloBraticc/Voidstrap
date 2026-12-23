@@ -437,15 +437,8 @@ public class ShortcutsViewModel : NotifyPropertyChangedViewModel
         {
             string requestUri = "https://apis.roblox.com/universes/v1/places/" + gameId + "/universe";
             using JsonDocument uniDoc = JsonDocument.Parse(await Voidstrap.Utility.Http.GetStringBoundedAsync(_httpClient, requestUri));
-            if (uniDoc.RootElement.TryGetProperty("universeId", out JsonElement universeId))
-            {
-                string requestUri2 = "https://games.roblox.com/v1/games?universeIds=" + universeId.GetRawText().Trim('"');
-                using JsonDocument gameDoc = JsonDocument.Parse(
-                    await Voidstrap.Utility.Http.GetStringBoundedAsync(_httpClient, requestUri2)
-                );
-                if (gameDoc.RootElement.TryGetProperty("data", out JsonElement data) && data.GetArrayLength() != 0)
-                    name = data[0].GetProperty("name").GetString();
-            }
+            if (uniDoc.RootElement.TryGetProperty("universeId", out JsonElement id) && id.TryGetInt64(out long universeId))
+                name = (await Integrations.RobloxGamesApi.GetAsync(universeId, CancellationToken.None))?.Name;
         }
         catch { }
         if (!IsCurrentGame(gameId))

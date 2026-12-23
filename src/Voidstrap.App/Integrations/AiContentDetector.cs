@@ -126,19 +126,15 @@ public static class AiContentDetector
 
     private static async Task<(long Id, int Type)> GetCreatorAsync(long universeId, CancellationToken token)
     {
-        using JsonDocument? document = await GetJsonAsync($"https://games.roblox.com/v1/games?universeIds={universeId}", token).ConfigureAwait(false);
-        if (
-            document?.RootElement.TryGetProperty("data", out JsonElement data) == true
-            && data.ValueKind == JsonValueKind.Array
-            && data.GetArrayLength() > 0
-            && data[0].TryGetProperty("creator", out JsonElement creator)
-        )
+        try
         {
-            long id = ReadLong(creator, "id");
-            int type = creator.TryGetProperty("type", out JsonElement kind) && kind.GetString() == "Group" ? 2 : 1;
-            return (id, type);
+            GameDetailResponse? game = await RobloxGamesApi.GetAsync(universeId, token).ConfigureAwait(false);
+            return game?.Creator is { Id: > 0 } creator ? (creator.Id, creator.Type == "Group" ? 2 : 1) : (0, 0);
         }
-        return (0, 0);
+        catch (Exception ex) when (ex is HttpRequestException or Http.RateLimitedException)
+        {
+            return (0, 0);
+        }
     }
 
     private static async Task<List<long>> GetGameIconsAsync(long universeId, CancellationToken token)

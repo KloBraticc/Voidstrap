@@ -325,19 +325,8 @@ public partial class ActivityWatcher : IDisposable
         try
         {
             using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(6L));
-            string requestUri = $"https://games.roblox.com/v1/games?universeIds={universeId}";
-            using JsonDocument jsonDocument = JsonDocument.Parse(
-                await Voidstrap.Utility.Http.GetString(requestUri, cts.Token).ConfigureAwait(continueOnCapturedContext: false)
-            );
-            if (
-                jsonDocument.RootElement.TryGetProperty("data", out var games)
-                && games.GetArrayLength() > 0
-                && games[0].TryGetProperty("playing", out var playingValue)
-                && playingValue.TryGetInt64(out long playingCount)
-            )
-            {
-                total = (int)Math.Clamp(playingCount, 0L, int.MaxValue);
-            }
+            GameDetailResponse? game = await RobloxGamesApi.GetAsync(universeId, cts.Token).ConfigureAwait(false);
+            total = (int)Math.Clamp(game?.Playing ?? 0, 0L, int.MaxValue);
         }
         catch { }
         lock (_serverLookupLock)

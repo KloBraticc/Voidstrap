@@ -283,18 +283,16 @@ public static class RoReviewCommunityFeed
             if (result.UniverseId <= 0)
                 return result;
             string ids = result.UniverseId.ToString();
-            Task<string> details = Http.GetStringBoundedAsync(HttpClient, "https://games.roblox.com/v1/games?universeIds=" + ids, token: token);
+            Task<GameDetailResponse?> details = RobloxGamesApi.GetAsync(result.UniverseId, token);
             Task<string> icons = Http.GetStringBoundedAsync(HttpClient, "https://thumbnails.roblox.com/v1/games/icons?universeIds=" + ids + "&size=256x256&format=Png&isCircular=false", token: token);
             Task<string> thumbs = Http.GetStringBoundedAsync(HttpClient, "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=" + ids + "&countPerUniverse=1&defaults=true&size=768x432&format=Jpeg&isCircular=false", token: token);
             await Task.WhenAll(details, icons, thumbs).ConfigureAwait(false);
-            using (JsonDocument doc = JsonDocument.Parse(details.Result))
-                foreach (JsonElement game in Data(doc))
-                {
-                    if (result.Name.Length == 0 && game.TryGetProperty("name", out JsonElement name))
-                        result.Name = name.GetString() ?? string.Empty;
-                    if (game.TryGetProperty("creator", out JsonElement creator) && creator.TryGetProperty("name", out JsonElement creatorName))
-                        result.CreatorName = creatorName.GetString() ?? string.Empty;
-                }
+            if (details.Result is GameDetailResponse game)
+            {
+                if (result.Name.Length == 0)
+                    result.Name = game.Name ?? string.Empty;
+                result.CreatorName = game.Creator?.Name ?? result.CreatorName;
+            }
             using (JsonDocument doc = JsonDocument.Parse(icons.Result))
                 foreach (JsonElement icon in Data(doc))
                     if (icon.TryGetProperty("imageUrl", out JsonElement url) && url.GetString() is { Length: > 0 } iconUrl && iconUrl.StartsWith("https://", StringComparison.Ordinal))

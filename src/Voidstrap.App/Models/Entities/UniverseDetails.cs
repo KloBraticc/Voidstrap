@@ -22,8 +22,6 @@ public class UniverseDetails
 
     private static readonly ConcurrentDictionary<long, long> _rootPlaces = new ConcurrentDictionary<long, long>();
 
-    private static readonly ConcurrentDictionary<long, Task<long>> _rootPlaceLookups = new ConcurrentDictionary<long, Task<long>>();
-
     private static readonly ConcurrentQueue<long> _cacheOrder = new ConcurrentQueue<long>();
 
     private const int MaxCacheEntries = 256;
@@ -64,38 +62,28 @@ public class UniverseDetails
     {
         if (TryGetRootPlaceId(universeId, out long known))
             return known;
-        TaskCompletionSource<long> lookup = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        Task<long> shared = _rootPlaceLookups.GetOrAdd(universeId, lookup.Task);
-        if (ReferenceEquals(shared, lookup.Task))
-            _ = RunRootPlaceLookupAsync(universeId, lookup);
-        return await shared.WaitAsync(token).ConfigureAwait(false);
-    }
-
-    private static async Task RunRootPlaceLookupAsync(long universeId, TaskCompletionSource<long> lookup)
-    {
         try
         {
-            long rootPlaceId = await FetchRootPlaceIdAsync(universeId).ConfigureAwait(false);
-            _rootPlaceLookups.TryRemove(universeId, out _);
-            lookup.TrySetResult(rootPlaceId);
+            GameDetailResponse? game = await RobloxGamesApi.GetAsync(universeId, token, waitForRateLimit: false).ConfigureAwait(false);
+            return game?.RootPlaceId ?? 0;
         }
-        catch (Exception ex)
+        catch (Http.RateLimitedException)
         {
-            _rootPlaceLookups.TryRemove(universeId, out _);
-            lookup.TrySetException(ex);
-            _ = lookup.Task.Exception;
+            return await FetchRootPlaceIdAsync(universeId, token).ConfigureAwait(false);
         }
     }
 
-    private static async Task<long> FetchRootPlaceIdAsync(long universeId)
+    private static async Task<long> FetchRootPlaceIdAsync(long universeId, CancellationToken token)
     {
-        ApiArrayResponse<GameDetailResponse> games = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>(
-            "https://games.roblox.com/v1/games?universeIds=" + universeId.ToString(CultureInfo.InvariantCulture)
+        UniverseStartPlace universe = await Http.GetJson<UniverseStartPlace>(
+            "https://develop.roblox.com/v1/universes/" + universeId.ToString(CultureInfo.InvariantCulture),
+            token
         ).ConfigureAwait(false);
-        long rootPlaceId = games?.Data?.FirstOrDefault()?.RootPlaceId ?? 0;
-        RememberRootPlace(universeId, rootPlaceId);
-        return rootPlaceId;
+        RememberRootPlace(universeId, universe.RootPlaceId);
+        return universe.RootPlaceId;
     }
+
+    private sealed record UniverseStartPlace([property: JsonPropertyName("rootPlaceId")] long RootPlaceId);
 
     public static Task FetchSingle(long id, CancellationToken token = default(CancellationToken))
     {
@@ -120,9 +108,9 @@ public class UniverseDetails
         {
             return;
         }
-        for (int offset = 0; offset < requestedIds.Count; offset += MaxIdsPerRequest)
+        for (int offset = 0; offset < requestedIds.Count; offset += RobloxGamesApi.MaxIdsPerRequest)
         {
-            List<long> batch = requestedIds.GetRange(offset, Math.Min(MaxIdsPerRequest, requestedIds.Count - offset));
+            List<long> batch = requestedIds.GetRange(offset, Math.Min(RobloxGamesApi.MaxIdsPerRequest, requestedIds.Count - offset));
             await FetchBatch(batch, token).ConfigureAwait(false);
         }
     }
@@ -131,24 +119,19 @@ public class UniverseDetails
 
     private static async Task FetchBatch(List<long> requestedIds, CancellationToken token)
     {
-        string queryIds = string.Join(',', requestedIds);
-        ApiArrayResponse<GameDetailResponse> gameDetailResponse;
+        Dictionary<long, GameDetailResponse> detailsById;
         for (int attempt = 1; ; attempt++)
         {
             try
             {
-                gameDetailResponse = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>(
-                    "https://games.roblox.com/v1/games?universeIds=" + queryIds,
-                    token
-                );
+                detailsById = await RobloxGamesApi.GetManyAsync(requestedIds, token).ConfigureAwait(false);
                 break;
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
                 throw;
             }
-            catch (Http.RateLimitedException) when (attempt < 3) { }
-            catch (Exception ex) when (attempt < 3)
+            catch (Exception ex) when (attempt < 3 && ex is not Http.RateLimitedException)
             {
                 App.Logger.WriteLine("UniverseDetails::FetchBulk(Games)", "Attempt " + attempt + " failed, retrying: " + ex.Message);
                 await Task.Delay(1000 * attempt, token).ConfigureAwait(false);
@@ -161,18 +144,12 @@ public class UniverseDetails
                 );
             }
         }
-        if (gameDetailResponse?.Data == null || !gameDetailResponse.Data.Any())
+        if (detailsById.Count == 0)
         {
             MarkNotFound(requestedIds);
             return;
         }
         Dictionary<long, ThumbnailResponse> thumbnailsById = await FetchThumbnailsAsync(requestedIds, token).ConfigureAwait(false);
-        Dictionary<long, GameDetailResponse> detailsById = new();
-        foreach (GameDetailResponse detail in gameDetailResponse.Data)
-        {
-            if (detail != null)
-                detailsById.TryAdd(detail.Id, detail);
-        }
         HashSet<long> storedIds = new HashSet<long>();
         foreach (long id in requestedIds)
         {

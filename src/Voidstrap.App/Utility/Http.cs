@@ -256,6 +256,14 @@ internal static class Http
         {
             delta = date - DateTimeOffset.UtcNow;
         }
+        if (
+            !delta.HasValue
+            && response.Headers.TryGetValues("x-ratelimit-reset", out IEnumerable<string>? reset)
+            && int.TryParse(reset.FirstOrDefault(), NumberStyles.None, CultureInfo.InvariantCulture, out int seconds)
+        )
+        {
+            delta = TimeSpan.FromSeconds(seconds);
+        }
         if (!delta.HasValue || delta.Value < MinRateLimitCooldown)
         {
             return MinRateLimitCooldown;

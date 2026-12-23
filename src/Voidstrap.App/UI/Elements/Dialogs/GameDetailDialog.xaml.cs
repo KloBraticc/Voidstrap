@@ -14,6 +14,7 @@ namespace Voidstrap.UI.Elements.Dialogs
         private readonly CancellationTokenSource _cts = new();
         private bool _released;
         private bool _detailsLoaded;
+        private Task _loading;
         private long? _price;
         private bool _isPurchased;
 
@@ -52,7 +53,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             Servers.SetViewActive(true);
             Servers.SetGame(new LibraryGameEntry { PlaceId = placeId, UniverseId = universeId, Name = TitleText.Text });
             ReviewControl.SetGame(universeId, placeId);
-            _ = LoadAsync(_cts.Token);
+            _loading = LoadAsync(_cts.Token);
             AccountBar.PlaceId = placeId;
             _ = RunLiveLoopAsync(_cts.Token);
             GameLiveData.Changed += OnLiveDataChanged;
@@ -118,24 +119,9 @@ namespace Voidstrap.UI.Elements.Dialogs
 
             try
             {
-                string json = await Http.GetString($"https://games.roblox.com/v1/games?universeIds={_universeId}", token);
-                using JsonDocument doc = JsonDocument.Parse(json);
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
+                if (await RobloxGamesApi.GetAsync(_universeId, token) is not GameDetailResponse game)
                     return;
-                JsonElement g = data[0];
-                string name = g.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? "" : "";
-                string creator = "";
-                bool verified = false;
-                if (g.TryGetProperty("creator", out JsonElement c))
-                {
-                    creator = c.TryGetProperty("name", out JsonElement cn) ? cn.GetString() ?? "" : "";
-                    verified = c.TryGetProperty("hasVerifiedBadge", out JsonElement vb) && vb.ValueKind == JsonValueKind.True;
-                }
-                string genre = g.TryGetProperty("genre", out JsonElement ge) ? ge.GetString() ?? "" : "";
-                long playing = g.TryGetProperty("playing", out JsonElement pl) && pl.ValueKind == JsonValueKind.Number ? pl.GetInt64() : 0;
-                long visits = g.TryGetProperty("visits", out JsonElement vi) && vi.ValueKind == JsonValueKind.Number ? vi.GetInt64() : 0;
-                long favorites = g.TryGetProperty("favoritedCount", out JsonElement fa) && fa.ValueKind == JsonValueKind.Number ? fa.GetInt64() : 0;
-                long? price = GameLiveData.ReadPrice(g);
+                long? price = game.Price is > 0 ? game.Price : null;
                 GameLiveData.RememberPrice(_universeId, price);
                 if (token.IsCancellationRequested)
                     return;
@@ -145,10 +131,10 @@ namespace Voidstrap.UI.Elements.Dialogs
                 if (price is > 0)
                     _ = LoadPurchasedAsync(_cts.Token);
                 ReviewControl.SetGame(_universeId, _placeId);
-                ShowInfo(name, creator, verified, genre);
-                CountUpText.SetValue(ActiveText, playing);
-                CountUpText.SetValue(VisitsText, visits);
-                CountUpText.SetValue(FavoritesText, favorites);
+                ShowInfo(game.Name, game.Creator?.Name, game.Creator?.HasVerifiedBadge == true, game.Genre);
+                CountUpText.SetValue(ActiveText, game.Playing);
+                CountUpText.SetValue(VisitsText, game.Visits);
+                CountUpText.SetValue(FavoritesText, game.FavoritedCount);
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
@@ -259,8 +245,8 @@ namespace Voidstrap.UI.Elements.Dialogs
                     await Task.Delay(TimeSpan.FromSeconds(GameLiveData.InBackoff() ? 60 : 20), token);
                     if (_detailsLoaded)
                         await GameLiveData.RefreshStatsAsync(_universeId, token);
-                    else if (!GameLiveData.InBackoff())
-                        await LoadAsync(token);
+                    else if (_loading.IsCompleted && !GameLiveData.InBackoff())
+                        await (_loading = LoadAsync(token));
                 }
             }
             catch (OperationCanceledException) { }

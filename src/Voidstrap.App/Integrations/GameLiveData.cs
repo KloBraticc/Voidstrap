@@ -20,8 +20,6 @@ public enum GameVoteOutcome
 
 public static class GameLiveData
 {
-    private const string StatsUrl = "https://games.roblox.com/v1/games?universeIds=";
-
     private const string VotesUrl = "https://games.roblox.com/v1/games/votes?universeIds=";
 
     private static readonly TimeSpan FreshFor = TimeSpan.FromSeconds(12);
@@ -167,27 +165,18 @@ public static class GameLiveData
             if (remaining.Count == 0 || InBackoff())
                 return result;
 
-            for (int i = 0; i < remaining.Count; i += 50)
+            foreach (long[] chunk in remaining.Chunk(RobloxGamesApi.MaxIdsPerRequest))
             {
                 token.ThrowIfCancellationRequested();
                 if (InBackoff())
                     break;
-                if (i > 0)
-                    await Task.Delay(350, token).ConfigureAwait(false);
-                string chunk = string.Join(',', remaining.Skip(i).Take(50));
                 try
                 {
-                    string json = await Utility.Http.GetString(StatsUrl + chunk, token).ConfigureAwait(false);
-                    using JsonDocument doc = JsonDocument.Parse(json);
-                    if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
-                        continue;
-                    foreach (JsonElement item in data.EnumerateArray())
+                    foreach (GameDetailResponse game in (await RobloxGamesApi.GetManyAsync(chunk, token).ConfigureAwait(false)).Values)
                     {
-                        if (!item.TryGetProperty("id", out JsonElement idProp) || idProp.ValueKind != JsonValueKind.Number || !idProp.TryGetInt64(out long id) || id <= 0)
-                            continue;
-                        long? price = ReadPrice(item);
-                        RememberPrice(id, price);
-                        result[id] = price;
+                        long? price = game.Price is > 0 ? game.Price : null;
+                        RememberPrice(game.Id, price);
+                        result[game.Id] = price;
                     }
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -345,7 +334,7 @@ public static class GameLiveData
             return null;
         if (Stats.TryGetValue(universeId, out (GameLiveStats Value, DateTime At) cached) && DateTime.UtcNow - cached.At < FreshFor)
             return cached.Value;
-        if (!InBackoff() && !Utility.Http.IsRateLimited(StatsUrl))
+        if (!InBackoff() && !RobloxGamesApi.IsRateLimited)
             await Shared("s" + universeId, () => FetchStatsAsync(universeId)).WaitAsync(token).ConfigureAwait(false);
         return Stats.TryGetValue(universeId, out cached) ? cached.Value : null;
     }
@@ -505,19 +494,11 @@ public static class GameLiveData
 
         try
         {
-            string json = await Utility.Http.GetString(StatsUrl + universeId).ConfigureAwait(false);
-            using JsonDocument doc = JsonDocument.Parse(json);
-            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
+            if (await RobloxGamesApi.GetAsync(universeId, CancellationToken.None).ConfigureAwait(false) is not GameDetailResponse game)
                 return;
-            JsonElement g = data[0];
-            Stats.TryGetValue(universeId, out (GameLiveStats Value, DateTime At) previous);
-            long playing = ReadCount(g, "playing", previous.Value.Playing);
-            long visits = ReadCount(g, "visits", previous.Value.Visits);
-            long favorites = ReadCount(g, "favoritedCount", previous.Value.Favorites);
-            long? price = ReadPrice(g);
+            long? price = game.Price is > 0 ? game.Price : null;
             RememberPrice(universeId, price);
-            UniverseDetails.RememberRootPlace(universeId, ReadCount(g, "rootPlaceId", 0));
-            GameLiveStats stats = new(playing, visits, favorites, price);
+            GameLiveStats stats = new(game.Playing, game.Visits, game.FavoritedCount, price);
             bool changed = !Stats.TryGetValue(universeId, out (GameLiveStats Value, DateTime At) old) || old.Value != stats;
             Stats[universeId] = (stats, DateTime.UtcNow);
             if (changed)
@@ -529,9 +510,6 @@ public static class GameLiveData
             App.Logger.WriteLine(LOG_IDENT, ex.Message);
         }
     }
-
-    private static long ReadCount(JsonElement element, string name, long fallback) =>
-        element.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.Number ? value.GetInt64() : fallback;
 
     private static bool IsRateLimit(Exception ex) =>
         ex is Utility.Http.RateLimitedException

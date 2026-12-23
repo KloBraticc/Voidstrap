@@ -410,27 +410,18 @@ public static class StudioProjects
 
     private static async Task AttachModifiedAsync(List<StudioProject> projects, CancellationToken ct)
     {
-        foreach (StudioProject[] chunk in projects.Chunk(50))
+        try
         {
-            string url = "https://games.roblox.com/v1/games?universeIds=" + string.Join(",", chunk.Select(p => p.UniverseId));
-            try
+            Dictionary<long, GameDetailResponse> games = await RobloxGamesApi.GetManyAsync(projects.Select(p => p.UniverseId), ct).ConfigureAwait(false);
+            foreach (StudioProject p in projects)
             {
-                using JsonDocument doc = JsonDocument.Parse(await Utility.Http.GetString(url, ct).ConfigureAwait(false));
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data))
-                    continue;
-                foreach (JsonElement g in data.EnumerateArray())
-                {
-                    long target = g.TryGetProperty("id", out JsonElement id) ? id.GetInt64() : 0;
-                    if (!g.TryGetProperty("updated", out JsonElement updated) || !updated.TryGetDateTime(out DateTime dt))
-                        continue;
-                    foreach (StudioProject p in chunk.Where(p => p.UniverseId == target))
-                        p.Updated = dt;
-                }
+                if (games.TryGetValue(p.UniverseId, out GameDetailResponse? game))
+                    p.Updated = game.Updated;
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Modified dates failed: " + ex.Message);
-            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Modified dates failed: " + ex.Message);
         }
     }
 }

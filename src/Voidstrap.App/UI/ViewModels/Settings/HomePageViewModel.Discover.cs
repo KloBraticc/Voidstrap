@@ -501,25 +501,10 @@ namespace Voidstrap.UI.ViewModels.Pages
                 universeId = ReadLong(doc.RootElement, "universeId");
             if (universeId <= 0)
                 return null;
-            RobloxApiResponse games = await RobloxCookie
-                .SendGetWithCookieAsync("https://games.roblox.com/v1/games?universeIds=" + universeId, null, token)
-                .ConfigureAwait(false);
-            if (games.StatusCode != 200 || games.Body == null)
+            if (await RobloxGamesApi.GetAsync(universeId, token).ConfigureAwait(false) is not GameDetailResponse game)
                 return null;
-            string name;
-            long players;
-            long rootPlaceId;
-            long? price;
-            using (JsonDocument doc = JsonDocument.Parse(games.Body))
-            {
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
-                    return null;
-                name = data[0].TryGetProperty("name", out JsonElement n) ? n.GetString() ?? "" : "";
-                players = ReadLong(data[0], "playing");
-                rootPlaceId = ReadLong(data[0], "rootPlaceId");
-                price = GameLiveData.ReadPrice(data[0]);
-                GameLiveData.RememberPrice(universeId, price);
-            }
+            long? price = game.Price is > 0 ? game.Price : null;
+            GameLiveData.RememberPrice(universeId, price);
             long up = 0;
             long down = 0;
             RobloxApiResponse votes = await RobloxCookie
@@ -537,10 +522,10 @@ namespace Voidstrap.UI.ViewModels.Pages
             return new DiscoverGameEntry
             {
                 UniverseId = universeId,
-                PlaceId = rootPlaceId > 0 ? rootPlaceId : placeId,
-                Name = name.Length > 0 ? name : "Place " + placeId,
-                PlayerCount = FormatCount(players),
-                Players = players,
+                PlaceId = game.RootPlaceId > 0 ? game.RootPlaceId : placeId,
+                Name = string.IsNullOrEmpty(game.Name) ? "Place " + placeId : game.Name,
+                PlayerCount = FormatCount(game.Playing),
+                Players = game.Playing,
                 Rating = up + down > 0 ? (int)(up * 100 / (up + down)) : -1,
                 LikePercent = up + down > 0 ? (up * 100 / (up + down)) + "%" : string.Empty,
                 Price = price,
