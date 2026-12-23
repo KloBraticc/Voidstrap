@@ -6,6 +6,8 @@ namespace Voidstrap.Platform.Linux;
 public sealed partial class LinuxGlobalHotkey : IDisposable
 {
     private const string X11 = "libX11.so.6";
+    private const int KeyEventType = 1;
+    private static readonly nuint EviocSetMask = HostSystem.IsFreeBSD ? 0x80104593U : 0x40104593U;
     private static readonly ConcurrentDictionary<nint, LinuxGlobalHotkey> Instances = new();
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Action _pressed;
@@ -148,8 +150,10 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
                             if (devices.ContainsKey(node))
                                 continue;
                             int opened = Open(node, Voidstrap.Core.UnixSystem.OpenNonBlocking, 0);
-                            if (opened >= 0)
-                                devices[node] = opened;
+                            if (opened < 0)
+                                continue;
+                            ReceiveKeysOnly(opened);
+                            devices[node] = opened;
                         }
                     }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -179,7 +183,7 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
                     long count = Read(descriptor.File, buffer, (nuint)buffer.Length);
                     for (int offset = 0; offset + 24 <= count; offset += 24)
                     {
-                        if (BitConverter.ToUInt16(buffer, offset + 16) != 1)
+                        if (BitConverter.ToUInt16(buffer, offset + 16) != KeyEventType)
                             continue;
                         int code = BitConverter.ToUInt16(buffer, offset + 18);
                         int value = BitConverter.ToInt32(buffer, offset + 20);
@@ -208,6 +212,13 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
             foreach (int file in devices.Values)
                 Close(file);
         }
+    }
+
+    private static unsafe void ReceiveKeysOnly(int device)
+    {
+        ulong types = 1UL << KeyEventType;
+        EventMask mask = new() { Size = sizeof(ulong), Codes = (ulong)&types };
+        _ = SetEventMask(device, EviocSetMask, ref mask);
     }
 
     private bool ModifiersHeld(HashSet<int> held)
@@ -261,6 +272,8 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
     private struct ModifierMap { public int Count; public nint Keys; }
     [StructLayout(LayoutKind.Sequential)]
     private struct PollDescriptor { public int File; public short Events; public short Returned; }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct EventMask { public uint Type; public uint Size; public ulong Codes; }
     [StructLayout(LayoutKind.Sequential, Size = 192)]
     private struct KeyEvent
     {
@@ -298,5 +311,6 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
     [LibraryImport("libc", EntryPoint = "open", StringMarshalling = StringMarshalling.Utf8)] private static partial int Open(string path, int flags, int mode);
     [LibraryImport("libc", EntryPoint = "read")] private static partial long Read(int file, [Out] byte[] buffer, nuint count);
     [LibraryImport("libc", EntryPoint = "close")] private static partial int Close(int file);
+    [LibraryImport("libc", EntryPoint = "ioctl")] private static partial int SetEventMask(int file, nuint request, ref EventMask mask);
     [LibraryImport("libc", EntryPoint = "poll")] private static partial int Poll(ref PollDescriptor descriptor, nuint count, int timeout);
 }
