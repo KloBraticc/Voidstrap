@@ -16,7 +16,7 @@ internal static class DdsDecoder
         Dxt5,
     }
 
-    public static bool TryDecode(byte[] dds, out int width, out int height, out byte[] bgra)
+    public static bool TryDecode(byte[] dds, int wantedSize, out int width, out int height, out byte[] bgra)
     {
         width = 0;
         height = 0;
@@ -115,8 +115,25 @@ internal static class DdsDecoder
         }
         if (format == Format.Uncompressed)
             return DecodeUncompressed(dds, dataOffset, width, height, bits, rMask, gMask, bMask, aMask, out bgra);
+        SkipLargerLevels(dds, format, wantedSize, ref dataOffset, ref width, ref height);
         return DecodeBlocks(dds, dataOffset, width, height, format, out bgra);
     }
+
+    private static void SkipLargerLevels(byte[] dds, Format format, int wantedSize, ref int dataOffset, ref int width, ref int height)
+    {
+        for (int levels = BitConverter.ToInt32(dds, 28); levels > 1 && width / 2 >= wantedSize && height / 2 >= wantedSize; levels--)
+        {
+            long next = dataOffset + BlockDataBytes(width, height, format);
+            if (next + BlockDataBytes(width / 2, height / 2, format) > dds.Length)
+                return;
+            dataOffset = (int)next;
+            width /= 2;
+            height /= 2;
+        }
+    }
+
+    private static long BlockDataBytes(int width, int height, Format format) =>
+        (long)((width + 3) / 4) * ((height + 3) / 4) * (format == Format.Dxt1 ? 8 : 16);
 
     private static string ReadFourCc(byte[] dds, int offset)
     {
@@ -196,7 +213,7 @@ internal static class DdsDecoder
         int blocksX = (width + 3) / 4;
         int blocksY = (height + 3) / 4;
         int blockBytes = format == Format.Dxt1 ? 8 : 16;
-        if (dataOffset + (long)blocksX * blocksY * blockBytes > dds.Length)
+        if (dataOffset + BlockDataBytes(width, height, format) > dds.Length)
             return false;
         bgra = new byte[checked(width * height * 4)];
         byte[] pixelColors = new byte[64];

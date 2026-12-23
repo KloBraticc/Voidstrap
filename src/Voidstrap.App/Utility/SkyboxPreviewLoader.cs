@@ -15,7 +15,7 @@ internal static class SkyboxPreviewLoader
 {
     private const string LogIdent = "SkyboxPreviewLoader";
 
-    private const int PreviewTextureLimit = 1024;
+    private const int PreviewTextureLimit = 512;
 
     private static readonly SemaphoreSlim DownloadGate = new(1, 1);
 
@@ -68,7 +68,7 @@ internal static class SkyboxPreviewLoader
                 && bytes[3] == (byte)' '
             )
             {
-                if (!DdsDecoder.TryDecode(bytes, out width, out height, out bgra))
+                if (!DdsDecoder.TryDecode(bytes, PreviewTextureLimit, out width, out height, out bgra))
                 {
                     App.Logger?.WriteLine(LogIdent, "The " + name + " skybox face uses a DDS format the preview cannot decode");
                     return null;

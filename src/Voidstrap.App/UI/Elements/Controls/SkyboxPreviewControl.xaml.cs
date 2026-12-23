@@ -23,8 +23,6 @@ namespace Voidstrap.UI.Elements.Controls
 
         private const string PlaceholderHex = "#FFB9BDC6";
 
-        private const int SoftwareFaceLimit = 512;
-
         private const int SoftwareFrameLimit = 1024;
 
         private static readonly bool Supports3D = Voidstrap.Utility.Platform.IsWindows
@@ -195,6 +193,17 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void ApplyFaces(BitmapSource[] faces)
         {
+            if (!Supports3D)
+            {
+                for (int i = 0; i < _softwareFaces.Length; i++)
+                {
+                    _softwareFaces[i] = i < faces.Length
+                        ? ReadSoftwareFace(faces[i], out _softwareFaceWidths[i], out _softwareFaceHeights[i])
+                        : null;
+                }
+                RequestSoftwareRender();
+                return;
+            }
             for (int i = 0; i < _faceModels.Length && i < faces.Length; i++)
             {
                 ImageBrush brush = new ImageBrush(faces[i]);
@@ -204,15 +213,6 @@ namespace Voidstrap.UI.Elements.Controls
                 _faceModels[i].Material = material;
                 _faceModels[i].BackMaterial = material;
             }
-            if (Supports3D)
-                return;
-            for (int i = 0; i < _softwareFaces.Length; i++)
-            {
-                _softwareFaces[i] = i < faces.Length
-                    ? ReadSoftwareFace(faces[i], out _softwareFaceWidths[i], out _softwareFaceHeights[i])
-                    : null;
-            }
-            RequestSoftwareRender();
         }
 
         private static byte[] ReadSoftwareFace(BitmapSource face, out int width, out int height)
@@ -227,15 +227,7 @@ namespace Voidstrap.UI.Elements.Controls
             height = face.PixelHeight;
             byte[] pixels = new byte[width * height * 4];
             face.CopyPixels(pixels, width * 4, 0);
-            if (width <= SoftwareFaceLimit && height <= SoftwareFaceLimit)
-                return pixels;
-            double scale = Math.Min((double)SoftwareFaceLimit / width, (double)SoftwareFaceLimit / height);
-            int targetWidth = Math.Max(1, (int)(width * scale));
-            int targetHeight = Math.Max(1, (int)(height * scale));
-            Raster resized = new Raster(width, height, pixels).Resize(targetWidth, targetHeight, RasterFilter.Bilinear);
-            width = resized.Width;
-            height = resized.Height;
-            return resized.Pixels;
+            return pixels;
         }
 
         private void ApplyPlaceholder()
