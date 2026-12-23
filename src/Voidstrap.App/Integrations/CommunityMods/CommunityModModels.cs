@@ -264,6 +264,38 @@ public sealed class CommunityModEntry
 
     public string UpdatedShort => UpdatedUtc == default ? "" : UpdatedUtc.ToLocalTime().ToString("d");
 
+    internal bool LooksLike(CommunityModEntry other) =>
+        Id == other.Id
+        && Name == other.Name
+        && Summary == other.Summary
+        && IconUrl == other.IconUrl
+        && Author == other.Author
+        && AuthorAvatar == other.AuthorAvatar
+        && Category == other.Category
+        && DownloadsCompact == other.DownloadsCompact
+        && UpdatedShort == other.UpdatedShort;
+
+    internal CommunityModEntry ToListing() =>
+        new CommunityModEntry
+        {
+            Id = Id,
+            Name = Name,
+            Summary = Summary,
+            Category = Category,
+            SuperCategory = SuperCategory,
+            Author = Author,
+            AuthorAvatar = AuthorAvatar,
+            ProfileUrl = ProfileUrl,
+            IconUrl = IconUrl,
+            Version = Version,
+            Slug = Slug,
+            SourceName = SourceName,
+            LikeCount = LikeCount,
+            ViewCount = ViewCount,
+            DownloadCount = DownloadCount,
+            UpdatedUtc = UpdatedUtc,
+        };
+
     private static string Compact(long value) =>
         value switch
         {

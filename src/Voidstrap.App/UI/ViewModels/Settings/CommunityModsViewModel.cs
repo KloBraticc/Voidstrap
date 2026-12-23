@@ -25,6 +25,16 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
 
     private const int HoldMilliseconds = 6000;
 
+    private const int FirstRows = 10;
+
+    private const int RowsPerStep = 2;
+
+    private static readonly TimeSpan OpenedPageLifetime = TimeSpan.FromMinutes(30);
+
+    private static readonly TimeSpan ClosedPageLifetime = TimeSpan.FromHours(12);
+
+    private readonly Dictionary<string, CommunityModFirstPage> _firstPages = new Dictionary<string, CommunityModFirstPage>();
+
     private readonly DispatcherTimer _searchDebounce;
 
     private CancellationTokenSource? _loadCancellation;
@@ -52,6 +62,12 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
     private bool _isBusy;
 
     private bool _hasLoaded;
+
+    private bool _isOpened;
+
+    private bool _fillingRows;
+
+    private readonly List<CommunityModEntry> _listed = new List<CommunityModEntry>();
 
     private bool _disposed;
 
@@ -127,7 +143,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
             _searchDebounce.Stop();
             CloseDetail();
             _suppressRefresh = false;
-            _ = RefreshAsync();
+            _ = ShowViewAsync();
         }
     }
 
@@ -197,7 +213,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
             OnPropertyChanged(nameof(SelectedSort));
             if (!_suppressRefresh)
             {
-                _ = RefreshAsync();
+                _ = ShowViewAsync();
             }
         }
     }
@@ -229,9 +245,12 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         if (!_suppressRefresh)
         {
             CloseDetail();
-            _ = RefreshAsync();
+            _ = ShowViewAsync();
         }
     }
+
+    private Task<CommunityModPage> BrowsePageAsync(int page, CancellationToken token) =>
+        IsMarketplace ? MarketplaceCatalog.BrowseAsync(_selectedSort, _searchText, token) : BrowseSelectedAsync(page, token);
 
     private async Task<CommunityModPage> BrowseSelectedAsync(int page, CancellationToken token)
     {
@@ -342,7 +361,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
 
     public Visibility BusyVisibility => IsBusy || IsDetailBusy ? Visibility.Visible : Visibility.Collapsed;
 
-    public Visibility EmptyVisibility => !IsBusy && Mods.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility EmptyVisibility => !IsBusy && _listed.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility DetailVisibility => SelectedMod == null ? Visibility.Collapsed : Visibility.Visible;
 
@@ -420,15 +439,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
 
     private Task? _initializeTask;
 
-    public Task InitializeAsync()
-    {
-        if (_initializeTask is { IsCompleted: false } running)
-            return running;
-        _initializeTask = InitializeCoreAsync();
-        return _initializeTask;
-    }
-
-    private async Task InitializeCoreAsync()
+    public async Task InitializeAsync()
     {
         if (_disposed)
         {
@@ -439,17 +450,63 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         InstallCompleted -= OnInstallCompleted;
         InstallCompleted += OnInstallCompleted;
         RaiseInstallingChanged();
-        if (Categories.Count == 0)
-        {
-            await LoadCategoriesAsync().ConfigureAwait(true);
-            OnPropertyChanged(nameof(CategoryVisibility));
-        }
-        if (_hasLoaded && Mods.Count > 0)
+        _isOpened = true;
+        FillRows();
+        await WarmAsync().ConfigureAwait(true);
+        StartPrefetch();
+    }
+
+    public void Close()
+    {
+        _isOpened = false;
+        TrimRows();
+    }
+
+    public Task WarmAsync()
+    {
+        if (_initializeTask is { IsCompleted: false } running)
+            return running;
+        _initializeTask = WarmCoreAsync();
+        return _initializeTask;
+    }
+
+    private async Task WarmCoreAsync()
+    {
+        if (_disposed)
         {
             return;
         }
+        if (_hasLoaded && _listed.Count > 0)
+        {
+            RefreshStaleFirstPage();
+            return;
+        }
+        if (!_hasLoaded)
+        {
+            await LoadSavedAsync().ConfigureAwait(true);
+        }
         _hasLoaded = true;
-        await RefreshAsync().ConfigureAwait(true);
+        await Task.WhenAll(Categories.Count == 0 ? LoadCategoriesAsync() : Task.CompletedTask, ShowViewAsync()).ConfigureAwait(true);
+    }
+
+    private async Task LoadSavedAsync()
+    {
+        string[] sources = [GameBananaCatalog.SourceName, MarketplaceCatalog.SourceName];
+        (List<CommunityModCategory> categories, CommunityModFirstPage?[] pages) = await Task.Run(() =>
+                (CommunityModPageStore.LoadCategories(), Array.ConvertAll(sources, CommunityModPageStore.LoadPage))
+            )
+            .ConfigureAwait(true);
+        for (int index = 0; index < sources.Length; index++)
+        {
+            if (pages[index] is { } page)
+            {
+                _firstPages.TryAdd(sources[index], page);
+            }
+        }
+        if (Categories.Count == 0)
+        {
+            ShowCategories(categories);
+        }
     }
 
     private async Task LoadCategoriesAsync()
@@ -459,19 +516,219 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
             IReadOnlyList<CommunityModCategory> categories = await GameBananaCatalog
                 .GetCategoriesAsync(CancellationToken.None)
                 .ConfigureAwait(true);
-            if (_disposed)
+            if (_disposed || categories.Count == 0)
             {
                 return;
             }
-            Categories.Clear();
-            foreach (CommunityModCategory category in categories)
+            if (_selectedCategories.Count == 0)
             {
-                Categories.Add(category);
+                ShowCategories(categories);
             }
+            await Task.Run(() => CommunityModPageStore.SaveCategories(categories)).ConfigureAwait(true);
         }
         catch (Exception ex)
         {
             App.Logger.WriteLine(LogIdent, "The categories could not be loaded: " + ex.Message);
+        }
+    }
+
+    private void ShowCategories(IReadOnlyList<CommunityModCategory> categories)
+    {
+        if (Categories.Select(static category => (category.Id, category.Name)).SequenceEqual(categories.Select(static category => (category.Id, category.Name))))
+        {
+            return;
+        }
+        Categories.Clear();
+        foreach (CommunityModCategory category in categories)
+        {
+            Categories.Add(category);
+        }
+    }
+
+    private bool IsFirstPageView => _selectedCategories.Count == 0 && _searchText.Trim().Length == 0 && _selectedSort == SortOptions[0];
+
+    private Task ShowViewAsync()
+    {
+        if (!IsFirstPageView || !_firstPages.TryGetValue(_selectedSource, out CommunityModFirstPage? saved))
+        {
+            return RefreshAsync();
+        }
+        Cancel(Interlocked.Exchange(ref _loadCancellation, null));
+        DropPrefetch();
+        TrimRows();
+        ShowFirstPage(saved);
+        IsBusy = false;
+        OnPropertyChanged(nameof(EmptyVisibility));
+        RefreshStaleFirstPage();
+        StartPrefetch();
+        return Task.CompletedTask;
+    }
+
+    private void ShowFirstPage(CommunityModFirstPage page)
+    {
+        _listed.Clear();
+        _listed.AddRange(page.Entries);
+        int rows = Math.Min(Mods.Count, _listed.Count);
+        for (int index = 0; index < rows; index++)
+        {
+            CommunityModEntry entry = _listed[index];
+            int shown = index;
+            while (shown < Mods.Count && Mods[shown].Id != entry.Id)
+            {
+                shown++;
+            }
+            if (shown == Mods.Count)
+            {
+                Mods.Insert(index, entry);
+                continue;
+            }
+            if (shown != index)
+            {
+                Mods.Move(shown, index);
+            }
+            if (!Mods[index].LooksLike(entry))
+            {
+                Mods[index] = entry;
+            }
+        }
+        while (Mods.Count > rows)
+        {
+            Mods.RemoveAt(Mods.Count - 1);
+        }
+        _page = 1;
+        _hasMore = page.HasMore;
+        StatusText = _listed.Count + " Roblox mods shown";
+        OnPropertyChanged(nameof(HasMore));
+        FillRows();
+    }
+
+    private int RowTarget => _isOpened ? _listed.Count : Math.Min(_listed.Count, FirstRows);
+
+    private void FillRows()
+    {
+        if (_isOpened && Mods.Count == 0)
+        {
+            AddRows(FirstRows);
+        }
+        if (!_fillingRows)
+        {
+            _ = FillRowsAsync();
+        }
+    }
+
+    private async Task FillRowsAsync()
+    {
+        _fillingRows = true;
+        try
+        {
+            while (Mods.Count < RowTarget)
+            {
+                await Dispatcher.Yield(_isOpened ? DispatcherPriority.Background : DispatcherPriority.ApplicationIdle);
+                AddRows(RowsPerStep);
+            }
+        }
+        finally
+        {
+            _fillingRows = false;
+        }
+    }
+
+    private void AddRows(int count)
+    {
+        for (; count > 0 && Mods.Count < RowTarget; count--)
+        {
+            Mods.Add(_listed[Mods.Count]);
+        }
+    }
+
+    private void TrimRows()
+    {
+        while (Mods.Count > FirstRows)
+        {
+            Mods.RemoveAt(Mods.Count - 1);
+        }
+    }
+
+    private void RefreshStaleFirstPage()
+    {
+        if (
+            _page == 1
+            && Volatile.Read(ref _loadCancellation) == null
+            && IsFirstPageView
+            && _firstPages.TryGetValue(_selectedSource, out CommunityModFirstPage? saved)
+            && NeedsRefresh(saved)
+        )
+        {
+            _ = RefreshFirstPageAsync();
+        }
+    }
+
+    private bool NeedsRefresh(CommunityModFirstPage page)
+    {
+        TimeSpan age = DateTime.UtcNow - page.SavedUtc;
+        return _isOpened ? age > OpenedPageLifetime || !page.Entries[0].IsSafetyChecked : age > ClosedPageLifetime;
+    }
+
+    private async Task RefreshFirstPageAsync()
+    {
+        CancellationTokenSource cancellation = new CancellationTokenSource();
+        Cancel(Interlocked.Exchange(ref _loadCancellation, cancellation));
+        try
+        {
+            if (!IsMarketplace)
+            {
+                _ = LoadCategoriesAsync();
+            }
+            CommunityModPage page = await BrowsePageAsync(1, cancellation.Token).ConfigureAwait(true);
+            if (
+                !cancellation.Token.IsCancellationRequested
+                && ReferenceEquals(Volatile.Read(ref _loadCancellation), cancellation)
+                && KeepFirstPage(page) is { } kept
+            )
+            {
+                DropPrefetch();
+                ShowFirstPage(kept);
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LogIdent, "The saved mod list stays because a newer one could not be loaded: " + ex.Message);
+        }
+        finally
+        {
+            if (ReferenceEquals(Interlocked.CompareExchange(ref _loadCancellation, null, cancellation), cancellation))
+            {
+                StartPrefetch();
+            }
+            cancellation.Dispose();
+        }
+    }
+
+    private CommunityModFirstPage? KeepFirstPage(CommunityModPage page)
+    {
+        if (page.Entries.Count == 0)
+        {
+            return null;
+        }
+        CommunityModFirstPage kept = new CommunityModFirstPage
+        {
+            SavedUtc = DateTime.UtcNow,
+            HasMore = page.HasMore,
+            Entries = page.Entries,
+        };
+        string source = _selectedSource;
+        _firstPages[source] = kept;
+        _ = Task.Run(() => CommunityModPageStore.SavePage(source, kept));
+        return kept;
+    }
+
+    public void PrepareIcons()
+    {
+        foreach (CommunityModEntry entry in _listed.Take(FirstRows))
+        {
+            DynamicRenderSystem.Prefetch(entry.IconUrl, DynamicRenderSystem.FallbackDecodeWidth);
+            DynamicRenderSystem.Prefetch(entry.AuthorAvatar, DynamicRenderSystem.FallbackDecodeWidth);
         }
     }
 
@@ -480,6 +737,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         _page = 0;
         _hasMore = false;
         DropPrefetch();
+        _listed.Clear();
         Mods.Clear();
         OnPropertyChanged(nameof(HasMore));
         await LoadMoreAsync().ConfigureAwait(true);
@@ -505,10 +763,9 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
             for (int attempt = 0; attempt < MaxEmptyPageSkips && added == 0; attempt++)
             {
                 next++;
-                CommunityModPage page = IsMarketplace
-                    ? await MarketplaceCatalog.BrowseAsync(_selectedSort, _searchText, cancellation.Token).ConfigureAwait(true)
-                    : await TakePrefetchAsync(next, cancellation.Token).ConfigureAwait(true)
-                        ?? await BrowseSelectedAsync(next, cancellation.Token).ConfigureAwait(true);
+                CommunityModPage page =
+                    await TakePrefetchAsync(next, cancellation.Token).ConfigureAwait(true)
+                    ?? await BrowsePageAsync(next, cancellation.Token).ConfigureAwait(true);
                 current =
                     !cancellation.Token.IsCancellationRequested && ReferenceEquals(Volatile.Read(ref _loadCancellation), cancellation);
                 if (!current)
@@ -517,15 +774,20 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
                 }
                 _page = next;
                 _hasMore = page.HasMore;
-                HashSet<long> known = new HashSet<long>(Mods.Select(mod => mod.Id));
+                if (next == 1 && IsFirstPageView)
+                {
+                    KeepFirstPage(page);
+                }
+                HashSet<long> known = new HashSet<long>(_listed.Select(mod => mod.Id));
                 foreach (CommunityModEntry entry in page.Entries)
                 {
                     if (known.Add(entry.Id))
                     {
-                        Mods.Add(entry);
+                        _listed.Add(entry);
                         added++;
                     }
                 }
+                FillRows();
                 if (!_hasMore)
                 {
                     break;
@@ -535,7 +797,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
                 !IsMarketplace && _searchText.Trim().Length == 1
                     ? "   Type at least " + GameBananaCatalog.MinSearchLength + " characters to search."
                     : "";
-            StatusText = (Mods.Count == 0 ? "No Roblox mods matched." : Mods.Count + " Roblox mods shown") + hint;
+            StatusText = (_listed.Count == 0 ? "No Roblox mods matched." : _listed.Count + " Roblox mods shown") + hint;
         }
         catch (OperationCanceledException)
         {
@@ -573,7 +835,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
 
     private void StartPrefetch()
     {
-        if (_disposed || IsMarketplace || !_hasMore)
+        if (_disposed || !_isOpened || IsMarketplace || !_hasMore || Volatile.Read(ref _loadCancellation) != null)
         {
             return;
         }
@@ -691,15 +953,18 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         IsDetailBusy = true;
         try
         {
-            CommunityModEntry? detail = IsMarketplace
-                ? await MarketplaceCatalog.GetDetailAsync(entry, cancellation.Token).ConfigureAwait(true)
-                : await GameBananaCatalog.GetDetailAsync(entry, cancellation.Token).ConfigureAwait(true);
+            CommunityModEntry? listing = await FindListingAsync(entry, cancellation.Token).ConfigureAwait(true);
+            CommunityModEntry? detail =
+                listing == null ? null
+                : IsMarketplace ? await MarketplaceCatalog.GetDetailAsync(listing, cancellation.Token).ConfigureAwait(true)
+                : await GameBananaCatalog.GetDetailAsync(listing, cancellation.Token).ConfigureAwait(true);
             if (cancellation.Token.IsCancellationRequested || !ReferenceEquals(Volatile.Read(ref _detailCancellation), cancellation))
             {
                 return;
             }
             if (detail == null)
             {
+                _listed.RemoveAll(listed => listed.Id == entry.Id);
                 Mods.Remove(entry);
                 StatusText = Strings.Ui_ModHiddenSafety;
                 OnPropertyChanged(nameof(EmptyVisibility));
@@ -743,6 +1008,20 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
             }
             cancellation.Dispose();
         }
+    }
+
+    private async Task<CommunityModEntry?> FindListingAsync(CommunityModEntry entry, CancellationToken token)
+    {
+        if (entry.IsSafetyChecked)
+        {
+            return entry;
+        }
+        CommunityModEntry? current = _firstPages.GetValueOrDefault(_selectedSource)?.Entries.Find(candidate => candidate.Id == entry.Id);
+        if (current is { IsSafetyChecked: true })
+        {
+            return current;
+        }
+        return IsMarketplace ? await MarketplaceCatalog.FindAsync(entry.Slug, token).ConfigureAwait(true) : entry;
     }
 
     private Task InstallManagedAsync()
@@ -960,7 +1239,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         {
             return;
         }
-        _ = RefreshAsync();
+        _ = ShowViewAsync();
     }
 
     private static void Cancel(CancellationTokenSource? source)

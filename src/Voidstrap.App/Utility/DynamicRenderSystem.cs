@@ -21,7 +21,7 @@ namespace Voidstrap.Utility
         private const double PreloadMarginPx = 400.0;
         private const double FarReleaseMarginPx = 3000.0;
         private const int MaxDecodeWidth = 1024;
-        private const int FallbackDecodeWidth = 512;
+        internal const int FallbackDecodeWidth = 512;
         private const double WideImageAspect = 16.0 / 9.0;
         private static readonly int MaxCacheEntries = Platform.IsLinux ? 96 : 192;
         private static readonly long MaxCacheBytes = Platform.IsLinux ? 8L * 1024 * 1024 : 40L * 1024 * 1024;

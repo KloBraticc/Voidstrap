@@ -43,6 +43,7 @@ public partial class ModPacksPage : UiPage
         Breadcrumb.RemoveBackRequestedHandler(this, OnBreadcrumbBack);
         DetachStickyScroll();
         _sourceSwitchVersion++;
+        Mods.Close();
         SourceIndicatorShift.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null);
         Voidstrap.Integrations.VoidstrapPresence.Clear(nameof(ModPacksPage));
     }

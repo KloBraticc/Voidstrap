@@ -3179,17 +3179,32 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void TopNavModPacks_Click(object sender, RoutedEventArgs e) => OpenModPacksPage();
 
-    private static async void PrefetchModPacks()
+    private async Task WarmModPacksAsync()
     {
-        const string LOG_IDENT = "MainWindow::PrefetchModPacks";
+        const string LOG_IDENT = "MainWindow::WarmModPacksAsync";
         try
         {
-            await CommunityModsViewModel.Shared.InitializeAsync();
+            await Dispatcher.InvokeAsync(PrepareModPacksPage, DispatcherPriority.ApplicationIdle, _lifetimeCts.SafeToken());
+            await CommunityModsViewModel.Shared.WarmAsync();
+            CommunityModsViewModel.Shared.PrepareIcons();
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
             App.Logger.WriteException(LOG_IDENT, ex);
         }
+    }
+
+    private void PrepareModPacksPage()
+    {
+        if (_isClosed || _modPacksPage != null)
+            return;
+        _modPacksPage = new ModPacksPage();
+        Size size = new(RootFrame.ActualWidth, RootFrame.ActualHeight);
+        if (size.Width <= 0 || size.Height <= 0)
+            return;
+        _modPacksPage.Measure(size);
+        _modPacksPage.Arrange(new Rect(size));
     }
 
     internal void OpenModPacksPage()
@@ -5905,6 +5920,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             InitializeNavigation();
             _ = RefreshFriendsBadgeAsync();
             _ = WarmPrivateServersAsync();
+            _ = WarmModPacksAsync();
             Voidstrap.Integrations.Plugins.PluginTheme.ReapplyActiveBrushes();
             Voidstrap.Integrations.Plugins.PluginWebDock.Attach(this);
             Voidstrap.Integrations.Plugins.PluginWindow.ApplyPending(this);
@@ -6892,7 +6908,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void IntroWatchdog_Tick(object? sender, EventArgs e)
     {
         Storyboard? storyboard = _introWatchdogStoryboard;
-        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, PrefetchModPacks);
         StopIntroWatchdog();
         if (!_introFinished)
         {
