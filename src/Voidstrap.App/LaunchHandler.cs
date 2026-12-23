@@ -1849,7 +1849,21 @@ public static class LaunchHandler
                             "Linux modifications could not be prepared: " + ex.Message
                         );
                     }
-                    await Voidstrap.Utility.MocktailConfiguration.PrepareLaunchAsync(mocktailFlatpak, cancellation);
+                    try
+                    {
+                        await Voidstrap.Utility.MocktailConfiguration.PrepareLaunchAsync(mocktailFlatpak, cancellation);
+                    }
+                    catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+                    {
+                        throw;
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger.WriteLine(
+                            "LaunchHandler::LaunchPortableRuntime",
+                            "Mocktail settings could not be prepared: " + ex.Message
+                        );
+                    }
                 }
 
                 if (
@@ -1938,13 +1952,16 @@ public static class LaunchHandler
                 Voidstrap.Platform.OperationResult prepared = await configuration.PrepareAsync(
                     installation,
                     Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, bootstrapper.PreparedLinuxControllerTextures),
-                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop)
+                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop),
+                    cancellation
                 );
                 if (!prepared.Succeeded)
                 {
                     ShowPortableLaunchFailure(prepared.Failure?.Message ?? "Linux runtime preparation failed.");
                     return;
                 }
+                if (configuration.AssetWarning is { } assetWarning)
+                    App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", assetWarning);
 
                 if (configuration.AddedAssets.Count > 0)
                 {
@@ -2069,6 +2086,8 @@ public static class LaunchHandler
                     App.Logger.WriteLine("LaunchHandler::SoberStartup", message);
                     SetPortableLaunchStatus(message);
                 };
+                Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartupLog = message =>
+                    App.Logger.WriteLine("LaunchHandler::SoberStartup", message);
                 soberStartupStatusInstalled = true;
             }
             else if (Voidstrap.Utility.Platform.UsesLinuxHost && mocktail)
@@ -2078,6 +2097,9 @@ public static class LaunchHandler
                     App.Logger.WriteLine("LaunchHandler::MocktailStartup", message);
                     SetPortableLaunchStatus(message);
                 };
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartupLog = message =>
+                    App.Logger.WriteLine("LaunchHandler::MocktailStartup", message);
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.UpdateStarted = ClosePortableLaunchDialog;
                 mocktailStartupStatusInstalled = true;
                 Voidstrap.Utility.MocktailPerformanceEngine.BeginPowerBoostSession();
             }
@@ -2102,7 +2124,10 @@ public static class LaunchHandler
             );
             if (!result.Succeeded || result.Value == null)
             {
-                ShowPortableLaunchFailure(result.Failure?.Message ?? "The Roblox runtime did not accept the launch request.");
+                string failure = result.Failure?.Message ?? "The Roblox runtime did not accept the launch request.";
+                ShowPortableLaunchFailure(
+                    result.Failure?.Code == "MocktailStartupFailed" ? Strings.Dialog_PlayerError_FailedLaunch + "\n\n" + failure : failure
+                );
                 return;
             }
 
@@ -2152,9 +2177,17 @@ public static class LaunchHandler
         finally
         {
             if (soberStartupStatusInstalled)
+            {
                 Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartupStatus = null;
+                Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartupLog = null;
+            }
             if (mocktailStartupStatusInstalled)
+            {
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartupStatus = null;
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartupLog = null;
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.UpdateStarted = null;
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.RebuildModAssets = null;
+            }
             Voidstrap.Utility.MacVirtualDisplaySession.TakePrestarted()?.Dispose();
             cancelRequested.Dispose();
             soberLaunchLease?.Dispose();

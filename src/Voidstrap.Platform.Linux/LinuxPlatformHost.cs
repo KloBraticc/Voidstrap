@@ -1664,6 +1664,8 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 
 	public static Action<string>? StartupStatus { get; set; }
 
+	public static Action<string>? StartupLog { get; set; }
+
 	private static IReadOnlyList<string> _effectLayerArguments = [];
 
 	public static event Action? EffectLayersDisabled;
@@ -1850,24 +1852,10 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 
 		await LinuxFlatpakHost.PrepareSessionEnvironmentAsync(_processes, cancellationToken).ConfigureAwait(false);
 		await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(_processes, StartupStatus, null, cancellationToken).ConfigureAwait(false);
-		List<string> arguments = ["run", selection.Scope];
-		arguments.AddRange(LinuxFlatpakHost.GetLaunchEnvironmentArguments());
-		if (ForceX11Session)
-		{
-			arguments.Add("--nosocket=wayland");
-			arguments.Add("--socket=x11");
-			arguments.Add("--env=SDL_VIDEODRIVER=x11");
-		}
-
-		foreach (string argument in EffectLayerArguments)
-			arguments.Add(argument);
-
-		foreach (string argument in NvidiaArguments)
-			arguments.Add(argument);
-
 		LinuxSoberLauncher launcher = LauncherCommand;
 		Uri soberLink = SoberLaunchLink.Normalize(deeplink);
-		launcher.AppendRunArguments(arguments, selection.Reference, soberLink);
+		bool hasEffects = EffectLayerArguments.Count > 0 || NvidiaArguments.Count > 0 || launcher.MangoHud;
+		bool disableEffects = false;
 
 		if (!await TryCloseSoberAsync(cancellationToken).ConfigureAwait(false))
 		{
@@ -1877,61 +1865,93 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 				CapabilityState.Experimental);
 		}
 
-		if (!LinuxFlatpakHost.TryCreateCommand(_processes, arguments, out ProcessCommand launchCommand, false))
-			return OperationResult<LaunchSession>.Fail("FlatpakMissing", "Flatpak is not installed", CapabilityState.RequiresExternalRuntime);
+		int launcherProcessId = 0;
+		try
+		{
+			while (true)
+			{
+				if (!TryCreateSoberCommand(selection, launcher, soberLink, disableEffects, out ProcessCommand launchCommand))
+					return OperationResult<LaunchSession>.Fail("FlatpakMissing", "Flatpak is not installed", CapabilityState.RequiresExternalRuntime);
 
-		string flatpak = LinuxFlatpakHost.IsSandboxed ? "flatpak" : launchCommand.FileName;
-		List<string> wrapped = [flatpak, .. arguments];
+				List<int> previousOwners = SoberInstanceLockOwners();
+				SoberStartupLogSnapshot? previousLog = CaptureSoberStartupLog();
+				DateTime launchedUtc = DateTime.UtcNow;
+				StartedInThisProcess = true;
+				OperationResult<ProcessStartResult> result = await _processes.StartAsync(launchCommand, cancellationToken).ConfigureAwait(false);
+				ThrowIfCanceled(result.Failure, cancellationToken);
+				if (!result.Succeeded || result.Value is null)
+					return OperationResult<LaunchSession>.Fail(result.Failure?.Code ?? "SoberLaunchFailed", result.Failure?.Message ?? "Sober could not start", CapabilityState.Experimental);
+
+				launcherProcessId = result.Value.ProcessId;
+				OperationResult started = await WaitForSoberStartedAsync(launchedUtc, previousLog, previousOwners, launcherProcessId, cancellationToken).ConfigureAwait(false);
+				if (started.Succeeded)
+				{
+					return OperationResult<LaunchSession>.Success(new LaunchSession(
+						RuntimeKind.Player, "Sober", launcherProcessId, DateTimeOffset.UtcNow, installation, false));
+				}
+
+				string code = started.Failure?.Code ?? "SoberLaunchFailed";
+				string message = started.Failure?.Message ?? "Sober could not start";
+				StartupLog?.Invoke("Sober failed during startup: " + message);
+				bool retryWithoutEffects = (code is "SoberStartupExited" or "SoberStartupCrash") && hasEffects && !disableEffects;
+				bool retryOnWayland = !retryWithoutEffects
+					&& ForceX11Session
+					&& (code is "SoberStartupCrash" or "SoberDisplayUnavailable")
+					&& !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"));
+				if (!retryWithoutEffects && !retryOnWayland)
+					return OperationResult<LaunchSession>.Fail(code, message, CapabilityState.Experimental);
+
+				if (!await TryCloseSoberAsync(cancellationToken).ConfigureAwait(false))
+					return OperationResult<LaunchSession>.Fail("SoberCloseFailed", "Sober could not be closed before trying again", CapabilityState.Experimental);
+				if (retryWithoutEffects)
+				{
+					StartupStatus?.Invoke("Sober stopped with Vulkan effects enabled. Restarting Roblox without effects for this session");
+					disableEffects = true;
+					EffectLayerArguments = [];
+				}
+				else
+				{
+					StartupLog?.Invoke("Starting Sober again on the native Wayland session");
+					ForceX11Session = false;
+				}
+			}
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested && launcherProcessId > 0)
+		{
+			LinuxMocktailRuntimeProvider.StopProcess(launcherProcessId);
+			await TryCloseSoberAsync(CancellationToken.None).ConfigureAwait(false);
+			throw;
+		}
+	}
+
+	private bool TryCreateSoberCommand(
+		SoberFlatpakSelection selection,
+		LinuxSoberLauncher launcher,
+		Uri link,
+		bool disableEffects,
+		out ProcessCommand command)
+	{
+		List<string> arguments = ["run", selection.Scope, .. LinuxFlatpakHost.GetLaunchEnvironmentArguments()];
+		if (ForceX11Session)
+			arguments.AddRange(["--nosocket=wayland", "--socket=x11", "--env=SDL_VIDEODRIVER=x11", "--env=SDL_VIDEO_DRIVER=x11"]);
+		if (!disableEffects)
+		{
+			arguments.AddRange(EffectLayerArguments);
+			arguments.AddRange(NvidiaArguments);
+		}
+		launcher.AppendRunArguments(arguments, selection.Reference, link, disableEffects);
+		if (!LinuxFlatpakHost.TryCreateCommand(_processes, arguments, out command, false))
+			return false;
+
+		List<string> wrapped = [LinuxFlatpakHost.IsSandboxed ? "flatpak" : command.FileName, .. arguments];
 		if (LinuxSoberResources.TryGetLaunchCpuList(out string cpuList))
 			wrapped = ["taskset", "--cpu-list", cpuList, .. wrapped];
 		if (launcher.HostPrefix.Count > 0)
 			wrapped = [.. launcher.HostPrefix, .. wrapped];
 		if (wrapped.Count > arguments.Count + 1
 			&& LinuxFlatpakHost.TryCreateHostCommand(_processes, wrapped[0], wrapped.GetRange(1, wrapped.Count - 1), out ProcessCommand wrappedCommand, false))
-			launchCommand = wrappedCommand;
-
-		List<int> previousOwners = SoberInstanceLockOwners();
-		SoberStartupLogSnapshot? previousLog = CaptureSoberStartupLog();
-		DateTime launchedUtc = DateTime.UtcNow;
-		StartedInThisProcess = true;
-		OperationResult<ProcessStartResult> result = await _processes.StartAsync(launchCommand, cancellationToken).ConfigureAwait(false);
-		ThrowIfCanceled(result.Failure, cancellationToken);
-		if (!result.Succeeded || result.Value is null)
-			return OperationResult<LaunchSession>.Fail(result.Failure?.Code ?? "SoberLaunchFailed", result.Failure?.Message ?? "Sober could not start", CapabilityState.Experimental);
-		OperationResult started = await WaitForSoberStartedAsync(launchedUtc, previousLog, previousOwners, result.Value.ProcessId, cancellationToken).ConfigureAwait(false);
-		if (!started.Succeeded && started.Failure?.Code == "SoberStartupExited" && (EffectLayerArguments.Count > 0 || NvidiaArguments.Count > 0 || launcher.MangoHud))
-		{
-			cancellationToken.ThrowIfCancellationRequested();
-			StartupStatus?.Invoke("Sober stopped with Vulkan effects enabled. Restarting Roblox without effects for this session");
-			if (!await TryCloseSoberAsync(cancellationToken).ConfigureAwait(false))
-				return OperationResult<LaunchSession>.Fail("SoberCloseFailed", "Sober could not be closed before retrying without effects", CapabilityState.Experimental);
-			EffectLayerArguments = [];
-			List<string> retryArguments = ["run", selection.Scope];
-			retryArguments.AddRange(LinuxFlatpakHost.GetLaunchEnvironmentArguments());
-			if (ForceX11Session)
-				retryArguments.AddRange(["--nosocket=wayland", "--socket=x11", "--env=SDL_VIDEODRIVER=x11"]);
-			launcher.AppendRunArguments(retryArguments, selection.Reference, soberLink, true);
-			List<string> retryWrapped = [flatpak, .. retryArguments];
-			if (LinuxSoberResources.TryGetLaunchCpuList(out string retryCpuList))
-				retryWrapped = ["taskset", "--cpu-list", retryCpuList, .. retryWrapped];
-			if (launcher.HostPrefix.Count > 0)
-				retryWrapped = [.. launcher.HostPrefix, .. retryWrapped];
-			if (!LinuxFlatpakHost.TryCreateHostCommand(_processes, retryWrapped[0], retryWrapped.GetRange(1, retryWrapped.Count - 1), out ProcessCommand retryCommand, false))
-				return OperationResult<LaunchSession>.Fail("SoberLaunchFailed", "Sober could not be restarted without effects", CapabilityState.Experimental);
-			previousOwners = SoberInstanceLockOwners();
-			previousLog = CaptureSoberStartupLog();
-			launchedUtc = DateTime.UtcNow;
-			result = await _processes.StartAsync(retryCommand, cancellationToken).ConfigureAwait(false);
-			ThrowIfCanceled(result.Failure, cancellationToken);
-			if (!result.Succeeded || result.Value is null)
-				return OperationResult<LaunchSession>.Fail(result.Failure?.Code ?? "SoberLaunchFailed", result.Failure?.Message ?? "Sober could not restart", CapabilityState.Experimental);
-			started = await WaitForSoberStartedAsync(launchedUtc, previousLog, previousOwners, result.Value.ProcessId, cancellationToken).ConfigureAwait(false);
-		}
-		if (!started.Succeeded)
-			return OperationResult<LaunchSession>.Fail(started.Failure?.Code ?? "SoberLaunchFailed", started.Failure?.Message ?? "Sober could not start", CapabilityState.Experimental);
-		return OperationResult<LaunchSession>.Success(new LaunchSession(
-			RuntimeKind.Player, "Sober", result.Value.ProcessId, DateTimeOffset.UtcNow, installation, false));
-
+			command = wrappedCommand;
+		return true;
 	}
 
 	private static RuntimeInstallation MissingInstallation(string reason)
