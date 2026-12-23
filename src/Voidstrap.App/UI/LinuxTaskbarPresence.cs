@@ -9,11 +9,21 @@ namespace Voidstrap.UI;
 
 internal static class LinuxTaskbarPresence
 {
+    private const long SettleTime = 3000;
+
+    private const long IdleSweepInterval = 5000;
+
     private static readonly TimeSpan SweepInterval = TimeSpan.FromMilliseconds(500.0);
 
     private static DispatcherTimer? _timer;
 
     private static bool _hidden;
+
+    private static int _windowState;
+
+    private static long _settledAt;
+
+    private static long _sweptAt;
 
     private static readonly HashSet<nint> HiddenNativeHelpers = [];
 
@@ -115,9 +125,35 @@ internal static class LinuxTaskbarPresence
 
     private static void OnSweepTick(object? sender, EventArgs e)
     {
+        long now = Environment.TickCount64;
+        int state = ReadWindowState();
+        if (state != _windowState)
+        {
+            _windowState = state;
+            _settledAt = now + SettleTime;
+        }
+        if (now >= _settledAt && now - _sweptAt < IdleSweepInterval)
+            return;
+
+        _sweptAt = now;
         IReadOnlyList<string> changed = Sweep();
         if (changed.Count > 0)
             App.Logger.WriteLine("LinuxTaskbarPresence::Sweep", "Hidden from the taskbar: " + string.Join(", ", changed));
+    }
+
+    private static int ReadWindowState()
+    {
+        HashCode state = new();
+        if (Application.Current is { } application)
+        {
+            foreach (Window window in application.Windows)
+            {
+                state.Add(window);
+                state.Add(window.IsVisible);
+                state.Add(window.ShowInTaskbar);
+            }
+        }
+        return state.ToHashCode();
     }
 
     private static IReadOnlyList<string> Sweep()

@@ -14,6 +14,7 @@ internal sealed class LinuxRobloxWindow : IDisposable
     private const string LOG_IDENT = "LinuxRobloxWindow";
     private const string DefaultTitle = "Voidstrap";
     private const int PollIntervalMs = 1000;
+    private const int WindowScanIntervalMs = 5000;
     private const int GameIconMaxBytes = 2 * 1024 * 1024;
     private static readonly int[] IconSizes = [32, 64];
 
@@ -22,6 +23,8 @@ internal sealed class LinuxRobloxWindow : IDisposable
     private readonly object _gate = new();
     private readonly Dictionary<nint, nint[]> _originalIcons = new();
     private readonly HashSet<nint> _iconApplied = new();
+    private IReadOnlyList<nint> _windows = [];
+    private long _scannedAt;
     private string _title;
     private nint[] _gameIcon = [];
     private int _iconVersion;
@@ -191,7 +194,7 @@ internal sealed class LinuxRobloxWindow : IDisposable
             iconVersion = _iconVersion;
         }
 
-        IReadOnlyList<nint> windows = LinuxWindowInterop.FindRuntimeWindows();
+        IReadOnlyList<nint> windows = FindWindows();
         if (windows.Count == 0)
             return;
 
@@ -222,6 +225,17 @@ internal sealed class LinuxRobloxWindow : IDisposable
             }
         }
         _appliedIconVersion = iconVersion;
+    }
+
+    private IReadOnlyList<nint> FindWindows()
+    {
+        long now = Environment.TickCount64;
+        if (_windows.Count == 0 || now - _scannedAt >= WindowScanIntervalMs || !_windows.All(LinuxWindowInterop.IsLiveWindow))
+        {
+            _windows = LinuxWindowInterop.FindRuntimeWindows();
+            _scannedAt = now;
+        }
+        return _windows;
     }
 
     private static async Task<nint[]> DownloadIconAsync(string url)
