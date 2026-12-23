@@ -98,18 +98,11 @@
                 <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
                 <Setter Property="BorderBrush" Value="Transparent" />
                 <Style.Triggers>
-                    <MultiDataTrigger>
-                        <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                            <Condition Binding="{Binding IsManagerSelectable}" Value="True" />
-                        </MultiDataTrigger.Conditions>
+                    <Trigger Property="IsMouseOver" Value="True">
                         <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
-                    </MultiDataTrigger>
+                    </Trigger>
                     <DataTrigger Binding="{Binding IsSelected}" Value="True">
                         <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
-                    </DataTrigger>
-                    <DataTrigger Binding="{Binding IsManagerSelectable}" Value="False">
-                        <Setter Property="Cursor" Value="Arrow" />
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
@@ -182,17 +175,7 @@
                 </DataTemplate.Triggers>
             </DataTemplate>
             <DataTemplate x:Key="HeroCardTemplate">
-                <Border x:Name="Card" Width="250" Height="150" RenderOptions.BitmapScalingMode="Linear" Margin="0,0,14,0" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5">
-                    <Border.Style>
-                        <Style TargetType="{x:Type Border}">
-                            <Setter Property="Cursor" Value="Hand" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsManagerSelectable}" Value="False">
-                                    <Setter Property="Cursor" Value="Arrow" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Border.Style>
+                <Border x:Name="Card" Width="250" Height="150" RenderOptions.BitmapScalingMode="Linear" Margin="0,0,14,0" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" Cursor="Hand" RenderTransformOrigin="0.5,0.5">
                     <Border.RenderTransform>
                         <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1" />
                     </Border.RenderTransform>
@@ -231,28 +214,24 @@
                         <Setter TargetName="HeroTitle" Property="TextWrapping" Value="Wrap" />
                         <Setter TargetName="HeroTitle" Property="TextTrimming" Value="None" />
                     </DataTrigger>
-                    <MultiDataTrigger>
-                        <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding IsMouseOver, ElementName=Card}" Value="True" />
-                            <Condition Binding="{Binding IsManagerSelectable}" Value="True" />
-                        </MultiDataTrigger.Conditions>
-                        <MultiDataTrigger.EnterActions>
+                    <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
+                        <Trigger.EnterActions>
                             <BeginStoryboard>
                                 <Storyboard>
                                     <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1.03" Duration="0:0:0.18" />
                                     <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1.03" Duration="0:0:0.18" />
                                 </Storyboard>
                             </BeginStoryboard>
-                        </MultiDataTrigger.EnterActions>
-                        <MultiDataTrigger.ExitActions>
+                        </Trigger.EnterActions>
+                        <Trigger.ExitActions>
                             <BeginStoryboard>
                                 <Storyboard>
                                     <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.18" />
                                     <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.18" />
                                 </Storyboard>
                             </BeginStoryboard>
-                        </MultiDataTrigger.ExitActions>
-                    </MultiDataTrigger>
+                        </Trigger.ExitActions>
+                    </Trigger>
                 </DataTemplate.Triggers>
             </DataTemplate>
         </ResourceDictionary>
