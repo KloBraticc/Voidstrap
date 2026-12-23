@@ -44,6 +44,8 @@ public sealed partial class PluginManifest
 
     public IReadOnlyList<string> NetworkHosts { get; private init; } = [];
 
+    public IReadOnlyList<string> Warnings { get; private init; } = [];
+
     public IReadOnlyList<string> Permissions { get; private init; } = [];
 
     public bool HasPermission(string permission) => Permissions.Contains(permission, StringComparer.Ordinal);
@@ -150,9 +152,23 @@ public sealed partial class PluginManifest
             Options = ReadOptions(manifestObj["userConfig"] as JsonObject),
             ConfigFields = manifestObj["userConfig"]?.DeepClone() as JsonObject ?? new JsonObject(),
             NetworkHosts = ReadHosts(manifestObj["network"] as JsonArray),
+            Warnings = FindIgnoredEntries(manifestObj),
             Permissions = permissions
         };
         return true;
+    }
+
+    private static List<string> FindIgnoredEntries(JsonObject manifest)
+    {
+        List<string> warnings = [];
+        foreach (string key in new[] { "network", "permissions" })
+            if (manifest[key] is { } value and not JsonArray)
+                warnings.Add(key + " in plugin.json must be a list, " + value.ToJsonString() + " is ignored");
+        if (manifest["network"] is JsonArray hosts)
+            foreach (JsonNode? host in hosts)
+                if (Uri.CheckHostName(host?.ToString().Trim() ?? "") != UriHostNameType.Dns)
+                    warnings.Add("network entry " + (host?.ToJsonString() ?? "null") + " is not a host name and is ignored, write only the host such as example.com");
+        return warnings;
     }
 
     private static List<string> ReadHosts(JsonArray? hosts)
