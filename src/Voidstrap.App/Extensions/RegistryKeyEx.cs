@@ -18,6 +18,8 @@ public static class RegistryKeyEx
         }
         try
         {
+            if (value.Equals(registryKey.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames)))
+                return;
             App.Logger.WriteLine("RegistryKeyEx::SetValueSafe", $"Writing '{value}' to {registryKey}\\{name}");
             registryKey.SetValue(name, value);
         }
