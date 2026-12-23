@@ -84,11 +84,11 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <Ellipse Width="32" Height="32" Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                      <Ellipse Width="32" Height="32">
-                        <Ellipse.Fill>
-                          <ImageBrush ImageSource="{Binding Avatar, TargetNullValue={x:Null}}" Stretch="UniformToFill" />
-                        </Ellipse.Fill>
-                      </Ellipse>
+                      <Image Width="32" Height="32" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Avatar, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
+                        <Image.Clip>
+                          <EllipseGeometry Center="16,16" RadiusX="16" RadiusY="16" />
+                        </Image.Clip>
+                      </Image>
                       <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                         <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding Title}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                         <TextBlock FontSize="11.5" TextTrimming="CharacterEllipsis" Text="{Binding Handle}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
