@@ -31,7 +31,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
     private const uint PaintPumpInterval = 33;
 
-    private const int WebKitLoadFinished = 3;
+    internal const int WebKitLoadFinished = 3;
 
     private const uint PaintPumpFallbackDelay = 6000;
 

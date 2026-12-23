@@ -376,6 +376,10 @@ internal static partial class LinuxWebKitInterop
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial uint g_timeout_add(uint interval, GSourceFunc function, IntPtr data);
 
+    [LibraryImport(Glib)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    internal static partial uint g_timeout_add_full(int priority, uint interval, GSourceFunc function, IntPtr data, IntPtr notify);
+
     [LibraryImport(Gtk)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial void gtk_widget_queue_draw(IntPtr widget);

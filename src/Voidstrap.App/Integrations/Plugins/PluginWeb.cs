@@ -193,6 +193,8 @@ internal static partial class PluginWeb
     {
         private const uint PaintInterval = 33;
 
+        private const int LowPriority = 300;
+
         private const int RevertToParent = 2;
 
         private readonly string _mod;
@@ -271,10 +273,12 @@ internal static partial class PluginWeb
                 TakeFocus();
                 return false;
             };
-            _owned.Add(pressed);
+            Voidstrap.UI.LinuxWebKitInterop.LoadChangedHandler loaded = OnLoadChanged;
+            _owned.AddRange([pressed, loaded]);
             lock (LinuxHandlers)
                 LinuxHandlers.AddRange(_owned);
             Connect(_view, "button-press-event", pressed);
+            Connect(_view, "load-changed", loaded);
             Voidstrap.UI.LinuxWebKitInterop.gtk_container_add(_window, _view);
             Voidstrap.UI.LinuxWebKitInterop.gtk_widget_realize(_window);
             Voidstrap.UI.LinuxWebKitInterop.gtk_widget_show_all(_window);
@@ -286,26 +290,38 @@ internal static partial class PluginWeb
                 Dispatcher.BeginInvoke(_failed);
                 return;
             }
-            Place(rect);
+            Embed(rect);
             Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_load_uri(_view, _start);
             _paint = _ => Paint();
-            Voidstrap.UI.LinuxWebKitInterop.g_timeout_add(PaintInterval, _paint, IntPtr.Zero);
+            Voidstrap.UI.LinuxWebKitInterop.g_timeout_add_full(LowPriority, PaintInterval, _paint, IntPtr.Zero, IntPtr.Zero);
         }
 
         private void Resize(Rect rect) =>
             Voidstrap.UI.LinuxWebKitInterop.gtk_window_resize(_window, Math.Max(1, (int)rect.Width), Math.Max(1, (int)rect.Height));
 
-        private void Place(Rect rect)
+        private void Embed(Rect rect)
         {
             IntPtr display = Voidstrap.UI.LinuxWebPanel.Display;
             _ = Voidstrap.UI.LinuxWebKitInterop.XReparentWindow(display, _childXid, _hostXid, (int)rect.X, (int)rect.Y);
             _ = Voidstrap.UI.LinuxWebKitInterop.XFlush(display);
+            Refresh(rect);
+        }
+
+        private void Refresh(Rect rect)
+        {
             Voidstrap.UI.LinuxWebKitInterop.gtk_widget_hide(_window);
+            Resize(rect);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_window_move(_window, (int)rect.X, (int)rect.Y);
             if (!_visible)
                 return;
             Voidstrap.UI.LinuxWebKitInterop.gtk_widget_show_all(_window);
-            _ = Voidstrap.UI.LinuxWebKitInterop.XMapWindow(display, _childXid);
-            _ = Voidstrap.UI.LinuxWebKitInterop.XFlush(display);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_widget_queue_draw(_view);
+        }
+
+        private void OnLoadChanged(IntPtr view, int loadEvent, IntPtr data)
+        {
+            if (loadEvent == Voidstrap.UI.LinuxWebPanel.WebKitLoadFinished && !_disposed && _childXid != 0)
+                Refresh(_lastRect);
         }
 
         private bool Paint()
@@ -362,8 +378,7 @@ internal static partial class PluginWeb
             {
                 if (_disposed || _window == IntPtr.Zero || _childXid == 0)
                     return;
-                Resize(rect);
-                Place(rect);
+                Refresh(rect);
             });
 
         public void Dispose()
