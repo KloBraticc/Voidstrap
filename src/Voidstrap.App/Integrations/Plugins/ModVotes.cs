@@ -76,6 +76,12 @@ internal static class ModVotes
                 request.Headers.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue { NoCache = true };
             using HttpResponseMessage response = await Client.SendAsync(request, token).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
+            if (!Http.IsJson(response.Content))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The website is not running mod votes yet");
+                MarkUnavailable();
+                return;
+            }
             byte[] bytes = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
             if (JsonNode.Parse(bytes) is not JsonObject root)
             {

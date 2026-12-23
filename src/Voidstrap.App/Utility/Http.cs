@@ -244,6 +244,9 @@ internal static class Http
         RateLimitedUntil[RateLimitKey(uri)] = Environment.TickCount64 + (long)cooldown.TotalMilliseconds;
     }
 
+    internal static bool IsJson(HttpContent content) =>
+        content.Headers.ContentType?.MediaType?.EndsWith("json", StringComparison.OrdinalIgnoreCase) == true;
+
     private static void ThrowIfShouldNotRetry(HttpResponseMessage response, string? url = null)
     {
         int statusCode = (int)response.StatusCode;

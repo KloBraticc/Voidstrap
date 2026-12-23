@@ -61,6 +61,11 @@ internal static class GameOfTheMonth
         {
             using HttpResponseMessage response = await Client.GetAsync(Endpoint, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
+            if (!Http.IsJson(response.Content))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The website is not running the vote yet");
+                return false;
+            }
             Apply(await Http.ReadStringBoundedAsync(response.Content, MaxResponseBytes, token).ConfigureAwait(false));
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
