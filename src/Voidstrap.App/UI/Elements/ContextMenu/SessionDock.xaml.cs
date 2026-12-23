@@ -513,7 +513,10 @@ public partial class SessionDock : Window
         UpdateNowPlayingVisibility();
     }
 
-    private async void OnNowPlayingTick(object? sender, EventArgs e)
+    private async void OnNowPlayingTick(object? sender, EventArgs e) =>
+        await PortableOverlay.RunAsync(this, RefreshNowPlayingAsync);
+
+    private async Task RefreshNowPlayingAsync()
     {
         if (_nowPlayingPolling || _closed)
             return;

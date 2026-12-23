@@ -2778,7 +2778,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _spotifyDesktopTimer.Start();
     }
 
-    private async void SpotifyDesktopTimer_Tick(object? sender, EventArgs e)
+    private async void SpotifyDesktopTimer_Tick(object? sender, EventArgs e) =>
+        await PortableOverlay.RunAsync(this, RefreshSpotifyDesktopAsync);
+
+    private async Task RefreshSpotifyDesktopAsync()
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
         {

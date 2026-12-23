@@ -73,6 +73,7 @@ public sealed class ServerCard : INotifyPropertyChanged
 {
     private const int MaxFaces = 5;
 
+    public long PlaceId { get; init; }
     public string JobId { get; init; } = string.Empty;
     public string Title { get; init; } = string.Empty;
     public IReadOnlyList<ServerCardLine> Lines { get; private set; } = Array.Empty<ServerCardLine>();
@@ -213,6 +214,7 @@ public sealed class ServerCard : INotifyPropertyChanged
         };
         return new ServerCard
         {
+            PlaceId = entry.PlaceId,
             JobId = entry.JobId,
             Title = string.IsNullOrWhiteSpace(entry.GameName) ? "Server" : entry.GameName,
             Lines = lines,

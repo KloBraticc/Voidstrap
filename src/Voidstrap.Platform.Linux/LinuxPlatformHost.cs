@@ -984,6 +984,24 @@ internal static partial class LinuxRuntimePrerequisites
 	}
 }
 
+internal static class LinuxLaunchLease
+{
+	private const int ResourceTemporarilyUnavailable = 11;
+
+	public static FileStream? TryAcquire(string directory, string name)
+	{
+		Directory.CreateDirectory(directory);
+		try
+		{
+			return new FileStream(Path.Combine(directory, name), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+		}
+		catch (IOException ex) when (ex.HResult == ResourceTemporarilyUnavailable)
+		{
+			return null;
+		}
+	}
+}
+
 public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 {
 	private const string SoberApplicationId = "org.vinegarhq.Sober";
@@ -1018,15 +1036,7 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 	public static IDisposable? TryAcquireLaunchLease()
 	{
 		string directory = Path.Combine(LinuxPaths.GetHomeDirectory(), ".var", "app", LinuxFlatpakHost.DefaultApplicationId, "cache", "voidstrap");
-		Directory.CreateDirectory(directory);
-		try
-		{
-			return new FileStream(Path.Combine(directory, "sober-launch.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-		}
-		catch (IOException)
-		{
-			return null;
-		}
+		return LinuxLaunchLease.TryAcquire(directory, "sober-launch.lock");
 	}
 
 

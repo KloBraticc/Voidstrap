@@ -59,15 +59,7 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		string directory = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") is { Length: > 0 } runtime && Path.IsPathRooted(runtime)
 			? runtime
 			: Path.GetTempPath();
-		try
-		{
-			Directory.CreateDirectory(directory);
-			return new FileStream(Path.Combine(directory, "voidstrap-mocktail-launch.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-		}
-		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-		{
-			return null;
-		}
+		return LinuxLaunchLease.TryAcquire(directory, "voidstrap-mocktail-launch.lock");
 	}
 
 	public static bool IsInstalled(string? configuredPath = null)

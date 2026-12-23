@@ -179,18 +179,18 @@ internal static class PortableOverlay
         return true;
     }
 
-    public static Task RunAsync(Window window, Func<Task> action)
+    public static Task RunAsync(DispatcherObject owner, Func<Task> action)
     {
         if (!Active)
             return action();
-        if (window.Dispatcher.HasShutdownStarted || window.Dispatcher.HasShutdownFinished)
+        if (owner.Dispatcher.HasShutdownStarted || owner.Dispatcher.HasShutdownFinished)
             return Task.CompletedTask;
-        if (!window.Dispatcher.CheckAccess())
-            return window.Dispatcher.InvokeAsync(() => RunAsync(window, action)).Task.Unwrap();
+        if (!owner.Dispatcher.CheckAccess())
+            return owner.Dispatcher.InvokeAsync(() => RunAsync(owner, action)).Task.Unwrap();
         SynchronizationContext? previous = SynchronizationContext.Current;
         try
         {
-            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(window.Dispatcher));
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(owner.Dispatcher));
             return action();
         }
         finally

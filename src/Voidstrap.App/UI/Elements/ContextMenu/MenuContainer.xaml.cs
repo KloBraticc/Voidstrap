@@ -1907,7 +1907,7 @@ public partial class MenuContainer : WpfUiWindow
 
     private void UpdatePlayTime(TimeSpan value)
     {
-        PlayTimeTextBlock.Text = $"PlayTime: {value:hh\\:mm\\:ss}";
+        PlayTimeTextBlock.Text = $"PlayTime: {(long)value.TotalHours:00}:{value.Minutes:00}:{value.Seconds:00}";
     }
 
     private void Window_Loaded(object? sender, RoutedEventArgs e)

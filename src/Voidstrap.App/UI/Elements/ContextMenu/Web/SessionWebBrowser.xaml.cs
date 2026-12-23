@@ -449,7 +449,9 @@ public partial class SessionWebBrowser : Window
             Navigate(saved.Url);
             return;
         }
-        BrowserTab tab = AddTab(saved.Url, saved.Title, saved.Scroll, true, NextIndex());
+        int index = saved.Pinned ? _tabs.Count(each => each.IsPinned) : NextIndex();
+        BrowserTab tab = AddTab(saved.Url, saved.Title, saved.Scroll, false, index);
+        tab.IsPinned = saved.Pinned;
         tab.IsMuted = saved.Muted;
         SwitchTo(tab);
     }

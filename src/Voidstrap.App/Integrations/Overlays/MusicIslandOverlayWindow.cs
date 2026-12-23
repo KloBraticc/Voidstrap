@@ -361,7 +361,10 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         OnPollTick(null, EventArgs.Empty);
     }
 
-    private async void OnPollTick(object? sender, EventArgs e)
+    private async void OnPollTick(object? sender, EventArgs e) =>
+        await Voidstrap.UI.PortableOverlay.RunAsync(this, PollSpotifyAsync);
+
+    private async Task PollSpotifyAsync()
     {
         if (_polling || _disposed)
             return;

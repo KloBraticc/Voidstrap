@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -44,6 +45,7 @@ public sealed class SpotifyEngine
 
     private const string Bridge = """
         window.__vsSpotify = {
+          missingEncryptedMedia: function () { return typeof navigator.requestMediaKeySystemAccess !== 'function'; },
           text: function (e) { return e ? (e.textContent || '').trim() : ''; },
           cover: function (scope) {
             if (!scope) return null;
@@ -552,7 +554,7 @@ public sealed class SpotifyEngine
         if (engine._controller != null || engine._starting != null || !App.Settings.Prop.SpotifySignedIn)
             return;
         App.Logger.WriteLine(LOG_IDENT, "Prewarming the hidden player before the panel is opened");
-        _ = engine.EnsureStartedAsync();
+        _ = Voidstrap.UI.PortableOverlay.RunAsync(Application.Current, engine.EnsureStartedAsync);
     }
 
     public Task<bool> EnsureStartedAsync()
@@ -732,6 +734,12 @@ public sealed class SpotifyEngine
             .RootElement.EnumerateArray()
             .Select(static item => new SpotifyItem(Text(item, "href") ?? "", Text(item, "name") ?? "", Text(item, "detail") ?? "", Text(item, "image")))
             .ToList();
+    }
+
+    internal async Task<bool> MissingEncryptedMediaAsync()
+    {
+        using JsonDocument? result = await RunAsync("missingEncryptedMedia()");
+        return result?.RootElement.ValueKind == JsonValueKind.True;
     }
 
     internal async Task<string> DiagnosePageAsync()
