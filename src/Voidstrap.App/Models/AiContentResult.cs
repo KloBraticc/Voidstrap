@@ -7,7 +7,7 @@ public enum AiContentKind
     Assistant,
 }
 
-public sealed record AiContentResult(AiContentKind Kind, int Checked, DateTime CheckedUtc)
+public sealed record AiContentResult(AiContentKind Kind, int Checked, DateTime CheckedUtc, bool Complete = false)
 {
     [JsonIgnore]
     public bool UsesAi => Kind != AiContentKind.None;

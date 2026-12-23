@@ -229,6 +229,21 @@ internal static class Http
         }
     }
 
+    internal static void NoteRateLimit(string url, TimeSpan? retryAfter)
+    {
+        if (Uri.TryCreate(url, UriKind.Absolute, out Uri? uri))
+            NoteRateLimit(uri, retryAfter);
+    }
+
+    private static void NoteRateLimit(Uri uri, TimeSpan? retryAfter)
+    {
+        TimeSpan cooldown = retryAfter ?? MinRateLimitCooldown;
+        cooldown = cooldown < MinRateLimitCooldown ? MinRateLimitCooldown
+            : cooldown > MaxRateLimitCooldown ? MaxRateLimitCooldown
+            : cooldown;
+        RateLimitedUntil[RateLimitKey(uri)] = Environment.TickCount64 + (long)cooldown.TotalMilliseconds;
+    }
+
     private static void ThrowIfShouldNotRetry(HttpResponseMessage response, string? url = null)
     {
         int statusCode = (int)response.StatusCode;
@@ -239,7 +254,7 @@ internal static class Http
                 Uri.TryCreate(url, UriKind.Absolute, out uri);
             if (uri != null)
             {
-                RateLimitedUntil[RateLimitKey(uri)] = Environment.TickCount64 + (long)ReadRetryAfter(response).TotalMilliseconds;
+                NoteRateLimit(uri, ReadRetryAfter(response));
             }
             throw new RateLimitedException();
         }
@@ -249,7 +264,7 @@ internal static class Http
         }
     }
 
-    private static TimeSpan ReadRetryAfter(HttpResponseMessage response)
+    private static TimeSpan? ReadRetryAfter(HttpResponseMessage response)
     {
         TimeSpan? delta = response.Headers.RetryAfter?.Delta;
         if (!delta.HasValue && response.Headers.RetryAfter?.Date is DateTimeOffset date)
@@ -264,11 +279,7 @@ internal static class Http
         {
             delta = TimeSpan.FromSeconds(seconds);
         }
-        if (!delta.HasValue || delta.Value < MinRateLimitCooldown)
-        {
-            return MinRateLimitCooldown;
-        }
-        return delta.Value > MaxRateLimitCooldown ? MaxRateLimitCooldown : delta.Value;
+        return delta;
     }
 
     internal sealed class RateLimitedException : Exception

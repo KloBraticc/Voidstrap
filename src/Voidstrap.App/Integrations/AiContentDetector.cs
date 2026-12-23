@@ -7,11 +7,15 @@ public static class AiContentDetector
     private const string LOG_IDENT = "AiContentDetector";
     private const int MaxImagesPerGame = 60;
     private const int MaxStoreAssetsPerType = 30;
+    private const int MaxAttempts = 3;
     private static readonly string[] Markers = ["uploaded by Roblox Assistant"];
     private static readonly string[] StandardThumbnailNames = ["Personalized Thumbnail", "Asset Thumbnail", "_Image"];
     private static readonly DateTime BuildLaunch = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
     private static readonly TimeSpan UntouchedWindow = TimeSpan.FromSeconds(1);
     private static readonly int[] StoreAssetTypes = [10, 13, 40];
+    private static readonly TimeSpan ScanDeadline = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan IncompleteLifetime = TimeSpan.FromMinutes(10);
     private static readonly TimeSpan CleanLifetime = TimeSpan.FromHours(12);
     private static readonly TimeSpan FlaggedLifetime = TimeSpan.FromDays(7);
     private static readonly SemaphoreSlim GameGate = new(3);
@@ -36,24 +40,38 @@ public static class AiContentDetector
         if (universeId <= 0)
             return Task.FromResult<AiContentResult?>(null);
         AiContentResult? cached = GetCached(universeId);
-        if (cached != null && DateTime.UtcNow - cached.CheckedUtc < (cached.UsesAi ? FlaggedLifetime : CleanLifetime))
+        if (cached != null && DateTime.UtcNow - cached.CheckedUtc < Lifetime(cached))
             return Task.FromResult<AiContentResult?>(cached);
         return Running.GetOrAdd(universeId, StartCheck);
     }
+
+    private static TimeSpan Lifetime(AiContentResult result) =>
+        !result.Complete ? IncompleteLifetime
+        : result.UsesAi ? FlaggedLifetime
+        : CleanLifetime;
 
     private static async Task<AiContentResult?> StartCheck(long universeId)
     {
         try
         {
+            Task<(long Id, int Type, bool Complete)> creator = GetCreatorAsync(universeId);
+            (AiContentKind Kind, int Checked, bool Complete) images;
             await GameGate.WaitAsync().ConfigureAwait(false);
             try
             {
-                return await ScanAsync(universeId).ConfigureAwait(false);
+                images = await ScanImagesAsync(universeId).ConfigureAwait(false);
             }
             finally
             {
                 GameGate.Release();
             }
+            if (images.Kind == AiContentKind.None)
+                return await AddStoreAssetsAsync(universeId, images.Kind, images.Checked, images.Complete, creator).ConfigureAwait(false);
+            bool confirmed = images.Kind == AiContentKind.Assistant;
+            AiContentResult? result = Remember(universeId, images.Kind, images.Checked, confirmed);
+            if (!confirmed)
+                _ = AddStoreAssetsAsync(universeId, images.Kind, images.Checked, images.Complete, creator);
+            return result;
         }
         catch (Exception ex)
         {
@@ -66,138 +84,177 @@ public static class AiContentDetector
         }
     }
 
-    private static async Task<AiContentResult?> ScanAsync(long universeId)
+    private static async Task<AiContentResult?> AddStoreAssetsAsync(
+        long universeId,
+        AiContentKind kind,
+        int checkedCount,
+        bool complete,
+        Task<(long Id, int Type, bool Complete)> creatorTask
+    )
     {
-        using CancellationTokenSource deadline = new(TimeSpan.FromSeconds(45));
-        CancellationToken token = deadline.Token;
-        Task<(long Id, int Type)> creatorTask = GetCreatorAsync(universeId, token);
-        Task<List<long>> thumbnailsTask = ReadIdsAsync($"https://games.roblox.com/v2/games/{universeId}/media", "data", "imageId", token);
-        Task<List<long>> iconsTask = GetGameIconsAsync(universeId, token);
-        (long creatorId, int creatorType) = await creatorTask.ConfigureAwait(false);
-        int checkedCount = 0;
-        AiContentKind kind = AiContentKind.None;
+        (long creatorId, int creatorType, bool creatorKnown) = await creatorTask.ConfigureAwait(false);
+        complete &= creatorKnown;
         if (creatorId > 0)
         {
-            bool marked;
-            (marked, checkedCount) = await ScanStoreAssetsAsync(creatorId, creatorType, token).ConfigureAwait(false);
+            (bool marked, int storeChecked, bool storeComplete) = await ScanStoreAssetsAsync(creatorId, creatorType).ConfigureAwait(false);
+            checkedCount += storeChecked;
             if (marked)
                 kind = AiContentKind.Assistant;
+            complete = marked || (complete && storeComplete);
         }
-        HashSet<long> thumbnails = (await thumbnailsTask.ConfigureAwait(false)).Where(id => id > 0).ToHashSet();
-        List<long> images = thumbnails.Concat(await iconsTask.ConfigureAwait(false)).Distinct().Take(MaxImagesPerGame).ToList();
-        if (kind == AiContentKind.None && images.Count > 0)
-        {
-            using CancellationTokenSource stop = CancellationTokenSource.CreateLinkedTokenSource(token);
-            int found = (int)AiContentKind.None;
-            await Task.WhenAll(
-                    images.Select(async id =>
-                    {
-                        AiContentKind? assetKind = await ClassifyImageAsync(id, thumbnails.Contains(id), stop.Token).ConfigureAwait(false);
-                        if (assetKind == null)
-                            return;
-                        Interlocked.Increment(ref checkedCount);
-                        if (assetKind == AiContentKind.None)
-                            return;
-                        int value = (int)assetKind.Value;
-                        int current;
-                        do
-                        {
-                            current = Volatile.Read(ref found);
-                            if (current >= value)
-                                break;
-                        } while (Interlocked.CompareExchange(ref found, value, current) != current);
-                        if (assetKind == AiContentKind.Assistant)
-                            stop.Cancel();
-                    })
-                )
-                .ConfigureAwait(false);
-            kind = (AiContentKind)found;
-        }
-        if (checkedCount == 0 && kind == AiContentKind.None)
-            return GetCached(universeId);
-        AiContentResult result = new(kind, checkedCount, DateTime.UtcNow);
+        return Remember(universeId, kind, checkedCount, complete);
+    }
+
+    private static AiContentResult? Remember(long universeId, AiContentKind kind, int checkedCount, bool complete)
+    {
+        AiContentResult result = new(kind, checkedCount, DateTime.UtcNow, complete);
+        AiContentResult? previous;
         lock (CacheLock)
-            LoadCache().Games[universeId] = result;
+        {
+            Dictionary<long, AiContentResult> games = LoadCache().Games;
+            games.TryGetValue(universeId, out previous);
+            if (!complete && previous != null && previous.Kind > kind)
+                return previous;
+            games[universeId] = result;
+        }
         SaveCache();
-        if (kind != AiContentKind.None)
+        if (kind != AiContentKind.None && previous?.Kind != kind)
             App.Logger.WriteLine(LOG_IDENT, $"Universe {universeId} was flagged as {kind}");
+        if (!complete && kind == AiContentKind.None)
+            App.Logger.WriteLine(LOG_IDENT, $"Roblox did not answer every lookup for universe {universeId}, it will be checked again");
         return result;
     }
 
-    private static async Task<(long Id, int Type)> GetCreatorAsync(long universeId, CancellationToken token)
+    private static async Task<(AiContentKind Kind, int Checked, bool Complete)> ScanImagesAsync(long universeId)
     {
+        using CancellationTokenSource deadline = new(ScanDeadline);
         try
         {
-            GameDetailResponse? game = await RobloxGamesApi.GetAsync(universeId, token).ConfigureAwait(false);
-            return game?.Creator is { Id: > 0 } creator ? (creator.Id, creator.Type == "Group" ? 2 : 1) : (0, 0);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or Http.RateLimitedException)
-        {
-            return (0, 0);
-        }
-    }
-
-    private static async Task<List<long>> GetGameIconsAsync(long universeId, CancellationToken token)
-    {
-        Task<List<long>>[] sources =
-        [
-            ReadIdsAsync($"https://apis.roblox.com/game-passes/v1/universes/{universeId}/game-passes?passView=Full&pageSize=100", "gamePasses", "displayIconImageAssetId", token),
-            ReadIdsAsync($"https://apis.roblox.com/developer-products/v2/universes/{universeId}/developerproducts?limit=50", "developerProducts", "IconImageAssetId", token),
-            ReadIdsAsync($"https://badges.roblox.com/v1/universes/{universeId}/badges?limit=100", "data", "iconImageId", token),
-        ];
-        List<long>[] lists = await Task.WhenAll(sources).ConfigureAwait(false);
-        return lists.SelectMany(list => list).Where(id => id > 0).Distinct().ToList();
-    }
-
-    private static async Task<List<long>> ReadIdsAsync(string url, string arrayName, string idName, CancellationToken token)
-    {
-        using JsonDocument? document = await GetJsonAsync(url, token).ConfigureAwait(false);
-        if (document?.RootElement.TryGetProperty(arrayName, out JsonElement items) != true || items.ValueKind != JsonValueKind.Array)
-            return [];
-        return items.EnumerateArray().Select(item => ReadLong(item, idName)).Where(id => id > 0).ToList();
-    }
-
-    private static async Task<(bool Flagged, int Checked)> ScanStoreAssetsAsync(long creatorId, int creatorType, CancellationToken token)
-    {
-        List<long>[] lists = await Task.WhenAll(
-                StoreAssetTypes.Select(type =>
-                    ReadIdsAsync(
-                        $"https://apis.roblox.com/toolbox-service/v1/marketplace/{type}?creatorTargetId={creatorId}&creatorType={creatorType}&num={MaxStoreAssetsPerType}",
-                        "data",
-                        "id",
-                        token
-                    )
-                )
-            )
-            .ConfigureAwait(false);
-        List<long> ids = lists.SelectMany(list => list).Distinct().ToList();
-        if (ids.Count == 0)
-            return (false, 0);
-        bool flagged = false;
-        int checkedCount = 0;
-        foreach (long[] chunk in ids.Chunk(30))
-        {
-            using JsonDocument? document = await GetJsonAsync(
-                    "https://apis.roblox.com/toolbox-service/v1/items/details?assetIds=" + string.Join(",", chunk),
-                    token
+            Task<(List<long> Ids, bool Complete)> thumbnailsTask = ReadIdsAsync(
+                $"https://games.roblox.com/v2/games/{universeId}/media",
+                "data",
+                "imageId",
+                deadline.Token
+            );
+            Task<(List<long> Ids, bool Complete)> iconsTask = GetGameIconsAsync(universeId, deadline.Token);
+            await Task.WhenAll(thumbnailsTask, iconsTask).ConfigureAwait(false);
+            (List<long> thumbnailIds, bool thumbnailsComplete) = await thumbnailsTask.ConfigureAwait(false);
+            (List<long> icons, bool iconsComplete) = await iconsTask.ConfigureAwait(false);
+            HashSet<long> thumbnails = thumbnailIds.ToHashSet();
+            List<long> images = thumbnails.Concat(icons).Distinct().Take(MaxImagesPerGame).ToList();
+            using CancellationTokenSource stop = CancellationTokenSource.CreateLinkedTokenSource(deadline.Token);
+            AiContentKind?[] kinds = await Task.WhenAll(
+                    images.Select(async id =>
+                    {
+                        AiContentKind? kind = await ClassifyImageAsync(id, thumbnails.Contains(id), stop.Token).ConfigureAwait(false);
+                        if (kind == AiContentKind.Assistant)
+                            stop.Cancel();
+                        return kind;
+                    })
                 )
                 .ConfigureAwait(false);
-            if (document?.RootElement.TryGetProperty("data", out JsonElement data) != true || data.ValueKind != JsonValueKind.Array)
-                continue;
-            foreach (JsonElement item in data.EnumerateArray())
-            {
-                if (!item.TryGetProperty("asset", out JsonElement asset))
-                    continue;
-                long id = ReadLong(asset, "id");
-                bool ai = HasMarker(ReadText(asset, "description"));
-                RememberAsset(id, ai ? AiContentKind.Assistant : AiContentKind.None);
-                checkedCount++;
-                flagged |= ai;
-            }
-            if (flagged)
-                break;
+            return (
+                kinds.Max() ?? AiContentKind.None,
+                kinds.Count(static kind => kind != null),
+                thumbnailsComplete && iconsComplete && !kinds.Contains(null)
+            );
         }
-        return (flagged, checkedCount);
+        catch (OperationCanceledException)
+        {
+            return (AiContentKind.None, 0, false);
+        }
+    }
+
+    private static async Task<(long Id, int Type, bool Complete)> GetCreatorAsync(long universeId)
+    {
+        using CancellationTokenSource deadline = new(ScanDeadline);
+        try
+        {
+            GameDetailResponse? game = await RobloxGamesApi.GetAsync(universeId, deadline.Token).ConfigureAwait(false);
+            return game?.Creator is { Id: > 0 } creator ? (creator.Id, creator.Type == "Group" ? 2 : 1, true) : (0, 0, true);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, $"The creator of universe {universeId} could not be loaded: {ex.Message}");
+            return (0, 0, false);
+        }
+    }
+
+    private static async Task<(List<long> Ids, bool Complete)> GetGameIconsAsync(long universeId, CancellationToken token) =>
+        Merge(
+            await Task.WhenAll(
+                    ReadIdsAsync($"https://apis.roblox.com/game-passes/v1/universes/{universeId}/game-passes?passView=Full&pageSize=100", "gamePasses", "displayIconImageAssetId", token),
+                    ReadIdsAsync($"https://apis.roblox.com/developer-products/v2/universes/{universeId}/developerproducts?limit=50", "developerProducts", "IconImageAssetId", token),
+                    ReadIdsAsync($"https://badges.roblox.com/v1/universes/{universeId}/badges?limit=100", "data", "iconImageId", token)
+                )
+                .ConfigureAwait(false)
+        );
+
+    private static (List<long> Ids, bool Complete) Merge((List<long> Ids, bool Complete)[] lists) =>
+        (lists.SelectMany(static list => list.Ids).Distinct().ToList(), lists.All(static list => list.Complete));
+
+    private static async Task<(List<long> Ids, bool Complete)> ReadIdsAsync(string url, string arrayName, string idName, CancellationToken token)
+    {
+        (JsonDocument? document, bool answered) = await GetJsonAsync(url, token).ConfigureAwait(false);
+        using (document)
+        {
+            if (document?.RootElement.TryGetProperty(arrayName, out JsonElement items) != true || items.ValueKind != JsonValueKind.Array)
+                return ([], answered);
+            return (items.EnumerateArray().Select(item => ReadLong(item, idName)).Where(static id => id > 0).ToList(), true);
+        }
+    }
+
+    private static async Task<(bool Marked, int Checked, bool Complete)> ScanStoreAssetsAsync(long creatorId, int creatorType)
+    {
+        using CancellationTokenSource deadline = new(ScanDeadline);
+        int checkedCount = 0;
+        try
+        {
+            (List<long> ids, bool complete) = Merge(
+                await Task.WhenAll(
+                        StoreAssetTypes.Select(type =>
+                            ReadIdsAsync(
+                                $"https://apis.roblox.com/toolbox-service/v1/marketplace/{type}?creatorTargetId={creatorId}&creatorType={creatorType}&num={MaxStoreAssetsPerType}",
+                                "data",
+                                "id",
+                                deadline.Token
+                            )
+                        )
+                    )
+                    .ConfigureAwait(false)
+            );
+            foreach (long[] chunk in ids.Chunk(30))
+            {
+                (JsonDocument? document, bool answered) = await GetJsonAsync(
+                        "https://apis.roblox.com/toolbox-service/v1/items/details?assetIds=" + string.Join(",", chunk),
+                        deadline.Token
+                    )
+                    .ConfigureAwait(false);
+                complete &= answered;
+                using (document)
+                {
+                    if (document?.RootElement.TryGetProperty("data", out JsonElement data) != true || data.ValueKind != JsonValueKind.Array)
+                        continue;
+                    bool marked = false;
+                    foreach (JsonElement item in data.EnumerateArray())
+                    {
+                        if (!item.TryGetProperty("asset", out JsonElement asset))
+                            continue;
+                        bool ai = HasMarker(ReadText(asset, "description"));
+                        RememberAsset(ReadLong(asset, "id"), ai ? AiContentKind.Assistant : AiContentKind.None);
+                        checkedCount++;
+                        marked |= ai;
+                    }
+                    if (marked)
+                        return (true, checkedCount, true);
+                }
+            }
+            return (false, checkedCount, complete);
+        }
+        catch (OperationCanceledException)
+        {
+            return (false, checkedCount, false);
+        }
     }
 
     private static async Task<AiContentKind?> ClassifyImageAsync(long assetId, bool thumbnail, CancellationToken token)
@@ -209,17 +266,20 @@ public static class AiContentDetector
         }
         try
         {
-            using JsonDocument? document = await GetJsonAsync($"https://economy.roblox.com/v2/assets/{assetId}/details", token).ConfigureAwait(false);
-            if (document == null || document.RootElement.ValueKind != JsonValueKind.Object)
-                return null;
-            JsonElement asset = document.RootElement;
-            AiContentKind kind = HasMarker(ReadText(asset, "Description"))
-                ? AiContentKind.Assistant
-                : thumbnail && LooksLikeBuildThumbnail(asset)
-                    ? AiContentKind.Build
-                    : AiContentKind.None;
-            RememberAsset(assetId, kind);
-            return kind;
+            (JsonDocument? document, bool answered) = await GetJsonAsync($"https://economy.roblox.com/v2/assets/{assetId}/details", token).ConfigureAwait(false);
+            using (document)
+            {
+                if (document == null || document.RootElement.ValueKind != JsonValueKind.Object)
+                    return answered ? AiContentKind.None : null;
+                JsonElement asset = document.RootElement;
+                AiContentKind kind = HasMarker(ReadText(asset, "Description"))
+                    ? AiContentKind.Assistant
+                    : thumbnail && LooksLikeBuildThumbnail(asset)
+                        ? AiContentKind.Build
+                        : AiContentKind.None;
+                RememberAsset(assetId, kind);
+                return kind;
+            }
         }
         catch (OperationCanceledException)
         {
@@ -260,36 +320,49 @@ public static class AiContentDetector
             LoadCache().Assets[assetId] = kind;
     }
 
-    private static async Task<JsonDocument?> GetJsonAsync(string url, CancellationToken token)
+    private static async Task<(JsonDocument? Document, bool Answered)> GetJsonAsync(string url, CancellationToken token)
     {
-        await RequestGate.WaitAsync(token).ConfigureAwait(false);
-        try
+        for (int attempt = 0; attempt < MaxAttempts; attempt++)
         {
-            for (int attempt = 0; attempt < 2; attempt++)
+            if (attempt > 0)
+                await Task.Delay(RetryDelay, token).ConfigureAwait(false);
+            try
             {
-                RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync(url, null, token).ConfigureAwait(false);
-                if (response.Succeeded && !string.IsNullOrEmpty(response.Body))
-                {
-                    try
-                    {
-                        return JsonDocument.Parse(response.Body);
-                    }
-                    catch (JsonException)
-                    {
-                        return null;
-                    }
-                }
-                if (response.StatusCode != 429)
-                    return null;
-                await Task.Delay(response.RetryAfter is TimeSpan wait && wait > TimeSpan.Zero && wait < TimeSpan.FromSeconds(10) ? wait : TimeSpan.FromSeconds(2), token)
-                    .ConfigureAwait(false);
+                await Http.WaitForRateLimitAsync(url, token).ConfigureAwait(false);
             }
-            return null;
+            catch (Http.RateLimitedException)
+            {
+                return (null, false);
+            }
+            RobloxApiResponse response;
+            await RequestGate.WaitAsync(token).ConfigureAwait(false);
+            try
+            {
+                response = await RobloxCookie.SendGetWithCookieAsync(url, null, token).ConfigureAwait(false);
+            }
+            finally
+            {
+                RequestGate.Release();
+            }
+            if (response.RateLimited)
+            {
+                Http.NoteRateLimit(url, response.RetryAfter);
+                continue;
+            }
+            if (response.StatusCode is >= 400 and < 500)
+                return (null, true);
+            if (!response.Succeeded || string.IsNullOrEmpty(response.Body))
+                continue;
+            try
+            {
+                return (JsonDocument.Parse(response.Body), true);
+            }
+            catch (JsonException)
+            {
+                return (null, false);
+            }
         }
-        finally
-        {
-            RequestGate.Release();
-        }
+        return (null, false);
     }
 
     private static long ReadLong(JsonElement element, string name) =>
