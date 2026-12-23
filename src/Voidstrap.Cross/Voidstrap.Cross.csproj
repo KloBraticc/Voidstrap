@@ -40,6 +40,8 @@
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">false</PublishReadyToRun>
 	</PropertyGroup>
 
+	<Import Project="LinuxSize.targets" Condition="$(RuntimeIdentifier.StartsWith('linux')) And '$(VoidstrapCompact)' == 'true'" />
+
 	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">false</PublishReadyToRun>
 	</PropertyGroup>
@@ -344,7 +346,7 @@
 		<EmbeddedResource Visible="false" Include="..\Voidstrap.App\Resources\Mods\Cursor\**\*.png">
 			<Link>Resources\Mods\Cursor\%(RecursiveDir)%(Filename)%(Extension)</Link>
 		</EmbeddedResource>
-		<EmbeddedResource Visible="false" Include="..\Voidstrap.App\Properties\*.resx">
+		<EmbeddedResource Visible="false" Include="..\Voidstrap.App\Properties\*.resx" Condition="'$(VoidstrapElfRid)' != 'true'">
 			<Link>Properties\%(Filename)%(Extension)</Link>
 		</EmbeddedResource>
 		<EmbeddedResource Visible="false" Include="..\Voidstrap.App\UI\Style\*.xshd">
@@ -518,7 +520,7 @@
 		</ItemGroup>
 	</Target>
 
-	<Target Name="PrepareLinuxReadyToRunInputs" BeforeTargets="_PrepareForReadyToRunCompilation" DependsOnTargets="_ProGpuWpfSdkPublishManagedTransportRuntimeAssets" Condition="('$(VoidstrapElfRid)' == 'true' Or $(RuntimeIdentifier.StartsWith('osx'))) And '$(PublishReadyToRun)' == 'true'">
+	<Target Name="PrepareLinuxReadyToRunInputs" BeforeTargets="_ComputeManagedAssemblyToLink;_PrepareForReadyToRunCompilation" DependsOnTargets="_ProGpuWpfSdkPublishManagedTransportRuntimeAssets" Condition="('$(VoidstrapElfRid)' == 'true' Or $(RuntimeIdentifier.StartsWith('osx'))) And ('$(PublishReadyToRun)' == 'true' Or '$(PublishTrimmed)' == 'true')">
 		<ItemGroup>
 			<_VoidstrapReadyToRunDuplicate Include="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'System.Private.Windows.Core.dll' And $([System.String]::Copy('%(ResolvedFileToPublish.Identity)').Contains('librewpf.transport'))" />
 			<ResolvedFileToPublish Remove="@(_VoidstrapReadyToRunDuplicate)" />
@@ -528,7 +530,7 @@
 		</ItemGroup>
 	</Target>
 
-	<Target Name="ReplaceLinuxProGpuWpfBundle" AfterTargets="_ComputeFilesToBundle" Condition="'$(VoidstrapElfRid)' == 'true' And '$(PublishSingleFile)' == 'true' And '$(PublishReadyToRun)' != 'true'">
+	<Target Name="ReplaceLinuxProGpuWpfBundle" AfterTargets="_ComputeFilesToBundle" Condition="'$(VoidstrapElfRid)' == 'true' And '$(PublishSingleFile)' == 'true' And '$(PublishReadyToRun)' != 'true' And '$(PublishTrimmed)' != 'true'">
 		<ItemGroup>
 			<_FilesToBundle Remove="@(_FilesToBundle)" Condition="'%(_FilesToBundle.Filename)%(_FilesToBundle.Extension)' == 'ProGPU.Wpf.dll'" />
 			<_FilesToBundle Remove="@(_FilesToBundle)" Condition="'%(_FilesToBundle.Filename)%(_FilesToBundle.Extension)' == 'PresentationCore.dll'" />

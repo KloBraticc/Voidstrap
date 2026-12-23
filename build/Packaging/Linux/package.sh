@@ -262,7 +262,7 @@ if [ -n "$PUBLISHED_EXECUTABLE" ]; then
   [ -f "$PUBLISHED_EXECUTABLE" ] && [ -s "$PUBLISHED_EXECUTABLE" ] || { echo "The published Voidstrap executable is unavailable"; exit 1; }
   cp "$PUBLISHED_EXECUTABLE" "$PUBLISH/Voidstrap"
 else
-  "$DOTNET_COMMAND" publish "$ROOT/src/Voidstrap.Cross/Voidstrap.Cross.csproj" -c Release -r "$RID" --self-contained true -o "$PUBLISH" -p:VoidstrapLinuxPackagingRoot="$STAGE/" -p:Version="$VERSION" -p:DebugType=none -p:DebugSymbols=false
+  "$DOTNET_COMMAND" publish "$ROOT/src/Voidstrap.Cross/Voidstrap.Cross.csproj" -c Release -r "$RID" --self-contained true -o "$PUBLISH" -p:VoidstrapLinuxPackagingRoot="$STAGE/" -p:Version="$VERSION" -p:VoidstrapCompact=true -p:DebugType=none -p:DebugSymbols=false
 fi
 test -s "$PUBLISH/Voidstrap"
 if [ "$(find "$PUBLISH" -mindepth 1 ! -path "$PUBLISH/licenses" ! -path "$PUBLISH/licenses/*" | wc -l)" -ne 1 ]; then

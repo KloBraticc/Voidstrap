@@ -2292,6 +2292,9 @@ try {
                 '-p:IncludeAllContentForSelfExtract=true',
                 "-p:EnableCompressionInSingleFile=$compressBundle"
             ) + $PubOpts
+            if ($t.Rid -like 'linux-*') {
+                $argList += '-p:VoidstrapCompact=true'
+            }
             if ($t.Key -eq 'freebsd-x64') {
                 $argList += @(
                     "-p:VoidstrapFreeBSDNativeDirectory=$(Join-Path $script:FreeBSDKit.Path 'native')/",

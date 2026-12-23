@@ -1,0 +1,206 @@
+<Project>
+	<PropertyGroup>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>partial</TrimMode>
+		<JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+		<CustomResourceTypesSupport>true</CustomResourceTypesSupport>
+		<_DefaultValueAttributeSupport>true</_DefaultValueAttributeSupport>
+		<PublishReadyToRun>true</PublishReadyToRun>
+		<PublishReadyToRunCrossgen2ExtraArgs>--partial</PublishReadyToRunCrossgen2ExtraArgs>
+		<PublishReadyToRunCrossgen2CompositeExtraArgs>--partial</PublishReadyToRunCrossgen2CompositeExtraArgs>
+		<PublishReadyToRunUseRuntimePackOptimizationData>false</PublishReadyToRunUseRuntimePackOptimizationData>
+		<UnusedLanguageData>^icudt\d+l/(.*\.(cnv|spp|cfu|dict)|unames\.icu|brkitr/(burmese|thai)model.*|(unit|translit)/.*|rbnf/(?!root\.).*|(lang|curr)/(?!(root|en|en_\w+|pool|res_index|supplementalData)\.).*)$</UnusedLanguageData>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PublishReadyToRunPgoFiles Include="$(MSBuildThisFileDirectory)LinuxStartup.mibc" />
+		<TrimmerRootDescriptor Include="$(MSBuildThisFileDirectory)LinuxTrim.xml" />
+		<TrimmerRootAssembly Include="Jint" />
+		<TrimmerRootAssembly Include="Acornima" />
+	</ItemGroup>
+
+	<UsingTask TaskName="SlimLanguageData" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+		<ParameterGroup>
+			<Source ParameterType="System.String" Required="true" />
+			<Destination ParameterType="System.String" Required="true" />
+			<Unused ParameterType="System.String" Required="true" />
+		</ParameterGroup>
+		<Task>
+			<Using Namespace="System" />
+			<Using Namespace="System.Collections.Generic" />
+			<Using Namespace="System.IO" />
+			<Using Namespace="System.Linq" />
+			<Using Namespace="System.Text" />
+			<Using Namespace="System.Text.RegularExpressions" />
+			<Code Type="Fragment" Language="cs">
+<![CDATA[
+const int LoadAlignment = 0x10000;
+byte[] elf = File.ReadAllBytes(Source);
+Func<int, int> number = at => BitConverter.ToInt32(elf, at);
+Func<int, string> text = at => Encoding.ASCII.GetString(elf, at, Array.IndexOf(elf, (byte)0, at) - at);
+int sectionTable = number(40);
+int[] sections = Enumerable.Range(0, BitConverter.ToUInt16(elf, 60)).Select(index => sectionTable + 64 * index).ToArray();
+int sectionNames = number(sections[BitConverter.ToUInt16(elf, 62)] + 24);
+int dataSection = sections.Single(section => text(sectionNames + number(section)) == ".rodata");
+int start = number(dataSection + 24);
+int size = number(dataSection + 32);
+int contents = start + BitConverter.ToUInt16(elf, start);
+int count = number(contents);
+if (Encoding.ASCII.GetString(elf, start + 12, 4) != "CmnD" || count <= 0)
+	throw new InvalidDataException(Source + " is not a language data library");
+var entries = Enumerable.Range(0, count + 1).Select(index => new
+{
+	Name = index < count ? text(contents + number(contents + 4 + 8 * index)) : string.Empty,
+	Offset = index < count ? contents + number(contents + 8 + 8 * index) : start + size
+}).ToArray();
+Regex unused = new Regex(Unused, RegexOptions.CultureInvariant);
+int[] kept = Enumerable.Range(0, count).Where(index => !unused.IsMatch(entries[index].Name)).ToArray();
+using (MemoryStream names = new MemoryStream())
+using (MemoryStream files = new MemoryStream())
+using (MemoryStream data = new MemoryStream())
+{
+	int nameStart = 4 + 8 * kept.Length;
+	int fileStart = (nameStart + kept.Sum(index => entries[index].Name.Length + 1) + 15) & ~15;
+	data.Write(elf, start, contents - start);
+	data.Write(BitConverter.GetBytes(kept.Length), 0, 4);
+	foreach (int index in kept)
+	{
+		data.Write(BitConverter.GetBytes(nameStart + (int)names.Length), 0, 4);
+		data.Write(BitConverter.GetBytes(fileStart + (int)files.Length), 0, 4);
+		byte[] name = Encoding.ASCII.GetBytes(entries[index].Name + "\0");
+		names.Write(name, 0, name.Length);
+		int length = entries[index + 1].Offset - entries[index].Offset;
+		files.Write(elf, entries[index].Offset, length);
+		files.Write(new byte[16], 0, -length & 15);
+	}
+	names.WriteTo(data);
+	data.Write(new byte[16], 0, fileStart - nameStart - (int)names.Length);
+	files.WriteTo(data);
+	int removed = (size - (int)data.Length) / LoadAlignment * LoadAlignment;
+	Action<int, long> write = (at, value) => BitConverter.GetBytes(value).CopyTo(elf, at);
+	Action<int> shrink = at => write(at, BitConverter.ToInt64(elf, at) - removed);
+	foreach (int section in sections)
+	{
+		int type = number(section + 4);
+		if (type == 2 || type == 11)
+			for (int symbol = number(section + 24); symbol < number(section + 24) + number(section + 32); symbol += 24)
+				if (BitConverter.ToInt64(elf, symbol + 16) == size)
+					shrink(symbol + 16);
+	}
+	foreach (int section in sections)
+		if (number(section + 24) >= start + size)
+			shrink(section + 24);
+	shrink(dataSection + 32);
+	for (int segment = number(32); segment < number(32) + 56 * BitConverter.ToUInt16(elf, 56); segment += 56)
+	{
+		if (number(segment + 8) >= start + size)
+			shrink(segment + 8);
+		if (number(segment) != 1)
+			continue;
+		write(segment + 48, LoadAlignment);
+		if (number(segment + 8) == 0)
+		{
+			shrink(segment + 32);
+			shrink(segment + 40);
+		}
+	}
+	shrink(40);
+	Directory.CreateDirectory(Path.GetDirectoryName(Destination));
+	using (FileStream output = File.Create(Destination))
+	{
+		output.Write(elf, 0, start);
+		data.WriteTo(output);
+		output.Write(new byte[LoadAlignment], 0, size - removed - (int)data.Length);
+		output.Write(elf, start + size, elf.Length - start - size);
+	}
+	Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High, "Kept " + kept.Length + " of " + count + " language data files, " + (elf.Length - removed) / 1048576 + " MB instead of " + elf.Length / 1048576 + " MB");
+}
+]]>
+			</Code>
+		</Task>
+	</UsingTask>
+
+	<UsingTask TaskName="DropPrecompiledDebugTables" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+		<ParameterGroup>
+			<Image ParameterType="System.String" Required="true" />
+		</ParameterGroup>
+		<Task>
+			<Using Namespace="System" />
+			<Using Namespace="System.IO" />
+			<Code Type="Fragment" Language="cs">
+<![CDATA[
+const int DebugInfo = 105;
+const int InliningInfo = 114;
+const int ComponentAssemblies = 115;
+byte[] image = File.ReadAllBytes(Image);
+Func<int, int> number = at => BitConverter.ToInt32(image, at);
+int optionalHeader = number(60) + 24;
+int sectionTable = optionalHeader + BitConverter.ToUInt16(image, optionalHeader - 4);
+int sectionTableEnd = sectionTable + 40 * BitConverter.ToUInt16(image, optionalHeader - 18);
+Func<int, int> position = address =>
+{
+	for (int section = sectionTable; section < sectionTableEnd; section += 40)
+		if (address >= number(section + 12) && address < number(section + 12) + number(section + 16))
+			return address - number(section + 12) + number(section + 20);
+	throw new InvalidDataException(Image + " has no data at " + address);
+};
+int removed = 0;
+Action<int> strip = header =>
+{
+	int tables = header + 8;
+	int count = number(header + 4);
+	for (int index = count - 1; index >= 0; index--)
+	{
+		int table = tables + 12 * index;
+		if (number(table) != DebugInfo && number(table) != InliningInfo)
+			continue;
+		Array.Clear(image, position(number(table + 4)), number(table + 8));
+		removed += number(table + 8);
+		count--;
+		Buffer.BlockCopy(image, table + 12, image, table, 12 * (count - index));
+		Array.Clear(image, tables + 12 * count, 12);
+	}
+	BitConverter.GetBytes(count).CopyTo(image, header + 4);
+};
+int exports = position(number(optionalHeader + 112));
+int root = position(number(position(number(exports + 28))));
+if (number(root) != 0x00525452)
+	throw new InvalidDataException(Image + " is not a precompiled image");
+int rootHeader = root + 8;
+for (int index = 0; index < number(rootHeader + 4); index++)
+{
+	int table = rootHeader + 8 + 12 * index;
+	if (number(table) != ComponentAssemblies)
+		continue;
+	int components = position(number(table + 4));
+	for (int component = components; component < components + number(table + 8); component += 16)
+		strip(position(number(component + 8)));
+}
+strip(rootHeader);
+if (removed > 0)
+	File.WriteAllBytes(Image, image);
+Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High, "Cleared " + removed / 1024 + " KB of debug tables from " + Path.GetFileName(Image));
+]]>
+			</Code>
+		</Task>
+	</UsingTask>
+
+	<Target Name="UseSlimLanguageData" AfterTargets="ResolvePackageAssets">
+		<PropertyGroup>
+			<SlimLanguageDataDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'language'))</SlimLanguageDataDirectory>
+		</PropertyGroup>
+		<ItemGroup>
+			<_VoidstrapFullLanguageData Include="@(NativeCopyLocalItems)" Condition="$([System.String]::Copy('%(NativeCopyLocalItems.Filename)').StartsWith('libicudata.so'))" />
+			<NativeCopyLocalItems Remove="@(_VoidstrapFullLanguageData)" />
+			<NativeCopyLocalItems Include="@(_VoidstrapFullLanguageData->'$(SlimLanguageDataDirectory)%(Filename)%(Extension)')" />
+		</ItemGroup>
+		<SlimLanguageData Condition="'@(_VoidstrapFullLanguageData)' != ''" Source="@(_VoidstrapFullLanguageData)" Destination="@(_VoidstrapFullLanguageData->'$(SlimLanguageDataDirectory)%(Filename)%(Extension)')" Unused="$(UnusedLanguageData)" />
+	</Target>
+
+	<Target Name="ShrinkPrecompiledImage" AfterTargets="_CreateR2RImages">
+		<ItemGroup>
+			<_VoidstrapPrecompiledImage Include="@(_ReadyToRunCompileList->'%(OutputR2RImage)')" Condition="$([System.String]::Copy('%(_ReadyToRunCompileList.OutputR2RImage)').EndsWith('.r2r.dll'))" />
+		</ItemGroup>
+		<DropPrecompiledDebugTables Image="%(_VoidstrapPrecompiledImage.FullPath)" />
+	</Target>
+</Project>
