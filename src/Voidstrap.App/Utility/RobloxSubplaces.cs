@@ -61,19 +61,8 @@ public static class RobloxSubplaces
             if (!TryGetPositiveId(universe.RootElement, "universeId", out universeId))
                 return Array.Empty<Place>();
         }
-        using JsonDocument game = await GetDocumentAsync(
-                client,
-                "https://games.roblox.com/v1/games?universeIds=" + universeId.ToString(CultureInfo.InvariantCulture),
-                token
-            )
-            .ConfigureAwait(false);
-        if (
-            game.RootElement.ValueKind != JsonValueKind.Object
-            || !game.RootElement.TryGetProperty("data", out JsonElement games)
-            || games.ValueKind != JsonValueKind.Array
-            || games.GetArrayLength() != 1
-            || !TryGetPositiveId(games[0], "rootPlaceId", out long rootPlaceId)
-        )
+        long rootPlaceId = await UniverseDetails.GetRootPlaceIdAsync(universeId, token).ConfigureAwait(false);
+        if (rootPlaceId <= 0)
             return Array.Empty<Place>();
         List<Place> places = new();
         HashSet<long> ids = new();

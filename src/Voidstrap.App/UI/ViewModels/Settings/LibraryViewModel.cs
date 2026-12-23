@@ -510,7 +510,6 @@ public class LibraryViewModel : INotifyPropertyChanged
 
     private CancellationTokenSource? _loadCts;
 
-    private static readonly TimeSpan SubplaceSelectionDelay = TimeSpan.FromMilliseconds(300);
     private CancellationTokenSource? _subplaceLoadCts;
     private IReadOnlyList<RobloxSubplaces.Place> _subplaces = Array.Empty<RobloxSubplaces.Place>();
     private string _subplaceStatus = "";
@@ -605,7 +604,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         SubplaceStatus = Strings.Shortcuts_SubplaceLoading;
         try
         {
-            await Task.Delay(SubplaceSelectionDelay, token);
+            await Task.Delay(App.SelectionSettleMs, token);
             IReadOnlyList<RobloxSubplaces.Place> places = await RobloxSubplaces.GetAsync(_http, game.PlaceId, token, game.UniverseId);
             if (!ReferenceEquals(_subplaceLoadCts, current) || !ReferenceEquals(SelectedGame, game))
                 return;
@@ -981,14 +980,9 @@ public class LibraryViewModel : INotifyPropertyChanged
                 await EnrichAsync(new List<LibraryGameEntry> { game }, token);
                 game.RefreshAll();
             }
-            List<string> urls = await LibraryStorefrontViewModel.FetchScreenshotsAsync(game.UniverseId, token);
+            bool shotsLoaded = !LibraryStorefrontViewModel.ScreenshotsRateLimited && await TryLoadGameShotsAsync(game, token);
             if (token.IsCancellationRequested)
                 return;
-            _gameShots = urls;
-            _tileOffset = 0;
-            RebuildMediaTiles();
-            SelectedMedia = urls.FirstOrDefault() ?? game.ThumbnailUrl;
-            RebuildMediaTiles();
             Progress<bool> videoFound = new(_ => SetVideoPreparing(true));
             string? video = await GameVideoStore.GetLocalVideoAsync(game.UniverseId, token, videoFound);
             if (!token.IsCancellationRequested)
@@ -1001,6 +995,8 @@ public class LibraryViewModel : INotifyPropertyChanged
                 else
                     _ = ClearVideoPreparingAsync(cancellation.Token);
             }
+            if (!shotsLoaded)
+                await TryLoadGameShotsAsync(game, token);
         }
         catch (OperationCanceledException)
         {
@@ -1009,6 +1005,30 @@ public class LibraryViewModel : INotifyPropertyChanged
         {
             App.Logger.WriteException("LibraryViewModel::LoadGameMediaAsync", ex);
         }
+    }
+
+    private async Task<bool> TryLoadGameShotsAsync(LibraryGameEntry game, CancellationToken token)
+    {
+        const string LOG_IDENT = "LibraryViewModel::TryLoadGameShotsAsync";
+
+        List<string> urls;
+        try
+        {
+            urls = await LibraryStorefrontViewModel.FetchScreenshotsAsync(game.UniverseId, token);
+        }
+        catch (Exception ex) when (ex is Http.RateLimitedException or HttpRequestException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The game screenshots could not be loaded: " + ex.Message);
+            return false;
+        }
+        if (token.IsCancellationRequested)
+            return false;
+        _gameShots = urls;
+        _tileOffset = 0;
+        RebuildMediaTiles();
+        SelectedMedia = urls.FirstOrDefault() ?? game.ThumbnailUrl;
+        RebuildMediaTiles();
+        return true;
     }
 
     private IReadOnlyList<GameSocialLink> _socialLinks = [];
@@ -1112,6 +1132,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         {
             try
             {
+                await Task.Delay(App.SelectionSettleMs, token).ConfigureAwait(false);
                 Integrations.GameLiveStats? initialStats = await Integrations.GameLiveData.RefreshStatsAsync(game.UniverseId, token).ConfigureAwait(false);
                 if (initialStats is Integrations.GameLiveStats liveInitial)
                 {

@@ -22,6 +22,8 @@ public class UniverseDetails
 
     private static readonly ConcurrentDictionary<long, long> _rootPlaces = new ConcurrentDictionary<long, long>();
 
+    private static readonly ConcurrentDictionary<long, Task<long>> _rootPlaceLookups = new ConcurrentDictionary<long, Task<long>>();
+
     private static readonly ConcurrentQueue<long> _cacheOrder = new ConcurrentQueue<long>();
 
     private const int MaxCacheEntries = 256;
@@ -43,22 +45,55 @@ public class UniverseDetails
         return value;
     }
 
+    public static bool TryGetRootPlaceId(long universeId, out long rootPlaceId)
+    {
+        rootPlaceId = LoadFromCache(universeId)?.Data?.RootPlaceId ?? 0;
+        return rootPlaceId > 0 || _rootPlaces.TryGetValue(universeId, out rootPlaceId);
+    }
+
+    public static void RememberRootPlace(long universeId, long rootPlaceId)
+    {
+        if (universeId <= 0 || rootPlaceId <= 0)
+            return;
+        if (_rootPlaces.Count > MaxPlaceMappings)
+            _rootPlaces.Clear();
+        _rootPlaces[universeId] = rootPlaceId;
+    }
+
     public static async Task<long> GetRootPlaceIdAsync(long universeId, CancellationToken token = default(CancellationToken))
     {
-        long known = LoadFromCache(universeId)?.Data?.RootPlaceId ?? 0;
-        if (known > 0 || _rootPlaces.TryGetValue(universeId, out known))
+        if (TryGetRootPlaceId(universeId, out long known))
             return known;
+        TaskCompletionSource<long> lookup = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        Task<long> shared = _rootPlaceLookups.GetOrAdd(universeId, lookup.Task);
+        if (ReferenceEquals(shared, lookup.Task))
+            _ = RunRootPlaceLookupAsync(universeId, lookup);
+        return await shared.WaitAsync(token).ConfigureAwait(false);
+    }
+
+    private static async Task RunRootPlaceLookupAsync(long universeId, TaskCompletionSource<long> lookup)
+    {
+        try
+        {
+            long rootPlaceId = await FetchRootPlaceIdAsync(universeId).ConfigureAwait(false);
+            _rootPlaceLookups.TryRemove(universeId, out _);
+            lookup.TrySetResult(rootPlaceId);
+        }
+        catch (Exception ex)
+        {
+            _rootPlaceLookups.TryRemove(universeId, out _);
+            lookup.TrySetException(ex);
+            _ = lookup.Task.Exception;
+        }
+    }
+
+    private static async Task<long> FetchRootPlaceIdAsync(long universeId)
+    {
         ApiArrayResponse<GameDetailResponse> games = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>(
-            "https://games.roblox.com/v1/games?universeIds=" + universeId.ToString(CultureInfo.InvariantCulture),
-            token
+            "https://games.roblox.com/v1/games?universeIds=" + universeId.ToString(CultureInfo.InvariantCulture)
         ).ConfigureAwait(false);
         long rootPlaceId = games?.Data?.FirstOrDefault()?.RootPlaceId ?? 0;
-        if (rootPlaceId > 0)
-        {
-            if (_rootPlaces.Count > MaxPlaceMappings)
-                _rootPlaces.Clear();
-            _rootPlaces[universeId] = rootPlaceId;
-        }
+        RememberRootPlace(universeId, rootPlaceId);
         return rootPlaceId;
     }
 
@@ -492,6 +527,7 @@ public class UniverseDetails
 
     private static void Store(long id, UniverseDetails details)
     {
+        RememberRootPlace(id, details.Data?.RootPlaceId ?? 0);
         if (_cache.TryAdd(id, details))
         {
             _cacheOrder.Enqueue(id);

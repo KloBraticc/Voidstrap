@@ -56,6 +56,8 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
 
     private CancellationTokenSource? _placeCts;
 
+    private CancellationTokenSource? _prepareCts;
+
     private CancellationTokenSource? _avatarCts;
 
     private Task<long>? _placeTask;
@@ -310,6 +312,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         CancelPublic();
         CancelPrivate();
         CancelPlaceLookup();
+        CancelPrepare();
         DropAvatarQueue();
         ClearPublic();
         _incoming.Clear();
@@ -351,6 +354,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         CancelPublic();
         CancelPrivate();
         CancelPlaceLookup();
+        CancelPrepare();
         DropAvatarQueue();
         if (wasPublicLoading)
         {
@@ -386,12 +390,20 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
 
     private async Task PrepareServersAsync(LibraryGameEntry game)
     {
+        CancelPrepare();
+        CancellationTokenSource request = new();
+        _prepareCts = request;
+        CancellationToken token = request.Token;
         try
         {
-            PrefetchLikelyPlace(game);
-            long placeId = await ResolvePlaceAsync(game, CancellationToken.None);
+            await Task.Delay(App.SelectionSettleMs, token);
+            if (_publicLoaded || _publicLoading)
+                return;
+            Task<long> resolving = ResolvePlaceAsync(game, token);
+            PrefetchLikelyPlace(game, token);
+            long placeId = await resolving;
             if (_viewActive && !_publicLoaded && !_publicLoading && _game != null && IsSameGame(_game, game))
-                await Task.Run(() => VoidstrapMatchmaker.PrefetchServersAsync(placeId));
+                await Task.Run(() => VoidstrapMatchmaker.PrefetchServersAsync(placeId, token), token);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
@@ -400,10 +412,18 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         }
     }
 
-    private void PrefetchLikelyPlace(LibraryGameEntry game)
+    private void PrefetchLikelyPlace(LibraryGameEntry game, CancellationToken token)
     {
         if (Volatile.Read(ref _placeId) <= 0)
-            _ = Task.Run(() => VoidstrapMatchmaker.PrefetchServersAsync(game.PlaceId));
+            _ = Task.Run(() => VoidstrapMatchmaker.PrefetchServersAsync(game.PlaceId, token), token);
+    }
+
+    private void CancelPrepare()
+    {
+        CancellationTokenSource? previous = _prepareCts;
+        _prepareCts = null;
+        previous?.Cancel();
+        previous?.Dispose();
     }
 
     private void ClearPublic()
@@ -459,8 +479,9 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         _publicCts = request;
         try
         {
-            PrefetchLikelyPlace(game);
-            long placeId = await ResolvePlaceAsync(game, request.Token);
+            Task<long> resolving = ResolvePlaceAsync(game, request.Token);
+            PrefetchLikelyPlace(game, request.Token);
+            long placeId = await resolving;
             if (generation != Volatile.Read(ref _publicGeneration))
                 return;
             if (placeId <= 0)

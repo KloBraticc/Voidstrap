@@ -448,7 +448,7 @@ public partial class ActivityWatcher : IDisposable
         );
     }
 
-    private static void NoteServerListAnswered()
+    internal static void NoteServerListAnswered()
     {
         lock (ServerListLock)
             _serverListStrikes = 0;

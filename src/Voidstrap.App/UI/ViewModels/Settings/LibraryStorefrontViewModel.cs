@@ -368,6 +368,10 @@ public class LibraryStorefrontViewModel : INotifyPropertyChanged
         }
     }
 
+    private const string ScreenshotsUrl = "https://thumbnails.roblox.com/v1/games/multiget/thumbnails";
+
+    public static bool ScreenshotsRateLimited => Http.IsRateLimited(ScreenshotsUrl);
+
     public static async Task<List<string>> FetchScreenshotsAsync(long universeId, CancellationToken token)
     {
         Dictionary<long, List<string>> result = await FetchScreenshotsAsync(universeId.ToString(), token).ConfigureAwait(false);
@@ -376,7 +380,7 @@ public class LibraryStorefrontViewModel : INotifyPropertyChanged
 
     private static async Task<Dictionary<long, List<string>>> FetchScreenshotsAsync(string ids, CancellationToken token)
     {
-        string url = $"https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds={ids}&countPerUniverse={ScreenshotCount}&defaults=true&size=768x432&format=Jpeg&isCircular=false";
+        string url = $"{ScreenshotsUrl}?universeIds={ids}&countPerUniverse={ScreenshotCount}&defaults=true&size=768x432&format=Jpeg&isCircular=false";
         using JsonDocument document = JsonDocument.Parse(await Http.GetStringBoundedAsync(HttpClient, url, token: token).ConfigureAwait(false));
         Dictionary<long, List<string>> result = new();
         foreach (JsonElement item in document.RootElement.GetProperty("data").EnumerateArray())

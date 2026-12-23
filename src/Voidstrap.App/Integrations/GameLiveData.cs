@@ -20,6 +20,10 @@ public enum GameVoteOutcome
 
 public static class GameLiveData
 {
+    private const string StatsUrl = "https://games.roblox.com/v1/games?universeIds=";
+
+    private const string VotesUrl = "https://games.roblox.com/v1/games/votes?universeIds=";
+
     private static readonly TimeSpan FreshFor = TimeSpan.FromSeconds(12);
 
     private static readonly TimeSpan PriceFreshFor = TimeSpan.FromMinutes(30);
@@ -173,7 +177,7 @@ public static class GameLiveData
                 string chunk = string.Join(',', remaining.Skip(i).Take(50));
                 try
                 {
-                    string json = await Utility.Http.GetString($"https://games.roblox.com/v1/games?universeIds={chunk}", token).ConfigureAwait(false);
+                    string json = await Utility.Http.GetString(StatsUrl + chunk, token).ConfigureAwait(false);
                     using JsonDocument doc = JsonDocument.Parse(json);
                     if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                         continue;
@@ -330,7 +334,7 @@ public static class GameLiveData
             return null;
         if (Votes.TryGetValue(universeId, out (GameVoteCounts Value, DateTime At) cached) && DateTime.UtcNow - cached.At < FreshFor)
             return cached.Value;
-        if (!InVoteBackoff())
+        if (!InVoteBackoff() && !Utility.Http.IsRateLimited(VotesUrl))
             await Shared("v" + universeId, () => FetchVotesAsync(universeId)).WaitAsync(token).ConfigureAwait(false);
         return Votes.TryGetValue(universeId, out cached) ? cached.Value : null;
     }
@@ -341,7 +345,7 @@ public static class GameLiveData
             return null;
         if (Stats.TryGetValue(universeId, out (GameLiveStats Value, DateTime At) cached) && DateTime.UtcNow - cached.At < FreshFor)
             return cached.Value;
-        if (!InBackoff())
+        if (!InBackoff() && !Utility.Http.IsRateLimited(StatsUrl))
             await Shared("s" + universeId, () => FetchStatsAsync(universeId)).WaitAsync(token).ConfigureAwait(false);
         return Stats.TryGetValue(universeId, out cached) ? cached.Value : null;
     }
@@ -479,7 +483,7 @@ public static class GameLiveData
 
         try
         {
-            string json = await Utility.Http.GetString($"https://games.roblox.com/v1/games/votes?universeIds={universeId}").ConfigureAwait(false);
+            string json = await Utility.Http.GetString(VotesUrl + universeId).ConfigureAwait(false);
             using JsonDocument doc = JsonDocument.Parse(json);
             if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
                 return;
@@ -501,7 +505,7 @@ public static class GameLiveData
 
         try
         {
-            string json = await Utility.Http.GetString($"https://games.roblox.com/v1/games?universeIds={universeId}").ConfigureAwait(false);
+            string json = await Utility.Http.GetString(StatsUrl + universeId).ConfigureAwait(false);
             using JsonDocument doc = JsonDocument.Parse(json);
             if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
                 return;
@@ -512,6 +516,7 @@ public static class GameLiveData
             long favorites = ReadCount(g, "favoritedCount", previous.Value.Favorites);
             long? price = ReadPrice(g);
             RememberPrice(universeId, price);
+            UniverseDetails.RememberRootPlace(universeId, ReadCount(g, "rootPlaceId", 0));
             GameLiveStats stats = new(playing, visits, favorites, price);
             bool changed = !Stats.TryGetValue(universeId, out (GameLiveStats Value, DateTime At) old) || old.Value != stats;
             Stats[universeId] = (stats, DateTime.UtcNow);

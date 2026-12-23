@@ -189,20 +189,26 @@ public partial class RoReviewControl : UserControl
         ApplyGame();
         if (!HasGame)
             return;
+        _refreshCts = new CancellationTokenSource();
         if (!_active)
         {
-            _ = PrefetchAsync(UniverseId, PlaceId);
+            _ = PrefetchAsync(UniverseId, PlaceId, _refreshCts.Token);
             return;
         }
-        _refreshCts = new CancellationTokenSource();
         _ = RoReviewService.TrySilentSignInAsync();
         _ = RefreshLoopAsync(_refreshCts.Token);
     }
 
-    private static async Task PrefetchAsync(long universeId, long placeId)
+    private static async Task PrefetchAsync(long universeId, long placeId, CancellationToken token)
     {
-        (long startPlaceId, _) = await ResolvePlaceAsync(universeId, placeId, CancellationToken.None).ConfigureAwait(false);
-        await RoReviewService.PrefetchAsync(startPlaceId).ConfigureAwait(false);
+        try
+        {
+            await Task.Delay(App.SelectionSettleMs, token).ConfigureAwait(false);
+            (long startPlaceId, _) = await ResolvePlaceAsync(universeId, placeId, token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            await RoReviewService.PrefetchAsync(startPlaceId).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) { }
     }
 
     private void StopRefresh()
@@ -308,7 +314,9 @@ public partial class RoReviewControl : UserControl
 
         if (universeId <= 0)
             return (placeId, true);
-        long startPlaceId;
+        if (UniverseDetails.TryGetRootPlaceId(universeId, out long startPlaceId))
+            return (startPlaceId, true);
+        await Task.Delay(App.SelectionSettleMs, token);
         using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(LookupTimeout);
         try
@@ -317,7 +325,8 @@ public partial class RoReviewControl : UserControl
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Could not resolve the start place: " + ex.Message);
+            string reason = ex is OperationCanceledException ? "Roblox did not answer in time" : ex.Message;
+            App.Logger.WriteLine(LOG_IDENT, "Could not resolve the start place: " + reason);
             return (placeId, false);
         }
         return (startPlaceId > 0 ? startPlaceId : placeId, true);

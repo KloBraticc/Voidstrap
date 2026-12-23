@@ -78,6 +78,10 @@ public static class VoidstrapMatchmaker
 
     private static readonly TimeSpan WarmPageLifetime = TimeSpan.FromSeconds(30.0);
 
+    private static readonly TimeSpan PrefetchPause = TimeSpan.FromSeconds(30.0);
+
+    private static long _prefetchPausedUntilTicks;
+
     private const int TopServersLocatedFirst = 40;
 
     private static readonly ConcurrentDictionary<(long PlaceId, bool PreferEmpty), WarmPage> _warmPages = new();
@@ -825,7 +829,10 @@ public static class VoidstrapMatchmaker
         UserGeo? geo = await geoTask.ConfigureAwait(false);
         List<ServerListItem> pool = await poolTask.ConfigureAwait(false);
         if (pool.Count == 0)
-            return new MatchmakerServerScan { Status = MatchmakerScanStatus.NoServers };
+            return new MatchmakerServerScan
+            {
+                Status = ActivityWatcher.ServerListRateLimited ? MatchmakerScanStatus.RateLimited : MatchmakerScanStatus.NoServers,
+            };
         if (geo == null)
         {
             App.Logger.WriteLine(LOG_IDENT, "The server browser cannot rank servers without your location");
@@ -2130,10 +2137,12 @@ public static class VoidstrapMatchmaker
             : 0.0;
     }
 
-    public static async Task PrefetchServersAsync(long placeId)
+    public static async Task PrefetchServersAsync(long placeId, CancellationToken token)
     {
         const string LOG_IDENT_PREFETCH = "VoidstrapMatchmaker::PrefetchServers";
-        if (placeId <= 0 || ActivityWatcher.ServerListRateLimited)
+        if (placeId <= 0 || token.IsCancellationRequested || ActivityWatcher.ServerListRateLimited)
+            return;
+        if (Environment.TickCount64 < Interlocked.Read(ref _prefetchPausedUntilTicks))
             return;
         string? cookie = RobloxAuthLauncher.TryGetRobloxSecurityCookie();
         if (string.IsNullOrEmpty(cookie))
@@ -2146,11 +2155,15 @@ public static class VoidstrapMatchmaker
         bool preferEmpty = App.Settings.Prop.VoidstrapMatchmakerPreferEmpty;
         if (_warmPages.ContainsKey((placeId, preferEmpty)))
             return;
-        WarmPage warm = new(ReadServerPageAsync(placeId, cookie, preferEmpty, null, 1, CancellationToken.None), DateTime.UtcNow);
+        WarmPage warm = new(ReadServerPageAsync(placeId, cookie, preferEmpty, null, 1, token, prefetch: true), DateTime.UtcNow);
         _warmPages[(placeId, preferEmpty)] = warm;
         try
         {
             await Task.WhenAll(warm.Page, GetUserGeoAsync()).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            _warmPages.TryRemove(KeyValuePair.Create((placeId, preferEmpty), warm));
         }
         catch (Exception ex)
         {
@@ -2162,7 +2175,14 @@ public static class VoidstrapMatchmaker
     {
         if (!_warmPages.TryRemove((placeId, preferEmpty), out WarmPage? warm) || DateTime.UtcNow - warm.StartedUtc >= WarmPageLifetime)
             return null;
-        return await warm.Page.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            return await warm.Page.WaitAsync(token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            return null;
+        }
     }
 
     private static async Task<List<ServerListItem>> ListPublicServersAsync(
@@ -2201,10 +2221,13 @@ public static class VoidstrapMatchmaker
         bool preferEmpty,
         string? cursor,
         int pageNumber,
-        CancellationToken token
+        CancellationToken token,
+        bool prefetch = false
     )
     {
         int[] backoffMs = { 0, 750, 2000 };
+        bool rateLimited = false;
+        TimeSpan? rateLimitDelay = null;
         string sortOrder = preferEmpty ? "Asc" : "Desc";
         string url =
             $"https://games.roblox.com/v1/games/{placeId}/servers/Public?excludeFullGames=true&limit=100&sortOrder={sortOrder}";
@@ -2230,6 +2253,13 @@ public static class VoidstrapMatchmaker
                 if (res.StatusCode == HttpStatusCode.TooManyRequests)
                 {
                     TimeSpan retryAfter = res.Headers.RetryAfter?.Delta ?? TimeSpan.Zero;
+                    if (prefetch)
+                    {
+                        PausePrefetch(retryAfter);
+                        return null;
+                    }
+                    rateLimited = true;
+                    rateLimitDelay = res.Headers.RetryAfter?.Delta;
                     if (retryAfter > TimeSpan.Zero && retryAfter <= TimeSpan.FromSeconds(5.0))
                         await Task.Delay(retryAfter, token).ConfigureAwait(false);
                     continue;
@@ -2279,6 +2309,7 @@ public static class VoidstrapMatchmaker
                         );
                     }
                 }
+                ActivityWatcher.NoteServerListAnswered();
                 return new ServerListPage(items, TryGetString(doc.RootElement, "nextPageCursor"));
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -2295,7 +2326,17 @@ public static class VoidstrapMatchmaker
             }
         }
         App.Logger.WriteLine(LOG_IDENT, $"Server list page {pageNumber} could not be read after {backoffMs.Length} tries");
+        if (rateLimited)
+            ActivityWatcher.NoteServerListRateLimited(rateLimitDelay);
         return null;
+    }
+
+    private static void PausePrefetch(TimeSpan retryAfter)
+    {
+        TimeSpan pause = retryAfter > PrefetchPause ? retryAfter : PrefetchPause;
+        long now = Environment.TickCount64;
+        if (Interlocked.Exchange(ref _prefetchPausedUntilTicks, now + (long)pause.TotalMilliseconds) <= now)
+            App.Logger.WriteLine(LOG_IDENT, $"Roblox is rate limiting the server list, preparing it early is paused for {(int)pause.TotalSeconds} seconds");
     }
 
     private static List<ServerListItem> SortServers(List<ServerListItem> items, bool preferEmpty)

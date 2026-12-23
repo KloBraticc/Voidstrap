@@ -50,6 +50,8 @@ public partial class App : Application
 
     internal const int PresenceIdleMs = 20 * 60 * 1000;
 
+    internal const int SelectionSettleMs = 300;
+
     public const int MacVirtualDisplayMinRefreshRate = 30;
 
     public const int MacVirtualDisplayMaxRefreshRate = 480;

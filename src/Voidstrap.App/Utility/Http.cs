@@ -188,6 +188,12 @@ internal static class Http
 
     private static readonly TimeSpan MaxRateLimitCooldown = TimeSpan.FromSeconds(60L);
 
+    private const long RateLimitReleaseSpacingMs = 250;
+
+    private static readonly ConcurrentDictionary<string, long> NextRateLimitRelease = new ConcurrentDictionary<string, long>(
+        StringComparer.OrdinalIgnoreCase
+    );
+
     private static string RateLimitKey(Uri uri)
     {
         string[] segments = uri.AbsolutePath.Split('/');
@@ -199,17 +205,27 @@ internal static class Http
         return uri.Host + string.Join('/', segments).TrimEnd('/');
     }
 
+    internal static bool IsRateLimited(string url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) && RateLimitRemaining(RateLimitKey(uri)) > 0;
+
+    private static long RateLimitRemaining(string key) =>
+        RateLimitedUntil.TryGetValue(key, out long until) ? until - Environment.TickCount64 : 0;
+
     internal static async Task WaitForRateLimitAsync(string url, CancellationToken token)
     {
-        if (
-            Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)
-            && RateLimitedUntil.TryGetValue(RateLimitKey(uri), out long until)
-        )
+        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri))
+            return;
+        string key = RateLimitKey(uri);
+        long deadline = Environment.TickCount64 + (long)MaxRateLimitCooldown.TotalMilliseconds;
+        for (long remaining = RateLimitRemaining(key); remaining > 0; remaining = RateLimitRemaining(key))
         {
-            long remaining = until - Environment.TickCount64;
-            if (remaining > 0)
-                await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(remaining, MaxRateLimitCooldown.TotalMilliseconds)), token)
-                    .ConfigureAwait(false);
+            if (Environment.TickCount64 + remaining > deadline)
+                throw new RateLimitedException();
+            await Task.Delay(TimeSpan.FromMilliseconds(remaining), token).ConfigureAwait(false);
+            long now = Environment.TickCount64;
+            long release = NextRateLimitRelease.AddOrUpdate(key, now, (_, last) => Math.Max(last + RateLimitReleaseSpacingMs, now));
+            if (release > now)
+                await Task.Delay(TimeSpan.FromMilliseconds(release - now), token).ConfigureAwait(false);
         }
     }
 
