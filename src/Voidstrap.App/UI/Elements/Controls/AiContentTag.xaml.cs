@@ -15,7 +15,7 @@ public partial class AiContentTag : UserControl
 
     public AiContentTag()
     {
-        InitializeComponent();
+        Visibility = Visibility.Collapsed;
     }
 
     public long UniverseId
@@ -29,10 +29,14 @@ public partial class AiContentTag : UserControl
     private async Task RefreshAsync()
     {
         long universeId = UniverseId;
-        Show(AiContentDetector.GetCached(universeId));
+        Show(null);
         if (universeId <= 0)
             return;
-        AiContentResult? result = await AiContentDetector.CheckAsync(universeId);
+        AiContentResult? cached = await Task.Run(() => AiContentDetector.GetCached(universeId));
+        if (universeId != UniverseId)
+            return;
+        Show(cached);
+        AiContentResult? result = await Task.Run(() => AiContentDetector.CheckAsync(universeId));
         if (universeId == UniverseId)
             Show(result);
     }
@@ -40,14 +44,15 @@ public partial class AiContentTag : UserControl
     private void Show(AiContentResult? result)
     {
         AiContentKind kind = result?.Kind ?? AiContentKind.None;
+        if (kind == AiContentKind.None)
+        {
+            Visibility = Visibility.Collapsed;
+            return;
+        }
+        InitializeComponent();
         AssistantText.Visibility = kind == AiContentKind.Assistant ? Visibility.Visible : Visibility.Collapsed;
         BuildText.Visibility = kind == AiContentKind.Build ? Visibility.Visible : Visibility.Collapsed;
-        Pill.ToolTip = kind switch
-        {
-            AiContentKind.Assistant => Strings.AiContent_Tooltip,
-            AiContentKind.Build => Strings.AiContent_BuildTooltip,
-            _ => null,
-        };
-        Visibility = kind == AiContentKind.None ? Visibility.Collapsed : Visibility.Visible;
+        Pill.ToolTip = kind == AiContentKind.Assistant ? Strings.AiContent_Tooltip : Strings.AiContent_BuildTooltip;
+        Visibility = Visibility.Visible;
     }
 }
