@@ -235,7 +235,8 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
                     int argc = 0;
                     IntPtr argv = IntPtr.Zero;
                     _gtkReady = gtk_init_check(ref argc, ref argv);
-                    Voidstrap.Platform.Linux.LinuxWindowInterop.KeepIgnoringXErrors();
+                    if (_gtkReady)
+                        gdk_x11_display_error_trap_push(gdk_display_get_default());
                     _display = XOpenDisplay(null);
                     started.Set();
                     if (_gtkReady)

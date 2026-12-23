@@ -207,6 +207,12 @@ internal static partial class LinuxWebKitInterop
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial uint gdk_x11_window_get_xid(IntPtr window);
 
+    [LibraryImport(Gdk)]
+    internal static partial IntPtr gdk_display_get_default();
+
+    [LibraryImport(Gdk)]
+    internal static partial void gdk_x11_display_error_trap_push(IntPtr display);
+
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void LoadChangedHandler(IntPtr view, int loadEvent, IntPtr data);
 
