@@ -304,7 +304,7 @@ case "$FORMAT" in
     printf '#!/bin/sh\nset -e\ncommand -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications || true\ncommand -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -f -t /usr/share/icons/hicolor || true\n' > "$ROOTFS/DEBIAN/postrm"
     chmod 755 "$ROOTFS/DEBIAN/postinst" "$ROOTFS/DEBIAN/postrm"
     chmod -R go-w "$ROOTFS"
-    dpkg-deb --root-owner-group --build "$ROOTFS" "$TARGET"
+    dpkg-deb --root-owner-group -Zxz -z9 -Sextreme --build "$ROOTFS" "$TARGET"
     ;;
   rpm)
     TARGET="$STAGE/Voidstrap_${VERSION}_${RPM_ARCH}.rpm"
@@ -433,7 +433,7 @@ INSTALL
     )
     UNCOMPRESSED="$STAGE/voidstrap.pkg.tar"
     bsdtar --uid 0 --gid 0 --uname root --gname root -cf "$UNCOMPRESSED" -C "$ROOTFS" .PKGINFO .INSTALL .MTREE usr
-    zstd -T0 -19 -q -f -o "$TARGET" "$UNCOMPRESSED"
+    zstd -T0 --ultra -22 -q -f -o "$TARGET" "$UNCOMPRESSED"
     rm -f "$UNCOMPRESSED"
     bsdtar -tf "$TARGET" > "$STAGE/arch-contents.txt"
     grep -qx '.PKGINFO' "$STAGE/arch-contents.txt"
@@ -512,7 +512,7 @@ APPRUN
     UPDATE_INFORMATION="gh-releases-zsync|KloBraticc|Voidstrap|latest|Voidstrap_*_${APPIMAGE_ARCH}.AppImage.zsync"
     (
       cd "$STAGE"
-      ARCH="$APPIMAGE_ARCH" APPIMAGE_EXTRACT_AND_RUN=1 "$APPIMAGE_TOOL" -u "$UPDATE_INFORMATION" "$APPDIR" "$TARGET"
+      ARCH="$APPIMAGE_ARCH" APPIMAGE_EXTRACT_AND_RUN=1 "$APPIMAGE_TOOL" -u "$UPDATE_INFORMATION" --mksquashfs-opt -Xcompression-level --mksquashfs-opt 22 --mksquashfs-opt -b --mksquashfs-opt 1M "$APPDIR" "$TARGET"
     )
     ;;
   tar)
@@ -533,7 +533,7 @@ APPRUN
     chmod -R go-w "$BUNDLE"
     tar --sort=name --mtime="@${SOURCE_DATE_EPOCH:-0}" --owner=0 --group=0 --numeric-owner --exclude="Voidstrap/Voidstrap" -C "$STAGE" -cf "$UNCOMPRESSED" Voidstrap
     tar --mtime="@${SOURCE_DATE_EPOCH:-0}" --owner=0 --group=0 --numeric-owner --mode=0755 -C "$STAGE" -rf "$UNCOMPRESSED" Voidstrap/Voidstrap
-    gzip -n -f "$UNCOMPRESSED"
+    gzip -n -9 -f "$UNCOMPRESSED"
     ;;
 esac
 

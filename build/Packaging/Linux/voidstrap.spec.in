@@ -5,7 +5,7 @@
 %global __os_install_post %{nil}
 %global debug_package %{nil}
 %global __strip /bin/true
-%global _binary_payload w19T.zstdio
+%global _binary_payload w9T.xzdio
 
 Name: voidstrap
 Version: @VERSION@
