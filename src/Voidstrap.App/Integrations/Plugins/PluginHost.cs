@@ -237,6 +237,8 @@ public static class PluginHost
 
     private static Timer? _reloadTimer;
 
+    private static int _reloadQueued;
+
     private static bool _started;
 
     public static event Action? PanesChanged;
@@ -478,11 +480,10 @@ public static class PluginHost
             Task.Run(Reload);
             return;
         }
+        Interlocked.Exchange(ref _reloadQueued, 1);
         if (!Monitor.TryEnter(ReloadGate))
-        {
-            _reloadTimer?.Change(ReloadDelayMs, Timeout.Infinite);
             return;
-        }
+        Interlocked.Exchange(ref _reloadQueued, 0);
         try
         {
             foreach (PluginManifest manifest in PluginManifest.Discover(Paths.Plugins, report: false))
@@ -597,6 +598,8 @@ public static class PluginHost
             MutationGate.Release();
             Monitor.Exit(ReloadGate);
         }
+        if (Interlocked.Exchange(ref _reloadQueued, 0) != 0)
+            _reloadTimer?.Change(ReloadDelayMs, Timeout.Infinite);
     }
 
     internal static string? ModRunningOnThisThread()
