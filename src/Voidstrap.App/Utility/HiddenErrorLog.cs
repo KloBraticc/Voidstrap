@@ -676,6 +676,8 @@ internal static partial class HiddenErrorLog
         try
         {
             int freezes = Math.Min(Volatile.Read(ref _freezeReports), MaxFreezeReports);
+            TimeSpan session = DateTime.UtcNow - SessionStarted;
+            TimeSpan processor = Environment.CpuUsage.TotalTime;
             using (Process process = Process.GetCurrentProcess())
             {
                 _peakHandles = Math.Max(_peakHandles, process.HandleCount);
@@ -687,10 +689,14 @@ internal static partial class HiddenErrorLog
                 App.Logger.WriteLine(
                     LOG_IDENT,
                     "Session lasted "
-                        + (int)(DateTime.UtcNow - SessionStarted).TotalMinutes
+                        + (int)session.TotalMinutes
                         + " minute(s), peak memory "
                         + (process.PeakWorkingSet64 / (1024 * 1024))
-                        + " MB, garbage collections "
+                        + " MB, processor time "
+                        + processor.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture)
+                        + " s ("
+                        + (100 * (processor / session)).ToString("0.0", CultureInfo.InvariantCulture)
+                        + "% of one core), garbage collections "
                         + GC.CollectionCount(0)
                         + "/"
                         + GC.CollectionCount(1)
