@@ -396,7 +396,6 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         CancellationToken token = request.Token;
         try
         {
-            await Task.Delay(App.SelectionSettleMs, token);
             if (_publicLoaded || _publicLoading)
                 return;
             Task<long> resolving = ResolvePlaceAsync(game, token);

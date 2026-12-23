@@ -203,7 +203,6 @@ public partial class RoReviewControl : UserControl
     {
         try
         {
-            await Task.Delay(App.SelectionSettleMs, token).ConfigureAwait(false);
             (long startPlaceId, _) = await ResolvePlaceAsync(universeId, placeId, token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
             await RoReviewService.PrefetchAsync(startPlaceId).ConfigureAwait(false);
@@ -316,7 +315,6 @@ public partial class RoReviewControl : UserControl
             return (placeId, true);
         if (UniverseDetails.TryGetRootPlaceId(universeId, out long startPlaceId))
             return (startPlaceId, true);
-        await Task.Delay(App.SelectionSettleMs, token);
         using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(LookupTimeout);
         try

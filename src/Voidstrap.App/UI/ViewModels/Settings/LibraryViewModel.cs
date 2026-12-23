@@ -604,7 +604,6 @@ public class LibraryViewModel : INotifyPropertyChanged
         SubplaceStatus = Strings.Shortcuts_SubplaceLoading;
         try
         {
-            await Task.Delay(App.SelectionSettleMs, token);
             IReadOnlyList<RobloxSubplaces.Place> places = await RobloxSubplaces.GetAsync(_http, game.PlaceId, token, game.UniverseId);
             if (!ReferenceEquals(_subplaceLoadCts, current) || !ReferenceEquals(SelectedGame, game))
                 return;
@@ -1172,7 +1171,6 @@ public class LibraryViewModel : INotifyPropertyChanged
         {
             try
             {
-                await Task.Delay(App.SelectionSettleMs, token).ConfigureAwait(false);
                 Integrations.GameLiveStats? initialStats = await Integrations.GameLiveData.RefreshStatsAsync(game.UniverseId, token).ConfigureAwait(false);
                 if (initialStats is Integrations.GameLiveStats liveInitial)
                 {
