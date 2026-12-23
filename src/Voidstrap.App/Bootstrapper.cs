@@ -1375,14 +1375,10 @@ public partial class Bootstrapper
             {
                 string failure = result.Failure?.Message ?? "Mocktail could not be prepared";
                 App.Logger.WriteLine(logIdent, failure);
-                if (installation.Capability.IsAvailable)
-                {
-                    return installation;
-                }
-                return installation with
-                {
-                    Capability = installation.Capability with { Reason = failure },
-                };
+                RuntimeInstallation remaining = await provider.FindInstallationAsync(cancellationToken);
+                return remaining.Capability.IsAvailable
+                    ? remaining
+                    : remaining with { Capability = remaining.Capability with { Reason = failure } };
             }
 
             if (!string.IsNullOrWhiteSpace(result.Value))

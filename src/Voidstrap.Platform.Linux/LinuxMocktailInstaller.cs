@@ -13,6 +13,9 @@ public sealed class LinuxMocktailInstaller
 	private const string ContinuousReleaseApiUrl = "https://api.github.com/repos/komaruworld/mocktail/releases/tags/continuous";
 	private const string ManagedFileName = "mocktail.AppImage";
 	private const string VersionStampFileName = "version";
+	private static readonly TimeSpan UpdateCheckTimeout = TimeSpan.FromSeconds(15);
+	private static readonly TimeSpan InstallTimeout = TimeSpan.FromMinutes(60);
+	private static readonly TimeSpan DownloadStallTimeout = TimeSpan.FromSeconds(30);
 	private static readonly HttpClient Http = CreateHttpClient();
 	private static readonly SemaphoreSlim UpdateGate = new(1, 1);
 
@@ -79,24 +82,18 @@ public sealed class LinuxMocktailInstaller
 			if (flatpakAvailable && !usingManagedAppImage)
 			{
 				OperationResult<string> flatpakResult = await EnsureFlatpakAsync(
-					currentInstallation.Capability.IsAvailable,
 					forceReinstall,
 					report,
 					cancellationToken).ConfigureAwait(false);
-				if (flatpakResult.Succeeded || currentInstallation.Capability.IsAvailable)
+				if (flatpakResult.Succeeded)
 					return flatpakResult;
 			}
 
-			if (!currentInstallation.Capability.IsAvailable || usingManagedAppImage)
-			{
-				return await EnsureManagedAppImageAsync(
-					currentInstallation.Capability.IsAvailable,
-					forceReinstall,
-					report,
-					cancellationToken).ConfigureAwait(false);
-			}
-
-			return OperationResult<string>.Success("Mocktail is ready");
+			return await EnsureManagedAppImageAsync(
+				usingManagedAppImage,
+				forceReinstall,
+				report,
+				cancellationToken).ConfigureAwait(false);
 		}
 		finally
 		{
@@ -105,7 +102,6 @@ public sealed class LinuxMocktailInstaller
 	}
 
 	private async Task<OperationResult<string>> EnsureFlatpakAsync(
-		bool alreadyAvailable,
 		bool forceReinstall,
 		Action<string>? report,
 		CancellationToken cancellationToken)
@@ -121,6 +117,16 @@ public sealed class LinuxMocktailInstaller
 		if (userInstalled && !userFromFlathub)
 		{
 			report?.Invoke(forceReinstall ? "Updating Mocktail" : "Checking for Mocktail updates");
+			if (!forceReinstall)
+			{
+				string? latestCommit = await QueryLatestCommitAsync(userOrigin, cancellationToken).ConfigureAwait(false);
+				if (latestCommit is null)
+					return OperationResult<string>.Success("Mocktail update check did not answer, continuing with the installed build");
+				if (string.Equals(latestCommit, userCommit, StringComparison.Ordinal))
+					return OperationResult<string>.Success("Mocktail is up to date");
+				report?.Invoke("Updating Mocktail");
+			}
+
 			OperationResult updated = forceReinstall
 				? await InstallOfficialFlatpakAsync(reinstall: true, cancellationToken).ConfigureAwait(false)
 				: await RunFlatpakAsync(
@@ -130,10 +136,7 @@ public sealed class LinuxMocktailInstaller
 					cancellationToken).ConfigureAwait(false);
 
 			if (!updated.Succeeded)
-			{
-				return OperationResult<string>.Success(
-					"Mocktail update check skipped, continuing with the installed build: " + (updated.Failure?.Message ?? "unknown error"));
-			}
+				return await ContinueWithInstalledAsync(updated.Failure, cancellationToken).ConfigureAwait(false);
 
 			(_, _, string? updatedCommit) = await QueryFlatpakInfoAsync(userOnly: true, cancellationToken).ConfigureAwait(false);
 			return OperationResult<string>.Success(
@@ -152,8 +155,7 @@ public sealed class LinuxMocktailInstaller
 				return OperationResult<string>.Success("Upgraded Mocktail from " + source + " to the official repository");
 			}
 
-			return OperationResult<string>.Success(
-				"Mocktail could not be upgraded right now, continuing with the installed build: " + (upgraded.Failure?.Message ?? "unknown error"));
+			return await ContinueWithInstalledAsync(upgraded.Failure, cancellationToken).ConfigureAwait(false);
 		}
 
 		report?.Invoke("Installing Mocktail, this can take a while");
@@ -161,12 +163,65 @@ public sealed class LinuxMocktailInstaller
 		if (installed.Succeeded)
 			return OperationResult<string>.Success("Installed Mocktail from the official Flatpak repository");
 
-		return alreadyAvailable
-			? OperationResult<string>.Success("Continuing with the installed Mocktail")
-			: OperationResult<string>.Fail(
-				installed.Failure?.Code ?? "MocktailInstallFailed",
-				installed.Failure?.Message ?? "Mocktail could not be installed",
-				installed.Failure?.State ?? CapabilityState.RequiresExternalRuntime);
+		return FailInstall(installed.Failure);
+	}
+
+	private static OperationResult<string> FailInstall(OperationFailure? failure) => OperationResult<string>.Fail(
+		failure?.Code ?? "MocktailInstallFailed",
+		failure?.Message ?? "Mocktail could not be installed",
+		failure?.State ?? CapabilityState.RequiresExternalRuntime);
+
+	private async Task<OperationResult<string>> ContinueWithInstalledAsync(OperationFailure? failure, CancellationToken cancellationToken)
+	{
+		(bool installed, _, _) = await QueryFlatpakInfoAsync(userOnly: false, cancellationToken).ConfigureAwait(false);
+		return installed
+			? OperationResult<string>.Success(
+				"Mocktail could not be updated right now, continuing with the installed build: " + (failure?.Message ?? "unknown error"))
+			: FailInstall(failure);
+	}
+
+	private async Task<string?> QueryLatestCommitAsync(string? origin, CancellationToken cancellationToken)
+	{
+		if (string.IsNullOrWhiteSpace(origin)
+			|| !LinuxFlatpakHost.TryCreateCommand(_processes, ["remote-info", "--user", "--show-commit", origin, ApplicationId], out ProcessCommand command))
+			return null;
+
+		OperationResult<ProcessExecution>? result = await ExecuteWithTimeoutAsync(command, UpdateCheckTimeout, cancellationToken).ConfigureAwait(false);
+		if (result is not { Succeeded: true, Value: { ExitCode: 0 } execution })
+			return null;
+		string commit = execution.StandardOutput.Trim();
+		return commit.Length > 0 ? commit : null;
+	}
+
+	private async Task<OperationResult<ProcessExecution>?> ExecuteWithTimeoutAsync(ProcessCommand command, TimeSpan limit, CancellationToken cancellationToken)
+	{
+		using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		timeout.CancelAfter(limit);
+		try
+		{
+			OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, timeout.Token).ConfigureAwait(false);
+			cancellationToken.ThrowIfCancellationRequested();
+			return timeout.IsCancellationRequested && !result.Succeeded ? null : result;
+		}
+		catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+		{
+			return null;
+		}
+	}
+
+	private static async Task<bool> IsOfficialSourceReachableAsync(CancellationToken cancellationToken)
+	{
+		using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		timeout.CancelAfter(UpdateCheckTimeout);
+		try
+		{
+			using HttpResponseMessage response = await Http.GetAsync(OfficialReferenceUrl, HttpCompletionOption.ResponseHeadersRead, timeout.Token).ConfigureAwait(false);
+			return response.IsSuccessStatusCode;
+		}
+		catch (Exception) when (!cancellationToken.IsCancellationRequested)
+		{
+			return false;
+		}
 	}
 
 	private async Task<OperationResult> InstallOfficialFlatpakAsync(bool reinstall, CancellationToken cancellationToken)
@@ -185,7 +240,7 @@ public sealed class LinuxMocktailInstaller
 			return result;
 
 		(bool userInstalled, string? userOrigin, _) = await QueryFlatpakInfoAsync(userOnly: true, cancellationToken).ConfigureAwait(false);
-		if (!userInstalled || !IsFlathubOrigin(userOrigin))
+		if (!userInstalled || !IsFlathubOrigin(userOrigin) || !await IsOfficialSourceReachableAsync(cancellationToken).ConfigureAwait(false))
 			return result;
 
 		OperationResult removed = await RunFlatpakAsync(
@@ -196,11 +251,20 @@ public sealed class LinuxMocktailInstaller
 		if (!removed.Succeeded)
 			return result;
 
-		return await RunFlatpakAsync(
+		OperationResult replaced = await RunFlatpakAsync(
 			["install", "--user", "--assumeyes", "--noninteractive", "--from", "--or-update", OfficialReferenceUrl],
 			"MocktailInstallFailed",
 			"Mocktail could not be installed",
 			cancellationToken).ConfigureAwait(false);
+		if (!replaced.Succeeded)
+		{
+			_ = await RunFlatpakAsync(
+				["install", "--user", "--assumeyes", "--noninteractive", FlathubRemoteName, ApplicationId],
+				"MocktailRestoreFailed",
+				"The previous Mocktail Flatpak could not be restored",
+				cancellationToken).ConfigureAwait(false);
+		}
+		return replaced;
 	}
 
 	private async Task<(bool Installed, string? Origin, string? Commit)> QueryFlatpakInfoAsync(bool userOnly, CancellationToken cancellationToken)
@@ -234,8 +298,9 @@ public sealed class LinuxMocktailInstaller
 				? "mocktail-nightly-aarch64.AppImage"
 				: "mocktail-nightly.AppImage";
 
-			using HttpRequestMessage request = new(HttpMethod.Get, ContinuousReleaseApiUrl);
-			using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+			using CancellationTokenSource checkTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			checkTimeout.CancelAfter(UpdateCheckTimeout);
+			using HttpResponseMessage response = await Http.GetAsync(ContinuousReleaseApiUrl, HttpCompletionOption.ResponseHeadersRead, checkTimeout.Token).ConfigureAwait(false);
 			if (!response.IsSuccessStatusCode)
 			{
 				return hasFile || alreadyAvailable
@@ -243,8 +308,8 @@ public sealed class LinuxMocktailInstaller
 					: OperationResult<string>.Fail("MocktailReleaseUnavailable", "The latest Mocktail release could not be checked");
 			}
 
-			using Stream jsonStream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-			using JsonDocument document = await JsonDocument.ParseAsync(jsonStream, cancellationToken: cancellationToken).ConfigureAwait(false);
+			using Stream jsonStream = await response.Content.ReadAsStreamAsync(checkTimeout.Token).ConfigureAwait(false);
+			using JsonDocument document = await JsonDocument.ParseAsync(jsonStream, cancellationToken: checkTimeout.Token).ConfigureAwait(false);
 			string? downloadUrl = null;
 			string? stamp = null;
 			if (document.RootElement.TryGetProperty("assets", out JsonElement assets) && assets.ValueKind == JsonValueKind.Array)
@@ -281,12 +346,20 @@ public sealed class LinuxMocktailInstaller
 			string tempPath = ManagedExecutablePath + ".part";
 			try
 			{
-				using HttpResponseMessage download = await Http.GetAsync(parsedUri, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+				using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+				stall.CancelAfter(DownloadStallTimeout);
+				using HttpResponseMessage download = await Http.GetAsync(parsedUri, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 				download.EnsureSuccessStatusCode();
-				await using (Stream source = await download.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false))
+				await using (Stream source = await download.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false))
 				await using (FileStream destination = new(tempPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true))
 				{
-					await source.CopyToAsync(destination, cancellationToken).ConfigureAwait(false);
+					byte[] buffer = new byte[81920];
+					int count;
+					while ((count = await source.ReadAsync(buffer, stall.Token).ConfigureAwait(false)) > 0)
+					{
+						stall.CancelAfter(DownloadStallTimeout);
+						await destination.WriteAsync(buffer.AsMemory(0, count), cancellationToken).ConfigureAwait(false);
+					}
 				}
 
 				if (OperatingSystem.IsLinux())
@@ -337,7 +410,9 @@ public sealed class LinuxMocktailInstaller
 		if (!LinuxFlatpakHost.TryCreateCommand(_processes, arguments, out ProcessCommand command))
 			return OperationResult.Fail("FlatpakMissing", "Flatpak is not installed", CapabilityState.RequiresExternalRuntime);
 
-		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
+		OperationResult<ProcessExecution>? result = await ExecuteWithTimeoutAsync(command, InstallTimeout, cancellationToken).ConfigureAwait(false);
+		if (result is null)
+			return OperationResult.Fail(failureCode, failureMessage + ": Flatpak took too long to answer");
 		if (!result.Succeeded || result.Value is null)
 		{
 			return result.Failure is null
