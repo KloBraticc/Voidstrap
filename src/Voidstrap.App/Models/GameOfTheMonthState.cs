@@ -78,4 +78,16 @@ public sealed class GameOfTheMonthGame : INotifyPropertyChanged
             : VotesText;
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    public GameOfTheMonthGame Update(GameOfTheMonthGame latest)
+    {
+        if (Name == latest.Name && Visits == latest.Visits && Votes == latest.Votes && Icon == latest.Icon)
+            return this;
+        Name = latest.Name;
+        Visits = latest.Visits;
+        Votes = latest.Votes;
+        Icon = latest.Icon;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
+        return this;
+    }
 }

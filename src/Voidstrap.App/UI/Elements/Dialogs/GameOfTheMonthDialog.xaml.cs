@@ -130,7 +130,7 @@ public partial class GameOfTheMonthDialog : UserControl
         CancelSearch();
         Select(null);
         NoticeText.Visibility = Visibility.Collapsed;
-        GamesScroll.Visibility = Visibility.Collapsed;
+        GamesList.Visibility = Visibility.Collapsed;
         GamesSpace.Visibility = Visibility.Collapsed;
         GamesList.ItemsSource = null;
         WinnerPanel.DataContext = winner;
@@ -141,8 +141,10 @@ public partial class GameOfTheMonthDialog : UserControl
 
     private void ShowGames(IReadOnlyList<GameOfTheMonthGame> games)
     {
-        GamesList.ItemsSource = games.Take(MaxTiles).ToList();
-        GamesScroll.Visibility = Visibility.Visible;
+        List<GameOfTheMonthGame> tiles = games.Take(MaxTiles).ToList();
+        if (GamesList.ItemsSource is not List<GameOfTheMonthGame> shown || !shown.SequenceEqual(tiles))
+            GamesList.ItemsSource = tiles;
+        GamesList.Visibility = Visibility.Visible;
         GamesSpace.Visibility = Visibility.Visible;
         EmptyText.Visibility = Visibility.Collapsed;
     }

@@ -50,30 +50,35 @@
       <ui:TextBox x:Name="SearchBox" Grid.Row="4" Margin="0,14,0,0" MaxLength="100" Icon="Search24" PlaceholderText="{resources:Loc Ui_Main_SearchRobloxGames}" AutomationProperties.Name="{resources:Loc Ui_Main_SearchRobloxGames}" TextChanged="SearchBox_TextChanged" Visibility="Collapsed" />
       <Grid Grid.Row="5" Margin="0,14,0,0">
         <Border x:Name="GamesSpace" Height="352" />
-        <ScrollViewer x:Name="GamesScroll" MaxHeight="352" VerticalAlignment="Top" Margin="0,0,-12,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-          <ItemsControl x:Name="GamesList" Focusable="False">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <UniformGrid Columns="2" VerticalAlignment="Top" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <ui:CardAction Margin="0,0,12,12" Padding="16,22" IsChevronVisible="False" HorizontalContentAlignment="Center" Style="{StaticResource GameCard}" ToolTip="{Binding Name}" AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Status}" Click="Game_Click">
-                  <StackPanel HorizontalAlignment="Center">
-                    <Grid Width="56" Height="56" HorizontalAlignment="Center" util:RoundedClip.Radius="12">
-                      <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
-                      <ui:SymbolIcon Symbol="Games24" FontSize="24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                      <Image Width="56" Height="56" util:DynamicRenderSystem.LazyImageSource="{Binding Icon}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
-                    </Grid>
-                    <TextBlock Style="{StaticResource GameTitle}" Text="{Binding Name}" />
-                    <TextBlock Style="{StaticResource GameStatus}" Text="{Binding Status}" />
-                  </StackPanel>
-                </ui:CardAction>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </ScrollViewer>
+        <ItemsControl x:Name="GamesList" Height="352" VerticalAlignment="Top" Margin="0,0,-12,0" Focusable="False" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLengthUnit="Pixel" VirtualizingPanel.CacheLength="169">
+          <ItemsControl.Template>
+            <ControlTemplate TargetType="{x:Type ItemsControl}">
+              <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <ItemsPresenter />
+              </ScrollViewer>
+            </ControlTemplate>
+          </ItemsControl.Template>
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <ui:VirtualizingWrapPanel ItemSize="240,169" SpacingMode="None" StretchItems="True" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <ui:CardAction Margin="0,0,12,12" Padding="16,0" VerticalAlignment="Stretch" IsChevronVisible="False" HorizontalContentAlignment="Center" Style="{StaticResource GameCard}" ToolTip="{Binding Name}" AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Status}" Click="Game_Click">
+                <StackPanel HorizontalAlignment="Center">
+                  <Grid Width="56" Height="56" HorizontalAlignment="Center" util:RoundedClip.Radius="12">
+                    <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
+                    <ui:SymbolIcon Symbol="Games24" FontSize="24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Image Width="56" Height="56" util:DynamicRenderSystem.LazyImageSource="{Binding Icon}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                  </Grid>
+                  <TextBlock Style="{StaticResource GameTitle}" Text="{Binding Name}" />
+                  <TextBlock Style="{StaticResource GameStatus}" Text="{Binding Status}" />
+                </StackPanel>
+              </ui:CardAction>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
         <Border x:Name="WinnerPanel" DataContext="{x:Null}" Margin="0,0,0,12" Padding="24,32" CornerRadius="4" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource SystemAccentColorSecondaryBrush}" BorderThickness="2" VerticalAlignment="Top" Visibility="Collapsed">
           <StackPanel HorizontalAlignment="Center">
             <Grid Width="112" Height="112" HorizontalAlignment="Center" util:RoundedClip.Radius="16">
