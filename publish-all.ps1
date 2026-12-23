@@ -1801,12 +1801,16 @@ function Update-NixPackage {
         'git -C /src archive HEAD | tar -x -C /work',
         'cd /work',
         'sed -i "s/version = \"[^\"]*\";/version = \"0\";/" nix/package.nix',
+        'sed -i "/inputs.self.submodules/d" flake.nix',
+        'rm -f .gitmodules',
         'git init -q && git add -A && git -c user.name=nix -c user.email=nix@localhost commit -qm work',
         'nix run nixpkgs#nix-update -- --flake voidstrap --version "$1" --subpackage voidimage',
+        'nix build .#voidstrap.passthru.fetch-deps -o /tmp/fetch-deps',
+        '/tmp/fetch-deps "$PWD/nix/deps-release.json"',
         'nix build .#voidstrap -o /tmp/result',
         'test -x /tmp/result/bin/voidstrap',
         'test -e /tmp/result/lib/voidstrap/libvoidimage.so',
-        'cp nix/package.nix nix/deps.json /out/'
+        'cp nix/package.nix nix/deps-release.json /out/'
     ) -join "`n"
     [System.IO.File]::WriteAllText((Join-Path $workDir 'update.sh'), $updateScript + "`n")
     try {
@@ -1824,8 +1828,8 @@ function Update-NixPackage {
             return
         }
         Copy-Item -LiteralPath $updated -Destination $packageFile -Force
-        Copy-Item -LiteralPath (Join-Path $workDir 'deps.json') -Destination (Join-Path $Root 'nix/deps.json') -Force
-        Write-Host "Nix package: updated to $latest, commit nix/package.nix and nix/deps.json" -ForegroundColor Green
+        Copy-Item -LiteralPath (Join-Path $workDir 'deps-release.json') -Destination (Join-Path $Root 'nix/deps-release.json') -Force
+        Write-Host "Nix package: updated to $latest, commit nix/package.nix and nix/deps-release.json" -ForegroundColor Green
     } finally {
         Remove-Item -LiteralPath $workDir -Recurse -Force -ErrorAction SilentlyContinue
     }
