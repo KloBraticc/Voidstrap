@@ -72,6 +72,7 @@ namespace Voidstrap.Integrations.Overlays
         private static IntPtr _destroyedHwnd;
         private static int _ensurePending;
         private static int _consumerCount;
+        private static Voidstrap.Platform.Linux.LinuxWindowInterop.RuntimeWindowWatch? _linuxWatch;
 
         public static event EventHandler<RobloxWindowRect>? Changed;
 
@@ -133,13 +134,12 @@ namespace Voidstrap.Integrations.Overlays
                 );
             }
 
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                _linuxWatch ??= Voidstrap.Platform.Linux.LinuxWindowInterop.WatchRuntimeWindow(OnLinuxWindowChanged);
+
             _discoveryTimer = new DispatcherTimer(DispatcherPriority.Background)
             {
-                Interval = TimeSpan.FromMilliseconds(
-                    Voidstrap.Utility.Platform.IsWindows ? 1000
-                    : Voidstrap.Utility.Platform.UsesLinuxHost ? 250
-                    : 500
-                ),
+                Interval = TimeSpan.FromMilliseconds(Voidstrap.Utility.Platform.IsMacOS ? 500 : 1000),
             };
             _discoveryTimer.Tick += OnDiscoveryTick;
             _discoveryTimer.Start();
@@ -285,7 +285,7 @@ namespace Voidstrap.Integrations.Overlays
             if (!Voidstrap.Utility.Platform.IsWindows)
             {
                 Publish();
-                SetDiscoveryInterval(Current.Valid ? 250 : 1000);
+                SetDiscoveryInterval(Voidstrap.Utility.Platform.IsMacOS && Current.Valid ? 250 : 1000);
                 return;
             }
 
@@ -384,6 +384,8 @@ namespace Voidstrap.Integrations.Overlays
                 App.Logger?.WriteLine("RobloxWindowTracker::OnForegroundEvent", "Error: " + ex.Message);
             }
         }
+
+        private static void OnLinuxWindowChanged() => QueuePublish(IntPtr.Zero, false);
 
         private static void QueuePublish(IntPtr hwnd, bool destroyed)
         {
@@ -485,6 +487,7 @@ namespace Voidstrap.Integrations.Overlays
         private static RobloxWindowRect MeasureLinux()
         {
             Voidstrap.Platform.Linux.LinuxWindowGeometry geometry = Voidstrap.Platform.Linux.LinuxWindowInterop.FindRuntimeWindow(_hwnd);
+            _linuxWatch?.Follow(geometry.Window);
             if (!geometry.Valid)
             {
                 _hwnd = IntPtr.Zero;
