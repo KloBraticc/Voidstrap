@@ -886,6 +886,7 @@ public static class LaunchHandler
             _launchKeepAliveWindow = window;
             application.MainWindow = window;
             Voidstrap.UI.LinuxHiddenWindow.Hide(window, LaunchKeepAliveTitle);
+            Voidstrap.UI.LinuxIdleLoop.Attach(window);
             CloseSettingsWindows(application);
             App.Logger.WriteLine("LaunchHandler::KeepAliveUntilPortableSessionEnds", "Holding the session open while Roblox starts");
         }
