@@ -2523,6 +2523,8 @@ public partial class App : Application
         Voidstrap.Utility.LogDiagnostics.MarkSessionEnded();
         LinuxUiPerformance.Shutdown();
         UnregisterExceptionHandlers();
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            TryShutdown(() => Dispatcher.Invoke(static () => { }, DispatcherPriority.ApplicationIdle));
         TryShutdown(Voidstrap.Platform.MacOS.MacOSUrlEvents.Shutdown);
         TryShutdown(DisposeDiscordClient);
         TryShutdown(DisposeMusicPlayer);
