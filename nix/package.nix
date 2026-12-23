@@ -72,14 +72,14 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "voidstrap";
-  version = "1.1.3.7";
+  version = "2.0.0.0";
 
   src = fetchFromGitHub {
     owner = "KloBraticc";
     repo = "Voidstrap";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-YQvMuL//uUuFKGaOMfuDWNHAfnHx1s0BjgzGfVLweug=";
+    hash = "sha256-3IrOajFyMESIkN0QMtBh6AxcaRIql2g8ona/c3bKkOc=";
   };
 
   projectFile = "src/Voidstrap.Cross/Voidstrap.Cross.csproj";
