@@ -190,6 +190,10 @@ function Stop-ProcessesUsingPath {
             if (-not $proc.HasExited) {
                 $proc.Kill()
                 $null = $proc.WaitForExit(5000)
+                if ($env:LOCALAPPDATA) {
+                    $marker = [System.IO.Path]::Combine($env:LOCALAPPDATA, 'Voidstrap', 'Logs', '.sessions', "$($proc.Id).running")
+                    Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
+                }
             }
             if (-not $proc.HasExited) {
                 throw 'the process did not exit after the forced close'
