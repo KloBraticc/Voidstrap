@@ -209,7 +209,7 @@ public sealed class LinuxSoberProcessProbe : ISoberProcessProbe
 		if (LinuxRosemary.IsPlayerRunning || HasLiveSoberProcess())
 			return true;
 
-		if (!LinuxFlatpakHost.TryCreateHostCommand(_processes, "sh", ["-c", LiveSoberProbe], out ProcessCommand command))
+		if (!LinuxFlatpakHost.IsSandboxed || !LinuxFlatpakHost.TryCreateHostCommand(_processes, "sh", ["-c", LiveSoberProbe], out ProcessCommand command))
 			return false;
 
 		OperationResult<ProcessExecution> result = await _processes
