@@ -96,30 +96,23 @@ internal static class LinuxDesktopEntry
         Install(executablePath, false, false);
     }
 
-    private static readonly Lazy<bool> HiddenForAppImageManager = new(IsIntegratedByAppImageManager);
-
     private static bool IsIntegratedByAppImageManager()
     {
-        string? appImage = Environment.GetEnvironmentVariable("APPIMAGE");
-        if (string.IsNullOrEmpty(appImage) || !Directory.Exists(ApplicationsDirectory))
+        if (!LinuxAppImageHost.TryGetCurrentPath(out string appImage) || !Directory.Exists(ApplicationsDirectory))
             return false;
 
+        string launchedPath = Path.GetFullPath(Environment.GetEnvironmentVariable("APPIMAGE") ?? appImage);
         try
         {
-            string fullAppImage = Path.GetFullPath(appImage);
             foreach (string file in Directory.EnumerateFiles(ApplicationsDirectory, "*.desktop"))
             {
-                if (string.Equals(Path.GetFileName(file), EntryFileName, StringComparison.Ordinal))
-                    continue;
-                string name = Path.GetFileName(file);
-                bool managedName = name.StartsWith("appimagekit_", StringComparison.OrdinalIgnoreCase);
-                foreach (string line in File.ReadLines(file))
+                if (!IsOwnEntry(Path.GetFileName(file)) && IsVisibleManagerEntry(file, appImage, launchedPath))
                 {
-                    if (!line.StartsWith("Exec=", StringComparison.Ordinal))
-                        continue;
-                    if (line.Contains(fullAppImage, StringComparison.Ordinal) || (managedName && line.Contains("Voidstrap", StringComparison.OrdinalIgnoreCase)))
-                        return true;
-                    break;
+                    App.Logger?.WriteLine(
+                        "LinuxDesktopEntry::IsIntegratedByAppImageManager",
+                        "The menu already shows this AppImage through " + Path.GetFileName(file)
+                    );
+                    return true;
                 }
             }
         }
@@ -128,6 +121,65 @@ internal static class LinuxDesktopEntry
             return false;
         }
         return false;
+    }
+
+    private static bool IsOwnEntry(string name)
+    {
+        return string.Equals(name, EntryFileName, StringComparison.Ordinal)
+            || Array.Exists(SupersededEntryFileNames, value => string.Equals(value, name, StringComparison.Ordinal));
+    }
+
+    private static bool IsVisibleManagerEntry(string file, string appImage, string launchedPath)
+    {
+        string exec = string.Empty;
+        string tryExec = string.Empty;
+        bool inMainGroup = false;
+        try
+        {
+            foreach (string rawLine in File.ReadLines(file))
+            {
+                string line = rawLine.Trim();
+                if (line.StartsWith('['))
+                {
+                    if (inMainGroup)
+                        break;
+                    inMainGroup = string.Equals(line, "[Desktop Entry]", StringComparison.Ordinal);
+                    continue;
+                }
+                int separator = line.IndexOf('=');
+                if (!inMainGroup || separator <= 0)
+                    continue;
+                string value = line[(separator + 1)..].Trim();
+                switch (line[..separator].TrimEnd())
+                {
+                    case "NoDisplay" or "Hidden" when string.Equals(value, "true", StringComparison.OrdinalIgnoreCase):
+                    case "X-Voidstrap-Managed":
+                        return false;
+                    case "Exec":
+                        exec = value;
+                        break;
+                    case "TryExec":
+                        tryExec = value;
+                        break;
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+
+        if (Path.IsPathRooted(tryExec) && !File.Exists(tryExec))
+            return false;
+        if (exec.Contains(appImage, StringComparison.Ordinal) || exec.Contains(launchedPath, StringComparison.Ordinal))
+            return true;
+        if (
+            !Path.GetFileName(file).StartsWith("appimagekit_", StringComparison.OrdinalIgnoreCase)
+            || !exec.Contains("Voidstrap", StringComparison.OrdinalIgnoreCase)
+        )
+            return false;
+        string command = exec.StartsWith('"') ? exec[1..].Split('"')[0] : exec.Split(' ')[0];
+        return File.Exists(command);
     }
 
     public static void Install(string executablePath, bool createDesktopShortcut = false, bool replaceInstalledLauncher = true)
@@ -252,7 +304,7 @@ internal static class LinuxDesktopEntry
             "Categories=Game;",
             "Keywords=roblox;voidstrap;bootstrapper;sober;mocktail;rosemary;",
             "StartupNotify=true",
-            "NoDisplay=" + (HiddenForAppImageManager.Value ? "true" : "false"),
+            "NoDisplay=" + (IsIntegratedByAppImageManager() ? "true" : "false"),
             "StartupWMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
             "X-GNOME-WMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
             "MimeType=x-scheme-handler/roblox;x-scheme-handler/roblox-player;x-scheme-handler/roblox-studio;x-scheme-handler/roblox-studio-auth;x-scheme-handler/voidstrap;",
