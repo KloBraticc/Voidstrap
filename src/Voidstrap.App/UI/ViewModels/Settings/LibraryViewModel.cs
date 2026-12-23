@@ -808,7 +808,9 @@ public class LibraryViewModel : INotifyPropertyChanged
 
     private bool _leavingGame;
 
-    private static readonly TimeSpan SelectionSettleTime = TimeSpan.FromMilliseconds(200);
+    private static readonly TimeSpan QuickSelectionWindow = TimeSpan.FromMilliseconds(700);
+
+    private static readonly TimeSpan SelectionSettleTime = TimeSpan.FromMilliseconds(350);
 
     private LibraryGameEntry? _pendingGame;
 
@@ -825,7 +827,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                     SelectedGame = null;
                 return;
             }
-            bool settled = Stopwatch.GetElapsedTime(_sidebarGameChangedAt) > SelectionSettleTime;
+            bool settled = Stopwatch.GetElapsedTime(_sidebarGameChangedAt) > QuickSelectionWindow;
             _sidebarGameChangedAt = Stopwatch.GetTimestamp();
             if (settled)
             {

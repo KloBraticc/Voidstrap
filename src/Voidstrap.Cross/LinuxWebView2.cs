@@ -231,15 +231,18 @@ namespace Microsoft.Web.WebView2.Core
         private readonly string _text;
 
         public CoreWebView2WebMessageReceivedEventArgs()
-            : this(string.Empty, "\"\"")
+            : this(string.Empty, "\"\"", string.Empty)
         {
         }
 
-        internal CoreWebView2WebMessageReceivedEventArgs(string text, string json)
+        internal CoreWebView2WebMessageReceivedEventArgs(string text, string json, string source)
         {
             _text = text;
+            Source = source;
             WebMessageAsJson = json;
         }
+
+        public string Source { get; }
 
         public string WebMessageAsJson { get; set; }
 
@@ -836,7 +839,7 @@ namespace Microsoft.Web.WebView2.Core
                 if (jsonPtr != IntPtr.Zero)
                     g_free(jsonPtr);
 
-                RaiseOnUi(() => WebMessageReceived?.Invoke(this, new CoreWebView2WebMessageReceivedEventArgs(text, json)));
+                RaiseOnUi(() => WebMessageReceived?.Invoke(this, new CoreWebView2WebMessageReceivedEventArgs(text, json, _source)));
             }
             catch (Exception ex)
             {

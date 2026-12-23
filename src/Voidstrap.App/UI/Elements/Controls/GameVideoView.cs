@@ -66,13 +66,15 @@ public sealed class GameVideoView : ContentControl
 
     private static readonly TimeSpan FirstFrameLimit = TimeSpan.FromSeconds(20);
 
-    private static readonly TimeSpan BackgroundReleaseDelay = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan ReleaseDelay = TimeSpan.FromSeconds(30);
 
-    private DispatcherTimer? _backgroundTimer;
+    private DispatcherTimer? _releaseTimer;
 
     private bool _inBackground;
 
     private string? _playingPath;
+
+    private string? _playingUrl;
 
     private long _videoStartTicks;
 
@@ -181,31 +183,36 @@ public sealed class GameVideoView : ContentControl
     {
         _inBackground = true;
         SetPlaying(false);
-        _backgroundTimer ??= new DispatcherTimer(DispatcherPriority.Background) { Interval = BackgroundReleaseDelay };
-        _backgroundTimer.Stop();
-        _backgroundTimer.Tick -= BackgroundTimer_Tick;
-        _backgroundTimer.Tick += BackgroundTimer_Tick;
-        _backgroundTimer.Start();
+        StartReleaseTimer();
     }
 
-    private void BackgroundTimer_Tick(object? sender, EventArgs e)
+    private void StartReleaseTimer()
     {
-        StopBackgroundTimer();
+        _releaseTimer ??= new DispatcherTimer(DispatcherPriority.Background) { Interval = ReleaseDelay };
+        _releaseTimer.Stop();
+        _releaseTimer.Tick -= ReleaseTimer_Tick;
+        _releaseTimer.Tick += ReleaseTimer_Tick;
+        _releaseTimer.Start();
+    }
+
+    private void ReleaseTimer_Tick(object? sender, EventArgs e)
+    {
+        StopReleaseTimer();
         Teardown();
     }
 
     private void LeaveBackground()
     {
         _inBackground = false;
-        StopBackgroundTimer();
+        StopReleaseTimer();
     }
 
-    private void StopBackgroundTimer()
+    private void StopReleaseTimer()
     {
-        if (_backgroundTimer == null)
+        if (_releaseTimer == null)
             return;
-        _backgroundTimer.Stop();
-        _backgroundTimer.Tick -= BackgroundTimer_Tick;
+        _releaseTimer.Stop();
+        _releaseTimer.Tick -= ReleaseTimer_Tick;
     }
 
     private void SetPlaying(bool playing)
@@ -246,8 +253,10 @@ public sealed class GameVideoView : ContentControl
     {
         if (!IsLoaded)
             return;
-        if (!IsVisible || string.IsNullOrEmpty(VideoPath) || _hostWindow?.WindowState == System.Windows.WindowState.Minimized)
+        if (_hostWindow?.WindowState == System.Windows.WindowState.Minimized)
             Teardown();
+        else if (!IsVisible || string.IsNullOrEmpty(VideoPath))
+            Park();
         else if (_inBackground)
         {
             if (_playingPath != VideoPath)
@@ -385,103 +394,164 @@ public sealed class GameVideoView : ContentControl
         if (_starting || (_view != null && _playingPath == path))
             return;
         _starting = true;
-        Teardown();
-        SetVideoLoading(true);
-        _videoStartTicks = Environment.TickCount64;
-        WebView2CompositionControl? view = null;
+        bool retry = false;
         try
         {
-            CoreWebView2Environment environment = await GetEnvironmentAsync();
-            await GraphicsDriver.Value;
-            view = new WebView2CompositionControl { DefaultBackgroundColor = System.Drawing.Color.Transparent };
-            Content = view;
-            _pendingView = view;
-            try
+            retry = !await TryStartAsync(path);
+        }
+        finally
+        {
+            _starting = false;
+        }
+        if (retry || VideoPath != path || (_view != null && !IsVisible))
+            Refresh();
+    }
+
+    private async Task<bool> TryStartAsync(string path)
+    {
+        bool reused = _view != null;
+        StopReleaseTimer();
+        if (!reused)
+            Teardown();
+        SetVideoLoading(true);
+        _videoStartTicks = Environment.TickCount64;
+        WebView2CompositionControl? view = _view;
+        try
+        {
+            if (view == null)
             {
-                await view.EnsureCoreWebView2Async(environment);
-            }
-            finally
-            {
-                _pendingView = null;
-            }
-            if (!ReferenceEquals(Content, view))
-            {
-                view.Dispose();
-                return;
-            }
-            if (!IsVisible || VideoPath != path)
-            {
-                Teardown();
-                return;
-            }
-            CoreWebView2 core = view.CoreWebView2!;
-            core.Settings.AreDefaultContextMenusEnabled = false;
-            core.Settings.AreDevToolsEnabled = false;
-            core.Settings.IsStatusBarEnabled = false;
-            core.WebMessageReceived += VideoWebMessageReceived;
-            core.SetVirtualHostNameToFolderMapping(VirtualHost, Path.GetDirectoryName(path)!, CoreWebView2HostResourceAccessKind.DenyCors);
-            string page = Path.GetFileNameWithoutExtension(path) + ".html";
-            string source = Uri.EscapeDataString(Path.GetFileName(path));
-            await File.WriteAllTextAsync(
-                Path.Combine(Path.GetDirectoryName(path)!, page),
-                "<!doctype html><html><body style=\"margin:0;background:transparent;overflow:hidden\">"
-                    + $"<video src=\"{source}\" autoplay muted loop playsinline preload=\"auto\" style=\"width:100vw;height:100vh;object-fit:cover;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
-                    + "</body></html>"
-            );
-            if (!ReferenceEquals(Content, view) || !IsVisible || VideoPath != path)
-            {
+                CoreWebView2Environment environment = await GetEnvironmentAsync();
+                await GraphicsDriver.Value;
+                if (!IsLoaded)
+                    return true;
+                view = new WebView2CompositionControl { DefaultBackgroundColor = System.Drawing.Color.Transparent };
+                Content = view;
+                _pendingView = view;
+                try
+                {
+                    await view.EnsureCoreWebView2Async(environment);
+                }
+                finally
+                {
+                    _pendingView = null;
+                }
                 if (!ReferenceEquals(Content, view))
+                {
                     view.Dispose();
-                else
-                    Teardown();
-                return;
+                    return true;
+                }
+                CoreWebView2 created = view.CoreWebView2!;
+                created.Settings.AreDefaultContextMenusEnabled = false;
+                created.Settings.AreDevToolsEnabled = false;
+                created.Settings.IsStatusBarEnabled = false;
+                created.WebMessageReceived += VideoWebMessageReceived;
+                _view = view;
             }
-            core.Navigate($"https://{VirtualHost}/{page}");
-            _view = view;
-            _playingPath = path;
+            await NavigateAsync(view, path);
+        }
+        catch (Exception ex) when (reused)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The game video player is started again: " + ex.Message);
+            if (ReferenceEquals(_view, view))
+                Teardown();
+            return false;
         }
         catch (System.Runtime.InteropServices.COMException ex) when (ex.HResult == AbortedResult)
         {
-            view?.Dispose();
-            SetVideoLoading(false);
+            DisposeFailed(view);
         }
         catch (ObjectDisposedException)
         {
-            view?.Dispose();
-            SetVideoLoading(false);
+            DisposeFailed(view);
         }
         catch (Exception) when (view != null && !ReferenceEquals(Content, view))
         {
-            view.Dispose();
-            SetVideoLoading(false);
+            DisposeFailed(view);
         }
         catch (Exception ex)
         {
             App.Logger.WriteException(LOG_IDENT, ex);
             App.Logger.WriteLine(LOG_IDENT, "WebView2 video playback failed, using the decoded frame player instead");
             _webViewUnavailable = true;
-            Content = null;
-            view?.Dispose();
-            SetVideoLoading(false);
+            DisposeFailed(view);
             if (IsLoaded && IsVisible && VideoPath == path && _hostWindow?.WindowState != System.Windows.WindowState.Minimized)
                 StartPortable(path);
         }
-        finally
+        return true;
+    }
+
+    private async Task NavigateAsync(WebView2CompositionControl view, string path)
+    {
+        string folder = Path.GetDirectoryName(path)!;
+        string page = Path.GetFileNameWithoutExtension(path) + ".html";
+        string source = Uri.EscapeDataString(Path.GetFileName(path));
+        await File.WriteAllTextAsync(
+            Path.Combine(folder, page),
+            "<!doctype html><html><body style=\"margin:0;background:transparent;overflow:hidden\">"
+                + $"<video src=\"{source}\" autoplay muted loop playsinline preload=\"auto\" style=\"width:100vw;height:100vh;object-fit:cover;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
+                + "</body></html>"
+        );
+        if (!ReferenceEquals(_view, view) || !IsVisible || VideoPath != path)
+            return;
+        CoreWebView2 core = view.CoreWebView2!;
+        core.SetVirtualHostNameToFolderMapping(VirtualHost, folder, CoreWebView2HostResourceAccessKind.DenyCors);
+        Opacity = 0;
+        _playingUrl = $"https://{VirtualHost}/{Uri.EscapeDataString(page)}";
+        core.Navigate(_playingUrl);
+        _playingPath = path;
+    }
+
+    private void DisposeFailed(WebView2CompositionControl? view)
+    {
+        if (ReferenceEquals(_view, view))
+            _view = null;
+        if (view != null && ReferenceEquals(Content, view))
+            Content = null;
+        view?.Dispose();
+        SetVideoLoading(false);
+    }
+
+    private void Park()
+    {
+        if (_view == null)
         {
-            _starting = false;
+            if (_pendingView == null)
+                Teardown();
+            else
+                SetVideoLoading(false);
+            return;
         }
-        if (VideoPath != path || (_view != null && !IsVisible))
-            Refresh();
+        SetVideoLoading(false);
+        if (_playingPath != null)
+        {
+            _playingPath = null;
+            _playingUrl = null;
+            Opacity = 0;
+            try
+            {
+                _view.CoreWebView2?.Navigate("about:blank");
+            }
+            catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The game video player could not be kept ready: " + ex.Message);
+                Teardown();
+                return;
+            }
+        }
+        StartReleaseTimer();
     }
 
     private void VideoWebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
     {
         if (!ReferenceEquals(_view?.CoreWebView2, sender) || VideoPath is not { } path || !IsLoaded || !IsVisible)
             return;
+        if (_playingPath != path || !string.Equals(e.Source, _playingUrl, StringComparison.OrdinalIgnoreCase))
+            return;
 
         string? message = e.TryGetWebMessageAsString();
         if (message == "video-ready")
         {
+            Opacity = 1;
             long started = _videoStartTicks;
             long requested = _requestedTicks;
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
@@ -527,6 +597,8 @@ public sealed class GameVideoView : ContentControl
         SetVideoLoading(false);
         StopDecoder();
         _playingPath = null;
+        _playingUrl = null;
+        Opacity = 1;
         _bitmap = null;
         _image = null;
         WebView2CompositionControl? view = _view ?? Content as WebView2CompositionControl;
