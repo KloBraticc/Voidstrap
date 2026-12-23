@@ -193,6 +193,8 @@ public sealed partial class LinuxRuntimeConfiguration
 
 	public IReadOnlyList<string> SkippedAssets { get; private set; } = [];
 
+	public string? AssetWarning { get; private set; }
+
 	public IReadOnlyList<string> AddedAssets { get; private set; } = [];
 
 	public IReadOnlyList<string> ConflictingAssets { get; private set; } = [];
@@ -329,6 +331,7 @@ public sealed partial class LinuxRuntimeConfiguration
 			SkippedAssets = [];
 			AddedAssets = [];
 			ConflictingAssets = [];
+			AssetWarning = null;
 
 			string dataRoot = Path.GetFullPath(LinuxMocktailRuntimeProvider.MocktailDataRoot(flatpak));
 			string overlayRoot = Path.Combine(dataRoot, "voidstrap_assets");
@@ -337,7 +340,9 @@ public sealed partial class LinuxRuntimeConfiguration
 				string.IsNullOrWhiteSpace(manifestDirectory) ? Path.GetTempPath() : manifestDirectory,
 				flatpak ? "mocktail.flatpak.assets.json" : "mocktail.native.assets.json");
 
+			LinuxMocktailRuntimeProvider.RebuildModAssets = token => PrepareMocktailAsync(flatpak, options, token);
 			string? baseAssetsRoot = LinuxMocktailRuntimeProvider.ResolveActivePayloadAssetsDirectory(flatpak);
+			LinuxMocktailRuntimeProvider.ModAssetBasePath = baseAssetsRoot;
 			if (string.IsNullOrWhiteSpace(baseAssetsRoot) || !Directory.Exists(baseAssetsRoot))
 			{
 				LinuxMocktailRuntimeProvider.ModAssetRootPath = null;
@@ -465,7 +470,8 @@ public sealed partial class LinuxRuntimeConfiguration
 				}
 				LinuxMocktailRuntimeProvider.ModAssetRootPath = null;
 				LinuxMocktailRuntimeProvider.ModAssetContentPath = null;
-				return OperationResult.Fail("MocktailAssetSyncFailed", "Mocktail asset synchronization failed: " + ex.Message);
+				AssetWarning = "Mocktail asset synchronization failed, starting without mods: " + ex.Message;
+				return OperationResult.Success();
 			}
 		}
 		finally
@@ -729,10 +735,15 @@ public sealed partial class LinuxRuntimeConfiguration
 			{
 				string existing = await File.ReadAllTextAsync(configurationFile, cancellationToken).ConfigureAwait(false);
 				header = ExtractLeadingComments(existing);
-				JsonNode? configurationNode = ParseOptionalJson(Encoding.UTF8.GetBytes(existing), new JsonObject());
-				if (configurationNode is not JsonObject configurationObject)
-					return OperationResult.Fail("SoberConfigurationInvalid", "The Sober configuration must contain a JSON object");
-				soberConfiguration = configurationObject;
+				if (TryParseConfiguration(existing) is { } configurationObject)
+				{
+					soberConfiguration = configurationObject;
+				}
+				else
+				{
+					File.Copy(configurationFile, configurationFile + ".invalid", true);
+					soberConfiguration = new JsonObject();
+				}
 			}
 			else
 			{
@@ -751,7 +762,8 @@ public sealed partial class LinuxRuntimeConfiguration
 			}
 			else
 			{
-				return OperationResult.Fail("SoberFlagsSectionInvalid", "The Sober fflags setting must contain a JSON object");
+				soberFlags = new JsonObject();
+				soberConfiguration["fflags"] = soberFlags;
 			}
 
 			foreach (string staleName in previous.Except(current, StringComparer.Ordinal))
@@ -1960,6 +1972,18 @@ public sealed partial class LinuxRuntimeConfiguration
 		}
 
 		return header.ToString();
+	}
+
+	private static JsonObject? TryParseConfiguration(string content)
+	{
+		try
+		{
+			return ParseOptionalJson(Encoding.UTF8.GetBytes(content), new JsonObject()) as JsonObject;
+		}
+		catch (JsonException)
+		{
+			return null;
+		}
 	}
 
 	private static JsonNode? ParseOptionalJson(ReadOnlySpan<byte> content, JsonObject emptyObject)

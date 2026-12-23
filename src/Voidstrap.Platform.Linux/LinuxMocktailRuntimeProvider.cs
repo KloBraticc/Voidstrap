@@ -50,7 +50,15 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 
 	public static string? ModAssetContentPath { get; set; }
 
+	public static string? ModAssetBasePath { get; set; }
+
+	public static Func<CancellationToken, Task<OperationResult>>? RebuildModAssets { get; set; }
+
 	public static Action<string>? StartupStatus { get; set; }
+
+	public static Action<string>? StartupLog { get; set; }
+
+	public static Action? UpdateStarted { get; set; }
 
 	public static event Action? EffectLayersDisabled;
 
@@ -366,60 +374,120 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		bool hasEffects = flatpak
 			? (EffectLayerArguments.Count > 0 || NvidiaArguments.Count > 0 || launcher.MangoHud)
 			: (NativeEffectEnvironment.Count > 0 || NativeNvidiaEnvironment.Count > 0 || launcher.MangoHud);
-
-		OperationResult<ProcessCommand> buildResult = await BuildLaunchCommandAsync(installation, normalizedLink, isHome, flatpak, launcher, disableEffects: false, cancellationToken).ConfigureAwait(false);
-		if (!buildResult.Succeeded || buildResult.Value is null)
-			return OperationResult<LaunchSession>.Fail(buildResult.Failure?.Code ?? "MocktailLaunchFailed",
-				buildResult.Failure?.Message ?? "Mocktail command could not be created", buildResult.Failure?.State ?? CapabilityState.Experimental);
-
-		OperationResult<ProcessStartResult> started = await _processes.StartAsync(buildResult.Value, cancellationToken).ConfigureAwait(false);
-		if (!started.Succeeded || started.Value is null)
-			return OperationResult<LaunchSession>.Fail(started.Failure?.Code ?? "MocktailLaunchFailed",
-				started.Failure?.Message ?? "Mocktail did not start", started.Failure?.State ?? CapabilityState.Experimental);
-
-		if (hasEffects && await ExitedImmediatelyWithErrorAsync(started.Value.Completion, cancellationToken).ConfigureAwait(false))
-		{
-			StartupStatus?.Invoke("Mocktail stopped with Vulkan effects enabled. Restarting Roblox without effects for this session");
-			EffectLayersDisabled?.Invoke();
-			await TryCloseMocktailAsync(cancellationToken).ConfigureAwait(false);
-			EffectLayerArguments = [];
-			NativeEffectEnvironment = new Dictionary<string, string>();
-			OperationResult<ProcessCommand> retryBuild = await BuildLaunchCommandAsync(installation, normalizedLink, isHome, flatpak, launcher, disableEffects: true, cancellationToken).ConfigureAwait(false);
-			if (retryBuild.Succeeded && retryBuild.Value is not null)
-			{
-				OperationResult<ProcessStartResult> retried = await _processes.StartAsync(retryBuild.Value, cancellationToken).ConfigureAwait(false);
-				if (retried.Succeeded && retried.Value is not null)
-					started = retried;
-			}
-		}
-
-		StartedInThisProcess = true;
-		return OperationResult<LaunchSession>.Success(new LaunchSession(
-			RuntimeKind.Player,
-			installation.Provider,
-			started.Value.ProcessId,
-			DateTimeOffset.UtcNow,
-			installation,
-			IsDirectProcess: !flatpak,
-			ProcessCompletion: started.Value.Completion));
-	}
-
-	private static async Task<bool> ExitedImmediatelyWithErrorAsync(Task<ProcessExecution>? completion, CancellationToken cancellationToken)
-	{
-		if (completion is null)
-			return false;
-		Task delay = Task.Delay(TimeSpan.FromMilliseconds(1500), cancellationToken);
-		Task finished = await Task.WhenAny(completion, delay).ConfigureAwait(false);
-		if (!ReferenceEquals(finished, completion))
-			return false;
+		bool disableEffects = false;
+		bool extractAppImage = false;
+		int launcherProcessId = 0;
 		try
 		{
-			ProcessExecution execution = await completion.ConfigureAwait(false);
-			return execution.ExitCode != 0 && !IsMocktailRunningNow();
+			while (true)
+			{
+				OperationResult<ProcessCommand> built = await BuildLaunchCommandAsync(
+					installation, normalizedLink, isHome, flatpak, launcher, disableEffects, extractAppImage, cancellationToken).ConfigureAwait(false);
+				if (!built.Succeeded || built.Value is null)
+					return OperationResult<LaunchSession>.Fail(built.Failure?.Code ?? "MocktailLaunchFailed",
+						built.Failure?.Message ?? "Mocktail command could not be created", built.Failure?.State ?? CapabilityState.Experimental);
+
+				LinuxMocktailStartupMonitor monitor = new(MocktailLogDirectory(flatpak));
+				OperationResult<ProcessStartResult> started = await _processes.StartAsync(built.Value, cancellationToken).ConfigureAwait(false);
+				if (!started.Succeeded || started.Value is null)
+					return OperationResult<LaunchSession>.Fail(started.Failure?.Code ?? "MocktailLaunchFailed",
+						started.Failure?.Message ?? "Mocktail did not start", started.Failure?.State ?? CapabilityState.Experimental);
+
+				StartedInThisProcess = true;
+				launcherProcessId = started.Value.ProcessId;
+				MocktailStartupResult startup = await monitor.WaitAsync(
+					started.Value,
+					launcher.HostPrefix.Count > 0,
+					token => RefreshModAssetsAsync(flatpak, token),
+					UpdateStarted,
+					cancellationToken).ConfigureAwait(false);
+				if (startup.State is MocktailStartupState.Started or MocktailStartupState.Ended)
+				{
+					return OperationResult<LaunchSession>.Success(new LaunchSession(
+						RuntimeKind.Player,
+						installation.Provider,
+						started.Value.ProcessId,
+						DateTimeOffset.UtcNow,
+						installation,
+						IsDirectProcess: !flatpak,
+						ProcessCompletion: started.Value.Completion));
+				}
+
+				string reason = startup.Reason ?? "Mocktail closed before Roblox could start";
+				if (!await TryCloseMocktailAsync(cancellationToken).ConfigureAwait(false))
+					return OperationResult<LaunchSession>.Fail("MocktailCloseFailed", "Mocktail could not be closed before trying again", CapabilityState.Experimental);
+				if (startup.State == MocktailStartupState.RestartRequired)
+				{
+					StartupLog?.Invoke("Mocktail switched to another Roblox version, restarting it with matching mod files");
+					continue;
+				}
+
+				StartupLog?.Invoke("Mocktail failed during startup: " + reason);
+				bool runtimeFailure = startup.PayloadActive || startup.Reason is null || !startup.LogSeen;
+				if (!startup.LogSeen && !flatpak && !extractAppImage && IsAppImage(installation.Location))
+				{
+					extractAppImage = true;
+					StartupLog?.Invoke("Starting the Mocktail AppImage again without FUSE");
+				}
+				else if (runtimeFailure && hasEffects && !disableEffects)
+				{
+					disableEffects = true;
+					StartupStatus?.Invoke("Mocktail stopped with Vulkan effects enabled. Restarting Roblox without effects for this session");
+					EffectLayerArguments = [];
+					NativeEffectEnvironment = new Dictionary<string, string>();
+					EffectLayersDisabled?.Invoke();
+				}
+				else if (runtimeFailure && UsesOptionalX11Session(flatpak))
+				{
+					ForceX11Session = false;
+					StartupLog?.Invoke("Starting Mocktail again on the native Wayland session");
+				}
+				else
+				{
+					return OperationResult<LaunchSession>.Fail("MocktailStartupFailed", reason, CapabilityState.Experimental);
+				}
+			}
 		}
-		catch (Exception)
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested && launcherProcessId > 0)
 		{
+			StopProcess(launcherProcessId);
+			await TryCloseMocktailAsync(CancellationToken.None).ConfigureAwait(false);
+			throw;
+		}
+	}
+
+	private static async Task<bool> RefreshModAssetsAsync(bool flatpak, CancellationToken cancellationToken)
+	{
+		if (RebuildModAssets is not { } rebuild
+			|| ResolveActivePayloadAssetsDirectory(flatpak) is not { } activeAssets
+			|| string.Equals(activeAssets, ModAssetBasePath, StringComparison.Ordinal))
 			return false;
+
+		bool usedOverlay = ModAssetContentPath is not null;
+		OperationResult rebuilt = await rebuild(cancellationToken).ConfigureAwait(false);
+		if (!rebuilt.Succeeded)
+			StartupLog?.Invoke("Mod files could not be rebuilt for the active Roblox version: " + (rebuilt.Failure?.Message ?? "unknown error"));
+		return usedOverlay || ModAssetContentPath is not null;
+	}
+
+	private static bool UsesOptionalX11Session(bool flatpak) =>
+		ForceX11Session
+		&& GetGraphicsLaunchOptions(flatpak, forceX11Session: true).ForceX11
+		&& !GetGraphicsLaunchOptions(flatpak, forceX11Session: false).ForceX11;
+
+	private static bool IsAppImage(string? path) =>
+		string.Equals(Path.GetExtension(path), ".AppImage", StringComparison.OrdinalIgnoreCase);
+
+	internal static void StopProcess(int processId)
+	{
+		try
+		{
+			using Process process = Process.GetProcessById(processId);
+			if (!process.HasExited)
+				process.Kill(true);
+		}
+		catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
+		{
 		}
 	}
 
@@ -430,9 +498,10 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		bool flatpak,
 		LinuxSoberLauncher launcher,
 		bool disableEffects,
+		bool extractAppImage,
 		CancellationToken cancellationToken)
 	{
-		(Dictionary<string, string> launchEnvironment, bool forceX11, bool unsetEglPlatform) = GetGraphicsLaunchOptions(flatpak);
+		(Dictionary<string, string> launchEnvironment, bool forceX11, bool unsetEglPlatform) = GetGraphicsLaunchOptions(flatpak, ForceX11Session);
 
 		foreach (KeyValuePair<string, string> perf in PerformanceEnvironment)
 		{
@@ -503,6 +572,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 				launchEnvironment[nvidia.Key] = nvidia.Value;
 		}
 		launcher.ApplyToNativeEnvironment(launchEnvironment, disableEffects);
+		if (extractAppImage)
+			launchEnvironment["APPIMAGE_EXTRACT_AND_RUN"] = "1";
 
 		List<string> nativeArgs = [];
 		if (!isHome)
@@ -584,17 +655,7 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		}
 
 		foreach (int processId in GetMocktailProcessIds())
-		{
-			try
-			{
-				using Process process = Process.GetProcessById(processId);
-				if (!process.HasExited)
-					process.Kill(true);
-			}
-			catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
-			{
-			}
-		}
+			StopProcess(processId);
 
 		using CancellationTokenSource waitTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 		waitTimeout.CancelAfter(TimeSpan.FromSeconds(5));
@@ -663,7 +724,7 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		}
 	}
 
-	private static bool IsProcessAlive(int processId)
+	internal static bool IsProcessAlive(int processId)
 	{
 		string? status = UnixSystem.ReadProcFile(processId, "stat");
 		if (status is null)
@@ -675,7 +736,7 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 	private static bool IsMocktailCgroup(int processId) =>
 		UnixSystem.ReadProcFile(processId, "cgroup")?.Contains(ApplicationId, StringComparison.OrdinalIgnoreCase) == true;
 
-	private static (Dictionary<string, string> Environment, bool ForceX11, bool UnsetEglPlatform) GetGraphicsLaunchOptions(bool flatpak)
+	private static (Dictionary<string, string> Environment, bool ForceX11, bool UnsetEglPlatform) GetGraphicsLaunchOptions(bool flatpak, bool forceX11Session)
 	{
 		Dictionary<string, string> variables = new(StringComparer.Ordinal);
 		bool hasWayland = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"));
@@ -687,7 +748,7 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		bool nvidiaActive = IsProprietaryNvidiaActive();
 		bool forceX11 = false;
 
-		if (ForceX11Session && hasWayland && hasDisplay && string.IsNullOrWhiteSpace(explicitDriver))
+		if (forceX11Session && hasWayland && hasDisplay && string.IsNullOrWhiteSpace(explicitDriver))
 		{
 			variables["SDL_VIDEODRIVER"] = "x11";
 			forceX11 = true;
