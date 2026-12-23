@@ -66,6 +66,8 @@ public static class Utilities
             return true;
         }
         catch (Win32Exception) { }
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return false;
         try
         {
             ProcessStartInfo notepad = new()

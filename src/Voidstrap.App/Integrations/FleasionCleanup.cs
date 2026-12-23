@@ -331,6 +331,8 @@ internal static partial class FleasionCleanup
 
     internal static int RunElevatedCleanup(string? userLocalAppData)
     {
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return 0;
         List<string> problems = [];
         foreach (string task in TaskNames)
             RunTool("schtasks.exe", ["/Delete", "/TN", task, "/F"]);
@@ -371,6 +373,8 @@ internal static partial class FleasionCleanup
 
     private static void RunTool(string tool, string[] arguments)
     {
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return;
         try
         {
             ProcessStartInfo info = new(Path.Combine(Environment.SystemDirectory, tool))

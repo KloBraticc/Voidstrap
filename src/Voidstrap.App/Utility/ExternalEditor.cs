@@ -226,8 +226,11 @@ namespace Voidstrap.Utility
                 App.Logger?.WriteLine(LOG_IDENT, "Editor detection failed: " + ex.Message);
             }
 
-            string notepad = Path.Combine(Environment.SystemDirectory, "notepad.exe");
-            found.Add(new ExternalEditorInfo { Name = "Notepad", Path = File.Exists(notepad) ? notepad : "notepad.exe" });
+            if (Voidstrap.Utility.Platform.IsWindows)
+            {
+                string notepad = Path.Combine(Environment.SystemDirectory, "notepad.exe");
+                found.Add(new ExternalEditorInfo { Name = "Notepad", Path = File.Exists(notepad) ? notepad : "notepad.exe" });
+            }
             _cache = found;
             return found;
         }

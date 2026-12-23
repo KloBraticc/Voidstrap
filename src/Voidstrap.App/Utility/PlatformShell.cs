@@ -92,6 +92,8 @@ internal static class PlatformShell
 
     internal static string WindowsTool(string name)
     {
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            throw new PlatformNotSupportedException(name + " is not available on this platform");
         Environment.SpecialFolder folder = string.Equals(name, "explorer.exe", StringComparison.OrdinalIgnoreCase)
             ? Environment.SpecialFolder.Windows
             : Environment.SpecialFolder.System;
