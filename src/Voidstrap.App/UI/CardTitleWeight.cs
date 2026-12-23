@@ -32,9 +32,11 @@ public static class CardTitleWeight
         switch (header)
         {
             case string:
-                ApplyToPresenter(card, header);
+                ApplyToPresenter(card, header, card is CardExpander);
                 break;
             case DependencyObject element:
+                if (card is CardExpander && element is FrameworkElement root && root.ReadLocalValue(FrameworkElement.VerticalAlignmentProperty) == DependencyProperty.UnsetValue)
+                    root.VerticalAlignment = VerticalAlignment.Center;
                 if (FindFirstText(element) is TextBlock title)
                     Apply(title);
                 break;
@@ -47,7 +49,7 @@ public static class CardTitleWeight
             title.FontWeight = TitleWeight;
     }
 
-    private static void ApplyToPresenter(DependencyObject root, object header)
+    private static void ApplyToPresenter(DependencyObject root, object header, bool center)
     {
         int count = VisualTreeHelper.GetChildrenCount(root);
         for (int i = 0; i < count; i++)
@@ -56,9 +58,11 @@ public static class CardTitleWeight
             if (child is ContentPresenter presenter && ReferenceEquals(presenter.Content, header))
             {
                 TextElement.SetFontWeight(presenter, TitleWeight);
+                if (center)
+                    presenter.VerticalAlignment = VerticalAlignment.Center;
                 return;
             }
-            ApplyToPresenter(child, header);
+            ApplyToPresenter(child, header, center);
         }
     }
 

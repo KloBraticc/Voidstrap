@@ -1,4 +1,4 @@
-<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.Dialogs.PublishModDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Width="560" MinHeight="0" ExtendsContentIntoTitleBar="True" ResizeMode="NoResize" SizeToContent="Height" WindowStartupLocation="CenterOwner" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.Dialogs.PublishModDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Width="560" MinHeight="0" ExtendsContentIntoTitleBar="True" ResizeMode="NoResize" SizeToContent="Height" WindowStartupLocation="CenterOwner" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
   <Grid>
     <Panel.Background>
       <LinearGradientBrush StartPoint="1,1" EndPoint="0,0">
@@ -26,7 +26,7 @@
       <StackPanel x:Name="ResultPanel" Visibility="Collapsed">
         <TextBlock x:Name="SummaryText" Margin="0,0,0,8" FontWeight="SemiBold" />
         <TextBlock x:Name="NetworkText" Margin="0,0,0,8" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <Expander x:Name="FilesExpander" Margin="0,0,0,10">
+        <Expander controls:ExpanderIcon.Symbol="DocumentMultiple24" x:Name="FilesExpander" Margin="0,0,0,10">
           <TextBlock x:Name="FilesText" FontFamily="Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace" FontSize="11.5" TextWrapping="Wrap" />
         </Expander>
         <Border x:Name="ProblemsBox" Visibility="Collapsed" Margin="0,0,0,10" Padding="10" CornerRadius="6" Background="#33C42B1C">

@@ -1,11 +1,11 @@
 ﻿<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.AdvancedGeneralPage" xmlns:uianim="clr-namespace:Wpf.Ui.Animations;assembly=Wpf.Ui" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:platform="clr-namespace:Voidstrap.UI" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit" xmlns:local="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels.Settings" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:pages="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" Title="AdvancedGeneralPage" ui:Breadcrumb.Header="{resources:Loc Ui_Bootstrapper_AdvancedGeneral}" Scrollable="True">
   <StackPanel Margin="0,0,14,14">
   <StackPanel>
-      <ui:CardExpander IsExpanded="False">
+      <ui:CardExpander Icon="Broom24" IsExpanded="False">
         <HeaderedContentControl.Header>
           <StackPanel>
             <TextBlock FontSize="14" Text="{resources:Loc Ui_Bootstrapper_Cleaner}" />
-            <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Bootstrapper_VoidstrapWillRemoveOldDataTo}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Bootstrapper_VoidstrapWillRemoveOldDataTo}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
         </HeaderedContentControl.Header>
         <StackPanel>
@@ -32,7 +32,7 @@
           </controls:OptionControl>
         </StackPanel>
       </ui:CardExpander>
-      <ui:CardExpander x:Name="MtuOption" DataContext="{Binding Mtu}" Margin="0,8,0,0" IsExpanded="False" Visibility="{x:Static platform:PlatformFeatureVisibility.NetworkMtu}">
+      <ui:CardExpander Icon="Router24" x:Name="MtuOption" DataContext="{Binding Mtu}" Margin="0,8,0,0" IsExpanded="False" Visibility="{x:Static platform:PlatformFeatureVisibility.NetworkMtu}">
         <HeaderedContentControl.Header>
           <StackPanel>
             <TextBlock FontSize="14" Text="{resources:Loc Mtu_Title}" />

@@ -462,15 +462,15 @@ public partial class VoidstrapModsPage : UiPage
             };
             clearProblems.Click += ClearProblems_Click;
             problemBody.Children.Add(clearProblems);
-            body.Children.Add(
-                new Expander
-                {
-                    Header = Strings.Ui_VoidstrapMods_RecentProblems,
-                    Content = problemBody,
-                    IsExpanded = invalid,
-                    Margin = new Thickness(0, 8, 0, 0),
-                }
-            );
+            Expander recentProblems = new()
+            {
+                Header = Strings.Ui_VoidstrapMods_RecentProblems,
+                Content = problemBody,
+                IsExpanded = invalid,
+                Margin = new Thickness(0, 8, 0, 0),
+            };
+            Voidstrap.UI.Elements.Controls.ExpanderIcon.SetSymbol(recentProblems, SymbolRegular.Warning24);
+            body.Children.Add(recentProblems);
         }
 
         Border card = new() { Child = body };

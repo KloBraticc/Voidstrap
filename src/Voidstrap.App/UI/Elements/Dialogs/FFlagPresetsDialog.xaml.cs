@@ -45,6 +45,7 @@ public partial class FFlagPresetsDialog : WpfUiWindow
                 Margin = new Thickness(0.0, 5.0, 0.0, 5.0),
                 IsExpanded = (presetCategory.Key == "Boolean"),
             };
+            Voidstrap.UI.Elements.Controls.ExpanderIcon.SetSymbol(expander, IconFor(presetCategory.Key));
             StackPanel stackPanel = new StackPanel();
             string[] value = presetCategory.Value;
             foreach (string value2 in value)
@@ -69,6 +70,18 @@ public partial class FFlagPresetsDialog : WpfUiWindow
             PresetStackPanel.Children.Add(expander);
         }
     }
+
+    private static Wpf.Ui.Common.SymbolRegular IconFor(string category) =>
+        category switch
+        {
+            "Boolean" => Wpf.Ui.Common.SymbolRegular.ToggleLeft24,
+            "Percentages" => Wpf.Ui.Common.SymbolRegular.DataPie24,
+            "FPS Values" => Wpf.Ui.Common.SymbolRegular.TopSpeed24,
+            "Quality Levels" => Wpf.Ui.Common.SymbolRegular.Star24,
+            "Special Values" => Wpf.Ui.Common.SymbolRegular.Braces24,
+            "Memory Values" => Wpf.Ui.Common.SymbolRegular.DeveloperBoard24,
+            _ => Wpf.Ui.Common.SymbolRegular.NumberSymbol24,
+        };
 
     private void OnPresetClick(object sender, RoutedEventArgs e)
     {

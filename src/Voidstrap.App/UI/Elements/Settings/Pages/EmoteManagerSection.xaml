@@ -219,7 +219,7 @@
       </ui:CardControl.Header>
     </ui:CardControl>
 
-    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+    <ui:CardExpander Icon="MoreHorizontal24" Margin="0,8,0,0" IsExpanded="False">
       <HeaderedContentControl.Header>
         <TextBlock FontSize="14" Text="{resources:Loc Ui_ModGen_MoreOptions}" />
       </HeaderedContentControl.Header>

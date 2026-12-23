@@ -88,7 +88,7 @@
               <TextBlock Margin="5,0" Text="&amp;" />
               <TextBlock Text="{resources:Loc Ui_Mods_Interface}" />
             </StackPanel>
-            <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+            <ui:CardExpander Icon="Cursor24" Margin="0,8,0,0" IsExpanded="False">
               <HeaderedContentControl.Header>
                 <StackPanel>
                   <TextBlock FontSize="14" Text="{resources:Loc Ui_Mods_Cursor}" />
@@ -96,7 +96,7 @@
                 </StackPanel>
               </HeaderedContentControl.Header>
               <StackPanel>
-              <ui:CardExpander IsExpanded="False" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+              <ui:CardExpander Icon="CursorHover24" IsExpanded="False" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
                 <HeaderedContentControl.Header>
                   <Grid>
                     <Grid.ColumnDefinitions>
@@ -208,7 +208,7 @@
                   <ui:Button Margin="8,0,0,0" Appearance="Danger" Icon="Delete16" Content="{resources:Loc Ui_Mods_Remove}" Command="{Binding CursorSettings.ShiftLock.ClearCommand}" Visibility="{Binding CursorSettings.ShiftLock.HasImage, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </StackPanel>
               </controls:OptionControl>
-              <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+              <ui:CardExpander Icon="Collections24" Margin="0,8,0,0" IsExpanded="False">
                 <HeaderedContentControl.Header>
                   <StackPanel>
                     <TextBlock FontSize="14" Text="{resources:Loc Ui_Mods_CustomCursorSets}" />
@@ -314,11 +314,11 @@
                     <ComboBox Padding="10,5,10,5" DisplayMemberPath="Name" ItemsSource="{Binding AvailableSkyboxPacks}" SelectedItem="{Binding SelectedSkyboxPack, Mode=TwoWay}" IsEnabled="{Binding SkyboxManagerReady}" />
                     <ui:Button Grid.Column="1" Margin="8,0,0,0" Icon="ArrowClockwise24" ToolTip="{resources:Loc Ui_Mods_RefreshSkyboxes}" Command="{Binding RefreshSkyboxesCommand}" IsEnabled="{Binding SkyboxManagerReady}" />
                   </Grid>
-                  <ui:CardExpander Margin="0,10,0,0" IsExpanded="False">
+                  <ui:CardExpander Icon="WeatherPartlyCloudyDay24" Margin="0,10,0,0" IsExpanded="False">
                     <HeaderedContentControl.Header>
                       <StackPanel>
                         <TextBlock FontSize="14" Text="{resources:Loc Ui_Mods_CustomSkybox}" />
-                        <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_UseOneImageOrChooseEvery}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_UseOneImageOrChooseEvery}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
                       </StackPanel>
                     </HeaderedContentControl.Header>
                     <StackPanel>

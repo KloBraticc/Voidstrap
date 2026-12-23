@@ -12,11 +12,11 @@
       </controls:OptionControl>
     </StackPanel>
     <TextBlock Margin="0,16,0,0" FontSize="17.65" FontWeight="Medium" Text="{resources:Loc Menu_FastFlags_Title}" />
-    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+    <ui:CardExpander Icon="Games24" Margin="0,8,0,0" IsExpanded="False">
       <HeaderedContentControl.Header>
         <StackPanel>
           <TextBlock FontSize="14" Text="{resources:Loc Ui_Pages_GameDetails}" />
-          <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_ImageQualityFramePacingAndPerformance}" />
+          <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_ImageQualityFramePacingAndPerformance}" TextWrapping="Wrap" />
         </StackPanel>
       </HeaderedContentControl.Header>
       <StackPanel>
@@ -46,11 +46,11 @@
         </controls:OptionControl>
       </StackPanel>
     </ui:CardExpander>
-    <ui:CardExpander Margin="0,8,0,0">
+    <ui:CardExpander Icon="Flash24" Margin="0,8,0,0">
       <HeaderedContentControl.Header>
         <StackPanel>
           <TextBlock FontSize="14" Text="{resources:Loc Ui_Pages_LowLatencyModes}" />
-          <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_ControlsHowManyFramesAreQueued}" />
+          <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_ControlsHowManyFramesAreQueued}" TextWrapping="Wrap" />
         </StackPanel>
       </HeaderedContentControl.Header>
       <StackPanel>
@@ -62,11 +62,11 @@
         </controls:OptionControl>
       </StackPanel>
     </ui:CardExpander>
-    <ui:CardExpander Margin="0,8,0,0" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+    <ui:CardExpander Icon="DeveloperBoard24" Margin="0,8,0,0" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
       <HeaderedContentControl.Header>
         <StackPanel>
           <TextBlock FontSize="14" Text="{resources:Loc Ui_Pages_HardwareAndDriverOverrides}" />
-          <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_OverridesThatAffectGPUBehaviorAnd}" />
+          <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_OverridesThatAffectGPUBehaviorAnd}" TextWrapping="Wrap" />
         </StackPanel>
       </HeaderedContentControl.Header>
       <StackPanel>

@@ -38,7 +38,7 @@
         <controls:OptionControl Margin="0" Header="{resources:Loc LaunchMenu_LaunchRoblox}">
           <ui:ToggleSwitch IsChecked="{Binding PlayerIconTask.NewState, Mode=TwoWay}" />
         </controls:OptionControl>
-        <ui:CardExpander Margin="0,8,0,0" IsExpanded="False" Header="{resources:Loc Menu_Shortcuts_Customize}">
+        <ui:CardExpander Icon="Rename24" Margin="0,8,0,0" IsExpanded="False" Header="{resources:Loc Menu_Shortcuts_Customize}">
           <ContentControl Content="{Binding PlayerIconTask}" ContentTemplate="{StaticResource ShortcutAppearanceTemplate}" />
         </ui:CardExpander>
       </StackPanel>
@@ -46,7 +46,7 @@
         <controls:OptionControl Margin="0" Header="{resources:Loc Common_RobloxStudio}">
           <ui:ToggleSwitch IsChecked="{Binding StudioIconTask.NewState, Mode=TwoWay}" />
         </controls:OptionControl>
-        <ui:CardExpander Margin="0,8,0,0" IsExpanded="False" Header="{resources:Loc Menu_Shortcuts_Customize}">
+        <ui:CardExpander Icon="Rename24" Margin="0,8,0,0" IsExpanded="False" Header="{resources:Loc Menu_Shortcuts_Customize}">
           <ContentControl Content="{Binding StudioIconTask}" ContentTemplate="{StaticResource ShortcutAppearanceTemplate}" />
         </ui:CardExpander>
       </StackPanel>
@@ -54,12 +54,12 @@
         <controls:OptionControl Margin="0" Header="{resources:Loc Menu_Title}">
           <ui:ToggleSwitch IsChecked="{Binding SettingsIconTask.NewState, Mode=TwoWay}" />
         </controls:OptionControl>
-        <ui:CardExpander Margin="0,8,0,0" IsExpanded="False" Header="{resources:Loc Menu_Shortcuts_Customize}">
+        <ui:CardExpander Icon="Rename24" Margin="0,8,0,0" IsExpanded="False" Header="{resources:Loc Menu_Shortcuts_Customize}">
           <ContentControl Content="{Binding SettingsIconTask}" ContentTemplate="{StaticResource ShortcutAppearanceTemplate}" />
         </ui:CardExpander>
       </StackPanel>
     </Grid>
-    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+    <ui:CardExpander Icon="Games24" Margin="0,8,0,0" IsExpanded="False">
       <HeaderedContentControl.Header>
         <StackPanel>
           <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Pages_GameShortcut}" />

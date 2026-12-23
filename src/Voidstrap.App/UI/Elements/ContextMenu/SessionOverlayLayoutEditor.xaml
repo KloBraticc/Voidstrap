@@ -532,13 +532,13 @@
             </Border>
           </StackPanel>
         </Border>
-        <ui:CardExpander Margin="0,10,0,0" IsExpanded="False">
+        <ui:CardExpander Icon="DockRow24" Margin="0,10,0,0" IsExpanded="False">
           <HeaderedContentControl.Header>
             <StackPanel>
               <TextBlock FontSize="14" Text="{resources:Loc Ui_OverlayStudio_DockActionLayout}" />
               <TextBlock Margin="0,2,0,0" FontSize="12"
                          Text="{resources:Loc Ui_OverlayStudio_DockActionLayoutDescription}"
-                         Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                         Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
           </HeaderedContentControl.Header>
           <StackPanel>

@@ -112,7 +112,7 @@
       </ItemsControl.GroupStyle>
     </ItemsControl>
 
-    <ui:CardExpander Margin="0,4,0,0" IsExpanded="False">
+    <ui:CardExpander Icon="ColorBackground24" Margin="0,4,0,0" IsExpanded="False">
       <ui:CardExpander.Header>
         <Grid>
           <StackPanel>
@@ -208,7 +208,7 @@
       </StackPanel>
     </ui:CardExpander>
 
-    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+    <ui:CardExpander Icon="Color24" Margin="0,8,0,0" IsExpanded="False">
       <ui:CardExpander.Header>
         <StackPanel>
           <TextBlock FontWeight="SemiBold" Text="{resources:Loc Ui_Misc_AdvancedColours}" />
@@ -222,7 +222,7 @@
       </ItemsControl>
     </ui:CardExpander>
 
-    <ui:CardExpander Name="CodeExpander" Margin="0,8,0,0" IsExpanded="False" Expanded="CodeExpander_Expanded">
+    <ui:CardExpander Icon="Code24" Name="CodeExpander" Margin="0,8,0,0" IsExpanded="False" Expanded="CodeExpander_Expanded">
       <ui:CardExpander.Header>
         <StackPanel>
           <TextBlock FontWeight="SemiBold" Text="{resources:Loc Ui_Misc_ThemeCode}" />

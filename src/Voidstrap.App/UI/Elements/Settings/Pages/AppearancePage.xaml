@@ -11,11 +11,11 @@
         </TabItem.Header>
         <StackPanel Margin="10">
           <TextBlock Margin="0,0,0,4" FontSize="20" FontWeight="Medium" Text="{resources:Loc Ui_Appearance_TabApplication}" />
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="PaintBrush24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <StackPanel>
                 <TextBlock FontSize="14" Text="{resources:Loc Installer_Appearance_BackgroundUI_Title}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_Subtitle}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_Subtitle}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
               </StackPanel>
             </HeaderedContentControl.Header>
             <StackPanel>
@@ -35,7 +35,7 @@
               <ui:Card Margin="0,0,0,8" Visibility="{Binding AccentGradientEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <controls:AccentGradientEditor />
               </ui:Card>
-              <ui:CardExpander Margin="0,0,0,8" IsExpanded="False">
+              <ui:CardExpander Icon="Image24" Margin="0,0,0,8" IsExpanded="False">
                 <HeaderedContentControl.Header>
                   <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_Background}" />
                 </HeaderedContentControl.Header>
@@ -78,7 +78,7 @@
                   </controls:OptionControl>
                 </StackPanel>
               </ui:CardExpander>
-              <ui:CardExpander Margin="0,0,0,8" IsExpanded="False">
+              <ui:CardExpander Icon="Shapes24" Margin="0,0,0,8" IsExpanded="False">
                 <HeaderedContentControl.Header>
                   <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_Shape}" />
                 </HeaderedContentControl.Header>
@@ -100,7 +100,7 @@
                   </controls:OptionControl>
                 </StackPanel>
               </ui:CardExpander>
-              <ui:CardExpander Margin="0,0,0,8" IsExpanded="False" Visibility="{Binding WindowsOnlyVisibility}">
+              <ui:CardExpander Icon="TextFont24" Margin="0,0,0,8" IsExpanded="False" Visibility="{Binding WindowsOnlyVisibility}">
                 <HeaderedContentControl.Header>
                   <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_TextAndScrolling}" />
                 </HeaderedContentControl.Header>
@@ -249,11 +249,11 @@
                 </Style.Triggers>
               </Style>
             </Grid.Style>
-            <ui:CardExpander Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding CustomThemesExpanded, Mode=OneWay}">
+            <ui:CardExpander Icon="Color24" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding CustomThemesExpanded, Mode=OneWay}">
               <HeaderedContentControl.Header>
                 <StackPanel>
                   <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_ThemeCreator}" />
-                  <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_ThemeCreatorDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_ThemeCreatorDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
                 </StackPanel>
               </HeaderedContentControl.Header>
               <Grid>
@@ -308,7 +308,7 @@
                     <ui:Button Grid.Column="1" Margin="4,0,0,0" Icon="Play24" Content="{resources:Loc CustomTheme_Editor_Preview}" HorizontalAlignment="Stretch" Command="{Binding PreviewBootstrapperCommand}" />
                   </Grid>
 
-                  <Expander Margin="0,10,0,0" Header="{resources:Loc Ui_Appearance_MoreActions}" IsExpanded="False">
+                  <Expander controls:ExpanderIcon.Symbol="MoreHorizontal24" Margin="0,10,0,0" Header="{resources:Loc Ui_Appearance_MoreActions}" IsExpanded="False">
                     <Grid Margin="0,8,0,0">
                       <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -336,7 +336,7 @@
             </ui:CardExpander>
           </Grid>
 
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="Sparkle24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <StackPanel>
                 <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_LauncherExtras}" />
@@ -386,11 +386,11 @@
           </ui:CardExpander>
         </StackPanel>
         <StackPanel Margin="10,-10,10,10">
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="PanelLeft24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <StackPanel>
                 <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_SidebarLayout}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_SidebarLayoutDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_SidebarLayoutDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
               </StackPanel>
             </HeaderedContentControl.Header>
             <Grid>
@@ -581,11 +581,11 @@
               </Grid>
             </Grid>
           </ui:CardExpander>
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="Tag24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <StackPanel>
                 <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_AppIdentity}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_AppIdentityDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Appearance_AppIdentityDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
               </StackPanel>
             </HeaderedContentControl.Header>
             <StackPanel>
@@ -615,7 +615,7 @@
         </TabItem.Header>
         <StackPanel Margin="10">
           <TextBlock Margin="0,0,0,4" FontSize="20" FontWeight="Medium" Text="{resources:Loc Paths_Icons}" />
-          <ui:CardExpander x:Name="IconSelector" Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding IsCustomIcon, Mode=OneWay}">
+          <ui:CardExpander Icon="AppGeneric24" x:Name="IconSelector" Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding IsCustomIcon, Mode=OneWay}">
             <HeaderedContentControl.Header>
               <Grid>
                 <Grid.ColumnDefinitions>
@@ -624,7 +624,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
                   <TextBlock FontSize="14" Text="{resources:Loc Menu_Appearance_Icon_Title}" />
-                  <TextBlock FontSize="12" Text="{resources:Loc Menu_Appearance_Icon_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  <TextBlock FontSize="12" Text="{resources:Loc Menu_Appearance_Icon_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
                 </StackPanel>
                 <ComboBox Grid.Column="1" VerticalAlignment="Center" Padding="10,5,10,5" SelectedValuePath="IconType" ItemsSource="{Binding Icons, Mode=OneWay}" SelectedValue="{Binding Icon, Mode=TwoWay}">
               <ItemsControl.ItemTemplate>
@@ -689,7 +689,7 @@
               </ItemsControl.ItemTemplate>
             </ComboBox>
           </controls:OptionControl>
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="Options24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <Grid>
                 <Grid.ColumnDefinitions>
@@ -698,7 +698,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
                   <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_Customization}" />
-                  <TextBlock FontSize="12" Text="{resources:Loc Menu_Appearance_Customisation_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  <TextBlock FontSize="12" Text="{resources:Loc Menu_Appearance_Customisation_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
                 </StackPanel>
               </Grid>
             </HeaderedContentControl.Header>

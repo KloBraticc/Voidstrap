@@ -23,7 +23,7 @@
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/integrations/#desktop-app-and-more" Description="{resources:Loc Ui_Integrations_DisplaysTheGameYouHaveJoined}" Header="{resources:Loc Ui_Integrations_JoinGameNotification}" IsEnabled="{Binding ActivityTrackingEnabled, Mode=OneWay}">
             <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}" IsChecked="{Binding joinGameNotify, Mode=TwoWay}" />
           </controls:OptionControl>
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="People24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <StackPanel>
                 <TextBlock FontSize="14" Text="{resources:Loc Ui_Integrations_FriendsAndFavorites_Title}" />
@@ -112,11 +112,11 @@
                 <StackPanel x:Name="RpcPreviewButtons" Orientation="Vertical" Margin="0,10,0,0" MouseLeftButtonUp="RpcPreviewButtons_Click" />
               </StackPanel>
             </Border>
-          <ui:CardExpander IsExpanded="False">
+          <ui:CardExpander Icon="Chat24" IsExpanded="False">
             <HeaderedContentControl.Header>
               <StackPanel>
                 <TextBlock FontSize="14" Text="{resources:Loc Ui_Integrations_RPCAdvanced}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Integrations_ChooseWhatDiscordShows}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Integrations_ChooseWhatDiscordShows}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
               </StackPanel>
             </HeaderedContentControl.Header>
             <StackPanel>
@@ -221,7 +221,7 @@
                   <ui:Button Content="{Binding RobloxActionLabel, Mode=OneWay}" Appearance="Primary" IsEnabled="{Binding CanDownloadRoblox, Mode=OneWay}" Command="{Binding DownloadRobloxCommand}" />
                 </controls:OptionControl>
 
-                <Expander Header="{resources:Loc Menu_Sober_Group_Session}" IsExpanded="True">
+                <Expander controls:ExpanderIcon.Symbol="Pulse24" Header="{resources:Loc Menu_Sober_Group_Session}" IsExpanded="True">
                   <StackPanel Margin="0,6,0,8">
                     <controls:OptionControl x:Name="CloseOnLeaveOption" Header="{resources:Loc Menu_Sober_CloseOnLeave_Title}" Description="{resources:Loc Menu_Sober_CloseOnLeave_Description}">
                       <ComboBox Width="230" ItemsSource="{Binding BooleanChoices}" DisplayMemberPath="Display" SelectedItem="{Binding CloseOnLeaveChoice, Mode=TwoWay}" />
@@ -232,7 +232,7 @@
                   </StackPanel>
                 </Expander>
 
-                <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Sober_Group_Input}" IsExpanded="True">
+                <Expander controls:ExpanderIcon.Symbol="Keyboard24" Margin="0,6,0,0" Header="{resources:Loc Menu_Sober_Group_Input}" IsExpanded="True">
                   <StackPanel Margin="0,6,0,8">
                     <controls:OptionControl x:Name="AllowGamepadOption" Header="{resources:Loc Menu_Sober_AllowGamepad_Title}" Description="{resources:Loc Menu_Sober_AllowGamepad_Description}">
                       <ComboBox Width="230" ItemsSource="{Binding BooleanChoices}" DisplayMemberPath="Display" SelectedItem="{Binding AllowGamepadPermissionChoice, Mode=TwoWay}" />
@@ -252,7 +252,7 @@
                   </StackPanel>
                 </Expander>
 
-                <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Sober_Group_Graphics}" IsExpanded="True">
+                <Expander controls:ExpanderIcon.Symbol="Desktop24" Margin="0,6,0,0" Header="{resources:Loc Menu_Sober_Group_Graphics}" IsExpanded="True">
                   <StackPanel Margin="0,6,0,8">
                     <controls:OptionControl x:Name="GameModeOption" Header="{resources:Loc Menu_Sober_GameMode_Title}" Description="{resources:Loc Menu_Sober_GameMode_Description}">
                       <ComboBox Width="230" ItemsSource="{Binding BooleanChoices}" DisplayMemberPath="Display" SelectedItem="{Binding EnableGameModeChoice, Mode=TwoWay}" />
@@ -292,7 +292,7 @@
                   <ui:Button Content="{Binding ActionLabel, Mode=OneWay}" Appearance="{Binding ActionAppearance, Mode=OneWay}" Command="{Binding RunActionCommand}" />
                 </controls:OptionControl>
 
-                <Expander Header="{resources:Loc Ui_Misc_StudioSession}" IsExpanded="True">
+                <Expander controls:ExpanderIcon.Symbol="WindowDevTools24" Header="{resources:Loc Ui_Misc_StudioSession}" IsExpanded="True">
                   <StackPanel Margin="0,6,0,8">
                     <controls:OptionControl x:Name="VinegarFastFlagsOption" Header="{resources:Loc Ui_Misc_ApplyVoidstrapFastFlags}" Description="{resources:Loc Ui_Misc_WritesTheFastFlagsFromTheEditor}">
                       <ui:ToggleSwitch IsChecked="{Binding ApplyFastFlags, Mode=TwoWay}" />
@@ -303,7 +303,7 @@
                   </StackPanel>
                 </Expander>
 
-                <Expander Margin="0,6,0,0" Header="{resources:Loc Ui_Gbs_Graphics}" IsExpanded="True">
+                <Expander controls:ExpanderIcon.Symbol="Image24" Margin="0,6,0,0" Header="{resources:Loc Ui_Gbs_Graphics}" IsExpanded="True">
                   <StackPanel Margin="0,6,0,8">
                     <controls:OptionControl x:Name="VinegarRendererOption" Header="{resources:Loc Ui_Misc_Renderer}" Description="{resources:Loc Ui_Misc_TheGraphicsBackendWineUsesFor}">
                       <ComboBox Width="230" ItemsSource="{Binding RendererChoices}" DisplayMemberPath="Display" SelectedItem="{Binding RendererChoice, Mode=TwoWay}" />
@@ -320,7 +320,7 @@
                   </StackPanel>
                 </Expander>
 
-                <Expander Margin="0,6,0,0" Header="{resources:Loc Ui_Bootstrapper_Advanced}" IsExpanded="False">
+                <Expander controls:ExpanderIcon.Symbol="Wrench24" Margin="0,6,0,0" Header="{resources:Loc Ui_Bootstrapper_Advanced}" IsExpanded="False">
                   <StackPanel Margin="0,6,0,8">
                     <controls:OptionControl x:Name="VinegarLauncherOption" Header="{resources:Loc Ui_Misc_Launcher}" Description="{resources:Loc Ui_Misc_CommandPlacedInFrontOfStudio}">
                       <ui:TextBox Width="230" Text="{Binding Launcher, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="{resources:Loc Ui_Misc_None}" />
@@ -350,7 +350,7 @@
           </StackPanel>
         </TabItem.Header>
         <StackPanel Margin="10" DataContext="{Binding Mocktail, Mode=OneWay}">
-          <Expander x:Name="MocktailHighPerformanceExpander" Margin="0,0,0,6" Header="{resources:Loc Menu_Mocktail_Group_HighPerformance}" IsExpanded="True">
+          <Expander controls:ExpanderIcon.Symbol="Rocket24" x:Name="MocktailHighPerformanceExpander" Margin="0,0,0,6" Header="{resources:Loc Menu_Mocktail_Group_HighPerformance}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl x:Name="MocktailHighPerformanceEngineOption" Header="{resources:Loc Menu_Mocktail_HighPerformance_Title}" Description="{resources:Loc Menu_Mocktail_HighPerformance_Description}">
                 <ui:ToggleSwitch IsChecked="{Binding HighPerformanceEngine, Mode=TwoWay}" />
@@ -367,7 +367,7 @@
             </StackPanel>
           </Expander>
 
-          <Expander x:Name="MocktailLinuxSessionExpander" Margin="0,0,0,6" Header="{resources:Loc Menu_Mocktail_Group_LinuxSession}" IsExpanded="True">
+          <Expander controls:ExpanderIcon.Symbol="Window24" x:Name="MocktailLinuxSessionExpander" Margin="0,0,0,6" Header="{resources:Loc Menu_Mocktail_Group_LinuxSession}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl x:Name="MocktailLauncherOption" Header="{resources:Loc Ui_Misc_Launcher}" Description="{resources:Loc Menu_Mocktail_Launcher_Description}">
                 <ui:TextBox Width="230" Text="{Binding Launcher, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="{resources:Loc Ui_Misc_None}" />
@@ -384,7 +384,7 @@
             </StackPanel>
           </Expander>
 
-          <Expander Margin="0,0,0,0" Header="{resources:Loc Menu_Mocktail_Group_General}" IsExpanded="True">
+          <Expander controls:ExpanderIcon.Symbol="Settings24" Margin="0,0,0,0" Header="{resources:Loc Menu_Mocktail_Group_General}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Device_Title}" Description="{resources:Loc Menu_Mocktail_Device_Description}">
                 <ComboBox Width="230" ItemsSource="{Binding DeviceChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding Device, Mode=TwoWay}" />
@@ -400,7 +400,7 @@
               </controls:OptionControl>
             </StackPanel>
           </Expander>
-          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Graphics}" IsExpanded="True">
+          <Expander controls:ExpanderIcon.Symbol="Image24" Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Graphics}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_GraphicsBackend_Title}" Description="{resources:Loc Menu_Mocktail_GraphicsBackend_Description}">
                 <ComboBox Width="230" ItemsSource="{Binding BackendChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding GraphicsBackend, Mode=TwoWay}" />
@@ -416,7 +416,7 @@
               </controls:OptionControl>
             </StackPanel>
           </Expander>
-          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Performance}" IsExpanded="True">
+          <Expander controls:ExpanderIcon.Symbol="TopSpeed24" Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Performance}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_MultithreadedRendering_Title}" Description="{resources:Loc Menu_Mocktail_MultithreadedRendering_Description}" IsEnabled="{Binding IsBuiltInPerformancePresetActive, Mode=OneWay}">
                 <ui:ToggleSwitch IsChecked="{Binding MultithreadedRendering, Mode=TwoWay}" />
@@ -432,7 +432,7 @@
               </controls:OptionControl>
             </StackPanel>
           </Expander>
-          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Audio}" IsExpanded="False">
+          <Expander controls:ExpanderIcon.Symbol="Speaker224" Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Audio}" IsExpanded="False">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_AudioOutput_Title}" Description="{resources:Loc Menu_Mocktail_AudioOutput_Description}">
                 <ui:TextBox Width="230" Text="{Binding AudioOutput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
@@ -442,7 +442,7 @@
               </controls:OptionControl>
             </StackPanel>
           </Expander>
-          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Window}" IsExpanded="False">
+          <Expander controls:ExpanderIcon.Symbol="Window24" Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Window}" IsExpanded="False">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_WindowWidth_Title}" Description="{resources:Loc Menu_Mocktail_WindowWidth_Description}">
                 <ui:TextBox Width="110" Text="{Binding WindowWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
@@ -458,7 +458,7 @@
               </controls:OptionControl>
             </StackPanel>
           </Expander>
-          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Network}" IsExpanded="False">
+          <Expander controls:ExpanderIcon.Symbol="Globe24" Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Network}" IsExpanded="False">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_UseSystemProxy_Title}" Description="{resources:Loc Menu_Mocktail_UseSystemProxy_Description}">
                 <ui:ToggleSwitch IsChecked="{Binding UseSystemProxy, Mode=TwoWay}" />
@@ -474,7 +474,7 @@
               </controls:OptionControl>
             </StackPanel>
           </Expander>
-          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Updates}" IsExpanded="False">
+          <Expander controls:ExpanderIcon.Symbol="ArrowSync24" Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Updates}" IsExpanded="False">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_AutomaticUpdates_Title}" Description="{resources:Loc Menu_Mocktail_AutomaticUpdates_Description}">
                 <ui:ToggleSwitch IsChecked="{Binding AutomaticUpdates, Mode=TwoWay}" />
@@ -516,7 +516,7 @@
           <controls:OptionControl Header="Roblox" Description="{Binding PlayerStatus, Mode=OneWay}" />
           <controls:OptionControl Margin="0,0,0,8" Header="Roblox Studio" Description="{Binding StudioStatus, Mode=OneWay}" />
 
-          <Expander Header="{resources:Loc Menu_Rosemary_Group_Display}" IsExpanded="True">
+          <Expander controls:ExpanderIcon.Symbol="Desktop24" Header="{resources:Loc Menu_Rosemary_Group_Display}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Rosemary_VSync_Title}" Description="{resources:Loc Menu_Rosemary_VSync_Description}">
                 <ComboBox Width="230" ItemsSource="{Binding SwapIntervalChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedItem="{Binding SwapIntervalChoice, Mode=TwoWay}" />
@@ -530,7 +530,7 @@
             </StackPanel>
           </Expander>
 
-          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Rosemary_Group_Input}" IsExpanded="True">
+          <Expander controls:ExpanderIcon.Symbol="Keyboard24" Margin="0,6,0,0" Header="{resources:Loc Menu_Rosemary_Group_Input}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Rosemary_CommandKey_Title}" Description="{resources:Loc Menu_Rosemary_CommandKey_Description}">
                 <ComboBox Width="230" ItemsSource="{Binding CommandKeyChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedItem="{Binding CommandKeyChoice, Mode=TwoWay}" />

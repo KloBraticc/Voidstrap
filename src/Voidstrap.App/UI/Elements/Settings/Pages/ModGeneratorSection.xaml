@@ -151,11 +151,11 @@
       </ui:CardControl.Header>
     </ui:CardControl>
 
-    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+    <ui:CardExpander Icon="MoreHorizontal24" Margin="0,8,0,0" IsExpanded="False">
       <HeaderedContentControl.Header>
         <StackPanel>
           <TextBlock FontSize="14" Text="{resources:Loc Ui_ModGen_MoreOptions}" />
-          <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_ModGen_IconSizesShadingWhichIconsChange}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+          <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_ModGen_IconSizesShadingWhichIconsChange}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
         </StackPanel>
       </HeaderedContentControl.Header>
       <StackPanel>

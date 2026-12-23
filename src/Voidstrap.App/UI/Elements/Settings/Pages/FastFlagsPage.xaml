@@ -99,7 +99,7 @@
         </ItemsControl.ItemTemplate>
       </ComboBox>
     </controls:OptionControl>
-    <ui:CardExpander Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding MeshQualityEnabled, Mode=OneWay}">
+    <ui:CardExpander Icon="Cube24" Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding MeshQualityEnabled, Mode=OneWay}">
       <HeaderedContentControl.Header>
         <Grid>
           <Grid.ColumnDefinitions>
@@ -108,7 +108,7 @@
           </Grid.ColumnDefinitions>
           <StackPanel Grid.Column="0">
             <TextBlock FontSize="14" Text="{resources:Loc Ui_FastFlags_MeshDetail}" />
-            <TextBlock FontSize="12" Text="{resources:Loc Ui_FastFlags_ControlHowDetailMeshesAppearIn}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <TextBlock FontSize="12" Text="{resources:Loc Ui_FastFlags_ControlHowDetailMeshesAppearIn}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
           <ui:ToggleSwitch Grid.Column="1" AutomationProperties.Name="{resources:Loc Ui_FastFlags_MeshDetail}" IsChecked="{Binding MeshQualityEnabled, Mode=TwoWay}" />
         </Grid>
@@ -126,7 +126,7 @@
         </Grid>
       </StackPanel>
     </ui:CardExpander>
-    <ui:CardExpander Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding FRMQualityOverrideEnabled, Mode=OneWay}">
+    <ui:CardExpander Icon="Gauge24" Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding FRMQualityOverrideEnabled, Mode=OneWay}">
       <HeaderedContentControl.Header>
         <Grid>
           <Grid.ColumnDefinitions>
@@ -138,7 +138,7 @@
               <TextBlock FontSize="14" Text="{resources:Loc Ui_FastFlags_FRMQualityOverride}" />
               <controls:FastFlagPreviewButton Aspect="Quality" />
             </StackPanel>
-            <TextBlock FontSize="12" Text="{resources:Loc Ui_FastFlags_FRMQualityOverride_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <TextBlock FontSize="12" Text="{resources:Loc Ui_FastFlags_FRMQualityOverride_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
           <ui:ToggleSwitch Grid.Column="1" AutomationProperties.Name="{resources:Loc Ui_FastFlags_FRMQualityOverride}" IsChecked="{Binding FRMQualityOverrideEnabled, Mode=TwoWay}" />
         </Grid>
@@ -157,7 +157,7 @@
         </Grid>
       </StackPanel>
     </ui:CardExpander>
-    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+    <ui:CardExpander Icon="Desktop24" Margin="0,8,0,0" IsExpanded="False">
       <HeaderedContentControl.Header>
         <Grid>
           <Grid.ColumnDefinitions>
@@ -166,12 +166,12 @@
           </Grid.ColumnDefinitions>
           <StackPanel Grid.Column="0">
             <TextBlock FontSize="14.4" Text="{resources:Loc Menu_FastFlags_Presets_Categories_Rendering}" />
-            <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_FastFlags_ConfigureBasicGraphicAndRenderingSettings}" />
+            <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_FastFlags_ConfigureBasicGraphicAndRenderingSettings}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
       </HeaderedContentControl.Header>
       <StackPanel>
-        <ui:CardExpander IsExpanded="False">
+        <ui:CardExpander Icon="Lightbulb24" IsExpanded="False">
           <HeaderedContentControl.Header>
             <Grid>
               <Grid.ColumnDefinitions>

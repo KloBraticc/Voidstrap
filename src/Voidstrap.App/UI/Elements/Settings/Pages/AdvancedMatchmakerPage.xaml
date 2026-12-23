@@ -1,6 +1,6 @@
 <ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.AdvancedMatchmakerPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:local="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels.Settings" xmlns:platform="clr-namespace:Voidstrap.UI" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Title="AdvancedMatchmakerPage" ui:Breadcrumb.Header="{resources:Loc Ui_Bootstrapper_AdvancedMatchmakerOptions}" Scrollable="True">
   <StackPanel Margin="0,0,14,14">
-          <ui:CardExpander Margin="0,0,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="Server24" Margin="0,0,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <Grid>
                 <Grid.ColumnDefinitions>
@@ -45,7 +45,7 @@
               </Border>
             </StackPanel>
           </ui:CardExpander>
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="Prohibited24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <Grid>
                 <Grid.ColumnDefinitions>
@@ -119,11 +119,11 @@
               </Border>
             </StackPanel>
           </ui:CardExpander>
-          <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+          <ui:CardExpander Icon="Wrench24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <StackPanel>
                 <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Bootstrapper_Advanced}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Bootstrapper_TheDefaultsAreRightForAlmost}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Bootstrapper_TheDefaultsAreRightForAlmost}" TextWrapping="Wrap" />
               </StackPanel>
             </HeaderedContentControl.Header>
             <StackPanel>

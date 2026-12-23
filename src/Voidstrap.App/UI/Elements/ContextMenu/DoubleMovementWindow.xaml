@@ -67,7 +67,7 @@
                         </ComboBox>
                     </controls:OptionControl>
 
-                    <ui:CardExpander Margin="0,8,0,0" IsExpanded="True">
+                    <ui:CardExpander Icon="Ruler24" Margin="0,8,0,0" IsExpanded="True">
                         <ui:CardExpander.Header>
                             <TextBlock FontSize="13" FontWeight="Medium" Text="{resources:Loc DoubleMovement_Section_Angles}" />
                         </ui:CardExpander.Header>
@@ -92,7 +92,7 @@
                         </StackPanel>
                     </ui:CardExpander>
 
-                    <ui:CardExpander Margin="0,8,0,0" IsExpanded="True">
+                    <ui:CardExpander Icon="TopSpeed24" Margin="0,8,0,0" IsExpanded="True">
                         <ui:CardExpander.Header>
                             <TextBlock FontSize="13" FontWeight="Medium" Text="{resources:Loc DoubleMovement_Section_ResponseSocd}" />
                         </ui:CardExpander.Header>

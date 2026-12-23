@@ -48,7 +48,7 @@
           <controls:OptionControl x:Name="DotNetRuntimeOption" Header="{resources:Loc Menu_DotNetRuntime_Title}" Visibility="Collapsed">
             <Button Click="ChooseDotNetRuntime_Click" AutomationProperties.Name="{resources:Loc Menu_DotNetRuntime_Title}" />
           </controls:OptionControl>
-          <Expander Header="{resources:Loc Ui_Channel_AppSettings}" IsExpanded="False" Margin="0,8,0,0">
+          <Expander controls:ExpanderIcon.Symbol="Settings24" Header="{resources:Loc Ui_Channel_AppSettings}" IsExpanded="False" Margin="0,8,0,0">
             <StackPanel>
                             <controls:OptionControl Visibility="{x:Static platform:PlatformFeatureVisibility.NotMacOS}" Header="{resources:Loc Ui_Channel_HardwareAcceleration}" Description="{resources:Loc Ui_Channel_UsesTheGPUToRenderVoidstrap}">
                                 <ui:ToggleSwitch IsChecked="{Binding HWAccelEnabled, Mode=TwoWay}" />
@@ -230,7 +230,7 @@
             </FrameworkElement.Style>
             <ui:ToggleSwitch IsChecked="{Binding ForceRobloxReinstallation, Mode=TwoWay}" />
           </controls:OptionControl>
-                        <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+                        <ui:CardExpander Icon="BranchFork24" Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <Grid>
                 <Grid.ColumnDefinitions>

@@ -1,5 +1,5 @@
 <UserControl x:Class="Voidstrap.UI.Elements.Controls.ProfilesExpander" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources">
-  <ui:CardExpander x:Name="ProfilesRoot" IsExpanded="False" Margin="0,8,0,0" Expanded="OnProfilesExpanded">
+  <ui:CardExpander Icon="SaveMultiple24" x:Name="ProfilesRoot" IsExpanded="False" Margin="0,8,0,0" Expanded="OnProfilesExpanded">
     <StackPanel x:Name="ProfilesPanel" Margin="0,8,0,0">
       <TextBlock Text="{resources:Loc SettingsProfiles_Name}" Margin="0,0,0,4" />
       <Grid Margin="0,0,0,8">
