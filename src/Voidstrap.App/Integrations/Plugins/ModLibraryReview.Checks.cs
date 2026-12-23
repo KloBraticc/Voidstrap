@@ -77,26 +77,14 @@ internal static partial class ModLibraryReview
             errors.Add("is larger than " + MaxModBytes + " bytes in total");
         foreach ((string rel, string full, long size, bool symlink) in files)
         {
-            string[] parts = rel.Split('/');
             if (symlink)
             {
                 errors.Add(rel + " is a symbolic link");
                 continue;
             }
-            if (parts.Length > MaxPathDepth)
-                errors.Add(rel + " is nested too deeply, the limit is " + MaxPathDepth + " levels");
-            if (parts.Any(part => part == ".." || !Regex.IsMatch(part, "^[A-Za-z0-9._-]+$")))
-                errors.Add(rel + " has an unsafe file name");
-            if (parts.Where((part, index) => part.StartsWith('.') && !(index == 0 && part == PluginManifest.ManifestFolder)).Any())
-                errors.Add(rel + " is a hidden file");
+            if (PathProblem(rel) is { } pathProblem)
+                errors.Add(pathProblem);
             CheckNameAgainstRules(rel, errors);
-            if (
-                rel.StartsWith(PluginManifest.ManifestFolder + "/", StringComparison.Ordinal)
-                && rel != PluginManifest.ManifestFolder + "/plugin.json"
-            )
-                errors.Add(rel + " must not be published, only plugin.json belongs in " + PluginManifest.ManifestFolder);
-            if (rel.StartsWith("node_modules/", StringComparison.Ordinal))
-                errors.Add("node_modules must not be published");
             string extension = Path.GetExtension(rel).ToLowerInvariant();
             if (!AllowedExtensions.Contains(extension))
             {
@@ -106,6 +94,12 @@ internal static partial class ModLibraryReview
             if (extension == ".ico")
             {
                 CheckIcon(rel, full, size, errors);
+                continue;
+            }
+            if (IsMedia(extension))
+            {
+                if (size > MaxMediaBytes)
+                    errors.Add(rel + " is larger than " + MaxMediaBytes + " bytes");
                 continue;
             }
             if (size > MaxFileBytes)
@@ -126,11 +120,16 @@ internal static partial class ModLibraryReview
         {
             foreach (string path in Directory.EnumerateFiles(directory))
             {
+                string rel = Path.GetRelativePath(baseFolder, path).Replace('\\', '/');
+                if (!IsUploaded(rel))
+                    continue;
                 bool symlink = (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
-                files.Add((Path.GetRelativePath(baseFolder, path).Replace('\\', '/'), path, new FileInfo(path).Length, symlink));
+                files.Add((rel, path, new FileInfo(path).Length, symlink));
             }
             foreach (string child in Directory.EnumerateDirectories(directory))
             {
+                if (directory == baseFolder && Path.GetFileName(child) == "node_modules")
+                    continue;
                 if ((File.GetAttributes(child) & FileAttributes.ReparsePoint) != 0)
                 {
                     files.Add((Path.GetRelativePath(baseFolder, child).Replace('\\', '/'), child, 0, true));
@@ -157,6 +156,11 @@ internal static partial class ModLibraryReview
 
     private static void CheckIcon(string rel, string full, long size, List<string> errors)
     {
+        if (rel != "icon.ico")
+        {
+            errors.Add(rel + " must be named icon.ico at the root of the mod");
+            return;
+        }
         byte[] bytes;
         try
         {
@@ -231,7 +235,7 @@ internal static partial class ModLibraryReview
         }
         if (text.Contains('\0'))
             errors.Add(rel + " contains binary data, text files must hold plain readable text only, re-save the file as text or remove it");
-        if (InvisibleCharacterPattern.IsMatch(text))
+        if (HasInvisibleCharacters(text))
             errors.Add(rel + " contains invisible or direction changing characters, remove them, they look like hidden instructions");
         string[] lines = text.Split('\n');
         for (int index = 0; index < lines.Length; index++)

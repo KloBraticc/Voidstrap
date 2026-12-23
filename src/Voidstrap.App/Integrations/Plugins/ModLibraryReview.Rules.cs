@@ -7,10 +7,11 @@ internal static partial class ModLibraryReview
     private const string RulesJson = """
 {
   "limits": {
-    "maxModBytes": 1048576,
+    "maxModBytes": 20971520,
     "maxFiles": 64,
     "maxFileBytes": 262144,
     "maxIconBytes": 262144,
+    "maxMediaBytes": 16777216,
     "maxPathDepth": 4,
     "maxLineLength": 400,
     "maxDescription": 300,
@@ -25,6 +26,12 @@ internal static partial class ModLibraryReview
     ".json",
     ".md",
     ".ico",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".bmp",
     ".svg"
   ],
   "codeExtensions": [
@@ -193,13 +200,15 @@ internal static partial class ModLibraryReview
 }
 """;
 
-    private static int MaxModBytes => Limit("maxModBytes", 1048576);
+    private static int MaxModBytes => Limit("maxModBytes", 20971520);
 
     private static int MaxFiles => Limit("maxFiles", 64);
 
     private static int MaxFileBytes => Limit("maxFileBytes", 262144);
 
     private static int MaxIconBytes => Limit("maxIconBytes", 262144);
+
+    private static int MaxMediaBytes => Limit("maxMediaBytes", 16777216);
 
     private static int MaxPathDepth => Limit("maxPathDepth", 4);
 

@@ -38,7 +38,9 @@ internal static partial class ModLibraryReview
         TimeSpan.FromSeconds(1)
     );
 
-    private static readonly string[] AllowedExtensions = [".ts", ".tsx", ".js", ".mjs", ".jsx", ".json", ".md", ".ico", ".svg"];
+    private static readonly string[] MediaExtensions = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"];
+
+    private static readonly string[] AllowedExtensions = [".ts", ".tsx", ".js", ".mjs", ".jsx", ".json", ".md", ".ico", ".svg", .. MediaExtensions];
 
     private static readonly string[] CodeExtensions = [".ts", ".tsx", ".js", ".mjs", ".jsx"];
 
@@ -47,6 +49,30 @@ internal static partial class ModLibraryReview
     private static readonly HashSet<string> KnownTags = LoadTags();
 
     private static readonly List<ReviewRule> BlockedRules = LoadBlockedRules();
+
+    internal static bool IsUploaded(string rel) =>
+        !rel.StartsWith("node_modules/", StringComparison.Ordinal)
+        && (
+            !rel.StartsWith(PluginManifest.ManifestFolder + "/", StringComparison.Ordinal)
+            || rel == PluginManifest.ManifestFolder + "/plugin.json"
+        )
+        && rel is not ("owner.json" or "tsconfig.json");
+
+    internal static bool IsMedia(string extension) => MediaExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase);
+
+    internal static string? PathProblem(string rel)
+    {
+        string[] parts = rel.Split('/');
+        if (parts.Length > MaxPathDepth)
+            return rel + " is nested too deeply, the limit is " + MaxPathDepth + " levels";
+        if (parts.Any(part => part == ".." || !Regex.IsMatch(part, "^[A-Za-z0-9._-]+$")))
+            return rel + " has an unsafe file name";
+        if (parts.Where((part, index) => part.StartsWith('.') && !(index == 0 && part == PluginManifest.ManifestFolder)).Any())
+            return rel + " is a hidden file";
+        return null;
+    }
+
+    internal static bool HasInvisibleCharacters(string text) => InvisibleCharacterPattern.IsMatch(text);
 
     private static HashSet<string> LoadAllowedHosts()
     {

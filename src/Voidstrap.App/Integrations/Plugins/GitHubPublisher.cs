@@ -249,6 +249,8 @@ public static class GitHubPublisher
         }
         if (manifest.Description.Trim().Length == 0)
             problems.Add("add a description to plugin.json so people know what the mod does");
+        else if (manifest.Description.Length > 300)
+            problems.Add("the description in plugin.json is longer than 300 characters");
         if (!Regex.IsMatch(manifest.Version, "^(0|[1-9]\\d{0,5})\\.(0|[1-9]\\d{0,5})\\.(0|[1-9]\\d{0,5})$"))
             problems.Add("the version must look like 1.0.0");
 
@@ -291,15 +293,7 @@ public static class GitHubPublisher
         foreach (string full in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories))
         {
             string rel = Path.GetRelativePath(root, full).Replace(Path.DirectorySeparatorChar, '/');
-            if (
-                rel.StartsWith("node_modules/", StringComparison.Ordinal)
-                || (
-                    rel.StartsWith(PluginManifest.ManifestFolder + "/", StringComparison.Ordinal)
-                    && rel != PluginManifest.ManifestFolder + "/plugin.json"
-                )
-                || rel == "owner.json"
-                || rel == "tsconfig.json"
-            )
+            if (!ModLibraryReview.IsUploaded(rel))
                 continue;
             if ((File.GetAttributes(full) & FileAttributes.ReparsePoint) != 0)
             {
@@ -328,7 +322,7 @@ public static class GitHubPublisher
     )
     {
         JsonObject limits = rules["limits"] as JsonObject ?? new JsonObject();
-        long maxModBytes = limits["maxModBytes"]?.GetValue<long>() ?? 1048576;
+        long maxModBytes = limits["maxModBytes"]?.GetValue<long>() ?? 20971520;
         int maxFiles = limits["maxFiles"]?.GetValue<int>() ?? 64;
         long maxFileBytes = limits["maxFileBytes"]?.GetValue<long>() ?? 262144;
         int maxLine = limits["maxLineLength"]?.GetValue<int>() ?? 400;
@@ -339,23 +333,28 @@ public static class GitHubPublisher
         HashSet<string> code = (rules["codeExtensions"] as JsonArray ?? [])
             .Select(n => n?.GetValue<string>() ?? "")
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        List<(Regex Pattern, string Reason, bool Review)> blocked = [];
+        List<(Regex Pattern, string Reason, bool Review, bool CodeOnly)> blocked = [];
         foreach (JsonNode? rule in rules["blocked"] as JsonArray ?? [])
         {
             try
             {
                 blocked.Add(
                     (
-                        new Regex(rule?["pattern"]?.GetValue<string>() ?? "$^", RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(250)),
+                        new Regex(
+                            rule?["pattern"]?.GetValue<string>() ?? "$^",
+                            rule?["caseSensitive"]?.GetValue<bool>() == true ? RegexOptions.None : RegexOptions.IgnoreCase,
+                            TimeSpan.FromMilliseconds(250)
+                        ),
                         rule?["reason"]?.GetValue<string>() ?? "",
-                        rule?["level"]?.GetValue<string>() == "review"
+                        rule?["level"]?.GetValue<string>() == "review",
+                        rule?["codeOnly"]?.GetValue<bool>() == true
                     )
                 );
             }
             catch (ArgumentException) { }
         }
         string spacedModName = modName.Replace('-', ' ');
-        foreach ((Regex pattern, string reason, bool review) in blocked)
+        foreach ((Regex pattern, string reason, bool review, _) in blocked)
         {
             try
             {
@@ -370,8 +369,10 @@ public static class GitHubPublisher
         long total = 0;
         foreach ((string rel, string full) in files)
         {
+            if (ModLibraryReview.PathProblem(rel) is { } pathProblem)
+                problems.Add(pathProblem);
             string spacedRel = Regex.Replace(rel, "[/_.-]", " ");
-            foreach ((Regex pattern, string reason, bool review) in blocked)
+            foreach ((Regex pattern, string reason, bool review, _) in blocked)
             {
                 try
                 {
@@ -399,7 +400,7 @@ public static class GitHubPublisher
                     problems.Add(rel + " is not a valid .ico icon");
                 continue;
             }
-            if (ext.ToLowerInvariant() is ".png" or ".jpg" or ".jpeg" or ".gif" or ".webp" or ".bmp")
+            if (ModLibraryReview.IsMedia(ext))
             {
                 long maxMediaBytes = limits["maxMediaBytes"]?.GetValue<long>() ?? 16 * 1024 * 1024;
                 if (size > maxMediaBytes)
@@ -413,6 +414,8 @@ public static class GitHubPublisher
             }
             if (ext.Equals(".svg", StringComparison.OrdinalIgnoreCase) && !ModSvgRules.IsSafeSvg(File.ReadAllText(full)))
                 problems.Add(rel + " holds scripts, embedded content or outside links, only plain drawing shapes are allowed in an SVG");
+            if (ModLibraryReview.HasInvisibleCharacters(File.ReadAllText(full)))
+                problems.Add(rel + " contains invisible or direction changing characters, remove them");
             string[] lines = File.ReadAllLines(full);
             for (int i = 0; i < lines.Length; i++)
             {
@@ -423,9 +426,9 @@ public static class GitHubPublisher
                 {
                     if (encoded.IsMatch(lines[i]))
                         problems.Add(where + " holds a long encoded blob");
-                    foreach ((Regex pattern, string reason, bool review) in blocked)
+                    foreach ((Regex pattern, string reason, bool review, bool codeOnly) in blocked)
                     {
-                        if (!pattern.IsMatch(lines[i]))
+                        if ((codeOnly && !code.Contains(ext)) || !pattern.IsMatch(lines[i]))
                             continue;
                         (review ? warnings : problems).Add(where + " " + reason);
                     }
