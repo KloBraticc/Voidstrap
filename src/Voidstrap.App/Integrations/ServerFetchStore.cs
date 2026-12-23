@@ -74,7 +74,7 @@ public static class ServerFetchStore
 
     private static void ClearUnverifiedLocations()
     {
-        if (_data.SchemaVersion >= 2)
+        if (_data.SchemaVersion >= 3)
             return;
         Dictionary<string, SeedCidrEntry> seeds = RobloxDatacenterMap
             .AllSeedEntries()
@@ -88,9 +88,10 @@ public static class ServerFetchStore
             server.Value.Country = seed?.Country ?? "";
             server.Value.Lat = seed?.Lat ?? 0.0;
             server.Value.Lon = seed?.Lon ?? 0.0;
-            server.Value.PingSamplesMs = null;
+            if (_data.SchemaVersion < 2)
+                server.Value.PingSamplesMs = null;
         }
-        _data.SchemaVersion = 2;
+        _data.SchemaVersion = 3;
         App.Logger.WriteLine("ServerFetchStore", "Cleared learned locations that came from unverified lookups");
     }
 
@@ -489,14 +490,7 @@ public static class ServerFetchStore
         }
     }
 
-    public static void RecordSighting(
-        string? ip,
-        string? city = null,
-        string? region = null,
-        string? country = null,
-        double? lat = null,
-        double? lon = null
-    )
+    public static void RecordSighting(string? ip)
     {
         if (string.IsNullOrWhiteSpace(ip) || VoidstrapMatchmaker.IsPrivateIp(ip))
         {
@@ -508,66 +502,33 @@ public static class ServerFetchStore
         {
             return;
         }
+        RobloxDatacenter? verified = RobloxDatacenterMap.Map(ip);
         bool created = false;
-        SeedCidrEntry? located = null;
         lock (_lock)
         {
             if (!_data.Servers.TryGetValue(slash24Cidr, out LearnedServerEntry? value))
             {
                 created = true;
-                value = new LearnedServerEntry
-                {
-                    Cidr = slash24Cidr,
-                    City = (city ?? ""),
-                    Region = (region ?? ""),
-                    Country = RobloxDatacenterMap.ResolveCountry(city, country),
-                    Lat = lat.GetValueOrDefault(),
-                    Lon = lon.GetValueOrDefault(),
-                    FirstSeenUtc = DateTime.UtcNow,
-                };
+                value = new LearnedServerEntry { Cidr = slash24Cidr };
                 _data.Servers[slash24Cidr] = value;
+            }
+            if (verified != null && (string.IsNullOrEmpty(value.City) || value.Lat == 0.0 && value.Lon == 0.0))
+            {
+                value.City = verified.City;
+                value.Region = verified.Region;
+                value.Country = RobloxDatacenterMap.ResolveCountry(verified.City, verified.Country);
+                value.Lat = verified.Lat;
+                value.Lon = verified.Lon;
                 App.Logger.WriteLine(
-                    "ServerFetchStore",
-                    string.IsNullOrEmpty(city)
-                        ? $"New CIDR learned: {slash24Cidr}, location pending"
-                        : $"New CIDR learned: {slash24Cidr} (initial label: {city}, {country ?? "?"})"
+                    LOG_IDENT,
+                    created
+                        ? $"New CIDR learned: {slash24Cidr} (initial label: {value.City}, {value.Country})"
+                        : $"Located {slash24Cidr}: {value.City}, {value.Country}"
                 );
             }
-            else
+            else if (created)
             {
-                if (string.IsNullOrEmpty(value.City) && !string.IsNullOrEmpty(city))
-                {
-                    value.City = city;
-                    App.Logger.WriteLine("ServerFetchStore", $"Located {slash24Cidr}: {city}, {country ?? "?"}");
-                }
-                if (string.IsNullOrEmpty(value.Region) && !string.IsNullOrEmpty(region))
-                {
-                    value.Region = region;
-                }
-                if (string.IsNullOrEmpty(value.Country) && !string.IsNullOrEmpty(country))
-                {
-                    value.Country = RobloxDatacenterMap.ResolveCountry(city ?? value.City, country);
-                }
-                if (value.Lat == 0.0 && lat.HasValue)
-                {
-                    value.Lat = lat.Value;
-                }
-                if (value.Lon == 0.0 && lon.HasValue)
-                {
-                    value.Lon = lon.Value;
-                }
-            }
-            if ((created || value.SeenCount == 0) && (value.Lat != 0.0 || value.Lon != 0.0) && !string.IsNullOrWhiteSpace(value.City))
-            {
-                located = new SeedCidrEntry
-                {
-                    Cidr = slash24Cidr,
-                    City = value.City,
-                    Region = value.Region,
-                    Country = value.Country,
-                    Lat = value.Lat,
-                    Lon = value.Lon,
-                };
+                App.Logger.WriteLine(LOG_IDENT, $"New CIDR learned: {slash24Cidr}, its location is not verified yet");
             }
             value.SeenCount++;
             value.LastSeenUtc = DateTime.UtcNow;
@@ -579,17 +540,6 @@ public static class ServerFetchStore
                 {
                     value.IPs.RemoveRange(0, value.IPs.Count - 100);
                 }
-            }
-        }
-        if (located != null)
-        {
-            try
-            {
-                RobloxDatacenterMap.AddCidrEntries([located]);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("ServerFetchStore", "Could not add the learned datacenter to the matchmaker map: " + ex.Message);
             }
         }
         if (created)

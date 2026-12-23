@@ -1243,6 +1243,7 @@ public static class VoidstrapMatchmaker
                     continue;
 
                 bool locationVerified = RobloxDatacenterMap.Map(resolved.Value.Ip) != null;
+                ServerFetchStore.RecordSighting(resolved.Value.Ip);
                 RobloxDatacenter? dc;
                 try
                 {
@@ -1253,10 +1254,7 @@ public static class VoidstrapMatchmaker
                     return;
                 }
                 if (dc == null)
-                {
-                    ServerFetchStore.RecordSighting(resolved.Value.Ip);
                     continue;
-                }
 
                 string normalized = NormalizeCountryCode(dc.Country);
                 if (!string.Equals(normalized, dc.Country, StringComparison.Ordinal))
@@ -1270,10 +1268,6 @@ public static class VoidstrapMatchmaker
                         Lon = dc.Lon,
                     };
                 }
-                if (locationVerified)
-                    ServerFetchStore.RecordSighting(resolved.Value.Ip, dc.City, dc.Region, dc.Country, dc.Lat, dc.Lon);
-                else
-                    ServerFetchStore.RecordSighting(resolved.Value.Ip);
 
                 double km = HaversineKm(geo.Lat, geo.Lon, dc.Lat, dc.Lon);
                 (int Ms, bool Measured) latency;

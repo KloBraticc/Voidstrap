@@ -315,20 +315,15 @@ public sealed class ServerMatchmaker : IDisposable
     {
         try
         {
+            ServerFetchStore.RecordSighting(data.MachineAddress);
             using CancellationTokenSource timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(8.0));
             RobloxDatacenter? dc = await VoidstrapMatchmaker
                 .LookupUnknownIpAsync(data.MachineAddress, timeoutCts.Token)
                 .ConfigureAwait(false);
             if (dc != null)
-            {
-                ServerFetchStore.RecordSighting(data.MachineAddress, dc.City, dc.Region, dc.Country, dc.Lat, dc.Lon);
                 App.Logger.WriteLine(LOG_IDENT, $"Logged join: {data.MachineAddress} in {dc.City}, {dc.Country}");
-            }
             else
-            {
-                ServerFetchStore.RecordSighting(data.MachineAddress);
                 App.Logger.WriteLine(LOG_IDENT, "Logged join, datacenter could not be resolved: " + data.MachineAddress);
-            }
         }
         catch (Exception ex)
         {

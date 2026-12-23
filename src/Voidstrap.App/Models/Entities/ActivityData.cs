@@ -283,7 +283,7 @@ public class ActivityData : INotifyPropertyChanged
                 : dc.City + ", " + dc.Region + ", " + country;
             ServerCountryCode = iso;
             GlobalCache.SetServerLocation(address, iso + LocationCacheSeparator + location);
-            ServerFetchStore.RecordSighting(address, dc.City, dc.Region, dc.Country, dc.Lat, dc.Lon);
+            ServerFetchStore.RecordSighting(address);
             return location;
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
