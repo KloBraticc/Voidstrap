@@ -232,6 +232,12 @@ internal static class Frontend
             dispatcher.BeginInvoke(new Action(() => ShowBalloonTip(title, message, icon, timeout)));
             return;
         }
+        if (!Voidstrap.Utility.Platform.IsWindows)
+        {
+            using NotifyIcon notification = new();
+            notification.ShowBalloonTip(timeout, title, message, icon);
+            return;
+        }
         NotifyIcon notifyIcon = new()
         {
             Icon = Voidstrap.Utility.Branding.CreateDrawingIcon() ?? Voidstrap.Properties.Resources.IconVoidstrap,
