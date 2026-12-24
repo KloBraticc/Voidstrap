@@ -398,6 +398,15 @@ jobs:
               internal static class VpnHttpClient { internal static System.Net.Http.HttpClient Create(TimeSpan timeout) => new() { Timeout = timeout }; }
           }
 
+          namespace Voidstrap.UI
+          {
+              internal static class CornerStyle
+              {
+                  internal static void TrackClip(FrameworkElement element, Action<FrameworkElement> refresh) { }
+                  internal static void UntrackClip(FrameworkElement element) { }
+              }
+          }
+
           namespace Voidstrap.Platform.MacOS
           {
               internal static class MacOSWindow
