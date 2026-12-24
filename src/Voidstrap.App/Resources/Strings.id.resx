@@ -7220,6 +7220,9 @@ Kirim file tersebut kepada orang yang membantu Anda. Data pribadi seperti nama p
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Login itu tidak dapat disimpan. Cookie mungkin tidak valid atau kedaluwarsa.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>File login Roblox dilindungi atau sedang dipakai aplikasi lain. Tutup peluncur Roblox dan alat akun lainnya, lalu coba lagi.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} disimpan</value>
   </data>

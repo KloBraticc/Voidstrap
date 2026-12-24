@@ -7590,6 +7590,7 @@ namespace Voidstrap.Resources {
         public static string Accounts_Never => ResourceManager.GetString("Accounts.Never", resourceCulture);
         public static string Accounts_NotSignedIn => ResourceManager.GetString("Accounts.NotSignedIn", resourceCulture);
         public static string Accounts_Status_Failed => ResourceManager.GetString("Accounts.Status.Failed", resourceCulture);
+        public static string Accounts_Status_LoginBlocked => ResourceManager.GetString("Accounts.Status.LoginBlocked", resourceCulture);
         public static string Accounts_Status_Added => ResourceManager.GetString("Accounts.Status.Added", resourceCulture);
         public static string Accounts_Status_Switched => ResourceManager.GetString("Accounts.Status.Switched", resourceCulture);
         public static string Accounts_MissingLogin => ResourceManager.GetString("Accounts.MissingLogin", resourceCulture);

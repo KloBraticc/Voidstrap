@@ -23,8 +23,6 @@ public static partial class RobloxCookie
 
     private static string? _cached;
 
-    private static string? _lastCsrfToken;
-
     private static DateTime _cachedAt = DateTime.MinValue;
 
     private static readonly HttpClient _authClient = Voidstrap.Utility.VpnHttpClient.Create(
@@ -37,8 +35,6 @@ public static partial class RobloxCookie
     );
 
     private static DateTime _economyCooldownUntil = DateTime.MinValue;
-
-    private static string CookiesDatPath => Path.Combine(Paths.LocalAppData, "Roblox", "LocalStorage", "RobloxCookies.dat");
 
     private const string SecurityCookieName = ".ROBLOSECURITY";
 
@@ -140,7 +136,7 @@ public static partial class RobloxCookie
                 return SavedAccounts.ReadLiveCookie();
             return Voidstrap.Utility.Platform.UsesLinuxHost ? ReadFromSober() : ReadFromMac();
         }
-        string? text = ReadFromDat();
+        string? text = ExtractCookieFromDat(App.RobloxCookiesFilePath);
         if (!string.IsNullOrEmpty(text))
         {
             return text;
@@ -268,6 +264,7 @@ public static partial class RobloxCookie
             using HttpResponseMessage res = await _authClient
                 .SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct)
                 .ConfigureAwait(continueOnCapturedContext: false);
+            ObserveRotation(res, cookie);
             if (!res.IsSuccessStatusCode)
             {
                 App.Logger?.WriteLine("RobloxCookie", "Authenticated GET returned " + (int)res.StatusCode);
@@ -394,6 +391,7 @@ public static partial class RobloxCookie
         }
         try
         {
+            string csrfToken = "";
             for (int attempt = 0; attempt < 2; attempt++)
             {
                 using HttpRequestMessage req = new HttpRequestMessage(method, url);
@@ -405,7 +403,7 @@ public static partial class RobloxCookie
                 req.Headers.TryAddWithoutValidation("Accept", "application/json");
                 if (attempt > 0)
                 {
-                    req.Headers.TryAddWithoutValidation("x-csrf-token", _lastCsrfToken ?? "");
+                    req.Headers.TryAddWithoutValidation("x-csrf-token", csrfToken);
                 }
                 if (jsonBody != null)
                 {
@@ -422,7 +420,7 @@ public static partial class RobloxCookie
                         && tokens.FirstOrDefault() is { Length: > 0 } token
                     )
                     {
-                        _lastCsrfToken = token;
+                        csrfToken = token;
                         continue;
                     }
                 }
@@ -470,9 +468,9 @@ public static partial class RobloxCookie
             }
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
-                return Extract(File.ReadAllText(datPath));
+                return Extract(ReadLoginText(datPath));
             }
-            using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllText(datPath));
+            using JsonDocument jsonDocument = JsonDocument.Parse(ReadLoginText(datPath));
             if (!jsonDocument.RootElement.TryGetProperty("CookiesData", out var value))
             {
                 return null;
@@ -490,6 +488,12 @@ public static partial class RobloxCookie
             App.Logger?.WriteLine("RobloxCookie", "ExtractCookieFromDat failed: " + ex.Message);
             return null;
         }
+    }
+
+    private static string ReadLoginText(string path)
+    {
+        using StreamReader reader = new(new MemoryStream(Voidstrap.Utility.Filesystem.ReadSharedBytes(path)));
+        return reader.ReadToEnd();
     }
 
     internal static string? ExtractCookieFromText(string contents) => Extract(contents);
@@ -567,7 +571,7 @@ public static partial class RobloxCookie
             }
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
-                string source = File.ReadAllText(templateDatPath);
+                string source = ReadLoginText(templateDatPath);
                 Match match = NamedRegex.Match(source);
                 string updated = match.Success
                     ? source[..match.Groups[1].Index] + newCookie + source[(match.Groups[1].Index + match.Groups[1].Length)..]
@@ -578,7 +582,7 @@ public static partial class RobloxCookie
                     File.SetUnixFileMode(outputDatPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
                 return string.Equals(ExtractCookieFromDat(outputDatPath), newCookie, StringComparison.Ordinal);
             }
-            using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllText(templateDatPath));
+            using JsonDocument jsonDocument = JsonDocument.Parse(ReadLoginText(templateDatPath));
             if (!jsonDocument.RootElement.TryGetProperty("CookiesData", out var value))
             {
                 return false;
@@ -951,35 +955,6 @@ public static partial class RobloxCookie
         }
         catch { }
         return map;
-    }
-
-    private static string? ReadFromDat()
-    {
-        try
-        {
-            string cookiesDatPath = CookiesDatPath;
-            if (!File.Exists(cookiesDatPath))
-            {
-                return null;
-            }
-            using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllText(cookiesDatPath));
-            if (!jsonDocument.RootElement.TryGetProperty("CookiesData", out var value))
-            {
-                return null;
-            }
-            string? text = value.GetString();
-            if (string.IsNullOrEmpty(text))
-            {
-                return null;
-            }
-            byte[] bytes = ProtectedData.Unprotect(Convert.FromBase64String(text), null, DataProtectionScope.CurrentUser);
-            return Extract(Encoding.UTF8.GetString(bytes));
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine("RobloxCookie", "RobloxCookies.dat read failed: " + ex.Message);
-            return null;
-        }
     }
 
     private static string? ReadFromRegistry()

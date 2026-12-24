@@ -7220,6 +7220,9 @@ Wyślij ten plik osobie, która Ci pomaga. Dane osobowe, takie jak nazwa użytko
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Nie udało się zapisać tego logowania. Plik cookie może być nieprawidłowy lub wygasły.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Plik logowania Roblox jest chroniony lub używany przez inną aplikację. Zamknij inne programy uruchamiające Roblox i narzędzia do kont, a potem spróbuj ponownie.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Zapisano {0}</value>
   </data>

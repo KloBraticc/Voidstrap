@@ -6914,6 +6914,9 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ते साइन इन जतन केले जाऊ शकले नाही. कुकी अवैध किंवा कालबाह्य असू शकते.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox लॉगिन फाइल संरक्षित आहे किंवा दुसरे ॲप ती वापरत आहे. इतर Roblox लाँचर आणि खाते साधने बंद करा, नंतर पुन्हा प्रयत्न करा.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}जतन केले</value>
   </data>

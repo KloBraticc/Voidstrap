@@ -6914,6 +6914,9 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Níorbh fhéidir an síniú isteach sin a shábháil. Féadfaidh an fianán a bheith neamhbhailí nó imithe in éag.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Tá comhad logála isteach Roblox cosanta nó in úsáid ag aip eile. Dún tosaitheoirí Roblox agus uirlisí cuntais eile, ansin bain triail eile as.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Sábháilte {0}</value>
   </data>

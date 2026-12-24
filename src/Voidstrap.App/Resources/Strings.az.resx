@@ -6914,6 +6914,9 @@ Həmin faylı sizə kömək edənə göndərin. Kompüterinizin istifadəçi ad�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Həmin girişi saxlamaq mümkün olmadı. Kuki etibarsız və ya vaxtı keçmiş ola bilər.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox giriş faylı qorunur və ya başqa tətbiq tərəfindən istifadə olunur. Digər Roblox başladıcılarını və hesab alətlərini bağlayıb yenidən cəhd edin.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}saxlandı</value>
   </data>

@@ -6914,6 +6914,9 @@ Send den fil til den, der hjælper dig. Personlige detaljer som dit computerbrug
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Det log ind kunne ikke gemmes. Cookien kan være ugyldig eller udløbet.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox-loginfilen er beskyttet eller i brug af en anden app. Luk andre Roblox-startprogrammer og kontoværktøjer, og prøv igen.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Gemt {0}</value>
   </data>

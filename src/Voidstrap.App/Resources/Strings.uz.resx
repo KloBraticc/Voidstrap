@@ -6914,6 +6914,9 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Hisobga kirishni saqlab bo‘lmadi. Cookie yaroqsiz yoki muddati o'tgan bo'lishi mumkin.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox kirish fayli himoyalangan yoki boshqa ilova undan foydalanmoqda. Boshqa Roblox ishga tushirgichlari va hisob vositalarini yopib, qayta urinib ko‘ring.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}saqlangan</value>
   </data>

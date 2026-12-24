@@ -6914,6 +6914,9 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Бул кирүү сакталбай койду. Cookie жараксыз же мөөнөтү өтүп кеткен болушу мүмкүн.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox кирүү файлы корголгон же башка колдонмо колдонуп жатат. Башка Roblox иштеткичтерин жана аккаунт куралдарын жаап, кайра аракет кылыңыз.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Сакталган {0}</value>
   </data>

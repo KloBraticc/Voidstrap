@@ -6914,6 +6914,9 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ആ സൈൻ ഇൻ സംരക്ഷിക്കാനായില്ല. കുക്കി അസാധുവായിരിക്കാം അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടതാകാം.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox ലോഗിൻ ഫയൽ പരിരക്ഷിതമാണ് അല്ലെങ്കിൽ മറ്റൊരു ആപ്പ് ഉപയോഗിക്കുന്നു. മറ്റ് Roblox ലോഞ്ചറുകളും അക്കൗണ്ട് ടൂളുകളും അടച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}സംരക്ഷിച്ചു</value>
   </data>

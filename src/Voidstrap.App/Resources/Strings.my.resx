@@ -6914,6 +6914,9 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ထိုအကောင့်ဝင်ခြင်းကို မသိမ်းဆည်းနိုင်ပါ။ ကွက်ကီးသည် မမှန်ကန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားနိုင်သည်။</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox အကောင့်ဝင်ရောက်မှုဖိုင်ကို ကာကွယ်ထားသည် သို့မဟုတ် အခြားအက်ပ်က အသုံးပြုနေသည်။ အခြား Roblox ဖွင့်စက်များနှင့် အကောင့်ကိရိယာများကို ပိတ်ပြီး ထပ်ကြိုးစားပါ။</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}ကို သိမ်းဆည်းထားသည်။</value>
   </data>

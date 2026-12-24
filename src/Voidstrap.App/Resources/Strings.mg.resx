@@ -6908,6 +6908,9 @@ Alefaso any amin'izay manampy anao io rakitra io. Ny antsipirian'ny tena manokan
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Tsy voavonjy io fidirana io. Mety tsy mety na lany daty ny cookie.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Voaaro na ampiasain'ny rindranasa hafa ny rakitra fidirana Roblox. Akatony ny mpandefa Roblox sy ny fitaovana kaonty hafa, dia andramo indray.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Voatahiry {0}</value>
   </data>

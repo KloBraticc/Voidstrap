@@ -218,7 +218,7 @@ public partial class GameAccountBar : UserControl
         {
             if (target.Expired)
             {
-                Frontend.ShowMessageBox(Strings.Accounts_Expired, MessageBoxImage.Warning);
+                Frontend.ShowMessageBox(Strings.Accounts_ExpiredDetail, MessageBoxImage.Warning);
                 Revert(previous);
                 return;
             }
@@ -233,8 +233,8 @@ public partial class GameAccountBar : UserControl
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The account switch failed: " + ex.Message);
-            Frontend.ShowMessageBox(ex is FileNotFoundException ? Strings.Accounts_MissingLogin : ex.Message, MessageBoxImage.Warning);
+            App.Logger.WriteLine(LOG_IDENT, "The account switch failed: " + ex);
+            Frontend.ShowMessageBox(AccountException.Describe(ex), MessageBoxImage.Warning);
             Revert(previous);
         }
         finally

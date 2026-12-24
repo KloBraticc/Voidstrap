@@ -6914,6 +6914,9 @@ roralňyşlyk: {0}</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Şol ýazgyny ýazdyryp bolmady. Gutapjyk nädogry ýa-da möhleti gutaryp biler.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox giriş faýly goralýar ýa-da başga programma tarapyndan ulanylýar. Beýleki Roblox işledijilerini we hasap gurallaryny ýapyp, täzeden synanyşyň.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Saklanan {0}</value>
   </data>

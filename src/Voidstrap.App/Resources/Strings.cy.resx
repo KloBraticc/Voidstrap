@@ -6914,6 +6914,9 @@ Anfonwch y ffeil honno at bwy bynnag sy'n eich helpu. Cafodd manylion personol f
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ni ellid cadw'r mewngofnodi hwnnw. Gall y cwci fod yn annilys neu wedi dod i ben.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Mae ffeil mewngofnodi Roblox wedi'i diogelu neu'n cael ei defnyddio gan ap arall. Caewch lanswyr Roblox ac offer cyfrifon eraill, yna rhowch gynnig arall arni.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Wedi cadw {0}</value>
   </data>

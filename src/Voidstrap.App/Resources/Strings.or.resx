@@ -6914,6 +6914,9 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ସେହି ସାଇନ୍ ଇନ୍ ସଞ୍ଚୟ ହୋଇପାରିଲା ନାହିଁ | କୁକି ଅବୈଧ କିମ୍ବା ମିଆଦ ପୂର୍ଣ୍ଣ ହୋଇପାରେ |</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox ଲଗଇନ ଫାଇଲ ସୁରକ୍ଷିତ ଅଛି କିମ୍ବା ଅନ୍ୟ ଏକ ଆପ ଏହାକୁ ବ୍ୟବହାର କରୁଛି। ଅନ୍ୟ Roblox ଲଞ୍ଚର ଏବଂ ଆକାଉଣ୍ଟ ଟୁଲ ବନ୍ଦ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}ସଞ୍ଚୟ ହୋଇଛି |</value>
   </data>

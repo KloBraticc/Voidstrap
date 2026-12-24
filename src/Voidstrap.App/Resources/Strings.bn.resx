@@ -6914,6 +6914,9 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>সেই সাইন ইন সংরক্ষণ করা যায়নি৷ কুকি অবৈধ বা মেয়াদ উত্তীর্ণ হতে পারে.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox লগইন ফাইলটি সুরক্ষিত অথবা অন্য কোনো অ্যাপ ব্যবহার করছে। অন্য Roblox লঞ্চার ও অ্যাকাউন্ট টুল বন্ধ করে আবার চেষ্টা করুন।</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>সংরক্ষিত {0}</value>
   </data>

@@ -7220,6 +7220,9 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Không thể lưu lần đăng nhập đó. Cookie có thể không hợp lệ hoặc đã hết hạn.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Tệp đăng nhập Roblox đang được bảo vệ hoặc đang được ứng dụng khác sử dụng. Hãy đóng các trình khởi chạy Roblox và công cụ tài khoản khác rồi thử lại.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Đã lưu {0}</value>
   </data>

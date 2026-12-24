@@ -6914,6 +6914,9 @@
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η αποθήκευση αυτής της σύνδεσης. Το cookie μπορεί να μην είναι έγκυρο ή να έχει λήξει.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Το αρχείο σύνδεσης του Roblox είναι προστατευμένο ή χρησιμοποιείται από άλλη εφαρμογή. Κλείστε τα άλλα προγράμματα εκκίνησης του Roblox και τα εργαλεία λογαριασμών και δοκιμάστε ξανά.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Αποθηκεύτηκε το {0}</value>
   </data>

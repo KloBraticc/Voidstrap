@@ -7220,6 +7220,9 @@ Envía ese archivo a quien te esté ayudando. Se eliminaron de él los datos per
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>No se pudo guardar ese inicio de sesión. Puede que la cookie no sea válida o haya caducado.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>El archivo de inicio de sesión de Roblox está protegido o lo está usando otra aplicación. Cierra los demás lanzadores de Roblox y herramientas de cuentas e inténtalo de nuevo.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} guardada</value>
   </data>

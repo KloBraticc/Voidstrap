@@ -6914,6 +6914,9 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>وہ سائن ان محفوظ نہیں ہو سکا۔ کوکی غلط یا ختم ہو سکتی ہے۔</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox کی لاگ ان فائل محفوظ ہے یا کوئی دوسری ایپ اسے استعمال کر رہی ہے۔ دوسرے Roblox لانچر اور اکاؤنٹ ٹولز بند کریں، پھر دوبارہ کوشش کریں۔</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>محفوظ شدہ {0}</value>
   </data>

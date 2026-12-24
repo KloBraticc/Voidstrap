@@ -6914,6 +6914,9 @@ Saatke see fail sellele, kes teid aitab. Isikuandmed, nagu teie arvuti kasutajan
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Seda sisselogimist ei õnnestunud salvestada. Küpsis võib olla kehtetu või aegunud.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Robloxi sisselogimisfail on kaitstud või seda kasutab teine rakendus. Sulge teised Robloxi käivitajad ja kontotööriistad ning proovi uuesti.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Salvestatud {0}</value>
   </data>

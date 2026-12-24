@@ -6914,6 +6914,9 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>वह साइन इन सहेजा नहीं जा सका. कुकी अमान्य या समाप्त हो सकती है.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox लॉगिन फ़ाइल सुरक्षित है या कोई दूसरा ऐप उसका उपयोग कर रहा है। दूसरे Roblox लॉन्चर और अकाउंट टूल बंद करें, फिर दोबारा कोशिश करें।</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}सहेजा गया</value>
   </data>

@@ -6914,6 +6914,9 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>بۇ تىزىمنى ساقلىغىلى بولمىدى. ساقلانما ئىناۋەتسىز ياكى ۋاقتى ئۆتكەن بولۇشى مۇمكىن.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox كىرىش ھۆججىتى قوغدالغان ياكى باشقا ئەپ ئىشلىتىۋاتىدۇ. باشقا Roblox قوزغاتقۇچلىرى ۋە ھېسابات قوراللىرىنى تاقاپ، قايتا سىناڭ.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}نى ساقلىدى</value>
   </data>

@@ -6908,6 +6908,9 @@ U dir faylkaas cid kasta oo ku caawinaysa. Faahfaahinta gaarka ah sida magaca is
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Calaamadaas lama badbaadin karo Buskugu waxa uu noqon karaa mid khaldan ama dhacay</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Faylka gelitaanka Roblox waa la ilaaliyay ama app kale ayaa isticmaalaya. Xir bilaabayaasha kale ee Roblox iyo qalabka akoonnada, ka dibna isku day mar kale.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>La kaydiyay {0}</value>
   </data>

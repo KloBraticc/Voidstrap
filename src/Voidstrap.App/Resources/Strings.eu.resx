@@ -6914,6 +6914,9 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ezin izan da gorde saio-hasiera hori. Baliteke cookiea baliogabea izatea edo iraungita egotea.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox-eko saio-hasierako fitxategia babestuta dago edo beste aplikazio batek darabil. Itxi beste Roblox abiarazleak eta kontu-tresnak, eta saiatu berriro.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} gordeta</value>
   </data>

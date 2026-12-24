@@ -7219,6 +7219,9 @@ Skicka filen till den som hjälper dig. Personliga uppgifter som datorns använd
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Inloggningen kunde inte sparas. Cookien kan vara ogiltig eller ha gått ut.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox inloggningsfil är skyddad eller används av en annan app. Stäng andra Roblox-startprogram och kontoverktyg och försök igen.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} sparat</value>
   </data>

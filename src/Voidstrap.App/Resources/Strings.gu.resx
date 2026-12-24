@@ -6914,6 +6914,9 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>તે સાઇન ઇન સાચવી શકાયું નથી. કૂકી અમાન્ય અથવા સમાપ્ત થઈ શકે છે.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox લૉગિન ફાઇલ સુરક્ષિત છે અથવા બીજી ઍપ તેનો ઉપયોગ કરી રહી છે. અન્ય Roblox લૉન્ચર અને એકાઉન્ટ ટૂલ્સ બંધ કરો, પછી ફરી પ્રયાસ કરો.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>સાચવેલ {0}</value>
   </data>

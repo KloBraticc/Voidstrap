@@ -6914,6 +6914,9 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Այդ մուտքը չհաջողվեց պահել: Թխուկը կարող է անվավեր կամ ժամկետանց լինել:</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox-ի մուտքի ֆայլը պաշտպանված է կամ օգտագործվում է այլ հավելվածի կողմից։ Փակեք Roblox-ի մյուս գործարկիչներն ու հաշիվների գործիքները և նորից փորձեք։</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Պահված {0}</value>
   </data>

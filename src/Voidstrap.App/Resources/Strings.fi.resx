@@ -7220,6 +7220,9 @@ Lähetä tiedosto sille, joka auttaa sinua. Henkilötiedot, kuten tietokoneesi k
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Kirjautumista ei voitu tallentaa. Eväste voi olla virheellinen tai vanhentunut.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Robloxin kirjautumistiedosto on suojattu tai toisen sovelluksen käytössä. Sulje muut Roblox-käynnistimet ja tilityökalut ja yritä uudelleen.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} tallennettu</value>
   </data>

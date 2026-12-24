@@ -1,11 +1,14 @@
-using System;
-using System.IO;
-using System.Linq;
+using System.Security.AccessControl;
+using System.Security.Principal;
 
 namespace Voidstrap.Utility;
 
 internal static class Filesystem
 {
+    private const int ReplaceAttempts = 6;
+
+    private static readonly TimeSpan ReplaceRetryDelay = TimeSpan.FromMilliseconds(150);
+
     internal static long GetFreeDiskSpace(string path)
     {
         DriveInfo[] drives = DriveInfo.GetDrives();
@@ -55,6 +58,97 @@ internal static class Filesystem
         }
         AssertWritable(filePath);
         File.Delete(filePath);
+    }
+
+    internal static byte[] ReadSharedBytes(string filePath)
+    {
+        using FileStream stream = new(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using MemoryStream contents = new();
+        stream.CopyTo(contents);
+        return contents.ToArray();
+    }
+
+    internal static async Task ReplacePrivateFileAsync(string filePath, byte[] contents)
+    {
+        const string LOG_IDENT = "Filesystem::ReplacePrivateFileAsync";
+        Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+        string temporary = filePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            using (FileStream stream = new(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                if (!OperatingSystem.IsWindows())
+                    File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                stream.Write(contents);
+                stream.Flush(true);
+            }
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    AssertWritable(filePath);
+                    File.Move(temporary, filePath, true);
+                    return;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    if (attempt == ReplaceAttempts)
+                    {
+                        if (!TryOverwriteInPlace(filePath, contents))
+                            throw;
+                        App.Logger?.WriteLine(LOG_IDENT, "Another app keeps " + Path.GetFileName(filePath) + " open, so it was updated in place");
+                        return;
+                    }
+                }
+                await Task.Delay(ReplaceRetryDelay).ConfigureAwait(false);
+            }
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
+    }
+
+    private static bool TryOverwriteInPlace(string filePath, byte[] contents)
+    {
+        try
+        {
+            using FileStream stream = new(filePath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
+            stream.Write(contents);
+            stream.SetLength(contents.Length);
+            stream.Flush(true);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
+    internal static void RemoveDenyRules(string filePath)
+    {
+        const string LOG_IDENT = "Filesystem::RemoveDenyRules";
+        if (!OperatingSystem.IsWindows() || !File.Exists(filePath))
+            return;
+        try
+        {
+            FileInfo file = new(filePath);
+            FileSecurity security = file.GetAccessControl(AccessControlSections.Access);
+            List<FileSystemAccessRule> denied = security.GetAccessRules(true, false, typeof(SecurityIdentifier))
+                .OfType<FileSystemAccessRule>()
+                .Where(static rule => rule.AccessControlType == AccessControlType.Deny)
+                .ToList();
+            if (denied.Count == 0)
+                return;
+            foreach (FileSystemAccessRule rule in denied)
+                security.RemoveAccessRuleSpecific(rule);
+            file.SetAccessControl(security);
+            App.Logger?.WriteLine(LOG_IDENT, "Removed " + denied.Count + " blocking permission(s) from " + Path.GetFileName(filePath));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PrivilegeNotHeldException)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "The permissions of " + Path.GetFileName(filePath) + " could not be repaired: " + ex.Message);
+        }
     }
 
     private static void AssertWritable(string filePath)
@@ -113,7 +207,7 @@ internal static class Filesystem
         {
             App.Logger.WriteLine("Filesystem::DeleteDirectoryRobust", "Bulk delete failed, removing file by file: " + ex.Message);
         }
-        System.Collections.Generic.List<string> stubborn = new System.Collections.Generic.List<string>();
+        List<string> stubborn = new List<string>();
         foreach (string file in Directory.EnumerateFiles(directoryPath, "*", SearchOption.AllDirectories))
         {
             if (!TryDeleteFile(file))
@@ -123,7 +217,7 @@ internal static class Filesystem
         }
         if (stubborn.Count > 0)
         {
-            System.Threading.Thread.Sleep(400);
+            Thread.Sleep(400);
             stubborn.RemoveAll(TryDeleteFile);
         }
         if (stubborn.Count > 0)
@@ -195,7 +289,7 @@ internal static class Filesystem
                 {
                     return false;
                 }
-                System.Threading.Thread.Sleep(150);
+                Thread.Sleep(150);
             }
         }
         return false;

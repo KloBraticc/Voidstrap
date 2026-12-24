@@ -6914,6 +6914,9 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Aquest inici de sessió no s'ha pogut desar. La galeta pot ser invàlida o caducada.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>El fitxer d'inici de sessió de Roblox està protegit o l'està utilitzant una altra aplicació. Tanca els altres llançadors de Roblox i les eines de comptes i torna-ho a provar.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} desat</value>
   </data>

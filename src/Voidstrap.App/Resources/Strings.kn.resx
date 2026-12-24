@@ -6914,6 +6914,9 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ಆ ಸೈನ್ ಇನ್ ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಕುಕೀ ಅಮಾನ್ಯವಾಗಿರಬಹುದು ಅಥವಾ ಅವಧಿ ಮೀರಿರಬಹುದು.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox ಲಾಗಿನ್ ಫೈಲ್ ರಕ್ಷಿತವಾಗಿದೆ ಅಥವಾ ಬೇರೆ ಆ್ಯಪ್ ಅದನ್ನು ಬಳಸುತ್ತಿದೆ. ಇತರ Roblox ಲಾಂಚರ್‌ಗಳು ಮತ್ತು ಖಾತೆ ಪರಿಕರಗಳನ್ನು ಮುಚ್ಚಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}ಅನ್ನು ಉಳಿಸಲಾಗಿದೆ</value>
   </data>

@@ -7220,6 +7220,9 @@
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>تعذّر حفظ تسجيل الدخول هذا. قد يكون ملف تعريف الارتباط غير صالح أو منتهي الصلاحية.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>ملف تسجيل الدخول إلى Roblox محمي أو قيد الاستخدام من تطبيق آخر. أغلق مشغّلات Roblox وأدوات الحسابات الأخرى، ثم حاول مرة أخرى.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>تم حفظ {0}</value>
   </data>

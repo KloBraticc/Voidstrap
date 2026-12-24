@@ -6908,6 +6908,9 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Iwọle yẹn ko le wa ni fipamọ. Kuki naa le jẹ alaiṣe tabi ti pari.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Fáìlì ìwọlé Roblox wà lábẹ́ ààbò tàbí ohun èlò mìíràn ń lò ó. Pa àwọn olùfilọ́lẹ̀ Roblox àti irinṣẹ́ àkáǹtì mìíràn, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kansi.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Ti fipamọ {0}</value>
   </data>

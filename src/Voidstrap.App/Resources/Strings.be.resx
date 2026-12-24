@@ -6914,6 +6914,9 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Не ўдалося захаваць гэты ўваход. Файл cookie можа быць несапраўдным або пратэрмінаваным.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Файл уваходу Roblox абаронены або выкарыстоўваецца іншай праграмай. Закрыйце іншыя праграмы запуску Roblox і інструменты для ўліковых запісаў і паспрабуйце яшчэ раз.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Захаваны {0}</value>
   </data>

@@ -6914,6 +6914,9 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Urwo rwandiko ntirushobora gukizwa. Kuki ishobora kuba itemewe cyangwa yarangiye.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Dosiye yo kwinjira ya Roblox irarinzwe cyangwa irimo gukoreshwa n'indi porogaramu. Funga izindi porogaramu zitangiza Roblox n'ibikoresho bya konti, hanyuma wongere ugerageze.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Yakijijwe {0}</value>
   </data>

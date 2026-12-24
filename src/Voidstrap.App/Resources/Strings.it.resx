@@ -7220,6 +7220,9 @@ Invia questo file a chi ti sta aiutando. I dati personali, come il nome utente d
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Impossibile salvare questo accesso. Il cookie potrebbe non essere valido o essere scaduto.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Il file di accesso di Roblox è protetto o in uso da un'altra app. Chiudi gli altri launcher di Roblox e gli strumenti per gli account, poi riprova.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} salvato</value>
   </data>

@@ -6914,6 +6914,9 @@ Schéckt dës Datei un wien Iech hëlleft. Perséinlech Detailer wéi Äre Compu
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Dat Zeechen an konnt net gespäichert ginn. De Cookie kann ongëlteg oder ofgelaaf sinn.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>D'Roblox-Umeldungsdatei ass geschützt oder gëtt vun enger anerer App benotzt. Maach aner Roblox-Launcheren a Konto-Tools zou a probéier et nach eng Kéier.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Gespäichert {0}</value>
   </data>

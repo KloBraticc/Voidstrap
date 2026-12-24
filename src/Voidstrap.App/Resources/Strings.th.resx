@@ -7220,6 +7220,9 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ไม่สามารถบันทึกการลงชื่อเข้าใช้นี้ได้ คุกกี้อาจไม่ถูกต้องหรือหมดอายุแล้ว</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>ไฟล์เข้าสู่ระบบ Roblox ถูกป้องกันหรือแอปอื่นกำลังใช้งานอยู่ ปิดตัวเปิด Roblox และเครื่องมือบัญชีอื่น แล้วลองอีกครั้ง</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>บันทึก {0} แล้ว</value>
   </data>

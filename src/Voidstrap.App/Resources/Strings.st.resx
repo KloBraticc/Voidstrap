@@ -6908,6 +6908,9 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ho kena hoo ho ne ho sitoa ho bolokeha. Ho ka etsahala hore cookie ha e sebetse kapa e feletsoe ke nako.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Faele ya ho kena ya Roblox e sireleditswe kapa e sebediswa ke app e nngwe. Kwala diqadisi tse ding tsa Roblox le disebediswa tsa diakhaonto, ebe o leka hape.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>E bolokiloe {0}</value>
   </data>

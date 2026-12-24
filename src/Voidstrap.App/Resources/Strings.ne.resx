@@ -6914,6 +6914,9 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>त्यो साइन इन सुरक्षित गर्न सकिएन। कुकी अवैध वा म्याद सकिएको हुन सक्छ।</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox लगइन फाइल सुरक्षित छ वा अर्को एपले प्रयोग गरिरहेको छ। अन्य Roblox लन्चर र खाता उपकरणहरू बन्द गरेर फेरि प्रयास गर्नुहोस्।</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>सुरक्षित {0}</value>
   </data>

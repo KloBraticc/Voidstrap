@@ -6914,6 +6914,9 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Энэ нэвтрэлтийг хадгалж чадсангүй. Күүки хүчингүй эсвэл хугацаа нь дууссан байж магадгүй.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox-ын нэвтрэх файл хамгаалагдсан эсвэл өөр апп ашиглаж байна. Бусад Roblox эхлүүлэгч болон бүртгэлийн хэрэгслийг хаагаад дахин оролдоно уу.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}хадгалагдсан</value>
   </data>

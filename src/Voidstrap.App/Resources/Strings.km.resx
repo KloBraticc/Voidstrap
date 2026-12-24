@@ -6914,6 +6914,9 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ការចូលនោះមិនអាចត្រូវបានរក្សាទុកទេ។ ខូគីអាចមិនត្រឹមត្រូវ ឬផុតកំណត់។</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>ឯកសារចូលគណនី Roblox ត្រូវបានការពារ ឬកំពុងប្រើដោយកម្មវិធីផ្សេង។ សូមបិទកម្មវិធីបើកដំណើរការ Roblox និងឧបករណ៍គណនីផ្សេងទៀត រួចព្យាយាមម្ដងទៀត។</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>បានរក្សាទុក {0}</value>
   </data>

@@ -6914,6 +6914,9 @@ Ibgħat dak il-fajl lil min qed jgħinek. Dettalji personali bħall-isem tal-ute
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Dak is-sinjal ma setax jiġi salvat. Il-cookie tista’ tkun invalida jew skaduta.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Il-fajl tad-dħul ta' Roblox huwa protett jew qed jintuża minn app oħra. Agħlaq il-lanċjaturi l-oħra ta' Roblox u l-għodod tal-kontijiet, imbagħad erġa' pprova.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Salvat {0}</value>
   </data>

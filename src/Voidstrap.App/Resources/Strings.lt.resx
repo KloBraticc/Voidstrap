@@ -7220,6 +7220,9 @@ Nusiųskite šį failą tam, kas jums padeda. Asmeniniai duomenys, pavyzdžiui, 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Šio prisijungimo išsaugoti nepavyko. Slapukas gali būti netinkamas arba pasibaigęs.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox prisijungimo failas yra apsaugotas arba jį naudoja kita programa. Uždarykite kitas Roblox paleidimo programas ir paskyrų įrankius, tada bandykite dar kartą.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} išsaugota</value>
   </data>

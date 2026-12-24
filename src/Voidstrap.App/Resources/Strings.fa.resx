@@ -7220,6 +7220,9 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>این ورود ذخیره نشد. ممکن است کوکی نامعتبر یا منقضی باشد.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>فایل ورود Roblox محافظت‌شده است یا برنامه دیگری از آن استفاده می‌کند. سایر اجراکننده‌های Roblox و ابزارهای حساب را ببندید و دوباره تلاش کنید.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} ذخیره شد</value>
   </data>

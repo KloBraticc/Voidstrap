@@ -6980,6 +6980,9 @@ Send that file to whoever is helping you. Personal details like your computer us
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>That sign in could not be saved. The cookie may be invalid or expired.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>The Roblox login file is protected or in use by another app. Close other Roblox launchers and account tools, then try again.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Saved {0}</value>
   </data>

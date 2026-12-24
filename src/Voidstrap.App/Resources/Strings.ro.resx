@@ -7220,6 +7220,9 @@ Trimite acest fișier persoanei care te ajută. Datele personale, cum ar fi nume
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Conectarea nu a putut fi salvată. Cookie-ul poate fi invalid sau expirat.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Fișierul de conectare Roblox este protejat sau folosit de altă aplicație. Închide celelalte lansatoare Roblox și instrumente pentru conturi, apoi încearcă din nou.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} salvat</value>
   </data>

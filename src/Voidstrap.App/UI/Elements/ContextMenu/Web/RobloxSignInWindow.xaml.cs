@@ -1,23 +1,20 @@
-using System;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 using Voidstrap.Integrations;
-using Voidstrap.Resources;
-using Voidstrap.UI;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
 public partial class RobloxSignInWindow
 {
-    private const string LogIdent = "RobloxSignIn";
-
     private const string LoginUrl = "https://www.roblox.com/login";
 
     private const string SignUpUrl = "https://www.roblox.com/signup";
+
+    private const int ProfileDeleteAttempts = 10;
+
+    private static readonly TimeSpan ProfileDeleteRetryDelay = TimeSpan.FromSeconds(1);
 
     private readonly DispatcherTimer _pollTimer;
 
@@ -55,6 +52,7 @@ public partial class RobloxSignInWindow
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
+        const string LOG_IDENT = "RobloxSignInWindow::OnLoaded";
         Loaded -= OnLoaded;
         try
         {
@@ -74,7 +72,7 @@ public partial class RobloxSignInWindow
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The sign in browser could not start: " + ex.Message);
+            App.Logger?.WriteLine(LOG_IDENT, "The sign in browser could not start: " + ex.Message);
             StatusText.Text = Strings.Accounts_SignIn_BrowserFailed;
         }
     }
@@ -107,6 +105,7 @@ public partial class RobloxSignInWindow
 
     private async Task CheckCookieAsync()
     {
+        const string LOG_IDENT = "RobloxSignInWindow::CheckCookieAsync";
         if (_checking || _closed || _core == null)
             return;
         _checking = true;
@@ -122,12 +121,12 @@ public partial class RobloxSignInWindow
                 return;
             _pollTimer.Stop();
             Cookie = value;
-            App.Logger?.WriteLine(LogIdent, "Captured a Roblox sign in from the browser");
+            App.Logger?.WriteLine(LOG_IDENT, "Captured a Roblox sign in from the browser");
             Close();
         }
-        catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
+        catch (Exception ex) when (ex is InvalidOperationException or COMException)
         {
-            App.Logger?.WriteLine(LogIdent, "The sign in cookie check failed: " + ex.Message);
+            App.Logger?.WriteLine(LOG_IDENT, "The sign in cookie check failed: " + ex.Message);
         }
         finally
         {
@@ -150,12 +149,19 @@ public partial class RobloxSignInWindow
             {
                 _core.CookieManager.DeleteAllCookies();
             }
-            catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
+            catch (Exception ex) when (ex is InvalidOperationException or COMException)
             {
             }
             _core = null;
         }
         WebView.Dispose();
+        _ = DeleteProfileAfterCloseAsync(_dataFolder);
+    }
+
+    private static async Task DeleteProfileAfterCloseAsync(string folder)
+    {
+        for (int attempt = 0; attempt < ProfileDeleteAttempts && !TryDeleteProfile(folder); attempt++)
+            await Task.Delay(ProfileDeleteRetryDelay).ConfigureAwait(false);
     }
 
     private static void DeleteStaleProfiles(string root)
@@ -163,14 +169,20 @@ public partial class RobloxSignInWindow
         if (!Directory.Exists(root))
             return;
         foreach (string folder in Directory.EnumerateDirectories(root))
+            TryDeleteProfile(folder);
+    }
+
+    private static bool TryDeleteProfile(string folder)
+    {
+        try
         {
-            try
-            {
+            if (Directory.Exists(folder))
                 Directory.Delete(folder, true);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-            }
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
         }
     }
 }

@@ -6914,6 +6914,9 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ਉਸ ਸਾਈਨ ਇਨ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਕੂਕੀ ਅਵੈਧ ਜਾਂ ਮਿਆਦ ਪੁੱਗ ਸਕਦੀ ਹੈ।</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox ਲੌਗਇਨ ਫ਼ਾਈਲ ਸੁਰੱਖਿਅਤ ਹੈ ਜਾਂ ਕੋਈ ਹੋਰ ਐਪ ਇਸਨੂੰ ਵਰਤ ਰਹੀ ਹੈ। ਹੋਰ Roblox ਲਾਂਚਰ ਅਤੇ ਖਾਤਾ ਟੂਲ ਬੰਦ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>ਸੁਰੱਖਿਅਤ ਕੀਤਾ {0}</value>
   </data>

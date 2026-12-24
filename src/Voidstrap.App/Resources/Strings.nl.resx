@@ -7220,6 +7220,9 @@ Stuur dat bestand naar degene die je helpt. Persoonlijke gegevens zoals de gebru
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Die login kon niet worden opgeslagen. De cookie is mogelijk ongeldig of verlopen.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Het inlogbestand van Roblox is beveiligd of wordt door een andere app gebruikt. Sluit andere Roblox-launchers en accounttools en probeer het opnieuw.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} opgeslagen</value>
   </data>

@@ -6914,6 +6914,9 @@ Thumela loo fayile kuye nabani na okuncedayo. Iinkcukacha zomntu ezifana negama 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Olo kungena akukwazanga kugcinwa. Ikuki isenokungasebenzi okanye iphelelwe lixesha.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Ifayile yokungena ye-Roblox ikhuselwe okanye isetyenziswa yenye i-app. Vala ezinye iziqalisi ze-Roblox nezixhobo zeeakhawunti, uze uzame kwakhona.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Igciniwe i- {0}</value>
   </data>

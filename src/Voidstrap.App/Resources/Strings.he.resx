@@ -6908,6 +6908,9 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>לא ניתן היה לשמור את הכניסה הזו. קובץ ה-cookie עשוי להיות לא חוקי או שפג תוקפו.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>קובץ ההתחברות של Roblox מוגן או נמצא בשימוש של אפליקציה אחרת. סגרו משגרי Roblox וכלי חשבונות אחרים ונסו שוב.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>נשמר {0}</value>
   </data>

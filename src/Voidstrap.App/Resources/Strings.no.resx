@@ -6914,6 +6914,9 @@ Send den filen til den som hjelper deg. Personlige detaljer som datamaskinens br
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Den påloggingen kunne ikke lagres. Informasjonskapselen kan være ugyldig eller utløpt.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox-innloggingsfilen er beskyttet eller i bruk av en annen app. Lukk andre Roblox-startprogrammer og kontoverktøy, og prøv igjen.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Lagret {0}</value>
   </data>

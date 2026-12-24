@@ -6914,6 +6914,9 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>To prijavljivanje nije bilo moguće sačuvati. Kolačić može biti nevažeći ili istekao.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Datoteka za prijavu u Roblox je zaštićena ili je koristi druga aplikacija. Zatvori druge Roblox pokretače i alate za račune, pa pokušaj ponovo.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Sačuvan {0}</value>
   </data>

@@ -7893,7 +7893,7 @@ internal static class WindowAudit
             bool loginWritten = Voidstrap.Integrations.RobloxCookie.WriteLoginFile("sample-login", null, login);
             if (!loginWritten)
                 throw new InvalidOperationException("The synthetic login could not be written");
-            SavedAccounts.CopyLoginFile(login, backup);
+            SavedAccounts.CopyLoginFileAsync(login, backup).GetAwaiter().GetResult();
             if (Voidstrap.Integrations.RobloxCookie.ExtractCookieFromDat(backup) != "sample-login")
                 throw new InvalidOperationException("The copied login could not be read");
 

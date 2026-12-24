@@ -6914,6 +6914,9 @@ Envía ese ficheiro a quen te estea axudando. Os datos persoais como o nome de u
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Non se puido gardar ese inicio de sesión. A cookie pode non ser válida ou caducar.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>O ficheiro de inicio de sesión de Roblox está protexido ou está a usalo outra aplicación. Pecha os outros lanzadores de Roblox e ferramentas de contas e téntao de novo.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} gardado</value>
   </data>

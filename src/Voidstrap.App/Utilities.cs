@@ -2,7 +2,6 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
-using System.Security.AccessControl;
 using System.Threading;
 using Voidstrap.AppData;
 using Voidstrap.Enums;
@@ -208,24 +207,6 @@ public static class Utilities
                 process?.Dispose();
             }
             catch { }
-        }
-    }
-
-    public static void RemoveTeleportFix()
-    {
-        string identity = Environment.UserDomainName + "\\" + Environment.UserName;
-        try
-        {
-            FileInfo fileInfo = new FileInfo(App.RobloxCookiesFilePath);
-            FileSecurity accessControl = fileInfo.GetAccessControl();
-            accessControl.RemoveAccessRule(new FileSystemAccessRule(identity, FileSystemRights.Read, AccessControlType.Deny));
-            accessControl.RemoveAccessRule(new FileSystemAccessRule(identity, FileSystemRights.Write, AccessControlType.Allow));
-            fileInfo.SetAccessControl(accessControl);
-            App.Logger.WriteLine("Utilities::RemoveTeleportFix", "Successfully removed teleport fix");
-        }
-        catch (Exception exception)
-        {
-            Frontend.ShowExceptionDialog(exception);
         }
     }
 

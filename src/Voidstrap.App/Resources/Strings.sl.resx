@@ -6914,6 +6914,9 @@ Pošlji to datoteko tistemu, ki ti pomaga. Osebni podatki, kot so uporabniško i
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Te prijave ni bilo mogoče shraniti. Piškotek je lahko neveljaven ali potekel.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Prijavna datoteka za Roblox je zaščitena ali jo uporablja druga aplikacija. Zapri druge zaganjalnike za Roblox in orodja za račune ter poskusi znova.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Shranjen {0}</value>
   </data>

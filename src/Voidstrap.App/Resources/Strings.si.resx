@@ -6914,6 +6914,9 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>එම පුරනය සුරැකිය නොහැකි විය. කුකිය අවලංගු හෝ කල් ඉකුත් විය හැක.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox පුරනය වීමේ ගොනුව ආරක්ෂිතයි, නැතහොත් වෙනත් යෙදුමක් එය භාවිත කරයි. වෙනත් Roblox දියත්කරණ සහ ගිණුම් මෙවලම් වසා නැවත උත්සාහ කරන්න.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}සුරකින ලදී</value>
   </data>

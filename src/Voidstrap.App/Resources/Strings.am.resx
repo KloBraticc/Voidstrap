@@ -6914,6 +6914,9 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ያ መግቢያ ሊቀመጥ አልቻለም። ኩኪው ልክ ያልሆነ ወይም ጊዜው ያለፈበት ሊሆን ይችላል።</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>የRoblox መግቢያ ፋይል የተጠበቀ ነው ወይም በሌላ መተግበሪያ እየተጠቀመበት ነው። ሌሎች የRoblox ማስጀመሪያዎችን እና የመለያ መሣሪያዎችን ዝጋና እንደገና ሞክር።</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}ተቀምጧል</value>
   </data>

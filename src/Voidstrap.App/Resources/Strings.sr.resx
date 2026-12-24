@@ -6914,6 +6914,9 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>То пријављивање није могло да се сачува. Колачић је можда неважећи или истекао.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Датотека за пријаву на Roblox је заштићена или је користи друга апликација. Затвори друге покретаче за Roblox и алатке за налоге, па покушај поново.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Сачувано {0}</value>
   </data>

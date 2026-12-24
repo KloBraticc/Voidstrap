@@ -7219,6 +7219,9 @@ Sende diese Datei an die Person, die dir hilft. Persönliche Daten wie dein Comp
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Diese Anmeldung konnte nicht gespeichert werden. Das Cookie ist möglicherweise ungültig oder abgelaufen.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Die Roblox-Anmeldedatei ist geschützt oder wird von einer anderen App verwendet. Schließe andere Roblox-Launcher und Konto-Tools und versuche es erneut.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} gespeichert</value>
   </data>

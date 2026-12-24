@@ -6914,6 +6914,9 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ఆ సైన్ ఇన్ సేవ్ చేయబడలేదు. కుక్కీ చెల్లదు లేదా గడువు ముగిసి ఉండవచ్చు.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox లాగిన్ ఫైల్ రక్షించబడింది లేదా మరో యాప్ దాన్ని ఉపయోగిస్తోంది. ఇతర Roblox లాంచర్‌లు, ఖాతా సాధనాలను మూసివేసి, మళ్లీ ప్రయత్నించండి.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}సేవ్ చేయబడింది</value>
   </data>

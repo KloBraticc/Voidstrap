@@ -7220,6 +7220,9 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>このサインインを保存できませんでした。Cookie が無効か期限切れの可能性があります。</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox のログインファイルが保護されているか、別のアプリで使用されています。ほかの Roblox ランチャーやアカウントツールを閉じてから、もう一度お試しください。</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} を保存しました</value>
   </data>

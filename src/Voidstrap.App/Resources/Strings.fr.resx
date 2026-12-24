@@ -7219,6 +7219,9 @@ Envoyez ce fichier à la personne qui vous aide. Les informations personnelles, 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Cette connexion n'a pas pu être enregistrée. Le cookie est peut-être invalide ou expiré.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Le fichier de connexion de Roblox est protégé ou utilisé par une autre application. Fermez les autres lanceurs Roblox et outils de comptes, puis réessayez.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} enregistré</value>
   </data>

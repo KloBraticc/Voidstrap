@@ -7220,6 +7220,9 @@ Pošalji tu datoteku osobi koja ti pomaže. Osobni podaci poput korisničkog ime
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ta se prijava nije mogla spremiti. Kolačić je možda nevažeći ili istekao.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Datoteka za prijavu u Roblox zaštićena je ili je koristi druga aplikacija. Zatvori druge pokretače Robloxa i alate za račune pa pokušaj ponovno.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} spremljen</value>
   </data>

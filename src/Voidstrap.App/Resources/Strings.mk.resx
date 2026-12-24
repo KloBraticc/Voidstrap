@@ -6914,6 +6914,9 @@ Voidstrap не можеше да запише во папката на рабо�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Пријавувањето не можеше да се зачува. Колачето може да е неважечко или истечено.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Датотеката за најава на Roblox е заштитена или ја користи друга апликација. Затворете ги другите стартувачи на Roblox и алатки за сметки, па обидете се повторно.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Зачуван {0}</value>
   </data>

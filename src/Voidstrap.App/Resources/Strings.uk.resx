@@ -7220,6 +7220,9 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Не вдалося зберегти цей вхід. Можливо, cookie недійсний або застарів.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Файл входу Roblox захищено або його використовує інша програма. Закрийте інші лаунчери Roblox та інструменти для облікових записів і спробуйте ще раз.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} збережено</value>
   </data>

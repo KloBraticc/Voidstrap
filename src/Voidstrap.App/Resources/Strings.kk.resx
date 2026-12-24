@@ -6914,6 +6914,9 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Бұл кіруді сақтау мүмкін болмады. Cookie жарамсыз немесе мерзімі өткен болуы мүмкін.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox кіру файлы қорғалған немесе оны басқа қолданба пайдаланып жатыр. Басқа Roblox іске қосқыштары мен аккаунт құралдарын жауып, қайталап көріңіз.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}сақталды</value>
   </data>

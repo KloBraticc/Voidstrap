@@ -7220,6 +7220,9 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>로그인을 저장할 수 없습니다. 쿠키가 잘못되었거나 만료되었을 수 있습니다.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox 로그인 파일이 보호되어 있거나 다른 앱에서 사용 중입니다. 다른 Roblox 실행기와 계정 도구를 닫은 후 다시 시도하십시오.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} 저장됨</value>
   </data>

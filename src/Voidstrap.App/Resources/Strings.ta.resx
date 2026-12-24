@@ -6914,6 +6914,9 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>அந்த உள்நுழைவைச் சேமிக்க முடியவில்லை. குக்கீ தவறானதாகவோ அல்லது காலாவதியாகவோ இருக்கலாம்.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox உள்நுழைவுக் கோப்பு பாதுகாக்கப்பட்டுள்ளது அல்லது வேறொரு செயலி அதைப் பயன்படுத்துகிறது. மற்ற Roblox துவக்கிகளையும் கணக்குக் கருவிகளையும் மூடிவிட்டு மீண்டும் முயலவும்.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}சேமிக்கப்பட்டது</value>
   </data>

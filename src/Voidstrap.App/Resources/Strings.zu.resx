@@ -6912,6 +6912,9 @@ Thumela lelo fayela kunoma ubani okusizayo. Imininingwane yomuntu efana negama l
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Lokho kungena ngemvume akukwazanga ukulondolozwa. Ikhukhi kungenzeka ayivumelekile noma iphelelwe yisikhathi.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Ifayela lokungena le-Roblox livikelwe noma lisetshenziswa olunye uhlelo lokusebenza. Vala ezinye iziqalisi ze-Roblox namathuluzi e-akhawunti, bese uzama futhi.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Ilondoloziwe i- {0}</value>
   </data>

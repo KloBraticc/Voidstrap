@@ -7220,6 +7220,9 @@ Bu dosyayı size yardım eden kişiye gönderin. Bilgisayar kullanıcı adınız
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Bu giriş kaydedilemedi. Çerez geçersiz veya süresi dolmuş olabilir.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox giriş dosyası korunuyor veya başka bir uygulama tarafından kullanılıyor. Diğer Roblox başlatıcılarını ve hesap araçlarını kapatıp tekrar deneyin.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} kaydedildi</value>
   </data>

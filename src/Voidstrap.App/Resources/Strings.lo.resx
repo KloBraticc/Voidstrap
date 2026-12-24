@@ -6914,6 +6914,9 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ການເຂົ້າສູ່ລະບົບນັ້ນບໍ່ສາມາດຖືກບັນທຶກໄດ້. ຄຸກກີອາດຈະບໍ່ຖືກຕ້ອງ ຫຼືໝົດອາຍຸ.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>ໄຟລ໌ເຂົ້າສູ່ລະບົບ Roblox ຖືກປ້ອງກັນ ຫຼື ກຳລັງຖືກແອັບອື່ນໃຊ້ຢູ່. ປິດຕົວເປີດ Roblox ແລະ ເຄື່ອງມືບັນຊີອື່ນໆ ແລ້ວລອງໃໝ່.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>ບັນທຶກ {0}</value>
   </data>

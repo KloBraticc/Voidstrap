@@ -7220,6 +7220,9 @@ Pošlete tento soubor tomu, kdo vám pomáhá. Osobní údaje, jako je uživatel
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Toto přihlášení se nepodařilo uložit. Cookie může být neplatná nebo prošlá.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Přihlašovací soubor Robloxu je chráněný nebo ho používá jiná aplikace. Zavřete ostatní spouštěče Robloxu a nástroje pro účty a zkuste to znovu.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} uloženo</value>
   </data>

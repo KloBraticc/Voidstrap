@@ -6914,6 +6914,9 @@ Pošlite tento súbor tomu, kto vám pomáha. Osobné údaje, ako je používate
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Toto prihlásenie sa nepodarilo uložiť. Súbor cookie môže byť neplatný alebo jeho platnosť vypršala.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Prihlasovací súbor Robloxu je chránený alebo ho používa iná aplikácia. Zatvorte ostatné spúšťače Robloxu a nástroje pre účty a skúste to znova.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Uložené {0}</value>
   </data>

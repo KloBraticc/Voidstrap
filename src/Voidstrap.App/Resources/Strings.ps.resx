@@ -6914,6 +6914,9 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>دا ننوتل خوندي نه شو. کوکی ممکن ناباوره یا پای ته رسیدلی وي.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>د Roblox د ننوتلو فایل خوندي دی یا بل اپ یې کاروي. د Roblox نور پیلوونکي او د حساب وسایل وتړئ، بیا هڅه وکړئ.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>خوندي شوی {0}</value>
   </data>

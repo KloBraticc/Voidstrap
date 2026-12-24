@@ -105,10 +105,10 @@ namespace Voidstrap.UI.ViewModels.Installer
                 return;
             if (account.Expired)
             {
-                Frontend.ShowMessageBox(Strings.Accounts_Expired, MessageBoxImage.Warning);
+                Frontend.ShowMessageBox(Strings.Accounts_ExpiredDetail, MessageBoxImage.Warning);
                 return;
             }
-            if (_currentAccount?.UserId == account.UserId)
+            if (_currentAccount?.UserId == account.UserId && SavedAccounts.IsSignedIn(account))
                 return;
 
             StopAccountRefresh();
@@ -126,11 +126,8 @@ namespace Voidstrap.UI.ViewModels.Installer
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "The account switch failed: " + ex.Message);
-                Frontend.ShowMessageBox(
-                    ex is FileNotFoundException ? Strings.Accounts_MissingLogin : ex.Message,
-                    MessageBoxImage.Warning
-                );
+                App.Logger.WriteLine(LOG_IDENT, "The account switch failed: " + ex);
+                Frontend.ShowMessageBox(AccountException.Describe(ex), MessageBoxImage.Warning);
             }
             finally
             {
@@ -151,7 +148,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             IsAccountsBusy = true;
             try
             {
-                (int valid, int total) = await SavedAccounts.CheckAllAsync(_accounts.Select(choice => choice.Account).ToList(), token);
+                AccountCheckResult result = await SavedAccounts.CheckAllAsync(_accounts.Select(choice => choice.Account).ToList(), token);
                 SavedAccount? current = _accounts.FirstOrDefault(choice => choice.Account.UserId == _currentAccount?.UserId)?.Account;
                 if (current is { Expired: true })
                 {
@@ -161,13 +158,13 @@ namespace Voidstrap.UI.ViewModels.Installer
                 else if (current != null && _currentAccount != null)
                     SetCurrentAccount(_currentAccount with { Username = current.Username, DisplayName = current.DisplayName });
                 SetAccounts(SavedAccounts.ReadLaunchAccounts());
-                _accountStatus = string.Format(Strings.Accounts_Status_Checked, valid, total);
+                _accountStatus = result.Summary;
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
                 App.Logger.WriteLine(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
-                _accountStatus = Strings.Accounts_Status_Failed;
+                _accountStatus = AccountException.Describe(ex);
             }
             finally
             {
@@ -193,7 +190,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             {
                 try
                 {
-                    CurrentAccountInfo? current = await SavedAccounts.RefreshLaunchAccountAsync(token);
+                    CurrentAccountInfo? current = await SavedAccounts.RefreshCurrentAsync(token);
                     token.ThrowIfCancellationRequested();
                     SetCurrentAccount(current);
                 }

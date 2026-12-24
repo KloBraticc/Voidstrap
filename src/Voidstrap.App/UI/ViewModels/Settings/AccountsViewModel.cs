@@ -1,142 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Globalization;
-using System.Linq;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
+﻿using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations;
-using Voidstrap.Resources;
-using Voidstrap.Utility;
 
 namespace Voidstrap.UI.ViewModels.Settings
 {
-    internal sealed class AccountRow : NotifyPropertyChangedViewModel
-    {
-        private string? _avatarUrl;
-        private bool _isCurrent;
-
-        public AccountRow(SavedAccount model)
-        {
-            Model = model;
-        }
-
-        public SavedAccount Model { get; }
-
-        public string Title => string.IsNullOrWhiteSpace(Model.DisplayName) ? Model.Username : Model.DisplayName;
-
-        public string Handle => "@" + Model.Username;
-
-        public string Note
-        {
-            get => Model.Note;
-            set
-            {
-                string next = (value ?? "").Trim();
-                if (next == Model.Note)
-                    return;
-                Model.Note = next;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(SubText));
-                _ = SavedAccounts.UpdateAsync(Model);
-            }
-        }
-
-        public string SubText =>
-            Model.Expired ? Strings.Accounts_Expired
-            : string.IsNullOrEmpty(Model.Note) ? Handle
-            : Model.Note;
-
-        public string? AvatarUrl
-        {
-            get => _avatarUrl;
-            set => SetProperty(ref _avatarUrl, value);
-        }
-
-        public bool IsCurrent
-        {
-            get => _isCurrent;
-            set
-            {
-                if (SetProperty(ref _isCurrent, value))
-                    OnPropertyChanged(nameof(CurrentVisibility));
-            }
-        }
-
-        public Visibility CurrentVisibility => _isCurrent ? Visibility.Visible : Visibility.Collapsed;
-
-        public Visibility PinnedVisibility => Model.Pinned ? Visibility.Visible : Visibility.Collapsed;
-
-        public Visibility ExpiredVisibility => Model.Expired ? Visibility.Visible : Visibility.Collapsed;
-
-        public string PinText => Model.Pinned ? Strings.Accounts_Unpin : Strings.Accounts_Pin;
-
-        public string LastUsedText =>
-            Model.LastUsedUtc == default
-                ? Strings.Accounts_Never
-                : Model.LastUsedUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);
-
-        public string AddedText =>
-            Model.AddedUtc == default ? Strings.Accounts_Never : Model.AddedUtc.ToLocalTime().ToString("d", CultureInfo.CurrentCulture);
-
-        public void Refresh()
-        {
-            OnPropertyChanged(nameof(Title));
-            OnPropertyChanged(nameof(Handle));
-            OnPropertyChanged(nameof(SubText));
-            OnPropertyChanged(nameof(PinnedVisibility));
-            OnPropertyChanged(nameof(ExpiredVisibility));
-            OnPropertyChanged(nameof(PinText));
-            OnPropertyChanged(nameof(LastUsedText));
-        }
-    }
-
-    internal sealed class OutfitRow : NotifyPropertyChangedViewModel
-    {
-        private string? _imageUrl;
-        private bool _busy;
-
-        public OutfitRow(long id, string name)
-        {
-            Id = id;
-            _name = name;
-        }
-
-        public long Id { get; }
-
-        private string _name;
-
-        public string Name
-        {
-            get => _name;
-            set => SetProperty(ref _name, value);
-        }
-
-        public string? ImageUrl
-        {
-            get => _imageUrl;
-            set => SetProperty(ref _imageUrl, value);
-        }
-
-        public bool Busy
-        {
-            get => _busy;
-            set => SetProperty(ref _busy, value);
-        }
-    }
-
     internal sealed class AccountsViewModel : NotifyPropertyChangedViewModel, IDisposable
     {
-        private const string LogIdent = "AccountManager";
-
         private const string GameIconUrlFormat = "https://thumbnails.roblox.com/v1/games/icons?universeIds={0}&size=150x150&format=Png&isCircular=false";
 
         private readonly List<AccountRow> _all = new();
-        private CancellationTokenSource _cts = new();
+        private readonly CancellationTokenSource _cts = new();
+        private CancellationTokenSource? _loadCts;
+        private CancellationTokenSource? _signInCts;
         private CancellationTokenSource? _detailCts;
         private AccountRow? _selected;
         private string _searchText = "";
@@ -169,7 +46,6 @@ namespace Voidstrap.UI.ViewModels.Settings
             AddCurrentCommand = new RelayCommand(() => _ = AddCurrentAsync());
             SwitchCommand = new RelayCommand<AccountRow?>(row => _ = SwitchAsync(row ?? _selected, false));
             SwitchAndPlayCommand = new RelayCommand(() => _ = SwitchAsync(_selected, true, _recentGamePlaceId));
-            RenewCommand = new RelayCommand(() => _ = SignInAsync(false));
             PinCommand = new RelayCommand(() => _ = TogglePinAsync());
             RemoveCommand = new RelayCommand(() => _ = RemoveAsync());
             CopyIdCommand = new RelayCommand(() => Copy(_selected?.Model.UserId.ToString(CultureInfo.InvariantCulture)));
@@ -181,7 +57,11 @@ namespace Voidstrap.UI.ViewModels.Settings
             });
             SignOutCommand = new RelayCommand(() => _ = SignOutAsync());
             CheckAllCommand = new RelayCommand(() => _ = CheckAllAsync());
-            RefreshCommand = new RelayCommand(() => _ = LoadAsync());
+            RefreshCommand = new RelayCommand(() =>
+            {
+                _signInCts?.Cancel();
+                _ = LoadAsync();
+            });
             WearOutfitCommand = new AsyncRelayCommand<OutfitRow?>(row => WearOutfitAsync(row));
             OutfitBackCommand = new RelayCommand(() => PageOutfits(-1));
             OutfitForwardCommand = new RelayCommand(() => PageOutfits(1));
@@ -208,7 +88,6 @@ namespace Voidstrap.UI.ViewModels.Settings
         public ICommand AddCurrentCommand { get; }
         public ICommand SwitchCommand { get; }
         public ICommand SwitchAndPlayCommand { get; }
-        public ICommand RenewCommand { get; }
         public ICommand PinCommand { get; }
         public ICommand RemoveCommand { get; }
         public ICommand CopyIdCommand { get; }
@@ -431,14 +310,17 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         public async Task LoadAsync()
         {
+            const string LOG_IDENT = "AccountsViewModel::LoadAsync";
+            if (_disposed)
+                return;
             OnPropertyChanged(nameof(InteractiveSignInVisibility));
-            CancellationToken token = ResetToken();
+            CancellationToken token = RestartLoad();
             try
             {
                 long selectedId = _selected?.Model.UserId ?? 0;
                 List<SavedAccount> stored = await SavedAccounts.LoadAsync(token);
-                _all.Clear();
-                _all.AddRange(stored.Select(a => new AccountRow(a)));
+                token.ThrowIfCancellationRequested();
+                ReplaceRows(stored.Select(account => new AccountRow(account)).ToList());
                 ApplyFilter();
                 OnPropertyChanged(nameof(EmptyText));
                 CurrentAccountInfo? current = await SavedAccounts.RefreshCurrentAsync(token);
@@ -454,7 +336,34 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The saved accounts could not be loaded: " + ex.Message);
+                App.Logger?.WriteLine(LOG_IDENT, "The saved accounts could not be loaded: " + ex.Message);
+                Status = AccountException.Describe(ex);
+            }
+        }
+
+        private void ReplaceRows(List<AccountRow> rows)
+        {
+            foreach (AccountRow row in _all)
+                row.NoteChanged -= OnNoteChanged;
+            _all.Clear();
+            _all.AddRange(rows);
+            foreach (AccountRow row in rows)
+                row.NoteChanged += OnNoteChanged;
+        }
+
+        private void OnNoteChanged(AccountRow row) => _ = SaveDetailsAsync(row);
+
+        private async Task SaveDetailsAsync(AccountRow row)
+        {
+            const string LOG_IDENT = "AccountsViewModel::SaveDetailsAsync";
+            try
+            {
+                await SavedAccounts.SaveDetailsAsync(row.Model);
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "The account details could not be saved: " + ex.Message);
+                Status = AccountException.Describe(ex);
             }
         }
 
@@ -469,7 +378,11 @@ namespace Voidstrap.UI.ViewModels.Settings
         {
             if (_disposed || _selected?.Model.UserId != userId)
                 return;
-            Application.Current?.Dispatcher.BeginInvoke(new Action(() => _ = LoadRecentGameAsync(userId, _cts.Token)));
+            Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (_detailCts is { IsCancellationRequested: false } details)
+                    _ = LoadRecentGameAsync(userId, details.Token);
+            }));
         }
 
         private void MarkCurrent(long userId)
@@ -512,6 +425,8 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private async Task SignInAsync(bool signUp)
         {
+            if (_busy)
+                return;
             if (SignsInThroughRoblox)
             {
                 await SignInThroughRobloxAsync();
@@ -528,19 +443,20 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private async Task SignInThroughRobloxAsync()
         {
-            if (_busy || !await EnsureRobloxClosedAsync())
+            const string LOG_IDENT = "AccountsViewModel::SignInThroughRobloxAsync";
+            if (!await EnsureRobloxClosedAsync())
                 return;
             IsBusy = true;
-            CancellationToken token = _cts.Token;
+            using CancellationTokenSource signIn = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
+            _signInCts = signIn;
+            CancellationToken token = signIn.Token;
             try
             {
-                bool hadLinuxRuntimeLogin = (LinuxRuntimeChoice.PlayerUsesRosemary || LinuxRuntimeChoice.PlayerUsesMocktail)
-                    && !string.IsNullOrEmpty(SavedAccounts.ReadLiveCookie());
-                bool saved = await SavedAccounts.EnsureCurrentAccountSavedAsync(token);
+                CurrentAccountSave saved = await SavedAccounts.EnsureCurrentAccountSavedAsync(token);
                 token.ThrowIfCancellationRequested();
-                if (hadLinuxRuntimeLogin && !saved)
+                if (saved == CurrentAccountSave.Failed)
                 {
-                    Status = Strings.Accounts_Status_Failed;
+                    Status = Strings.Ui_Friends_Failed;
                     return;
                 }
                 await SavedAccounts.SignOutAsync();
@@ -552,31 +468,32 @@ namespace Voidstrap.UI.ViewModels.Settings
                 {
                     await Task.Delay(2000, token);
                     string? cookie = SavedAccounts.ReadLiveCookie();
-                    if (string.IsNullOrEmpty(cookie) || await RobloxCookie.GetAccountAsync(cookie, token) == null)
+                    if (string.IsNullOrEmpty(cookie)
+                        || await SavedAccounts.EnsureCurrentAccountSavedAsync(token, userRequested: true) != CurrentAccountSave.Saved)
                         continue;
-                    await SavedAccounts.EnsureCurrentAccountSavedAsync(token);
+                    IsBusy = false;
+                    await LoadAsync();
+                    if (SavedAccounts.Current is { } current)
                     {
-                        IsBusy = false;
-                        await LoadAsync();
-                        CurrentAccountInfo? current = SavedAccounts.Current;
-                        if (current != null)
-                        {
-                            Status = string.Format(Strings.Accounts_Status_Added, current.Username);
-                            SelectedAccount = Accounts.FirstOrDefault(a => a.Model.UserId == current.UserId) ?? SelectedAccount;
-                        }
-                        return;
+                        Status = string.Format(Strings.Accounts_Status_Added, current.Username);
+                        SelectedAccount = Accounts.FirstOrDefault(a => a.Model.UserId == current.UserId) ?? SelectedAccount;
                     }
+                    return;
                 }
                 Status = "";
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException)
+            {
+                Status = "";
+            }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Signing in through Roblox failed: " + ex.Message);
-                Status = Strings.Accounts_Status_Failed;
+                App.Logger?.WriteLine(LOG_IDENT, "Signing in through Roblox failed: " + ex.Message);
+                Status = AccountException.Describe(ex);
             }
             finally
             {
+                _signInCts = null;
                 IsBusy = false;
             }
         }
@@ -591,9 +508,11 @@ namespace Voidstrap.UI.ViewModels.Settings
         {
             const string LOG_IDENT = "AccountsViewModel::VaultExportAsync";
             SavedAccount? account = _selected?.Model;
-            if (account == null || SavedAccounts.ReadCurrentCookie(account) is not { Length: > 0 } cookie)
+            if (account == null || _busy)
+                return;
+            if (SavedAccounts.ReadCurrentCookie(account) is not { Length: > 0 } cookie)
             {
-                Status = Strings.Accounts_Status_Failed;
+                Status = Strings.Accounts_MissingLogin;
                 return;
             }
             Microsoft.Win32.SaveFileDialog picker = new()
@@ -608,13 +527,13 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 byte[] sealedFile = await Task.Run(() => AccountVault.Seal(cookie, password));
                 await File.WriteAllBytesAsync(picker.FileName, sealedFile);
-                Status = "";
+                Status = string.Format(Strings.Ui_ExportedTo, Path.GetFileName(picker.FileName));
                 App.Logger.WriteLine(LOG_IDENT, "Exported an encrypted account");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 App.Logger.WriteLine(LOG_IDENT, "The encrypted account could not be saved: " + ex.GetType().Name);
-                Status = Strings.Accounts_Status_Failed;
+                Status = string.Format(Strings.Library_PrivateServers_Settings_SaveFailed, ex.Message);
             }
             finally
             {
@@ -625,6 +544,8 @@ namespace Voidstrap.UI.ViewModels.Settings
         private async Task VaultImportAsync()
         {
             const string LOG_IDENT = "AccountsViewModel::VaultImportAsync";
+            if (_busy)
+                return;
             Microsoft.Win32.OpenFileDialog picker = new() { Filter = "Voidstrap|*" + AccountVault.Extension };
             if (picker.ShowDialog() != true || AskVaultPassword(false) is not { } password)
                 return;
@@ -673,19 +594,17 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private async Task<bool> SaveCookieAsync(string cookie)
         {
+            const string LOG_IDENT = "AccountsViewModel::SaveCookieAsync";
+            if (_busy)
+                return false;
             IsBusy = true;
             Status = Strings.Accounts_SignIn_Verifying;
             try
             {
-                SavedAccount? saved = await SavedAccounts.AddFromCookieAsync(cookie, _cts.Token);
-                if (saved == null)
-                {
-                    Status = Strings.Accounts_Status_Failed;
-                    return false;
-                }
-                Status = string.Format(Strings.Accounts_Status_Added, saved.Username);
+                SavedAccount saved = await SavedAccounts.AddFromCookieAsync(cookie, _cts.Token);
                 IsBusy = false;
                 await LoadAsync();
+                Status = string.Format(Strings.Accounts_Status_Added, saved.Username);
                 SelectedAccount = Accounts.FirstOrDefault(a => a.Model.UserId == saved.UserId) ?? SelectedAccount;
                 return true;
             }
@@ -695,8 +614,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The account could not be saved: " + ex.Message);
-                Status = Strings.Accounts_Status_Failed;
+                App.Logger?.WriteLine(LOG_IDENT, "The account could not be saved: " + ex.Message);
+                Status = AccountException.Describe(ex);
                 return false;
             }
             finally
@@ -707,21 +626,23 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private async Task SwitchAsync(AccountRow? row, bool play, long placeId = 0)
         {
+            const string LOG_IDENT = "AccountsViewModel::SwitchAsync";
             if (row == null || _busy || !SavedAccounts.SwitchingSupported)
-                return;
-            if (row.IsCurrent && !play && placeId <= 0)
                 return;
             if (row.Model.Expired)
             {
-                Status = Strings.Accounts_Expired;
+                Status = Strings.Accounts_ExpiredDetail;
                 return;
             }
-            if (!row.IsCurrent && !await EnsureRobloxClosedAsync())
+            bool signedIn = row.IsCurrent && SavedAccounts.IsSignedIn(row.Model);
+            if (signedIn && !play)
+                return;
+            if (!signedIn && !await EnsureRobloxClosedAsync())
                 return;
             IsBusy = true;
             try
             {
-                if (!row.IsCurrent)
+                if (!signedIn)
                 {
                     await SavedAccounts.SwitchAsync(row.Model);
                     MarkCurrent(row.Model.UserId);
@@ -734,16 +655,11 @@ namespace Voidstrap.UI.ViewModels.Settings
                 else if (play)
                     LaunchHandler.LaunchRoblox(LaunchMode.Player);
             }
-            catch (System.IO.FileNotFoundException)
-            {
-                row.Model.Expired = true;
-                row.Refresh();
-                Status = Strings.Accounts_MissingLogin;
-            }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "The account switch failed: " + ex.Message);
-                Status = ex.Message;
+                App.Logger?.WriteLine(LOG_IDENT, "The account switch failed: " + ex);
+                row.Refresh();
+                Status = AccountException.Describe(ex);
             }
             finally
             {
@@ -772,17 +688,14 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private async Task TogglePinAsync()
         {
-            if (_selected == null)
+            if (_selected is not { } row)
                 return;
-            _selected.Model.Pinned = !_selected.Model.Pinned;
-            _selected.Refresh();
-            if (_selected.Model.Pinned && _all.Any(a => a.Model.Order != 0) && CanReorder)
-            {
-                await CommitOrderAsync(_selected, 0);
-                return;
-            }
+            row.Model.Pinned = !row.Model.Pinned;
+            row.Refresh();
             ApplyFilter();
-            await SavedAccounts.UpdateAsync(_selected.Model);
+            await SaveDetailsAsync(row);
+            if (row.Model.Pinned && _all.Any(a => a.Model.Order != 0) && CanReorder)
+                await CommitOrderAsync(row, 0);
         }
 
         public async Task MoveToAsync(AccountRow source, int dropIndex)
@@ -814,13 +727,15 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The account order could not be saved: " + ex.Message);
+                Status = AccountException.Describe(ex);
             }
         }
 
         private async Task RemoveAsync()
         {
+            const string LOG_IDENT = "AccountsViewModel::RemoveAsync";
             AccountRow? row = _selected;
-            if (row == null)
+            if (row == null || _busy)
                 return;
             if (
                 Frontend.ShowMessageBox(
@@ -831,7 +746,17 @@ namespace Voidstrap.UI.ViewModels.Settings
                 ) != MessageBoxResult.Yes
             )
                 return;
-            await SavedAccounts.RemoveAsync(row.Model);
+            try
+            {
+                await SavedAccounts.RemoveAsync(row.Model);
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "The account could not be removed: " + ex.Message);
+                Status = AccountException.Describe(ex);
+                return;
+            }
+            row.NoteChanged -= OnNoteChanged;
             _all.Remove(row);
             SelectedAccount = null;
             ApplyFilter();
@@ -841,8 +766,10 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private async Task SignOutAsync()
         {
-            if (!await EnsureRobloxClosedAsync())
+            const string LOG_IDENT = "AccountsViewModel::SignOutAsync";
+            if (_busy || !await EnsureRobloxClosedAsync())
                 return;
+            IsBusy = true;
             try
             {
                 await SavedAccounts.SignOutAsync();
@@ -851,8 +778,12 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LogIdent, "Signing out failed: " + ex.Message);
-                Status = ex.Message;
+                App.Logger?.WriteLine(LOG_IDENT, "Signing out failed: " + ex.Message);
+                Status = AccountException.Describe(ex);
+            }
+            finally
+            {
+                IsBusy = false;
             }
         }
 
@@ -865,16 +796,16 @@ namespace Voidstrap.UI.ViewModels.Settings
             try
             {
                 List<AccountRow> rows = _all.ToList();
-                (int valid, int total) = await SavedAccounts.CheckAllAsync(rows.Select(row => row.Model).ToList(), _cts.Token);
+                AccountCheckResult result = await SavedAccounts.CheckAllAsync(rows.Select(row => row.Model).ToList(), _cts.Token);
                 foreach (AccountRow row in rows)
                     row.Refresh();
-                Status = string.Format(Strings.Accounts_Status_Checked, valid, total);
+                Status = result.Summary;
             }
             catch (OperationCanceledException) when (_cts.IsCancellationRequested) { }
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The saved accounts could not be checked: " + ex.Message);
-                Status = Strings.Accounts_Status_Failed;
+                Status = AccountException.Describe(ex);
             }
             finally
             {
@@ -973,11 +904,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         last.EndUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)
                     );
                 }
-                _recentGameLoaded = true;
-                OnPropertyChanged(nameof(RecentGameVisibility));
-                OnPropertyChanged(nameof(RecentGameEmptyVisibility));
-                OnPropertyChanged(nameof(RecentGameLoadingVisibility));
-                OnPropertyChanged(nameof(CanContinue));
+                FinishRecentGameLoad();
                 if (last?.UniverseId > 0)
                 {
                     string? icon = await FetchGameIconAsync(last.UniverseId, token);
@@ -989,7 +916,18 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The recent game could not be loaded: " + ex.Message);
+                if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
+                    FinishRecentGameLoad();
             }
+        }
+
+        private void FinishRecentGameLoad()
+        {
+            _recentGameLoaded = true;
+            OnPropertyChanged(nameof(RecentGameVisibility));
+            OnPropertyChanged(nameof(RecentGameEmptyVisibility));
+            OnPropertyChanged(nameof(RecentGameLoadingVisibility));
+            OnPropertyChanged(nameof(CanContinue));
         }
 
         private static async Task<string?> FetchGameIconAsync(long universeId, CancellationToken token)
@@ -1052,14 +990,11 @@ namespace Voidstrap.UI.ViewModels.Settings
         private async Task WearOutfitAsync(OutfitRow? outfit)
         {
             const string LOG_IDENT = "AccountsViewModel::WearOutfitAsync";
-            if (outfit == null || _selected == null || _busy)
+            if (outfit == null)
                 return;
-            string? cookie = SavedAccounts.ReadCurrentCookie(_selected.Model);
-            if (string.IsNullOrEmpty(cookie))
-            {
-                Status = Strings.Accounts_Expired;
+            string? cookie = OutfitCookie();
+            if (cookie == null)
                 return;
-            }
             outfit.Busy = true;
             try
             {
@@ -1088,7 +1023,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             string? cookie = SavedAccounts.ReadCurrentCookie(_selected.Model);
             if (string.IsNullOrEmpty(cookie))
             {
-                Status = Strings.Accounts_Expired;
+                Status = Strings.Accounts_MissingLogin;
                 return null;
             }
             return cookie;
@@ -1263,13 +1198,12 @@ namespace Voidstrap.UI.ViewModels.Settings
                 Status = Strings.Accounts_Copied;
         }
 
-        private CancellationToken ResetToken()
+        private CancellationToken RestartLoad()
         {
-            CancellationTokenSource next = new();
-            CancellationTokenSource previous = Interlocked.Exchange(ref _cts, next);
-            previous.Cancel();
-            previous.Dispose();
-            return next.Token;
+            _loadCts?.Cancel();
+            _loadCts?.Dispose();
+            _loadCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
+            return _loadCts.Token;
         }
 
         public void Dispose()
@@ -1279,8 +1213,12 @@ namespace Voidstrap.UI.ViewModels.Settings
             _disposed = true;
             SavedAccounts.Changed -= OnStoreChanged;
             PlaySessionLog.Recorded -= OnSessionRecorded;
+            ReplaceRows([]);
+            _loadCts?.Cancel();
+            _loadCts?.Dispose();
             _detailCts?.Cancel();
             _detailCts?.Dispose();
+            _detailCts = null;
             _cts.Cancel();
             _cts.Dispose();
             GC.SuppressFinalize(this);

@@ -5397,7 +5397,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void ApplyAccountButton()
     {
-        Voidstrap.Utility.CurrentAccountInfo? current = Voidstrap.Utility.SavedAccounts.Current;
+        CurrentAccountInfo? current = Voidstrap.Utility.SavedAccounts.Current;
         AccountButtonName.Text =
             current == null ? Strings.Accounts_NotSignedIn
             : string.IsNullOrWhiteSpace(current.DisplayName) ? current.Username

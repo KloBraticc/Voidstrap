@@ -6914,6 +6914,9 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>ამ შესვლის შენახვა ვერ მოხერხდა. ქუქი შეიძლება იყოს არასწორი ან ვადაგასული.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox-ის შესვლის ფაილი დაცულია ან სხვა აპი იყენებს. დახურეთ Roblox-ის სხვა გამშვებები და ანგარიშის ხელსაწყოები და სცადეთ ხელახლა.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>შენახულია {0}</value>
   </data>

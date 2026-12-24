@@ -6908,6 +6908,9 @@ Tuma faili hiyo kwa yeyote anayekusaidia. Maelezo ya kibinafsi kama jina la mtum
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Kuingia huko hakukuweza kuhifadhiwa. Kidakuzi kinaweza kuwa batili au muda wake umeisha.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Faili ya kuingia ya Roblox imelindwa au inatumiwa na programu nyingine. Funga vizinduzi vingine vya Roblox na zana za akaunti, kisha ujaribu tena.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Imehifadhiwa {0}</value>
   </data>

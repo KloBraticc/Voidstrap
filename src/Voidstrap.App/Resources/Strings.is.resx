@@ -6914,6 +6914,9 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ekki var hægt að vista þá innskráningu. Fótsporið gæti verið ógilt eða útrunnið.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Innskráningarskrá Roblox er varin eða í notkun hjá öðru forriti. Lokaðu öðrum Roblox-ræsiforritum og reikningsverkfærum og reyndu aftur.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Vistað {0}</value>
   </data>

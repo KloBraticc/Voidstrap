@@ -6914,6 +6914,9 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>דעם צייכן אין קען נישט זיין געראטעוועט. די קיכל קען זיין פאַרקריפּלט אָדער אויסגעגאנגען.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>די Roblox אריינלאגירן טעקע איז באשיצט אדער ווערט גענוצט דורך אן אנדער אפליקאציע. פארמאכט אנדערע Roblox לאנטשערס און קאנטע מכשירים און פרובירט נאכאמאל.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>געראטעוועט {0}</value>
   </data>

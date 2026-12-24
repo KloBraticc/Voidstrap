@@ -7220,6 +7220,9 @@ Hantar fail itu kepada orang yang membantu anda. Butiran peribadi seperti nama p
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Log masuk itu tidak dapat disimpan. Kuki mungkin tidak sah atau telah tamat tempoh.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Fail log masuk Roblox dilindungi atau sedang digunakan oleh aplikasi lain. Tutup pelancar Roblox dan alat akaun yang lain, kemudian cuba lagi.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} disimpan</value>
   </data>

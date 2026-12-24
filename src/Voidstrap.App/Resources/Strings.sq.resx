@@ -6914,6 +6914,9 @@ Dërgojani atë skedar kujtdo që ju ndihmon. Të dhënat personale si emri i p�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ky identifikim nuk mund të ruhej. Kuki mund të jetë i pavlefshëm ose i skaduar.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Skedari i hyrjes në Roblox është i mbrojtur ose po përdoret nga një aplikacion tjetër. Mbyll nisësit e tjerë të Roblox dhe mjetet e llogarive, pastaj provo përsëri.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} u ruajt</value>
   </data>

@@ -6914,6 +6914,9 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>اهو سائن ان محفوظ نه ٿي سگهيو. ڪوڪي غلط يا ختم ٿي سگھي ٿي.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox جي لاگ ان فائل محفوظ آهي يا ٻي ايپ ان کي استعمال ڪري رهي آهي. ٻيا Roblox لانچر ۽ اڪائونٽ اوزار بند ڪريو، پوءِ ٻيهر ڪوشش ڪريو.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>محفوظ ٿيل {0}</value>
   </data>

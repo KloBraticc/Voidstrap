@@ -6914,6 +6914,9 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Tiu ensaluto ne povis esti konservita. La kuketo povas esti nevalida aŭ eksvalidiĝinta.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>La ensaluta dosiero de Roblox estas protektata aŭ uzata de alia aplikaĵo. Fermu aliajn lanĉilojn de Roblox kaj kontilojn, kaj provu denove.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Savita {0}</value>
   </data>

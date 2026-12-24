@@ -7220,6 +7220,9 @@ Voidstrap не можа да запише в папката на работни�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Този вход не можа да бъде запазен. Бисквитката може да е невалидна или изтекла.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Файлът за вход в Roblox е защитен или се използва от друго приложение. Затворете другите програми за стартиране на Roblox и инструменти за акаунти и опитайте отново.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} е запазен</value>
   </data>

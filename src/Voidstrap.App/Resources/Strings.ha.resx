@@ -6908,6 +6908,9 @@ Aika waccan fayil ɗin ga duk wanda yake taimakon ku. An cire bayanan sirri kama
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ba za a iya ajiye wannan sa hannu ba. Kuki ɗin na iya zama mara inganci ko ya ƙare.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Fayil ɗin shiga na Roblox yana da kariya ko wata manhaja tana amfani da shi. Rufe sauran masu ƙaddamar da Roblox da kayan aikin asusu, sannan ka sake gwadawa.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>An adana {0}</value>
   </data>

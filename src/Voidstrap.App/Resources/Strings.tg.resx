@@ -6914,6 +6914,9 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ин вурудро захира кардан ғайриимкон аст. Куки метавонад беэътибор бошад ё мӯҳлати истифодааш гузашта бошад.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Файли вуруди Roblox ҳифз шудааст ё барномаи дигар онро истифода мебарад. Дигар оғозкунандаҳои Roblox ва абзорҳои ҳисобро пӯшед ва аз нав кӯшиш кунед.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}захира карда шудааст</value>
   </data>

@@ -6914,6 +6914,9 @@ Stuur daardie lêer aan wie ook al jou help. Persoonlike besonderhede soos jou r
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Daardie aanmelding kon nie gestoor word nie. Die koekie kan ongeldig wees of verval.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Die Roblox-aanmeldlêer is beskerm of word deur ’n ander toep gebruik. Maak ander Roblox-lanseerders en rekeningnutsgoed toe en probeer weer.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Gestoor {0}</value>
   </data>

@@ -6908,6 +6908,9 @@ Ziga faịlụ ahụ na onye ọ bụla na-enyere gị aka. E wepụrụ nkọwa
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Enweghị ike ịchekwa nbanye ahụ. Kuki ahụ nwere ike ghara ịdị irè ma ọ bụ kubie ume.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Echekwara faịlụ nbanye Roblox ma ọ bụ ngwa ọzọ na-eji ya. Mechie ndị mmalite Roblox na ngwaọrụ akaụntụ ndị ọzọ, wee nwaa ọzọ.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Echekwara {0}</value>
   </data>

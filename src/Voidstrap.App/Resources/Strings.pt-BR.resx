@@ -7220,6 +7220,9 @@ Envie esse arquivo para quem está te ajudando. Dados pessoais, como o nome de u
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Não foi possível salvar esse login. O cookie pode ser inválido ou ter expirado.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>O arquivo de login do Roblox está protegido ou em uso por outro aplicativo. Feche outros inicializadores do Roblox e ferramentas de contas e tente novamente.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} salva</value>
   </data>

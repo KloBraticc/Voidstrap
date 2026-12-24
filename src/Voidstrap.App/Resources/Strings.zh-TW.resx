@@ -7220,6 +7220,9 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>無法儲存此登入。Cookie 可能無效或已過期。</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox 登入檔案受到保護或正由其他應用程式使用。請關閉其他 Roblox 啟動器和帳號工具，然後再試一次。</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>已儲存 {0}</value>
   </data>

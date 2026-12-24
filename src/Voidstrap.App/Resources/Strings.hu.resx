@@ -7220,6 +7220,9 @@ Küldd el ezt a fájlt annak, aki segít neked. A személyes adatokat, például
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Ezt a bejelentkezést nem sikerült menteni. Lehet, hogy a süti érvénytelen vagy lejárt.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>A Roblox bejelentkezési fájlja védett, vagy egy másik alkalmazás használja. Zárd be a többi Roblox-indítót és fiókkezelő eszközt, majd próbáld újra.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0} mentve</value>
   </data>

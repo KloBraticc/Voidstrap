@@ -7219,6 +7219,9 @@ Ipadala mo ang file na iyon sa tumutulong sa iyo. Inalis dito ang mga personal n
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Hindi ma-save ang sign in na iyon. Maaaring hindi wasto o expired na ang cookie.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Protektado ang login file ng Roblox o ginagamit ito ng ibang app. Isara ang ibang Roblox launcher at mga tool sa account, saka subukan ulit.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Na-save ang {0}</value>
   </data>

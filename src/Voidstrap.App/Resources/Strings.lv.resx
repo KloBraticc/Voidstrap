@@ -6914,6 +6914,9 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
   <data name="Accounts.Status.Failed" xml:space="preserve">
     <value>Šo pierakstīšanos nevarēja saglabāt. Sīkdatne var būt nederīga vai beigusies.</value>
   </data>
+  <data name="Accounts.Status.LoginBlocked" xml:space="preserve">
+    <value>Roblox pieteikšanās fails ir aizsargāts vai to izmanto cita lietotne. Aizver citus Roblox palaidējus un kontu rīkus un mēģini vēlreiz.</value>
+  </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>Saglabāts {0}</value>
   </data>
