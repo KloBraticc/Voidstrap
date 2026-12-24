@@ -349,7 +349,7 @@ public partial class SessionDock
         _experienceCards.Add(card);
         SizeExperienceCard(card, VisualSide != OverlayDockSide.None);
         DeckCards.Children.Add(button);
-        if (_deckShown && !DockReducedMotion)
+        if (_deckShown && !DockReducedMotion && !Voidstrap.Utility.Platform.UsesLinuxHost)
             Wpf.Ui.Animations.RenderReady.Hold(this, StartCardEntrance(card, replay: true));
         return card;
     }
@@ -591,7 +591,7 @@ public partial class SessionDock
         Vector target = visible ? default : edge;
         double targetOpacity = visible ? 1 : 0;
         _nextCardEntrance = 0;
-        if (!animate || DockReducedMotion)
+        if (!animate || DockReducedMotion || Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             SetDeckPose(targetOpacity, target);
             foreach (ExperienceCard card in _experienceCards)

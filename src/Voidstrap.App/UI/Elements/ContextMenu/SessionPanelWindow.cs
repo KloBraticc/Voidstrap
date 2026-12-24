@@ -9,6 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Models.Persistable;
 using Voidstrap.Platform.Linux;
@@ -55,6 +56,7 @@ public sealed partial class SessionPanelWindow : Window
     private const string PinnedGlyph = "\uE842";
 
     public event EventHandler? DismissRequested;
+    internal event Action? HiddenByUser;
 
     public bool IsPinned { get; private set; }
     public bool IsClosed => _closed;
@@ -452,13 +454,26 @@ public sealed partial class SessionPanelWindow : Window
         }
     }
 
-    // Builds the native window ahead of time without showing it, so the first open is instant
     public void Prepare()
     {
         if (_closed)
             return;
         try
         {
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && _view is (SessionNotificationSettings or SessionOverlayLayoutEditor) && !_requested && !IsVisible)
+            {
+                Left = Top = -32000;
+                Show();
+                LinuxOverlaySurface.WakePresentation(this);
+                DispatcherTimer warmup = new(DispatcherPriority.Background, Dispatcher) { Interval = TimeSpan.FromMilliseconds(250) };
+                warmup.Tick += (_, _) =>
+                {
+                    warmup.Stop();
+                    if (!_closed && !_requested && IsVisible)
+                        Hide();
+                };
+                warmup.Start();
+            }
             _handle = PortableOverlay.Active ? PortableOverlay.Handle(this) : new WindowInteropHelper(this).EnsureHandle();
             UpdateInputStyle();
         }
@@ -541,6 +556,8 @@ public sealed partial class SessionPanelWindow : Window
     {
         if (_view is SessionOverlayLayoutEditor layoutEditor)
             layoutEditor.SetPanelVisible(visible);
+        else if (_view is SessionNotificationSettings settings && Voidstrap.Utility.Platform.UsesLinuxHost)
+            settings.SetPanelVisible(visible);
     }
 
     internal void SetScreenDragHidden(bool hidden)
@@ -844,6 +861,14 @@ public sealed partial class SessionPanelWindow : Window
     {
         if (_closed)
             return;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && _view is SessionNotificationSettings)
+        {
+            SetPinStateLive(false);
+            HideForSession();
+            HiddenByUser?.Invoke();
+            PortableOverlay.ReturnFocus();
+            return;
+        }
         _userClosed = true;
         if (PortableOverlay.Active)
             Dispatcher.BeginInvoke(new Action(CloseRequested));
@@ -1038,6 +1063,7 @@ public sealed partial class SessionPanelWindow : Window
         PortableOverlay.Release(this);
         OverlayDiagnostics.UnregisterOverlayHandle(_handle);
         DismissRequested = null;
+        HiddenByUser = null;
         Content = null;
         DataContext = null;
         try

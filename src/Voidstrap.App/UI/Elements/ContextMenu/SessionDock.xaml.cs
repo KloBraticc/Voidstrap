@@ -409,6 +409,7 @@ public partial class SessionDock : Window
             panel = new SessionPanelWindow(key, title, create());
             panel.Closed += OnPanelClosed;
             panel.DismissRequested += OnPanelDismissed;
+            panel.HiddenByUser += UpdateActiveButtons;
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
         }
@@ -444,6 +445,7 @@ public partial class SessionDock : Window
             return;
         panel.Closed -= OnPanelClosed;
         panel.DismissRequested -= OnPanelDismissed;
+        panel.HiddenByUser -= UpdateActiveButtons;
         panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
         string? key = _panels.FirstOrDefault(pair => ReferenceEquals(pair.Value, panel)).Key;
         if (key != null)
@@ -3596,7 +3598,7 @@ public partial class SessionDock : Window
         if (
             PanelActions.ContainsValue(action)
             && _panels.TryGetValue(PanelKeyFor(action), out SessionPanelWindow? open)
-            && !open.IsClosed
+            && open.IsRequested
             && open.IsVisible
         )
         {
@@ -3669,6 +3671,7 @@ public partial class SessionDock : Window
         {
             panel.Closed -= OnPanelClosed;
             panel.DismissRequested -= OnPanelDismissed;
+            panel.HiddenByUser -= UpdateActiveButtons;
             panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
             panel.Close();
         }
