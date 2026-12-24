@@ -223,10 +223,7 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
                   <StackPanel Width="220" Margin="0,0,10,10">
-                    <Border Height="138" CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                      <Border.Clip>
-                        <RectangleGeometry Rect="0,0,220,138" RadiusX="8" RadiusY="8" />
-                      </Border.Clip>
+                    <Border Height="138" CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
                       <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Thumbnail, Mode=OneTime}" />
                     </Border>
                     <TextBlock Margin="2,6,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Caption, Mode=OneTime}" />
@@ -256,10 +253,7 @@
                     <Border Margin="0,0,0,10" Padding="12" CornerRadius="10" Background="{DynamicResource CardBackgroundBrush}" BorderThickness="1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
                       <Grid>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                        <Border Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Top" CornerRadius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                          <Border.Clip>
-                            <RectangleGeometry Rect="0,0,40,40" RadiusX="6" RadiusY="6" />
-                          </Border.Clip>
+                        <Border Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Top" CornerRadius="6" util:RoundedClip.Radius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}">
                           <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Author.AvatarUrl}" />
                         </Border>
                         <StackPanel Grid.Column="1">

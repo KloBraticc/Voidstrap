@@ -181,6 +181,7 @@ public partial class SessionDock : Window
         _activity = activity;
         _action = action;
         _gameMatchmaker = matchmaker;
+        Voidstrap.UI.CornerStyle.SetKeep(this, true);
         InitializeComponent();
         PortableOverlay.Prepare(this);
         PreviewKeyDown += OnDockKey;

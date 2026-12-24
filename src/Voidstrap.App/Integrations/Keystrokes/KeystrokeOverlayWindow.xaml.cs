@@ -153,6 +153,7 @@ public partial class KeystrokeOverlayWindow : Window
             _activeInstance = this;
         }
         Opacity = _screenDragHidden ? 0 : 1;
+        Voidstrap.UI.CornerStyle.SetKeep(this, true);
 
         try
         {

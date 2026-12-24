@@ -116,6 +116,7 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         Action onResetAll
     )
     {
+        Voidstrap.UI.CornerStyle.SetKeep(this, true);
         _selectedLayer = initialLayer == OverlayStudioLayer.Panels ? OverlayStudioLayer.Readout : initialLayer;
         _gameIcon = gameIcon;
         _onLayerUpdated = onLayerUpdated;

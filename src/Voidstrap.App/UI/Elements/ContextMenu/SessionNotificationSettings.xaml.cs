@@ -44,6 +44,7 @@ public partial class SessionNotificationSettings : Window
     {
         _sendTest = sendTest;
         InitializeComponent();
+        Voidstrap.UI.CornerStyle.SetKeep(MockLayer, true);
         _appearance = NotificationStyle.Current.Copy();
         ApplyGameIcon(gameIcon);
         foreach (string name in MotionNames)
