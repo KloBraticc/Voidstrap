@@ -10874,7 +10874,7 @@ Gufungura RiShade?</value>
     <value>Bituma Roblox ifata umwanya muto ho hafi kimwe cya gatatu kuri disiki yawe. Iracyafunguka ako kanya, kuko Windows isoma dosiye nto mu buryo butaziguye.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Ubu irazigama {0}.</value>
+    <value>Byarangiye. Ubu Roblox yagabanutseho {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Ibi bikora gusa kuri disiki za NTFS, kandi Roblox yashyizwe kuri disiki y'ubundi bwoko.</value>

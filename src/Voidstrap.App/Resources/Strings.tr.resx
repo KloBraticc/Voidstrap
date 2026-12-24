@@ -11179,7 +11179,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>Roblox'un sürücünüzde yaklaşık üçte bir daha az yer kaplamasını sağlar. Windows küçültülmüş dosyaları doğrudan okuduğu için yine hemen açılır.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Şu anda {0} tasarruf ediyor.</value>
+    <value>Tamamlandı. Roblox artık {0} daha küçük.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Bu yalnızca NTFS sürücülerde çalışır ve Roblox başka türde bir sürücüde yüklü.</value>

@@ -10874,7 +10874,7 @@ RiShade සබල කරන්නද?</value>
     <value>Roblox ඔබේ ධාවකයේ ගන්නා ඉඩ තුනෙන් එකකින් පමණ අඩු කරයි. Windows කුඩා ගොනු කෙලින්ම කියවන නිසා එය තවමත් වහාම විවෘත වේ.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>දැන් {0} ඉතිරි කරයි.</value>
+    <value>අවසන්. Roblox දැන් {0} කුඩායි.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>මෙය ක්‍රියා කරන්නේ NTFS ධාවකවල පමණි, Roblox ස්ථාපනය කර ඇත්තේ වෙනත් වර්ගයක ධාවකයකය.</value>

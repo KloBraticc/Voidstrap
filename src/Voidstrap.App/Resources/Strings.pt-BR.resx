@@ -11180,7 +11180,7 @@ Ativar o RiShade?</value>
     <value>Faz o Roblox ocupar cerca de um terço a menos de espaço na sua unidade. Ele continua abrindo na hora, porque o Windows lê os arquivos menores diretamente.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Economizando {0} agora.</value>
+    <value>Pronto. O Roblox agora ocupa {0} a menos.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Isso só funciona em unidades NTFS, e o Roblox está instalado em uma unidade de outro tipo.</value>

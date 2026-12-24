@@ -10873,7 +10873,7 @@ RiShade فعال کریں؟</value>
     <value>اس سے Roblox آپ کی ڈرائیو پر تقریباً ایک تہائی کم جگہ لیتا ہے۔ یہ پھر بھی فوراً کھلتا ہے کیونکہ Windows چھوٹی فائلوں کو براہ راست پڑھتا ہے۔</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>ابھی {0} کی بچت ہو رہی ہے۔</value>
+    <value>ہو گیا۔ Roblox اب {0} چھوٹا ہے۔</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>یہ صرف NTFS ڈرائیوز پر کام کرتا ہے، اور Roblox کسی اور قسم کی ڈرائیو پر انسٹال ہے۔</value>

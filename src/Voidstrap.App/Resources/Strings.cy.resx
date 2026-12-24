@@ -10873,7 +10873,7 @@ Galluogi RiShade?</value>
     <value>Yn gwneud i Roblox gymryd tua thraean yn llai o le ar eich gyriant. Mae'n dal i agor ar unwaith, gan fod Windows yn darllen y ffeiliau llai yn uniongyrchol.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Yn arbed {0} ar hyn o bryd.</value>
+    <value>Wedi gorffen. Mae Roblox bellach {0} yn llai.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Dim ond ar yriannau NTFS y mae hyn yn gweithio, ac mae Roblox wedi'i osod ar yriant o fath arall.</value>

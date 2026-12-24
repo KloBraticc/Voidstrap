@@ -11180,7 +11180,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>A Roblox körülbelül harmadával kevesebb helyet foglal a meghajtódon. Továbbra is azonnal megnyílik, mert a Windows közvetlenül olvassa a kisebb fájlokat.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Most {0} helyet takarít meg.</value>
+    <value>Kész. A Roblox most ennyivel kisebb: {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Ez csak NTFS meghajtókon működik, a Roblox pedig más típusú meghajtóra van telepítve.</value>

@@ -10876,7 +10876,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>Roblox дискиңизде үчтөн бирге жакын аз орун ээлейт. Windows кичирейтилген файлдарды түз окугандыктан, ал мурдагыдай эле дароо ачылат.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Азыр {0} үнөмдөлүүдө.</value>
+    <value>Даяр. Roblox азыр {0} кичирээк.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Бул NTFS дисктеринде гана иштейт, ал эми Roblox башка түрдөгү дискке орнотулган.</value>

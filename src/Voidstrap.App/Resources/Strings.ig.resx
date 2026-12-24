@@ -10868,7 +10868,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>Ọ na-eme ka Roblox were ihe dị ka otu ụzọ n'ụzọ atọ obere ohere na draịva gị. Ọ ka na-emepe ozugbo, n'ihi na Windows na-agụ faịlụ ndị ka nta ozugbo.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Na-echekwa {0} ugbu a.</value>
+    <value>Emechaala. Roblox pere mpe ugbu a site na {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Nke a na-arụ ọrụ naanị na draịva NTFS, ma arụnyere Roblox na draịva ụdị ọzọ.</value>

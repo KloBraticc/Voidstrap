@@ -10873,7 +10873,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>מאַכט אַז Roblox זאָל פֿאַרנעמען בערך אַ דריטל ווייניקער אָרט אויף אײַער דיסק. עס עפֿנט זיך נאָך אַלץ גלײַך, ווײַל Windows לייענט די קלענערע טעקעס דירעקט.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>שפּאָרט איצט {0}.</value>
+    <value>פֿאַרטיק. Roblox איז איצט קלענער מיט {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>דאָס אַרבעט נאָר אויף NTFS דיסקן, און Roblox איז אינסטאַלירט אויף אַ דיסק פֿון אַן אַנדער סאָרט.</value>

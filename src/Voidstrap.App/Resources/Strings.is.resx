@@ -10874,7 +10874,7 @@ Virkja RiShade?</value>
     <value>Lætur Roblox taka um þriðjungi minna pláss á drifinu þínu. Það opnast samt strax því Windows les minni skrárnar beint.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Sparar {0} núna.</value>
+    <value>Lokið. Roblox er nú {0} minna.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Þetta virkar aðeins á NTFS-drifum og Roblox er uppsett á annarri gerð drifs.</value>

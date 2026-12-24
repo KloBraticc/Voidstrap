@@ -10869,7 +10869,7 @@ Washa RiShade?</value>
     <value>Hufanya Roblox itumie takriban theluthi moja pungufu ya nafasi kwenye diski yako. Bado hufunguka mara moja, kwa sababu Windows husoma faili ndogo moja kwa moja.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Inaokoa {0} sasa hivi.</value>
+    <value>Imekamilika. Roblox sasa ni ndogo kwa {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Hii inafanya kazi kwenye diski za NTFS pekee, na Roblox imesakinishwa kwenye diski ya aina nyingine.</value>

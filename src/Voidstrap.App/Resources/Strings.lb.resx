@@ -10874,7 +10874,7 @@ RiShade aktivéieren?</value>
     <value>Mécht, datt Roblox ongeféier en Drëttel manner Plaz op Ärem Drive brauch. Et geet nach ëmmer direkt op, well Windows déi méi kleng Dateien direkt liest.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Spuert grad {0}.</value>
+    <value>Fäerdeg. Roblox ass elo {0} méi kleng.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Dat funktionéiert nëmmen op NTFS-Drives, an Roblox ass op engem Drive vun engem aneren Typ installéiert.</value>

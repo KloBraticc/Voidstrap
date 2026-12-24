@@ -10873,7 +10873,7 @@ RiShade gaitu?</value>
     <value>Robloxek heren bat leku gutxiago hartzen du zure unitatean. Berehala irekitzen da hala ere, Windowsek fitxategi txikiagoak zuzenean irakurtzen dituelako.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Orain {0} aurrezten ari da.</value>
+    <value>Eginda. Roblox orain {0} txikiagoa da.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>NTFS unitateetan bakarrik dabil, eta Roblox beste mota bateko unitate batean dago instalatuta.</value>

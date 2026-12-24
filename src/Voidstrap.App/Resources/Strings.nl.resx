@@ -11180,7 +11180,7 @@ RiShade inschakelen?</value>
     <value>Laat Roblox ongeveer een derde minder ruimte op je schijf innemen. Het opent nog steeds meteen, omdat Windows de kleinere bestanden direct leest.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Bespaart nu {0}.</value>
+    <value>Klaar. Roblox is nu {0} kleiner.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Dit werkt alleen op NTFS-schijven en Roblox is op een ander type schijf geïnstalleerd.</value>

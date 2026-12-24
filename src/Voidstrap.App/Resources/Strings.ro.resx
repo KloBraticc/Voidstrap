@@ -11180,7 +11180,7 @@ Activezi RiShade?</value>
     <value>Face ca Roblox să ocupe cu aproximativ o treime mai puțin spațiu pe disc. Se deschide în continuare imediat, pentru că Windows citește direct fișierele mai mici.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Economisește {0} acum.</value>
+    <value>Gata. Roblox este acum mai mic cu {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Funcționează doar pe discuri NTFS, iar Roblox este instalat pe un disc de alt tip.</value>

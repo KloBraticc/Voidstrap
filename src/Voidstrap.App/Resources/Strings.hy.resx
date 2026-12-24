@@ -10874,7 +10874,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Roblox-ը սկավառակի վրա մոտ մեկ երրորդով քիչ տեղ է զբաղեցնում։ Այն դեռ անմիջապես է բացվում, քանի որ Windows-ը փոքրացված ֆայլերն ուղղակիորեն է կարդում։</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Այս պահին խնայում է {0}։</value>
+    <value>Պատրաստ է։ Roblox-ն այժմ փոքր է {0}-ով։</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Սա աշխատում է միայն NTFS սկավառակների վրա, իսկ Roblox-ը տեղադրված է այլ տեսակի սկավառակի վրա։</value>

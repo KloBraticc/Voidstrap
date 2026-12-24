@@ -11179,7 +11179,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>Roblox vie asemallasi noin kolmanneksen vähemmän tilaa. Se avautuu silti heti, koska Windows lukee pienemmät tiedostot suoraan.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Säästää juuri nyt {0}.</value>
+    <value>Valmis. Roblox on nyt {0} pienempi.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Tämä toimii vain NTFS-asemilla, ja Roblox on asennettu toisentyyppiselle asemalle.</value>

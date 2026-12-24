@@ -10873,7 +10873,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Το Roblox πιάνει περίπου ένα τρίτο λιγότερο χώρο στον δίσκο σας. Ανοίγει και πάλι αμέσως, γιατί τα Windows διαβάζουν απευθείας τα μικρότερα αρχεία.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Εξοικονομεί {0} αυτήν τη στιγμή.</value>
+    <value>Έτοιμο. Το Roblox είναι τώρα μικρότερο κατά {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Λειτουργεί μόνο σε δίσκους NTFS και το Roblox είναι εγκατεστημένο σε δίσκο άλλου τύπου.</value>

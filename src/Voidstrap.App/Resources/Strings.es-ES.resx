@@ -11179,7 +11179,7 @@ Ejemplo:
     <value>Hace que Roblox ocupe cerca de un tercio menos de espacio en tu unidad. Se sigue abriendo al instante, porque Windows lee directamente los archivos más pequeños.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Ahora mismo ahorra {0}.</value>
+    <value>Listo. Roblox ahora ocupa {0} menos.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Solo funciona en unidades NTFS, y Roblox está instalado en una unidad de otro tipo.</value>

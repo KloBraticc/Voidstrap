@@ -11179,7 +11179,7 @@ Zapnout RiShade?</value>
     <value>Roblox zabere na disku asi o třetinu méně místa. Otevírá se stále okamžitě, protože Windows čte zmenšené soubory přímo.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Právě šetří {0}.</value>
+    <value>Hotovo. Roblox je teď o {0} menší.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Funguje to jen na discích NTFS a Roblox je nainstalovaný na disku jiného typu.</value>

@@ -11180,7 +11180,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Roblox занимает на диске примерно на треть меньше места. Он по-прежнему открывается сразу, потому что Windows читает уменьшенные файлы напрямую.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Сейчас экономится {0}.</value>
+    <value>Готово. Roblox теперь занимает на {0} меньше.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Это работает только на дисках NTFS, а Roblox установлен на диске другого типа.</value>

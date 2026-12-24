@@ -10869,7 +10869,7 @@ Bulela RiShade?</value>
     <value>E etsa hore Roblox e nke sebaka se ka tlase ka hoo e ka bang karolo ea boraro ho drive ea hau. E ntse e buleha hang, hobane Windows e bala lifaele tse nyane ka ho toba.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>E boloka {0} hona joale.</value>
+    <value>Ho phethiloe. Roblox joale e nyane ka {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Sena se sebetsa feela ho li-drive tsa NTFS, 'me Roblox e kentsoe ho drive ea mofuta o mong.</value>

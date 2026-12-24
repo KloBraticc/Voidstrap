@@ -10874,7 +10874,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>നിങ്ങളുടെ ഡ്രൈവിൽ Roblox ഏകദേശം മൂന്നിലൊന്ന് കുറവ് സ്ഥലം മാത്രം എടുക്കും. Windows ചെറിയ ഫയലുകൾ നേരിട്ട് വായിക്കുന്നതിനാൽ അത് ഇപ്പോഴും ഉടൻ തുറക്കും.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>ഇപ്പോൾ {0} ലാഭിക്കുന്നു.</value>
+    <value>പൂർത്തിയായി. Roblox ഇപ്പോൾ {0} ചെറുതാണ്.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ഇത് NTFS ഡ്രൈവുകളിൽ മാത്രമേ പ്രവർത്തിക്കൂ, Roblox മറ്റൊരു തരം ഡ്രൈവിലാണ് ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നത്.</value>

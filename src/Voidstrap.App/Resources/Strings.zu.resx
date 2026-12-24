@@ -10871,7 +10871,7 @@ Vula i-RiShade?</value>
     <value>Yenza i-Roblox ithathe cishe ingxenye eyodwa kwezintathu ngaphansi yesikhala kudrayivu yakho. Isavuleka ngokushesha, ngoba i-Windows ifunda amafayela amancane ngokuqondile.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Yonga u-{0} njengamanje.</value>
+    <value>Kuqediwe. I-Roblox manje incane ngo-{0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Lokhu kusebenza kuphela kumadrayivu e-NTFS, futhi i-Roblox ifakwe kudrayivu yolunye uhlobo.</value>

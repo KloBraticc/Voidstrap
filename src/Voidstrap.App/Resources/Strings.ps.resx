@@ -10874,7 +10874,7 @@ RiShade فعال شي؟</value>
     <value>دا د دې لامل کېږي چې Roblox ستاسو په ډرایو کې نږدې دریمه برخه لږ ځای ونیسي. دا لا هم سمدستي خلاصېږي، ځکه Windows کوچني فایلونه نېغ په نېغه لولي.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>اوس {0} سپموي.</value>
+    <value>بشپړ شو. Roblox اوس {0} کوچنی دی.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>دا یوازې په NTFS ډرایوونو کې کار کوي، او Roblox په بل ډول ډرایو کې نصب دی.</value>

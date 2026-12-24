@@ -10874,7 +10874,7 @@ Tixgħel RiShade?</value>
     <value>Iġġiegħel lil Roblox jieħu madwar terz inqas spazju fuq id-drajv tiegħek. Xorta jinfetaħ mill-ewwel, għax Windows jaqra l-fajls iżgħar direttament.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Bħalissa qed jiffranka {0}.</value>
+    <value>Lest. Roblox issa iżgħar b'{0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Dan jaħdem biss fuq drajvs NTFS, u Roblox huwa installat fuq drajv ta' tip ieħor.</value>

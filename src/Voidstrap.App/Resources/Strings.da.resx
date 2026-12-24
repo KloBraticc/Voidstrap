@@ -10873,7 +10873,7 @@ Aktivér RiShade?</value>
     <value>Får Roblox til at fylde omkring en tredjedel mindre på dit drev. Det åbner stadig med det samme, fordi Windows læser de mindre filer direkte.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Sparer {0} lige nu.</value>
+    <value>Færdig. Roblox er nu {0} mindre.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Det virker kun på NTFS-drev, og Roblox er installeret på et drev af en anden type.</value>

@@ -11179,7 +11179,7 @@
     <value>يجعل Roblox يشغل مساحة أقل بنحو الثلث على قرصك. ويظل يُفتح فورًا لأن Windows يقرأ الملفات الأصغر مباشرة.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>يوفر الآن {0}.</value>
+    <value>تم. أصبح Roblox الآن أصغر بمقدار {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>يعمل هذا على أقراص NTFS فقط، وRoblox مثبت على قرص من نوع آخر.</value>

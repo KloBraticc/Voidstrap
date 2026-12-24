@@ -10875,7 +10875,7 @@ Enable RiShade?</value>
     <value>Makes Roblox take up about a third less space on your drive. It still opens right away, because Windows reads the smaller files directly.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Saving {0} right now.</value>
+    <value>Done. Roblox is now {0} smaller.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>This only works on NTFS drives, and Roblox is installed on a drive of another type.</value>

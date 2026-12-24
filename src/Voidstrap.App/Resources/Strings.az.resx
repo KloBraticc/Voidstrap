@@ -10875,7 +10875,7 @@ RiShade aktiv edilsin?</value>
     <value>Roblox diskinizdə təxminən üçdə bir az yer tutur. Windows kiçildilmiş faylları birbaşa oxuduğu üçün yenə də dərhal açılır.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Hazırda {0} qənaət edilir.</value>
+    <value>Hazırdır. Roblox indi {0} daha kiçikdir.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Bu yalnız NTFS disklərdə işləyir, Roblox isə başqa növ diskdə quraşdırılıb.</value>

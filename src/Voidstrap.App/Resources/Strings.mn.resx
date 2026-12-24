@@ -10876,7 +10876,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>Roblox таны диск дээр ойролцоогоор гуравны нэгээр бага зай эзэлнэ. Windows жижигрүүлсэн файлуудыг шууд уншдаг тул тэр даруй нээгдсэн хэвээр байна.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Одоо {0} хэмнэж байна.</value>
+    <value>Дууслаа. Roblox одоо {0}-аар бага боллоо.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Энэ нь зөвхөн NTFS диск дээр ажилладаг бөгөөд Roblox өөр төрлийн диск дээр суулгагдсан байна.</value>

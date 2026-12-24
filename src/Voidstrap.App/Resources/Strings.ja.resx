@@ -11180,7 +11180,7 @@ RiShade を有効にしますか?</value>
     <value>Roblox が使うディスク容量を約 3 分の 1 減らします。小さくなったファイルを Windows が直接読み込むので、これまでどおりすぐに開きます。</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>現在 {0} を節約しています。</value>
+    <value>完了しました。Roblox は {0} 小さくなりました。</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>この機能は NTFS ドライブでのみ使用できます。Roblox は別の形式のドライブにインストールされています。</value>

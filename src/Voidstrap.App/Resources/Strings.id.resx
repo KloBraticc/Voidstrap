@@ -11180,7 +11180,7 @@ Aktifkan RiShade?</value>
     <value>Membuat Roblox memakai ruang sekitar sepertiga lebih sedikit di drive Anda. Roblox tetap langsung terbuka karena Windows membaca file yang lebih kecil itu secara langsung.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Saat ini menghemat {0}.</value>
+    <value>Selesai. Roblox sekarang lebih kecil {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Ini hanya berfungsi di drive NTFS, dan Roblox terpasang di drive jenis lain.</value>

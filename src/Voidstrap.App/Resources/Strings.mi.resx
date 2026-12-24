@@ -10873,7 +10873,7 @@ Whakahohe i a RiShade?</value>
     <value>Ka iti ake te wāhi ka whakamahia e Roblox i tō puku, tata ki te hautoru te iti iho. Ka tuwhera tonu i taua wā tonu, nā te mea ka pānui tika a Windows i ngā kōnae iti ake.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>E penapena ana i te {0} ināianei.</value>
+    <value>Kua oti. Kua iti iho a Roblox i te {0} ināianei.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Ka mahi anake tēnei i ngā puku NTFS, ā, kua tāutahia a Roblox ki tētahi momo puku kē.</value>

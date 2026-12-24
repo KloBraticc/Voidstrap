@@ -10874,7 +10874,7 @@ RiShade فعال ڪجي؟</value>
     <value>هي Roblox کي توهان جي ڊرائيو تي لڳ ڀڳ ٽيون حصو گهٽ جاءِ وٺڻ ڏئي ٿو. اهو اڃا به فوري کلي ٿو، ڇاڪاڻ ته Windows ننڍيون فائلون سڌو پڙهي ٿو.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>هن وقت {0} بچائي رهيو آهي.</value>
+    <value>ٿي ويو. Roblox هاڻي {0} ننڍو آهي.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>هي صرف NTFS ڊرائيو تي ڪم ڪري ٿو، ۽ Roblox ٻي قسم جي ڊرائيو تي انسٽال ٿيل آهي.</value>

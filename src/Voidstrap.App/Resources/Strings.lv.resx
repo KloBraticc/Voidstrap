@@ -10874,7 +10874,7 @@ Iespējot RiShade?</value>
     <value>Roblox diskā aizņem aptuveni par trešdaļu mazāk vietas. Tas joprojām atveras uzreiz, jo Windows mazākos failus lasa tieši.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Pašlaik ietaupa {0}.</value>
+    <value>Gatavs. Roblox tagad ir par {0} mazāks.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Tas darbojas tikai NTFS diskos, bet Roblox ir instalēts cita veida diskā.</value>

@@ -10873,7 +10873,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>Roblox نىڭ دىسكىڭىزدا ئىگىلەيدىغان بوشلۇقىنى تەخمىنەن ئۈچتىن بىر ئازايتىدۇ. Windows كىچىكلىتىلگەن ھۆججەتلەرنى بىۋاسىتە ئوقۇيدىغان بولغاچقا، ئۇ يەنىلا دەرھال ئېچىلىدۇ.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>ھازىر {0} تېجەۋاتىدۇ.</value>
+    <value>تامام. Roblox ھازىر {0} كىچىكلىدى.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>بۇ پەقەت NTFS دىسكىلاردىلا ئىشلەيدۇ، Roblox بولسا باشقا تىپتىكى دىسكىغا قاچىلانغان.</value>

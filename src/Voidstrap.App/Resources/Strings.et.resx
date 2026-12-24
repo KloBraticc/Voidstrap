@@ -10873,7 +10873,7 @@ Kas lubada RiShade?</value>
     <value>Roblox võtab kettal umbes kolmandiku vähem ruumi. See avaneb endiselt kohe, sest Windows loeb väiksemaid faile otse.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Praegu säästab {0}.</value>
+    <value>Valmis. Roblox on nüüd {0} väiksem.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>See töötab ainult NTFS-ketastel, kuid Roblox on paigaldatud teist tüüpi kettale.</value>

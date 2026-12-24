@@ -10874,7 +10874,7 @@ Uptime: {1}
     <value>Roblox დისკზე დაახლოებით მესამედით ნაკლებ ადგილს იკავებს. ის კვლავ მაშინვე იხსნება, რადგან Windows შემცირებულ ფაილებს პირდაპირ კითხულობს.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>ახლა ზოგავს {0}.</value>
+    <value>მზადაა. Roblox ახლა {0}-ით ნაკლებია.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ეს მხოლოდ NTFS დისკებზე მუშაობს, Roblox კი სხვა ტიპის დისკზეა დაყენებული.</value>

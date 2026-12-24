@@ -11180,7 +11180,7 @@ Włączyć RiShade?</value>
     <value>Sprawia, że Roblox zajmuje na dysku około jedną trzecią mniej miejsca. Nadal otwiera się od razu, bo Windows czyta mniejsze pliki bezpośrednio.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Teraz oszczędza {0}.</value>
+    <value>Gotowe. Roblox zajmuje teraz o {0} mniej.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>To działa tylko na dyskach NTFS, a Roblox jest zainstalowany na dysku innego typu.</value>

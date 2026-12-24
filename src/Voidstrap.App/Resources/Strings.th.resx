@@ -11179,7 +11179,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ทำให้ Roblox ใช้พื้นที่บนไดรฟ์ของคุณน้อยลงประมาณหนึ่งในสาม และยังเปิดได้ทันทีเหมือนเดิม เพราะ Windows อ่านไฟล์ที่เล็กลงได้โดยตรง</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>กำลังประหยัด {0} ในตอนนี้</value>
+    <value>เสร็จแล้ว ตอนนี้ Roblox เล็กลง {0}</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ใช้ได้เฉพาะไดรฟ์ NTFS เท่านั้น แต่ Roblox ติดตั้งอยู่บนไดรฟ์ชนิดอื่น</value>

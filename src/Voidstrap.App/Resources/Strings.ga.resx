@@ -10874,7 +10874,7 @@ Cumasaigh RiShade?</value>
     <value>Glacann Roblox thart ar an tríú cuid níos lú spáis ar do thiomántán. Osclaíonn sé láithreach fós, mar léann Windows na comhaid níos lú go díreach.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Ag sábháil {0} faoi láthair.</value>
+    <value>Déanta. Tá Roblox {0} níos lú anois.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Ní oibríonn sé seo ach ar thiomántáin NTFS, agus tá Roblox suiteáilte ar thiomántán de chineál eile.</value>

@@ -10868,7 +10868,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>גורם ל-Roblox לתפוס בערך שליש פחות מקום בכונן. הוא עדיין נפתח מיד, כי Windows קורא את הקבצים הקטנים יותר ישירות.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>חוסך {0} כרגע.</value>
+    <value>הסתיים. Roblox קטן עכשיו ב-{0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>זה עובד רק בכונני NTFS, ו-Roblox מותקן בכונן מסוג אחר.</value>

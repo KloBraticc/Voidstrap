@@ -11178,7 +11178,7 @@ RiShade aktivieren?</value>
     <value>Roblox belegt etwa ein Drittel weniger Platz auf deinem Laufwerk. Es öffnet sich trotzdem sofort, weil Windows die kleineren Dateien direkt liest.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Spart gerade {0}.</value>
+    <value>Fertig. Roblox ist jetzt {0} kleiner.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Das funktioniert nur auf NTFS-Laufwerken, und Roblox ist auf einem anderen Laufwerkstyp installiert.</value>

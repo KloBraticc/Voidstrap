@@ -10874,7 +10874,7 @@ RiShade सक्षम गर्ने?</value>
     <value>यसले Roblox लाई तपाईंको ड्राइभमा झन्डै एक तिहाइ कम ठाउँ ओगट्ने बनाउँछ। Windows ले साना फाइलहरू सिधै पढ्ने भएकाले यो अझै तुरुन्तै खुल्छ।</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>अहिले {0} बचत हुँदै छ।</value>
+    <value>सकियो। Roblox अब {0} सानो छ।</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>यो NTFS ड्राइभमा मात्र काम गर्छ, र Roblox अर्को प्रकारको ड्राइभमा इन्स्टल गरिएको छ।</value>

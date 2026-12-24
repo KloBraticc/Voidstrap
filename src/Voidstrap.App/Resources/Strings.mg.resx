@@ -10868,7 +10868,7 @@ Alefa ve ny RiShade?</value>
     <value>Mampihena ny toerana alain'i Roblox amin'ny kapilanao ho latsaka ampahatelony eo ho eo. Mbola misokatra avy hatrany izy, satria mamaky mivantana ireo rakitra kely kokoa ny Windows.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Mitsitsy {0} izao.</value>
+    <value>Vita. Kely kokoa noho ny teo aloha i Roblox izao: {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Amin'ny kapila NTFS ihany no mandeha ity, ary amin'ny kapila karazany hafa no misy an'i Roblox.</value>

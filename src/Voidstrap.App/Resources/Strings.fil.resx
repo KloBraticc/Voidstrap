@@ -11178,7 +11178,7 @@ I-enable ang RiShade?</value>
     <value>Pinapaliit nito nang halos sangkatlo ang espasyong kinukuha ng Roblox sa drive mo. Agad pa rin itong bumubukas dahil direktang binabasa ng Windows ang mas maliliit na file.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Nakakatipid ng {0} ngayon.</value>
+    <value>Tapos na. Mas maliit na ngayon ang Roblox nang {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Gumagana lang ito sa mga NTFS drive, at naka-install ang Roblox sa ibang uri ng drive.</value>

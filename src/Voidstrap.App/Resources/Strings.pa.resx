@@ -10874,7 +10874,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਇਸ ਨਾਲ Roblox ਤੁਹਾਡੀ ਡਰਾਈਵ 'ਤੇ ਲਗਭਗ ਇੱਕ ਤਿਹਾਈ ਘੱਟ ਥਾਂ ਲੈਂਦਾ ਹੈ। ਇਹ ਫਿਰ ਵੀ ਤੁਰੰਤ ਖੁੱਲ੍ਹਦਾ ਹੈ, ਕਿਉਂਕਿ Windows ਛੋਟੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਸਿੱਧਾ ਪੜ੍ਹਦਾ ਹੈ।</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>ਹੁਣ {0} ਦੀ ਬਚਤ ਹੋ ਰਹੀ ਹੈ।</value>
+    <value>ਹੋ ਗਿਆ। Roblox ਹੁਣ {0} ਛੋਟਾ ਹੈ।</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ਇਹ ਸਿਰਫ਼ NTFS ਡਰਾਈਵਾਂ 'ਤੇ ਕੰਮ ਕਰਦਾ ਹੈ, ਅਤੇ Roblox ਕਿਸੇ ਹੋਰ ਕਿਸਮ ਦੀ ਡਰਾਈਵ 'ਤੇ ਇੰਸਟਾਲ ਹੈ।</value>

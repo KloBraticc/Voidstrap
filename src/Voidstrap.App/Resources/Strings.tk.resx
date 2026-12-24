@@ -10873,7 +10873,7 @@ RiShade açylsynmy?</value>
     <value>Roblox diskiňizde takmynan üçden bir az ýer tutýar. Windows kiçeldilen faýllary göni okaýandygy üçin ol öňküsi ýaly derrew açylýar.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Häzir {0} tygşytlaýar.</value>
+    <value>Taýýar. Roblox indi {0} kiçi.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Bu diňe NTFS disklerinde işleýär, Roblox bolsa başga görnüşli diskde gurnalan.</value>

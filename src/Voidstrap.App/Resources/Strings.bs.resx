@@ -10873,7 +10873,7 @@ Omogućiti RiShade?</value>
     <value>Roblox zauzima otprilike trećinu manje prostora na disku. I dalje se otvara odmah jer Windows direktno čita manje datoteke.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Trenutno štedi {0}.</value>
+    <value>Gotovo. Roblox je sada manji za {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Ovo radi samo na NTFS diskovima, a Roblox je instaliran na disku druge vrste.</value>

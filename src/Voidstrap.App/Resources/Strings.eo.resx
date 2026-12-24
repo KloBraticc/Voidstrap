@@ -10873,7 +10873,7 @@ Ekzemplo:
     <value>Roblox okupas ĉirkaŭ trionon malpli da spaco sur via disko. Ĝi ankoraŭ malfermiĝas tuj, ĉar Windows legas la pli malgrandajn dosierojn rekte.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Nun ŝparas {0}.</value>
+    <value>Farite. Roblox nun estas {0} pli malgranda.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Tio funkcias nur sur NTFS-diskoj, kaj Roblox estas instalita sur disko de alia speco.</value>

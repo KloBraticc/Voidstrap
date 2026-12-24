@@ -50,27 +50,38 @@ internal static partial class RobloxInstallCompression
     {
         const string LOG_IDENT = "RobloxInstallCompression::Set";
 
-        if (!Supported || !File.Exists(data.ExecutablePath))
+        string executable = data.ExecutablePath;
+        if (!Supported || !File.Exists(executable))
             return false;
         try
         {
             Stopwatch clock = Stopwatch.StartNew();
-            int code = SetFile(data.ExecutablePath, compress);
-            if (code is ERROR_INVALID_FUNCTION or ERROR_NOT_SUPPORTED)
+            int skipped = 0;
+            bool supported = true;
+            Parallel.ForEach(
+                Directory
+                    .EnumerateFiles(data.Directory, "*", SearchOption.AllDirectories)
+                    .Where(file => !string.Equals(file, executable, StringComparison.OrdinalIgnoreCase)),
+                Workers,
+                (file, loop) =>
+                {
+                    int code = SetFile(file, compress);
+                    if (code is ERROR_INVALID_FUNCTION or ERROR_NOT_SUPPORTED)
+                    {
+                        Volatile.Write(ref supported, false);
+                        loop.Stop();
+                    }
+                    else if (code != 0)
+                        Interlocked.Increment(ref skipped);
+                }
+            );
+            if (!supported)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"The drive that holds {data.ProductName} does not support compression");
                 return false;
             }
-            int skipped = 0;
-            Parallel.ForEach(
-                Directory.EnumerateFiles(data.Directory, "*", SearchOption.AllDirectories),
-                Workers,
-                file =>
-                {
-                    if (SetFile(file, compress) != 0)
-                        Interlocked.Increment(ref skipped);
-                }
-            );
+            if (SetFile(executable, compress) != 0)
+                skipped++;
             App.Logger.WriteLine(
                 LOG_IDENT,
                 $"{(compress ? "Compressed" : "Decompressed")} {data.ProductName} in {clock.ElapsedMilliseconds} ms, {skipped} files left as they were"

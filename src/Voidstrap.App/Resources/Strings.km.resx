@@ -10874,7 +10874,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ធ្វើឱ្យ Roblox ប្រើទំហំតិចជាងមុនប្រហែលមួយភាគបីនៅលើថាសរបស់អ្នក។ វានៅតែបើកភ្លាមៗ ព្រោះ Windows អានឯកសារតូចជាងនោះដោយផ្ទាល់។</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>កំពុងសន្សំ {0} ឥឡូវនេះ។</value>
+    <value>រួចរាល់។ ឥឡូវ Roblox តូចជាងមុន {0}។</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>វាដំណើរការតែលើថាស NTFS ប៉ុណ្ណោះ ហើយ Roblox ត្រូវបានដំឡើងលើថាសប្រភេទផ្សេង។</value>

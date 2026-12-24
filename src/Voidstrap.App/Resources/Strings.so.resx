@@ -10870,7 +10870,7 @@ Ma la shidaa RiShade?</value>
     <value>Waxay ka dhigtaa Roblox inuu qaato qiyaastii saddex meelood meel ka yar booska darawalkaaga. Weli isla markiiba wuu furmaa, sababtoo ah Windows si toos ah ayay u akhridaa faylasha yar.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Hadda waxay badbaadinaysaa {0}.</value>
+    <value>Waa dhammaatay. Roblox hadda wuxuu ka yar yahay {0}.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Tani waxay ka shaqaysaa oo keliya darawallada NTFS, Roblox-na wuxuu ku rakiban yahay darawal nooc kale ah.</value>

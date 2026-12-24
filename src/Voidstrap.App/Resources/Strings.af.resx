@@ -10873,7 +10873,7 @@ Aktiveer RiShade?</value>
     <value>Laat Roblox omtrent 'n derde minder spasie op jou skyf gebruik. Dit maak steeds dadelik oop, want Windows lees die kleiner lêers direk.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Bespaar tans {0}.</value>
+    <value>Klaar. Roblox is nou {0} kleiner.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Dit werk net op NTFS-skywe, en Roblox is op 'n ander soort skyf geïnstalleer.</value>

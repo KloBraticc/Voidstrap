@@ -10876,7 +10876,7 @@ RiShade қосылсын ба?</value>
     <value>Roblox дискіңізде шамамен үштен бірге аз орын алады. Windows кішірейтілген файлдарды тікелей оқитындықтан, ол бұрынғыдай бірден ашылады.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>Қазір {0} үнемделуде.</value>
+    <value>Дайын. Roblox енді {0} кішірек.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Бұл тек NTFS дискілерінде жұмыс істейді, ал Roblox басқа түрдегі дискіге орнатылған.</value>

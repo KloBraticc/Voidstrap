@@ -10874,7 +10874,7 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
     <value>ನಿಮ್ಮ ಡ್ರೈವ್‌ನಲ್ಲಿ Roblox ಸುಮಾರು ಮೂರನೇ ಒಂದು ಭಾಗ ಕಡಿಮೆ ಜಾಗ ಬಳಸುತ್ತದೆ. Windows ಚಿಕ್ಕ ಫೈಲ್‌ಗಳನ್ನು ನೇರವಾಗಿ ಓದುವುದರಿಂದ ಅದು ಈಗಲೂ ತಕ್ಷಣ ತೆರೆಯುತ್ತದೆ.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>ಈಗ {0} ಉಳಿಸುತ್ತಿದೆ.</value>
+    <value>ಮುಗಿದಿದೆ. Roblox ಈಗ {0} ಚಿಕ್ಕದಾಗಿದೆ.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ಇದು NTFS ಡ್ರೈವ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮತ್ತು Roblox ಬೇರೆ ಬಗೆಯ ಡ್ರೈವ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ.</value>

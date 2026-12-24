@@ -10874,7 +10874,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>તમારી ડ્રાઇવ પર Roblox લગભગ ત્રીજા ભાગની ઓછી જગ્યા લે છે. Windows નાની ફાઇલો સીધી વાંચે છે, તેથી તે હજી પણ તરત ખૂલે છે.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
-    <value>અત્યારે {0} બચાવે છે.</value>
+    <value>થઈ ગયું. Roblox હવે {0} નાનું છે.</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>આ ફક્ત NTFS ડ્રાઇવ પર કામ કરે છે, અને Roblox બીજા પ્રકારની ડ્રાઇવ પર ઇન્સ્ટોલ છે.</value>
