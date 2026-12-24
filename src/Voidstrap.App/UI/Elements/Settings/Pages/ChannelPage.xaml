@@ -57,65 +57,32 @@
                                 <ui:ToggleSwitch IsChecked="{Binding VoidRPC, Mode=TwoWay}" />
                             </controls:OptionControl>
               <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
-            <StackPanel Margin="0,8,0,0">
-                            <Border CornerRadius="8" Padding="10" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1">
-                <StackPanel>
-                  <ItemsControl HorizontalAlignment="Center" ItemsSource="{Binding Monitors}">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate>
-                        <Canvas Width="540" Height="190" />
-                      </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemContainerStyle>
-                      <Style TargetType="{x:Type ContentPresenter}">
-                        <Setter Property="Canvas.Left" Value="{Binding CanvasX}" />
-                        <Setter Property="Canvas.Top" Value="{Binding CanvasY}" />
-                      </Style>
-                    </ItemsControl.ItemContainerStyle>
-                    <ItemsControl.ItemTemplate>
-                      <DataTemplate>
-                        <Button Width="{Binding BoxWidth}" Height="{Binding BoxHeight}" Cursor="Hand" ToolTip="{Binding FriendlyName}" Command="{Binding DataContext.SelectMonitorCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
-                          <Button.Template>
-                            <ControlTemplate TargetType="{x:Type Button}">
-                              <Border Name="MonitorBox" CornerRadius="6" BorderThickness="1" Background="#2E3036" BorderBrush="#3F434C">
-                                <TextBlock Name="MonitorNumber" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="26" FontWeight="SemiBold" Foreground="#E6E6EA" Text="{Binding Number}" />
-                              </Border>
-                              <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                  <Setter TargetName="MonitorBox" Property="Background" Value="#3A3D45" />
-                                </Trigger>
-                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                  <Setter TargetName="MonitorBox" Property="Background" Value="{DynamicResource SystemAccentColorSecondaryBrush}" />
-                                  <Setter TargetName="MonitorBox" Property="BorderBrush" Value="{DynamicResource SystemAccentColorSecondaryBrush}" />
-                                  <Setter TargetName="MonitorNumber" Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
-                                </DataTrigger>
-                              </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                          </Button.Template>
-                        </Button>
-                      </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                  </ItemsControl>
-                  <Grid Margin="0,8,0,0">
-                    <TextBlock VerticalAlignment="Center" Margin="0,0,110,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SelectedMonitorSummary}" />
-                    <ui:Button HorizontalAlignment="Right" Content="{resources:Loc Ui_Channel_Identify}" Command="{Binding IdentifyMonitorsCommand}" />
+              <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChanger}" Description="{resources:Loc Ui_Channel_ChangesTheResolutionOfTheSelected}">
+                <StackPanel Width="280">
+                  <Grid Margin="0,0,0,8" Visibility="{Binding HasMultipleMonitors, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox DisplayMemberPath="Name" AutomationProperties.Name="{Binding SelectedMonitor.Name}" ItemsSource="{Binding Monitors}" SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}" />
+                    <ui:Button Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Stretch" Content="{resources:Loc Ui_Channel_Identify}" Command="{Binding IdentifyMonitorsCommand}" />
+                  </Grid>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="104" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox DisplayMemberPath="Name" AutomationProperties.Name="{resources:Loc Ui_Clipper_Resolution}" ItemsSource="{Binding Resolutions}" SelectedItem="{Binding SelectedResolution, Mode=TwoWay}" />
+                    <ComboBox Grid.Column="1" Margin="8,0,0,0" DisplayMemberPath="Name" AutomationProperties.Name="Hz" ItemsSource="{Binding RefreshRates}" SelectedItem="{Binding SelectedRefreshRate, Mode=TwoWay}" />
                   </Grid>
                 </StackPanel>
-              </Border>
-              <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChanger}" Description="{resources:Loc Ui_Channel_ChangesTheResolutionOfTheSelected}">
-                <ComboBox DisplayMemberPath="DisplayName" Width="220" ItemsSource="{Binding AvailableResolutions}" SelectedItem="{Binding SelectedResolution, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChangerInGame}" Description="{resources:Loc Ui_Channel_AppliesToTheSelectedMonitorWhile}">
-                <StackPanel>
-                  <CheckBox Content="{resources:Loc Ui_Channel_OnlyApplyForASpecificPlaceId}" IsChecked="{Binding UsePlaceId, Mode=TwoWay}" />
-                  <ui:TextBox Width="220" HorizontalAlignment="Left" Margin="0,6,0,0" Text="{Binding PlaceId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsePlaceId}" />
-                  <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                    <ComboBox DisplayMemberPath="DisplayName" Width="220" ItemsSource="{Binding AvailableResolutionsInGame}" SelectedItem="{Binding SelectedResolutionInGame, Mode=TwoWay}" />
-                    <ui:Button Margin="8,0,0,0" Content="{resources:Loc FlagSearch_Label25}" Command="{Binding ClearInGameResolutionCommand}" />
-                  </StackPanel>
+              <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChangerInGame}" Description="{resources:Loc Ui_Channel_InGameResolution_Description}">
+                <StackPanel Width="280">
+                  <ComboBox DisplayMemberPath="Name" AutomationProperties.Name="{resources:Loc Ui_Channel_ResolutionChangerInGame}" ItemsSource="{Binding InGameResolutions}" SelectedItem="{Binding InGameResolution, Mode=TwoWay}" />
+                  <controls:GameSearchBox Margin="0,8,0,0" PlaceholderText="{resources:Loc Ui_Channel_InGameResolution_Game}" SelectedGame="{Binding InGameResolutionGame, Mode=TwoWay}" Visibility="{Binding InGameResolutionEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </StackPanel>
               </controls:OptionControl>
-            </StackPanel>
               </StackPanel>
             <controls:ProfilesExpander Kind="Settings" Applied="OnSettingsImported" />
             </StackPanel>
@@ -153,7 +120,7 @@
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/launching/#saving-disk-space" Header="{resources:Loc Ui_Channel_StaticDirectory}" Description="{resources:Loc Ui_Channel_SwitchFromVersionXxxToBinaryType}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <ui:ToggleSwitch IsChecked="{Binding StaticDirectory, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Channel_CompressRobloxInstalls}" Description="{resources:Loc Ui_Channel_PacksRobloxIntoACompressedArchive}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+          <controls:OptionControl Header="{resources:Loc Ui_Channel_CompressRobloxInstalls}" Description="{Binding InstallCompressionDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <ui:ToggleSwitch IsChecked="{Binding CompressRobloxInstalls, Mode=TwoWay}" />
           </controls:OptionControl>
                 </StackPanel>

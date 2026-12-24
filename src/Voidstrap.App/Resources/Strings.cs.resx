@@ -6180,18 +6180,6 @@ Chyba: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Kolik sekund hraní uchovávat ve vyrovnávací paměti okamžitého záznamu.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 s</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Nahrávat při spuštění hry</value>
   </data>
@@ -6211,19 +6199,7 @@ Chyba: {0}</value>
     <value>Kvalita videa</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Předvolba datového toku použitá hardwarovým GPU kodérem.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Nízká (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Střední (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Vysoká (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Maximální (50 Mbps)</value>
+    <value>Vyšší kvalita vypadá ostřeji, ale vytváří větší soubory.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Nízká</value>
@@ -6300,9 +6276,6 @@ Chyba: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kvalita, rozlišení a FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Hardwarové kódování GPU běží asynchronně bez dopadu na snímky ve hře.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikátory a zvuk</value>
   </data>
@@ -6314,9 +6287,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Klikněte do pole a stiskněte kombinaci kláves pro přepnutí záznamu nebo uložení klipu.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Použijte Ctrl, Alt, Shift nebo funkční klávesu F1 až F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Stiskněte klávesy...</value>
@@ -6390,12 +6360,6 @@ Chyba: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Zavřít</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Začátek</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Konec</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Uložit jako kopii</value>
   </data>
@@ -6416,9 +6380,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ULOŽENO</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>NEČINNÝ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Spravovat mody</value>
@@ -8946,6 +8907,27 @@ Hráči: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Nepodařilo se načíst vyrovnávací paměť záznamu</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Disk se složkou klipů je plný.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Obrazovku se nepodařilo zachytit.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Nebyl nalezen žádný funkční kodér videa. Může pomoci aktualizace ovladače grafické karty.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Systému Windows chybí multimediální součásti. Nainstalujte Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg nebo GStreamer se nepodařilo najít nebo nastavit.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Zatím nebylo nic zachyceno. Zkuste to znovu za několik sekund.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Váš hlas se nepodařilo ověřit. Hlasy ze sítí VPN, proxy nebo hostingu nejsou přijímány.</value>
   </data>
@@ -11159,5 +11141,29 @@ Zapnout RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Dokončete hlasování v prohlížeči.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Změní rozlišení obrazovky, na které je Roblox, zatímco hrajete, a po odchodu ho vrátí zpět.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Všechny hry, nebo nějakou vyhledejte</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Ponechat toto rozlišení? Za {0} s se vrátí původní.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Rozlišení {0} na tomto monitoru nefungovalo.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox zabere na disku asi o třetinu méně místa. Otevírá se stále okamžitě, protože Windows čte zmenšené soubory přímo.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Hotovo. Roblox je teď o {0} menší.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Funguje to jen na discích NTFS a Roblox je nainstalovaný na disku jiného typu.</value>
   </data>
 </root>

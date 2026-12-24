@@ -45,6 +45,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     public KeystrokeXmlView(bool liveInput = false)
     {
         _liveInput = liveInput;
+        Voidstrap.UI.CornerStyle.SetKeep(this, true);
         Focusable = false;
         _cpsTimer.Tick += OnCpsTick;
         _mouseTimer.Tick += OnMouseTick;

@@ -5967,18 +5967,6 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>כמה שניות של משחק לשמור במאגר השידור החוזר המיידי.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 שניות</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 שניות</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 שניות</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 שניות</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>שיא בתחילת המשחק</value>
   </data>
@@ -5998,19 +5986,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>איכות וידאו</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>קצב סיביות מוגדר מראש המשמש את מקודד החומרה GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>נמוך (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>בינוני (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>גבוה (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>איכות גבוהה יותר נראית חדה יותר אך יוצרת קבצים גדולים יותר.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>נָמוּך</value>
@@ -6087,9 +6063,6 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>איכות, רזולוציה ו-FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>קידוד GPU של החומרה פועל באופן אסינכרוני עם אפס השפעה על מסגרת המשחק.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>מחוונים ואודיו</value>
   </data>
@@ -6101,9 +6074,6 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>לחץ על התיבה והקש על צירוף מקשים כדי להחליף הקלטה או לשמור קליפ.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>כלול Ctrl, Alt, Shift או השתמש במקש פונקציה F1 עד F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>לחץ על מקשים...</value>
@@ -6177,12 +6147,6 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>לִסְגוֹר</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>הַתחָלָה</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>סוֹף</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>שמור כהעתק</value>
   </data>
@@ -6203,9 +6167,6 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>נשמר</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>לְהִתְבַּטֵל</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>ניהול מודים</value>
@@ -8635,6 +8596,27 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>לא ניתן לטעון את מאגר ההפעלה החוזרת</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} שניות</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>הכונן עם תיקיית הקליפים שלך מלא.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>לא ניתן ללכוד את המסך.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>לא נמצא מקודד וידאו שפועל. עדכון מנהל ההתקן הגרפי עשוי לעזור.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>רכיבי המדיה חסרים ב-Windows. התקן את Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>לא ניתן למצוא או להגדיר את FFmpeg או את GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>עדיין לא נלכד דבר. נסה שוב בעוד כמה שניות.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>לא ניתן היה לאמת את ההצבעה שלך. הצבעות מרשתות VPN, פרוקסי או אירוח אינן מתקבלות.</value>
   </data>
@@ -10848,5 +10830,29 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>סיים את ההצבעה בדפדפן שלך.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>משנה את הרזולוציה של המסך שבו Roblox נמצא בזמן שאתה משחק, ומחזיר אותה כשאתה יוצא.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>כל המשחקים, או חפש משחק</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>מסך {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>לשמור על הרזולוציה הזו? היא תחזור לקודמת בעוד {0} שנ׳.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} לא עבדה במסך הזה.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>גורם ל-Roblox לתפוס בערך שליש פחות מקום בכונן. הוא עדיין נפתח מיד, כי Windows קורא את הקבצים הקטנים יותר ישירות.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>הסתיים. Roblox קטן עכשיו ב-{0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>זה עובד רק בכונני NTFS, ו-Roblox מותקן בכונן מסוג אחר.</value>
   </data>
 </root>

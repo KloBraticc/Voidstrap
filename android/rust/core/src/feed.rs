@@ -269,7 +269,7 @@ pub fn events(c: &Client, cache: &Path, games: &[Game], now: i64) -> Vec<Value> 
     found.iter().map(|e| json!({"id": e.id, "title": e.title, "subtitle": e.subtitle, "start": e.start, "mediaId": e.media, "thumbUrl": images.get(&e.media)})).collect()
 }
 
-pub fn passes(c: &Client, cache: &Path, universe: i64) -> Vec<Value> {
+pub fn passes(c: &Client, cache: &Path, universe: i64) -> Value {
     let d = c.cached_json(cache, &format!("https://apis.roblox.com/game-passes/v1/universes/{universe}/game-passes?passView=Full&pageSize=100"), 10 * MINUTE);
     let mut out: Vec<(i64, String, bool, i64, i64)> = Vec::new();
     for o in strict(&d, "gamePasses") {
@@ -281,7 +281,8 @@ pub fn passes(c: &Client, cache: &Path, universe: i64) -> Vec<Value> {
     }
     let assets: Vec<i64> = out.iter().map(|p| p.4).filter(|&a| a > 0).collect();
     let images = asset_images(c, cache, &assets, "150x150", "Png");
-    out.iter().map(|p| json!({"id": p.0, "name": p.1, "forSale": p.2, "price": p.3, "iconAsset": p.4, "iconUrl": images.get(&p.4)})).collect()
+    let passes: Vec<Value> = out.iter().map(|p| json!({"id": p.0, "name": p.1, "forSale": p.2, "price": p.3, "iconAsset": p.4, "iconUrl": images.get(&p.4)})).collect();
+    json!({"known": d.is_some(), "passes": passes})
 }
 
 fn timestamp(s: &[char], i: usize) -> Option<usize> {
@@ -645,8 +646,9 @@ pub fn meta(c: &Client, place: i64) -> Option<Value> {
             m.insert("iconUrl".into(), url.into());
         }
     }
+    let complete = m.contains_key("name") && m.contains_key("iconUrl");
     let v = Value::Object(m);
-    if let Ok(mut cache) = META.lock() {
+    if complete && let Ok(mut cache) = META.lock() {
         cache.get_or_insert_with(HashMap::new).insert(place, v.clone());
     }
     Some(v)

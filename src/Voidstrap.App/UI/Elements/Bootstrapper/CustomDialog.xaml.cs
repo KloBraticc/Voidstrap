@@ -107,6 +107,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
         internal CustomDialog(bool isDesignPreview)
         {
             IsDesignPreview = isDesignPreview;
+            Voidstrap.UI.CornerStyle.SetKeep(this, true);
             InitializeComponent();
             Voidstrap.UI.WindowSystemMenu.Disable(this);
             if (!IsDesignPreview)

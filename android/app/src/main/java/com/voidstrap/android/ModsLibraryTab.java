@@ -34,7 +34,7 @@ final class ModsLibraryTab {
     private List<ManagedMods.Entry> all = new ArrayList<>();
     private final List<ManagedMods.Entry> shown = new ArrayList<>();
     private String query = "";
-    private int generation;
+    private volatile int generation;
 
     ModsLibraryTab(ModsFragment host, View root) {
         this.host = host;
@@ -59,6 +59,7 @@ final class ModsLibraryTab {
         int gen = ++generation;
         Context app = c.getApplicationContext();
         host.store().work.execute(() -> {
+            if (gen != generation) return;
             List<ManagedMods.Entry> entries = ManagedMods.scan(app);
             host.store().main.post(() -> {
                 if (gen != generation || !host.isAdded()) return;
@@ -188,14 +189,20 @@ final class ModsLibraryTab {
                 .setTitle(R.string.mods_library_remove_title)
                 .setMessage(c.getString(R.string.mods_library_remove_body, e.record.name))
                 .setPositiveButton(R.string.common_remove, (d, w) -> {
-                    try {
-                        ManagedMods.delete(c, e.record.id);
-                        ModVariants.delete(c, e.record.id);
-                        Notify.say(host.host(), Notify.MODS, c.getString(R.string.mods_removed, e.record.name));
-                    } catch (IOException ex) {
-                        Ui.say(host.host(), R.string.mods_remove_failed);
-                    }
-                    host.changed();
+                    Context app = c.getApplicationContext();
+                    host.store().work.execute(() -> {
+                        boolean ok = Crash.call("mod removal", () -> {
+                            ManagedMods.delete(app, e.record.id);
+                            ModVariants.delete(app, e.record.id);
+                            return true;
+                        }, false);
+                        host.store().main.post(() -> {
+                            if (!host.isAdded()) return;
+                            if (ok) Notify.say(host.host(), Notify.MODS, c.getString(R.string.mods_removed, e.record.name));
+                            else Ui.say(host.host(), R.string.mods_remove_failed);
+                            host.changed();
+                        });
+                    });
                 })
                 .setNegativeButton(R.string.common_cancel, null)
                 .show();

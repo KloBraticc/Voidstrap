@@ -138,6 +138,7 @@ namespace Voidstrap.UI.Elements.Overlay
         public OverlayWindow(ActivityWatcher? activityWatcher = null)
         {
             _activityWatcher = activityWatcher;
+            Voidstrap.UI.CornerStyle.SetKeep(this, true);
             LinuxOverlaySurface.ReleaseMainWindowClaim(this);
             Title = "Voidstrap Overlay";
             AllowsTransparency = true;

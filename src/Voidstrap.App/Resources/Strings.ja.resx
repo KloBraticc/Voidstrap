@@ -6198,18 +6198,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>インスタントリプレイバッファに保持するゲームプレイの秒数。</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 秒</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 秒</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 秒</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 秒</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ゲーム開始時に録画</value>
   </data>
@@ -6229,19 +6217,7 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
     <value>ビデオ画質</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ハードウェア GPU エンコーダーが使用するビットレートプリセット。</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>低 (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>中 (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>高 (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>最高 (50 Mbps)</value>
+    <value>品質を上げると映像は鮮明になりますが、ファイルサイズが大きくなります。</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>低</value>
@@ -6318,9 +6294,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>画質、解像度、FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>ハードウェア GPU エンコードは非同期で実行され、ゲームのフレームレートに影響しません。</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>インジケーターと音声</value>
   </data>
@@ -6332,9 +6305,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>ボックスをクリックしてキーの組み合わせを押し、録画の切り替えやクリップ保存を行います。</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl、Alt、Shift を含めるか、ファンクションキー F1 から F12 を使用してください。</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>キーを押してください...</value>
@@ -6408,12 +6378,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>閉じる</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>開始</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>終了</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>コピーとして保存</value>
   </data>
@@ -6434,9 +6398,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>保存済</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>待機中</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Modを管理</value>
@@ -8947,6 +8908,27 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>リプレイバッファーを読み込めませんでした</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>クリップフォルダーのあるドライブの空き容量がありません。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>画面をキャプチャできませんでした。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>動作するビデオエンコーダーが見つかりませんでした。グラフィックドライバーを更新すると解決する場合があります。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows のメディアコンポーネントがありません。Media Feature Pack をインストールしてください。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg または GStreamer が見つからないか、セットアップできませんでした。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>まだ何もキャプチャされていません。数秒後にもう一度お試しください。</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>投票を確認できませんでした。VPN、プロキシ、ホスティングのネットワークからの投票は受け付けていません。</value>
   </data>
@@ -11160,5 +11142,29 @@ RiShade を有効にしますか?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ブラウザーで投票を完了してください。</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>プレイ中は Roblox が表示されている画面の解像度を変更し、退出すると元に戻します。</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>すべてのゲーム、またはゲームを検索</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>モニター {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>この解像度を維持しますか？{0} 秒後に元に戻ります。</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} はこのモニターで使用できませんでした。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox が使うディスク容量を約 3 分の 1 減らします。小さくなったファイルを Windows が直接読み込むので、これまでどおりすぐに開きます。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>完了しました。Roblox は {0} 小さくなりました。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>この機能は NTFS ドライブでのみ使用できます。Roblox は別の形式のドライブにインストールされています。</value>
   </data>
 </root>

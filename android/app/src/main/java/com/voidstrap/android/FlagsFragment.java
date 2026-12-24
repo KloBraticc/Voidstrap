@@ -197,23 +197,23 @@ public final class FlagsFragment extends Page {
     }
 
     private void changed(Flags.Profile p, LinkedHashMap<String, Object> before, CharSequence message) {
-        save(p);
-        com.google.android.material.snackbar.Snackbar bar = Ui.make(host(), message);
+        androidx.appcompat.app.AppCompatActivity a = host();
+        save(a, p);
+        com.google.android.material.snackbar.Snackbar bar = Ui.make(a, message);
         if (bar == null) return;
         bar.setDuration(6000).setAction(R.string.common_undo, x -> {
             p.values.clear();
             p.values.putAll(before);
-            save(p);
+            save(a, p);
         }).show();
     }
 
-    private void save(Flags.Profile p) {
+    private void save(androidx.appcompat.app.AppCompatActivity a, Flags.Profile p) {
         p.updated = System.currentTimeMillis();
         store.saveFlags();
         store.changed();
-        FlagWriter.setRemovedFromRoblox(requireContext(), false);
-        if (p == store.flags.active() && p.values.isEmpty() && host() != null)
-            FlagSync.apply(host(), true, null);
+        FlagWriter.setRemovedFromRoblox(a, false);
+        if (p == store.flags.active() && p.values.isEmpty()) FlagSync.apply(a, true, null);
     }
 
     private void copyJson() {
@@ -226,7 +226,7 @@ public final class FlagsFragment extends Page {
     }
 
     private void commit() {
-        save(store.flags.active());
+        save(host(), store.flags.active());
     }
 
     static int guessType(String key) {
@@ -333,16 +333,16 @@ public final class FlagsFragment extends Page {
                     store.putSetting("showPresetFlags", presetsShown ? "1" : "0");
                     bindList();
                 })
-                .add(R.drawable.ic_arrow_import, R.string.flags_import_file, () -> importLauncher.launch(new String[]{"application/json", "text/plain", "application/octet-stream"}))
+                .add(R.drawable.ic_arrow_import, R.string.flags_import_file, () -> Ui.launch(host(), importLauncher, new String[]{"application/json", "text/plain", "application/octet-stream"}))
                 .add(R.drawable.ic_document, R.string.flags_paste, this::paste)
                 .add(R.drawable.ic_arrow_sync, R.string.flags_apply_now, () -> FlagSync.apply(host(), false, null))
                 .add(R.drawable.ic_arrow_download, R.string.flags_export_json, () -> {
                     exportEnvelope = false;
-                    exportLauncher.launch("ClientAppSettings.json");
+                    Ui.launch(host(), exportLauncher, "ClientAppSettings.json");
                 })
                 .add(R.drawable.ic_share, R.string.flags_export_profile, () -> {
                     exportEnvelope = true;
-                    exportLauncher.launch(safeFileName(store.flags.active().name) + ".voidstrap-flags.json");
+                    Ui.launch(host(), exportLauncher, safeFileName(store.flags.active().name) + ".voidstrap-flags.json");
                 })
                 .separator()
                 .add(R.drawable.ic_delete, R.string.flags_delete_all, this::deleteAll)
@@ -474,7 +474,7 @@ public final class FlagsFragment extends Page {
             created.values.putAll(r.values);
             store.flags.profiles.add(created);
             store.flags.current = created.id;
-            save(created);
+            save(host(), created);
             Notify.say(host(), Notify.FLAGS, done);
         });
         sheet[0] = Ui.surface(host(), getString(R.string.flags_import_title), msg, list, null);

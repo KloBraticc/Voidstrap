@@ -6189,18 +6189,6 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>在即时回放缓冲区中保留的游戏秒数。</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 秒</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 秒</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 秒</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 秒</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>游戏启动时录制</value>
   </data>
@@ -6220,19 +6208,7 @@ Voidstrap 无法写入桌面文件夹。</value>
     <value>视频画质</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>硬件 GPU 编码器使用的比特率预设。</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>低 (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>中 (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>高 (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>极高 (50 Mbps)</value>
+    <value>质量越高画面越清晰，但文件也越大。</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>低</value>
@@ -6309,9 +6285,6 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>画质、分辨率与帧率</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>硬件 GPU 编码异步运行，对游戏帧率零影响。</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>指示器与音频</value>
   </data>
@@ -6323,9 +6296,6 @@ Voidstrap 无法写入桌面文件夹。</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>点击输入框并按下组合键以切换录制或保存片段。</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>请包含 Ctrl、Alt、Shift，或使用功能键 F1 至 F12。</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>请按键...</value>
@@ -6399,12 +6369,6 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>关闭</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>开始</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>结束</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>另存为副本</value>
   </data>
@@ -6425,9 +6389,6 @@ Voidstrap 无法写入桌面文件夹。</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>已保存</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>空闲</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>管理模组</value>
@@ -8946,6 +8907,27 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>无法加载回放缓冲区</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>您的片段文件夹所在的驱动器已满。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>无法捕获屏幕。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>未找到可用的视频编码器。更新显卡驱动程序可能会有帮助。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows 缺少媒体组件。请安装 Media Feature Pack。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>无法找到或设置 FFmpeg 或 GStreamer。</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>尚未捕获任何内容。请在几秒后重试。</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>无法验证您的投票。不接受来自 VPN、代理或托管网络的投票。</value>
   </data>
@@ -11159,5 +11141,29 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>请在浏览器中完成投票。</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>在您游玩时更改 Roblox 所在屏幕的分辨率，离开后恢复原样。</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>所有游戏，或搜索游戏</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>显示器 {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>保留此分辨率吗？{0} 秒后将恢复原来的设置。</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} 无法在此显示器上使用。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>让 Roblox 占用的磁盘空间减少约三分之一。Windows 会直接读取压缩后的文件，因此它仍然可以立即打开。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>已完成。Roblox 现在小了 {0}。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>此功能仅适用于 NTFS 驱动器，而 Roblox 安装在其他类型的驱动器上。</value>
   </data>
 </root>

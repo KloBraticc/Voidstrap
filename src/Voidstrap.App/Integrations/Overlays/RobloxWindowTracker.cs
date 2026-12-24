@@ -904,6 +904,9 @@ namespace Voidstrap.Integrations.Overlays
         TopRight,
         BottomCenter,
         TopStrip,
+        BottomStrip,
+        LeftStrip,
+        RightStrip,
     }
 
     internal sealed partial class RobloxOverlayAnchor : IDisposable
@@ -918,6 +921,7 @@ namespace Voidstrap.Integrations.Overlays
         private readonly bool _keepZOrder;
         private readonly RobloxOverlayPlacement _placement;
         private readonly Func<RobloxWindowRect, double, double, int, int, (int Left, int Top)>? _customPosition;
+        private readonly Func<RobloxWindowRect, RobloxWindowRect>? _area;
         private readonly IDisposable _trackerLease;
         private readonly object _applySync = new object();
         private IntPtr _hwnd;
@@ -931,7 +935,8 @@ namespace Voidstrap.Integrations.Overlays
             bool hideWhenUnfocused = true,
             RobloxOverlayPlacement placement = RobloxOverlayPlacement.Fill,
             bool keepZOrder = false,
-            Func<RobloxWindowRect, double, double, int, int, (int Left, int Top)>? customPosition = null
+            Func<RobloxWindowRect, double, double, int, int, (int Left, int Top)>? customPosition = null,
+            Func<RobloxWindowRect, RobloxWindowRect>? area = null
         )
         {
             _window = window;
@@ -939,6 +944,7 @@ namespace Voidstrap.Integrations.Overlays
             _keepZOrder = keepZOrder;
             _placement = placement;
             _customPosition = customPosition;
+            _area = area;
             if (Voidstrap.Utility.Platform.IsMacOS)
             {
                 _window.WindowStartupLocation = WindowStartupLocation.Manual;
@@ -1031,6 +1037,9 @@ namespace Voidstrap.Integrations.Overlays
             if (_disposed || !_sourceReady || _window.Dispatcher.HasShutdownStarted || _window.Dispatcher.HasShutdownFinished)
                 return;
 
+            if (_area != null)
+                rect = _area(rect);
+
             if (Voidstrap.Utility.Platform.IsMacOS)
             {
                 if (_window is Voidstrap.UI.Elements.Overlay.SessionDock)
@@ -1117,35 +1126,13 @@ namespace Voidstrap.Integrations.Overlays
                     );
                     double scaleX = Voidstrap.Utility.Platform.UsesLinuxHost ? 1d : dpi.DpiScaleX;
                     double scaleY = Voidstrap.Utility.Platform.UsesLinuxHost ? 1d : dpi.DpiScaleY;
-                    width = Math.Max(1, (int)Math.Ceiling(logicalWidth * scaleX));
-                    height = Math.Max(1, (int)Math.Ceiling(logicalHeight * scaleY));
-                    int horizontalMargin = Math.Max(1, (int)Math.Round(12 * scaleX));
-                    int verticalMargin = Math.Max(1, (int)Math.Round(10 * scaleY));
-                    if (_customPosition != null)
-                    {
-                        (left, top) = _customPosition(rect, scaleX, scaleY, width, height);
-                    }
-                    else if (_placement == RobloxOverlayPlacement.Center)
-                    {
-                        left = rect.Left + (rect.Width - width) / 2;
-                        top = rect.Top + (rect.Height - height) / 2;
-                    }
-                    else if (_placement == RobloxOverlayPlacement.BottomCenter)
-                    {
-                        left = rect.Left + Math.Max(0, (rect.Width - width) / 2);
-                        top = rect.Top + Math.Max(0, rect.Height - height - verticalMargin);
-                    }
-                    else if (_placement == RobloxOverlayPlacement.TopStrip)
-                    {
-                        width = rect.Width;
-                        left = rect.Left;
-                        top = rect.Top;
-                    }
-                    else
-                    {
-                        left = rect.Left + rect.Width - width - horizontalMargin;
-                        top = rect.Top + verticalMargin;
-                    }
+                    (left, top, width, height) = Arrange(
+                        rect,
+                        scaleX,
+                        scaleY,
+                        Math.Max(1, (int)Math.Ceiling(logicalWidth * scaleX - 0.01)),
+                        Math.Max(1, (int)Math.Ceiling(logicalHeight * scaleY - 0.01))
+                    );
                 }
                 if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 {
@@ -1163,6 +1150,48 @@ namespace Voidstrap.Integrations.Overlays
                 );
             }
             catch (InvalidOperationException) { }
+        }
+
+        private bool FollowsSize =>
+            _placement
+                is RobloxOverlayPlacement.Fill
+                    or RobloxOverlayPlacement.TopStrip
+                    or RobloxOverlayPlacement.BottomStrip
+                    or RobloxOverlayPlacement.LeftStrip
+                    or RobloxOverlayPlacement.RightStrip;
+
+        private (int Left, int Top, int Width, int Height) Arrange(in RobloxWindowRect rect, double scaleX, double scaleY, int width, int height)
+        {
+            if (_customPosition != null)
+            {
+                (int left, int top) = _customPosition(rect, scaleX, scaleY, width, height);
+                return (left, top, width, height);
+            }
+
+            int horizontalMargin = Math.Max(1, (int)Math.Round(12 * scaleX));
+            int verticalMargin = Math.Max(1, (int)Math.Round(10 * scaleY));
+            int right = rect.Left + rect.Width - width;
+            int bottom = rect.Top + rect.Height - height;
+            return _placement switch
+            {
+                RobloxOverlayPlacement.Center => (
+                    rect.Left + (rect.Width - width) / 2,
+                    rect.Top + (rect.Height - height) / 2,
+                    width,
+                    height
+                ),
+                RobloxOverlayPlacement.BottomCenter => (
+                    rect.Left + Math.Max(0, (rect.Width - width) / 2),
+                    Math.Max(rect.Top, bottom - verticalMargin),
+                    width,
+                    height
+                ),
+                RobloxOverlayPlacement.TopStrip => (rect.Left, rect.Top, rect.Width, height),
+                RobloxOverlayPlacement.BottomStrip => (rect.Left, bottom, rect.Width, height),
+                RobloxOverlayPlacement.LeftStrip => (rect.Left, rect.Top, width, rect.Height),
+                RobloxOverlayPlacement.RightStrip => (right, rect.Top, width, rect.Height),
+                _ => (right - horizontalMargin, rect.Top + verticalMargin, width, height),
+            };
         }
 
         private nint _macWindow;
@@ -1217,42 +1246,18 @@ namespace Voidstrap.Integrations.Overlays
                             ResolveLogicalLength(_window.Height, _window.ActualHeight, _window.DesiredSize.Height, _window.MinHeight)
                         )
                 );
-                if (_customPosition != null)
-                {
-                    (left, top) = _customPosition(rect, 1d, 1d, width, height);
-                }
-                else if (_placement == RobloxOverlayPlacement.Center)
-                {
-                    left = rect.Left + (rect.Width - width) / 2;
-                    top = rect.Top + (rect.Height - height) / 2;
-                }
-                else if (_placement == RobloxOverlayPlacement.BottomCenter)
-                {
-                    left = rect.Left + Math.Max(0, (rect.Width - width) / 2);
-                    top = rect.Top + Math.Max(0, rect.Height - height - 10);
-                }
-                else if (_placement == RobloxOverlayPlacement.TopStrip)
-                {
-                    width = rect.Width;
-                    left = rect.Left;
-                    top = rect.Top;
-                }
-                else
-                {
-                    left = rect.Left + rect.Width - width - 12;
-                    top = rect.Top + 10;
-                }
+                (left, top, width, height) = Arrange(rect, 1d, 1d, width, height);
             }
 
             if (!(Math.Abs(_window.Left - left) <= 0.5))
                 _window.Left = left;
             if (!(Math.Abs(_window.Top - top) <= 0.5))
                 _window.Top = top;
-            if (_placement is RobloxOverlayPlacement.Fill or RobloxOverlayPlacement.TopStrip)
+            if (FollowsSize)
             {
                 if (!(Math.Abs(_window.Width - width) <= 0.5))
                     _window.Width = width;
-                if (_placement == RobloxOverlayPlacement.Fill && !(Math.Abs(_window.Height - height) <= 0.5))
+                if (!(Math.Abs(_window.Height - height) <= 0.5))
                     _window.Height = height;
             }
             if (!_window.IsVisible)
@@ -1479,7 +1484,7 @@ namespace Voidstrap.Integrations.Overlays
             _lastLinuxGeometry = (handle, left, top, width, height);
             if (!_keepZOrder)
                 Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetAlwaysOnTop(handle);
-            SyncLinuxWindowBounds(left, top, width, height, _placement is RobloxOverlayPlacement.Fill or RobloxOverlayPlacement.TopStrip);
+            SyncLinuxWindowBounds(left, top, width, height, FollowsSize);
             ReportLinuxGeometry(handle, left, top, width, height);
             _linuxParked = false;
             StopLinuxRetry();

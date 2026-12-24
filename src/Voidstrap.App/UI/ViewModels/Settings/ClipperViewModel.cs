@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations.Clipper;
@@ -5,357 +6,157 @@ using Voidstrap.UI.Elements.ContextMenu;
 
 namespace Voidstrap.UI.ViewModels.Settings;
 
-public class ClipperViewModel : NotifyPropertyChangedViewModel
+public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
 {
-    private static (string Key, string Label)[] GetClipperModes() =>
-        [("record", Strings.Ui_Clipper_ModeRecord), ("clip", Strings.Ui_Clipper_ModeClip)];
+    public ClipperViewModel()
+    {
+        ResetClipperShortcutCommand = new RelayCommand(() => ClipperShortcut = ClipperService.DefaultShortcut);
+        PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
+    }
 
-    private static (int Seconds, string Label)[] GetClipperBuffers() =>
-        [(15, Strings.Ui_Clipper_Sec15), (30, Strings.Ui_Clipper_Sec30), (60, Strings.Ui_Clipper_Sec60), (120, Strings.Ui_Clipper_Sec120)];
+    private static AppSettings Settings => App.Settings.Prop;
 
-    private static (int Key, string Label)[] GetClipperQualities() =>
-        [
-            (0, Strings.Ui_Clipper_QualityLow),
-            (1, Strings.Ui_Clipper_QualityMedium),
-            (2, Strings.Ui_Clipper_QualityHigh),
-            (3, Strings.Ui_Clipper_QualityUltra),
-        ];
+    public IReadOnlyList<ClipperOption<string>> ClipperModes { get; } =
+        [new("record", static () => Strings.Ui_Clipper_ModeRecord), new("clip", static () => Strings.Ui_Clipper_ModeClip)];
 
-    private static (int Height, string Label)[] GetClipperResolutions() =>
-        [(0, Strings.Ui_Clipper_ResNative), (720, "720p"), (1080, "1080p"), (1440, "1440p")];
+    public IReadOnlyList<ClipperOption<int>> ClipperBuffers { get; } =
+        Options(ClipperService.BufferSeconds, static seconds => string.Format(Strings.Ui_Clipper_Seconds, seconds), 15, 30, 60, 120);
 
-    private static readonly (int Fps, string Label)[] ClipperFpsPresets = [(30, "30 FPS"), (60, "60 FPS"), (120, "120 FPS")];
+    public IReadOnlyList<ClipperOption<int>> ClipperQualities { get; } =
+    [
+        new(0, static () => Strings.Ui_Clipper_QualityLowShort),
+        new(1, static () => Strings.Ui_Clipper_QualityMediumShort),
+        new(2, static () => Strings.Ui_Clipper_QualityHighShort),
+        new(3, static () => Strings.Ui_Clipper_QualityUltraShort),
+    ];
 
-    private static readonly (string Key, string Label)[] ClipperCodecs = [("h264", "H.264 (GPU)"), ("hevc", "HEVC (GPU)")];
+    public IReadOnlyList<ClipperOption<int>> ClipperResolutions { get; } =
+        Options(ClipperService.Height, static height => height == 0 ? Strings.Ui_Clipper_ResNative : height + "p", 0, 720, 1080, 1440);
 
-    private static OverlayShortcut DefaultClipperShortcut() =>
-        new() { Modifiers = OverlayShortcut.Alt, Key = 0x79 };
+    public IReadOnlyList<ClipperOption<int>> ClipperFrameRates { get; } =
+        Options(ClipperService.FrameRate, static rate => rate + " FPS", 30, 60, 120);
+
+    public IReadOnlyList<ClipperOption<string>> ClipperCodecs { get; } = [new("h264", static () => "H.264"), new("hevc", static () => "HEVC")];
+
+    public ICommand OpenClipsFolderCommand { get; } = new RelayCommand(static () => Utilities.ShellExecute(ClipLibrary.Folder));
+
+    public ICommand ResetClipperShortcutCommand { get; }
+
+    public string ClipperDescription =>
+        ClipperService.Shortcut is { IsSet: true } shortcut
+            ? string.Format(Strings.Ui_Clipper_ShortcutDescription, shortcut.Describe())
+            : Strings.Ui_Clipper_NoShortcutDescription;
+
+    public bool CanResetClipperShortcut => !ClipperShortcut.SameAs(ClipperService.DefaultShortcut);
+
+    public bool ClipperIsClipMode => ClipperService.ClipMode;
+
+    public OverlayShortcut ClipperShortcut
+    {
+        get => ClipperService.Shortcut;
+        set => Set(ClipperShortcut, value, static shortcut => Settings.ClipperShortcut = shortcut);
+    }
 
     public bool ClipperEnabled
     {
-        get => App.Settings.Prop.ClipperEnabled;
-        set
-        {
-            if (App.Settings.Prop.ClipperEnabled == value)
-                return;
-            App.Settings.Prop.ClipperEnabled = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(ClipperDescription));
-            MenuContainer.SyncClipperHotkey();
-            ClipperService.ReconcileWithSettings();
-        }
+        get => Settings.ClipperEnabled;
+        set => Set(ClipperEnabled, value, static enabled => Settings.ClipperEnabled = enabled);
     }
 
-    public string ClipperDescription
+    public string ClipperMode
     {
-        get
-        {
-            var shortcut = App.Settings.Prop.ClipperShortcut ?? DefaultClipperShortcut();
-            return shortcut.IsSet
-                ? string.Format(Strings.Ui_Clipper_ShortcutDescription, shortcut.Describe())
-                : Strings.Ui_Clipper_NoShortcutDescription;
-        }
+        get => ClipperService.ClipMode ? "clip" : "record";
+        set => Set(ClipperMode, value, static mode => Settings.ClipperMode = mode);
     }
 
-    public bool CanResetClipperShortcut
+    public int ClipperBufferSeconds
     {
-        get
-        {
-            var current = App.Settings.Prop.ClipperShortcut ?? DefaultClipperShortcut();
-            return !current.SameAs(DefaultClipperShortcut());
-        }
+        get => ClipperService.BufferSeconds;
+        set => Set(ClipperBufferSeconds, value, static seconds => Settings.ClipperBufferSeconds = seconds);
     }
 
-    public ICommand ResetClipperShortcutCommand => new RelayCommand(ResetClipperShortcut);
-
-    private void ResetClipperShortcut()
+    public int ClipperQuality
     {
-        App.Settings.Prop.ClipperShortcut = DefaultClipperShortcut();
-        App.Settings.SaveDeferred();
-        MenuContainer.SyncClipperHotkey();
-        OnPropertyChanged(nameof(ClipperDescription));
-        OnPropertyChanged(nameof(CanResetClipperShortcut));
+        get => ClipperService.Quality;
+        set => Set(ClipperQuality, value, static quality => Settings.ClipperQuality = quality);
     }
 
-    public IReadOnlyList<string> ClipperModeOptions => GetClipperModes().Select(x => x.Label).ToList();
-
-    public bool ClipperIsClipMode => string.Equals(App.Settings.Prop.ClipperMode, "clip", StringComparison.OrdinalIgnoreCase);
-
-    public string SelectedClipperMode
+    public int ClipperResolutionHeight
     {
-        get
-        {
-            string m = App.Settings.Prop.ClipperMode ?? "record";
-            foreach (var item in GetClipperModes())
-            {
-                if (string.Equals(item.Key, m, StringComparison.OrdinalIgnoreCase))
-                    return item.Label;
-            }
-            return Strings.Ui_Clipper_ModeRecord;
-        }
-        set
-        {
-            foreach (var item in GetClipperModes())
-            {
-                if (item.Label == value)
-                {
-                    if (string.Equals(App.Settings.Prop.ClipperMode, item.Key, StringComparison.OrdinalIgnoreCase))
-                        return;
-                    App.Settings.Prop.ClipperMode = item.Key;
-                    App.Settings.SaveDeferred();
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(ClipperIsClipMode));
-                    ClipperService.ReconcileWithSettings();
-                    return;
-                }
-            }
-        }
+        get => ClipperService.Height;
+        set => Set(ClipperResolutionHeight, value, static height => Settings.ClipperResolutionHeight = height);
+    }
+
+    public int ClipperFps
+    {
+        get => ClipperService.FrameRate;
+        set => Set(ClipperFps, value, static rate => Settings.ClipperFps = rate);
+    }
+
+    public string ClipperCodec
+    {
+        get => ClipperService.Hevc ? "hevc" : "h264";
+        set => Set(ClipperCodec, value, static codec => Settings.ClipperCodec = codec);
     }
 
     public bool ClipperRecordOnGameStart
     {
-        get => App.Settings.Prop.ClipperRecordOnGameStart;
-        set
-        {
-            if (App.Settings.Prop.ClipperRecordOnGameStart == value)
-                return;
-            App.Settings.Prop.ClipperRecordOnGameStart = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged();
-            MenuContainer.SyncClipperHotkey();
-        }
+        get => Settings.ClipperRecordOnGameStart;
+        set => Set(ClipperRecordOnGameStart, value, static enabled => Settings.ClipperRecordOnGameStart = enabled);
     }
 
     public bool ClipperRedBorder
     {
-        get => App.Settings.Prop.ClipperRedBorder;
-        set
-        {
-            if (App.Settings.Prop.ClipperRedBorder == value)
-                return;
-            App.Settings.Prop.ClipperRedBorder = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged();
-            ClipperService.ReconcileWithSettings();
-        }
-    }
-
-    public IReadOnlyList<string> ClipperBufferOptions => GetClipperBuffers().Select(x => x.Label).ToList();
-
-    public string SelectedClipperBuffer
-    {
-        get
-        {
-            int secs = App.Settings.Prop.ClipperBufferSeconds;
-            foreach (var item in GetClipperBuffers())
-            {
-                if (item.Seconds == secs)
-                    return item.Label;
-            }
-            return Strings.Ui_Clipper_Sec30;
-        }
-        set
-        {
-            foreach (var item in GetClipperBuffers())
-            {
-                if (item.Label == value)
-                {
-                    if (App.Settings.Prop.ClipperBufferSeconds == item.Seconds)
-                        return;
-                    App.Settings.Prop.ClipperBufferSeconds = item.Seconds;
-                    App.Settings.SaveDeferred();
-                    OnPropertyChanged();
-                    ClipperService.ReconcileWithSettings();
-                    return;
-                }
-            }
-        }
-    }
-
-    public IReadOnlyList<string> ClipperQualityOptions => GetClipperQualities().Select(x => x.Label).ToList();
-
-    public string SelectedClipperQuality
-    {
-        get
-        {
-            int q = App.Settings.Prop.ClipperQuality;
-            foreach (var item in GetClipperQualities())
-            {
-                if (item.Key == q)
-                    return item.Label;
-            }
-            return Strings.Ui_Clipper_QualityHigh;
-        }
-        set
-        {
-            foreach (var item in GetClipperQualities())
-            {
-                if (item.Label == value)
-                {
-                    if (App.Settings.Prop.ClipperQuality == item.Key)
-                        return;
-                    App.Settings.Prop.ClipperQuality = item.Key;
-                    App.Settings.SaveDeferred();
-                    OnPropertyChanged();
-                    ClipperService.ReconcileWithSettings();
-                    return;
-                }
-            }
-        }
-    }
-
-    public IReadOnlyList<string> ClipperResolutionOptions => GetClipperResolutions().Select(x => x.Label).ToList();
-
-    public string SelectedClipperResolution
-    {
-        get
-        {
-            int h = App.Settings.Prop.ClipperResolutionHeight;
-            foreach (var item in GetClipperResolutions())
-            {
-                if (item.Height == h)
-                    return item.Label;
-            }
-            return "1080p";
-        }
-        set
-        {
-            foreach (var item in GetClipperResolutions())
-            {
-                if (item.Label == value)
-                {
-                    if (App.Settings.Prop.ClipperResolutionHeight == item.Height)
-                        return;
-                    App.Settings.Prop.ClipperResolutionHeight = item.Height;
-                    App.Settings.SaveDeferred();
-                    OnPropertyChanged();
-                    ClipperService.ReconcileWithSettings();
-                    return;
-                }
-            }
-        }
-    }
-
-    public IReadOnlyList<string> ClipperFpsOptions { get; } = ClipperFpsPresets.Select(x => x.Label).ToList();
-
-    public string SelectedClipperFps
-    {
-        get
-        {
-            int fps = App.Settings.Prop.ClipperFps;
-            foreach (var item in ClipperFpsPresets)
-            {
-                if (item.Fps == fps)
-                    return item.Label;
-            }
-            return "60 FPS";
-        }
-        set
-        {
-            foreach (var item in ClipperFpsPresets)
-            {
-                if (item.Label == value)
-                {
-                    if (App.Settings.Prop.ClipperFps == item.Fps)
-                        return;
-                    App.Settings.Prop.ClipperFps = item.Fps;
-                    App.Settings.SaveDeferred();
-                    OnPropertyChanged();
-                    ClipperService.ReconcileWithSettings();
-                    return;
-                }
-            }
-        }
-    }
-
-    public IReadOnlyList<string> ClipperCodecOptions { get; } = ClipperCodecs.Select(x => x.Label).ToList();
-
-    public string SelectedClipperCodec
-    {
-        get
-        {
-            string c = App.Settings.Prop.ClipperCodec ?? "h264";
-            foreach (var item in ClipperCodecs)
-            {
-                if (string.Equals(item.Key, c, StringComparison.OrdinalIgnoreCase))
-                    return item.Label;
-            }
-            return "H.264 (GPU)";
-        }
-        set
-        {
-            foreach (var item in ClipperCodecs)
-            {
-                if (item.Label == value)
-                {
-                    if (string.Equals(App.Settings.Prop.ClipperCodec, item.Key, StringComparison.OrdinalIgnoreCase))
-                        return;
-                    App.Settings.Prop.ClipperCodec = item.Key;
-                    App.Settings.SaveDeferred();
-                    OnPropertyChanged();
-                    ClipperService.ReconcileWithSettings();
-                    return;
-                }
-            }
-        }
-    }
-
-    public bool ClipperGameAudio
-    {
-        get => App.Settings.Prop.ClipperGameAudio;
-        set
-        {
-            if (App.Settings.Prop.ClipperGameAudio == value)
-                return;
-            App.Settings.Prop.ClipperGameAudio = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged();
-            ClipperService.ReconcileWithSettings();
-        }
-    }
-
-    public bool ClipperMicrophone
-    {
-        get => App.Settings.Prop.ClipperMicrophone;
-        set
-        {
-            if (App.Settings.Prop.ClipperMicrophone == value)
-                return;
-            App.Settings.Prop.ClipperMicrophone = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged();
-            ClipperService.ReconcileWithSettings();
-        }
-    }
-
-    public bool VoidEditAskForRecordings
-    {
-        get => App.Settings.Prop.VoidEditAskForRecordings;
-        set
-        {
-            if (App.Settings.Prop.VoidEditAskForRecordings == value)
-                return;
-            App.Settings.Prop.VoidEditAskForRecordings = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged();
-        }
+        get => Settings.ClipperRedBorder;
+        set => Set(ClipperRedBorder, value, static enabled => Settings.ClipperRedBorder = enabled);
     }
 
     public bool ClipperShowIndicator
     {
-        get => App.Settings.Prop.ClipperShowIndicator;
-        set
-        {
-            if (App.Settings.Prop.ClipperShowIndicator == value)
-                return;
-            App.Settings.Prop.ClipperShowIndicator = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged();
-            ClipperService.ReconcileWithSettings();
-        }
+        get => Settings.ClipperShowIndicator;
+        set => Set(ClipperShowIndicator, value, static enabled => Settings.ClipperShowIndicator = enabled);
     }
 
-    public ICommand OpenClipsFolderCommand =>
-        new RelayCommand(() => Utilities.ShellExecute(ClipperService.GetClipsDirectory()));
+    public bool ClipperGameAudio
+    {
+        get => Settings.ClipperGameAudio;
+        set => Set(ClipperGameAudio, value, static enabled => Settings.ClipperGameAudio = enabled);
+    }
+
+    public bool ClipperMicrophone
+    {
+        get => Settings.ClipperMicrophone;
+        set => Set(ClipperMicrophone, value, static enabled => Settings.ClipperMicrophone = enabled);
+    }
+
+    public bool VoidEditAskForRecordings
+    {
+        get => Settings.VoidEditAskForRecordings;
+        set => Set(VoidEditAskForRecordings, value, static enabled => Settings.VoidEditAskForRecordings = enabled);
+    }
+
+    public void Refresh() => OnPropertyChanged(string.Empty);
+
+    private static List<ClipperOption<int>> Options(int current, Func<int, string> label, params int[] presets) =>
+        [.. presets.Append(current).Distinct().Order().Select(value => new ClipperOption<int>(value, () => label(value)))];
+
+    private void Set<T>(T current, T value, Action<T> store)
+    {
+        if (value is null || EqualityComparer<T>.Default.Equals(current, value))
+            return;
+        store(value);
+        App.Settings.SaveDeferred();
+        ClipperService.ApplySettings();
+        MenuContainer.SyncClipperHotkey();
+        Refresh();
+    }
+
+    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        foreach (ClipperOption<string> option in ClipperModes)
+            option.Refresh();
+        foreach (ClipperOption<int> option in ClipperBuffers.Concat(ClipperQualities).Concat(ClipperResolutions))
+            option.Refresh();
+        Refresh();
+    }
 }

@@ -89,9 +89,10 @@ public final class Actions {
         String pkg = Targets.selected(c);
         Targets.State s = Targets.resolve(c, pkg);
         ImageView icon = button.findViewById(R.id.row_icon);
-        if (s.icon != null) {
+        android.graphics.drawable.Drawable art = Targets.icon(c, s);
+        if (art != null) {
             icon.setImageTintList(null);
-            icon.setImageDrawable(s.icon);
+            icon.setImageDrawable(art);
         } else {
             icon.setImageResource(R.drawable.ic_games);
         }
@@ -117,9 +118,10 @@ public final class Actions {
             Targets.State s = Targets.resolve(a, pkg);
             Row row = Row.inflate(list);
             row.set(R.drawable.ic_games, a.getString(Targets.nameRes(pkg)), status(a, s) + "\n" + pkg);
-            if (s.icon != null) {
+            android.graphics.drawable.Drawable art = Targets.icon(a, s);
+            if (art != null) {
                 row.icon.setImageTintList(null);
-                row.icon.setImageDrawable(s.icon);
+                row.icon.setImageDrawable(art);
                 row.icon.getLayoutParams().width = Ui.dp(a, 32);
                 row.icon.getLayoutParams().height = Ui.dp(a, 32);
             }

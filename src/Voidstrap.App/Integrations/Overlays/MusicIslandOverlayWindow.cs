@@ -151,6 +151,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     private MusicIslandOverlayWindow(bool interactive)
     {
+        Voidstrap.UI.CornerStyle.SetKeep(this, true);
         _interactive = interactive;
         Title = "Voidstrap Music";
         AllowsTransparency = true;

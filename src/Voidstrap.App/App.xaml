@@ -38,6 +38,7 @@
         <Setter Property="SelectionBrush" Value="{DynamicResource SystemAccentColorPrimaryBrush}" />
       </Style>
       <Style TargetType="{x:Type Image}">
+        <Setter Property="FlowDirection" Value="LeftToRight" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Linear" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
       </Style>

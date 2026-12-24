@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Voidstrap.AppData;
 using Voidstrap.Integrations.CommunityMods;
 
 namespace Voidstrap.Utility;
@@ -45,7 +46,7 @@ internal static class RobloxLayoutRepair
         }
         try
         {
-            string? player = RobloxInstallCompression.PlayerFolder();
+            string? player = RobloxPlayerData.InstalledFolder();
             if (player != null && Directory.Exists(Path.Combine(player, "content")))
             {
                 _clientFolder = player;

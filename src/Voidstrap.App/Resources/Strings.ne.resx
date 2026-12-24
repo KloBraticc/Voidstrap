@@ -5973,18 +5973,6 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>तत्काल रिप्ले बफरमा कति सेकेन्डको गेमप्ले राख्ने।</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>१५ सेकेन्ड</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>३० सेकेन्ड</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>६० सेकेन्ड</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>१२० सेकेन्ड</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>खेल सुरु हुँदा रेकर्ड</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
     <value>भिडियो गुणस्तर</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>हार्डवेयर GPU एन्कोडर द्वारा प्रयोग गरिएको बिटरेट प्रिसेट।</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>न्यून (८ एमबीपीएस)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>मध्यम (१६ एमबीपीएस)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>उच्च (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>अल्ट्रा (५० एमबीपीएस)</value>
+    <value>उच्च गुणस्तर बढी स्पष्ट देखिन्छ तर ठूला फाइलहरू बनाउँछ।</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>कम</value>
@@ -6093,9 +6069,6 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>गुणस्तर, संकल्प र FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>हार्डवेयर GPU एन्कोडिङ शून्य खेल फ्रेम प्रभावको साथ एसिन्क्रोनस रूपमा चल्छ।</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>संकेतक र अडियो</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>बक्समा क्लिक गर्नुहोस् र रेकर्डिङ टगल गर्न वा क्लिप बचत गर्न कुञ्जी संयोजन थिच्नुहोस्।</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift समावेश गर्नुहोस्, वा F1 देखि F12 को प्रकार्य कुञ्जी प्रयोग गर्नुहोस्।</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>कुञ्जीहरू थिच्नुहोस्...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>बन्द गर्नुहोस्</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>सुरु गर्नुहोस्</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>अन्त्य</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>प्रतिलिपिको रूपमा बचत गर्नुहोस्</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>बचत गरियो</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>मोडहरू प्रबन्ध गर्नुहोस्</value>
@@ -8641,6 +8602,27 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>रिप्ले बफर लोड गर्न सकिएन</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} सेकेन्ड</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>तपाईंको क्लिप फोल्डर भएको ड्राइभ भरिएको छ।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>स्क्रिन क्याप्चर गर्न सकिएन।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>काम गर्ने भिडियो एन्कोडर फेला परेन। तपाईंको ग्राफिक्स ड्राइभर अपडेट गर्दा मद्दत हुन सक्छ।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows मा मिडिया कम्पोनेन्टहरू छैनन्। Media Feature Pack स्थापना गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg वा GStreamer फेला पार्न वा सेट अप गर्न सकिएन।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>अहिलेसम्म केही पनि क्याप्चर भएको छैन। केही सेकेन्डमा फेरि प्रयास गर्नुहोस्।</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>तपाईंको मत प्रमाणित गर्न सकिएन। VPN, प्रोक्सी वा होस्टिङ नेटवर्कबाट आएका मतहरू स्वीकार गरिँदैनन्।</value>
   </data>
@@ -10854,5 +10836,29 @@ RiShade सक्षम गर्ने?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>आफ्नो ब्राउजरमा मत पूरा गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>तपाईं खेल्दा Roblox रहेको स्क्रिनको रिजोल्युसन परिवर्तन गर्छ, त्यसपछि तपाईं छोड्दा फिर्ता गर्छ।</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>सबै खेल, वा एउटा खोज्नुहोस्</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>मनिटर {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>यो रिजोल्युसन राख्ने? {0} सेकेन्डमा यो पहिलेकै अवस्थामा फर्कन्छ।</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} यो मनिटरमा काम गरेन।</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>यसले Roblox लाई तपाईंको ड्राइभमा झन्डै एक तिहाइ कम ठाउँ ओगट्ने बनाउँछ। Windows ले साना फाइलहरू सिधै पढ्ने भएकाले यो अझै तुरुन्तै खुल्छ।</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>सकियो। Roblox अब {0} सानो छ।</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>यो NTFS ड्राइभमा मात्र काम गर्छ, र Roblox अर्को प्रकारको ड्राइभमा इन्स्टल गरिएको छ।</value>
   </data>
 </root>

@@ -264,8 +264,10 @@ impl Presets {
             return Err(io::Error::other(format!("A cursor set named {n} already exists.")));
         }
         let tmp = self.sets_folder().join(format!("{n}.{}", java::now_nanos()));
-        if std::fs::rename(&folder, &tmp).is_err() || std::fs::rename(&tmp, &dest).is_err() {
-            return Err(io::Error::other("rename"));
+        std::fs::rename(&folder, &tmp).map_err(|_| io::Error::other("rename"))?;
+        if dest.exists() || std::fs::rename(&tmp, &dest).is_err() {
+            let _ = std::fs::rename(&tmp, &folder);
+            return Err(io::Error::other(format!("A cursor set named {n} already exists.")));
         }
         Ok(n)
     }

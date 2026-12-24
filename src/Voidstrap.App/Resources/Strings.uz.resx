@@ -5973,18 +5973,6 @@ xatosi: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Tezkor takrorlash buferida qancha soniya o'yinni saqlash kerak.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>O'yin boshlanishida rekord</value>
   </data>
@@ -6004,19 +5992,7 @@ xatosi: {0}</value>
     <value>Video sifati</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>GPU enkoder uskunasi tomonidan ishlatiladigan bit tezligi oldindan o'rnatilgan.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Past (8 Mbit/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Oʻrtacha (16 Mbit/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Yuqori (28 Mbit/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbit/s)</value>
+    <value>Yuqori sifat tiniqroq ko‘rinadi, lekin kattaroq fayllar yaratadi.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Past</value>
@@ -6093,9 +6069,6 @@ xatosi: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Sifat, ruxsat va FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Uskuna GPU kodlash asenkron ishlaydi, o'yin ramkasi nolga teng.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Ko'rsatkichlar va audio</value>
   </data>
@@ -6107,9 +6080,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Yozishni almashtirish yoki klipni saqlash uchun katakchani bosing va tugmalar birikmasini bosing.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift yoki F1 dan F12 gacha funktsiya tugmalaridan foydalaning.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Tugmalarni bosing...</value>
@@ -6183,12 +6153,6 @@ xatosi: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Yopish</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Boshlash</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Oxiri</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Nusxa sifatida saqlash</value>
   </data>
@@ -6209,9 +6173,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SAQLANGAN</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>BO'LGAN</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Modlarni boshqarish</value>
@@ -8640,6 +8601,27 @@ O'yinchilar: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Takror buferini yuklab bo‘lmadi</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Kliplar papkangiz joylashgan disk to‘lib qolgan.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ekranni yozib olib bo‘lmadi.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Ishlaydigan video kodlovchi topilmadi. Grafik drayveringizni yangilash yordam berishi mumkin.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows’da media komponentlari yo‘q. Media Feature Pack’ni o‘rnating.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg yoki GStreamer topilmadi yoki sozlab bo‘lmadi.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Hali hech narsa yozib olinmadi. Bir necha soniyadan keyin qayta urinib ko‘ring.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ovozingizni tasdiqlab bo'lmadi. VPN, proksi yoki xosting tarmoqlaridan berilgan ovozlar qabul qilinmaydi.</value>
   </data>
@@ -10855,5 +10837,29 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ovoz berishni brauzeringizda yakunlang.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>O‘ynayotganingizda Roblox turgan ekran ruxsatini o‘zgartiradi, chiqqaningizda esa qaytaradi.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Barcha o‘yinlar, yoki birini qidiring</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Bu ruxsat saqlansinmi? U {0} soniyadan keyin avvalgisiga qaytadi.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} bu monitorda ishlamadi.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diskingizda taxminan uchdan bir kam joy egallaydi. Windows kichraytirilgan fayllarni bevosita o‘qigani uchun u avvalgidek darhol ochiladi.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Tayyor. Roblox endi {0} kichikroq.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Bu faqat NTFS disklarda ishlaydi, Roblox esa boshqa turdagi diskka o‘rnatilgan.</value>
   </data>
 </root>

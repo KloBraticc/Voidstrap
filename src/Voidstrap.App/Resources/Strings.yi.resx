@@ -5973,18 +5973,6 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>ווי פילע סעקונדעס פון גאַמעפּלייַ צו האַלטן אין די רעגע ריפּליי באַפער.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 סעק</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 סעק</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 סעק</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 סעק</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>רעקאָרד אויף שפּיל אָנהייב</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>ווידעא קוואַליטעט</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ביטראַטע פּריסעט געניצט דורך די ייַזנוואַרג GPU ענקאָדער.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>נידעריק (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>מיטל (16 מבפּס)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>הויך (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>הינטער (50 Mbps)</value>
+    <value>העכערע קוואַליטעט זעט אויס שאַרפֿער אָבער מאַכט גרעסערע טעקעס.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>נידעריק</value>
@@ -6093,9 +6069,6 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>קוואַליטעט, האַכלאָטע און FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>ייַזנוואַרג GPU קאָדירונג לויפט ייסינגקראַנאַסלי מיט נול שפּיל ראַם פּראַל.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>ינדיקאַטאָרס &amp; אַודיאָ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>דריקט דעם קעסטל און דריקן אַ שליסל קאָמבינאַציע צו טאַגאַל רעקאָרדינג אָדער ראַטעווען אַ קלעמערל.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>אַרייַננעמען קטרל, אַלט, שיפט, אָדער נוצן אַ פֿונקציע שליסל F1 צו F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>דרוק שליסלען...</value>
@@ -6183,12 +6153,6 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>נאָענט</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>אָנהייב</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>סוף</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>היט ווי קאָפּי</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>געראטעוועט</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>ליידיק</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>פירן מאָדס</value>
@@ -8640,6 +8601,27 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>קען נישט לאָדן דעם ווידערשפּיל באַפער</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} סעק</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>דער דרייוו מיט דיין קליפּס טעקע איז פול.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>מען האָט נישט געקענט כאַפּן דעם עקראַן.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>קיין אַרבעטנדיקער ווידעא ענקאָדער איז נישט געפֿונען געוואָרן. דערהייַנטיקן דיין גראַפיק דרייווער קען העלפן.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows פעלן זיינע מעדיע קאָמפּאָנענטן. אינסטאַליר דעם Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg אָדער GStreamer האָט מען נישט געקענט געפֿינען אָדער אויפֿשטעלן.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>גאָרנישט איז נאָך נישט געכאַפּט געוואָרן. פּרוּוו ווידער אין עטלעכע סעקונדעס.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>מען האָט נישט געקענט באַשטעטיקן דיין שטים. שטימען פֿון VPN, פּראָקסי אָדער האָסטינג נעצן ווערן נישט אָנגענומען.</value>
   </data>
@@ -10853,5 +10835,29 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ענדיקט אײַער שטימע אין אײַער בלעטערער.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ענדערט די רעזאָלוציע פֿון דעם עקראַן וווּ Roblox איז בשעת איר שפּילט, און ענדערט זי צוריק ווען איר גייט אַרויס.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>אַלע שפּילן, אָדער זוכט איינס</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>מאָניטאָר {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>האַלטן די רעזאָלוציע? זי גייט צוריק אין {0} סעקונדעס.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} האָט נישט געאַרבעט אויף דעם מאָניטאָר.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>מאַכט אַז Roblox זאָל פֿאַרנעמען בערך אַ דריטל ווייניקער אָרט אויף אײַער דיסק. עס עפֿנט זיך נאָך אַלץ גלײַך, ווײַל Windows לייענט די קלענערע טעקעס דירעקט.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>פֿאַרטיק. Roblox איז איצט קלענער מיט {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>דאָס אַרבעט נאָר אויף NTFS דיסקן, און Roblox איז אינסטאַלירט אויף אַ דיסק פֿון אַן אַנדער סאָרט.</value>
   </data>
 </root>

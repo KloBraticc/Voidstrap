@@ -5973,18 +5973,6 @@ Eraro: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Kiom da sekundoj da ludado konservi en la tuja reluda bufro.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekordo ĉe la komenco de la ludo</value>
   </data>
@@ -6004,19 +5992,7 @@ Eraro: {0}</value>
     <value>Videokvalito</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitrate antaŭdifinita uzata de la aparatara GPU -kodilo.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Malalta (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Meza (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Alta (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Pli alta kvalito aspektas pli akra, sed kreas pli grandajn dosierojn.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Malalta</value>
@@ -6093,9 +6069,6 @@ Eraro: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kvalito, Rezolucio &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Aparataro GPU -kodigo funkcias nesinkrone kun nula ludkadra efiko.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikiloj kaj Aŭdio</value>
   </data>
@@ -6107,9 +6080,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Alklaku la skatolon kaj premu klavkombinon por ŝanĝi registradon aŭ konservi klipon.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Inkluzivu Ctrl, Alt, Shift aŭ uzu funkcioklavon F1 ĝis F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Premu klavojn...</value>
@@ -6183,12 +6153,6 @@ Eraro: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Fermu</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Komencu</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Fino</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Konservu kiel Kopio</value>
   </data>
@@ -6209,9 +6173,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SAVITA</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>SENGAJ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Administri Modilojn</value>
@@ -8640,6 +8601,27 @@ Ludantoj: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Ne eblis ŝargi la reludan bufron</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>La disko kun via dosierujo de klipoj estas plena.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ne eblis kapti la ekranon.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Neniu funkcianta videokodilo estis trovita. Ĝisdatigi vian grafikan pelilon povas helpi.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Al Windows mankas ĝiaj aŭdvidaj komponantoj. Instalu la Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Ne eblis trovi aŭ agordi FFmpeg aŭ GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Ankoraŭ nenio estas kaptita. Reprovu post kelkaj sekundoj.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Via voĉdono ne povis esti kontrolita. Voĉdonoj el VPN, prokura aŭ gastiga reto ne estas akceptataj.</value>
   </data>
@@ -10853,5 +10835,29 @@ Ekzemplo:
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Finu vian voĉdonon en via retumilo.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ŝanĝas la distingivon de la ekrano, sur kiu estas Roblox, dum vi ludas, kaj restarigas ĝin kiam vi foriras.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Ĉiuj ludoj, aŭ serĉu unu</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Ekrano {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Ĉu konservi ĉi tiun distingivon? Ĝi ŝanĝiĝos reen post {0} sekundoj.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ne funkciis sur ĉi tiu ekrano.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox okupas ĉirkaŭ trionon malpli da spaco sur via disko. Ĝi ankoraŭ malfermiĝas tuj, ĉar Windows legas la pli malgrandajn dosierojn rekte.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Farite. Roblox nun estas {0} pli malgranda.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tio funkcias nur sur NTFS-diskoj, kaj Roblox estas instalita sur disko de alia speco.</value>
   </data>
 </root>

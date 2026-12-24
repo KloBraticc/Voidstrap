@@ -45,8 +45,8 @@ public final class FlagWriter {
     private static final long SU_CACHE_MS = 10000;
     private static final String[] ROOT_MANAGERS = {"me.weishu.kernelsu", "com.rifsxd.ksunext", "me.bmax.apatch", "com.topjohnwu.magisk"};
 
-    private static Boolean su;
-    private static long suCheckedAt;
+    private static volatile Boolean su;
+    private static volatile long suCheckedAt;
     private static volatile boolean rootConfirmed;
 
     private FlagWriter() {
@@ -54,10 +54,12 @@ public final class FlagWriter {
 
     private static boolean hasSu() {
         long now = android.os.SystemClock.elapsedRealtime();
-        if (su != null && now - suCheckedAt < SU_CACHE_MS) return su;
-        su = Core.flag("shell.hasSu", Core.args());
+        Boolean known = su;
+        if (known != null && now - suCheckedAt < SU_CACHE_MS) return known;
+        boolean found = Core.flag("shell.hasSu", Core.args());
         suCheckedAt = now;
-        return su;
+        su = found;
+        return found;
     }
 
     private static void forgetSu() {

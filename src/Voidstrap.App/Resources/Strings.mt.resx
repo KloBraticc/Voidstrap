@@ -5973,18 +5973,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Kemm sekondi ta 'gameplay li żżomm fil-buffer replay instant.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekord fil-bidu tal-logħba</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
     <value>Kwalità tal-vidjo</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitrate issettjat minn qabel użat mill-hardware GPU encoder.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Baxxa (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Medju (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Għoli (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Kwalità ogħla tidher iktar ċara iżda toħloq fajls akbar.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Baxx</value>
@@ -6093,9 +6069,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kwalità, Riżoluzzjoni &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Il-kodifikazzjoni tal-hardware GPU taħdem b'mod asinkroniku b'impatt żero fuq il-qafas tal-logħob.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikaturi u Awdjo</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Ikklikkja l-kaxxa u agħfas kombinazzjoni ta 'ċwievet biex taqleb ir-reġistrazzjoni jew issalva clip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Inkludi Ctrl, Alt, Shift, jew uża ċavetta tal-funzjoni F1 sa F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Agħfas it-tasti...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Agħlaq</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Ibda</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Tmiem</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Ħlief bħala Kopja</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>Ssalva</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Immaniġġja l-Mods</value>
@@ -8641,6 +8602,27 @@ Parteċipanti: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Ma setax jitgħabba l-buffer tal-replay</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Id-drajv bil-fowlder tal-klipps tiegħek huwa mimli.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>L-iskrin ma setax jinqabad.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Ma nstab l-ebda enkoder tal-vidjo li jaħdem. L-aġġornament tad-drajver tal-grafika tiegħek jista' jgħin.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Il-komponenti tal-midja huma neqsin mill-Windows. Installa l-Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg jew GStreamer ma setgħux jinstabu jew jiġu ssettjati.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Għadu ma nqabad xejn. Erġa' pprova fi ftit sekondi.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Il-vot tiegħek ma setax jiġi vverifikat. Voti minn netwerks VPN, proxy jew ta' hosting mhumiex aċċettati.</value>
   </data>
@@ -10854,5 +10836,29 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Lesti l-vot tiegħek fil-brawżer.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Jibdel ir-riżoluzzjoni tal-iskrin fejn ikun Roblox waqt li tilgħab, imbagħad jerġa' jibdilha lura meta titlaq.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Il-logħob kollu, jew fittex waħda</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Trid iżżomm din ir-riżoluzzjoni? Terġa' lura fi {0} sekondi.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ma ħadmitx fuq dan il-monitor.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Iġġiegħel lil Roblox jieħu madwar terz inqas spazju fuq id-drajv tiegħek. Xorta jinfetaħ mill-ewwel, għax Windows jaqra l-fajls iżgħar direttament.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Lest. Roblox issa iżgħar b'{0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Dan jaħdem biss fuq drajvs NTFS, u Roblox huwa installat fuq drajv ta' tip ieħor.</value>
   </data>
 </root>

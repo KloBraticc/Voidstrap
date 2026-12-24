@@ -99,7 +99,9 @@ final class Matchmaker {
             c.jobId = o.optString("jobId");
             c.ip = o.optString("ip");
             c.port = o.optInt("port");
-            c.dc = new Datacenter(o.optJSONObject("dc"));
+            JSONObject dc = o.optJSONObject("dc");
+            if (dc == null) return null;
+            c.dc = new Datacenter(dc);
             c.km = o.optDouble("km");
             c.playing = o.optInt("playing");
             c.maxPlayers = o.optInt("maxPlayers");
@@ -261,7 +263,7 @@ final class Matchmaker {
         try {
             Object v = Core.value("mm.datacenters", env(c));
             JSONArray a = v instanceof JSONArray ? (JSONArray) v : new JSONArray();
-            for (int i = 0; i < a.length(); i++) out.add(new Datacenter(a.optJSONObject(i)));
+            for (JSONObject o : Core.objects(a)) out.add(new Datacenter(o));
         } catch (IOException ignored) {
         }
         return out;

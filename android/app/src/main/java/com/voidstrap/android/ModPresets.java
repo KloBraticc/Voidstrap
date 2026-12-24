@@ -657,6 +657,9 @@ public final class ModPresets {
                 if (total > MAX_FONT) throw new IOException("The font file is too large");
                 out.write(buf, 0, n);
             }
+        } catch (IOException | RuntimeException e) {
+            tmp.delete();
+            throw e;
         }
         if (!validFont(tmp)) {
             tmp.delete();

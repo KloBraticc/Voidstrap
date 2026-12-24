@@ -310,7 +310,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
                 bool exeExists =
                     !string.IsNullOrEmpty(_appData.State.VersionGuid)
-                    && (File.Exists(_appData.ExecutablePath) || Voidstrap.Utility.RobloxInstallCompression.IsCompressed(_appData));
+                    && File.Exists(_appData.ExecutablePath);
                 string location = exeExists ? _appData.Directory : _appData.VersionsRoot;
                 if (exeExists != IsInstalled || !string.Equals(location, LocationText, StringComparison.OrdinalIgnoreCase))
                     Refresh();
@@ -327,7 +327,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
                 bool exeExists =
                     !string.IsNullOrEmpty(_appData.State.VersionGuid)
-                    && (File.Exists(_appData.ExecutablePath) || Voidstrap.Utility.RobloxInstallCompression.IsCompressed(_appData));
+                    && File.Exists(_appData.ExecutablePath);
                 if (!exeExists)
                 {
                     string? detectedGuid = ScanForExistingInstall();
@@ -948,11 +948,8 @@ namespace Voidstrap.UI.ViewModels.Settings
                 try
                 {
                     string dir = _appData.Directory;
-                    bool compressed = Voidstrap.Utility.RobloxInstallCompression.IsCompressed(_appData);
                     if (Directory.Exists(dir))
                         await DeleteInstallDirectoryAsync(dir).ConfigureAwait(true);
-                    if (compressed)
-                        File.Delete(Voidstrap.Utility.RobloxInstallCompression.ArchivePathFor(dir));
                     _appData.State.VersionGuid = string.Empty;
                     _appData.State.PackageHashes?.Clear();
                     _appData.State.Size = 0;
@@ -1082,10 +1079,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 try
                 {
                     string exeName = _appData.ExecutableName;
-                    string? archive = Voidstrap.Utility.RobloxInstallCompression.IsCompressed(_appData)
-                        ? Voidstrap.Utility.RobloxInstallCompression.ArchivePathFor(_appData.Directory)
-                        : null;
-                    await Task.Run(() => MoveBinaryInstalls(source, target, exeName, _binaryType, archive)).ConfigureAwait(true);
+                    await Task.Run(() => MoveBinaryInstalls(source, target, exeName, _binaryType)).ConfigureAwait(true);
                     if (IsVng)
                         App.Settings.Prop.VngInstallLocation = target;
                     else if (_binaryType == "WindowsPlayer")
@@ -1110,11 +1104,9 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
             }
 
-            private static void MoveBinaryInstalls(string sourceRoot, string targetRoot, string exeName, string binaryType, string? archive)
+            private static void MoveBinaryInstalls(string sourceRoot, string targetRoot, string exeName, string binaryType)
             {
                 Directory.CreateDirectory(targetRoot);
-                if (archive != null && File.Exists(archive))
-                    File.Move(archive, Path.Combine(targetRoot, Path.GetFileName(archive)), overwrite: true);
                 if (!Directory.Exists(sourceRoot))
                     return;
                 foreach (var dir in Directory.GetDirectories(sourceRoot, "version-*"))
@@ -1164,16 +1156,13 @@ namespace Voidstrap.UI.ViewModels.Settings
                 try
                 {
                     if (!Directory.Exists(dir))
-                    {
-                        string archive = Voidstrap.Utility.RobloxInstallCompression.ArchivePathFor(dir);
-                        return File.Exists(archive) ? FormatBytes(new FileInfo(archive).Length) : "";
-                    }
+                        return "";
                     long total = 0;
                     foreach (var file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
                     {
                         try
                         {
-                            total += new FileInfo(file).Length;
+                            total += RobloxInstallCompression.SizeOnDisk(new FileInfo(file));
                         }
                         catch { }
                     }

@@ -5973,18 +5973,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>តើការលេងហ្គេមប៉ុន្មានវិនាទីដើម្បីរក្សានៅក្នុងសតិបណ្ដោះអាសន្ននៃការចាក់ឡើងវិញភ្លាមៗ។</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 វិ</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 វិ</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 វិ</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 វិ</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>កត់ត្រាពេលចាប់ផ្តើមហ្គេម</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
     <value>គុណភាពវីដេអូ</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ការកំណត់អត្រាប៊ីតដែលបានប្រើដោយឧបករណ៍បំប្លែង GPU ផ្នែករឹង។</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>ទាប (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>មធ្យម (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>ខ្ពស់ (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>ជ្រុល (50 Mbps)</value>
+    <value>គុណភាពខ្ពស់មើលទៅច្បាស់ជាង ប៉ុន្តែបង្កើតឯកសារធំជាង។</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>ទាប</value>
@@ -6093,9 +6069,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>គុណភាព ដំណោះស្រាយ &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>ការអ៊ិនកូដផ្នែករឹង GPU ដំណើរការដោយអសមកាលជាមួយនឹងផលប៉ះពាល់នៃស៊ុមហ្គេមសូន្យ។</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>សូចនាករ &amp; អូឌីយ៉ូ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>ចុចប្រអប់ហើយចុចបន្សំគ្រាប់ចុចដើម្បីបិទ/បើកការថត ឬរក្សាទុកឈុត។</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>រួមបញ្ចូល Ctrl, Alt, Shift ឬប្រើគ្រាប់ចុចមុខងារ F1 ទៅ F12 ។</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>ចុចគ្រាប់ចុច...</value>
@@ -6183,12 +6153,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>បិទ</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>ចាប់ផ្តើម</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>ចប់</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>រក្សាទុកជាចម្លង</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>បានរក្សាទុក</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>គ្រប់គ្រង Mods</value>
@@ -8641,6 +8602,27 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>មិនអាចផ្ទុកបណ្ដោះអាសន្នចាក់ឡើងវិញបានទេ</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} វិ</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>ដ្រាយដែលមានថតឈុតរបស់អ្នកពេញហើយ។</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>មិនអាចថតអេក្រង់បានទេ។</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>រកមិនឃើញកម្មវិធីបំប្លែងវីដេអូដែលដំណើរការទេ។ ការធ្វើបច្ចុប្បន្នភាពកម្មវិធីបញ្ជាក្រាហ្វិករបស់អ្នកអាចជួយបាន។</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows ខ្វះសមាសភាគមេឌៀ។ សូមដំឡើង Media Feature Pack។</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>មិនអាចរកឃើញ ឬដំឡើង FFmpeg ឬ GStreamer បានទេ។</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>មិនទាន់បានថតអ្វីនៅឡើយទេ។ សូមព្យាយាមម្តងទៀតក្នុងរយៈពេលពីរបីវិនាទី។</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>មិនអាចផ្ទៀងផ្ទាត់ការបោះឆ្នោតរបស់អ្នកបានទេ។ ការបោះឆ្នោតពីបណ្ដាញ VPN ប្រូកស៊ី ឬបណ្ដាញ hosting មិនត្រូវបានទទួលយកទេ។</value>
   </data>
@@ -10854,5 +10836,29 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>បញ្ចប់ការបោះឆ្នោតរបស់អ្នកក្នុងកម្មវិធីរុករក។</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ប្តូរគុណភាពបង្ហាញនៃអេក្រង់ដែល Roblox ស្ថិតនៅ ពេលអ្នកកំពុងលេង រួចប្តូរត្រឡប់វិញពេលអ្នកចាកចេញ។</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>គ្រប់ហ្គេម ឬស្វែងរកហ្គេមមួយ</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ម៉ូនីទ័រ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>រក្សាទុកកម្រិតបង្ហាញនេះឬ? វានឹងប្តូរត្រឡប់វិញក្នុង {0} វិនាទី។</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} មិនដំណើរការលើម៉ូនីទ័រនេះទេ។</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>ធ្វើឱ្យ Roblox ប្រើទំហំតិចជាងមុនប្រហែលមួយភាគបីនៅលើថាសរបស់អ្នក។ វានៅតែបើកភ្លាមៗ ព្រោះ Windows អានឯកសារតូចជាងនោះដោយផ្ទាល់។</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>រួចរាល់។ ឥឡូវ Roblox តូចជាងមុន {0}។</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>វាដំណើរការតែលើថាស NTFS ប៉ុណ្ណោះ ហើយ Roblox ត្រូវបានដំឡើងលើថាសប្រភេទផ្សេង។</value>
   </data>
 </root>

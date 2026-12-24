@@ -175,10 +175,17 @@ public final class Net {
         if (m != null) m.evictAll();
     }
 
+    private static final class Request {
+        volatile boolean stale;
+    }
+
     public static void image(ImageView view, String url, int fallback, int px) {
         if (view == null) return;
         Context c = view.getContext().getApplicationContext();
-        view.setTag(R.id.tag_image, url);
+        Object previous = view.getTag(R.id.tag_image);
+        if (previous instanceof Request) ((Request) previous).stale = true;
+        Request request = new Request();
+        view.setTag(R.id.tag_image, request);
         if (url == null || url.isEmpty()) {
             view.setImageResource(fallback);
             return;
@@ -191,7 +198,8 @@ public final class Net {
         }
         view.setImageResource(fallback);
         Store store = Store.get(c);
-        store.work.execute(() -> {
+        store.images.execute(() -> {
+            if (request.stale) return;
             Bitmap b = memory(c).get(key);
             if (b == null) {
                 b = Crash.call("image load", () -> loadBitmap(c, url, px), null);
@@ -200,7 +208,7 @@ public final class Net {
             }
             Bitmap ready = b;
             store.main.post(() -> {
-                if (!ready.isRecycled() && url.equals(view.getTag(R.id.tag_image))) view.setImageBitmap(ready);
+                if (!ready.isRecycled() && !request.stale) view.setImageBitmap(ready);
             });
         });
     }
@@ -218,13 +226,19 @@ public final class Net {
             if (!f.isFile()) {
                 if (!url.startsWith("https://")) return null;
                 byte[] data = get(url, MAX_IMAGE);
-                File tmp = new File(dir, f.getName() + ".tmp");
-                try (FileOutputStream out = new FileOutputStream(tmp)) {
-                    out.write(data);
+                File tmp = File.createTempFile("icon", ".tmp", dir);
+                try {
+                    try (FileOutputStream out = new FileOutputStream(tmp)) {
+                        out.write(data);
+                    }
+                    if (!tmp.renameTo(f)) return null;
+                } finally {
+                    tmp.delete();
                 }
-                if (!tmp.renameTo(f)) return null;
             }
-            return decode(f, px);
+            Bitmap b = decode(f, px);
+            if (b == null) f.delete();
+            return b;
         } catch (IOException | RuntimeException | OutOfMemoryError e) {
             return null;
         }

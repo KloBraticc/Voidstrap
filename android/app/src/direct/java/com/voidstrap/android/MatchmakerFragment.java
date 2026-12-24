@@ -25,16 +25,22 @@ import com.google.android.material.slider.Slider;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 public final class MatchmakerFragment extends Page {
     private LinearLayout root;
     private TextView location;
     private List<Matchmaker.Datacenter> datacenters = new ArrayList<>();
+    private static final long RETRY_MS = 15_000;
+
     private Matchmaker.Geo geo;
+    private long loadedAt;
+    private Map<String, Double> distances = new HashMap<>();
     private RobloxLogin.Source login = RobloxLogin.Source.NONE;
     private boolean loading;
     private boolean loaded;
@@ -62,13 +68,17 @@ public final class MatchmakerFragment extends Page {
         loading = true;
         Context app = requireContext().getApplicationContext();
         store.work.execute(() -> {
-            List<Matchmaker.Datacenter> dcs = Matchmaker.datacenters(app);
-            Matchmaker.Geo g = Matchmaker.geo(app);
-            RobloxLogin.Source src = RobloxLogin.source(app);
+            List<Matchmaker.Datacenter> dcs = Crash.call("datacenters", () -> Matchmaker.datacenters(app), new ArrayList<>());
+            Matchmaker.Geo g = Crash.call("location", () -> Matchmaker.geo(app), null);
+            RobloxLogin.Source src = Crash.call("account source", () -> RobloxLogin.source(app), RobloxLogin.Source.NONE);
+            Map<String, Double> far = new HashMap<>();
+            if (g != null) for (Matchmaker.Datacenter dc : dcs) far.put(dc.key(), Matchmaker.haversineKm(g.lat, g.lon, dc.lat, dc.lon));
             store.main.post(() -> {
                 loading = false;
                 loaded = true;
+                loadedAt = android.os.SystemClock.elapsedRealtime();
                 datacenters = dcs;
+                distances = far;
                 geo = g;
                 login = src;
                 shape = "";
@@ -83,6 +93,7 @@ public final class MatchmakerFragment extends Page {
 
     @Override
     protected void refresh() {
+        if (loaded && geo == null && android.os.SystemClock.elapsedRealtime() - loadedAt >= RETRY_MS) load();
         bindLocation();
         String now = shape();
         if (now.equals(shape)) return;
@@ -105,7 +116,8 @@ public final class MatchmakerFragment extends Page {
     }
 
     private double km(Matchmaker.Datacenter dc) {
-        return geo == null ? -1 : Matchmaker.haversineKm(geo.lat, geo.lon, dc.lat, dc.lon);
+        Double known = distances.get(dc.key());
+        return known == null || known.isNaN() ? -1 : known;
     }
 
     private List<Matchmaker.Datacenter> sorted() {
@@ -124,9 +136,11 @@ public final class MatchmakerFragment extends Page {
     private void bindLocation() {
         Context c = requireContext();
         String text;
-        if (!loaded || geo == null) text = getString(R.string.matchmaker_location_finding);
+        if (!loaded) text = getString(R.string.matchmaker_location_finding);
+        else if (geo == null) text = getString(R.string.matchmaker_location_failed);
         else {
-            Matchmaker.Datacenter nearest = sorted().isEmpty() ? null : sorted().get(0);
+            List<Matchmaker.Datacenter> near = sorted();
+            Matchmaker.Datacenter nearest = near.isEmpty() ? null : near.get(0);
             text = nearest == null ? getString(R.string.matchmaker_location_learning) : getString(R.string.matchmaker_location, nearest.display(), Matchmaker.estimatePingMs(km(nearest)));
         }
         location.setText(text);

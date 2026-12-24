@@ -5973,18 +5973,6 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Лездік қайта ойнату буферінде қанша секунд ойын ойнау керек.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 сек</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Ойынның басталуы туралы жазба</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
     <value>Бейне сапасы</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Аппараттық GPU кодер пайдаланатын бит жылдамдығын алдын ала орнату.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Төмен (8 Мбит/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Орташа (16 Мбит/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Жоғары (28 Мбит/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ультра (50 Мбит/с)</value>
+    <value>Жоғары сапа анығырақ көрінеді, бірақ үлкенірек файлдар жасайды.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Төмен</value>
@@ -6093,9 +6069,6 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Сапа, ажыратымдылық және FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Аппараттық GPU кодтауы нөлдік ойын кадрының әсерімен асинхронды түрде жұмыс істейді.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Көрсеткіштер және дыбыс</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Жазуды ауыстырып қосу немесе клипті сақтау үшін ұяшықты басып, пернелер тіркесімін басыңыз.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift қосыңыз немесе F1-F12 функционалдық пернесін пайдаланыңыз.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Пернелерді басыңыз...</value>
@@ -6183,12 +6153,6 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Жабу</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Бастау</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Соңы</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Көшірме ретінде сақтау</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>САҚТАЛДЫ</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>БҰЗУ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Модтарды басқару</value>
@@ -8641,6 +8602,27 @@ Voidstrap әрбір файлды орнатпас бұрын оны кітап�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Қайталау буферін жүктеу мүмкін болмады</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} сек</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Клиптер қалтасы орналасқан диск толы.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Экранды түсіру мүмкін болмады.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Жұмыс істейтін бейне кодер табылмады. Графикалық драйверді жаңарту көмектесуі мүмкін.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows жүйесінде медиа құрамдастары жоқ. Media Feature Pack орнатыңыз.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg немесе GStreamer табылмады немесе бапталмады.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Әлі ештеңе түсірілген жоқ. Бірнеше секундтан кейін қайталап көріңіз.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Дауысыңызды растау мүмкін болмады. VPN, прокси немесе хостинг желілерінен берілген дауыстар қабылданбайды.</value>
   </data>
@@ -10856,5 +10838,29 @@ RiShade қосылсын ба?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Дауыс беруді браузеріңізде аяқтаңыз.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ойнап жатқанда Roblox тұрған экранның ажыратымдылығын өзгертеді, ал шыққанда қайтарады.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Барлық ойындар немесе біреуін іздеңіз</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монитор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Осы ажыратымдылықты қалдыру керек пе? Ол {0} секундтан кейін бұрынғысына оралады.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} бұл мониторда жұмыс істемеді.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox дискіңізде шамамен үштен бірге аз орын алады. Windows кішірейтілген файлдарды тікелей оқитындықтан, ол бұрынғыдай бірден ашылады.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Дайын. Roblox енді {0} кішірек.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Бұл тек NTFS дискілерінде жұмыс істейді, ал Roblox басқа түрдегі дискіге орнатылған.</value>
   </data>
 </root>

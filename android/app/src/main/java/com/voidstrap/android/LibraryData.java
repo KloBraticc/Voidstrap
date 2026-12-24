@@ -146,7 +146,9 @@ final class LibraryData {
     static List<Pass> passes(Context c, long universeId) {
         List<Pass> out = new ArrayList<>();
         try {
-            for (JSONObject o : Core.objects(Core.value("feed.passes", Core.feed(c, "universe", universeId)))) {
+            JSONObject r = Core.run("feed.passes", Core.feed(c, "universe", universeId));
+            if (!r.optBoolean("known")) return null;
+            for (JSONObject o : Core.objects(r.opt("passes"))) {
                 Pass p = new Pass();
                 p.id = o.optLong("id");
                 p.name = o.optString("name");
@@ -156,7 +158,8 @@ final class LibraryData {
                 p.iconUrl = Core.opt(o, "iconUrl");
                 out.add(p);
             }
-        } catch (IOException ignored) {
+        } catch (IOException e) {
+            return null;
         }
         return out;
     }

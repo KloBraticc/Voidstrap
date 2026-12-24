@@ -341,6 +341,12 @@ fn send(out: &Mutex<TcpStream>, line: &str) -> io::Result<()> {
     s.write_all(&java_utf(line))
 }
 
+fn stamped(line: &str) -> Option<String> {
+    let (stamp, rest) = line.trim_start().split_once(' ')?;
+    let (_, message) = rest.split_once("): ")?;
+    Some(format!("{stamp} {message}"))
+}
+
 fn wanted(line: &str) -> bool {
     STREAM_MARKERS.iter().any(|m| line.contains(m))
 }
@@ -388,7 +394,8 @@ fn stream(target: &str, sock: TcpStream) -> io::Result<()> {
             continue;
         };
         send(&out, &format!("{STREAM_START} {pid}"))?;
-        let mut args = vec!["-v".to_string(), "raw".into(), format!("--pid={pid}"), "-s".into(), "Roblox:I".into()];
+        let mut args = ["-v", "time", "-v", "epoch", "-v", "usec", "-s", "Roblox:I"].map(String::from).to_vec();
+        args.push(format!("--pid={pid}"));
         if prefilter() {
             args.push("-e".into());
             args.push(STREAM_REGEX.into());
@@ -403,9 +410,11 @@ fn stream(target: &str, sock: TcpStream) -> io::Result<()> {
         }
         let mut log = log.spawn()?;
         let failed = Arc::new(AtomicBool::new(false));
+        let ended = Arc::new(AtomicBool::new(false));
         if let Some(stdout) = log.stdout.take() {
             let out = Arc::clone(&out);
             let failed = Arc::clone(&failed);
+            let ended = Arc::clone(&ended);
             thread::spawn(move || {
                 let mut r = BufReader::new(stdout);
                 let mut buf = Vec::new();
@@ -416,20 +425,23 @@ fn stream(target: &str, sock: TcpStream) -> io::Result<()> {
                         Ok(_) => {
                             let text = String::from_utf8_lossy(&buf);
                             let line = text.trim_end_matches(['\n', '\r']);
-                            if wanted(line) && send(&out, line).is_err() {
+                            if wanted(line) && stamped(line).is_some_and(|l| send(&out, &l).is_err()) {
                                 failed.store(true, Ordering::SeqCst);
                                 break;
                             }
                         }
                     }
                 }
+                ended.store(true, Ordering::SeqCst);
             });
         }
         let mut ticks = 0u32;
         let mut result = Ok(());
+        let mut running = true;
         while !failed.load(Ordering::SeqCst) {
             thread::sleep(ALIVE_POLL);
-            if !alive(&pid, target) {
+            running = alive(&pid, target);
+            if !running || ended.load(Ordering::SeqCst) {
                 break;
             }
             ticks += 1;
@@ -446,7 +458,9 @@ fn stream(target: &str, sock: TcpStream) -> io::Result<()> {
         if failed.load(Ordering::SeqCst) {
             return Err(io::ErrorKind::BrokenPipe.into());
         }
-        send(&out, STREAM_EXIT)?;
+        if !running {
+            send(&out, STREAM_EXIT)?;
+        }
     }
 }
 

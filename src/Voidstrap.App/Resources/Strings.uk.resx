@@ -6201,18 +6201,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Скільки секунд ігрового процесу зберігати в буфері миттєвого повтору.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 сек</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Записувати під час запуску гри</value>
   </data>
@@ -6232,19 +6220,7 @@ Voidstrap не зміг записати до теки робочого стол
     <value>Якість відео</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Пресет бітрейту, який використовує апаратний кодувальник GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Низька (8 Мбіт/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Середня (16 Мбіт/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Висока (28 Мбіт/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ультра (50 Мбіт/с)</value>
+    <value>Вища якість виглядає чіткіше, але створює більші файли.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Низька</value>
@@ -6321,9 +6297,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Якість, роздільна здатність і FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Апаратне кодування GPU працює асинхронно без впливу на FPS у грі.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Індикатори та звук</value>
   </data>
@@ -6335,9 +6308,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Натисніть на поле та введіть комбінацію клавіш для запису або збереження кліпу.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Використовуйте Ctrl, Alt, Shift або функціональні клавіші від F1 до F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Натисніть клавіші...</value>
@@ -6411,12 +6381,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Закрити</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Початок</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Кінець</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Зберегти як копію</value>
   </data>
@@ -6437,9 +6401,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ЗБЕРЕЖЕНО</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>ОЧІКУВАННЯ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Керування модами</value>
@@ -8946,6 +8907,27 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Не вдалося завантажити буфер повтору</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} сек</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Диск із Вашою папкою кліпів заповнений.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Не вдалося захопити екран.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Робочий відеокодувальник не знайдено. Може допомогти оновлення графічного драйвера.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>У Windows відсутні мультимедійні компоненти. Встановіть Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Не вдалося знайти або налаштувати FFmpeg чи GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Поки що нічого не записано. Спробуйте ще раз за кілька секунд.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Не вдалося підтвердити Ваш голос. Голоси з мереж VPN, проксі або хостингу не приймаються.</value>
   </data>
@@ -11159,5 +11141,29 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Завершіть голосування у браузері.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Змінює роздільність екрана, на якому відкрито Roblox, поки Ви граєте, і повертає її після виходу.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Усі ігри, або знайдіть одну</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монітор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Залишити цю роздільну здатність? Попередня повернеться через {0} с.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} не спрацювала на цьому моніторі.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox займає на диску приблизно на третину менше місця. Він так само відкривається одразу, бо Windows читає зменшені файли напряму.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Готово. Roblox тепер займає на {0} менше.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Це працює лише на дисках NTFS, а Roblox встановлено на диску іншого типу.</value>
   </data>
 </root>

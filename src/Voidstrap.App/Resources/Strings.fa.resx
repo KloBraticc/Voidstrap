@@ -6225,18 +6225,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>چند ثانیه از بازی در حافظه بازپخش فوری نگه داشته شود.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 ثانیه</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 ثانیه</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 ثانیه</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 ثانیه</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ضبط هنگام شروع بازی</value>
   </data>
@@ -6256,19 +6244,7 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
     <value>کیفیت ویدیو</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>پیش‌فرض نرخ بیت مورد استفاده رمزگذار سخت‌افزاری GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>پایین (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>متوسط (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>بالا (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>فوق‌العاده (50 Mbps)</value>
+    <value>کیفیت بالاتر واضح‌تر دیده می‌شود اما فایل‌های بزرگ‌تری می‌سازد.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>پایین</value>
@@ -6345,9 +6321,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>کیفیت، وضوح و FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>رمزگذاری سخت‌افزاری GPU به صورت ناهمزمان و بدون افت فریم بازی اجرا می‌شود.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>نشانگرها و صدا</value>
   </data>
@@ -6359,9 +6332,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>روی کادر کلیک کنید و ترکیبی از کلیدها را برای شروع ضبط یا ذخیره کلیپ فشار دهید.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>شامل Ctrl، Alt، Shift یا کلیدهای تابعی F1 تا F12 باشد.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>کلیدها را فشار دهید...</value>
@@ -6435,12 +6405,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>بستن</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>شروع</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>پایان</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>ذخیره به عنوان کپی</value>
   </data>
@@ -6461,9 +6425,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ذخیره شد</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>آماده</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>مدیریت مادها</value>
@@ -8946,6 +8907,27 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>بارگیری بافر بازپخش ممکن نشد</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} ثانیه</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>درایوی که پوشه کلیپ‌های شما در آن است پر است.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>ضبط صفحه انجام نشد.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>هیچ رمزگذار ویدیوی سالمی پیدا نشد. به‌روزرسانی درایور گرافیک ممکن است کمک کند.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>اجزای رسانه‌ای Windows موجود نیستند. Media Feature Pack را نصب کنید.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg یا GStreamer پیدا یا راه‌اندازی نشد.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>هنوز چیزی ضبط نشده است. چند ثانیه دیگر دوباره امتحان کنید.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>رأی شما تأیید نشد. رأی‌های ارسال‌شده از شبکه‌های VPN، پراکسی یا میزبانی پذیرفته نمی‌شوند.</value>
   </data>
@@ -11159,5 +11141,29 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>رأی خود را در مرورگر کامل کنید.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>هنگام بازی وضوح صفحه‌نمایشی را که Roblox روی آن است تغییر می‌دهد و هنگام خروج آن را برمی‌گرداند.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>همهٔ بازی‌ها، یا یکی را جستجو کنید</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>نمایشگر {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>این وضوح حفظ شود؟ تا {0} ثانیهٔ دیگر به حالت قبل برمی‌گردد.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} روی این نمایشگر کار نکرد.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>باعث می‌شود Roblox حدود یک‌سوم فضای کمتری روی درایو شما بگیرد. همچنان فوری باز می‌شود، چون Windows فایل‌های کوچک‌تر را مستقیم می‌خواند.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>انجام شد. Roblox اکنون {0} کوچک‌تر است.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>این فقط روی درایوهای NTFS کار می‌کند و Roblox روی درایوی از نوع دیگر نصب شده است.</value>
   </data>
 </root>

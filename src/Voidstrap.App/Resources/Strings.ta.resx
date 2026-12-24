@@ -5973,18 +5973,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>இன்ஸ்டண்ட் ரீப்ளே பஃபரில் எத்தனை வினாடிகள் கேம்ப்ளே வைக்க வேண்டும்.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 நொடி</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 நொடி</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 நொடி</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 நொடி</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>விளையாட்டின் தொடக்கத்தில் பதிவு செய்யுங்கள்</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
     <value>வீடியோ தரம்</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>வன்பொருள் GPU குறியாக்கி பயன்படுத்தும் பிட்ரேட் முன்னமைவு.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>குறைந்த (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>நடுத்தர (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>அதிக (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>அல்ட்ரா (50 Mbps)</value>
+    <value>உயர்ந்த தரம் தெளிவாகத் தெரியும், ஆனால் பெரிய கோப்புகளை உருவாக்கும்.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>குறைந்த</value>
@@ -6093,9 +6069,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>தரம், தீர்மானம் &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>வன்பொருள் GPU குறியாக்கம் பூஜ்ஜிய கேம் பிரேம் தாக்கத்துடன் ஒத்திசைவற்ற முறையில் இயங்குகிறது.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>குறிகாட்டிகள் &amp; ஆடியோ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>பதிவை மாற்ற அல்லது கிளிப்பைச் சேமிக்க, பெட்டியைக் கிளிக் செய்து, விசை கலவையை அழுத்தவும்.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift ஆகியவற்றைச் சேர்க்கவும் அல்லது F1 முதல் F12 வரையிலான செயல்பாட்டு விசையைப் பயன்படுத்தவும்.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>விசைகளை அழுத்தவும்...</value>
@@ -6183,12 +6153,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>மூடு</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>தொடங்கு</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>முடிவு</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>நகலாக சேமிக்கவும்</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>சேமிக்கப்பட்டது</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>செயலற்ற</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>மோட்களை நிர்வகிக்கவும்</value>
@@ -8640,6 +8601,27 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>ரீப்ளே இடையகத்தை ஏற்ற முடியவில்லை</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} நொடி</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>உங்கள் கிளிப்புகள் கோப்புறை உள்ள டிரைவ் நிரம்பிவிட்டது.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>திரையைப் பதிவுசெய்ய முடியவில்லை.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>செயல்படும் வீடியோ குறியாக்கி எதுவும் கிடைக்கவில்லை. உங்கள் கிராபிக்ஸ் இயக்கியைப் புதுப்பிப்பது உதவக்கூடும்.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows இல் மீடியா கூறுகள் இல்லை. Media Feature Pack ஐ நிறுவவும்.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg அல்லது GStreamer ஐக் கண்டறியவோ அமைக்கவோ முடியவில்லை.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>இதுவரை எதுவும் பதிவாகவில்லை. சில வினாடிகளில் மீண்டும் முயற்சிக்கவும்.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>உங்கள் வாக்கைச் சரிபார்க்க முடியவில்லை. VPN, ப்ராக்ஸி அல்லது ஹோஸ்டிங் நெட்வொர்க்குகளிலிருந்து வரும் வாக்குகள் ஏற்கப்படாது.</value>
   </data>
@@ -10853,5 +10835,29 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>உங்கள் உலாவியில் வாக்கை நிறைவு செய்யவும்.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>நீங்கள் விளையாடும்போது Roblox உள்ள திரையின் தெளிவுத்திறனை மாற்றி, நீங்கள் வெளியேறும்போது அதை மீட்டமைக்கும்.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>எல்லா விளையாட்டுகளும், அல்லது ஒன்றைத் தேடவும்</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>திரை {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>இந்தத் தெளிவுத்திறனை வைத்திருக்கவா? {0} வினாடிகளில் இது பழைய நிலைக்கு மாறும்.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} இந்தத் திரையில் வேலை செய்யவில்லை.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>உங்கள் இயக்ககத்தில் Roblox ஏறக்குறைய மூன்றில் ஒரு பங்கு குறைவான இடத்தையே எடுக்கும். Windows சிறிய கோப்புகளை நேரடியாகப் படிப்பதால் அது இப்போதும் உடனே திறக்கும்.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>முடிந்தது. Roblox இப்போது {0} சிறியது.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>இது NTFS இயக்ககங்களில் மட்டுமே வேலை செய்யும், Roblox வேறு வகை இயக்ககத்தில் நிறுவப்பட்டுள்ளது.</value>
   </data>
 </root>

@@ -44,6 +44,7 @@ public partial class SessionNotificationSettings : Window
     {
         _sendTest = sendTest;
         InitializeComponent();
+        Voidstrap.UI.CornerStyle.SetKeep(MockLayer, true);
         _appearance = NotificationStyle.Current.Copy();
         ApplyGameIcon(gameIcon);
         foreach (string name in MotionNames)
@@ -329,7 +330,7 @@ public partial class SessionNotificationSettings : Window
         App.Settings.Prop.ClipperEnabled = ClipperInlineToggle.IsChecked == true;
         App.Settings.SaveDeferred();
         MenuContainer.SyncClipperHotkey();
-        Voidstrap.Integrations.Clipper.ClipperService.ReconcileWithSettings();
+        Voidstrap.Integrations.Clipper.ClipperService.ApplySettings();
     }
 
     private void SendTest_Click(object sender, RoutedEventArgs e)

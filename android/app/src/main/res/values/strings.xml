@@ -37,6 +37,7 @@
     <string name="common_share">Share</string>
     <string name="error_no_browser">No app can open this link.</string>
     <string name="export_failed">Saving failed. Try a different location.</string>
+    <string name="picker_missing">This device has no app that can choose files.</string>
     <string name="export_denied">That location did not let Voidstrap save the file. Choose a folder on your device storage instead.</string>
 
     <string name="target_global">Roblox</string>

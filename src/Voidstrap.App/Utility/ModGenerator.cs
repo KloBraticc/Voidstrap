@@ -889,9 +889,7 @@ public static partial class ModGenerator
         if (!Directory.Exists(Path.Combine(versionDirectory, "ExtraContent")))
         {
             throw new InvalidOperationException(
-                RobloxInstallCompression.IsCompressed(data)
-                    ? "Roblox is compressed and could not be unpacked. Check that there is free disk space, then generate the mod again."
-                    : "Roblox is not installed yet. Launch Roblox once, then generate the mod."
+                "Roblox is not installed yet. Launch Roblox once, then generate the mod."
             );
         }
         progress?.Report(new ModGeneratorProgress(0.02, "Reading the icon index from this Roblox build"));
@@ -1177,7 +1175,6 @@ public static partial class ModGenerator
                     Voidstrap.Utility.MacRobloxBundle.ReadVersion(bundle) ?? string.Empty
                 );
         }
-        RobloxInstallCompression.EnsureExtracted(data);
         string folder = data.Directory;
         string guid = data.State.VersionGuid;
         if (Directory.Exists(Path.Combine(folder, "ExtraContent")))

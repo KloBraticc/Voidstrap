@@ -641,10 +641,10 @@ public final class LibraryFragment extends Page {
         store.work.execute(() -> {
             List<LibraryData.Pass> found = LibraryData.passes(app, universe);
             store.main.post(() -> {
-                passCache.put(universe, found);
+                if (found != null) passCache.put(universe, found);
                 if (getView() == null || selected == null || selected.universeId != universe || !storeTab) return;
                 progress.setVisibility(View.GONE);
-                showPasses(grid, note, found);
+                showPasses(grid, note, found == null ? new ArrayList<>() : found);
             });
         });
     }

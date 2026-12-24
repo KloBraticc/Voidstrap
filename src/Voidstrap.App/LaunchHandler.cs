@@ -1292,6 +1292,7 @@ public static class LaunchHandler
                     if (Voidstrap.Utility.Platform.UsesLinuxHost)
                         Voidstrap.Utility.LinuxSessionHandoff.ClearResident();
                     Volatile.Write(ref _residentActive, 0);
+                    await Voidstrap.Integrations.VoidEditClipHandoff.PromptAsync();
                     Watcher.ReopenSettingsForTestModeOnce();
                     PortableSessionEnded.TrySetResult(true);
                     App.Terminate();
@@ -2903,6 +2904,7 @@ public static class LaunchHandler
                     {
                         Cleaner.DoCleaning();
                     }
+                    Voidstrap.Integrations.VoidEditClipHandoff.PromptAsync().GetAwaiter().GetResult();
                     Watcher.ForceShutdownAfterRobloxExit("LaunchHandler::LaunchWatcher");
                 }
             );

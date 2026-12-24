@@ -8,18 +8,15 @@ TARGET_DIR="${3:-$ROOT/native/voidclip/target}"
 GLIBC_FLOOR="${VOIDSTRAP_VOIDCLIP_GLIBC:-2.17}"
 
 case "$RID" in
-  linux-x64) TRIPLE=x86_64-unknown-linux-gnu; FILE=libvoidclip.so ;;
-  linux-arm64) TRIPLE=aarch64-unknown-linux-gnu; FILE=libvoidclip.so ;;
-  linux-musl-x64) TRIPLE=x86_64-unknown-linux-musl; FILE=libvoidclip.so ;;
-  linux-musl-arm64) TRIPLE=aarch64-unknown-linux-musl; FILE=libvoidclip.so ;;
-  osx-x64) TRIPLE=x86_64-apple-darwin; FILE=libvoidclip.dylib ;;
-  osx-arm64) TRIPLE=aarch64-apple-darwin; FILE=libvoidclip.dylib ;;
-  freebsd-x64|freebsd.*-x64) TRIPLE=x86_64-unknown-freebsd; FILE=libvoidclip.so ;;
+  linux-x64) TRIPLE=x86_64-unknown-linux-gnu ;;
+  linux-arm64) TRIPLE=aarch64-unknown-linux-gnu ;;
+  linux-musl-x64) TRIPLE=x86_64-unknown-linux-musl ;;
+  linux-musl-arm64) TRIPLE=aarch64-unknown-linux-musl ;;
+  freebsd-x64|freebsd.*-x64) TRIPLE=x86_64-unknown-freebsd ;;
   *) echo "voidclip: no native build for $RID"; exit 0 ;;
 esac
 
 case "$TRIPLE" in
-  *-apple-darwin) [ "$(uname -s)" = "Darwin" ] || { echo "voidclip: $RID is only built on macOS"; exit 0; } ;;
   *-linux-*) [ "$(uname -s)" = "Linux" ] || { echo "voidclip: $RID is only built on Linux"; exit 0; } ;;
   *-freebsd) [ "$(uname -s)" = "FreeBSD" ] || { echo "voidclip: $RID is only built on FreeBSD"; exit 0; } ;;
 esac
@@ -67,6 +64,6 @@ if ! "${COMMAND[@]}" --release --locked --quiet --target "$BUILD_TARGET" --manif
 fi
 
 mkdir -p "$(dirname "$OUTPUT")"
-cp "$TARGET_DIR/$TRIPLE/release/$FILE" "$OUTPUT"
+cp "$TARGET_DIR/$TRIPLE/release/libvoidclip.so" "$OUTPUT"
 chmod 644 "$OUTPUT"
-echo "voidclip: built $FILE for $RID"
+echo "voidclip: built libvoidclip.so for $RID"

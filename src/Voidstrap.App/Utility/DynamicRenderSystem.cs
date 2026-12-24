@@ -229,9 +229,11 @@ namespace Voidstrap.Utility
             {
                 ApplyBrushHostClip(host);
                 host.SizeChanged += OnBrushHostSizeChanged;
+                Voidstrap.UI.CornerStyle.TrackClip(host, RefreshBrushHostClip);
             }
             else
             {
+                Voidstrap.UI.CornerStyle.UntrackClip(host);
                 host.Clip = null;
             }
             view.Stretch = brush.Stretch;
@@ -257,6 +259,8 @@ namespace Voidstrap.Utility
             if (sender is System.Windows.Controls.Border host)
                 ApplyBrushHostClip(host);
         }
+
+        private static void RefreshBrushHostClip(FrameworkElement element) => ApplyBrushHostClip((System.Windows.Controls.Border)element);
 
         private static void ApplyBrushHostClip(System.Windows.Controls.Border host)
         {

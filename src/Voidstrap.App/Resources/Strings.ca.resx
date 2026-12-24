@@ -5973,18 +5973,6 @@ Error: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Quants segons de joc cal mantenir a la memòria intermèdia de reproducció instantània.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 segons</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 segons</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 segons</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 segons</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Registre a l'inici del joc</value>
   </data>
@@ -6004,19 +5992,7 @@ Error: {0}</value>
     <value>Qualitat de vídeo</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Preajust de velocitat de bits utilitzat pel codificador GPU de maquinari.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Baixa (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Mitjà (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Alt (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Una qualitat més alta es veu més nítida, però genera fitxers més grans.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Baixa</value>
@@ -6093,9 +6069,6 @@ Error: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Qualitat, resolució i FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>La codificació del maquinari GPU s'executa de manera asíncrona sense impacte en el marc del joc.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indicadors i àudio</value>
   </data>
@@ -6107,9 +6080,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Feu clic al quadre i premeu una combinació de tecles per canviar la gravació o desar un clip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Incloeu Ctrl, Alt, Maj o utilitzeu una tecla de funció F1 a F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Premeu les tecles...</value>
@@ -6183,12 +6153,6 @@ Error: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Tancar</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Comença</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Final</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Desa com a còpia</value>
   </data>
@@ -6209,9 +6173,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SALAT</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>INACTIVE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Gestiona les modificacions</value>
@@ -8640,6 +8601,27 @@ Jugadors: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>No s’ha pogut carregar la memòria de repetició</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} segons</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>La unitat amb la vostra carpeta de clips és plena.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>No s'ha pogut capturar la pantalla.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>No s'ha trobat cap codificador de vídeo que funcioni. Actualitzar el controlador gràfic pot ajudar.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>A Windows li falten els components multimèdia. Instal·leu el Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>No s'ha pogut trobar o configurar FFmpeg o GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Encara no s'ha capturat res. Torneu-ho a provar d'aquí a uns segons.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>No s'ha pogut verificar el teu vot. No s'accepten vots des de xarxes VPN, servidors intermediaris o d'allotjament.</value>
   </data>
@@ -10853,5 +10835,29 @@ Vols activar RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Acaba el teu vot al navegador.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Canvia la resolució de la pantalla on hi ha Roblox mentre jugueu i la restableix quan sortiu.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Tots els jocs, o cerqueu-ne un</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Voleu mantenir aquesta resolució? Tornarà a l'anterior en {0} segons.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} no ha funcionat en aquest monitor.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Fa que Roblox ocupi aproximadament un terç menys d'espai al disc. Continua obrint-se a l'instant perquè Windows llegeix directament els fitxers més petits.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Fet. Roblox ara ocupa {0} menys.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Només funciona en unitats NTFS, i Roblox està instal·lat en una unitat d'un altre tipus.</value>
   </data>
 </root>

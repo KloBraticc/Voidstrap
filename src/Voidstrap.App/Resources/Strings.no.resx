@@ -5973,18 +5973,6 @@ Feil: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Hvor mange sekunder med spilling skal du ha i den øyeblikkelige replay-bufferen.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekord ved kampstart</value>
   </data>
@@ -6004,19 +5992,7 @@ Feil: {0}</value>
     <value>Videokvalitet</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitrate forhåndsinnstilt brukt av maskinvare GPU -koderen.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Lav (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Medium (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Høy (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Høyere kvalitet ser skarpere ut, men gir større filer.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Lav</value>
@@ -6093,9 +6069,6 @@ Feil: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kvalitet, oppløsning og FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Maskinvare GPU -koding kjører asynkront med null spillrammepåvirkning.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikatorer og lyd</value>
   </data>
@@ -6107,9 +6080,6 @@ Feil: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Klikk på boksen og trykk på en tastekombinasjon for å veksle mellom opptak eller lagre et klipp.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ta med Ctrl, Alt, Shift eller bruk en funksjonstast F1 til F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Trykk på tastene...</value>
@@ -6183,12 +6153,6 @@ Feil: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Lukke</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Start</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Slutt</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Lagre som kopi</value>
   </data>
@@ -6209,9 +6173,6 @@ Feil: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>LAGRET</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>UVIRKSOM</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Administrer mods</value>
@@ -8641,6 +8602,27 @@ Spillere: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Kunne ikke laste inn reprisebufferen</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Stasjonen med klippmappen din er full.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Skjermen kunne ikke tas opp.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Fant ingen fungerende videokoder. Det kan hjelpe å oppdatere grafikkdriveren.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows mangler mediekomponentene sine. Installer Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg eller GStreamer ble ikke funnet eller kunne ikke settes opp.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Ingenting er tatt opp ennå. Prøv igjen om noen sekunder.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Stemmen din kunne ikke bekreftes. Stemmer fra VPN-, proxy- eller hostingnettverk godtas ikke.</value>
   </data>
@@ -10854,5 +10836,29 @@ Aktivere RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Fullfør stemmen din i nettleseren.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Endrer oppløsningen på skjermen Roblox er på mens du spiller, og endrer den tilbake når du drar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Alle spill, eller søk etter ett</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Skjerm {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Beholde denne oppløsningen? Den endres tilbake om {0} sekunder.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} fungerte ikke på denne skjermen.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Gjør at Roblox tar omtrent en tredjedel mindre plass på disken din. Det åpnes fortsatt med en gang, fordi Windows leser de mindre filene direkte.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Ferdig. Roblox er nå {0} mindre.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Dette fungerer bare på NTFS-disker, og Roblox er installert på en disk av en annen type.</value>
   </data>
 </root>

@@ -113,6 +113,12 @@ public partial class App : Application
     internal const string ClassicVisualCppDownloadUrl =
         "https://download.microsoft.com/download/8/b/4/8b42259f-5d70-43f4-ac2e-4b208fd8d66a/vcredist_x86.EXE";
 
+    internal const string FfmpegDownloadUrl = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/";
+
+    internal const string FfmpegMacDownloadUrl = "https://ffmpeg.martin-riedl.de/redirect/latest/macos/";
+
+    internal const long FfmpegMaxDownloadBytes = 419430400L;
+
     public const string DiscordApplicationId = "1375529225230094507";
 
     public const string RobloxStudioAppName = "RobloxStudioBeta";
@@ -1694,6 +1700,7 @@ public partial class App : Application
         Voidstrap.UI.Effects.AmbientEffects.MigrateLegacySnow();
         ResetServerInfoInTitleOnce();
         ResetClockOverlayOnce();
+        LegacyInstallArchives.RestoreAll();
     }
 
     private static string WindowMenuText(string key) =>
@@ -1814,12 +1821,6 @@ public partial class App : Application
                 _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(_lifetimeCancellation.SafeToken());
                 _ = CleanupTempAsync(_lifetimeCancellation.SafeToken());
             }
-            if (
-                LaunchSettings.RobloxLaunchMode == LaunchMode.None
-                && Settings.Prop.CompressRobloxInstalls
-                && Voidstrap.Utility.RobloxInstallCompression.Supported
-            )
-                _ = CompressIdleInstallsAsync(_lifetimeCancellation.SafeToken());
         }
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             TryStartup("GPU inventory warmup", () => Task.Run(() => _ = Voidstrap.Utility.GpuInventory.HasNvidia));
@@ -1890,20 +1891,6 @@ public partial class App : Application
         catch (Exception ex)
         {
             Logger.WriteLine("App::LinuxDeferredServices", "Background startup work failed: " + ex.Message);
-        }
-    }
-
-    private static async Task CompressIdleInstallsAsync(CancellationToken token)
-    {
-        try
-        {
-            await Task.Delay(TimeSpan.FromSeconds(45), token).ConfigureAwait(false);
-            await Voidstrap.UI.ViewModels.Settings.ChannelViewModel.RunInstallCompressionAsync(true, false, token).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            Logger?.WriteLine("App::CompressIdleInstalls", "Background compression failed: " + ex.Message);
         }
     }
 

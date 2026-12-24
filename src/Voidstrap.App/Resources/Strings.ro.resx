@@ -6177,18 +6177,6 @@ Eroare: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Câte secunde de joc să fie păstrate în memoria tampon de reluare instantanee.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 s</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Înregistrează la pornirea jocului</value>
   </data>
@@ -6208,19 +6196,7 @@ Eroare: {0}</value>
     <value>Calitatea video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Presetarea ratei de biți utilizată de codificatorul hardware GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Scăzută (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Medie (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Ridicată (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Maximă (50 Mbps)</value>
+    <value>O calitate mai mare arată mai clar, dar creează fișiere mai mari.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Scăzută</value>
@@ -6297,9 +6273,6 @@ Eroare: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Calitate, rezoluție și FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Codificarea hardware GPU rulează asincron fără impact asupra cadrelor din joc.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indicatori și sunet</value>
   </data>
@@ -6311,9 +6284,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Fă clic pe casetă și apasă o combinație de taste pentru a înregistra sau a salva un clip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Include Ctrl, Alt, Shift sau folosește o tastă funcțională de la F1 la F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Apasă tastele...</value>
@@ -6387,12 +6357,6 @@ Eroare: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Închide</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Început</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Sfârșit</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Salvează ca copie</value>
   </data>
@@ -6413,9 +6377,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SALVAT</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>INACTIV</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Gestionează modurile</value>
@@ -8947,6 +8908,27 @@ Jucători: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Bufferul de reluare nu a putut fi încărcat</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Unitatea cu dosarul tău de clipuri este plină.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ecranul nu a putut fi capturat.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Nu a fost găsit niciun codificator video funcțional. Actualizarea driverului grafic poate ajuta.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Din Windows lipsesc componentele media. Instalează Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg sau GStreamer nu a putut fi găsit sau configurat.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Încă nu s-a capturat nimic. Încearcă din nou în câteva secunde.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Votul tău nu a putut fi verificat. Voturile din rețele VPN, proxy sau de găzduire nu sunt acceptate.</value>
   </data>
@@ -11160,5 +11142,29 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Finalizează votul în browser.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Schimbă rezoluția ecranului pe care se află Roblox cât joci, apoi o restabilește când ieși.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Toate jocurile, sau caută unul</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Păstrezi această rezoluție? Revine la cea anterioară în {0} s.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} nu a funcționat pe acest monitor.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Face ca Roblox să ocupe cu aproximativ o treime mai puțin spațiu pe disc. Se deschide în continuare imediat, pentru că Windows citește direct fișierele mai mici.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Gata. Roblox este acum mai mic cu {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Funcționează doar pe discuri NTFS, iar Roblox este instalat pe un disc de alt tip.</value>
   </data>
 </root>

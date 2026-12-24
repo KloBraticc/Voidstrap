@@ -5973,18 +5973,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Шуурхай дахин тоглуулах буферт хэдэн секундын тоглоом хадгалах вэ.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 сек</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Тоглолтын эхэнд бичлэг хийх</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
     <value>Видеоны чанар</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Техник хангамжийн GPU кодлогч ашигладаг битийн хурдны урьдчилсан тохируулга.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Бага (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Дунд (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Өндөр (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Хэт (50 Mbps)</value>
+    <value>Өндөр чанар илүү тод харагддаг ч илүү том файл үүсгэдэг.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Бага</value>
@@ -6093,9 +6069,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Чанар, нягтрал, FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Тоног төхөөрөмжийн GPU кодчилол нь тоглоомын хүрээний нөлөөлөл байхгүй, асинхроноор ажилладаг.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Үзүүлэлт ба Аудио</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Бичлэгийг сэлгэх эсвэл клипийг хадгалахын тулд хайрцгийг товшоод товчлуурын хослолыг дарна уу.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift оруулах эсвэл F1-F12 функцийн товчлуурыг ашиглана уу.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Товчлуурыг дар...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Хаах</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Эхлэх</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Төгсгөл</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Хуулбар болгон хадгалах</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ХАДГАЛСАН</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>СУУДАЛ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Модуудыг удирдах</value>
@@ -8641,6 +8602,27 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Давталтын буферийг ачаалж чадсангүй</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} сек</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Таны клипний хавтас байгаа диск дүүрсэн байна.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Дэлгэцийг бичиж чадсангүй.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Ажилладаг видео кодлогч олдсонгүй. График драйвераа шинэчлэх нь тус болж магадгүй.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows-д медиа бүрэлдэхүүн дутуу байна. Media Feature Pack суулгана уу.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg эсвэл GStreamer-ийг олох эсвэл тохируулах боломжгүй байна.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Одоогоор юу ч бичигдээгүй байна. Хэдэн секундын дараа дахин оролдоно уу.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Таны саналыг баталгаажуулж чадсангүй. VPN, прокси эсвэл хостингийн сүлжээнээс ирсэн саналыг хүлээн авахгүй.</value>
   </data>
@@ -10856,5 +10838,29 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Саналаа хөтөч дээрээ дуусгана уу.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Таныг тоглож байх үед Roblox байгаа дэлгэцийн нягтралыг өөрчилж, гарах үед буцаана.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Бүх тоглоом, эсвэл нэгийг хайна уу</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Дэлгэц {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Энэ нягтралыг хэвээр үлдээх үү? {0} секундын дараа буцаж өөрчлөгдөнө.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} энэ дэлгэц дээр ажилласангүй.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox таны диск дээр ойролцоогоор гуравны нэгээр бага зай эзэлнэ. Windows жижигрүүлсэн файлуудыг шууд уншдаг тул тэр даруй нээгдсэн хэвээр байна.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Дууслаа. Roblox одоо {0}-аар бага боллоо.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Энэ нь зөвхөн NTFS диск дээр ажилладаг бөгөөд Roblox өөр төрлийн диск дээр суулгагдсан байна.</value>
   </data>
 </root>

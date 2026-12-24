@@ -1209,6 +1209,7 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
                 Child = layers,
             };
 
+            Voidstrap.UI.CornerStyle.SetKeep(shell, true);
             shell.LayoutTransform = new System.Windows.Media.ScaleTransform(1, 1);
 
             _previewDialog = dialog;

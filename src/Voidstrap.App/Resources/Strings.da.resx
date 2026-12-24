@@ -5973,18 +5973,6 @@ Fejl: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Hvor mange sekunders gameplay skal der opbevares i den øjeblikkelige genafspilningsbuffer.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Optag ved spilstart</value>
   </data>
@@ -6004,19 +5992,7 @@ Fejl: {0}</value>
     <value>Videokvalitet</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitrate forudindstillet brugt af hardware GPU encoder.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Lav (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Medium (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Høj (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Højere kvalitet ser skarpere ud, men giver større filer.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Lav</value>
@@ -6093,9 +6069,6 @@ Fejl: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kvalitet, opløsning &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Hardware GPU -kodning kører asynkront med ingen spilrammepåvirkning.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikatorer og lyd</value>
   </data>
@@ -6107,9 +6080,6 @@ Fejl: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Klik på boksen, og tryk på en tastekombination for at skifte mellem optagelse eller gemme et klip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Inkluder Ctrl, Alt, Shift, eller brug en funktionstast F1 til F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Tryk på tasterne...</value>
@@ -6183,12 +6153,6 @@ Fejl: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Tæt</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Starte</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Ende</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Gem som kopi</value>
   </data>
@@ -6209,9 +6173,6 @@ Fejl: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>GEMT</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>LEDIG</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Administrer Mods</value>
@@ -8640,6 +8601,27 @@ Spillere: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Kunne ikke indlæse genafspilningsbufferen</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Drevet med din klipmappe er fuldt.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Skærmen kunne ikke optages.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Der blev ikke fundet en fungerende videoencoder. Det kan hjælpe at opdatere din grafikdriver.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows mangler sine mediekomponenter. Installer Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg eller GStreamer kunne ikke findes eller konfigureres.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Der er ikke optaget noget endnu. Prøv igen om et par sekunder.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Din stemme kunne ikke bekræftes. Stemmer fra VPN, proxy eller hostingnetværk accepteres ikke.</value>
   </data>
@@ -10853,5 +10835,29 @@ Aktivér RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Afslut din stemme i din browser.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ændrer opløsningen på den skærm, Roblox er på, mens du spiller, og ændrer den tilbage, når du går.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Alle spil, eller søg efter et</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Skærm {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Behold denne opløsning? Den skifter tilbage om {0} sekunder.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} virkede ikke på denne skærm.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Får Roblox til at fylde omkring en tredjedel mindre på dit drev. Det åbner stadig med det samme, fordi Windows læser de mindre filer direkte.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Færdig. Roblox er nu {0} mindre.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Det virker kun på NTFS-drev, og Roblox er installeret på et drev af en anden type.</value>
   </data>
 </root>

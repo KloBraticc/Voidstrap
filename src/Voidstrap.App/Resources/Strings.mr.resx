@@ -5973,18 +5973,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>झटपट रिप्ले बफरमध्ये गेमप्लेचे किती सेकंद ठेवावेत.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>१५ से</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>३० से</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>६० से</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 से</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>खेळ सुरू झाल्यावर रेकॉर्ड</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
     <value>व्हिडिओ गुणवत्ता</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>हार्डवेअर GPU एन्कोडरद्वारे वापरलेला बिटरेट प्रीसेट.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>कमी (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>मध्यम (१६ एमबीपीएस)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>उच्च (28 एमबीपीएस)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>अल्ट्रा (५० एमबीपीएस)</value>
+    <value>उच्च गुणवत्ता अधिक स्पष्ट दिसते पण मोठ्या फाइल्स तयार करते.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>कमी</value>
@@ -6093,9 +6069,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>गुणवत्ता, रिझोल्यूशन आणि FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>हार्डवेअर GPU एन्कोडिंग शून्य गेम फ्रेम प्रभावासह असिंक्रोनसपणे चालते.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>निर्देशक आणि ऑडिओ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>बॉक्सवर क्लिक करा आणि रेकॉर्डिंग टॉगल करण्यासाठी किंवा क्लिप सेव्ह करण्यासाठी की संयोजन दाबा.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift समाविष्ट करा किंवा F1 ते F12 फंक्शन की वापरा.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>की दाबा...</value>
@@ -6183,12 +6153,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>बंद करा</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>सुरू करा</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>शेवट</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>कॉपी म्हणून सेव्ह करा</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>जतन केले</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>निष्क्रिय</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>मोड व्यवस्थापित करा</value>
@@ -8641,6 +8602,27 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>रिप्ले बफर लोड करता आला नाही</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} से</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>तुमचे क्लिप फोल्डर असलेली ड्राइव्ह भरली आहे.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>स्क्रीन कॅप्चर करता आली नाही.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>काम करणारा व्हिडिओ एन्कोडर सापडला नाही. तुमचा ग्राफिक्स ड्रायव्हर अपडेट केल्याने मदत होऊ शकते.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows मध्ये मीडिया घटक नाहीत. Media Feature Pack इंस्टॉल करा.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg किंवा GStreamer सापडले नाही किंवा सेट करता आले नाही.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>अजून काहीही कॅप्चर झालेले नाही. काही सेकंदांनी पुन्हा प्रयत्न करा.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>तुमचे मत सत्यापित होऊ शकले नाही. VPN, प्रॉक्सी किंवा होस्टिंग नेटवर्कवरून येणारी मते स्वीकारली जात नाहीत.</value>
   </data>
@@ -10854,5 +10836,29 @@ RiShade सुरू करायचे?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>तुमच्या ब्राउझरमध्ये मत पूर्ण करा.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>तुम्ही खेळत असताना Roblox ज्या स्क्रीनवर आहे तिचे रिझोल्यूशन बदलते, नंतर तुम्ही सोडता तेव्हा ते परत बदलते.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>सर्व गेम, किंवा एक शोधा</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>मॉनिटर {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>हे रिझोल्यूशन ठेवायचे? {0} सेकंदांत ते पूर्वीसारखे होईल.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} या मॉनिटरवर चालले नाही.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>यामुळे Roblox तुमच्या ड्राइव्हवर सुमारे एक तृतीयांश कमी जागा घेते. Windows लहान फाइल्स थेट वाचत असल्याने ते अजूनही लगेच उघडते.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>झाले. Roblox आता {0} लहान आहे.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>हे फक्त NTFS ड्राइव्हवर चालते, आणि Roblox दुसऱ्या प्रकारच्या ड्राइव्हवर इंस्टॉल आहे.</value>
   </data>
 </root>

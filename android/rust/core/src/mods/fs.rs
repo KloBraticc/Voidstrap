@@ -15,14 +15,13 @@ pub fn name_of(p: &Path) -> String {
 }
 
 pub fn list(dir: &Path) -> Vec<PathBuf> {
-    let mut files = list_raw(dir);
-    files.sort_by(|a, b| match (a.is_dir(), b.is_dir()) {
-        (true, false) => std::cmp::Ordering::Less,
-        (false, true) => std::cmp::Ordering::Greater,
-        _ => java::cmp_ignore_case(&name_of(a), &name_of(b)),
-    });
-    files.retain(|f| !name_of(f).starts_with('.'));
-    files
+    let mut files: Vec<(bool, String, PathBuf)> = list_raw(dir)
+        .into_iter()
+        .map(|p| (!p.is_dir(), name_of(&p), p))
+        .filter(|(_, name, _)| !name.starts_with('.'))
+        .collect();
+    files.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| java::cmp_ignore_case(&a.1, &b.1)));
+    files.into_iter().map(|(_, _, p)| p).collect()
 }
 
 pub fn delete(f: &Path) -> bool {

@@ -111,8 +111,8 @@ public partial class LaunchMenuDialog
                 Source = icon,
                 Stretch = Stretch.Uniform,
                 VerticalAlignment = VerticalAlignment.Center,
-                Clip = new RectangleGeometry(new Rect(0, 0, 18, 18), 4, 4),
             };
+            Voidstrap.Utility.RoundedClip.SetRadius(image, 4);
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
             row.Children.Add(image);
         }

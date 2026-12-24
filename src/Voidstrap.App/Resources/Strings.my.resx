@@ -5973,18 +5973,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>ချက်ချင်းပြန်ဖွင့်သည့်ကြားခံတွင် ဂိမ်းကစားရန် စက္ကန့်မည်မျှကြာမည်နည်း။</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 စက္ကန့်</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 စက္ကန့်</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 စက္ကန့်</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 စက္ကန့်</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ဂိမ်းစတင်ချိန်တွင် မှတ်တမ်းတင်ပါ။</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
     <value>ဗီဒီယိုအရည်အသွေး</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ဟာ့ဒ်ဝဲ GPU ကုဒ်ဒါဖြင့် အသုံးပြုသည့် ဘစ်နှုန်း ကြိုတင်သတ်မှတ်မှု။</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>အနိမ့် (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>အလတ်စား (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>မြင့်မားသော (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>အရည်အသွေးမြင့်လျှင် ပိုကြည်လင်သော်လည်း ဖိုင်များ ပိုကြီးပါသည်။</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>နိမ့်သည်။</value>
@@ -6093,9 +6069,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>အရည်အသွေး၊ ကြည်လင်ပြတ်သားမှုနှင့် FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>ဟာ့ဒ်ဝဲ GPU ကုဒ်ကုဒ်သည် သုညဂိမ်းဘောင်သက်ရောက်မှုဖြင့် တပြိုင်တည်းလုပ်ဆောင်သည်။</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>အညွှန်းများနှင့် အသံ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>မှတ်တမ်းတင်ခြင်း သို့မဟုတ် ကလစ်တစ်ခုကို သိမ်းဆည်းရန် ခလုတ်တစ်ခုကို နှိပ်ပါ။</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl၊ Alt၊ Shift ကို ထည့်သွင်းပါ သို့မဟုတ် လုပ်ဆောင်ချက်ခလုတ် F1 မှ F12 ကိုသုံးပါ။</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>ခလုတ်များကိုနှိပ်ပါ...</value>
@@ -6183,12 +6153,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>ပိတ်လိုက်</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>စတင်ပါ။</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>အဆုံး</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Copy အဖြစ် သိမ်းဆည်းပါ။</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>သိမ်းဆည်းထားသည်။</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Mods ကိုစီမံပါ။</value>
@@ -8640,6 +8601,27 @@ Voidstrap ဖိုင်တိုင်းကို ၎င်းကိုမထ
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>ပြန်ဖွင့် ဘဖာကို မဖွင့်နိုင်ပါ</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} စက္ကန့်</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>သင့်ကလစ်ဖိုင်တွဲရှိသော ဒရိုက် ပြည့်နေပါသည်။</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>မျက်နှာပြင်ကို ရိုက်ကူး၍မရပါ။</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>အလုပ်လုပ်သော ဗီဒီယို ကုဒ်ပြောင်းစနစ် မတွေ့ပါ။ သင့်ဂရပ်ဖစ် ဒရိုင်ဘာကို အပ်ဒိတ်လုပ်ခြင်းက ကူညီနိုင်ပါသည်။</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows တွင် မီဒီယာ အစိတ်အပိုင်းများ မရှိပါ။ Media Feature Pack ကို ထည့်သွင်းပါ။</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg သို့မဟုတ် GStreamer ကို ရှာမတွေ့ပါ သို့မဟုတ် တပ်ဆင်၍မရပါ။</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>ဘာမှ မရိုက်ကူးရသေးပါ။ စက္ကန့်အနည်းငယ်အတွင်း ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>သင့်မဲကို အတည်ပြု၍မရပါ။ VPN၊ proxy သို့မဟုတ် hosting ကွန်ရက်များမှ မဲများကို လက်မခံပါ။</value>
   </data>
@@ -10853,5 +10835,29 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>သင့်ဘရောက်ဇာတွင် မဲပေးခြင်းကို အပြီးသတ်ပါ။</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>သင်ကစားနေစဉ် Roblox ရှိနေသော မျက်နှာပြင်၏ ပုံရိပ်ပြတ်သားမှုကို ပြောင်းပြီး သင်ထွက်သည့်အခါ ပြန်ပြောင်းပေးသည်။</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ဂိမ်းအားလုံး၊ သို့မဟုတ် တစ်ခုကို ရှာပါ</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>မော်နီတာ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ဤ resolution ကို ထားမလား။ {0} စက္ကန့်အတွင်း မူလအတိုင်း ပြန်ပြောင်းပါမည်။</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} သည် ဤမော်နီတာတွင် အလုပ်မလုပ်ပါ။</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox သည် သင့်ဒရိုက်ပေါ်တွင် နေရာကို သုံးပုံတစ်ပုံခန့် လျှော့ယူစေသည်။ Windows က သေးငယ်သော ဖိုင်များကို တိုက်ရိုက်ဖတ်သောကြောင့် ချက်ချင်းပွင့်မြဲဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ပြီးပါပြီ။ Roblox သည် ယခု {0} ပိုသေးသွားပါပြီ။</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>၎င်းသည် NTFS ဒရိုက်များတွင်သာ အလုပ်လုပ်ပြီး Roblox ကို အခြားအမျိုးအစား ဒရိုက်တွင် ထည့်သွင်းထားသည်။</value>
   </data>
 </root>

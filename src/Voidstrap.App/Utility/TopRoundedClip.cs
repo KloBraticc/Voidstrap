@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Media;
+using Voidstrap.UI;
 
 namespace Voidstrap.Utility
 {
@@ -24,10 +25,12 @@ namespace Voidstrap.Utility
             if (e.NewValue is double radius && radius > 0 && double.IsFinite(radius))
             {
                 element.SizeChanged += Element_SizeChanged;
+                CornerStyle.TrackClip(element, Apply);
                 Apply(element);
             }
             else
             {
+                CornerStyle.UntrackClip(element);
                 element.ClearValue(UIElement.ClipProperty);
             }
         }
@@ -44,7 +47,7 @@ namespace Voidstrap.Utility
             double height = element.ActualHeight;
             if (width <= 0 || height <= 0 || !double.IsFinite(width) || !double.IsFinite(height))
                 return;
-            double radius = Math.Min(GetRadius(element), Math.Min(width, height) / 2.0);
+            double radius = Math.Min(CornerStyle.ClipRadius(element, GetRadius(element)), Math.Min(width, height) / 2.0);
             StreamGeometry geometry = new StreamGeometry();
             using (StreamGeometryContext context = geometry.Open())
             {

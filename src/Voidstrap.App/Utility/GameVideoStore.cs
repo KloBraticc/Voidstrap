@@ -128,7 +128,7 @@ internal static class GameVideoStore
     private static async Task<bool> ConvertAsync(string source, string target, string workspace, bool concat, CancellationToken token)
     {
         const string LOG_IDENT = "GameVideoStore::ConvertAsync";
-        string? ffmpeg = await Voidstrap.Integrations.Clipper.FfmpegProvisioner.EnsureAvailableAsync(null, token).ConfigureAwait(false);
+        string? ffmpeg = await Integrations.Clipper.FfmpegProvisioner.EnsureAsync(token).ConfigureAwait(false);
         if (string.IsNullOrEmpty(ffmpeg))
             return false;
         bool webm = Path.GetExtension(target) == ".webm";

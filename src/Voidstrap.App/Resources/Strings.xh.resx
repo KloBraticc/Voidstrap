@@ -5973,18 +5973,6 @@ Imposiso: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Mingaphi imizuzwana yomdlalo oza kuyigcina kwi-buffer ephindayo yangoko.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 imizuzwana</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 imizuzwana</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 imizuzwana</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 imizuzwana</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekhoda ekuqaleni komdlalo</value>
   </data>
@@ -6004,19 +5992,7 @@ Imposiso: {0}</value>
     <value>Umgangatho wevidiyo</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Ukusetha kwangaphambili kwe-Bitrate kusetyenziswa yi-encoder ye-hardware ye- GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Phantsi (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Phakathi (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Phezulu (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Umgangatho ophezulu ubonakala ucace ngakumbi kodwa wenza iifayile ezinkulu.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Phantsi</value>
@@ -6093,9 +6069,6 @@ Imposiso: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Umgangatho, iSigqibo &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Ukufakwa kweekhowudi kwi-Hardware GPU kuqhuba ngokulinganayo ngefuthe lesakhelo somdlalo onguziro.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Iimpawu kunye ne-Audio</value>
   </data>
@@ -6107,9 +6080,6 @@ Imposiso: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Cofa ibhokisi kwaye ucinezele indibaniselwano yesitshixo ukuguqula ukurekhoda okanye ukugcina ikliphu.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Bandakanya iCtrl, Alt, Shift, okanye sebenzisa iqhosha lomsebenzi F1 ukuya F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Cofa izitshixo...</value>
@@ -6183,12 +6153,6 @@ Imposiso: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Vala</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Qala</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Isiphelo</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Gcina njenge Copy</value>
   </data>
@@ -6209,9 +6173,6 @@ Imposiso: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>USINDISIWE</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>I-IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Lawula iiMods</value>
@@ -8638,6 +8599,27 @@ Abadlali: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Ayikwazanga ukulayisha i-buffer yokudlala kwakhona</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} imizuzwana</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Idrayivu enefolda yeekliphu zakho igcwele.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ayikwazanga ukurekhoda isikrini.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Akufunyenwanga encoder yevidiyo esebenzayo. Ukuhlaziya umqhubi wakho wegraphics kunokunceda.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>I-Windows ayinazo iinxalenye zayo zemidiya. Faka i-Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>I-FFmpeg okanye i-GStreamer ayifunyanwanga okanye ayikwazanga ukusetwa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Akukho nto irekhodiweyo okwangoku. Zama kwakhona kwimizuzwana embalwa.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ivoti yakho ayikwazanga ukuqinisekiswa. Iivoti ezivela kuthungelwano lwe VPN, proxy okanye lwe hosting azamkelwa.</value>
   </data>
@@ -10853,5 +10835,29 @@ Vula i-RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Gqibezela ivoti yakho kwibhrawuza yakho.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Itshintsha isisombululo sesikrini iRoblox ekuso ngelixa udlala, ize isibuyisele xa uhamba.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Yonke imidlalo, okanye ukhangele omnye</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Iskrini {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Gcina esi sisombululo? Siza kubuyela kwesangaphambili kwimizuzwana e-{0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>I-{0} ayisebenzanga kwesi skrini.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Yenza iRoblox ithathe malunga nesinye kwisithathu esingaphantsi kwendawo kwidrive yakho. Isavuleka ngoko nangoko, kuba iWindows ifunda iifayile ezincinci ngokuthe ngqo.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Kugqityiwe. IRoblox ngoku incinci nge-{0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Oku kusebenza kuphela kwiidrive ze-NTFS, kwaye iRoblox ifakwe kwidrive yolunye uhlobo.</value>
   </data>
 </root>

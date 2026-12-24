@@ -6225,18 +6225,6 @@ Klaida: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Kiek sekundžių žaidimo laikyti momentinio pakartojimo buferyje.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek.</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek.</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek.</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek.</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Įrašyti prasidėjus žaidimui</value>
   </data>
@@ -6256,19 +6244,7 @@ Klaida: {0}</value>
     <value>Vaizdo kokybė</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Aparatinio GPU koduotuvo naudojamas pralaidumo nustatymas.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Žema (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Vidutinė (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Aukšta (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Maksimali (50 Mbps)</value>
+    <value>Aukštesnė kokybė atrodo ryškiau, bet sukuria didesnius failus.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Žema</value>
@@ -6345,9 +6321,6 @@ Klaida: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kokybė, raiška ir FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Aparatinis GPU kodavimas veikia asinchroniškai ir nemažina žaidimo FPS.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikatoriai ir garsas</value>
   </data>
@@ -6359,9 +6332,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Spustelėkite laukelį ir paspauskite klavišų kombinaciją įrašymui arba klipui išsaugoti.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Įtraukite Ctrl, Alt, Shift arba naudokite funkcinį klavišą F1–F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Paspauskite klavišus...</value>
@@ -6435,12 +6405,6 @@ Klaida: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Uždaryti</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Pradžia</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Pabaiga</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Išsaugoti kaip kopiją</value>
   </data>
@@ -6461,9 +6425,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>IŠSAUGOTA</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>LAUKIA</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Valdyti modifikacijas</value>
@@ -8947,6 +8908,27 @@ Veikimo laikas: {1}
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Nepavyko įkelti pakartojimo buferio</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Diskas, kuriame yra jūsų klipų aplankas, pilnas.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Nepavyko užfiksuoti ekrano.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Nerasta veikiančio vaizdo koduotuvo. Gali padėti vaizdo plokštės tvarkyklės atnaujinimas.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows sistemoje trūksta medijos komponentų. Įdiekite Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Nepavyko rasti arba nustatyti FFmpeg ar GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Dar nieko neužfiksuota. Bandykite dar kartą po kelių sekundžių.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Jūsų balso nepavyko patvirtinti. Balsai iš VPN, tarpinio serverio ar prieglobos tinklų nepriimami.</value>
   </data>
@@ -11160,5 +11142,29 @@ Pavyzdys:
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Užbaikite balsavimą naršyklėje.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Kol žaidžiate, pakeičia ekrano, kuriame yra Roblox, raišką, o išėjus ją atkuria.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Visi žaidimai arba ieškokite vieno</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitorius {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Palikti šią skiriamąją gebą? Ankstesnė grįš po {0} sek.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} šiame monitoriuje neveikė.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diske užima maždaug trečdaliu mažiau vietos. Jis vis tiek atsidaro iškart, nes Windows sumažintus failus skaito tiesiogiai.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Atlikta. Roblox dabar mažesnis {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tai veikia tik NTFS diskuose, o Roblox įdiegtas kito tipo diske.</value>
   </data>
 </root>

@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -67,14 +66,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     private const string HardwareAccelerationRestartKey = "application.hardwareAcceleration";
 
-    private const double MonitorCanvasWidth = 540.0;
-
-    private const double MonitorCanvasHeight = 190.0;
-
-    private const double MonitorCanvasMargin = 10.0;
-
-    private const double MonitorBoxInset = 3.0;
-
     private CancellationTokenSource? _loadChannelCts;
 
     private readonly CancellationTokenSource _lifetimeCts = new();
@@ -88,26 +79,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
     private DeployInfo? _channelDeployInfo;
 
     private string _channelInfoLoadingText = string.Empty;
-
-    private DisplayMode? _selectedResolution;
-
-    private MonitorTile? _selectedMonitor;
-
-    private bool _suppressResolutionApply;
-
-    private readonly DispatcherTimer _revertTimer;
-
-    private string? _revertDevice;
-
-    private DisplayMode? _revertMode;
-
-    private bool _autoReverted;
-
-    private ICommand? _selectMonitorCommand;
-
-    private ICommand? _identifyMonitorsCommand;
-
-    private ICommand? _clearInGameResolutionCommand;
 
     private string _selectedPriority;
 
@@ -128,122 +99,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
     private ICommand? _browseInstallLocationCommand;
 
     private ICommand? _applyInstallLocationCommand;
-
-    public ObservableCollection<DisplayMode> AvailableResolutionsInGame { get; } = new ObservableCollection<DisplayMode>();
-
-    public bool UsePlaceId
-    {
-        get { return App.Settings.Prop.UsePlaceId; }
-        set
-        {
-            if (App.Settings.Prop.UsePlaceId != value)
-            {
-                App.Settings.Prop.UsePlaceId = value;
-                OnPropertyChanged(nameof(UsePlaceId));
-                App.Settings.SaveDeferred();
-            }
-        }
-    }
-
-    public string PlaceId
-    {
-        get { return App.Settings.Prop.PlaceId; }
-        set
-        {
-            if (App.Settings.Prop.PlaceId != value)
-            {
-                App.Settings.Prop.PlaceId = value;
-                OnPropertyChanged(nameof(PlaceId));
-                App.Settings.SaveDeferred();
-            }
-        }
-    }
-
-    public ObservableCollection<DisplayMode> AvailableResolutions { get; } = new ObservableCollection<DisplayMode>();
-
-    public ObservableCollection<MonitorTile> Monitors { get; } = new ObservableCollection<MonitorTile>();
-
-    public ICommand SelectMonitorCommand =>
-        _selectMonitorCommand ?? (_selectMonitorCommand = new RelayCommand<MonitorTile>(SelectMonitorFromUi));
-
-    public ICommand IdentifyMonitorsCommand =>
-        _identifyMonitorsCommand ?? (_identifyMonitorsCommand = new RelayCommand(DisplaySystem.IdentifyDisplays));
-
-    public ICommand ClearInGameResolutionCommand =>
-        _clearInGameResolutionCommand ?? (_clearInGameResolutionCommand = new RelayCommand(ClearInGameResolution));
-
-    public string SelectedMonitorSummary
-    {
-        get
-        {
-            if (_selectedMonitor == null)
-            {
-                return string.Empty;
-            }
-            DisplayMode? current = DisplaySystem.GetCurrentMode(_selectedMonitor.DeviceName);
-            string label = $"Monitor {_selectedMonitor.Number}: {_selectedMonitor.FriendlyName}";
-            if (_selectedMonitor.IsPrimary)
-            {
-                label += " (primary)";
-            }
-            if (current != null)
-            {
-                label = label + ", current " + current.DisplayName;
-            }
-            return label;
-        }
-    }
-
-    public DisplayMode? SelectedResolution
-    {
-        get { return _selectedResolution; }
-        set
-        {
-            if (_selectedResolution != value)
-            {
-                _selectedResolution = value;
-                OnPropertyChanged(nameof(SelectedResolution));
-                if (_selectedResolution != null && !_suppressResolutionApply)
-                {
-                    ApplyResolutionToSelected(_selectedResolution);
-                }
-            }
-        }
-    }
-
-    public DisplayMode? SelectedResolutionInGame
-    {
-        get
-        {
-            AppSettings.ResolutionSetting? r = App.Settings.Prop.InGameResolution;
-            if (r == null)
-            {
-                return null;
-            }
-            return AvailableResolutionsInGame.FirstOrDefault(
-                (DisplayMode m) => m.Width == r.Width && m.Height == r.Height && m.RefreshRate == r.RefreshRate
-            );
-        }
-        set
-        {
-            if (value == null)
-            {
-                App.Settings.Prop.InGameResolution = null;
-            }
-            else
-            {
-                App.Settings.Prop.InGameResolution = new AppSettings.ResolutionSetting
-                {
-                    Width = value.Width,
-                    Height = value.Height,
-                    RefreshRate = value.RefreshRate,
-                    Monitor = _selectedMonitor?.DeviceName,
-                };
-            }
-            OnPropertyChanged(nameof(SelectedResolutionInGame));
-            App.Settings.SaveDeferred();
-        }
-    }
 
     public string EfficiencyModeDescription =>
         Voidstrap.Utility.Platform.UsesLinuxHost
@@ -655,9 +510,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             if (App.Settings.Prop.StaticDirectory == value)
                 return;
-            App.Settings.Prop.StaticDirectory = !value;
-            foreach (Voidstrap.AppData.IAppData install in RobloxInstallCompression.Installs())
-                RobloxInstallCompression.EnsureExtracted(install);
             App.Settings.Prop.StaticDirectory = value;
             new Voidstrap.AppData.RobloxPlayerData().TryMigrateInstallDirectory(value);
             new Voidstrap.AppData.RobloxStudioData().TryMigrateInstallDirectory(value);
@@ -740,137 +592,12 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
                 );
             return;
         }
-        if (enabled)
-            await Task.Run(() => RobloxInstallCompression.EnsureExtracted(new Voidstrap.AppData.RobloxPlayerData())).ConfigureAwait(true);
         WindowsRegistry.RegisterPlayer();
         if (enabled && WindowsRegistry.DirectPlayerExecutable() == null)
             Frontend.ShowMessageBox(
                 "Roblox is not installed yet. Launch it once through Voidstrap, after that it opens without Voidstrap.",
                 MessageBoxImage.Information
             );
-    }
-
-    private static CancellationTokenSource? _compressionCancellation;
-
-    private static int _compressionCard;
-
-    public bool CompressRobloxInstalls
-    {
-        get { return App.Settings.Prop.CompressRobloxInstalls; }
-        set
-        {
-            if (App.Settings.Prop.CompressRobloxInstalls == value)
-            {
-                return;
-            }
-            App.Settings.Prop.CompressRobloxInstalls = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(CompressRobloxInstalls));
-            _ = ApplyInstallCompressionAsync(value);
-        }
-    }
-
-    private async Task ApplyInstallCompressionAsync(bool compress)
-    {
-        if (compress)
-            RobloxInstallCompression.ReleaseInUseHold();
-        if (
-            await RunInstallCompressionAsync(compress, true, CancellationToken.None).ConfigureAwait(true)
-            || App.Settings.Prop.CompressRobloxInstalls != compress
-        )
-            return;
-        App.Settings.Prop.CompressRobloxInstalls = !compress;
-        App.Settings.SaveDeferred();
-        OnPropertyChanged(nameof(CompressRobloxInstalls));
-    }
-
-    internal static async Task<bool> RunInstallCompressionAsync(bool compress, bool announceIdle, CancellationToken lifetime)
-    {
-        CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(lifetime);
-        CancelQuietly(Interlocked.Exchange(ref _compressionCancellation, cancellation));
-        Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.RegisterCancelAction(CancelInstallCompression);
-        bool worked = false;
-        void Report(string title, double fraction)
-        {
-            worked = true;
-            Interlocked.Increment(ref _compressionCard);
-            Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.ReportProgress(title, fraction, true);
-        }
-        string? outcome = null;
-        bool cancelled = false;
-        try
-        {
-            CancellationToken token = cancellation.Token;
-            if (compress)
-                await Task.Run(() => RobloxInstallCompression.CompressAllAsync(token, Report), token).ConfigureAwait(true);
-            else
-                await Task.Run(() => RobloxInstallCompression.ExtractAllAsync(token, Report), token).ConfigureAwait(true);
-            if (worked || announceIdle)
-                outcome = DescribeInstallCompression(compress);
-        }
-        catch (OperationCanceledException)
-        {
-            cancelled = true;
-            outcome = compress
-                ? "Compression was cancelled, Roblox stays uncompressed."
-                : "Unpacking was cancelled, the rest unpacks when you launch Roblox.";
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("ChannelViewModel::InstallCompression", ex.Message);
-            outcome = "Could not finish: " + ex.Message;
-        }
-        finally
-        {
-            Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.UnregisterCancelAction(CancelInstallCompression);
-        }
-        bool superseded = Interlocked.CompareExchange(ref _compressionCancellation, null, cancellation) != cancellation;
-        cancellation.Dispose();
-        if (superseded || lifetime.IsCancellationRequested)
-            return true;
-        if (outcome != null)
-            ShowInstallCompressionOutcome(outcome);
-        return !cancelled;
-    }
-
-    private static void CancelInstallCompression()
-    {
-        CancelQuietly(Volatile.Read(ref _compressionCancellation));
-    }
-
-    private static void CancelQuietly(CancellationTokenSource? cancellation)
-    {
-        try
-        {
-            cancellation?.Cancel();
-        }
-        catch (ObjectDisposedException) { }
-    }
-
-    private static void ShowInstallCompressionOutcome(string message)
-    {
-        int generation = Interlocked.Increment(ref _compressionCard);
-        Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.ReportProgress(message, 1.0, true);
-        _ = HideInstallCompressionCardAsync(generation);
-    }
-
-    private static async Task HideInstallCompressionCardAsync(int generation)
-    {
-        await Task.Delay(6000).ConfigureAwait(false);
-        if (Volatile.Read(ref _compressionCard) == generation)
-            Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.ReportProgress("", -1.0, false);
-    }
-
-    private static string DescribeInstallCompression(bool compress)
-    {
-        List<string> compressed = RobloxInstallCompression
-            .Installs()
-            .Where(RobloxInstallCompression.IsCompressed)
-            .Select(d => d.ProductName)
-            .ToList();
-        if (compressed.Count > 0)
-            return "Compressed: " + string.Join(", ", compressed) + ". Each one unpacks automatically when you launch it.";
-        return compress ? "Nothing to compress right now. Roblox gets compressed after it closes." : "Roblox is fully unpacked.";
     }
 
     public string ViewChannel
@@ -1120,9 +847,11 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             App.Settings.SaveDeferred();
         }
-        _revertTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
-        _revertTimer.Tick += OnRevertTimerTick;
-        LoadMonitors();
+        LoadDisplays();
+        WatchDisplays(true);
+        StartInGameResolution();
+        if (CompressRobloxInstalls)
+            RunSafeAsync(RefreshInstallCompressionAsync);
         RunSafeAsync(() => LoadNetworkStreamingStateAsync(_lifetimeCts.SafeToken()));
         PriorityOptions = new ObservableCollection<string> { "High", "Above Normal", "Normal", "Below Normal", "Low" };
         _selectedPriority = NormalizePriority(App.Settings.Prop.PriorityLimit);
@@ -1172,16 +901,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     private int _suspendedSettingsRevision;
 
-    private string _displaySignature = string.Empty;
-
-    private static string DisplaySignature(List<DisplayInfo> displays)
-    {
-        return string.Join(
-            "|",
-            displays.Select(d => d.DeviceName + ":" + d.X + "," + d.Y + "," + d.Width + "," + d.Height + "," + d.IsPrimary)
-        );
-    }
-
     public void Suspend()
     {
         if (_suspended || _disposed)
@@ -1190,8 +909,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         }
         _suspended = true;
         _suspendedSettingsRevision = App.Settings.Revision;
-        _revertTimer.Stop();
-        _revertTimer.Tick -= OnRevertTimerTick;
+        WatchDisplays(false);
     }
 
     public void Resume()
@@ -1201,173 +919,12 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
             return;
         }
         _suspended = false;
-        _revertTimer.Tick += OnRevertTimerTick;
+        WatchDisplays(true);
         if (App.Settings.Revision != _suspendedSettingsRevision)
         {
             OnPropertyChanged(string.Empty);
         }
-        List<DisplayInfo> displays = DisplaySystem.GetDisplays();
-        if (!string.Equals(DisplaySignature(displays), _displaySignature, StringComparison.Ordinal))
-        {
-            LoadMonitors(_selectedMonitor?.DeviceName);
-            return;
-        }
-        SyncSelectedResolutionToCurrent();
-    }
-
-    private void LoadMonitors(string? preserveDevice = null)
-    {
-        List<DisplayInfo> displays = DisplaySystem.GetDisplays();
-        _displaySignature = DisplaySignature(displays);
-        int minX = displays.Min((DisplayInfo d) => d.X);
-        int minY = displays.Min((DisplayInfo d) => d.Y);
-        int maxX = displays.Max((DisplayInfo d) => d.X + d.Width);
-        int maxY = displays.Max((DisplayInfo d) => d.Y + d.Height);
-        double bbWidth = Math.Max(1, maxX - minX);
-        double bbHeight = Math.Max(1, maxY - minY);
-        double scale = Math.Min(
-            (MonitorCanvasWidth - MonitorCanvasMargin * 2.0) / bbWidth,
-            (MonitorCanvasHeight - MonitorCanvasMargin * 2.0) / bbHeight
-        );
-        double offsetX = (MonitorCanvasWidth - bbWidth * scale) / 2.0;
-        double offsetY = (MonitorCanvasHeight - bbHeight * scale) / 2.0;
-        Monitors.Clear();
-        foreach (DisplayInfo display in displays)
-        {
-            Monitors.Add(
-                new MonitorTile
-                {
-                    DeviceName = display.DeviceName,
-                    FriendlyName = display.FriendlyName,
-                    Number = display.Number,
-                    IsPrimary = display.IsPrimary,
-                    CanvasX = offsetX + (display.X - minX) * scale + MonitorBoxInset,
-                    CanvasY = offsetY + (display.Y - minY) * scale + MonitorBoxInset,
-                    BoxWidth = Math.Max(36.0, display.Width * scale - MonitorBoxInset * 2.0),
-                    BoxHeight = Math.Max(24.0, display.Height * scale - MonitorBoxInset * 2.0),
-                }
-            );
-        }
-        MonitorTile? target = null;
-        if (preserveDevice != null)
-        {
-            target = Monitors.FirstOrDefault((MonitorTile m) => m.DeviceName == preserveDevice);
-        }
-        if (target == null)
-        {
-            string? saved = App.Settings.Prop.InGameResolution?.Monitor;
-            if (!string.IsNullOrEmpty(saved))
-            {
-                target = Monitors.FirstOrDefault((MonitorTile m) => m.DeviceName == saved);
-            }
-        }
-        target ??= Monitors.FirstOrDefault((MonitorTile m) => m.IsPrimary) ?? Monitors.FirstOrDefault();
-        if (target != null)
-        {
-            SelectMonitor(target);
-        }
-    }
-
-    private void SelectMonitorFromUi(MonitorTile? tile)
-    {
-        if (tile != null && !object.ReferenceEquals(tile, _selectedMonitor))
-        {
-            SelectMonitor(tile);
-        }
-    }
-
-    private void SelectMonitor(MonitorTile tile)
-    {
-        foreach (MonitorTile monitor in Monitors)
-        {
-            monitor.IsSelected = object.ReferenceEquals(monitor, tile);
-        }
-        _selectedMonitor = tile;
-        LoadResolutionsForSelectedMonitor();
-        OnPropertyChanged(nameof(SelectedMonitorSummary));
-        OnPropertyChanged(nameof(SelectedResolutionInGame));
-    }
-
-    private void LoadResolutionsForSelectedMonitor()
-    {
-        AvailableResolutions.Clear();
-        AvailableResolutionsInGame.Clear();
-        foreach (DisplayMode mode in DisplaySystem.GetModes(_selectedMonitor?.DeviceName))
-        {
-            AvailableResolutions.Add(mode);
-            AvailableResolutionsInGame.Add(mode);
-        }
-        SyncSelectedResolutionToCurrent();
-    }
-
-    private void SyncSelectedResolutionToCurrent()
-    {
-        DisplayMode? current = DisplaySystem.GetCurrentMode(_selectedMonitor?.DeviceName);
-        _suppressResolutionApply = true;
-        _selectedResolution = (
-            (current == null)
-                ? null
-                : AvailableResolutions.FirstOrDefault(
-                    (DisplayMode m) => m.Width == current.Width && m.Height == current.Height && m.RefreshRate == current.RefreshRate
-                )
-        );
-        OnPropertyChanged(nameof(SelectedResolution));
-        _suppressResolutionApply = false;
-    }
-
-    private void ApplyResolutionToSelected(DisplayMode mode)
-    {
-        string? device = _selectedMonitor?.DeviceName;
-        DisplayMode? previous = DisplaySystem.GetCurrentMode(device);
-        if (previous != null && previous.Width == mode.Width && previous.Height == mode.Height && previous.RefreshRate == mode.RefreshRate)
-        {
-            return;
-        }
-        int code = DisplaySystem.ApplyMode(device, mode.Width, mode.Height, mode.RefreshRate);
-        if (code != DisplaySystem.Success)
-        {
-            Frontend.ShowMessageBox("Failed to change resolution: " + DisplaySystem.DescribeError(code), MessageBoxImage.Hand);
-            SyncSelectedResolutionToCurrent();
-            return;
-        }
-        if (previous != null)
-        {
-            _revertDevice = device;
-            _revertMode = previous;
-            _autoReverted = false;
-            _revertTimer.Start();
-            MessageBoxResult result = Frontend.ShowMessageBox(
-                "Keep this resolution? It will revert automatically in 15 seconds if you do not confirm.",
-                MessageBoxImage.Question,
-                MessageBoxButton.YesNo
-            );
-            _revertTimer.Stop();
-            if (_autoReverted || result != MessageBoxResult.Yes)
-            {
-                if (!_autoReverted)
-                {
-                    DisplaySystem.ApplyMode(device, previous.Width, previous.Height, previous.RefreshRate);
-                }
-            }
-            _revertMode = null;
-            _revertDevice = null;
-        }
-        LoadMonitors(device);
-    }
-
-    private void OnRevertTimerTick(object? sender, EventArgs e)
-    {
-        _revertTimer.Stop();
-        _autoReverted = true;
-        if (_revertMode != null)
-        {
-            DisplaySystem.ApplyMode(_revertDevice, _revertMode.Width, _revertMode.Height, _revertMode.RefreshRate);
-        }
-    }
-
-    private void ClearInGameResolution()
-    {
-        SelectedResolutionInGame = null;
+        LoadDisplays();
     }
 
     private static void DeleteRobloxLocalStorageFiles()
@@ -1637,11 +1194,8 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             return;
         }
-        _revertTimer.Stop();
-        if (!_suspended)
-        {
-            _revertTimer.Tick -= OnRevertTimerTick;
-        }
+        StopInGameResolution();
+        WatchDisplays(false);
         _loadChannelCts?.Cancel();
         _lifetimeCts.Cancel();
         _loadChannelCts?.Dispose();

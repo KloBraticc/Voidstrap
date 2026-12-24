@@ -62,6 +62,8 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                     break;
                 case "adjust":
                     _viewModel.Adjust(row);
+                    AdjustExpander.IsExpanded = true;
+                    AdjustExpander.BringIntoView();
                     break;
                 case "view":
                     Utilities.OpenWebLink("https://www.roblox.com/catalog/" + id);

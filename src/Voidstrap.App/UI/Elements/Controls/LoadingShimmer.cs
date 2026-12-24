@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
@@ -33,6 +34,8 @@ public class LoadingShimmer : Border
         Focusable = false;
         ClipToBounds = true;
         Child = _sweep;
+        CornerStyle.SetKeep(_sweep, true);
+        _sweep.SetBinding(CornerRadiusProperty, new Binding(nameof(CornerRadius)) { Source = this });
         SetResourceReference(BackgroundProperty, "ControlFillColorSecondaryBrush");
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
@@ -99,7 +102,6 @@ public class LoadingShimmer : Border
         gradient.GradientStops.Add(new GradientStop(edge, 0.25));
         gradient.GradientStops.Add(new GradientStop(peak, 0.5));
         gradient.GradientStops.Add(new GradientStop(edge, 0.75));
-        _sweep.CornerRadius = CornerRadius;
         _sweep.Background = gradient;
         DoubleAnimation sweep = new DoubleAnimation(-1, 1, SweepDuration) { RepeatBehavior = RepeatBehavior.Forever };
         Timeline.SetDesiredFrameRate(sweep, 30);

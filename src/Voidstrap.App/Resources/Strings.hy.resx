@@ -5973,18 +5973,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Քանի՞ վայրկյան խաղ է պետք պահել ակնթարթային վերարտադրման բուֆերում:</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 վրկ</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 վրկ</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 վրկ</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 վրկ</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Արձանագրեք խաղի մեկնարկին</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Տեսանյութի որակ</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Բիթային արագության նախադրվածը, որն օգտագործվում է ապարատային GPU կոդավորիչի կողմից:</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Ցածր (8 Մբիթ/վրկ)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Միջին (16 Մբիթ/վրկ)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Բարձր (28 Մբիթ/վրկ)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ուլտրա (50 Մբիթ/վրկ)</value>
+    <value>Ավելի բարձր որակն ավելի հստակ է, բայց ստեղծում է ավելի մեծ ֆայլեր:</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Ցածր</value>
@@ -6093,9 +6069,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Որակ, լուծում և FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Սարքավորումների GPU կոդավորումն աշխատում է ասինխրոն կերպով՝ խաղի շրջանակի զրոյական ազդեցությամբ:</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Ցուցանիշներ և աուդիո</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Սեղմեք վանդակը և սեղմեք ստեղնաշարի համակցությունը՝ ձայնագրությունը փոխարկելու կամ հոլովակը պահելու համար:</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ներառեք Ctrl, Alt, Shift կամ օգտագործեք F1-ից F12 ֆունկցիայի ստեղնը:</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Սեղմեք ստեղները...</value>
@@ -6183,12 +6153,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Փակել</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Սկսել</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Վերջ</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Պահպանել որպես պատճեն</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ՊԱՀՎԱԾ Է</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>ՊԱՐԶ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Կառավարեք Mods</value>
@@ -8641,6 +8602,27 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Չհաջողվեց բեռնել կրկնարտադրման բուֆերը</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} վրկ</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Ձեր հոլովակների թղթապանակի սկավառակը լի է:</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Չհաջողվեց տեսագրել էկրանը:</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Աշխատող տեսակոդավորիչ չի գտնվել: Գրաֆիկական դրայվերի թարմացումը կարող է օգնել:</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows-ում բացակայում են մեդիա բաղադրիչները: Տեղադրեք Media Feature Pack-ը:</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Չհաջողվեց գտնել կամ կարգավորել FFmpeg-ը կամ GStreamer-ը:</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Դեռ ոչինչ չի տեսագրվել: Փորձեք կրկին մի քանի վայրկյանից:</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ձեր ձայնը հնարավոր չեղավ ստուգել։ VPN, պրոքսի կամ հոսթինգի ցանցերից ձայները չեն ընդունվում։</value>
   </data>
@@ -10854,5 +10836,29 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ավարտեք քվեարկությունը ձեր դիտարկիչում։</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Խաղալու ընթացքում փոխում է այն էկրանի կետայնությունը, որի վրա Roblox-ն է, և վերականգնում է այն, երբ դուրս եք գալիս։</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Բոլոր խաղերը, կամ որոնեք մեկը</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Մոնիտոր {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Պահե՞լ այս լուծաչափը։ Այն կվերադառնա նախկինին {0} վայրկյանից։</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} լուծաչափը չաշխատեց այս մոնիտորի վրա։</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox-ը սկավառակի վրա մոտ մեկ երրորդով քիչ տեղ է զբաղեցնում։ Այն դեռ անմիջապես է բացվում, քանի որ Windows-ը փոքրացված ֆայլերն ուղղակիորեն է կարդում։</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Պատրաստ է։ Roblox-ն այժմ փոքր է {0}-ով։</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Սա աշխատում է միայն NTFS սկավառակների վրա, իսկ Roblox-ը տեղադրված է այլ տեսակի սկավառակի վրա։</value>
   </data>
 </root>

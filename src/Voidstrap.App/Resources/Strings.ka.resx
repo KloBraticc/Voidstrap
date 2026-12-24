@@ -5973,18 +5973,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>თამაშის რამდენი წამი უნდა შევინარჩუნოთ მყისიერი გამეორების ბუფერში.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 წმ</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 წმ</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 წმ</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 წმ</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ჩანაწერი თამაშის დაწყებაზე</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>ვიდეოს ხარისხი</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ბიტის სიჩქარის წინასწარ დაყენებული მოწყობილობა GPU კოდირებით.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>დაბალი (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>საშუალო (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>მაღალი (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>უფრო მაღალი ხარისხი უფრო მკვეთრია, მაგრამ უფრო დიდ ფაილებს ქმნის.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>დაბალი</value>
@@ -6093,9 +6069,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>ხარისხი, გარჩევადობა და FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>ტექნიკის GPU კოდირება მუშაობს ასინქრონულად, ნულოვანი თამაშის ჩარჩოს ზემოქმედებით.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>ინდიკატორები და აუდიო</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>დააწკაპუნეთ ველზე და დააჭირეთ კლავიშთა კომბინაციას ჩაწერის გადასართავად ან კლიპის შესანახად.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>ჩართეთ Ctrl, Alt, Shift, ან გამოიყენეთ ფუნქციის ღილაკი F1-დან F12-მდე.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>დააჭირეთ კლავიშებს...</value>
@@ -6183,12 +6153,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>დახურვა</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>დაწყება</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>დასასრული</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>ასლის სახით შენახვა</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>შენახულია</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>უსაქმური</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>მართეთ მოდიფიკაციები</value>
@@ -8641,6 +8602,27 @@ Uptime: {1}
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>გამეორების ბუფერის ჩატვირთვა ვერ მოხერხდა</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} წმ</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>დისკი, რომელზეც თქვენი კლიპების საქაღალდეა, სავსეა.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>ეკრანის ჩაწერა ვერ მოხერხდა.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>მოქმედი ვიდეო ენკოდერი ვერ მოიძებნა. გრაფიკული დრაივერის განახლება შეიძლება დაგეხმაროთ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows-ს მედია კომპონენტები აკლია. დააინსტალირეთ Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg ან GStreamer ვერ მოიძებნა ან ვერ დაყენდა.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>ჯერ არაფერი ჩაწერილა. სცადეთ ხელახლა რამდენიმე წამში.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>თქვენი ხმის დადასტურება ვერ მოხერხდა. VPN, პროქსი ან ჰოსტინგის ქსელებიდან ხმები არ მიიღება.</value>
   </data>
@@ -10854,5 +10836,29 @@ Uptime: {1}
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>დაასრულეთ ხმის მიცემა ბრაუზერში.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>თამაშისას ცვლის იმ ეკრანის გარჩევადობას, რომელზეც Roblox არის, და გასვლისას უკან აბრუნებს.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ყველა თამაში, ან მოძებნეთ ერთი</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>მონიტორი {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>შევინარჩუნოთ ეს გარჩევადობა? {0} წამში წინანდელი დაბრუნდება.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ამ მონიტორზე არ იმუშავა.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox დისკზე დაახლოებით მესამედით ნაკლებ ადგილს იკავებს. ის კვლავ მაშინვე იხსნება, რადგან Windows შემცირებულ ფაილებს პირდაპირ კითხულობს.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>მზადაა. Roblox ახლა {0}-ით ნაკლებია.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>ეს მხოლოდ NTFS დისკებზე მუშაობს, Roblox კი სხვა ტიპის დისკზეა დაყენებული.</value>
   </data>
 </root>

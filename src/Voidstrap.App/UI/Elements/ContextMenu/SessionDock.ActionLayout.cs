@@ -115,7 +115,7 @@ public partial class SessionDock
         return key switch
         {
             "web" => Voidstrap.Utility.Platform.IsWindows,
-            "clips" => App.Settings.Prop.ClipperEnabled && Voidstrap.Integrations.Clipper.ClipperService.Supported,
+            "clips" => Voidstrap.Integrations.Clipper.ClipperService.Enabled,
             _ => true,
         };
     }
