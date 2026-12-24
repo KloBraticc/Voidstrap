@@ -11,6 +11,7 @@ using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Models.Persistable;
+using Voidstrap.Platform.Linux;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
@@ -34,6 +35,7 @@ public sealed partial class SessionPanelWindow : Window
     private const nint WsExNoActivate = 0x08000000;
     private static readonly IntPtr HwndTopmost = new(-1);
     private IntPtr _handle;
+    private LinuxWindowInterop.PanelDrag? _titleDrag;
     private bool _placed;
     private int _lastLeft;
     private int _lastTop;
@@ -662,6 +664,19 @@ public sealed partial class SessionPanelWindow : Window
             _lastTop = top;
             _lastWidth = pixelWidth;
             _lastHeight = pixelHeight;
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                int inset = (int)Math.Ceiling(_resizeLeft.Width * dpi.DpiScaleX);
+                int actions = (int)Math.Ceiling((_close.Width + (_pin.Visibility == Visibility.Visible ? _pin.Width : 0)) * dpi.DpiScaleX);
+                int minX = UsableLeft(bounds, dpi);
+                int minY = bounds.Top + topOffset;
+                var limits = new LinuxWindowInterop.PanelDrag.Limits(
+                    inset, Math.Max(1, pixelWidth - inset - actions), (int)(CaptionHeight * dpi.DpiScaleY),
+                    minX, minY, minX + Math.Max(0, UsableWidth(bounds, dpi) - pixelWidth), minY + Math.Max(0, usableHeight - pixelHeight)
+                );
+                _titleDrag ??= LinuxWindowInterop.PanelDrag.Attach(_handle, limits, OnTitleReleased);
+                _titleDrag?.Update(limits);
+            }
         }
         catch (InvalidOperationException ex)
         {
@@ -881,6 +896,22 @@ public sealed partial class SessionPanelWindow : Window
         }
     }
 
+    private void OnTitleReleased(LinuxWindowInterop.PanelDrag drag, int left, int top)
+    {
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (_titleDrag != drag || !_placed || _closed || RobloxWindowTracker.Current is not { Valid: true } bounds)
+                return;
+            DpiScale dpi = PortableOverlay.Scale(this);
+            _x = Math.Clamp((double)(left - UsableLeft(bounds, dpi)) / Math.Max(1, UsableWidth(bounds, dpi) - _lastWidth), 0, 1);
+            _y = Math.Clamp((double)(top - bounds.Top - UsableTopOffset(bounds, dpi)) / Math.Max(1, UsableHeight(bounds, dpi) - _lastHeight), 0, 1);
+            _lastLeft = left;
+            _lastTop = top;
+            PortableOverlay.ForgetBounds(this);
+            SaveLayout();
+        }));
+    }
+
     private void OnPointerDown(object sender, MouseButtonEventArgs e)
     {
         if (PortableOverlay.Active && _interactive && !_closed)
@@ -966,6 +997,8 @@ public sealed partial class SessionPanelWindow : Window
         if (_closed)
             return;
         SetHostedViewVisible(false);
+        _titleDrag?.Dispose();
+        _titleDrag = null;
         _closed = true;
         EndGesture();
         if (_userClosed)

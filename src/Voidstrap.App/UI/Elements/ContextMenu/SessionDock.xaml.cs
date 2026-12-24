@@ -2598,7 +2598,7 @@ public partial class SessionDock : Window
 
     private void StartHeartbeat()
     {
-        if (_closed || DockReducedMotion)
+        if (_closed || DockReducedMotion || Voidstrap.Utility.Platform.UsesLinuxHost)
             return;
         if (_heartbeat == null)
         {
