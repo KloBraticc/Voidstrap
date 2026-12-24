@@ -410,9 +410,11 @@ fn stream(target: &str, sock: TcpStream) -> io::Result<()> {
         }
         let mut log = log.spawn()?;
         let failed = Arc::new(AtomicBool::new(false));
+        let ended = Arc::new(AtomicBool::new(false));
         if let Some(stdout) = log.stdout.take() {
             let out = Arc::clone(&out);
             let failed = Arc::clone(&failed);
+            let ended = Arc::clone(&ended);
             thread::spawn(move || {
                 let mut r = BufReader::new(stdout);
                 let mut buf = Vec::new();
@@ -430,13 +432,16 @@ fn stream(target: &str, sock: TcpStream) -> io::Result<()> {
                         }
                     }
                 }
+                ended.store(true, Ordering::SeqCst);
             });
         }
         let mut ticks = 0u32;
         let mut result = Ok(());
+        let mut running = true;
         while !failed.load(Ordering::SeqCst) {
             thread::sleep(ALIVE_POLL);
-            if !alive(&pid, target) {
+            running = alive(&pid, target);
+            if !running || ended.load(Ordering::SeqCst) {
                 break;
             }
             ticks += 1;
@@ -453,7 +458,9 @@ fn stream(target: &str, sock: TcpStream) -> io::Result<()> {
         if failed.load(Ordering::SeqCst) {
             return Err(io::ErrorKind::BrokenPipe.into());
         }
-        send(&out, STREAM_EXIT)?;
+        if !running {
+            send(&out, STREAM_EXIT)?;
+        }
     }
 }
 
