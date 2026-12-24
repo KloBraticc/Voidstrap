@@ -10,6 +10,9 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.os.SystemClock;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.Lifecycle;
+
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -22,6 +25,8 @@ public final class ShizukuHelper {
     private static final String USED = "shizukuUsed";
     private static final int REQUEST = 4201;
     private static final long START_TIMEOUT_MS = 20_000;
+    private static final long PERMISSION_POLL_MS = 750;
+    private static final long NO_ANSWER_MS = 6_000;
     private static final AtomicBoolean REGISTERED = new AtomicBoolean();
 
     public enum State { NOT_INSTALLED, NOT_RUNNING, TOO_OLD, NEEDS_PERMISSION, READY }
@@ -66,12 +71,12 @@ public final class ShizukuHelper {
         }
     }
 
-    public static void start(Context c, Result result) {
-        Context app = c.getApplicationContext();
+    public static void start(AppCompatActivity a, Result result) {
+        Context app = a.getApplicationContext();
         Store store = Store.get(app);
         State s = state(app);
         if (s == State.NOT_INSTALLED || s == State.NOT_RUNNING) {
-            openManager(c);
+            openManager(a);
             result.done(false, s == State.NOT_INSTALLED ? R.string.shizuku_not_installed : R.string.shizuku_not_running);
             return;
         }
@@ -80,23 +85,74 @@ public final class ShizukuHelper {
             return;
         }
         if (s == State.NEEDS_PERMISSION) {
-            Shizuku.OnRequestPermissionResultListener[] listener = new Shizuku.OnRequestPermissionResultListener[1];
-            listener[0] = (code, grant) -> {
-                if (code != REQUEST) return;
-                Shizuku.removeRequestPermissionResultListener(listener[0]);
-                if (grant == PackageManager.PERMISSION_GRANTED) launch(app, store, result);
-                else result.done(false, R.string.shizuku_denied);
-            };
-            Shizuku.addRequestPermissionResultListener(listener[0]);
-            try {
-                Shizuku.requestPermission(REQUEST);
-            } catch (RuntimeException e) {
-                Shizuku.removeRequestPermissionResultListener(listener[0]);
-                result.done(false, R.string.shizuku_failed);
-            }
+            new PermissionRequest(a, store, result).begin();
             return;
         }
         launch(app, store, result);
+    }
+
+    private static final class PermissionRequest implements Shizuku.OnRequestPermissionResultListener, Runnable {
+        private final AppCompatActivity activity;
+        private final Context app;
+        private final Store store;
+        private final Result result;
+        private long visibleSince = -1;
+        private boolean finished;
+
+        PermissionRequest(AppCompatActivity activity, Store store, Result result) {
+            this.activity = activity;
+            this.app = activity.getApplicationContext();
+            this.store = store;
+            this.result = result;
+        }
+
+        void begin() {
+            Shizuku.addRequestPermissionResultListener(this, store.main);
+            try {
+                Shizuku.requestPermission(REQUEST);
+            } catch (RuntimeException e) {
+                Crash.report("shizuku request", e);
+                finish(R.string.shizuku_failed);
+                return;
+            }
+            store.main.postDelayed(this, PERMISSION_POLL_MS);
+        }
+
+        @Override
+        public void onRequestPermissionResult(int code, int grant) {
+            if (code == REQUEST) finish(grant == PackageManager.PERMISSION_GRANTED ? 0 : R.string.shizuku_denied);
+        }
+
+        @Override
+        public void run() {
+            if (finished) return;
+            State current = state(app);
+            if (current == State.READY) {
+                finish(0);
+                return;
+            }
+            if (current != State.NEEDS_PERMISSION || activity.isDestroyed()) {
+                finish(R.string.shizuku_failed);
+                return;
+            }
+            long now = SystemClock.elapsedRealtime();
+            if (!activity.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) visibleSince = -1;
+            else if (visibleSince < 0) visibleSince = now;
+            else if (now - visibleSince >= NO_ANSWER_MS) {
+                finish(R.string.shizuku_no_answer);
+                return;
+            }
+            store.main.postDelayed(this, PERMISSION_POLL_MS);
+        }
+
+        private void finish(int error) {
+            if (finished) return;
+            finished = true;
+            store.main.removeCallbacks(this);
+            Shizuku.removeRequestPermissionResultListener(this);
+            if (error == 0) launch(app, store, result);
+            else result.done(false, error);
+        }
     }
 
     private static void launch(Context app, Store store, Result result) {

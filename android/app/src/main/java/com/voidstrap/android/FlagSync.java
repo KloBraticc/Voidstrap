@@ -185,6 +185,7 @@ public final class FlagSync {
         }, 800);
     }
 
+    private static final String LADB = "app.ladb.connect";
     private static final String AUTO_ASKED = "helperSetupOffered";
 
     public static void setup(AppCompatActivity a) {
@@ -204,8 +205,10 @@ public final class FlagSync {
         Row wireless = Row.inflate(list);
         Row getAdb = Row.inflate(list);
         Row start = Row.inflate(list);
+        Row ladb = Row.inflate(list);
         Row onDevice = Row.inflate(list);
         list.addView(shizuku.view);
+        list.addView(ladb.view);
         list.addView(debugging.view);
         list.addView(usb.view);
         list.addView(wireless.view);
@@ -213,13 +216,17 @@ public final class FlagSync {
         list.addView(start.view);
         list.addView(onDevice.view);
         boolean[] shizukuBusy = new boolean[1];
+        int[] shizukuError = new int[1];
+        ShizukuHelper.State[] shizukuErrorState = new ShizukuHelper.State[1];
         Dialog[] sheet = new Dialog[1];
         String[] bound = new String[1];
         Runnable bind = () -> {
             boolean running = Helper.uidNow() >= 0;
             boolean adb = running || debuggingOn(a);
             ShizukuHelper.State shizukuState = ShizukuHelper.state(a);
-            String current = running + " " + adb + " " + usbLink(a) + " " + wifiAddress(a) + " " + shizukuState + " " + shizukuBusy[0];
+            Intent ladbApp = a.getPackageManager().getLaunchIntentForPackage(LADB);
+            if (shizukuState != shizukuErrorState[0]) shizukuError[0] = 0;
+            String current = (ladbApp != null) + " " + running + " " + adb + " " + usbLink(a) + " " + wifiAddress(a) + " " + shizukuState + " " + shizukuBusy[0] + " " + shizukuError[0];
             if (current.equals(bound[0])) return;
             bound[0] = current;
             step(a, debugging, R.drawable.ic_bug, R.string.setup_debugging, R.string.setup_debugging_body, adb, true, () -> openDeveloperOptions(a));
@@ -242,6 +249,18 @@ public final class FlagSync {
                     : command == null ? a.getString(R.string.setup_run_unavailable) : a.getString(R.string.setup_run_body, command));
             start.detail.setMaxLines(Integer.MAX_VALUE);
             start.detail.setVisibility(View.VISIBLE);
+            step(a, ladb, R.drawable.ic_code, R.string.setup_ladb, 0, running, true, () -> {
+                if (ladbApp == null) {
+                    Ui.openWeb(a, "https://play.google.com/store/apps/details?id=" + LADB);
+                    return;
+                }
+                Ui.copy(a, a.getString(R.string.setup_ladb), device);
+                Notify.say(a, Notify.COPY, R.string.setup_copied);
+                Crash.run("open ladb", () -> a.startActivity(ladbApp));
+            });
+            ladb.detail.setText(running ? R.string.setup_run_done : ladbApp != null ? R.string.setup_ladb_open : R.string.setup_ladb_install);
+            ladb.detail.setMaxLines(Integer.MAX_VALUE);
+            ladb.detail.setVisibility(View.VISIBLE);
             step(a, onDevice, R.drawable.ic_play, R.string.setup_device, 0, running, true, () -> {
                 Ui.copy(a, a.getString(R.string.setup_device), device);
                 Notify.say(a, Notify.COPY, R.string.setup_copied);
@@ -252,16 +271,25 @@ public final class FlagSync {
             step(a, shizuku, R.drawable.ic_shield_checkmark, R.string.setup_shizuku, 0, running, !shizukuBusy[0], () -> {
                 if (shizukuBusy[0]) return;
                 shizukuBusy[0] = true;
+                shizukuError[0] = 0;
                 shizuku.detail.setText(R.string.shizuku_starting);
                 ShizukuHelper.start(a, (started, message) -> {
                     shizukuBusy[0] = false;
                     if (a.isFinishing() || a.isDestroyed()) return;
-                    if (started) Notify.say(a, Notify.GENERAL, message);
-                    else Ui.say(a, message);
+                    if (started) {
+                        Notify.say(a, Notify.GENERAL, message);
+                    } else if (sheet[0] != null && sheet[0].isShowing()) {
+                        shizukuErrorState[0] = ShizukuHelper.state(a);
+                        shizukuError[0] = message;
+                    } else {
+                        Ui.say(a, message);
+                    }
                     Helper.uidNow();
                 });
             });
-            shizuku.detail.setText(running ? R.string.setup_run_done : shizukuBusy[0] ? R.string.shizuku_starting : shizukuDetail(shizukuState));
+            shizuku.detail.setText(running ? R.string.setup_run_done : shizukuBusy[0] ? R.string.shizuku_starting
+                    : shizukuError[0] != 0 ? shizukuError[0] : shizukuDetail(shizukuState));
+            shizuku.detail.setMaxLines(Integer.MAX_VALUE);
             shizuku.detail.setVisibility(View.VISIBLE);
             if (running && sheet[0] != null && sheet[0].isShowing()) {
                 store.putSetting("helperSeen", "1");

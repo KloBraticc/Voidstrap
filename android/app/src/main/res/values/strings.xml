@@ -508,7 +508,11 @@
     <string name="shizuku_starting">Starting the helper through Shizuku</string>
     <string name="shizuku_started">The helper started through Shizuku. After a restart, start Shizuku and Voidstrap starts the helper again by itself.</string>
     <string name="shizuku_failed">Shizuku could not start the helper. Open Shizuku, make sure it is running, and try again.</string>
-    <string name="shizuku_denied">Voidstrap was not allowed in Shizuku, so the helper was not started.</string>
+    <string name="shizuku_denied">Shizuku denied Voidstrap. Allow it in the Shizuku app list and tap again. If that list is empty, use LADB Connect instead.</string>
+    <string name="shizuku_no_answer">Shizuku did not tell Voidstrap that it was allowed. On Android 17, some Shizuku versions show an empty app list. Update Shizuku, restart it and try again, or use LADB Connect instead.</string>
+    <string name="setup_ladb">Start with LADB Connect</string>
+    <string name="setup_ladb_open">No computer needed. Tap to copy the start command and open LADB Connect, then connect it, paste the command into its shell and run it. Do this again after every restart.</string>
+    <string name="setup_ladb_install">No computer needed, and it works without Shizuku. Tap to get LADB Connect from Google Play, connect it with Wireless debugging, then come back and tap again.</string>
     <string name="shizuku_not_running">Start Shizuku, then come back and tap Start with Shizuku again.</string>
     <string name="shizuku_not_installed">Install Shizuku and start it, then come back and tap Start with Shizuku again.</string>
     <string name="shizuku_too_old">This Shizuku version is too old. Update Shizuku and try again.</string>
@@ -535,7 +539,7 @@
     <string name="settings_root_ready">Root access is ready. FastFlags apply every time Voidstrap launches Roblox.</string>
     <string name="settings_root_denied">Your root manager did not grant Voidstrap access. Open it, allow Voidstrap, then try again.</string>
     <string name="setup_title">Set up FastFlags</string>
-    <string name="setup_body">Roblox reads FastFlags from a system folder that apps cannot write to by themselves. The Voidstrap helper runs with adb access and writes them for Voidstrap. Start it with Shizuku, or once from a computer, and your flags apply every time you launch Roblox. With Shizuku, Voidstrap starts it again by itself whenever Shizuku is running.</string>
+    <string name="setup_body">Roblox reads FastFlags from a system folder that apps cannot write to by themselves. The Voidstrap helper runs with adb access and writes them for Voidstrap. Start it with Shizuku, LADB Connect or a computer, and your flags apply every time you launch Roblox. With Shizuku, Voidstrap starts it again by itself whenever Shizuku is running.</string>
     <string name="flags_short_root">Applies automatically with root</string>
     <string name="flags_short_stopped">Start the Voidstrap helper to apply changes</string>
     <string name="flags_short_none">Set up the Voidstrap helper to apply flags</string>

@@ -271,11 +271,12 @@ Signed APKs go to `PublishedBuilds/Android`. Keep the same keystore for future u
 
 Voidstrap for Android needs Android 7 or newer. Download `Voidstrap-Android-direct-<version>.apk` from the [latest release](https://github.com/KloBraticc/Voidstrap/releases/latest) and install it.
 
-Android restricts access to Roblox's files, so Voidstrap needs extra permission to apply your FastFlags. Choose one of the three methods below in **Settings > Voidstrap helper**. The app also shows your exact command with a copy button.
+Android restricts access to Roblox's files, so Voidstrap needs extra permission to apply your FastFlags. Choose one of the methods below in **Settings > Voidstrap helper**. The app also shows your exact command with a copy button.
 
 | Method | Needs a computer | After your phone restarts |
 | --- | --- | --- |
 | Shizuku (easiest) | No | Start Shizuku again, and Voidstrap takes care of the rest |
+| [LADB Connect](https://play.google.com/store/apps/details?id=app.ladb.connect) | No | Run the start command again |
 | ADB | Yes | Run the start command again |
 | Root | No | Nothing, it keeps working |
 
@@ -287,6 +288,8 @@ Mods only work with root.
 1. Install [Shizuku](https://shizuku.rikka.app/) and follow its setup guide.
 2. In Voidstrap, open **Settings > Voidstrap helper** and tap **Start with Shizuku**.
 3. Allow Voidstrap when Shizuku asks.
+
+If the Shizuku app list is empty or Allow does nothing, update Shizuku or tap **Start with LADB Connect** instead. Some Shizuku versions show an empty list on Android 17.
 
 </details>
 
