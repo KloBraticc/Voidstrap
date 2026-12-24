@@ -7,6 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.UI.Elements.Dialogs;
@@ -28,6 +29,8 @@ public partial class SessionDock
     private bool _deckOpening;
     private bool _deckShown;
     private long _nextCardEntrance;
+    private DispatcherTimer? _cardTimer;
+    private long _transitionStart;
     private Button? _deckHighlight;
     private Point? _deckPointer;
     private FluentMessageBox? _deckJoinDialog;
@@ -49,6 +52,8 @@ public partial class SessionDock
         public ScaleTransform Scale { get; } = new();
         public TranslateTransform Offset { get; } = new();
         public TranslateTransform Entrance { get; } = new();
+        public double StartWeight { get; set; }
+        public double Weight { get; set; }
         public bool HasCover { get; set; }
     }
 
@@ -150,6 +155,7 @@ public partial class SessionDock
         };
         if (resizeCards)
         {
+            FinishCardTransition();
             foreach (ExperienceCard card in _experienceCards)
             {
                 ClearCardMotion(card);
@@ -214,6 +220,7 @@ public partial class SessionDock
 
     private void ClearExperienceCards()
     {
+        _cardTimer?.Stop();
         _deckHighlight = null;
         _deckPointer = null;
         _nextCardEntrance = 0;
@@ -342,14 +349,22 @@ public partial class SessionDock
         AutomationProperties.SetName(button, name);
         button.Click += ExperienceCard_Click;
         button.MouseEnter += ExperienceCard_MouseEnter;
-        button.MouseLeave += ExperienceCard_MouseLeave;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            ToolTipService.SetBetweenShowDelay(button, 0);
+            ToolTipService.SetInitialShowDelay(button, 350);
+        }
+        else
+        {
+            button.MouseLeave += ExperienceCard_MouseLeave;
+        }
         button.IsKeyboardFocusWithinChanged += ExperienceCardFocusChanged;
         ExperienceCard card = new(button, artwork, artworkImage, icon, labels, caption, title, featured);
         button.RenderTransform = new TransformGroup { Children = { card.Scale, card.Offset, card.Entrance } };
         _experienceCards.Add(card);
         SizeExperienceCard(card, VisualSide != OverlayDockSide.None);
         DeckCards.Children.Add(button);
-        if (_deckShown && !DockReducedMotion)
+        if (_deckShown && !DockReducedMotion && !Voidstrap.Utility.Platform.UsesLinuxHost)
             Wpf.Ui.Animations.RenderReady.Hold(this, StartCardEntrance(card, replay: true));
         return card;
     }
@@ -517,15 +532,21 @@ public partial class SessionDock
         return rounded;
     }
 
+    private static bool IsExpanded(ExperienceCard card, Button? highlight) =>
+        highlight == null ? card.IsCurrent : ReferenceEquals(card.Button, highlight);
+
+    private Size CardSize(bool sideways, double expansion) =>
+        new(_deckScale * (sideways ? 166 + 36 * expansion : 158 + 62 * expansion),
+            _deckScale * (sideways ? 120 + 38 * expansion : 178 + 44 * expansion));
+
     private void SizeExperienceCard(ExperienceCard card, bool sideways)
     {
-        bool expanded = _deckHighlight == null ? card.IsCurrent : ReferenceEquals(card.Button, _deckHighlight);
-        double width = _deckScale * (sideways ? expanded ? 202 : 166 : expanded ? 220 : 158);
-        double height = _deckScale * (sideways ? expanded ? 158 : 120 : expanded ? 222 : 178);
+        bool expanded = IsExpanded(card, _deckHighlight);
+        Size size = CardSize(sideways, expanded ? 1 : 0);
         double fontSize = Math.Max(9, _deckScale * (expanded ? 22 : 16));
         card.Title.MaxHeight = fontSize * 2.6;
-        card.Button.Width = width;
-        card.Button.Height = height;
+        card.Button.Width = size.Width;
+        card.Button.Height = size.Height;
         card.Title.FontSize = fontSize;
         double contentScale = Math.Min(1, _deckScale);
         double padding = 12 * contentScale;
@@ -564,7 +585,7 @@ public partial class SessionDock
         if (_closed)
             return;
         bool covered = _screenDragDimOverride || _islandExpanded || _launchingDeckGame || PopoutOpen
-            || _panels.Values.Any(panel => panel.IsVisible)
+            || _panels.Values.Any(panel => panel.IsRequested && panel.IsVisible)
             || (_deckOpening && HasOpeningPanel());
         SetDeckVisibility(App.Settings.Prop.SessionDockGameCards && _opened && IsVisible && !covered, true);
     }
@@ -576,6 +597,7 @@ public partial class SessionDock
         _deckShown = visible;
         if (!visible)
         {
+            FinishCardTransition();
             GameLaunchStatus.Visibility = Visibility.Collapsed;
             _deckPointer = null;
         }
@@ -591,7 +613,7 @@ public partial class SessionDock
         Vector target = visible ? default : edge;
         double targetOpacity = visible ? 1 : 0;
         _nextCardEntrance = 0;
-        if (!animate || DockReducedMotion)
+        if (!animate || DockReducedMotion || Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             SetDeckPose(targetOpacity, target);
             foreach (ExperienceCard card in _experienceCards)
@@ -701,7 +723,28 @@ public partial class SessionDock
         _deckPointer = position;
         Button? hovered = _experienceCards.FirstOrDefault(card => card.Button.IsMouseOver)?.Button
             ?? _experienceCards.FirstOrDefault(card => IsPointerOverCard(card.Button, e))?.Button;
+        if (hovered == null && _deckHighlight != null && Voidstrap.Utility.Platform.UsesLinuxHost && IsBetweenCards(e))
+            return;
         SelectDeckHighlight(hovered ?? FocusedDeckCard());
+    }
+
+    private bool IsBetweenCards(MouseEventArgs e)
+    {
+        bool vertical = DeckCards.Orientation == Orientation.Vertical;
+        bool pastCard = false;
+        foreach (ExperienceCard card in _experienceCards)
+        {
+            Button button = card.Button;
+            Point local = e.GetPosition(button);
+            double across = vertical ? local.X : local.Y;
+            if (across < 0 || across > (vertical ? button.ActualWidth : button.ActualHeight))
+                continue;
+            double along = vertical ? local.Y : local.X;
+            if (along < 0)
+                return pastCard;
+            pastCard = along > (vertical ? button.ActualHeight : button.ActualWidth);
+        }
+        return false;
     }
 
     private void ExperienceCard_MouseEnter(object sender, MouseEventArgs e)
@@ -762,6 +805,34 @@ public partial class SessionDock
         if (ReferenceEquals(previous, next))
             return;
 
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            if (!animate || DockReducedMotion || !DeckScroll.IsVisible)
+            {
+                SettleCardSizes();
+                return;
+            }
+            if (_cardTimer == null)
+            {
+                _cardTimer = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = TimeSpan.FromMilliseconds(16) };
+                _cardTimer.Tick += OnCardFrame;
+            }
+            _transitionStart = Environment.TickCount64 - 10;
+            if (!_cardTimer.IsEnabled)
+            {
+                foreach (ExperienceCard card in _experienceCards)
+                    card.StartWeight = ReferenceEquals(card.Button, previous) ? 1 : 0;
+                _cardTimer.Start();
+                OnCardFrame(null, EventArgs.Empty);
+            }
+            else
+            {
+                foreach (ExperienceCard card in _experienceCards)
+                    card.StartWeight = card.Weight;
+            }
+            return;
+        }
+
         Rect[]? oldBounds = animate && !DockReducedMotion && DeckScroll.IsVisible
             ? _experienceCards.Select(DeckCardBounds).ToArray()
             : null;
@@ -778,6 +849,54 @@ public partial class SessionDock
         for (int index = 0; index < _experienceCards.Count; index++)
             AnimateCardMotion(_experienceCards[index], oldBounds[index], DeckCardBounds(_experienceCards[index]));
         Wpf.Ui.Animations.RenderReady.Hold(this, CardHoverLength);
+    }
+
+    private void OnCardFrame(object? sender, EventArgs e)
+    {
+        double remaining = 1 - (Environment.TickCount64 - _transitionStart) / 90.0;
+        if (remaining <= 0 || _closed || !_deckShown)
+            FinishCardTransition();
+        else
+            SetCardFrame(remaining * remaining);
+    }
+
+    private void FinishCardTransition()
+    {
+        if (_cardTimer?.IsEnabled == true)
+            SettleCardSizes();
+    }
+
+    private void SettleCardSizes()
+    {
+        _cardTimer?.Stop();
+        bool sideways = VisualSide != OverlayDockSide.None;
+        foreach (ExperienceCard card in _experienceCards)
+        {
+            card.Weight = IsExpanded(card, _deckHighlight) ? 1 : 0;
+            if (card.Button.Width != CardSize(sideways, card.Weight).Width)
+                SizeExperienceCard(card, sideways);
+            card.Scale.ScaleX = card.Scale.ScaleY = 1;
+            card.Offset.X = card.Offset.Y = 0;
+        }
+    }
+
+    private void SetCardFrame(double remaining)
+    {
+        bool sideways = VisualSide != OverlayDockSide.None;
+        double shift = 0;
+        foreach (ExperienceCard card in _experienceCards)
+        {
+            double target = IsExpanded(card, _deckHighlight) ? 1 : 0;
+            card.Weight = target + (card.StartWeight - target) * remaining;
+            Size size = CardSize(sideways, card.Weight);
+            double dw = size.Width - card.Button.Width;
+            double dh = size.Height - card.Button.Height;
+            card.Scale.ScaleX = size.Width / card.Button.Width;
+            card.Scale.ScaleY = size.Height / card.Button.Height;
+            card.Offset.X = sideways ? VisualSide == OverlayDockSide.Right ? -dw : 0 : shift;
+            card.Offset.Y = sideways ? shift : _appliedTopEdge ? 0 : -dh;
+            shift += sideways ? dh : dw;
+        }
     }
 
     private Rect DeckCardBounds(ExperienceCard card)

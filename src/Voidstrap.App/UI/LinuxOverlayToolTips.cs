@@ -92,10 +92,10 @@ internal static class LinuxOverlayToolTips
             Closed += (_, _) => PortableOverlay.Release(this);
         }
 
-        internal void PlayEntrance()
+        internal void PlayEntrance(bool animate)
         {
             StopEntrance();
-            if (!SystemParameters.ClientAreaAnimation)
+            if (!animate || !SystemParameters.ClientAreaAnimation)
             {
                 Face.Opacity = 1;
                 _scale.ScaleX = 1;
@@ -175,7 +175,7 @@ internal static class LinuxOverlayToolTips
                 _size = size;
                 _location = Locate(target, size, game);
                 PortableOverlay.Place(_tip, _location.X, _location.Y, Math.Ceiling(size.Width), Math.Ceiling(size.Height));
-                _tip.PlayEntrance();
+                _tip.PlayEntrance(_owner is not Elements.Overlay.SessionDock);
                 nint handle = PortableOverlay.Handle(_tip);
                 LinuxWindowInterop.TrySetClickThrough(handle);
                 LinuxWindowInterop.TrySetRoundedCorners(handle, (int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 6);

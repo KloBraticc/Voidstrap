@@ -86,6 +86,31 @@ public partial class SessionNotificationSettings : Window
             ApplyGameIcon(icon);
     }
 
+    private bool _panelVisible;
+
+    internal void SetPanelVisible(bool visible)
+    {
+        if (_closed || _panelVisible == visible)
+            return;
+        _panelVisible = visible;
+        if (!visible)
+        {
+            _replay.Stop();
+            _playGeneration++;
+            StopRecording(false);
+            RestMock();
+            return;
+        }
+        if (_playedOnOpen)
+        {
+            _appearance = NotificationStyle.Current.Copy();
+            LoadControls();
+            ShowShortcut();
+            if (_iconSource != null)
+                ApplyGameIcon(_iconSource());
+        }
+    }
+
     private void OnReplay(object? sender, EventArgs e)
     {
         _replay.Stop();
@@ -111,6 +136,12 @@ public partial class SessionNotificationSettings : Window
         if (_playedOnOpen || _closed)
             return;
         _playedOnOpen = true;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            PlaceMock();
+            RestMock();
+            return;
+        }
         Dispatcher.BeginInvoke(
             DispatcherPriority.Loaded,
             new Action(() =>

@@ -83,6 +83,8 @@ internal static class LinuxWindowUpdatePump
 
 	private static readonly TimeSpan ActiveInterval = TimeSpan.FromMilliseconds(16);
 
+	private static readonly TimeSpan IdlePanelInterval = TimeSpan.FromMilliseconds(48);
+
 	private static readonly TimeSpan PassiveInterval = TimeSpan.FromMilliseconds(250);
 
 	private static readonly EventInfo? RenderWakeupEvent = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetEvent(
@@ -124,6 +126,7 @@ internal static class LinuxWindowUpdatePump
 		private Delegate? _renderWakeup;
 		private System.Windows.Media.ProGPU.ProGpuWpfWindowHost? _wakeupHost;
 		private int _wakeups;
+		private int _wakeupQueued;
 		private bool _wakeupsLogged;
 		private bool _fallbackLogged;
 
@@ -242,8 +245,19 @@ internal static class LinuxWindowUpdatePump
 			}
 		}
 
+		private bool IsIdlePanel =>
+			_renderWakeup != null
+			&& Voidstrap.Utility.Platform.UsesLinuxHost
+			&& _window is Elements.Overlay.SessionPanelWindow
+			&& !_window.IsActive
+			&& !_window.IsMouseOver
+			&& !_window.IsMouseCaptureWithin
+			&& !_window.IsKeyboardFocusWithin;
+
 		private TimeSpan CurrentInterval =>
-			_renderWakeup != null && PortableOverlay.IsPassive(_window) ? PassiveInterval : FallbackInterval;
+			_renderWakeup != null && PortableOverlay.IsPassive(_window) ? PassiveInterval
+			: IsIdlePanel ? IdlePanelInterval
+			: FallbackInterval;
 
 		private void SubscribeRenderWakeup()
 		{
@@ -303,8 +317,14 @@ internal static class LinuxWindowUpdatePump
 				OnRenderWakeupOnDispatcher();
 				return;
 			}
-			if (!_window.Dispatcher.HasShutdownStarted)
-				_window.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(OnRenderWakeupOnDispatcher));
+			if (!_window.Dispatcher.HasShutdownStarted && Interlocked.Exchange(ref _wakeupQueued, 1) == 0)
+				_window.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(FlushRenderWakeup));
+		}
+
+		private void FlushRenderWakeup()
+		{
+			Interlocked.Exchange(ref _wakeupQueued, 0);
+			OnRenderWakeupOnDispatcher();
 		}
 
 		private void OnRenderWakeupOnDispatcher()
@@ -369,10 +389,12 @@ internal static class LinuxWindowUpdatePump
 		}
 
 		private bool HasRecentOwnerTick() =>
-			_lastOwnerTick != 0 && Stopwatch.GetElapsedTime(_lastOwnerTick) < ActiveInterval && _owners.Exists(RunsNativeLoop);
+			_lastOwnerTick != 0 && Stopwatch.GetElapsedTime(_lastOwnerTick) < (IsIdlePanel ? IdlePanelInterval : ActiveInterval) && _owners.Exists(RunsNativeLoop);
 
 		private void OnOwnerUpdateTick(object? sender, EventArgs e)
 		{
+			if (_lastOwnerTick != 0 && IsIdlePanel && Stopwatch.GetElapsedTime(_lastOwnerTick) < IdlePanelInterval)
+				return;
 			_lastOwnerTick = Stopwatch.GetTimestamp();
 			QueueUpdate();
 		}

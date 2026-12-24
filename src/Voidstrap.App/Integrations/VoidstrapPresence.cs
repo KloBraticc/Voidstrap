@@ -298,7 +298,29 @@ internal sealed class DiscordActivityPipe : INamedPipeClient
         return false;
     }
 
-    public bool ReadFrame(out PipeFrame frame) => _inner.ReadFrame(out frame);
+    public bool ReadFrame(out PipeFrame frame)
+    {
+        if (!_inner.ReadFrame(out frame))
+            return false;
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || frame.Opcode != Opcode.Frame || frame.Data.AsSpan().IndexOf("SET_ACTIVITY"u8) < 0)
+            return true;
+
+        try
+        {
+            if (JsonNode.Parse(frame.Data) is JsonObject payload
+                && payload["cmd"]?.GetValue<string>() == "SET_ACTIVITY"
+                && payload["data"] is JsonObject data
+                && data["assets"] is JsonObject assets
+                && (string.IsNullOrWhiteSpace(assets["large_image"]?.GetValue<string>())
+                    || string.IsNullOrWhiteSpace(assets["small_image"]?.GetValue<string>())))
+            {
+                data.Remove("assets");
+                frame.Message = payload.ToJsonString();
+            }
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException) { }
+        return true;
+    }
 
     public bool WriteFrame(PipeFrame frame)
     {

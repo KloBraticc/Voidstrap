@@ -190,6 +190,8 @@ public partial class SessionDock : Window
             WebButton.Visibility = Visibility.Collapsed;
         ClipsButton.Visibility = ClipperService.Enabled ? Visibility.Visible : Visibility.Collapsed;
         InitializeDockActionLayout();
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            UseImmediateDockFeedback();
         ApplyQuickToggleVisibility();
         ClipperService.StateChanged += OnClipperStateChanged;
         FitWidth();
@@ -408,6 +410,7 @@ public partial class SessionDock : Window
             panel = new SessionPanelWindow(key, title, create());
             panel.Closed += OnPanelClosed;
             panel.DismissRequested += OnPanelDismissed;
+            panel.HiddenByUser += UpdateActiveButtons;
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
         }
@@ -443,6 +446,7 @@ public partial class SessionDock : Window
             return;
         panel.Closed -= OnPanelClosed;
         panel.DismissRequested -= OnPanelDismissed;
+        panel.HiddenByUser -= UpdateActiveButtons;
         panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
         string? key = _panels.FirstOrDefault(pair => ReferenceEquals(pair.Value, panel)).Key;
         if (key != null)
@@ -1124,6 +1128,33 @@ public partial class SessionDock : Window
     }
 
     internal static System.Windows.Media.Imaging.BitmapSource? LoadNowPlayingCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 120);
+
+    private void UseImmediateDockFeedback()
+    {
+        FrameworkElementFactory face = new(typeof(Border), "Face");
+        face.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
+        face.SetValue(Border.CornerRadiusProperty, new TemplateBindingExtension(Border.CornerRadiusProperty));
+        FrameworkElementFactory content = new(typeof(ContentPresenter));
+        content.SetValue(HorizontalAlignmentProperty, HorizontalAlignment.Center);
+        content.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
+        face.AppendChild(content);
+        ControlTemplate template = new(typeof(Wpf.Ui.Controls.Button)) { VisualTree = face };
+        Trigger hover = new() { Property = IsMouseOverProperty, Value = true };
+        hover.Setters.Add(new Setter(Border.BackgroundProperty, new System.Windows.Data.Binding("MouseOverBackground")
+        {
+            RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent
+        }, "Face"));
+        template.Triggers.Add(hover);
+        Trigger press = new() { Property = ButtonBase.IsPressedProperty, Value = true };
+        press.Setters.Add(new Setter(OpacityProperty, 0.7, "Face"));
+        template.Triggers.Add(press);
+        foreach (Wpf.Ui.Controls.Button button in ActionButtons.Children.OfType<Wpf.Ui.Controls.Button>())
+        {
+            button.Template = template;
+            ToolTipService.SetBetweenShowDelay(button, 0);
+            ToolTipService.SetInitialShowDelay(button, 350);
+        }
+    }
 
     private void UpdateActiveButtons()
     {
@@ -2597,7 +2628,7 @@ public partial class SessionDock : Window
 
     private void StartHeartbeat()
     {
-        if (_closed || DockReducedMotion)
+        if (_closed || DockReducedMotion || Voidstrap.Utility.Platform.UsesLinuxHost)
             return;
         if (_heartbeat == null)
         {
@@ -3566,7 +3597,7 @@ public partial class SessionDock : Window
         if (
             PanelActions.ContainsValue(action)
             && _panels.TryGetValue(PanelKeyFor(action), out SessionPanelWindow? open)
-            && !open.IsClosed
+            && open.IsRequested
             && open.IsVisible
         )
         {
@@ -3639,6 +3670,7 @@ public partial class SessionDock : Window
         {
             panel.Closed -= OnPanelClosed;
             panel.DismissRequested -= OnPanelDismissed;
+            panel.HiddenByUser -= UpdateActiveButtons;
             panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
             panel.Close();
         }
@@ -3666,6 +3698,12 @@ public partial class SessionDock : Window
             _heartbeat.Stop();
             _heartbeat.Tick -= OnHeartbeat;
             _heartbeat = null;
+        }
+        if (_cardTimer != null)
+        {
+            _cardTimer.Stop();
+            _cardTimer.Tick -= OnCardFrame;
+            _cardTimer = null;
         }
         PreviewKeyDown -= OnDockKey;
         PortableOverlay.Release(this);
