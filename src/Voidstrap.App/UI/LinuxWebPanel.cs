@@ -216,6 +216,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
     internal static bool EnsureGtk()
     {
+        const string LOG_IDENT = "LinuxWebPanel::EnsureGtk";
         lock (StartLock)
         {
             if (_gtkReady)
@@ -232,12 +233,21 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
                 ManualResetEventSlim started = new();
                 _gtkThread = new Thread(() =>
                 {
-                    int argc = 0;
-                    IntPtr argv = IntPtr.Zero;
-                    _gtkReady = gtk_init_check(ref argc, ref argv);
-                    if (_gtkReady)
-                        gdk_x11_display_error_trap_push(gdk_display_get_default());
-                    _display = XOpenDisplay(null);
+                    try
+                    {
+                        int argc = 0;
+                        IntPtr argv = IntPtr.Zero;
+                        _gtkReady = gtk_init_check(ref argc, ref argv);
+                        if (_gtkReady)
+                            gdk_x11_display_error_trap_push(gdk_display_get_default());
+                        _display = XOpenDisplay(null);
+                    }
+                    catch (Exception ex)
+                    {
+                        _gtkReady = false;
+                        _gtkThread = null;
+                        App.Logger?.WriteLine(LOG_IDENT, "GTK could not be loaded: " + ex.Message);
+                    }
                     started.Set();
                     if (_gtkReady)
                         gtk_main();
@@ -250,15 +260,15 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
                 _gtkThread.Start();
                 started.Wait(5000);
                 if (!_gtkReady)
-                    App.Logger?.WriteLine("LinuxWebPanel::EnsureGtk", "The portable web engine could not start");
+                    App.Logger?.WriteLine(LOG_IDENT, "The portable web engine could not start");
                 else
-                    App.Logger?.WriteLine("LinuxWebPanel::EnsureGtk", $"engine thread ready in {Elapsed(start)}ms");
+                    App.Logger?.WriteLine(LOG_IDENT, $"engine thread ready in {Elapsed(start)}ms");
 
                 return _gtkReady;
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("LinuxWebPanel::EnsureGtk", "The portable web engine is unavailable: " + ex.Message);
+                App.Logger?.WriteLine(LOG_IDENT, "The portable web engine is unavailable: " + ex.Message);
                 return false;
             }
         }
