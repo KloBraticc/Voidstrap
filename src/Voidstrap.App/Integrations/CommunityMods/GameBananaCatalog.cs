@@ -875,9 +875,7 @@ public static partial class GameBananaCatalog
     {
         string tool = Voidstrap.Utility.Platform.IsMacOS
             ? "/usr/bin/tar"
-            : Voidstrap.Utility.Platform.IsWindows
-                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "tar.exe")
-                : "tar";
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "tar.exe");
         if (!File.Exists(tool))
         {
             throw new InvalidDataException("This system cannot open " + extension.TrimStart('.') + " packages.");
