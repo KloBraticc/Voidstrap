@@ -332,7 +332,7 @@ internal static partial class FleasionCleanup
     internal static int RunElevatedCleanup(string? userLocalAppData)
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
-            return 0;
+            return 1;
         List<string> problems = [];
         foreach (string task in TaskNames)
             RunTool("schtasks.exe", ["/Delete", "/TN", task, "/F"]);
