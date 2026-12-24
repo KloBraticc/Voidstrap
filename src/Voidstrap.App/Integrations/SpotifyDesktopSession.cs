@@ -611,6 +611,7 @@ public static class SpotifyDesktopSession
 
     private static async Task<GlobalSystemMediaTransportControlsSession?> FindAsync()
     {
+        await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding);
         _manager ??= await GlobalSystemMediaTransportControlsSessionManager.RequestAsync().AsTask().ConfigureAwait(false);
         GlobalSystemMediaTransportControlsSession[] sessions = [.. _manager.GetSessions().Where(static session => IsSpotifyApp(session.SourceAppUserModelId))];
         GlobalSystemMediaTransportControlsSession? chosen =
