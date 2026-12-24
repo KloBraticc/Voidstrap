@@ -36,7 +36,7 @@ final class ModsCustomizeTab {
     private final ModsFragment host;
     private final Context c;
     private final LinearLayout rows;
-    private int generation;
+    private volatile int generation;
     private Snapshot snap;
     private List<String> skyPacks;
     private boolean skyLoading;
@@ -86,6 +86,7 @@ final class ModsCustomizeTab {
         int gen = ++generation;
         Context app = c.getApplicationContext();
         host.store().work.execute(() -> {
+            if (gen != generation) return;
             Snapshot s = new Snapshot();
             s.cursor = ModPresets.cursorStyle(app);
             s.customCursor = ModPresets.hasCustomCursor(app);
