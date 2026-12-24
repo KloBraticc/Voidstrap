@@ -1694,6 +1694,7 @@ public partial class App : Application
         Voidstrap.UI.Effects.AmbientEffects.MigrateLegacySnow();
         ResetServerInfoInTitleOnce();
         ResetClockOverlayOnce();
+        LegacyInstallArchives.RestoreAll();
     }
 
     private static string WindowMenuText(string key) =>
@@ -1814,12 +1815,6 @@ public partial class App : Application
                 _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(_lifetimeCancellation.SafeToken());
                 _ = CleanupTempAsync(_lifetimeCancellation.SafeToken());
             }
-            if (
-                LaunchSettings.RobloxLaunchMode == LaunchMode.None
-                && Settings.Prop.CompressRobloxInstalls
-                && Voidstrap.Utility.RobloxInstallCompression.Supported
-            )
-                _ = CompressIdleInstallsAsync(_lifetimeCancellation.SafeToken());
         }
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             TryStartup("GPU inventory warmup", () => Task.Run(() => _ = Voidstrap.Utility.GpuInventory.HasNvidia));
@@ -1890,20 +1885,6 @@ public partial class App : Application
         catch (Exception ex)
         {
             Logger.WriteLine("App::LinuxDeferredServices", "Background startup work failed: " + ex.Message);
-        }
-    }
-
-    private static async Task CompressIdleInstallsAsync(CancellationToken token)
-    {
-        try
-        {
-            await Task.Delay(TimeSpan.FromSeconds(45), token).ConfigureAwait(false);
-            await Voidstrap.UI.ViewModels.Settings.ChannelViewModel.RunInstallCompressionAsync(true, false, token).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            Logger?.WriteLine("App::CompressIdleInstalls", "Background compression failed: " + ex.Message);
         }
     }
 

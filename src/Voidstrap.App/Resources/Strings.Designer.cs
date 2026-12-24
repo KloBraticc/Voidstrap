@@ -1477,6 +1477,12 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Channel_Resolution_Failed => ResourceManager.GetString("Ui.Channel.Resolution.Failed", resourceCulture);
 
+        public static string Ui_Channel_InstallCompression_Description => ResourceManager.GetString("Ui.Channel.InstallCompression.Description", resourceCulture);
+
+        public static string Ui_Channel_InstallCompression_Saving => ResourceManager.GetString("Ui.Channel.InstallCompression.Saving", resourceCulture);
+
+        public static string Ui_Channel_InstallCompression_Unsupported => ResourceManager.GetString("Ui.Channel.InstallCompression.Unsupported", resourceCulture);
+
         public static string Ui_Channel_AppSettings => ResourceManager.GetString("Ui.Channel.AppSettings", resourceCulture);
 
         public static string Ui_Channel_HardwareAcceleration => ResourceManager.GetString("Ui.Channel.HardwareAcceleration", resourceCulture);

@@ -120,7 +120,7 @@
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/launching/#saving-disk-space" Header="{resources:Loc Ui_Channel_StaticDirectory}" Description="{resources:Loc Ui_Channel_SwitchFromVersionXxxToBinaryType}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <ui:ToggleSwitch IsChecked="{Binding StaticDirectory, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Channel_CompressRobloxInstalls}" Description="{resources:Loc Ui_Channel_PacksRobloxIntoACompressedArchive}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+          <controls:OptionControl Header="{resources:Loc Ui_Channel_CompressRobloxInstalls}" Description="{Binding InstallCompressionDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <ui:ToggleSwitch IsChecked="{Binding CompressRobloxInstalls, Mode=TwoWay}" />
           </controls:OptionControl>
                 </StackPanel>

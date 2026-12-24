@@ -10864,4 +10864,13 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} לא עבדה במסך הזה.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>גורם ל-Roblox לתפוס בערך שליש פחות מקום בכונן. הוא עדיין נפתח מיד, כי Windows קורא את הקבצים הקטנים יותר ישירות.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>חוסך {0} כרגע.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>זה עובד רק בכונני NTFS, ו-Roblox מותקן בכונן מסוג אחר.</value>
+  </data>
 </root>

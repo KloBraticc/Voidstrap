@@ -10870,4 +10870,13 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} ଏହି ମନିଟରରେ କାମ କଲା ନାହିଁ।</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>ଏହା ଦ୍ୱାରା Roblox ଆପଣଙ୍କ ଡ୍ରାଇଭରେ ପ୍ରାୟ ଏକ ତୃତୀୟାଂଶ କମ୍ ସ୍ଥାନ ନିଏ। Windows ଛୋଟ ଫାଇଲଗୁଡ଼ିକୁ ସିଧାସଳଖ ପଢ଼ୁଥିବାରୁ ଏହା ଏବେ ମଧ୍ୟ ତୁରନ୍ତ ଖୋଲେ।</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ବର୍ତ୍ତମାନ {0} ସଞ୍ଚୟ ହେଉଛି।</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>ଏହା କେବଳ NTFS ଡ୍ରାଇଭରେ କାମ କରେ, ଏବଂ Roblox ଅନ୍ୟ ପ୍ରକାରର ଡ୍ରାଇଭରେ ଇନଷ୍ଟଲ୍ ହୋଇଛି।</value>
+  </data>
 </root>

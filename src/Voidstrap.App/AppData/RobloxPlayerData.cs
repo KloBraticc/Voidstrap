@@ -13,6 +13,14 @@ public class RobloxPlayerData : CommonAppData, IAppData
         UseVng = Voidstrap.Utility.Platform.IsWindows && (useVng ?? App.Settings.Prop.UseVng);
     }
 
+    public static string? InstalledFolder()
+    {
+        RobloxPlayerData player = new();
+        return Voidstrap.Utility.Platform.IsWindows && player.InstallFolderName.Length > 0 && System.IO.Directory.Exists(player.Directory)
+            ? player.Directory
+            : null;
+    }
+
     public string ProductName => UseVng ? "Roblox VNG" : "Roblox";
 
     public override string BinaryType => "WindowsPlayer";

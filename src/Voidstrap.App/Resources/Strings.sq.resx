@@ -10870,4 +10870,13 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} nuk funksionoi në këtë monitor.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Bën që Roblox të zërë rreth një të tretën më pak hapësirë në diskun tuaj. Hapet ende menjëherë, sepse Windows i lexon drejtpërdrejt skedarët më të vegjël.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Po kursen {0} tani.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Kjo funksionon vetëm në disqe NTFS, dhe Roblox është instaluar në një disk të llojit tjetër.</value>
+  </data>
 </root>

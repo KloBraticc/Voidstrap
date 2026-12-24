@@ -11176,4 +11176,13 @@ Aktifkan RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} tidak berfungsi di monitor ini.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Membuat Roblox memakai ruang sekitar sepertiga lebih sedikit di drive Anda. Roblox tetap langsung terbuka karena Windows membaca file yang lebih kecil itu secara langsung.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Saat ini menghemat {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ini hanya berfungsi di drive NTFS, dan Roblox terpasang di drive jenis lain.</value>
+  </data>
 </root>

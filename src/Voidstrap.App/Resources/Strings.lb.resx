@@ -10870,4 +10870,13 @@ RiShade aktivéieren?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} huet op dësem Monitor net funktionéiert.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Mécht, datt Roblox ongeféier en Drëttel manner Plaz op Ärem Drive brauch. Et geet nach ëmmer direkt op, well Windows déi méi kleng Dateien direkt liest.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Spuert grad {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Dat funktionéiert nëmmen op NTFS-Drives, an Roblox ass op engem Drive vun engem aneren Typ installéiert.</value>
+  </data>
 </root>

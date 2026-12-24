@@ -11176,4 +11176,13 @@ Włączyć RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>Rozdzielczość {0} nie zadziałała na tym monitorze.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Sprawia, że Roblox zajmuje na dysku około jedną trzecią mniej miejsca. Nadal otwiera się od razu, bo Windows czyta mniejsze pliki bezpośrednio.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Teraz oszczędza {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>To działa tylko na dyskach NTFS, a Roblox jest zainstalowany na dysku innego typu.</value>
+  </data>
 </root>

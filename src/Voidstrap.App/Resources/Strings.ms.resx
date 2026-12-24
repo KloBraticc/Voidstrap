@@ -11176,4 +11176,13 @@ Dayakan RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} tidak berfungsi pada monitor ini.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Menjadikan Roblox menggunakan kira-kira satu pertiga kurang ruang pada pemacu anda. Ia masih dibuka serta-merta kerana Windows membaca fail yang lebih kecil itu secara terus.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Sedang menjimatkan {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ini hanya berfungsi pada pemacu NTFS, dan Roblox dipasang pada pemacu jenis lain.</value>
+  </data>
 </root>

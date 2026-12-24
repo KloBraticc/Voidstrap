@@ -74,8 +74,11 @@ public partial class ChannelViewModel
         LocalizedStrings.Instance.PropertyChanged -= OnDisplayLanguageChanged;
     }
 
-    private void OnDisplayLanguageChanged(object? sender, PropertyChangedEventArgs e) =>
+    private void OnDisplayLanguageChanged(object? sender, PropertyChangedEventArgs e)
+    {
         _dispatcher.BeginInvoke(RefreshDisplays);
+        OnPropertyChanged(nameof(InstallCompressionDescription));
+    }
 
     private void LoadInGameResolutions(IEnumerable<DisplayInfo> displays)
     {

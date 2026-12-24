@@ -11174,4 +11174,13 @@ Aktivera RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} fungerade inte på den här skärmen.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Gör att Roblox tar ungefär en tredjedel mindre plats på din disk. Det öppnas fortfarande direkt, eftersom Windows läser de mindre filerna direkt.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Sparar {0} just nu.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Det här fungerar bara på NTFS-diskar, och Roblox är installerat på en disk av en annan typ.</value>
+  </data>
 </root>

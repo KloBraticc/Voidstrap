@@ -10870,4 +10870,13 @@ Iespējot RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} šajā monitorā nedarbojās.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diskā aizņem aptuveni par trešdaļu mazāk vietas. Tas joprojām atveras uzreiz, jo Windows mazākos failus lasa tieši.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Pašlaik ietaupa {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tas darbojas tikai NTFS diskos, bet Roblox ir instalēts cita veida diskā.</value>
+  </data>
 </root>

@@ -2844,8 +2844,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
                 {
                     if (Voidstrap.Utility.Platform.UsesLinuxHost)
                         await Task.Run(() => global::Voidstrap.Bootstrapper.PrepareSoberClientTreeAsync(CancellationToken.None));
-                    else if (Voidstrap.Utility.Platform.IsWindows)
-                        await Task.Run(() => Voidstrap.Utility.RobloxInstallCompression.EnsureExtracted(new RobloxPlayerData()));
                     CurrentExplorerPath = ResolveRobloxPlayerDir(forceRefresh: true);
                     RefreshModFiles();
                 }
@@ -3567,7 +3565,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     private void OpenCompatSettings()
     {
-        Voidstrap.Utility.RobloxInstallCompression.EnsureExtracted(new RobloxPlayerData());
         string executablePath = new RobloxPlayerData().ExecutablePath;
         if (File.Exists(executablePath))
         {

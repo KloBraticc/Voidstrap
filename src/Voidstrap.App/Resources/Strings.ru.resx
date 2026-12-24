@@ -11176,4 +11176,13 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>Разрешение {0} не сработало на этом мониторе.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox занимает на диске примерно на треть меньше места. Он по-прежнему открывается сразу, потому что Windows читает уменьшенные файлы напрямую.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Сейчас экономится {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Это работает только на дисках NTFS, а Roblox установлен на диске другого типа.</value>
+  </data>
 </root>

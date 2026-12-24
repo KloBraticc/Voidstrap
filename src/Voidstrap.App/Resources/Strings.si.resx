@@ -10870,4 +10870,13 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} මෙම මොනිටරයේ ක්‍රියා කළේ නැත.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox ඔබේ ධාවකයේ ගන්නා ඉඩ තුනෙන් එකකින් පමණ අඩු කරයි. Windows කුඩා ගොනු කෙලින්ම කියවන නිසා එය තවමත් වහාම විවෘත වේ.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>දැන් {0} ඉතිරි කරයි.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>මෙය ක්‍රියා කරන්නේ NTFS ධාවකවල පමණි, Roblox ස්ථාපනය කර ඇත්තේ වෙනත් වර්ගයක ධාවකයකය.</value>
+  </data>
 </root>

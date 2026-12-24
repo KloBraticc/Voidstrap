@@ -10869,4 +10869,13 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} သည် ဤမော်နီတာတွင် အလုပ်မလုပ်ပါ။</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox သည် သင့်ဒရိုက်ပေါ်တွင် နေရာကို သုံးပုံတစ်ပုံခန့် လျှော့ယူစေသည်။ Windows က သေးငယ်သော ဖိုင်များကို တိုက်ရိုက်ဖတ်သောကြောင့် ချက်ချင်းပွင့်မြဲဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ယခု {0} ချွေတာနေသည်။</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>၎င်းသည် NTFS ဒရိုက်များတွင်သာ အလုပ်လုပ်ပြီး Roblox ကို အခြားအမျိုးအစား ဒရိုက်တွင် ထည့်သွင်းထားသည်။</value>
+  </data>
 </root>

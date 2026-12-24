@@ -10869,4 +10869,13 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} نے اس مانیٹر پر کام نہیں کیا۔</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>اس سے Roblox آپ کی ڈرائیو پر تقریباً ایک تہائی کم جگہ لیتا ہے۔ یہ پھر بھی فوراً کھلتا ہے کیونکہ Windows چھوٹی فائلوں کو براہ راست پڑھتا ہے۔</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ابھی {0} کی بچت ہو رہی ہے۔</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>یہ صرف NTFS ڈرائیوز پر کام کرتا ہے، اور Roblox کسی اور قسم کی ڈرائیو پر انسٹال ہے۔</value>
+  </data>
 </root>

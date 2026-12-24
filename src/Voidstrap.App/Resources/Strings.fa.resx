@@ -11175,4 +11175,13 @@ RiShade فعال شود؟</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} روی این نمایشگر کار نکرد.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>باعث می‌شود Roblox حدود یک‌سوم فضای کمتری روی درایو شما بگیرد. همچنان فوری باز می‌شود، چون Windows فایل‌های کوچک‌تر را مستقیم می‌خواند.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>اکنون {0} صرفه‌جویی می‌کند.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>این فقط روی درایوهای NTFS کار می‌کند و Roblox روی درایوی از نوع دیگر نصب شده است.</value>
+  </data>
 </root>

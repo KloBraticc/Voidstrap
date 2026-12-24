@@ -10872,4 +10872,13 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} энэ дэлгэц дээр ажилласангүй.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox таны диск дээр ойролцоогоор гуравны нэгээр бага зай эзэлнэ. Windows жижигрүүлсэн файлуудыг шууд уншдаг тул тэр даруй нээгдсэн хэвээр байна.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Одоо {0} хэмнэж байна.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Энэ нь зөвхөн NTFS диск дээр ажилладаг бөгөөд Roblox өөр төрлийн диск дээр суулгагдсан байна.</value>
+  </data>
 </root>

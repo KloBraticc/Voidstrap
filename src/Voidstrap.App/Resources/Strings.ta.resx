@@ -10869,4 +10869,13 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} இந்தத் திரையில் வேலை செய்யவில்லை.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>உங்கள் இயக்ககத்தில் Roblox ஏறக்குறைய மூன்றில் ஒரு பங்கு குறைவான இடத்தையே எடுக்கும். Windows சிறிய கோப்புகளை நேரடியாகப் படிப்பதால் அது இப்போதும் உடனே திறக்கும்.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>இப்போது {0} சேமிக்கிறது.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>இது NTFS இயக்ககங்களில் மட்டுமே வேலை செய்யும், Roblox வேறு வகை இயக்ககத்தில் நிறுவப்பட்டுள்ளது.</value>
+  </data>
 </root>

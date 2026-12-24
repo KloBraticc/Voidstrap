@@ -48,7 +48,6 @@ public partial class Bootstrapper
 
     private readonly IAppData AppData;
 
-    private IDisposable? _installLock;
 
     private readonly LaunchMode _launchMode;
     private string _deploymentChannel;
@@ -619,8 +618,6 @@ public partial class Bootstrapper
             AppData.State.VersionGuid = string.Empty;
             App.State.Save();
         }
-        using IDisposable? installLock = await PrepareCompressedInstallAsync();
-        _installLock = installLock;
         if (
             Voidstrap.Utility.Platform.SupportsWindowsClient
             && !await Voidstrap.Utility.Connectivity.IsOnlineAsync(_cancelTokenSource.Token)
@@ -732,13 +729,13 @@ public partial class Bootstrapper
         {
             WindowsRegistry.RegisterPlayer();
         }
+        RobloxInstallCompression.CompressBeforeLaunch(AppData);
         await mutex.ReleaseAsync();
         if (!App.LaunchSettings.NoLaunchFlag.Active && !InstallOnly && !_cancelTokenSource.IsCancellationRequested)
         {
             App.Logger.WriteLine(LOG_IDENT, "Prelaunch preparation completed in " + launchTimer.ElapsedMilliseconds + " ms");
             await StartRoblox(_cancelTokenSource.Token);
         }
-        installLock?.Dispose();
         Dialog?.CloseBootstrapper();
         if (InstallOnly)
         {
@@ -748,56 +745,6 @@ public partial class Bootstrapper
                 && !MustUpgrade
                 && AppData.State.VersionGuid == _latestVersionGuid;
         }
-    }
-
-    private async Task<IDisposable?> PrepareCompressedInstallAsync()
-    {
-        const string LOG_IDENT = "Bootstrapper::PrepareCompressedInstall";
-
-        if (!RobloxInstallCompression.Supported)
-        {
-            return null;
-        }
-        IDisposable? installLock = await RobloxInstallCompression
-            .AcquireLockAsync(TimeSpan.FromMinutes(2), _cancelTokenSource.Token)
-            .ConfigureAwait(false);
-        try
-        {
-            await RobloxInstallCompression.EnsureExtractedAsync(AppData, SetStatus, true, _cancelTokenSource.Token).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException)
-        {
-            installLock?.Dispose();
-            throw;
-        }
-        catch (InsufficientSpaceException ex)
-        {
-            App.Logger.WriteLine(LOG_IDENT, ex.Message);
-            Frontend.ShowMessageBox(ex.Message + ". Free up some space, then launch again.", MessageBoxImage.Exclamation);
-        }
-        catch (Exception ex)
-        {
-            string archive = RobloxInstallCompression.ArchivePathFor(AppData.Directory);
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                "The compressed install could not be unpacked and will be reinstalled: " + ex.Message
-            );
-            try
-            {
-                if (File.Exists(archive))
-                {
-                    File.Delete(archive);
-                }
-            }
-            catch (Exception deleteError) when (deleteError is IOException or UnauthorizedAccessException)
-            {
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "Could not remove the unreadable archive: " + deleteError.Message
-                );
-            }
-        }
-        return installLock;
     }
 
     private static string ReadNewLogText(string path, ref long position)
@@ -1890,7 +1837,6 @@ public partial class Bootstrapper
     {
         const string LOG_IDENT = "Bootstrapper::RunStudioSessionAsync";
 
-        _installLock?.Dispose();
         try
         {
             System.Windows.Application current = System.Windows.Application.Current;
@@ -1934,7 +1880,6 @@ public partial class Bootstrapper
                 await Task.Delay(2000, ct).ConfigureAwait(continueOnCapturedContext: false);
             }
             App.Logger.WriteLine(LOG_IDENT, "Roblox Studio closed, ending background session");
-            await CompressInstallsAfterExitAsync().ConfigureAwait(continueOnCapturedContext: false);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
@@ -1992,7 +1937,6 @@ public partial class Bootstrapper
             _launchMode == LaunchMode.Player
             && Voidstrap.Utility.Platform.SupportsInputHooks
             && (App.Settings?.Prop.SnapTapEnabled ?? false);
-        bool shouldCompressAfterExit = RobloxInstallCompression.Supported && (App.Settings?.Prop.CompressRobloxInstalls ?? false);
         bool shouldManageFullscreen = _launchMode == LaunchMode.Player && Watcher.FullscreenModeActive;
         bool controllerFeedbackSupported = _launchMode == LaunchMode.Player && Voidstrap.Utility.Platform.IsWindows;
         bool shouldManageController = controllerFeedbackSupported && DualSenseFeedback.ReadPresets(App.Settings?.Prop).Enabled;
@@ -2003,7 +1947,6 @@ public partial class Bootstrapper
                 || shouldOptimize
                 || shouldTrackOverlays
                 || shouldKeepSnapTap
-                || shouldCompressAfterExit
                 || shouldManageFullscreen
                 || shouldManageController
                 || CursorManager.OverrideActive
@@ -2154,34 +2097,9 @@ public partial class Bootstrapper
         }
     }
 
-    internal static async Task CompressInstallsAfterExitAsync()
-    {
-        const string LOG_IDENT = "Bootstrapper::CompressInstallsAfterExit";
-
-        if (!RobloxInstallCompression.Supported || !App.Settings.Prop.CompressRobloxInstalls)
-        {
-            return;
-        }
-        using CancellationTokenSource deadline = new(TimeSpan.FromMinutes(10));
-        try
-        {
-            await RobloxInstallCompression.CompressAllAsync(deadline.Token).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException)
-        {
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                "Compression ran out of time and was stopped, the install stays uncompressed"
-            );
-        }
-    }
-
     private void CleanupVersionsFolder()
     {
-        RobloxInstallCompression.DeleteStaleArchives(
-            AppData.VersionsRoot,
-            [App.State.Prop.Player.VersionGuid, App.State.Prop.VngPlayer.VersionGuid, App.State.Prop.Studio.VersionGuid]
-        );
+        LegacyInstallArchives.DeleteLeftovers(AppData.VersionsRoot);
         string[] directories = Directory.GetDirectories(AppData.VersionsRoot);
         bool customRoot = !PathsEqual(AppData.VersionsRoot, Paths.Versions);
         foreach (string text in directories)

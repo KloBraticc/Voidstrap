@@ -11176,4 +11176,13 @@ RiShade inschakelen?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} werkte niet op deze monitor.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Laat Roblox ongeveer een derde minder ruimte op je schijf innemen. Het opent nog steeds meteen, omdat Windows de kleinere bestanden direct leest.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Bespaart nu {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Dit werkt alleen op NTFS-schijven en Roblox is op een ander type schijf geïnstalleerd.</value>
+  </data>
 </root>

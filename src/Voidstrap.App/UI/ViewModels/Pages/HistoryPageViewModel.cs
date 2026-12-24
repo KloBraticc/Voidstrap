@@ -400,7 +400,6 @@ internal sealed class HistoryPageViewModel : NotifyPropertyChangedViewModel
             }
             else
             {
-                Voidstrap.Utility.RobloxInstallCompression.EnsureExtracted(new RobloxPlayerData());
                 string executablePath = new RobloxPlayerData().ExecutablePath;
                 ProcessStartInfo startInfo = new ProcessStartInfo
                 {

@@ -11176,4 +11176,13 @@ Omogućiti RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} nije radila na ovom monitoru.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox zauzima otprilike trećinu manje prostora na tvom disku. I dalje se otvara odmah jer Windows izravno čita manje datoteke.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Trenutačno štedi {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ovo radi samo na NTFS diskovima, a Roblox je instaliran na disku druge vrste.</value>
+  </data>
 </root>

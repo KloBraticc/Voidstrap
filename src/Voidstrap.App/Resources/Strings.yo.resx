@@ -10865,4 +10865,13 @@ Apeere:
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} kò ṣiṣẹ́ lórí ìbòjú yìí.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Ó ń jẹ́ kí Roblox gba nǹkan bí ìdá kan nínú mẹ́ta àyè tó dín kù lórí dírafù rẹ. Ó ṣì ń ṣí lẹ́sẹ̀kẹsẹ̀, nítorí Windows ń ka àwọn fáìlì tó kéré náà tààrà.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Ó ń fi {0} pamọ́ báyìí.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Èyí ń ṣiṣẹ́ lórí dírafù NTFS nìkan, a sì fi Roblox sórí dírafù irú mìíràn.</value>
+  </data>
 </root>

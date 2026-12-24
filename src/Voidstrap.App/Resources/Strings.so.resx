@@ -10866,4 +10866,13 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} kama shaqayn shaashaddan.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Waxay ka dhigtaa Roblox inuu qaato qiyaastii saddex meelood meel ka yar booska darawalkaaga. Weli isla markiiba wuu furmaa, sababtoo ah Windows si toos ah ayay u akhridaa faylasha yar.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Hadda waxay badbaadinaysaa {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tani waxay ka shaqaysaa oo keliya darawallada NTFS, Roblox-na wuxuu ku rakiban yahay darawal nooc kale ah.</value>
+  </data>
 </root>

@@ -10869,4 +10869,13 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} ఈ మానిటర్‌లో పని చేయలేదు.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>మీ డ్రైవ్‌లో Roblox దాదాపు మూడో వంతు తక్కువ స్థలం తీసుకుంటుంది. Windows చిన్న ఫైళ్లను నేరుగా చదువుతుంది కాబట్టి అది ఇప్పటికీ వెంటనే తెరుచుకుంటుంది.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ఇప్పుడు {0} ఆదా అవుతోంది.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>ఇది NTFS డ్రైవ్‌లలో మాత్రమే పని చేస్తుంది, Roblox వేరే రకం డ్రైవ్‌లో ఇన్‌స్టాల్ అయి ఉంది.</value>
+  </data>
 </root>

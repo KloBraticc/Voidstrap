@@ -11175,4 +11175,13 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} не спрацювала на цьому моніторі.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox займає на диску приблизно на третину менше місця. Він так само відкривається одразу, бо Windows читає зменшені файли напряму.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Зараз заощаджує {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Це працює лише на дисках NTFS, а Roblox встановлено на диску іншого типу.</value>
+  </data>
 </root>

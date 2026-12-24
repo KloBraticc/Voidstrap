@@ -10872,4 +10872,13 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} није радила на овом монитору.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox заузима отприлике трећину мање простора на диску. И даље се отвара одмах јер Windows директно чита мање датотеке.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Тренутно штеди {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ово ради само на NTFS дисковима, а Roblox је инсталиран на диску друге врсте.</value>
+  </data>
 </root>

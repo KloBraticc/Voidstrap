@@ -10864,4 +10864,13 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>Tsy nandeha tamin'ity efijery ity ny {0}.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Mampihena ny toerana alain'i Roblox amin'ny kapilanao ho latsaka ampahatelony eo ho eo. Mbola misokatra avy hatrany izy, satria mamaky mivantana ireo rakitra kely kokoa ny Windows.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Mitsitsy {0} izao.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Amin'ny kapila NTFS ihany no mandeha ity, ary amin'ny kapila karazany hafa no misy an'i Roblox.</value>
+  </data>
 </root>

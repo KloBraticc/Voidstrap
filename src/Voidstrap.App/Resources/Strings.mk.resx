@@ -10870,4 +10870,13 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} не работеше на овој монитор.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox зафаќа околу една третина помалку простор на дискот. И понатаму се отвора веднаш, бидејќи Windows директно ги чита помалите датотеки.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Моментално заштедува {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ова работи само на NTFS дискови, а Roblox е инсталиран на диск од друг тип.</value>
+  </data>
 </root>

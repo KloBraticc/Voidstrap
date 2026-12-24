@@ -10869,4 +10869,13 @@ Aktiveer RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} het nie op hierdie monitor gewerk nie.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Laat Roblox omtrent 'n derde minder spasie op jou skyf gebruik. Dit maak steeds dadelik oop, want Windows lees die kleiner lêers direk.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Bespaar tans {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Dit werk net op NTFS-skywe, en Roblox is op 'n ander soort skyf geïnstalleer.</value>
+  </data>
 </root>

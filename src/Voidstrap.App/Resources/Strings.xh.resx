@@ -10869,4 +10869,13 @@ Vula i-RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>I-{0} ayisebenzanga kwesi skrini.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Yenza iRoblox ithathe malunga nesinye kwisithathu esingaphantsi kwendawo kwidrive yakho. Isavuleka ngoko nangoko, kuba iWindows ifunda iifayile ezincinci ngokuthe ngqo.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Yonga i-{0} ngoku.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Oku kusebenza kuphela kwiidrive ze-NTFS, kwaye iRoblox ifakwe kwidrive yolunye uhlobo.</value>
+  </data>
 </root>

@@ -10871,4 +10871,13 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} дар ин монитор кор накард.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox дар диски шумо тақрибан аз се як ҳисса камтар ҷой мегирад. Он ҳамоно фавран кушода мешавад, зеро Windows файлҳои хурдтарро бевосита мехонад.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Ҳоло {0} сарфа мекунад.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ин танҳо дар дискҳои NTFS кор мекунад ва Roblox дар диски навъи дигар насб шудааст.</value>
+  </data>
 </root>

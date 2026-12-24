@@ -10870,4 +10870,13 @@ Zapnúť RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>Rozlíšenie {0} na tomto monitore nefungovalo.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox zaberie na disku asi o tretinu menej miesta. Stále sa otvára hneď, pretože Windows číta zmenšené súbory priamo.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Práve šetrí {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Funguje to iba na diskoch NTFS a Roblox je nainštalovaný na disku iného typu.</value>
+  </data>
 </root>

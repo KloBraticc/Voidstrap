@@ -10864,4 +10864,13 @@ A kunna RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} bai yi aiki a wannan allon ba.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Yana sa Roblox ya ɗauki kusan kashi ɗaya cikin uku ƙasa na sarari a faifanka. Har yanzu yana buɗewa nan take, domin Windows yana karanta ƙananan fayilolin kai tsaye.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Yana adana {0} yanzu.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Wannan yana aiki ne kawai a faifan NTFS, kuma an shigar da Roblox a wani nau'in faifai.</value>
+  </data>
 </root>

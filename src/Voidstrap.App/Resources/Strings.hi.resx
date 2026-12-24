@@ -10870,4 +10870,13 @@ RiShade चालू करें?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} इस मॉनिटर पर काम नहीं किया।</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>इससे Roblox आपकी ड्राइव पर लगभग एक तिहाई कम जगह लेता है। यह फिर भी तुरंत खुलता है, क्योंकि Windows छोटी फ़ाइलों को सीधे पढ़ता है।</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>अभी {0} की बचत हो रही है।</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>यह केवल NTFS ड्राइव पर काम करता है, और Roblox किसी दूसरे प्रकार की ड्राइव पर इंस्टॉल है।</value>
+  </data>
 </root>

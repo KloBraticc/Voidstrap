@@ -10869,4 +10869,13 @@ Ekzemplo:
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} ne funkciis sur ĉi tiu ekrano.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox okupas ĉirkaŭ trionon malpli da spaco sur via disko. Ĝi ankoraŭ malfermiĝas tuj, ĉar Windows legas la pli malgrandajn dosierojn rekte.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Nun ŝparas {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tio funkcias nur sur NTFS-diskoj, kaj Roblox estas instalita sur disko de alia speco.</value>
+  </data>
 </root>

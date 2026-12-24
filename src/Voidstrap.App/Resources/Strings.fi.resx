@@ -11175,4 +11175,13 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} ei toiminut tällä näytöllä.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox vie asemallasi noin kolmanneksen vähemmän tilaa. Se avautuu silti heti, koska Windows lukee pienemmät tiedostot suoraan.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Säästää juuri nyt {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tämä toimii vain NTFS-asemilla, ja Roblox on asennettu toisentyyppiselle asemalle.</value>
+  </data>
 </root>

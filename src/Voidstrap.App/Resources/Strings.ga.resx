@@ -10870,4 +10870,13 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>Níor oibrigh {0} ar an monatóir seo.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Glacann Roblox thart ar an tríú cuid níos lú spáis ar do thiomántán. Osclaíonn sé láithreach fós, mar léann Windows na comhaid níos lú go díreach.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Ag sábháil {0} faoi láthair.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ní oibríonn sé seo ach ar thiomántáin NTFS, agus tá Roblox suiteáilte ar thiomántán de chineál eile.</value>
+  </data>
 </root>

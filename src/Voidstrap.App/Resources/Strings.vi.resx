@@ -11175,4 +11175,13 @@ Bật RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} không hoạt động trên màn hình này.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Giúp Roblox chiếm ít hơn khoảng một phần ba dung lượng trên ổ đĩa của bạn. Roblox vẫn mở ngay lập tức vì Windows đọc trực tiếp các tệp đã thu nhỏ.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Hiện đang tiết kiệm {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tính năng này chỉ hoạt động trên ổ đĩa NTFS, còn Roblox được cài trên ổ đĩa loại khác.</value>
+  </data>
 </root>

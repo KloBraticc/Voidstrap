@@ -11174,4 +11174,13 @@ I-enable ang RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>Hindi gumana ang {0} sa monitor na ito.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Pinapaliit nito nang halos sangkatlo ang espasyong kinukuha ng Roblox sa drive mo. Agad pa rin itong bumubukas dahil direktang binabasa ng Windows ang mas maliliit na file.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Nakakatipid ng {0} ngayon.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Gumagana lang ito sa mga NTFS drive, at naka-install ang Roblox sa ibang uri ng drive.</value>
+  </data>
 </root>

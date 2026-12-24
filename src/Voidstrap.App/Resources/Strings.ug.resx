@@ -10869,4 +10869,13 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} بۇ ئېكراندا ئىشلىمىدى.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox نىڭ دىسكىڭىزدا ئىگىلەيدىغان بوشلۇقىنى تەخمىنەن ئۈچتىن بىر ئازايتىدۇ. Windows كىچىكلىتىلگەن ھۆججەتلەرنى بىۋاسىتە ئوقۇيدىغان بولغاچقا، ئۇ يەنىلا دەرھال ئېچىلىدۇ.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ھازىر {0} تېجەۋاتىدۇ.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>بۇ پەقەت NTFS دىسكىلاردىلا ئىشلەيدۇ، Roblox بولسا باشقا تىپتىكى دىسكىغا قاچىلانغان.</value>
+  </data>
 </root>

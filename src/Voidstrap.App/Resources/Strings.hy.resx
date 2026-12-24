@@ -10870,4 +10870,13 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} լուծաչափը չաշխատեց այս մոնիտորի վրա։</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox-ը սկավառակի վրա մոտ մեկ երրորդով քիչ տեղ է զբաղեցնում։ Այն դեռ անմիջապես է բացվում, քանի որ Windows-ը փոքրացված ֆայլերն ուղղակիորեն է կարդում։</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Այս պահին խնայում է {0}։</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Սա աշխատում է միայն NTFS սկավառակների վրա, իսկ Roblox-ը տեղադրված է այլ տեսակի սկավառակի վրա։</value>
+  </data>
 </root>

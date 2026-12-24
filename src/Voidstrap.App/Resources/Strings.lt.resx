@@ -11176,4 +11176,13 @@ Pavyzdys:
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} šiame monitoriuje neveikė.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diske užima maždaug trečdaliu mažiau vietos. Jis vis tiek atsidaro iškart, nes Windows sumažintus failus skaito tiesiogiai.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Šiuo metu sutaupo {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tai veikia tik NTFS diskuose, o Roblox įdiegtas kito tipo diske.</value>
+  </data>
 </root>

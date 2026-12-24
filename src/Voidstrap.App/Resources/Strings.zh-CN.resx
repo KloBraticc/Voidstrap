@@ -11175,4 +11175,13 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} 无法在此显示器上使用。</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>让 Roblox 占用的磁盘空间减少约三分之一。Windows 会直接读取压缩后的文件，因此它仍然可以立即打开。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>目前已节省 {0}。</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>此功能仅适用于 NTFS 驱动器，而 Roblox 安装在其他类型的驱动器上。</value>
+  </data>
 </root>

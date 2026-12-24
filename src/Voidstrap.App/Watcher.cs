@@ -1042,7 +1042,6 @@ public partial class Watcher : IDisposable
         }
         ReopenSettingsForTestMode();
         ReopenHomeAfterRobloxCloses();
-        await Bootstrapper.CompressInstallsAfterExitAsync().ConfigureAwait(false);
     }
 
     private static bool AnotherRobloxRunning(int exitedProcessId)

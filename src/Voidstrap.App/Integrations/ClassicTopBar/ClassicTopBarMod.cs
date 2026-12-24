@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Voidstrap.AppData;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.CommunityMods;
 using Voidstrap.Utility;
@@ -455,7 +456,7 @@ internal static partial class ClassicTopBarMod
     {
         try
         {
-            string? player = RobloxInstallCompression.PlayerFolder();
+            string? player = RobloxPlayerData.InstalledFolder();
             if (player != null && File.Exists(Path.Combine(player, "RobloxPlayerBeta.exe")))
             {
                 return player;

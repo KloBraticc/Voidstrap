@@ -10869,4 +10869,13 @@ RiShade ይንቃ?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} በዚህ ሞኒተር ላይ አልሰራም።</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox በዲስክዎ ላይ የሚይዘውን ቦታ በሲሶ ያህል ይቀንሳል። Windows ትንንሾቹን ፋይሎች በቀጥታ ስለሚያነብ አሁንም ወዲያውኑ ይከፈታል።</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>አሁን {0} እየቆጠበ ነው።</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>ይህ የሚሠራው በNTFS ዲስኮች ላይ ብቻ ሲሆን Roblox የተጫነው በሌላ ዓይነት ዲስክ ላይ ነው።</value>
+  </data>
 </root>

@@ -10870,4 +10870,13 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} ໃຊ້ບໍ່ໄດ້ກັບຈໍນີ້.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>ເຮັດໃຫ້ Roblox ໃຊ້ພື້ນທີ່ໃນໄດຣຟ໌ຂອງທ່ານໜ້ອຍລົງປະມານໜຶ່ງສ່ວນສາມ. ມັນຍັງເປີດໄດ້ທັນທີ ເພາະ Windows ອ່ານໄຟລ໌ທີ່ນ້ອຍລົງໂດຍກົງ.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ກຳລັງປະຢັດ {0} ໃນຕອນນີ້.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>ອັນນີ້ໃຊ້ໄດ້ກັບໄດຣຟ໌ NTFS ເທົ່ານັ້ນ ແລະ Roblox ຕິດຕັ້ງຢູ່ໃນໄດຣຟ໌ປະເພດອື່ນ.</value>
+  </data>
 </root>

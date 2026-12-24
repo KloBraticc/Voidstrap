@@ -510,9 +510,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             if (App.Settings.Prop.StaticDirectory == value)
                 return;
-            App.Settings.Prop.StaticDirectory = !value;
-            foreach (Voidstrap.AppData.IAppData install in RobloxInstallCompression.Installs())
-                RobloxInstallCompression.EnsureExtracted(install);
             App.Settings.Prop.StaticDirectory = value;
             new Voidstrap.AppData.RobloxPlayerData().TryMigrateInstallDirectory(value);
             new Voidstrap.AppData.RobloxStudioData().TryMigrateInstallDirectory(value);
@@ -595,137 +592,12 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
                 );
             return;
         }
-        if (enabled)
-            await Task.Run(() => RobloxInstallCompression.EnsureExtracted(new Voidstrap.AppData.RobloxPlayerData())).ConfigureAwait(true);
         WindowsRegistry.RegisterPlayer();
         if (enabled && WindowsRegistry.DirectPlayerExecutable() == null)
             Frontend.ShowMessageBox(
                 "Roblox is not installed yet. Launch it once through Voidstrap, after that it opens without Voidstrap.",
                 MessageBoxImage.Information
             );
-    }
-
-    private static CancellationTokenSource? _compressionCancellation;
-
-    private static int _compressionCard;
-
-    public bool CompressRobloxInstalls
-    {
-        get { return App.Settings.Prop.CompressRobloxInstalls; }
-        set
-        {
-            if (App.Settings.Prop.CompressRobloxInstalls == value)
-            {
-                return;
-            }
-            App.Settings.Prop.CompressRobloxInstalls = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(CompressRobloxInstalls));
-            _ = ApplyInstallCompressionAsync(value);
-        }
-    }
-
-    private async Task ApplyInstallCompressionAsync(bool compress)
-    {
-        if (compress)
-            RobloxInstallCompression.ReleaseInUseHold();
-        if (
-            await RunInstallCompressionAsync(compress, true, CancellationToken.None).ConfigureAwait(true)
-            || App.Settings.Prop.CompressRobloxInstalls != compress
-        )
-            return;
-        App.Settings.Prop.CompressRobloxInstalls = !compress;
-        App.Settings.SaveDeferred();
-        OnPropertyChanged(nameof(CompressRobloxInstalls));
-    }
-
-    internal static async Task<bool> RunInstallCompressionAsync(bool compress, bool announceIdle, CancellationToken lifetime)
-    {
-        CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(lifetime);
-        CancelQuietly(Interlocked.Exchange(ref _compressionCancellation, cancellation));
-        Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.RegisterCancelAction(CancelInstallCompression);
-        bool worked = false;
-        void Report(string title, double fraction)
-        {
-            worked = true;
-            Interlocked.Increment(ref _compressionCard);
-            Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.ReportProgress(title, fraction, true);
-        }
-        string? outcome = null;
-        bool cancelled = false;
-        try
-        {
-            CancellationToken token = cancellation.Token;
-            if (compress)
-                await Task.Run(() => RobloxInstallCompression.CompressAllAsync(token, Report), token).ConfigureAwait(true);
-            else
-                await Task.Run(() => RobloxInstallCompression.ExtractAllAsync(token, Report), token).ConfigureAwait(true);
-            if (worked || announceIdle)
-                outcome = DescribeInstallCompression(compress);
-        }
-        catch (OperationCanceledException)
-        {
-            cancelled = true;
-            outcome = compress
-                ? "Compression was cancelled, Roblox stays uncompressed."
-                : "Unpacking was cancelled, the rest unpacks when you launch Roblox.";
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("ChannelViewModel::InstallCompression", ex.Message);
-            outcome = "Could not finish: " + ex.Message;
-        }
-        finally
-        {
-            Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.UnregisterCancelAction(CancelInstallCompression);
-        }
-        bool superseded = Interlocked.CompareExchange(ref _compressionCancellation, null, cancellation) != cancellation;
-        cancellation.Dispose();
-        if (superseded || lifetime.IsCancellationRequested)
-            return true;
-        if (outcome != null)
-            ShowInstallCompressionOutcome(outcome);
-        return !cancelled;
-    }
-
-    private static void CancelInstallCompression()
-    {
-        CancelQuietly(Volatile.Read(ref _compressionCancellation));
-    }
-
-    private static void CancelQuietly(CancellationTokenSource? cancellation)
-    {
-        try
-        {
-            cancellation?.Cancel();
-        }
-        catch (ObjectDisposedException) { }
-    }
-
-    private static void ShowInstallCompressionOutcome(string message)
-    {
-        int generation = Interlocked.Increment(ref _compressionCard);
-        Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.ReportProgress(message, 1.0, true);
-        _ = HideInstallCompressionCardAsync(generation);
-    }
-
-    private static async Task HideInstallCompressionCardAsync(int generation)
-    {
-        await Task.Delay(6000).ConfigureAwait(false);
-        if (Volatile.Read(ref _compressionCard) == generation)
-            Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.ReportProgress("", -1.0, false);
-    }
-
-    private static string DescribeInstallCompression(bool compress)
-    {
-        List<string> compressed = RobloxInstallCompression
-            .Installs()
-            .Where(RobloxInstallCompression.IsCompressed)
-            .Select(d => d.ProductName)
-            .ToList();
-        if (compressed.Count > 0)
-            return "Compressed: " + string.Join(", ", compressed) + ". Each one unpacks automatically when you launch it.";
-        return compress ? "Nothing to compress right now. Roblox gets compressed after it closes." : "Roblox is fully unpacked.";
     }
 
     public string ViewChannel
@@ -978,6 +850,8 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         LoadDisplays();
         WatchDisplays(true);
         StartInGameResolution();
+        if (CompressRobloxInstalls)
+            RunSafeAsync(RefreshInstallCompressionAsync);
         RunSafeAsync(() => LoadNetworkStreamingStateAsync(_lifetimeCts.SafeToken()));
         PriorityOptions = new ObservableCollection<string> { "High", "Above Normal", "Normal", "Below Normal", "Low" };
         _selectedPriority = NormalizePriority(App.Settings.Prop.PriorityLimit);

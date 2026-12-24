@@ -822,7 +822,6 @@ public sealed class ServerMatchmaker : IDisposable
         {
             try
             {
-                Voidstrap.Utility.RobloxInstallCompression.EnsureExtracted(new RobloxPlayerData());
                 string playerPath = new RobloxPlayerData().ExecutablePath;
                 ProcessStartInfo startInfo = new ProcessStartInfo
                 {

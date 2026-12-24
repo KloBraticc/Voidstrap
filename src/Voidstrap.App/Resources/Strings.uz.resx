@@ -10871,4 +10871,13 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} bu monitorda ishlamadi.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diskingizda taxminan uchdan bir kam joy egallaydi. Windows kichraytirilgan fayllarni bevosita o‘qigani uchun u avvalgidek darhol ochiladi.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Hozir {0} tejalmoqda.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Bu faqat NTFS disklarda ishlaydi, Roblox esa boshqa turdagi diskka o‘rnatilgan.</value>
+  </data>
 </root>

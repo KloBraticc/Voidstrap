@@ -10869,4 +10869,13 @@ Galluogi RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>Ni weithiodd {0} ar y monitor hwn.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Yn gwneud i Roblox gymryd tua thraean yn llai o le ar eich gyriant. Mae'n dal i agor ar unwaith, gan fod Windows yn darllen y ffeiliau llai yn uniongyrchol.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Yn arbed {0} ar hyn o bryd.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Dim ond ar yriannau NTFS y mae hyn yn gweithio, ac mae Roblox wedi'i osod ar yriant o fath arall.</value>
+  </data>
 </root>

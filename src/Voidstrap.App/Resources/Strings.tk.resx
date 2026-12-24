@@ -10869,4 +10869,13 @@ RiShade açylsynmy?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} bu monitorda işlemedi.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diskiňizde takmynan üçden bir az ýer tutýar. Windows kiçeldilen faýllary göni okaýandygy üçin ol öňküsi ýaly derrew açylýar.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Häzir {0} tygşytlaýar.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Bu diňe NTFS disklerinde işleýär, Roblox bolsa başga görnüşli diskde gurnalan.</value>
+  </data>
 </root>

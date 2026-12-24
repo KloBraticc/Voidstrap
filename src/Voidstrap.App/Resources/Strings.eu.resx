@@ -10869,4 +10869,13 @@ RiShade gaitu?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} ez dabil monitore honetan.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Robloxek heren bat leku gutxiago hartzen du zure unitatean. Berehala irekitzen da hala ere, Windowsek fitxategi txikiagoak zuzenean irakurtzen dituelako.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Orain {0} aurrezten ari da.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>NTFS unitateetan bakarrik dabil, eta Roblox beste mota bateko unitate batean dago instalatuta.</value>
+  </data>
 </root>

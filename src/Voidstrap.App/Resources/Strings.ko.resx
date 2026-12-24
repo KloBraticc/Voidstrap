@@ -11176,4 +11176,13 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} 해상도가 이 모니터에서 작동하지 않았습니다.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox가 드라이브에서 차지하는 공간을 약 3분의 1 줄입니다. Windows가 작아진 파일을 직접 읽기 때문에 여전히 바로 열립니다.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>현재 {0} 절약 중입니다.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>이 기능은 NTFS 드라이브에서만 작동하며, Roblox는 다른 형식의 드라이브에 설치되어 있습니다.</value>
+  </data>
 </root>

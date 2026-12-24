@@ -10869,4 +10869,13 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} не спрацавала на гэтым маніторы.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox займае на дыску прыкладна на траціну менш месца. Ён па-ранейшаму адкрываецца адразу, бо Windows чытае меншыя файлы напрамую.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Зараз эканоміцца {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Гэта працуе толькі на дысках NTFS, а Roblox усталяваны на дыску іншага тыпу.</value>
+  </data>
 </root>

@@ -11176,4 +11176,13 @@ Ativar o RiShade?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} não funcionou neste monitor.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Faz o Roblox ocupar cerca de um terço a menos de espaço na sua unidade. Ele continua abrindo na hora, porque o Windows lê os arquivos menores diretamente.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Economizando {0} agora.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Isso só funciona em unidades NTFS, e o Roblox está instalado em uma unidade de outro tipo.</value>
+  </data>
 </root>

@@ -10871,4 +10871,13 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} bu monitorda işləmədi.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diskinizdə təxminən üçdə bir az yer tutur. Windows kiçildilmiş faylları birbaşa oxuduğu üçün yenə də dərhal açılır.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Hazırda {0} qənaət edilir.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Bu yalnız NTFS disklərdə işləyir, Roblox isə başqa növ diskdə quraşdırılıb.</value>
+  </data>
 </root>

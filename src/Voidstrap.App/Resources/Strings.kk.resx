@@ -10872,4 +10872,13 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} бұл мониторда жұмыс істемеді.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox дискіңізде шамамен үштен бірге аз орын алады. Windows кішірейтілген файлдарды тікелей оқитындықтан, ол бұрынғыдай бірден ашылады.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Қазір {0} үнемделуде.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Бұл тек NTFS дискілерінде жұмыс істейді, ал Roblox басқа түрдегі дискіге орнатылған.</value>
+  </data>
 </root>

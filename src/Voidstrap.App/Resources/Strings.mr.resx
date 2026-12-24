@@ -10870,4 +10870,13 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
     <value>{0} या मॉनिटरवर चालले नाही.</value>
   </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>यामुळे Roblox तुमच्या ड्राइव्हवर सुमारे एक तृतीयांश कमी जागा घेते. Windows लहान फाइल्स थेट वाचत असल्याने ते अजूनही लगेच उघडते.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>सध्या {0} ची बचत होत आहे.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>हे फक्त NTFS ड्राइव्हवर चालते, आणि Roblox दुसऱ्या प्रकारच्या ड्राइव्हवर इंस्टॉल आहे.</value>
+  </data>
 </root>
