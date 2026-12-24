@@ -317,7 +317,6 @@ internal static class LinuxWindowUpdatePump
 				OnRenderWakeupOnDispatcher();
 				return;
 			}
-			
 			if (!_window.Dispatcher.HasShutdownStarted && Interlocked.Exchange(ref _wakeupQueued, 1) == 0)
 				_window.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(FlushRenderWakeup));
 		}
