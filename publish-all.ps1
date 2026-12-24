@@ -1271,10 +1271,12 @@ function Invoke-WindowsLauncherBuild {
 
     $env:VOIDSTRAP_LAUNCHER_PAYLOAD = $payload
     $env:VOIDSTRAP_VERSION = Get-VoidstrapVersion
+    Push-Location -LiteralPath (Join-Path $Root 'native/voidlauncher')
     try {
-        & $cargo build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path (Join-Path $Root 'native/voidlauncher/Cargo.toml') --target-dir $targetDir
+        & $cargo build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir $targetDir
         if ($LASTEXITCODE -ne 0) { throw "cargo exited with code $LASTEXITCODE" }
     } finally {
+        Pop-Location
         Remove-Item Env:VOIDSTRAP_LAUNCHER_PAYLOAD -ErrorAction SilentlyContinue
         Remove-Item Env:VOIDSTRAP_VERSION -ErrorAction SilentlyContinue
     }

@@ -361,10 +361,11 @@
 		<VoidImageDll>$(VoidImageTargetDir)/x86_64-pc-windows-msvc/release/voidimage.dll</VoidImageDll>
 		<VoidImageCargo Condition="Exists('$(USERPROFILE)/.cargo/bin/cargo.exe')">$(USERPROFILE)/.cargo/bin/cargo.exe</VoidImageCargo>
 		<VoidImageCargo Condition="'$(VoidImageCargo)' == ''">cargo</VoidImageCargo>
+		<VoidCargoConfig>$(MSBuildThisFileDirectory)../../native/.cargo/config.toml</VoidCargoConfig>
 	</PropertyGroup>
 
-	<Target Name="BuildVoidImage" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidImageCrate)/Cargo.toml')" Inputs="$(VoidImageCrate)/Cargo.toml;$(VoidImageCrate)/Cargo.lock;@(VoidImageSources)" Outputs="$(VoidImageDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path &quot;$(VoidImageCrate)/Cargo.toml&quot; --target-dir &quot;$(VoidImageTargetDir)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	<Target Name="BuildVoidImage" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidImageCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidImageCrate)/Cargo.toml;$(VoidImageCrate)/Cargo.lock;@(VoidImageSources)" Outputs="$(VoidImageDll)">
+		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidImageTargetDir)&quot;" WorkingDirectory="$(VoidImageCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 	</Target>
 
 	<ItemGroup>
@@ -387,8 +388,8 @@
 		<VoidPacerSources Include="$(MSBuildThisFileDirectory)../../native/framepacer/src/**/*.rs" />
 	</ItemGroup>
 
-	<Target Name="BuildVoidPacer" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidPacerCrate)/Cargo.toml')" Inputs="$(VoidPacerCrate)/Cargo.toml;$(VoidPacerCrate)/Cargo.lock;@(VoidPacerSources)" Outputs="$(VoidPacerDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path &quot;$(VoidPacerCrate)/Cargo.toml&quot; --target-dir &quot;$(VoidPacerTargetDir)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	<Target Name="BuildVoidPacer" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidPacerCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidPacerCrate)/Cargo.toml;$(VoidPacerCrate)/Cargo.lock;@(VoidPacerSources)" Outputs="$(VoidPacerDll)">
+		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidPacerTargetDir)&quot;" WorkingDirectory="$(VoidPacerCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 	</Target>
 
 	<Target Name="RequireVoidPacer" AfterTargets="BuildVoidPacer" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And '$(Configuration)' == 'Release' And '$(VoidstrapAllowMissingPacer)' != 'true'">
@@ -411,8 +412,8 @@
 		<VoidClipSources Include="$(MSBuildThisFileDirectory)../../native/voidclip/src/**/*.rs" />
 	</ItemGroup>
 
-	<Target Name="BuildVoidClip" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidClipCrate)/Cargo.toml')" Inputs="$(VoidClipCrate)/Cargo.toml;$(VoidClipCrate)/Cargo.lock;@(VoidClipSources)" Outputs="$(VoidClipDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path &quot;$(VoidClipCrate)/Cargo.toml&quot; --target-dir &quot;$(VoidClipTargetDir)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	<Target Name="BuildVoidClip" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidClipCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidClipCrate)/Cargo.toml;$(VoidClipCrate)/Cargo.lock;@(VoidClipSources)" Outputs="$(VoidClipDll)">
+		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidClipTargetDir)&quot;" WorkingDirectory="$(VoidClipCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 	</Target>
 
 	<Target Name="IncludeVoidClip" AfterTargets="BuildVoidClip" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidClipDll)')">
@@ -431,8 +432,8 @@
 		<VoidPkgSources Include="$(MSBuildThisFileDirectory)../../native/voidpkg/src/**/*.rs" />
 	</ItemGroup>
 
-	<Target Name="BuildVoidPkg" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidPkgCrate)/Cargo.toml')" Inputs="$(VoidPkgCrate)/Cargo.toml;$(VoidPkgCrate)/Cargo.lock;@(VoidPkgSources)" Outputs="$(VoidPkgDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path &quot;$(VoidPkgCrate)/Cargo.toml&quot; --target-dir &quot;$(VoidPkgTargetDir)&quot;" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	<Target Name="BuildVoidPkg" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidPkgCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidPkgCrate)/Cargo.toml;$(VoidPkgCrate)/Cargo.lock;@(VoidPkgSources)" Outputs="$(VoidPkgDll)">
+		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidPkgTargetDir)&quot;" WorkingDirectory="$(VoidPkgCrate)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 		<Error Condition="!Exists('$(VoidPkgDll)')" Text="The package extraction library voidpkg.dll could not be built. Install Rust with the x86_64-pc-windows-msvc target." />
 	</Target>
 
@@ -452,8 +453,8 @@
 		<VoidRpcSources Include="$(MSBuildThisFileDirectory)../../native/voidrpc/src/**/*.rs" />
 	</ItemGroup>
 
-	<Target Name="BuildVoidRpc" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidRpcCrate)/Cargo.toml')" Inputs="$(VoidRpcCrate)/Cargo.toml;$(VoidRpcCrate)/Cargo.lock;@(VoidRpcSources)" Outputs="$(VoidRpcDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path &quot;$(VoidRpcCrate)/Cargo.toml&quot; --target-dir &quot;$(VoidRpcTargetDir)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	<Target Name="BuildVoidRpc" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidRpcCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidRpcCrate)/Cargo.toml;$(VoidRpcCrate)/Cargo.lock;@(VoidRpcSources)" Outputs="$(VoidRpcDll)">
+		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidRpcTargetDir)&quot;" WorkingDirectory="$(VoidRpcCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 	</Target>
 
 	<Target Name="IncludeVoidRpc" AfterTargets="BuildVoidRpc" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidRpcDll)')">
@@ -472,8 +473,8 @@
 		<VoidLogSources Include="$(MSBuildThisFileDirectory)../../native/voidlog/src/**/*.rs" />
 	</ItemGroup>
 
-	<Target Name="BuildVoidLog" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidLogCrate)/Cargo.toml')" Inputs="$(VoidLogCrate)/Cargo.toml;$(VoidLogCrate)/Cargo.lock;@(VoidLogSources)" Outputs="$(VoidLogDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path &quot;$(VoidLogCrate)/Cargo.toml&quot; --target-dir &quot;$(VoidLogTargetDir)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	<Target Name="BuildVoidLog" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidLogCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidLogCrate)/Cargo.toml;$(VoidLogCrate)/Cargo.lock;@(VoidLogSources)" Outputs="$(VoidLogDll)">
+		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidLogTargetDir)&quot;" WorkingDirectory="$(VoidLogCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 	</Target>
 
 	<Target Name="IncludeVoidLog" AfterTargets="BuildVoidLog" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidLogDll)')">
@@ -492,8 +493,8 @@
 		<VoidStateSources Include="$(MSBuildThisFileDirectory)../../native/voidstate/src/**/*.rs" />
 	</ItemGroup>
 
-	<Target Name="BuildVoidState" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidStateCrate)/Cargo.toml')" Inputs="$(VoidStateCrate)/Cargo.toml;$(VoidStateCrate)/Cargo.lock;@(VoidStateSources)" Outputs="$(VoidStateDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --manifest-path &quot;$(VoidStateCrate)/Cargo.toml&quot; --target-dir &quot;$(VoidStateTargetDir)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	<Target Name="BuildVoidState" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidStateCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidStateCrate)/Cargo.toml;$(VoidStateCrate)/Cargo.lock;@(VoidStateSources)" Outputs="$(VoidStateDll)">
+		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidStateTargetDir)&quot;" WorkingDirectory="$(VoidStateCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
 	</Target>
 
 	<Target Name="IncludeVoidState" AfterTargets="BuildVoidState" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidStateDll)')">
