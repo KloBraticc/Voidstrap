@@ -16,6 +16,8 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class IntegrationsPage : UiPage
 {
+    private const double NarrowChecksWidth = 560;
+
     private readonly IntegrationsViewModel _viewModel;
     private Window? _ownerWindow;
     private bool _runtimeEventsSubscribed;
@@ -32,6 +34,11 @@ public partial class IntegrationsPage : UiPage
         UpdateRuntimeTabs();
         Loaded += OnPageLoaded;
         Unloaded += OnPageUnloaded;
+    }
+
+    private void RpcChecks_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        RpcChecks.Columns = e.NewSize.Width < NarrowChecksWidth ? 2 : 4;
     }
 
     internal void SelectRuntimeTab(bool? useRosemary = null)

@@ -120,20 +120,37 @@
               </StackPanel>
             </HeaderedContentControl.Header>
             <StackPanel>
-              <WrapPanel IsEnabled="{Binding ActivityTrackingEnabled, Mode=OneWay}">
-                <CheckBox MinWidth="170" Margin="0,0,12,6" Content="{resources:Loc Ui_Integrations_GameName}" IsChecked="{Binding GameNameChecked, Mode=TwoWay}" />
-                <CheckBox MinWidth="170" Margin="0,0,12,6" Content="{resources:Loc Ui_Integrations_GameIcon}" IsChecked="{Binding GameIconChecked, Mode=TwoWay}" />
-                <CheckBox MinWidth="170" Margin="0,0,12,6" Content="{resources:Loc Ui_Integrations_Creator}" IsChecked="{Binding GameCreatorChecked, Mode=TwoWay}" />
-                <CheckBox MinWidth="170" Margin="0,0,12,6" Content="{resources:Loc Ui_Integrations_ServerType}" ToolTip="{resources:Loc Ui_Integrations_PublicPrivateOrReserved}" IsChecked="{Binding GameStatusChecked, Mode=TwoWay}" />
-                <CheckBox MinWidth="170" Margin="0,0,12,6" Content="{resources:Loc Menu_Integrations_QueryServerLocation_Title}" IsChecked="{Binding ServerLocationGame, Mode=TwoWay}" />
-                <CheckBox MinWidth="170" Margin="0,0,12,6" Content="{resources:Loc Ui_Integrations_BetaTag}" ToolTip="{resources:Loc Ui_Integrations_TurnsMarkersLikeBETAOrWIP}" IsChecked="{Binding GameWIP, Mode=TwoWay}" />
-                <CheckBox MinWidth="170" Margin="0,0,12,6" Content="{resources:Loc Ui_Integrations_FastFlagCount}" IsChecked="{Binding FFlagAmountRPC, Mode=TwoWay}" />
-              </WrapPanel>
-              <WrapPanel Margin="0,8,0,0">
-                <ui:TextBox Width="220" Margin="0,0,8,8" PlaceholderText="{resources:Loc Ui_Integrations_CustomGameName}" ToolTip="{resources:Loc Ui_Integrations_ReplacesTheGameNameGameName}" IsEnabled="{Binding ActivityTrackingEnabled, Mode=OneWay}" Text="{Binding gamename, Mode=TwoWay}" />
-                <ui:TextBox Width="220" Margin="0,0,8,8" PlaceholderText="{resources:Loc Ui_Integrations_CustomImageLink}" ToolTip="{resources:Loc Ui_Integrations_ReplacesTheGameIcon}" IsEnabled="{Binding ActivityTrackingEnabled, Mode=OneWay}" Text="{Binding gameimage, Mode=TwoWay}" />
-                <ComboBox Width="180" Margin="0,0,0,8" ToolTip="{resources:Loc Ui_Integrations_ShownWhenYouAreNotIn}" ItemsSource="{Binding RpcIdleIconOptions}" SelectedItem="{Binding SelectedRpcIdleIcon, Mode=TwoWay}" />
-              </WrapPanel>
+              <UniformGrid x:Name="RpcChecks" Columns="4" Margin="0,0,-12,0" IsEnabled="{Binding ActivityTrackingEnabled, Mode=OneWay}" SizeChanged="RpcChecks_SizeChanged">
+                <FrameworkElement.Resources>
+                  <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource {x:Type CheckBox}}">
+                    <Setter Property="Margin" Value="0,0,12,8" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="ContentTemplate">
+                      <Setter.Value>
+                        <DataTemplate>
+                          <TextBlock TextWrapping="Wrap" Text="{Binding}" />
+                        </DataTemplate>
+                      </Setter.Value>
+                    </Setter>
+                  </Style>
+                </FrameworkElement.Resources>
+                <CheckBox Content="{resources:Loc Ui_Integrations_GameName}" IsChecked="{Binding GameNameChecked, Mode=TwoWay}" />
+                <CheckBox Content="{resources:Loc Ui_Integrations_GameIcon}" IsChecked="{Binding GameIconChecked, Mode=TwoWay}" />
+                <CheckBox Content="{resources:Loc Ui_Integrations_Creator}" IsChecked="{Binding GameCreatorChecked, Mode=TwoWay}" />
+                <CheckBox Content="{resources:Loc Ui_Integrations_ServerType}" ToolTip="{resources:Loc Ui_Integrations_PublicPrivateOrReserved}" IsChecked="{Binding GameStatusChecked, Mode=TwoWay}" />
+                <CheckBox Content="{resources:Loc Menu_Integrations_QueryServerLocation_Title}" IsChecked="{Binding ServerLocationGame, Mode=TwoWay}" />
+                <CheckBox Content="{resources:Loc Ui_Integrations_BetaTag}" ToolTip="{resources:Loc Ui_Integrations_TurnsMarkersLikeBETAOrWIP}" IsChecked="{Binding GameWIP, Mode=TwoWay}" />
+                <CheckBox Content="{resources:Loc Ui_Integrations_FastFlagCount}" IsChecked="{Binding FFlagAmountRPC, Mode=TwoWay}" />
+              </UniformGrid>
+              <Border Height="1" Margin="0,6,0,14" Background="{DynamicResource ControlStrokeColorDefaultBrush}" />
+              <UniformGrid Rows="1" Margin="0,0,-12,0" IsEnabled="{Binding ActivityTrackingEnabled, Mode=OneWay}">
+                <ui:TextBox Margin="0,0,12,0" PlaceholderText="{resources:Loc Ui_Integrations_CustomGameName}" ToolTip="{resources:Loc Ui_Integrations_ReplacesTheGameNameGameName}" Text="{Binding gamename, Mode=TwoWay}" />
+                <ui:TextBox Margin="0,0,12,0" PlaceholderText="{resources:Loc Ui_Integrations_CustomImageLink}" ToolTip="{resources:Loc Ui_Integrations_ReplacesTheGameIcon}" Text="{Binding gameimage, Mode=TwoWay}" />
+              </UniformGrid>
+              <DockPanel Margin="0,14,0,0" LastChildFill="True">
+                <ComboBox DockPanel.Dock="Right" Width="180" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Integrations_ShownWhenYouAreNotIn}" ItemsSource="{Binding RpcIdleIconOptions}" SelectedItem="{Binding SelectedRpcIdleIcon, Mode=TwoWay}" />
+                <TextBlock VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Ui_Integrations_ShownWhenYouAreNotIn}" />
+              </DockPanel>
             </StackPanel>
           </ui:CardExpander>
         </StackPanel>
