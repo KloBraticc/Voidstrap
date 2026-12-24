@@ -10854,4 +10854,10 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>உங்கள் உலாவியில் வாக்கை நிறைவு செய்யவும்.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>நீங்கள் விளையாடும்போது Roblox உள்ள திரையின் தெளிவுத்திறனை மாற்றி, நீங்கள் வெளியேறும்போது அதை மீட்டமைக்கும்.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>எல்லா விளையாட்டுகளும், அல்லது விளையாட்டு இணைப்பை ஒட்டவும்</value>
+  </data>
 </root>

@@ -10854,4 +10854,10 @@ RiShade ይንቃ?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ድምጽዎን በአሳሽዎ ውስጥ ያጠናቅቁ።</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>እየተጫወቱ ሳለ Roblox ያለበትን ማያ ገጽ ጥራት ይቀይራል፣ ሲወጡ ወደነበረበት ይመልሰዋል።</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ሁሉም ጨዋታዎች፣ ወይም የጨዋታ አገናኝ ይለጥፉ</value>
+  </data>
 </root>

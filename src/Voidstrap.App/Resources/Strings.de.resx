@@ -11159,4 +11159,10 @@ RiShade aktivieren?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Schließe deine Abstimmung im Browser ab.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ändert die Auflösung des Bildschirms, auf dem Roblox läuft, während du spielst, und stellt sie beim Verlassen wieder zurück.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Alle Spiele, oder Spiellink einfügen</value>
+  </data>
 </root>

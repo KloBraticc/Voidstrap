@@ -11161,4 +11161,10 @@ Activezi RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Finalizează votul în browser.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Schimbă rezoluția ecranului pe care se află Roblox cât joci, apoi o restabilește când ieși.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Toate jocurile, sau lipește linkul unui joc</value>
+  </data>
 </root>

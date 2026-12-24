@@ -10855,4 +10855,10 @@ Aktivere RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Fullfør stemmen din i nettleseren.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Endrer oppløsningen på skjermen Roblox er på mens du spiller, og endrer den tilbake når du drar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Alle spill, eller lim inn en spillenke</value>
+  </data>
 </root>

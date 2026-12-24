@@ -11160,4 +11160,10 @@ Ejemplo:
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Termina tu voto en el navegador.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Cambia la resolución de la pantalla donde está Roblox mientras juegas y la restaura al salir.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Todos los juegos, o pega el enlace de un juego</value>
+  </data>
 </root>

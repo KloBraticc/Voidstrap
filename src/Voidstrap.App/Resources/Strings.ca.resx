@@ -10854,4 +10854,10 @@ Vols activar RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Acaba el teu vot al navegador.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Canvia la resolució de la pantalla on hi ha Roblox mentre jugueu i la restableix quan sortiu.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Tots els jocs, o enganxeu l'enllaç d'un joc</value>
+  </data>
 </root>

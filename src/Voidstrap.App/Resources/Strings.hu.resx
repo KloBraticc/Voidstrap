@@ -11161,4 +11161,10 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Fejezd be a szavazást a böngésződben.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Játék közben megváltoztatja annak a képernyőnek a felbontását, amelyen a Roblox fut, kilépéskor pedig visszaállítja.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Minden játék, vagy illeszd be egy játék linkjét</value>
+  </data>
 </root>

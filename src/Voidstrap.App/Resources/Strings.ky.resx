@@ -10857,4 +10857,10 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Добуш берүүнү браузериңизде аяктаңыз.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ойноп жатканда Roblox турган экрандын чечилишин өзгөртөт, чыкканда кайра калыбына келтирет.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Бардык оюндар же оюн шилтемесин чаптаңыз</value>
+  </data>
 </root>

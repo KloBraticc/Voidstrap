@@ -10855,4 +10855,10 @@ Zapnúť RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Dokončite hlasovanie v prehliadači.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Zmení rozlíšenie obrazovky, na ktorej je Roblox, kým hráte, a po odchode ho vráti späť.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Všetky hry, alebo vložte odkaz na hru</value>
+  </data>
 </root>

@@ -10851,4 +10851,10 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ku dhammaystir codkaaga browser-kaaga.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Waxay beddeshaa xallinta shaashadda Roblox ku jiro intaad ciyaarayso, ka dibna way soo celisaa markaad baxdo.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Ciyaaraha oo dhan, ama ku dheji xiriirka ciyaarta</value>
+  </data>
 </root>

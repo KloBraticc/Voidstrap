@@ -10854,4 +10854,10 @@ RiShade gaitu?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Amaitu zure botoa nabigatzailean.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Roblox dagoen pantailaren bereizmena aldatzen du jokatzen duzun bitartean, eta lehengora itzultzen du irtetean.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Joko guztiak, edo itsatsi joko baten esteka</value>
+  </data>
 </root>

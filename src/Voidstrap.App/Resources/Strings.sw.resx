@@ -10850,4 +10850,10 @@ Washa RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Kamilisha kura yako kwenye kivinjari chako.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Hubadilisha ubora wa skrini ambayo Roblox ipo unapocheza, kisha huurejesha unapoondoka.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Michezo yote, au bandika kiungo cha mchezo</value>
+  </data>
 </root>

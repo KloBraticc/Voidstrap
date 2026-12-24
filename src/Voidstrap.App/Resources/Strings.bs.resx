@@ -10854,4 +10854,10 @@ Omogućiti RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Završite glasanje u svom pregledniku.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Mijenja rezoluciju ekrana na kojem je Roblox dok igrate, a zatim je vraća kada odete.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Sve igre, ili zalijepite vezu igre</value>
+  </data>
 </root>

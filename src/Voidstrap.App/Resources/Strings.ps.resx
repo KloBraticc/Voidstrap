@@ -10855,4 +10855,10 @@ RiShade فعال شي؟</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>خپله رایه په براوزر کې بشپړه کړئ.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>د لوبې پر مهال د هغې سکرین ریزولوشن بدلوي چې Roblox پکې دی، بیا یې د وتلو پر مهال بېرته بدلوي.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ټولې لوبې، یا د لوبې لینک پېسټ کړئ</value>
+  </data>
 </root>

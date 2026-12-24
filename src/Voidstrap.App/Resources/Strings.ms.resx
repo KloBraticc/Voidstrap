@@ -11161,4 +11161,10 @@ Dayakan RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Selesaikan undian anda dalam pelayar.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Menukar resolusi skrin tempat Roblox berada semasa anda bermain, kemudian memulihkannya apabila anda keluar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Semua permainan, atau tampal pautan permainan</value>
+  </data>
 </root>

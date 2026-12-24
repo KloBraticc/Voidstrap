@@ -11160,4 +11160,10 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Завершіть голосування у браузері.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Змінює роздільність екрана, на якому відкрито Roblox, поки Ви граєте, і повертає її після виходу.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Усі ігри, або вставте посилання на гру</value>
+  </data>
 </root>

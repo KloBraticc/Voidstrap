@@ -10854,4 +10854,10 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>သင့်ဘရောက်ဇာတွင် မဲပေးခြင်းကို အပြီးသတ်ပါ။</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>သင်ကစားနေစဉ် Roblox ရှိနေသော မျက်နှာပြင်၏ ပုံရိပ်ပြတ်သားမှုကို ပြောင်းပြီး သင်ထွက်သည့်အခါ ပြန်ပြောင်းပေးသည်။</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ဂိမ်းအားလုံး၊ သို့မဟုတ် ဂိမ်းလင့်ခ်ကို ကူးထည့်ပါ</value>
+  </data>
 </root>

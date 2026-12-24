@@ -10849,4 +10849,10 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Vitao ao amin'ny navigateur-nao ny fifidiananao.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Manova ny famaritan'ny efijery misy an'i Roblox rehefa milalao ianao, dia mamerina azy rehefa miala ianao.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Ny lalao rehetra, na apetaho ny rohy lalao</value>
+  </data>
 </root>

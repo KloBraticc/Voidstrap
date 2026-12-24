@@ -10850,4 +10850,10 @@ Apeere:
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ẹ parí ìbò yín nínú aṣàwákiri yín.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ó ń yí ìpinnu ojú ìbòjú tí Roblox wà lórí rẹ̀ padà nígbà tí o bá ń ṣeré, yóò sì dá a padà nígbà tí o bá kúrò.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Gbogbo eré, tàbí lẹ ìjápọ̀ eré kan</value>
+  </data>
 </root>

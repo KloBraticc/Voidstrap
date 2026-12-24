@@ -11161,4 +11161,10 @@ Aktifkan RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Selesaikan suara Anda di browser.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Mengubah resolusi layar tempat Roblox berada saat Anda bermain, lalu mengembalikannya saat Anda keluar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Semua game, atau tempel tautan game</value>
+  </data>
 </root>

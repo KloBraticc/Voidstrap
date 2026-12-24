@@ -10849,4 +10849,10 @@ A kunna RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Kammala ƙuri'arku a burauzarku.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Yana canza ƙudurin allon da Roblox yake kai yayin da kuke wasa, sannan ya mayar da shi lokacin da kuka fita.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Kowane wasa, ko liƙa hanyar haɗin wasa</value>
+  </data>
 </root>

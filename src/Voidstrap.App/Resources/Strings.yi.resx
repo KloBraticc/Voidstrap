@@ -10854,4 +10854,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ענדיקט אײַער שטימע אין אײַער בלעטערער.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ענדערט די רעזאָלוציע פֿון דעם עקראַן וווּ Roblox איז בשעת איר שפּילט, און ענדערט זי צוריק ווען איר גייט אַרויס.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>אַלע שפּילן, אָדער קלעפּט אַרײַן אַ שפּיל־לינק</value>
+  </data>
 </root>

@@ -10855,4 +10855,10 @@ Gufungura RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Rangiza gutora muri mushakisha yawe.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ihindura ubuziranenge bwa ekara Roblox iriho mugihe ukina, hanyuma ikabusubizaho iyo ugiye.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Imikino yose, cyangwa shyiramo umuyoboro w'umukino</value>
+  </data>
 </root>

@@ -10855,4 +10855,10 @@ RiShade aktivéieren?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Schléiss deng Ofstëmmung am Browser of.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ännert d'Opléisung vum Ecran, op deem Roblox ass, wärend Dir spillt, a setzt se zréck wann Dir fortgitt.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>All Spiller, oder Spilllink asetzen</value>
+  </data>
 </root>

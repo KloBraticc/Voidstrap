@@ -10857,4 +10857,10 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Саналаа хөтөч дээрээ дуусгана уу.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Таныг тоглож байх үед Roblox байгаа дэлгэцийн нягтралыг өөрчилж, гарах үед буцаана.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Бүх тоглоом, эсвэл тоглоомын холбоос буулгана уу</value>
+  </data>
 </root>

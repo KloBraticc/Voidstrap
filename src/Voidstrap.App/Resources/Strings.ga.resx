@@ -10855,4 +10855,10 @@ Cumasaigh RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Críochnaigh do vóta i do bhrabhsálaí.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Athraíonn sé taifeach an scáileáin ar a bhfuil Roblox agus tú ag imirt, agus athraíonn sé ar ais é nuair a fhágann tú.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Gach cluiche, nó greamaigh nasc cluiche</value>
+  </data>
 </root>

@@ -10855,4 +10855,10 @@ Iespējot RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Pabeidziet balsošanu pārlūkprogrammā.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Kamēr spēlējat, maina tā ekrāna izšķirtspēju, kurā ir Roblox, un atjauno to, kad aizejat.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Visas spēles, vai ielīmējiet spēles saiti</value>
+  </data>
 </root>

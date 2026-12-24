@@ -41,6 +41,8 @@ namespace Voidstrap.Utility
 
         private const uint CDS_TEST = 0x2;
 
+        private const uint CDS_FULLSCREEN = 0x4;
+
         private const int DISP_CHANGE_FAILED = -1;
 
         private const uint DM_PELSWIDTH = 0x80000;
@@ -375,6 +377,26 @@ namespace Voidstrap.Utility
 
         public static int ApplyMode(string? deviceName, int width, int height, int refreshRate)
         {
+            return ChangeMode(deviceName, width, height, refreshRate, CDS_UPDATEREGISTRY);
+        }
+
+        public static int ApplyTemporaryMode(string? deviceName, DisplayMode mode)
+        {
+            return ChangeMode(deviceName, mode.Width, mode.Height, mode.RefreshRate, CDS_FULLSCREEN);
+        }
+
+        public static int RestoreMode(string? deviceName, DisplayMode original)
+        {
+            if (!Platform.IsWindows)
+            {
+                return DISP_CHANGE_FAILED;
+            }
+            _ = ChangeDisplaySettingsExNative(Normalize(deviceName), IntPtr.Zero, IntPtr.Zero, 0, IntPtr.Zero);
+            return ChangeMode(deviceName, original.Width, original.Height, original.RefreshRate, 0);
+        }
+
+        private static int ChangeMode(string? deviceName, int width, int height, int refreshRate, uint flags)
+        {
             if (!Platform.IsWindows)
             {
                 return DISP_CHANGE_FAILED;
@@ -403,7 +425,7 @@ namespace Voidstrap.Utility
             {
                 return test;
             }
-            return ChangeDisplaySettingsEx(device, ref dm, IntPtr.Zero, CDS_UPDATEREGISTRY, IntPtr.Zero);
+            return ChangeDisplaySettingsEx(device, ref dm, IntPtr.Zero, flags, IntPtr.Zero);
         }
 
         public static string DescribeError(int code)

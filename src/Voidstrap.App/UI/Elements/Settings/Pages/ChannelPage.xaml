@@ -105,13 +105,12 @@
               <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChanger}" Description="{resources:Loc Ui_Channel_ChangesTheResolutionOfTheSelected}">
                 <ComboBox DisplayMemberPath="DisplayName" Width="220" ItemsSource="{Binding AvailableResolutions}" SelectedItem="{Binding SelectedResolution, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChangerInGame}" Description="{resources:Loc Ui_Channel_AppliesToTheSelectedMonitorWhile}">
-                <StackPanel>
-                  <CheckBox Content="{resources:Loc Ui_Channel_OnlyApplyForASpecificPlaceId}" IsChecked="{Binding UsePlaceId, Mode=TwoWay}" />
-                  <ui:TextBox Width="220" HorizontalAlignment="Left" Margin="0,6,0,0" Text="{Binding PlaceId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsePlaceId}" />
-                  <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                    <ComboBox DisplayMemberPath="DisplayName" Width="220" ItemsSource="{Binding AvailableResolutionsInGame}" SelectedItem="{Binding SelectedResolutionInGame, Mode=TwoWay}" />
-                    <ui:Button Margin="8,0,0,0" Content="{resources:Loc FlagSearch_Label25}" Command="{Binding ClearInGameResolutionCommand}" />
+              <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChangerInGame}" Description="{resources:Loc Ui_Channel_InGameResolution_Description}">
+                <StackPanel Width="280">
+                  <ComboBox DisplayMemberPath="Name" AutomationProperties.Name="{resources:Loc Ui_Channel_ResolutionChangerInGame}" ItemsSource="{Binding InGameResolutions}" SelectedItem="{Binding InGameResolution, Mode=TwoWay}" />
+                  <StackPanel Visibility="{Binding InGameResolutionEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <ui:TextBox Margin="0,8,0,0" ClearButtonEnabled="True" AutomationProperties.Name="{resources:Loc Ui_Channel_InGameResolution_Game}" PlaceholderText="{resources:Loc Ui_Channel_InGameResolution_Game}" Text="{Binding InGameResolutionGame, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Margin="2,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding InGameResolutionStatus}" Visibility="{Binding HasInGameResolutionStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
                   </StackPanel>
                 </StackPanel>
               </controls:OptionControl>

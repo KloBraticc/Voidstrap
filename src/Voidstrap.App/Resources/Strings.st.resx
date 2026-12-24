@@ -10850,4 +10850,10 @@ Bulela RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Qetella voutu ya hao ho sebatli sa hao.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>E fetola resolution ea skrine seo Roblox e leng ho sona ha u ntse u bapala, ebe e e khutlisa ha u tsoa.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Lipapali tsohle, kapa manehela link ya papali</value>
+  </data>
 </root>

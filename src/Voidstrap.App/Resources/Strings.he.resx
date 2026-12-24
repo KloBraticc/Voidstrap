@@ -10849,4 +10849,10 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>סיים את ההצבעה בדפדפן שלך.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>משנה את הרזולוציה של המסך שבו Roblox נמצא בזמן שאתה משחק, ומחזיר אותה כשאתה יוצא.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>כל המשחקים, או הדבק קישור למשחק</value>
+  </data>
 </root>

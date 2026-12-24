@@ -10855,4 +10855,10 @@ Omogočim RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Dokončajte glasovanje v brskalniku.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Med igranjem spremeni ločljivost zaslona, na katerem je Roblox, in jo povrne, ko zapustite igro.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Vse igre, ali prilepite povezavo do igre</value>
+  </data>
 </root>

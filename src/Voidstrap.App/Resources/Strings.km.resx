@@ -10855,4 +10855,10 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>បញ្ចប់ការបោះឆ្នោតរបស់អ្នកក្នុងកម្មវិធីរុករក។</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ប្តូរគុណភាពបង្ហាញនៃអេក្រង់ដែល Roblox ស្ថិតនៅ ពេលអ្នកកំពុងលេង រួចប្តូរត្រឡប់វិញពេលអ្នកចាកចេញ។</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>គ្រប់ហ្គេម ឬបិទភ្ជាប់តំណហ្គេម</value>
+  </data>
 </root>

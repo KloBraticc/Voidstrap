@@ -11160,4 +11160,10 @@ Zapnout RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Dokončete hlasování v prohlížeči.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Změní rozlišení obrazovky, na které je Roblox, zatímco hrajete, a po odchodu ho vrátí zpět.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Všechny hry, nebo vložte odkaz na hru</value>
+  </data>
 </root>

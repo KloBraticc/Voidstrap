@@ -10854,4 +10854,10 @@ RiShade açylsynmy?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Sesiňizi brauzeriňizde tamamlaň.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Oýnan wagtyňyz Roblox bolan ekranyň durulygyny üýtgedýär, çykanyňyzda bolsa yzyna gaýtarýar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Ähli oýunlar, ýa-da oýun baglanyşygyny goýuň</value>
+  </data>
 </root>

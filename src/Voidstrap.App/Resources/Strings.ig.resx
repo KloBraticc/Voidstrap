@@ -10849,4 +10849,10 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Mechaa votu gị na ihe nchọgharị gị.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Na-agbanwe mkpebi nke ihuenyo Roblox nọ na ya mgbe ị na-egwu, wee weghachi ya mgbe ị na-apụ.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Egwuregwu niile, ma ọ bụ mado njikọ egwuregwu</value>
+  </data>
 </root>

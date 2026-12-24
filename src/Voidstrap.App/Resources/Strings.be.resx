@@ -10854,4 +10854,10 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Завяршыце галасаванне ў браўзеры.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Змяняе раздзяленне экрана, на якім адкрыты Roblox, пакуль вы гуляеце, і вяртае яго назад, калі вы выходзіце.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Усе гульні, або ўстаўце спасылку на гульню</value>
+  </data>
 </root>

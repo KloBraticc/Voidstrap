@@ -11161,4 +11161,10 @@ RiShade inschakelen?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Rond je stem af in je browser.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Verandert de resolutie van het scherm waarop Roblox staat terwijl je speelt en zet die terug wanneer je weggaat.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Alle games, of plak een spelkoppeling</value>
+  </data>
 </root>

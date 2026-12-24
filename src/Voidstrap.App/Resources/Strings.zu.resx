@@ -10852,4 +10852,10 @@ Vula i-RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Qedela ivoti lakho esipheqululini sakho.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ishintsha ukulungiswa kwesikrini i-Roblox ekuso ngenkathi udlala, bese ikubuyisela uma uphuma.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Yonke imidlalo, noma namathisela isixhumanisi somdlalo</value>
+  </data>
 </root>

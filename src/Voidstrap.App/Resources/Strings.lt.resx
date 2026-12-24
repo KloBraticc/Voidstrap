@@ -11161,4 +11161,10 @@ Pavyzdys:
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Užbaikite balsavimą naršyklėje.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Kol žaidžiate, pakeičia ekrano, kuriame yra Roblox, raišką, o išėjus ją atkuria.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Visi žaidimai arba įklijuokite žaidimo nuorodą</value>
+  </data>
 </root>

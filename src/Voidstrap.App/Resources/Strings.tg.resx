@@ -10856,4 +10856,10 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Овоздиҳиро дар браузери худ ба анҷом расонед.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ҳангоми бозӣ возеҳии экранеро, ки Roblox дар он аст, иваз мекунад ва ҳангоми баромадан бармегардонад.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Ҳамаи бозиҳо, ё пайванди бозиро гузоред</value>
+  </data>
 </root>

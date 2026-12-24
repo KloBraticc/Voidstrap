@@ -10854,4 +10854,10 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>بېلىتىڭىزنى توركۆرگۈڭىزدە تاماملاڭ.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>سىز ئوينىغاندا Roblox تۇرغان ئېكراننىڭ ئېنىقلىقىنى ئۆزگەرتىدۇ، ئايرىلغاندا ئەسلىگە قايتۇرىدۇ.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>بارلىق ئويۇنلار، ياكى ئويۇن ئۇلانمىسىنى چاپلاڭ</value>
+  </data>
 </root>

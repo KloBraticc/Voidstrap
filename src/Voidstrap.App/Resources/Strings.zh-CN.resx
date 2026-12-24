@@ -11160,4 +11160,10 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>请在浏览器中完成投票。</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>在您游玩时更改 Roblox 所在屏幕的分辨率，离开后恢复原样。</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>所有游戏，或粘贴游戏链接</value>
+  </data>
 </root>

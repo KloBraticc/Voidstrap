@@ -10854,4 +10854,10 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Whakaotihia tō pōti i tō pūtirotiro.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ka huri i te taumira o te mata kei reira a Roblox i a koe e tākaro ana, ka whakahoki anō ina wehe koe.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Ngā kēmu katoa, whakapiri rānei i tētahi hononga kēmu</value>
+  </data>
 </root>

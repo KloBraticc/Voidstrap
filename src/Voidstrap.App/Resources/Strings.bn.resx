@@ -10854,4 +10854,10 @@ RiShade চালু করবেন?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>আপনার ব্রাউজারে ভোট সম্পন্ন করুন।</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>আপনি খেলার সময় Roblox যে স্ক্রিনে আছে তার রেজোলিউশন পরিবর্তন করে, তারপর আপনি চলে গেলে আগের মতো করে দেয়।</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>সব গেম, অথবা একটি গেম লিংক পেস্ট করুন</value>
+  </data>
 </root>

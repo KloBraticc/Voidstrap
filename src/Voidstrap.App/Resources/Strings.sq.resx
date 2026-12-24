@@ -10855,4 +10855,10 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Përfundoni votën në shfletuesin tuaj.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ndryshon rezolucionin e ekranit ku ndodhet Roblox ndërsa luani, pastaj e rikthen kur largoheni.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Të gjitha lojërat, ose ngjitni lidhjen e një loje</value>
+  </data>
 </root>

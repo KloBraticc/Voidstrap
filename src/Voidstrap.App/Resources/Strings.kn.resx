@@ -10855,4 +10855,10 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮತವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ನೀವು ಆಡುವಾಗ Roblox ಇರುವ ಪರದೆಯ ರೆಸಲ್ಯೂಶನ್ ಅನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ, ನಂತರ ನೀವು ತೊರೆದಾಗ ಅದನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ಎಲ್ಲಾ ಆಟಗಳು, ಅಥವಾ ಆಟದ ಲಿಂಕ್ ಅಂಟಿಸಿ</value>
+  </data>
 </root>

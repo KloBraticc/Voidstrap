@@ -10856,4 +10856,10 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ovoz berishni brauzeringizda yakunlang.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>O‘ynayotganingizda Roblox turgan ekran ruxsatini o‘zgartiradi, chiqqaningizda esa qaytaradi.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Barcha o‘yinlar, yoki o‘yin havolasini joylang</value>
+  </data>
 </root>

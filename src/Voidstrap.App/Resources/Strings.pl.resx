@@ -11161,4 +11161,10 @@ Włączyć RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Dokończ głosowanie w przeglądarce.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Zmienia rozdzielczość ekranu, na którym jest Roblox, gdy grasz, a po wyjściu przywraca poprzednią.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Wszystkie gry, lub wklej link do gry</value>
+  </data>
 </root>

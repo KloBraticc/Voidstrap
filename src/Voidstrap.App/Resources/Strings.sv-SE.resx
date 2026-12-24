@@ -11159,4 +11159,10 @@ Aktivera RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Slutför din röst i webbläsaren.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ändrar upplösningen på skärmen Roblox är på medan du spelar och ändrar tillbaka den när du lämnar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Alla spel, eller klistra in en spellänk</value>
+  </data>
 </root>

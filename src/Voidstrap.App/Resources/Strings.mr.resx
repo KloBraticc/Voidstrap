@@ -10855,4 +10855,10 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>तुमच्या ब्राउझरमध्ये मत पूर्ण करा.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>तुम्ही खेळत असताना Roblox ज्या स्क्रीनवर आहे तिचे रिझोल्यूशन बदलते, नंतर तुम्ही सोडता तेव्हा ते परत बदलते.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>सर्व गेम, किंवा गेम लिंक पेस्ट करा</value>
+  </data>
 </root>

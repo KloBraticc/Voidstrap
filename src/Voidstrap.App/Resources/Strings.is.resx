@@ -10855,4 +10855,10 @@ Virkja RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ljúktu við atkvæðið í vafranum þínum.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Breytir upplausn skjásins sem Roblox er á meðan þú spilar og breytir henni til baka þegar þú ferð.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Allir leikir, eða límdu inn tengil leiks</value>
+  </data>
 </root>

@@ -11160,4 +11160,10 @@ RiShade فعال شود؟</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>رأی خود را در مرورگر کامل کنید.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>هنگام بازی وضوح صفحه‌نمایشی را که Roblox روی آن است تغییر می‌دهد و هنگام خروج آن را برمی‌گرداند.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>همهٔ بازی‌ها، یا لینک یک بازی را جای‌گذاری کنید</value>
+  </data>
 </root>

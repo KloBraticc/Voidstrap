@@ -10855,4 +10855,10 @@ Uptime: {1}
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>დაასრულეთ ხმის მიცემა ბრაუზერში.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>თამაშისას ცვლის იმ ეკრანის გარჩევადობას, რომელზეც Roblox არის, და გასვლისას უკან აბრუნებს.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ყველა თამაში, ან ჩასვით თამაშის ბმული</value>
+  </data>
 </root>

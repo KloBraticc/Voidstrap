@@ -10855,4 +10855,10 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ավարտեք քվեարկությունը ձեր դիտարկիչում։</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Խաղալու ընթացքում փոխում է այն էկրանի կետայնությունը, որի վրա Roblox-ն է, և վերականգնում է այն, երբ դուրս եք գալիս։</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Բոլոր խաղերը, կամ տեղադրեք խաղի հղումը</value>
+  </data>
 </root>

@@ -11160,4 +11160,10 @@ Bật RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Hoàn tất bình chọn trong trình duyệt của bạn.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Thay đổi độ phân giải của màn hình đang mở Roblox khi bạn chơi, rồi khôi phục lại khi bạn rời đi.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Mọi trò chơi, hoặc dán liên kết trò chơi</value>
+  </data>
 </root>

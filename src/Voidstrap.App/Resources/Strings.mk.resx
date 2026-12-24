@@ -10855,4 +10855,10 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Завршете го гласањето во прелистувачот.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ја менува резолуцијата на екранот на кој е Roblox додека играте, а потоа ја враќа кога ќе заминете.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Сите игри, или залепете врска до игра</value>
+  </data>
 </root>

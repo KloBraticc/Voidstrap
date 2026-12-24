@@ -10857,4 +10857,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Завршите гласање у прегледачу.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Мења резолуцију екрана на којем је Roblox док играте, а затим је враћа када одете.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Све игре, или налепите везу игре</value>
+  </data>
 </root>

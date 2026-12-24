@@ -11162,4 +11162,10 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>請在瀏覽器中完成投票。</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>在你遊玩時變更 Roblox 所在螢幕的解析度，離開後恢復原狀。</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>所有遊戲，或貼上遊戲連結</value>
+  </data>
 </root>

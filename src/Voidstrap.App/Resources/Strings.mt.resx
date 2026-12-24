@@ -10855,4 +10855,10 @@ Tixgħel RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Lesti l-vot tiegħek fil-brawżer.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Jibdel ir-riżoluzzjoni tal-iskrin fejn ikun Roblox waqt li tilgħab, imbagħad jerġa' jibdilha lura meta titlaq.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Il-logħob kollu, jew ippejstja link ta' logħba</value>
+  </data>
 </root>

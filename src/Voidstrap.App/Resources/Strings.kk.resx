@@ -10857,4 +10857,10 @@ RiShade қосылсын ба?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Дауыс беруді браузеріңізде аяқтаңыз.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ойнап жатқанда Roblox тұрған экранның ажыратымдылығын өзгертеді, ал шыққанда қайтарады.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Барлық ойындар немесе ойын сілтемесін қойыңыз</value>
+  </data>
 </root>

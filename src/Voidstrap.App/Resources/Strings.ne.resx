@@ -10855,4 +10855,10 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>आफ्नो ब्राउजरमा मत पूरा गर्नुहोस्।</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>तपाईं खेल्दा Roblox रहेको स्क्रिनको रिजोल्युसन परिवर्तन गर्छ, त्यसपछि तपाईं छोड्दा फिर्ता गर्छ।</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>सबै खेल, वा खेलको लिंक टाँस्नुहोस्</value>
+  </data>
 </root>

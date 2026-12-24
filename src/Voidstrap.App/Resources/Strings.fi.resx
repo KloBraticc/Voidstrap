@@ -11160,4 +11160,10 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Viimeistele äänesi selaimessa.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Muuttaa sen näytön tarkkuutta, jolla Roblox on, kun pelaat, ja palauttaa sen, kun poistut.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Kaikki pelit, tai liitä pelin linkki</value>
+  </data>
 </root>

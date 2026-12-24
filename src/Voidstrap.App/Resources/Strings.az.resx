@@ -10856,4 +10856,10 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Səsverməni brauzerinizdə tamamlayın.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Oynadığınız zaman Roblox olan ekranın rezolyusiyasını dəyişir, ayrıldığınız zaman isə geri qaytarır.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Bütün oyunlar və ya oyun linkini yapışdırın</value>
+  </data>
 </root>

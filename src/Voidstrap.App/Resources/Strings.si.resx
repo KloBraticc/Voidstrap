@@ -10855,4 +10855,10 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ඔබේ බ්‍රවුසරයේ ඡන්දය සම්පූර්ණ කරන්න.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ඔබ ක්‍රීඩා කරන විට Roblox ඇති තිරයේ විභේදනය වෙනස් කර, ඔබ පිටවන විට එය නැවත පෙර තත්ත්වයට පත් කරයි.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>සියලු ක්‍රීඩා, නැතහොත් ක්‍රීඩා සබැඳියක් අලවන්න</value>
+  </data>
 </root>

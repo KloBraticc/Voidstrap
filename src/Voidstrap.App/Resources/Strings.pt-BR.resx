@@ -11161,4 +11161,10 @@ Ativar o RiShade?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Conclua seu voto no navegador.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Muda a resolução da tela em que o Roblox está enquanto você joga e a restaura quando você sai.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Todos os jogos, ou cole o link de um jogo</value>
+  </data>
 </root>

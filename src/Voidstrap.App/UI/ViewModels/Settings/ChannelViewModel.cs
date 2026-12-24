@@ -107,8 +107,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     private ICommand? _identifyMonitorsCommand;
 
-    private ICommand? _clearInGameResolutionCommand;
-
     private string _selectedPriority;
 
     private string _viewChannel = null!;
@@ -129,36 +127,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     private ICommand? _applyInstallLocationCommand;
 
-    public ObservableCollection<DisplayMode> AvailableResolutionsInGame { get; } = new ObservableCollection<DisplayMode>();
-
-    public bool UsePlaceId
-    {
-        get { return App.Settings.Prop.UsePlaceId; }
-        set
-        {
-            if (App.Settings.Prop.UsePlaceId != value)
-            {
-                App.Settings.Prop.UsePlaceId = value;
-                OnPropertyChanged(nameof(UsePlaceId));
-                App.Settings.SaveDeferred();
-            }
-        }
-    }
-
-    public string PlaceId
-    {
-        get { return App.Settings.Prop.PlaceId; }
-        set
-        {
-            if (App.Settings.Prop.PlaceId != value)
-            {
-                App.Settings.Prop.PlaceId = value;
-                OnPropertyChanged(nameof(PlaceId));
-                App.Settings.SaveDeferred();
-            }
-        }
-    }
-
     public ObservableCollection<DisplayMode> AvailableResolutions { get; } = new ObservableCollection<DisplayMode>();
 
     public ObservableCollection<MonitorTile> Monitors { get; } = new ObservableCollection<MonitorTile>();
@@ -168,9 +136,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     public ICommand IdentifyMonitorsCommand =>
         _identifyMonitorsCommand ?? (_identifyMonitorsCommand = new RelayCommand(DisplaySystem.IdentifyDisplays));
-
-    public ICommand ClearInGameResolutionCommand =>
-        _clearInGameResolutionCommand ?? (_clearInGameResolutionCommand = new RelayCommand(ClearInGameResolution));
 
     public string SelectedMonitorSummary
     {
@@ -208,40 +173,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
                     ApplyResolutionToSelected(_selectedResolution);
                 }
             }
-        }
-    }
-
-    public DisplayMode? SelectedResolutionInGame
-    {
-        get
-        {
-            AppSettings.ResolutionSetting? r = App.Settings.Prop.InGameResolution;
-            if (r == null)
-            {
-                return null;
-            }
-            return AvailableResolutionsInGame.FirstOrDefault(
-                (DisplayMode m) => m.Width == r.Width && m.Height == r.Height && m.RefreshRate == r.RefreshRate
-            );
-        }
-        set
-        {
-            if (value == null)
-            {
-                App.Settings.Prop.InGameResolution = null;
-            }
-            else
-            {
-                App.Settings.Prop.InGameResolution = new AppSettings.ResolutionSetting
-                {
-                    Width = value.Width,
-                    Height = value.Height,
-                    RefreshRate = value.RefreshRate,
-                    Monitor = _selectedMonitor?.DeviceName,
-                };
-            }
-            OnPropertyChanged(nameof(SelectedResolutionInGame));
-            App.Settings.SaveDeferred();
         }
     }
 
@@ -1123,6 +1054,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         _revertTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
         _revertTimer.Tick += OnRevertTimerTick;
         LoadMonitors();
+        StartInGameResolution();
         RunSafeAsync(() => LoadNetworkStreamingStateAsync(_lifetimeCts.SafeToken()));
         PriorityOptions = new ObservableCollection<string> { "High", "Above Normal", "Normal", "Below Normal", "Low" };
         _selectedPriority = NormalizePriority(App.Settings.Prop.PriorityLimit);
@@ -1219,6 +1151,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
     {
         List<DisplayInfo> displays = DisplaySystem.GetDisplays();
         _displaySignature = DisplaySignature(displays);
+        LoadInGameResolutions(displays);
         int minX = displays.Min((DisplayInfo d) => d.X);
         int minY = displays.Min((DisplayInfo d) => d.Y);
         int maxX = displays.Max((DisplayInfo d) => d.X + d.Width);
@@ -1253,14 +1186,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             target = Monitors.FirstOrDefault((MonitorTile m) => m.DeviceName == preserveDevice);
         }
-        if (target == null)
-        {
-            string? saved = App.Settings.Prop.InGameResolution?.Monitor;
-            if (!string.IsNullOrEmpty(saved))
-            {
-                target = Monitors.FirstOrDefault((MonitorTile m) => m.DeviceName == saved);
-            }
-        }
         target ??= Monitors.FirstOrDefault((MonitorTile m) => m.IsPrimary) ?? Monitors.FirstOrDefault();
         if (target != null)
         {
@@ -1285,17 +1210,14 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         _selectedMonitor = tile;
         LoadResolutionsForSelectedMonitor();
         OnPropertyChanged(nameof(SelectedMonitorSummary));
-        OnPropertyChanged(nameof(SelectedResolutionInGame));
     }
 
     private void LoadResolutionsForSelectedMonitor()
     {
         AvailableResolutions.Clear();
-        AvailableResolutionsInGame.Clear();
         foreach (DisplayMode mode in DisplaySystem.GetModes(_selectedMonitor?.DeviceName))
         {
             AvailableResolutions.Add(mode);
-            AvailableResolutionsInGame.Add(mode);
         }
         SyncSelectedResolutionToCurrent();
     }
@@ -1363,11 +1285,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             DisplaySystem.ApplyMode(_revertDevice, _revertMode.Width, _revertMode.Height, _revertMode.RefreshRate);
         }
-    }
-
-    private void ClearInGameResolution()
-    {
-        SelectedResolutionInGame = null;
     }
 
     private static void DeleteRobloxLocalStorageFiles()
@@ -1637,6 +1554,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             return;
         }
+        StopInGameResolution();
         _revertTimer.Stop();
         if (!_suspended)
         {

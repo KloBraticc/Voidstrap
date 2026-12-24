@@ -10854,4 +10854,10 @@ Ekzemplo:
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Finu vian voĉdonon en via retumilo.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Ŝanĝas la distingivon de la ekrano, sur kiu estas Roblox, dum vi ludas, kaj restarigas ĝin kiam vi foriras.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Ĉiuj ludoj, aŭ algluu ligilon de ludo</value>
+  </data>
 </root>

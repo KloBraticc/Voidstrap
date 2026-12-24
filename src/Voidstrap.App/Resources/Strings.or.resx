@@ -10855,4 +10855,10 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ଭୋଟ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ।</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ଆପଣ ଖେଳିବା ସମୟରେ Roblox ଥିବା ସ୍କ୍ରିନର ରେଜୋଲୁସନ ବଦଳାଏ, ତାପରେ ଆପଣ ଛାଡ଼ିଲେ ଏହାକୁ ଫେରାଇଦିଏ।</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ସମସ୍ତ ଗେମ୍, କିମ୍ବା ଏକ ଗେମ୍ ଲିଙ୍କ ପେଷ୍ଟ କରନ୍ତୁ</value>
+  </data>
 </root>

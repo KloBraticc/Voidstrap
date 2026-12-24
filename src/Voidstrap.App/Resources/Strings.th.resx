@@ -11160,4 +11160,10 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>โหวตให้เสร็จในเบราว์เซอร์ของคุณ</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>เปลี่ยนความละเอียดของจอที่ Roblox อยู่ขณะคุณเล่น แล้วเปลี่ยนกลับเมื่อคุณออก</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ทุกเกม หรือวางลิงก์เกม</value>
+  </data>
 </root>

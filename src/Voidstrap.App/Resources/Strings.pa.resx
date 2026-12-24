@@ -10855,4 +10855,10 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਵੋਟ ਪੂਰੀ ਕਰੋ।</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>ਜਦੋਂ ਤੁਸੀਂ ਖੇਡਦੇ ਹੋ ਤਾਂ Roblox ਵਾਲੀ ਸਕ੍ਰੀਨ ਦਾ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਬਦਲਦਾ ਹੈ, ਫਿਰ ਤੁਹਾਡੇ ਛੱਡਣ 'ਤੇ ਇਸਨੂੰ ਵਾਪਸ ਕਰ ਦਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ਸਾਰੀਆਂ ਗੇਮਾਂ, ਜਾਂ ਗੇਮ ਲਿੰਕ ਪੇਸਟ ਕਰੋ</value>
+  </data>
 </root>

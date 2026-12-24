@@ -10854,4 +10854,10 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Ολοκληρώστε την ψήφο σας στο πρόγραμμα περιήγησης.</value>
   </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Αλλάζει την ανάλυση της οθόνης όπου βρίσκεται το Roblox όσο παίζετε και την επαναφέρει όταν φύγετε.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Όλα τα παιχνίδια ή επικολλήστε σύνδεσμο παιχνιδιού</value>
+  </data>
 </root>

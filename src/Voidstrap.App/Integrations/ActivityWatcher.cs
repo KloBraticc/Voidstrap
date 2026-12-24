@@ -127,10 +127,6 @@ public partial class ActivityWatcher : IDisposable
 
     private bool _teleportDisconnectPending;
 
-    private static AppSettings.ResolutionSetting? _originalResolution;
-
-    private static bool _resolutionApplied = false;
-
     private DateTime _rpcWindowStarted;
 
     private int _rpcMessagesInWindow;
@@ -1178,7 +1174,7 @@ public partial class ActivityWatcher : IDisposable
             "ActivityWatcher::Start",
             "Sober restarted during the game, closing the previous session (" + Data.JobId + ")"
         );
-        RestoreOriginalResolution();
+        InGameResolution.Restore();
         SaveCompletedSession();
         InGame = false;
         ResetData();
@@ -1190,7 +1186,8 @@ public partial class ActivityWatcher : IDisposable
     {
         bool wasInGame = InGame;
         bool wasJoining = Data.PlaceId > 0;
-        RestoreOriginalResolution();
+        if (!_teleportMarker)
+            InGameResolution.Restore();
         if (wasInGame)
         {
             App.Logger.WriteLine("ActivityWatcher::ReadLogEntry", "Disconnected from Game (" + Data.JobId + ")");
@@ -1460,7 +1457,7 @@ public partial class ActivityWatcher : IDisposable
                 Data.TimeJoined = DateTime.Now;
                 if (Data.RootActivity is { UserId: > 0 } root && root.UserId == Data.UserId)
                     Data.LocalPlaySessionKey = root.LocalPlaySessionKey ?? PlayTimeStore.GetSessionKey(root);
-                ApplyInGameResolutionIfNeeded();
+                InGameResolution.OnGameJoined(Data.PlaceId, Data.UniverseId);
                 FrameGeneration.FrameGenManager.OnGameJoinConfirmed();
                 RecordPlayerEvent("added", Data.UserId, null);
                 RaiseEvent(OnGameJoin, "OnGameJoin");
@@ -1683,72 +1680,6 @@ public partial class ActivityWatcher : IDisposable
         RaiseEvent(OnPlayerLogUpdated, userLog, "OnPlayerLogUpdated");
     }
 
-    private static void RestoreOriginalResolution()
-    {
-        if (_resolutionApplied && _originalResolution != null)
-        {
-            App.Logger.WriteLine("ActivityWatcher", "Restoring original desktop resolution");
-            InGameResolutionApplier.Apply(_originalResolution);
-            _resolutionApplied = false;
-            _originalResolution = null;
-        }
-    }
-
-    private static AppSettings.ResolutionSetting? GetCurrentResolution(string? monitor)
-    {
-        DisplayMode? mode = DisplaySystem.GetCurrentMode(monitor);
-        if (mode == null)
-        {
-            return null;
-        }
-        return new AppSettings.ResolutionSetting
-        {
-            Width = mode.Width,
-            Height = mode.Height,
-            RefreshRate = mode.RefreshRate,
-            Monitor = monitor,
-        };
-    }
-
-    private void ApplyInGameResolutionIfNeeded()
-    {
-        if (_resolutionApplied)
-        {
-            return;
-        }
-        AppSettings prop = App.Settings.Prop;
-        if (prop.InGameResolution == null)
-        {
-            return;
-        }
-        if (prop.UsePlaceId)
-        {
-            long result;
-            if (prop.MatchUniverseId)
-            {
-                if (Data.UniverseId == 0L || prop.TargetUniverseId != Data.UniverseId)
-                {
-                    return;
-                }
-            }
-            else if (!long.TryParse(prop.PlaceId, out result) || Data.PlaceId != result)
-            {
-                return;
-            }
-        }
-        App.Logger.WriteLine("ActivityWatcher", $"Applying in game resolution (Universe={Data.UniverseId}, Place={Data.PlaceId})");
-        if (_originalResolution == null)
-        {
-            _originalResolution = GetCurrentResolution(prop.InGameResolution.Monitor);
-        }
-        if (_originalResolution == null)
-        {
-            return;
-        }
-        _resolutionApplied = true;
-        InGameResolutionApplier.Apply(prop.InGameResolution);
-    }
-
     private void ResetData()
     {
         Interlocked.Increment(ref _playerSessionGeneration);
@@ -1779,7 +1710,7 @@ public partial class ActivityWatcher : IDisposable
         }
         _playerLifetimeCts.Cancel();
         StopLogWatcher();
-        RestoreOriginalResolution();
+        InGameResolution.Restore();
         OnGameJoin = null;
         OnGameJoining = null;
         OnGameLeave = null;
