@@ -37,6 +37,9 @@ public sealed partial class SessionPanelWindow : Window
     private static readonly IntPtr HwndTopmost = new(-1);
     private IntPtr _handle;
     private LinuxWindowInterop.PanelDrag? _titleDrag;
+    private DispatcherTimer? _entrance;
+    private long _entranceStart;
+    private nint _entranceHandle;
     private bool _placed;
     private int _lastLeft;
     private int _lastTop;
@@ -531,8 +534,48 @@ public sealed partial class SessionPanelWindow : Window
         UpdateInputStyle();
     }
 
+    internal void PrepareEntrance(nint handle)
+    {
+        if (!_requested || handle == 0 || _entranceHandle == handle || Wpf.Ui.Animations.RenderReady.ReducedMotion)
+            return;
+        if (LinuxGameOverlay.SetWindowOpacity(handle, 0.15))
+            _entranceHandle = handle;
+    }
+
+    private void StartEntrance()
+    {
+        if (_entranceHandle == 0)
+            return;
+        _entranceStart = Environment.TickCount64;
+        if (_entrance == null)
+        {
+            _entrance = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = TimeSpan.FromMilliseconds(12) };
+            _entrance.Tick += OnEntranceTick;
+        }
+        _entrance.Start();
+    }
+
+    private void OnEntranceTick(object? sender, EventArgs e)
+    {
+        double progress = (Environment.TickCount64 - _entranceStart) / 170.0;
+        if (progress >= 1 || !IsVisible || _closed)
+            StopEntrance();
+        else
+            LinuxGameOverlay.SetWindowOpacity(_entranceHandle, 1 - 0.85 * (1 - progress) * (1 - progress));
+    }
+
+    private void StopEntrance()
+    {
+        _entrance?.Stop();
+        if (_entranceHandle == 0)
+            return;
+        LinuxGameOverlay.SetWindowOpacity(_entranceHandle, 1);
+        _entranceHandle = 0;
+    }
+
     private void HidePanel()
     {
+        StopEntrance();
         _placed = false;
         EndGesture();
         SetHostedViewVisible(false);
@@ -661,6 +704,8 @@ public sealed partial class SessionPanelWindow : Window
             }
             else if (PortableOverlay.Active)
             {
+                if (!shown && Voidstrap.Utility.Platform.UsesLinuxHost)
+                    PrepareEntrance(_handle);
                 PortableOverlay.Place(this, left, top, pixelWidth, pixelHeight);
             }
             else
@@ -674,6 +719,8 @@ public sealed partial class SessionPanelWindow : Window
                     Show();
                 }
             }
+            if (!shown && Voidstrap.Utility.Platform.UsesLinuxHost)
+                StartEntrance();
             SetHostedViewVisible(true);
             ApplyLinuxRoundedCorners();
             _placed = true;
@@ -697,6 +744,7 @@ public sealed partial class SessionPanelWindow : Window
         }
         catch (InvalidOperationException ex)
         {
+            StopEntrance();
             App.Logger.WriteLine("SessionPanelWindow", "The panel could not be placed: " + ex.Message);
         }
     }
@@ -1022,6 +1070,7 @@ public sealed partial class SessionPanelWindow : Window
         if (_closed)
             return;
         SetHostedViewVisible(false);
+        StopEntrance();
         _titleDrag?.Dispose();
         _titleDrag = null;
         _closed = true;

@@ -341,8 +341,16 @@ public partial class SessionDock
             BindDeckText(button, ToolTipProperty, nameof(Strings.Ui_Nav_News));
         AutomationProperties.SetName(button, name);
         button.Click += ExperienceCard_Click;
-        button.MouseEnter += ExperienceCard_MouseEnter;
-        button.MouseLeave += ExperienceCard_MouseLeave;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            ToolTipService.SetBetweenShowDelay(button, 0);
+            ToolTipService.SetInitialShowDelay(button, 350);
+        }
+        else
+        {
+            button.MouseEnter += ExperienceCard_MouseEnter;
+            button.MouseLeave += ExperienceCard_MouseLeave;
+        }
         button.IsKeyboardFocusWithinChanged += ExperienceCardFocusChanged;
         ExperienceCard card = new(button, artwork, artworkImage, icon, labels, caption, title, featured);
         button.RenderTransform = new TransformGroup { Children = { card.Scale, card.Offset, card.Entrance } };
@@ -761,6 +769,17 @@ public partial class SessionDock
         _deckHighlight = highlight;
         if (ReferenceEquals(previous, next))
             return;
+
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            bool sideways = VisualSide != OverlayDockSide.None;
+            foreach (ExperienceCard card in _experienceCards)
+            {
+                if (ReferenceEquals(card.Button, previous) || ReferenceEquals(card.Button, next))
+                    SizeExperienceCard(card, sideways);
+            }
+            return;
+        }
 
         Rect[]? oldBounds = animate && !DockReducedMotion && DeckScroll.IsVisible
             ? _experienceCards.Select(DeckCardBounds).ToArray()

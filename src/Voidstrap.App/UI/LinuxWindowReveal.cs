@@ -45,6 +45,8 @@ internal static class LinuxWindowReveal
 			nint handle = host.SilkWindow?.Native?.X11 is { } x11 ? (nint)x11.Window : 0;
 			if (handle == 0 || !Voidstrap.Platform.Linux.LinuxWindowInterop.TryPrepareUnmappedOverlayWindow(handle))
 				return true;
+			if (window is Elements.Overlay.SessionPanelWindow panel)
+				panel.PrepareEntrance(handle);
 			if (!_overlayReported)
 			{
 				_overlayReported = true;
