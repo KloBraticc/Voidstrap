@@ -1,13 +1,8 @@
-using System;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
-using Voidstrap.Resources;
 using Voidstrap.UI.ViewModels.Settings;
-using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Controls;
 
@@ -24,7 +19,7 @@ public partial class ProfilesExpander : UserControl
     public ProfilesExpander()
     {
         InitializeComponent();
-        ProfilesRoot.Header = Strings.SettingsProfiles_Title;
+        BindTitle();
     }
 
     public ProfileKind Kind
@@ -33,7 +28,7 @@ public partial class ProfilesExpander : UserControl
         set
         {
             _kind = value;
-            ProfilesRoot.Header = value == ProfileKind.Global ? Strings.GlobalProfiles_Title : Strings.SettingsProfiles_Title;
+            BindTitle();
         }
     }
 
@@ -45,13 +40,19 @@ public partial class ProfilesExpander : UserControl
 
     private string DirectoryPath => IsGlobal ? GlobalSettingsProfiles.DirectoryPath : SettingsProfiles.DirectoryPath;
 
+    private void BindTitle()
+    {
+        string key = IsGlobal ? nameof(Strings.GlobalProfiles_Title) : nameof(Strings.SettingsProfiles_Title);
+        ProfilesRoot.SetBinding(HeaderedContentControl.HeaderProperty, new Binding($"[{key}]") { Source = LocalizedStrings.Instance, Mode = BindingMode.OneWay });
+    }
+
     private void OnProfilesExpanded(object sender, RoutedEventArgs e)
     {
         if (!ReferenceEquals(sender, e.OriginalSource) || _busy)
             return;
         try
         {
-            RefreshProfiles(ProfileSelector.SelectedItem as string);
+            RefreshProfiles();
         }
         catch (Exception ex)
         {
@@ -59,31 +60,21 @@ public partial class ProfilesExpander : UserControl
         }
     }
 
-    private void RefreshProfiles(string? selectedName = null)
+    private void RefreshProfiles(string status = "")
     {
-        string[] names = SettingsProfiles.List(DirectoryPath);
-        ProfileSelector.ItemsSource = names;
-        ProfileSelector.SelectedItem = names.FirstOrDefault(name => string.Equals(name, selectedName, StringComparison.OrdinalIgnoreCase));
-        if (ProfileSelector.SelectedIndex < 0 && names.Length > 0)
-            ProfileSelector.SelectedIndex = 0;
-        ProfileSelector.IsEnabled = names.Length > 0;
-        UpdateButtons();
-        ProfileStatus.Text =
-            names.Length == 0 ? Strings.SettingsProfiles_Empty : string.Format(Strings.SettingsProfiles_Location, DirectoryPath);
+        ProfileList.ItemsSource = SettingsProfiles.List(DirectoryPath);
+        ShowStatus(status);
     }
 
-    private void UpdateButtons()
+    private void ShowStatus(string status)
     {
-        bool selected = ProfileSelector.SelectedItem is string;
-        ApplyProfileButton.IsEnabled = selected;
-        DeleteProfileButton.IsEnabled = selected;
-        SaveProfileButton.IsEnabled = !string.IsNullOrWhiteSpace(ProfileName.Text);
+        ProfileStatus.Text = status;
+        ProfileStatus.Visibility = status.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnProfileNameChanged(object sender, TextChangedEventArgs e)
     {
-        if (SaveProfileButton != null)
-            SaveProfileButton.IsEnabled = !string.IsNullOrWhiteSpace(ProfileName.Text);
+        SaveProfileButton?.IsEnabled = !string.IsNullOrWhiteSpace(ProfileName.Text);
     }
 
     private void OnProfileNameKeyDown(object sender, KeyEventArgs e)
@@ -92,15 +83,6 @@ public partial class ProfilesExpander : UserControl
             return;
         e.Handled = true;
         SaveProfile_Click(sender, e);
-    }
-
-    private void OnProfileSelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (ApplyProfileButton == null || DeleteProfileButton == null)
-            return;
-        if (ProfileSelector.SelectedItem is string name)
-            ProfileName.Text = name;
-        UpdateButtons();
     }
 
     private void SetBusy(bool busy, Window? owner)
@@ -143,8 +125,8 @@ public partial class ProfilesExpander : UserControl
                 App.Settings.RefreshFromDisk();
                 SettingsProfiles.Save(name);
             }
-            RefreshProfiles(name);
-            ProfileStatus.Text = string.Format(Strings.SettingsProfiles_SavedStatus, name);
+            ProfileName.Text = string.Empty;
+            RefreshProfiles(string.Format(Strings.SettingsProfiles_SavedStatus, name));
         }
         catch (Exception ex)
         {
@@ -159,7 +141,7 @@ public partial class ProfilesExpander : UserControl
 
     private async void ApplyProfile_Click(object sender, RoutedEventArgs e)
     {
-        if (_busy || ProfileSelector.SelectedItem is not string name)
+        if (_busy || sender is not FrameworkElement { DataContext: string name })
             return;
         Window? owner = Window.GetWindow(this);
         try
@@ -195,7 +177,7 @@ public partial class ProfilesExpander : UserControl
         GlobalSettingsProfiles.Apply(profile);
         global?.Reload();
         Applied?.Invoke(this, EventArgs.Empty);
-        ProfileStatus.Text = string.Format(Strings.GlobalProfiles_Applied, name);
+        ShowStatus(string.Format(Strings.GlobalProfiles_Applied, name));
     }
 
     private async Task ApplySettingsAsync(string name)
@@ -216,13 +198,13 @@ public partial class ProfilesExpander : UserControl
                 Strings.SettingsProfiles_Restart,
                 RestartTarget.Application
             );
-            ProfileStatus.Text = Strings.SettingsProfiles_RestartFailed;
+            ShowStatus(Strings.SettingsProfiles_RestartFailed);
         }
     }
 
     private void DeleteProfile_Click(object sender, RoutedEventArgs e)
     {
-        if (_busy || ProfileSelector.SelectedItem is not string name)
+        if (_busy || sender is not FrameworkElement { DataContext: string name })
             return;
         try
         {
@@ -235,9 +217,7 @@ public partial class ProfilesExpander : UserControl
             )
                 return;
             SettingsProfiles.Delete(DirectoryPath, name);
-            ProfileName.Text = string.Empty;
-            RefreshProfiles();
-            ProfileStatus.Text = string.Format(Strings.SettingsProfiles_Deleted, name);
+            RefreshProfiles(string.Format(Strings.SettingsProfiles_Deleted, name));
         }
         catch (Exception ex)
         {
@@ -254,7 +234,6 @@ public partial class ProfilesExpander : UserControl
     private void ShowProfileError(Exception ex)
     {
         App.Logger.WriteException("SettingsProfiles", ex);
-        ProfileStatus.Text = string.Format(Strings.SettingsProfiles_Error, ex.Message);
-        Frontend.ShowMessageBox(ProfileStatus.Text, MessageBoxImage.Warning);
+        Frontend.ShowMessageBox(string.Format(Strings.SettingsProfiles_Error, ex.Message), MessageBoxImage.Warning);
     }
 }
