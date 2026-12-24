@@ -5967,18 +5967,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Sekunde ngapi za uchezaji wa kubaki kwenye bafa ya kucheza tena papo hapo.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekodi wakati mchezo unapoanza</value>
   </data>
@@ -5998,19 +5986,7 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
     <value>Ubora wa video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Uwekaji awali wa biti unaotumiwa na kisimbaji cha maunzi GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Chini (Mbps 8)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Wastani (Mbps 16)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Juu (Mbps 28)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Zaidi (Mbps 50)</value>
+    <value>Ubora wa juu huonekana wazi zaidi lakini hutengeneza faili kubwa zaidi.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Chini</value>
@@ -6087,9 +6063,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Ubora, Azimio &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Usimbaji wa maunzi GPU huendeshwa sawia na athari ya fremu ya mchezo sifuri.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Viashiria &amp; Sauti</value>
   </data>
@@ -6101,9 +6074,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Bofya kisanduku na ubonyeze mchanganyiko wa vitufe ili kugeuza kurekodi au kuhifadhi klipu.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Jumuisha Ctrl, Alt, Shift, au tumia kitufe cha kukokotoa F1 hadi F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Bonyeza vitufe...</value>
@@ -6177,12 +6147,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Funga</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Anza</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Mwisho</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Hifadhi kama Nakala</value>
   </data>
@@ -6203,9 +6167,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>IMEOKOKA</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Dhibiti Mods</value>
@@ -8634,6 +8595,27 @@ Wachezaji: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Imeshindwa kupakia hifadhi ya marudio</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Diski yenye kabrasha lako la klipu imejaa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Skrini haikuweza kunaswa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Hakuna kisimbaji video kinachofanya kazi kilichopatikana. Kusasisha kiendeshi chako cha michoro kunaweza kusaidia.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows haina vijenzi vyake vya midia. Sakinisha Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg au GStreamer haikuweza kupatikana au kusanidiwa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Hakuna kilichonaswa bado. Jaribu tena baada ya sekunde chache.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Kura yako haikuweza kuthibitishwa. Kura kutoka mitandao ya VPN, proksi au upangishaji hazikubaliwi.</value>
   </data>
@@ -10849,5 +10831,29 @@ Washa RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Kamilisha kura yako kwenye kivinjari chako.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Hubadilisha ubora wa skrini ambayo Roblox ipo unapocheza, kisha huurejesha unapoondoka.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Michezo yote, au tafuta mmoja</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Skrini {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Ungependa kubaki na mwonekano huu? Utarudi wa awali baada ya sekunde {0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} haikufanya kazi kwenye skrini hii.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Hufanya Roblox itumie takriban theluthi moja pungufu ya nafasi kwenye diski yako. Bado hufunguka mara moja, kwa sababu Windows husoma faili ndogo moja kwa moja.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Imekamilika. Roblox sasa ni ndogo kwa {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Hii inafanya kazi kwenye diski za NTFS pekee, na Roblox imesakinishwa kwenye diski ya aina nyingine.</value>
   </data>
 </root>

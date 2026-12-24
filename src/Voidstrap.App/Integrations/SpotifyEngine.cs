@@ -257,6 +257,8 @@ public sealed class SpotifyEngine
 
     private bool _resuming;
 
+    private bool _signingOut;
+
     public static SpotifyEngine Shared { get; } = new();
 
     public event EventHandler? AudioStarted;
@@ -277,6 +279,8 @@ public sealed class SpotifyEngine
     }
 
     public bool HasViews => _views > 0;
+
+    public int SignOutCount { get; private set; }
 
     public async Task PauseIfPlayingAsync()
     {
@@ -686,6 +690,40 @@ public sealed class SpotifyEngine
         _controller?.CoreWebView2.Navigate(PlayerUrl);
     }
 
+    public async Task<bool> SignOutAsync()
+    {
+        if (_signingOut || !await EnsureStartedAsync() || _controller == null)
+            return false;
+        _signingOut = true;
+        try
+        {
+            CoreWebView2 core = _controller.CoreWebView2;
+            _ready = new TaskCompletionSource();
+            core.Navigate("about:blank");
+            await Task.WhenAny(_ready.Task, Task.Delay(3000));
+            await core.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.AllSite);
+            SignOutCount++;
+            DropResumeMarker();
+            SaveCachedLibrary(null);
+            App.Settings.Prop.SpotifySignedIn = false;
+            App.Settings.Save();
+            App.Logger.WriteLine(LOG_IDENT, "Signed out of Spotify");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The sign out failed: " + ex.GetType().Name);
+            return false;
+        }
+        finally
+        {
+            _ready = new TaskCompletionSource();
+            Reload();
+            await Task.WhenAny(_ready.Task, Task.Delay(3000));
+            _signingOut = false;
+        }
+    }
+
     private void SetLowMemory(bool low)
     {
         if (_controller == null || low == _lowMemory)
@@ -718,8 +756,10 @@ public sealed class SpotifyEngine
 
     public async Task<SpotifyState?> GetStateAsync()
     {
+        if (_signingOut)
+            return null;
         using JsonDocument? document = await RunAsync("state()");
-        if (document == null)
+        if (document == null || _signingOut)
             return null;
         JsonElement root = document.RootElement;
         return new SpotifyState(root.GetProperty("signedIn").GetBoolean(), Text(root, "title") ?? "", Text(root, "artist") ?? "", Text(root, "image"), IsPlayingAudio || root.GetProperty("playing").GetBoolean(), Text(root, "position") ?? "", Text(root, "duration") ?? "", root.GetProperty("progress").GetDouble(), root.GetProperty("volume").GetDouble(), root.GetProperty("shuffle").GetBoolean(), Text(root, "repeat") ?? "false", root.GetProperty("liked").GetBoolean());

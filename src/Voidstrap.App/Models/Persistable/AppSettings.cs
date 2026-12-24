@@ -441,8 +441,6 @@ namespace Voidstrap.Models.Persistable
 
         public bool ClipperMicrophone { get; set; } = false;
 
-        public bool ClipperCaptureCursor { get; set; } = false;
-
         public bool ClipperShowIndicator { get; set; } = true;
 
         public bool VoidEditAskForRecordings { get; set; } = true;
@@ -535,7 +533,6 @@ namespace Voidstrap.Models.Persistable
 
         public string LaunchGameID { get; set; } = "";
         public bool IsGameEnabled { get; set; } = false;
-        public bool MatchUniverseId { get; set; } = true;
         public long? TargetUniverseId { get; set; }
         public bool IsBetterServersEnabled { get; set; } = false;
         public bool OverClockGPU { get; set; } = false;
@@ -724,8 +721,6 @@ namespace Voidstrap.Models.Persistable
         {
             public int Width { get; set; }
             public int Height { get; set; }
-            public int RefreshRate { get; set; }
-            public string? Monitor { get; set; }
         }
     }
 }

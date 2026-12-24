@@ -95,7 +95,6 @@ final class ModsFilesTab {
             query = search.getText() == null ? "" : search.getText().toString().trim().toLowerCase(Locale.ROOT);
             reload();
         }));
-        Mods.sweepStaging(c);
     }
 
     void save(Bundle out) {
@@ -330,7 +329,7 @@ final class ModsFilesTab {
                 return;
             }
             File target = new File(f.getParentFile(), name);
-            if (target.exists() && !target.getName().equalsIgnoreCase(f.getName())) {
+            if (target.exists() && !name.equals(f.getName())) {
                 layout.setError(c.getString(R.string.mods_error_exists));
                 return;
             }
@@ -346,19 +345,33 @@ final class ModsFilesTab {
     }
 
     private void remove(File f) {
-        String body = f.isDirectory() && Mods.count(f) > 0
-                ? c.getResources().getQuantityString(R.plurals.mods_remove_folder, Mods.count(f), f.getName(), Mods.count(f))
+        host.store().work.execute(() -> {
+            int inside = f.isDirectory() ? Mods.count(f) : 0;
+            host.store().main.post(() -> {
+                if (host.isAdded()) confirmRemove(f, inside);
+            });
+        });
+    }
+
+    private void confirmRemove(File f, int inside) {
+        String body = inside > 0
+                ? c.getResources().getQuantityString(R.plurals.mods_remove_folder, inside, f.getName(), inside)
                 : c.getString(R.string.mods_remove_file, f.getName());
         Ui.alert(c)
                 .setTitle(R.string.mods_remove_title)
                 .setMessage(body)
                 .setPositiveButton(R.string.common_remove, (dlg, w) -> {
                     stopAudio();
-                    boolean ok = Mods.delete(f);
                     if (previewDialog != null) previewDialog.dismiss();
                     if (f.getPath().equals(selectedPath)) selectedPath = null;
-                    Notify.say(host.host(), ok ? Notify.MODS : null, ok ? c.getString(R.string.mods_removed, f.getName()) : c.getString(R.string.mods_remove_failed));
-                    host.changed();
+                    host.store().work.execute(() -> {
+                        boolean ok = Mods.delete(f);
+                        host.store().main.post(() -> {
+                            if (!host.isAdded()) return;
+                            Notify.say(host.host(), ok ? Notify.MODS : null, ok ? c.getString(R.string.mods_removed, f.getName()) : c.getString(R.string.mods_remove_failed));
+                            host.changed();
+                        });
+                    });
                 })
                 .setNegativeButton(R.string.common_cancel, null)
                 .show();
@@ -448,7 +461,7 @@ final class ModsFilesTab {
             File f = getItem(position);
             Row r = h.row;
             if (f.isDirectory()) {
-                int n = Mods.list(f).size();
+                int n = Mods.items(f);
                 r.set(R.drawable.ic_folder, f.getName(), c.getResources().getQuantityString(R.plurals.mods_items, n, n));
             } else {
                 int icon = Mods.isImage(f) ? R.drawable.ic_image : Mods.isAudio(f) ? R.drawable.ic_music_note_2 : R.drawable.ic_document;

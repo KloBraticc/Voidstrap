@@ -5973,18 +5973,6 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>شۇئان قايتا ئويناش بۇففېردا قانچە سېكۇنت ئويۇن ئويناش كېرەك.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 سېكۇنت</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 سېكۇنت</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 سېكۇنت</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 سېكۇنت</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ئويۇن باشلاش خاتىرىسى</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>سىن سۈپىتى</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>قاتتىق دېتال GPU كودلاشتۇرغۇچ ئىشلىتىدىغان Bitrate ئالدىن بېكىتىلگەن.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>تۆۋەن (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>ئوتتۇراھال (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>High (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>يۇقىرى سۈپەت تېخىمۇ ئېنىق كۆرۈنىدۇ، ئەمما چوڭراق ھۆججەت ھاسىل قىلىدۇ.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>تۆۋەن</value>
@@ -6093,9 +6069,6 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>سۈپەت ، ئېنىقلىق ۋە FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>قاتتىق دېتال GPU كودلاش نۆل ئويۇن رامكىسى تەسىرى بىلەن ماس قەدەمدە ئىجرا بولىدۇ.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>كۆرسەتكۈچ ۋە ئاۋاز</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>بۇ رامكىنى چېكىپ ، ئاچقۇچنى بىرلەشتۈرۈپ خاتىرىلەشنى ئالماشتۇرۇش ياكى قىستۇرۇشنى ساقلاش.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl ، Alt ، Shift نى ئۆز ئىچىگە ئالىدۇ ياكى F1 دىن F12 غىچە ئىقتىدار كۇنۇپكىسىنى ئىشلىتىڭ.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>كۇنۇپكىلارنى بېسىڭ...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>تاقاش</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>باشلاش</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>ئاخىر</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>كۆچۈرمە سۈپىتىدە ساقلاڭ</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SAVED</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>مودېللارنى باشقۇرۇش</value>
@@ -8640,6 +8601,27 @@ Uptime: {1}
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>قايتا قويۇش بۇففېرىنى يۈكلىگىلى بولمىدى</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} سېكۇنت</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>قىستۇرما ھۆججەت قىسقۇچىڭىز بار دىسكا توشۇپ كەتتى.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>ئېكراننى خاتىرىلىگىلى بولمىدى.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>ئىشلەيدىغان سىن كودلىغۇچ تېپىلمىدى. گرافىك قوزغاتقۇچىڭىزنى يېڭىلاش ياردەم بېرىشى مۇمكىن.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows نىڭ مېدىيا بۆلەكلىرى كەم. Media Feature Pack نى قاچىلاڭ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg ياكى GStreamer نى تاپقىلى ياكى تەڭشىگىلى بولمىدى.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>تېخى ھېچنېمە خاتىرىلەنمىدى. بىر نەچچە سېكۇنتتىن كېيىن قايتا سىناڭ.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>ئاۋازىڭىزنى دەلىللىگىلى بولمىدى. VPN، ۋاكالەتچى ياكى ساھىبخانا تورلىرىدىن كەلگەن ئاۋازلار قوبۇل قىلىنمايدۇ.</value>
   </data>
@@ -10853,5 +10835,29 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>بېلىتىڭىزنى توركۆرگۈڭىزدە تاماملاڭ.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>سىز ئوينىغاندا Roblox تۇرغان ئېكراننىڭ ئېنىقلىقىنى ئۆزگەرتىدۇ، ئايرىلغاندا ئەسلىگە قايتۇرىدۇ.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>بارلىق ئويۇنلار، ياكى بىرنى ئىزدەڭ</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ئېكران {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>بۇ ئېنىقلىق ساقلانسۇنمۇ؟ ئۇ {0} سېكۇنتتا ئەسلىگە قايتىدۇ.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} بۇ ئېكراندا ئىشلىمىدى.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox نىڭ دىسكىڭىزدا ئىگىلەيدىغان بوشلۇقىنى تەخمىنەن ئۈچتىن بىر ئازايتىدۇ. Windows كىچىكلىتىلگەن ھۆججەتلەرنى بىۋاسىتە ئوقۇيدىغان بولغاچقا، ئۇ يەنىلا دەرھال ئېچىلىدۇ.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>تامام. Roblox ھازىر {0} كىچىكلىدى.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>بۇ پەقەت NTFS دىسكىلاردىلا ئىشلەيدۇ، Roblox بولسا باشقا تىپتىكى دىسكىغا قاچىلانغان.</value>
   </data>
 </root>

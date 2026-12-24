@@ -15,6 +15,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -166,6 +168,14 @@ public final class Ui {
             adapter.notifyItemRangeRemoved(0, Math.max(0, oldCount));
             adapter.notifyItemRangeInserted(0, adapter.getItemCount());
         });
+    }
+
+    public static <I> void launch(Activity a, ActivityResultLauncher<I> launcher, I input) {
+        try {
+            launcher.launch(input);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            say(a, R.string.picker_missing);
+        }
     }
 
     public static Snackbar say(Activity a, int res) {

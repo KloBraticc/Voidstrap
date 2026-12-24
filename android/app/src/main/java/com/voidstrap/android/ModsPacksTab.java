@@ -47,7 +47,11 @@ final class ModsPacksTab {
     private int page;
     private boolean hasMore;
     private boolean loading;
+    private static final long RETRY_MS = 15_000;
+
     private boolean loaded;
+    private long failedAt = -RETRY_MS;
+    private boolean categoriesLoading;
     private int generation;
     private Future<?> task;
     private final Runnable search;
@@ -89,7 +93,7 @@ final class ModsPacksTab {
     }
 
     void refresh() {
-        if (!loaded && !loading) load(true);
+        if (!loaded && !loading && android.os.SystemClock.elapsedRealtime() - failedAt >= RETRY_MS) load(true);
     }
 
     void destroy() {
@@ -123,15 +127,20 @@ final class ModsPacksTab {
     }
 
     private void loadCategories() {
+        if (categoriesLoading) return;
+        categoriesLoading = true;
         host.store().work.execute(() -> {
-            List<ModCatalog.Category> list;
+            List<ModCatalog.Category> list = null;
             try {
                 list = ModCatalog.categories();
-            } catch (IOException | RuntimeException e) {
-                return;
+            } catch (Throwable e) {
+                if (!(e instanceof IOException)) Crash.report("mod categories", e);
             }
+            List<ModCatalog.Category> found = list;
             host.store().main.post(() -> {
-                categories = list;
+                categoriesLoading = false;
+                if (found == null) return;
+                categories = found;
                 if (host.isAdded() && !marketplace) buildFilters();
             });
         });
@@ -161,7 +170,8 @@ final class ModsPacksTab {
             String error = null;
             try {
                 result = m ? ModCatalog.marketplace(s, q) : ModCatalog.browse(app, next, s, cat, q);
-            } catch (IOException | RuntimeException e) {
+            } catch (Throwable e) {
+                if (!(e instanceof IOException)) Crash.report("mod catalog", e);
                 error = app.getString(R.string.mods_packs_offline);
             }
             ModCatalog.Page r = result;
@@ -169,12 +179,14 @@ final class ModsPacksTab {
             host.store().main.post(() -> {
                 if (gen != generation || !host.isAdded()) return;
                 loading = false;
-                loaded = true;
+                loaded = r != null || !entries.isEmpty();
                 if (r == null) {
+                    failedAt = android.os.SystemClock.elapsedRealtime();
                     status.setText(err);
                     if (hasMore) adapter.notifyItemChanged(entries.size());
                     return;
                 }
+                if (!m && categories == null) loadCategories();
                 page = next;
                 int before = entries.size();
                 boolean hadMore = hasMore;
@@ -213,7 +225,8 @@ final class ModsPacksTab {
             try {
                 d = ModCatalog.detail(app, e);
                 if (d == null) error = app.getString(R.string.mods_packs_hidden);
-            } catch (IOException | RuntimeException ex) {
+            } catch (Throwable ex) {
+                if (!(ex instanceof IOException)) Crash.report("mod details", ex);
                 d = null;
                 error = app.getString(R.string.mods_packs_open_failed);
             }

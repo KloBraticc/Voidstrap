@@ -194,7 +194,6 @@ public static class FileModManager
         try
         {
             Voidstrap.AppData.RobloxPlayerData player = new Voidstrap.AppData.RobloxPlayerData();
-            RobloxInstallCompression.EnsureExtracted(player);
             string playerGuid = player.State.VersionGuid;
             if (Voidstrap.AppData.CommonAppData.IsVersionGuidValid(playerGuid) && Directory.Exists(player.Directory))
                 return (player.Directory, playerGuid);

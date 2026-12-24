@@ -85,6 +85,22 @@ internal static class Frontend
         });
     }
 
+    public static bool ShowTimedConfirmation(string messageFormat, int seconds)
+    {
+        App.Logger.WriteLine("Frontend::ShowTimedConfirmation", messageFormat);
+        if (IsSilent || UiDispatcher is not { } dispatcher)
+        {
+            return false;
+        }
+        return dispatcher.Invoke(() =>
+        {
+            FluentMessageBox dialog = new(string.Format(messageFormat, seconds), MessageBoxImage.Question, MessageBoxButton.YesNo);
+            dialog.DeclineAfter(messageFormat, seconds);
+            dialog.ShowOwnedDialog();
+            return dialog.Result == MessageBoxResult.Yes;
+        });
+    }
+
     public static void ShowPlayerErrorDialog(bool _ = false) { }
 
     private static bool IsSilent

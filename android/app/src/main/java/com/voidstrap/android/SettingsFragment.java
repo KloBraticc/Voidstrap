@@ -44,6 +44,7 @@ public final class SettingsFragment extends Page {
     private TabLayout tabs;
     private int section;
 
+    private boolean diagnosing;
     private ActivityResultLauncher<String> exportLauncher;
     private ActivityResultLauncher<String[]> importLauncher;
     private ActivityResultLauncher<String> notifyPermission;
@@ -131,8 +132,8 @@ public final class SettingsFragment extends Page {
                         })
                         .setNegativeButton(R.string.common_cancel, null)
                         .show());
-        v.findViewById(R.id.backup_export).setOnClickListener(x -> exportLauncher.launch("voidstrap-android-backup.json"));
-        v.findViewById(R.id.backup_import).setOnClickListener(x -> importLauncher.launch(new String[]{"application/json", "text/plain", "application/octet-stream"}));
+        v.findViewById(R.id.backup_export).setOnClickListener(x -> Ui.launch(host(), exportLauncher, "voidstrap-android-backup.json"));
+        v.findViewById(R.id.backup_import).setOnClickListener(x -> Ui.launch(host(), importLauncher, new String[]{"application/json", "text/plain", "application/octet-stream"}));
         LinearLayout about = v.findViewById(R.id.about_rows);
         row(about, R.drawable.ic_bug, R.string.settings_diagnostics, R.string.settings_diagnostics_body, this::showDiagnostics);
         row(about, R.drawable.ic_document, R.string.settings_licenses, R.string.settings_licenses_body, this::showLicenses);
@@ -141,7 +142,7 @@ public final class SettingsFragment extends Page {
         buildUpdates(about);
         if (BuildConfig.DIRECT_UPDATES) {
             row(about, R.drawable.ic_arrow_import, R.string.update_local, R.string.update_local_body,
-                    () -> updateLauncher.launch(new String[]{"application/vnd.android.package-archive", "application/x-android-package-archive", "application/octet-stream"}));
+                    () -> Ui.launch(host(), updateLauncher, new String[]{"application/vnd.android.package-archive", "application/x-android-package-archive", "application/octet-stream"}));
             row(about, R.drawable.ic_globe, R.string.settings_updates, R.string.settings_updates_body, () -> Ui.openWeb(requireContext(), getString(R.string.url_releases)));
         }
         ((TextView) v.findViewById(R.id.version)).setText(getString(R.string.settings_version, BuildConfig.VERSION_NAME, getString(BuildConfig.DIRECT_UPDATES ? R.string.edition_direct : R.string.edition_play)));
@@ -183,7 +184,7 @@ public final class SettingsFragment extends Page {
         }
         SettingRows.choice(appearance, getString(R.string.settings_font), getString(R.string.settings_font_body), labels, AppFont.index(store), i -> {
             if (AppFont.CUSTOM.equals(AppFont.FAMILIES[i])) {
-                fontLauncher.launch(AppFont.TYPES);
+                Ui.launch(host(), fontLauncher, AppFont.TYPES);
                 return;
             }
             store.putSetting(AppFont.SETTING, AppFont.FAMILIES[i]);
@@ -237,7 +238,7 @@ public final class SettingsFragment extends Page {
     }
 
     private void pickBackground() {
-        backgroundLauncher.launch(new androidx.activity.result.PickVisualMediaRequest.Builder()
+        Ui.launch(host(), backgroundLauncher, new androidx.activity.result.PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build());
     }
@@ -434,8 +435,7 @@ public final class SettingsFragment extends Page {
         return getString(R.string.update_checked_ago, Updater.installedVersion(), Ui.ago(c, at));
     }
 
-    private String diagnostics() {
-        Context c = requireContext();
+    private static String diagnostics(Context c, Store store, android.content.res.Configuration screen, String profile, String counts, String launch) {
         StringBuilder sb = new StringBuilder();
         sb.append("Voidstrap for Android ").append(BuildConfig.VERSION_NAME).append(" (").append(BuildConfig.VERSION_CODE).append(") ")
                 .append(BuildConfig.FLAVOR).append(' ').append(BuildConfig.BUILD_TYPE).append('\n');
@@ -444,7 +444,7 @@ public final class SettingsFragment extends Page {
         sb.append("ABIs ").append(String.join(", ", Build.SUPPORTED_ABIS)).append('\n');
         ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
         sb.append("Low RAM ").append(am != null && am.isLowRamDevice()).append('\n');
-        sb.append("Screen ").append(getResources().getConfiguration().screenWidthDp).append('x').append(getResources().getConfiguration().screenHeightDp).append(" dp\n");
+        sb.append("Screen ").append(screen.screenWidthDp).append('x').append(screen.screenHeightDp).append(" dp\n");
         sb.append("Locale ").append(Locale.getDefault().toLanguageTag()).append('\n');
         sb.append("Selected target ").append(Targets.selected(c)).append('\n');
         for (String p : Targets.ALL) {
@@ -457,20 +457,16 @@ public final class SettingsFragment extends Page {
         sb.append("Helper uid ").append(Helper.uidNow()).append(", USB debugging ").append(android.provider.Settings.Global.getInt(c.getContentResolver(), android.provider.Settings.Global.ADB_ENABLED, 0) == 1).append('\n');
         sb.append("Root ").append(FlagWriter.rootAvailable(c)).append(", use root ").append(FlagWriter.rootEnabled(c)).append(", flag mode ").append(FlagWriter.mode(c)).append('\n');
         java.io.File flagFile = new java.io.File(FlagWriter.PATH);
-        sb.append("Flags file ").append(flagFile.exists() ? flagFile.length() + " bytes, readable " + flagFile.canRead() + ", matches profile " + FlagWriter.readable(store.flags.active().valuesJson().toString()) : "absent").append('\n');
+        sb.append("Flags file ").append(flagFile.exists() ? flagFile.length() + " bytes, readable " + flagFile.canRead() + ", matches profile " + FlagWriter.readable(profile) : "absent").append('\n');
         android.hardware.display.DisplayManager dm = c.getSystemService(android.hardware.display.DisplayManager.class);
         android.view.Display disp = dm == null ? null : dm.getDisplay(android.view.Display.DEFAULT_DISPLAY);
         sb.append("Display refresh ").append(disp == null ? 0 : disp.getRefreshRate()).append(" Hz, max ").append(FlagWriter.maxRefresh(c)).append(" Hz\n");
-        sb.append("Pinned games ").append(store.library.size()).append('\n');
-        sb.append("Flag profiles ").append(store.flags.profiles.size()).append(", active entries ").append(store.flags.active().values.size()).append('\n');
+        sb.append(counts);
         sb.append("Workspace items ").append(Mods.count(Mods.root(c))).append(", My Mods ").append(ManagedMods.load(c).size()).append('\n');
         String target = Targets.selected(c);
         java.io.File base = ModEngine.baseApk(c, target);
         sb.append("Mods ").append(ModEngine.enabled(c) ? "on" : "off").append(", loaded ").append(base != null && ModEngine.mountedFor(c, target, base.getAbsolutePath())).append(", files ").append(ModEngine.collect(c).size()).append(", root mode ").append(FlagWriter.rootMode(c)).append('\n');
-        if (!store.history.isEmpty()) {
-            Store.Launch l = store.history.get(0);
-            sb.append("Last launch ").append(l.result).append(" via ").append(l.target).append(' ').append(Ui.ago(c, l.time)).append('\n');
-        }
+        sb.append(launch);
         sb.append("Updates ").append(Updater.autoOn(store) ? "automatic" : "manual").append(" via ").append(Updater.channel(c))
                 .append(", state ").append(Updater.state());
         Updater.Release pending = Updater.available();
@@ -482,7 +478,24 @@ public final class SettingsFragment extends Page {
     }
 
     private void showDiagnostics() {
-        String report = diagnostics();
+        if (diagnosing) return;
+        diagnosing = true;
+        Context app = requireContext().getApplicationContext();
+        android.content.res.Configuration screen = new android.content.res.Configuration(getResources().getConfiguration());
+        String profile = store.flags.active().valuesJson().toString();
+        String counts = "Pinned games " + store.library.size() + "\nFlag profiles " + store.flags.profiles.size() + ", active entries " + store.flags.active().values.size() + "\n";
+        Store.Launch last = store.history.isEmpty() ? null : store.history.get(0);
+        String launch = last == null ? "" : "Last launch " + last.result + " via " + last.target + " " + Ui.ago(app, last.time) + "\n";
+        store.work.execute(() -> {
+            String report = Crash.call("diagnostics", () -> diagnostics(app, store, screen, profile, counts, launch), "");
+            store.main.post(() -> {
+                diagnosing = false;
+                if (isAdded() && !report.isEmpty()) showReport(report);
+            });
+        });
+    }
+
+    private void showReport(String report) {
         LinearLayout box = new LinearLayout(requireContext());
         box.setOrientation(LinearLayout.VERTICAL);
         TextView t = new TextView(requireContext());

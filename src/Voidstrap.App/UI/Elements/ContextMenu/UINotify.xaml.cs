@@ -65,6 +65,7 @@ namespace Voidstrap.UI.Elements.Overlay
         public NotificationWindow()
         {
             Title = "Voidstrap Notification";
+            Voidstrap.UI.CornerStyle.SetKeep(this, true);
             InitializeComponent();
             PortableOverlay.Prepare(this, compositeIntoGame: true);
             _linuxSurface = Voidstrap.Utility.Platform.UsesLinuxHost;

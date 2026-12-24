@@ -5973,18 +5973,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>ఇన్స్టంట్ రీప్లే బఫర్లో ఎన్ని సెకన్ల గేమ్ప్లే ఉంచాలి.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 సె</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 సె</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 సె</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 సె</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ఆట ప్రారంభంలో రికార్డ్ చేయండి</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
     <value>వీడియో నాణ్యత</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>హార్డ్వేర్ GPU ఎన్కోడర్ ఉపయోగించే బిట్రేట్ ప్రీసెట్.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>తక్కువ (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>మధ్యస్థం (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>అధిక (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>అల్ట్రా (50 Mbps)</value>
+    <value>అధిక నాణ్యత మరింత స్పష్టంగా కనిపిస్తుంది కానీ పెద్ద ఫైల్లను చేస్తుంది.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>తక్కువ</value>
@@ -6093,9 +6069,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>నాణ్యత, రిజల్యూషన్ &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>హార్డ్వేర్ GPU ఎన్కోడింగ్ సున్నా గేమ్ ఫ్రేమ్ ప్రభావంతో అసమకాలికంగా నడుస్తుంది.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>సూచికలు &amp; ఆడియో</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>రికార్డింగ్ని టోగుల్ చేయడానికి లేదా క్లిప్ను సేవ్ చేయడానికి పెట్టెను క్లిక్ చేసి, కీ కలయికను నొక్కండి.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift చేర్చండి లేదా F1 నుండి F12 వరకు ఫంక్షన్ కీని ఉపయోగించండి.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>కీలను నొక్కండి...</value>
@@ -6183,12 +6153,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>మూసివేయి</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>ప్రారంభించండి</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>ముగింపు</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>కాపీగా సేవ్ చేయండి</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>సేవ్ చేయబడింది</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>నిష్క్రియ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>మోడ్లను నిర్వహించండి</value>
@@ -8640,6 +8601,27 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>రీప్లే బఫర్‌ను లోడ్ చేయలేకపోయాము</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} సె</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>మీ క్లిప్ల ఫోల్డర్ ఉన్న డ్రైవ్ నిండిపోయింది.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>స్క్రీన్ని క్యాప్చర్ చేయడం సాధ్యపడలేదు.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>పని చేసే వీడియో ఎన్కోడర్ కనుగొనబడలేదు. మీ గ్రాఫిక్స్ డ్రైవర్ని నవీకరించడం సహాయపడవచ్చు.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows లో మీడియా భాగాలు లేవు. Media Feature Pack ని ఇన్స్టాల్ చేయండి.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg లేదా GStreamer కనుగొనబడలేదు లేదా సెటప్ చేయబడలేదు.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>ఇంకా ఏదీ క్యాప్చర్ కాలేదు. కొన్ని సెకన్లలో మళ్లీ ప్రయత్నించండి.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>మీ ఓటును ధృవీకరించలేకపోయాము. VPN, ప్రాక్సీ లేదా హోస్టింగ్ నెట్‌వర్క్‌ల నుండి వచ్చే ఓట్లు అంగీకరించబడవు.</value>
   </data>
@@ -10853,5 +10835,29 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>మీ బ్రౌజర్‌లో ఓటును పూర్తి చేయండి.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>మీరు ఆడుతున్నప్పుడు Roblox ఉన్న స్క్రీన్ రిజల్యూషన్‌ను మారుస్తుంది, మీరు నిష్క్రమించినప్పుడు దాన్ని తిరిగి మారుస్తుంది.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>అన్ని గేమ్‌లు, లేదా ఒకదాన్ని వెతకండి</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>మానిటర్ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ఈ రిజల్యూషన్‌ను ఉంచాలా? {0} సెకన్లలో ఇది మునుపటికి మారుతుంది.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ఈ మానిటర్‌లో పని చేయలేదు.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>మీ డ్రైవ్‌లో Roblox దాదాపు మూడో వంతు తక్కువ స్థలం తీసుకుంటుంది. Windows చిన్న ఫైళ్లను నేరుగా చదువుతుంది కాబట్టి అది ఇప్పటికీ వెంటనే తెరుచుకుంటుంది.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>పూర్తయింది. Roblox ఇప్పుడు {0} చిన్నది.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>ఇది NTFS డ్రైవ్‌లలో మాత్రమే పని చేస్తుంది, Roblox వేరే రకం డ్రైవ్‌లో ఇన్‌స్టాల్ అయి ఉంది.</value>
   </data>
 </root>

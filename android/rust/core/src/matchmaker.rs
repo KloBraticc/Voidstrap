@@ -568,7 +568,7 @@ fn learn(ip: &str, dc: &Datacenter) {
     while all.len() > 512 {
         all.remove(0);
     }
-    let _ = std::fs::write(&f, java::to_string(&Value::Array(all), 0));
+    let _ = crate::mods::fs::write_atomic(&f, java::to_string(&Value::Array(all), 0).as_bytes());
 }
 
 pub struct Settings {

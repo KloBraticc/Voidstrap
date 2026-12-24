@@ -5973,18 +5973,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Колико секунди игре треба задржати у баферу за тренутну репродукцију.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 сец</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 сец</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 сец</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 сец</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Запис на почетку игре</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap није могао да пише у фасциклу радне по�
     <value>Квалитет видеа</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Унапред подешена брзина преноса коју користи хардвер GPU енкодер.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Ниско (8 Мбпс)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Средњи (16 Мбпс)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Висока (28 Мбпс)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ултра (50 Мбпс)</value>
+    <value>Виши квалитет изгледа оштрије, али прави веће датотеке.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Ниско</value>
@@ -6093,9 +6069,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Квалитет, резолуција и FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Хардвер GPU кодирање ради асинхроно са нултим утицајем на оквир игре.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Индикатори и аудио</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Кликните на оквир и притисните комбинацију тастера да бисте укључили снимање или сачували снимак.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Укључите Цтрл, Алт, Схифт или користите функцијске тастере Ф1 до Ф12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Притисните тастере...</value>
@@ -6183,12 +6153,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Затвори</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Почни</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Крај</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Сачувај као копију</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>САВЕД</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>ИДЛЕ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Управљајте модовима</value>
@@ -8641,6 +8602,27 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Није могуће учитати бафер снимка</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} сец</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Диск са вашим директоријумом клипова је пун.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Није могуће снимити екран.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Није пронађен исправан видео кодер. Ажурирање графичког драјвера може помоћи.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Систему Windows недостају медијске компоненте. Инсталирајте Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Није могуће пронаћи или подесити FFmpeg или GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Још ништа није снимљено. Покушајте поново за неколико секунди.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ваш глас није могуће потврдити. Гласови са VPN, прокси или хостинг мрежа се не прихватају.</value>
   </data>
@@ -10856,5 +10838,29 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Завршите гласање у прегледачу.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Мења резолуцију екрана на којем је Roblox док играте, а затим је враћа када одете.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Све игре, или потражите једну</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монитор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Задржати ову резолуцију? Претходна се враћа за {0} с.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} није радила на овом монитору.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox заузима отприлике трећину мање простора на диску. И даље се отвара одмах јер Windows директно чита мање датотеке.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Готово. Roblox је сада мањи за {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ово ради само на NTFS дисковима, а Roblox је инсталиран на диску друге врсте.</value>
   </data>
 </root>

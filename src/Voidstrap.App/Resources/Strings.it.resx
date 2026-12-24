@@ -6171,18 +6171,6 @@ Errore: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Quanti secondi di gioco mantenere nel buffer di replay istantaneo.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 s</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Registra all'avvio del gioco</value>
   </data>
@@ -6202,19 +6190,7 @@ Errore: {0}</value>
     <value>Qualità video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Preimpostazione di bitrate usata dall'encoder GPU hardware.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Bassa (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Media (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Alta (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Massima (50 Mbps)</value>
+    <value>Una qualità più alta è più nitida, ma crea file più grandi.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Bassa</value>
@@ -6291,9 +6267,6 @@ Errore: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Qualità, risoluzione e FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>La codifica GPU hardware viene eseguita in modo asincrono senza impatto sugli FPS.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indicatori e audio</value>
   </data>
@@ -6305,9 +6278,6 @@ Errore: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Fai clic nel riquadro e premi una combinazione di tasti per registrare o salvare una clip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Includi Ctrl, Alt, Maiusc o usa un tasto funzione da F1 a F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Premi i tasti...</value>
@@ -6381,12 +6351,6 @@ Errore: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Chiudi</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Inizio</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Fine</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Salva come copia</value>
   </data>
@@ -6407,9 +6371,6 @@ Errore: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SALVATO</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>INATTIVO</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Gestisci mod</value>
@@ -8947,6 +8908,27 @@ Giocatori: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Impossibile caricare il buffer del replay</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>L'unità con la tua cartella delle clip è piena.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Impossibile catturare lo schermo.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Nessun encoder video funzionante trovato. Aggiornare il driver grafico potrebbe aiutare.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>A Windows mancano i componenti multimediali. Installa il Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Impossibile trovare o configurare FFmpeg o GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Non è stato ancora catturato nulla. Riprova tra qualche secondo.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Non è stato possibile verificare il tuo voto. I voti da reti VPN, proxy o di hosting non sono accettati.</value>
   </data>
@@ -11160,5 +11142,29 @@ Attivare RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Completa il tuo voto nel browser.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Cambia la risoluzione dello schermo su cui si trova Roblox mentre giochi e la ripristina quando esci.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Tutti i giochi, o cercane uno</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Mantenere questa risoluzione? Tornerà alla precedente tra {0} secondi.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} non ha funzionato su questo monitor.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Fa occupare a Roblox circa un terzo di spazio in meno sul tuo disco. Si apre comunque subito, perché Windows legge direttamente i file più piccoli.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Fatto. Ora Roblox occupa {0} in meno.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Funziona solo sulle unità NTFS e Roblox è installato su un'unità di altro tipo.</value>
   </data>
 </root>

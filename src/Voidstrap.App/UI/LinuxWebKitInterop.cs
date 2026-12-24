@@ -73,6 +73,16 @@ internal static partial class LinuxWebKitInterop
     [LibraryImport(WebKit)]
     internal static partial IntPtr webkit_web_context_get_cookie_manager(IntPtr context);
 
+    [LibraryImport(WebKit)]
+    internal static partial IntPtr webkit_web_context_get_website_data_manager(IntPtr context);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_website_data_manager_clear(IntPtr manager, uint types, long timespan, IntPtr cancellable, IntPtr callback, IntPtr userData);
+
+    [LibraryImport(WebKit)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool webkit_website_data_manager_clear_finish(IntPtr manager, IntPtr result, out IntPtr error);
+
     [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void webkit_cookie_manager_set_persistent_storage(IntPtr cookieManager, string filename, int storage);
 

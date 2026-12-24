@@ -216,6 +216,7 @@ public partial class SpotifyLibraryView : UserControl
     {
         SignInButton.Content = Voidstrap.Resources.Strings.Accounts_SignInBrowser.Replace("Roblox", "Spotify");
         SignInButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        SignOutButton.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         SearchBox.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         LibraryScroll.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         PlayerCard.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
@@ -227,10 +228,13 @@ public partial class SpotifyLibraryView : UserControl
         if (_loadingLibrary)
             return;
         _loadingLibrary = true;
+        int signOutCount = _engine.SignOutCount;
         try
         {
             Loading.Visibility = Visibility.Visible;
             List<SpotifyItem> loaded = await _engine.GetLibraryAsync();
+            if (signOutCount != _engine.SignOutCount)
+                return;
             if (loaded.Count == 0)
             {
                 string diag = await _engine.DiagnosePageAsync();
@@ -249,7 +253,7 @@ public partial class SpotifyLibraryView : UserControl
             await RefreshStateAsync();
             List<SpotifyItem> shown = _library;
             List<SpotifyItem> filled = await SpotifyEngine.FillImagesAsync(shown);
-            if (ReferenceEquals(shown, _library))
+            if (signOutCount == _engine.SignOutCount && ReferenceEquals(shown, _library))
             {
                 bool showing = ReferenceEquals(ItemsList.ItemsSource, _library);
                 _library = filled;
@@ -275,7 +279,7 @@ public partial class SpotifyLibraryView : UserControl
         if (_shown)
         {
             await RefreshStateAsync();
-            if (_library.Count == 0 && !_loadingLibrary && !_starting && _engine.IsRunning && ++_retryTicks >= 10)
+            if (App.Settings.Prop.SpotifySignedIn && _library.Count == 0 && !_loadingLibrary && !_starting && _engine.IsRunning && ++_retryTicks >= 10)
             {
                 _retryTicks = 0;
                 await LoadLibraryAsync();
@@ -307,13 +311,11 @@ public partial class SpotifyLibraryView : UserControl
             {
                 App.Settings.Prop.SpotifySignedIn = state.SignedIn;
                 if (!state.SignedIn)
-                {
                     SpotifyEngine.SaveCachedLibrary(null);
-                    _library = new List<SpotifyItem>();
-                    ItemsList.ItemsSource = _library;
-                }
                 App.Settings.Save();
             }
+            if (!state.SignedIn && _library.Count > 0)
+                ClearLibrary();
         }
         if (Voidstrap.Utility.Platform.UsesLinuxHost && (state == null || (string.IsNullOrEmpty(state.Title) && !state.Playing && !_engine.IsPlayingAudio)))
         {
@@ -490,6 +492,36 @@ public partial class SpotifyLibraryView : UserControl
         await LoadLibraryAsync();
     }
 
+    private async void SignOut_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, SignOutAsync);
+
+    private async Task SignOutAsync()
+    {
+        SignOutButton.IsEnabled = false;
+        Loading.Visibility = Visibility.Visible;
+        try
+        {
+            if (await _engine.SignOutAsync())
+            {
+                ClearLibrary();
+                ShowSignIn(true);
+            }
+        }
+        finally
+        {
+            Loading.Visibility = Visibility.Collapsed;
+            SignOutButton.IsEnabled = true;
+        }
+        await RefreshStateAsync();
+    }
+
+    private void ClearLibrary()
+    {
+        _library = new List<SpotifyItem>();
+        SearchBox.Text = string.Empty;
+        ShowLibrary();
+    }
+
     private async void SearchBox_KeyDown(object sender, KeyEventArgs e) =>
         await PortableOverlay.RunAsync(this, () => SearchAsync(e));
 
@@ -578,7 +610,9 @@ public partial class SpotifyLibraryView : UserControl
             ItemsList.ItemsSource = filled;
     }
 
-    private void Back_Click(object sender, RoutedEventArgs e)
+    private void Back_Click(object sender, RoutedEventArgs e) => ShowLibrary();
+
+    private void ShowLibrary()
     {
         _inTrackList = false;
         _opened = null;

@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Voidstrap.Integrations.Clipper;
 using Voidstrap.UI.Elements.ContextMenu;
 
 namespace Voidstrap.UI.Elements.Controls;
@@ -12,7 +13,6 @@ public partial class KeybindingsEditor : UserControl
     private const string CrosshairId = "Crosshair";
 
     private static readonly OverlayShortcut DockDefault = new();
-    private static readonly OverlayShortcut ClipperDefault = new() { Modifiers = OverlayShortcut.Alt, Key = 0x79 };
     private static readonly OverlayShortcut CrosshairDefault = new() { Modifiers = OverlayShortcut.Alt, Key = 0x58 };
 
     private readonly List<KeybindingGroup> _groups;
@@ -58,7 +58,7 @@ public partial class KeybindingsEditor : UserControl
                 new(CrosshairId, "SessionKeybindings.ToggleCrosshair", CrosshairDefault, App.Settings.Prop.CrosshairShortcut ?? CrosshairDefault),
                 Catalog("Keystrokes", "SessionKeybindings.ToggleKeystrokes"),
                 Catalog("Music island", "SessionKeybindings.ToggleMusicIsland"),
-                new(ClipperId, "SessionKeybindings.ToggleClipper", ClipperDefault, App.Settings.Prop.ClipperShortcut ?? ClipperDefault),
+                new(ClipperId, "SessionKeybindings.ToggleClipper", ClipperService.DefaultShortcut, ClipperService.Shortcut),
             ]),
             new("Ui.OverlayStudio.LayerMusic",
             [
@@ -147,32 +147,19 @@ public partial class KeybindingsEditor : UserControl
         if (_recording == null)
             return false;
         e.Handled = true;
-        Key key = e.Key == Key.System ? e.SystemKey : e.Key;
+        Key key = ShortcutInput.KeyOf(e);
         if (key == Key.Escape)
         {
             StopRecording();
             return true;
         }
-        if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin)
+        if (ShortcutInput.IsModifier(key))
             return true;
 
-        ModifierKeys held = Keyboard.Modifiers;
-        uint modifiers = 0;
-        int count = 0;
-        if (held.HasFlag(ModifierKeys.Control)) { modifiers |= OverlayShortcut.Control; count++; }
-        if (held.HasFlag(ModifierKeys.Alt)) { modifiers |= OverlayShortcut.Alt; count++; }
-        if (held.HasFlag(ModifierKeys.Shift)) { modifiers |= OverlayShortcut.Shift; count++; }
-        if (held.HasFlag(ModifierKeys.Windows)) { modifiers |= OverlayShortcut.Windows; count++; }
-        if (count > 2)
+        OverlayShortcut candidate = ShortcutInput.Combine(key);
+        if (ShortcutInput.Problem(candidate) is { } problem)
         {
-            ShowStatus(Strings.Ui_Keybindings_MaxKeysHint);
-            return true;
-        }
-
-        OverlayShortcut candidate = new() { Modifiers = modifiers, Key = (uint)KeyInterop.VirtualKeyFromKey(key) };
-        if (!candidate.IsSet)
-        {
-            ShowStatus(Strings.Ui_Keybindings_ModifierHint);
+            ShowStatus(problem);
             return true;
         }
 

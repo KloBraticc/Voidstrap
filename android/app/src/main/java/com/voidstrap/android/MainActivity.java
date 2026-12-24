@@ -270,8 +270,8 @@ public class MainActivity extends AppCompatActivity {
         int flagCount = values.length();
         String json = values.toString();
         boolean flagsRemoved = FlagWriter.removedFromRoblox(app);
-        boolean wantMods = ModEngine.enabled(app) && ModEngine.hasMods(app);
         store.work.execute(() -> {
+            boolean wantMods = ModEngine.enabled(app) && ModEngine.hasMods(app);
             Helper.ensureRunning(app);
             boolean syncedFlags = false;
             boolean flagsFailed = false;
@@ -400,7 +400,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void releaseHiddenTabs() {
         FragmentManager fm = getSupportFragmentManager();
-        if (fm.isStateSaved() && fm.isDestroyed()) return;
+        if (fm.isDestroyed()) return;
         FragmentTransaction t = null;
         for (int tab : TABS) {
             Fragment f = fm.findFragmentByTag("tab" + tab);

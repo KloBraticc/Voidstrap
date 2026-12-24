@@ -166,6 +166,7 @@ public partial class SessionOverlayLayoutEditor : Window
         _sendTestNotification = sendTestNotification;
         Resources[SidebarIconPickerDialog.IconFontResourceKey] = SidebarIconPickerDialog.FullIconFont;
         InitializeComponent();
+        Voidstrap.UI.CornerStyle.SetKeep(StageCanvas, true);
         DockActionGrid.Resources[SidebarIconPickerDialog.IconFontResourceKey] = SidebarIconPickerDialog.FullIconFont;
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {

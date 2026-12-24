@@ -1,23 +1,33 @@
 <UserControl x:Class="Voidstrap.UI.Elements.Controls.ProfilesExpander" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources">
   <ui:CardExpander Icon="SaveMultiple24" x:Name="ProfilesRoot" IsExpanded="False" Margin="0,8,0,0" Expanded="OnProfilesExpanded">
-    <StackPanel x:Name="ProfilesPanel" Margin="0,8,0,0">
-      <TextBlock Text="{resources:Loc SettingsProfiles_Name}" Margin="0,0,0,4" />
-      <Grid Margin="0,0,0,8">
+    <StackPanel x:Name="ProfilesPanel">
+      <Grid>
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <ui:TextBox x:Name="ProfileName" MaxLength="80" PlaceholderText="{resources:Loc SettingsProfiles_NameHint}" VerticalContentAlignment="Center" TextChanged="OnProfileNameChanged" KeyDown="OnProfileNameKeyDown" />
-        <ui:Button x:Name="SaveProfileButton" Grid.Column="1" Margin="8,0,0,0" Padding="16,8" Content="{resources:Loc SettingsProfiles_Save}" Click="SaveProfile_Click" IsEnabled="False" />
+        <ui:TextBox x:Name="ProfileName" MaxLength="80" PlaceholderText="{resources:Loc SettingsProfiles_Name}" AutomationProperties.Name="{resources:Loc SettingsProfiles_Name}" VerticalContentAlignment="Center" TextChanged="OnProfileNameChanged" KeyDown="OnProfileNameKeyDown" />
+        <ui:Button x:Name="SaveProfileButton" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Stretch" Appearance="Primary" Content="{resources:Loc Common_Save}" Click="SaveProfile_Click" IsEnabled="False" />
+        <ui:Button Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Stretch" Icon="FolderOpen24" ToolTip="{resources:Loc SettingsProfiles_Folder}" AutomationProperties.Name="{resources:Loc SettingsProfiles_Folder}" Click="OpenProfilesFolder_Click" />
       </Grid>
-      <TextBlock Text="{resources:Loc SettingsProfiles_Saved}" Margin="0,0,0,4" />
-      <ComboBox x:Name="ProfileSelector" MinHeight="34" HorizontalAlignment="Stretch" SelectionChanged="OnProfileSelectionChanged" IsEnabled="False" />
-      <WrapPanel Margin="0,8,0,0">
-        <ui:Button x:Name="ApplyProfileButton" Padding="16,8" Margin="0,0,8,8" Appearance="Primary" Content="{resources:Loc SettingsProfiles_Apply}" Click="ApplyProfile_Click" IsEnabled="False" />
-        <ui:Button x:Name="DeleteProfileButton" Padding="16,8" Margin="0,0,8,8" Content="{resources:Loc Common_Delete}" Click="DeleteProfile_Click" IsEnabled="False" />
-        <ui:Button Padding="16,8" Margin="0,0,0,8" Content="{resources:Loc SettingsProfiles_Folder}" Click="OpenProfilesFolder_Click" />
-      </WrapPanel>
-      <TextBlock x:Name="ProfileStatus" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc SettingsProfiles_Empty}" />
+      <ItemsControl x:Name="ProfileList" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Grid Margin="0,8,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Margin="11,0,0,0" VerticalAlignment="Center" Text="{Binding}" ToolTip="{Binding}" TextTrimming="CharacterEllipsis" />
+              <ui:Button Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Stretch" Content="{resources:Loc Mtu_Apply}" Click="ApplyProfile_Click" />
+              <ui:Button Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Stretch" Icon="Delete24" ToolTip="{resources:Loc Common_Delete}" AutomationProperties.Name="{resources:Loc Common_Delete}" Click="DeleteProfile_Click" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <TextBlock x:Name="ProfileStatus" Margin="11,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
     </StackPanel>
   </ui:CardExpander>
 </UserControl>

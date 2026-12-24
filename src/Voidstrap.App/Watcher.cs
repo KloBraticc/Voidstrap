@@ -9,8 +9,10 @@ using System.Windows;
 using Voidstrap.Core;
 using Voidstrap.Extensions;
 using Voidstrap.Integrations;
+using Voidstrap.Integrations.Clipper;
 using Voidstrap.Models;
 using Voidstrap.UI;
+using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Crosshair;
 using Voidstrap.UI.Elements.Overlay;
 using Voidstrap.UI.ViewModels.Settings;
@@ -131,11 +133,10 @@ public partial class Watcher : IDisposable
         bool enableActivityTracking = App.Settings.Prop.EnableActivityTracking;
         bool flag = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE"));
         _activityTrackingEnabled = enableActivityTracking;
-        _overlayGameStateEnabled = OverlaysNeedGameState();
+        _overlayGameStateEnabled = OverlaysNeedGameState() || NeedsInGameHotkeys;
         _discordRichPresenceEnabled = App.Settings.Prop.UseDiscordRichPresence;
         _disableAppPatchEnabled = App.Settings.Prop.UseDisableAppPatch;
-        bool inGameHotkeys = NeedsInGameHotkeys;
-        if (enableActivityTracking || flag || _overlayGameStateEnabled || FullscreenModeActive || inGameHotkeys)
+        if (enableActivityTracking || flag || _overlayGameStateEnabled || FullscreenModeActive)
         {
             ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
             ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
@@ -157,11 +158,7 @@ public partial class Watcher : IDisposable
                 ServerMatchmaker = new ServerMatchmaker(ActivityWatcher, this);
             }
         }
-        if (
-            (enableActivityTracking || App.LaunchSettings.TestModeFlag.Active || inGameHotkeys)
-            && Voidstrap.Utility.Platform.SupportsTrayIcon
-        )
-            _notifyIcon = new NotifyIconWrapper(this);
+        ReconcileTrayIcon();
         if (ServerMatchmaker != null)
             ServerMatchmaker.NotifyIconResolver = () => _notifyIcon;
         MemoryManager.SetGameplayActive(true);
@@ -297,7 +294,7 @@ public partial class Watcher : IDisposable
     private void ApplyLiveSettings()
     {
         bool activityTrackingEnabled = App.Settings.Prop.EnableActivityTracking;
-        bool overlayGameStateEnabled = OverlaysNeedGameState();
+        bool overlayGameStateEnabled = OverlaysNeedGameState() || NeedsInGameHotkeys;
         bool discordRichPresenceEnabled = App.Settings.Prop.UseDiscordRichPresence;
         bool disableAppPatchEnabled = App.Settings.Prop.UseDisableAppPatch;
         if (activityTrackingEnabled != _activityTrackingEnabled)
@@ -317,6 +314,7 @@ public partial class Watcher : IDisposable
             _overlayGameStateEnabled = overlayGameStateEnabled;
             ReconcileOverlayGameState();
         }
+        ReconcileTrayIcon();
         if (discordRichPresenceEnabled != _discordRichPresenceEnabled)
         {
             _discordRichPresenceEnabled = discordRichPresenceEnabled;
@@ -349,6 +347,20 @@ public partial class Watcher : IDisposable
         _notifyIcon?.RefreshGameJoinSubscription();
         Voidstrap.Integrations.Overlays.OverlayHub.Refresh();
         RunOnApplicationDispatcher(ReconcileRuntimeSessionWindows);
+        MenuContainer.SyncClipperHotkey();
+        ClipperService.ApplySettings();
+    }
+
+    private void ReconcileTrayIcon()
+    {
+        if (_activityTrackingEnabled || App.LaunchSettings.TestModeFlag.Active || NeedsInGameHotkeys)
+        {
+            if (Voidstrap.Utility.Platform.SupportsTrayIcon)
+                _notifyIcon ??= new NotifyIconWrapper(this);
+            return;
+        }
+        _notifyIcon?.Dispose();
+        _notifyIcon = null;
     }
 
     private void StartRuntimeOptimizer()
@@ -466,15 +478,6 @@ public partial class Watcher : IDisposable
         ServerMatchmaker ??= new ServerMatchmaker(ActivityWatcher, this);
         if (ServerMatchmaker != null)
             ServerMatchmaker.NotifyIconResolver = () => _notifyIcon;
-        if (_notifyIcon == null)
-        {
-            if (Voidstrap.Utility.Platform.SupportsTrayIcon)
-                _notifyIcon = new NotifyIconWrapper(this);
-        }
-        else
-        {
-            _notifyIcon.RefreshGameJoinSubscription();
-        }
     }
 
     private void DisableActivityIntegrations()
@@ -498,19 +501,15 @@ public partial class Watcher : IDisposable
                 ActivityWatcher.OnGameLeave -= OnRuntimeGameLeave;
                 ActivityWatcher.Dispose();
                 ActivityWatcher = null;
+                _notifyIcon?.Dispose();
+                _notifyIcon = null;
             }
         }
         SynchronizeLinuxGameState();
-        LaunchFlag testModeFlag = App.LaunchSettings.TestModeFlag;
-        if (testModeFlag == null || !testModeFlag.Active)
-        {
-            _notifyIcon?.Dispose();
-            _notifyIcon = null;
-        }
     }
 
     internal static bool NeedsInGameHotkeys =>
-        Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.CrosshairShortcutEnabled;
+        ClipperService.Enabled || Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.CrosshairShortcutEnabled;
 
     internal static bool OverlaysNeedGameState()
     {
@@ -1042,7 +1041,6 @@ public partial class Watcher : IDisposable
         }
         ReopenSettingsForTestMode();
         ReopenHomeAfterRobloxCloses();
-        await Bootstrapper.CompressInstallsAfterExitAsync().ConfigureAwait(false);
     }
 
     private static bool AnotherRobloxRunning(int exitedProcessId)

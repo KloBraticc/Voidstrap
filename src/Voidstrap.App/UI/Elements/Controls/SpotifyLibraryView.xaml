@@ -100,7 +100,14 @@
     </Border>
     <StackPanel Grid.Row="3">
       <ui:Button x:Name="SignInButton" Margin="0,10,0,0" HorizontalAlignment="Stretch" Appearance="Primary" Icon="Person24" Visibility="Collapsed" Click="SignIn_Click" />
-      <ui:ToggleSwitch x:Name="MiniToggle" Margin="0,10,0,0" Content="{resources:Loc Ui_Spotify_ShowInTopBar}" Click="MiniToggle_Click" />
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <ui:ToggleSwitch x:Name="MiniToggle" Margin="0,10,0,0" VerticalAlignment="Center" Content="{resources:Loc Ui_Spotify_ShowInTopBar}" Click="MiniToggle_Click" />
+        <ui:Button x:Name="SignOutButton" Grid.Column="1" Margin="8,10,0,0" VerticalAlignment="Center" Appearance="Secondary" Icon="SignOut24" Content="{resources:Loc Ui_VoidstrapMods_SignOut}" Visibility="Collapsed" Click="SignOut_Click" />
+      </Grid>
     </StackPanel>
   </Grid>
 </UserControl>

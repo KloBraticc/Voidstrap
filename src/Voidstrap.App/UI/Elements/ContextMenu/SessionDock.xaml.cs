@@ -16,6 +16,7 @@ using System.Windows.Threading;
 using Voidstrap.Enums;
 using Voidstrap.Extensions;
 using Voidstrap.Integrations;
+using Voidstrap.Integrations.Clipper;
 using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Models.Entities;
@@ -180,18 +181,19 @@ public partial class SessionDock : Window
         _activity = activity;
         _action = action;
         _gameMatchmaker = matchmaker;
+        Voidstrap.UI.CornerStyle.SetKeep(this, true);
         InitializeComponent();
         PortableOverlay.Prepare(this);
         PreviewKeyDown += OnDockKey;
         // The browser is built on Edge WebView2, which only exists on Windows
         if (!Voidstrap.Utility.Platform.IsWindows)
             WebButton.Visibility = Visibility.Collapsed;
-        ClipsButton.Visibility = App.Settings.Prop.ClipperEnabled ? Visibility.Visible : Visibility.Collapsed;
+        ClipsButton.Visibility = ClipperService.Enabled ? Visibility.Visible : Visibility.Collapsed;
         InitializeDockActionLayout();
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
             UseImmediateDockFeedback();
         ApplyQuickToggleVisibility();
-        Voidstrap.Integrations.Clipper.ClipperService.StateChanged += OnClipperStateChanged;
+        ClipperService.StateChanged += OnClipperStateChanged;
         FitWidth();
         DetachServerPanel();
         _clock = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) };
@@ -223,9 +225,8 @@ public partial class SessionDock : Window
     {
         if (_closed)
             return;
-        bool enabled = App.Settings.Prop.ClipperEnabled && Voidstrap.Integrations.Clipper.ClipperService.Supported;
         RefreshDockActionVisibilityLive("clips");
-        if (!enabled && _panels.TryGetValue("clips", out SessionPanelWindow? panel) && !panel.IsClosed)
+        if (!ClipperService.Enabled && _panels.TryGetValue("clips", out SessionPanelWindow? panel) && !panel.IsClosed)
         {
             panel.Close();
         }
@@ -1489,11 +1490,9 @@ public partial class SessionDock : Window
                     shortcut = catalogShortcut.Describe();
             }
 
-            if (action == "clips" && App.Settings.Prop.ClipperEnabled)
+            if (action == "clips" && ClipperService.Enabled && ClipperService.Shortcut.IsSet)
             {
-                OverlayShortcut? clipper = App.Settings.Prop.ClipperShortcut;
-                if (clipper?.IsSet == true)
-                    shortcut = clipper.Describe();
+                shortcut = ClipperService.Shortcut.Describe();
             }
             else if (action == "quick:crosshair" && App.Settings.Prop.CrosshairShortcutEnabled)
             {
@@ -1808,7 +1807,7 @@ public partial class SessionDock : Window
         while (_prewarmIndex < PrewarmActions.Length)
         {
             string action = PrewarmActions[_prewarmIndex++];
-            if (action == "clips" && !App.Settings.Prop.ClipperEnabled)
+            if (action == "clips" && !ClipperService.Enabled)
                 continue;
             if (_panels.TryGetValue(PanelKeyFor(action), out SessionPanelWindow? existing) && !existing.IsClosed)
                 continue;
@@ -1864,7 +1863,7 @@ public partial class SessionDock : Window
             {
                 if (_closed || !_opened)
                     break;
-                if (key == "clips" && !App.Settings.Prop.ClipperEnabled)
+                if (key == "clips" && !ClipperService.Enabled)
                     continue;
                 if (!PanelActions.TryGetValue(key, out string? action))
                     continue;
@@ -3665,7 +3664,7 @@ public partial class SessionDock : Window
             catch (InvalidOperationException) { }
             _islandWindow = null;
         }
-        Voidstrap.Integrations.Clipper.ClipperService.StateChanged -= OnClipperStateChanged;
+        ClipperService.StateChanged -= OnClipperStateChanged;
         RobloxWindowTracker.Changed -= OnTrackerChanged;
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
         {

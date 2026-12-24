@@ -167,7 +167,7 @@ public final class Updater {
                     next = State.UP_TO_DATE;
                     release = null;
                 }
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 next = State.FAILED;
                 message = Crash.describe(e);
             }

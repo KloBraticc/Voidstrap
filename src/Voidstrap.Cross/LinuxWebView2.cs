@@ -32,6 +32,74 @@ namespace Microsoft.Web.WebView2.Core
         Low,
     }
 
+    public enum CoreWebView2BrowsingDataKinds
+    {
+        AllSite,
+    }
+
+    public class CoreWebView2Profile
+    {
+        private const uint WebKitWebsiteDataAll = (1u << 14) - 1;
+
+        private static readonly ConcurrentDictionary<nint, TaskCompletionSource> PendingClears = new();
+
+        private static readonly GAsyncReadyCallback ClearReadyCallback = OnClearReady;
+
+        private static readonly IntPtr ClearReadyCallbackPtr = Marshal.GetFunctionPointerForDelegate(ClearReadyCallback);
+
+        private static long _nextClearToken;
+
+        private readonly CoreWebView2Environment _environment;
+
+        internal CoreWebView2Profile(CoreWebView2Environment environment)
+        {
+            _environment = environment;
+        }
+
+        public Task ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds dataKinds)
+        {
+            if (!Voidstrap.Utility.Platform.UsesLinuxHost || !LinuxWebPanel.IsSupported)
+                return Task.CompletedTask;
+
+            TaskCompletionSource done = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            nint token = (nint)Interlocked.Increment(ref _nextClearToken);
+            PendingClears[token] = done;
+
+            LinuxWebPanel.Post(() =>
+            {
+                try
+                {
+                    IntPtr context = CoreWebView2Environment.GetOrCreateWebKitContext(_environment.UserDataFolder);
+                    IntPtr manager = webkit_web_context_get_website_data_manager(context);
+                    webkit_website_data_manager_clear(manager, WebKitWebsiteDataAll, 0, IntPtr.Zero, ClearReadyCallbackPtr, token);
+                }
+                catch (Exception ex)
+                {
+                    if (PendingClears.TryRemove(token, out TaskCompletionSource? failed))
+                        failed.TrySetException(ex);
+                }
+            });
+
+            return done.Task;
+        }
+
+        private static void OnClearReady(IntPtr sourceObject, IntPtr result, IntPtr userData)
+        {
+            if (!PendingClears.TryRemove(userData, out TaskCompletionSource? done))
+                return;
+
+            if (webkit_website_data_manager_clear_finish(sourceObject, result, out IntPtr error))
+            {
+                done.TrySetResult();
+                return;
+            }
+
+            if (error != IntPtr.Zero)
+                g_error_free(error);
+            done.TrySetException(new InvalidOperationException("The website data could not be cleared"));
+        }
+    }
+
     public class CoreWebView2Settings
     {
         private CoreWebView2? _owner;
@@ -394,6 +462,7 @@ namespace Microsoft.Web.WebView2.Core
         internal CoreWebView2(CoreWebView2Environment environment)
         {
             Environment = environment;
+            Profile = new CoreWebView2Profile(environment);
             Settings.Attach(this);
         }
 
@@ -421,6 +490,8 @@ namespace Microsoft.Web.WebView2.Core
         public CoreWebView2Settings Settings { get; } = new();
 
         public CoreWebView2Environment Environment { get; }
+
+        public CoreWebView2Profile Profile { get; }
 
         public event EventHandler<CoreWebView2SourceChangedEventArgs>? SourceChanged;
 

@@ -5973,18 +5973,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>په فوري بیا پلې بفر کې د ساتلو لپاره د لوبې څو ثانیې.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 ثانیې</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 ثانیې</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 ثانیې</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 ثانیه</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>د لوبې په پیل کې ریکارډ</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
     <value>د ویډیو کیفیت</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>د هارډویر GPU انکوډر لخوا کارول شوي د بټریټ پری سیټ.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>ټیټ (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>متوسط (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>لوړ (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>الټرا (50 Mbps)</value>
+    <value>لوړ کیفیت روښانه ښکاري خو لوی فایلونه جوړوي.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>ټیټ</value>
@@ -6093,9 +6069,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>کیفیت، ریزولوشن او FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>د هارډویر GPU کوډ کول د صفر لوبې چوکاټ اغیزې سره په غیر متناسب ډول پرمخ ځي.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>شاخصونه او غږ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>په بکس کلیک وکړئ او د ثبت کولو بدلولو یا کلپ خوندي کولو لپاره کلیدي ترکیب فشار ورکړئ.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl، Alt، Shift شامل کړئ، یا د F1 څخه F12 ته د فنکشن کیلي وکاروئ.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>کیلي فشار ورکړئ ...</value>
@@ -6183,12 +6153,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>تړل</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>پیل</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>پای</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>د کاپي په توګه خوندي کړئ</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>خوندي شوی</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>موډونه اداره کړئ</value>
@@ -8641,6 +8602,27 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>د بیا غږونې بفر نه شو بار کېدای</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} ثانیې</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>هغه ډرایو چې ستاسو د کلپونو فولډر پکې دی ډک دی.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>سکرین ونه نیول شو.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>هیڅ کارنده ویډیو انکوډر ونه موندل شو. ستاسو د ګرافیک ډرایور نوي کول ممکن مرسته وکړي.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>د Windows میډیا برخې شتون نلري. Media Feature Pack نصب کړئ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg یا GStreamer ونه موندل شو یا تنظیم نشو.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>تر اوسه هیڅ نه دي نیول شوي. په څو ثانیو کې بیا هڅه وکړئ.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>ستاسو رایه تایید نه شوه. د VPN، پراکسي یا کوربه توب شبکو څخه رایې نه منل کېږي.</value>
   </data>
@@ -10854,5 +10836,29 @@ RiShade فعال شي؟</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>خپله رایه په براوزر کې بشپړه کړئ.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>د لوبې پر مهال د هغې سکرین ریزولوشن بدلوي چې Roblox پکې دی، بیا یې د وتلو پر مهال بېرته بدلوي.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>ټولې لوبې، یا یوه ولټوئ</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>مانیټر {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>دا ریزولوشن وساتل شي؟ په {0} ثانیو کې به بېرته بدل شي.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} په دې مانیټر کار ونه کړ.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>دا د دې لامل کېږي چې Roblox ستاسو په ډرایو کې نږدې دریمه برخه لږ ځای ونیسي. دا لا هم سمدستي خلاصېږي، ځکه Windows کوچني فایلونه نېغ په نېغه لولي.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>بشپړ شو. Roblox اوس {0} کوچنی دی.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>دا یوازې په NTFS ډرایوونو کې کار کوي، او Roblox په بل ډول ډرایو کې نصب دی.</value>
   </data>
 </root>

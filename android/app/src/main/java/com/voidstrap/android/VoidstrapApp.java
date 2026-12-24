@@ -119,6 +119,7 @@ public final class VoidstrapApp extends Application {
         androidx.core.view.WindowInsetsControllerCompat c = androidx.core.view.WindowCompat.getInsetsController(a.getWindow(), a.getWindow().getDecorView());
         c.setAppearanceLightStatusBars(!night);
         c.setAppearanceLightNavigationBars(!night);
+        if (android.os.Build.VERSION.SDK_INT < 26) a.getWindow().setNavigationBarColor(night ? 0 : 0x80000000);
     }
 
     public static void applyTheme(String value) {

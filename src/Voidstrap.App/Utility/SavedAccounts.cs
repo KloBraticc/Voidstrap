@@ -75,7 +75,7 @@ public static class SavedAccounts
     private static DateTime _mocktailSecretReadAt = DateTime.MinValue;
     private static string? _mocktailSecretCookie;
 
-    private static string LaunchAccountPreviewPath => Path.Combine(Paths.Cache, "LaunchAccount.json");
+    private static string? LaunchAccountPreviewPath => string.IsNullOrEmpty(Paths.Cache) ? null : Path.Combine(Paths.Cache, "LaunchAccount.json");
 
     public static event Action? Changed;
 
@@ -833,7 +833,7 @@ public static class SavedAccounts
         return ReadCachedLaunchAccountForCookie(ReadLiveCookie(), LaunchAccountPreviewPath);
     }
 
-    private static (CurrentAccountInfo? Account, byte[]? Avatar) ReadCachedLaunchAccountForCookie(string? cookie, string previewPath)
+    private static (CurrentAccountInfo? Account, byte[]? Avatar) ReadCachedLaunchAccountForCookie(string? cookie, string? previewPath)
     {
         if (string.IsNullOrEmpty(cookie))
             return (null, null);
@@ -936,7 +936,8 @@ public static class SavedAccounts
         const string LOG_IDENT = "SavedAccounts::WriteLaunchAccountPreview";
         try
         {
-            JsonFile.SerializeAtomic(LaunchAccountPreviewPath, preview, createBackup: false);
+            if (LaunchAccountPreviewPath is { } path)
+                JsonFile.SerializeAtomic(path, preview, createBackup: false);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -960,8 +961,8 @@ public static class SavedAccounts
         {
             try
             {
-                if (rejectedCookie == null || FindLaunchAccountPreview(rejectedCookie) != null)
-                    File.Delete(LaunchAccountPreviewPath);
+                if (LaunchAccountPreviewPath is { } path && (rejectedCookie == null || FindLaunchAccountPreview(rejectedCookie) != null))
+                    File.Delete(path);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

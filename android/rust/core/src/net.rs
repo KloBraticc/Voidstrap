@@ -67,8 +67,8 @@ impl Client {
         match self.get(url, 1024 * 1024) {
             Some(data) => match serde_json::from_slice::<Value>(&data).ok().filter(Value::is_object) {
                 Some(v) => {
-                    let tmp = dir.join(format!("{}.json.tmp", sha1_hex(url.as_bytes())));
-                    if std::fs::write(&tmp, &data).is_ok() && std::fs::rename(&tmp, &f).is_err() {
+                    let tmp = dir.join(format!("{}.{}.tmp", sha1_hex(url.as_bytes()), crate::java::now_nanos()));
+                    if std::fs::write(&tmp, &data).and_then(|_| std::fs::rename(&tmp, &f)).is_err() {
                         let _ = std::fs::remove_file(&tmp);
                     }
                     Some(v)

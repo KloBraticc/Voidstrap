@@ -5973,18 +5973,6 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>انسٽنٽ ريپلي بفر ۾ رکڻ لاءِ ڪيترا سيڪنڊ گيم پلي.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 سيڪنڊ</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 سيڪنڊ</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 سيڪنڊ</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 سيڪنڊ</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>راند جي شروعات تي رڪارڊ</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
     <value>وڊيو معيار</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>هارڊويئر GPU انڪوڊر پاران استعمال ٿيل بٽريٽ اڳواٽ.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>گھٽ (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>وچولي (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>هاء (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>الٽرا (50 Mbps)</value>
+    <value>اعليٰ معيار وڌيڪ صاف نظر اچي ٿو پر وڏيون فائلون ٺاهي ٿو.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>گھٽ</value>
@@ -6093,9 +6069,6 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>معيار، قرارداد ۽ FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>هارڊويئر GPU انڪوڊنگ صفر گيم فريم اثر سان هم وقت سازي سان هلندو آهي.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>اشارا ۽ آڊيو</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>باڪس تي ڪلڪ ڪريو ۽ رڪارڊنگ کي ٽوگل ڪرڻ يا ڪلپ محفوظ ڪرڻ لاءِ ڪيئي ميلاپ کي دٻايو.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>شامل ڪريو Ctrl، Alt، Shift، يا استعمال ڪريو فنڪشن ڪيچ F1 کان F12 تائين.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>پريس ڪنجيون...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>بند</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>شروع</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>پڄاڻي</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>ڪاپي طور محفوظ ڪريو</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>بچايو ويو</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Mods منظم ڪريو</value>
@@ -8641,6 +8602,27 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>ري پلي بفر لوڊ نه ٿي سگهيو</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} سيڪنڊ</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>اها ڊرائيو جنهن ۾ توهان جو ڪلپس فولڊر آهي، ڀرجي وئي آهي.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>اسڪرين ڪيپچر نه ٿي سگهي.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>ڪو به ڪم ڪندڙ وڊيو انڪوڊر نه مليو. توهان جي گرافڪس ڊرائيور کي اپڊيٽ ڪرڻ مدد ڪري سگهي ٿو.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows ۾ ميڊيا جا جزا موجود نه آهن. Media Feature Pack انسٽال ڪريو.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg يا GStreamer نه ملي سگهيو يا سيٽ اپ نه ٿي سگهيو.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>اڃا تائين ڪجهه به ڪيپچر نه ٿيو آهي. ڪجهه سيڪنڊن ۾ ٻيهر ڪوشش ڪريو.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>توهان جو ووٽ تصديق نه ٿي سگهيو. VPN، پراڪسي يا هوسٽنگ نيٽ ورڪن مان آيل ووٽ قبول نه ڪيا ويندا آهن.</value>
   </data>
@@ -10854,5 +10836,29 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>پنهنجي برائوزر ۾ ووٽ مڪمل ڪريو.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>جڏهن توهان کيڏو ٿا ته ان اسڪرين جي ريزوليوشن بدلائي ٿو جنهن تي Roblox آهي، پوءِ توهان جي نڪرڻ تي واپس ڪري ٿو.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>سڀ رانديون، يا هڪ ڳوليو</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>مانيٽر {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>هي ريزوليوشن رکڻي آهي؟ {0} سيڪنڊن ۾ اها واپس بدلجي ويندي.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} هن مانيٽر تي ڪم نه ڪيو.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>هي Roblox کي توهان جي ڊرائيو تي لڳ ڀڳ ٽيون حصو گهٽ جاءِ وٺڻ ڏئي ٿو. اهو اڃا به فوري کلي ٿو، ڇاڪاڻ ته Windows ننڍيون فائلون سڌو پڙهي ٿو.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>ٿي ويو. Roblox هاڻي {0} ننڍو آهي.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>هي صرف NTFS ڊرائيو تي ڪم ڪري ٿو، ۽ Roblox ٻي قسم جي ڊرائيو تي انسٽال ٿيل آهي.</value>
   </data>
 </root>

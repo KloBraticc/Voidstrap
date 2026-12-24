@@ -7,411 +7,260 @@
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True"
         WindowStartupLocation="Manual" FontFamily="Segoe UI">
   <Window.Resources>
-    <Style x:Key="SectionTitle" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="13" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="Margin" Value="2,14,0,8" />
-      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-    </Style>
-    <Style x:Key="Card" TargetType="Border">
-      <Setter Property="CornerRadius" Value="8" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
-    </Style>
-    <Style x:Key="Row" TargetType="Border">
-      <Setter Property="MinHeight" Value="46" />
-      <Setter Property="Padding" Value="14,8,14,8" />
-      <Setter Property="BorderThickness" Value="0,0,0,1" />
-      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
-    </Style>
-    <Style x:Key="LastRow" TargetType="Border" BasedOn="{StaticResource Row}">
-      <Setter Property="BorderThickness" Value="0" />
-    </Style>
-    <Style x:Key="Label" TargetType="TextBlock">
+    <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+    <Style x:Key="Primary" TargetType="TextBlock">
       <Setter Property="FontSize" Value="13" />
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </Style>
+    <Style x:Key="Title" TargetType="TextBlock" BasedOn="{StaticResource Primary}">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
     <Style x:Key="Hint" TargetType="TextBlock">
       <Setter Property="FontSize" Value="11.5" />
-      <Setter Property="Margin" Value="0,2,0,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
     </Style>
     <Style x:Key="Glyph" TargetType="TextBlock">
       <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
       <Setter Property="FontSize" Value="13" />
+      <Setter Property="Margin" Value="0,0,7,0" />
       <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="14,12" />
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+    </Style>
+    <Style x:Key="Command" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+      <Setter Property="Appearance" Value="Secondary" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style x:Key="Position" TargetType="Slider" BasedOn="{StaticResource {x:Type Slider}}">
+      <Setter Property="SmallChange" Value="1000" />
+      <Setter Property="LargeChange" Value="5000" />
+      <Setter Property="IsMoveToPointEnabled" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="Row" TargetType="HeaderedContentControl">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="HeaderedContentControl">
+            <Border MinHeight="46" Padding="14,8" BorderThickness="{TemplateBinding BorderThickness}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                  <TextBlock Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource Primary}" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource Hint}" Margin="0,2,0,0" />
+                </StackPanel>
+                <ContentPresenter x:Name="Controls" Grid.Column="1" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="HorizontalContentAlignment" Value="Stretch">
+                <Setter TargetName="Controls" Property="Grid.Row" Value="1" />
+                <Setter TargetName="Controls" Property="Grid.Column" Value="0" />
+                <Setter TargetName="Controls" Property="Grid.ColumnSpan" Value="2" />
+                <Setter TargetName="Controls" Property="Margin" Value="0,10,0,2" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
   </Window.Resources>
 
-  <ScrollViewer x:Name="TitleScrollHost" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <ScrollViewer x:Name="TitleScrollHost" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                IsVisibleChanged="OnVisibleChanged">
     <StackPanel Margin="16,0,16,16">
 
-      <Border Style="{StaticResource Card}" Margin="0,10,0,0" Padding="14,12">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
-              <Ellipse x:Name="StatusDot" Width="10" Height="10" Margin="0,0,10,0" VerticalAlignment="Center" Fill="#8A8A90" />
-              <StackPanel>
-                <TextBlock x:Name="StatusHeadline" Text="{resources:Loc Ui_Clipper_StatusDisabled}" FontSize="14" FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                <TextBlock x:Name="StatusSubline" Text="{resources:Loc Ui_Clipper_StatusDisabledSub}"
-                           FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-              </StackPanel>
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-              <ui:Button x:Name="RecordToggleButton" Appearance="Secondary" Padding="12,6" Margin="0,0,8,0"
-                         Focusable="False" Click="RecordToggleButton_Click">
-                <StackPanel Orientation="Horizontal">
-                  <Ellipse x:Name="RecordBtnDot" Width="8" Height="8" Margin="0,0,7,0" VerticalAlignment="Center" Fill="#FF2B2B" />
-                  <TextBlock x:Name="RecordToggleButtonText" Text="{resources:Loc Ui_Clipper_StartRecording}" FontSize="12.5" FontWeight="SemiBold" />
-                </StackPanel>
-              </ui:Button>
-              <ui:Button x:Name="SaveNowButton" Appearance="Secondary" Padding="12,6" Margin="0,0,8,0"
-                         Focusable="False" Click="SaveNowButton_Click" Visibility="Collapsed">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="&#xE714;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
-                  <TextBlock x:Name="SaveNowButtonText" Text="{resources:Loc Ui_Clipper_SaveClip}" FontSize="12.5" FontWeight="SemiBold" />
-                </StackPanel>
-              </ui:Button>
-              <ui:Button x:Name="RewindButton" Appearance="Secondary" Padding="12,6" Margin="0,0,8,0" Focusable="False" Click="RewindButton_Click"
-                         Visibility="{Binding Visibility, ElementName=SaveNowButton}" IsEnabled="{Binding IsEnabled, ElementName=SaveNowButton}">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="&#xEB9E;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
-                  <TextBlock Text="{resources:Loc Ui_Clipper_Rewind}" FontSize="12.5" FontWeight="SemiBold" />
-                </StackPanel>
-              </ui:Button>
-              <ui:ToggleSwitch x:Name="MasterToggle" VerticalAlignment="Center" Checked="MasterToggle_Changed" Unchecked="MasterToggle_Changed" />
-            </StackPanel>
-          </Grid>
-
-          <Grid x:Name="MeterRow" Grid.Row="1" Margin="0,12,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <ProgressBar x:Name="BufferMeter" Height="6" Minimum="0" Maximum="100" Value="0" VerticalAlignment="Center" />
-            <TextBlock x:Name="BufferReadout" Grid.Column="1" Margin="10,0,0,0" FontSize="11.5" VerticalAlignment="Center"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="00:00 (0.0 MB)" />
-          </Grid>
-
-          <TextBlock x:Name="FeedbackBanner" Grid.Row="2" Margin="0,8,0,0" FontSize="12" Visibility="Collapsed"
-                     Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-        </Grid>
-      </Border>
-
-      <TextBlock Text="{resources:Loc Ui_Clipper_CaptureSettings}" Style="{StaticResource SectionTitle}" />
-      <Border Style="{StaticResource Card}">
+      <Border Style="{StaticResource Card}" Margin="0,10,0,0">
         <StackPanel>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_Clipper_RecordingMode}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_Clipper_RecordingModeHint}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <ComboBox x:Name="ModeCombo" Width="176" Padding="10,5" SelectionChanged="ModeOrQuality_Changed">
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_ModeRecord}" Tag="record" />
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_ModeClip}" Tag="clip" />
-                </ComboBox>
-                <ComboBox x:Name="BufferCombo" Width="108" Margin="8,0,0,0" Padding="10,5" SelectionChanged="ModeOrQuality_Changed" Visibility="Collapsed">
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_Sec15}" Tag="15" />
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_Sec30}" Tag="30" />
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_Sec60}" Tag="60" />
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_Sec120}" Tag="120" />
-                </ComboBox>
-              </StackPanel>
-            </Grid>
-          </Border>
-
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_Clipper_QualitySection}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_Clipper_QualitySectionHint}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <ComboBox x:Name="QualityCombo" Width="104" Padding="8,5" SelectionChanged="ModeOrQuality_Changed">
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_QualityLowShort}" Tag="0" />
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_QualityMediumShort}" Tag="1" />
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_QualityHighShort}" Tag="2" />
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_QualityUltraShort}" Tag="3" />
-                </ComboBox>
-                <ComboBox x:Name="ResolutionCombo" Width="96" Margin="6,0,0,0" Padding="8,5" SelectionChanged="ModeOrQuality_Changed">
-                  <ComboBoxItem Content="{resources:Loc Ui_Clipper_ResNative}" Tag="0" />
-                  <ComboBoxItem Content="1440p" Tag="1440" />
-                  <ComboBoxItem Content="1080p" Tag="1080" />
-                  <ComboBoxItem Content="720p" Tag="720" />
-                </ComboBox>
-                <ComboBox x:Name="FpsCombo" Width="92" Margin="6,0,0,0" Padding="8,5" SelectionChanged="ModeOrQuality_Changed">
-                  <ComboBoxItem Content="30 FPS" Tag="30" />
-                  <ComboBoxItem Content="60 FPS" Tag="60" />
-                  <ComboBoxItem Content="120 FPS" Tag="120" />
-                </ComboBox>
-                <ComboBox x:Name="CodecCombo" Width="84" Margin="6,0,0,0" Padding="8,5" SelectionChanged="ModeOrQuality_Changed">
-                  <ComboBoxItem Content="H.264" Tag="h264" />
-                  <ComboBoxItem Content="HEVC" Tag="hevc" />
-                </ComboBox>
-              </StackPanel>
-            </Grid>
-          </Border>
-
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_Clipper_IndicatorsAndAudio}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_Clipper_IndicatorsAndAudioHint}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <CheckBox x:Name="RedBorderCheck" Content="{resources:Loc Ui_Clipper_RedBorderShort}" Margin="0,0,10,0" VerticalAlignment="Center"
-                          Checked="ToggleOption_Changed" Unchecked="ToggleOption_Changed" />
-                <CheckBox x:Name="IndicatorCheck" Content="{resources:Loc Ui_Clipper_HudBadge}" Margin="0,0,10,0" VerticalAlignment="Center"
-                          Checked="ToggleOption_Changed" Unchecked="ToggleOption_Changed" />
-                <CheckBox x:Name="GameAudioCheck" Content="{resources:Loc Ui_Clipper_GameAudioShort}" Margin="0,0,10,0" VerticalAlignment="Center"
-                          Checked="ToggleOption_Changed" Unchecked="ToggleOption_Changed" />
-                <CheckBox x:Name="MicAudioCheck" Content="{resources:Loc Ui_Clipper_MicShort}" VerticalAlignment="Center"
-                          Checked="ToggleOption_Changed" Unchecked="ToggleOption_Changed" />
-              </StackPanel>
-            </Grid>
-          </Border>
-
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_Clipper_RecordOnGameStart}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_Clipper_RecordOnGameStartHint}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <ui:ToggleSwitch x:Name="RecordOnStartToggle" Grid.Column="1" VerticalAlignment="Center"
-                               Checked="ToggleOption_Changed" Unchecked="ToggleOption_Changed" />
-            </Grid>
-          </Border>
-
-          <Border Style="{StaticResource LastRow}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_Clipper_ShortcutLabel}" Style="{StaticResource Label}" />
-                <TextBlock x:Name="ClipShortcutHint" Text="{resources:Loc Ui_Clipper_ShortcutHint}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Border x:Name="ClipShortcutBox" MinWidth="136" Height="34" CornerRadius="5" Cursor="Hand" Focusable="True"
-                        BorderThickness="1" Padding="12,0"
-                        MouseLeftButtonUp="ClipShortcutBox_Click" PreviewKeyDown="ClipShortcutBox_KeyDown" LostKeyboardFocus="ClipShortcutBox_LostFocus"
-                        Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
-                  <TextBlock x:Name="ClipShortcutText" Text="Alt + F10" FontSize="13.5" HorizontalAlignment="Center" VerticalAlignment="Center"
-                             Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                </Border>
-                <ui:Button Margin="6,0,0,0" Padding="10,6" Appearance="Secondary" Focusable="False" Click="ResetClipShortcut_Click" ToolTip="{resources:Loc Ui_Mods_ResetShortcut}">
-                  <TextBlock Text="{resources:Loc Ui_Clipper_Reset}" FontSize="12" />
-                </ui:Button>
-              </StackPanel>
-            </Grid>
-          </Border>
-        </StackPanel>
-      </Border>
-
-      <Border x:Name="RewindCard" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="14,12" Visibility="Collapsed">
-        <StackPanel>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+          <DockPanel>
+            <ui:ToggleSwitch DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" IsChecked="{Binding ClipperEnabled, Mode=TwoWay}" />
+            <Ellipse x:Name="StatusDot" Width="10" Height="10" Margin="0,0,10,0" VerticalAlignment="Center" />
             <StackPanel>
-              <TextBlock Text="{resources:Loc Ui_Clipper_Rewind}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              <TextBlock x:Name="RewindRangeLabel" FontSize="12" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+              <TextBlock x:Name="StatusHeadline" Style="{StaticResource Title}" FontSize="14" />
+              <TextBlock x:Name="StatusSubline" Style="{StaticResource Hint}" FontSize="12" Margin="0,2,0,0" />
             </StackPanel>
-            <ui:Button Grid.Column="1" Appearance="Secondary" Padding="8,4" Focusable="False" Click="CloseRewind_Click">
-              <TextBlock Text="{resources:Loc Ui_Clipper_Close}" FontSize="12" />
+          </DockPanel>
+          <DockPanel x:Name="BufferRow" Margin="0,10,0,0">
+            <TextBlock x:Name="BufferReadout" DockPanel.Dock="Right" Style="{StaticResource Hint}" Margin="10,0,0,0" />
+            <ProgressBar x:Name="BufferMeter" Height="6" VerticalAlignment="Center" />
+          </DockPanel>
+          <WrapPanel Margin="0,12,0,0">
+            <ui:Button x:Name="RecordButton" Style="{StaticResource Command}" Click="RecordButton_Click">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse Width="8" Height="8" Margin="0,0,7,0" VerticalAlignment="Center" Fill="#FF2B2B" />
+                <TextBlock x:Name="RecordButtonText" FontWeight="SemiBold" />
+              </StackPanel>
             </ui:Button>
-          </Grid>
-
-          <Border Margin="0,12,0,0" CornerRadius="6" Background="#FF000000" Height="200">
-            <Image x:Name="RewindPreview" Stretch="Uniform" />
-          </Border>
-
-          <Grid Margin="0,10,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="70" />
-            </Grid.ColumnDefinitions>
-            <Slider x:Name="RewindSlider" Minimum="0" Maximum="1000" ValueChanged="RewindSlider_ValueChanged" />
-            <TextBlock x:Name="RewindAgoLabel" Grid.Column="1" FontSize="12" TextAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          </Grid>
-
-          <Grid Margin="0,12,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel Orientation="Horizontal">
-              <ui:Button Content="-10s" Tag="-10000" Appearance="Secondary" Padding="10,6" Margin="0,0,6,0" Focusable="False" Click="RewindStep_Click" />
-              <ui:Button Content="-5s" Tag="-5000" Appearance="Secondary" Padding="10,6" Margin="0,0,6,0" Focusable="False" Click="RewindStep_Click" />
-              <ui:Button Content="+5s" Tag="5000" Appearance="Secondary" Padding="10,6" Margin="0,0,6,0" Focusable="False" Click="RewindStep_Click" />
-              <ui:Button Content="+10s" Tag="10000" Appearance="Secondary" Padding="10,6" Focusable="False" Click="RewindStep_Click" />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
-              <ui:Button Content="{resources:Loc Ui_Clipper_MarkStart}" Appearance="Secondary" Padding="12,6" Margin="0,0,6,0" Focusable="False" Click="RewindMarkStart_Click" />
-              <ui:Button Content="{resources:Loc Ui_Clipper_MarkEnd}" Appearance="Secondary" Padding="12,6" Margin="0,0,6,0" Focusable="False" Click="RewindMarkEnd_Click" />
-              <ui:Button x:Name="RewindSaveButton" Content="{resources:Loc Ui_Clipper_SaveClip}" Appearance="Primary" Padding="12,6" Focusable="False" Click="RewindSave_Click" />
-            </StackPanel>
-          </Grid>
+            <ui:Button x:Name="SaveButton" Style="{StaticResource Command}" Click="SaveButton_Click"
+                       Visibility="{Binding ClipperIsClipMode, Converter={StaticResource VisibleWhenTrue}}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE714;" Style="{StaticResource Glyph}" />
+                <TextBlock x:Name="SaveButtonText" FontWeight="SemiBold" />
+              </StackPanel>
+            </ui:Button>
+            <ui:Button x:Name="RewindButton" Style="{StaticResource Command}" Click="RewindButton_Click"
+                       Visibility="{Binding ClipperIsClipMode, Converter={StaticResource VisibleWhenTrue}}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xEB9E;" Style="{StaticResource Glyph}" />
+                <TextBlock Text="{resources:Loc Ui_Clipper_Rewind}" FontWeight="SemiBold" />
+              </StackPanel>
+            </ui:Button>
+          </WrapPanel>
+          <TextBlock x:Name="Feedback" Style="{StaticResource Hint}" FontSize="12" Margin="0,10,0,0" Visibility="Collapsed" />
         </StackPanel>
       </Border>
 
-      <Border x:Name="TrimEditorCard" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="14,12" Visibility="Collapsed">
+      <TextBlock Text="{resources:Loc Ui_Clipper_CaptureSettings}" Style="{StaticResource Title}" Margin="2,14,0,8" />
+      <Border Style="{StaticResource Card}" Padding="0">
         <StackPanel>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-              <TextBlock x:Name="TrimClipTitle" Text="{resources:Loc Ui_Clipper_Trim}" FontSize="13.5" FontWeight="SemiBold"
-                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" />
-              <TextBlock x:Name="TrimRangeLabel" Text="00:00.0 : 00:30.0 (30.0s)" FontSize="12" Margin="0,2,0,0"
-                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+          <HeaderedContentControl Style="{StaticResource Row}" HorizontalContentAlignment="Stretch" Header="{resources:Loc Ui_Clipper_RecordingMode}" Tag="{resources:Loc Ui_Clipper_RecordingModeHint}">
+            <DockPanel>
+              <ComboBox DockPanel.Dock="Right" MinWidth="110" Margin="6,0,0,0" Padding="10,5" ItemsSource="{Binding ClipperBuffers}" DisplayMemberPath="Label"
+                        SelectedValuePath="Value" SelectedValue="{Binding ClipperBufferSeconds, Mode=TwoWay}"
+                        Visibility="{Binding ClipperIsClipMode, Converter={StaticResource VisibleWhenTrue}}" />
+              <ComboBox Padding="10,5" ItemsSource="{Binding ClipperModes}" DisplayMemberPath="Label"
+                        SelectedValuePath="Value" SelectedValue="{Binding ClipperMode, Mode=TwoWay}" />
+            </DockPanel>
+          </HeaderedContentControl>
+          <HeaderedContentControl Style="{StaticResource Row}" HorizontalContentAlignment="Stretch" Header="{resources:Loc Ui_Clipper_QualitySection}" Tag="{resources:Loc Ui_Clipper_VideoQualityHint}">
+            <UniformGrid Rows="1" Margin="0,0,-6,0">
+              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperQualities}" DisplayMemberPath="Label"
+                        SelectedValuePath="Value" SelectedValue="{Binding ClipperQuality, Mode=TwoWay}" />
+              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperResolutions}" DisplayMemberPath="Label"
+                        SelectedValuePath="Value" SelectedValue="{Binding ClipperResolutionHeight, Mode=TwoWay}" />
+              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperFrameRates}" DisplayMemberPath="Label"
+                        SelectedValuePath="Value" SelectedValue="{Binding ClipperFps, Mode=TwoWay}" />
+              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperCodecs}" DisplayMemberPath="Label"
+                        SelectedValuePath="Value" SelectedValue="{Binding ClipperCodec, Mode=TwoWay}" />
+            </UniformGrid>
+          </HeaderedContentControl>
+          <HeaderedContentControl Style="{StaticResource Row}" HorizontalContentAlignment="Stretch" Header="{resources:Loc Ui_Clipper_IndicatorsAndAudio}" Tag="{resources:Loc Ui_Clipper_IndicatorsAndAudioHint}">
+            <WrapPanel>
+              <CheckBox Content="{resources:Loc Ui_Clipper_RedBorderShort}" Margin="0,0,18,0" IsChecked="{Binding ClipperRedBorder, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Clipper_HudBadge}" Margin="0,0,18,0" IsChecked="{Binding ClipperShowIndicator, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Clipper_GameAudioShort}" Margin="0,0,18,0" IsChecked="{Binding ClipperGameAudio, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Clipper_MicShort}" IsChecked="{Binding ClipperMicrophone, Mode=TwoWay}" />
+            </WrapPanel>
+          </HeaderedContentControl>
+          <HeaderedContentControl Style="{StaticResource Row}" Header="{resources:Loc Ui_Clipper_RecordOnGameStart}" Tag="{resources:Loc Ui_Clipper_RecordOnGameStartHint}">
+            <ui:ToggleSwitch IsChecked="{Binding ClipperRecordOnGameStart, Mode=TwoWay}" />
+          </HeaderedContentControl>
+          <HeaderedContentControl x:Name="ShortcutRow" Style="{StaticResource Row}" BorderThickness="0" Header="{resources:Loc Ui_Clipper_ShortcutLabel}">
+            <StackPanel Orientation="Horizontal">
+              <Border x:Name="ShortcutBox" MinWidth="136" Height="34" CornerRadius="5" Cursor="Hand" Focusable="True" BorderThickness="1" Padding="12,0"
+                      Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                      MouseLeftButtonUp="ShortcutBox_Click" PreviewKeyDown="ShortcutBox_KeyDown" LostKeyboardFocus="ShortcutBox_LostFocus">
+                <TextBlock x:Name="ShortcutText" Style="{StaticResource Primary}" HorizontalAlignment="Center" />
+              </Border>
+              <ui:Button Style="{StaticResource Command}" Margin="6,0,0,0" Content="{resources:Loc Ui_Clipper_Reset}" ToolTip="{resources:Loc Ui_Mods_ResetShortcut}"
+                         Command="{Binding ResetClipperShortcutCommand}" IsEnabled="{Binding CanResetClipperShortcut}" />
             </StackPanel>
-            <ui:Button Grid.Column="1" Appearance="Secondary" Padding="8,4" Focusable="False" Click="CloseTrimEditor_Click">
-              <TextBlock Text="{resources:Loc Ui_Clipper_Close}" FontSize="12" />
-            </ui:Button>
-          </Grid>
-
-          <Grid Margin="0,12,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="52" />
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="58" />
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="{resources:Loc Ui_Clipper_Start}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <Slider x:Name="TrimStartSlider" Grid.Column="1" Minimum="0" Maximum="30000" Value="0" ValueChanged="TrimSlider_ValueChanged" />
-            <TextBlock x:Name="TrimStartValue" Grid.Column="2" Text="0.0s" FontSize="12" TextAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          </Grid>
-
-          <Grid Margin="0,8,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="52" />
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="58" />
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="{resources:Loc Ui_Clipper_End}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <Slider x:Name="TrimEndSlider" Grid.Column="1" Minimum="0" Maximum="30000" Value="30000" ValueChanged="TrimSlider_ValueChanged" />
-            <TextBlock x:Name="TrimEndValue" Grid.Column="2" Text="30.0s" FontSize="12" TextAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          </Grid>
-
-          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <ui:Button Content="{resources:Loc Ui_Clipper_SaveAsCopy}" Appearance="Secondary" Padding="12,6" Margin="0,0,8,0" Focusable="False" Click="TrimSaveCopy_Click" />
-            <ui:Button Content="{resources:Loc Ui_Clipper_TrimOriginal}" Appearance="Secondary" Padding="12,6" Focusable="False" Click="TrimOverwrite_Click" />
-          </StackPanel>
+          </HeaderedContentControl>
         </StackPanel>
       </Border>
 
-      <Grid Margin="2,14,0,8">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <TextBlock Text="{resources:Loc Ui_Clipper_SavedClips}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
-                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-        <StackPanel Grid.Column="1" Orientation="Horizontal">
-          <ui:Button Appearance="Secondary" Padding="10,5" Margin="0,0,6,0" Focusable="False" Click="RefreshClips_Click">
+      <Border x:Name="CutCard" Style="{StaticResource Card}" Margin="0,14,0,0" Visibility="Collapsed">
+        <StackPanel>
+          <DockPanel>
+            <ui:Button DockPanel.Dock="Right" Style="{StaticResource Command}" Margin="8,0,0,0" Content="{resources:Loc Ui_Clipper_Close}" Click="CloseCutter_Click" />
+            <StackPanel>
+              <TextBlock x:Name="CutTitle" Style="{StaticResource Title}" />
+              <TextBlock x:Name="CutRange" Style="{StaticResource Hint}" Margin="0,2,0,0" />
+            </StackPanel>
+          </DockPanel>
+          <Border Margin="0,12,0,0" CornerRadius="6" Background="Black" Height="240">
+            <Image x:Name="CutPicture" Stretch="Uniform" />
+          </Border>
+          <DockPanel Margin="0,10,0,0">
+            <TextBlock x:Name="CutTime" DockPanel.Dock="Right" MinWidth="70" Margin="8,0,0,0" TextAlignment="Right" Style="{StaticResource Hint}" />
+            <Slider x:Name="CutPosition" Style="{StaticResource Position}" ValueChanged="CutPosition_ValueChanged" />
+          </DockPanel>
+          <WrapPanel Margin="0,10,0,0">
+            <ui:Button Style="{StaticResource Command}" Content="-10s" Tag="-10000" Click="CutStep_Click" />
+            <ui:Button Style="{StaticResource Command}" Content="-5s" Tag="-5000" Click="CutStep_Click" />
+            <ui:Button Style="{StaticResource Command}" Content="+5s" Tag="5000" Click="CutStep_Click" />
+            <ui:Button Style="{StaticResource Command}" Content="+10s" Tag="10000" Click="CutStep_Click" />
+            <ui:Button Style="{StaticResource Command}" Content="{resources:Loc Ui_Clipper_MarkStart}" Click="MarkStart_Click" />
+            <ui:Button Style="{StaticResource Command}" Content="{resources:Loc Ui_Clipper_MarkEnd}" Click="MarkEnd_Click" />
+          </WrapPanel>
+          <WrapPanel Margin="0,10,0,0" HorizontalAlignment="Right">
+            <ui:Button x:Name="SaveReplayButton" Style="{StaticResource Command}" Margin="0" Appearance="Primary" Content="{resources:Loc Ui_Clipper_SaveClip}" Click="SaveReplay_Click" />
+            <ui:Button x:Name="SaveCopyButton" Style="{StaticResource Command}" Appearance="Primary" Content="{resources:Loc Ui_Clipper_SaveAsCopy}" Click="SaveCopy_Click" />
+            <ui:Button x:Name="ReplaceButton" Style="{StaticResource Command}" Margin="0" Content="{resources:Loc Ui_Clipper_TrimOriginal}" Click="Replace_Click" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <DockPanel Margin="2,14,0,8">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <ui:Button Style="{StaticResource Command}" Click="RefreshClips_Click">
             <StackPanel Orientation="Horizontal">
-              <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" Margin="0,0,6,0" />
-              <TextBlock Text="{resources:Loc Ui_Clipper_Refresh}" FontSize="12" />
+              <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" />
+              <TextBlock Text="{resources:Loc Ui_Clipper_Refresh}" />
             </StackPanel>
           </ui:Button>
-          <ui:Button Appearance="Secondary" Padding="10,5" Focusable="False" Click="OpenClipsFolder_Click">
+          <ui:Button Style="{StaticResource Command}" Margin="0" Command="{Binding OpenClipsFolderCommand}">
             <StackPanel Orientation="Horizontal">
-              <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" Margin="0,0,6,0" />
-              <TextBlock Text="{resources:Loc Ui_Clipper_OpenFolder}" FontSize="12" />
+              <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" />
+              <TextBlock Text="{resources:Loc Ui_Clipper_OpenFolder}" />
             </StackPanel>
           </ui:Button>
         </StackPanel>
-      </Grid>
-
-      <Border Style="{StaticResource Card}" Padding="10">
+        <TextBlock Text="{resources:Loc Ui_Clipper_SavedClips}" Style="{StaticResource Title}" />
+      </DockPanel>
+      <Border Style="{StaticResource Card}" Padding="10,10,10,4">
         <Grid>
-          <TextBlock x:Name="EmptyClipsText" Text="{resources:Loc Ui_Clipper_EmptyClips}"
-                     Margin="8,18" FontSize="12.5" HorizontalAlignment="Center"
-                     Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-          <ItemsControl x:Name="ClipsList">
+          <TextBlock x:Name="NoClips" Text="{resources:Loc Ui_Clipper_EmptyClips}" Style="{StaticResource Hint}" FontSize="12.5"
+                     Margin="8,18,8,24" HorizontalAlignment="Center" Visibility="Collapsed" />
+          <ItemsControl x:Name="Clips">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Border Margin="0,0,0,6" Padding="10,8" CornerRadius="6"
-                        Background="{DynamicResource SubtleFillColorSecondaryBrush}"
-                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
-                  <Grid>
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="104" />
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Border Width="96" Height="54" CornerRadius="5" ClipToBounds="True" HorizontalAlignment="Left"
-                            Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}">
+                <Border Margin="0,0,0,6" Padding="10,8" CornerRadius="6" BorderThickness="1"
+                        Background="{DynamicResource SubtleFillColorSecondaryBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                  <DockPanel>
+                    <Border Width="96" Height="54" CornerRadius="5" ClipToBounds="True" Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}">
                       <Grid>
-                        <TextBlock Text="&#xE714;" Style="{StaticResource Glyph}" FontSize="18" HorizontalAlignment="Center"
+                        <TextBlock Text="&#xE714;" Style="{StaticResource Glyph}" Margin="0" FontSize="18" HorizontalAlignment="Center"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
                         <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
-                        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4" Padding="4,1" CornerRadius="3"
-                                Background="#CC18181B">
-                          <TextBlock Text="{Binding DurationText}" FontSize="10" Foreground="#F0F0F2" />
+                        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4" Padding="4,1" CornerRadius="3" Background="#CC18181B">
+                          <TextBlock Text="{Binding Clip.FormattedDuration, Mode=OneTime}" FontSize="10" Foreground="#F0F0F2" />
                         </Border>
                       </Grid>
                     </Border>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0,10,0">
-                      <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                      <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Margin="0,3,0,0"
-                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                      <ui:Button Padding="9,5" Margin="0,0,5,0" Appearance="Secondary" Focusable="False"
-                                 Tag="{Binding FullPath}" Click="PlayClip_Click" ToolTip="{resources:Loc Ui_Clipper_Play}">
-                        <TextBlock Text="{resources:Loc Ui_Clipper_Play}" FontSize="12" />
-                      </ui:Button>
-                      <ui:Button Padding="9,5" Margin="0,0,5,0" Appearance="Secondary" Focusable="False"
-                                 Tag="{Binding}" Click="OpenTrimClip_Click" ToolTip="{resources:Loc Ui_Clipper_Trim}">
-                        <TextBlock Text="{resources:Loc Ui_Clipper_Trim}" FontSize="12" />
-                      </ui:Button>
-                      <ui:Button Padding="8,5" Appearance="Secondary" Focusable="False"
-                                 Tag="{Binding FullPath}" Click="DeleteClip_Click" ToolTip="{resources:Loc Ui_Clipper_Delete}">
-                        <TextBlock Text="&#xE74D;" Style="{StaticResource Glyph}" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                      <ui:Button Style="{StaticResource Command}" Content="{resources:Loc Ui_Clipper_Play}" Click="PlayClip_Click" />
+                      <ui:Button Style="{StaticResource Command}" Content="{resources:Loc Ui_Clipper_Trim}" IsEnabled="{Binding CanTrim, Mode=OneTime}" Click="TrimClip_Click" />
+                      <ui:Button Style="{StaticResource Command}" Margin="0" ToolTip="{resources:Loc Ui_Clipper_Delete}" Click="DeleteClip_Click">
+                        <TextBlock Text="&#xE74D;" Style="{StaticResource Glyph}" Margin="0" />
                       </ui:Button>
                     </StackPanel>
-                  </Grid>
+                    <StackPanel VerticalAlignment="Center" Margin="14,0,10,0">
+                      <TextBlock Text="{Binding Clip.Title, Mode=OneTime}" ToolTip="{Binding Clip.FileName, Mode=OneTime}" Style="{StaticResource Title}" />
+                      <TextBlock Text="{Binding Details, Mode=OneTime}" Style="{StaticResource Hint}" Margin="0,3,0,0" />
+                    </StackPanel>
+                  </DockPanel>
                 </Border>
               </DataTemplate>
             </ItemsControl.ItemTemplate>

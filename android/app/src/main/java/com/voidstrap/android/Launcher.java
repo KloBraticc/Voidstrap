@@ -34,10 +34,10 @@ public final class Launcher {
             done.run(finish(app, destination, name, pkg, state.installed ? Result.DISABLED : Result.NOT_INSTALLED));
             return;
         }
-        busy = true;
         boolean removed = FlagWriter.removedFromRoblox(app);
         String flags = removed ? "{}" : store.flags.active().valuesJson().toString();
         boolean unlocked = !removed && FlagPresets.targetFps(store.flags.active().values) > 60;
+        busy = true;
         store.work.execute(() -> {
             try {
                 Helper.ensureRunning(app);
@@ -49,13 +49,14 @@ public final class Launcher {
                 Deeplink target = SmartJoin.rewrite(app, destination);
                 store.main.post(() -> {
                     busy = false;
-                    if (track) ActivityService.startNow(app);
+                    if (track) Crash.run("activity start", () -> ActivityService.startNow(app));
                     Result r = start(app, target, pkg);
                     if (flagIssue != 0 && r == Result.HANDED_OFF) Notify.toast(app, Notify.LAUNCH, flagIssue);
                     else if (!mods && r == Result.HANDED_OFF) Notify.toast(app, Notify.LAUNCH, R.string.mods_launch_not_applied);
                     done.run(finish(app, destination, name, pkg, r));
                 });
-            } catch (RuntimeException e) {
+            } catch (Throwable e) {
+                Crash.report("launch preparation", e);
                 store.main.post(() -> {
                     busy = false;
                     done.run(finish(app, destination, name, pkg, Result.FAILED));

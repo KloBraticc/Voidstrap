@@ -28,6 +28,10 @@ public partial class FluentMessageBox : WpfUiWindow
     private readonly Stopwatch _confirmationClock = new();
     private DispatcherTimer? _confirmationTimer;
     private string _confirmationButtonText = string.Empty;
+    private readonly Stopwatch _declineClock = new();
+    private DispatcherTimer? _declineTimer;
+    private string _declineMessageFormat = string.Empty;
+    private int _declineSeconds;
 
     public FluentMessageBox(string message, MessageBoxImage image, MessageBoxButton buttons, int confirmationDelaySeconds = 0)
     {
@@ -224,6 +228,13 @@ public partial class FluentMessageBox : WpfUiWindow
             _confirmationTimer.Start();
             ButtonTwo.Focus();
         }
+        if (_declineSeconds > 0 && _declineTimer == null)
+        {
+            _declineClock.Start();
+            _declineTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+            _declineTimer.Tick += OnDeclineTick;
+            _declineTimer.Start();
+        }
         if (Voidstrap.Utility.Platform.IsWindows) { Windows.Win32.PInvoke.FlashWindow((HWND)new WindowInteropHelper(this).Handle, true); }
         else { ShrinkPortableHeight(); }
     }
@@ -239,6 +250,37 @@ public partial class FluentMessageBox : WpfUiWindow
         }
     }
 
+    internal void DeclineAfter(string messageFormat, int seconds)
+    {
+        _declineMessageFormat = messageFormat;
+        _declineSeconds = seconds;
+        ButtonTwo.IsCancel = true;
+    }
+
+    private void OnDeclineTick(object? sender, EventArgs e)
+    {
+        int remaining = (int)Math.Ceiling(_declineSeconds - _declineClock.Elapsed.TotalSeconds);
+        if (remaining <= 0)
+        {
+            StopDeclineTimer();
+            Result = MessageBoxResult.No;
+            Close();
+            return;
+        }
+        string message = string.Format(_declineMessageFormat, remaining);
+        MessageTextBlock.Text = message;
+        MessageTextBlock.MarkdownText = message;
+    }
+
+    private void StopDeclineTimer()
+    {
+        if (_declineTimer == null)
+            return;
+        _declineTimer.Stop();
+        _declineTimer.Tick -= OnDeclineTick;
+        _declineTimer = null;
+    }
+
     private void StopConfirmationTimer()
     {
         if (_confirmationTimer == null)
@@ -251,6 +293,7 @@ public partial class FluentMessageBox : WpfUiWindow
     private void OnClosed(object? sender, EventArgs e)
     {
         StopConfirmationTimer();
+        StopDeclineTimer();
         _confirmationClock.Stop();
         PreviewKeyDown -= OnPreviewKeyDown;
         ButtonOne.Click -= OnButtonClick;

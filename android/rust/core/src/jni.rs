@@ -157,12 +157,12 @@ pub extern "system" fn Java_com_voidstrap_android_ActivityWatcher_destroy(env: *
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_voidstrap_android_ActivityWatcher_feed(env: *mut JNIEnv, _: jclass, handle: jlong, line: jstring, now: jlong) -> jobjectArray {
+pub extern "system" fn Java_com_voidstrap_android_ActivityWatcher_feed(env: *mut JNIEnv, _: jclass, handle: jlong, line: jstring) -> jobjectArray {
     guard(env, ptr::null_mut(), || unsafe {
         let (Some(w), Some(line)) = (watcher(handle), get_string(env, line)) else {
             return ptr::null_mut();
         };
-        let fields = match w.feed(&line, now) {
+        let fields = match w.feed(&line) {
             None => return ptr::null_mut(),
             Some(Event::Joined(d)) => [vec!["joined".to_string()], data_fields(&d)].concat(),
             Some(Event::Left(d)) => [vec!["left".to_string()], data_fields(&d)].concat(),
@@ -171,6 +171,19 @@ pub extern "system" fn Java_com_voidstrap_android_ActivityWatcher_feed(env: *mut
             Some(Event::Rpc(command, body)) => vec!["rpc".to_string(), command, body],
         };
         new_strings(env, &fields)
+    })
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_voidstrap_android_ActivityWatcher_attach(env: *mut JNIEnv, _: jclass, handle: jlong, pid: jstring) -> jobjectArray {
+    guard(env, ptr::null_mut(), || unsafe {
+        let (Some(w), Some(pid)) = (watcher(handle), get_string(env, pid)) else {
+            return ptr::null_mut();
+        };
+        match w.attach(&pid) {
+            Some(d) => new_strings(env, &data_fields(&d)),
+            None => ptr::null_mut(),
+        }
     })
 }
 

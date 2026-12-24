@@ -6165,18 +6165,6 @@ Ralat: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Berapa saat permainan disimpan dalam penimbal ulang tayang segera.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 saat</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 saat</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 saat</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 saat</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rakam semasa permainan bermula</value>
   </data>
@@ -6196,19 +6184,7 @@ Ralat: {0}</value>
     <value>Kualiti video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Pratetap kadar bit yang digunakan oleh pengekod GPU perkakasan.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Rendah (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Sederhana (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Tinggi (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Maksimum (50 Mbps)</value>
+    <value>Kualiti lebih tinggi kelihatan lebih tajam tetapi menghasilkan fail yang lebih besar.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Rendah</value>
@@ -6285,9 +6261,6 @@ Ralat: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kualiti, Resolusi &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Pengekodan GPU perkakasan berjalan secara tak segerak tanpa menjejaskan FPS permainan.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Penunjuk &amp; Audio</value>
   </data>
@@ -6299,9 +6272,6 @@ Ralat: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Klik kotak dan tekan gabungan kekunci untuk menogol rakaman atau menyimpan klip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Sertakan Ctrl, Alt, Shift atau gunakan kekunci fungsi F1 hingga F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Tekan kekunci...</value>
@@ -6375,12 +6345,6 @@ Ralat: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Tutup</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Mula</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Tamat</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Simpan sebagai Salinan</value>
   </data>
@@ -6401,9 +6365,6 @@ Ralat: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>DISIMPAN</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>SEDIA</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Urus Mod</value>
@@ -8947,6 +8908,27 @@ Pemain: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Tidak dapat memuatkan penimbal main semula</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} saat</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Pemacu yang mengandungi folder klip anda sudah penuh.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Skrin tidak dapat dirakam.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Tiada pengekod video yang berfungsi ditemui. Mengemas kini pemacu grafik anda mungkin membantu.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Komponen media Windows tiada. Pasang Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg atau GStreamer tidak dapat ditemui atau disediakan.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Belum ada apa-apa yang dirakam. Cuba lagi dalam beberapa saat.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Undian anda tidak dapat disahkan. Undian daripada rangkaian VPN, proksi atau pengehosan tidak diterima.</value>
   </data>
@@ -11160,5 +11142,29 @@ Dayakan RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Selesaikan undian anda dalam pelayar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Menukar resolusi skrin tempat Roblox berada semasa anda bermain, kemudian memulihkannya apabila anda keluar.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Semua permainan, atau cari satu</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Kekalkan resolusi ini? Ia akan kembali seperti asal dalam {0} saat.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} tidak berfungsi pada monitor ini.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Menjadikan Roblox menggunakan kira-kira satu pertiga kurang ruang pada pemacu anda. Ia masih dibuka serta-merta kerana Windows membaca fail yang lebih kecil itu secara terus.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Selesai. Roblox kini lebih kecil sebanyak {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Ini hanya berfungsi pada pemacu NTFS, dan Roblox dipasang pada pemacu jenis lain.</value>
   </data>
 </root>

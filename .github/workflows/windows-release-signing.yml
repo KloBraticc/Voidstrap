@@ -188,6 +188,7 @@ jobs:
 
       - name: Build launcher around the signed application
         shell: pwsh
+        working-directory: native/voidlauncher
         run: |
           $payload = Join-Path $env:RUNNER_TEMP 'voidstrap-app/Voidstrap.exe'
           if (-not (Test-Path -LiteralPath $payload -PathType Leaf)) { throw 'The signed application was not downloaded.' }
@@ -195,7 +196,7 @@ jobs:
           $env:VOIDSTRAP_LAUNCHER_PAYLOAD = $payload
           $env:VOIDSTRAP_VERSION = $env:RELEASE_VERSION
           $targetDir = Join-Path $env:RUNNER_TEMP 'voidlauncher-target'
-          cargo build --release --locked --target x86_64-pc-windows-msvc --manifest-path native/voidlauncher/Cargo.toml --target-dir $targetDir
+          cargo build --release --locked --target x86_64-pc-windows-msvc --target-dir $targetDir
           if ($LASTEXITCODE -ne 0) { throw 'The launcher build failed.' }
 
           $exe = Join-Path $targetDir 'x86_64-pc-windows-msvc/release/Voidstrap.exe'

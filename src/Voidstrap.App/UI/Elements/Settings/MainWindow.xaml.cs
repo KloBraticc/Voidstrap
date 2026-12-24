@@ -7362,7 +7362,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             );
             if (
                 !string.IsNullOrEmpty(appData.State.VersionGuid)
-                && (File.Exists(appData.ExecutablePath) || Voidstrap.Utility.RobloxInstallCompression.IsCompressed(appData))
+                && File.Exists(appData.ExecutablePath)
             )
             {
                 return true;

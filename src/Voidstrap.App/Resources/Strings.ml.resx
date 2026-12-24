@@ -5973,18 +5973,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>തൽക്ഷണ റീപ്ലേ ബഫറിൽ എത്ര സെക്കൻഡ് ഗെയിംപ്ലേ നിലനിർത്തണം.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 സെ</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 സെ</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 സെ</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 സെ</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ഗെയിം ആരംഭിക്കുമ്പോൾ റെക്കോർഡ് ചെയ്യുക</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
     <value>വീഡിയോ നിലവാരം</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ഹാർഡ്വെയർ GPU എൻകോഡർ ഉപയോഗിക്കുന്ന ബിട്രേറ്റ് പ്രീസെറ്റ്.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>കുറവ് (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>ഇടത്തരം (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>ഉയർന്നത് (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>അൾട്രാ (50 Mbps)</value>
+    <value>ഉയർന്ന നിലവാരം കൂടുതൽ വ്യക്തമായി കാണപ്പെടും, പക്ഷേ വലിയ ഫയലുകൾ ഉണ്ടാക്കും.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>താഴ്ന്നത്</value>
@@ -6093,9 +6069,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>ഗുണനിലവാരം, റെസല്യൂഷൻ &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>ഹാർഡ്വെയർ GPU എൻകോഡിംഗ് സീറോ ഗെയിം ഫ്രെയിം ഇംപാക്ട് ഉപയോഗിച്ച് അസമന്വിതമായി പ്രവർത്തിക്കുന്നു.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>സൂചകങ്ങളും ഓഡിയോയും</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>റെക്കോർഡിംഗ് ടോഗിൾ ചെയ്യാനോ ഒരു ക്ലിപ്പ് സംരക്ഷിക്കാനോ ബോക്സിൽ ക്ലിക്ക് ചെയ്ത് ഒരു കീ കോമ്പിനേഷൻ അമർത്തുക.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift എന്നിവ ഉൾപ്പെടുത്തുക അല്ലെങ്കിൽ F1 മുതൽ F12 വരെയുള്ള ഫംഗ്ഷൻ കീ ഉപയോഗിക്കുക.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>കീകൾ അമർത്തുക...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>അടയ്ക്കുക</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>ആരംഭിക്കുക</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>അവസാനിക്കുന്നു</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>പകർപ്പായി സംരക്ഷിക്കുക</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>സംരക്ഷിച്ചു</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>നിഷ്ക്രിയം</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>മോഡുകൾ നിയന്ത്രിക്കുക</value>
@@ -8641,6 +8602,27 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>റീപ്ലേ ബഫർ ലോഡ് ചെയ്യാനായില്ല</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} സെ</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>നിങ്ങളുടെ ക്ലിപ്പ് ഫോൾഡർ ഉള്ള ഡ്രൈവ് നിറഞ്ഞിരിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>സ്ക്രീൻ പകർത്താൻ കഴിഞ്ഞില്ല.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>പ്രവർത്തിക്കുന്ന വീഡിയോ എൻകോഡർ കണ്ടെത്തിയില്ല. ഗ്രാഫിക്സ് ഡ്രൈവർ അപ്ഡേറ്റ് ചെയ്യുന്നത് സഹായിച്ചേക്കാം.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows ൽ മീഡിയ ഘടകങ്ങൾ ഇല്ല. Media Feature Pack ഇൻസ്റ്റാൾ ചെയ്യുക.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg അല്ലെങ്കിൽ GStreamer കണ്ടെത്താനോ സജ്ജീകരിക്കാനോ കഴിഞ്ഞില്ല.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>ഇതുവരെ ഒന്നും പകർത്തിയിട്ടില്ല. കുറച്ച് സെക്കൻഡുകൾക്കുള്ളിൽ വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>നിങ്ങളുടെ വോട്ട് സ്ഥിരീകരിക്കാനായില്ല. VPN, പ്രോക്സി അല്ലെങ്കിൽ ഹോസ്റ്റിംഗ് നെറ്റ്‌വർക്കുകളിൽ നിന്നുള്ള വോട്ടുകൾ സ്വീകരിക്കില്ല.</value>
   </data>
@@ -10854,5 +10836,29 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>നിങ്ങളുടെ ബ്രൗസറിൽ വോട്ട് പൂർത്തിയാക്കുക.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>നിങ്ങൾ കളിക്കുമ്പോൾ Roblox ഉള്ള സ്ക്രീനിന്റെ റെസല്യൂഷൻ മാറ്റുന്നു, നിങ്ങൾ പോകുമ്പോൾ അത് തിരികെ മാറ്റുന്നു.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>എല്ലാ ഗെയിമുകളും, അല്ലെങ്കിൽ ഒന്ന് തിരയുക</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>മോണിറ്റർ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ഈ റെസല്യൂഷൻ നിലനിർത്തണോ? {0} സെക്കൻഡിൽ ഇത് പഴയതിലേക്ക് മാറും.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ഈ മോണിറ്ററിൽ പ്രവർത്തിച്ചില്ല.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>നിങ്ങളുടെ ഡ്രൈവിൽ Roblox ഏകദേശം മൂന്നിലൊന്ന് കുറവ് സ്ഥലം മാത്രം എടുക്കും. Windows ചെറിയ ഫയലുകൾ നേരിട്ട് വായിക്കുന്നതിനാൽ അത് ഇപ്പോഴും ഉടൻ തുറക്കും.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>പൂർത്തിയായി. Roblox ഇപ്പോൾ {0} ചെറുതാണ്.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>ഇത് NTFS ഡ്രൈവുകളിൽ മാത്രമേ പ്രവർത്തിക്കൂ, Roblox മറ്റൊരു തരം ഡ്രൈവിലാണ് ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നത്.</value>
   </data>
 </root>

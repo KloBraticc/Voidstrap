@@ -5967,18 +5967,6 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Ke metsotsoana e mekae ea papali eo u lokelang ho e boloka ho buffer hang-hang.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 metsotsoana</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 metsotsoana</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 metsotsoana</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 metsotsoana</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekota ha papali e qala</value>
   </data>
@@ -5998,19 +5986,7 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
     <value>Boleng ba video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitrate preset e sebelisoang ke hardware GPU encoder.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Tlase (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Mahareng (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Holimo (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Boleng bo phahameng bo shebahala bo hlakile ho feta empa bo etsa lifaele tse kholoanyane.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Tlase</value>
@@ -6087,9 +6063,6 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Boleng, Qeto &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Khokahano ea Hardware GPU e sebetsa ka mokhoa o ts'oanang e nang le tšusumetso ea foreimi ea zero.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Lipontšo &amp; Audio</value>
   </data>
@@ -6101,9 +6074,6 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Tobetsa lebokose ebe o tobetsa motsoako oa konopo ho fetolela ho rekota kapa ho boloka sekotwana.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Kenyelletsa Ctrl, Alt, Shift, kapa sebelisa konopo ea tshebetso F1 ho F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Tobetsa linotlolo...</value>
@@ -6177,12 +6147,6 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Koala</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Qala</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>QETA</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Boloka e le Kopi</value>
   </data>
@@ -6203,9 +6167,6 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>BOLOKILE</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Laola Mods</value>
@@ -8634,6 +8595,27 @@ Libapali: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Ha ho a khoneha ho kenya buffer ea ho bapala hape</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} metsotsoana</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Drive e nang le sephutheli sa likarolo tsa hao e tletse.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Skrine ha ea khona ho hatisoa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Ha ho encoder ea video e sebetsang e fumanoeng. Ho nchafatsa mokhanni oa hao oa lits'oants'o ho ka thusa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows e haelloa ke likarolo tsa eona tsa media. Kenya Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg kapa GStreamer ha ea fumanoa kapa ha ea khona ho hlophisoa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Ha ho letho le hatisitsoeng hajoale. Leka hape kamora metsotsoana e seng mekae.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Voutu ea hao ha ea ka ea netefatsoa. Livoutu tse tsoang marangrang a VPN, proxy kapa hosting ha li amoheloe.</value>
   </data>
@@ -10849,5 +10831,29 @@ Bulela RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Qetella voutu ya hao ho sebatli sa hao.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>E fetola resolution ea skrine seo Roblox e leng ho sona ha u ntse u bapala, ebe e e khutlisa ha u tsoa.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Lipapali tsohle, kapa batla e le 'ngoe</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Sekirini {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Boloka tharollo ee? E tla khutlela ho ea pele ka metsotsoana e {0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ha ea sebetsa sekirining see.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>E etsa hore Roblox e nke sebaka se ka tlase ka hoo e ka bang karolo ea boraro ho drive ea hau. E ntse e buleha hang, hobane Windows e bala lifaele tse nyane ka ho toba.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Ho phethiloe. Roblox joale e nyane ka {0}.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Sena se sebetsa feela ho li-drive tsa NTFS, 'me Roblox e kentsoe ho drive ea mofuta o mong.</value>
   </data>
 </root>

@@ -5,6 +5,8 @@ import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
+import android.os.Process;
+import android.os.SystemClock;
 import android.provider.OpenableColumns;
 
 import java.io.File;
@@ -37,6 +39,8 @@ public final class Mods {
             this.reason = reason;
         }
     }
+
+    private static final AtomicBoolean swept = new AtomicBoolean();
 
     private Mods() {
     }
@@ -75,12 +79,17 @@ public final class Mods {
         File[] files = dir.listFiles();
         List<File> out = new ArrayList<>();
         if (files == null) return out;
-        Arrays.sort(files, (a, b) -> {
-            if (a.isDirectory() != b.isDirectory()) return a.isDirectory() ? -1 : 1;
-            return a.getName().compareToIgnoreCase(b.getName());
-        });
-        for (File f : files) if (!f.getName().startsWith(".")) out.add(f);
+        List<File> plain = new ArrayList<>();
+        for (File f : files) if (!f.getName().startsWith(".")) (f.isDirectory() ? out : plain).add(f);
+        out.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
+        plain.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
+        out.addAll(plain);
         return out;
+    }
+
+    public static int items(File dir) {
+        String[] names = dir.list((d, name) -> !name.startsWith("."));
+        return names == null ? 0 : names.length;
     }
 
     public static String cleanName(String name) {
@@ -226,12 +235,20 @@ public final class Mods {
     }
 
     public static void sweepStaging(Context c) {
-        for (File dir : new File[]{c.getCacheDir(), stagingDir(c)}) {
+        if (!swept.compareAndSet(false, true)) return;
+        long age = SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime();
+        long started = System.currentTimeMillis() - age;
+        for (File dir : new File[]{c.getCacheDir(), stagingDir(c), ModEngine.stateDir(c)}) {
             File[] files = dir.listFiles();
             if (files == null) continue;
-            for (File f : files) {
-                if (f.getName().startsWith("pack_") || f.getName().startsWith("import_")) delete(f);
-            }
+            for (File f : files) if (temporary(f.getName()) && f.lastModified() < started) delete(f);
         }
+        File[] packs = ModPresets.skyPacks(c).listFiles();
+        if (packs != null) for (File f : packs) if (f.getName().contains(".new.") && f.lastModified() < started) delete(f);
+    }
+
+    private static boolean temporary(String name) {
+        return name.startsWith("pack_") || name.startsWith("import_") || name.startsWith("community_")
+                || name.startsWith("death_import_") || (name.startsWith("emoji_") && name.endsWith(".download"));
     }
 }

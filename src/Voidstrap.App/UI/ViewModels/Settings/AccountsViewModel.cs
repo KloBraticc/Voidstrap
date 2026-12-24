@@ -388,28 +388,45 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         public bool CanContinue => CanSwitch && _recentGameLoaded;
 
+        public int OutfitColumns
+        {
+            get => _outfitColumns;
+            set
+            {
+                if (SetProperty(ref _outfitColumns, Math.Max(1, value)))
+                    PageOutfits(0);
+            }
+        }
+
+        public Visibility OutfitPagingVisibility => Outfits.Count > _outfitColumns ? Visibility.Visible : Visibility.Collapsed;
+
         public bool CanPageOutfitsBack => _outfitOffset > 0;
 
-        public bool CanPageOutfitsForward => _outfitOffset + OutfitsPerPage < Outfits.Count;
+        public bool CanPageOutfitsForward => _outfitOffset + _outfitColumns < Outfits.Count;
 
-        private const int OutfitsPerPage = 5;
+        private int _outfitColumns = 5;
 
         private int _outfitOffset;
 
         private void PageOutfits(int direction)
         {
-            int maxOffset = Math.Max(0, Outfits.Count - OutfitsPerPage);
-            _outfitOffset = Math.Clamp(_outfitOffset + direction * OutfitsPerPage, 0, maxOffset);
+            int maxOffset = Math.Max(0, Outfits.Count - _outfitColumns);
+            _outfitOffset = Math.Clamp(_outfitOffset + direction * _outfitColumns, 0, maxOffset);
             UpdateOutfitPage();
         }
 
         private void UpdateOutfitPage()
         {
-            OutfitPage.Clear();
-            foreach (OutfitRow outfit in Outfits.Skip(_outfitOffset).Take(OutfitsPerPage))
-                OutfitPage.Add(outfit);
+            List<OutfitRow> page = Outfits.Skip(_outfitOffset).Take(_outfitColumns).ToList();
+            if (!page.SequenceEqual(OutfitPage))
+            {
+                OutfitPage.Clear();
+                foreach (OutfitRow outfit in page)
+                    OutfitPage.Add(outfit);
+            }
             OnPropertyChanged(nameof(CanPageOutfitsBack));
             OnPropertyChanged(nameof(CanPageOutfitsForward));
+            OnPropertyChanged(nameof(OutfitPagingVisibility));
         }
 
         public async Task LoadAsync()
@@ -1186,7 +1203,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 {
                     RobloxOutfits.ForgetThumbnail(outfit.Id);
                     Outfits.Remove(outfit);
-                    _outfitOffset = Math.Max(0, Math.Min(_outfitOffset, Outfits.Count - 1) / OutfitsPerPage * OutfitsPerPage);
+                    _outfitOffset = Math.Max(0, Math.Min(_outfitOffset, Outfits.Count - 1) / _outfitColumns * _outfitColumns);
                     UpdateOutfitPage();
                     _outfitsLoaded = true;
                     OnPropertyChanged(nameof(OutfitEmptyVisibility));

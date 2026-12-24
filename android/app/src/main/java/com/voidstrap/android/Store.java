@@ -29,13 +29,14 @@ public final class Store {
 
     public final Handler main = new Crash.SafeHandler(Looper.getMainLooper(), "main thread task");
     public final ExecutorService work = pool(3, "background task");
+    final ExecutorService images = pool(4, "image task");
     private final ExecutorService writer = pool(1, "settings writer");
     private final CopyOnWriteArrayList<Runnable> listeners = new CopyOnWriteArrayList<>();
     private final File dir;
     private final java.util.concurrent.atomic.AtomicBoolean writeFailed = new java.util.concurrent.atomic.AtomicBoolean();
     private final java.util.concurrent.atomic.AtomicBoolean queued = new java.util.concurrent.atomic.AtomicBoolean();
 
-    public final JSONObject settings;
+    private final JSONObject settings;
     public final List<Game> library = new ArrayList<>();
     public final List<Launch> history = new ArrayList<>();
     public final Flags flags;
@@ -102,23 +103,29 @@ public final class Store {
 
     public String setting(String key, String fallback) {
         if (key == null) return fallback;
-        String v = settings.optString(key, fallback);
-        return v == null ? fallback : v;
+        synchronized (settings) {
+            String v = settings.optString(key, fallback);
+            return v == null ? fallback : v;
+        }
     }
 
     public void putSetting(String key, String value) {
-        try {
-            if (value == null) settings.remove(key);
-            else settings.put(key, value);
-        } catch (JSONException ignored) {
-            return;
+        synchronized (settings) {
+            try {
+                if (value == null) settings.remove(key);
+                else settings.put(key, value);
+            } catch (JSONException ignored) {
+                return;
+            }
+            saveSettings();
         }
-        saveSettings();
         changed();
     }
 
     public void saveSettings() {
-        write("settings.json", settings.toString());
+        synchronized (settings) {
+            write("settings.json", settings.toString());
+        }
     }
 
     public Game game(long placeId) {
@@ -206,7 +213,10 @@ public final class Store {
         o.put("format", "voidstrap.android.backup");
         o.put("version", 1);
         o.put("created", System.currentTimeMillis());
-        JSONObject safe = new JSONObject(settings.toString());
+        JSONObject safe;
+        synchronized (settings) {
+            safe = new JSONObject(settings.toString());
+        }
         for (String key : SECRETS) safe.remove(key);
         o.put("settings", safe);
         JSONArray a = new JSONArray();
@@ -222,11 +232,13 @@ public final class Store {
         JSONArray games = backup.optJSONArray("library");
         JSONObject f = backup.optJSONObject("flags");
         if (s != null) {
-            for (String key : new String[]{"theme", "accent", "target"}) {
-                String v = s.optString(key, null);
-                if (v != null && v.length() < 128) settings.put(key, v);
+            synchronized (settings) {
+                for (String key : new String[]{"theme", "accent", "target"}) {
+                    String v = s.optString(key, null);
+                    if (v != null && v.length() < 128) settings.put(key, v);
+                }
+                saveSettings();
             }
-            saveSettings();
         }
         if (games != null) {
             for (int i = 0; i < games.length(); i++) {
@@ -270,7 +282,7 @@ public final class Store {
                 out = f.startWrite();
                 out.write(json.getBytes(StandardCharsets.UTF_8));
                 f.finishWrite(out);
-            } catch (IOException | RuntimeException e) {
+            } catch (IOException | RuntimeException | OutOfMemoryError e) {
                 writeFailed.set(true);
                 FileOutputStream started = out;
                 if (started != null) Crash.run("settings rollback", () -> f.failWrite(started));

@@ -5973,18 +5973,6 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>ઇન્સ્ટન્ટ રિપ્લે બફરમાં ગેમપ્લેની કેટલી સેકન્ડ્સ રાખવાની છે.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 સે</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 સે</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 સે</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 સે</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>રમતની શરૂઆત પર રેકોર્ડ</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
     <value>વિડિઓ ગુણવત્તા</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>હાર્ડવેર GPU એન્કોડર દ્વારા ઉપયોગમાં લેવાતો બિટરેટ પ્રીસેટ.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>ઓછું (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>મધ્યમ (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>ઉચ્ચ (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>અલ્ટ્રા (50 Mbps)</value>
+    <value>ઉચ્ચ ગુણવત્તા વધુ સ્પષ્ટ દેખાય છે પરંતુ મોટી ફાઇલો બનાવે છે.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>નીચું</value>
@@ -6093,9 +6069,6 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>ગુણવત્તા, રીઝોલ્યુશન અને FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>હાર્ડવેર GPU એન્કોડિંગ શૂન્ય રમત ફ્રેમ અસર સાથે અસુમેળ રીતે ચાલે છે.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>સૂચક અને ઓડિયો</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>બૉક્સ પર ક્લિક કરો અને રેકોર્ડિંગને ટૉગલ કરવા અથવા ક્લિપ સાચવવા માટે કી સંયોજન દબાવો.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift શામેલ કરો અથવા F1 થી F12 ફંક્શન કીનો ઉપયોગ કરો.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>કી દબાવો...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>બંધ કરો</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>શરૂ કરો</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>અંત</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>નકલ તરીકે સાચવો</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>સાચવેલ</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>આઈડીએલ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>મોડ્સ મેનેજ કરો</value>
@@ -8641,6 +8602,27 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>રિપ્લે બફર લોડ કરી શકાયું નહીં</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} સે</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>તમારા ક્લિપ્સ ફોલ્ડરવાળી ડ્રાઇવ ભરાઈ ગઈ છે.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>સ્ક્રીન કેપ્ચર કરી શકાઈ નથી.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>કોઈ કાર્યરત વિડિયો એન્કોડર મળ્યું નથી. તમારું ગ્રાફિક્સ ડ્રાઇવર અપડેટ કરવાથી મદદ મળી શકે છે.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows માં મીડિયા ઘટકો ખૂટે છે. Media Feature Pack ઇન્સ્ટોલ કરો.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg અથવા GStreamer મળી શક્યું નથી અથવા સેટ કરી શકાયું નથી.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>હજુ સુધી કંઈ કેપ્ચર થયું નથી. થોડી સેકન્ડમાં ફરી પ્રયાસ કરો.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>તમારો મત ચકાસી શકાયો નહીં. VPN, પ્રોક્સી અથવા હોસ્ટિંગ નેટવર્કમાંથી આવતા મત સ્વીકારવામાં આવતા નથી.</value>
   </data>
@@ -10854,5 +10836,29 @@ RiShade ચાલુ કરીએ?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>તમારા બ્રાઉઝરમાં મત પૂર્ણ કરો.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>તમે રમો ત્યારે Roblox જે સ્ક્રીન પર છે તેનું રિઝોલ્યુશન બદલે છે, પછી તમે છોડો ત્યારે તેને પાછું બદલે છે.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>બધી ગેમ, અથવા એક શોધો</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>મોનિટર {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>આ રિઝોલ્યુશન રાખવું છે? {0} સેકન્ડમાં તે પાછું બદલાશે.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} આ મોનિટર પર કામ ન કર્યું.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>તમારી ડ્રાઇવ પર Roblox લગભગ ત્રીજા ભાગની ઓછી જગ્યા લે છે. Windows નાની ફાઇલો સીધી વાંચે છે, તેથી તે હજી પણ તરત ખૂલે છે.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>થઈ ગયું. Roblox હવે {0} નાનું છે.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>આ ફક્ત NTFS ડ્રાઇવ પર કામ કરે છે, અને Roblox બીજા પ્રકારની ડ્રાઇવ પર ઇન્સ્ટોલ છે.</value>
   </data>
 </root>

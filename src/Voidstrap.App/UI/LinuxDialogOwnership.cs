@@ -98,5 +98,5 @@ internal static class LinuxDialogOwnership
                 or NotificationWindow
                 or SessionDock
                 or Voidstrap.UI.Elements.ContextMenu.MenuContainer
-                or Voidstrap.Integrations.Clipper.ClipperIndicatorOverlayWindow;
+                or Voidstrap.Integrations.Clipper.ClipperOverlayWindow;
 }

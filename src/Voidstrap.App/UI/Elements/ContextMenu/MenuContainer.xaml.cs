@@ -17,6 +17,7 @@ using System.Windows.Threading;
 using Voidstrap.Enums;
 using Voidstrap.Extensions;
 using Voidstrap.Integrations;
+using Voidstrap.Integrations.Clipper;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Models;
 using Voidstrap.Models.APIs;
@@ -85,6 +86,7 @@ public partial class MenuContainer : WpfUiWindow
     private bool _clipperHotkeyRegistered;
     private OverlayShortcut? _registeredShortcut;
     private OverlayShortcut? _registeredClipperShortcut;
+    private OverlayShortcut? _takenClipperShortcut;
     private IDisposable? _portableHotkey;
     private IDisposable? _portableClipperHotkey;
     private bool _sessionDockHotkeySuspended;
@@ -95,7 +97,8 @@ public partial class MenuContainer : WpfUiWindow
     private IDisposable? _portableCrosshairHotkey;
     private readonly Dictionary<int, string> _catalogHotkeyCommands = [];
     private readonly Dictionary<int, IDisposable> _portableCatalogHotkeys = [];
-    private int _clipSaveActive;
+    private readonly ClipperIndicator? _clipperIndicator;
+    private int _clipperTriggered;
     private SessionNotifier? _sessionNotifier;
 
     private RobloxScreenshotWatcher? _screenshotWatcher;
@@ -167,8 +170,13 @@ public partial class MenuContainer : WpfUiWindow
         RefreshRiShadeHotkey();
         RefreshClipperHotkey();
         RefreshCrosshairHotkey();
-        Voidstrap.Integrations.Clipper.ClipperService.ClipSaved += OnClipSavedByService;
-        Voidstrap.Integrations.Clipper.ClipperService.NotifyClientRunning(true);
+        if (ClipperService.Supported)
+        {
+            _clipperIndicator = new ClipperIndicator();
+            ClipperService.ClipSaved += OnClipSaved;
+            ClipperService.Failed += OnClipperFailed;
+            ClipperService.BeginSession(_activityWatcher != null);
+        }
         MenuContainerViewModel dataContext = (MenuContainerViewModel)(base.DataContext = new MenuContainerViewModel());
         if (!Voidstrap.Utility.Platform.IsWindows)
         {
@@ -611,16 +619,8 @@ public partial class MenuContainer : WpfUiWindow
         if (_closed)
             return;
         _sessionDock?.UpdateClipperVisibility();
-        OverlayShortcut shortcut = App.Settings.Prop.ClipperShortcut ??= new OverlayShortcut
-        {
-            Modifiers = OverlayShortcut.Alt,
-            Key = 0x79,
-        };
-        bool enabled =
-            Voidstrap.Integrations.Clipper.ClipperService.Supported
-            && App.Settings.Prop.ClipperEnabled
-            && shortcut.IsSet
-            && !_clipperHotkeySuspended;
+        OverlayShortcut shortcut = ClipperService.Shortcut;
+        bool enabled = ClipperService.Enabled && shortcut.IsSet && !_clipperHotkeySuspended;
         if (enabled && _clipperHotkeyRegistered && shortcut.SameAs(_registeredClipperShortcut))
             return;
         if (_clipperHotkeyRegistered)
@@ -644,74 +644,78 @@ public partial class MenuContainer : WpfUiWindow
             _clipperHotkeyRegistered = RegisterHotKey(_handle, ClipperHotkeyId, shortcut.Modifiers | 0x4000, shortcut.Key);
         }
         if (_clipperHotkeyRegistered)
+        {
             _registeredClipperShortcut = shortcut.Copy();
-        else
-            App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered for Video Clipper, another app such as NVIDIA overlay or Xbox Game Bar already uses it, pick a different shortcut in Video Clipper settings");
+            _takenClipperShortcut = null;
+            return;
+        }
+        App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered for the clipper, another app already uses it");
+        if (shortcut.SameAs(_takenClipperShortcut))
+            return;
+        _takenClipperShortcut = shortcut.Copy();
+        OnClipperFailed(string.Format(Strings.Ui_Keybindings_UnavailableHint, shortcut.Describe()));
     }
 
     private void OnPortableClipperShortcut()
     {
         if (!_closed && !Dispatcher.HasShutdownStarted)
-            Dispatcher.BeginInvoke(new Action(TriggerSaveClipFromHotkey));
+            Dispatcher.BeginInvoke(new Action(TriggerClipper));
     }
 
-    private void TriggerSaveClipFromHotkey()
+    private async void TriggerClipper()
     {
-        if (_closed || !App.Settings.Prop.ClipperEnabled)
+        if (_closed || !ClipperService.Enabled || Interlocked.Exchange(ref _clipperTriggered, 1) != 0)
             return;
-        if (Interlocked.Exchange(ref _clipSaveActive, 1) != 0)
-            return;
-        _ = Task.Run(async () =>
-        {
-            try
-            {
-                await Voidstrap.Integrations.Clipper.ClipperService.TriggerShortcutAsync(_activityWatcher?.Data?.GameName);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("MenuContainer::ClipperHotkey", ex);
-            }
-            finally
-            {
-                Interlocked.Exchange(ref _clipSaveActive, 0);
-            }
-        });
+        await ClipperService.TriggerAsync();
+        Interlocked.Exchange(ref _clipperTriggered, 0);
     }
 
-    private void OnClipSavedByService(Voidstrap.Integrations.Clipper.SavedClipInfo clip)
+    private void OnClipSaved(SavedClipInfo clip) =>
+        ShowClipperNotification(
+            Strings.Ui_Clipper_ClipSaved,
+            $"{clip.FileName}\n{clip.FormattedDuration} • {clip.FormattedSize}",
+            Strings.Ui_Clipper_Title
+        );
+
+    private void OnClipperFailed(string error) => ShowClipperNotification(Strings.Ui_Clipper_Title, error, string.Empty);
+
+    private void ShowClipperNotification(string title, string message, string status)
     {
-        if (_closed)
+        const string LOG_IDENT = "MenuContainer::ShowClipperNotification";
+        if (_closed || Dispatcher.HasShutdownStarted)
             return;
-        try
-        {
-            Dispatcher.BeginInvoke(
-                DispatcherPriority.Background,
-                new Action(() =>
+        Dispatcher.BeginInvoke(
+            DispatcherPriority.Background,
+            new Action(() =>
+            {
+                if (_closed)
+                    return;
+                try
                 {
-                    if (_closed)
-                        return;
-                    try
-                    {
-                        GetNotificationWindow()
-                            .ShowNotification(
-                                Strings.Ui_Clipper_ClipSaved,
-                                $"{clip.FileName}\n{clip.FormattedDuration} • {clip.FormattedSize}",
-                                CurrentGameIcon.Source as BitmapSource,
-                                4.5,
-                                null,
-                                Strings.Ui_Clipper_Title,
-                                default,
-                                Voidstrap.UI.NotificationKind.Server
-                            );
-                    }
-                    catch (Exception ex)
-                    {
-                        App.Logger.WriteLine("MenuContainer::ClipSavedNotification", ex.Message);
-                    }
-                })
-            );
-        }
-        catch (InvalidOperationException) { }
+                    GetNotificationWindow()
+                        .ShowNotification(
+                            title,
+                            message,
+                            CurrentGameIcon.Source as BitmapSource,
+                            4.5,
+                            null,
+                            status,
+                            default,
+                            Voidstrap.UI.NotificationKind.Server
+                        );
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "The clipper notification could not be shown: " + ex.Message);
+                }
+            })
+        );
+    }
+
+    private static async Task FinishGameClipsAsync()
+    {
+        await ClipperService.LeaveGameAsync();
+        await VoidEditClipHandoff.PromptAsync();
     }
 
     private IntPtr WindowMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -731,7 +735,7 @@ public partial class MenuContainer : WpfUiWindow
         if (message == 0x0312 && wParam.ToInt32() == ClipperHotkeyId)
         {
             handled = true;
-            TriggerSaveClipFromHotkey();
+            TriggerClipper();
             return IntPtr.Zero;
         }
         if (message != 0x0312 || wParam.ToInt32() != SessionDockHotkeyId)
@@ -1877,7 +1881,7 @@ public partial class MenuContainer : WpfUiWindow
         _ = RunJoinNotificationAsync(data, presentationTask, token);
         StartSessionNotifier();
         StartScreenshotWatcher();
-        Voidstrap.Integrations.Clipper.ClipperService.NotifyGameSession(true, data.GameName);
+        ClipperService.EnterGame(data);
     }
 
     public void ActivityWatcher_OnGameLeave(object? sender, EventArgs e)
@@ -1887,7 +1891,7 @@ public partial class MenuContainer : WpfUiWindow
         CancelSession();
         if (transitioning || _closed)
             return;
-        Voidstrap.Integrations.Clipper.ClipperService.NotifyGameSession(false);
+        _ = FinishGameClipsAsync();
         StopSessionNotifier();
         StopScreenshotWatcher();
         _sessionDock?.EndSession();
@@ -2242,10 +2246,10 @@ public partial class MenuContainer : WpfUiWindow
         CloseSessionDock();
         StopSessionNotifier();
         StopScreenshotWatcher();
-        Voidstrap.Integrations.Clipper.ClipperService.ClipSaved -= OnClipSavedByService;
-        Voidstrap.Integrations.Clipper.ClipperService.NotifyGameSession(false);
-        Voidstrap.Integrations.Clipper.ClipperService.NotifyClientRunning(false);
-        Voidstrap.Integrations.VoidEditClipHandoff.Prompt();
+        _clipperIndicator?.Dispose();
+        ClipperService.ClipSaved -= OnClipSaved;
+        ClipperService.Failed -= OnClipperFailed;
+        ClipperService.EndSession();
         if (_sessionDockHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows)
             UnregisterHotKey(_handle, SessionDockHotkeyId);
         if (_clipperHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows)

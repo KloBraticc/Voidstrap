@@ -5973,18 +5973,6 @@ Viga: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Mitu sekundit mängimist kiirkorduspuhvris hoida.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Salvestage mängu alguses</value>
   </data>
@@ -6004,19 +5992,7 @@ Viga: {0}</value>
     <value>Video kvaliteet</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Riistvaralise GPU kodeerija poolt kasutatav bitikiiruse eelseadistus.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Madal (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Keskmine (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Kõrge (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Kõrgem kvaliteet näeb teravam välja, kuid loob suuremad failid.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Madal</value>
@@ -6093,9 +6069,6 @@ Viga: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kvaliteet, eraldusvõime ja FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Riistvaraline GPU kodeering töötab asünkroonselt, ilma mängukaadri mõjuta.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikaatorid ja heli</value>
   </data>
@@ -6107,9 +6080,6 @@ Viga: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Salvestamise või klipi salvestamiseks klõpsake kasti ja vajutage klahvikombinatsiooni.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Kaasake Ctrl, Alt, Shift või kasutage funktsiooniklahvi F1 kuni F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Vajutage klahve...</value>
@@ -6183,12 +6153,6 @@ Viga: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Sule</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Alusta</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Lõpp</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Salvesta koopiana</value>
   </data>
@@ -6209,9 +6173,6 @@ Viga: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SALVESTATUD</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>TÜÜDKÄIK</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Modifikatsioonide haldamine</value>
@@ -8640,6 +8601,27 @@ Mängijad: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Kordusepuhvrit ei õnnestunud laadida</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Teie klippide kaustaga ketas on täis.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ekraani ei õnnestunud salvestada.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Töötavat videokodeerijat ei leitud. Abi võib olla graafikadraiveri värskendamisest.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windowsil puuduvad meediakomponendid. Installige Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpegi või GStreamerit ei õnnestunud leida ega seadistada.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Midagi pole veel salvestatud. Proovige mõne sekundi pärast uuesti.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Sinu häält ei õnnestunud kinnitada. VPN-, puhverserveri- või majutusvõrkudest antud hääli ei aktsepteerita.</value>
   </data>
@@ -10853,5 +10835,29 @@ Kas lubada RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Vii hääletus lõpule oma brauseris.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Muudab mängimise ajaks selle ekraani eraldusvõimet, millel Roblox on, ja taastab selle lahkumisel.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Kõik mängud või otsige ühte</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Kas jätta see eraldusvõime? See muutub tagasi {0} sekundi pärast.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ei töötanud sellel monitoril.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox võtab kettal umbes kolmandiku vähem ruumi. See avaneb endiselt kohe, sest Windows loeb väiksemaid faile otse.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Valmis. Roblox on nüüd {0} väiksem.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>See töötab ainult NTFS-ketastel, kuid Roblox on paigaldatud teist tüüpi kettale.</value>
   </data>
 </root>

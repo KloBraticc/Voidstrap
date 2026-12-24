@@ -55,7 +55,8 @@ public final class ModsFragment extends Page {
     private MaterialButton apply;
     private MaterialButton root;
     private MaterialButton remove;
-    private int statusGeneration;
+    private volatile int statusGeneration;
+    private AlertDialog progress;
     private boolean applying;
 
     private Consumer<Uri> onPick;
@@ -142,7 +143,10 @@ public final class ModsFragment extends Page {
             }
         });
         Context app = requireContext().getApplicationContext();
-        store.work.execute(() -> ModMigration.run(app));
+        store.work.execute(() -> {
+            Mods.sweepStaging(app);
+            ModMigration.run(app);
+        });
     }
 
     @Override
@@ -162,6 +166,7 @@ public final class ModsFragment extends Page {
     public void onDestroyView() {
         if (files != null) files.destroy();
         if (packs != null) packs.destroy();
+        if (progress != null) closeProgress(progress);
         super.onDestroyView();
     }
 
@@ -228,18 +233,28 @@ public final class ModsFragment extends Page {
 
     void pick(String[] types, Consumer<Uri> cb) {
         onPick = cb;
-        pickOne.launch(types);
+        Ui.launch(host(), pickOne, types);
     }
 
     void pickMany(String[] types, Consumer<List<Uri>> cb) {
         onPickMany = cb;
-        pickMany.launch(types);
+        Ui.launch(host(), pickMany, types);
     }
 
     void save(String name, String mime, Consumer<Uri> cb) {
         onSave = cb;
         saveMime = mime;
-        saveOne.launch(name);
+        Ui.launch(host(), saveOne, name);
+    }
+
+    private void show(AlertDialog dialog) {
+        progress = dialog;
+        dialog.show();
+    }
+
+    private void closeProgress(AlertDialog dialog) {
+        if (dialog.isShowing()) dialog.dismiss();
+        if (progress == dialog) progress = null;
     }
 
     void runTask(int message, Job job) {
@@ -247,37 +262,46 @@ public final class ModsFragment extends Page {
         AtomicBoolean cancel = new AtomicBoolean();
         View content = LayoutInflater.from(requireContext()).inflate(R.layout.view_progress, null, false);
         ((TextView) content.findViewById(R.id.progress_text)).setText(message);
-        AlertDialog progress = Ui.alert(requireContext())
+        AlertDialog dialog = Ui.alert(requireContext())
                 .setView(content)
                 .setCancelable(false)
                 .setNegativeButton(R.string.common_cancel, (dlg, w) -> cancel.set(true))
-                .show();
+                .create();
+        show(dialog);
         store.work.execute(() -> {
             String result;
             boolean ok = true;
             try {
                 result = job.run(app, cancel);
-            } catch (IOException | RuntimeException e) {
+                if (result != null && !result.isEmpty() && ModEngine.state(app, Targets.selected(app)) == ModEngine.State.NO_ROOT) {
+                    result = app.getString(R.string.mods_saved_no_root, result);
+                    ok = false;
+                }
+            } catch (Throwable e) {
                 ok = false;
+                if (!(e instanceof IOException)) Crash.report("mod task", e);
                 result = cancel.get() ? app.getString(R.string.mods_error_cancelled_full) : describe(app, e);
-            }
-            if (ok && result != null && !result.isEmpty()
-                    && ModEngine.state(app, Targets.selected(app)) == ModEngine.State.NO_ROOT) {
-                result = app.getString(R.string.mods_saved_no_root, result);
-                ok = false;
             }
             String text = result;
             String topic = ok ? Notify.MODS : null;
             store.main.post(() -> {
-                if (progress.isShowing()) progress.dismiss();
-                if (!isAdded()) return;
-                if (text != null && !text.isEmpty()) Notify.say(host(), topic, text);
-                changed();
+                closeProgress(dialog);
+                finished(app, topic, text);
             });
         });
     }
 
-    static String describe(Context c, Exception e) {
+    private void finished(Context app, String topic, CharSequence text) {
+        if (isAdded()) {
+            if (text != null && text.length() > 0) Notify.say(host(), topic, text);
+            changed();
+            return;
+        }
+        Notify.toast(app, topic, text);
+        store.changed();
+    }
+
+    static String describe(Context c, Throwable e) {
         String m = e.getMessage();
         if (e instanceof ModArchives.Rejected && m != null) return m;
         if (m != null && m.length() > 8 && Character.isUpperCase(m.charAt(0)) && m.indexOf(' ') > 0) return m;
@@ -325,6 +349,7 @@ public final class ModsFragment extends Page {
         Context app = requireContext().getApplicationContext();
         String pkg = Targets.selected(app);
         store.work.execute(() -> {
+            if (gen != statusGeneration) return;
             ModEngine.State s = ModEngine.state(app, pkg);
             int count = ModEngine.collect(app).size() + ModAssetCache.wanted(app).size();
             long at = ModEngine.appliedAt(app, pkg);
@@ -398,24 +423,25 @@ public final class ModsFragment extends Page {
         View content = LayoutInflater.from(requireContext()).inflate(R.layout.view_progress, null, false);
         TextView label = content.findViewById(R.id.progress_text);
         label.setText(R.string.mods_apply_preparing);
-        AlertDialog progress = Ui.alert(requireContext())
+        AlertDialog dialog = Ui.alert(requireContext())
                 .setView(content)
                 .setCancelable(false)
                 .setNegativeButton(R.string.common_cancel, (dlg, w) -> cancel.set(true))
-                .show();
+                .create();
+        show(dialog);
         applying = true;
         apply.setEnabled(false);
         store.work.execute(() -> {
-            Helper.ensureRunning(app);
-            ModEngine.Result r = ModEngine.apply(app, pkg, false, cancel, stage -> store.main.post(() -> {
-                if (progress.isShowing()) label.setText(stage == 0 ? R.string.mods_apply_preparing : stage == 1 ? R.string.mods_apply_building : R.string.mods_apply_mounting);
-            }));
+            ModEngine.Result r = Crash.call("mods apply", () -> {
+                Helper.ensureRunning(app);
+                return ModEngine.apply(app, pkg, false, cancel, stage -> store.main.post(() -> {
+                    if (dialog.isShowing()) label.setText(stage == 0 ? R.string.mods_apply_preparing : stage == 1 ? R.string.mods_apply_building : R.string.mods_apply_mounting);
+                }));
+            }, ModEngine.Result.FAILED);
             store.main.post(() -> {
                 applying = false;
-                if (progress.isShowing()) progress.dismiss();
-                if (!isAdded()) return;
-                Notify.say(host(), ModEngine.ok(r) ? Notify.MODS : null, resultMessage(r));
-                changed();
+                closeProgress(dialog);
+                finished(app, ModEngine.ok(r) ? Notify.MODS : null, app.getString(resultMessage(r)));
             });
         });
     }
@@ -447,13 +473,13 @@ public final class ModsFragment extends Page {
         applying = true;
         remove.setEnabled(false);
         store.work.execute(() -> {
-            Helper.ensureRunning(app);
-            ModEngine.Result r = ModEngine.remove(app, pkg, false);
+            ModEngine.Result r = Crash.call("mods removal", () -> {
+                Helper.ensureRunning(app);
+                return ModEngine.remove(app, pkg, false);
+            }, ModEngine.Result.FAILED);
             store.main.post(() -> {
                 applying = false;
-                if (!isAdded()) return;
-                Notify.say(host(), ModEngine.ok(r) ? Notify.MODS : null, resultMessage(r));
-                changed();
+                finished(app, ModEngine.ok(r) ? Notify.MODS : null, app.getString(resultMessage(r)));
             });
         });
     }
@@ -462,11 +488,14 @@ public final class ModsFragment extends Page {
         Context app = requireContext().getApplicationContext();
         root.setEnabled(false);
         store.work.execute(() -> {
-            int r = FlagWriter.testRoot();
-            if (r == FlagWriter.OK) {
-                FlagWriter.setRootEnabled(app, true);
-                Helper.keepRootHelper(app);
-            }
+            int r = Crash.call("root test", () -> {
+                int tested = FlagWriter.testRoot();
+                if (tested == FlagWriter.OK) {
+                    FlagWriter.setRootEnabled(app, true);
+                    Helper.keepRootHelper(app);
+                }
+                return tested;
+            }, FlagWriter.DENIED);
             store.main.post(() -> {
                 if (r != FlagWriter.OK) FlagWriter.setRootEnabled(app, false);
                 store.changed();

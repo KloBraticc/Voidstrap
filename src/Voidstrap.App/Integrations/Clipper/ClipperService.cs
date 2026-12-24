@@ -1,808 +1,593 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
+using Voidstrap.Integrations.Overlays;
+using Voidstrap.Platform.Linux;
 
 namespace Voidstrap.Integrations.Clipper;
 
-public static class ClipperService
+internal static class ClipperService
 {
-    private static readonly SemaphoreSlim OpGate = new(1, 1);
-    private static string _activeGameName = "Roblox";
-    private static long _activeWindowHandle;
-    private static bool _inGame;
-    private static bool _clientRunning;
-    private static DateTime _lastProcessCheckUtc = DateTime.MinValue;
-    private static bool _lastProcessAlive;
-    private static string _provisionStatus = string.Empty;
-    private static NativeClipperConfig? _appliedConfig;
+    private const int RetryDelayMs = 10000;
+
+    private const int RefreshDelayMs = 1000;
+
+    private sealed record ActiveRecording(string Path, string? Title, DateTime Started, ActivityData? Game);
+
+    private static readonly SemaphoreSlim Gate = new(1, 1);
+
+    private static CancellationTokenSource? _session;
+
+    private static CancellationTokenSource? _watch;
+
+    private static IDisposable? _tracker;
+
+    private static ActivityData? _game;
+
+    private static ActiveRecording? _recording;
+
+    private static ClipperConfig? _applied;
+
+    private static ClipperConfig? _rejected;
+
+    private static long _retryAt;
+
+    private static bool _announced;
+
+    private static volatile bool _wantsRecording;
+
+    private static volatile bool _preparing;
+
+    private static volatile ClipperError _lastError;
 
     public static event Action<SavedClipInfo>? ClipSaved;
+
     public static event Action? StateChanged;
 
-    public static string ProvisionStatus => _provisionStatus;
+    public static event Action<string>? Failed;
 
-    public static bool InGame => _inGame || _clientRunning || IsRobloxProcessAlive();
+    public static bool Supported => !Utility.Platform.IsMacOS;
 
-    public static ClipperRecordingMode CurrentMode =>
-        string.Equals(App.Settings.Prop.ClipperMode, "clip", StringComparison.OrdinalIgnoreCase)
-            ? ClipperRecordingMode.Clip
-            : ClipperRecordingMode.Record;
+    public static bool Enabled => Supported && App.Settings.Prop.ClipperEnabled;
 
-    public static bool IsRecording => NativeClipper.GetStatus().Recording;
+    public static bool SessionActive => _session != null;
 
-    public static bool Supported => !Voidstrap.Utility.Platform.IsMacOS;
+    public static bool ClipMode => App.Settings.Prop.ClipperMode == "clip";
 
-    private static bool IsRobloxProcessAlive()
+    public static int BufferSeconds => Math.Clamp(App.Settings.Prop.ClipperBufferSeconds, 5, 300);
+
+    public static int Quality => Math.Clamp(App.Settings.Prop.ClipperQuality, 0, 3);
+
+    public static int Height => Math.Clamp(App.Settings.Prop.ClipperResolutionHeight, 0, 4320);
+
+    public static int FrameRate => Math.Clamp(App.Settings.Prop.ClipperFps, 15, 240);
+
+    public static bool Hevc => App.Settings.Prop.ClipperCodec == "hevc";
+
+    public static OverlayShortcut DefaultShortcut => new() { Modifiers = OverlayShortcut.Alt, Key = 0x79 };
+
+    public static OverlayShortcut Shortcut => App.Settings.Prop.ClipperShortcut ??= DefaultShortcut;
+
+    public static bool Recording => _wantsRecording;
+
+    public static bool Preparing => _preparing;
+
+    public static string? LastError => _lastError == ClipperError.None ? null : Describe(_lastError);
+
+    public static ClipperStatus Status => NativeClipper.Status;
+
+    public static string? ActiveFile => _recording?.Path;
+
+    private static bool NeedsPortal =>
+        Utility.Platform.UsesLinuxHost
+        && RobloxWindowTracker.Current is { Valid: true, Hwnd: 0 }
+        && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"));
+
+    private static bool NeedsAttention
     {
-        DateTime now = DateTime.UtcNow;
-        if ((now - _lastProcessCheckUtc).TotalMilliseconds < 1500)
-            return _lastProcessAlive;
-        _lastProcessCheckUtc = now;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        get
         {
-            _lastProcessAlive =
-                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
-                || Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow();
-            return _lastProcessAlive;
+            ClipperStatus status = Status;
+            bool waiting = _retryAt == 0 && (ClipMode || _wantsRecording) && RobloxWindowTracker.Current.Valid;
+            return status.Phase == ClipperPhase.Failed
+                || status.Phase == ClipperPhase.Running && !_announced
+                || status.Recording == 0 && _recording != null
+                || _retryAt != 0 && Environment.TickCount64 >= _retryAt
+                || waiting && _applied == null && _rejected != WantedConfig()
+                || waiting && _applied is { Portal: 0 } && NeedsPortal;
         }
-        try
-        {
-            Process[] procs = Process.GetProcessesByName(Voidstrap.Utility.Platform.RobloxPlayerProcessName);
-            _lastProcessAlive = procs.Length > 0;
-            foreach (Process p in procs)
-                p.Dispose();
-        }
-        catch
-        {
-            _lastProcessAlive = false;
-        }
-        return _lastProcessAlive;
     }
 
-    public static string GetClipsDirectory()
+    public static void BeginSession(bool tracksGames)
     {
-        string custom = App.Settings.Prop.ClipperOutputFolder;
-        if (!string.IsNullOrWhiteSpace(custom))
-        {
-            try
-            {
-                Directory.CreateDirectory(custom);
-                return custom;
-            }
-            catch
-            {
-            }
-        }
-
-        string videos = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
-        string fallback = string.IsNullOrWhiteSpace(videos)
-            ? Path.Combine(Paths.DocumentsData, "Clips")
-            : Path.Combine(videos, "Voidstrap Clips");
-        try
-        {
-            Directory.CreateDirectory(fallback);
-        }
-        catch
-        {
-        }
-        return fallback;
-    }
-
-    public static NativeClipperStatus GetStatus() => NativeClipper.GetStatus();
-
-    public static void NotifyClientRunning(bool running)
-    {
-        if (!Supported)
+        if (!Supported || _session != null)
             return;
-        _clientRunning = running;
-        if (running)
-        {
-            if (App.Settings.Prop.ClipperEnabled && App.Settings.Prop.ClipperRecordOnGameStart)
-            {
-                _ = StartRecordingAsync(_activeGameName);
-            }
-            else if (App.Settings.Prop.ClipperEnabled)
-            {
-                _ = StartOrReconfigureAsync(_activeWindowHandle, _activeGameName);
-            }
-        }
-        else if (!_inGame)
-        {
-            _ = StopSessionAndFinalizeRecordingAsync();
-        }
-    }
-
-    public static void NotifyGameSession(bool inGame, string? gameName = null, long windowHandle = 0)
-    {
-        if (!Supported)
-            return;
-        _inGame = inGame;
-        if (!string.IsNullOrWhiteSpace(gameName))
-            _activeGameName = gameName;
-        if (windowHandle != 0)
-            _activeWindowHandle = windowHandle;
-
-        if (inGame)
-        {
-            if (App.Settings.Prop.ClipperEnabled && App.Settings.Prop.ClipperRecordOnGameStart)
-            {
-                _ = StartRecordingAsync(_activeGameName);
-            }
-            else if (App.Settings.Prop.ClipperEnabled)
-            {
-                _ = StartOrReconfigureAsync(_activeWindowHandle, _activeGameName);
-            }
-        }
+        _session = new CancellationTokenSource();
+        _ = Task.Run(ClipLibrary.DiscardRewind);
+        if (tracksGames)
+            ApplySettings();
         else
-        {
-            _ = StopSessionAndFinalizeRecordingAsync();
-        }
+            EnterGame(null);
     }
 
-    private static async Task StopSessionAndFinalizeRecordingAsync()
+    public static void EndSession()
     {
-        if (GetStatus().Recording)
-        {
-            await StopRecordingAsync(_activeGameName).ConfigureAwait(false);
-        }
-        if (!_inGame && !_clientRunning)
-        {
-            Stop();
-        }
-        else
-        {
-            ClipperIndicatorOverlayWindow.Reconcile();
-            RaiseStateChanged();
-        }
-    }
-
-    public static void ReconcileWithSettings()
-    {
-        if (!Supported || !App.Settings.Prop.ClipperEnabled)
-        {
-            if (GetStatus().Recording)
-            {
-                _ = StopRecordingAndDisableAsync();
-                return;
-            }
-            Stop();
+        const string LOG_IDENT = "ClipperService::EndSession";
+        CancellationTokenSource? session = _session;
+        if (session == null)
             return;
-        }
-
-        ClipperIndicatorOverlayWindow.Reconcile();
-        RaiseStateChanged();
-
-        NativeClipperStatus st = GetStatus();
-        if (st.Running && _appliedConfig != null && ConfigMatchesEncoderSettings(_appliedConfig))
-        {
-            return;
-        }
-
-        if (st.Recording)
-        {
-            return;
-        }
-
-        if (InGame || st.Running)
-        {
-            _ = StartOrReconfigureAsync(_activeWindowHandle, _activeGameName, forceRun: true);
-        }
-    }
-
-    private static async Task StopRecordingAndDisableAsync()
-    {
-        await StopRecordingAsync(_activeGameName).ConfigureAwait(false);
-        Stop();
-    }
-
-    private static bool ConfigMatchesEncoderSettings(NativeClipperConfig cfg)
-    {
-        var prop = App.Settings.Prop;
-        int buf = Math.Clamp(prop.ClipperBufferSeconds, 5, 300);
-        int fps = Math.Clamp(prop.ClipperFps, 15, 240);
-        int height = Math.Max(0, prop.ClipperResolutionHeight);
-        int quality = Math.Clamp(prop.ClipperQuality, 0, 3);
-        string codec = string.Equals(prop.ClipperCodec, "hevc", StringComparison.OrdinalIgnoreCase) ? "hevc" : "h264";
-
-        return cfg.BufferSeconds == buf
-            && cfg.Fps == fps
-            && cfg.Height == height
-            && cfg.Quality == quality
-            && string.Equals(cfg.Codec, codec, StringComparison.OrdinalIgnoreCase)
-            && cfg.GameAudio == prop.ClipperGameAudio
-            && cfg.Microphone == prop.ClipperMicrophone
-            && cfg.Cursor == prop.ClipperCaptureCursor;
-    }
-
-    public static async Task<bool> StartOrReconfigureAsync(long windowHandle = 0, string? gameName = null, bool forceRun = false)
-    {
-        if (!string.IsNullOrWhiteSpace(gameName))
-            _activeGameName = gameName;
-        if (windowHandle != 0)
-            _activeWindowHandle = windowHandle;
-
-        if (!Supported || !App.Settings.Prop.ClipperEnabled && !forceRun)
-        {
-            Stop();
-            return false;
-        }
-
-        await OpGate.WaitAsync().ConfigureAwait(false);
+        session.Cancel();
         try
         {
-            return await StartSessionInternalAsync().ConfigureAwait(false);
+            if (!Task.Run(CloseAsync).Wait(TimeSpan.FromSeconds(8)))
+                App.Logger.WriteLine(LOG_IDENT, "The recorder is still finishing its last file");
         }
-        finally
-        {
-            OpGate.Release();
-        }
-    }
-
-    private static async Task<bool> StartSessionInternalAsync()
-    {
-        try
-        {
-            string? ffmpeg = await FfmpegProvisioner.EnsureAvailableAsync(status =>
-            {
-                _provisionStatus = status;
-                RaiseStateChanged();
-            }).ConfigureAwait(false);
-
-            _provisionStatus = string.Empty;
-            if (string.IsNullOrEmpty(ffmpeg))
-            {
-                App.Logger.WriteLine("ClipperService", "FFmpeg is not available, clipper cannot start");
-                RaiseStateChanged();
-                return false;
-            }
-
-            var cfg = new NativeClipperConfig
-            {
-                Ffmpeg = ffmpeg,
-                BufferSeconds = Math.Clamp(App.Settings.Prop.ClipperBufferSeconds, 5, 300),
-                Fps = Math.Clamp(App.Settings.Prop.ClipperFps, 15, 240),
-                Height = Math.Max(0, App.Settings.Prop.ClipperResolutionHeight),
-                Quality = Math.Clamp(App.Settings.Prop.ClipperQuality, 0, 3),
-                Codec = string.Equals(App.Settings.Prop.ClipperCodec, "hevc", StringComparison.OrdinalIgnoreCase) ? "hevc" : "h264",
-                GameAudio = App.Settings.Prop.ClipperGameAudio,
-                Microphone = App.Settings.Prop.ClipperMicrophone,
-                Cursor = App.Settings.Prop.ClipperCaptureCursor,
-                Window = _activeWindowHandle
-            };
-
-            if (LinuxScreenCast.Required && !await AttachLinuxScreenCastAsync(cfg).ConfigureAwait(false))
-            {
-                RaiseStateChanged();
-                return false;
-            }
-
-            bool ok = await Task.Run(() => NativeClipper.Start(cfg, out _)).ConfigureAwait(false);
-            if (ok)
-            {
-                _appliedConfig = cfg;
-                App.Logger.WriteLine("ClipperService", $"Capture session started at {cfg.Fps} FPS ({cfg.Codec}, buffer {cfg.BufferSeconds}s)");
-            }
-            else
-            {
-                App.Logger.WriteLine("ClipperService", "Capture session failed to start: " + NativeClipper.GetLastError());
-            }
-            ClipperIndicatorOverlayWindow.Reconcile();
-            RaiseStateChanged();
-            return ok;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ClipperService::StartSessionInternalAsync", ex);
-            return false;
-        }
-    }
-
-    private static async Task<bool> AttachLinuxScreenCastAsync(NativeClipperConfig cfg)
-    {
-        string? gst = FindExecutable("gst-launch-1.0");
-        if (gst == null)
-        {
-            App.Logger.WriteLine("ClipperService", "GStreamer is not installed, the Wayland screen capture needs gst-launch-1.0 and the PipeWire plugin");
-            return false;
-        }
-
-        LinuxScreenCastStream? stream = await LinuxScreenCast.AcquireAsync(cfg.Cursor).ConfigureAwait(false);
-        if (stream == null)
-            return false;
-
-        cfg.GstLaunch = gst;
-        cfg.PipewireFd = stream.Fd;
-        cfg.PipewireNode = stream.Node;
-        if (stream.Width > 0 && stream.Height > 0)
-            cfg.Region = new NativeClipperRegion { Width = stream.Width, Height = stream.Height };
-        return true;
-    }
-
-    private static string? FindExecutable(string name)
-    {
-        string? path = Environment.GetEnvironmentVariable("PATH");
-        if (string.IsNullOrEmpty(path))
-            path = "/usr/local/bin:/usr/bin:/bin";
-        foreach (string directory in path.Split(':', StringSplitOptions.RemoveEmptyEntries))
-        {
-            string candidate = Path.Combine(directory, name);
-            if (File.Exists(candidate))
-                return candidate;
-        }
-        return null;
-    }
-
-    public static void Stop()
-    {
-        bool wasRunning = _appliedConfig != null;
-        try
-        {
-            NativeClipper.Stop();
-        }
-        catch
-        {
-        }
-        if (LinuxScreenCast.Required)
-            LinuxScreenCast.Release();
-        _appliedConfig = null;
-        if (wasRunning)
-            App.Logger.WriteLine("ClipperService", "Capture session stopped");
-        ClipperIndicatorOverlayWindow.Reconcile();
-        RaiseStateChanged();
-    }
-
-    public static async Task<(bool Ok, string Error)> StartRecordingAsync(string? gameNameOverride = null)
-    {
-        if (!string.IsNullOrWhiteSpace(gameNameOverride))
-            _activeGameName = gameNameOverride;
-
-        if (!App.Settings.Prop.ClipperEnabled)
-        {
-            App.Settings.Prop.ClipperEnabled = true;
-            App.Settings.SaveDeferred();
-        }
-
-        await OpGate.WaitAsync().ConfigureAwait(false);
-        try
-        {
-            NativeClipperStatus st = NativeClipper.GetStatus();
-            if (st.Recording)
-                return (true, string.Empty);
-
-            if (!st.Running)
-            {
-                bool started = await StartSessionInternalAsync().ConfigureAwait(false);
-                if (!started)
-                    return (false, NativeClipper.GetLastError());
-
-                for (int i = 0; i < 15; i++)
-                {
-                    if (NativeClipper.GetStatus().Running)
-                        break;
-                    await Task.Delay(100).ConfigureAwait(false);
-                }
-            }
-
-            string dir = GetClipsDirectory();
-            Directory.CreateDirectory(dir);
-            string tempTs = Path.Combine(dir, $".active_recording_{Environment.ProcessId}.ts");
-            try
-            {
-                if (File.Exists(tempTs))
-                    File.Delete(tempTs);
-            }
-            catch
-            {
-            }
-
-            string err = string.Empty;
-            bool ok = await Task.Run(() => NativeClipper.StartRecording(tempTs, out err)).ConfigureAwait(false);
-            if (ok)
-                App.Logger.WriteLine("ClipperService", "Continuous recording started");
-            else
-                App.Logger.WriteLine("ClipperService", "Continuous recording failed to start: " + err);
-            ClipperIndicatorOverlayWindow.Reconcile();
-            RaiseStateChanged();
-            return (ok, err);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ClipperService::StartRecordingAsync", ex);
-            return (false, ex.Message);
-        }
-        finally
-        {
-            OpGate.Release();
-        }
-    }
-
-    public static async Task<(bool Ok, SavedClipInfo? Clip, string Error)> StopRecordingAsync(string? gameNameOverride = null)
-    {
-        await OpGate.WaitAsync().ConfigureAwait(false);
-        try
-        {
-            NativeClipperStatus st = NativeClipper.GetStatus();
-            if (!st.Recording)
-                return (false, null, "Recording is not active");
-
-            if (st.RecordingBytes == 0 && st.BufferedBytes == 0)
-            {
-                for (int i = 0; i < 12; i++)
-                {
-                    await Task.Delay(100).ConfigureAwait(false);
-                    st = NativeClipper.GetStatus();
-                    if (st.RecordingBytes > 0 || st.BufferedBytes > 0)
-                        break;
-                }
-            }
-
-            string fullPath = AllocateOutputFilePath(gameNameOverride, isFullRecording: true);
-            string stopErr = string.Empty;
-            bool ok = await Task.Run(() => NativeClipper.StopRecording(fullPath, out stopErr)).ConfigureAwait(false);
-            if (!ok || !File.Exists(fullPath))
-            {
-                App.Logger.WriteLine("ClipperService", "Continuous recording failed to finalize: " + stopErr);
-                ClipperIndicatorOverlayWindow.Reconcile();
-                RaiseStateChanged();
-                return (false, null, string.IsNullOrWhiteSpace(stopErr) ? "Could not finalize recording" : stopErr);
-            }
-
-            SavedClipInfo info = await Task.Run(() => BuildClipInfo(fullPath, ensureMetadata: true)).ConfigureAwait(false);
-            App.Logger.WriteLine("ClipperService", $"Saved recording {info.FileName} ({info.FormattedDuration}, {info.FormattedSize})");
-            ClipperIndicatorOverlayWindow.PulseSaved();
-            ClipperIndicatorOverlayWindow.Reconcile();
-            ClipSaved?.Invoke(info);
-            VoidEditClipHandoff.Add(info);
-            RaiseStateChanged();
-            return (true, info, string.Empty);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ClipperService::StopRecordingAsync", ex);
-            ClipperIndicatorOverlayWindow.Reconcile();
-            RaiseStateChanged();
-            return (false, null, ex.Message);
-        }
-        finally
-        {
-            OpGate.Release();
-        }
-    }
-
-    public static async Task<(bool IsNowRecording, SavedClipInfo? SavedClip, string Error)> ToggleRecordingAsync(string? gameNameOverride = null)
-    {
-        if (GetStatus().Recording)
-        {
-            var (ok, clip, err) = await StopRecordingAsync(gameNameOverride).ConfigureAwait(false);
-            return (false, clip, ok ? string.Empty : err);
-        }
-        else
-        {
-            var (ok, err) = await StartRecordingAsync(gameNameOverride).ConfigureAwait(false);
-            return (ok, null, ok ? string.Empty : err);
-        }
-    }
-
-    public static async Task<(bool Ok, SavedClipInfo? Clip, bool StartedRecording, string Error)> TriggerShortcutAsync(string? gameNameOverride = null)
-    {
-        NativeClipperStatus st = GetStatus();
-        if (st.Recording)
-        {
-            var (ok, clip, err) = await StopRecordingAsync(gameNameOverride).ConfigureAwait(false);
-            return (ok, clip, false, err);
-        }
-
-        if (CurrentMode == ClipperRecordingMode.Record)
-        {
-            var (ok, err) = await StartRecordingAsync(gameNameOverride).ConfigureAwait(false);
-            return (ok, null, ok, err);
-        }
-
-        var (saveOk, savedClip, saveErr) = await SaveClipAsync(App.Settings.Prop.ClipperBufferSeconds, gameNameOverride).ConfigureAwait(false);
-        return (saveOk, savedClip, false, saveErr);
-    }
-
-    public static async Task<(bool Ok, SavedClipInfo? Clip, string Error)> SaveClipAsync(int? secondsOverride = null, string? gameNameOverride = null)
-    {
-        await OpGate.WaitAsync().ConfigureAwait(false);
-        try
-        {
-            NativeClipperStatus st = NativeClipper.GetStatus();
-            if (!st.Running && App.Settings.Prop.ClipperEnabled)
-            {
-                await StartSessionInternalAsync().ConfigureAwait(false);
-            }
-
-            string fullPath = AllocateOutputFilePath(gameNameOverride, isFullRecording: false);
-            int seconds = secondsOverride ?? Math.Clamp(App.Settings.Prop.ClipperBufferSeconds, 5, 300);
-            string saveError = string.Empty;
-            bool ok = await Task.Run(() => NativeClipper.Save(fullPath, seconds, out saveError)).ConfigureAwait(false);
-            if (!ok || !File.Exists(fullPath))
-            {
-                App.Logger.WriteLine("ClipperService", "Replay clip save failed: " + saveError);
-                return (false, null, string.IsNullOrWhiteSpace(saveError) ? "Could not save replay clip" : saveError);
-            }
-
-            SavedClipInfo info = await Task.Run(() => BuildClipInfo(fullPath, ensureMetadata: true)).ConfigureAwait(false);
-            App.Logger.WriteLine("ClipperService", $"Saved replay clip {info.FileName} ({info.FormattedDuration}, {info.FormattedSize})");
-            ClipperIndicatorOverlayWindow.PulseSaved();
-            ClipSaved?.Invoke(info);
-            VoidEditClipHandoff.Add(info);
-            RaiseStateChanged();
-            return (true, info, string.Empty);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ClipperService::SaveClipAsync", ex);
-            return (false, null, ex.Message);
-        }
-        finally
-        {
-            OpGate.Release();
-        }
-    }
-
-    private static string RewindDirectory => Path.Combine(GetClipsDirectory(), ".rewind");
-
-    public static async Task<(bool Ok, string Path, long DurationMs, string Error)> CaptureRewindAsync()
-    {
-        const string LOG_IDENT = "ClipperService::CaptureRewindAsync";
-        string? ffmpeg = FfmpegProvisioner.TryFindExisting() ?? await FfmpegProvisioner.EnsureAvailableAsync().ConfigureAwait(false);
-        if (string.IsNullOrEmpty(ffmpeg))
-            return (false, string.Empty, 0, "FFmpeg is not available");
-
-        await OpGate.WaitAsync().ConfigureAwait(false);
-        try
-        {
-            Directory.CreateDirectory(RewindDirectory);
-            string path = Path.Combine(RewindDirectory, $"rewind_{DateTime.Now:HHmmssfff}.mp4");
-            int seconds = Math.Clamp(App.Settings.Prop.ClipperBufferSeconds, 5, 300);
-            string err = string.Empty;
-            bool ok = await Task.Run(() => NativeClipper.Save(path, seconds, out err)).ConfigureAwait(false);
-            if (!ok || !File.Exists(path))
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Rewind snapshot failed: " + err);
-                return (false, string.Empty, 0, err);
-            }
-            long duration = await Task.Run(() => NativeClipper.ProbeDurationMs(ffmpeg, path)).ConfigureAwait(false);
-            if (duration <= 0)
-                return (false, string.Empty, 0, string.Empty);
-            return (true, path, duration, string.Empty);
-        }
-        catch (Exception ex)
+        catch (AggregateException ex)
         {
             App.Logger.WriteException(LOG_IDENT, ex);
-            return (false, string.Empty, 0, ex.Message);
         }
-        finally
-        {
-            OpGate.Release();
-        }
+        _session = null;
+        session.Dispose();
     }
 
-    public static Task<string?> RenderRewindFrameAsync(string rewindPath, long timeMs)
-    {
-        return Task.Run(() =>
+    public static void EnterGame(ActivityData? game) =>
+        _ = RunAsync(
+            token =>
+            {
+                _game = game;
+                ForgetErrors();
+                if (Enabled && App.Settings.Prop.ClipperRecordOnGameStart)
+                    _wantsRecording = true;
+                return ApplySettingsAsync(token);
+            },
+            true
+        );
+
+    public static Task LeaveGameAsync() =>
+        RunAsync(
+            async token =>
+            {
+                ClipperResult result = await StopRecordingAsync(token).ConfigureAwait(false);
+                _game = null;
+                return result;
+            },
+            true
+        );
+
+    public static void ApplySettings() => _ = RunAsync(ApplySettingsAsync, true);
+
+    public static Task<ClipperResult> ToggleRecordingAsync() =>
+        RunAsync(static token => _wantsRecording ? StopRecordingAsync(token) : StartRecordingAsync(token));
+
+    public static Task<ClipperResult> SaveClipAsync() => RunAsync(SaveClipAsync);
+
+    public static Task TriggerAsync() =>
+        RunAsync(
+            static token =>
+                _wantsRecording ? StopRecordingAsync(token)
+                : ClipMode ? SaveClipAsync(token)
+                : StartRecordingAsync(token),
+            true
+        );
+
+    public static Task<ClipperResult> CaptureRewindAsync() =>
+        RunAsync(static async token =>
         {
-            string? ffmpeg = FfmpegProvisioner.TryFindExisting();
-            if (string.IsNullOrEmpty(ffmpeg) || !File.Exists(rewindPath))
-                return null;
-            string frame = Path.Combine(RewindDirectory, $"frame_{Guid.NewGuid():N}.jpg");
-            NativeClipper.CreateThumbnail(ffmpeg, rewindPath, frame, Math.Max(0, timeMs), 480);
-            return File.Exists(frame) ? frame : null;
+            string path = ClipLibrary.NewRewindPath();
+            ClipperError error = await SaveBufferAsync(path, token).ConfigureAwait(false);
+            return error == ClipperError.None
+                ? new ClipperResult(ClipLibrary.Describe(path), null)
+                : new ClipperResult(null, error.Describe(Strings.Ui_Clipper_RewindFailed));
         });
-    }
 
-    public static async Task<(bool Ok, SavedClipInfo? Clip, string Error)> SaveRewindRangeAsync(string rewindPath, long startMs, long endMs)
+    public static Task<ClipperResult> SaveRewindAsync(string rewind, long startMs, long endMs) =>
+        RunAsync(_ =>
+        {
+            string path = NewClipPath();
+            ClipperError error = NativeClipper.Trim(rewind, path, startMs, endMs);
+            return Task.FromResult(
+                error == ClipperError.None ? Publish(path, error) : new ClipperResult(null, error.Describe(Strings.Ui_Clipper_TrimFailed))
+            );
+        });
+
+    private static async Task<ClipperResult> RunAsync(Func<CancellationToken, Task<ClipperResult>> work, bool announceErrors = false)
     {
-        const string LOG_IDENT = "ClipperService::SaveRewindRangeAsync";
-        string? ffmpeg = FfmpegProvisioner.TryFindExisting();
-        if (string.IsNullOrEmpty(ffmpeg) || !File.Exists(rewindPath))
-            return (false, null, "FFmpeg is not available");
-
-        await OpGate.WaitAsync().ConfigureAwait(false);
+        const string LOG_IDENT = "ClipperService::RunAsync";
+        if (_session is not { } session)
+            return default;
+        CancellationToken token = session.SafeToken();
+        ClipperResult result = default;
         try
         {
-            string target = AllocateOutputFilePath(null, isFullRecording: false);
-            string err = string.Empty;
-            bool ok = await Task.Run(() => NativeClipper.Trim(ffmpeg, rewindPath, target, startMs, endMs, out err)).ConfigureAwait(false);
-            if (!ok || !File.Exists(target))
-                return (false, null, string.IsNullOrWhiteSpace(err) ? "Trim failed" : err);
-
-            SavedClipInfo info = await Task.Run(() => BuildClipInfo(target, ensureMetadata: true)).ConfigureAwait(false);
-            App.Logger.WriteLine(LOG_IDENT, $"Saved rewind clip {info.FileName} ({info.FormattedDuration})");
-            ClipSaved?.Invoke(info);
-            VoidEditClipHandoff.Add(info);
-            RaiseStateChanged();
-            return (true, info, string.Empty);
+            await Gate.WaitAsync(token).ConfigureAwait(false);
+            try
+            {
+                result = await Task.Run(() => work(token), token).ConfigureAwait(false);
+            }
+            finally
+            {
+                Gate.Release();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            return default;
         }
         catch (Exception ex)
         {
             App.Logger.WriteException(LOG_IDENT, ex);
-            return (false, null, ex.Message);
+            result = new ClipperResult(null, Strings.Ui_Clipper_SaveFailed);
+        }
+        StateChanged?.Invoke();
+        if (announceErrors && result.Error != null)
+            Failed?.Invoke(result.Error);
+        return result;
+    }
+
+    private static async Task<ClipperResult> ApplySettingsAsync(CancellationToken token)
+    {
+        if (Enabled)
+        {
+            Watch(true);
+            return _rejected == WantedConfig() ? default : Report(await ApplyAsync(true, token).ConfigureAwait(false));
+        }
+        ClipperResult result = FinishRecording();
+        Reset();
+        return result;
+    }
+
+    private static async Task<ClipperResult> StartRecordingAsync(CancellationToken token)
+    {
+        ForgetErrors();
+        _wantsRecording = true;
+        StateChanged?.Invoke();
+        ClipperError error = await ApplyAsync(false, token).ConfigureAwait(false);
+        if (error == ClipperError.None)
+            error = await WaitForCaptureAsync(token).ConfigureAwait(false);
+        if (error == ClipperError.None)
+            return default;
+        _wantsRecording = false;
+        FinishRecording();
+        StopCapture();
+        Report(error);
+        return new ClipperResult(null, Describe(error));
+    }
+
+    private static async Task<ClipperResult> StopRecordingAsync(CancellationToken token)
+    {
+        _wantsRecording = false;
+        ClipperResult result = FinishRecording();
+        ClipperResult rest = Enabled ? Report(await ApplyAsync(true, token).ConfigureAwait(false)) : default;
+        return result == default ? rest : result;
+    }
+
+    private static async Task<ClipperResult> SaveClipAsync(CancellationToken token)
+    {
+        string path = NewClipPath();
+        ClipperError error = await SaveBufferAsync(path, token).ConfigureAwait(false);
+        return error == ClipperError.None
+            ? Publish(path, error)
+            : new ClipperResult(null, error.Describe(Strings.Ui_Clipper_SaveFailed));
+    }
+
+    private static async Task<ClipperError> SaveBufferAsync(string path, CancellationToken token)
+    {
+        const string LOG_IDENT = "ClipperService::SaveBufferAsync";
+        ForgetErrors();
+        ClipperError error = await ApplyAsync(false, token).ConfigureAwait(false);
+        Report(error);
+        if (error == ClipperError.None)
+            error = NativeClipper.Save(path, BufferSeconds);
+        if (error != ClipperError.None)
+            App.Logger.WriteLine(LOG_IDENT, $"The last seconds could not be saved, {error}: {NativeClipper.Detail}");
+        return error;
+    }
+
+    private static async Task<ClipperError> ApplyAsync(bool waitForGame, CancellationToken token)
+    {
+        _retryAt = 0;
+        if (!ClipMode && !_wantsRecording)
+        {
+            CloseCapture();
+            return ClipperError.None;
+        }
+        ClipperConfig wanted = WantedConfig();
+        ClipperStatus status = Status;
+        bool writing = _recording != null && status is { Recording: not 0, RecordedBytes: not 0 };
+        if (!writing && (_applied != wanted || status.Phase == ClipperPhase.Failed))
+        {
+            FinishRecording();
+            StopCapture();
+            if (waitForGame && !RobloxWindowTracker.Current.Valid)
+                return ClipperError.None;
+            ClipperError error = await StartCaptureAsync(wanted, token).ConfigureAwait(false);
+            if (error != ClipperError.None)
+                return error;
+        }
+        return _wantsRecording && _recording == null ? StartFile() : ClipperError.None;
+    }
+
+    private static async Task<ClipperError> StartCaptureAsync(ClipperConfig wanted, CancellationToken token)
+    {
+        const string LOG_IDENT = "ClipperService::StartCaptureAsync";
+        ClipperConfig config = wanted with { Target = TargetOf(RobloxWindowTracker.Current), Portal = -1 };
+        if (Utility.Platform.UsesLinuxHost)
+        {
+            _preparing = true;
+            StateChanged?.Invoke();
+            try
+            {
+                if (!await NativeClipper.PrepareAsync(token).ConfigureAwait(false))
+                    return ClipperError.MissingMedia;
+            }
+            finally
+            {
+                _preparing = false;
+            }
+            if (wanted.Portal != 0)
+            {
+                if (await LinuxScreenCast.OpenAsync(token).ConfigureAwait(false) is not { } stream)
+                    return ClipperError.NoCapture;
+                config = config with
+                {
+                    Target = new ClipperTarget(0, 0, 0, stream.Width, stream.Height),
+                    Portal = stream.Descriptor,
+                    Node = stream.Node,
+                };
+            }
+        }
+        ClipperError error = NativeClipper.Start(config);
+        if (error != ClipperError.None)
+        {
+            App.Logger.WriteLine(LOG_IDENT, $"The capture could not start, {error}: {NativeClipper.Detail}");
+            return error;
+        }
+        _applied = wanted;
+        KeepGameComplete(config.Target);
+        App.Logger.WriteLine(
+            LOG_IDENT,
+            $"Capture started, height {config.Height}, {config.Fps} fps, quality {config.Quality}, buffer {config.Seconds} seconds"
+        );
+        return ClipperError.None;
+    }
+
+    private static async Task<ClipperError> WaitForCaptureAsync(CancellationToken token)
+    {
+        bool idle = Utility.Platform.UsesLinuxHost && !RobloxWindowTracker.Current.Valid;
+        for (int step = 0; !idle && step < 200; step++)
+        {
+            ClipperStatus status = Status;
+            if (status.Phase == ClipperPhase.Running)
+                return ClipperError.None;
+            if (status.Phase == ClipperPhase.Failed)
+                return status.Error;
+            await Task.Delay(50, token).ConfigureAwait(false);
+        }
+        return idle ? ClipperError.None : ClipperError.NoCapture;
+    }
+
+    private static ClipperError StartFile()
+    {
+        DateTime now = DateTime.Now;
+        string? title = TitleOf(_game);
+        string path = ClipLibrary.NewPath(title, true, now);
+        ClipperError error = NativeClipper.StartRecording(path);
+        if (error == ClipperError.None)
+            _recording = new ActiveRecording(path, title, now, _game);
+        return error;
+    }
+
+    private static ClipperResult FinishRecording()
+    {
+        const string LOG_IDENT = "ClipperService::FinishRecording";
+        if (_recording is not { } recording)
+            return default;
+        ClipperError error = NativeClipper.StopRecording();
+        _recording = null;
+        if (error is ClipperError.DiskFull or ClipperError.Write)
+            _wantsRecording = false;
+        if (error != ClipperError.None)
+            App.Logger.WriteLine(LOG_IDENT, $"The recording did not end normally, {error}: {NativeClipper.Detail}");
+        if (!File.Exists(recording.Path))
+            return new ClipperResult(null, error.Describe(Strings.Ui_Clipper_SaveFailed));
+
+        string path = recording.Path;
+        string? title = TitleOf(recording.Game ?? _game);
+        if (title != null && title != recording.Title)
+        {
+            try
+            {
+                string named = ClipLibrary.NewPath(title, true, recording.Started);
+                File.Move(path, named);
+                path = named;
+            }
+            catch (IOException ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The recording keeps its first name: " + ex.Message);
+            }
+        }
+        return Publish(path, error);
+    }
+
+    private static ClipperResult Publish(string path, ClipperError error)
+    {
+        const string LOG_IDENT = "ClipperService::Publish";
+        SavedClipInfo clip = ClipLibrary.Describe(path);
+        App.Logger.WriteLine(LOG_IDENT, $"Saved {clip.FileName}, {clip.FormattedDuration}, {clip.FormattedSize}");
+        VoidEditClipHandoff.Add(clip.FullPath);
+        ClipSaved?.Invoke(clip);
+        return new ClipperResult(clip, error == ClipperError.None ? null : error.Describe(Strings.Ui_Clipper_SaveFailed));
+    }
+
+    private static ClipperResult Report(ClipperError error)
+    {
+        if (error == ClipperError.None)
+            return default;
+        bool known = error == _lastError;
+        _lastError = error;
+        if (error == ClipperError.NoCapture && !NeedsPortal)
+        {
+            _retryAt = Environment.TickCount64 + RetryDelayMs;
+        }
+        else
+        {
+            _wantsRecording = false;
+            _rejected = WantedConfig();
+            if (!ClipMode)
+                CloseCapture();
+        }
+        return known ? default : new ClipperResult(null, Describe(error));
+    }
+
+    private static string Describe(ClipperError error) =>
+        error.Describe(error == ClipperError.Write ? Strings.Ui_Clipper_SaveFailed : Strings.Ui_Clipper_ErrorCapture);
+
+    private static void StopCapture()
+    {
+        if (_applied == null)
+            return;
+        NativeClipper.Stop();
+        _applied = null;
+        _announced = false;
+        KeepGameComplete(default);
+    }
+
+    private static void CloseCapture()
+    {
+        StopCapture();
+        LinuxScreenCast.Close();
+    }
+
+    private static void ForgetErrors()
+    {
+        _lastError = ClipperError.None;
+        _rejected = null;
+        _retryAt = 0;
+    }
+
+    private static void Reset()
+    {
+        CloseCapture();
+        Watch(false);
+        ForgetErrors();
+        _wantsRecording = false;
+    }
+
+    private static async Task CloseAsync()
+    {
+        await Gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            FinishRecording();
+            Reset();
+            _game = null;
         }
         finally
         {
-            OpGate.Release();
+            Gate.Release();
         }
+        ClipLibrary.DiscardRewind();
     }
 
-    public static void DiscardRewind()
+    private static void Watch(bool active)
     {
+        if (active == (_watch != null))
+            return;
+        if (active)
+        {
+            _watch = new CancellationTokenSource();
+            _tracker = RobloxWindowTracker.Acquire();
+            RobloxWindowTracker.Changed += OnWindowChanged;
+            _ = WatchAsync(_watch.Token);
+            return;
+        }
+        RobloxWindowTracker.Changed -= OnWindowChanged;
+        _tracker?.Dispose();
+        _tracker = null;
+        _watch!.Cancel();
+        _watch.Dispose();
+        _watch = null;
+    }
+
+    private static async Task WatchAsync(CancellationToken token)
+    {
+        using PeriodicTimer timer = new(TimeSpan.FromMilliseconds(RefreshDelayMs));
         try
         {
-            if (Directory.Exists(RewindDirectory))
-                Directory.Delete(RewindDirectory, recursive: true);
+            while (await timer.WaitForNextTickAsync(token).ConfigureAwait(false))
+                if (NeedsAttention)
+                    await RunAsync(CheckAsync, true).ConfigureAwait(false);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-        }
+        catch (OperationCanceledException) { }
     }
 
-    private static string AllocateOutputFilePath(string? gameNameOverride, bool isFullRecording)
+    private static async Task<ClipperResult> CheckAsync(CancellationToken token)
     {
-        string dir = GetClipsDirectory();
-        Directory.CreateDirectory(dir);
-
-        string rawTitle = !string.IsNullOrWhiteSpace(gameNameOverride) ? gameNameOverride : _activeGameName;
-        string safeTitle = SanitizeFileSegment(rawTitle);
-        string prefix = isFullRecording ? $"{safeTitle}_Rec" : safeTitle;
-        string stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-        string fileName = $"{prefix}_{stamp}.mp4";
-        string fullPath = Path.Combine(dir, fileName);
-        int counter = 2;
-        while (File.Exists(fullPath))
+        const string LOG_IDENT = "ClipperService::CheckAsync";
+        ClipperStatus status = Status;
+        if (status.Phase == ClipperPhase.Running && !_announced)
         {
-            fileName = $"{prefix}_{stamp}_{counter}.mp4";
-            fullPath = Path.Combine(dir, fileName);
-            counter++;
+            _announced = true;
+            _lastError = ClipperError.None;
+            App.Logger.WriteLine(LOG_IDENT, "Capturing with " + NativeClipper.About);
         }
-        return fullPath;
+        ClipperResult ended = status.Recording == 0 ? FinishRecording() : default;
+        ClipperResult result = default;
+        if (status.Phase != ClipperPhase.Failed)
+        {
+            result = Report(await ApplyAsync(true, token).ConfigureAwait(false));
+        }
+        else
+        {
+            App.Logger.WriteLine(LOG_IDENT, $"The capture stopped, {status.Error}: {NativeClipper.Detail}");
+            StopCapture();
+            if (status is { Error: ClipperError.NoCapture, Width: not 0 })
+                _retryAt = Environment.TickCount64 + RefreshDelayMs;
+            else
+                result = Report(status.Error);
+        }
+        return ended.Error == null ? result : ended;
     }
 
-    public static async Task<(bool Ok, SavedClipInfo? Clip, string Error)> TrimClipAsync(string inputPath, long startMs, long endMs, bool replaceOriginal)
+    private static void OnWindowChanged(object? sender, RobloxWindowRect window)
     {
-        if (!File.Exists(inputPath))
-            return (false, null, "Source clip does not exist");
-
-        string? ffmpeg = FfmpegProvisioner.TryFindExisting() ?? await FfmpegProvisioner.EnsureAvailableAsync().ConfigureAwait(false);
-        if (string.IsNullOrEmpty(ffmpeg))
-            return (false, null, "FFmpeg is not available");
-
-        await OpGate.WaitAsync().ConfigureAwait(false);
-        try
-        {
-            string dir = Path.GetDirectoryName(inputPath) ?? GetClipsDirectory();
-            string baseName = Path.GetFileNameWithoutExtension(inputPath);
-            string targetPath = replaceOriginal
-                ? Path.Combine(dir, $"{baseName}.trim_tmp.mp4")
-                : Path.Combine(dir, $"{baseName}_trimmed_{DateTime.Now:HHmmss}.mp4");
-
-            string trimErr = string.Empty;
-            bool ok = await Task.Run(() => NativeClipper.Trim(ffmpeg, inputPath, targetPath, startMs, endMs, out trimErr)).ConfigureAwait(false);
-            if (!ok || !File.Exists(targetPath))
-                return (false, null, string.IsNullOrWhiteSpace(trimErr) ? "Trim failed" : trimErr);
-
-            string finalPath = targetPath;
-            if (replaceOriginal)
-            {
-                File.Move(targetPath, inputPath, overwrite: true);
-                finalPath = inputPath;
-                string oldThumb = GetThumbnailPath(finalPath);
-                if (File.Exists(oldThumb))
-                {
-                    try { File.Delete(oldThumb); } catch { }
-                }
-            }
-
-            SavedClipInfo info = await Task.Run(() => BuildClipInfo(finalPath, ensureMetadata: true)).ConfigureAwait(false);
-            RaiseStateChanged();
-            return (true, info, string.Empty);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ClipperService::TrimClipAsync", ex);
-            return (false, null, ex.Message);
-        }
-        finally
-        {
-            OpGate.Release();
-        }
+        ClipperTarget target = TargetOf(window);
+        bool followsWindow = Utility.Platform.UsesLinuxHost && _applied is { Portal: 0 };
+        if (followsWindow)
+            KeepGameComplete(target);
+        if (followsWindow || target != default)
+            NativeClipper.Aim(target);
     }
 
-    public static async Task<IReadOnlyList<SavedClipInfo>> GetSavedClipsAsync(int maxCount = 60)
+    private static void KeepGameComplete(in ClipperTarget target)
     {
-        return await Task.Run(() =>
-        {
-            string dir = GetClipsDirectory();
-            if (!Directory.Exists(dir))
-                return Array.Empty<SavedClipInfo>();
-
-            List<SavedClipInfo> result = new();
-            foreach (FileInfo fi in new DirectoryInfo(dir)
-                .EnumerateFiles("*.mp4", SearchOption.TopDirectoryOnly)
-                .Where(f => !f.Name.EndsWith(".trim_tmp.mp4", StringComparison.OrdinalIgnoreCase))
-                .OrderByDescending(f => f.CreationTimeUtc)
-                .Take(maxCount))
-            {
-                result.Add(BuildClipInfo(fi.FullName, ensureMetadata: true));
-            }
-            return (IReadOnlyList<SavedClipInfo>)result;
-        }).ConfigureAwait(false);
+        if (Utility.Platform.UsesLinuxHost)
+            LinuxWindowInterop.KeepWindowContents((nint)target.Window);
     }
 
-    private static SavedClipInfo BuildClipInfo(string fullPath, bool ensureMetadata)
+    private static ClipperTarget TargetOf(in RobloxWindowRect window) =>
+        window is { Valid: true, Hwnd: not 0 }
+            ? new ClipperTarget(window.Hwnd, window.Left, window.Top, window.Left + window.Width, window.Top + window.Height)
+            : default;
+
+    private static ClipperConfig WantedConfig()
     {
-        FileInfo fi = new(fullPath);
-        string rawName = Path.GetFileNameWithoutExtension(fi.Name);
-        string title = rawName.Replace('_', ' ').Replace('-', ' ');
-        string thumbPath = GetThumbnailPath(fullPath);
-        long durationMs = 0;
-
-        if (ensureMetadata)
+        AppSettings settings = App.Settings.Prop;
+        return new ClipperConfig
         {
-            string? ffmpeg = FfmpegProvisioner.TryFindExisting();
-            if (!string.IsNullOrEmpty(ffmpeg))
-            {
-                durationMs = Math.Max(0, NativeClipper.ProbeDurationMs(ffmpeg, fullPath));
-                if (!File.Exists(thumbPath))
-                {
-                    long thumbTime = durationMs > 1200 ? Math.Min(durationMs / 3, 2500) : 0;
-                    NativeClipper.CreateThumbnail(ffmpeg, fullPath, thumbPath, thumbTime, 360);
-                }
-            }
-        }
-
-        return new SavedClipInfo
-        {
-            FullPath = fullPath,
-            FileName = fi.Name,
-            Title = title,
-            CreatedLocal = fi.CreationTime,
-            SizeBytes = fi.Exists ? fi.Length : 0,
-            DurationMs = durationMs,
-            ThumbnailPath = File.Exists(thumbPath) ? thumbPath : string.Empty
+            Seconds = ClipMode ? (uint)BufferSeconds : 0,
+            Height = (uint)Height,
+            Fps = (uint)FrameRate,
+            Quality = (uint)Quality,
+            Hevc = Hevc ? 1u : 0u,
+            Sound = settings.ClipperGameAudio ? 1u : 0u,
+            Microphone = settings.ClipperMicrophone ? 1u : 0u,
+            Portal = NeedsPortal ? 1 : 0,
         };
     }
 
-    private static string GetThumbnailPath(string clipPath)
+    private static string? TitleOf(ActivityData? game)
     {
-        string dir = Path.GetDirectoryName(clipPath) ?? GetClipsDirectory();
-        string thumbDir = Path.Combine(dir, ".thumbs");
-        try
-        {
-            Directory.CreateDirectory(thumbDir);
-        }
-        catch
-        {
-        }
-        return Path.Combine(thumbDir, Path.GetFileNameWithoutExtension(clipPath) + ".jpg");
+        string? name = game?.UniverseDetails?.Data?.Name;
+        return string.IsNullOrWhiteSpace(name) ? null : name;
     }
 
-    private static string SanitizeFileSegment(string value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-            return "Roblox";
-        char[] invalid = Path.GetInvalidFileNameChars();
-        char[] chars = value.Trim().Select(c => invalid.Contains(c) || char.IsWhiteSpace(c) || c == '-' ? '_' : c).ToArray();
-        string cleaned = new string(chars).Trim('_');
-        if (cleaned.Length > 36)
-            cleaned = cleaned[..36].TrimEnd('_');
-        return string.IsNullOrEmpty(cleaned) ? "Roblox" : cleaned;
-    }
-
-    private static void RaiseStateChanged()
-    {
-        try
-        {
-            StateChanged?.Invoke();
-        }
-        catch
-        {
-        }
-    }
+    private static string NewClipPath() => ClipLibrary.NewPath(TitleOf(_game), false, DateTime.Now);
 }

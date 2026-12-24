@@ -33,12 +33,17 @@ final class DiscordRpc {
     private static final int ON_FRAME = IBinder.FIRST_CALL_TRANSACTION;
     private static final int ON_CLOSE = IBinder.FIRST_CALL_TRANSACTION + 1;
 
+    private static final long RETRY_MS = 5000;
+    private static final int MAX_RETRIES = 5;
+
     private final long applicationId;
     private final String name;
     private android.app.Application app;
     private HandlerThread thread;
     private Handler handler;
+    private IBinder service;
     private IBinder connection;
+    private volatile int retries;
     private boolean bound;
     private JSONObject last;
     private boolean hasLast;
@@ -71,6 +76,19 @@ final class DiscordRpc {
         if (h != null) h.post(Crash.wrap("discord task", r));
     }
 
+    private final Runnable reconnect = Crash.wrap("discord reconnect", () -> {
+        if (connection == null && service != null) connect();
+    });
+
+    private void lost() {
+        connection = null;
+        Handler h = handler;
+        if (h == null || service == null || retries >= MAX_RETRIES) return;
+        retries++;
+        h.removeCallbacks(reconnect);
+        h.postDelayed(reconnect, RETRY_MS);
+    }
+
     private final Binder callback = new Binder() {
         {
             attachInterface(null, CALLBACK);
@@ -91,7 +109,7 @@ final class DiscordRpc {
                 String message = data.readString();
                 if (reply != null) reply.writeNoException();
                 status = message == null || message.isEmpty() ? "Closed (" + reason + ")" : message;
-                post(() -> connection = null);
+                post(DiscordRpc.this::lost);
                 Crash.run("discord close", DiscordRpc.this::changed);
                 return true;
             }
@@ -101,13 +119,20 @@ final class DiscordRpc {
 
     private final ServiceConnection binding = new ServiceConnection() {
         @Override
-        public void onServiceConnected(ComponentName component, IBinder service) {
-            post(() -> connect(service));
+        public void onServiceConnected(ComponentName component, IBinder binder) {
+            post(() -> {
+                service = binder;
+                retries = 0;
+                connect();
+            });
         }
 
         @Override
         public void onServiceDisconnected(ComponentName component) {
-            post(() -> connection = null);
+            post(() -> {
+                service = null;
+                connection = null;
+            });
             status = "Discord closed the connection";
             changed();
         }
@@ -145,6 +170,7 @@ final class DiscordRpc {
         h.post(() -> {
             send(null);
             IBinder conn = connection;
+            service = null;
             connection = null;
             if (conn != null) {
                 Parcel data = Parcel.obtain();
@@ -174,7 +200,7 @@ final class DiscordRpc {
         handler = null;
     }
 
-    private void connect(IBinder service) {
+    private void connect() {
         Parcel data = Parcel.obtain();
         Parcel reply = Parcel.obtain();
         try {
@@ -187,12 +213,14 @@ final class DiscordRpc {
             connection = reply.readStrongBinder();
             if (connection == null) {
                 status = "Discord refused the connection. Sign in to Discord and try again.";
+                lost();
                 changed();
                 return;
             }
             if (hasLast) send(last);
         } catch (RemoteException | RuntimeException e) {
             status = "Could not reach Discord: " + e.getMessage();
+            lost();
             changed();
         } finally {
             data.recycle();
@@ -221,7 +249,7 @@ final class DiscordRpc {
             reply.readException();
         } catch (JSONException ignored) {
         } catch (RemoteException | RuntimeException e) {
-            connection = null;
+            lost();
             status = "Lost the connection to Discord";
             changed();
         } finally {
@@ -240,6 +268,7 @@ final class DiscordRpc {
                 status = d == null ? "Discord returned an error" : d.optString("message", "Discord returned an error");
             } else if (evt.equals("READY") || o.optString("cmd").equals("SET_ACTIVITY")) {
                 status = "ok";
+                retries = 0;
             }
         } catch (JSONException ignored) {
             return;

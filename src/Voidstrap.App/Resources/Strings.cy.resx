@@ -5973,18 +5973,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Sawl eiliad o gameplay i gadw yn y byffer replay amrantiad.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 eiliad</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 eiliad</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 eiliad</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 eiliad</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Cofnodi ar ddechrau gêm</value>
   </data>
@@ -6004,19 +5992,7 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
     <value>Ansawdd fideo</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Rhagosodiad didau a ddefnyddir gan yr amgodiwr caledwedd GPU .</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Isel (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Canolig (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Uchel (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Mae ansawdd uwch yn edrych yn fwy craff ond yn creu ffeiliau mwy.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Isel</value>
@@ -6093,9 +6069,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Ansawdd, Cydraniad &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Mae amgodio caledwedd GPU yn rhedeg yn asyncronig gydag effaith ffrâm gêm sero.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Dangosyddion a Sain</value>
   </data>
@@ -6107,9 +6080,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Cliciwch y blwch a gwasgwch gyfuniad bysell i doglo recordiad neu arbed clip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Cynhwyswch Ctrl, Alt, Shift, neu defnyddiwch allwedd ffwythiant F1 i F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Pwyswch allweddi...</value>
@@ -6183,12 +6153,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Cau</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Cychwyn</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Diwedd</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Cadw fel Copi</value>
   </data>
@@ -6209,9 +6173,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ARBED</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Rheoli Mods</value>
@@ -8640,6 +8601,27 @@ Chwaraewyr: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Methu llwytho’r byffer ailchwarae</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} eiliad</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Mae'r gyriant sy'n cynnwys eich ffolder clipiau yn llawn.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Nid oedd modd cipio'r sgrin.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Ni chafwyd hyd i amgodiwr fideo sy'n gweithio. Gallai diweddaru eich gyrrwr graffeg helpu.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Mae cydrannau cyfryngau ar goll o Windows. Gosodwch y Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Nid oedd modd dod o hyd i FFmpeg neu GStreamer na'u gosod.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Does dim byd wedi'i gipio eto. Rhowch gynnig arall arni mewn ychydig eiliadau.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Nid oedd modd gwirio eich pleidlais. Nid yw pleidleisiau o rwydweithiau VPN, dirprwy na lletya yn cael eu derbyn.</value>
   </data>
@@ -10853,5 +10835,29 @@ Galluogi RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Gorffennwch eich pleidlais yn eich porwr.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Yn newid cydraniad y sgrin y mae Roblox arni tra byddwch chi'n chwarae, yna'n ei newid yn ôl pan fyddwch chi'n gadael.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Pob gêm, neu chwiliwch am un</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Cadw'r cydraniad hwn? Bydd yn newid yn ôl mewn {0} eiliad.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Ni weithiodd {0} ar y monitor hwn.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Yn gwneud i Roblox gymryd tua thraean yn llai o le ar eich gyriant. Mae'n dal i agor ar unwaith, gan fod Windows yn darllen y ffeiliau llai yn uniongyrchol.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Wedi gorffen. Mae Roblox bellach {0} yn llai.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Dim ond ar yriannau NTFS y mae hyn yn gweithio, ac mae Roblox wedi'i osod ar yriant o fath arall.</value>
   </data>
 </root>

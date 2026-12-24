@@ -32,7 +32,7 @@ public partial class OverlaysPage : UiPage
     {
         DataContext = new ModsViewModel();
         InitializeComponent();
-        VoidEditPanel.DataContext = new ClipperViewModel();
+        ClipperCard.DataContext = new ClipperViewModel();
         Loaded += OnOverlaysPageLoaded;
         Unloaded += OnOverlaysPageUnloaded;
     }
@@ -41,7 +41,7 @@ public partial class OverlaysPage : UiPage
     {
         DataContext = viewModel;
         InitializeComponent();
-        VoidEditPanel.DataContext = new ClipperViewModel();
+        ClipperCard.DataContext = new ClipperViewModel();
         Loaded += OnOverlaysPageLoaded;
         Unloaded += OnOverlaysPageUnloaded;
     }

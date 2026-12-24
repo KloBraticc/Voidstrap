@@ -5973,18 +5973,6 @@ Kļūda: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Cik spēles sekundes ir jāpatur tūlītējas atkārtošanas buferī.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Ieraksts spēles sākumā</value>
   </data>
@@ -6004,19 +5992,7 @@ Kļūda: {0}</value>
     <value>Video kvalitāte</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitu pārraides ātruma priekšiestatījums, ko izmanto aparatūras GPU kodētājs.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Zems (8 Mb/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Vidējs (16 Mb/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Augsts (28 Mb/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mb/s)</value>
+    <value>Augstāka kvalitāte izskatās asāka, bet rada lielākus failus.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Zems</value>
@@ -6093,9 +6069,6 @@ Kļūda: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kvalitāte, izšķirtspēja un FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Aparatūras GPU kodējums darbojas asinhroni, bez spēles kadra ietekmes.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikatori un audio</value>
   </data>
@@ -6107,9 +6080,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Noklikšķiniet uz lodziņa un nospiediet taustiņu kombināciju, lai pārslēgtu ierakstīšanu vai saglabātu klipu.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Iekļaujiet Ctrl, Alt, Shift vai izmantojiet funkciju taustiņu F1 līdz F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Nospiediet taustiņus...</value>
@@ -6183,12 +6153,6 @@ Kļūda: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Aizvērt</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Sākt</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Beigas</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Saglabāt kā kopiju</value>
   </data>
@@ -6209,9 +6173,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SAGLABĀTS</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>DĪKŠGAITA</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Pārvaldīt modifikācijas</value>
@@ -8641,6 +8602,27 @@ Spēlētāji: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Neizdevās ielādēt atkārtojuma buferi</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Disks, kurā atrodas jūsu klipu mape, ir pilns.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ekrānu neizdevās uzņemt.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Netika atrasts neviens strādājošs video kodētājs. Var palīdzēt grafikas draivera atjaunināšana.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Sistēmai Windows trūkst multivides komponentu. Instalējiet Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Neizdevās atrast vai iestatīt FFmpeg vai GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Vēl nekas nav uzņemts. Mēģiniet vēlreiz pēc dažām sekundēm.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Jūsu balsi neizdevās pārbaudīt. Balsis no VPN, starpniekserveru vai mitināšanas tīkliem netiek pieņemtas.</value>
   </data>
@@ -10854,5 +10836,29 @@ Iespējot RiShade?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Pabeidziet balsošanu pārlūkprogrammā.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Kamēr spēlējat, maina tā ekrāna izšķirtspēju, kurā ir Roblox, un atjauno to, kad aizejat.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Visas spēles, vai meklējiet vienu</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitors {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Vai paturēt šo izšķirtspēju? Iepriekšējā atgriezīsies pēc {0} s.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} šajā monitorā nedarbojās.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox diskā aizņem aptuveni par trešdaļu mazāk vietas. Tas joprojām atveras uzreiz, jo Windows mazākos failus lasa tieši.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Gatavs. Roblox tagad ir par {0} mazāks.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Tas darbojas tikai NTFS diskos, bet Roblox ir instalēts cita veida diskā.</value>
   </data>
 </root>

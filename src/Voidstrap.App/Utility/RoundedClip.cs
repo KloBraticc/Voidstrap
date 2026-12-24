@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Media;
+using Voidstrap.UI;
 
 namespace Voidstrap.Utility;
 
@@ -22,6 +23,7 @@ public static class RoundedClip
             return;
         element.SizeChanged -= Element_SizeChanged;
         element.SizeChanged += Element_SizeChanged;
+        CornerStyle.TrackClip(element, Apply);
         Apply(element);
     }
 
@@ -29,7 +31,7 @@ public static class RoundedClip
 
     private static void Apply(FrameworkElement element)
     {
-        double radius = GetRadius(element);
+        double radius = CornerStyle.ClipRadius(element, GetRadius(element));
         element.Clip = new RectangleGeometry(new Rect(0, 0, element.ActualWidth, element.ActualHeight), radius, radius);
     }
 }

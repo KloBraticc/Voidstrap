@@ -214,9 +214,14 @@ public final class FlagSync {
         list.addView(onDevice.view);
         boolean[] shizukuBusy = new boolean[1];
         Dialog[] sheet = new Dialog[1];
+        String[] bound = new String[1];
         Runnable bind = () -> {
             boolean running = Helper.uidNow() >= 0;
             boolean adb = running || debuggingOn(a);
+            ShizukuHelper.State shizukuState = ShizukuHelper.state(a);
+            String current = running + " " + adb + " " + usbLink(a) + " " + wifiAddress(a) + " " + shizukuState + " " + shizukuBusy[0];
+            if (current.equals(bound[0])) return;
+            bound[0] = current;
             step(a, debugging, R.drawable.ic_bug, R.string.setup_debugging, R.string.setup_debugging_body, adb, true, () -> openDeveloperOptions(a));
             usbStep(a, usb, running);
             String ip = wifiAddress(a);
@@ -244,7 +249,6 @@ public final class FlagSync {
             onDevice.detail.setText(running ? a.getString(R.string.setup_run_done) : a.getString(R.string.setup_device_body, device));
             onDevice.detail.setMaxLines(Integer.MAX_VALUE);
             onDevice.detail.setVisibility(View.VISIBLE);
-            ShizukuHelper.State shizukuState = ShizukuHelper.state(a);
             step(a, shizuku, R.drawable.ic_shield_checkmark, R.string.setup_shizuku, 0, running, !shizukuBusy[0], () -> {
                 if (shizukuBusy[0]) return;
                 shizukuBusy[0] = true;
@@ -257,7 +261,7 @@ public final class FlagSync {
                     Helper.uidNow();
                 });
             });
-            if (!shizukuBusy[0]) shizuku.detail.setText(running ? a.getString(R.string.setup_run_done) : a.getString(shizukuDetail(shizukuState)));
+            shizuku.detail.setText(running ? R.string.setup_run_done : shizukuBusy[0] ? R.string.shizuku_starting : shizukuDetail(shizukuState));
             shizuku.detail.setVisibility(View.VISIBLE);
             if (running && sheet[0] != null && sheet[0].isShowing()) {
                 store.putSetting("helperSeen", "1");

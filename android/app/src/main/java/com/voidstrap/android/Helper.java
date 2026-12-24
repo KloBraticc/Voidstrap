@@ -13,6 +13,8 @@ public final class Helper {
 
     private static final long CACHE_MS = 2000;
 
+    private static final Object STARTING = new Object();
+
     private static volatile int uid = -1;
     private static volatile long checkedAt;
     private static volatile String token = "";
@@ -46,26 +48,30 @@ public final class Helper {
     }
 
     public static void keepRootHelper(Context c) {
-        if (!FlagWriter.rootEnabled(c) || uidNow() == 0) return;
-        FlagWriter.raw(FlagWriter.Mode.ROOT, HelperServer.launchLine(c.getPackageName(), android.os.Process.myUid(), token(c)) + "exit 0\n", 30);
-        long deadline = SystemClock.elapsedRealtime() + 4000;
-        while (SystemClock.elapsedRealtime() < deadline) {
-            if (uidNow() == 0) return;
-            SystemClock.sleep(250);
+        synchronized (STARTING) {
+            if (!FlagWriter.rootEnabled(c) || uidNow() == 0) return;
+            FlagWriter.raw(FlagWriter.Mode.ROOT, HelperServer.launchLine(c.getPackageName(), android.os.Process.myUid(), token(c)) + "exit 0\n", 30);
+            long deadline = SystemClock.elapsedRealtime() + 4000;
+            while (SystemClock.elapsedRealtime() < deadline) {
+                if (uidNow() == 0) return;
+                SystemClock.sleep(250);
+            }
         }
     }
 
-    public static synchronized void ensureRunning(Context c) {
+    public static void ensureRunning(Context c) {
         if (c == null) return;
         Context app = c.getApplicationContext();
-        int current = uidNow();
-        if (FlagWriter.rootEnabled(app) && current != 0) {
-            keepRootHelper(app);
-            current = uidNow();
-        }
-        if (current != 0) {
-            ShizukuHelper.keepHelper(app);
-            uidNow();
+        synchronized (STARTING) {
+            int current = uidNow();
+            if (FlagWriter.rootEnabled(app) && current != 0) {
+                keepRootHelper(app);
+                current = uidNow();
+            }
+            if (current != 0) {
+                ShizukuHelper.keepHelper(app);
+                uidNow();
+            }
         }
     }
 

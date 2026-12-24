@@ -24,7 +24,6 @@ public final class Targets {
         public boolean launchable;
         public String versionName;
         public long versionCode;
-        public Drawable icon;
 
         public boolean ready() {
             return installed && enabled && launchable;
@@ -49,11 +48,15 @@ public final class Targets {
             s.versionName = info.versionName;
             s.versionCode = PackageInfoCompat.getLongVersionCode(info);
             s.launchable = pm.getLaunchIntentForPackage(pkg) != null;
-            if (ai != null) s.icon = ai.loadIcon(pm);
         } catch (PackageManager.NameNotFoundException ignored) {
             s.installed = false;
         }
         return s;
+    }
+
+    public static Drawable icon(Context c, State s) {
+        if (!s.installed) return null;
+        return Crash.call("target icon", () -> c.getPackageManager().getApplicationIcon(s.pkg), null);
     }
 
     public static String selected(Context c) {
@@ -61,15 +64,24 @@ public final class Targets {
         if (chosen != null) {
             for (String p : ALL) if (p.equals(chosen)) return p;
         }
-        for (String p : ALL) if (resolve(c, p).installed) return p;
+        for (String p : ALL) if (installed(c, p)) return p;
         return GLOBAL;
+    }
+
+    private static boolean installed(Context c, String pkg) {
+        try {
+            c.getPackageManager().getPackageInfo(pkg, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 
     public static List<String> offered(Context c) {
         List<String> out = new ArrayList<>();
         String sel = selected(c);
         for (String p : ALL) {
-            if (p.equals(GLOBAL) || p.equals(sel) || resolve(c, p).installed) out.add(p);
+            if (p.equals(GLOBAL) || p.equals(sel) || installed(c, p)) out.add(p);
         }
         return out;
     }

@@ -89,7 +89,7 @@ jobs:
             src/Voidstrap.App/obj/voidrpc/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidlog/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidstate/x86_64-pc-windows-msvc/release
-          key: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml') }}-${{ hashFiles('native/**/*.rs', 'native/**/*.cpp', 'native/**/*.h') }}
+          key: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml') }}-${{ hashFiles('native/**/*.rs', 'native/**/*.hlsl', 'native/**/*.cpp', 'native/**/*.h') }}
           restore-keys: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml') }}-
       - name: Test native archive extraction
         run: |
@@ -127,8 +127,8 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ runner.temp }}/voidstrap-native-target
-          key: native-${{ matrix.rid }}-${{ hashFiles('native/voidimage/Cargo.lock', 'native/voidclip/Cargo.lock', 'native/voidrpc/Cargo.lock', 'native/voidlog/Cargo.lock', 'native/voidstate/Cargo.lock') }}-${{ hashFiles('native/voidimage/**/*.rs', 'native/voidclip/**/*.rs', 'native/voidrpc/**/*.rs', 'native/voidlog/**/*.rs', 'native/voidstate/**/*.rs') }}
-          restore-keys: native-${{ matrix.rid }}-${{ hashFiles('native/voidimage/Cargo.lock', 'native/voidclip/Cargo.lock', 'native/voidrpc/Cargo.lock', 'native/voidlog/Cargo.lock', 'native/voidstate/Cargo.lock') }}-
+          key: native-${{ matrix.rid }}-${{ hashFiles('native/voidimage/Cargo.lock', 'native/voidrpc/Cargo.lock', 'native/voidlog/Cargo.lock', 'native/voidstate/Cargo.lock') }}-${{ hashFiles('native/voidimage/**/*.rs', 'native/voidrpc/**/*.rs', 'native/voidlog/**/*.rs', 'native/voidstate/**/*.rs') }}
+          restore-keys: native-${{ matrix.rid }}-${{ hashFiles('native/voidimage/Cargo.lock', 'native/voidrpc/Cargo.lock', 'native/voidlog/Cargo.lock', 'native/voidstate/Cargo.lock') }}-
       - run: dotnet build src/Voidstrap.Desktop.MacOS/Voidstrap.Desktop.MacOS.csproj -c Debug -warnaserror
       - &image-check-harness
         name: Write the image check harness
@@ -396,6 +396,15 @@ jobs:
                   internal static bool UsesPortableUi => true;
               }
               internal static class VpnHttpClient { internal static System.Net.Http.HttpClient Create(TimeSpan timeout) => new() { Timeout = timeout }; }
+          }
+
+          namespace Voidstrap.UI
+          {
+              internal static class CornerStyle
+              {
+                  internal static void TrackClip(FrameworkElement element, Action<FrameworkElement> refresh) { }
+                  internal static void UntrackClip(FrameworkElement element) { }
+              }
           }
 
           namespace Voidstrap.Platform.MacOS

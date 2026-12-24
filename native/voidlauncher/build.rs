@@ -11,6 +11,12 @@ fn main() {
     println!("cargo:rerun-if-env-changed=VOIDSTRAP_RC");
     println!("cargo:rerun-if-changed=voidstrap.manifest");
 
+    let features = env::var("CARGO_CFG_TARGET_FEATURE").unwrap_or_default();
+    assert!(
+        features.split(',').any(|feature| feature == "crt-static"),
+        "the launcher must not depend on VCRUNTIME140.dll, run cargo inside native/voidlauncher so native/.cargo/config.toml applies"
+    );
+
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
     let payload = PathBuf::from(env::var("VOIDSTRAP_LAUNCHER_PAYLOAD").expect("VOIDSTRAP_LAUNCHER_PAYLOAD must point at the published Voidstrap.exe"));

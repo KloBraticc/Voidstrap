@@ -3,6 +3,7 @@ package com.voidstrap.android;
 import android.app.Activity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import com.google.android.material.tabs.TabLayout;
@@ -121,7 +122,7 @@ final class LiveTranslator {
         }
         if (v instanceof TextView) {
             TextView t = (TextView) v;
-            items.add(new Item(slot(texts, t), t.getText(), t::setText));
+            if (!(t instanceof EditText)) items.add(new Item(slot(texts, t), t.getText(), t::setText));
             items.add(new Item(slot(hints, t), t.getHint(), t::setHint));
         }
         if (v instanceof ViewGroup) {

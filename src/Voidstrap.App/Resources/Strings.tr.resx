@@ -6189,18 +6189,6 @@ Hata: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Anında tekrar arabelleğinde kaç saniyelik oynanış tutulacağı.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sn</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sn</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sn</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sn</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Oyun başladığında kaydet</value>
   </data>
@@ -6220,19 +6208,7 @@ Hata: {0}</value>
     <value>Video kalitesi</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Donanım GPU kodlayıcısı tarafından kullanılan bit hızı ön ayarı.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Düşük (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Orta (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Yüksek (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Maksimum (50 Mbps)</value>
+    <value>Daha yüksek kalite daha net görünür ancak daha büyük dosyalar oluşturur.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Düşük</value>
@@ -6309,9 +6285,6 @@ Hata: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kalite, Çözünürlük ve FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Donanım GPU kodlaması oyun kare hızını etkilemeden eşzamansız çalışır.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Göstergeler ve Ses</value>
   </data>
@@ -6323,9 +6296,6 @@ Hata: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Kaydı değiştirmek veya klip kaydetmek için kutuya tıklayın ve bir tuş kombinasyonuna basın.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift ekleyin veya F1 ile F12 arasında bir işlev tuşu kullanın.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Tuşlara basın...</value>
@@ -6399,12 +6369,6 @@ Hata: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Kapat</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Başlangıç</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Bitiş</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Kopya Olarak Kaydet</value>
   </data>
@@ -6425,9 +6389,6 @@ Hata: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>KAYDEDİLDİ</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>BOŞTA</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Modları Yönet</value>
@@ -8946,6 +8907,27 @@ Oyuncular: {2}</value>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Tekrar arabelleği yüklenemedi</value>
   </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sn</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Klip klasörünüzün bulunduğu sürücü dolu.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ekran yakalanamadı.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Çalışan bir video kodlayıcısı bulunamadı. Grafik sürücünüzü güncellemek yardımcı olabilir.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows'un medya bileşenleri eksik. Media Feature Pack'i yükleyin.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg veya GStreamer bulunamadı ya da kurulamadı.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Henüz hiçbir şey yakalanmadı. Birkaç saniye içinde tekrar deneyin.</value>
+  </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Oyunuz doğrulanamadı. VPN, proxy veya barındırma ağlarından gelen oylar kabul edilmez.</value>
   </data>
@@ -11159,5 +11141,29 @@ RiShade etkinleştirilsin mi?</value>
   </data>
   <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
     <value>Oyunuzu tarayıcınızda tamamlayın.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Description" xml:space="preserve">
+    <value>Siz oynarken Roblox'un bulunduğu ekranın çözünürlüğünü değiştirir, ayrıldığınızda geri alır.</value>
+  </data>
+  <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
+    <value>Tüm oyunlar veya bir oyun arayın</value>
+  </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitör {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Bu çözünürlük korunsun mu? {0} saniye içinde eskisine dönecek.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} bu monitörde çalışmadı.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Description" xml:space="preserve">
+    <value>Roblox'un sürücünüzde yaklaşık üçte bir daha az yer kaplamasını sağlar. Windows küçültülmüş dosyaları doğrudan okuduğu için yine hemen açılır.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Saving" xml:space="preserve">
+    <value>Tamamlandı. Roblox artık {0} daha küçük.</value>
+  </data>
+  <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
+    <value>Bu yalnızca NTFS sürücülerde çalışır ve Roblox başka türde bir sürücüde yüklü.</value>
   </data>
 </root>
