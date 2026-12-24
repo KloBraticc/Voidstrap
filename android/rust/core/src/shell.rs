@@ -201,7 +201,7 @@ pub fn stream(token: &str, version: i32, target: &str, cancel: &mut dyn FnMut() 
         match s.read(&mut buf) {
             Ok(0) => return Err(io::Error::from(io::ErrorKind::UnexpectedEof)),
             Ok(n) => pending.extend_from_slice(&buf[..n]),
-            Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) => continue,
+            Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut | io::ErrorKind::Interrupted) => continue,
             Err(e) => return Err(e),
         }
         let mut at = 0;

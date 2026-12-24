@@ -58,6 +58,7 @@ public final class ActivityService extends Service implements ActivityWatcher.Li
     private Thread worker;
     private volatile boolean stopping;
     private volatile boolean sawRoblox;
+    private int failures;
     private boolean discord;
     private long sessionStart;
     private Integrations.Presence presence;
@@ -136,7 +137,7 @@ public final class ActivityService extends Service implements ActivityWatcher.Li
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        return START_NOT_STICKY;
+        return START_STICKY;
     }
 
     @Override
@@ -162,7 +163,6 @@ public final class ActivityService extends Service implements ActivityWatcher.Li
     }
 
     private void loop(String target) {
-        int failures = 0;
         while (!stopping) {
             if (!Helper.running()) Helper.keepRootHelper(this);
             try {
@@ -184,6 +184,8 @@ public final class ActivityService extends Service implements ActivityWatcher.Li
     private void line(String line) {
         if (line == null) return;
         if (line.startsWith(HelperServer.STREAM_START)) {
+            failures = 0;
+            watcher.attach(line.substring(HelperServer.STREAM_START.length()).trim());
             if (!sawRoblox) {
                 sawRoblox = true;
                 sessionStart = System.currentTimeMillis();

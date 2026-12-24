@@ -64,6 +64,11 @@ public final class ActivityWatcher {
         return handle == 0 ? 0 : userId(handle);
     }
 
+    public synchronized void attach(String pid) {
+        Data old = handle == 0 ? null : data(attach(handle, pid), 0);
+        if (old != null) listener.onLeft(old);
+    }
+
     public synchronized void reset() {
         Data old = handle == 0 ? null : data(reset(handle), 0);
         if (old != null) listener.onLeft(old);
@@ -79,7 +84,7 @@ public final class ActivityWatcher {
     public void feed(String line) {
         String[] e;
         synchronized (this) {
-            e = handle == 0 ? null : feed(handle, line, System.currentTimeMillis());
+            e = handle == 0 ? null : feed(handle, line);
         }
         if (e == null || e.length == 0 || e[0] == null) return;
         switch (e[0]) {
@@ -141,7 +146,9 @@ public final class ActivityWatcher {
 
     private static native void destroy(long handle);
 
-    private static native String[] feed(long handle, String line, long now);
+    private static native String[] feed(long handle, String line);
+
+    private static native String[] attach(long handle, String pid);
 
     private static native String[] reset(long handle);
 

@@ -37,10 +37,19 @@ pub struct Watcher {
     reserved_marker: bool,
     last_user_id: i64,
     last_rpc: i64,
+    pid: String,
+    seen: i64,
+    replaying: bool,
 }
 
 fn parse_long(s: &str) -> i64 {
     s.parse::<i64>().unwrap_or(0)
+}
+
+fn stamped(line: &str) -> Option<(i64, &str)> {
+    let (stamp, message) = line.split_once(' ')?;
+    let (seconds, micros) = stamp.split_once('.')?;
+    Some((parse_long(seconds).checked_mul(1_000_000)?.checked_add(parse_long(micros))?, message))
 }
 
 fn is_terminator(c: char) -> bool {
@@ -260,16 +269,34 @@ impl Watcher {
         self.last_user_id
     }
 
+    pub fn attach(&mut self, pid: &str) -> Option<Data> {
+        self.replaying = self.pid == pid;
+        if self.replaying {
+            return None;
+        }
+        let left = self.reset();
+        self.pid = pid.to_string();
+        left
+    }
+
     pub fn reset(&mut self) -> Option<Data> {
         let was = self.in_game;
         let old = std::mem::take(&mut self.data);
         self.in_game = false;
         self.teleport_marker = false;
         self.reserved_marker = false;
+        self.pid.clear();
         was.then_some(old)
     }
 
-    pub fn feed(&mut self, line: &str, now: i64) -> Option<Event> {
+    pub fn feed(&mut self, line: &str) -> Option<Event> {
+        let (stamp, line) = stamped(line)?;
+        if self.replaying && stamp <= self.seen {
+            return None;
+        }
+        self.replaying = false;
+        self.seen = stamp;
+        let now = stamp / 1000;
         let mut event = None;
         if line.contains("! Joining game") {
             if let Some((job, place, address)) = joining(line) {
