@@ -723,7 +723,6 @@ public partial class SessionDock
         _deckPointer = position;
         Button? hovered = _experienceCards.FirstOrDefault(card => card.Button.IsMouseOver)?.Button
             ?? _experienceCards.FirstOrDefault(card => IsPointerOverCard(card.Button, e))?.Button;
-        // Crossing the margin between cards should not briefly select the running game.
         if (hovered == null && _deckHighlight != null && Voidstrap.Utility.Platform.UsesLinuxHost && IsBetweenCards(e))
             return;
         SelectDeckHighlight(hovered ?? FocusedDeckCard());
@@ -818,7 +817,6 @@ public partial class SessionDock
                 _cardTimer = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = TimeSpan.FromMilliseconds(16) };
                 _cardTimer.Tick += OnCardFrame;
             }
-            // Count time spent waiting for the next render tick toward the transition.
             _transitionStart = Environment.TickCount64 - 10;
             if (!_cardTimer.IsEnabled)
             {
