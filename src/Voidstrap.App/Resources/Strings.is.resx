@@ -10861,4 +10861,13 @@ Virkja RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Allir leikir, eða leitaðu að einum</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Skjár {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Halda þessari upplausn? Hún breytist til baka eftir {0} sekúndur.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} virkaði ekki á þessum skjá.</value>
+  </data>
 </root>

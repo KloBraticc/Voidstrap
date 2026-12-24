@@ -1471,6 +1471,12 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Channel_InGameResolution_Game => ResourceManager.GetString("Ui.Channel.InGameResolution.Game", resourceCulture);
 
+        public static string Ui_Channel_Monitor_Name => ResourceManager.GetString("Ui.Channel.Monitor.Name", resourceCulture);
+
+        public static string Ui_Channel_Resolution_Keep => ResourceManager.GetString("Ui.Channel.Resolution.Keep", resourceCulture);
+
+        public static string Ui_Channel_Resolution_Failed => ResourceManager.GetString("Ui.Channel.Resolution.Failed", resourceCulture);
+
         public static string Ui_Channel_AppSettings => ResourceManager.GetString("Ui.Channel.AppSettings", resourceCulture);
 
         public static string Ui_Channel_HardwareAcceleration => ResourceManager.GetString("Ui.Channel.HardwareAcceleration", resourceCulture);

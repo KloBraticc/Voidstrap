@@ -10860,4 +10860,13 @@ RiShade gaitu?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Joko guztiak, edo bilatu bat</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>{0}. monitorea</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Bereizmen hau mantendu? {0} segundotan aurrekora itzuliko da.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ez dabil monitore honetan.</value>
+  </data>
 </root>

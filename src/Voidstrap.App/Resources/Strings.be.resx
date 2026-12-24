@@ -10860,4 +10860,13 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Усе гульні, або знайдзіце адну</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Манітор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Пакінуць гэту раздзяляльнасць? Яна вернецца назад праз {0} с.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} не спрацавала на гэтым маніторы.</value>
+  </data>
 </root>

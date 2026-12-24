@@ -10860,4 +10860,13 @@ Kas lubada RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Kõik mängud või otsige ühte</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Kas jätta see eraldusvõime? See muutub tagasi {0} sekundi pärast.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ei töötanud sellel monitoril.</value>
+  </data>
 </root>

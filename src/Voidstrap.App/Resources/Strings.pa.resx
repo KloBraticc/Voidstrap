@@ -10861,4 +10861,13 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ਸਾਰੀਆਂ ਗੇਮਾਂ, ਜਾਂ ਕੋਈ ਇੱਕ ਖੋਜੋ</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ਮਾਨੀਟਰ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ਇਹ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਰੱਖਣਾ ਹੈ? {0} ਸਕਿੰਟਾਂ ਵਿੱਚ ਇਹ ਵਾਪਸ ਬਦਲ ਜਾਵੇਗਾ।</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ਇਸ ਮਾਨੀਟਰ 'ਤੇ ਨਹੀਂ ਚੱਲਿਆ।</value>
+  </data>
 </root>

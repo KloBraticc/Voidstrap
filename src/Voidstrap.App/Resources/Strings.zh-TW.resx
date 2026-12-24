@@ -11168,4 +11168,13 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>所有遊戲，或搜尋遊戲</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>螢幕 {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>要保留這個解析度嗎？{0} 秒後會恢復原本的設定。</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} 無法在這個螢幕上使用。</value>
+  </data>
 </root>

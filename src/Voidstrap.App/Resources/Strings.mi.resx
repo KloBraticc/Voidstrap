@@ -10860,4 +10860,13 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Ngā kēmu katoa, rapua rānei tētahi</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Mata {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Me pupuri tēnei taumira? Ka hoki anō i roto i te {0} hēkona.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Kāore a {0} i mahi ki tēnei mata.</value>
+  </data>
 </root>

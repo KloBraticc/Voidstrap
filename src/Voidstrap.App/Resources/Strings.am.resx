@@ -10860,4 +10860,13 @@ RiShade ይንቃ?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ሁሉም ጨዋታዎች፣ ወይም አንዱን ይፈልጉ</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ሞኒተር {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ይህን ጥራት ማቆየት ይፈልጋሉ? በ{0} ሰከንድ ውስጥ ወደ ቀድሞው ይመለሳል።</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} በዚህ ሞኒተር ላይ አልሰራም።</value>
+  </data>
 </root>

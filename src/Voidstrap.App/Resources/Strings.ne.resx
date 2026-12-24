@@ -10861,4 +10861,13 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>सबै खेल, वा एउटा खोज्नुहोस्</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>मनिटर {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>यो रिजोल्युसन राख्ने? {0} सेकेन्डमा यो पहिलेकै अवस्थामा फर्कन्छ।</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} यो मनिटरमा काम गरेन।</value>
+  </data>
 </root>

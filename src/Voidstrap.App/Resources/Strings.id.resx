@@ -11167,4 +11167,13 @@ Aktifkan RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Semua game, atau cari salah satu</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Pertahankan resolusi ini? Akan kembali seperti semula dalam {0} detik.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} tidak berfungsi di monitor ini.</value>
+  </data>
 </root>

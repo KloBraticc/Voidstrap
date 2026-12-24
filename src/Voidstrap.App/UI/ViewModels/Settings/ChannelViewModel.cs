@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -67,14 +66,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     private const string HardwareAccelerationRestartKey = "application.hardwareAcceleration";
 
-    private const double MonitorCanvasWidth = 540.0;
-
-    private const double MonitorCanvasHeight = 190.0;
-
-    private const double MonitorCanvasMargin = 10.0;
-
-    private const double MonitorBoxInset = 3.0;
-
     private CancellationTokenSource? _loadChannelCts;
 
     private readonly CancellationTokenSource _lifetimeCts = new();
@@ -88,24 +79,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
     private DeployInfo? _channelDeployInfo;
 
     private string _channelInfoLoadingText = string.Empty;
-
-    private DisplayMode? _selectedResolution;
-
-    private MonitorTile? _selectedMonitor;
-
-    private bool _suppressResolutionApply;
-
-    private readonly DispatcherTimer _revertTimer;
-
-    private string? _revertDevice;
-
-    private DisplayMode? _revertMode;
-
-    private bool _autoReverted;
-
-    private ICommand? _selectMonitorCommand;
-
-    private ICommand? _identifyMonitorsCommand;
 
     private string _selectedPriority;
 
@@ -126,55 +99,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
     private ICommand? _browseInstallLocationCommand;
 
     private ICommand? _applyInstallLocationCommand;
-
-    public ObservableCollection<DisplayMode> AvailableResolutions { get; } = new ObservableCollection<DisplayMode>();
-
-    public ObservableCollection<MonitorTile> Monitors { get; } = new ObservableCollection<MonitorTile>();
-
-    public ICommand SelectMonitorCommand =>
-        _selectMonitorCommand ?? (_selectMonitorCommand = new RelayCommand<MonitorTile>(SelectMonitorFromUi));
-
-    public ICommand IdentifyMonitorsCommand =>
-        _identifyMonitorsCommand ?? (_identifyMonitorsCommand = new RelayCommand(DisplaySystem.IdentifyDisplays));
-
-    public string SelectedMonitorSummary
-    {
-        get
-        {
-            if (_selectedMonitor == null)
-            {
-                return string.Empty;
-            }
-            DisplayMode? current = DisplaySystem.GetCurrentMode(_selectedMonitor.DeviceName);
-            string label = $"Monitor {_selectedMonitor.Number}: {_selectedMonitor.FriendlyName}";
-            if (_selectedMonitor.IsPrimary)
-            {
-                label += " (primary)";
-            }
-            if (current != null)
-            {
-                label = label + ", current " + current.DisplayName;
-            }
-            return label;
-        }
-    }
-
-    public DisplayMode? SelectedResolution
-    {
-        get { return _selectedResolution; }
-        set
-        {
-            if (_selectedResolution != value)
-            {
-                _selectedResolution = value;
-                OnPropertyChanged(nameof(SelectedResolution));
-                if (_selectedResolution != null && !_suppressResolutionApply)
-                {
-                    ApplyResolutionToSelected(_selectedResolution);
-                }
-            }
-        }
-    }
 
     public string EfficiencyModeDescription =>
         Voidstrap.Utility.Platform.UsesLinuxHost
@@ -1051,9 +975,8 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         {
             App.Settings.SaveDeferred();
         }
-        _revertTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
-        _revertTimer.Tick += OnRevertTimerTick;
-        LoadMonitors();
+        LoadDisplays();
+        WatchDisplays(true);
         StartInGameResolution();
         RunSafeAsync(() => LoadNetworkStreamingStateAsync(_lifetimeCts.SafeToken()));
         PriorityOptions = new ObservableCollection<string> { "High", "Above Normal", "Normal", "Below Normal", "Low" };
@@ -1104,16 +1027,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     private int _suspendedSettingsRevision;
 
-    private string _displaySignature = string.Empty;
-
-    private static string DisplaySignature(List<DisplayInfo> displays)
-    {
-        return string.Join(
-            "|",
-            displays.Select(d => d.DeviceName + ":" + d.X + "," + d.Y + "," + d.Width + "," + d.Height + "," + d.IsPrimary)
-        );
-    }
-
     public void Suspend()
     {
         if (_suspended || _disposed)
@@ -1122,8 +1035,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         }
         _suspended = true;
         _suspendedSettingsRevision = App.Settings.Revision;
-        _revertTimer.Stop();
-        _revertTimer.Tick -= OnRevertTimerTick;
+        WatchDisplays(false);
     }
 
     public void Resume()
@@ -1133,158 +1045,12 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
             return;
         }
         _suspended = false;
-        _revertTimer.Tick += OnRevertTimerTick;
+        WatchDisplays(true);
         if (App.Settings.Revision != _suspendedSettingsRevision)
         {
             OnPropertyChanged(string.Empty);
         }
-        List<DisplayInfo> displays = DisplaySystem.GetDisplays();
-        if (!string.Equals(DisplaySignature(displays), _displaySignature, StringComparison.Ordinal))
-        {
-            LoadMonitors(_selectedMonitor?.DeviceName);
-            return;
-        }
-        SyncSelectedResolutionToCurrent();
-    }
-
-    private void LoadMonitors(string? preserveDevice = null)
-    {
-        List<DisplayInfo> displays = DisplaySystem.GetDisplays();
-        _displaySignature = DisplaySignature(displays);
-        LoadInGameResolutions(displays);
-        int minX = displays.Min((DisplayInfo d) => d.X);
-        int minY = displays.Min((DisplayInfo d) => d.Y);
-        int maxX = displays.Max((DisplayInfo d) => d.X + d.Width);
-        int maxY = displays.Max((DisplayInfo d) => d.Y + d.Height);
-        double bbWidth = Math.Max(1, maxX - minX);
-        double bbHeight = Math.Max(1, maxY - minY);
-        double scale = Math.Min(
-            (MonitorCanvasWidth - MonitorCanvasMargin * 2.0) / bbWidth,
-            (MonitorCanvasHeight - MonitorCanvasMargin * 2.0) / bbHeight
-        );
-        double offsetX = (MonitorCanvasWidth - bbWidth * scale) / 2.0;
-        double offsetY = (MonitorCanvasHeight - bbHeight * scale) / 2.0;
-        Monitors.Clear();
-        foreach (DisplayInfo display in displays)
-        {
-            Monitors.Add(
-                new MonitorTile
-                {
-                    DeviceName = display.DeviceName,
-                    FriendlyName = display.FriendlyName,
-                    Number = display.Number,
-                    IsPrimary = display.IsPrimary,
-                    CanvasX = offsetX + (display.X - minX) * scale + MonitorBoxInset,
-                    CanvasY = offsetY + (display.Y - minY) * scale + MonitorBoxInset,
-                    BoxWidth = Math.Max(36.0, display.Width * scale - MonitorBoxInset * 2.0),
-                    BoxHeight = Math.Max(24.0, display.Height * scale - MonitorBoxInset * 2.0),
-                }
-            );
-        }
-        MonitorTile? target = null;
-        if (preserveDevice != null)
-        {
-            target = Monitors.FirstOrDefault((MonitorTile m) => m.DeviceName == preserveDevice);
-        }
-        target ??= Monitors.FirstOrDefault((MonitorTile m) => m.IsPrimary) ?? Monitors.FirstOrDefault();
-        if (target != null)
-        {
-            SelectMonitor(target);
-        }
-    }
-
-    private void SelectMonitorFromUi(MonitorTile? tile)
-    {
-        if (tile != null && !object.ReferenceEquals(tile, _selectedMonitor))
-        {
-            SelectMonitor(tile);
-        }
-    }
-
-    private void SelectMonitor(MonitorTile tile)
-    {
-        foreach (MonitorTile monitor in Monitors)
-        {
-            monitor.IsSelected = object.ReferenceEquals(monitor, tile);
-        }
-        _selectedMonitor = tile;
-        LoadResolutionsForSelectedMonitor();
-        OnPropertyChanged(nameof(SelectedMonitorSummary));
-    }
-
-    private void LoadResolutionsForSelectedMonitor()
-    {
-        AvailableResolutions.Clear();
-        foreach (DisplayMode mode in DisplaySystem.GetModes(_selectedMonitor?.DeviceName))
-        {
-            AvailableResolutions.Add(mode);
-        }
-        SyncSelectedResolutionToCurrent();
-    }
-
-    private void SyncSelectedResolutionToCurrent()
-    {
-        DisplayMode? current = DisplaySystem.GetCurrentMode(_selectedMonitor?.DeviceName);
-        _suppressResolutionApply = true;
-        _selectedResolution = (
-            (current == null)
-                ? null
-                : AvailableResolutions.FirstOrDefault(
-                    (DisplayMode m) => m.Width == current.Width && m.Height == current.Height && m.RefreshRate == current.RefreshRate
-                )
-        );
-        OnPropertyChanged(nameof(SelectedResolution));
-        _suppressResolutionApply = false;
-    }
-
-    private void ApplyResolutionToSelected(DisplayMode mode)
-    {
-        string? device = _selectedMonitor?.DeviceName;
-        DisplayMode? previous = DisplaySystem.GetCurrentMode(device);
-        if (previous != null && previous.Width == mode.Width && previous.Height == mode.Height && previous.RefreshRate == mode.RefreshRate)
-        {
-            return;
-        }
-        int code = DisplaySystem.ApplyMode(device, mode.Width, mode.Height, mode.RefreshRate);
-        if (code != DisplaySystem.Success)
-        {
-            Frontend.ShowMessageBox("Failed to change resolution: " + DisplaySystem.DescribeError(code), MessageBoxImage.Hand);
-            SyncSelectedResolutionToCurrent();
-            return;
-        }
-        if (previous != null)
-        {
-            _revertDevice = device;
-            _revertMode = previous;
-            _autoReverted = false;
-            _revertTimer.Start();
-            MessageBoxResult result = Frontend.ShowMessageBox(
-                "Keep this resolution? It will revert automatically in 15 seconds if you do not confirm.",
-                MessageBoxImage.Question,
-                MessageBoxButton.YesNo
-            );
-            _revertTimer.Stop();
-            if (_autoReverted || result != MessageBoxResult.Yes)
-            {
-                if (!_autoReverted)
-                {
-                    DisplaySystem.ApplyMode(device, previous.Width, previous.Height, previous.RefreshRate);
-                }
-            }
-            _revertMode = null;
-            _revertDevice = null;
-        }
-        LoadMonitors(device);
-    }
-
-    private void OnRevertTimerTick(object? sender, EventArgs e)
-    {
-        _revertTimer.Stop();
-        _autoReverted = true;
-        if (_revertMode != null)
-        {
-            DisplaySystem.ApplyMode(_revertDevice, _revertMode.Width, _revertMode.Height, _revertMode.RefreshRate);
-        }
+        LoadDisplays();
     }
 
     private static void DeleteRobloxLocalStorageFiles()
@@ -1555,11 +1321,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
             return;
         }
         StopInGameResolution();
-        _revertTimer.Stop();
-        if (!_suspended)
-        {
-            _revertTimer.Tick -= OnRevertTimerTick;
-        }
+        WatchDisplays(false);
         _loadChannelCts?.Cancel();
         _lifetimeCts.Cancel();
         _loadChannelCts?.Dispose();

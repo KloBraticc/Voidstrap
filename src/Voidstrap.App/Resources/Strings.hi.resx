@@ -10861,4 +10861,13 @@ RiShade चालू करें?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>सभी गेम, या कोई एक खोजें</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>मॉनिटर {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>यह रिज़ॉल्यूशन रखें? {0} सेकंड में यह वापस बदल जाएगा।</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} इस मॉनिटर पर काम नहीं किया।</value>
+  </data>
 </root>

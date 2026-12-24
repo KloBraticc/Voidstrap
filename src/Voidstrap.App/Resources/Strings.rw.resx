@@ -10861,4 +10861,13 @@ Gufungura RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Imikino yose, cyangwa shakisha umwe</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Mugaragaza {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Kugumana iyi miterere? Irasubira uko yari imeze mu masegonda {0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ntiyakoze kuri iyi mugaragaza.</value>
+  </data>
 </root>

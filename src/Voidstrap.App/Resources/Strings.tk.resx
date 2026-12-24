@@ -10860,4 +10860,13 @@ RiShade açylsynmy?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Ähli oýunlar, ýa-da birini gözläň</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Bu durulyk saklansynmy? Ol {0} sekuntdan öňküsine gaýdar.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} bu monitorda işlemedi.</value>
+  </data>
 </root>

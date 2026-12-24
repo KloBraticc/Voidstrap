@@ -10860,4 +10860,13 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>אַלע שפּילן, אָדער זוכט איינס</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>מאָניטאָר {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>האַלטן די רעזאָלוציע? זי גייט צוריק אין {0} סעקונדעס.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} האָט נישט געאַרבעט אויף דעם מאָניטאָר.</value>
+  </data>
 </root>

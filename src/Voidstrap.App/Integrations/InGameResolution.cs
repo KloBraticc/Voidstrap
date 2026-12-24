@@ -35,11 +35,7 @@ internal static class InGameResolution
             if (original == null || SameSize(original, wanted.Width, wanted.Height))
                 return;
 
-            DisplayMode? target = DisplaySystem.GetModes(device)
-                .Where(mode => SameSize(mode, wanted.Width, wanted.Height))
-                .OrderByDescending(mode => mode.RefreshRate == original.RefreshRate)
-                .ThenByDescending(mode => mode.RefreshRate)
-                .FirstOrDefault();
+            DisplayMode? target = DisplaySystem.FindMode(device, wanted.Width, wanted.Height, original.RefreshRate);
             if (target == null)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"The screen Roblox is on does not support {wanted.Width}x{wanted.Height}");

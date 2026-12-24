@@ -10861,4 +10861,13 @@ Uptime: {1}
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ყველა თამაში, ან მოძებნეთ ერთი</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>მონიტორი {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>შევინარჩუნოთ ეს გარჩევადობა? {0} წამში წინანდელი დაბრუნდება.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ამ მონიტორზე არ იმუშავა.</value>
+  </data>
 </root>

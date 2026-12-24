@@ -11166,4 +11166,13 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Всички игри или потърсете една</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монитор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Да се запази ли тази резолюция? Ще се върне обратно след {0} сек.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} не проработи на този монитор.</value>
+  </data>
 </root>

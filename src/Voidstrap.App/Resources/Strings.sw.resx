@@ -10856,4 +10856,13 @@ Washa RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Michezo yote, au tafuta mmoja</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Skrini {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Ungependa kubaki na mwonekano huu? Utarudi wa awali baada ya sekunde {0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} haikufanya kazi kwenye skrini hii.</value>
+  </data>
 </root>

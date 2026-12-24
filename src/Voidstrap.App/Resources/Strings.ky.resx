@@ -10863,4 +10863,13 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Бардык оюндар же бирөөнү издеңиз</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монитор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Бул чечилиш сакталсынбы? Ал {0} секунддан кийин мурункуга кайтат.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} бул монитордо иштеген жок.</value>
+  </data>
 </root>

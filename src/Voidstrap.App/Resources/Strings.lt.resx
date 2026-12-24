@@ -11167,4 +11167,13 @@ Pavyzdys:
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Visi žaidimai arba ieškokite vieno</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitorius {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Palikti šią skiriamąją gebą? Ankstesnė grįš po {0} sek.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} šiame monitoriuje neveikė.</value>
+  </data>
 </root>

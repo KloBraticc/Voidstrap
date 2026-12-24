@@ -10860,4 +10860,13 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Όλα τα παιχνίδια ή αναζητήστε ένα</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Οθόνη {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Να διατηρηθεί αυτή η ανάλυση; Θα επανέλθει σε {0} δευτ.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Η ανάλυση {0} δεν λειτούργησε σε αυτήν την οθόνη.</value>
+  </data>
 </root>

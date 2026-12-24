@@ -10855,4 +10855,13 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>כל המשחקים, או חפש משחק</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>מסך {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>לשמור על הרזולוציה הזו? היא תחזור לקודמת בעוד {0} שנ׳.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} לא עבדה במסך הזה.</value>
+  </data>
 </root>

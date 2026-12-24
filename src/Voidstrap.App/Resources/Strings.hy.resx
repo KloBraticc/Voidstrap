@@ -10861,4 +10861,13 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Բոլոր խաղերը, կամ որոնեք մեկը</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Մոնիտոր {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Պահե՞լ այս լուծաչափը։ Այն կվերադառնա նախկինին {0} վայրկյանից։</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} լուծաչափը չաշխատեց այս մոնիտորի վրա։</value>
+  </data>
 </root>

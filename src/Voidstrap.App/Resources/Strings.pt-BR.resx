@@ -11167,4 +11167,13 @@ Ativar o RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Todos os jogos, ou pesquise um</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Manter esta resolução? Ela volta à anterior em {0} segundos.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} não funcionou neste monitor.</value>
+  </data>
 </root>

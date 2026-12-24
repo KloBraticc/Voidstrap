@@ -11166,4 +11166,13 @@ Ejemplo:
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Todos los juegos, o busca uno</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>¿Mantener esta resolución? Volverá a la anterior en {0} segundos.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} no funcionó en este monitor.</value>
+  </data>
 </root>

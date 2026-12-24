@@ -10863,4 +10863,13 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Бүх тоглоом, эсвэл нэгийг хайна уу</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Дэлгэц {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Энэ нягтралыг хэвээр үлдээх үү? {0} секундын дараа буцаж өөрчлөгдөнө.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} энэ дэлгэц дээр ажилласангүй.</value>
+  </data>
 </root>

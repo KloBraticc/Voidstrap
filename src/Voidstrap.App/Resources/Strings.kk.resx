@@ -10863,4 +10863,13 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Барлық ойындар немесе біреуін іздеңіз</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монитор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Осы ажыратымдылықты қалдыру керек пе? Ол {0} секундтан кейін бұрынғысына оралады.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} бұл мониторда жұмыс істемеді.</value>
+  </data>
 </root>

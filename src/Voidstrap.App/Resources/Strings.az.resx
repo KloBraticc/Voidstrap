@@ -10862,4 +10862,13 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Bütün oyunlar və ya birini axtarın</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Bu ayırdetmə saxlanılsın? {0} saniyəyə əvvəlkinə qayıdacaq.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} bu monitorda işləmədi.</value>
+  </data>
 </root>

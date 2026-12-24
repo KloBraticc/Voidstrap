@@ -10857,4 +10857,13 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Ciyaaraha oo dhan, ama mid raadi</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Shaashadda {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Ma haynaa xalkan muuqaalka? Waxay ku noqonaysaa sidii hore {0} ilbiriqsi gudahood.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} kama shaqayn shaashaddan.</value>
+  </data>
 </root>

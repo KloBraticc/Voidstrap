@@ -11165,4 +11165,13 @@ I-enable ang RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Lahat ng laro, o maghanap ng isa</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Panatilihin ang resolution na ito? Babalik ito sa dati sa loob ng {0} segundo.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Hindi gumana ang {0} sa monitor na ito.</value>
+  </data>
 </root>

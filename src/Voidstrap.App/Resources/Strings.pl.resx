@@ -11167,4 +11167,13 @@ Włączyć RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Wszystkie gry, lub wyszukaj jedną</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Zachować tę rozdzielczość? Poprzednia wróci za {0} s.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Rozdzielczość {0} nie zadziałała na tym monitorze.</value>
+  </data>
 </root>

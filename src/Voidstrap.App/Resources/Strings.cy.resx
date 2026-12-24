@@ -10860,4 +10860,13 @@ Galluogi RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Pob gêm, neu chwiliwch am un</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Cadw'r cydraniad hwn? Bydd yn newid yn ôl mewn {0} eiliad.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Ni weithiodd {0} ar y monitor hwn.</value>
+  </data>
 </root>

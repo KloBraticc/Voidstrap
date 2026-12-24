@@ -11166,4 +11166,13 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>所有游戏，或搜索游戏</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>显示器 {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>保留此分辨率吗？{0} 秒后将恢复原来的设置。</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} 无法在此显示器上使用。</value>
+  </data>
 </root>

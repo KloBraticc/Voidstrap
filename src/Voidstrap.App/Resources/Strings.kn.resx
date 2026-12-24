@@ -10861,4 +10861,13 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ಎಲ್ಲಾ ಆಟಗಳು, ಅಥವಾ ಒಂದನ್ನು ಹುಡುಕಿ</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ಮಾನಿಟರ್ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ಈ ರೆಸಲ್ಯೂಶನ್ ಉಳಿಸಬೇಕೇ? ಇದು {0} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಹಿಂದಿನದಕ್ಕೆ ಮರಳುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ಈ ಮಾನಿಟರ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ.</value>
+  </data>
 </root>

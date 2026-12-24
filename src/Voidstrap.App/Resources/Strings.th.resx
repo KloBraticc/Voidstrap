@@ -11166,4 +11166,13 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ทุกเกม หรือค้นหาเกม</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>จอภาพ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>เก็บความละเอียดนี้ไว้ไหม ระบบจะเปลี่ยนกลับใน {0} วินาที</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ใช้กับจอภาพนี้ไม่ได้</value>
+  </data>
 </root>

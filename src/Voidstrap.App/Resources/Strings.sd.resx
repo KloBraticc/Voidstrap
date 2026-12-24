@@ -10861,4 +10861,13 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>سڀ رانديون، يا هڪ ڳوليو</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>مانيٽر {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>هي ريزوليوشن رکڻي آهي؟ {0} سيڪنڊن ۾ اها واپس بدلجي ويندي.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} هن مانيٽر تي ڪم نه ڪيو.</value>
+  </data>
 </root>

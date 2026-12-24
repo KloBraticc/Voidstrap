@@ -10855,4 +10855,13 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Egwuregwu niile, ma ọ bụ chọọ otu</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Ihuenyo {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Debe mkpebi a? Ọ ga-alaghachi na nke mbụ na sekọnd {0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} arụghị ọrụ na ihuenyo a.</value>
+  </data>
 </root>

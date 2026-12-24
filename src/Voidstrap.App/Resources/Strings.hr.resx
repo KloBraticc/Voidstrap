@@ -11167,4 +11167,13 @@ Omogućiti RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Sve igre, ili potraži jednu</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Zadržati ovu razlučivost? Vraća se na staru za {0} s.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} nije radila na ovom monitoru.</value>
+  </data>
 </root>

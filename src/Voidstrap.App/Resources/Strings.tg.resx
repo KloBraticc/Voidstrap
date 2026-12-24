@@ -10862,4 +10862,13 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Ҳамаи бозиҳо, ё якеро ҷустуҷӯ кунед</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монитор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Ин ҳалнокӣ нигоҳ дошта шавад? Он пас аз {0} сония бармегардад.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} дар ин монитор кор накард.</value>
+  </data>
 </root>

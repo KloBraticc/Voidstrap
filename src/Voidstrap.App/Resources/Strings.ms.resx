@@ -11167,4 +11167,13 @@ Dayakan RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Semua permainan, atau cari satu</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Kekalkan resolusi ini? Ia akan kembali seperti asal dalam {0} saat.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} tidak berfungsi pada monitor ini.</value>
+  </data>
 </root>

@@ -10855,4 +10855,13 @@ A kunna RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Kowane wasa, ko nemi ɗaya</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Allo {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>A bar wannan ƙudurin? Zai koma na da cikin daƙiƙa {0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} bai yi aiki a wannan allon ba.</value>
+  </data>
 </root>

@@ -10861,4 +10861,13 @@ RiShade aktivéieren?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>All Spiller, oder eent sichen</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Dës Opléisung behalen? Se gëtt an {0} Sekonnen zréckgesat.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} huet op dësem Monitor net funktionéiert.</value>
+  </data>
 </root>

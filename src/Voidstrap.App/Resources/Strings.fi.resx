@@ -11166,4 +11166,13 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Kaikki pelit, tai etsi yksi</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Näyttö {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Säilytetäänkö tämä resoluutio? Se palautuu {0} sekunnin kuluttua.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ei toiminut tällä näytöllä.</value>
+  </data>
 </root>

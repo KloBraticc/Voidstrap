@@ -10860,4 +10860,13 @@ Aktiveer RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Elke speletjie, of soek een</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Behou hierdie resolusie? Dit verander terug oor {0} sekondes.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} het nie op hierdie monitor gewerk nie.</value>
+  </data>
 </root>

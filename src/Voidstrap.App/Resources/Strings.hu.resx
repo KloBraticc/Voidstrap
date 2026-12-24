@@ -11167,4 +11167,13 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Minden játék, vagy keress egyet</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>{0}. monitor</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Megtartod ezt a felbontást? {0} másodperc múlva visszaáll az előző.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>A(z) {0} nem működött ezen a monitoron.</value>
+  </data>
 </root>

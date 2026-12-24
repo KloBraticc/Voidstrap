@@ -10862,4 +10862,13 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Barcha o‘yinlar, yoki birini qidiring</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Bu ruxsat saqlansinmi? U {0} soniyadan keyin avvalgisiga qaytadi.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} bu monitorda ishlamadi.</value>
+  </data>
 </root>

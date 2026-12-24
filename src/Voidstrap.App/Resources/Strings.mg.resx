@@ -10855,4 +10855,13 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Ny lalao rehetra, na mitadiava iray</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Efijery {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Hotazonina ve ity famaha ity? Hiverina amin'ny teo aloha izy ao anatin'ny {0} segondra.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Tsy nandeha tamin'ity efijery ity ny {0}.</value>
+  </data>
 </root>

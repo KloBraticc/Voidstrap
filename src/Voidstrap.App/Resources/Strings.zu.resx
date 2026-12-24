@@ -10858,4 +10858,13 @@ Vula i-RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Yonke imidlalo, noma usesha owodwa</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Isikrini {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Gcina lesi sixazululo? Sizobuyela kwesangaphambili emizuzwaneni engu-{0}.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>I-{0} ayisebenzanga kulesi sikrini.</value>
+  </data>
 </root>

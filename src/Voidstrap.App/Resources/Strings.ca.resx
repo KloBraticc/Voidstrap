@@ -10860,4 +10860,13 @@ Vols activar RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Tots els jocs, o cerqueu-ne un</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Voleu mantenir aquesta resolució? Tornarà a l'anterior en {0} segons.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} no ha funcionat en aquest monitor.</value>
+  </data>
 </root>

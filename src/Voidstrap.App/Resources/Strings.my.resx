@@ -10860,4 +10860,13 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ဂိမ်းအားလုံး၊ သို့မဟုတ် တစ်ခုကို ရှာပါ</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>မော်နီတာ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ဤ resolution ကို ထားမလား။ {0} စက္ကန့်အတွင်း မူလအတိုင်း ပြန်ပြောင်းပါမည်။</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} သည် ဤမော်နီတာတွင် အလုပ်မလုပ်ပါ။</value>
+  </data>
 </root>

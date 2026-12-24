@@ -58,7 +58,7 @@ public partial class ChannelViewModel
 
     private void StartInGameResolution()
     {
-        LocalizedStrings.Instance.PropertyChanged += OnInGameResolutionLanguageChanged;
+        LocalizedStrings.Instance.PropertyChanged += OnDisplayLanguageChanged;
         if (!App.Settings.Prop.UsePlaceId)
             return;
         string saved = App.Settings.Prop.PlaceId ?? "";
@@ -71,17 +71,11 @@ public partial class ChannelViewModel
 
     private void StopInGameResolution()
     {
-        LocalizedStrings.Instance.PropertyChanged -= OnInGameResolutionLanguageChanged;
+        LocalizedStrings.Instance.PropertyChanged -= OnDisplayLanguageChanged;
     }
 
-    private void OnInGameResolutionLanguageChanged(object? sender, PropertyChangedEventArgs e) =>
-        _revertTimer.Dispatcher.BeginInvoke(RefreshInGameResolutionTexts);
-
-    private void RefreshInGameResolutionTexts()
-    {
-        if (!_disposed)
-            SetInGameResolutions(InGameResolutions.ToList());
-    }
+    private void OnDisplayLanguageChanged(object? sender, PropertyChangedEventArgs e) =>
+        _dispatcher.BeginInvoke(RefreshDisplays);
 
     private void LoadInGameResolutions(IEnumerable<DisplayInfo> displays)
     {
@@ -91,14 +85,12 @@ public partial class ChannelViewModel
             .Select(mode => new ResolutionChoice(mode.Width, mode.Height));
         if (InGameResolution is { } saved && saved != OffChoice)
             supported = supported.Append(saved);
-        SetInGameResolutions(
-            supported.Distinct().OrderByDescending(choice => choice.Width).ThenByDescending(choice => choice.Height).Prepend(OffChoice).ToList()
-        );
-    }
-
-    private void SetInGameResolutions(IReadOnlyList<ResolutionChoice> choices)
-    {
-        InGameResolutions = choices.Select(choice => new ResolutionChoice(choice.Width, choice.Height)).ToList();
+        InGameResolutions = supported
+            .Distinct()
+            .OrderByDescending(static choice => choice.Width)
+            .ThenByDescending(static choice => choice.Height)
+            .Prepend(new ResolutionChoice(0, 0))
+            .ToList();
         OnPropertyChanged(nameof(InGameResolutions));
         OnPropertyChanged(nameof(InGameResolution));
     }

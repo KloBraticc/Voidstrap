@@ -11167,4 +11167,13 @@ Activezi RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Toate jocurile, sau caută unul</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Păstrezi această rezoluție? Revine la cea anterioară în {0} s.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} nu a funcționat pe acest monitor.</value>
+  </data>
 </root>

@@ -10860,4 +10860,13 @@ Aktivér RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Alle spil, eller søg efter et</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Skærm {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Behold denne opløsning? Den skifter tilbage om {0} sekunder.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} virkede ikke på denne skærm.</value>
+  </data>
 </root>

@@ -10861,4 +10861,13 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ທຸກເກມ ຫຼືຄົ້ນຫາເກມໜຶ່ງ</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ຈໍ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ຮັກສາຄວາມລະອຽດນີ້ໄວ້ບໍ? ມັນຈະປ່ຽນກັບຄືນໃນ {0} ວິນາທີ.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ໃຊ້ບໍ່ໄດ້ກັບຈໍນີ້.</value>
+  </data>
 </root>

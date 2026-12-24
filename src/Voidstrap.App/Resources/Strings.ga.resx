@@ -10861,4 +10861,13 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Gach cluiche, nó cuardaigh ceann</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monatóir {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Coinnigh an taifeach seo? Athróidh sé ar ais i gceann {0} soicind.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Níor oibrigh {0} ar an monatóir seo.</value>
+  </data>
 </root>

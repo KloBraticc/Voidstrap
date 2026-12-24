@@ -11166,4 +11166,13 @@ Zapnout RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Všechny hry, nebo nějakou vyhledejte</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Monitor {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Ponechat toto rozlišení? Za {0} s se vrátí původní.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>Rozlišení {0} na tomto monitoru nefungovalo.</value>
+  </data>
 </root>

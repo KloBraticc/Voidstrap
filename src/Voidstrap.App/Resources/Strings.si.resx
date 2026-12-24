@@ -10861,4 +10861,13 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>සියලු ක්‍රීඩා, නැතහොත් එකක් සොයන්න</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>මොනිටරය {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>මෙම විභේදනය තබා ගන්නවාද? තත්පර {0}කින් එය පෙර තත්ත්වයට මාරු වේ.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} මෙම මොනිටරයේ ක්‍රියා කළේ නැත.</value>
+  </data>
 </root>

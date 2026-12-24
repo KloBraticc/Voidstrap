@@ -10861,4 +10861,13 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>គ្រប់ហ្គេម ឬស្វែងរកហ្គេមមួយ</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ម៉ូនីទ័រ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>រក្សាទុកកម្រិតបង្ហាញនេះឬ? វានឹងប្តូរត្រឡប់វិញក្នុង {0} វិនាទី។</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} មិនដំណើរការលើម៉ូនីទ័រនេះទេ។</value>
+  </data>
 </root>

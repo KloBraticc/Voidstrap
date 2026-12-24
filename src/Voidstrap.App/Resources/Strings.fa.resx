@@ -11166,4 +11166,13 @@ RiShade فعال شود؟</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>همهٔ بازی‌ها، یا یکی را جستجو کنید</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>نمایشگر {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>این وضوح حفظ شود؟ تا {0} ثانیهٔ دیگر به حالت قبل برمی‌گردد.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} روی این نمایشگر کار نکرد.</value>
+  </data>
 </root>

@@ -10861,4 +10861,13 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Сите игри, или побарајте една</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Монитор {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Да се задржи оваа резолуција? Ќе се врати старата за {0} сек.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} не работеше на овој монитор.</value>
+  </data>
 </root>

@@ -11167,4 +11167,13 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>모든 게임, 또는 게임 검색</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>모니터 {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>이 해상도를 유지하시겠습니까? {0}초 후 원래대로 돌아갑니다.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} 해상도가 이 모니터에서 작동하지 않았습니다.</value>
+  </data>
 </root>

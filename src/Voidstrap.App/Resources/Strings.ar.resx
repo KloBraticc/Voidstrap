@@ -11166,4 +11166,13 @@
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>كل الألعاب، أو ابحث عن لعبة</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>الشاشة {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>هل تريد الاحتفاظ بهذه الدقة؟ ستعود كما كانت خلال {0} ث.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>لم تعمل الدقة {0} على هذه الشاشة.</value>
+  </data>
 </root>

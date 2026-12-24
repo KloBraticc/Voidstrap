@@ -10861,4 +10861,13 @@ Omogočim RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Vse igre, ali poiščite eno</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Zaslon {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Želite obdržati to ločljivost? Prejšnja se vrne čez {0} s.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} na tem zaslonu ni delovala.</value>
+  </data>
 </root>

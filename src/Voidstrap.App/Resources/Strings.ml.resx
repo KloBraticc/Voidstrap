@@ -10861,4 +10861,13 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>എല്ലാ ഗെയിമുകളും, അല്ലെങ്കിൽ ഒന്ന് തിരയുക</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>മോണിറ്റർ {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ഈ റെസല്യൂഷൻ നിലനിർത്തണോ? {0} സെക്കൻഡിൽ ഇത് പഴയതിലേക്ക് മാറും.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ഈ മോണിറ്ററിൽ പ്രവർത്തിച്ചില്ല.</value>
+  </data>
 </root>

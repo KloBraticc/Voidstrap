@@ -11166,4 +11166,13 @@ Bật RiShade?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>Mọi trò chơi, hoặc tìm một trò</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>Màn hình {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>Giữ độ phân giải này? Nó sẽ trở lại như cũ sau {0} giây.</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} không hoạt động trên màn hình này.</value>
+  </data>
 </root>

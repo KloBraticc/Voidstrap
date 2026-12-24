@@ -10861,4 +10861,13 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
     <value>ସମସ୍ତ ଗେମ୍, କିମ୍ବା ଗୋଟିଏ ଖୋଜନ୍ତୁ</value>
   </data>
+  <data name="Ui.Channel.Monitor.Name" xml:space="preserve">
+    <value>ମନିଟର {0}</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Keep" xml:space="preserve">
+    <value>ଏହି ରିଜୋଲ୍ୟୁସନ ରଖିବେ? {0} ସେକେଣ୍ଡରେ ଏହା ପୂର୍ବ ଅବସ୍ଥାକୁ ଫେରିବ।</value>
+  </data>
+  <data name="Ui.Channel.Resolution.Failed" xml:space="preserve">
+    <value>{0} ଏହି ମନିଟରରେ କାମ କଲା ନାହିଁ।</value>
+  </data>
 </root>
