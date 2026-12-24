@@ -10861,6 +10861,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Мења резолуцију екрана на којем је Roblox док играте, а затим је враћа када одете.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Све игре, или налепите везу игре</value>
+    <value>Све игре, или потражите једну</value>
   </data>
 </root>

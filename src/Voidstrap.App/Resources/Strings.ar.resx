@@ -11164,6 +11164,6 @@
     <value>يغيّر دقة الشاشة التي يعمل عليها Roblox أثناء اللعب، ثم يعيدها كما كانت عند المغادرة.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>كل الألعاب، أو الصق رابط لعبة</value>
+    <value>كل الألعاب، أو ابحث عن لعبة</value>
   </data>
 </root>

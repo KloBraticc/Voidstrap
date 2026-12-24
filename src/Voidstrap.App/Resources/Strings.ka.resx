@@ -10859,6 +10859,6 @@ Uptime: {1}
     <value>თამაშისას ცვლის იმ ეკრანის გარჩევადობას, რომელზეც Roblox არის, და გასვლისას უკან აბრუნებს.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>ყველა თამაში, ან ჩასვით თამაშის ბმული</value>
+    <value>ყველა თამაში, ან მოძებნეთ ერთი</value>
   </data>
 </root>

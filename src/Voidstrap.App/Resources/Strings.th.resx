@@ -11164,6 +11164,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>เปลี่ยนความละเอียดของจอที่ Roblox อยู่ขณะคุณเล่น แล้วเปลี่ยนกลับเมื่อคุณออก</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>ทุกเกม หรือวางลิงก์เกม</value>
+    <value>ทุกเกม หรือค้นหาเกม</value>
   </data>
 </root>

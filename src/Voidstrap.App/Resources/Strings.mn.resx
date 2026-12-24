@@ -10861,6 +10861,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>Таныг тоглож байх үед Roblox байгаа дэлгэцийн нягтралыг өөрчилж, гарах үед буцаана.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Бүх тоглоом, эсвэл тоглоомын холбоос буулгана уу</value>
+    <value>Бүх тоглоом, эсвэл нэгийг хайна уу</value>
   </data>
 </root>

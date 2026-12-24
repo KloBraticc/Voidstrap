@@ -11164,6 +11164,6 @@ RiShade فعال شود؟</value>
     <value>هنگام بازی وضوح صفحه‌نمایشی را که Roblox روی آن است تغییر می‌دهد و هنگام خروج آن را برمی‌گرداند.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>همهٔ بازی‌ها، یا لینک یک بازی را جای‌گذاری کنید</value>
+    <value>همهٔ بازی‌ها، یا یکی را جستجو کنید</value>
   </data>
 </root>

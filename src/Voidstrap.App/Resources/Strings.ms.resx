@@ -11165,6 +11165,6 @@ Dayakan RiShade?</value>
     <value>Menukar resolusi skrin tempat Roblox berada semasa anda bermain, kemudian memulihkannya apabila anda keluar.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Semua permainan, atau tampal pautan permainan</value>
+    <value>Semua permainan, atau cari satu</value>
   </data>
 </root>

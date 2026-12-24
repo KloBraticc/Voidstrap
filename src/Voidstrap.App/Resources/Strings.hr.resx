@@ -11165,6 +11165,6 @@ Omogućiti RiShade?</value>
     <value>Mijenja razlučivost zaslona na kojem je Roblox dok igraš, a vraća je kad izađeš.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Sve igre, ili zalijepi poveznicu igre</value>
+    <value>Sve igre, ili potraži jednu</value>
   </data>
 </root>

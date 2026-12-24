@@ -11164,6 +11164,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Змінює роздільність екрана, на якому відкрито Roblox, поки Ви граєте, і повертає її після виходу.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Усі ігри, або вставте посилання на гру</value>
+    <value>Усі ігри, або знайдіть одну</value>
   </data>
 </root>

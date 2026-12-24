@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Settings;
 
 namespace Voidstrap.UI.ViewModels.Settings;
@@ -12,15 +13,9 @@ public partial class ChannelViewModel
 
     private const int MinimumInGameWidth = 640;
 
-    private const int GameLookupDelayMs = 500;
-
     private static readonly ResolutionChoice OffChoice = new(0, 0);
 
-    private string _inGameResolutionGame = "";
-
-    private string _inGameResolutionStatus = "";
-
-    private CancellationTokenSource? _gameLookupCts;
+    private GameSuggestion? _inGameResolutionGame;
 
     public IReadOnlyList<ResolutionChoice> InGameResolutions { get; private set; } = [OffChoice];
 
@@ -44,52 +39,39 @@ public partial class ChannelViewModel
 
     public bool InGameResolutionEnabled => InGameResolution != OffChoice;
 
-    public string InGameResolutionGame
+    public GameSuggestion? InGameResolutionGame
     {
         get => _inGameResolutionGame;
         set
         {
-            string text = value ?? "";
-            if (_inGameResolutionGame == text)
+            if (_inGameResolutionGame == value)
                 return;
-            _inGameResolutionGame = text;
+            _inGameResolutionGame = value;
+            AppSettings settings = App.Settings.Prop;
+            settings.UsePlaceId = value != null;
+            settings.PlaceId = value?.PlaceId.ToString(CultureInfo.InvariantCulture) ?? "";
+            settings.TargetUniverseId = value is { UniverseId: > 0 } ? value.UniverseId : null;
+            App.Settings.SaveDeferred();
             OnPropertyChanged(nameof(InGameResolutionGame));
-            SaveInGameResolutionGame(text.Trim());
         }
     }
-
-    public string InGameResolutionStatus
-    {
-        get => _inGameResolutionStatus;
-        private set
-        {
-            if (_inGameResolutionStatus == value)
-                return;
-            _inGameResolutionStatus = value;
-            OnPropertyChanged(nameof(InGameResolutionStatus));
-            OnPropertyChanged(nameof(HasInGameResolutionStatus));
-        }
-    }
-
-    public bool HasInGameResolutionStatus => _inGameResolutionStatus.Length > 0;
 
     private void StartInGameResolution()
     {
         LocalizedStrings.Instance.PropertyChanged += OnInGameResolutionLanguageChanged;
         if (!App.Settings.Prop.UsePlaceId)
             return;
-        _inGameResolutionGame = App.Settings.Prop.PlaceId;
-        long placeId = MainWindow.ParseCommandPalettePlaceId(_inGameResolutionGame.Trim());
-        if (placeId > 0)
-            BeginGameLookup(placeId);
-        else
-            InGameResolutionStatus = Strings.Library_InvalidPlace;
+        string saved = App.Settings.Prop.PlaceId ?? "";
+        long placeId = MainWindow.ParseCommandPalettePlaceId(saved.Trim());
+        if (placeId <= 0)
+            return;
+        _inGameResolutionGame = new GameSuggestion(placeId, App.Settings.Prop.TargetUniverseId ?? 0, saved, "", null);
+        RunSafeAsync(() => LoadInGameResolutionGameAsync(_inGameResolutionGame, _lifetimeCts.SafeToken()));
     }
 
     private void StopInGameResolution()
     {
         LocalizedStrings.Instance.PropertyChanged -= OnInGameResolutionLanguageChanged;
-        CancelGameLookup();
     }
 
     private void OnInGameResolutionLanguageChanged(object? sender, PropertyChangedEventArgs e) =>
@@ -121,64 +103,20 @@ public partial class ChannelViewModel
         OnPropertyChanged(nameof(InGameResolution));
     }
 
-    private void SaveInGameResolutionGame(string text)
+    private async Task LoadInGameResolutionGameAsync(GameSuggestion saved, CancellationToken token)
     {
-        CancelGameLookup();
-        long placeId = MainWindow.ParseCommandPalettePlaceId(text);
-        if (text.Length > 0 && placeId <= 0)
-        {
-            InGameResolutionStatus = Strings.Library_InvalidPlace;
-            return;
-        }
-        InGameResolutionStatus = "";
-        AppSettings settings = App.Settings.Prop;
-        settings.UsePlaceId = placeId > 0;
-        settings.PlaceId = placeId > 0 ? placeId.ToString(CultureInfo.InvariantCulture) : "";
-        settings.TargetUniverseId = null;
-        App.Settings.SaveDeferred();
-        if (placeId > 0)
-            BeginGameLookup(placeId);
-    }
-
-    private void BeginGameLookup(long placeId)
-    {
-        CancelGameLookup();
-        _gameLookupCts = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCts.SafeToken());
-        CancellationToken token = _gameLookupCts.Token;
-        RunSafeAsync(() => LookUpGameAsync(placeId, token));
-    }
-
-    private void CancelGameLookup()
-    {
-        _gameLookupCts?.Cancel();
-        _gameLookupCts?.Dispose();
-        _gameLookupCts = null;
-    }
-
-    private async Task LookUpGameAsync(long placeId, CancellationToken token)
-    {
-        const string LOG_IDENT = "ChannelViewModel::LookUpGameAsync";
+        const string LOG_IDENT = "ChannelViewModel::LoadInGameResolutionGameAsync";
         try
         {
-            await Task.Delay(GameLookupDelayMs, token);
-            await UniverseDetails.ResolvePlacesToUniversesAsync([placeId], token);
-            token.ThrowIfCancellationRequested();
-            if (!UniverseDetails.TryGetUniverseForPlace(placeId, out long universeId) || universeId <= 0)
-                return;
-            if (App.Settings.Prop.TargetUniverseId != universeId)
-            {
-                App.Settings.Prop.TargetUniverseId = universeId;
-                App.Settings.SaveDeferred();
-            }
-            if (UniverseDetails.LoadFromCache(universeId) == null)
-                await UniverseDetails.FetchSingle(universeId, token);
-            token.ThrowIfCancellationRequested();
-            InGameResolutionStatus = UniverseDetails.LoadFromCache(universeId)?.Data?.Name ?? "";
+            string placeId = saved.PlaceId.ToString(CultureInfo.InvariantCulture);
+            List<GameSuggestion> found = await GameSuggestionSearch.FindAsync(placeId, token);
+            if (found.Count > 0 && ReferenceEquals(_inGameResolutionGame, saved))
+                InGameResolutionGame = found[0];
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game could not be looked up: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "The saved game could not be loaded: " + ex.Message);
         }
     }
 }

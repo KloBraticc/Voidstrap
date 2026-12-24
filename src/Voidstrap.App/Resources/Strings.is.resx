@@ -10859,6 +10859,6 @@ Virkja RiShade?</value>
     <value>Breytir upplausn skjásins sem Roblox er á meðan þú spilar og breytir henni til baka þegar þú ferð.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Allir leikir, eða límdu inn tengil leiks</value>
+    <value>Allir leikir, eða leitaðu að einum</value>
   </data>
 </root>

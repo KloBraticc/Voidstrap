@@ -1,0 +1,55 @@
+<UserControl x:Class="Voidstrap.UI.Elements.Controls.GameSearchBox" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Focusable="False">
+  <Grid>
+    <ui:TextBox x:Name="SearchBox" MaxLength="200" Icon="Search24" PreviewKeyDown="SearchBox_KeyDown" TextChanged="SearchBox_TextChanged" />
+    <Border x:Name="SelectedCard" DataContext="{x:Null}" Padding="8" CornerRadius="6" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="Collapsed">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Width="40" Height="40" util:RoundedClip.Radius="8">
+          <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
+          <ui:SymbolIcon Symbol="Games24" FontSize="20" Foreground="{DynamicResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <Image Width="40" Height="40" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding Icon, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+        </Grid>
+        <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+          <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+          <TextBlock x:Name="CreatorText" FontSize="11.5" TextTrimming="CharacterEllipsis" Text="{Binding Creator}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+        <ui:Button Grid.Column="2" Padding="6" VerticalAlignment="Center" Appearance="Transparent" Icon="Dismiss24" ToolTip="{resources:Loc FlagSearch_Label25}" AutomationProperties.Name="{resources:Loc FlagSearch_Label25}" Click="Clear_Click" />
+      </Grid>
+    </Border>
+    <Popup x:Name="SuggestPopup" PlacementTarget="{Binding ElementName=SearchBox}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" StaysOpen="False" Width="{Binding ActualWidth, ElementName=SearchBox}" Opened="SuggestPopup_Opened">
+      <Border x:Name="SuggestCard" Margin="0,0,0,8" Padding="4" CornerRadius="8" Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+        <Border.RenderTransform>
+          <TranslateTransform x:Name="SuggestShift" />
+        </Border.RenderTransform>
+        <StackPanel>
+          <TextBlock x:Name="StatusText" Margin="8,7" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite" />
+          <ListBox x:Name="SuggestList" MaxHeight="300" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="SuggestList_Click">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="2,3">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid Width="36" Height="36" util:RoundedClip.Radius="8">
+                    <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
+                    <ui:SymbolIcon Symbol="Games24" FontSize="18" Foreground="{DynamicResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Image Width="36" Height="36" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding Icon, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                  </Grid>
+                  <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding Name}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" />
+                    <TextBlock FontSize="11.5" TextTrimming="CharacterEllipsis" Text="{Binding Creator}" Opacity="0.75" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
+</UserControl>

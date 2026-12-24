@@ -11165,6 +11165,6 @@ Bekapcsolod a RiShade-et?</value>
     <value>Játék közben megváltoztatja annak a képernyőnek a felbontását, amelyen a Roblox fut, kilépéskor pedig visszaállítja.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Minden játék, vagy illeszd be egy játék linkjét</value>
+    <value>Minden játék, vagy keress egyet</value>
   </data>
 </root>

@@ -10858,6 +10858,6 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Αλλάζει την ανάλυση της οθόνης όπου βρίσκεται το Roblox όσο παίζετε και την επαναφέρει όταν φύγετε.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Όλα τα παιχνίδια ή επικολλήστε σύνδεσμο παιχνιδιού</value>
+    <value>Όλα τα παιχνίδια ή αναζητήστε ένα</value>
   </data>
 </root>

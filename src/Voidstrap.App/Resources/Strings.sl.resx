@@ -10859,6 +10859,6 @@ Omogočim RiShade?</value>
     <value>Med igranjem spremeni ločljivost zaslona, na katerem je Roblox, in jo povrne, ko zapustite igro.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Vse igre, ali prilepite povezavo do igre</value>
+    <value>Vse igre, ali poiščite eno</value>
   </data>
 </root>

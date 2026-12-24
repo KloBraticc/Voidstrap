@@ -11164,6 +11164,6 @@ Bật RiShade?</value>
     <value>Thay đổi độ phân giải của màn hình đang mở Roblox khi bạn chơi, rồi khôi phục lại khi bạn rời đi.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Mọi trò chơi, hoặc dán liên kết trò chơi</value>
+    <value>Mọi trò chơi, hoặc tìm một trò</value>
   </data>
 </root>

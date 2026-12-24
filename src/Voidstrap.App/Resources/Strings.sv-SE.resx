@@ -11163,6 +11163,6 @@ Aktivera RiShade?</value>
     <value>Ändrar upplösningen på skärmen Roblox är på medan du spelar och ändrar tillbaka den när du lämnar.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Alla spel, eller klistra in en spellänk</value>
+    <value>Alla spel, eller sök efter ett</value>
   </data>
 </root>

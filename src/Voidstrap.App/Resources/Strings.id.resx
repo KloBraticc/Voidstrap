@@ -11165,6 +11165,6 @@ Aktifkan RiShade?</value>
     <value>Mengubah resolusi layar tempat Roblox berada saat Anda bermain, lalu mengembalikannya saat Anda keluar.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Semua game, atau tempel tautan game</value>
+    <value>Semua game, atau cari salah satu</value>
   </data>
 </root>

@@ -11164,6 +11164,6 @@ Zapnout RiShade?</value>
     <value>Změní rozlišení obrazovky, na které je Roblox, zatímco hrajete, a po odchodu ho vrátí zpět.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Všechny hry, nebo vložte odkaz na hru</value>
+    <value>Všechny hry, nebo nějakou vyhledejte</value>
   </data>
 </root>

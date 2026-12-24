@@ -11170,6 +11170,6 @@ Enable RiShade?</value>
     <value>Changes the resolution of the screen Roblox is on while you play, then changes it back when you leave.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Every game, or paste a game link</value>
+    <value>Every game, or search for one</value>
   </data>
 </root>

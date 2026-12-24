@@ -10861,6 +10861,6 @@ RiShade қосылсын ба?</value>
     <value>Ойнап жатқанда Roblox тұрған экранның ажыратымдылығын өзгертеді, ал шыққанда қайтарады.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Барлық ойындар немесе ойын сілтемесін қойыңыз</value>
+    <value>Барлық ойындар немесе біреуін іздеңіз</value>
   </data>
 </root>

@@ -11165,6 +11165,6 @@ Activezi RiShade?</value>
     <value>Schimbă rezoluția ecranului pe care se află Roblox cât joci, apoi o restabilește când ieși.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Toate jocurile, sau lipește linkul unui joc</value>
+    <value>Toate jocurile, sau caută unul</value>
   </data>
 </root>

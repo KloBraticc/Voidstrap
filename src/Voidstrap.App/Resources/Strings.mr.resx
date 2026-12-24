@@ -10859,6 +10859,6 @@ RiShade सुरू करायचे?</value>
     <value>तुम्ही खेळत असताना Roblox ज्या स्क्रीनवर आहे तिचे रिझोल्यूशन बदलते, नंतर तुम्ही सोडता तेव्हा ते परत बदलते.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>सर्व गेम, किंवा गेम लिंक पेस्ट करा</value>
+    <value>सर्व गेम, किंवा एक शोधा</value>
   </data>
 </root>

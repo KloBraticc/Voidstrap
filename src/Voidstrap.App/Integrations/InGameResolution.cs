@@ -83,10 +83,9 @@ internal static class InGameResolution
 
     private static bool Matches(AppSettings settings, long placeId, long universeId)
     {
-        if (!settings.UsePlaceId)
+        if (!settings.UsePlaceId || !long.TryParse(settings.PlaceId, out long wantedPlace) || wantedPlace <= 0)
             return true;
-        return (long.TryParse(settings.PlaceId, out long wantedPlace) && wantedPlace == placeId)
-            || (settings.TargetUniverseId is > 0 && settings.TargetUniverseId == universeId);
+        return wantedPlace == placeId || (settings.TargetUniverseId is > 0 && settings.TargetUniverseId == universeId);
     }
 
     private static bool SameSize(DisplayMode mode, int width, int height) => mode.Width == width && mode.Height == height;

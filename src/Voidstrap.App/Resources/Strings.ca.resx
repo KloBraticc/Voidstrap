@@ -10858,6 +10858,6 @@ Vols activar RiShade?</value>
     <value>Canvia la resolució de la pantalla on hi ha Roblox mentre jugueu i la restableix quan sortiu.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Tots els jocs, o enganxeu l'enllaç d'un joc</value>
+    <value>Tots els jocs, o cerqueu-ne un</value>
   </data>
 </root>

@@ -10859,6 +10859,6 @@ Iespējot RiShade?</value>
     <value>Kamēr spēlējat, maina tā ekrāna izšķirtspēju, kurā ir Roblox, un atjauno to, kad aizejat.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Visas spēles, vai ielīmējiet spēles saiti</value>
+    <value>Visas spēles, vai meklējiet vienu</value>
   </data>
 </root>

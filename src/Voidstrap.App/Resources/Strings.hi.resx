@@ -10859,6 +10859,6 @@ RiShade चालू करें?</value>
     <value>जब आप खेलते हैं तो Roblox जिस स्क्रीन पर है उसका रिज़ॉल्यूशन बदलता है, फिर आपके बाहर निकलने पर उसे वापस कर देता है।</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>सभी गेम, या किसी गेम का लिंक पेस्ट करें</value>
+    <value>सभी गेम, या कोई एक खोजें</value>
   </data>
 </root>

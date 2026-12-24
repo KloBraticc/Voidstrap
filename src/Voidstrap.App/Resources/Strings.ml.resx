@@ -10859,6 +10859,6 @@ RiShade ഓണാക്കണോ?</value>
     <value>നിങ്ങൾ കളിക്കുമ്പോൾ Roblox ഉള്ള സ്ക്രീനിന്റെ റെസല്യൂഷൻ മാറ്റുന്നു, നിങ്ങൾ പോകുമ്പോൾ അത് തിരികെ മാറ്റുന്നു.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>എല്ലാ ഗെയിമുകളും, അല്ലെങ്കിൽ ഒരു ഗെയിം ലിങ്ക് ഒട്ടിക്കുക</value>
+    <value>എല്ലാ ഗെയിമുകളും, അല്ലെങ്കിൽ ഒന്ന് തിരയുക</value>
   </data>
 </root>

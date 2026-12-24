@@ -11165,6 +11165,6 @@ Włączyć RiShade?</value>
     <value>Zmienia rozdzielczość ekranu, na którym jest Roblox, gdy grasz, a po wyjściu przywraca poprzednią.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Wszystkie gry, lub wklej link do gry</value>
+    <value>Wszystkie gry, lub wyszukaj jedną</value>
   </data>
 </root>

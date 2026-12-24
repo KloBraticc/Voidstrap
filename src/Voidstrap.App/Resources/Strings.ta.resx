@@ -10858,6 +10858,6 @@ RiShade-ஐ இயக்கவா?</value>
     <value>நீங்கள் விளையாடும்போது Roblox உள்ள திரையின் தெளிவுத்திறனை மாற்றி, நீங்கள் வெளியேறும்போது அதை மீட்டமைக்கும்.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>எல்லா விளையாட்டுகளும், அல்லது விளையாட்டு இணைப்பை ஒட்டவும்</value>
+    <value>எல்லா விளையாட்டுகளும், அல்லது ஒன்றைத் தேடவும்</value>
   </data>
 </root>

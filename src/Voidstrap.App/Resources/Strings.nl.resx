@@ -11165,6 +11165,6 @@ RiShade inschakelen?</value>
     <value>Verandert de resolutie van het scherm waarop Roblox staat terwijl je speelt en zet die terug wanneer je weggaat.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Alle games, of plak een spelkoppeling</value>
+    <value>Alle games, of zoek er een</value>
   </data>
 </root>

@@ -10860,6 +10860,6 @@ RiShade aktiv edilsin?</value>
     <value>Oynadığınız zaman Roblox olan ekranın rezolyusiyasını dəyişir, ayrıldığınız zaman isə geri qaytarır.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Bütün oyunlar və ya oyun linkini yapışdırın</value>
+    <value>Bütün oyunlar və ya birini axtarın</value>
   </data>
 </root>

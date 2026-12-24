@@ -10858,6 +10858,6 @@ Ekzemplo:
     <value>Ŝanĝas la distingivon de la ekrano, sur kiu estas Roblox, dum vi ludas, kaj restarigas ĝin kiam vi foriras.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Ĉiuj ludoj, aŭ algluu ligilon de ludo</value>
+    <value>Ĉiuj ludoj, aŭ serĉu unu</value>
   </data>
 </root>

@@ -10858,6 +10858,6 @@ Galluogi RiShade?</value>
     <value>Yn newid cydraniad y sgrin y mae Roblox arni tra byddwch chi'n chwarae, yna'n ei newid yn ôl pan fyddwch chi'n gadael.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Pob gêm, neu gludwch ddolen gêm</value>
+    <value>Pob gêm, neu chwiliwch am un</value>
   </data>
 </root>

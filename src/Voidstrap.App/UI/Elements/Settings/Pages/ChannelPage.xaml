@@ -108,10 +108,7 @@
               <controls:OptionControl Header="{resources:Loc Ui_Channel_ResolutionChangerInGame}" Description="{resources:Loc Ui_Channel_InGameResolution_Description}">
                 <StackPanel Width="280">
                   <ComboBox DisplayMemberPath="Name" AutomationProperties.Name="{resources:Loc Ui_Channel_ResolutionChangerInGame}" ItemsSource="{Binding InGameResolutions}" SelectedItem="{Binding InGameResolution, Mode=TwoWay}" />
-                  <StackPanel Visibility="{Binding InGameResolutionEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <ui:TextBox Margin="0,8,0,0" ClearButtonEnabled="True" AutomationProperties.Name="{resources:Loc Ui_Channel_InGameResolution_Game}" PlaceholderText="{resources:Loc Ui_Channel_InGameResolution_Game}" Text="{Binding InGameResolutionGame, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock Margin="2,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding InGameResolutionStatus}" Visibility="{Binding HasInGameResolutionStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                  </StackPanel>
+                  <controls:GameSearchBox Margin="0,8,0,0" PlaceholderText="{resources:Loc Ui_Channel_InGameResolution_Game}" SelectedGame="{Binding InGameResolutionGame, Mode=TwoWay}" Visibility="{Binding InGameResolutionEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </StackPanel>
               </controls:OptionControl>
             </StackPanel>

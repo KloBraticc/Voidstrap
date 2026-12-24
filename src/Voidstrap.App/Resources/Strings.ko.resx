@@ -11165,6 +11165,6 @@ RiShade를 사용하시겠습니까?</value>
     <value>플레이하는 동안 Roblox가 있는 화면의 해상도를 바꾸고, 나가면 원래대로 되돌립니다.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>모든 게임, 또는 게임 링크 붙여넣기</value>
+    <value>모든 게임, 또는 게임 검색</value>
   </data>
 </root>

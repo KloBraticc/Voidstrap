@@ -10860,6 +10860,6 @@ RiShade yoqilsinmi?</value>
     <value>O‘ynayotganingizda Roblox turgan ekran ruxsatini o‘zgartiradi, chiqqaningizda esa qaytaradi.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Barcha o‘yinlar, yoki o‘yin havolasini joylang</value>
+    <value>Barcha o‘yinlar, yoki birini qidiring</value>
   </data>
 </root>

@@ -11165,6 +11165,6 @@ RiShade を有効にしますか?</value>
     <value>プレイ中は Roblox が表示されている画面の解像度を変更し、退出すると元に戻します。</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>すべてのゲーム、またはゲームリンクを貼り付け</value>
+    <value>すべてのゲーム、またはゲームを検索</value>
   </data>
 </root>

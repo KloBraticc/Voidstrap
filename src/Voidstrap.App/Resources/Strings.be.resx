@@ -10858,6 +10858,6 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Змяняе раздзяленне экрана, на якім адкрыты Roblox, пакуль вы гуляеце, і вяртае яго назад, калі вы выходзіце.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Усе гульні, або ўстаўце спасылку на гульню</value>
+    <value>Усе гульні, або знайдзіце адну</value>
   </data>
 </root>

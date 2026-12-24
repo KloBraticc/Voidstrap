@@ -11165,6 +11165,6 @@ Ativar o RiShade?</value>
     <value>Muda a resolução da tela em que o Roblox está enquanto você joga e a restaura quando você sai.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Todos os jogos, ou cole o link de um jogo</value>
+    <value>Todos os jogos, ou pesquise um</value>
   </data>
 </root>

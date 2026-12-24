@@ -10858,6 +10858,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
     <value>మీరు ఆడుతున్నప్పుడు Roblox ఉన్న స్క్రీన్ రిజల్యూషన్‌ను మారుస్తుంది, మీరు నిష్క్రమించినప్పుడు దాన్ని తిరిగి మారుస్తుంది.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>అన్ని గేమ్‌లు, లేదా గేమ్ లింక్‌ను అతికించండి</value>
+    <value>అన్ని గేమ్‌లు, లేదా ఒకదాన్ని వెతకండి</value>
   </data>
 </root>

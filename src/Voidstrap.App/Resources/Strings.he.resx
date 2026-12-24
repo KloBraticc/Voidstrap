@@ -10853,6 +10853,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>משנה את הרזולוציה של המסך שבו Roblox נמצא בזמן שאתה משחק, ומחזיר אותה כשאתה יוצא.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>כל המשחקים, או הדבק קישור למשחק</value>
+    <value>כל המשחקים, או חפש משחק</value>
   </data>
 </root>

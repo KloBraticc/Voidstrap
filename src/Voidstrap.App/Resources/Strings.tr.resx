@@ -11164,6 +11164,6 @@ RiShade etkinleştirilsin mi?</value>
     <value>Siz oynarken Roblox'un bulunduğu ekranın çözünürlüğünü değiştirir, ayrıldığınızda geri alır.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Tüm oyunlar veya bir oyun bağlantısı yapıştırın</value>
+    <value>Tüm oyunlar veya bir oyun arayın</value>
   </data>
 </root>

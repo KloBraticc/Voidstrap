@@ -11163,6 +11163,6 @@ I-enable ang RiShade?</value>
     <value>Binabago ang resolution ng screen kung nasaan ang Roblox habang naglalaro ka, at ibinabalik ito kapag umalis ka.</value>
   </data>
   <data name="Ui.Channel.InGameResolution.Game" xml:space="preserve">
-    <value>Lahat ng laro, o mag-paste ng link ng laro</value>
+    <value>Lahat ng laro, o maghanap ng isa</value>
   </data>
 </root>
