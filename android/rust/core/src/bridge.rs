@@ -161,7 +161,7 @@ fn feed_call(op: &str, a: &Value) -> Result<Value, Error> {
             v(games.iter().map(feed::Game::to_json).collect::<Vec<_>>())
         }
         "events" => v(feed::events(&client, &cache, &list("games").iter().map(feed::Game::from).collect::<Vec<_>>(), java::now_ms())),
-        "passes" => v(feed::passes(&client, &cache, n(a, "universe"))),
+        "passes" => feed::passes(&client, &cache, n(a, "universe")),
         "joins" => {
             let text = std::fs::read(s(a, "path")).map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
             v(feed::joins(&text).into_iter().map(|(t, p)| json!([t, p])).collect::<Vec<_>>())
