@@ -165,7 +165,7 @@ public static class LinuxSharedGpuDevice
 		StaticMembers
 	);
 
-	private static readonly MethodInfo? HostConsumeRenderMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
+	internal static readonly MethodInfo? HostConsumeRenderMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
 		"ConsumeScheduledRenderRequest",
 		InstanceMembers
 	);
@@ -238,6 +238,8 @@ public static class LinuxSharedGpuDevice
 		AttachDiagnostics();
 		if (OperatingSystem.IsMacOS())
 			InstallCoveredWindowGate();
+		else
+			LinuxWaylandGate.Install();
 		_shareDevice =
 			Environment.GetEnvironmentVariable("VOIDSTRAP_SHARED_GPU_DEVICE") != "0"
 			&& SharedContextProperty is not null

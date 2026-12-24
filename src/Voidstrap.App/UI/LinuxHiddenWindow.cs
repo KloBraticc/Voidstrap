@@ -27,6 +27,7 @@ internal static class LinuxHiddenWindow
             return;
         }
 
+        LinuxWaylandGate.KeepBlank(window);
         _ = TryHide(window, title);
         Watch(window, title, keepChecking: true);
     }
