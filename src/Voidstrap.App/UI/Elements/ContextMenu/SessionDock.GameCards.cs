@@ -585,7 +585,7 @@ public partial class SessionDock
         if (_closed)
             return;
         bool covered = _screenDragDimOverride || _islandExpanded || _launchingDeckGame || PopoutOpen
-            || _panels.Values.Any(panel => panel.IsVisible)
+            || _panels.Values.Any(panel => panel.IsRequested && panel.IsVisible)
             || (_deckOpening && HasOpeningPanel());
         SetDeckVisibility(App.Settings.Prop.SessionDockGameCards && _opened && IsVisible && !covered, true);
     }
