@@ -10,6 +10,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
     {
         private const double StackedLinksWidth = 500;
 
+        private const double StackedHeaderWidth = 540;
+
+        private const double StackedStatsWidth = 300;
+
+        private const double ContinueCardWidth = 270;
+
         private const double OutfitTileWidth = 124;
 
         private readonly AccountsViewModel _viewModel;
@@ -89,6 +95,20 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             bool stacked = e.NewSize.Width < StackedLinksWidth;
             LinksGrid.Rows = stacked ? 0 : 1;
             LinksGrid.Columns = stacked ? 1 : 0;
+        }
+
+        private void AccountHeader_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            bool stacked = e.NewSize.Width < StackedHeaderWidth;
+            System.Windows.Controls.Grid.SetRow(ContinueCard, stacked ? 1 : 0);
+            System.Windows.Controls.Grid.SetColumn(ContinueCard, stacked ? 0 : 1);
+            ContinueCard.Width = stacked ? double.NaN : ContinueCardWidth;
+            ContinueCard.Margin = stacked ? new Thickness(0, 10, 0, 0) : new Thickness(10, 0, 0, 0);
+        }
+
+        private void StatsGrid_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            StatsGrid.Rows = e.NewSize.Width < StackedStatsWidth ? 2 : 1;
         }
 
         private void Outfits_SizeChanged(object sender, SizeChangedEventArgs e)
