@@ -351,6 +351,7 @@ public partial class SessionDock
             BindDeckText(button, ToolTipProperty, nameof(Strings.Ui_Nav_News));
         AutomationProperties.SetName(button, name);
         button.Click += ExperienceCard_Click;
+        button.MouseEnter += ExperienceCard_MouseEnter;
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             ToolTipService.SetBetweenShowDelay(button, 0);
@@ -358,7 +359,6 @@ public partial class SessionDock
         }
         else
         {
-            button.MouseEnter += ExperienceCard_MouseEnter;
             button.MouseLeave += ExperienceCard_MouseLeave;
         }
         button.IsKeyboardFocusWithinChanged += ExperienceCardFocusChanged;
