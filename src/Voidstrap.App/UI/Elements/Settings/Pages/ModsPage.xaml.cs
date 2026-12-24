@@ -26,8 +26,6 @@ public partial class ModsPage : UiPage
 
     private ModsViewModel ViewModel;
 
-    private readonly System.Windows.Threading.DispatcherTimer _fgWarningTimer;
-
     private Point _managedModDragStart;
 
     private ManagedModItem? _managedModDragItem;
@@ -43,7 +41,6 @@ public partial class ModsPage : UiPage
         ViewModel = new ModsViewModel();
         base.DataContext = ViewModel;
         InitializeComponent();
-        _fgWarningTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2.0) };
         base.Loaded += ModsPage_Loaded;
         base.Unloaded += ModsPage_Unloaded;
     }
@@ -86,7 +83,6 @@ public partial class ModsPage : UiPage
                 if (MyModsTab.Visibility == Visibility.Visible)
                     ModsTabs.SelectedItem = MyModsTab;
             }
-            ViewModel.RefreshFrameGenWarning();
             ViewModel.CommunityMods.ManagedModsChanged -= OnCommunityModInstalled;
             ViewModel.CommunityMods.ManagedModsChanged += OnCommunityModInstalled;
             ViewModel.PropertyChanged -= OnModsPropertyChanged;
@@ -101,9 +97,6 @@ public partial class ModsPage : UiPage
             PublishPresence();
             ViewModel.ModPackViewRequested -= OnModPackViewRequested;
             ViewModel.ModPackViewRequested += OnModPackViewRequested;
-            _fgWarningTimer.Tick -= FgWarningTimer_Tick;
-            _fgWarningTimer.Tick += FgWarningTimer_Tick;
-            _fgWarningTimer.Start();
             if (SettingsSubPages.Pending is Type pendingSubPage && SettingsSubPages.HostOf(pendingSubPage) == typeof(ModsPage))
                 OpenSubPage(pendingSubPage);
             await ViewModel.InitializeAsync();
@@ -126,8 +119,6 @@ public partial class ModsPage : UiPage
         _previewCancellation = null;
         previewCancellation?.Cancel();
         previewCancellation?.Dispose();
-        _fgWarningTimer.Stop();
-        _fgWarningTimer.Tick -= FgWarningTimer_Tick;
         ViewModel.CommunityMods.ManagedModsChanged -= OnCommunityModInstalled;
         ViewModel.PropertyChanged -= OnModsPropertyChanged;
         Wpf.Ui.Controls.Breadcrumb.RemoveBackRequestedHandler(this, OnBreadcrumbBack);
@@ -222,11 +213,6 @@ public partial class ModsPage : UiPage
     private void OnCommunityModInstalled(object? sender, EventArgs e)
     {
         ViewModel.RefreshManagedModsCommand.Execute(null);
-    }
-
-    private void FgWarningTimer_Tick(object? sender, EventArgs e)
-    {
-        ViewModel.RefreshFrameGenWarning();
     }
 
     private async void ModGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)

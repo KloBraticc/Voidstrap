@@ -3106,20 +3106,17 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 înseamnă Normal, 200 Extrem, iar maximul este 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Generare de cadre V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Generare de cadre V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Adaugă cadre generate între cele reale. Adaugă o mică întârziere la comenzi.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Adaugă cadre generate între cele reale. Adaugă o mică întârziere la comenzi. Se întrerupe cât timp Roblox rulează deja la fel de repede ca ecranul tău.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Afișează cadrele generate</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Arată câte cadre sunt generate.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Repară limita de cadre</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Daltonism</value>
@@ -5197,9 +5194,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Notificări terțe</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Acest software conține cod sursă oferit de NVIDIA Corporation. Generarea de cadre folosește biblioteca FRUC din NVIDIA Optical Flow SDK pe plăcile video NVIDIA compatibile.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Opțiunea de bară superioară clasică recreează două moduri ale comunității. Grafica și comportamentul barei superioare și meniului de joc din 2014 până în 2015 provin din "2014 2015 Topbar and Menu (Improvised GUI)" de HockuTM. Ascunderea barei moderne folosește "NoGuiRBX, Hide TopBar!" de Einshine. Ambele sunt folosite cu mulțumiri conform termenilor Creative Commons BY NC ND 4.0, fișierele lor sunt descărcate direct de pe GameBanana în loc să fie incluse, iar niciun autor nu este afiliat cu Voidstrap.</value>
   </data>
@@ -5253,9 +5247,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Suprapunere cadre generate</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Comparație pe ecran împărțit</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Temperatura culorii</value>

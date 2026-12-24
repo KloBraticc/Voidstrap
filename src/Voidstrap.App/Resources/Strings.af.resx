@@ -2902,20 +2902,17 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 is Normaal, 200 is Ekstreem, en dit gaan tot 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Raamgenerasie V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Raamgenerasie V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Voeg gegenereerde rame tussen regte by. Voeg 'n bietjie invoervertraging by.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Voeg gegenereerde rame tussen regte by. Voeg 'n bietjie invoervertraging by. Onderbreek terwyl Roblox reeds so vinnig soos jou skerm loop.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Wys gegenereerde rame</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Wys hoeveel rame gegenereer word.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Maak raamdop vas</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Kleurblindheid</value>
@@ -5044,9 +5041,6 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Derdepartykennisgewings</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Hierdie sagteware bevat bronkode verskaf deur NVIDIA Corporation. Raamgenerering gebruik die NVIDIA Optical Flow SDK FRUC-biblioteek op ondersteunde NVIDIA GPU's.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Die klassieke topbalk opsie herbou twee gemeenskap mods. Die 2014 tot 2015 topbalk en speletjie spyskaart kunswerk en gedrag kom van "2014 2015 Topbar and Menu (Improvised GUI)" deur HockuTM. Om die moderne topbalk weg te steek, gebruik "NoGuiRBX, Hide TopBar!" deur Einshine. Albei word met dank gebruik onder hul Creative Commons BY NC ND 4.0-bepalings, hul lêers word direk vanaf GameBanana afgelaai eerder as gebundel, en nie een van die skrywers is verbonde aan Voidstrapnie.</value>
   </data>
@@ -5100,9 +5094,6 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Gegenereerde rame-oorleg</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Vergelyk gesplete skerm</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Kleur temperatuur</value>

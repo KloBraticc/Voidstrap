@@ -3124,20 +3124,17 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>A 100 Normál, a 200 Extrém, és legfeljebb 500 lehet.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Képkocka-generálás V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Képkocka-generálás V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Generált képkockákat szúr a valódiak közé. Kissé növeli a bemeneti késleltetést.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Generált képkockákat szúr a valódiak közé. Kissé növeli a bemeneti késleltetést. Szünetel, amíg a Roblox már olyan gyorsan fut, mint a képernyőd.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Generált képkockák megjelenítése</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Megmutatja, hány képkocka készül.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Képkockakorlát javítása</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Színtévesztés</value>
@@ -5215,9 +5212,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Harmadik féltől származó közlemények</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ez a szoftver az NVIDIA Corporation által biztosított forráskódot tartalmaz. A képkockagenerálás támogatott NVIDIA GPU-kon az NVIDIA Optical Flow SDK FRUC könyvtárát használja.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>A klasszikus felső sáv beállítás két közösségi modot épít újra. A 2014 és 2015 közötti felső sáv és játékmenü kinézete és működése a HockuTM által készített "2014 2015 Topbar and Menu (Improvised GUI)" modból származik. A modern felső sáv elrejtése az Einshine által készített "NoGuiRBX, Hide TopBar!" modot használja. Mindkettőt köszönettel használjuk a Creative Commons BY NC ND 4.0 feltételeik szerint, a fájlok közvetlenül a GameBananáról töltődnek le, nincsenek mellékelve, és egyik szerző sem áll kapcsolatban a Voidstrappal.</value>
   </data>
@@ -5271,9 +5265,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Generált képkockák átfedése</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Osztott képernyős összehasonlítás</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Színhőmérséklet</value>

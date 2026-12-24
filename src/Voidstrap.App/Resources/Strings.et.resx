@@ -2902,20 +2902,17 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 on tavaline, 200 on äärmuslik ja see ulatub 500-ni.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Raami genereerimine V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Raami genereerimine V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Lisab loodud kaadrid päris kaadrite vahele. Lisab väikese sisestusviivituse.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Lisab loodud kaadrid päris kaadrite vahele. Lisab väikese sisestusviivituse. Peatub, kui Roblox töötab juba sama kiiresti kui teie ekraan.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Kuva loodud raamid</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Näitab, kui palju kaadreid genereeritakse.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Kinnitage raami kate</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Värvipimedus</value>
@@ -5044,9 +5041,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Kolmandate isikute teatised</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>See tarkvara sisaldab lähtekoodi, mille pakub NVIDIA Corporation. Kaadri genereerimine kasutab toetatud NVIDIA GPU-del NVIDIA Optical Flow SDK FRUC teeki.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klassikaline ülemise riba valik taastab kaks kogukonna modifikatsiooni. 2014–2015 ülariba ja mängumenüü kujundus ja käitumine pärinevad HockuTM-i "2014 2015 Topbar and Menu (Improvised GUI)"-st. Moodsa ülemise riba peitmisel kasutatakse "NoGuiRBX, Hide TopBar!" autor Einshine. Mõlemat kasutatakse tänuga nende Creative Commons BY NC ND 4.0 tingimuste alusel, nende failid laaditakse alla otse GameBananast, mitte ei komplekti ja kumbki autor ei ole Voidstrap-ga seotud.</value>
   </data>
@@ -5100,9 +5094,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Loodud raamide ülekate</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Jagatud ekraani võrdlus</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Värvi temperatuur</value>

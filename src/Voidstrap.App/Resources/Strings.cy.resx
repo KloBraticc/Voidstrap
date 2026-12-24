@@ -2902,20 +2902,17 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>Mae 100 yn Normal, 200 yn Eithafol, ac mae'n mynd i fyny at 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Ffrâm cenhedlaeth V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Cynhyrchu fframiau V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Yn ychwanegu fframiau a gynhyrchir rhwng rhai go iawn. Yn ychwanegu ychydig o oedi mewnbwn.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Yn ychwanegu fframiau a gynhyrchir rhwng rhai go iawn. Yn ychwanegu ychydig o oedi mewnbwn. Mae'n oedi pan fydd Roblox eisoes yn rhedeg mor gyflym â'ch sgrin.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Dangos fframiau a gynhyrchir</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Yn dangos faint o fframiau sy'n cael eu cynhyrchu.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Atgyweiria cap ffrâm</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Dallineb lliw</value>
@@ -5044,9 +5041,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Hysbysiadau Trydydd Parti</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Mae'r feddalwedd hon yn cynnwys cod ffynhonnell a ddarperir gan NVIDIA Corporation. Mae cynhyrchu ffrâm yn defnyddio llyfrgell Llif Optegol SDK FRUC NVIDIA ar GPUs NVIDIA a gefnogir.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Mae'r opsiwn topbar clasurol yn ailadeiladu dau fodd cymunedol. Daw'r topbar 2014 i 2015 a gwaith celf bwydlen gêm ac ymddygiad o "2014 2015 Topbar a Dewislen (GUI Byrfyfyr)" gan HockuTM. Mae cuddio'r bar uchaf modern yn defnyddio "NoGuiRBX, Hide TopBar!" gan Einshine. Defnyddir y ddau gyda diolch o dan eu telerau Creative Commons BY NC ND 4.0, mae eu ffeiliau'n cael eu llwytho i lawr yn syth o GameBanana yn hytrach na'u bwndelu, ac nid yw'r naill awdur na'r llall yn gysylltiedig â Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Troshaen Fframiau a Gynhyrchwyd</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Sgrin Hollti Cymharu</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Tymheredd Lliw</value>

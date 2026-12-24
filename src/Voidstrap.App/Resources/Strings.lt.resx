@@ -3154,20 +3154,17 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 yra Įprastas, 200 yra Ekstremalus, o didžiausia vertė 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Kadrų generavimas V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Kadrų generavimas V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Prideda sugeneruotus kadrus tarp tikrųjų. Šiek tiek padidina įvesties delsą.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Prideda sugeneruotus kadrus tarp tikrųjų. Šiek tiek padidina įvesties delsą. Pristabdoma, kol Roblox jau veikia taip pat greitai kaip jūsų ekranas.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Rodyti sugeneruotus kadrus</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Rodo, kiek kadrų generuojama.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Pataisyti kadrų ribą</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Daltonizmas</value>
@@ -5245,9 +5242,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Trečiųjų šalių pranešimai</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Šioje programinėje įrangoje yra NVIDIA Corporation pateikto išeities kodo. Kadrų generavimas palaikomose NVIDIA GPU naudoja NVIDIA Optical Flow SDK FRUC biblioteką.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klasikinės viršutinės juostos parinktis atkuria du bendruomenės modus. 2014 2015 metų viršutinės juostos ir žaidimo meniu išvaizda bei elgsena paimta iš "2014 2015 Topbar and Menu (Improvised GUI)", kurį sukūrė HockuTM. Modernios juostos slėpimui naudojamas "NoGuiRBX, Hide TopBar!", kurį sukūrė Einshine. Abu naudojami su padėka pagal jų Creative Commons BY NC ND 4.0 sąlygas, jų failai atsisiunčiami tiesiai iš GameBanana, o ne pridedami, ir nė vienas autorius nėra susijęs su Voidstrap.</value>
   </data>
@@ -5301,9 +5295,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Sugeneruotų kadrų perdanga</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Padalyto ekrano palyginimas</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Spalvų temperatūra</value>

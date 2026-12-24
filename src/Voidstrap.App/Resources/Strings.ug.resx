@@ -2902,20 +2902,17 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 نورمال ، 200 چېكىدىن ئاشقان ، 500 گە يېتىدۇ.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>كاندۇك ئەۋلاد V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>رامكا ھاسىل قىلىش V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>ھەقىقىيلار ئارىسىدا ھاسىل قىلىنغان رامكىلارنى قوشىدۇ. ئازراق كىرگۈزۈشنى كېچىكتۈردى.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>ھەقىقىيلار ئارىسىدا ھاسىل قىلىنغان رامكىلارنى قوشىدۇ. ئازراق كىرگۈزۈشنى كېچىكتۈردى. Roblox ئاللىقاچان ئېكرانىڭىزدەك تېز ئىجرا بولۇۋاتقاندا ۋاقىتلىق توختايدۇ.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ھاسىل قىلىنغان رامكىلارنى كۆرسەت</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>قانچە رامكا ھاسىل قىلىنىدىغانلىقىنى كۆرسىتىدۇ.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>رامكا قالپىقىنى ئوڭشاڭ</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>رەڭ قارىغۇ</value>
@@ -5044,9 +5041,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ئۈچىنچى تەرەپ ئۇقتۇرۇشى</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>بۇ يۇمشاق دېتال NVIDIA شىركىتى تەمىنلىگەن مەنبە كودىنى ئۆز ئىچىگە ئالىدۇ. كاندۇك ئەۋلادلىرى قوللايدىغان NVIDIA GPU لاردا NVIDIA ئوپتىكىلىق ئېقىمى SDK FRUC كۈتۈپخانىسىنى ئىشلىتىدۇ.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>كلاسسىك توپ بالداق تاللىشى ئىككى مەھەللە ھالىتىنى قايتا قۇرۇپ چىقىدۇ. 2014-يىلدىن 2015-يىلغىچە بولغان ئۈستەل يۈزى ۋە ئويۇن تىزىملىكى سەنئەت ئەسەرلىرى ۋە ھەرىكەتلىرى HockuTM تەرىپىدىن يېزىلغان «2014 2015 Topbar ۋە تىزىملىك (Improvised GUI)» دىن كەلگەن. زامانىۋى ئۈستى بالداقنى يوشۇرۇشتا «NoGuiRBX ، TopBar نى يوشۇرۇش!» ئىشلىتىلىدۇ. by Einshine. ھەر ئىككىسى ئۆزلىرىنىڭ NC ND 4.0 ئاتالغۇسىدىكى ئىجادىي ئورتاقلىقى ئاستىدا مىننەتدارلىق بىلەن ئىشلىتىلىدۇ ، ئۇلارنىڭ ھۆججەتلىرى باغلانما ئەمەس بەلكى بىۋاسىتە GameBanana دىن چۈشۈرۈلىدۇ ، ھەر ئىككى ئاپتورنىڭ Voidstrapبىلەن مۇناسىۋىتى يوق.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ھاسىل قىلىنغان رامكا قاپلاش</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>ئېكراننى سېلىشتۇرۇش</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>رەڭ تېمپېراتۇرىسى</value>

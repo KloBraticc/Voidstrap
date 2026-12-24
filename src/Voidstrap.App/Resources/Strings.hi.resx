@@ -2902,20 +2902,17 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 सामान्य है, 200 चरम है, और यह 500 तक जाता है।</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>फ़्रेम जनरेशन V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>फ़्रेम जनरेशन V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>वास्तविक फ़्रेमों के बीच जेनरेट किए गए फ़्रेम जोड़ता है। थोड़ा इनपुट विलंब जोड़ता है.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>वास्तविक फ़्रेमों के बीच जेनरेट किए गए फ़्रेम जोड़ता है। थोड़ा इनपुट विलंब जोड़ता है. जब Roblox पहले से ही आपकी स्क्रीन जितना तेज़ चलता है, तो यह रुक जाता है।</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>जनरेट किए गए फ़्रेम दिखाएं</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>प्रदर्शित करता है कि कितने फ़्रेम तैयार किए जा रहे हैं।</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>फ़्रेम कैप ठीक करें</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>रंग अन्धता</value>
@@ -5044,9 +5041,6 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>तृतीय पक्ष नोटिस</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>इस सॉफ़्टवेयर में NVIDIA Corporation द्वारा प्रदान किया गया स्रोत कोड शामिल है। फ़्रेम जेनरेशन समर्थित NVIDIA GPU पर NVIDIA ऑप्टिकल फ्लो SDK FRUC लाइब्रेरी का उपयोग करता है।</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>क्लासिक टॉपबार विकल्प दो सामुदायिक मॉड का पुनर्निर्माण करता है। 2014 से 2015 टॉपबार और गेम मेनू कलाकृति और व्यवहार HockuTM द्वारा "2014 2015 टॉपबार और मेनू (इम्प्रोवाइज्ड जीयूआई)" से आते हैं। आधुनिक टॉपबार को छुपाने के लिए "NoGuiRBX, Hide TopBar!" का उपयोग किया जाता है। आइंशाइन द्वारा. दोनों का उपयोग उनके क्रिएटिव कॉमन्स BY NC ND 4.0 शर्तों के तहत धन्यवाद के साथ किया जाता है, उनकी फ़ाइलें बंडल के बजाय सीधे GameBanana से डाउनलोड की जाती हैं, और कोई भी लेखक Voidstrapसे संबद्ध नहीं है।</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>जेनरेटेड फ्रेम्स ओवरले</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>स्प्लिट स्क्रीन तुलना</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>रंग तापमान</value>

@@ -2902,20 +2902,17 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 គឺធម្មតា 200 គឺខ្លាំង ហើយវាឡើងដល់ 500។</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ជំនាន់ស៊ុម V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ការបង្កើតស៊ុម V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>បន្ថែមស៊ុមដែលបានបង្កើតរវាងធាតុពិត។ បន្ថែមការពន្យាពេលបញ្ចូលបន្តិច។</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>បន្ថែមស៊ុមដែលបានបង្កើតរវាងធាតុពិត។ បន្ថែមការពន្យាពេលបញ្ចូលបន្តិច។ ផ្អាកនៅពេល Roblox ដំណើរការលឿនស្មើអេក្រង់របស់អ្នករួចហើយ។</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>បង្ហាញស៊ុមដែលបានបង្កើត</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>បង្ហាញចំនួនស៊ុមដែលកំពុងត្រូវបានបង្កើត។</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ជួសជុលមួកស៊ុម</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>ពិការភ្នែកពណ៌</value>
@@ -5044,9 +5041,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>សេចក្តីជូនដំណឹងរបស់ភាគីទីបី</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>កម្មវិធីនេះមានកូដប្រភពដែលផ្តល់ដោយសាជីវកម្ម NVIDIA ។ ការបង្កើតស៊ុមប្រើប្រាស់បណ្ណាល័យ NVIDIA Optical Flow SDK FRUC នៅលើ NVIDIA GPUs ដែលគាំទ្រ។</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ជម្រើស topbar បុរាណបង្កើត mods សហគមន៍ពីរឡើងវិញ។ របារកំពូល និងម៉ឺនុយហ្គេមឆ្នាំ 2014 ដល់ឆ្នាំ 2015 ការងារសិល្បៈ និងអាកប្បកិរិយាបានមកពី "2014 2015 Topbar and Menu (Improvised GUI)" ដោយ HockuTM ។ ការលាក់របារកំពូលទំនើបប្រើ "NoGuiRBX, Hide TopBar!" ដោយ Einshine ។ ទាំងពីរត្រូវបានប្រើដោយអរគុណក្រោមលក្ខខណ្ឌ Creative Commons BY NC ND 4.0 ឯកសាររបស់ពួកគេត្រូវបានទាញយកដោយផ្ទាល់ពី GameBanana ជាជាងបាច់ ហើយអ្នកនិពន្ធទាំងពីរមិនមានទំនាក់ទំនងជាមួយ Voidstrapទេ។</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>បង្កើតស៊ុមត្រួតលើគ្នា។</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>បំបែកអេក្រង់ប្រៀបធៀប</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>សីតុណ្ហភាពពណ៌</value>

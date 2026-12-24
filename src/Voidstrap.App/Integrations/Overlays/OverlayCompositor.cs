@@ -1,9 +1,5 @@
-using System;
-using System.Diagnostics;
-using System.IO;
 using System.Numerics;
 using System.Runtime.InteropServices;
-using System.Threading;
 using Voidstrap.Integrations.AntiAliasing;
 using Voidstrap.Integrations.FrameGeneration;
 using Voidstrap.Integrations.MotionBlur;
@@ -24,44 +20,27 @@ namespace Voidstrap.Integrations.Overlays
         private const string ClassName = "VoidstrapOverlayCompositor";
         private const string CaptureWindowName = "Voidstrap Game Output";
         private const string LOG_IDENT = "Overlays";
-        private const uint CreateWaitableTimerHighResolution = 2;
-        private const uint TimerAllAccess = 0x1F0003;
-
-        [LibraryImport("kernel32.dll", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
-        private static partial IntPtr CreateWaitableTimerExW(IntPtr timerAttributes, string? timerName, uint flags, uint desiredAccess);
-
-        [LibraryImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static partial bool SetWaitableTimer(
-            IntPtr timer,
-            ref long dueTime,
-            int period,
-            IntPtr completionRoutine,
-            IntPtr argument,
-            [MarshalAs(UnmanagedType.Bool)] bool resume
-        );
-
-        [LibraryImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static partial bool CloseHandle(IntPtr handle);
+        private const int HudX = 18;
+        private const int HudY = 120;
+        private const int BackBuffers = 3;
+        private const long HomepageMediaProbeIntervalMs = 1000;
+        private const double OverlayRefreshIntervalMs = 250.0;
 
         private Interop.WndProcDelegate? _wndProc;
         private IntPtr _hwnd;
         private ushort _classAtom;
         private IntPtr _hInstance;
+        private bool _outputShown;
+        private bool _displayChanged;
 
         private ID3D11Device? _device;
         private ID3D11DeviceContext? _context;
         private IDXGIFactory2? _factory;
-        private IDXGISwapChain1? _swapChain;
-        private IDXGISwapChain2? _swapChain2;
-        private ID3D11RenderTargetView? _backBufferRtv;
+        private OutputImage? _output;
+        private OutputImage? _onScreen;
         private IDCompositionDevice? _dcompDevice;
         private IDCompositionTarget? _dcompTarget;
         private IDCompositionVisual? _dcompVisual;
-        private IntPtr _frameLatencyHandle;
-        private IntPtr _paceTimer;
-        private SwapChainFlags _swapChainFlags;
 
         private IDXGIOutputDuplication? _duplication;
         private RiShadeWgc? _wgc;
@@ -77,325 +56,105 @@ namespace Voidstrap.Integrations.Overlays
         private int _stableCaptureFrames;
         private long _captureUnstableSinceMs;
         private long _lastRecreateMs;
+        private double _windowCaptureRetryAtMs;
+        private double _captureRestartAllowedAtMs;
+        private bool _firstCaptureLogged;
+        private bool? _recordingVisible;
+        private double _captureSrcMs;
+        private long _lastFreshTick;
+        private bool _stallHidden;
 
         private ID3D11VertexShader? _vs;
         private ID3D11PixelShader? _psPass;
         private ID3D11PixelShader? _psCropSrgb;
         private ID3D11PixelShader? _psOverlay;
         private ID3D11PixelShader? _psHomeBackground;
+        private ID3D11SamplerState? _sampler;
+        private ID3D11Buffer? _cbuffer;
+        private ID3D11BlendState? _hudBlend;
+
         private HomepageBackgroundMedia? _homepageMedia;
         private HomepageVideoDecoder? _homepageVideo;
         private string _homepageMediaPath = "";
         private string _homepageMediaRequestedPath = "";
         private string _homepageMediaResolvedPath = "";
         private long _homepageMediaProbeMs;
-        private const long HomepageMediaProbeIntervalMs = 1000;
         private ID3D11Texture2D? _homepageMediaTexture;
         private ID3D11ShaderResourceView? _homepageMediaSrv;
         private int _homepageMediaWidth;
         private int _homepageMediaHeight;
         private long _homepageMediaVersion;
         private bool _homepageMediaUploaded;
-        private bool _homepageRepaintDue = true;
+        private volatile bool _homepageRepaintDue = true;
         private double _homepageIdleNextMs;
-        private bool _rawValid;
-        private int _rawWidth;
-        private int _rawHeight;
-        private ID3D11SamplerState? _sampler;
-        private ID3D11Buffer? _cbuffer;
-        private ID3D11BlendState? _hudBlend;
-        private readonly OverlayHud _hud = new OverlayHud();
-        private readonly OverlayCrosshair _crosshair = new OverlayCrosshair();
-        private const double OverlayRefreshIntervalMs = 250.0;
-        private double _crosshairRefreshMs;
-        private double _statusRefreshMs;
-        private string _statusCachedText = "";
-        private bool _hudPainted;
-        private double _hudLastMs;
-        private bool _hudEnabled;
-        private long _hudRealBase;
-        private long _hudGenBase;
-        private ID3D11Texture2D? _backBufferTex;
-        private ID3D11Texture2D? _splitLeftTex;
-        private ID3D11ShaderResourceView? _splitLeftSrv;
-        private int _splitLeftW,
-            _splitLeftH;
-        private ID3D11Texture2D? _splitRightTex;
-        private ID3D11ShaderResourceView? _splitRightSrv;
-        private int _splitRightW,
-            _splitRightH;
-        private ID3D11Texture2D? _splitLineTex;
-        private ID3D11ShaderResourceView? _splitLineSrv;
-        private ID3D11Texture2D? _fgStatusTex;
-        private ID3D11ShaderResourceView? _fgStatusSrv;
-        private int _fgStatusW;
-        private int _fgStatusH;
-        private int _fgStatusWindowWidth;
-        private string _fgStatusText = "";
-        private readonly string[] _hudLabelsFour = ["FPS", "Real", "Generated", "Engine"];
-        private readonly string[] _hudValuesFour = new string[4];
-        private readonly string[] _hudLabelsThree = ["FPS", "Real", "Generated"];
-        private readonly string[] _hudValuesThree = new string[3];
-        private const int HudX = 18;
-        private const int HudY = 120;
-        private bool _timerRaised;
 
-        private ID3D11Texture2D? _rawTex;
-        private ID3D11ShaderResourceView? _rawSrv;
-        private ID3D11RenderTargetView? _rawRtv;
-        private readonly ID3D11Texture2D?[] _stageTex = new ID3D11Texture2D?[2];
-        private readonly ID3D11ShaderResourceView?[] _stageSrv = new ID3D11ShaderResourceView?[2];
-        private readonly ID3D11RenderTargetView?[] _stageRtv = new ID3D11RenderTargetView?[2];
-        private ID3D11RenderTargetView? _stageRtvSrgb;
-        private readonly ID3D11Texture2D?[] _compTex = new ID3D11Texture2D?[2];
-        private readonly ID3D11ShaderResourceView?[] _compSrv = new ID3D11ShaderResourceView?[2];
-        private readonly ID3D11RenderTargetView?[] _compRtv = new ID3D11RenderTargetView?[2];
+        private readonly OverlayCrosshair _crosshair = new OverlayCrosshair();
+        private double _crosshairRefreshMs;
+
+        private readonly RenderImage?[] _stages = new RenderImage?[2];
+        private RenderImage? _raw;
+        private bool _rawValid;
         private Vector4 _dims;
 
         private readonly AntiAliasingOverlay _aa = new AntiAliasingOverlay();
         private readonly MotionBlurOverlay _motionBlur = new MotionBlurOverlay();
-        private readonly FrameGenPipeline _fg = new FrameGenPipeline();
         private bool _aaAttached;
         private bool _mbAttached;
+        private long _aaAttachRetryAt;
         private long _mbAttachRetryAt;
-        private bool _fgAttached;
-        private bool _fgJoinHeld;
-        private static long _fgHoldUntilTick;
-
-        public static void RequestFrameGenHold(int ms, string reason)
-        {
-            long until = Environment.TickCount64 + ms;
-            if (until > Volatile.Read(ref _fgHoldUntilTick))
-            {
-                Volatile.Write(ref _fgHoldUntilTick, until);
-                App.Logger.WriteLine(LOG_IDENT, $"Frame Generation turning off for {ms / 1000.0:0.#}s: {reason}");
-            }
-        }
-
-        private bool _pairStale;
-        private double _lastSlotMs;
-        private int _lastTotal;
-        private int _fillCount;
-        private double _lastFillLogSec;
-        private double _lastPairEndMs;
-
-        private NvFrucEngine? _fruc;
-        private bool _frucFailed;
-        private int _frucRetries;
-        private bool _frucLive;
-        private double _lastMultLogSec;
-
-        private int _cur;
-        private bool _hasPrev;
-        private PacerCadence _cadence = new() { ConsumeRatioEma = 1.0 };
-        private PacerAligner _aligner;
-        private ref double _emaIntervalMs => ref _cadence.EmaIntervalMs;
-        private double _freshCaptureMs;
-        private double _captureGapEma;
-        private uint _lastPresentStat;
-        private uint _lastRefreshStat;
-
-        private string DisplayedFramesNote(long presented)
-        {
-            try
-            {
-                if (_swapChain!.GetFrameStatistics(out var fs).Failure)
-                    return "";
-                uint presents = fs.PresentCount;
-                uint refreshes = fs.PresentRefreshCount;
-                string note = "";
-                if (_lastPresentStat != 0 && presents > _lastPresentStat && refreshes > _lastRefreshStat)
-                {
-                    long shown = presents - _lastPresentStat;
-                    long scanouts = refreshes - _lastRefreshStat;
-                    double perRefresh = (double)shown / scanouts;
-                    note =
-                        perRefresh > 1.08
-                            ? $", displayed present ratio {perRefresh:0.000}, {shown} presents over only {scanouts} scanouts, the extra ones are discarded"
-                            : $", displayed present ratio {perRefresh:0.000}, {shown} presents over {scanouts} scanouts";
-                }
-                _lastPresentStat = presents;
-                _lastRefreshStat = refreshes;
-                return note;
-            }
-            catch
-            {
-                return "";
-            }
-        }
-
-        private double _lastFreshPresentMs;
-        private long _lastFreshTick;
-        private bool _stallHidden;
-
-        private double _captureSrcMs;
-        private double _lastSrcMs;
-        private bool _srcWasCapture;
-        private double _paceAnchorMs;
-        private double _multErr;
-        private double _refreshHz = 60.0;
-        private int _lastLoggedMult = -1;
-        private ref int _dtCount => ref _cadence.Count;
-        private ref int _dtHead => ref _cadence.Head;
-        private ref int _dtOutlierRun => ref _cadence.OutlierRun;
-        private ref double _vbBaseMs => ref _aligner.VbBaseMs;
-        private ref double _vbPeriodMs => ref _aligner.VbPeriodMs;
-        private double _lastVbQuerySec;
-        private ref double _lastAlignedMs => ref _aligner.LastAlignedMs;
-        private double _presentWaitMs;
-        private long _presentWaitCount;
-        private int _fgFailures;
-        private bool _fgDisabledByError;
-        private const double HoldPresentIntervalMs = 200.0;
-        private const double FrameGenSettleSec = 8.0;
-        private const double CaptureLossRatio = 0.9;
-        private double _fgSettleUntilSec;
-        private double _holdNextPresentMs;
-        private int _lastDisplayBudget;
-        private int _lastGenCount;
-        private PacerQuality _quality = new()
-        {
-            FgQuality = 1,
-            AutoGeneratedLimit = AutoGeneratedCeiling,
-            SixLoadLimit = 5,
-        };
-        private ref int _fgQuality => ref _quality.FgQuality;
-        private int _effectiveFgQuality = 2;
-        private const int AutoGeneratedCeiling = 7;
-        private const double DropAfterSlotsBehind = 3.0;
-        private ref int _autoGeneratedLimit => ref _quality.AutoGeneratedLimit;
-        private ref double _sourceFpsPeak => ref _quality.SourceFpsPeak;
-        private ref double _sourceRegressedSinceSec => ref _quality.SourceRegressedSinceSec;
-        private bool _sourceRegressed
-        {
-            get => _quality.SourceRegressed != 0;
-            set => _quality.SourceRegressed = value ? 1 : 0;
-        }
-        private ref double _lastMissSec => ref _quality.LastMissSec;
-        private ref int _fgSixLoadLimit => ref _quality.SixLoadLimit;
-        private const int MinimumSixGeneratedLoad = 2;
-
-        private ThreadPriority _threadPriorityApplied = ThreadPriority.Normal;
-
-        private bool _threadPriorityLogged;
-        private ref double _fgQualityLastChangeSec => ref _quality.LastChangeSec;
-        private ref int _qualitySlotWindow => ref _quality.SlotWindow;
-        private ref int _qualityMissWindow => ref _quality.MissWindow;
-        private ref int _qualityStableSlots => ref _quality.StableSlots;
-        private ref double _captureBackpressureUntilSec => ref _quality.BackpressureUntilSec;
-        private ref long _missedSlotsTotal => ref _quality.MissedSlotsTotal;
-        private long _frucRequestedTotal;
-        private long _frucUsedTotal;
-        private long _lastCaptureDropCount;
-        private ref double _sourceIntervalMs => ref _cadence.SourceIntervalMs;
-        private ref double _consumeRatioEma => ref _cadence.ConsumeRatioEma;
-        private long _captureHealthDropBase;
-        private int _outputDeficitWindows;
-        private const double DeficitOutputRatio = 0.9;
-        private readonly double[] _paceErrorSamples = new double[2048];
-        private int _paceErrorHead;
-        private int _paceErrorCount;
-        private readonly double[] _captureAgeSamples = new double[2048];
-        private int _captureAgeHead;
-        private int _captureAgeCount;
-        private long _droppedAtLastLog;
-        private long _missedAtLastLog;
-        private long _frucRequestedAtLastLog;
-        private long _frucUsedAtLastLog;
-        private double _frucLastFedMs;
-        private double _poolWaitEma;
-        private double _poolWaitMs;
-        private PresentFlags _presentFlags = PresentFlags.None;
 
         private int _width;
         private int _height;
         private int _rectLeft;
         private int _rectTop;
+        private double _refreshHz = 60.0;
 
         private IntPtr _robloxHwnd;
         private bool _hiddenByFocus;
         private int _pendingW;
         private int _pendingH;
-        private long _realPresented;
-        private long _genPresented;
         private readonly Stopwatch _clock = Stopwatch.StartNew();
         private double _lastHwndResolve;
         private long _nextVisibilityCheckMs;
         private long _nextFollowMs;
+        private int _threadPriority;
+
+        private long _captured;
+        private long _presented;
+        private long _generated;
+        private long _capturedAtLastLog;
+        private long _presentedAtLastLog;
+        private long _generatedAtLastLog;
         private double _lastStatsLog;
-        private long _realAtLastLog;
-        private long _genAtLastLog;
-        private string _lastChainLog = "";
-        private bool _fgGenerating;
-        private bool _fgEverGenerated;
-        private int _fgResetCount;
-        private bool _firstCaptureLogged;
-        private bool? _recordingVisible;
-        private double _windowCaptureRetryAtMs;
-        private double _captureTargetFps;
-        private double _captureTargetUpdateAtMs;
-        private double _captureHealthWindowAtMs;
-        private int _captureHealthFrames;
-        private int _captureHealthFailures;
-        private double _captureRestartAllowedAtMs;
-        private int _activeFgMode = -1;
+        private string _chain = "";
+        private (bool, bool, bool) _loggedStages;
 
-        private static int InitialFrameGenQuality(int mode) => 1;
-
-        private static int InitialGeneratedLoadLimit(int mode) => mode == 5 ? MinimumSixGeneratedLoad : 5;
+        private double _lastSettingsCheckSec;
+        private DateTime _settingsFileTimeUtc;
+        private Task _settingsCheck = Task.CompletedTask;
 
         [LibraryImport("user32.dll")]
         private static partial uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
 
-        private static ProcessPriorityClass ReadRobloxPriority()
-        {
-            try
-            {
-                RobloxWindowRect rect = RobloxWindowTracker.Current;
-                if (rect.Hwnd == IntPtr.Zero)
-                    return ProcessPriorityClass.Normal;
-                GetWindowThreadProcessId(rect.Hwnd, out uint pid);
-                if (pid == 0)
-                    return ProcessPriorityClass.Normal;
-                using Process process = Process.GetProcessById((int)pid);
-                return process.PriorityClass;
-            }
-            catch
-            {
-                return ProcessPriorityClass.Normal;
-            }
-        }
+        private static double QpcMs => Stopwatch.GetTimestamp() * 1000.0 / Stopwatch.Frequency;
 
-        private void ApplyCompositorThreadPriority()
+        private void UpdateThreadPriority()
         {
-            ProcessPriorityClass roblox = ReadRobloxPriority();
-            bool robloxOutranksUs =
-                roblox == ProcessPriorityClass.AboveNormal
-                || roblox == ProcessPriorityClass.High
-                || roblox == ProcessPriorityClass.RealTime;
-
-            ThreadPriority desired = robloxOutranksUs || _fgAttached ? ThreadPriority.Normal : ThreadPriority.BelowNormal;
-            if (_threadPriorityApplied == desired && _threadPriorityLogged)
+            int priority =
+                _timeline.Generating ? CompositorPriority.TimeCritical
+                : OverlayHub.InGame ? CompositorPriority.Highest
+                : CompositorPriority.BelowNormal;
+            if (priority == _threadPriority)
                 return;
-
-            try
-            {
-                Thread.CurrentThread.Priority = desired;
-                _threadPriorityApplied = desired;
-                _threadPriorityLogged = true;
-                App.Logger.WriteLine(LOG_IDENT, $"Compositor thread priority set to {desired} because Roblox runs at {roblox}");
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Compositor thread priority could not be set: " + ex.Message);
-            }
+            _threadPriority = priority;
+            CompositorPriority.SetThread(priority);
         }
 
         public void Run(CancellationToken token)
         {
             try
             {
-                ApplyCompositorThreadPriority();
+                CompositorPriority.LeaveEfficiencyMode();
                 ResolveRobloxHwnd();
                 if (!TryGetRobloxRect(out var rect))
                 {
@@ -412,27 +171,20 @@ namespace Voidstrap.Integrations.Overlays
                 CreateDevice();
                 ProtectDevice();
                 ResolveRobloxHwnd();
-                _refreshHz = QueryRefreshHz();
+                RefreshDisplayRate();
                 CreateCapture();
                 CreateComposition();
                 CreatePipeline();
-                SyncFrameGenRuntimeServices();
 
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Compositor started. Anti Aliasing {AntiAliasingSettings.MethodNames[AntiAliasingSettings.MethodIndex]}, Frame Generation {FrameGenSettings.ModeNames[FrameGenSettings.ModeIndex]}, display {_refreshHz:0}Hz, Roblox FPS cap {RobloxFpsCap.Describe()}"
+                    $"Compositor started. Anti Aliasing {AntiAliasingSettings.MethodNames[AntiAliasingSettings.MethodIndex]}, Motion Blur {MotionBlurSettings.Describe()}, Frame Generation {(FrameGenSettings.Enabled ? "on" : "off")}, display {_refreshHz:0}Hz"
                 );
                 OverlayHub.SetCompositorLive(true);
-                if (!_presentTraceHeld)
-                {
-                    RobloxPresentTracer.Start();
-                    _presentTraceHeld = true;
-                }
 
-                var msg = default(Interop.MSG);
                 while (!token.IsCancellationRequested)
                 {
-                    while (Interop.PeekMessageW(out msg, IntPtr.Zero, 0, 0, Interop.PM_REMOVE))
+                    while (Interop.PeekMessageW(out Interop.MSG msg, IntPtr.Zero, 0, 0, Interop.PM_REMOVE))
                     {
                         Interop.TranslateMessage(ref msg);
                         Interop.DispatchMessageW(ref msg);
@@ -447,13 +199,9 @@ namespace Voidstrap.Integrations.Overlays
                     OverlayHub.CompositorHeartbeat();
                     if (OverlayHub.TakeCompositorStallHidden())
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "Compositor responded again, showing its window");
+                        App.Logger.WriteLine(LOG_IDENT, "Compositor responded again, its window returns with the next frame");
                         _lastFreshTick = Environment.TickCount64;
-                        if (!_hiddenByFocus && !_stallHidden)
-                        {
-                            Interop.ShowWindow(_hwnd, Interop.SW_SHOWNOACTIVATE);
-                            AssertZOrder();
-                        }
+                        HideOutput();
                     }
 
                     if (!OverlayHub.HomepageBackgroundActive)
@@ -470,9 +218,8 @@ namespace Voidstrap.Integrations.Overlays
 
                     FollowRoblox();
                     ReloadSettingsIfChanged();
-                    SyncFrameGenRuntimeServices();
+                    UpdateThreadPriority();
                     RenderFrame(token);
-                    UpdateHudIfDue();
                     LogStatsIfDue();
                 }
             }
@@ -486,18 +233,24 @@ namespace Voidstrap.Integrations.Overlays
             }
         }
 
+        private IntPtr WindowProcedure(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam)
+        {
+            const uint SetCursorMessage = 0x0020;
+            const uint DisplayChangeMessage = 0x007E;
+            if (message == SetCursorMessage)
+            {
+                Interop.SetCursor(Interop.LoadCursorW(IntPtr.Zero, (IntPtr)32512));
+                return 1;
+            }
+            if (message == DisplayChangeMessage)
+                _displayChanged = true;
+            return Interop.DefWindowProcW(hwnd, message, wParam, lParam);
+        }
+
         private void CreateWindow()
         {
             _hInstance = Interop.GetModuleHandleW(null);
-            _wndProc = (h, m, w, l) =>
-            {
-                if (m == 0x0020)
-                {
-                    Interop.SetCursor(Interop.LoadCursorW(IntPtr.Zero, (IntPtr)32512));
-                    return (IntPtr)1;
-                }
-                return Interop.DefWindowProcW(h, m, w, l);
-            };
+            _wndProc = WindowProcedure;
             IntPtr classNamePtr = Marshal.StringToHGlobalUni(ClassName);
             try
             {
@@ -533,7 +286,6 @@ namespace Voidstrap.Integrations.Overlays
                     IntPtr.Zero
                 );
                 OverlayHub.SetCompositorWindow(_hwnd);
-
                 Interop.SetLayeredWindowAttributes(_hwnd, 0, 255, Interop.LWA_ALPHA);
                 Interop.SetWindowPos(
                     _hwnd,
@@ -542,10 +294,8 @@ namespace Voidstrap.Integrations.Overlays
                     _rectTop,
                     _width,
                     _height,
-                    Interop.SWP_NOACTIVATE | Interop.SWP_SHOWWINDOW
+                    Interop.SWP_NOACTIVATE
                 );
-                Interop.ShowWindow(_hwnd, Interop.SW_SHOWNOACTIVATE);
-                OverlayDiagnostics.RaiseOverlayWindows();
                 App.Logger.WriteLine(LOG_IDENT, "Compositor window created, click through");
             }
             finally
@@ -554,8 +304,10 @@ namespace Voidstrap.Integrations.Overlays
             }
         }
 
-        private static readonly FeatureLevel[] _featureLevels = new[] { FeatureLevel.Level_11_1, FeatureLevel.Level_11_0 };
+        private const DeviceCreationFlags DeviceFlags =
+            DeviceCreationFlags.BgraSupport | DeviceCreationFlags.PreventInternalThreadingOptimizations;
 
+        private static readonly FeatureLevel[] _featureLevels = new[] { FeatureLevel.Level_11_1, FeatureLevel.Level_11_0 };
 
         private void CreateDevice()
         {
@@ -716,7 +468,7 @@ namespace Voidstrap.Integrations.Overlays
                 using IDXGIDevice dxgiDevice = _device!.QueryInterface<IDXGIDevice>();
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    dxgiDevice.SetGPUThreadPriority(7).Success
+                    CompositorPriority.SetGpu(true) & dxgiDevice.SetGPUThreadPriority(7).Success
                         ? "Compositor GPU priority raised so Roblox rendering cannot starve the overlay"
                         : "Compositor GPU priority could not be raised, Windows did not allow it"
                 );
@@ -732,7 +484,7 @@ namespace Voidstrap.Integrations.Overlays
             SharpGen.Runtime.Result result = D3D11.D3D11CreateDevice(
                 adapter,
                 driverType,
-                DeviceCreationFlags.BgraSupport | DeviceCreationFlags.VideoSupport,
+                DeviceFlags | DeviceCreationFlags.VideoSupport,
                 _featureLevels,
                 out _device,
                 out _context
@@ -741,7 +493,7 @@ namespace Voidstrap.Integrations.Overlays
                 return result;
             _context?.Dispose();
             _device?.Dispose();
-            return D3D11.D3D11CreateDevice(adapter, driverType, DeviceCreationFlags.BgraSupport, _featureLevels, out _device, out _context);
+            return D3D11.D3D11CreateDevice(adapter, driverType, DeviceFlags, _featureLevels, out _device, out _context);
         }
 
         private void CreateCapture()
@@ -749,7 +501,7 @@ namespace Voidstrap.Integrations.Overlays
             if (_robloxHwnd == IntPtr.Zero || !Interop.IsWindow(_robloxHwnd))
                 ResolveRobloxHwnd();
 
-            _wgc = _robloxHwnd != IntPtr.Zero ? RiShadeWgc.TryCreate(_device!, _robloxHwnd, CaptureTargetFps()) : null;
+            _wgc = _robloxHwnd != IntPtr.Zero ? RiShadeWgc.TryCreate(_device!, _robloxHwnd) : null;
             _wgcHwnd = _wgc != null ? _robloxHwnd : IntPtr.Zero;
             if (_wgc == null && _robloxHwnd != IntPtr.Zero)
                 App.Logger.WriteLine(
@@ -790,135 +542,72 @@ namespace Voidstrap.Integrations.Overlays
 
         private void CreateComposition()
         {
-            _swapChainFlags = SwapChainFlags.FrameLatencyWaitableObject;
-            var swapDesc = new SwapChainDescription1
-            {
-                Width = (uint)_width,
-                Height = (uint)_height,
-                Format = Format.B8G8R8A8_UNorm,
-                Stereo = false,
-                SampleDescription = new SampleDescription(1, 0),
-                BufferUsage = Usage.RenderTargetOutput,
-                BufferCount = 4,
-                Scaling = Scaling.Stretch,
-                SwapEffect = SwapEffect.FlipDiscard,
-                AlphaMode = Vortice.DXGI.AlphaMode.Ignore,
-                Flags = _swapChainFlags,
-            };
-
-            try
-            {
-                _swapChain = _factory!.CreateSwapChainForComposition(_device!, swapDesc, null);
-            }
-            catch (Exception ex)
-            {
-                _swapChainFlags = SwapChainFlags.None;
-                swapDesc.Flags = _swapChainFlags;
-                _swapChain = _factory!.CreateSwapChainForComposition(_device!, swapDesc, null);
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "Frame latency waitable swapchain unavailable, using the standard composition queue: " + ex.Message
-                );
-            }
-            CreateBackBufferRtv();
-            if ((_swapChainFlags & SwapChainFlags.FrameLatencyWaitableObject) != 0)
-            {
-                try
-                {
-                    _swapChain2 = _swapChain.QueryInterfaceOrNull<IDXGISwapChain2>();
-                    if (_swapChain2 != null)
-                    {
-                        uint latency = FrameGenSettings.ModeIndex > 0 ? 3u : 1u;
-                        _swapChain2.MaximumFrameLatency = latency;
-                        _frameLatencyHandle = _swapChain2.FrameLatencyWaitableObject;
-                        App.Logger.WriteLine(LOG_IDENT, $"Present queue depth {latency}");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "Frame latency synchronization unavailable, continuing with queue depth one: " + ex.Message
-                    );
-                }
-            }
-            if (_frameLatencyHandle == IntPtr.Zero)
-                RaiseFrameLatencyLimit(1);
-            _paceTimer = CreateWaitableTimerExW(IntPtr.Zero, null, CreateWaitableTimerHighResolution, TimerAllAccess);
-            if (_paceTimer == IntPtr.Zero)
-                _paceTimer = CreateWaitableTimerExW(IntPtr.Zero, null, 0, TimerAllAccess);
-
+            _output = CreateOutput(BackBuffers);
             using var dxgiDevice = _device!.QueryInterface<IDXGIDevice>();
             _dcompDevice = DCompApi.DCompositionCreateDevice<IDCompositionDevice>(dxgiDevice);
             _dcompDevice.CreateTargetForHwnd(_hwnd, true, out _dcompTarget);
             _dcompVisual = _dcompDevice.CreateVisual();
-            _dcompVisual.SetContent(_swapChain);
             _dcompTarget!.SetRoot(_dcompVisual);
             _dcompDevice.Commit();
             App.Logger.WriteLine(LOG_IDENT, "DirectComposition swapchain attached to the compositor window");
         }
 
-        private void RaiseFrameLatencyLimit(int frames)
+        private OutputImage CreateOutput(int buffers) => new(_factory!, _device!, _width, _height, buffers);
+
+        private void SetQueuedFrames(uint count)
         {
-            try
-            {
-                using var dxgiDevice1 = _device!.QueryInterface<IDXGIDevice1>();
-                dxgiDevice1.MaximumFrameLatency = (uint)Math.Max(1, frames);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Could not set the frame latency limit: " + ex.Message);
-            }
+            if (_device == null || _device.DeviceRemovedReason.Failure)
+                return;
+            using var dxgiDevice = _device.QueryInterface<IDXGIDevice1>();
+            dxgiDevice.MaximumFrameLatency = count;
         }
 
-        private void CreateBackBufferRtv()
+        private void SetContent(OutputImage? image)
         {
-            _backBufferTex?.Dispose();
-            _backBufferTex = _swapChain!.GetBuffer<ID3D11Texture2D>(0);
-            _backBufferRtv = _device!.CreateRenderTargetView(_backBufferTex);
+            RetireOutput(_onScreen);
+            _onScreen = image;
+            _dcompVisual!.SetContent(image?.Chain);
+            _dcompDevice!.Commit();
         }
 
-        private ID3D11PixelShader CompilePs(string entry)
+        private void ShowOutput(OutputImage image)
         {
-            Vortice.D3DCompiler.Compiler.Compile(FrameGenShaders.Source, entry, "FrameGen", "ps_5_0", out var blob, out var err);
-            using (err)
-            {
-                if (blob == null)
-                {
-                    string msg = err != null ? err.AsString() : "unknown";
-                    throw new InvalidOperationException("Compositor shader compile failed for " + entry + ": " + msg);
-                }
-            }
-            using (blob)
-            {
-                return _device!.CreatePixelShader(blob.AsBytes());
-            }
+            if (_onScreen != image)
+                SetContent(image);
+            if (_outputShown)
+                return;
+            _outputShown = true;
+            Interop.ShowWindow(_hwnd, Interop.SW_SHOWNOACTIVATE);
+            AssertZOrder();
+            OverlayDiagnostics.RaiseOverlayWindows();
         }
+
+        private void HideOutput()
+        {
+            if (!_outputShown)
+                return;
+            _outputShown = false;
+            _homepageRepaintDue = true;
+            Interop.ShowWindow(_hwnd, Interop.SW_HIDE);
+            SetContent(null);
+        }
+
+        private ID3D11PixelShader CompilePs(string entry) =>
+            _device!.CreatePixelShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, entry, "ps_5_0"));
 
         private void CreatePipeline()
         {
-            Vortice.D3DCompiler.Compiler.Compile(FrameGenShaders.Source, "VSMain", "FrameGen", "vs_5_0", out var vsBlob, out var vsErr);
-            using (vsErr)
-            {
-                if (vsBlob == null)
-                    throw new InvalidOperationException("Compositor vertex shader compile failed");
-            }
-            using (vsBlob)
-            {
-                _vs = _device!.CreateVertexShader(vsBlob.AsBytes());
-            }
+            _vs = _device!.CreateVertexShader(OverlayShaderCompiler.Compile(OverlayShaders.Source, "VSMain", "vs_5_0"));
             _psPass = CompilePs("PSPass");
             _psCropSrgb = CompilePs("PSCropSrgb");
             _psOverlay = CompilePs("PSOverlay");
 
-            _hudBlend = _device!.CreateBlendState(
+            _hudBlend = _device.CreateBlendState(
                 new BlendDescription(Blend.SourceAlpha, Blend.InverseSourceAlpha, Blend.One, Blend.InverseSourceAlpha)
             );
-            _hud.Init(_device!);
-            _crosshair.Init(_device!);
-            CreateSplitAssets();
+            _crosshair.Init(_device);
 
-            _sampler = _device!.CreateSamplerState(
+            _sampler = _device.CreateSamplerState(
                 new SamplerDescription
                 {
                     Filter = Filter.MinMagMipLinear,
@@ -931,10 +620,10 @@ namespace Voidstrap.Integrations.Overlays
                 }
             );
 
-            _cbuffer = _device!.CreateBuffer(
+            _cbuffer = _device.CreateBuffer(
                 new BufferDescription
                 {
-                    ByteWidth = (uint)Marshal.SizeOf<FrameGenPipelineParams>(),
+                    ByteWidth = (uint)Marshal.SizeOf<OverlayParams>(),
                     BindFlags = BindFlags.ConstantBuffer,
                     Usage = ResourceUsage.Default,
                     CPUAccessFlags = CpuAccessFlags.None,
@@ -944,142 +633,50 @@ namespace Voidstrap.Integrations.Overlays
             CreateSizedResources();
         }
 
+        private RenderImage CreateImage() => new(_device!, _width, _height);
+
+        private RenderImage Stage(int index) => _stages[index] ??= CreateImage();
+
         private void CreateSizedResources()
         {
-            ID3D11Texture2D? previousRaw = _rawTex;
-            int previousWidth = _rawWidth;
-            int previousHeight = _rawHeight;
-            bool previousValid = _rawValid;
-            _rawTex = null;
+            RenderImage? previous = _raw;
+            _raw = null;
             ReleaseSizedResources();
-            _rawValid = false;
-            _rawTex = CreateTex();
-            _rawSrv = _device!.CreateShaderResourceView(_rawTex);
-            _rawRtv = _device!.CreateRenderTargetView(_rawTex);
-            _rawWidth = _width;
-            _rawHeight = _height;
-            if (previousRaw != null)
+            _raw = CreateImage();
+            if (previous != null && _rawValid)
             {
-                if (previousValid)
-                {
-                    try
-                    {
-                        int copyWidth = Math.Min(previousWidth, _width);
-                        int copyHeight = Math.Min(previousHeight, _height);
-                        if (copyWidth > 0 && copyHeight > 0)
-                        {
-                            _context!.ClearRenderTargetView(_rawRtv, new Color4(18f / 255f, 18f / 255f, 21f / 255f, 1f));
-                            _context!.CopySubresourceRegion(
-                                _rawTex,
-                                0,
-                                0,
-                                0,
-                                0,
-                                previousRaw,
-                                0,
-                                new Box(0, 0, 0, copyWidth, copyHeight, 1)
-                            );
-                            _rawValid = true;
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, "The last frame could not be carried across the resize: " + ex.Message);
-                    }
-                }
-                previousRaw.Dispose();
+                _context!.ClearRenderTargetView(_raw.Target, new Color4(18f / 255f, 18f / 255f, 21f / 255f, 1f));
+                _context.CopySubresourceRegion(
+                    _raw.Texture,
+                    0,
+                    0,
+                    0,
+                    0,
+                    previous.Texture,
+                    0,
+                    new Box(0, 0, 0, Math.Min(previous.Width, _width), Math.Min(previous.Height, _height), 1)
+                );
             }
+            previous?.Dispose();
             _homepageRepaintDue = true;
             if (_homepageMedia != null && _homepageMediaWidth > 0 && _homepageMediaWidth < _width && _homepageMediaHeight < _height)
             {
                 ReleaseHomepageMedia();
                 _homepageMediaPath = "";
             }
-            for (int i = 0; i < 2; i++)
-            {
-                _stageTex[i] = CreateTex(Format.B8G8R8A8_Typeless);
-                _stageSrv[i] = _device!.CreateShaderResourceView(
-                    _stageTex[i],
-                    new ShaderResourceViewDescription
-                    {
-                        Format = Format.B8G8R8A8_UNorm,
-                        ViewDimension = ShaderResourceViewDimension.Texture2D,
-                        Texture2D = new Texture2DShaderResourceView { MostDetailedMip = 0, MipLevels = 1 },
-                    }
-                );
-                _stageRtv[i] = _device!.CreateRenderTargetView(
-                    _stageTex[i],
-                    new RenderTargetViewDescription { Format = Format.B8G8R8A8_UNorm, ViewDimension = RenderTargetViewDimension.Texture2D }
-                );
-                _compTex[i] = CreateTex();
-                _compSrv[i] = _device!.CreateShaderResourceView(_compTex[i]);
-                _compRtv[i] = _device!.CreateRenderTargetView(_compTex[i]);
-            }
-            _stageRtvSrgb = _device!.CreateRenderTargetView(
-                _stageTex[0],
-                new RenderTargetViewDescription { Format = Format.B8G8R8A8_UNorm_SRgb, ViewDimension = RenderTargetViewDimension.Texture2D }
-            );
-            _dims = new Vector4(_width, _height, 1f / Math.Max(_width, 1), 1f / Math.Max(_height, 1));
-            _cur = 0;
-            _hasPrev = false;
-            _emaIntervalMs = 0;
-            _lastSrcMs = 0;
-            _paceAnchorMs = 0;
-            _multErr = 0;
-            _lastLoggedMult = -1;
-            _dtCount = 0;
-            _dtHead = 0;
-            _dtOutlierRun = 0;
-            _lastAlignedMs = 0;
-            _captureGapEma = 0;
-            _lastFreshPresentMs = 0;
-            _freshCaptureMs = 0;
+            _dims = new Vector4(_width, _height, 1f / _width, 1f / _height);
             _captureSrcMs = 0;
-            ResetHudTelemetry();
-        }
-
-        private ID3D11Texture2D CreateTex(Format format = Format.B8G8R8A8_UNorm)
-        {
-            return _device!.CreateTexture2D(
-                new Texture2DDescription
-                {
-                    Width = (uint)_width,
-                    Height = (uint)_height,
-                    MipLevels = 1,
-                    ArraySize = 1,
-                    Format = format,
-                    SampleDescription = new SampleDescription(1, 0),
-                    Usage = ResourceUsage.Default,
-                    BindFlags = BindFlags.ShaderResource | BindFlags.RenderTarget,
-                    CPUAccessFlags = CpuAccessFlags.None,
-                }
-            );
+            ResizeFrameGen();
         }
 
         private void ReleaseSizedResources()
         {
-            _rawRtv?.Dispose();
-            _rawSrv?.Dispose();
-            _rawTex?.Dispose();
-            _rawRtv = null;
-            _rawSrv = null;
-            _rawTex = null;
-            _stageRtvSrgb?.Dispose();
-            _stageRtvSrgb = null;
-            for (int i = 0; i < 2; i++)
+            _raw?.Dispose();
+            _raw = null;
+            for (int i = 0; i < _stages.Length; i++)
             {
-                _stageRtv[i]?.Dispose();
-                _stageSrv[i]?.Dispose();
-                _stageTex[i]?.Dispose();
-                _stageRtv[i] = null;
-                _stageSrv[i] = null;
-                _stageTex[i] = null;
-                _compRtv[i]?.Dispose();
-                _compSrv[i]?.Dispose();
-                _compTex[i]?.Dispose();
-                _compRtv[i] = null;
-                _compSrv[i] = null;
-                _compTex[i] = null;
+                _stages[i]?.Dispose();
+                _stages[i] = null;
             }
         }
 
@@ -1147,12 +744,11 @@ namespace Voidstrap.Integrations.Overlays
 
             App.Logger.WriteLine(LOG_IDENT, $"Roblox window handle changed, rebinding window capture to 0x{_robloxHwnd.ToInt64():X}");
             _wgc.Dispose();
-            _wgc = RiShadeWgc.TryCreate(_device!, _robloxHwnd, CaptureTargetFps());
+            _wgc = RiShadeWgc.TryCreate(_device!, _robloxHwnd);
             _wgcHwnd = _wgc != null ? _robloxHwnd : IntPtr.Zero;
             if (_wgc == null)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Window capture failed on the new window, falling back to desktop duplication");
-                _refreshHz = QueryRefreshHz();
                 CreateDuplicationForRect(_rectLeft, _rectTop);
             }
             else
@@ -1161,7 +757,7 @@ namespace Voidstrap.Integrations.Overlays
                 _duplication = null;
                 SetRecordingVisibility(true);
             }
-            ResetCaptureMeasurements();
+            ResetFrameGen();
         }
 
         private bool TryRestoreWindowCapture()
@@ -1173,14 +769,14 @@ namespace Voidstrap.Integrations.Overlays
             ResolveRobloxHwnd();
             if (_robloxHwnd == IntPtr.Zero || !Interop.IsWindow(_robloxHwnd))
                 return false;
-            _wgc = RiShadeWgc.TryCreate(_device!, _robloxHwnd, CaptureTargetFps());
+            _wgc = RiShadeWgc.TryCreate(_device!, _robloxHwnd);
             if (_wgc == null)
                 return false;
             _wgcHwnd = _robloxHwnd;
             _duplication?.Dispose();
             _duplication = null;
             SetRecordingVisibility(true);
-            ResetCaptureMeasurements();
+            ResetFrameGen();
             App.Logger.WriteLine(LOG_IDENT, "Window capture restored, OBS output resumed with the finished compositor frame");
             return true;
         }
@@ -1260,8 +856,8 @@ namespace Voidstrap.Integrations.Overlays
         private bool UpdateVisibility(CancellationToken token)
         {
             long tick = Environment.TickCount64;
-            if (tick < _nextVisibilityCheckMs)
-                return !_hiddenByFocus;
+            if (!_hiddenByFocus && tick < _nextVisibilityCheckMs)
+                return true;
             _nextVisibilityCheckMs = tick + 250;
             if (_robloxHwnd == IntPtr.Zero)
                 ResolveRobloxHwnd();
@@ -1282,16 +878,8 @@ namespace Voidstrap.Integrations.Overlays
                     _stallHidden = false;
                     _homepageRepaintDue = true;
                     App.Logger.WriteLine(LOG_IDENT, "Roblox is in the foreground again, the overlay is rendering");
+                    _windowCaptureRetryAtMs = 0;
                     TryRestoreWindowCapture();
-                    _wgc?.SetTargetFps(CaptureTargetFps());
-                    if (FrameGenSettings.ModeIndex > 0)
-                    {
-                        ResetFrameGenAfterFocus();
-                        RequestFrameGenHold(500, "window focus changed, capture is settling before generation resumes");
-                    }
-                    Interop.ShowWindow(_hwnd, Interop.SW_SHOWNOACTIVATE);
-                    AssertZOrder();
-                    OverlayDiagnostics.RaiseOverlayWindows();
                 }
                 return true;
             }
@@ -1302,15 +890,12 @@ namespace Voidstrap.Integrations.Overlays
                     LOG_IDENT,
                     $"Idle, Roblox is not the foreground window (roblox 0x{_robloxHwnd.ToInt64():X}, foreground 0x{fg.ToInt64():X}), nothing renders until it comes back"
                 );
-                if (FrameGenSettings.ModeIndex > 0)
-                {
-                    ResetFrameGenState();
-                    _fruc?.Deprime();
-                }
+                HideOutput();
+                ResetFrameGen();
+                _rawValid = false;
                 _wgc?.Dispose();
                 _wgc = null;
                 _wgcHwnd = IntPtr.Zero;
-                Interop.ShowWindow(_hwnd, Interop.SW_HIDE);
             }
             double now = _clock.Elapsed.TotalSeconds;
             if (now - _lastHwndResolve > 5.0)
@@ -1319,7 +904,7 @@ namespace Voidstrap.Integrations.Overlays
                 _robloxHwnd = IntPtr.Zero;
                 ResolveRobloxHwnd();
             }
-            token.WaitHandle.WaitOne(750);
+            token.WaitHandle.WaitOne(250);
             return false;
         }
 
@@ -1329,6 +914,11 @@ namespace Voidstrap.Integrations.Overlays
             if (tick < _nextFollowMs)
                 return;
             _nextFollowMs = tick + 250;
+            if (_displayChanged)
+            {
+                _displayChanged = false;
+                RefreshDisplayRate();
+            }
             if (!TryGetRobloxRect(out var rect))
                 return;
             if (rect.Left <= -30000 || rect.Top <= -30000)
@@ -1367,25 +957,22 @@ namespace Voidstrap.Integrations.Overlays
             if (sizeChanged)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Roblox window resized, rebuilding targets at {_width}x{_height}");
-                _backBufferRtv?.Dispose();
-                _backBufferRtv = null;
-                _backBufferTex?.Dispose();
-                _backBufferTex = null;
-                _swapChain!.ResizeBuffers(4, (uint)_width, (uint)_height, Format.B8G8R8A8_UNorm, _swapChainFlags);
-                CreateBackBufferRtv();
+                _context!.OMSetRenderTargets((ID3D11RenderTargetView?)null!);
+                if (_onScreen == _output)
+                    _onScreen = null;
+                _output!.Dispose();
+                _output = CreateOutput(BackBuffers);
                 CreateSizedResources();
-                _refreshHz = QueryRefreshHz();
+                RefreshDisplayRate();
                 if (_wgc == null)
                     CreateDuplicationForRect(_rectLeft, _rectTop);
             }
             else if (monitorChanged)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Roblox moved to another monitor, refreshing capture and pacing");
-                _refreshHz = QueryRefreshHz();
-                _wgc?.SetTargetFps(CaptureTargetFps());
+                RefreshDisplayRate();
                 if (_wgc == null)
                     CreateDuplicationForRect(_rectLeft, _rectTop);
-                ResetCaptureMeasurements();
                 _homepageRepaintDue = true;
             }
             else if (_wgc == null)
@@ -1396,7 +983,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (!sameOutput)
                 {
                     App.Logger.WriteLine(LOG_IDENT, "Roblox moved to another monitor, reacquiring capture");
-                    _refreshHz = QueryRefreshHz();
+                    RefreshDisplayRate();
                     CreateDuplicationForRect(_rectLeft, _rectTop);
                 }
             }
@@ -1407,6 +994,12 @@ namespace Voidstrap.Integrations.Overlays
         private void AssertZOrder()
         {
             Interop.SetWindowPos(_hwnd, IntPtr.Zero, _rectLeft, _rectTop, _width, _height, Interop.SWP_NOACTIVATE | Interop.SWP_NOZORDER);
+        }
+
+        private void RefreshDisplayRate()
+        {
+            _refreshHz = QueryRefreshHz();
+            ResetFrameGen();
         }
 
         private double QueryRefreshHz()
@@ -1430,33 +1023,6 @@ namespace Voidstrap.Integrations.Overlays
                 App.Logger.WriteLine(LOG_IDENT, "Could not read the display refresh rate, assuming 60Hz: " + ex.Message);
             }
             return 60.0;
-        }
-
-        private double CaptureTargetFps()
-        {
-            if (OverlayHub.HomepageBackgroundActive)
-                return _refreshHz;
-            int cap = RobloxFpsCap.Cap;
-            if (FrameGenSettings.ModeIndex <= 0)
-                return cap > 0 && cap < 1000 ? Math.Min(_refreshHz, cap) : _refreshHz;
-            double actual = ReliableActualFps();
-            double target;
-            if (actual > 0)
-                target = Math.Ceiling(actual * 1.12 / 15.0) * 15.0;
-            else if (cap > 0 && cap < 1000)
-                target = cap;
-            else
-                target = Math.Min(_refreshHz, 120.0);
-            return Math.Clamp(target, 30.0, Math.Max(30.0, _refreshHz));
-        }
-
-        private bool _presentTraceHeld;
-
-        private double ReliableActualFps()
-        {
-            double actual = RobloxPresentTracer.FramesPerSecond;
-            double ceiling = Math.Max(1000.0, _refreshHz * 5.0);
-            return actual >= 5.0 && actual <= ceiling ? actual : 0;
         }
 
         private static Vector4 ReadHomepageBackgroundColor()
@@ -1488,62 +1054,16 @@ namespace Voidstrap.Integrations.Overlays
             return fallback;
         }
 
-        private void UpdateWindowCaptureHealth(bool captured)
-        {
-            if (_wgc == null || _hiddenByFocus)
-                return;
-            double now = _clock.Elapsed.TotalMilliseconds;
-            if (captured)
-                _captureHealthFrames++;
-            if (now >= _captureTargetUpdateAtMs)
-            {
-                _captureTargetUpdateAtMs = now + 1000.0;
-                double target = CaptureTargetFps();
-                if (_captureTargetFps <= 0 || Math.Abs(target - _captureTargetFps) >= 10.0)
-                {
-                    _captureTargetFps = target;
-                    _wgc.SetTargetFps(target);
-                }
-            }
-            if (_captureHealthWindowAtMs == 0)
-            {
-                _captureHealthWindowAtMs = now;
-                _captureHealthFrames = 0;
-                _captureHealthDropBase = _wgc.DroppedCount;
-                return;
-            }
-            double windowMs = now - _captureHealthWindowAtMs;
-            if (windowMs < 2000.0)
-                return;
-            double captureFps = _captureHealthFrames * 1000.0 / windowMs;
-            long dropsNow = _wgc.DroppedCount;
-            double droppedFps = Math.Max(0, dropsNow - _captureHealthDropBase) * 1000.0 / windowMs;
-            _captureHealthDropBase = dropsNow;
-            double sourceFps = Math.Max(ReliableActualFps(), captureFps + droppedFps);
-            bool unhealthy = sourceFps >= 30.0 && captureFps < Math.Max(8.0, sourceFps * 0.45);
-            _captureHealthFailures = unhealthy ? _captureHealthFailures + 1 : 0;
-            _captureHealthWindowAtMs = now;
-            _captureHealthFrames = 0;
-            if (_captureHealthFailures >= 2 && now >= _captureRestartAllowedAtMs)
-                RestartWindowCapture(captureFps, sourceFps);
-        }
-
-        private void RestartWindowCapture(double captureFps, double actualFps)
+        private void RestartWindowCapture()
         {
             _captureRestartAllowedAtMs = _clock.Elapsed.TotalMilliseconds + 8000.0;
-            _captureHealthFailures = 0;
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                $"Window capture slowed to {captureFps:0} FPS while Roblox remained at {actualFps:0} FPS, rebuilding capture"
-            );
             _wgc?.Dispose();
             _wgc = null;
             _wgcHwnd = IntPtr.Zero;
             ResolveRobloxHwnd();
             if (_robloxHwnd != IntPtr.Zero && Interop.IsWindow(_robloxHwnd))
             {
-                _captureTargetFps = CaptureTargetFps();
-                _wgc = RiShadeWgc.TryCreate(_device!, _robloxHwnd, _captureTargetFps);
+                _wgc = RiShadeWgc.TryCreate(_device!, _robloxHwnd);
                 _wgcHwnd = _wgc != null ? _robloxHwnd : IntPtr.Zero;
             }
             if (_wgc == null)
@@ -1558,7 +1078,7 @@ namespace Voidstrap.Integrations.Overlays
                 _duplication = null;
                 SetRecordingVisibility(true);
             }
-            ResetCaptureMeasurements();
+            ResetFrameGen();
         }
 
         private bool HandleCaptureUnstable(string reason)
@@ -1585,9 +1105,38 @@ namespace Voidstrap.Integrations.Overlays
             return false;
         }
 
-        private bool CaptureFrame()
+        private bool RecoverClosedCapture()
         {
-            if (_rawTex == null)
+            if (!_wgc!.IsClosed)
+                return false;
+            _wgcHwnd = IntPtr.Zero;
+            double nowMs = _clock.Elapsed.TotalMilliseconds;
+            if (nowMs >= _wgcRebindAtMs)
+            {
+                _wgcRebindAtMs = nowMs + 1000.0;
+                ResolveRobloxHwnd();
+                if (_robloxHwnd != IntPtr.Zero && Interop.IsWindow(_robloxHwnd))
+                {
+                    RebindCaptureIfWindowChanged();
+                    return true;
+                }
+            }
+            App.Logger.WriteLine(LOG_IDENT, "Captured window closed, restarting the session");
+            _deviceLost = true;
+            return true;
+        }
+
+        private void LogFirstCapture(string source)
+        {
+            if (_firstCaptureLogged)
+                return;
+            _firstCaptureLogged = true;
+            App.Logger.WriteLine(LOG_IDENT, $"First frame captured at {_width}x{_height} via {source}, compositor is live");
+        }
+
+        private bool CaptureFrame(bool measureOnly)
+        {
+            if (_raw == null)
                 return false;
 
             if (_wgc == null && TryRestoreWindowCapture())
@@ -1595,33 +1144,28 @@ namespace Voidstrap.Integrations.Overlays
 
             if (_wgc != null)
             {
-                if (_wgc.IsClosed)
-                {
-                    _wgcHwnd = IntPtr.Zero;
-                    double nowMs = _clock.Elapsed.TotalMilliseconds;
-                    if (nowMs >= _wgcRebindAtMs)
-                    {
-                        _wgcRebindAtMs = nowMs + 1000.0;
-                        ResolveRobloxHwnd();
-                        if (_robloxHwnd != IntPtr.Zero && Interop.IsWindow(_robloxHwnd))
-                        {
-                            RebindCaptureIfWindowChanged();
-                            return false;
-                        }
-                    }
-                    App.Logger.WriteLine(LOG_IDENT, "Captured window closed, restarting the session");
-                    _deviceLost = true;
+                if (RecoverClosedCapture())
                     return false;
-                }
-                if (!_wgc.TryCopyLatestFrame(_context!, _rawTex, _width, _height, out double wgcTimeMs))
+                bool fresh = false;
+                while (
+                    _wgc.TryCopyFrame(_context!, measureOnly ? null : _raw.Texture, _width, _height, out double captured)
+                )
                 {
-                    UpdateWindowCaptureHealth(false);
-                    return false;
+                    fresh = true;
+                    _captured++;
+                    _captureSrcMs = captured;
+                    ObserveFrame(captured);
                 }
-                UpdateWindowCaptureHealth(true);
-                _captureSrcMs = wgcTimeMs;
-                RobloxPresentTracer.ReportCapturedFrame(wgcTimeMs);
-                return true;
+                if (fresh && !measureOnly)
+                    LogFirstCapture("window capture");
+                return fresh;
+            }
+
+            if (measureOnly)
+            {
+                _duplication?.Dispose();
+                _duplication = null;
+                return false;
             }
 
             if (_duplication == null)
@@ -1643,7 +1187,7 @@ namespace Voidstrap.Integrations.Overlays
                     _captureUnstableSinceMs = 0;
                     _captureFailures = 0;
                 }
-                if (frameInfo.LastPresentTime == 0 && _hasPrev)
+                if (frameInfo.LastPresentTime == 0 && _rawValid)
                     return false;
                 _captureSrcMs = frameInfo.LastPresentTime != 0 ? frameInfo.LastPresentTime * 1000.0 / Stopwatch.Frequency : 0;
 
@@ -1661,7 +1205,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (desc.Format == Format.B8G8R8A8_UNorm)
                 {
                     var box = new Box(srcLeft, srcTop, 0, right, bottom, 1);
-                    _context!.CopySubresourceRegion(_rawTex, 0, 0, 0, 0, desktopTex, 0, box);
+                    _context!.CopySubresourceRegion(_raw.Texture, 0, 0, 0, 0, desktopTex, 0, box);
                 }
                 else
                 {
@@ -1673,7 +1217,7 @@ namespace Voidstrap.Integrations.Overlays
                     _context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
                     _context.RSSetViewport(new Viewport(0, 0, _width, _height, 0, 1));
                     _context.UpdateSubresource(
-                        new FrameGenPipelineParams
+                        new OverlayParams
                         {
                             Dims = _dims,
                             SrcRect = new Vector4(
@@ -1686,8 +1230,10 @@ namespace Voidstrap.Integrations.Overlays
                         },
                         _cbuffer!
                     );
-                    DrawBlit(_psCropSrgb!, _rawRtv!, desktopSrv);
+                    DrawBlit(_psCropSrgb!, _raw.Target, desktopSrv);
                 }
+                _captured++;
+                LogFirstCapture("desktop duplication");
                 return true;
             }
             finally
@@ -1699,22 +1245,6 @@ namespace Voidstrap.Integrations.Overlays
         }
 
         private static readonly ID3D11ShaderResourceView[] _nullSrvs = new ID3D11ShaderResourceView[3];
-
-        private void DrawBlitSized(ID3D11PixelShader ps, ID3D11RenderTargetView target, ID3D11ShaderResourceView input, int w, int h)
-        {
-            _context!.VSSetShader(_vs);
-            _context.PSSetConstantBuffer(0, _cbuffer);
-            _context.PSSetSampler(0, _sampler);
-            _context.IASetInputLayout(null);
-            _context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
-            _context.RSSetViewport(new Viewport(0, 0, w, h, 0, 1));
-            _context.PSSetShaderResources(0, _nullSrvs);
-            _context.OMSetRenderTargets(target);
-            _context.PSSetShader(ps);
-            _context.PSSetShaderResource(0, input);
-            _context.Draw(3, 0);
-            _context.PSSetShaderResources(0, _nullSrvs);
-        }
 
         private void DrawBlit(ID3D11PixelShader ps, ID3D11RenderTargetView target, ID3D11ShaderResourceView input)
         {
@@ -1752,7 +1282,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private bool TryHomepageIdlePresent()
         {
-            if (!OverlayHub.HomepageBackgroundActive || _fgGenerating)
+            if (!OverlayHub.HomepageBackgroundActive)
                 return false;
             double now = _clock.Elapsed.TotalMilliseconds;
             if (now < _homepageIdleNextMs)
@@ -1760,16 +1290,13 @@ namespace Voidstrap.Integrations.Overlays
             _homepageIdleNextMs = now + 1000.0 / Math.Max(30.0, _refreshHz);
             _homepageMediaUploaded = false;
             bool hasMedia = UpdateHomepageMedia();
-            if (!_rawValid || _rawSrv == null || _backBufferRtv == null)
+            if (!_rawValid || _raw == null || _output == null)
                 return false;
             if (!_homepageRepaintDue && !_homepageMediaUploaded)
                 return false;
             _homepageRepaintDue = false;
-            ComposeHomepage(_backBufferRtv, _rawSrv, hasMedia);
-            if (!Present())
-                return false;
-            _realPresented++;
-            return true;
+            ComposeHomepage(_output.Target, _raw.Read, hasMedia);
+            return Present();
         }
 
         private bool UpdateHomepageMedia()
@@ -1942,86 +1469,9 @@ namespace Voidstrap.Integrations.Overlays
             _homepageMediaProbeMs = 0;
         }
 
-        private void ResetFrameGenState()
+        private void SyncStages(bool aaOn, bool mbOn)
         {
-            _fg.ResetHistory();
-            _hasPrev = false;
-            _pairStale = true;
-            _fgGenerating = false;
-            _emaIntervalMs = 0;
-            _dtCount = 0;
-            _dtHead = 0;
-            _dtOutlierRun = 0;
-            _paceAnchorMs = 0;
-            _lastAlignedMs = 0;
-            _multErr = 0;
-            _lastSrcMs = 0;
-            _qualitySlotWindow = 0;
-            _qualityMissWindow = 0;
-            _qualityStableSlots = 0;
-            _captureBackpressureUntilSec = 0;
-            _fillCount = 0;
-            _lastTotal = 0;
-            _lastSlotMs = 0;
-            _lastPairEndMs = 0;
-            _lastLoggedMult = -1;
-            _frucLastFedMs = 0;
-            _holdNextPresentMs = 0;
-            _lastCaptureDropCount = _wgc?.DroppedCount ?? 0;
-            _sourceIntervalMs = 0;
-            _consumeRatioEma = 1.0;
-            _fgSettleUntilSec = _clock.Elapsed.TotalSeconds + FrameGenSettleSec;
-            RobloxPresentTracer.ReportFrameGenerationCadence(0);
-        }
-
-        private void ResetFrameGenAfterFocus()
-        {
-            ResetCaptureMeasurements();
-            _fruc?.Deprime();
-            _effectiveFgQuality = _fgQuality;
-            _captureAgeHead = 0;
-            _captureAgeCount = 0;
-            _paceErrorHead = 0;
-            _paceErrorCount = 0;
-            _lastStatsLog = _clock.Elapsed.TotalSeconds;
-            _realAtLastLog = _realPresented;
-            _genAtLastLog = _genPresented;
-            _droppedAtLastLog = _wgc?.DroppedCount ?? 0;
-            _missedAtLastLog = _missedSlotsTotal;
-            _frucRequestedAtLastLog = _frucRequestedTotal;
-            _frucUsedAtLastLog = _frucUsedTotal;
-        }
-
-        private void ResetCaptureMeasurements()
-        {
-            ResetFrameGenState();
-            ResetHudTelemetry();
-            _captureGapEma = 0;
-            _lastFreshPresentMs = 0;
-            _freshCaptureMs = 0;
-            _captureSrcMs = 0;
-            _poolWaitMs = 0;
-            _poolWaitEma = 0;
-            _captureHealthDropBase = _wgc?.DroppedCount ?? 0;
-            _outputDeficitWindows = 0;
-        }
-
-        private void ResetHudTelemetry()
-        {
-            _hudLastMs = 0;
-            _hudRealBase = _realPresented;
-            _hudGenBase = _genPresented;
-            _hudPainted = false;
-        }
-
-        private void SyncStages(bool aaOn, bool mbOn, bool fgOn)
-        {
-            if (
-                mbOn
-                && !_mbAttached
-                && Environment.TickCount64 >= _mbAttachRetryAt
-                && Voidstrap.Integrations.MotionBlur.MotionBlurOverlay.EnsurePrepared()
-            )
+            if (mbOn && !_mbAttached && Environment.TickCount64 >= _mbAttachRetryAt && MotionPreparation.Finished)
             {
                 try
                 {
@@ -2040,7 +1490,7 @@ namespace Voidstrap.Integrations.Overlays
                 _mbAttached = false;
             }
 
-            if (aaOn && !_aaAttached)
+            if (aaOn && !_aaAttached && Environment.TickCount64 >= _aaAttachRetryAt)
             {
                 try
                 {
@@ -2050,6 +1500,8 @@ namespace Voidstrap.Integrations.Overlays
                 catch (Exception ex)
                 {
                     App.Logger.WriteException("OverlayCompositor::AttachAA", ex);
+                    _aa.DisposeExternal();
+                    _aaAttachRetryAt = Environment.TickCount64 + 10000;
                 }
             }
             else if (!aaOn && _aaAttached)
@@ -2057,268 +1509,97 @@ namespace Voidstrap.Integrations.Overlays
                 _aa.DisposeExternal();
                 _aaAttached = false;
             }
-
-            if (fgOn && !_fgAttached && !_fgDisabledByError)
-            {
-                if (!FramePacer.Available)
-                {
-                    _fgDisabledByError = true;
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "Frame Generation is unavailable because " + FramePacer.Failure + ", the overlay keeps running without it"
-                    );
-                    return;
-                }
-                if (!FrameGenPipeline.IsPrepared && !FrameGenPipeline.PrepareFailed)
-                    return;
-                try
-                {
-                    _fgQuality = InitialFrameGenQuality(FrameGenSettings.ModeIndex);
-                    _effectiveFgQuality = _fgQuality;
-                    _autoGeneratedLimit = AutoGeneratedCeiling;
-                    _sourceFpsPeak = 0;
-                    _sourceRegressed = false;
-                    _sourceRegressedSinceSec = 0;
-                    _lastMissSec = 0;
-                    _fgSixLoadLimit = InitialGeneratedLoadLimit(FrameGenSettings.ModeIndex);
-                    _fg.Attach(_device!, _context!);
-                    _fgAttached = true;
-                    ResetFrameGenState();
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "Frame Generation stage attached, mode "
-                            + FrameGenSettings.ModeNames[FrameGenSettings.ModeIndex]
-                            + ", waiting for a steady capture rate to start generating"
-                    );
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::AttachFrameGen", ex);
-                    _fgFailures++;
-                    if (_fgFailures >= 2)
-                    {
-                        _fgDisabledByError = true;
-                        App.Logger.WriteLine(
-                            LOG_IDENT,
-                            "Frame Generation turned off for this session after repeated graphics errors, the overlay keeps running without it"
-                        );
-                    }
-                }
-            }
-            else if (!fgOn && _fgAttached)
-            {
-                _fg.Dispose();
-                _fruc?.Dispose();
-                _fruc = null;
-                _frucLive = false;
-                _fgAttached = false;
-                ResetFrameGenState();
-                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage detached");
-            }
         }
 
-        private void RenderFrame(CancellationToken token)
+        private void ApplyEffects(ID3D11ShaderResourceView frame, ID3D11RenderTargetView target)
         {
-            int aaMethod = AntiAliasingSettings.MethodIndex;
-            bool aaOn = aaMethod > 0;
-            int fgMode = FrameGenSettings.ModeIndex;
-            if (_activeFgMode != fgMode)
-            {
-                int previousMode = _activeFgMode;
-                _activeFgMode = fgMode;
-                ResetHudTelemetry();
-                if (previousMode > 0 && fgMode > 0)
-                {
-                    _fgQuality = InitialFrameGenQuality(fgMode);
-                    _qualitySlotWindow = 0;
-                    _qualityMissWindow = 0;
-                    _qualityStableSlots = 0;
-                    _fgSixLoadLimit = InitialGeneratedLoadLimit(fgMode);
-                    _multErr = 0;
-                    _lastLoggedMult = -1;
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "Frame Generation multiplier changed live to " + FrameGenSettings.ModeNames[fgMode] + ", pacing limits reset"
-                    );
-                }
-            }
-            int mbStrength = MotionBlurSettings.StrengthIndex;
-            bool mbOn = mbStrength > 0 && OverlayHub.InGame;
-            bool fgConfigured = fgMode > 0 && OverlayHub.InGame;
-            bool fgOn = fgConfigured && Environment.TickCount64 >= Volatile.Read(ref _fgHoldUntilTick);
-            SyncStages(aaOn, mbOn, fgConfigured);
-            bool joinHeld = fgConfigured && !fgOn;
-            if (joinHeld != _fgJoinHeld)
-            {
-                _fgJoinHeld = joinHeld;
-                ResetFrameGenState();
-                _fruc?.Deprime();
-                _fgSixLoadLimit = InitialGeneratedLoadLimit(fgMode);
-                if (!joinHeld && fgConfigured)
-                    App.Logger.WriteLine(LOG_IDENT, "Frame Generation restart complete, building fresh frame history");
-            }
-
-            if (fgConfigured)
-                UpdateVBlankInfo();
-            if ((_homepageVideo != null || _homepageMedia != null) && !OverlayHub.HomepageBackgroundActive)
-            {
-                ReleaseHomepageMedia();
-                _homepageMediaPath = "";
-            }
-            bool fresh = CaptureFrame();
-            if (!fresh && HandleCaptureStall())
-            {
-                _wgc?.WaitForFrame(20);
-                return;
-            }
-            if (fresh)
-                ClearCaptureStall();
-            if (!fresh)
-            {
-                bool filled = TryStutterFill(token);
-                if (!filled && !TryHomepageIdlePresent())
-                {
-                    if (_wgc != null)
-                        _wgc.WaitForFrame(
-                            _fgGenerating ? 1
-                            : _homepageMedia?.IsAnimated == true || _homepageVideo != null ? 4
-                            : 20
-                        );
-                }
-                return;
-            }
-            _rawValid = true;
-            double priorFreshMs = _lastFreshPresentMs;
-            _freshCaptureMs = _clock.Elapsed.TotalMilliseconds;
-            _lastFreshPresentMs = _freshCaptureMs;
-            if (priorFreshMs > 0)
-            {
-                double gap = _freshCaptureMs - priorFreshMs;
-                if (gap > 0.05 && gap < 500.0)
-                    _captureGapEma = _captureGapEma <= 0 ? gap : _captureGapEma * 0.8 + gap * 0.2;
-            }
-            if (_captureSrcMs > 0)
-            {
-                double drainQpcMs = Stopwatch.GetTimestamp() * 1000.0 / Stopwatch.Frequency;
-                double poolWait = drainQpcMs - _captureSrcMs;
-                _poolWaitMs = poolWait >= 0 && poolWait < 1000 ? poolWait : 0;
-                if (poolWait >= 0 && poolWait < 100)
-                {
-                    _poolWaitEma = _poolWaitEma <= 0 ? poolWait : _poolWaitEma * 0.9 + poolWait * 0.1;
-                    _captureAgeSamples[_captureAgeHead] = poolWait;
-                    _captureAgeHead = (_captureAgeHead + 1) % _captureAgeSamples.Length;
-                    if (_captureAgeCount < _captureAgeSamples.Length)
-                        _captureAgeCount++;
-                }
-            }
-
-            if (!_firstCaptureLogged)
-            {
-                _firstCaptureLogged = true;
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    $"First frame captured at {_width}x{_height} via {(_wgc != null ? "window capture" : "desktop duplication")}, compositor is live"
-                );
-            }
-
-            ID3D11ShaderResourceView composited = _rawSrv!;
-            if (aaOn && _aaAttached)
+            if (_aaAttached)
             {
                 try
                 {
-                    _aa.RenderInto(composited, _stageRtv[1]!, _width, _height);
-                    composited = _stageSrv[1]!;
+                    _aa.RenderInto(frame, _mbAttached ? Stage(0).Target : target, _width, _height);
+                    if (!_mbAttached)
+                        return;
+                    frame = Stage(0).Read;
                 }
                 catch (Exception ex)
                 {
                     App.Logger.WriteException("OverlayCompositor::AntiAliasingStage", ex);
                     _aa.DisposeExternal();
                     _aaAttached = false;
+                    _aaAttachRetryAt = Environment.TickCount64 + 10000;
                 }
             }
-            bool blurredIntoBackBuffer = false;
-            if (mbOn && _mbAttached)
+            if (_mbAttached)
             {
                 try
                 {
-                    if (!(fgOn && _fgAttached) && !OverlayHub.HomepageBackgroundActive && _backBufferRtv != null)
-                    {
-                        _motionBlur.RenderInto(composited, _backBufferRtv, _width, _height, _captureSrcMs);
-                        blurredIntoBackBuffer = true;
-                    }
-                    else
-                    {
-                        int mbStage = ReferenceEquals(composited, _stageSrv[0]) ? 1 : 0;
-                        if (_stageRtv[mbStage] != null && _stageSrv[mbStage] != null)
-                        {
-                            _motionBlur.RenderInto(composited, _stageRtv[mbStage]!, _width, _height, _captureSrcMs);
-                            composited = _stageSrv[mbStage]!;
-                        }
-                    }
+                    _motionBlur.RenderInto(frame, target, _width, _height, _captureSrcMs);
+                    return;
                 }
                 catch (Exception ex)
                 {
                     App.Logger.WriteException("OverlayCompositor::MotionBlurStage", ex);
                     _motionBlur.DisposeExternal();
                     _mbAttached = false;
+                    _mbAttachRetryAt = Environment.TickCount64 + 10000;
                 }
             }
+            DrawBlit(_psPass!, target, frame);
+        }
 
-            LogChain(aaOn && _aaAttached, mbOn && _mbAttached, fgOn && _fgAttached);
+        private void RenderFrame(CancellationToken token)
+        {
+            bool inGame = OverlayHub.InGame;
+            bool homepage = OverlayHub.HomepageBackgroundActive;
+            bool frameGen = FrameGenSettings.Enabled && inGame;
+            SyncStages(AntiAliasingSettings.MethodIndex > 0, MotionBlurSettings.StrengthIndex > 0 && inGame);
+            SyncFrameGen(frameGen);
+            SyncReadout(frameGen && App.Settings.Prop.FrameGenOverlayShow);
+            LogChain();
 
-            if (!(fgOn && _fgAttached))
+            if (_timeline.Generating && _wgc != null)
             {
-                if (OverlayHub.HomepageBackgroundActive)
-                {
-                    ComposeHomepage(_backBufferRtv!, composited);
-                }
-                else if (!blurredIntoBackBuffer)
-                {
-                    DrawBlit(_psPass!, _backBufferRtv!, composited);
-                }
-                if (!Present())
-                    return;
-                _realPresented++;
-                _hasPrev = false;
+                Generate(token);
                 return;
             }
 
-            try
+            bool idle = frameGen && !_aaAttached && !_mbAttached && !homepage && _readout == null;
+            if (idle)
+                HideOutput();
+            bool fresh = CaptureFrame(idle);
+            if (!fresh)
             {
-                PresentWithFrameGen(fgMode, composited, token);
+                if (HandleCaptureStall() || !TryHomepageIdlePresent())
+                    WaitForCapture(_homepageMedia?.IsAnimated == true || _homepageVideo != null ? 4 : 20, token);
+                return;
             }
-            catch (Exception ex)
+            ClearCaptureStall();
+            if (idle)
+                return;
+
+            _rawValid = true;
+            if (homepage)
             {
-                App.Logger.WriteException("OverlayCompositor::FrameGenStage", ex);
-                _fgFailures++;
-                if (_fgFailures >= 2)
+                ID3D11ShaderResourceView frame = _raw!.Read;
+                if (_aaAttached || _mbAttached)
                 {
-                    DisableFrameGenForSession(
-                        "Frame Generation turned off for this session after repeated graphics errors, the overlay keeps running without it"
-                    );
+                    ApplyEffects(frame, Stage(1).Target);
+                    frame = Stage(1).Read;
                 }
-                else
-                {
-                    try
-                    {
-                        _fg.Dispose();
-                    }
-                    catch { }
-                    try
-                    {
-                        _fruc?.Dispose();
-                    }
-                    catch { }
-                    _fruc = null;
-                    _frucLive = false;
-                    _fgAttached = false;
-                    _fgGenerating = false;
-                    _hasPrev = false;
-                }
-                DrawBlit(_psPass!, _backBufferRtv!, composited);
-                if (Present())
-                    _realPresented++;
+                ComposeHomepage(_output!.Target, frame, UpdateHomepageMedia());
             }
+            else
+                ApplyEffects(_raw!.Read, _output!.Target);
+            Present();
+        }
+
+        private void WaitForCapture(int timeoutMs, CancellationToken token)
+        {
+            if (_wgc != null)
+                _wgc.FrameReady.WaitOne(timeoutMs);
+            else if (_duplication == null)
+                token.WaitHandle.WaitOne(timeoutMs);
         }
 
         private bool HandleCaptureStall()
@@ -2326,7 +1607,7 @@ namespace Voidstrap.Integrations.Overlays
             long now = Environment.TickCount64;
             if (_lastFreshTick == 0)
                 _lastFreshTick = now;
-            if (_wgc == null || _hiddenByFocus || now - _lastFreshTick < 1500)
+            if (_wgc == null || now - _lastFreshTick < 1500)
                 return _stallHidden;
             if (!_stallHidden)
             {
@@ -2335,10 +1616,10 @@ namespace Voidstrap.Integrations.Overlays
                     LOG_IDENT,
                     $"Window capture delivered no frame for {now - _lastFreshTick} ms, hiding the overlay so Roblox stays visible and rebuilding capture"
                 );
-                Interop.ShowWindow(_hwnd, Interop.SW_HIDE);
+                HideOutput();
             }
             if (_clock.Elapsed.TotalMilliseconds >= _captureRestartAllowedAtMs)
-                RestartWindowCapture(0, ReliableActualFps());
+                RestartWindowCapture();
             return true;
         }
 
@@ -2349,51 +1630,7 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             _stallHidden = false;
             _homepageRepaintDue = true;
-            App.Logger.WriteLine(LOG_IDENT, "Window capture is delivering frames again, showing the overlay");
-            if (!_hiddenByFocus)
-            {
-                Interop.ShowWindow(_hwnd, Interop.SW_SHOWNOACTIVATE);
-                AssertZOrder();
-            }
-        }
-
-        private bool TrackSourceHealth(double baseFps)
-        {
-            int health = FramePacer.SourceHealth(ref _quality, baseFps, _clock.Elapsed.TotalSeconds);
-            if (health == 2)
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    $"Frame Generation is backing off, Roblox held about {baseFps:0} frames per second against a usual {_sourceFpsPeak:0}"
-                );
-            return health != 0;
-        }
-
-        private void DisableFrameGenForSession(string reason)
-        {
-            if (_fgDisabledByError)
-                return;
-            _fgDisabledByError = true;
-            try
-            {
-                _fg.Dispose();
-            }
-            catch { }
-            try
-            {
-                _fruc?.Dispose();
-            }
-            catch { }
-            _fruc = null;
-            _frucLive = false;
-            _fgAttached = false;
-            _fgGenerating = false;
-            _hasPrev = false;
-            App.Logger.WriteLine(LOG_IDENT, reason);
-        }
-
-        private void ComposeHomepage(ID3D11RenderTargetView target, ID3D11ShaderResourceView source)
-        {
-            ComposeHomepage(target, source, UpdateHomepageMedia());
+            App.Logger.WriteLine(LOG_IDENT, "Window capture is delivering frames again");
         }
 
         private void ComposeHomepage(ID3D11RenderTargetView target, ID3D11ShaderResourceView source, bool hasMedia)
@@ -2412,7 +1649,7 @@ namespace Voidstrap.Integrations.Overlays
             gradientColor.W = gradientEnabled ? 1f : 0f;
             HomepageBackgroundSourceKeys sourceKeys = HomepageBackgroundSourceKeys.ReadConfigured();
             _context!.UpdateSubresource(
-                new FrameGenPipelineParams
+                new OverlayParams
                 {
                     Dims = gradientColor,
                     SrcRect = new Vector4(
@@ -2430,718 +1667,43 @@ namespace Voidstrap.Integrations.Overlays
             DrawHomepage(target, source, _homepageMediaSrv);
         }
 
-        private void RecordPacingSlot(bool missed) => FramePacer.RecordSlot(ref _quality, missed, _clock.Elapsed.TotalSeconds);
-
-        private void RecordPacingResult(double targetMs, bool missed)
+        private void LogChain()
         {
-            double error = Math.Abs(_clock.Elapsed.TotalMilliseconds - targetMs);
-            _paceErrorSamples[_paceErrorHead] = error;
-            _paceErrorHead = (_paceErrorHead + 1) % _paceErrorSamples.Length;
-            if (_paceErrorCount < _paceErrorSamples.Length)
-                _paceErrorCount++;
-            RecordPacingSlot(missed);
-        }
-
-        private void ConsiderFrameGenQuality(int minimumQuality, bool captureBackpressure)
-        {
-            int autoLimitBefore = _autoGeneratedLimit;
-            uint events = FramePacer.ConsiderQuality(
-                ref _quality,
-                minimumQuality,
-                captureBackpressure,
-                _activeFgMode,
-                _lastGenCount,
-                _clock.Elapsed.TotalSeconds
-            );
-            uint first = events & 0xFF;
-            uint second = events >> 8;
-            if (first != 0)
-                LogQualityEvent(first, autoLimitBefore);
-            if (second != 0)
-                LogQualityEvent(second, autoLimitBefore);
-        }
-
-        private void LogQualityEvent(uint quality, int autoLimitBefore)
-        {
-            string? message = quality switch
-            {
-                FramePacer.EventFastFlowCapture => "Frame Generation switched to fast flow because capture fell behind Roblox",
-                FramePacer.EventLowerQualityCapture => "Frame Generation reduced flow quality because capture fell behind Roblox",
-                FramePacer.EventSixLowerCapture =>
-                    $"Frame Generation reduced 6x to {_fgSixLoadLimit + 1}x because capture fell behind Roblox",
-                FramePacer.EventAutoLowerCapture =>
-                    $"Frame Generation Auto reduced its stable ceiling to {_autoGeneratedLimit + 1}x because capture fell behind Roblox",
-                FramePacer.EventAutoRestoreQuiet =>
-                    $"Frame Generation Auto restored its ceiling to {autoLimitBefore + 2}x after a quiet period",
-                FramePacer.EventFastFlowPacing => "Frame Generation switched to fast flow to protect frame pacing",
-                FramePacer.EventLowerQualityPacing => "Frame Generation reduced its flow quality to protect frame pacing",
-                FramePacer.EventSixLowerPacing => $"Frame Generation reduced 6x to {_fgSixLoadLimit + 1}x to protect Roblox performance",
-                FramePacer.EventAutoLowerPacing =>
-                    $"Frame Generation Auto reduced its stable ceiling to {_autoGeneratedLimit + 1}x to protect Roblox performance",
-                FramePacer.EventAutoRestoreStable =>
-                    $"Frame Generation Auto restored its ceiling to {_autoGeneratedLimit + 1}x after stable pacing",
-                FramePacer.EventSixRestoreStable => $"Frame Generation restored 6x to {_fgSixLoadLimit + 1}x after stable pacing",
-                FramePacer.EventRaiseQualityTop => "Frame Generation raised its flow quality after stable pacing",
-                FramePacer.EventRaiseQuality => "Frame Generation raised its flow quality to improve motion detail",
-                _ => null,
-            };
-            if (message != null)
-                App.Logger.WriteLine(LOG_IDENT, message);
-        }
-
-        private void PresentWithFrameGen(int fgMode, ID3D11ShaderResourceView composited, CancellationToken token)
-        {
-            bool srcIsCapture = _captureSrcMs > 0;
-            double srcMs = srcIsCapture ? _captureSrcMs : _freshCaptureMs;
-            double dt = srcMs - _lastSrcMs;
-            bool hadSrc = _lastSrcMs > 0 && srcIsCapture == _srcWasCapture;
-            int fpsCap = RobloxFpsCap.Cap;
-            double capMs = _wgc != null && fpsCap > 0 && fpsCap < 1000 ? 1000.0 / fpsCap : 0;
-            double expectedMs = _emaIntervalMs > 4.0 ? _emaIntervalMs : capMs;
-            _effectiveFgQuality = _fgQuality;
-            _fg.SetQuality(_effectiveFgQuality);
-            bool flowResourcesRebuilt = _fg.EnsureSize(_width, _height);
-            if (flowResourcesRebuilt)
-                ResetFrameGenState();
-            if (!_fg.Ready)
-            {
-                _fgGenerating = false;
-                DrawBlit(_psPass!, _backBufferRtv!, composited);
-                if (Present())
-                {
-                    _realPresented++;
-                    _hasPrev = false;
-                }
+            (bool, bool, bool) stages = (_aaAttached, _mbAttached, _timeline.Generating);
+            if (stages == _loggedStages && _chain.Length > 0)
                 return;
-            }
-            long captureDropCount = _wgc?.DroppedCount ?? 0;
-            long skippedSinceLastUse = Math.Max(0, captureDropCount - _lastCaptureDropCount);
-            bool drainedQueuedCapture = skippedSinceLastUse > 0;
-            _lastCaptureDropCount = captureDropCount;
-            bool sourceStutter = hadSrc && FrameGenSettings.IsSourceStutter(dt, expectedMs);
-            _lastSrcMs = srcMs;
-            _srcWasCapture = srcIsCapture;
-            int prev = 1 - _cur;
-
-            if (!_hasPrev || !hadSrc || dt > 450.0 || dt < 0.5 || sourceStutter)
-            {
-                bool fullStop = !_hasPrev || !hadSrc || dt > 450.0 || dt < 0.5;
-                if (_fgGenerating && fullStop)
-                {
-                    _fgGenerating = false;
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        dt > 450.0
-                            ? $"Frame Generation resync after a {dt:0}ms gap (stutter or load), showing real frames until the rate steadies"
-                            : "Frame Generation resync after an irregular capture"
-                    );
-                }
-                _fgResetCount++;
-                _fruc?.Deprime();
-                _fg.ResetHistory();
-                DrawBlit(_psPass!, _compRtv[_cur]!, composited);
-                _fg.BuildPyramid(_cur, _compSrv[_cur]!);
-                DrawBlit(_psPass!, _backBufferRtv!, _compSrv[_cur]!);
-                if (!Present())
-                    return;
-                _realPresented++;
-                _hasPrev = true;
-                _pairStale = false;
-                _emaIntervalMs = 0;
-                _paceAnchorMs = 0;
-                _multErr = 0;
-                _dtCount = 0;
-                _dtHead = 0;
-                _dtOutlierRun = 0;
-                _cur = prev;
-                return;
-            }
-
-            PacerCadenceResult cadence = FramePacer.UpdateCadence(
-                ref _cadence,
-                new PacerCadenceInput
-                {
-                    Dt = dt,
-                    CapMs = capMs,
-                    CaptureGapEma = _captureGapEma,
-                    SkippedSinceLastUse = skippedSinceLastUse,
-                    FpsCap = fpsCap,
-                    DrainedQueuedCapture = drainedQueuedCapture ? 1 : 0,
-                    SrcIsCapture = srcIsCapture ? 1 : 0,
-                }
-            );
-            if (cadence.ResetHistory != 0)
-            {
-                _fruc?.Deprime();
-                _fg.ResetHistory();
-                _frucLastFedMs = 0;
-            }
-            double baseFps = cadence.BaseFps;
-            double sourceFps = cadence.SourceFps;
-            RobloxPresentTracer.ReportFrameGenerationCadence(sourceFps);
-
-            double pacingIntervalMs = _emaIntervalMs;
-
-            bool settled = _clock.Elapsed.TotalSeconds >= _fgSettleUntilSec && _dtCount >= 3;
-            bool sourceRegressed = settled && TrackSourceHealth(baseFps);
-            int userMax = FrameGenSettings.MaxGeneratedForCadence(fgMode, pacingIntervalMs, _refreshHz, _consumeRatioEma);
-            if (settled)
-                ConsiderFrameGenQuality(
-                    _lastGenCount >= 3 ? 2
-                        : _lastGenCount >= 2 ? 1
-                        : 0,
-                    (drainedQueuedCapture && _consumeRatioEma < CaptureLossRatio) || sourceRegressed
-                );
-            const bool uncap = false;
-            int displayBudget =
-                pacingIntervalMs > 0.5 && _refreshHz > 1.0
-                    ? FrameGenSettings.TargetTotal(pacingIntervalMs, _refreshHz, fgMode, uncap, ref _multErr)
-                    : 1;
-            int genCount = Math.Clamp(displayBudget - 1, 0, userMax);
-            if (fgMode == 1)
-                genCount = Math.Min(genCount, _autoGeneratedLimit);
-            if (fgMode == 5)
-                genCount = Math.Min(genCount, _fgSixLoadLimit);
-            if (baseFps < 3.0)
-                genCount = 0;
-            if (_dtCount < FrameGenSettings.RequiredCadenceSamples(pacingIntervalMs))
-                genCount = 0;
-
-            double nowSec = _clock.Elapsed.TotalSeconds;
-            _lastDisplayBudget = displayBudget;
-            _lastGenCount = genCount;
-            if (Environment.TickCount64 < Volatile.Read(ref _fgHoldUntilTick))
-                genCount = 0;
-            int targetMult = genCount + 1;
-
-            if (targetMult != _lastLoggedMult)
-            {
-                _lastLoggedMult = targetMult;
-                if (nowSec - _lastMultLogSec > 10.0)
-                {
-                    _lastMultLogSec = nowSec;
-                    if (genCount == 0)
-                        App.Logger.WriteLine(
-                            LOG_IDENT,
-                            Environment.TickCount64 < Volatile.Read(ref _fgHoldUntilTick)
-                                    ? "Frame Generation is resting while the game loads, real frames pass through until it ends"
-                                : baseFps < 3.0 || _dtCount < FrameGenSettings.RequiredCadenceSamples(pacingIntervalMs)
-                                    ? "Frame Generation is measuring Roblox's frame rate before inserting frames"
-                                : $"Frame Generation paused, base {baseFps:0} fps against a {_refreshHz:0}Hz display leaves no room to insert frames"
-                        );
-                    else
-                    {
-                        double outFps = baseFps * (genCount + 1);
-                        string modeWord = FrameGenSettings.IsAuto(fgMode) ? "Auto" : FrameGenSettings.ModeNames[fgMode] + " selected";
-                        string note = outFps > _refreshHz + 1 ? $", your {_refreshHz:0}Hz display shows {_refreshHz:0} of them" : "";
-                        App.Logger.WriteLine(
-                            LOG_IDENT,
-                            $"Frame Generation {modeWord}: base {baseFps:0} fps to about {outFps:0} fps presented, {genCount} generated per real frame{note} (Roblox cap {RobloxFpsCap.Describe()})"
-                        );
-                    }
-                }
-            }
-
-            if (genCount == 0)
-            {
-                bool keepWarm = _fgGenerating && baseFps >= 3.0 && _compRtv[_cur] != null;
-                if (!keepWarm)
-                {
-                    _fgGenerating = false;
-                    _pairStale = true;
-                    _frucLastFedMs = 0;
-                    _fruc?.Deprime();
-                }
-                _paceAnchorMs = 0;
-                _fillCount = 0;
-                if (keepWarm)
-                {
-                    DrawBlit(_psPass!, _compRtv[_cur]!, composited);
-                    _fg.BuildPyramid(_cur, _compSrv[_cur]!);
-                }
-                double holdNowMs = _clock.Elapsed.TotalMilliseconds;
-                if (Environment.TickCount64 < Volatile.Read(ref _fgHoldUntilTick))
-                {
-                    if (holdNowMs < _holdNextPresentMs)
-                    {
-                        if (keepWarm)
-                            _cur = prev;
-                        token.WaitHandle.WaitOne(10);
-                        return;
-                    }
-                    _holdNextPresentMs = holdNowMs + HoldPresentIntervalMs;
-                }
-                else
-                    _holdNextPresentMs = 0;
-                if (keepWarm)
-                    DrawBlit(_psPass!, _backBufferRtv!, _compSrv[_cur]!);
-                else
-                    DrawBlit(_psPass!, _backBufferRtv!, composited);
-                if (!Present())
-                    return;
-                _realPresented++;
-                if (keepWarm)
-                {
-                    _lastPairEndMs = _clock.Elapsed.TotalMilliseconds;
-                    _cur = prev;
-                }
-                return;
-            }
-
-            if (_pairStale)
-            {
-                _pairStale = false;
-                _fillCount = 0;
-                DrawBlit(_psPass!, _compRtv[_cur]!, composited);
-                _fg.BuildPyramid(_cur, _compSrv[_cur]!);
-                DrawBlit(_psPass!, _backBufferRtv!, _compSrv[_cur]!);
-                if (!Present())
-                    return;
-                _realPresented++;
-                _paceAnchorMs = 0;
-                _cur = prev;
-                return;
-            }
-
-            DrawBlit(_psPass!, _compRtv[_cur]!, composited);
-            _fg.BuildPyramid(_cur, _compSrv[_cur]!);
-
-            if (!_fgGenerating)
-            {
-                _fgGenerating = true;
-                if (!_fgEverGenerated)
-                {
-                    _fgEverGenerated = true;
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "Frame Generation is live: generated frames are evenly paced between each pair of real frames"
-                    );
-                }
-            }
-
-            float searchRange = 12f;
-            if (baseFps > 0.5)
-            {
-                double maxSearch = _effectiveFgQuality == 0 ? 28.0 : (_effectiveFgQuality == 1 ? 32.0 : 40.0);
-                searchRange = (float)Math.Clamp(12.0 * (55.0 / baseFps), 6.0, maxSearch);
-            }
-            _fg.ComputeFlow(prev, _cur, searchRange);
-            int total = genCount + 1;
-            double slotMs = FrameGenSettings.OutputSlotMs(pacingIntervalMs, _refreshHz, total, uncap);
-
-            EnsureFruc();
-            var fruc = _fruc;
-            if (fruc != null && fruc.Broken)
-            {
-                string why = fruc.FailReason;
-                fruc.Dispose();
-                _fruc = null;
-                fruc = null;
-                _frucLive = false;
-                if (why.Contains("status") && _frucRetries < 2)
-                {
-                    _frucRetries++;
-                    App.Logger.WriteLine(LOG_IDENT, "NVIDIA interpolation restarting after: " + why);
-                }
-                else
-                {
-                    _frucFailed = true;
-                    App.Logger.WriteLine(LOG_IDENT, "NVIDIA interpolation gave up: " + why + ", staying on the built in generator");
-                }
-            }
-            int realSlot = total;
-            int firstSlot = FrameGenSettings.FirstUnshownSlot(_fillCount, realSlot);
-
-            long frucJob = -1;
-            int frucSlot = 0;
-            bool frucAttemptMissed = false;
-            if (fruc != null && fruc.Ready)
-            {
-                if (firstSlot < realSlot)
-                {
-                    double nowFedMs = _clock.Elapsed.TotalMilliseconds;
-                    if (_frucLastFedMs > 0 && nowFedMs - _frucLastFedMs > Math.Max(_emaIntervalMs * 2.5, 60.0))
-                    {
-                        fruc.Deprime();
-                        _frucLastFedMs = 0;
-                    }
-                    frucSlot = Math.Clamp(Math.Max(firstSlot, (realSlot + 1) / 2), firstSlot, realSlot - 1);
-                    if (!fruc.CanAcceptSource)
-                    {
-                        if (fruc.Primed)
-                            _frucRequestedTotal++;
-                        frucAttemptMissed = true;
-                    }
-                    else
-                    {
-                        DrawBlitSized(_psPass!, fruc.InputRtv(_cur), _compSrv[_cur]!, fruc.Width, fruc.Height);
-                        double previousTs = fruc.PreviousTimestamp;
-                        double outputTs = previousTs > 0 ? previousTs + (srcMs - previousTs) * frucSlot / total : srcMs;
-                        if (fruc.Primed)
-                            _frucRequestedTotal++;
-                        long submittedJob = fruc.SubmitPair(_cur, srcMs, outputTs, frucSlot, out bool producesOutput);
-                        if (submittedJob >= 0)
-                            _frucLastFedMs = nowFedMs;
-                        else
-                            frucAttemptMissed = true;
-                        frucJob = producesOutput ? submittedJob : -1;
-                    }
-                }
-            }
-
-            double now = _clock.Elapsed.TotalMilliseconds;
-            double target = _paceAnchorMs > 0 ? _paceAnchorMs + slotMs : now + slotMs;
-
-            bool frucReady = false;
-            bool frucUsed = false;
-            for (int k = firstSlot; k <= total; k++)
-            {
-                bool missed = FrameGenSettings.IsSlotOverdue(target, _clock.Elapsed.TotalMilliseconds, slotMs);
-                if (missed && k < realSlot)
-                {
-                    RecordPacingSlot(true);
-                    if (_clock.Elapsed.TotalMilliseconds - target > slotMs * DropAfterSlotsBehind)
-                    {
-                        target += slotMs;
-                        continue;
-                    }
-                    target = _clock.Elapsed.TotalMilliseconds;
-                    missed = false;
-                }
-                if (missed)
-                {
-                    _lastAlignedMs = 0;
-                    target = _clock.Elapsed.TotalMilliseconds + Math.Min(slotMs, 0.5);
-                }
-                double alignedTarget = AlignTarget(target, slotMs);
-                if (!WaitForPresentReady(alignedTarget, token))
-                {
-                    if (k < realSlot)
-                    {
-                        RecordPacingSlot(true);
-                        if (!WaitForPresentReady(_clock.Elapsed.TotalMilliseconds + slotMs * DropAfterSlotsBehind, token))
-                        {
-                            target += slotMs;
-                            continue;
-                        }
-                        _lastAlignedMs = 0;
-                        alignedTarget = _clock.Elapsed.TotalMilliseconds;
-                    }
-                    else
-                    {
-                        missed = true;
-                        WaitForPresentReady(_clock.Elapsed.TotalMilliseconds + slotMs, token);
-                        _lastAlignedMs = 0;
-                        alignedTarget = _clock.Elapsed.TotalMilliseconds;
-                    }
-                }
-                bool ai = false;
-                var genTarget = _backBufferRtv!;
-                if (k < realSlot)
-                {
-                    if (k == frucSlot && frucJob >= 0)
-                    {
-                        double readyBudgetMs = Math.Clamp(
-                            alignedTarget - _clock.Elapsed.TotalMilliseconds - 0.15,
-                            0.0,
-                            Math.Min(slotMs, 12.0)
-                        );
-                        frucReady = WaitForFrucReady(fruc!, frucJob, readyBudgetMs);
-                    }
-                    if (frucReady && fruc!.TryGetReady(frucJob, k, out var aiSrv, out ulong aiSignal))
-                    {
-                        fruc.WaitOutput(aiSignal);
-                        DrawBlit(_psPass!, genTarget, aiSrv!);
-                        ai = true;
-                        frucUsed = true;
-                    }
-                    else
-                    {
-                        float t = 1f - (float)(realSlot - k) / total;
-                        _fg.Warp(_compSrv[prev]!, _compSrv[_cur]!, t, genTarget);
-                    }
-                }
-                else
-                    DrawBlit(_psPass!, genTarget, _compSrv[_cur]!);
-                PaceWait(alignedTarget, token);
-                if (token.IsCancellationRequested)
-                    return;
-                if (!Present())
-                    return;
-                RecordPacingResult(alignedTarget, missed);
-                _paceAnchorMs = alignedTarget;
-                if (k == realSlot)
-                    _realPresented++;
-                else
-                {
-                    _genPresented++;
-                    if (ai)
-                    {
-                        if (!_frucLive)
-                        {
-                            _frucLive = true;
-                            App.Logger.WriteLine(
-                                LOG_IDENT,
-                                "NVIDIA hardware AI interpolation is live: the optical flow engine analyzes each frame pair and predicts the frames in between"
-                            );
-                        }
-                        _frucUsedTotal++;
-                    }
-                }
-                target = alignedTarget + slotMs;
-            }
-            if ((frucJob >= 0 && !frucUsed) || frucAttemptMissed)
-            {
-                fruc?.Deprime();
-                _frucLastFedMs = 0;
-            }
-            _lastSlotMs = slotMs;
-            _lastTotal = total;
-            _fillCount = 0;
-            _lastPairEndMs = _clock.Elapsed.TotalMilliseconds;
-            _cur = prev;
-        }
-
-        private bool TryStutterFill(CancellationToken token)
-        {
-            if (!_fgGenerating || !_hasPrev || _lastSlotMs <= 0.5 || _lastTotal <= 0)
-                return false;
-            int newest = 1 - _cur;
-            if (_backBufferRtv == null || _compSrv[newest] == null)
-                return false;
-            double now = _clock.Elapsed.TotalMilliseconds;
-            double slotMs = _lastSlotMs;
-            double expectedMs = Math.Max(_emaIntervalMs, _captureGapEma);
-            if (expectedMs > 0.5 && now - _lastFreshPresentMs < expectedMs * 1.25)
-                return false;
-            double target = _paceAnchorMs > 0 ? _paceAnchorMs + slotMs : now;
-            if (now < target - 0.15)
-                return false;
-            if (now - _lastPairEndMs > 250.0)
-                return false;
-            bool lowRate = expectedMs >= 1000.0 / 30.0;
-            double reach = (_fillCount + 1.0) / _lastTotal;
-            if (lowRate || reach > 1.0)
-            {
-                if (_fillCount > _lastTotal)
-                    return false;
-                if (FrameGenSettings.IsSlotOverdue(target, now, slotMs))
-                {
-                    _lastAlignedMs = 0;
-                    target = now + Math.Min(slotMs, 0.5);
-                }
-                double holdTarget = AlignTarget(target, slotMs);
-                if (!WaitForPresentReady(holdTarget, token))
-                {
-                    _lastAlignedMs = 0;
-                    holdTarget = _clock.Elapsed.TotalMilliseconds;
-                }
-                DrawBlit(_psPass!, _backBufferRtv!, _compSrv[newest]!);
-                PaceWait(holdTarget, token);
-                if (token.IsCancellationRequested || !Present())
-                    return false;
-                RecordPacingResult(holdTarget, false);
-                _paceAnchorMs = holdTarget;
-                _fillCount++;
-                double holdNowSec = _clock.Elapsed.TotalSeconds;
-                if (lowRate && _fillCount == 1 && holdNowSec - _lastFillLogSec > 5.0)
-                {
-                    _lastFillLogSec = holdNowSec;
-                    App.Logger.WriteLine(LOG_IDENT, "Roblox stalled a frame, holding the newest real frame to keep low rate motion stable");
-                }
-                return true;
-            }
-            if (target > now + slotMs * 1.5)
-                target = now + slotMs;
-
-            float decayedReach = (float)(reach * Math.Exp(-reach * 0.35));
-            double alignedTarget = AlignTarget(target, slotMs);
-            _fillCount++;
-            if (FrameGenSettings.IsSlotOverdue(alignedTarget, now, slotMs) || !WaitForPresentReady(alignedTarget, token))
-            {
-                RecordPacingSlot(true);
-                _paceAnchorMs = alignedTarget;
-                return false;
-            }
-            try
-            {
-                _fg.WarpForward(_compSrv[newest]!, decayedReach, _backBufferRtv!);
-            }
-            catch
-            {
-                return false;
-            }
-            PaceWait(alignedTarget, token);
-            if (token.IsCancellationRequested)
-                return false;
-            if (!Present())
-                return false;
-            RecordPacingResult(alignedTarget, false);
-            _genPresented++;
-            _paceAnchorMs = alignedTarget;
-
-            double nowSec = _clock.Elapsed.TotalSeconds;
-            if (_fillCount == 1 && nowSec - _lastFillLogSec > 5.0)
-            {
-                _lastFillLogSec = nowSec;
-                App.Logger.WriteLine(LOG_IDENT, "Roblox stalled a frame, predicting motion forward with decay to ride it out smoothly");
-            }
-            return true;
-        }
-
-        private bool WaitForFrucReady(NvFrucEngine fruc, long jobId, double budgetMs)
-        {
-            if (fruc.AllReady(jobId))
-                return true;
-            double until = _clock.Elapsed.TotalMilliseconds + Math.Max(0.0, budgetMs);
-            while (_clock.Elapsed.TotalMilliseconds < until)
-            {
-                if (fruc.AllReady(jobId))
-                    return true;
-
-                double remaining = until - _clock.Elapsed.TotalMilliseconds;
-                if (remaining > 1.0)
-                    Thread.Sleep(1);
-                else if (remaining > 0.2)
-                    Thread.Yield();
-                else
-                    Thread.SpinWait(200);
-            }
-            return fruc.AllReady(jobId);
-        }
-
-        private void EnsureFruc()
-        {
-            if (_fruc != null)
-            {
-                _fruc.Dispose();
-                _fruc = null;
-            }
-            _frucFailed = true;
-            _frucLive = false;
-        }
-
-        private void LogChain(bool aa, bool mb, bool fg)
-        {
-            string chain = string.Join(
+            _loggedStages = stages;
+            _chain = string.Join(
                 "+",
-                new[]
-                {
-                    aa ? "AA" : "",
-                    mb ? "MotionBlur " + MotionBlurSettings.Describe() : "",
-                    fg ? "FrameGen" : "",
-                }.Where(stage => stage.Length > 0)
+                new[] { _aaAttached ? "AA" : "", _mbAttached ? "MotionBlur" : "", _timeline.Generating ? "FrameGen" : "" }.Where(stage =>
+                    stage.Length > 0
+                )
             );
-            if (chain == _lastChainLog)
-                return;
-            _lastChainLog = chain;
-            App.Logger.WriteLine(LOG_IDENT, "Active chain: " + (chain.Length == 0 ? "passthrough" : chain));
+            if (_chain.Length == 0)
+                _chain = "passthrough";
+            App.Logger.WriteLine(LOG_IDENT, "Active chain: " + _chain);
         }
 
-        private void UpdateHudIfDue()
+        private void DrawOverlay(ID3D11RenderTargetView target, ID3D11ShaderResourceView image, float x, float y, int width, int height)
         {
-            bool enabled = App.Settings.Prop.FrameGenOverlayShow && FrameGenSettings.ModeIndex > 0;
-            if (!enabled)
-            {
-                if (_hudEnabled)
-                {
-                    _hudEnabled = false;
-                    ResetHudTelemetry();
-                }
-                return;
-            }
-            if (!_hudEnabled)
-            {
-                _hudEnabled = true;
-                ResetHudTelemetry();
-            }
-            double now = _clock.Elapsed.TotalMilliseconds;
-            if (_hudLastMs == 0)
-            {
-                _hudLastMs = now;
-                _hudRealBase = _realPresented;
-                _hudGenBase = _genPresented;
-                return;
-            }
-            if (now - _hudLastMs < (_hudPainted ? 1000.0 : 500.0))
-                return;
-            double window = (now - _hudLastMs) / 1000.0;
-            long real = _realPresented - _hudRealBase;
-            long gen = _genPresented - _hudGenBase;
-            _hudLastMs = now;
-            _hudRealBase = _realPresented;
-            _hudGenBase = _genPresented;
-            if (window <= 0.0)
-                return;
-            double outSample = (real + gen) / window;
-            double genSample = gen / window;
-            double capturePresentedFps = real / window;
-            double captureCadenceFps = capturePresentedFps;
-            if (_dtCount >= 2 && _emaIntervalMs > 0.5)
-                captureCadenceFps = 1000.0 / _emaIntervalMs;
-            double actualFps = ReliableActualFps();
-            bool hasActualFps = actualFps > 0.5;
-            double sourceDisplayFps = hasActualFps ? actualFps : captureCadenceFps;
-            double mult = captureCadenceFps > 0.5 ? outSample / captureCadenceFps : 1.0;
-            string engineVal =
-                Environment.TickCount64 < Volatile.Read(ref _fgHoldUntilTick) ? "Restarting"
-                : _fruc != null && !_fruc.Broken ? $"NVIDIA Hybrid {mult:0.0}x"
-                : !_frucFailed ? "NVIDIA preparing"
-                : $"Shader {mult:0.0}x";
-            _hudLabelsFour[1] = hasActualFps ? "Real" : "Capture";
-            _hudLabelsThree[1] = hasActualFps ? "Real" : "Capture";
-            string[] labels;
-            string[] values;
-            if (gen > 0)
-            {
-                labels = _hudLabelsFour;
-                values = _hudValuesFour;
-                values[0] = $"{outSample:0}/s";
-                values[1] = $"{sourceDisplayFps:0}/s";
-                values[2] = $"{genSample:0}/s";
-                values[3] = engineVal;
-            }
-            else
-            {
-                labels = _hudLabelsThree;
-                values = _hudValuesThree;
-                values[0] = $"{outSample:0}/s";
-                values[1] = $"{sourceDisplayFps:0}/s";
-                values[2] = "0/s";
-            }
-            try
-            {
-                _hud.Update(_context!, labels, values);
-                _hudPainted = true;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::UpdateHud", ex);
-            }
-        }
-
-        private void DrawHud()
-        {
-            if (!_hudPainted || _hud.Srv == null || _backBufferRtv == null)
-                return;
             _context!.OMSetBlendState(_hudBlend);
-            _context.OMSetRenderTargets(_backBufferRtv);
+            _context.OMSetRenderTargets(target);
             _context.VSSetShader(_vs);
             _context.PSSetShader(_psOverlay);
             _context.PSSetSampler(0, _sampler);
             _context.IASetInputLayout(null);
             _context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
-            _context.RSSetViewport(new Viewport(HudX, HudY, OverlayHud.TexWidth, OverlayHud.TexHeight, 0, 1));
+            _context.RSSetViewport(new Viewport(x, y, width, height, 0, 1));
             _context.PSSetShaderResources(0, _nullSrvs);
-            _context.PSSetShaderResource(0, _hud.Srv);
+            _context.PSSetShaderResource(0, image);
             _context.Draw(3, 0);
             _context.OMSetBlendState(null);
             _context.PSSetShaderResources(0, _nullSrvs);
         }
 
-        private void DrawCrosshair()
+        private void DrawCrosshair(ID3D11RenderTargetView target)
         {
-            if (_backBufferRtv == null || !OverlayCrosshair.CanComposite())
+            if (!OverlayCrosshair.CanComposite())
                 return;
             try
             {
@@ -3166,19 +1728,7 @@ namespace Voidstrap.Integrations.Overlays
                     0f,
                     Math.Max(0, _height - OverlayCrosshair.TexHeight)
                 );
-                _context!.OMSetBlendState(_hudBlend);
-                _context.OMSetRenderTargets(_backBufferRtv);
-                _context.VSSetShader(_vs);
-                _context.PSSetShader(_psOverlay);
-                _context.PSSetSampler(0, _sampler);
-                _context.IASetInputLayout(null);
-                _context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
-                _context.RSSetViewport(new Viewport(x, y, OverlayCrosshair.TexWidth, OverlayCrosshair.TexHeight, 0, 1));
-                _context.PSSetShaderResources(0, _nullSrvs);
-                _context.PSSetShaderResource(0, _crosshair.Srv);
-                _context.Draw(3, 0);
-                _context.OMSetBlendState(null);
-                _context.PSSetShaderResources(0, _nullSrvs);
+                DrawOverlay(target, _crosshair.Srv, x, y, OverlayCrosshair.TexWidth, OverlayCrosshair.TexHeight);
             }
             catch (Exception ex)
             {
@@ -3186,261 +1736,33 @@ namespace Voidstrap.Integrations.Overlays
             }
         }
 
-        private string FrameGenStatusText()
+        private bool Present()
         {
-            if (FrameGenSettings.ModeIndex <= 0 || _fgDisabledByError)
-                return "";
-            if (Environment.TickCount64 < Volatile.Read(ref _fgHoldUntilTick))
-                return "Frame Generation: Waiting for the game, under 1 second";
-            if (!FrameGenPipeline.IsPrepared)
-                return FrameGenPipeline.PrepareFailed
-                    ? "Frame Generation: Shader preparation failed"
-                    : "Frame Generation: Preparing shaders, about 2 seconds";
-            if (!_fgAttached)
-                return "Frame Generation: Attaching";
-            if (!_hasPrev)
-                return "Frame Generation: Capturing the first frame";
-            if (!_fgGenerating)
-                return "";
-            if (_fruc == null && !_frucFailed)
-                return "Frame Generation: Starting NVIDIA interpolation";
-            return "";
+            if (!FinishImage(_output!))
+                return false;
+            if (_onScreen != _output)
+                WaitForGpu();
+            ShowOutput(_output!);
+            _presented++;
+            return true;
         }
 
-        private void DrawFrameGenStatus()
+        private void WaitForGpu()
         {
-            double statusNowMs = _clock.Elapsed.TotalMilliseconds;
-            if (statusNowMs - _statusRefreshMs >= OverlayRefreshIntervalMs)
-            {
-                _statusRefreshMs = statusNowMs;
-                _statusCachedText = FrameGenStatusText();
-            }
-            string text = _statusCachedText;
-            if (text.Length == 0)
-            {
-                if (_fgStatusSrv != null)
-                {
-                    _fgStatusSrv.Dispose();
-                    _fgStatusTex?.Dispose();
-                    _fgStatusSrv = null;
-                    _fgStatusTex = null;
-                    _fgStatusText = "";
-                }
-                return;
-            }
-            if (_fgStatusSrv == null || text != _fgStatusText || _fgStatusWindowWidth != _width)
-            {
-                _fgStatusSrv?.Dispose();
-                _fgStatusTex?.Dispose();
-                (_fgStatusTex, _fgStatusSrv, _fgStatusW, _fgStatusH) = MakeStatusTexture(text);
-                _fgStatusText = text;
-                _fgStatusWindowWidth = _width;
-            }
-            if (_fgStatusSrv == null)
-                return;
-            int x = Math.Max(8, (_width - _fgStatusW) / 2);
-            int bottom = Math.Clamp(_height / 24, 14, 42);
-            int y = Math.Max(8, _height - _fgStatusH - bottom);
-            _context!.OMSetBlendState(_hudBlend);
-            _context.OMSetRenderTargets(_backBufferRtv!);
-            _context.VSSetShader(_vs);
-            _context.PSSetShader(_psOverlay);
-            _context.PSSetSampler(0, _sampler);
-            _context.IASetInputLayout(null);
-            _context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
-            _context.RSSetViewport(new Viewport(x, y, _fgStatusW, _fgStatusH, 0, 1));
-            _context.PSSetShaderResources(0, _nullSrvs);
-            _context.PSSetShaderResource(0, _fgStatusSrv);
-            _context.Draw(3, 0);
-            _context.OMSetBlendState(null);
-            _context.PSSetShaderResources(0, _nullSrvs);
+            using ID3D11Query done = _device!.CreateQuery(new QueryDescription(QueryType.Event));
+            _context!.End(done);
+            _context.Flush();
+            double limit = QpcMs + 100;
+            while (!_context.GetData(done, AsyncGetDataFlags.DoNotFlush, out int _) && QpcMs < limit)
+                Thread.Yield();
         }
 
-        private (ID3D11Texture2D, ID3D11ShaderResourceView, int, int) MakeStatusTexture(string text)
+        private bool FinishImage(OutputImage image)
         {
-            float fontSize = Math.Clamp(_width / 96f, 11f, 20f);
-            int maxWidth = Math.Max(80, _width - 24);
-            using var probe = new System.Drawing.Bitmap(1, 1);
-            using var pg = System.Drawing.Graphics.FromImage(probe);
-            using var probeFont = new System.Drawing.Font(
-                "Segoe UI",
-                fontSize,
-                System.Drawing.FontStyle.Bold,
-                System.Drawing.GraphicsUnit.Pixel
-            );
-            var measured = pg.MeasureString(text, probeFont);
-            if (measured.Width + 28 > maxWidth)
-                fontSize = Math.Max(9f, fontSize * (maxWidth - 28) / measured.Width);
-            using var font = new System.Drawing.Font(
-                "Segoe UI",
-                fontSize,
-                System.Drawing.FontStyle.Bold,
-                System.Drawing.GraphicsUnit.Pixel
-            );
-            var size = pg.MeasureString(text, font);
-            int w = Math.Min(maxWidth, (int)Math.Ceiling(size.Width) + 28);
-            int h = (int)Math.Ceiling(size.Height) + 14;
-            using var bmp = new System.Drawing.Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-            using (var graphics = System.Drawing.Graphics.FromImage(bmp))
-            {
-                graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
-                graphics.Clear(System.Drawing.Color.Transparent);
-                using var background = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(220, 18, 20, 25));
-                using var foreground = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(250, 255, 255, 255));
-                graphics.FillRectangle(background, 0, 0, w, h);
-                graphics.DrawString(text, font, foreground, 14, 7);
-            }
-            var texture = BitmapToTexture(bmp);
-            return (texture, _device!.CreateShaderResourceView(texture), w, h);
-        }
-
-        private void CreateSplitAssets()
-        {
-            try
-            {
-                (_splitLeftTex, _splitLeftSrv, _splitLeftW, _splitLeftH) = MakeLabelTexture("No Frame Gen");
-                (_splitRightTex, _splitRightSrv, _splitRightW, _splitRightH) = MakeLabelTexture("Frame Gen");
-                (_splitLineTex, _splitLineSrv, _, _) = MakeSolidTexture(2, 2, System.Drawing.Color.FromArgb(210, 255, 255, 255));
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::CreateSplitAssets", ex);
-            }
-        }
-
-        private (ID3D11Texture2D, ID3D11ShaderResourceView, int, int) MakeLabelTexture(string text)
-        {
-            using var probe = new System.Drawing.Bitmap(1, 1);
-            using var pg = System.Drawing.Graphics.FromImage(probe);
-            using var font = new System.Drawing.Font("Segoe UI", 22f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
-            var sz = pg.MeasureString(text, font);
-            int w = (int)sz.Width + 28;
-            int h = (int)sz.Height + 14;
-            using var bmp = new System.Drawing.Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-            using (var g = System.Drawing.Graphics.FromImage(bmp))
-            {
-                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
-                g.Clear(System.Drawing.Color.Transparent);
-                using (var bg = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(170, 12, 13, 16)))
-                    g.FillRectangle(bg, 0, 0, w, h);
-                using (var wb = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(245, 255, 255, 255)))
-                    g.DrawString(text, font, wb, 14, 6);
-            }
-            var tex = BitmapToTexture(bmp);
-            return (tex, _device!.CreateShaderResourceView(tex), w, h);
-        }
-
-        private (ID3D11Texture2D, ID3D11ShaderResourceView, int, int) MakeSolidTexture(int w, int h, System.Drawing.Color color)
-        {
-            using var bmp = new System.Drawing.Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-            using (var g = System.Drawing.Graphics.FromImage(bmp))
-            using (var b = new System.Drawing.SolidBrush(color))
-                g.FillRectangle(b, 0, 0, w, h);
-            var tex = BitmapToTexture(bmp);
-            return (tex, _device!.CreateShaderResourceView(tex), w, h);
-        }
-
-        private ID3D11Texture2D BitmapToTexture(System.Drawing.Bitmap bmp)
-        {
-            int w = bmp.Width,
-                h = bmp.Height;
-            var locked = bmp.LockBits(
-                new System.Drawing.Rectangle(0, 0, w, h),
-                System.Drawing.Imaging.ImageLockMode.ReadOnly,
-                System.Drawing.Imaging.PixelFormat.Format32bppArgb
-            );
-            try
-            {
-                var data = new SubresourceData(locked.Scan0, (uint)locked.Stride);
-                var tex = _device!.CreateTexture2D(
-                    new Texture2DDescription
-                    {
-                        Width = (uint)w,
-                        Height = (uint)h,
-                        MipLevels = 1,
-                        ArraySize = 1,
-                        Format = Format.B8G8R8A8_UNorm,
-                        SampleDescription = new SampleDescription(1, 0),
-                        Usage = ResourceUsage.Immutable,
-                        BindFlags = BindFlags.ShaderResource,
-                    },
-                    new[] { data }
-                );
-                return tex;
-            }
-            finally
-            {
-                bmp.UnlockBits(locked);
-            }
-        }
-
-        private void ApplySplitCompare()
-        {
-            if (_backBufferTex == null || _compTex[_cur] == null)
-                return;
-            int half = _width / 2;
-            if (half < 2)
-                return;
-            try
-            {
-                var box = new Box(0, 0, 0, half, _height, 1);
-                _context!.CopySubresourceRegion(_backBufferTex, 0, 0, 0, 0, _compTex[_cur], 0, box);
-
-                _context.OMSetBlendState(_hudBlend);
-                _context.OMSetRenderTargets(_backBufferRtv!);
-                _context.VSSetShader(_vs);
-                _context.PSSetShader(_psOverlay);
-                _context.PSSetSampler(0, _sampler);
-                _context.IASetInputLayout(null);
-                _context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
-                _context.PSSetShaderResources(0, _nullSrvs);
-
-                if (_splitLineSrv != null)
-                {
-                    _context.RSSetViewport(new Viewport(half - 1, 0, 2, _height, 0, 1));
-                    _context.PSSetShaderResource(0, _splitLineSrv);
-                    _context.Draw(3, 0);
-                }
-                if (_splitLeftSrv != null)
-                {
-                    _context.RSSetViewport(new Viewport(24, _height - _splitLeftH - 24, _splitLeftW, _splitLeftH, 0, 1));
-                    _context.PSSetShaderResource(0, _splitLeftSrv);
-                    _context.Draw(3, 0);
-                }
-                if (_splitRightSrv != null)
-                {
-                    _context.RSSetViewport(
-                        new Viewport(_width - _splitRightW - 24, _height - _splitRightH - 24, _splitRightW, _splitRightH, 0, 1)
-                    );
-                    _context.PSSetShaderResource(0, _splitRightSrv);
-                    _context.Draw(3, 0);
-                }
-                _context.OMSetBlendState(null);
-                _context.PSSetShaderResources(0, _nullSrvs);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::ApplySplitCompare", ex);
-            }
-        }
-
-        private bool Present(int syncInterval = 0)
-        {
-            if (_fgGenerating && App.Settings.Prop.FrameGenSplitCompare)
-                ApplySplitCompare();
-            if (App.Settings.Prop.FrameGenOverlayShow && FrameGenSettings.ModeIndex > 0)
-                DrawHud();
-            if (FrameGenSettings.ModeIndex > 0)
-                DrawFrameGenStatus();
-            DrawCrosshair();
-            double before = _clock.Elapsed.TotalMilliseconds;
-            var flags = syncInterval > 0 ? PresentFlags.None : _presentFlags;
-            var presentResult = _swapChain!.Present((uint)syncInterval, flags);
-            _presentWaitMs += _clock.Elapsed.TotalMilliseconds - before;
-            _presentWaitCount++;
-            if (presentResult == Vortice.DXGI.ResultCode.DeviceRemoved || presentResult == Vortice.DXGI.ResultCode.DeviceReset)
+            DrawReadout(image.Target);
+            DrawCrosshair(image.Target);
+            SharpGen.Runtime.Result result = image.Chain.Present(0, PresentFlags.None);
+            if (result == Vortice.DXGI.ResultCode.DeviceRemoved || result == Vortice.DXGI.ResultCode.DeviceReset)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Graphics device was lost, the session will restart");
                 _deviceLost = true;
@@ -3449,321 +1771,85 @@ namespace Voidstrap.Integrations.Overlays
             return true;
         }
 
-        private double _lastSettingsCheckSec;
-        private DateTime _settingsFileTimeUtc;
-
         private void ReloadSettingsIfChanged()
         {
             double nowSec = _clock.Elapsed.TotalSeconds;
-            if (nowSec - _lastSettingsCheckSec < 2.0)
+            if (nowSec - _lastSettingsCheckSec < 2.0 || !_settingsCheck.IsCompleted)
                 return;
             _lastSettingsCheckSec = nowSec;
-            _wgc?.SetTargetFps(CaptureTargetFps());
+            _settingsCheck = Task.Run(ReloadSettings);
+        }
+
+        private void ReloadSettings()
+        {
+            const string LOG_IDENT = "OverlayCompositor::ReloadSettings";
             try
             {
                 string path = App.Settings.FileLocation;
-                if (!System.IO.File.Exists(path))
+                if (!File.Exists(path))
                     return;
-                DateTime stamp = System.IO.File.GetLastWriteTimeUtc(path);
-                if (_settingsFileTimeUtc == default)
-                {
-                    _settingsFileTimeUtc = stamp;
+                DateTime stamp = File.GetLastWriteTimeUtc(path);
+                bool changed = _settingsFileTimeUtc != default && stamp != _settingsFileTimeUtc;
+                _settingsFileTimeUtc = stamp;
+                if (!changed)
                     return;
-                }
-                if (stamp != _settingsFileTimeUtc)
-                {
-                    _settingsFileTimeUtc = stamp;
-                    App.Settings.Load();
-                    _homepageRepaintDue = true;
-                    App.Logger.WriteLine(LOG_IDENT, "Settings changed on disk, reloaded so overlay toggles apply live");
-                }
+                App.Settings.Load();
+                _homepageRepaintDue = true;
+                App.Logger.WriteLine(LOG_IDENT, "Settings changed on disk, reloaded so overlay toggles apply live");
             }
-            catch { }
-        }
-
-        private void SyncFrameGenRuntimeServices()
-        {
-            bool enabled = FrameGenSettings.ModeIndex > 0 && OverlayHub.InGame;
-            Thread.CurrentThread.Priority = enabled ? ThreadPriority.Normal : ThreadPriority.BelowNormal;
-            RobloxPresentTracer.SetTracing(enabled);
-            if (enabled)
+            catch (Exception ex)
             {
-                RobloxFpsCap.EnsureStarted();
-                if (!_timerRaised)
-                {
-                    _ = Interop.timeBeginPeriod(1);
-                    _timerRaised = true;
-                }
-                return;
+                App.Logger.WriteLine(LOG_IDENT, "Could not check the settings file: " + ex.Message);
             }
-            if (_timerRaised)
-            {
-                _ = Interop.timeEndPeriod(1);
-                _timerRaised = false;
-            }
-        }
-
-        private void UpdateVBlankInfo()
-        {
-            double nowSec = _clock.Elapsed.TotalSeconds;
-            if (nowSec - _lastVbQuerySec < 1.0)
-                return;
-            _lastVbQuerySec = nowSec;
-            try
-            {
-                var ti = new Interop.DWM_TIMING_INFO { cbSize = (uint)Marshal.SizeOf<Interop.DWM_TIMING_INFO>() };
-                if (Interop.DwmGetCompositionTimingInfo(IntPtr.Zero, ref ti) != 0 || ti.qpcRefreshPeriod == 0)
-                {
-                    _vbPeriodMs = 0;
-                    return;
-                }
-                double freq = Stopwatch.Frequency;
-                double periodMs = ti.qpcRefreshPeriod * 1000.0 / freq;
-                if (periodMs < 2.0 || periodMs > 25.0)
-                {
-                    _vbPeriodMs = 0;
-                    return;
-                }
-                long nowQpc = Stopwatch.GetTimestamp();
-                double nowMs = _clock.Elapsed.TotalMilliseconds;
-                _vbPeriodMs = periodMs;
-                _vbBaseMs = nowMs + ((long)ti.qpcVBlank - nowQpc) * 1000.0 / freq;
-            }
-            catch
-            {
-                _vbPeriodMs = 0;
-            }
-        }
-
-        private double AlignTarget(double targetMs, double slotMs) => FramePacer.Align(ref _aligner, targetMs, slotMs, _refreshHz);
-
-        private void PaceWait(double untilMs, CancellationToken token)
-        {
-            while (!token.IsCancellationRequested)
-            {
-                double remaining = untilMs - _clock.Elapsed.TotalMilliseconds;
-                if (remaining <= 0.05)
-                    break;
-                if (remaining > 0.65 && _paceTimer != IntPtr.Zero)
-                {
-                    long dueTime = -(long)Math.Max(1.0, (remaining - 0.25) * 10000.0);
-                    if (SetWaitableTimer(_paceTimer, ref dueTime, 0, IntPtr.Zero, IntPtr.Zero, false))
-                    {
-                        _ = Interop.WaitForSingleObject(_paceTimer, (uint)Math.Clamp(Math.Ceiling(remaining + 1.0), 1.0, 1000.0));
-                        continue;
-                    }
-                }
-                if (remaining > 1.6)
-                    token.WaitHandle.WaitOne(1);
-                else if (remaining > 0.3)
-                    Thread.SpinWait(400);
-                else
-                    Thread.SpinWait(60);
-            }
-        }
-
-        private bool WaitForPresentReady(double deadlineMs, CancellationToken token)
-        {
-            if (_frameLatencyHandle == IntPtr.Zero)
-                return true;
-            while (!token.IsCancellationRequested)
-            {
-                uint result = Interop.WaitForSingleObject(_frameLatencyHandle, 0);
-                if (result == 0)
-                    return true;
-                if (result == uint.MaxValue)
-                {
-                    CloseHandle(_frameLatencyHandle);
-                    _frameLatencyHandle = IntPtr.Zero;
-                    return true;
-                }
-                double remaining = deadlineMs - _clock.Elapsed.TotalMilliseconds;
-                if (remaining <= 0.05)
-                    return false;
-                result = Interop.WaitForSingleObject(_frameLatencyHandle, (uint)Math.Clamp(Math.Ceiling(remaining), 1.0, 2.0));
-                if (result == 0)
-                    return true;
-                if (result == uint.MaxValue)
-                {
-                    CloseHandle(_frameLatencyHandle);
-                    _frameLatencyHandle = IntPtr.Zero;
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private static double Percentile95(double[] samples, int count)
-        {
-            if (count <= 0)
-                return 0;
-            count = Math.Min(count, samples.Length);
-            double[] sorted = new double[count];
-            Array.Copy(samples, sorted, count);
-            Array.Sort(sorted);
-            return sorted[Math.Max(0, (int)Math.Ceiling(count * 0.95) - 1)];
         }
 
         private void LogStatsIfDue()
         {
             double now = _clock.Elapsed.TotalSeconds;
-            long droppedNow = _wgc?.DroppedCount ?? 0;
-            if (_lastStatsLog == 0)
-            {
-                _lastStatsLog = now;
-                _realAtLastLog = _realPresented;
-                _genAtLastLog = _genPresented;
-                _droppedAtLastLog = droppedNow;
-                _missedAtLastLog = _missedSlotsTotal;
-                _frucRequestedAtLastLog = _frucRequestedTotal;
-                _frucUsedAtLastLog = _frucUsedTotal;
-                return;
-            }
             double window = now - _lastStatsLog;
-            if (window < 5.0)
+            if (window < 30.0)
                 return;
-            long real = _realPresented - _realAtLastLog;
-            long gen = _genPresented - _genAtLastLog;
             _lastStatsLog = now;
-            _realAtLastLog = _realPresented;
-            _genAtLastLog = _genPresented;
-            long dropped = Math.Max(0, droppedNow - _droppedAtLastLog);
-            long missed = Math.Max(0, _missedSlotsTotal - _missedAtLastLog);
-            long frucRequested = Math.Max(0, _frucRequestedTotal - _frucRequestedAtLastLog);
-            long frucUsed = Math.Max(0, _frucUsedTotal - _frucUsedAtLastLog);
-            _droppedAtLastLog = droppedNow;
-            _missedAtLastLog = _missedSlotsTotal;
-            _frucRequestedAtLastLog = _frucRequestedTotal;
-            _frucUsedAtLastLog = _frucUsedTotal;
-
-            string chain = _lastChainLog.Length == 0 ? "passthrough" : _lastChainLog;
-            double capturePresentedFps = real / window;
-            double captureCadenceFps = _emaIntervalMs > 0.5 ? 1000.0 / _emaIntervalMs : capturePresentedFps;
-            double actualFps = ReliableActualFps();
-            double outFps = (real + gen) / window;
-            double captureAgeP95 = Percentile95(_captureAgeSamples, _captureAgeCount);
-            double pacingErrorP95 = Percentile95(_paceErrorSamples, _paceErrorCount);
-            _captureAgeHead = 0;
-            _captureAgeCount = 0;
-            _paceErrorHead = 0;
-            _paceErrorCount = 0;
-            if (actualFps > 0.5 && window >= 4.0 && window <= 8.0)
-                RobloxFpsCap.ReportMeasuredBase(actualFps);
-            double presentAvg = _presentWaitCount > 0 ? _presentWaitMs / _presentWaitCount : 0;
-            _presentWaitMs = 0;
-            _presentWaitCount = 0;
-
-            if (FrameGenSettings.ModeIndex <= 0)
-            {
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    $"chain [{chain}], {outFps:0} fps presented, capture cadence {captureCadenceFps:0} fps, Roblox {(actualFps > 0.5 ? actualFps.ToString("0") + " fps" : "unavailable")}, present cost {presentAvg:0.00}ms, capture age p95 {captureAgeP95:0.00}ms, queued captures dropped {dropped}"
-                );
-                return;
-            }
-
-            double trueSourceFps = Math.Max(actualFps, (real + dropped) / window);
-            if (_fgAttached && !_hiddenByFocus && gen > 0 && trueSourceFps >= 5.0)
-            {
-                if (outFps < trueSourceFps * DeficitOutputRatio)
-                    _outputDeficitWindows++;
-                else
-                    _outputDeficitWindows = 0;
-                if (_outputDeficitWindows >= 2)
-                {
-                    DisableFrameGenForSession(
-                        $"Frame Generation turned off for this session, it was presenting {outFps:0} fps while Roblox produced {trueSourceFps:0} fps, so it was costing frames instead of adding them"
-                    );
-                    _outputDeficitWindows = 0;
-                }
-            }
-            else
-                _outputDeficitWindows = 0;
-
-            string mode = FrameGenSettings.ModeNames[FrameGenSettings.ModeIndex];
-            double frucHit = frucRequested > 0 ? Math.Min(100.0, frucUsed * 100.0 / frucRequested) : 0;
-            long frucFallbacks = Math.Max(0, frucRequested - frucUsed);
-            string interpolationPolicy = captureCadenceFps > 0.5 && captureCadenceFps <= 30.0 ? "buffered low rate" : "buffered";
-            string diagnostics =
-                $", interpolation {interpolationPolicy}, flow quality {_effectiveFgQuality}, source cadence {trueSourceFps:0} fps, captures consumed {_consumeRatioEma * 100.0:0} percent, capture age p95 {captureAgeP95:0.00}ms, pacing error p95 {pacingErrorP95:0.00}ms, missed slots {missed}, queued captures dropped {dropped}, NVIDIA hit {frucHit:0.0} percent, universal fallbacks {frucFallbacks}";
-            if (gen > 0)
-            {
-                double mult = captureCadenceFps > 0.5 ? outFps / captureCadenceFps : 0;
-                string presentNote =
-                    presentAvg > 1.0
-                        ? $", presents are blocking {presentAvg:0.0}ms each (the desktop compositor is throttling output)"
-                        : $", present cost {presentAvg:0.00}ms";
-                string actualNote = actualFps > 0.5 ? $", Roblox presents {actualFps:0} fps" : ", Roblox presents unavailable";
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    $"chain [{chain}], Frame Generation {mode} ON, capture cadence {captureCadenceFps:0} fps ({_emaIntervalMs:0.0}ms) to output {outFps:0} fps ({mult:0.0}x) toward {_refreshHz:0}Hz, captured frames {real}, generated frames {gen} over {window:0.0}s{actualNote}, resyncs {_fgResetCount}, capture to use {_poolWaitEma:0.0}ms{presentNote}{diagnostics}{DisplayedFramesNote(real + gen)}"
-                );
-            }
-            else
-            {
-                string sourceNote = actualFps > 0.5 ? $", Roblox presents {actualFps:0} fps" : ", Roblox presents unavailable";
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    $"chain [{chain}], Frame Generation {mode} idle, capture cadence {captureCadenceFps:0} fps against a {_refreshHz:0}Hz display{sourceNote}, no generated frames this window (interval {_emaIntervalMs:0.00}ms, samples {_dtCount}, budget {_lastDisplayBudget}, gen {_lastGenCount}, generating {_fgGenerating}, pairStale {_pairStale}, Roblox cap {RobloxFpsCap.Describe()}), resyncs {_fgResetCount}{diagnostics}{DisplayedFramesNote(real + gen)}"
-                );
-            }
-            _fgResetCount = 0;
+            double captured = (_captured - _capturedAtLastLog) / window;
+            double presented = (_presented - _presentedAtLastLog) / window;
+            double generated = (_generated - _generatedAtLastLog) / window;
+            _capturedAtLastLog = _captured;
+            _presentedAtLastLog = _presented;
+            _generatedAtLastLog = _generated;
+            string frameGen = _interpolator == null ? "" : $", {generated:0} fps of it generated, GPU share {_gpuShare * 100:0.0} percent";
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                $"chain [{_chain}], Roblox {captured:0} fps, presented {presented:0} fps on a {_refreshHz:0}Hz display{frameGen}"
+            );
         }
 
         private void Cleanup()
         {
             try
             {
-                if (_timerRaised)
-                    _ = Interop.timeEndPeriod(1);
-                if (_aaAttached)
-                    _aa.DisposeExternal();
-                if (_mbAttached)
-                    _motionBlur.DisposeExternal();
-                if (_fgAttached)
-                    _fg.Dispose();
-                _fruc?.Dispose();
-                _fruc = null;
+                _context?.ClearState();
+                _aa.DisposeExternal();
+                _motionBlur.DisposeExternal();
+                ReleaseFrameGen();
+                SyncReadout(false);
                 ReleaseHomepageResources();
                 _wgc?.Dispose();
                 _duplication?.Dispose();
                 ReleaseSizedResources();
-                _hud.Dispose();
                 _crosshair.Dispose();
                 _hudBlend?.Dispose();
-                _splitLeftSrv?.Dispose();
-                _splitLeftTex?.Dispose();
-                _splitRightSrv?.Dispose();
-                _splitRightTex?.Dispose();
-                _splitLineSrv?.Dispose();
-                _splitLineTex?.Dispose();
-                _fgStatusSrv?.Dispose();
-                _fgStatusTex?.Dispose();
-                _backBufferTex?.Dispose();
                 _cbuffer?.Dispose();
                 _sampler?.Dispose();
                 _psPass?.Dispose();
-                _psHomeBackground?.Dispose();
                 _psCropSrgb?.Dispose();
                 _psOverlay?.Dispose();
                 _vs?.Dispose();
                 _dcompVisual?.Dispose();
                 _dcompTarget?.Dispose();
                 _dcompDevice?.Dispose();
-                _backBufferRtv?.Dispose();
-                if (_frameLatencyHandle != IntPtr.Zero)
-                {
-                    CloseHandle(_frameLatencyHandle);
-                    _frameLatencyHandle = IntPtr.Zero;
-                }
-                if (_paceTimer != IntPtr.Zero)
-                {
-                    CloseHandle(_paceTimer);
-                    _paceTimer = IntPtr.Zero;
-                }
-                _swapChain2?.Dispose();
-                _swapChain?.Dispose();
+                _output?.Dispose();
                 _factory?.Dispose();
+                _context?.Flush();
                 _context?.Dispose();
                 _device?.Dispose();
             }
@@ -3779,15 +1865,11 @@ namespace Voidstrap.Integrations.Overlays
                     Interop.UnregisterClassW(new IntPtr(_classAtom), _hInstance);
             }
             catch { }
+            CompositorPriority.SetGpu(false);
             _hwnd = IntPtr.Zero;
             OverlayHub.SetCompositorWindow(IntPtr.Zero);
             _classAtom = 0;
             OverlayHub.SetCompositorLive(false);
-            if (_presentTraceHeld)
-            {
-                _presentTraceHeld = false;
-                RobloxPresentTracer.Stop();
-            }
             App.Logger.WriteLine(LOG_IDENT, "Compositor session cleaned up");
         }
     }

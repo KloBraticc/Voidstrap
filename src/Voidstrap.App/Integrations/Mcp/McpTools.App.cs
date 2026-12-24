@@ -85,7 +85,7 @@ public static partial class McpTools
         sb.AppendLine(
             $"  RiShade: {s.RiShadeEnabled} | AntiAliasing: {s.AntiAliasingMethodIndex} | MotionBlur: {s.MotionBlurStrengthIndex}"
         );
-        sb.AppendLine($"  FrameGen Mode: {s.FrameGenModeIndex} | TargetFps: {s.FrameGenTargetFps} | FpsUnlocker: {s.FpsUnlockerEnabled}");
+        sb.AppendLine($"  FrameGen Mode: {s.FrameGenModeIndex} | FpsUnlocker: {s.FpsUnlockerEnabled}");
         sb.AppendLine($"  SnapTap: {s.SnapTapEnabled} ({s.SnapTapKeys}) | DoubleMovement: {s.DoubleMovementEnabled}");
         sb.AppendLine($"  Crosshair: {s.Crosshair} (Color: {s.CrosshairColorHex}, Size: {s.CrosshairSize}) | Clipper: {s.ClipperEnabled}");
         sb.AppendLine(

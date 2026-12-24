@@ -2902,20 +2902,17 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 waa caadi, 200 waa mid aad u daran, waxayna kor u kacdaa ilaa 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Jiilka qaabdhismeedka V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Soo saarista xayndaabyada V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Wuxuu ku daraa xayndaabyo la soo saaray oo u dhexeeya kuwa dhabta ah. Waxay ku daraysaa dib u dhac yar</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Wuxuu ku daraa xayndaabyo la soo saaray oo u dhexeeya kuwa dhabta ah. Waxay ku daraysaa dib u dhac yar. Way hakataa marka Roblox uu horeyba ugu socdo xawaaraha shaashaddaada.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Tus xayndaabyo la sameeyay</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Wuxuu muujiyaa inta fareemo ee la sameeyay</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Hagaaji furka</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Indho la'aanta midabka</value>
@@ -5044,9 +5041,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Ogeysiisyada Dhinac saddexaad</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Software-kani waxa uu ka kooban yahay koodka isha ee ay bixiso NVIDIA Corporation. Jiilka qaab-dhismeedka wuxuu adeegsadaa maktabadda NVIDIA Optical Flow SDK FRUC ee NVIDIA GPU-yada la taageeray.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Xulashada topbar-ka caadiga ah waxay dib u dhistaa laba nooc oo bulshada ah. 2014 ilaa 2015 topbar iyo menu menu farshaxanka iyo dhaqanka ka yimi "2014 2015 Topbar iyo Menu (Improvised GUI)" by HockuTM. Qarinta barta sare ee casriga ah waxay isticmaashaa "NoGuiRBX, Qari TopBar!" by Einshine. Labaduba waxaa loo isticmaalaa mahadnaqa hoostooda hal-abuurkooda Hal-abuurka BY NC ND 4.0, faylalkooda si toos ah ayaa looga soo dejisan lahaa GameBanana halkii la xidhi lahaa, mana aha qoraagu xidhiidh la leh Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Dusha sare ee Frames la sameeyay</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Isbarbardhigga Shaashada Kala-bax</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Midabka Heerkulka</value>

@@ -2902,20 +2902,17 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 සාමාන්‍ය, 200 අන්ත, සහ එය 500 දක්වා ඉහළ යයි.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>රාමු උත්පාදනය V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>රාමු උත්පාදනය V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>සැබෑ ඒවා අතර ජනනය කරන ලද රාමු එකතු කරයි. කුඩා ආදාන ප්‍රමාදයක් එක් කරයි.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>සැබෑ ඒවා අතර ජනනය කරන ලද රාමු එකතු කරයි. කුඩා ආදාන ප්‍රමාදයක් එක් කරයි. Roblox දැනටමත් ඔබේ තිරය තරම් වේගයෙන් ක්‍රියා කරන විට මෙය විරාම වේ.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ජනනය කළ රාමු පෙන්වන්න</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>කොපමණ රාමු ජනනය වේද යන්න පෙන්වයි.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>රාමු තොප්පිය සවි කරන්න</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>වර්ණ අන්ධභාවය</value>
@@ -5044,9 +5041,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>තෙවන පාර්ශවීය නිවේදන</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>මෙම මෘදුකාංගයේ NVIDIA Corporation විසින් සපයන ලද මූල කේතය අඩංගු වේ. රාමු උත්පාදනය සහාය දක්වන NVIDIA GPU වල NVIDIA Optical Flow SDK FRUC පුස්තකාලය භාවිතා කරයි.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>සම්භාව්‍ය ටොප්බාර් විකල්පය ප්‍රජා මාදිලි දෙකක් නැවත ගොඩනඟයි. 2014 සිට 2015 දක්වා topbar සහ ක්‍රීඩා මෙනු කලා කෘති සහ හැසිරීම HockuTM විසින් "2014 2015 Topbar සහ Menu (improvised GUI)" වෙතින් පැමිණේ. නවීන topbar සැඟවීම "NoGuiRBX, Hide TopBar!" Einshine විසිනි. දෙකම ඔවුන්ගේ Creative Commons BY NC ND 4.0 නියමයන් යටතේ ස්තුතිය පුද කරමින් භාවිතා කරනු ලැබේ, ඒවායේ ගොනු බණ්ඩල් කරනවාට වඩා GameBanana වෙතින් කෙලින්ම බාගත කරනු ලබන අතර, කිසිදු කතෘ Voidstrapසමඟ අනුබද්ධ නොවේ.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ජනනය කරන ලද රාමු උඩින්</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>බෙදුණු තිර සංසන්දනය</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>වර්ණ උෂ්ණත්වය</value>

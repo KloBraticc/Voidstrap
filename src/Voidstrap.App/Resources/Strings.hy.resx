@@ -2902,20 +2902,17 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100-ը նորմալ է, 200-ը ծայրահեղ է, և այն հասնում է 500-ի:</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Շրջանակի սերունդ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Կադրերի ստեղծում V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Ավելացնում է ստեղծված շրջանակներ իրականների միջև: Ավելացնում է մի փոքր մուտքագրման ուշացում:</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Ավելացնում է ստեղծված շրջանակներ իրականների միջև: Ավելացնում է մի փոքր մուտքագրման ուշացում: Դադարում է, երբ Roblox-ն արդեն աշխատում է ձեր էկրանի արագությամբ:</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ցույց տալ ստեղծված շրջանակները</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Ցույց է տալիս, թե քանի շրջանակ է ստեղծվում:</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Շրջանակի գլխարկը ամրացրեք</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Դալտոնիկություն</value>
@@ -5044,9 +5041,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Երրորդ կողմի ծանուցումներ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Այս ծրագրաշարը պարունակում է NVIDIA կորպորացիայի կողմից տրամադրված աղբյուրի կոդը: Շրջանակների ստեղծումն օգտագործում է NVIDIA Optical Flow SDK FRUC գրադարանը աջակցվող NVIDIA GPU-ների վրա:</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Դասական վերին բարի տարբերակը վերակառուցում է համայնքի երկու ռեժիմ: 2014-ից մինչև 2015 թվականների վերին տողերի և խաղերի մենյուի նկարները և վարքագիծը գալիս են HockuTM-ի «2014 2015 Topbar and Menu (Improvised GUI)»-ից: Ժամանակակից վերին բարը թաքցնելու համար օգտագործվում է «NoGuiRBX, Hide TopBar!»: Էյնշինի կողմից։ Երկուսն էլ օգտագործվում են շնորհակալություն հայտնելով իրենց Creative Commons BY NC ND 4.0 տերմիններով, նրանց ֆայլերը ներբեռնվում են անմիջապես GameBanana-ից, այլ ոչ թե փաթեթավորված, և հեղինակներից ոչ մեկը կապված չէ Voidstrap-ի հետ:</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Ստեղծված շրջանակների ծածկույթ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split Screen Համեմատեք</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Գույնի ջերմաստիճան</value>

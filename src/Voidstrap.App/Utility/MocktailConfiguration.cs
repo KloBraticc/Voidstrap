@@ -204,7 +204,7 @@ internal static class MocktailConfiguration
 
 	internal static bool IsFpsUncapActive() =>
 		(App.Settings.Prop.FpsUnlockerEnabled ?? App.GlobalSettings.GetInt("FramerateCap", 0) > 240)
-		&& Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex == 0;
+		&& !Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled;
 
 	public static async Task ApplyUncapFpsPreferenceAsync(bool enabled, CancellationToken cancellationToken = default)
 	{

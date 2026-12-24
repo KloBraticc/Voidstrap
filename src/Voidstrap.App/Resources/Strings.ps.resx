@@ -2902,20 +2902,17 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 نورمال دی، 200 خورا ډیر دی، او دا 500 ته رسیږي.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>د چوکاټ نسل V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>د چوکاټونو جوړول V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>د ریښتیني چوکاټونو ترمینځ رامینځته شوي چوکاټونه اضافه کوي. یو څه د ننوتلو ځنډ اضافه کوي.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>د ریښتیني چوکاټونو ترمینځ رامینځته شوي چوکاټونه اضافه کوي. یو څه د ننوتلو ځنډ اضافه کوي. کله چې Roblox لا دمخه ستاسو د سکرین په څیر ګړندی چلیږي، دا ودریږي.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تولید شوي چوکاټونه وښایاست</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ښیې چې څومره چوکاټونه رامینځته کیږي.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>د چوکاټ کیپ درست کړئ</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>رنګ ړوندوالی</value>
@@ -5044,9 +5041,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>د دریمې ډلې خبرتیاوې</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>دا سافټویر د سرچینې کوډ لري چې د NVIDIA کارپوریشن لخوا چمتو شوی. د چوکاټ تولید په ملاتړ شوي NVIDIA GPUs کې د NVIDIA آپټیکل فلو SDK FRUC کتابتون کاروي.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>د کلاسیک ټاپ بار اختیار دوه ټولنې موډونه بیا رغوي. د 2014 څخه تر 2015 ټاپبار او د لوبې مینو هنر او چلند د HockuTM لخوا د "2014 2015 Topbar او مینو (Improvised GUI)" څخه راځي. د عصري ټاپ بار پټول "NoGuiRBX، TopBar پټ کړئ!" د اینشین لخوا. دواړه د دوی د Creative Commons BY NC ND 4.0 شرایطو لاندې د مننه سره کارول کیږي ، د دوی فایلونه د بنډل پرځای مستقیم له GameBanana څخه ډاونلوډ شوي ، او نه لیکوال د Voidstrapسره تړاو لري.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>تولید شوي چوکاټونه پوښښ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>د سپلایټ سکرین پرتله کول</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>د رنګ د حرارت درجه</value>

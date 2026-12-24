@@ -2902,20 +2902,17 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 - Қалыпты, 200 - Төтенше және ол 500-ге дейін жетеді.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>V1.0.0 кадр генерациясы</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Кадр генерациясы V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Жасалған кадрларды нақтылардың арасына қосады. Кішкене енгізу кідірісін қосады.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Жасалған кадрларды нақтылардың арасына қосады. Кішкене енгізу кідірісін қосады. Roblox экраныңыздай жылдам жұмыс істеп тұрғанда кідіреді.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Жасалған кадрларды көрсету</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Қанша кадр жасалып жатқанын көрсетеді.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Жақтау қақпағын бекітіңіз</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Түс соқырлығы</value>
@@ -5044,9 +5041,6 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Үшінші тарап ескертулері</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Бұл бағдарламалық құрал NVIDIA корпорациясы ұсынған бастапқы кодты қамтиды. Фреймдерді құру қолдау көрсетілетін NVIDIA GPU құрылғыларында NVIDIA Optical Flow SDK FRUC кітапханасын пайдаланады.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Классикалық топбар опциясы екі қауымдастық режимін қалпына келтіреді. 2014-2015 топбары мен ойын мәзірінің суреті мен мінез-құлқы HockuTM ұсынған "2014 2015 Topbar and Menu (improvised GUI)" ішінен алынған. Заманауи жоғарғы тақтаны жасыру үшін "NoGuiRBX, TopBar жасыру!" Einshine жазған. Екеуі де Creative Commons BY NC ND 4.0 шарттарына сәйкес пайдаланылады, олардың файлдары жинақталған емес, тікелей GameBanana-дан жүктеледі және авторлардың ешқайсысы Voidstrap-мен байланысты емес.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows келесіде сертификатты жоюды растауды с
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Жасалған кадрлар қабаттасуы</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Бөлінген экранды салыстыру</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Түс температурасы</value>

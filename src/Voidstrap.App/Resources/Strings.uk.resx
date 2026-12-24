@@ -3130,20 +3130,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 це Звичайне, 200 це Екстремальне, максимум 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Генерація кадрів V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Генерація кадрів V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Додає згенеровані кадри між справжніми. Трохи збільшує затримку введення.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Додає згенеровані кадри між справжніми. Трохи збільшує затримку введення. Призупиняється, коли Roblox уже працює так само швидко, як Ваш екран.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Показувати згенеровані кадри</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Показує, скільки кадрів генерується.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Виправити обмеження кадрів</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Дальтонізм</value>
@@ -5221,9 +5218,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Повідомлення про сторонні компоненти</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ця програма містить вихідний код, наданий NVIDIA Corporation. Генерація кадрів використовує бібліотеку FRUC з NVIDIA Optical Flow SDK на підтримуваних GPU NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Класична верхня панель відтворює два моди спільноти. Оформлення й поведінка верхньої панелі та ігрового меню 2014 2015 років взяті з "2014 2015 Topbar and Menu (Improvised GUI)" від HockuTM. Приховування сучасної панелі використовує "NoGuiRBX, Hide TopBar!" від Einshine. Обидва використовуються з подякою на умовах Creative Commons BY NC ND 4.0, їхні файли завантажуються безпосередньо з GameBanana, а не постачаються з програмою, і жоден автор не пов'язаний з Voidstrap.</value>
   </data>
@@ -5277,9 +5271,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Оверлей згенерованих кадрів</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Порівняння на розділеному екрані</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Колірна температура</value>

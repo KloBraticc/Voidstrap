@@ -826,36 +826,6 @@ public partial class App : Application
         }
     }
 
-    private static bool TryAutoElevateForFrameGen()
-    {
-        try
-        {
-            if (!Settings.Prop.FrameGenAutoElevate)
-                return false;
-            if (LaunchSettings == null || !LaunchSettings.WatcherFlag.Active)
-                return false;
-            if (Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex <= 0)
-                return false;
-            if (Voidstrap.Utility.ProcessElevation.IsAdministrator())
-                return false;
-            if (LaunchSettings.AdminRetriedFlag.Active)
-                return false;
-            Logger.WriteLine("App::OnStartup", "Restarting elevated so Frame Generation can read Roblox's real frametime");
-            if (Voidstrap.Utility.ProcessElevation.TryRestartElevated(LaunchSettings.Args.Concat(["-adminretried"])))
-            {
-                Current?.Dispatcher.Invoke(() => Current.Shutdown());
-                return true;
-            }
-            Logger.WriteLine("App::OnStartup", "Administrator was declined, Frame Generation continues with capture timing");
-            return false;
-        }
-        catch (Exception ex)
-        {
-            Logger.WriteException("App::TryAutoElevateForFrameGen", ex);
-            return false;
-        }
-    }
-
     private static readonly System.Buffers.SearchValues<char> _spaceTabQuote = System.Buffers.SearchValues.Create([' ', '\t', '"']);
 
     private const int NativeRuntimeMissingExitCode = 78;
@@ -1230,10 +1200,6 @@ public partial class App : Application
                     )
                 );
             }
-        }
-        if (TryAutoElevateForFrameGen())
-        {
-            return;
         }
         if (LaunchSettings.WatcherFlag.Active)
         {
@@ -1936,10 +1902,6 @@ public partial class App : Application
         if (nativeOverlays && Voidstrap.Integrations.AntiAliasing.AntiAliasingSettings.MethodIndex > 0)
         {
             TryStartup("Anti aliasing", Voidstrap.Integrations.AntiAliasing.AntiAliasingManager.Install);
-        }
-        if (nativeOverlays && Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0)
-        {
-            TryStartup("Frame generation", Voidstrap.Integrations.FrameGeneration.FrameGenManager.Install);
         }
         TryStartup("Overlay hub", () => Voidstrap.Integrations.Overlays.OverlayHub.Refresh());
     }

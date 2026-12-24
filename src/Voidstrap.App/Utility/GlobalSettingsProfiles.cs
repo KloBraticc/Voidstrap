@@ -62,6 +62,5 @@ internal static class GlobalSettingsProfiles
             App.GlobalSettings.Load();
             throw new IOException(Strings.GlobalProfiles_SaveFailed);
         }
-        Integrations.FrameGeneration.FrameGenManager.SetTargetCap(App.GlobalSettings.GetInt("FramerateCap", 0));
     }
 }

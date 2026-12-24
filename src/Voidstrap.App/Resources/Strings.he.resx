@@ -2902,20 +2902,17 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 זה נורמלי, 200 זה אקסטרים, והוא עולה ל-500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>דור מסגרת V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>יצירת פריימים V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>מוסיף פריימים שנוצרו בין אלה האמיתיים. מוסיף קצת עיכוב קלט.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>מוסיף פריימים שנוצרו בין אלה האמיתיים. מוסיף קצת עיכוב קלט. מושהה כאשר Roblox כבר פועל באותה מהירות כמו המסך שלך.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>הצג מסגרות שנוצרו</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>מציג כמה מסגרות נוצרות.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>תקן את מכסה המסגרת</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>עיוורון צבעים</value>
@@ -5044,9 +5041,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>הודעות צד שלישי</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>תוכנה זו מכילה קוד מקור שסופק על ידי NVIDIA Corporation. יצירת המסגרת משתמשת בספריית NVIDIA Optical Flow SDK FRUC במעבדי NVIDIA נתמכים.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>אפשרות הסרגל העליון הקלאסי בונה מחדש שני אופנים קהילתיים. הגרפיקה וההתנהגות של הסרגל העליון ותפריט המשחקים של 2014 עד 2015 מגיעים מ-"2014 2015 Topbar and Menu (Improvised GUI)" של HockuTM. הסתרת הסרגל העליון המודרני משתמש ב-"NoGuiRBX, Hide TopBar!" מאת איינשיין. שניהם משמשים בתודה תחת התנאים שלהם ב-Creative Commons BY NC ND 4.0, הקבצים שלהם יורדים ישירות מ-GameBanana ולא מצרפים, ואף אחד מהמחברים אינו מזוהה עם Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>שכבת-על של מסגרות שנוצרה</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>השוואת מסך מפוצל</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>טמפרטורת צבע</value>

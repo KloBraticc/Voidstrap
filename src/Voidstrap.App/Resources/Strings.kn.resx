@@ -2902,20 +2902,17 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ಸಾಮಾನ್ಯವಾಗಿದೆ, 200 ವಿಪರೀತವಾಗಿದೆ ಮತ್ತು ಇದು 500 ಕ್ಕೆ ಏರುತ್ತದೆ.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ಫ್ರೇಮ್ ಜನರೇಷನ್ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ಫ್ರೇಮ್ ಜನರೇಷನ್ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>ನೈಜವಾದವುಗಳ ನಡುವೆ ರಚಿತವಾದ ಚೌಕಟ್ಟುಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ. ಸ್ವಲ್ಪ ಇನ್ಪುಟ್ ವಿಳಂಬವನ್ನು ಸೇರಿಸುತ್ತದೆ.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>ನೈಜವಾದವುಗಳ ನಡುವೆ ರಚಿತವಾದ ಚೌಕಟ್ಟುಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ. ಸ್ವಲ್ಪ ಇನ್ಪುಟ್ ವಿಳಂಬವನ್ನು ಸೇರಿಸುತ್ತದೆ. Roblox ಈಗಾಗಲೇ ನಿಮ್ಮ ಪರದೆಯಷ್ಟೇ ವೇಗವಾಗಿ ಚಲಿಸುತ್ತಿರುವಾಗ ಇದು ವಿರಾಮಗೊಳ್ಳುತ್ತದೆ.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ರಚಿಸಿದ ಚೌಕಟ್ಟುಗಳನ್ನು ತೋರಿಸಿ</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ಎಷ್ಟು ಫ್ರೇಮ್ಗಳನ್ನು ರಚಿಸಲಾಗುತ್ತಿದೆ ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ಫ್ರೇಮ್ ಕ್ಯಾಪ್ ಅನ್ನು ಸರಿಪಡಿಸಿ</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>ಬಣ್ಣ ಕುರುಡುತನ</value>
@@ -5044,9 +5041,6 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ಮೂರನೇ ವ್ಯಕ್ತಿಯ ಸೂಚನೆಗಳು</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ಈ ಸಾಫ್ಟ್ವೇರ್ NVIDIA ಕಾರ್ಪೊರೇಷನ್ ಒದಗಿಸಿದ ಮೂಲ ಕೋಡ್ ಅನ್ನು ಒಳಗೊಂಡಿದೆ. ಬೆಂಬಲಿತ NVIDIA GPU ಗಳಲ್ಲಿ ಫ್ರೇಮ್ ಉತ್ಪಾದನೆಯು NVIDIA ಆಪ್ಟಿಕಲ್ ಫ್ಲೋ SDK FRUC ಲೈಬ್ರರಿಯನ್ನು ಬಳಸುತ್ತದೆ.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ಕ್ಲಾಸಿಕ್ ಟಾಪ್ಬಾರ್ ಆಯ್ಕೆಯು ಎರಡು ಸಮುದಾಯ ಮೋಡ್ಗಳನ್ನು ಮರುನಿರ್ಮಾಣ ಮಾಡುತ್ತದೆ. 2014 ರಿಂದ 2015 ರ ಟಾಪ್ಬಾರ್ ಮತ್ತು ಆಟದ ಮೆನು ಕಲಾಕೃತಿ ಮತ್ತು ನಡವಳಿಕೆಯು HockuTM ನಿಂದ "2014 2015 Topbar ಮತ್ತು ಮೆನು (ಸುಧಾರಿತ GUI)" ನಿಂದ ಬಂದಿದೆ. ಆಧುನಿಕ ಟಾಪ್ಬಾರ್ ಅನ್ನು ಮರೆಮಾಡುವುದು "NoGuiRBX, ಹೈಡ್ ಟಾಪ್ಬಾರ್!" ಐನ್ಶೈನ್ ಅವರಿಂದ. ಎರಡನ್ನೂ ಅವರ ಕ್ರಿಯೇಟಿವ್ ಕಾಮನ್ಸ್ನಿಂದ NC ND 4.0 ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ಧನ್ಯವಾದಗಳೊಂದಿಗೆ ಬಳಸಲಾಗುತ್ತದೆ, ಅವುಗಳ ಫೈಲ್ಗಳನ್ನು ಬಂಡಲ್ ಮಾಡುವುದಕ್ಕಿಂತ ಹೆಚ್ಚಾಗಿ ಗೇಮ್ಬನಾನಾದಿಂದ ನೇರವಾಗಿ ಡೌನ್ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ ಮತ್ತು ಯಾವುದೇ ಲೇಖಕರು Voidstrapನೊಂದಿಗೆ ಸಂಯೋಜಿತವಾಗಿಲ್ಲ.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ರಚಿಸಲಾದ ಫ್ರೇಮ್ಗಳ ಓವರ್ಲೇ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>ಸ್ಪ್ಲಿಟ್ ಸ್ಕ್ರೀನ್ ಹೋಲಿಕೆ</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>ಬಣ್ಣದ ತಾಪಮಾನ</value>

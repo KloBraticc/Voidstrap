@@ -2902,20 +2902,17 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 നോർമൽ ആണ്, 200 എക്സ്ട്രീം ആണ്, അത് 500 ആയി ഉയരുന്നു.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ഫ്രെയിം ജനറേഷൻ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ഫ്രെയിം ജനറേഷൻ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>യഥാർത്ഥമായവയ്ക്കിടയിൽ സൃഷ്ടിച്ച ഫ്രെയിമുകൾ ചേർക്കുന്നു. ഒരു ചെറിയ ഇൻപുട്ട് കാലതാമസം ചേർക്കുന്നു.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>യഥാർത്ഥമായവയ്ക്കിടയിൽ സൃഷ്ടിച്ച ഫ്രെയിമുകൾ ചേർക്കുന്നു. ഒരു ചെറിയ ഇൻപുട്ട് കാലതാമസം ചേർക്കുന്നു. Roblox ഇതിനകം നിങ്ങളുടെ സ്ക്രീനിന്റെ അത്ര വേഗത്തിൽ പ്രവർത്തിക്കുമ്പോൾ ഇത് താൽക്കാലികമായി നിർത്തുന്നു.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>സൃഷ്ടിച്ച ഫ്രെയിമുകൾ കാണിക്കുക</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>എത്ര ഫ്രെയിമുകൾ സൃഷ്ടിക്കപ്പെടുന്നുവെന്ന് കാണിക്കുന്നു.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ഫ്രെയിം തൊപ്പി ശരിയാക്കുക</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>വർണ്ണാന്ധത</value>
@@ -5044,9 +5041,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>മൂന്നാം കക്ഷി അറിയിപ്പുകൾ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ഈ സോഫ്റ്റ്വെയറിൽ NVIDIA കോർപ്പറേഷൻ നൽകുന്ന സോഴ്സ് കോഡ് അടങ്ങിയിരിക്കുന്നു. ഫ്രെയിം ജനറേഷൻ പിന്തുണയ്ക്കുന്ന NVIDIA GPU-കളിൽ NVIDIA ഒപ്റ്റിക്കൽ ഫ്ലോ SDK FRUC ലൈബ്രറി ഉപയോഗിക്കുന്നു.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ക്ലാസിക് ടോപ്പ്ബാർ ഓപ്ഷൻ രണ്ട് കമ്മ്യൂണിറ്റി മോഡുകൾ പുനർനിർമ്മിക്കുന്നു. 2014 മുതൽ 2015 വരെയുള്ള ടോപ്പ്ബാറും ഗെയിം മെനു കലാസൃഷ്ടിയും പെരുമാറ്റവും HockuTM-ൻ്റെ "2014 2015 Topbar, Menu (Improvised GUI)" എന്നതിൽ നിന്നാണ്. ആധുനിക ടോപ്പ്ബാർ മറയ്ക്കുന്നത് "NoGuiRBX, ഹൈഡ് ടോപ്പ്ബാർ!" Einshine മുഖേന. രണ്ടും അവരുടെ ക്രിയേറ്റീവ് കോമൺസ് പ്രകാരം NC ND 4.0 നിബന്ധനകൾക്ക് കീഴിലാണ് ഉപയോഗിക്കുന്നത്, അവയുടെ ഫയലുകൾ ബണ്ടിൽ ചെയ്യുന്നതിനുപകരം GameBanana-ൽ നിന്ന് നേരിട്ട് ഡൗൺലോഡ് ചെയ്യുന്നു, കൂടാതെ ഒരു രചയിതാവും Voidstrap-മായി അഫിലിയേറ്റ് ചെയ്തിട്ടില്ല.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>സൃഷ്ടിച്ച ഫ്രെയിമുകളുടെ ഓവർലേ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>സ്പ്ലിറ്റ് സ്ക്രീൻ താരതമ്യം ചെയ്യുക</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>വർണ്ണ താപനില</value>

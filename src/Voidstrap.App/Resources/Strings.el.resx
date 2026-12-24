@@ -2902,20 +2902,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>Το 100 είναι Normal, το 200 είναι Extreme και φτάνει μέχρι το 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Γενιά πλαισίου V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Παραγωγή καρέ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Προσθέτει δημιουργημένα πλαίσια μεταξύ πραγματικών. Προσθέτει μια μικρή καθυστέρηση εισαγωγής.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Προσθέτει δημιουργημένα πλαίσια μεταξύ πραγματικών. Προσθέτει μια μικρή καθυστέρηση εισαγωγής. Κάνει παύση όσο το Roblox τρέχει ήδη τόσο γρήγορα όσο η οθόνη σας.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Εμφάνιση δημιουργημένων πλαισίων</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Εμφανίζει πόσα καρέ δημιουργούνται.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Στερεώστε το καπάκι του πλαισίου</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Αχρωματοψία</value>
@@ -5044,9 +5041,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Ειδοποιήσεις τρίτων</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Αυτό το λογισμικό περιέχει τον πηγαίο κώδικα που παρέχεται από την NVIDIA Corporation. Η δημιουργία πλαισίων χρησιμοποιεί τη βιβλιοθήκη NVIDIA Optical Flow SDK FRUC σε υποστηριζόμενες GPU NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Η κλασική επιλογή topbar αναδομεί δύο κοινότητες. Το γραφικό και η συμπεριφορά του επάνω μπαρ και του μενού παιχνιδιών 2014 έως 2015 προέρχονται από το "2014 2015 Topbar and Menu (Improvised GUI)" της HockuTM. Η απόκρυψη της σύγχρονης επάνω γραμμής χρησιμοποιεί το "NoGuiRBX, Hide TopBar!" από τον Einshine. Και τα δύο χρησιμοποιούνται με ευχαριστίες υπό τους όρους Creative Commons BY NC ND 4.0, τα αρχεία τους κατεβαίνουν απευθείας από το GameBanana και όχι ομαδοποιημένα και κανένας από τους δημιουργούς δεν συνδέεται με το Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Επικάλυψη δημιουργημένων πλαισίων</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Σύγκριση διαίρεσης οθόνης</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Θερμοκρασία χρώματος</value>

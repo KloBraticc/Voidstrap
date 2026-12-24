@@ -2902,20 +2902,17 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 သည် ပုံမှန်ဖြစ်ပြီး 200 သည် အလွန်အမင်းဖြစ်ပြီး 500 အထိတက်ပါသည်။</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ဘောင်မျိုးဆက် V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ဘောင်ထုတ်လုပ်ခြင်း V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>အစစ်အမှန်များကြားတွင် ထုတ်လုပ်ထားသောဘောင်များကို ပေါင်းထည့်သည်။ ထည့်သွင်းမှု နှောင့်နှေးမှု အနည်းငယ် ထည့်ပေးသည်။</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>အစစ်အမှန်များကြားတွင် ထုတ်လုပ်ထားသောဘောင်များကို ပေါင်းထည့်သည်။ ထည့်သွင်းမှု နှောင့်နှေးမှု အနည်းငယ် ထည့်ပေးသည်။ Roblox သည် သင့်မျက်နှာပြင်ကဲ့သို့ မြန်ဆန်စွာ လည်ပတ်နေပြီဆိုလျှင် ခေတ္တရပ်ထားသည်။</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ထုတ်လုပ်ထားသောဘောင်များကိုပြသပါ။</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ဖရိမ်မည်မျှ ထုတ်ပေးနေကြောင်း ပြသသည်။</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ဘောင်ထုပ်ကိုပြင်ပါ။</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>အရောင်ကွယ်ခြင်း။</value>
@@ -5044,9 +5041,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ပြင်ပအဖွဲ့အစည်းသတိပေးချက်များ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ဤဆော့ဖ်ဝဲတွင် NVIDIA ကော်ပိုရေးရှင်းမှပေးသော အရင်းအမြစ်ကုဒ်ပါရှိသည်။ Frame မျိုးဆက်သည် NVIDIA Optical Flow SDK FRUC စာကြည့်တိုက်ကို ပံ့ပိုးထားသော NVIDIA GPU များပေါ်တွင် အသုံးပြုသည်။</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>classic topbar option သည် community mods နှစ်ခုကို ပြန်လည်တည်ဆောက်သည်။ 2014 မှ 2015 ခုနှစ်အထိ ထိပ်တန်းဘားနှင့် ဂိမ်းမီနူး အနုပညာလက်ရာနှင့် အမူအရာတို့သည် HockuTM မှ "2014 2015 Topbar and Menu (Improvised GUI)" မှ လာပါသည်။ ခေတ်မီ topbar ကို ဝှက်ထားခြင်းဖြင့် "NoGuiRBX၊ Hide TopBar!" Einshine မှ နှစ်ခုလုံးကို ၎င်းတို့၏ Creative Commons BY NC ND 4.0 စည်းမျဉ်းများအောက်တွင် ကျေးဇူးတင်စွာဖြင့် အသုံးပြုထားပြီး၊ ၎င်းတို့၏ဖိုင်များကို အစုလိုက်အစည်းလိုက်မဟုတ်ဘဲ GameBanana မှ တိုက်ရိုက်ဒေါင်းလုဒ်လုပ်ထားပြီး စာရေးသူလည်း Voidstrapနှင့် မသက်ဆိုင်ပါ။</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ဖန်တီးထားသောဘောင်များ ထပ်ဆင့်ထားသည်။</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split Screen နှိုင်းယှဉ်</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>အရောင်အပူချိန်</value>

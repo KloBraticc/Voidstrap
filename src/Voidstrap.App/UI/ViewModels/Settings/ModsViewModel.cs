@@ -1668,12 +1668,11 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     public bool FrameGenEnabled
     {
-        get { return Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0; }
+        get { return Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled; }
         set
         {
-            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetMode(value ? 1 : 0);
+            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetEnabled(value);
             OnPropertyChanged(nameof(FrameGenEnabled));
-            RefreshFrameGenWarning();
         }
     }
 
@@ -1686,92 +1685,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             App.Settings.SaveDeferred();
             OnPropertyChanged(nameof(FrameGenOverlayShow));
         }
-    }
-
-    public bool FrameGenUncap
-    {
-        get { return App.Settings.Prop.FrameGenUncap; }
-        set
-        {
-            App.Settings.Prop.FrameGenUncap = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(FrameGenUncap));
-        }
-    }
-
-    private const int FrameGenBestBelowFps = Voidstrap.Integrations.Overlays.RobloxFpsCap.BestBelowFps;
-
-    private bool _frameGenCapWarningOpen;
-
-    public bool FrameGenCapWarningOpen
-    {
-        get { return _frameGenCapWarningOpen; }
-        private set
-        {
-            if (_frameGenCapWarningOpen == value)
-                return;
-            _frameGenCapWarningOpen = value;
-            OnPropertyChanged(nameof(FrameGenCapWarningOpen));
-        }
-    }
-
-    private string _frameGenCapWarningMessage = "";
-
-    public string FrameGenCapWarningMessage
-    {
-        get { return _frameGenCapWarningMessage; }
-        private set
-        {
-            if (_frameGenCapWarningMessage == value)
-                return;
-            _frameGenCapWarningMessage = value;
-            OnPropertyChanged(nameof(FrameGenCapWarningMessage));
-        }
-    }
-
-    public void RefreshFrameGenWarning()
-    {
-        Voidstrap.Integrations.Overlays.RobloxFpsCap.EnsureStarted();
-        bool fgOn = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0;
-        int hz = Voidstrap.Integrations.Overlays.OverlayDisplay.RefreshHz();
-        int cap = Voidstrap.Integrations.Overlays.RobloxFpsCap.Cap;
-        double measured = Voidstrap.Integrations.Overlays.RobloxFpsCap.RecentMeasuredBase();
-        int suggest = Voidstrap.Integrations.Overlays.RobloxFpsCap.PickBestCap(hz, measured);
-        bool capTooHigh = Voidstrap.Integrations.Overlays.RobloxFpsCap.IsUnlimited || cap > hz;
-        bool capTooHighForGen = !capTooHigh && cap >= FrameGenBestBelowFps;
-        bool capTooLow =
-            !capTooHigh && !capTooHighForGen && cap > 0 && cap < hz / 2 && measured >= 20 && measured >= cap - 3 && suggest > cap;
-        bool open = fgOn && (capTooHigh || capTooHighForGen || capTooLow);
-        if (capTooHigh)
-            FrameGenCapWarningMessage =
-                $"Your Roblox FPS cap is {Voidstrap.Integrations.Overlays.RobloxFpsCap.Describe()}, at or above your {hz}Hz display. Cap Roblox at {suggest} instead.";
-        else if (capTooHighForGen)
-            FrameGenCapWarningMessage =
-                $"Frame generation works best below {FrameGenBestBelowFps} fps. Your Roblox FPS cap is {cap}, which leaves little room to insert frames. Cap Roblox at {suggest} instead.";
-        else if (capTooLow)
-            FrameGenCapWarningMessage =
-                $"Your Roblox FPS cap is {cap} and your game is reaching it, so real motion can feel slow. Try {suggest} instead.";
-        FrameGenCapWarningOpen = open;
-    }
-
-    public ICommand FixFrameCapCommand => new RelayCommand(FixFrameCap);
-
-    private void FixFrameCap()
-    {
-        int hz = Voidstrap.Integrations.Overlays.OverlayDisplay.RefreshHz();
-        double measured = Voidstrap.Integrations.Overlays.RobloxFpsCap.RecentMeasuredBase();
-        int previousCap = Voidstrap.Integrations.Overlays.RobloxFpsCap.Cap;
-        int cap = Voidstrap.Integrations.Overlays.RobloxFpsCap.PickBestCap(hz, measured);
-        Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetTargetCap(cap);
-        RefreshFrameGenWarning();
-        App.Logger.WriteLine(
-            "FrameGen",
-            $"Fix FrameCap set the Roblox FPS cap to {cap} for a {hz}Hz display, measured base {measured:0} fps, previous cap {previousCap}"
-        );
-        Frontend.ShowMessageBox(
-            $"Roblox FPS cap set to {cap}. Frame generation fills you back up toward {hz}.",
-            MessageBoxImage.Information
-        );
     }
 
     public bool ServerDetailsDisplay

@@ -2902,20 +2902,17 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 መደበኛ ነው ፣ 200 እጅግ በጣም ከባድ ነው ፣ እና እስከ 500 ይደርሳል።</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ፍሬም ትውልድ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>የፍሬም ማመንጨት V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>በእውነተኛዎቹ መካከል የተፈጠሩ ፍሬሞችን ያክላል። ትንሽ የግቤት መዘግየት ይጨምራል።</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>በእውነተኛዎቹ መካከል የተፈጠሩ ፍሬሞችን ያክላል። ትንሽ የግቤት መዘግየት ይጨምራል። Roblox አስቀድሞ እንደ ማያ ገጽዎ በፍጥነት እየሰራ ከሆነ ለአፍታ ይቆማል።</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>የተፈጠሩ ፍሬሞችን አሳይ</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ምን ያህል ክፈፎች እንደሚፈጠሩ ያሳያል።</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>የክፈፍ ካፕ አስተካክል።</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>የቀለም ዓይነ ስውርነት</value>
@@ -5044,9 +5041,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>የሶስተኛ ወገን ማስታወቂያ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ይህ ሶፍትዌር በ NVIDIA ኮርፖሬሽን የቀረበ የምንጭ ኮድ ይዟል። ፍሬም ማመንጨት በሚደገፉ NVIDIA ጂፒዩዎች ላይ የ NVIDIA Optical Flow SDK FRUC ቤተ-መጽሐፍትን ይጠቀማል።</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>የሚታወቀው የቶፕባር አማራጭ ሁለት የማህበረሰብ ሞጁሎችን ይገነባል። ከ2014 እስከ 2015 ያለው የቶፕ ባር እና የጨዋታ ሜኑ የስነጥበብ ስራ እና ባህሪ የመጣው ከ"2014 2015 Topbar and Menu (የተሻሻለ GUI)" በሆኩቲኤም ነው። ዘመናዊውን የላይኛው አሞሌ መደበቅ "NoGuiRBX፣ TopBarን ደብቅ!" በአይንሺን. ሁለቱም ከምስጋና ጋር በCreative Commons BY NC ND 4.0 ውሎች ጥቅም ላይ ይውላሉ፣ ፋይሎቻቸው ከመጠቅለል ይልቅ በቀጥታ ከ GameBanana ይወርዳሉ፣ እና የትኛውም ደራሲ ከ Voidstrapጋር ግንኙነት የለውም።</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>የመነጨ ፍሬሞች ተደራቢ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>የተከፈለ ስክሪን አወዳድር</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>የቀለም ሙቀት</value>

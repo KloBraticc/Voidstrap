@@ -2902,20 +2902,17 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>Normal ny 100, Extreme ny 200 ary miakatra hatramin'ny 500 izany.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Famoronana Frame V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Famoronana Frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Mampisy frame novokarina eo anelanelan'ny tena izy. Manampy fahatarana kely ny fampidirana.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Mampisy frame novokarina eo anelanelan'ny tena izy. Manampy fahatarana kely ny fampidirana. Miato izy rehefa efa mandeha haingana toy ny efijerinao i Roblox.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Asehoy ireo frame novokarina</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Asehoy ny isan'ny sary voaforona.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Amboary ny satrony</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Fahajambana loko</value>
@@ -5044,9 +5041,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Fampandrenesan'ny antoko fahatelo</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ity rindrambaiko ity dia misy kaody loharano nomen'ny NVIDIA Corporation. Ny famoronana frame dia mampiasa ny tranomboky NVIDIA Optical Flow SDK FRUC amin'ny GPU NVIDIA tohanana.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Ny safidy topbar mahazatra dia manangana mods fiaraha-monina roa. Ny 2014 ka hatramin'ny 2015 topbar sy ny asakanto sy ny fitondran-tena amin'ny lalao dia avy amin'ny "2014 2015 Topbar sy Menu (Improvised GUI)" nataon'i HockuTM. Ny fanafenana ny topbar maoderina dia mampiasa "NoGuiRBX, Hide TopBar!" avy amin'i Einshine. Samy ampiasaina miaraka amin'ny fisaorana izy ireo araka ny fepetra Creative Commons BY NC ND 4.0, alaina mivantana avy ao amin'ny GameBanana ny rakitra fa tsy mitambatra, ary tsy misy mpanoratra mifandray amin'ny Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Overlay Frame namboarina</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split Screen Comppare</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Temperature loko</value>

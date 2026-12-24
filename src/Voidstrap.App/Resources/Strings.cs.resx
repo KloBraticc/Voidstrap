@@ -3109,20 +3109,17 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 je Normální, 200 je Extrémní a maximum je 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Generování snímků V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Generování snímků V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Přidá generované snímky mezi skutečné. Mírně zvýší zpoždění vstupu.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Přidá generované snímky mezi skutečné. Mírně zvýší zpoždění vstupu. Pozastaví se, když Roblox už běží stejně rychle jako vaše obrazovka.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Zobrazit generované snímky</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Zobrazuje, kolik snímků se generuje.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Opravit limit snímků</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Barvoslepost</value>
@@ -5200,9 +5197,6 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Upozornění třetích stran</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Tento software obsahuje zdrojový kód poskytnutý společností NVIDIA Corporation. Generování snímků používá knihovnu FRUC z NVIDIA Optical Flow SDK na podporovaných GPU NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Možnost klasické horní lišty znovu vytváří dva komunitní mody. Grafika a chování horní lišty a herní nabídky z let 2014 až 2015 pocházejí z "2014 2015 Topbar and Menu (Improvised GUI)" od HockuTM. Skrytí moderní lišty používá "NoGuiRBX, Hide TopBar!" od Einshine. Oba se používají s poděkováním podle podmínek Creative Commons BY NC ND 4.0, jejich soubory se stahují přímo z GameBanana místo přibalení a žádný z autorů není s Voidstrapem spojen.</value>
   </data>
@@ -5256,9 +5250,6 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Překryv generovaných snímků</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Porovnání na rozdělené obrazovce</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Teplota barev</value>

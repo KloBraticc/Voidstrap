@@ -3148,20 +3148,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 هو عادي و200 هو شديد، ويصل حتى 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>توليد الإطارات V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>توليد الإطارات V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>يضيف إطارات مولّدة بين الإطارات الحقيقية. يضيف تأخيرًا بسيطًا في الإدخال.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>يضيف إطارات مولّدة بين الإطارات الحقيقية. يضيف تأخيرًا بسيطًا في الإدخال. يتوقف مؤقتًا عندما يعمل Roblox بسرعة شاشتك بالفعل.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>إظهار الإطارات المولّدة</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>يعرض عدد الإطارات التي يتم توليدها.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>إصلاح حد الإطارات</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>عمى الألوان</value>
@@ -5239,9 +5236,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>إشعارات الجهات الخارجية</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>يحتوي هذا البرنامج على شيفرة مصدرية مقدمة من NVIDIA Corporation. يستخدم توليد الإطارات مكتبة FRUC من NVIDIA Optical Flow SDK على وحدات NVIDIA GPU المدعومة.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>يعيد خيار الشريط العلوي الكلاسيكي بناء تعديلين من المجتمع. يأتي شكل وسلوك الشريط العلوي وقائمة اللعبة من 2014 إلى 2015 من "2014 2015 Topbar and Menu (Improvised GUI)" بواسطة HockuTM. ويستخدم إخفاء الشريط العلوي الحديث "NoGuiRBX, Hide TopBar!" بواسطة Einshine. يُستخدم كلاهما مع الشكر وفق شروط Creative Commons BY NC ND 4.0، وتُنزَّل ملفاتهما مباشرة من GameBanana بدلًا من إرفاقها، ولا يرتبط أي من المؤلفين بـ Voidstrap.</value>
   </data>
@@ -5295,9 +5289,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>طبقة الإطارات المولّدة</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>مقارنة بشاشة مقسومة</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>حرارة اللون</value>

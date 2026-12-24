@@ -2902,20 +2902,17 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 איז נאָרמאַל, 200 איז עקסטרעם, און עס גייט אַרויף צו 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ראַם דור וו1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>שאַפן ראַמען V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>מוסיף דזשענערייטאַד ראָמען צווישן פאַקטיש אָנעס. מוסיף אַ ביסל אַרייַנשרייַב פאַרהאַלטן.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>מוסיף דזשענערייטאַד ראָמען צווישן פאַקטיש אָנעס. מוסיף אַ ביסל אַרייַנשרייַב פאַרהאַלטן. עס פּויזעט ווען Roblox לויפט שוין אַזוי שנעל ווי דיין עקראַן.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ווייַזן דזשענערייטאַד ראָמען</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>דיספּלייז ווי פילע ראָמען זענען דזשענערייטאַד.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>פאַרריכטן ראַם היטל</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>קאָליר בלינדקייט</value>
@@ -5044,9 +5041,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>דריט טיילווייַז נאָטעס</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>די ווייכווארג כּולל מקור קאָד צוגעשטעלט דורך NVIDIA Corporation. ראַם דור ניצט די NVIDIA Optical Flow SDK FRUC ביבליאָטעק אויף שטיצט NVIDIA גפּוס.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>דער קלאַסיש טאָפּבאַר אָפּציע ריבילדז צוויי קהל מאָדס. די 2014 צו 2015 שפּיץבאַר און שפּיל מעניו אַרטוואָרק און נאַטור קומען פֿון "2014 2015 Topbar and Menu (Improvized GUI)" דורך HockuTM. באַהאַלטן די מאָדערן טאָפּבאַר ניצט "NoGuiRBX, Hide TopBar!" דורך איינשיין. ביידע זענען גענוצט מיט דאַנק אונטער זייער Creative Commons BY NC ND 4.0 טערמינען, זייער טעקעס זענען דאַונלאָודיד גלייך פֿון GameBanana אלא ווי באַנדאַלד, און קיין מחבר איז אַפיליייטאַד מיט Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>דזשענערייטאַד ראָמען אָוווערליי</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>שפּאַלטן סקרין פאַרגלייַכן</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>קאָליר טעמפּעראַטור</value>

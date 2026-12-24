@@ -2902,20 +2902,17 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 सामान्य हो, 200 चरम हो, र यो 500 सम्म जान्छ।</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>फ्रेम जेनरेशन V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>फ्रेम जेनरेशन V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>वास्तविक फ्रेमहरू बीच उत्पन्न फ्रेमहरू थप्छ। थोरै इनपुट ढिलाइ थप्छ।</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>वास्तविक फ्रेमहरू बीच उत्पन्न फ्रेमहरू थप्छ। थोरै इनपुट ढिलाइ थप्छ। Roblox पहिले नै तपाईंको स्क्रिन जत्तिकै छिटो चलिरहेको बेला यो रोकिन्छ।</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>उत्पन्न फ्रेमहरू देखाउनुहोस्</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>कति फ्रेमहरू उत्पन्न भइरहेका छन् भनेर देखाउँछ।</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>फ्रेम टोपी ठीक गर्नुहोस्</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>रंग अन्धोपन</value>
@@ -5044,9 +5041,6 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>तेस्रो पक्ष सूचनाहरू</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>यो सफ्टवेयर NVIDIA निगम द्वारा प्रदान गरिएको स्रोत कोड समावेश गर्दछ। फ्रेम जेनरेशनले समर्थित NVIDIA GPU हरूमा NVIDIA अप्टिकल फ्लो SDK FRUC लाइब्रेरी प्रयोग गर्दछ।</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>क्लासिक टपबार विकल्पले दुई सामुदायिक मोडहरू पुनर्निर्माण गर्दछ। २०१४ देखि २०१५ सम्मको टपबार र खेल मेनु कलाकृति र व्यवहार HockuTM द्वारा "2014 2015 Topbar र Menu (Improvised GUI)" बाट आउँछ। आधुनिक टपबार लुकाउँदा "NoGuiRBX, TopBar लुकाउनुहोस्!" आइनशाइन द्वारा। दुबैलाई तिनीहरूको क्रिएटिभ कमन्स BY NC ND 4.0 सर्तहरू अन्तर्गत धन्यवादका साथ प्रयोग गरिन्छ, तिनीहरूका फाइलहरू बन्डल गर्नुको सट्टा GameBanana बाट सीधा डाउनलोड गरिन्छन्, र न त लेखक Voidstrapसँग सम्बद्ध छन्।</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>उत्पन्न फ्रेम ओभरले</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>स्प्लिट स्क्रिन तुलना</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>रंग तापमान</value>

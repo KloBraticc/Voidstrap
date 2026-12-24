@@ -3121,20 +3121,17 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 je Normalno, 200 je Ekstremno, a ide do 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Generiranje sličica V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Generiranje sličica V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Dodaje generirane sličice između stvarnih. Malo povećava kašnjenje unosa.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Dodaje generirane sličice između stvarnih. Malo povećava kašnjenje unosa. Pauzira se dok Roblox već radi brzinom tvog zaslona.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Prikaži generirane sličice</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Prikazuje koliko se sličica generira.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Popravi ograničenje sličica</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Sljepoća za boje</value>
@@ -5212,9 +5209,6 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Obavijesti trećih strana</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ovaj softver sadrži izvorni kod koji je dala NVIDIA Corporation. Generiranje sličica koristi FRUC biblioteku iz NVIDIA Optical Flow SDK na podržanim NVIDIA GPU ima.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Opcija klasične gornje trake ponovno stvara dva moda zajednice. Izgled i ponašanje gornje trake i izbornika igre iz 2014. do 2015. dolaze iz "2014 2015 Topbar and Menu (Improvised GUI)" autora HockuTM. Skrivanje moderne trake koristi "NoGuiRBX, Hide TopBar!" autora Einshine. Oba se koriste uz zahvalu prema njihovim uvjetima Creative Commons BY NC ND 4.0, njihove se datoteke preuzimaju izravno s GameBanane umjesto da se prilažu, a nijedan autor nije povezan s Voidstrapom.</value>
   </data>
@@ -5268,9 +5262,6 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Preklapanje generiranih sličica</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Usporedba na podijeljenom zaslonu</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Temperatura boje</value>

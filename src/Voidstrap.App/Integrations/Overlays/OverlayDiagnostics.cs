@@ -6,7 +6,6 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using Voidstrap.Integrations.AntiAliasing;
-using Voidstrap.Integrations.FrameGeneration;
 
 namespace Voidstrap.Integrations.Overlays
 {

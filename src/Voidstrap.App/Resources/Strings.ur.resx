@@ -2902,20 +2902,17 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 نارمل ہے، 200 ایکسٹریم ہے، اور یہ 500 تک جاتا ہے۔</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>فریم جنریشن V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>فریم جنریشن V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>اصلی فریموں کے درمیان تیار کردہ فریموں کو جوڑتا ہے۔ تھوڑا سا ان پٹ تاخیر شامل کرتا ہے۔</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>اصلی فریموں کے درمیان تیار کردہ فریموں کو جوڑتا ہے۔ تھوڑا سا ان پٹ تاخیر شامل کرتا ہے۔ جب Roblox پہلے ہی آپ کی اسکرین جتنا تیز چل رہا ہو تو یہ رک جاتا ہے۔</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تیار کردہ فریم دکھائیں۔</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>دکھاتا ہے کہ کتنے فریم بنائے جا رہے ہیں۔</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>فریم کیپ کو درست کریں۔</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>رنگین اندھا پن</value>
@@ -5044,9 +5041,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>فریق ثالث کے نوٹس</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>یہ سافٹ ویئر NVIDIA کارپوریشن کے ذریعہ فراہم کردہ سورس کوڈ پر مشتمل ہے۔ فریم جنریشن تعاون یافتہ NVIDIA GPUs پر NVIDIA آپٹیکل فلو SDK FRUC لائبریری کا استعمال کرتی ہے۔</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>کلاسک ٹاپ بار آپشن دو کمیونٹی موڈز کو دوبارہ بناتا ہے۔ 2014 تا 2015 ٹاپ بار اور گیم مینو آرٹ ورک اور رویے HockuTM کے "2014 2015 Topbar اور Menu (Improvised GUI)" سے آتے ہیں۔ جدید ٹاپ بار کو چھپانا "NoGuiRBX، TopBar کو چھپائیں!" آئنشین کی طرف سے. دونوں کو ان کے Creative Commons BY NC ND 4.0 شرائط کے تحت شکریہ کے ساتھ استعمال کیا جاتا ہے، ان کی فائلیں بنڈل کے بجائے براہ راست GameBanana سے ڈاؤن لوڈ کی جاتی ہیں، اور نہ ہی مصنف Voidstrapسے وابستہ ہے۔</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>تیار کردہ فریم اوورلے</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>اسپلٹ اسکرین کا موازنہ کریں۔</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>رنگین درجہ حرارت</value>

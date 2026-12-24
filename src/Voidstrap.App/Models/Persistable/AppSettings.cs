@@ -65,12 +65,7 @@ namespace Voidstrap.Models.Persistable
         public int MotionBlurCustomAmount { get; set; } = 100;
         public int FrameGenModeIndex { get; set; } = 0;
         public bool FrameGenOverlayShow { get; set; } = false;
-        public int FrameGenResumeIndex { get; set; } = 0;
-        public bool FrameGenAutoElevate { get; set; } = true;
-        public bool FrameGenUncap { get; set; } = false;
         public bool? FpsUnlockerEnabled { get; set; }
-        public bool FrameGenSplitCompare { get; set; } = false;
-        public int FrameGenTargetFps { get; set; } = 0;
 
         [JsonIgnore]
         public BootstrapperIcon ActiveBootstrapperIcon

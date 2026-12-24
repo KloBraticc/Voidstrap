@@ -2902,20 +2902,17 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 er Normal, 200 er Extreme, og það fer upp í 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Frame kynslóð V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Myndun ramma V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Bætir mynduðum ramma á milli raunverulegra. Bætir við smá innsláttartöf.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Bætir mynduðum ramma á milli raunverulegra. Bætir við smá innsláttartöf. Gerir hlé þegar Roblox keyrir nú þegar jafn hratt og skjárinn þinn.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Sýna mynda ramma</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Sýnir hversu marga ramma er verið að búa til.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Festa rammalokið</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Litblinda</value>
@@ -5044,9 +5041,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Tilkynningar þriðja aðila</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Þessi hugbúnaður inniheldur frumkóða frá NVIDIA Corporation. Frame kynslóð notar NVIDIA Optical Flow SDK FRUC bókasafnið á studdum NVIDIA GPU.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klassíski valmöguleikinn á toppstikunni endurbyggir tvö samfélagsmót. Listaverkin og hegðun 2014 til 2015 efstu stikunnar og leikjavalmyndarinnar koma frá "2014 2015 Topbar and Menu (Improvised GUI)" eftir HockuTM. Að fela nútíma toppstikuna notar "NoGuiRBX, Hide TopBar!" eftir Einshine. Báðir eru notaðir með þökkum samkvæmt Creative Commons BY NC ND 4.0 skilmálum þeirra, skrám þeirra er hlaðið niður beint frá GameBanana frekar en í búntum og hvorugur höfundurinn er tengdur Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Mynduð rammayfirlag</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Samanburður á skiptan skjá</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Litahitastig</value>

@@ -2902,20 +2902,17 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>Tá 100 Gnáth, tá 200 Foircneach, agus téann sé suas go dtí 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Giniúint fráma V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Giniúint fráma V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Cuireann sé frámaí ginte idir na cinn réadacha. Cuireann sé beagán moille ionchuir leis.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Cuireann sé frámaí ginte idir na cinn réadacha. Cuireann sé beagán moille ionchuir leis. Stopann sé go sealadach nuair atá Roblox ag rith chomh tapa le do scáileán cheana féin.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Taispeáin frámaí ginte</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Taispeánann sé cé mhéad fráma atá á nginiúint.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Deisigh caipín fráma</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Daille dath</value>
@@ -5044,9 +5041,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Fógraí Tríú Páirtí</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Tá cód foinse a sholáthraíonn NVIDIA Corporation sa bhogearra seo. Úsáideann giniúint fráma leabharlann NVIDIA Optical Sreabhadh SDK FRUC ar GPUanna NVIDIA tacaithe.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Déanann an rogha barrbharra clasaiceach dhá mhodh pobail a atógáil. Tagann saothar ealaíne agus iompar barrbharra 2014 go 2015 agus roghchlár cluiche ó "2014 2015 Topbar agus Roghchlár (GUI Seiftithe)" le HockuTM. I bhfolach an mbarra nua-aimseartha úsáideann "NoGuiRBX, Hide TopBar!" ag Einshine. Úsáidtear an dá cheann le buíochas faoina dtéarmaí Creative Commons BY NC ND 4.0, íoslódáiltear a gcuid comhad díreach ó GameBanana seachas cuachta, agus níl ceachtar den dá údar cleamhnaithe le Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Forleagan Frámaí Ginte</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Déan comparáid idir Scáileán Scoilte</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Teocht Dath</value>

@@ -3094,20 +3094,17 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ialah Normal, 200 ialah Ekstrem, dan maksimum ialah 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Penjanaan bingkai V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Penjanaan bingkai V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Menambah bingkai yang dijana antara bingkai sebenar. Menambah sedikit lengah input.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Menambah bingkai yang dijana antara bingkai sebenar. Menambah sedikit lengah input. Berhenti seketika apabila Roblox sudah berjalan sepantas skrin anda.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Paparkan bingkai yang dijana</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Memaparkan berapa banyak bingkai yang dijana.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Baiki had bingkai</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Buta warna</value>
@@ -5185,9 +5182,6 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Notis pihak ketiga</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Perisian ini mengandungi kod sumber yang disediakan oleh NVIDIA Corporation. Penjanaan bingkai menggunakan pustaka FRUC daripada NVIDIA Optical Flow SDK pada GPU NVIDIA yang disokong.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Pilihan bar atas klasik membina semula dua mod komuniti. Rupa dan tingkah laku bar atas serta menu permainan tahun 2014 hingga 2015 datang daripada "2014 2015 Topbar and Menu (Improvised GUI)" oleh HockuTM. Menyembunyikan bar atas moden menggunakan "NoGuiRBX, Hide TopBar!" oleh Einshine. Kedua duanya digunakan dengan ucapan terima kasih di bawah terma Creative Commons BY NC ND 4.0, failnya dimuat turun terus dari GameBanana dan bukannya disertakan, dan tiada pengarang bergabung dengan Voidstrap.</value>
   </data>
@@ -5241,9 +5235,6 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Tindanan bingkai yang dijana</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Perbandingan skrin pisah</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Suhu warna</value>

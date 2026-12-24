@@ -2902,20 +2902,17 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 huwa Normali, 200 huwa Estrem, u jitla' sa 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Ġenerazzjoni tal-qafas V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Ġenerazzjoni tal-qafas V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Iżżid frejms iġġenerati bejn dawk reali. Iżżid ftit dewmien tad-dħul.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Iżżid frejms iġġenerati bejn dawk reali. Iżżid ftit dewmien tad-dħul. Tieqaf meta Roblox diġà jaħdem b'ħeffa daqs l-iskrin tiegħek.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Uri frejms iġġenerati</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Juri kemm qed jiġu ġġenerati frames.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Waħħal l-għatu tal-qafas</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Għama tal-kulur</value>
@@ -5044,9 +5041,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Avviżi ta' Partijiet Terzi</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Dan is-software fih kodiċi tas-sors ipprovdut minn NVIDIA Corporation. Il-ġenerazzjoni tal-qafas tuża l-librerija NVIDIA Optical Flow SDK FRUC fuq GPUs NVIDIA appoġġjati.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>L-għażla topbar klassika tibni mill-ġdid żewġ mods tal-komunità. L-arti u l-imġieba tal-topbar u tal-menu tal-logħob tal-2014 sal-2015 ġejjin minn "2014 2015 Topbar and Menu (GUI Improvizzata)" minn HockuTM. Il-ħabi tal-topbar moderna juża "NoGuiRBX, Aħbi TopBar!" minn Einshine. It-tnejn jintużaw b'ringrazzjament taħt it-termini Creative Commons BY NC ND 4.0 tagħhom, il-fajls tagħhom jitniżżlu direttament minn GameBanana aktar milli miġbura, u l-ebda awtur ma huwa affiljat ma ' Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Gwarniċi Ġenerati Overlay</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Qabbel Split Screen</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Temperatura tal-Kulur</value>

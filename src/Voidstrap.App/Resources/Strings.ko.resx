@@ -3127,20 +3127,17 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100은 보통, 200은 매우 강함이며 최대 500까지 올릴 수 있습니다.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>프레임 생성 V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>프레임 생성 V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>실제 프레임 사이에 생성된 프레임을 추가합니다. 입력 지연이 약간 늘어납니다.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>실제 프레임 사이에 생성된 프레임을 추가합니다. 입력 지연이 약간 늘어납니다. Roblox가 이미 화면만큼 빠르게 실행되는 동안에는 일시 중지됩니다.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>생성된 프레임 표시</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>생성되고 있는 프레임 수를 표시합니다.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>프레임 제한 수정</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>색각 이상</value>
@@ -5218,9 +5215,6 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>타사 고지</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>이 소프트웨어에는 NVIDIA Corporation이 제공한 소스 코드가 포함되어 있습니다. 프레임 생성은 지원되는 NVIDIA GPU에서 NVIDIA Optical Flow SDK FRUC 라이브러리를 사용합니다.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>클래식 상단 바 옵션은 두 개의 커뮤니티 모드를 재구성합니다. 2014년부터 2015년까지의 상단 바와 게임 메뉴 디자인 및 동작은 HockuTM의 "2014 2015 Topbar and Menu (Improvised GUI)"에서 가져왔습니다. 최신 상단 바 숨기기는 Einshine의 "NoGuiRBX, Hide TopBar!"를 사용합니다. 두 모드 모두 Creative Commons BY NC ND 4.0 조건에 따라 감사의 마음으로 사용하며, 파일은 포함하지 않고 GameBanana에서 직접 다운로드합니다. 두 제작자 모두 Voidstrap과 관련이 없습니다.</value>
   </data>
@@ -5274,9 +5268,6 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>생성된 프레임 오버레이</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>분할 화면 비교</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>색 온도</value>

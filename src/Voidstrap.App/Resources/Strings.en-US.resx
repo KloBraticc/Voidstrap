@@ -3209,20 +3209,17 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 is Normal, 200 is Extreme, and it goes up to 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Frame generation V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Frame generation V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Adds generated frames between real ones. Adds a little input delay.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Adds generated frames between real ones. Adds a little input delay. Pauses while Roblox already runs as fast as your screen.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Show generated frames</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Displays how many frames are being generated.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Fix frame cap</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Color blindness</value>
@@ -5351,9 +5348,6 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Third Party Notices</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>This software contains source code provided by NVIDIA Corporation. Frame generation uses the NVIDIA Optical Flow SDK FRUC library on supported NVIDIA GPUs.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>The classic topbar option rebuilds two community mods. The 2014 to 2015 topbar and game menu artwork and behaviour come from "2014 2015 Topbar and Menu (Improvised GUI)" by HockuTM. Hiding the modern topbar uses "NoGuiRBX, Hide TopBar!" by Einshine. Both are used with thanks under their Creative Commons BY NC ND 4.0 terms, their files are downloaded straight from GameBanana rather than bundled, and neither author is affiliated with Voidstrap.</value>
   </data>
@@ -5407,9 +5401,6 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Generated Frames Overlay</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split Screen Compare</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Color Temperature</value>

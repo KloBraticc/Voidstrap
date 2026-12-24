@@ -2902,20 +2902,17 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 Normala da, 200 Muturrekoa eta 500era igotzen da.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>V1.0.0 fotograma sortzea</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Fotograma sortzea V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Sortutako fotogramak gehitzen ditu errealen artean. Sarrerako atzerapen txiki bat gehitzen du.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Sortutako fotogramak gehitzen ditu errealen artean. Sarrerako atzerapen txiki bat gehitzen du. Pausatu egiten da Roblox dagoeneko zure pantaila bezain azkar dabilenean.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Erakutsi sortutako fotogramak</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Zenbat fotograma sortzen ari diren bistaratzen du.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Konpondu markoaren txanoa</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Daltonismoa</value>
@@ -5044,9 +5041,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Hirugarrenen oharrak</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Software honek NVIDIA Corporation-ek emandako iturburu-kodea dauka. Fotograma sortzeak NVIDIA Optical Flow SDK FRUC liburutegia erabiltzen du onartzen diren NVIDIA GPUetan.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Goiko barraren aukera klasikoak bi komunitateko mod berreraikitzen ditu. 2014tik 2015era goiko barraren eta jokoen menuaren artelanak eta portaera "2014 2015 Topbar and Menu (Inprobised GUI)"-tik datoz HockuTM-k. Goiko barra modernoa ezkutatzeko "NoGuiRBX, Ezkutatu TopBar!" erabiltzen da. Einshineren eskutik. Biak eskerrak emanez erabiltzen dira Creative Commons BY NC ND 4.0 baldintzen arabera, haien fitxategiak zuzenean deskargatzen dira GameBananatik bildu beharrean, eta ez dago egilea Voidstrap-rekin afiliatuta.</value>
   </data>
@@ -5100,9 +5094,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Sortutako fotograma gainjartzea</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Pantaila zatitua alderatu</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Kolore Tenperatura</value>

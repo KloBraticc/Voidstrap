@@ -2902,20 +2902,17 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 муқаррарӣ аст, 200 аз ҳад зиёд аст ва он ба 500 мерасад.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Насли чаҳорчӯба V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Тавлиди кадрҳо V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Дар байни чаҳорчӯбаҳои воқеӣ чаҳорчӯбаҳои тавлидшуда илова мекунад. Каме таъхири вурудро илова мекунад.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Дар байни чаҳорчӯбаҳои воқеӣ чаҳорчӯбаҳои тавлидшуда илова мекунад. Каме таъхири вурудро илова мекунад. Вақте ки Roblox аллакай бо суръати экрани шумо кор мекунад, таваққуф мекунад.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Чорчӯбҳои тавлидшударо нишон диҳед</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Намоиш медиҳад, ки чанд чаҳорчӯба тавлид мешавад.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Сарпӯши чаҳорчӯбаро ислоҳ кунед</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Кӯрии ранг</value>
@@ -5044,9 +5041,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Огоҳиҳои тарафи сеюм</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ин нармафзор дорои рамзи сарчашмаест, ки аз ҷониби NVIDIA Corporation пешниҳод шудааст. Насли чаҳорчӯба китобхонаи NVIDIA Optical Flow SDK FRUC-ро дар GPU-ҳои дастгирӣшавандаи NVIDIA истифода мебарад.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Варианти классикии topbar ду модули ҷомеаро барқарор мекунад. Дар соли 2014 то 2015 болобар ва менюи бозӣ санъат ва рафтори аз "2014 2015 Topbar ва меню (GUI импровизатсия)" аз тарафи HockuTM меояд. Пинҳон кардани панели муосири боло истифода мешавад "NoGuiRBX, Пинҳон кардани TopBar!" аз ҷониби Einshine. Ҳардуи онҳо бо ташаккур дар зери шартҳои Creative Commons BY NC ND 4.0 истифода мешаванд, файлҳои онҳо мустақиман аз GameBanana зеркашӣ карда мешаванд, на басташуда ва ҳеҷ як муаллиф бо Voidstrapалоқаманд нест.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Ҷойгиршавии чаҳорчӯбаҳои тавлидшуда</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Муқоисаи экрани тақсимшуда</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Ҳарорати ранг</value>

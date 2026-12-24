@@ -2902,20 +2902,17 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 je normalno, 200 je ekstremno in gre do 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Generacija okvirja V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Ustvarjanje sličic V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Doda ustvarjene okvirje med prave. Doda majhno zakasnitev vnosa.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Doda ustvarjene okvirje med prave. Doda majhno zakasnitev vnosa. Začasno se ustavi, ko Roblox že deluje tako hitro kot vaš zaslon.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Prikaži ustvarjene okvirje</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Prikaže, koliko okvirjev je ustvarjenih.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Pokrovček okvirja</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Barvna slepota</value>
@@ -5044,9 +5041,6 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Obvestila tretjih oseb</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ta programska oprema vsebuje izvorno kodo, ki jo je zagotovilo podjetje NVIDIA Corporation. Generiranje okvirjev uporablja knjižnico NVIDIA Optical Flow SDK FRUC na podprtih grafičnih procesorjih NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klasična možnost zgornje vrstice obnovi dva moda skupnosti. Zgornja vrstica in meni igre 2014 do 2015 sta umetniško delo in vedenje iz »2014 2015 Topbar and Menu (Improvised GUI)« podjetja HockuTM. Skrivanje sodobne zgornje vrstice uporablja "NoGuiRBX, skrij zgornjo vrstico!" avtor Einshine. Oba se uporabljata z zahvalo pod pogoji Creative Commons BY NC ND 4.0, njune datoteke se prenesejo neposredno iz GameBanana in ne v paketu, in noben avtor ni povezan z Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Prekrivanje ustvarjenih okvirjev</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Primerjava razdeljenega zaslona</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Barvna temperatura</value>

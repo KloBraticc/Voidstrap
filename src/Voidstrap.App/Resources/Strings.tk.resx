@@ -2902,20 +2902,17 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 adaty, 200 ekstremal we 500-e ýetýär.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Çarçuwaly nesil V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Kadr döretmek V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Hakykylaryň arasynda döredilen ramkalary goşýar. Biraz giriş gijikdirmesini goşýar.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Hakykylaryň arasynda döredilen ramkalary goşýar. Biraz giriş gijikdirmesini goşýar. Roblox eýýäm ekranyňyz ýaly çalt işleýän bolsa, säginýär.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Döredilen çarçuwalary görkeziň</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Näçe ramkanyň döredilýändigini görkezýär.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Çarçuwanyň gapagyny düzediň</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Reňk körlügi</value>
@@ -5044,9 +5041,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Üçünji tarapyň habarnamalary</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Bu programma üpjünçiliginde NVIDIA korporasiýasy tarapyndan üpjün edilen çeşme kody bar. Çarçuwaly nesil goldanýan NVIDIA GPU-larda NVIDIA optiki akym SDK FRUC kitaphanasyny ulanýar.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klassiki topbar görnüşi iki jemgyýetçilik rejesini täzeden gurýar. 2014 - 2015 topbar we oýun menýusynyň çeper eserleri we özüni alyp barşy HockuTM tarapyndan "2014 2015 Topbar we Menýu (Improvised GUI)" -den gelýär. Döwrebap topbagy gizlemek "NoGuiRBX, TopBar-y gizläň!" Einshine tarapyndan Bularyň ikisi hem Creative Commons BY NC ND 4.0 şertlerinde minnetdarlyk bilen ulanylýar, faýllary birleşdirilmän, göni GameBanana-dan göçürilýär we hiç bir ýazyjy Voidstrapbilen baglanyşykly däl.</value>
   </data>
@@ -5100,9 +5094,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Döredilen çarçuwalar</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Ekrany bölüň</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Reňk temperaturasy</value>

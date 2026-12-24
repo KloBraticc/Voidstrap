@@ -2902,20 +2902,17 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 არის ნორმალური, 200 არის ექსტრემალური და ადის 500-მდე.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ჩარჩოს თაობა V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>კადრების გენერაცია V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>ამატებს გენერირებულ ჩარჩოებს რეალურებს შორის. ამატებს შეყვანის მცირე შეფერხებას.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>ამატებს გენერირებულ ჩარჩოებს რეალურებს შორის. ამატებს შეყვანის მცირე შეფერხებას. ჩერდება, როცა Roblox უკვე თქვენი ეკრანის სისწრაფით მუშაობს.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>გენერირებული ჩარჩოების ჩვენება</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>აჩვენებს რამდენი ფრეიმი იქმნება.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ჩარჩოს თავსახურის დამაგრება</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>ფერთა სიბრმავე</value>
@@ -5044,9 +5041,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>მესამე მხარის შეტყობინებები</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ეს პროგრამა შეიცავს NVIDIA Corporation-ის მიერ მოწოდებულ წყაროს. ჩარჩოს გენერაცია იყენებს NVIDIA ოპტიკური ნაკადის SDK FRUC ბიბლიოთეკას მხარდაჭერილ NVIDIA GPU-ებზე.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>კლასიკური ზედა ზოლის ვარიანტი აღადგენს საზოგადოების ორ რეჟიმს. 2014-დან 2015 წლამდე ზედა ზოლისა და თამაშის მენიუს ნამუშევრები და ქცევა მოდის HockuTM-ის "2014 2015 ზედა ზოლიდან და მენიუდან (იმპროვიზირებული GUI)". თანამედროვე ზედა ზოლის დამალვა იყენებს "NoGuiRBX, Hide TopBar!" აინშინის მიერ. ორივე გამოიყენება მადლიერებით მათი Creative Commons BY NC ND 4.0 ტერმინებით, მათი ფაილები ჩამოტვირთულია პირდაპირ GameBanana-დან და არა შეფუთული, და არცერთი ავტორი არ არის დაკავშირებული Voidstrap-თან.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>გენერირებული ჩარჩოების გადაფარვა</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>გაყოფილი ეკრანის შედარება</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>ფერის ტემპერატურა</value>

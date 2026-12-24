@@ -77,6 +77,7 @@ public partial class MenuContainer : WpfUiWindow
     private CancellationTokenSource? _sessionCts;
 
     private bool _closed;
+    private bool _frameGenUsed;
     private bool _sessionDockHotkeyRegistered;
     private bool _riShadeHotkeyRegistered;
     private IDisposable? _portableRiShadeHome;
@@ -211,13 +212,7 @@ public partial class MenuContainer : WpfUiWindow
         {
             RichPresenceMenuItem.Visibility = Visibility.Visible;
         }
-        if (Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0 || App.Settings.Prop.FrameGenResumeIndex > 0)
-        {
-            FrameGenParentMenuItem.Visibility = Visibility.Visible;
-            FrameGenMenuItem.IsChecked = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0;
-            FrameGenOverlayMenuItem.IsChecked = App.Settings.Prop.FrameGenOverlayShow;
-            FrameGenSplitMenuItem.IsChecked = App.Settings.Prop.FrameGenSplitCompare;
-        }
+        SyncFrameGenItems();
         VersionTextBlock.Text = "Voidstrap v" + App.Version;
         if (!string.IsNullOrEmpty(_activityWatcher?.LogLocation))
             LogTracerMenuItem.Visibility = Visibility.Visible;
@@ -942,6 +937,15 @@ public partial class MenuContainer : WpfUiWindow
         return OverlayWindow.SurfaceRequired || prop.Crosshair || Voidstrap.Integrations.Overlays.OverlaySettings.AnyEnabled;
     }
 
+    private void SyncFrameGenItems()
+    {
+        bool enabled = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled;
+        _frameGenUsed |= enabled && PlatformFeatureVisibility.IsSupported(Voidstrap.Platform.FeatureId.FrameGeneration);
+        FrameGenParentMenuItem.Visibility = _frameGenUsed ? Visibility.Visible : Visibility.Collapsed;
+        FrameGenMenuItem.IsChecked = enabled;
+        FrameGenOverlayMenuItem.IsChecked = App.Settings.Prop.FrameGenOverlayShow;
+    }
+
     private void SyncMenuState()
     {
         if (_closed)
@@ -955,16 +959,7 @@ public partial class MenuContainer : WpfUiWindow
         GameHistoryMenuItem.Visibility =
             _activityWatcher != null && !App.Settings.Prop.UseDisableAppPatch ? Visibility.Visible : Visibility.Collapsed;
         MusicMenuItem.Visibility = _activityWatcher != null ? Visibility.Visible : Visibility.Collapsed;
-        bool frameGen =
-            PlatformFeatureVisibility.IsSupported(Voidstrap.Platform.FeatureId.FrameGeneration)
-            && (Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0 || App.Settings.Prop.FrameGenResumeIndex > 0);
-        FrameGenParentMenuItem.Visibility = frameGen ? Visibility.Visible : Visibility.Collapsed;
-        if (frameGen)
-        {
-            FrameGenMenuItem.IsChecked = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0;
-            FrameGenOverlayMenuItem.IsChecked = App.Settings.Prop.FrameGenOverlayShow;
-            FrameGenSplitMenuItem.IsChecked = App.Settings.Prop.FrameGenSplitCompare;
-        }
+        SyncFrameGenItems();
         CantSeeOverlaysMenuItem.Visibility = OverlayHelpAvailable() ? Visibility.Visible : Visibility.Collapsed;
         LogTracerMenuItem.Visibility = !string.IsNullOrEmpty(_activityWatcher?.LogLocation) ? Visibility.Visible : Visibility.Collapsed;
         OutputConsoleMenuItem.Visibility = inGame && ActivityWatcher.PlayerLoggingEnabled ? Visibility.Visible : Visibility.Collapsed;
@@ -2352,28 +2347,12 @@ public partial class MenuContainer : WpfUiWindow
 
     private void FrameGenMenuItem_Click(object sender, RoutedEventArgs e)
     {
-        if (FrameGenMenuItem.IsChecked)
-        {
-            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetMode(1);
-            FrameGenMenuItem.IsChecked = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex > 0;
-        }
-        else
-        {
-            App.Settings.Prop.FrameGenResumeIndex = 1;
-            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetMode(0);
-        }
-        App.Settings.SaveDeferred();
+        Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetEnabled(FrameGenMenuItem.IsChecked);
     }
 
     private void FrameGenOverlayMenuItem_Click(object sender, RoutedEventArgs e)
     {
         App.Settings.Prop.FrameGenOverlayShow = FrameGenOverlayMenuItem.IsChecked;
-        App.Settings.SaveDeferred();
-    }
-
-    private void FrameGenSplitMenuItem_Click(object sender, RoutedEventArgs e)
-    {
-        App.Settings.Prop.FrameGenSplitCompare = FrameGenSplitMenuItem.IsChecked;
         App.Settings.SaveDeferred();
     }
 

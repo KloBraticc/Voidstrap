@@ -2902,20 +2902,17 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 হল সাধারণ, 200 হল চরম, এবং এটি 500 পর্যন্ত যায়৷</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ফ্রেম প্রজন্ম V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ফ্রেম তৈরি V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>বাস্তবের মধ্যে তৈরি ফ্রেম যোগ করে। একটু ইনপুট বিলম্ব যোগ করে।</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>বাস্তবের মধ্যে তৈরি ফ্রেম যোগ করে। একটু ইনপুট বিলম্ব যোগ করে। Roblox আগে থেকেই আপনার স্ক্রিনের সমান দ্রুত চললে এটি বিরতি নেয়।</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>উত্পন্ন ফ্রেম দেখান</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>কতগুলি ফ্রেম তৈরি করা হচ্ছে তা দেখায়।</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ফ্রেম ক্যাপ ঠিক করুন</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>বর্ণান্ধতা</value>
@@ -5044,9 +5041,6 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>তৃতীয় পক্ষের নোটিশ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>এই সফ্টওয়্যারটিতে NVIDIA কর্পোরেশন দ্বারা সরবরাহিত উত্স কোড রয়েছে৷ ফ্রেম প্রজন্ম সমর্থিত NVIDIA GPU-তে NVIDIA অপটিক্যাল ফ্লো SDK FRUC লাইব্রেরি ব্যবহার করে।</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ক্লাসিক টপবার বিকল্প দুটি সম্প্রদায় মোড পুনর্নির্মাণ করে। 2014 থেকে 2015 টপবার এবং গেম মেনু আর্টওয়ার্ক এবং আচরণ HockuTM-এর "2014 2015 টপবার এবং মেনু (ইমপ্রোভাইজড GUI)" থেকে এসেছে। আধুনিক টপবার লুকানোর জন্য "NoGuiRBX, হাইড টপবার!" আইনশাইন দ্বারা। উভয়ই তাদের ক্রিয়েটিভ কমন্স BY NC ND 4.0 শর্তাবলীর অধীনে ধন্যবাদ সহ ব্যবহার করা হয়, তাদের ফাইলগুলি বান্ডিল না করে সরাসরি GameBanana থেকে ডাউনলোড করা হয় এবং কোন লেখকই Voidstrap এর সাথে অনুমোদিত নয়।</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>তৈরি ফ্রেম ওভারলে</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>স্প্লিট স্ক্রিন তুলনা করুন</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>রঙের তাপমাত্রা</value>

@@ -2902,20 +2902,17 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 సాధారణం, 200 విపరీతమైనది మరియు ఇది 500 వరకు పెరుగుతుంది.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ఫ్రేమ్ జనరేషన్ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ఫ్రేమ్ జనరేషన్ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>నిజమైన వాటి మధ్య రూపొందించబడిన ఫ్రేమ్లను జోడిస్తుంది. కొద్దిగా ఇన్పుట్ ఆలస్యాన్ని జోడిస్తుంది.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>నిజమైన వాటి మధ్య రూపొందించబడిన ఫ్రేమ్లను జోడిస్తుంది. కొద్దిగా ఇన్పుట్ ఆలస్యాన్ని జోడిస్తుంది. Roblox ఇప్పటికే మీ స్క్రీన్ అంత వేగంగా నడుస్తున్నప్పుడు ఇది ఆగి ఉంటుంది.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>రూపొందించిన ఫ్రేమ్లను చూపండి</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ఎన్ని ఫ్రేమ్లు రూపొందించబడుతున్నాయో చూపిస్తుంది.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ఫ్రేమ్ టోపీని పరిష్కరించండి</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>వర్ణాంధత్వం</value>
@@ -5044,9 +5041,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>మూడవ పక్షం నోటీసులు</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ఈ సాఫ్ట్వేర్ NVIDIA కార్పొరేషన్ అందించిన సోర్స్ కోడ్ను కలిగి ఉంది. ఫ్రేమ్ జనరేషన్ మద్దతు ఉన్న NVIDIA GPUలలో NVIDIA ఆప్టికల్ ఫ్లో SDK FRUC లైబ్రరీని ఉపయోగిస్తుంది.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>క్లాసిక్ టాప్బార్ ఎంపిక రెండు కమ్యూనిటీ మోడ్లను పునర్నిర్మిస్తుంది. 2014 నుండి 2015 టాప్బార్ మరియు గేమ్ మెనూ ఆర్ట్వర్క్ మరియు ప్రవర్తన HockuTM ద్వారా "2014 2015 Topbar మరియు మెనూ (ఇంప్రూవైజ్డ్ GUI)" నుండి వచ్చాయి. ఆధునిక టాప్బార్ను దాచడం వలన "NoGuiRBX, దాచు టాప్బార్!" Einshine ద్వారా. రెండూ వారి క్రియేటివ్ కామన్స్ ద్వారా NC ND 4.0 నిబంధనల ప్రకారం కృతజ్ఞతతో ఉపయోగించబడ్డాయి, వాటి ఫైల్లు బండిల్ కాకుండా నేరుగా గేమ్బనానా నుండి డౌన్లోడ్ చేయబడతాయి మరియు రచయితలు ఎవరూ Voidstrapతో అనుబంధించబడలేదు.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>రూపొందించిన ఫ్రేమ్ల అతివ్యాప్తి</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>స్ప్లిట్ స్క్రీన్ సరిపోల్చండి</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>రంగు ఉష్ణోగ్రత</value>

@@ -2902,20 +2902,17 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ହେଉଛି ସାଧାରଣ, 200 ହେଉଛି ଚରମ, ଏବଂ ଏହା 500 ପର୍ଯ୍ୟନ୍ତ ଯାଏ |</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ଫ୍ରେମ୍ ଉତ୍ପାଦନ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ଫ୍ରେମ୍ ଉତ୍ପାଦନ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>ପ୍ରକୃତ ମଧ୍ୟରେ ସୃଷ୍ଟି ହୋଇଥିବା ଫ୍ରେମ୍ ଯୋଗ କରେ | ଟିକିଏ ଇନପୁଟ୍ ବିଳମ୍ବ ଯୋଗ କରେ |</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>ପ୍ରକୃତ ମଧ୍ୟରେ ସୃଷ୍ଟି ହୋଇଥିବା ଫ୍ରେମ୍ ଯୋଗ କରେ | ଟିକିଏ ଇନପୁଟ୍ ବିଳମ୍ବ ଯୋଗ କରେ | Roblox ପୂର୍ବରୁ ଆପଣଙ୍କ ସ୍କ୍ରିନ୍ ପରି ଦ୍ରୁତ ଚାଲୁଥିବା ସମୟରେ ଏହା ବିରାମ ନିଏ |</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ଉତ୍ପାଦିତ ଫ୍ରେମ୍ ଦେଖାନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>କେତେ ଫ୍ରେମ୍ ସୃଷ୍ଟି ହେଉଛି ତାହା ପ୍ରଦର୍ଶନ କରେ |</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ଫ୍ରେମ୍ କ୍ୟାପ୍ ଠିକ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>ରଙ୍ଗ ଅନ୍ଧତା |</value>
@@ -5044,9 +5041,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ତୃତୀୟ ପକ୍ଷ ବିଜ୍ଞପ୍ତି |</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ଏହି ସଫ୍ଟୱେର୍ NVIDIA ନିଗମ ଦ୍ୱାରା ପ୍ରଦତ୍ତ ଉତ୍ସ କୋଡ୍ ଧାରଣ କରେ | ଫ୍ରେମ୍ ଉତ୍ପାଦନ ସମର୍ଥିତ NVIDIA GPU ଗୁଡ଼ିକରେ NVIDIA ଅପ୍ଟିକାଲ୍ ଫ୍ଲୋ SDK FRUC ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରେ |</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>କ୍ଲାସିକ୍ ଟପ୍ ବାର୍ ବିକଳ୍ପ ଦୁଇଟି କମ୍ୟୁନିଟି ମୋଡ୍ ପୁନ re ନିର୍ମାଣ କରେ | 2014 ରୁ 2015 ଟପ୍ ବାର୍ ଏବଂ ଗେମ୍ ମେନୁ କଳାକ work ଶଳ ଏବଂ ଆଚରଣ HockuTM ଦ୍ୱାରା "2014 2015 ଟପ୍ ବାର୍ ଏବଂ ମେନୁ (ଇମ୍ପ୍ରୋଭାଇଜଡ୍ GUI)" ରୁ ଆସିଛି | ଆଧୁନିକ ଟପ୍ ବାର୍ ଲୁଚାଇବା "NoGuiRBX, ଟପ୍ ବାର୍ ଲୁଚାନ୍ତୁ!" ଆଇନଶାଇନ୍ ଦ୍ୱାରା | ଉଭୟ ସେମାନଙ୍କର କ୍ରିଏଟିଭ କମନ୍ସ BY NC ND 4.0 ସର୍ତ୍ତାବଳୀରେ ଧନ୍ୟବାଦ ସହିତ ବ୍ୟବହୃତ ହୁଏ, ସେମାନଙ୍କର ଫାଇଲଗୁଡ଼ିକ ବାନ୍ଧିବା ପରିବର୍ତ୍ତେ ଗେମବନାନାରୁ ସିଧା ଡାଉନଲୋଡ୍ ହୁଏ, ଏବଂ କୌଣସି ଲେଖକ Voidstrapସହିତ ଜଡିତ ନୁହଁନ୍ତି |</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ଜେନେରେଟ୍ ଫ୍ରେମ୍ ଓଭରଲେଟ୍ |</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>ବିଭାଜିତ ସ୍କ୍ରିନ୍ ତୁଳନା କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>ରଙ୍ଗ ତାପମାତ୍ରା |</value>

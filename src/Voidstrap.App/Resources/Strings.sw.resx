@@ -2902,20 +2902,17 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ni Kawaida, 200 ni Extreme, na huenda hadi 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Uzalishaji wa fremu V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Uzalishaji wa fremu V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Huongeza fremu zinazozalishwa kati ya zile halisi. Huongeza ucheleweshaji kidogo wa ingizo.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Huongeza fremu zinazozalishwa kati ya zile halisi. Huongeza ucheleweshaji kidogo wa ingizo. Husimama Roblox inapokuwa tayari inaendeshwa kwa kasi ya skrini yako.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Onyesha fremu zilizoundwa</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Huonyesha ni fremu ngapi zinatolewa.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Rekebisha kofia ya sura</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Upofu wa rangi</value>
@@ -5044,9 +5041,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Notisi za Mtu wa Tatu</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Programu hii ina msimbo wa chanzo uliotolewa na NVIDIA Corporation. Uzalishaji wa fremu hutumia maktaba ya NVIDIA Optical Flow SDK FRUC kwenye GPU zinazotumika za NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Chaguo la upau wa juu huunda upya mods mbili za jumuiya. Upau wa juu wa 2014 hadi 2015 na mchoro wa menyu ya mchezo na tabia hutoka kwa "Topbar na Menyu ya 2014 2015 (GUI Iliyoboreshwa)" na HockuTM. Kuficha upau wa juu wa kisasa hutumia "NoGuiRBX, Ficha TopBar!" by Einshine. Zote mbili zinatumiwa kwa shukrani chini ya masharti yao ya Creative Commons BY NC ND 4.0, faili zao hupakuliwa moja kwa moja kutoka kwa GameBanana badala ya kuunganishwa, na hakuna mwandishi anayehusishwa na Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Uwekeleaji wa Fremu Zilizozalishwa</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Gawanya Skrini Linganisha</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Joto la Rangi</value>

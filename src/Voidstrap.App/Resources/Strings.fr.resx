@@ -3045,20 +3045,17 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 correspond à Normal, 200 à Extrême, et cela va jusqu'à 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Génération d'images V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Génération d'images V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Ajoute des images générées entre les vraies. Ajoute un léger délai de réponse.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Ajoute des images générées entre les vraies. Ajoute un léger délai de réponse. Se met en pause quand Roblox tourne déjà aussi vite que votre écran.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Afficher les images générées</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Indique combien d'images sont générées.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Corriger la limite d'images</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Daltonisme</value>
@@ -5136,9 +5133,6 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Mentions des tiers</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ce logiciel contient du code source fourni par NVIDIA Corporation. La génération d'images utilise la bibliothèque FRUC du NVIDIA Optical Flow SDK sur les GPU NVIDIA compatibles.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>L'option de topbar classique reproduit deux mods de la communauté. Les visuels et le comportement de la topbar et du menu de jeu de 2014 à 2015 proviennent de "2014 2015 Topbar and Menu (Improvised GUI)" par HockuTM. Le masquage de la topbar moderne utilise "NoGuiRBX, Hide TopBar!" par Einshine. Les deux sont utilisés avec nos remerciements selon leurs conditions Creative Commons BY NC ND 4.0, leurs fichiers sont téléchargés directement depuis GameBanana au lieu d'être fournis, et aucun des auteurs n'est affilié à Voidstrap.</value>
   </data>
@@ -5192,9 +5186,6 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Superposition des images générées</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Comparaison en écran partagé</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Température de couleur</value>

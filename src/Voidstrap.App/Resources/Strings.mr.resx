@@ -2902,20 +2902,17 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 सामान्य आहे, 200 अत्यंत आहे आणि ते 500 पर्यंत जाते.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>फ्रेम निर्मिती V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>फ्रेम निर्मिती V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>वास्तविक फ्रेम्स दरम्यान व्युत्पन्न फ्रेम जोडते. थोडासा इनपुट विलंब जोडतो.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>वास्तविक फ्रेम्स दरम्यान व्युत्पन्न फ्रेम जोडते. थोडासा इनपुट विलंब जोडतो. Roblox आधीच तुमच्या स्क्रीनइतक्या वेगाने चालत असताना हे थांबते.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>व्युत्पन्न केलेल्या फ्रेम्स दाखवा</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>किती फ्रेम्स व्युत्पन्न होत आहेत ते दाखवते.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>फ्रेम कॅप निश्चित करा</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>रंग अंधत्व</value>
@@ -5044,9 +5041,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>तृतीय पक्षाच्या सूचना</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>या सॉफ्टवेअरमध्ये NVIDIA कॉर्पोरेशनने प्रदान केलेला स्त्रोत कोड आहे. फ्रेम जनरेशन समर्थित NVIDIA GPU वर NVIDIA ऑप्टिकल फ्लो SDK FRUC लायब्ररी वापरते.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>क्लासिक टॉपबार पर्याय दोन समुदाय मोड पुन्हा तयार करतो. 2014 ते 2015 टॉपबार आणि गेम मेनू आर्टवर्क आणि वर्तन हे HockuTM द्वारे "2014 2015 टॉपबार आणि मेनू (इम्प्रोव्हाइज्ड GUI)" मधून आले आहे. आधुनिक टॉपबार लपवणे "NoGuiRBX, TopBar लपवा!" आइनशाईन द्वारे. दोन्ही त्यांच्या क्रिएटिव्ह कॉमन्स BY NC ND 4.0 अटींखाली धन्यवाद म्हणून वापरल्या जातात, त्यांच्या फायली बंडल करण्याऐवजी थेट GameBanana वरून डाउनलोड केल्या जातात आणि कोणताही लेखक Voidstrapशी संलग्न नाही.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>व्युत्पन्न फ्रेम आच्छादन</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>स्प्लिट स्क्रीन तुलना करा</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>रंग तापमान</value>

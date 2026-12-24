@@ -2902,20 +2902,17 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ke Tloaelehileng, 200 ke E Feteletseng, 'me e nyolohela ho 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Ho hlahisa foreimi V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Ho hlahisa foreimi V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>E eketsa liforeimi tse hlahisitsoeng lipakeng tsa tsa 'nete. E eketsa tieho e nyane ea ho kenya.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>E eketsa liforeimi tse hlahisitsoeng lipakeng tsa tsa 'nete. E eketsa tieho e nyane ea ho kenya. E emisa ha Roblox e se e ntse e sebetsa ka potlako joalo ka skrine sa hau.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Hlahisa liforeimi tse entsoeng</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>E bonts'a hore na ho etsoa liforeimi tse kae.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Lokisa foreimi cap</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Bofofu ba mebala</value>
@@ -5044,9 +5041,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Litsebiso tsa Mokha oa Boraro</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Software ena e na le khoutu ea mohloli e fanoeng ke NVIDIA Corporation. Ho hlahisa liforeimi ho sebelisa laeborari ea NVIDIA Optical Flow SDK FRUC ho li-GPU tsa NVIDIA tse tšehelitsoeng.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Khetho ea topbar ea khale e aha bocha li-mods tse peli tsa sechaba. The topbar 2014 ho 2015 topbar le papali ea menu ea litšoantšo le boitšoaro li tsoa "2014 2015 Topbar le Menu (Improvised GUI)" ka HockuTM. Ho pata topbar ea sejoale-joale ho sebelisa "NoGuiRBX, Pata TopBar!" ka Einshine. Ka bobeli li sebelisoa ka liteboho tlas'a mantsoe a tsona a Creative Commons BY NC ND 4.0, lifaele tsa tsona li kopitsoa ka ho toba ho GameBanana ho e-na le ho kopanngoa, 'me ha ho mongoli ea amanang le Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Mekhahlelo e Koaheletsoeng ea Liforeimi</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Arola skrine Bapisa</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Mocheso oa Mobala</value>

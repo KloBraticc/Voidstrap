@@ -338,7 +338,6 @@
     </Border>
 
     <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_Misc2_ThirdPartyNotices}" />
-    <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Ui_Misc2_ThisSoftwareContainsSourceCodeProvided}" />
     <Border Style="{StaticResource Card}">
       <StackPanel>
         <TextBlock Style="{StaticResource GroupTitle}" Margin="0" Text="{resources:Loc Ui_Mods_OldRobloxTopbarUi}" />

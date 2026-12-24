@@ -2902,20 +2902,17 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ass Normal, 200 ass Extrem, an et geet op 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Frame Generatioun V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Frame Generatioun V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Füügt generéiert Rummen tëscht realen. Füügt e bëssen Input Verzögerung.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Füügt generéiert Rummen tëscht realen. Füügt e bëssen Input Verzögerung. Mécht Paus, wann Roblox scho sou séier leeft wéi Ären Écran.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Show generéiert Rummen</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Weist wéivill Rummen generéiert ginn.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Fixéiert Frame Cap</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Faarfblindheet</value>
@@ -5044,9 +5041,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Drëtt Partei Notifikatiounen</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Dës Software enthält Quellcode geliwwert vun NVIDIA Corporation. Frame Generatioun benotzt d' NVIDIA Optical Flow SDK FRUC Bibliothéik op ënnerstëtzte NVIDIA GPUs.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Déi klassesch Topbar Optioun baut zwee Gemeinschaftsmods op. D'2014 bis 2015 Topbar a Spillmenü Artwork a Verhalen kommen aus "2014 2015 Topbar a Menu (Improviséiert GUI)" vum HockuTM. Déi modern Topbar verstoppen benotzt "NoGuiRBX, Hide TopBar!" vum Einshine. Béid gi mat Merci benotzt ënner hire Creative Commons BY NC ND 4.0 Begrëffer, hir Dateie ginn direkt vu GameBanana erofgelueden anstatt gebündelt, a weder Autor ass mat Voidstrapverbonnen.</value>
   </data>
@@ -5100,9 +5094,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Generéiert Frames Overlay</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split Écran Vergläichen</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Faarf Temperatur</value>

@@ -2902,20 +2902,17 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 je normálne, 200 je extrémne a stúpa až na 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Generácia rámu V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Generovanie snímok V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Pridáva vygenerované snímky medzi skutočné. Pridáva malé oneskorenie vstupu.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Pridáva vygenerované snímky medzi skutočné. Pridáva malé oneskorenie vstupu. Pozastaví sa, keď Roblox už beží rovnako rýchlo ako vaša obrazovka.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Zobraziť vygenerované snímky</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Zobrazuje, koľko snímok sa generuje.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Opravte kryt rámu</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Farbosleposť</value>
@@ -5044,9 +5041,6 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Oznámenia tretích strán</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Tento softvér obsahuje zdrojový kód poskytnutý spoločnosťou NVIDIA Corporation. Generovanie rámcov používa knižnicu NVIDIA Optical Flow SDK FRUC na podporovaných grafických procesoroch NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klasická možnosť hornej lišty prestavuje dva komunitné mody. Grafika a správanie hornej lišty a ponuky v rokoch 2014 až 2015 pochádza z „Hornej lišty a ponuky 2015 (improvizované GUI)“ od HockuTM. Skrytie modernej hornej lišty používa "NoGuiRBX, Hide TopBar!" od Einshine. Obidva sa používajú s vďakou v súlade s podmienkami Creative Commons BY NC ND 4.0, ich súbory sa sťahujú priamo z GameBanana a nie v balíku a ani jeden autor nie je pridružený k Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Prekrytie generovaných rámcov</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Porovnanie rozdelenej obrazovky</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Teplota farby</value>

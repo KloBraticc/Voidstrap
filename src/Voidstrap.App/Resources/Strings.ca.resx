@@ -2902,20 +2902,17 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 és normal, 200 és extrem i puja fins a 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Generació de fotogrames V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Generació de fotogrames V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Afegeix fotogrames generats entre fotogrames reals. Afegeix un petit retard d'entrada.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Afegeix fotogrames generats entre fotogrames reals. Afegeix un petit retard d'entrada. Es posa en pausa mentre Roblox ja va tan ràpid com la vostra pantalla.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostra els fotogrames generats</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Mostra quants fotogrames s'estan generant.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Fixeu la tapa del marc</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Daltonisme</value>
@@ -5044,9 +5041,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Avisos de tercers</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Aquest programari conté el codi font proporcionat per NVIDIA Corporation. La generació de fotogrames utilitza la biblioteca NVIDIA Optical Flow SDK FRUC a les GPU NVIDIA compatibles.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>L'opció clàssica de la barra superior reconstrueix dues modificacions de comunitat. L'art i el comportament de la barra superior i del menú del joc del 2014 al 2015 provenen de "2014 2015 Topbar and Menu (Improvised GUI)" de HockuTM. Ocultar la barra superior moderna utilitza "NoGuiRBX, Hide TopBar!" per Einshine. Tots dos s'utilitzen amb agraïment sota els seus termes Creative Commons BY NC ND 4.0, els seus fitxers es descarreguen directament de GameBanana en lloc d'agrupar-se i cap dels dos autors està afiliat a Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Superposició de marcs generats</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Comparació de pantalla dividida</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Temperatura de color</value>

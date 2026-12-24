@@ -3115,20 +3115,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 คือปกติ 200 คือสุดขีด และสูงสุดได้ถึง 500</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>การสร้างเฟรม V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>การสร้างเฟรม V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>เพิ่มเฟรมที่สร้างขึ้นระหว่างเฟรมจริง เพิ่มความหน่วงอินพุตเล็กน้อย</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>เพิ่มเฟรมที่สร้างขึ้นระหว่างเฟรมจริง เพิ่มความหน่วงอินพุตเล็กน้อย หยุดชั่วคราวเมื่อ Roblox ทำงานเร็วเท่ากับหน้าจอของคุณอยู่แล้ว</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>แสดงเฟรมที่สร้างขึ้น</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>แสดงจำนวนเฟรมที่กำลังสร้าง</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>แก้ไขขีดจำกัดเฟรม</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>ตาบอดสี</value>
@@ -5206,9 +5203,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ประกาศของบุคคลที่สาม</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ซอฟต์แวร์นี้มีซอร์สโค้ดที่จัดหาโดย NVIDIA Corporation การสร้างเฟรมใช้ไลบรารี FRUC ของ NVIDIA Optical Flow SDK บน GPU NVIDIA ที่รองรับ</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ตัวเลือกแถบด้านบนแบบคลาสสิกสร้างม็อดชุมชนสองตัวขึ้นใหม่ หน้าตาและการทำงานของแถบด้านบนและเมนูเกมยุค 2014 ถึง 2015 มาจาก "2014 2015 Topbar and Menu (Improvised GUI)" โดย HockuTM การซ่อนแถบด้านบนแบบใหม่ใช้ "NoGuiRBX, Hide TopBar!" โดย Einshine ทั้งสองใช้ด้วยความขอบคุณภายใต้เงื่อนไข Creative Commons BY NC ND 4.0 ไฟล์ดาวน์โหลดตรงจาก GameBanana แทนการรวมมาด้วย และผู้สร้างทั้งสองไม่มีส่วนเกี่ยวข้องกับ Voidstrap</value>
   </data>
@@ -5262,9 +5256,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>โอเวอร์เลย์เฟรมที่สร้างขึ้น</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>เปรียบเทียบแบบแบ่งหน้าจอ</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>อุณหภูมิสี</value>

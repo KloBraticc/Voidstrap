@@ -2901,20 +2901,17 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>Ko te 100 te Punoa, ko te 200 te Tino, ka eke ki te 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Hangahanga anga V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Hangahanga anga V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Ka taapirihia nga papa i hangaia i waenga i nga mea tuturu. Ka taapirihia he wa roa whakauru.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Ka taapirihia nga papa i hangaia i waenga i nga mea tuturu. Ka taapirihia he wa roa whakauru. Ka okioki i te wā e rite ana te tere o Roblox ki tō mata.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Whakaatuhia nga papa i hangaia</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>He whakaatu i te maha o nga papa e hangaia ana.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Whakatika anga potae</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Te matapo tae</value>
@@ -5043,9 +5040,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Panui Tuatoru</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Kei roto i tenei rorohiko te waehere puna i homai e NVIDIA Corporation. Ka whakamahia e te hanga anga te whare pukapuka NVIDIA Optical Flow SDK FRUC i runga i nga NVIDIA GPU e tautokohia ana.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Ko te whiringa topbar matarohia ka hanga ano i nga mods hapori e rua. Ko te 2014 ki te 2015 topbar me nga mahi toi tahua kēmu me te whanonga i ahu mai i "2014 2015 Topbar me te Tahua (Improvised GUI)" na HockuTM. Ko te hunanga i te pae runga hou e whakamahi ana "NoGuiRBX, Huna TopBar!" na Einshine. Ka whakamahia nga mea e rua me te mihi i raro i o raatau kupu Creative Commons BY NC ND 4.0, ka tangohia tika mai a raatau konae mai i GameBanana, kaua ki te paihere, kaore tetahi kaituhi e hono ana ki te Voidstrap.</value>
   </data>
@@ -5099,9 +5093,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Paparua Papa Hangaia</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Whakataurite Mata Ritua</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Te Paemahana Tae</value>

@@ -2902,20 +2902,17 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ir normāli, 200 ir ekstremāli, un tas sasniedz 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Rāmja paaudze V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Kadru ģenerēšana V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Pievieno ģenerētus kadrus starp reāliem. Pievieno nelielu ievades aizkavi.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Pievieno ģenerētus kadrus starp reāliem. Pievieno nelielu ievades aizkavi. Apstājas, kamēr Roblox jau darbojas tikpat ātri kā jūsu ekrāns.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Rādīt ģenerētos kadrus</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Parāda, cik kadru tiek ģenerēts.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Piestipriniet rāmja vāciņu</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Krāsu aklums</value>
@@ -5044,9 +5041,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Trešo pušu paziņojumi</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Šī programmatūra satur pirmkodu, ko nodrošina NVIDIA Corporation. Kadru ģenerēšanai tiek izmantota NVIDIA Optical Flow SDK FRUC bibliotēka atbalstītajos NVIDIA GPU.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klasiskā augšējās joslas opcija atjauno divus kopienas modifikācijas. 2014.–2015. gada augšējās joslas un spēļu izvēlnes mākslas darbi un uzvedība nāk no HockuTM “2014 2015 Topbar and Menu (Improvized GUI)”. Mūsdienu augšējās joslas slēpšana izmanto "NoGuiRBX, Hide TopBar!" autors Einshine. Abi tiek izmantoti ar pateicību saskaņā ar Creative Commons BY NC ND 4.0 noteikumiem, to faili tiek lejupielādēti tieši no GameBanana, nevis komplektēti, un neviens autors nav saistīts ar Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Ģenerētie rāmji pārklājums</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Sadalītā ekrāna salīdzināšana</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Krāsu temperatūra</value>

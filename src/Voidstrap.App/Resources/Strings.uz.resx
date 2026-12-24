@@ -2902,20 +2902,17 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 - Oddiy, 200 - Ekstremal va u 500 ga etadi.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>V1.0.0 ramka yaratish</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Kadr yaratish V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Haqiqiy ramkalar orasiga yaratilgan ramkalarni qo'shadi. Bir oz kiritish kechikishini qo'shadi.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Haqiqiy ramkalar orasiga yaratilgan ramkalarni qo'shadi. Bir oz kiritish kechikishini qo'shadi. Roblox allaqachon ekraningiz kabi tez ishlayotganda to'xtab turadi.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaratilgan ramkalarni ko'rsatish</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Qancha freym yaratilayotganini ko'rsatadi.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Ramka qopqog'ini mahkamlang</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Rang ko'rligi</value>
@@ -5044,9 +5041,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Uchinchi tomon bildirishnomalari</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ushbu dastur NVIDIA korporatsiyasi tomonidan taqdim etilgan manba kodini o'z ichiga oladi. Kadrlarni yaratish qo'llab-quvvatlanadigan NVIDIA GPU'larda NVIDIA Optical Flow SDK FRUC kutubxonasidan foydalanadi.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klassik topbar varianti ikkita jamoaviy modni qayta tiklaydi. 2014 dan 2015 gacha topbar va oʻyin menyusi sanʼati va xatti-harakatlari HockuTM tomonidan “2014 2015 Topbar va Menyu (Improvised GUI)” dan olingan. Zamonaviy yuqori panelni yashirish uchun "NoGuiRBX, TopBarni yashir!" Einshine tomonidan. Ikkalasi ham o'zlarining Creative Commons BY NC ND 4.0 shartlari bo'yicha minnatdorchilik bilan ishlatiladi, ularning fayllari to'plangan emas, balki to'g'ridan-to'g'ri GameBanana'dan yuklab olinadi va mualliflarning hech biri Voidstrapbilan bog'liq emas.</value>
   </data>
@@ -5100,9 +5094,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Yaratilgan ramkalar qoplamasi</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Ajratilgan ekran solishtiring</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Rang harorati</value>

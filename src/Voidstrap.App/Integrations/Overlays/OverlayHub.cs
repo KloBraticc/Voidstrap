@@ -246,7 +246,6 @@ namespace Voidstrap.Integrations.Overlays
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 ShutdownLinuxGameplayLease();
             Stop();
-            RobloxFpsCap.Shutdown();
         }
 
         private static bool IsLinuxHomepageLifecycleActive()
@@ -987,17 +986,6 @@ namespace Voidstrap.Integrations.Overlays
                 owner.Dispose();
             if (restart)
                 ThreadPool.QueueUserWorkItem(_ => SafeStart());
-            else
-            {
-                try
-                {
-                    RobloxFpsCap.Shutdown();
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayHub::Supervise", ex);
-                }
-            }
         }
 
         private static void HideStalledCompositor()

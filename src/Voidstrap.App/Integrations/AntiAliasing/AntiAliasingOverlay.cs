@@ -1,8 +1,5 @@
-using System;
-using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.InteropServices;
-using System.Threading;
 using Voidstrap.Integrations.Overlays;
 using Vortice.Direct3D;
 using Vortice.Direct3D11;
@@ -387,43 +384,13 @@ namespace Voidstrap.Integrations.AntiAliasing
             _backBufferRtv = _device!.CreateRenderTargetView(backBuffer);
         }
 
-        private ID3D11PixelShader CompilePs(string entry)
-        {
-            Vortice.D3DCompiler.Compiler.Compile(AntiAliasingShaders.Source, entry, "AntiAliasing", "ps_5_0", out var blob, out var err);
-            using (err)
-            {
-                if (blob == null)
-                {
-                    string msg = err != null ? err.AsString() : "unknown";
-                    throw new InvalidOperationException("AntiAliasing shader compile failed for " + entry + ": " + msg);
-                }
-            }
-            using (blob)
-            {
-                return _device!.CreatePixelShader(blob.AsBytes());
-            }
-        }
+        private ID3D11PixelShader CompilePs(string entry) =>
+            _device!.CreatePixelShader(OverlayShaderCompiler.Compile(AntiAliasingShaders.Source, entry, "ps_5_0"));
 
         private void CreatePipeline()
         {
             var sw = Stopwatch.StartNew();
-            Vortice.D3DCompiler.Compiler.Compile(
-                AntiAliasingShaders.Source,
-                "VSMain",
-                "AntiAliasing",
-                "vs_5_0",
-                out var vsBlob,
-                out var vsErr
-            );
-            using (vsErr)
-            {
-                if (vsBlob == null)
-                    throw new InvalidOperationException("AntiAliasing vertex shader compile failed");
-            }
-            using (vsBlob)
-            {
-                _vs = _device!.CreateVertexShader(vsBlob.AsBytes());
-            }
+            _vs = _device!.CreateVertexShader(OverlayShaderCompiler.Compile(AntiAliasingShaders.Source, "VSMain", "vs_5_0"));
             _psPass = CompilePs("PSPass");
             _psCropSrgb = CompilePs("PSCropSrgb");
             _psFxaa = CompilePs("PSFxaa");

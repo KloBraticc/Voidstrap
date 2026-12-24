@@ -2902,20 +2902,17 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 jẹ Deede, 200 jẹ Extreme, ati pe o lọ si 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Fireemu iran V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Ṣiṣẹda fireemu V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Ṣafikun awọn fireemu ti ipilẹṣẹ laarin awọn gidi. Ṣe afikun idaduro titẹ sii diẹ.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Ṣafikun awọn fireemu ti ipilẹṣẹ laarin awọn gidi. Ṣe afikun idaduro titẹ sii diẹ. O duro fun igba diẹ nigbati Roblox ba ti n ṣiṣẹ ni iyara bi iboju rẹ.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ṣe afihan awọn fireemu ti ipilẹṣẹ</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Ṣe afihan iye awọn fireemu ti n ṣe ipilẹṣẹ.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Fix fireemu fila</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Ifọju awọ</value>
@@ -5044,9 +5041,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Kẹta Awọn akiyesi</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Sọfitiwia yii ni koodu orisun ti a pese nipasẹ NVIDIA Corporation. Iran fireemu nlo NVIDIA Optical Flow SDK FRUC ìkàwé lori atilẹyin NVIDIA GPUs.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Aṣayan topbar Ayebaye tun ṣe awọn mods agbegbe meji. Ọdun 2014 si 2015 topbar ati iṣẹ ọna akojọ aṣayan ere ati ihuwasi wa lati “2014 2015 Topbar ati Akojọ (Imudara GUI)” nipasẹ HockuTM. Ìbòmọlẹ awọn igbalode topbar nlo "NoGuiRBX, Tọju TopBar!" nipasẹ Einshine. Awọn mejeeji ni a lo pẹlu ọpẹ labẹ awọn ofin Creative Commons BY NC ND 4.0, awọn faili wọn ti wa ni igbasilẹ taara lati GameBanana dipo kikojọpọ, ati pe ko si onkọwe ti o ni nkan ṣe pẹlu Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Ipilẹṣẹ Awọn fireemu agbekọja</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Pipin iboju Afiwe</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Iwọn otutu awọ</value>

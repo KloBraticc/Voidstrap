@@ -3118,20 +3118,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 е Нормално, 200 е Екстремно, а максимумът е 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Генериране на кадри V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Генериране на кадри V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Добавя генерирани кадри между истинските. Добавя малко забавяне при въвеждане.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Добавя генерирани кадри между истинските. Добавя малко забавяне при въвеждане. Спира временно, докато Roblox вече работи толкова бързо, колкото Вашият екран.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Показване на генерираните кадри</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Показва колко кадъра се генерират.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Поправяне на ограничението на кадрите</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Цветна слепота</value>
@@ -5209,9 +5206,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Бележки за трети страни</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Този софтуер съдържа изходен код, предоставен от NVIDIA Corporation. Генерирането на кадри използва библиотеката FRUC от NVIDIA Optical Flow SDK на поддържани NVIDIA GPU.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Опцията за класическа горна лента пресъздава два мода на общността. Видът и поведението на горната лента и менюто на играта от 2014 до 2015 г. идват от "2014 2015 Topbar and Menu (Improvised GUI)" на HockuTM. Скриването на модерната лента използва "NoGuiRBX, Hide TopBar!" на Einshine. И двата се използват с благодарност по условията на Creative Commons BY NC ND 4.0, файловете им се изтеглят директно от GameBanana, вместо да се включват, и никой от авторите не е свързан с Voidstrap.</value>
   </data>
@@ -5265,9 +5259,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Наслагване на генерираните кадри</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Сравнение на разделен екран</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Цветова температура</value>

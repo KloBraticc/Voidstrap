@@ -189,7 +189,6 @@
         </HeaderedItemsControl.Header>
         <MenuItem Name="FrameGenMenuItem" Header="{resources:Loc Ui_Misc2_FrameGeneration}" IsCheckable="True" Click="FrameGenMenuItem_Click" />
         <MenuItem Name="FrameGenOverlayMenuItem" Header="{resources:Loc Ui_Misc2_GeneratedFramesOverlay}" IsCheckable="True" Click="FrameGenOverlayMenuItem_Click" />
-        <MenuItem Name="FrameGenSplitMenuItem" Header="{resources:Loc Ui_Misc2_SplitScreenCompare}" IsCheckable="True" Click="FrameGenSplitMenuItem_Click" />
       </MenuItem>
       <MenuItem Name="ColorsTrackerLog" Visibility="Collapsed">
         <HeaderedItemsControl.Header>

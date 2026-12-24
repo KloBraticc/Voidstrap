@@ -1539,7 +1539,7 @@ public partial class Bootstrapper
 
         bool enabled = Voidstrap.Utility.Platform.IsMacOS
             ? Voidstrap.Utility.MacVirtualDisplaySession.Enabled
-            : App.Settings.Prop.FpsUnlockerEnabled == true && Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex == 0;
+            : App.Settings.Prop.FpsUnlockerEnabled == true && !Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled;
         if (!enabled)
             return;
         try

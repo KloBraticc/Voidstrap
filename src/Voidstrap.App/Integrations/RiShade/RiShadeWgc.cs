@@ -1,7 +1,5 @@
-using System;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Threading;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 using Vortice.Mathematics;
@@ -17,10 +15,13 @@ namespace Voidstrap.Integrations.RiShade
     internal sealed unsafe partial class RiShadeWgc : IDisposable
     {
         private const string LOG_IDENT = "RiShade";
+        private const int BufferCount = 3;
+        private const long SizeMismatchGraceMs = 500;
         private static readonly Guid GraphicsCaptureItemIid = new("79C3F95B-31F7-4EC2-A464-632EF5D30760");
         private static readonly Guid Texture2DIid = new("6F15AAF2-D208-4E89-9AB4-489535D34F9C");
         private static readonly Guid CaptureItemInteropIid = new("3628E81B-3CAC-4C60-B7F4-23CE0E0C3356");
         private static readonly Guid DxgiInterfaceAccessIid = new("A9B3D012-3DF2-4EE3-B8D1-8695F457D3C1");
+        private static readonly Guid ClosableIid = new("30D5A829-7FA4-4026-83BB-D75BAE4EA99E");
         private static readonly bool SupportsMinUpdateInterval =
             OperatingSystem.IsWindowsVersionAtLeast(10, 0, 26100)
             && ApiInformation.IsPropertyPresent("Windows.Graphics.Capture.GraphicsCaptureSession", "MinUpdateInterval");
@@ -28,29 +29,30 @@ namespace Voidstrap.Integrations.RiShade
         [LibraryImport("d3d11.dll")]
         private static partial int CreateDirect3D11DeviceFromDXGIDevice(IntPtr dxgiDevice, out IntPtr graphicsDevice);
 
+        private readonly AutoResetEvent _frameReady = new(false);
         private IDirect3DDevice? _winrtDevice;
         private GraphicsCaptureItem? _item;
         private Direct3D11CaptureFramePool? _framePool;
         private GraphicsCaptureSession? _session;
-        private readonly AutoResetEvent _frameEvent = new(false);
         private int _width;
         private int _height;
-        private bool _closed;
-        private double _targetFps;
+        private volatile bool _closed;
         private int _disposed;
+        private long _lastCaptured;
+        private long _sizeMismatchSince;
 
-        public int Width => _width;
-        public int Height => _height;
         public bool IsClosed => _closed;
 
-        public static RiShadeWgc? TryCreate(ID3D11Device device, IntPtr targetHwnd, double targetFps = 0)
+        public WaitHandle FrameReady => _frameReady;
+
+        public static RiShadeWgc? TryCreate(ID3D11Device device, IntPtr targetHwnd)
         {
             if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
                 return null;
             var wgc = new RiShadeWgc();
             try
             {
-                if (wgc.Initialize(device, targetHwnd, targetFps))
+                if (wgc.Initialize(device, targetHwnd))
                     return wgc;
             }
             catch (Exception ex)
@@ -62,7 +64,7 @@ namespace Voidstrap.Integrations.RiShade
         }
 
         [SupportedOSPlatform("windows10.0.19041.0")]
-        private bool Initialize(ID3D11Device device, IntPtr targetHwnd, double targetFps)
+        private bool Initialize(ID3D11Device device, IntPtr targetHwnd)
         {
             if (!GraphicsCaptureSession.IsSupported())
                 return false;
@@ -90,12 +92,12 @@ namespace Voidstrap.Integrations.RiShade
             _framePool = Direct3D11CaptureFramePool.CreateFreeThreaded(
                 _winrtDevice,
                 DirectXPixelFormat.B8G8R8A8UIntNormalized,
-                2,
+                BufferCount,
                 new SizeInt32 { Width = _width, Height = _height }
             );
             _framePool.FrameArrived += FramePool_FrameArrived;
             _session = _framePool.CreateCaptureSession(_item);
-            SetTargetFps(targetFps);
+            RequestEveryFrame();
             try
             {
                 _session.IsCursorCaptureEnabled = false;
@@ -110,157 +112,140 @@ namespace Voidstrap.Integrations.RiShade
                 catch { }
             }
             _session.StartCapture();
-            string cadence = _targetFps > 0 ? $", requested up to {_targetFps:0} FPS" : "";
-            App.Logger.WriteLine(LOG_IDENT, $"Window capture active at {_width}x{_height}{cadence}, visible to recording software");
+            App.Logger.WriteLine(LOG_IDENT, $"Window capture active at {_width}x{_height}, visible to recording software");
             return true;
         }
 
-        public void SetTargetFps(double targetFps)
+        private void RequestEveryFrame()
         {
-            if (_session == null || !SupportsMinUpdateInterval || !OperatingSystem.IsWindowsVersionAtLeast(10, 0, 26100))
-                return;
-            targetFps = targetFps > 0 ? Math.Clamp(targetFps, 30.0, 500.0) : 0;
-            if (Math.Abs(targetFps - _targetFps) < 0.5)
+            if (!SupportsMinUpdateInterval || !OperatingSystem.IsWindowsVersionAtLeast(10, 0, 26100))
                 return;
             try
             {
-                _session.MinUpdateInterval = targetFps > 0 ? TimeSpan.FromSeconds(1.0 / targetFps) : TimeSpan.Zero;
-                _targetFps = targetFps;
+                _session!.MinUpdateInterval = TimeSpan.FromMilliseconds(1);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Window capture stays at the default frame rate: " + ex.Message);
+            }
         }
 
         private void Item_Closed(GraphicsCaptureItem sender, object args)
         {
-            if (Volatile.Read(ref _disposed) != 0)
-                return;
             _closed = true;
-            try
-            {
-                _frameEvent.Set();
-            }
-            catch (ObjectDisposedException) { }
+            Signal();
         }
-
-        private long _lastUsedPresentTicks;
-
-        private const long SizeMismatchGraceMs = 500;
-
-        private long _sizeMismatchSince;
-
-        private long _droppedTotal;
-
-        public long DroppedCount => System.Threading.Interlocked.Read(ref _droppedTotal);
 
         private void FramePool_FrameArrived(Direct3D11CaptureFramePool sender, object args)
         {
+            Signal();
+        }
+
+        private void Signal()
+        {
             if (Volatile.Read(ref _disposed) != 0)
                 return;
             try
             {
-                _frameEvent.Set();
+                _frameReady.Set();
             }
             catch (ObjectDisposedException) { }
         }
 
-        public void WaitForFrame(int timeoutMs)
-        {
-            try
-            {
-                _frameEvent.WaitOne(timeoutMs);
-            }
-            catch (ObjectDisposedException) { }
-        }
-
-        public bool TryCopyLatestFrame(ID3D11DeviceContext context, ID3D11Texture2D destination, int destWidth, int destHeight)
-        {
-            return TryCopyLatestFrame(context, destination, destWidth, destHeight, out _);
-        }
-
-        public bool TryCopyLatestFrame(
+        public bool TryCopyFrame(
             ID3D11DeviceContext context,
-            ID3D11Texture2D destination,
-            int destWidth,
-            int destHeight,
-            out double sourceTimeMs
+            ID3D11Texture2D? destination,
+            int width,
+            int height,
+            out double capturedMs
         )
         {
-            sourceTimeMs = 0;
-            if (_framePool == null || _closed || !OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
-                return false;
-            Direct3D11CaptureFrame? frame = null;
-            try
+            capturedMs = 0;
+            while (!_closed && TakeFrame() is IntPtr frame && frame != IntPtr.Zero)
             {
-                int dropped = 0;
-                while (true)
-                {
-                    Direct3D11CaptureFrame? next = _framePool.TryGetNextFrame();
-                    if (next == null)
-                        break;
-                    if (frame != null)
-                    {
-                        frame.Dispose();
-                        dropped++;
-                    }
-                    frame = next;
-                }
-                if (dropped > 0)
-                    Interlocked.Add(ref _droppedTotal, dropped);
-                if (frame == null)
-                    return false;
-                sourceTimeMs = frame.SystemRelativeTime.Ticks / 10000.0;
-
-                long presentTicks = frame.SystemRelativeTime.Ticks;
-                if (presentTicks == _lastUsedPresentTicks)
-                    return false;
-                _lastUsedPresentTicks = presentTicks;
-
-                var size = frame.ContentSize;
-                if (size.Width != _width || size.Height != _height)
-                {
-                    _width = Math.Max(16, size.Width);
-                    _height = Math.Max(16, size.Height);
-                    frame.Dispose();
-                    frame = null;
-                    _framePool.Recreate(
-                        _winrtDevice,
-                        DirectXPixelFormat.B8G8R8A8UIntNormalized,
-                        2,
-                        new SizeInt32 { Width = _width, Height = _height }
-                    );
-                    return false;
-                }
-
-                IntPtr surfaceAbi = MarshalInterface<IDirect3DSurface>.FromManaged(frame.Surface);
-                IntPtr texPtr;
                 try
                 {
-                    texPtr = QueryAndCall(surfaceAbi, DxgiInterfaceAccessIid, null, Texture2DIid);
+                    long captured;
+                    SizeInt32 size;
+                    IntPtr* methods = *(IntPtr**)frame;
+                    Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, long*, int>)methods[7])(frame, &captured));
+                    Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, SizeInt32*, int>)methods[8])(frame, &size));
+                    if (captured <= _lastCaptured)
+                        continue;
+                    _lastCaptured = captured;
+                    if (size.Width != _width || size.Height != _height)
+                    {
+                        ResizePool(size);
+                        return false;
+                    }
+                    if (destination != null && !CopySurface(frame, context, destination, width, height))
+                        return false;
+                    capturedMs = captured / 10000.0;
+                    return true;
                 }
                 finally
                 {
-                    Marshal.Release(surfaceAbi);
+                    CloseFrame(frame);
                 }
-                using var frameTex = new ID3D11Texture2D(texPtr);
-                var desc = frameTex.Description;
-                bool mismatched = Math.Abs((int)desc.Width - destWidth) > 2 || Math.Abs((int)desc.Height - destHeight) > 2;
-                long nowTick = Environment.TickCount64;
-                if (!mismatched)
-                    _sizeMismatchSince = 0;
-                else if (_sizeMismatchSince == 0)
-                    _sizeMismatchSince = nowTick;
-                if (mismatched && nowTick - _sizeMismatchSince < SizeMismatchGraceMs)
-                    return false;
-                int w = Math.Min(destWidth, (int)desc.Width);
-                int h = Math.Min(destHeight, (int)desc.Height);
-                var box = new Box(0, 0, 0, w, h, 1);
-                context.CopySubresourceRegion(destination, 0, 0, 0, 0, frameTex, 0, box);
-                return true;
+            }
+            return false;
+        }
+
+        private IntPtr TakeFrame()
+        {
+            IntPtr pool = ((IWinRTObject)_framePool!).NativeObject.ThisPtr;
+            IntPtr frame;
+            Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, IntPtr*, int>)(*(IntPtr**)pool)[7])(pool, &frame));
+            return frame;
+        }
+
+        private static void CloseFrame(IntPtr frame)
+        {
+            if (Marshal.QueryInterface(frame, in ClosableIid, out IntPtr closable) >= 0)
+            {
+                ((delegate* unmanaged[Stdcall]<IntPtr, int>)(*(IntPtr**)closable)[6])(closable);
+                Marshal.Release(closable);
+            }
+            Marshal.Release(frame);
+        }
+
+        private void ResizePool(SizeInt32 size)
+        {
+            _width = Math.Max(16, size.Width);
+            _height = Math.Max(16, size.Height);
+            if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
+                _framePool!.Recreate(
+                    _winrtDevice,
+                    DirectXPixelFormat.B8G8R8A8UIntNormalized,
+                    BufferCount,
+                    new SizeInt32 { Width = _width, Height = _height }
+                );
+        }
+
+        private bool CopySurface(IntPtr frame, ID3D11DeviceContext context, ID3D11Texture2D destination, int width, int height)
+        {
+            bool mismatched = Math.Abs(_width - width) > 2 || Math.Abs(_height - height) > 2;
+            long now = Environment.TickCount64;
+            if (!mismatched)
+                _sizeMismatchSince = 0;
+            else if (_sizeMismatchSince == 0)
+                _sizeMismatchSince = now;
+            if (mismatched && now - _sizeMismatchSince < SizeMismatchGraceMs)
+                return false;
+
+            IntPtr surface;
+            Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, IntPtr*, int>)(*(IntPtr**)frame)[6])(frame, &surface));
+            try
+            {
+                using var texture = new ID3D11Texture2D(QueryAndCall(surface, DxgiInterfaceAccessIid, null, Texture2DIid));
+                var box = new Box(0, 0, 0, Math.Min(width, _width), Math.Min(height, _height), 1);
+                context.CopySubresourceRegion(destination, 0, 0, 0, 0, texture, 0, box);
             }
             finally
             {
-                frame?.Dispose();
+                Marshal.Release(surface);
             }
+            return true;
         }
 
         private static IntPtr QueryAndCall(IntPtr unknown, Guid interfaceId, IntPtr? handle, Guid resultId)
@@ -321,7 +306,7 @@ namespace Voidstrap.Integrations.RiShade
             _framePool = null;
             _item = null;
             _winrtDevice = null;
-            _frameEvent.Dispose();
+            _frameReady.Dispose();
             GC.SuppressFinalize(this);
         }
     }

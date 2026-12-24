@@ -2902,20 +2902,17 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 இயல்பானது, 200 தீவிரமானது, அது 500 வரை செல்கிறது.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>சட்ட உருவாக்கம் V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>சட்ட உருவாக்கம் V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>உண்மையானவற்றுக்கு இடையே உருவாக்கப்பட்ட பிரேம்களைச் சேர்க்கிறது. ஒரு சிறிய உள்ளீடு தாமதத்தை சேர்க்கிறது.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>உண்மையானவற்றுக்கு இடையே உருவாக்கப்பட்ட பிரேம்களைச் சேர்க்கிறது. ஒரு சிறிய உள்ளீடு தாமதத்தை சேர்க்கிறது. Roblox ஏற்கனவே உங்கள் திரையின் வேகத்தில் இயங்கும்போது இது இடைநிறுத்தப்படும்.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>உருவாக்கப்பட்ட பிரேம்களைக் காட்டு</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>எத்தனை பிரேம்கள் உருவாக்கப்படுகின்றன என்பதைக் காட்டுகிறது.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>சட்ட தொப்பியை சரிசெய்யவும்</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>வண்ண குருட்டுத்தன்மை</value>
@@ -5044,9 +5041,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>மூன்றாம் தரப்பு அறிவிப்புகள்</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>இந்த மென்பொருள் NVIDIA கார்ப்பரேஷன் வழங்கிய மூலக் குறியீட்டைக் கொண்டுள்ளது. ஃபிரேம் உருவாக்கம் NVIDIA ஆப்டிகல் ஃப்ளோ SDK FRUC லைப்ரரியை ஆதரிக்கும் NVIDIA GPUகளில் பயன்படுத்துகிறது.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>கிளாசிக் டாப்பார் விருப்பம் இரண்டு சமூக மோட்களை மீண்டும் உருவாக்குகிறது. 2014 முதல் 2015 வரையிலான டாப்பார் மற்றும் கேம் மெனு கலைப்படைப்பு மற்றும் நடத்தை HockuTM வழங்கும் "2014 2015 Topbar மற்றும் Menu (மேம்படுத்தப்பட்ட GUI)" இலிருந்து வருகிறது. நவீன டாப்பாரை மறைப்பது "NoGuiRBX, Hide TopBar!" ஐன்ஷைன் மூலம். இரண்டும் அவற்றின் கிரியேட்டிவ் காமன்ஸ் மூலம் NC ND 4.0 விதிமுறைகளின் கீழ் நன்றியுடன் பயன்படுத்தப்படுகின்றன, அவற்றின் கோப்புகள் கேம்பனானாவிலிருந்து நேரடியாக பதிவிறக்கம் செய்யப்படுகின்றன, ஆனால் அவை தொகுக்கப்படவில்லை, மேலும் எந்த ஆசிரியரும் Voidstrapஉடன் இணைக்கப்படவில்லை.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>உருவாக்கப்பட்ட பிரேம்கள் மேலடுக்கு</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>பிளவு திரை ஒப்பிடு</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>வண்ண வெப்பநிலை</value>

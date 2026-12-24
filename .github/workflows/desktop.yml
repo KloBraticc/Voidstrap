@@ -84,7 +84,6 @@ jobs:
         with:
           path: |
             src/Voidstrap.App/obj/voidimage/x86_64-pc-windows-msvc/release
-            src/Voidstrap.App/obj/framepacer/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidclip/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidrpc/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidlog/x86_64-pc-windows-msvc/release

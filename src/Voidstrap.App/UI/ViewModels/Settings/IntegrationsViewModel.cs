@@ -753,7 +753,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     }
 
     public bool UncapFpsToggleEnabled =>
-        Voidstrap.Utility.Platform.IsMacOS || Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex == 0;
+        Voidstrap.Utility.Platform.IsMacOS || !Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled;
 
     public bool DiscordActivityJoinEnabled
     {

@@ -2902,20 +2902,17 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 bụ Nkịtị, 200 bụ Oke, ọ na-agakwa 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Ọgbọ Frame V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Mmepụta frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Na-agbakwụnye okpokolo agba emepụtara n'etiti ndị dị adị. Na-agbakwụnye ntakịrị oge ntinye.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Na-agbakwụnye okpokolo agba emepụtara n'etiti ndị dị adị. Na-agbakwụnye ntakịrị oge ntinye. Ọ na-akwụsịtụ mgbe Roblox na-agbadị ọsọ ka ihuenyo gị.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Gosi okpokolo agba emepụtara</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Na-egosiputa ole freelụ a na-emepụta.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Dozie okpu etiti</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Agba ìsì</value>
@@ -5044,9 +5041,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Ọkwa ndị nke atọ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Akụrụngwa nwere koodu isi mmalite nke ụlọ ọrụ NVIDIA nyere. Ọgbọ Frame na-eji ọba akwụkwọ NVIDIA Optical Flow SDK FRUC na NVIDIA GPUs akwadoro.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Nhọrọ topbar oge ochie na-arụgharị mods abụọ nke obodo. Ihe osise na omume nke topbar na menu egwuregwu nke 2014 ruo 2015 sitere na "2014 2015 Topbar and Menu (Improvised GUI)" nke HockuTM. Iji zoo topbar ọhụrụ na-eji "NoGuiRBX, Hide TopBar!" nke Einshine. A na-eji ha abụọ ekele n'okpuru usoro Creative Commons BY NC ND 4.0 ha, a na-ebugo faịlụ ha ozugbo site na GameBanana kama ijikọ ha, ọ dịghịkọkwa onye n'ime ha nwere njikọ na Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Mechie Frames emepụtara</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Tulee ihuenyo gbawara</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Okpomọkụ agba</value>

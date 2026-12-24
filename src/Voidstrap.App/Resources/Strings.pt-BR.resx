@@ -3106,20 +3106,17 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 é Normal, 200 é Extremo, e vai até 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Geração de quadros V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Geração de quadros V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Adiciona quadros gerados entre os reais. Aumenta um pouco o atraso de entrada.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Adiciona quadros gerados entre os reais. Aumenta um pouco o atraso de entrada. Pausa enquanto o Roblox já roda tão rápido quanto a sua tela.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostrar quadros gerados</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Mostra quantos quadros estão sendo gerados.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Corrigir limite de quadros</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Daltonismo</value>
@@ -5197,9 +5194,6 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Avisos de terceiros</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Este software contém código-fonte fornecido pela NVIDIA Corporation. A geração de quadros usa a biblioteca FRUC do NVIDIA Optical Flow SDK em GPUs NVIDIA compatíveis.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>A opção de topbar clássica recria dois mods da comunidade. A arte e o comportamento da topbar e do menu do jogo de 2014 a 2015 vêm de "2014 2015 Topbar and Menu (Improvised GUI)" de HockuTM. Ocultar a topbar moderna usa "NoGuiRBX, Hide TopBar!" de Einshine. Ambos são usados com agradecimento sob os termos Creative Commons BY NC ND 4.0, os arquivos são baixados direto do GameBanana em vez de incluídos, e nenhum autor é afiliado ao Voidstrap.</value>
   </data>
@@ -5253,9 +5247,6 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Sobreposição de quadros gerados</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Comparação em tela dividida</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Temperatura de cor</value>

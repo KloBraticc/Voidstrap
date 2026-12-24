@@ -2902,20 +2902,17 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ਆਮ ਹੈ, 200 ਐਕਸਟ੍ਰੀਮ ਹੈ, ਅਤੇ ਇਹ 500 ਤੱਕ ਜਾਂਦਾ ਹੈ।</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ਫਰੇਮ ਜਨਰੇਸ਼ਨ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ਫਰੇਮ ਜਨਰੇਸ਼ਨ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>ਅਸਲ ਫਰੇਮਾਂ ਵਿਚਕਾਰ ਤਿਆਰ ਕੀਤੇ ਫਰੇਮਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਥੋੜ੍ਹੀ ਜਿਹੀ ਇੰਪੁੱਟ ਦੇਰੀ ਜੋੜਦਾ ਹੈ।</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>ਅਸਲ ਫਰੇਮਾਂ ਵਿਚਕਾਰ ਤਿਆਰ ਕੀਤੇ ਫਰੇਮਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਥੋੜ੍ਹੀ ਜਿਹੀ ਇੰਪੁੱਟ ਦੇਰੀ ਜੋੜਦਾ ਹੈ। ਜਦੋਂ Roblox ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਜਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਚੱਲਦਾ ਹੈ, ਇਹ ਰੁਕ ਜਾਂਦਾ ਹੈ।</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ਤਿਆਰ ਕੀਤੇ ਫਰੇਮ ਦਿਖਾਓ</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ਇਹ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਕਿੰਨੇ ਫਰੇਮ ਬਣਾਏ ਜਾ ਰਹੇ ਹਨ।</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ਫਰੇਮ ਕੈਪ ਫਿਕਸ ਕਰੋ</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>ਰੰਗ ਅੰਨ੍ਹਾਪਨ</value>
@@ -5044,9 +5041,6 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ਤੀਜੀ ਧਿਰ ਦੇ ਨੋਟਿਸ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ਇਸ ਸੌਫਟਵੇਅਰ ਵਿੱਚ NVIDIA ਕਾਰਪੋਰੇਸ਼ਨ ਦੁਆਰਾ ਪ੍ਰਦਾਨ ਕੀਤਾ ਗਿਆ ਸਰੋਤ ਕੋਡ ਸ਼ਾਮਲ ਹੈ। ਫਰੇਮ ਜਨਰੇਸ਼ਨ ਸਮਰਥਿਤ NVIDIA GPUs 'ਤੇ NVIDIA ਆਪਟੀਕਲ ਫਲੋ SDK FRUC ਲਾਇਬ੍ਰੇਰੀ ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ।</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ਕਲਾਸਿਕ ਟੌਪਬਾਰ ਵਿਕਲਪ ਦੋ ਕਮਿਊਨਿਟੀ ਮੋਡਾਂ ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਉਂਦਾ ਹੈ। 2014 ਤੋਂ 2015 ਟੌਪਬਾਰ ਅਤੇ ਗੇਮ ਮੀਨੂ ਆਰਟਵਰਕ ਅਤੇ ਵਿਵਹਾਰ HockuTM ਦੁਆਰਾ "2014 2015 ਟੌਪਬਾਰ ਅਤੇ ਮੀਨੂ (ਇੰਪ੍ਰੋਵਾਈਜ਼ਡ GUI)" ਤੋਂ ਆਉਂਦੇ ਹਨ। ਆਧੁਨਿਕ ਟੌਪਬਾਰ ਨੂੰ ਲੁਕਾਉਣਾ "NoGuiRBX, TopBar ਓਹਲੇ!" ਆਈਨਸ਼ਾਈਨ ਦੁਆਰਾ. ਦੋਵਾਂ ਦੀ ਵਰਤੋਂ ਉਹਨਾਂ ਦੇ ਕਰੀਏਟਿਵ ਕਾਮਨਜ਼ BY NC ND 4.0 ਸ਼ਰਤਾਂ ਦੇ ਤਹਿਤ ਧੰਨਵਾਦ ਦੇ ਨਾਲ ਕੀਤੀ ਜਾਂਦੀ ਹੈ, ਉਹਨਾਂ ਦੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਬੰਡਲ ਕਰਨ ਦੀ ਬਜਾਏ ਸਿੱਧਾ GameBanana ਤੋਂ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਨਾ ਹੀ ਲੇਖਕ Voidstrapਨਾਲ ਸੰਬੰਧਿਤ ਹੈ।</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ਤਿਆਰ ਕੀਤੇ ਫਰੇਮ ਓਵਰਲੇ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>ਸਪਲਿਟ ਸਕ੍ਰੀਨ ਦੀ ਤੁਲਨਾ ਕਰੋ</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>ਰੰਗ ਦਾ ਤਾਪਮਾਨ</value>

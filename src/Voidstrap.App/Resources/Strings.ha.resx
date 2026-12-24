@@ -2902,20 +2902,17 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 na al'ada ne, 200 ne Extreme, kuma ya haura 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Ƙarfin Firam V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Samar da firam V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Yana ƙara firam ɗin da aka samar tsakanin ainihin. Yana ƙara ɗan jinkirin shigarwa.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Yana ƙara firam ɗin da aka samar tsakanin ainihin. Yana ƙara ɗan jinkirin shigarwa. Yana dakatawa yayin da Roblox ya riga yana aiki da sauri kamar allonku.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Nuna firam ɗin da aka ƙirƙira</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Yana nuna adadin firam ɗin da ake ƙirƙira.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Gyara firam hula</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Launuka makanta</value>
@@ -5044,9 +5041,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Sanarwa na ɓangare na uku</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Wannan software ta ƙunshi lambar tushe ta kamfanin NVIDIA. Ƙirƙirar firam tana amfani da ɗakin karatu na NVIDIA Optical Flow SDK FRUC akan NVIDIA GPUs masu tallafi.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Zaɓin topbar na gargajiya yana sake gina abubuwan al'umma guda biyu. Babban mashaya na 2014 zuwa 2015 da zane-zane na menu na wasa da halaye sun fito daga "2014 2015 Topbar da Menu (Ingantacciyar GUI)" ta HockuTM. Boye saman saman zamani yana amfani da "NoGuiRBX, Hide TopBar!" da Einshine. Dukansu ana amfani da su tare da godiya a ƙarƙashin sharuɗɗan Ƙirƙirar Commons BY NC ND 4.0, ana sauke fayilolinsu kai tsaye daga GameBanana maimakon haɗa su, kuma babu marubucin da ke da alaƙa da Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Ƙirƙirar Frames mai rufi</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Raba allo Kwatanta</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Zazzabi Launi</value>

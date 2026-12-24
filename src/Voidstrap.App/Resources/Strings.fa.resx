@@ -3154,20 +3154,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 عادی، 200 شدید است و تا 500 بالا می‌رود.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>تولید فریم V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>تولید فریم V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>بین فریم‌های واقعی فریم‌های تولیدشده اضافه می‌کند. کمی تأخیر ورودی اضافه می‌کند.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>بین فریم‌های واقعی فریم‌های تولیدشده اضافه می‌کند. کمی تأخیر ورودی اضافه می‌کند. تا وقتی Roblox به اندازه صفحه شما سریع اجرا می‌شود، مکث می‌کند.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>نمایش فریم‌های تولیدشده</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>نشان می‌دهد چند فریم تولید می‌شود.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>رفع محدودیت فریم</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>کوررنگی</value>
@@ -5245,9 +5242,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>اطلاعیه‌های شخص ثالث</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>این نرم‌افزار شامل کد منبعی است که NVIDIA Corporation ارائه کرده است. تولید فریم در GPUهای NVIDIA پشتیبانی‌شده از کتابخانه FRUC در NVIDIA Optical Flow SDK استفاده می‌کند.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>گزینه نوار بالای کلاسیک دو ماد جامعه را بازسازی می‌کند. ظاهر و رفتار نوار بالا و منوی بازی سال‌های 2014 تا 2015 از "2014 2015 Topbar and Menu (Improvised GUI)" ساخته HockuTM گرفته شده است. پنهان کردن نوار بالای مدرن از "NoGuiRBX, Hide TopBar!" ساخته Einshine استفاده می‌کند. هر دو با سپاس طبق شرایط Creative Commons BY NC ND 4.0 استفاده می‌شوند، فایل‌هایشان به جای همراه شدن مستقیم از GameBanana دانلود می‌شوند و هیچ‌کدام از سازندگان با Voidstrap وابستگی ندارند.</value>
   </data>
@@ -5301,9 +5295,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>روکش فریم‌های تولیدشده</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>مقایسه با صفحه دوتایی</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>دمای رنگ</value>

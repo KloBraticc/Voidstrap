@@ -2902,20 +2902,17 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 estas Normala, 200 estas Ekstrema, kaj ĝi iras ĝis 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Kadra generacio V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Kadra generacio V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Aldonas generitajn kadrojn inter realaj. Aldonas iom da enigo prokrasto.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Aldonas generitajn kadrojn inter realaj. Aldonas iom da enigo prokrasto. Paŭzas dum Roblox jam funkcias tiel rapide kiel via ekrano.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Montru generitajn kadrojn</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Montras kiom da kadroj estas generitaj.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Ripari kadran ĉapon</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Koloro blindeco</value>
@@ -5044,9 +5041,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Triaj Avizoj</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ĉi tiu programaro enhavas fontkodon provizitan de NVIDIA Corporation. Framgeneracio uzas la NVIDIA Optical Flow SDK FRUC-bibliotekon sur subtenataj NVIDIA GPUoj.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>La klasika opcio de supra trinkejo rekonstruas du komunumajn modifojn. La 2014 ĝis 2015 supra trinkejo kaj ludmenuarto kaj konduto venas de "2014 2015 Topbar and Menu (Improvised GUI)" de HockuTM. Kaŝi la modernan supran trinkejon uzas "NoGuiRBX, Hide TopBar!" de Einshine. Ambaŭ estas uzataj kun danko laŭ siaj terminoj Krea Komunaĵo BY NC ND 4.0, iliaj dosieroj estas elŝutitaj rekte de GameBanana prefere ol pakigitaj, kaj neniu aŭtoro estas aligita kun Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Generita Kadroj Overlay</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split Ekrano Komparu</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Kolora Temperaturo</value>

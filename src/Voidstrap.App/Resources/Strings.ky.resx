@@ -2902,20 +2902,17 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 - Кадимки, 200 - Экстремалдуу жана 500гө чейин жетет.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Кадр түзүү V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Кадр түзүү V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Чыныгы кадрлардын ортосуна түзүлгөн кадрларды кошот. Бир аз киргизүү кечигүүсүн кошот.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Чыныгы кадрлардын ортосуна түзүлгөн кадрларды кошот. Бир аз киргизүү кечигүүсүн кошот. Roblox экраныңыздай тез иштеп жатканда тындырылат.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Түзүлгөн кадрларды көрсөтүү</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Канча кадр түзүлүп жатканын көрсөтөт.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Рамка капкагын оңдоо</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Түс сокурдугу</value>
@@ -5044,9 +5041,6 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Үчүнчү Тарап Эскертмелери</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Бул программа NVIDIA Corporation тарабынан берилген баштапкы кодду камтыйт. Frame генерациясы колдоого алынган NVIDIA GPU'ларында NVIDIA Optical Flow SDK FRUC китепканасын колдонот.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Классикалык топбар опциясы эки жамааттык режимди калыбына келтирет. 2014-жылдан 2015-жылга чейинки топбардын жана оюндун менюсунун көркөм чыгармасы жана жүрүм-туруму HockuTM тарабынан "2014-2015 Topbar жана Меню (Импровизацияланган GUI)" тарабынан алынган. Заманбап топбарды жашыруу үчүн "NoGuiRBX, TopBar Жашыруу!" Эйншин тарабынан. Экөө тең Creative Commons BY NC ND 4.0 шарттарында ыраазычылык менен колдонулат, алардын файлдары топтомдон эмес, түз эле GameBananaдан жүктөлүп алынат жана бир дагы автордун Voidstrapменен байланышы жок.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows кийинки сертификатты жок кылууну ыраст
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Түзүлгөн рамкалардын катмары</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Бөлүнгөн экранды салыштыруу</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Түс температурасы</value>

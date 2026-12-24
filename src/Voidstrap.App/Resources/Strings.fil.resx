@@ -2949,20 +2949,17 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>Normal ang 100, Extreme ang 200, at hanggang 500 ito.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Pagbuo ng frame V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Pagbuo ng frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Nagdaragdag ng mga ginawang frame sa pagitan ng mga totoo. Nagdaragdag ng kaunting input delay.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Nagdaragdag ng mga ginawang frame sa pagitan ng mga totoo. Nagdaragdag ng kaunting input delay. Humihinto muna kapag kasingbilis na ng screen mo ang Roblox.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ipakita ang mga ginawang frame</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Ipinapakita kung ilang frame ang ginagawa.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Ayusin ang frame cap</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Pagkabulag sa kulay</value>
@@ -5040,9 +5037,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Mga paunawa ng third party</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Naglalaman ang software na ito ng source code mula sa NVIDIA Corporation. Ginagamit ng frame generation ang FRUC library ng NVIDIA Optical Flow SDK sa mga suportadong NVIDIA GPU.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Binubuo muli ng classic topbar option ang dalawang community mod. Ang itsura at kilos ng topbar at game menu mula 2014 hanggang 2015 ay galing sa "2014 2015 Topbar and Menu (Improvised GUI)" ni HockuTM. Ang pagtatago ng modernong topbar ay gumagamit ng "NoGuiRBX, Hide TopBar!" ni Einshine. Parehong ginagamit nang may pasasalamat sa ilalim ng kanilang Creative Commons BY NC ND 4.0 na tuntunin, direktang dina download ang mga file mula sa GameBanana sa halip na isama, at walang kaugnayan sa Voidstrap ang alinmang may akda.</value>
   </data>
@@ -5096,9 +5090,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Overlay ng generated frames</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split screen na paghahambing</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Color temperature</value>

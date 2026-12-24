@@ -17,6 +17,7 @@ cbuffer MbParams : register(b0)
 {
     float4 dims;
     float4 mb;
+    float4 flow;
 };
 
 Texture2D tex0 : register(t0);
@@ -31,13 +32,13 @@ float4 PSPass(VSOut inp) : SV_Target
 
 float3 flowAt(float2 uv)
 {
-    float4 f = tex1.SampleLevel(smp, uv, 0);
-    return float3(f.xy * dims.xy, f.z);
+    float4 f = tex1.SampleLevel(smp, uv * flow.zw, 0);
+    return float3(f.xy * flow.xy, f.z);
 }
 
 float2 motionAt(float2 uv)
 {
-    float2 o = dims.zw * 6.0;
+    float2 o = dims.zw * flow.xy * 4.0;
     float3 c = flowAt(uv);
     if (length(c.xy) < 0.75)
         return float2(0, 0);
@@ -51,13 +52,13 @@ float2 motionAt(float2 uv)
     float w3 = 1.0 / (1.0 + length(n3.xy - c.xy));
     float2 current = (c.xy * 2.0 + n0.xy * w0 + n1.xy * w1 + n2.xy * w2 + n3.xy * w3) / (2.0 + w0 + w1 + w2 + w3);
     float err = (c.z * 2.0 + n0.z + n1.z + n2.z + n3.z) / 6.0;
-    float2 previous = tex2.SampleLevel(smp, uv, 0).xy * dims.xy;
+    float2 previous = tex2.SampleLevel(smp, uv * flow.zw, 0).xy * flow.xy;
     float diff = length(current - previous) / (length(current) + length(previous) + 1.0);
     float agreement = saturate(1.6 - 1.6 * diff);
     float2 blended = lerp(current, lerp(previous, current, 0.55), agreement);
     if (agreement < 0.5)
         blended = length(previous) < length(blended) ? previous : blended;
-    float confidence = saturate(1.0 - err * 2.2) * lerp(0.4, 1.0, agreement);
+    float confidence = saturate(1.25 - err * 12.0) * lerp(0.4, 1.0, agreement);
     float2 px = blended * mb.x * confidence;
     float raw = length(px);
     px *= raw > mb.z ? (raw - mb.z * 0.5) / max(raw, 0.001) : 0.0;

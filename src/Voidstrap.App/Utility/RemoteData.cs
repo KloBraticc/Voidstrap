@@ -35,11 +35,6 @@ internal static class RemoteData
         return string.IsNullOrWhiteSpace(BaseUrl) ? null : BaseUrl.TrimEnd('/') + "/" + relativePath;
     }
 
-    public static string? BinaryUrl(string fileName)
-    {
-        return FileUrl("bin/" + Uri.EscapeDataString(fileName));
-    }
-
     public static async Task RefreshAsync(CancellationToken token)
     {
         await RefreshTranslationsAsync(false, token).ConfigureAwait(false);

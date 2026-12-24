@@ -3124,20 +3124,17 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 là Bình thường, 200 là Cực mạnh, tối đa là 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Tạo khung hình V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Tạo khung hình V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Thêm khung hình được tạo giữa các khung hình thật. Tăng nhẹ độ trễ đầu vào.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Thêm khung hình được tạo giữa các khung hình thật. Tăng nhẹ độ trễ đầu vào. Tạm dừng khi Roblox đã chạy nhanh bằng màn hình của bạn.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Hiển thị khung hình được tạo</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Cho biết có bao nhiêu khung hình đang được tạo.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Sửa giới hạn khung hình</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Mù màu</value>
@@ -5215,9 +5212,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Thông báo bên thứ ba</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Phần mềm này chứa mã nguồn do NVIDIA Corporation cung cấp. Tạo khung hình dùng thư viện FRUC của NVIDIA Optical Flow SDK trên GPU NVIDIA được hỗ trợ.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Tùy chọn thanh trên cùng cổ điển dựng lại hai mod cộng đồng. Giao diện và hành vi của thanh trên cùng và menu trò chơi giai đoạn 2014 đến 2015 lấy từ "2014 2015 Topbar and Menu (Improvised GUI)" của HockuTM. Ẩn thanh trên cùng hiện đại dùng "NoGuiRBX, Hide TopBar!" của Einshine. Cả hai được dùng với lòng biết ơn theo điều khoản Creative Commons BY NC ND 4.0, tệp được tải thẳng từ GameBanana thay vì đóng gói kèm, và không tác giả nào liên kết với Voidstrap.</value>
   </data>
@@ -5271,9 +5265,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Lớp phủ khung hình được tạo</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>So sánh chia đôi màn hình</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Nhiệt độ màu</value>

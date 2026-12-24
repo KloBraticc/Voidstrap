@@ -381,30 +381,6 @@
 	</Target>
 
 	<PropertyGroup>
-		<VoidPacerCrate>$(MSBuildThisFileDirectory)../../native/framepacer</VoidPacerCrate>
-		<VoidPacerTargetDir>$(MSBuildThisFileDirectory)obj/framepacer</VoidPacerTargetDir>
-		<VoidPacerDll>$(VoidPacerTargetDir)/x86_64-pc-windows-msvc/release/voidpacer.dll</VoidPacerDll>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<VoidPacerSources Include="$(MSBuildThisFileDirectory)../../native/framepacer/src/**/*.rs" />
-	</ItemGroup>
-
-	<Target Name="BuildVoidPacer" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidPacerCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidPacerCrate)/Cargo.toml;$(VoidPacerCrate)/Cargo.lock;@(VoidPacerSources)" Outputs="$(VoidPacerDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidPacerTargetDir)&quot;" WorkingDirectory="$(VoidPacerCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-	</Target>
-
-	<Target Name="RequireVoidPacer" AfterTargets="BuildVoidPacer" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And '$(Configuration)' == 'Release' And '$(VoidstrapAllowMissingPacer)' != 'true'">
-		<Error Condition="!Exists('$(VoidPacerDll)')" Text="The frame pacer library voidpacer.dll could not be built. Install Rust with the x86_64-pc-windows-msvc target, or set VoidstrapAllowMissingPacer to true to build without frame generation." />
-	</Target>
-
-	<Target Name="IncludeVoidPacer" AfterTargets="BuildVoidPacer" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidPacerDll)')">
-		<ItemGroup>
-			<None Include="$(VoidPacerDll)" Link="voidpacer.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-		</ItemGroup>
-	</Target>
-
-	<PropertyGroup>
 		<VoidClipCrate>$(MSBuildThisFileDirectory)../../native/voidclip</VoidClipCrate>
 		<VoidClipTargetDir>$(MSBuildThisFileDirectory)obj/voidclip</VoidClipTargetDir>
 		<VoidClipDll>$(VoidClipTargetDir)/x86_64-pc-windows-msvc/release/voidclip.dll</VoidClipDll>

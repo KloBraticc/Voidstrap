@@ -927,15 +927,13 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_100IsNormal200IsExtreme => ResourceManager.GetString("Ui.Mods.100IsNormal200IsExtreme", resourceCulture);
 
-        public static string Ui_Mods_FrameGenerationV100 => ResourceManager.GetString("Ui.Mods.FrameGenerationV100", resourceCulture);
+        public static string Ui_Mods_FrameGenerationV200 => ResourceManager.GetString("Ui.Mods.FrameGenerationV200", resourceCulture);
 
-        public static string Ui_Mods_AddsGeneratedFramesBetweenRealOnes => ResourceManager.GetString("Ui.Mods.AddsGeneratedFramesBetweenRealOnes", resourceCulture);
+        public static string Ui_Mods_FrameGenerationV200Description => ResourceManager.GetString("Ui.Mods.FrameGenerationV200Description", resourceCulture);
 
         public static string Ui_Mods_ShowGeneratedFrames => ResourceManager.GetString("Ui.Mods.ShowGeneratedFrames", resourceCulture);
 
         public static string Ui_Mods_DisplaysHowManyFramesAreBeing => ResourceManager.GetString("Ui.Mods.DisplaysHowManyFramesAreBeing", resourceCulture);
-
-        public static string Ui_Mods_FixFrameCap => ResourceManager.GetString("Ui.Mods.FixFrameCap", resourceCulture);
 
         public static string Ui_Mods_ColorBlindness => ResourceManager.GetString("Ui.Mods.ColorBlindness", resourceCulture);
 
@@ -2712,8 +2710,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Misc2_ThirdPartyNotices => ResourceManager.GetString("Ui.Misc2.ThirdPartyNotices", resourceCulture);
 
-        public static string Ui_Misc2_ThisSoftwareContainsSourceCodeProvided => ResourceManager.GetString("Ui.Misc2.ThisSoftwareContainsSourceCodeProvided", resourceCulture);
-
         public static string Ui_Misc2_TheClassicTopbarOptionRebuildsTwo => ResourceManager.GetString("Ui.Misc2.TheClassicTopbarOptionRebuildsTwo", resourceCulture);
 
         public static string Ui_Misc2_20142015TopbarAndMenuBy => ResourceManager.GetString("Ui.Misc2.20142015TopbarAndMenuBy", resourceCulture);
@@ -2776,8 +2772,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc2_FrameGeneration => ResourceManager.GetString("Ui.Misc2.FrameGeneration", resourceCulture);
 
         public static string Ui_Misc2_GeneratedFramesOverlay => ResourceManager.GetString("Ui.Misc2.GeneratedFramesOverlay", resourceCulture);
-
-        public static string Ui_Misc2_SplitScreenCompare => ResourceManager.GetString("Ui.Misc2.SplitScreenCompare", resourceCulture);
 
         public static string Ui_Misc2_ColorTemperature => ResourceManager.GetString("Ui.Misc2.ColorTemperature", resourceCulture);
 

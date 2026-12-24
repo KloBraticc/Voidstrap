@@ -3118,20 +3118,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 为正常，200 为极强，最高可达 500。</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>帧生成 V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>帧生成 V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>在真实帧之间插入生成帧。会略微增加输入延迟。</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>在真实帧之间插入生成帧。会略微增加输入延迟。当 Roblox 的运行速度已经和您的屏幕一样快时会暂停。</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>显示生成帧</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>显示正在生成的帧数。</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>修复帧率上限</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>色盲辅助</value>
@@ -5209,9 +5206,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>第三方声明</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>本软件包含 NVIDIA Corporation 提供的源代码。帧生成在受支持的 NVIDIA GPU 上使用 NVIDIA Optical Flow SDK 的 FRUC 库。</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>经典顶栏选项重建了两个社区模组。2014 到 2015 年的顶栏和游戏菜单外观与行为来自 HockuTM 的 "2014 2015 Topbar and Menu (Improvised GUI)"。隐藏现代顶栏使用了 Einshine 的 "NoGuiRBX, Hide TopBar!"。两者均按其 Creative Commons BY NC ND 4.0 条款怀着感谢使用，文件直接从 GameBanana 下载而非随附，且两位作者均与 Voidstrap 无关。</value>
   </data>
@@ -5265,9 +5259,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>生成帧叠加层</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>分屏对比</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>色温</value>

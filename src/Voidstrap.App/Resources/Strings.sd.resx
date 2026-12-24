@@ -2902,20 +2902,17 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 عام آهي، 200 انتهائي آهي، ۽ اهو 500 تائين وڃي ٿو.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>فريم نسل V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>فريم ٺاهڻ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>حقيقي فريم جي وچ ۾ ٺاهيل فريم شامل ڪري ٿو. ٿورڙي ان پٽ دير شامل ڪري ٿو.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>حقيقي فريم جي وچ ۾ ٺاهيل فريم شامل ڪري ٿو. ٿورڙي ان پٽ دير شامل ڪري ٿو. جڏهن Roblox اڳ ۾ ئي توهان جي اسڪرين جيترو تيز هلي ٿو ته هي رڪجي وڃي ٿو.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ٺاهيل فريم ڏيکاريو</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ڏيکاري ٿو ڪيترا فريم ٺاهي رهيا آهن.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>فريم ڪيپ کي درست ڪريو</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>رنگ انڌو ٿيڻ</value>
@@ -5044,9 +5041,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ٽئين پارٽي نوٽيس</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>هي سافٽ ويئر NVIDIA ڪارپوريشن پاران مهيا ڪيل سورس ڪوڊ تي مشتمل آهي. فريم نسل استعمال ڪري ٿو NVIDIA آپٽيڪل فلو SDK FRUC لائبريري سپورٽ NVIDIA GPUs تي.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>کلاسک ٽاپبار آپشن ٻن ڪميونٽي موڊس کي ٻيهر تعمير ڪري ٿو. 2014 کان 2015 ٽاپبار ۽ گيم مينيو آرٽ ورڪ ۽ رويو "2014 2015 Topbar ۽ Menu (Improvised GUI)" HockuTM پاران اچي ٿو. جديد ٽاپبار کي لڪائڻ استعمال ڪري ٿو "NoGuiRBX، لڪايو TopBar!" اينشائن پاران. ٻئي استعمال ڪيا ويا آھن مھرباني سان انھن جي Creative Commons BY NC ND 4.0 شرطن جي تحت، انھن جون فائلون سڌو سنئون GameBanana تان ڊائون لوڊ ڪيون وينديون آھن بنڊل جي بجاءِ، ۽ نه ئي ليکڪ Voidstrapسان لاڳاپيل آھي.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ٺاهيل فريم اوورلي</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>ورهايل اسڪرين موازنہ</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>رنگ جي درجه حرارت</value>

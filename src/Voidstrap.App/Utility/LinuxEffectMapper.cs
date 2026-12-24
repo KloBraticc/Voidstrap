@@ -70,7 +70,7 @@ internal static class LinuxEffectMapper
 
     private static int MapFrameGenMultiplier()
     {
-        return FrameGenSettings.ModeIndex > 0 ? 2 : 0;
+        return FrameGenSettings.Enabled ? 2 : 0;
     }
 
     public static void RefreshConfiguration()

@@ -295,7 +295,6 @@ internal static partial class PluginSettings
         nameof(Voidstrap.Models.Persistable.AppSettings.AllowPreReleaseUpdates),
         nameof(Voidstrap.Models.Persistable.AppSettings.LaunchWithoutVoidstrap),
         nameof(Voidstrap.Models.Persistable.AppSettings.RobloxLaunchAtStartup),
-        nameof(Voidstrap.Models.Persistable.AppSettings.FrameGenAutoElevate),
     };
 
     private static readonly HashSet<string> AllowedText = new(StringComparer.OrdinalIgnoreCase)

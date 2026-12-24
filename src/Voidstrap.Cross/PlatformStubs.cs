@@ -93,38 +93,25 @@ namespace Voidstrap.Integrations.RiShade
 	public sealed class RiShadeWgc : IDisposable
 	{
 		public bool IsClosed => true;
-		public long DroppedCount => 0;
 
-		public static RiShadeWgc? TryCreate(Vortice.Direct3D11.ID3D11Device device, IntPtr targetHwnd, double targetFps = 0)
+		public WaitHandle FrameReady { get; } = new ManualResetEvent(false);
+
+		public static RiShadeWgc? TryCreate(Vortice.Direct3D11.ID3D11Device device, IntPtr targetHwnd)
 		{
 			return null;
 		}
 
-		public void SetTargetFps(double targetFps) { }
-
-		public bool TryCopyLatestFrame(
+		public bool TryCopyFrame(
 			Vortice.Direct3D11.ID3D11DeviceContext context,
-			Vortice.Direct3D11.ID3D11Texture2D? target,
-			int width,
-			int height
-		)
-		{
-			return false;
-		}
-
-		public bool TryCopyLatestFrame(
-			Vortice.Direct3D11.ID3D11DeviceContext context,
-			Vortice.Direct3D11.ID3D11Texture2D? target,
+			Vortice.Direct3D11.ID3D11Texture2D? destination,
 			int width,
 			int height,
-			out double elapsedMs
+			out double capturedMs
 		)
 		{
-			elapsedMs = 0;
+			capturedMs = 0;
 			return false;
 		}
-
-		public void WaitForFrame(int timeoutMs) { }
 
 		public void Dispose()
 		{

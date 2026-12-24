@@ -3084,20 +3084,17 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 är Normal, 200 är Extrem, och det går upp till 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Bildrutegenerering V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Bildrutegenerering V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Lägger till genererade bildrutor mellan de riktiga. Ger lite indatafördröjning.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Lägger till genererade bildrutor mellan de riktiga. Ger lite indatafördröjning. Pausar när Roblox redan körs lika snabbt som din skärm.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Visa genererade bildrutor</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Visar hur många bildrutor som genereras.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Åtgärda bildrutegräns</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Färgblindhet</value>
@@ -5175,9 +5172,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Meddelanden om tredje part</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Den här programvaran innehåller källkod från NVIDIA Corporation. Bildgenerering använder FRUC-biblioteket i NVIDIA Optical Flow SDK på NVIDIA GPU:er som stöds.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Alternativet för klassiskt toppfält återskapar två communitymoddar. Grafiken och beteendet för toppfältet och spelmenyn från 2014 till 2015 kommer från "2014 2015 Topbar and Menu (Improvised GUI)" av HockuTM. Att dölja det moderna toppfältet använder "NoGuiRBX, Hide TopBar!" av Einshine. Båda används med tack enligt sina Creative Commons BY NC ND 4.0-villkor, filerna laddas ned direkt från GameBanana i stället för att följa med, och ingen av upphovspersonerna är knuten till Voidstrap.</value>
   </data>
@@ -5231,9 +5225,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Överlägg för genererade bilder</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Jämförelse med delad skärm</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Färgtemperatur</value>

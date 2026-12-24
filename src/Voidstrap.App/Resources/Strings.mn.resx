@@ -2902,20 +2902,17 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 бол хэвийн, 200 бол хэт туйлшрал, 500 хүртэл нэмэгддэг.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Хүрээ үүсгэх V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Хүрээ үүсгэх V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Үүсгэсэн хүрээг бодитуудын хооронд нэмнэ. Оролтын бага зэрэг саатал нэмнэ.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Үүсгэсэн хүрээг бодитуудын хооронд нэмнэ. Оролтын бага зэрэг саатал нэмнэ. Roblox таны дэлгэцтэй адил хурдан ажиллаж байх үед түр зогсоно.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Үүсгэсэн хүрээг харуулах</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Хэдэн фрейм үүсгэж байгааг харуулна.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Хүрээний тагийг засах</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Өнгөний харалган байдал</value>
@@ -5044,9 +5041,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Гуравдагч этгээдийн мэдэгдэл</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Энэ програм хангамж нь NVIDIA корпорациас өгсөн эх кодыг агуулна. Хүрээ үүсгэх нь дэмжигдсэн NVIDIA GPU дээр NVIDIA Optical Flow SDK FRUC номын санг ашигладаг.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Сонгодог topbar сонголт нь олон нийтийн хоёр горимыг дахин бүтээдэг. 2014-2015 оны топбар болон тоглоомын цэсийн урлагийн бүтээлүүд болон зан төлөв нь HockuTM-ийн "2014 2015 Topbar and Menu (Improvised GUI)"-ээс гаралтай. Орчин үеийн дээд самбарыг нуухад "NoGuiRBX, TopBar-г нуу!" Einshine бичсэн. Хоёуланг нь Creative Commons BY NC ND 4.0 нөхцлийн дагуу ашигладаг бөгөөд файлуудыг багцалсан биш шууд GameBanana-аас татаж авдаг бөгөөд аль аль нь Voidstrap-тэй холбоогүй байдаг.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Үүсгэсэн хүрээний давхардал</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Дэлгэцийг хуваах</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Өнгөний температур</value>

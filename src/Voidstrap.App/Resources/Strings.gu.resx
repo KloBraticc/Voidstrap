@@ -2902,20 +2902,17 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 સામાન્ય છે, 200 એક્સ્ટ્રીમ છે અને તે 500 સુધી જાય છે.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ફ્રેમ જનરેશન V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ફ્રેમ જનરેશન V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>વાસ્તવિક વચ્ચે જનરેટ કરેલી ફ્રેમ ઉમેરે છે. થોડો ઇનપુટ વિલંબ ઉમેરે છે.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>વાસ્તવિક વચ્ચે જનરેટ કરેલી ફ્રેમ ઉમેરે છે. થોડો ઇનપુટ વિલંબ ઉમેરે છે. Roblox પહેલેથી તમારી સ્ક્રીન જેટલું ઝડપથી ચાલતું હોય ત્યારે તે થોભે છે.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>જનરેટ કરેલી ફ્રેમ્સ બતાવો</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>કેટલી ફ્રેમ જનરેટ થઈ રહી છે તે દર્શાવે છે.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ફ્રેમ કેપ ઠીક કરો</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>રંગ અંધત્વ</value>
@@ -5044,9 +5041,6 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>તૃતીય પક્ષની સૂચનાઓ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>આ સોફ્ટવેરમાં NVIDIA કોર્પોરેશન દ્વારા આપવામાં આવેલ સ્રોત કોડ છે. ફ્રેમ જનરેશન સપોર્ટેડ NVIDIA GPUs પર NVIDIA ઑપ્ટિકલ ફ્લો SDK FRUC લાઇબ્રેરીનો ઉપયોગ કરે છે.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ક્લાસિક ટોપબાર વિકલ્પ બે સમુદાય મોડને ફરીથી બનાવે છે. 2014 થી 2015 ટોપબાર અને ગેમ મેનૂ આર્ટવર્ક અને વર્તન HockuTM દ્વારા "2014 2015 ટોપબાર અને મેનુ (ઇમ્પ્રુવાઇઝ્ડ GUI)" માંથી આવે છે. આધુનિક ટોપબારને છુપાવવા માટે "NoGuiRBX, ટોપબારને છુપાવો!" આઈન્શાઈન દ્વારા. બંનેનો ઉપયોગ તેમની ક્રિએટિવ કૉમન્સ BY NC ND 4.0 શરતો હેઠળ આભાર સાથે કરવામાં આવે છે, તેમની ફાઇલો બંડલ કરવાને બદલે સીધા GameBanana પરથી ડાઉનલોડ કરવામાં આવે છે, અને કોઈપણ લેખક Voidstrapસાથે જોડાયેલા નથી.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>જનરેટેડ ફ્રેમ્સ ઓવરલે</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>સ્પ્લિટ સ્ક્રીન સરખામણી કરો</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>રંગ તાપમાન</value>

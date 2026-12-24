@@ -2902,20 +2902,17 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>I-100 ijwayelekile, i-200 i-Extreme, futhi ikhuphukela ku-500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Ukwakhiwa kozimele V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Ukwakhiwa kozimele V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Ingeza ozimele abakhiqizwe phakathi kwangempela. Ingeza ukubambezeleka kokokufaka okuncane.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Ingeza ozimele abakhiqizwe phakathi kwangempela. Ingeza ukubambezeleka kokokufaka okuncane. Iyama okwesikhashana uma iRoblox isivele isebenza ngokushesha njengesikrini sakho.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Bonisa ozimele abakhiqiziwe</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Ibonisa ukuthi bangaki ozimele abakhiqizwayo.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Lungisa ikephu yozimele</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Ubumpumputhe bemibala</value>
@@ -5044,9 +5041,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Izaziso Zeqembu Lesithathu</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Le softhiwe iqukethe ikhodi yomthombo enikezwe yi- NVIDIA Corporation. Ukwenziwa kozimele kusebenzisa ilabhulali ye- NVIDIA Optical Flow SDK FRUC kuma- NVIDIA GPU asekelwe.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Inketho ye-topbar yakudala yakha kabusha ama-mods amabili omphakathi. Ibha ephezulu yango-2014 kuya ku-2015 kanye nomsebenzi wobuciko wemenyu yegeyimu nokuziphatha kuvela ku-"Topbar ka-2014 2015 neMenu (I-GUI Ethuthukisiwe)" ngu-HockuTM. Ukufihla ibha ephezulu yesimanje kusebenzisa okuthi "NoGuiRBX, Fihla TopBar!" by Einshine. Zombili zisetshenziswa ngokubonga ngaphansi kwemigomo yazo ye-Creative Commons BY NC ND 4.0, amafayela azo alandwa ngokuqondile ku-GameBanana kunokuba ahlanganiswe, futhi akekho umbhali oxhumene ne-Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Imbondela Yozimele Ekhiqizwayo</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Hlukanisa isikrini Qhathanisa</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Ukushisa Kombala</value>

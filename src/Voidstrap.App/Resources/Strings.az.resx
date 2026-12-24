@@ -2902,20 +2902,17 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 Normal, 200 Ekstremal və 500-ə qədər yüksəlir.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Çərçivə generasiyası V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Çərçivə generasiyası V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Yaradılmış çərçivələri real olanlar arasında əlavə edir. Bir az giriş gecikməsi əlavə edir.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Yaradılmış çərçivələri real olanlar arasında əlavə edir. Bir az giriş gecikməsi əlavə edir. Roblox artıq ekranınız qədər sürətli işləyəndə fasilə verir.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaradılmış çərçivələri göstərin</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Neçə çərçivənin yaradıldığını göstərir.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Çərçivə qapağını düzəldin</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Rəng korluğu</value>
@@ -5044,9 +5041,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Üçüncü Tərəf Bildirişləri</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Bu proqram NVIDIA Korporasiyası tərəfindən təmin edilən mənbə kodunu ehtiva edir. Çərçivə generasiyası dəstəklənən NVIDIA GPU-larda NVIDIA Optical Flow SDK FRUC kitabxanasından istifadə edir.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Klassik topbar seçimi iki icma modunu yenidən qurur. 2014-2015 topbar və oyun menyusu sənət əsəri və davranışı HockuTM tərəfindən "2014 2015 Topbar və Menyu (İmprovised GUI)" əsərindən gəlir. Müasir topbarı gizlətmək üçün "NoGuiRBX, TopBar Gizlət!" Einshine tərəfindən. Hər ikisi Creative Commons BY NC ND 4.0 şərtləri altında təşəkkürlə istifadə olunur, onların faylları paketdə deyil, birbaşa GameBanana-dan endirilir və heç bir müəllif Voidstrapilə əlaqəli deyil.</value>
   </data>
@@ -5100,9 +5094,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Yaradılmış Çərçivələrin Yerləşdirilməsi</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Bölünmüş Ekran Müqayisə</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Rəng temperaturu</value>

@@ -2902,20 +2902,17 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 er normal, 200 er ekstrem, og den går op til 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Billedgenerering V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Billedgenerering V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Tilføjer genererede rammer mellem rigtige. Tilføjer en lille input forsinkelse.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Tilføjer genererede rammer mellem rigtige. Tilføjer en lille input forsinkelse. Holder pause, når Roblox allerede kører lige så hurtigt som din skærm.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Vis genererede rammer</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Viser, hvor mange rammer der genereres.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Fastgør rammehætten</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Farveblindhed</value>
@@ -5044,9 +5041,6 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Tredjepartsmeddelelser</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Denne software indeholder kildekode leveret af NVIDIA Corporation. Frame generation bruger NVIDIA Optical Flow SDK FRUC-biblioteket på understøttede NVIDIA GPU'er.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Den klassiske topbar-indstilling genopbygger to community-mods. 2014 til 2015 topbjælken og spilmenuens illustrationer og adfærd kommer fra "2014 2015 Topbar and Menu (Improvised GUI)" af HockuTM. At skjule den moderne topbar bruger "NoGuiRBX, Hide TopBar!" af Einshine. Begge bruges med tak under deres Creative Commons BY NC ND 4.0-vilkår, deres filer downloades direkte fra GameBanana i stedet for bundtet, og ingen af forfatterne er tilknyttet Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Genereret Frames Overlay</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Split Screen Sammenlign</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Farvetemperatur</value>

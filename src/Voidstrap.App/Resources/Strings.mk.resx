@@ -2902,20 +2902,17 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 е Нормално, 200 е Екстремно и оди до 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Генерација на рамки V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Генерација на рамки V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Додава генерирани рамки помеѓу реални. Додава мало задоцнување на внесувањето.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Додава генерирани рамки помеѓу реални. Додава мало задоцнување на внесувањето. Паузира додека Roblox веќе работи брзо колку вашиот екран.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Прикажи генерирани рамки</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Прикажува колку рамки се генерираат.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Поправете го капачето на рамката</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Далтонизам</value>
@@ -5044,9 +5041,6 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Известувања од трета страна</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Овој софтвер содржи изворен код обезбеден од корпорацијата NVIDIA. Генерирањето рамки ја користи библиотеката NVIDIA Optical Flow SDK FRUC на поддржани NVIDIA графички процесори.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Класичната опција за горната лента обновува два режима на заедницата. Горната лента и менито за игри од 2014 до 2015 година, уметничките дела и однесувањето доаѓаат од „2014 2015 Topbar and Menu (Improvised GUI)“ од HockuTM. Сокривањето на модерната горна лента користи "NoGuiRBX, Hide TopBar!" од Ајншајн. И двете се користат со благодарност под нивните услови на Creative Commons BY NC ND 4.0, нивните датотеки се преземаат директно од GameBanana наместо во пакет, и ниту еден автор не е поврзан со Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ќе побара од вас да го потврдите бришењ�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Преклопување на генерирани рамки</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Споредба на поделен екран</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Температура на боја</value>

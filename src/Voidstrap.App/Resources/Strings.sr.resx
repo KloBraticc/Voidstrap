@@ -2902,20 +2902,17 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 је нормално, 200 је екстремно и иде до 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Генерација оквира В1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Генерисање оквира V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Додаје генерисане оквире између стварних. Додаје мало кашњење уноса.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Додаје генерисане оквире између стварних. Додаје мало кашњење уноса. Паузира док Roblox већ ради брзином вашег екрана.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Прикажи генерисане оквире</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Приказује колико оквира се генерише.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Поправите поклопац оквира</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Далтонизам</value>
@@ -5044,9 +5041,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Обавештења трећих лица</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Овај софтвер садржи изворни код који обезбеђује NVIDIA Цорпоратион. Генерација оквира користи NVIDIA Оптицал Флов СДК Подржана библиотека ФРУЦ NVIDIA ГПУ.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Класична опција горње траке обнавља два мода заједнице. Илустрација и понашање горње траке и менија за 2014. до 2015. потичу из „2014. 2015. горње траке и менија (импровизовани ГУИ)“ од ХоцкуТМ-а. Сакривање модерне горње траке користи "НоГуиРБКС, Хиде ТопБар!" би Еинсхине. Оба се користе са захвалношћу под условима Цреативе Цоммонс БИ НЦ НД 4.0, њихови фајлови се преузимају директно са ГамеБанана уместо у пакету, а ниједан аутор није повезан са Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Генерисано преклапање оквира</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Поређење подељеног екрана</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Температура боје</value>

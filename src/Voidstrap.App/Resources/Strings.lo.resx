@@ -2902,20 +2902,17 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 ແມ່ນປົກກະຕິ, 200 ແມ່ນທີ່ສຸດ, ແລະມັນສູງເຖິງ 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>ການຜະລິດກອບ V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>ການຜະລິດກອບ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>ເພີ່ມກອບທີ່ສ້າງຂຶ້ນລະຫວ່າງຕົວທີ່ແທ້ຈິງ. ເພີ່ມການຊັກຊ້າການປ້ອນຂໍ້ມູນເລັກນ້ອຍ.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>ເພີ່ມກອບທີ່ສ້າງຂຶ້ນລະຫວ່າງຕົວທີ່ແທ້ຈິງ. ເພີ່ມການຊັກຊ້າການປ້ອນຂໍ້ມູນເລັກນ້ອຍ. ຢຸດຊົ່ວຄາວເມື່ອ Roblox ເຮັດວຽກໄວເທົ່າກັບໜ້າຈໍຂອງທ່ານແລ້ວ.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ສະແດງກອບທີ່ສ້າງຂຶ້ນ</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>ສະແດງຈຳນວນເຟຣມທີ່ກຳລັງຖືກສ້າງ.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>ແກ້ໄຂຝາກອບ</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>ຕາບອດສີ</value>
@@ -5044,9 +5041,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>ແຈ້ງການພາກສ່ວນທີສາມ</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>ຊອບແວນີ້ມີລະຫັດແຫຼ່ງທີ່ສະຫນອງໂດຍ NVIDIA Corporation. ການຜະລິດກອບໃຊ້ຫ້ອງສະຫມຸດ NVIDIA Optical Flow SDK FRUC ໃນ NVIDIA GPUs ທີ່ຮອງຮັບ.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>ຕົວເລືອກ topbar ຄລາສສິກກໍ່ສ້າງ mods ສອງຊຸມຊົນຄືນໃຫມ່. ແຖບເທິງສຸດຂອງປີ 2014 ຫາ 2015 ແລະການສະແດງສິລະປະ ແລະພຶດຕິກຳຂອງເມນູເກມແມ່ນມາຈາກ "2014 2015 Topbar and Menu (Improvised GUI)" ໂດຍ HockuTM. ການເຊື່ອງ topbar ທີ່ທັນສະໄຫມໃຊ້ "NoGuiRBX, Hide TopBar!" ໂດຍ Einshine. ທັງສອງຖືກໃຊ້ດ້ວຍຄວາມຂອບໃຈພາຍໃຕ້ເງື່ອນໄຂ Creative Commons BY NC ND 4.0, ໄຟລ໌ຂອງພວກມັນຖືກດາວໂຫຼດໂດຍກົງຈາກ GameBanana ແທນທີ່ຈະຖືກມັດໄວ້, ແລະຜູ້ຂຽນທັງສອງບໍ່ມີສ່ວນກ່ຽວຂ້ອງກັບ Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>ການວາງຊ້ອນກອບທີ່ສ້າງຂຶ້ນ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>ປຽບທຽບໜ້າຈໍ</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>ອຸນຫະພູມສີ</value>

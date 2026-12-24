@@ -1,0 +1,44 @@
+using Vortice.Direct3D11;
+using Vortice.DXGI;
+
+namespace Voidstrap.Integrations.Overlays
+{
+    internal sealed class OutputImage : IDisposable
+    {
+        public OutputImage(IDXGIFactory2 factory, ID3D11Device device, int width, int height, int buffers)
+        {
+            Chain = factory.CreateSwapChainForComposition(
+                device,
+                new SwapChainDescription1
+                {
+                    Width = (uint)width,
+                    Height = (uint)height,
+                    Format = Format.B8G8R8A8_UNorm,
+                    SampleDescription = new SampleDescription(1, 0),
+                    BufferUsage = Usage.RenderTargetOutput,
+                    BufferCount = (uint)buffers,
+                    Scaling = Scaling.Stretch,
+                    SwapEffect = SwapEffect.FlipDiscard,
+                    AlphaMode = AlphaMode.Ignore,
+                },
+                null
+            );
+            using ID3D11Texture2D backBuffer = Chain.GetBuffer<ID3D11Texture2D>(0);
+            Target = device.CreateRenderTargetView(backBuffer);
+        }
+
+        public IDXGISwapChain1 Chain { get; }
+
+        public ID3D11RenderTargetView Target { get; }
+
+        public double SlotMs { get; set; }
+
+        public long Batch { get; set; }
+
+        public void Dispose()
+        {
+            Target.Dispose();
+            Chain.Dispose();
+        }
+    }
+}

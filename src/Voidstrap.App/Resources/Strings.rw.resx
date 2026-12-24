@@ -2902,20 +2902,17 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 nibisanzwe, 200 birakabije, kandi bizamuka bigera kuri 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Igisekuru cyambere V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Gukora frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Ongeraho ama frame yakozwe hagati yukuri. Ongeraho gato gutinda kwinjiza.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Ongeraho ama frame yakozwe hagati yukuri. Ongeraho gato gutinda kwinjiza. Ihagarara iyo Roblox isanzwe yihuta nka ecran yawe.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Erekana amakadiri yakozwe</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Yerekana umubare wama frame arimo gukorwa.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Kosora ikaramu</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Guhuma amabara</value>
@@ -5044,9 +5041,6 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Amatangazo Yabandi</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Iyi software ikubiyemo code yinkomoko yatanzwe na NVIDIA Corporation. Igisekuru cya frame ikoresha NVIDIA Optical Flow SDK FRUC isomero rya NVIDIA GPUs.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Amahitamo ya topbar ahitamo kubaka uburyo bubiri bwabaturage. Topbar ya 2014 kugeza 2015 ibihangano byimikino nibikorwa byimyitwarire biva muri "2014 Topbar na menu (Improvised GUI)" na HockuTM. Guhisha topbar igezweho ikoresha "NoGuiRBX, Hisha TopBar!" na Einshine. Byombi bikoreshwa mugushimira munsi ya Creative Commons BY NC ND 4.0, dosiye zabo zikururwa neza muri GameBanana aho guhuzwa, kandi ntanumwanditsi ufitanye isano na Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Byakozwe na Frames Byuzuye</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Gereranya Mugereranya</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Ubushyuhe bw'amabara</value>

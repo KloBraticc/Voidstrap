@@ -270,17 +270,12 @@
               </StackPanel>
             </controls:OptionControl>
           </StackPanel>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameGenerationV100}" Description="{resources:Loc Ui_Mods_AddsGeneratedFramesBetweenRealOnes}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
+          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameGenerationV200}" Description="{resources:Loc Ui_Mods_FrameGenerationV200Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
             <ui:ToggleSwitch IsChecked="{Binding FrameGenEnabled, Mode=TwoWay}" />
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_ShowGeneratedFrames}" Description="{resources:Loc Ui_Mods_DisplaysHowManyFramesAreBeing}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
             <ui:ToggleSwitch IsChecked="{Binding FrameGenOverlayShow, Mode=TwoWay}" />
           </controls:OptionControl>
-          <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
-            <ui:InfoBar Margin="0,8,0,0" Severity="Warning" IsClosable="False" IsOpen="{Binding FrameGenCapWarningOpen, Mode=OneWay}" Message="{Binding FrameGenCapWarningMessage, Mode=OneWay}" Visibility="{Binding FrameGenCapWarningOpen, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
-              <Button Content="{resources:Loc Ui_Mods_FixFrameCap}" Command="{Binding FixFrameCapCommand}" />
-            </ui:InfoBar>
-          </StackPanel>
         </StackPanel>
       </StackPanel>
 

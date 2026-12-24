@@ -103,7 +103,6 @@ public class GBSEditorViewModel : NotifyPropertyChangedViewModel, IDisposable
                 App.Settings.Prop.FpsUnlockerEnabled = App.GlobalSettings.GetInt("FramerateCap", 0) > 240;
                 App.Settings.SaveDeferred();
             }
-            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetTargetCap(App.GlobalSettings.GetInt("FramerateCap", 0));
             OnPropertyChanged(nameof(FramerateCap));
         }
     }

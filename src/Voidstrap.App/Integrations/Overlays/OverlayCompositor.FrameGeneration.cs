@@ -1,0 +1,397 @@
+using Voidstrap.Integrations.FrameGeneration;
+using Vortice.Direct3D11;
+
+namespace Voidstrap.Integrations.Overlays
+{
+    internal sealed partial class OverlayCompositor
+    {
+        private const int QueuedFrames = 16;
+        private const int FewestOutputs = 8;
+        private const int MostOutputs = 12;
+        private const int OutputPixels = 34_000_000;
+        private const double GpuWindowMs = 3000;
+        private const double HighestGpuShare = 0.15;
+        private const double UselessGpuShare = 0.5;
+        private static readonly int[] WorkSizes = [129600, 57600, 32400];
+        private static int _workSize;
+
+        private readonly FrameTimeline _timeline = new();
+        private readonly RenderImage?[] _history = new RenderImage?[FrameTimeline.Capacity + 1];
+        private readonly WaitHandle[] _slotSignals = new WaitHandle[3];
+        private FrameInterpolator? _interpolator;
+        private GpuBatches? _batches;
+        private SlotTimer? _slotTimer;
+        private RenderImage? _lastReal;
+        private int _historyCount;
+        private int _analyzed;
+        private bool _redraw;
+        private bool _frameGenFailed;
+        private readonly List<double> _gpuTimes = [];
+        private double _gpuWindowStartMs;
+        private double _gpuShare;
+        private int _gpuOverloads;
+
+        private readonly Queue<OutputImage> _ready = new();
+        private readonly Stack<OutputImage> _free = new();
+        private OutputImage? _retired;
+        private int _outputs;
+
+        private OverlayHud? _readout;
+        private bool _readoutFailed;
+        private double _readoutMs;
+        private long _readoutCaptured;
+        private long _readoutPresented;
+        private long _readoutGenerated;
+
+        private void SyncFrameGen(bool on)
+        {
+            if (on == (_interpolator != null))
+                return;
+            if (!on)
+            {
+                ReleaseFrameGen();
+                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage detached");
+                return;
+            }
+            if (_frameGenFailed || !MotionPreparation.Finished)
+                return;
+            try
+            {
+                _slotTimer = new SlotTimer();
+                _batches = new GpuBatches(_device!, _context!);
+                _interpolator = new FrameInterpolator(_device!, _context!);
+                ResizeFrameGen();
+                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage attached, it starts once Roblox runs below the display rate");
+            }
+            catch (Exception ex)
+            {
+                FailFrameGen(ex);
+            }
+        }
+
+        private void FailFrameGen(Exception ex)
+        {
+            const string LOG_IDENT = "OverlayCompositor::FailFrameGen";
+            App.Logger.WriteException(LOG_IDENT, ex);
+            _deviceLost |= _device!.DeviceRemovedReason.Failure;
+            _frameGenFailed = true;
+            ReleaseFrameGen();
+            App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off for this session, the overlay keeps running without it");
+        }
+
+        private void ReleaseFrameGen()
+        {
+            _interpolator?.Dispose();
+            _interpolator = null;
+            _batches?.Dispose();
+            _batches = null;
+            _slotTimer?.Dispose();
+            _slotTimer = null;
+            ResetFrameGen();
+        }
+
+        private void ResizeFrameGen()
+        {
+            _interpolator?.Resize(_width, _height, WorkSizes[_workSize]);
+            ResetFrameGen();
+        }
+
+        private void ResetFrameGen()
+        {
+            _timeline.Reset(1000 / _refreshHz);
+            ReleaseImages();
+        }
+
+        private void RetireOutput(OutputImage? image)
+        {
+            if (image == null || image == _output)
+                return;
+            if (_retired != null)
+                _free.Push(_retired);
+            _retired = image;
+        }
+
+        private void ReleaseImages()
+        {
+            for (int i = 0; i < _history.Length; i++)
+            {
+                _history[i]?.Dispose();
+                _history[i] = null;
+            }
+            _historyCount = 0;
+            _analyzed = 0;
+            _lastReal = null;
+            if (_onScreen != _output)
+            {
+                _onScreen?.Dispose();
+                _onScreen = null;
+            }
+            _retired?.Dispose();
+            _retired = null;
+            while (_ready.TryDequeue(out OutputImage? image))
+                image.Dispose();
+            while (_free.TryPop(out OutputImage? image))
+                image.Dispose();
+            _outputs = 0;
+            SetQueuedFrames(2);
+        }
+
+        private void ObserveFrame(double capturedMs)
+        {
+            if (_interpolator == null)
+                return;
+            double now = QpcMs;
+            _timeline.TryBeginSlot(now);
+            _timeline.AddFrame(capturedMs, now);
+            while (_timeline.Count > 2)
+                _timeline.RemoveOldest();
+            UpdateMode();
+        }
+
+        private void UpdateMode()
+        {
+            if (!_timeline.UpdateMode(QpcMs))
+                return;
+            _timeline.DropFrames();
+            if (_timeline.Generating)
+                SetQueuedFrames(QueuedFrames);
+            else
+                ReleaseImages();
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                _timeline.Generating
+                    ? $"Generating frames, Roblox runs at {1000 / _timeline.IntervalMs:0} fps on a {_refreshHz:0}Hz display"
+                    : $"Frame Generation is idle, Roblox runs at {1000 / _timeline.IntervalMs:0} fps on a {_refreshHz:0}Hz display"
+            );
+        }
+
+        private void Generate(CancellationToken token)
+        {
+            try
+            {
+                if (RecoverClosedCapture())
+                    return;
+                WaitForSlot(token);
+                if (_timeline.TryBeginSlot(QpcMs))
+                    ShowSlot();
+                if (CaptureHistory())
+                    ClearCaptureStall();
+                else if (HandleCaptureStall())
+                    return;
+                UpdateMode();
+                if (_timeline.Generating)
+                    RenderAhead();
+            }
+            catch (Exception ex)
+            {
+                FailFrameGen(ex);
+            }
+        }
+
+        private void WaitForSlot(CancellationToken token)
+        {
+            double wait = _timeline.NextSlotMs - QpcMs;
+            if (wait <= 0)
+                return;
+            _slotTimer!.Start(wait);
+            _slotSignals[0] = _slotTimer;
+            _slotSignals[1] = _wgc!.FrameReady;
+            _slotSignals[2] = token.WaitHandle;
+            WaitHandle.WaitAny(_slotSignals, 100);
+        }
+
+        private bool CaptureHistory()
+        {
+            bool effects = _aaAttached || _mbAttached;
+            bool fresh = false;
+            while (true)
+            {
+                RenderImage next = _history[_historyCount] ??= CreateImage();
+                if (!_wgc!.TryCopyFrame(_context!, (effects ? _raw! : next).Texture, _width, _height, out double captured))
+                    return fresh;
+                fresh = true;
+                _captured++;
+                _captureSrcMs = captured;
+                if (effects)
+                    ApplyEffects(_raw!.Read, next.Target);
+                if (next == _lastReal)
+                    _lastReal = null;
+                _historyCount++;
+                _timeline.AddFrame(captured, QpcMs);
+                while (_historyCount > _timeline.Count)
+                    DropOldestImage();
+            }
+        }
+
+        private void DropOldestImage()
+        {
+            RenderImage? oldest = _history[0];
+            Array.Copy(_history, 1, _history, 0, _history.Length - 1);
+            _history[^1] = oldest;
+            _historyCount--;
+            _analyzed = Math.Max(0, _analyzed - 1);
+        }
+
+        private void ShowSlot()
+        {
+            MeasureGpu();
+            if (_retired != null)
+                _free.Push(_retired);
+            _retired = null;
+            OutputImage? next = null;
+            while (
+                _ready.TryPeek(out OutputImage? image)
+                && image.SlotMs < _timeline.SlotMs + _timeline.RefreshMs / 2
+                && image.Batch < _batches!.Finished
+            )
+            {
+                if (next != null)
+                    _free.Push(next);
+                next = _ready.Dequeue();
+            }
+            if (next == null)
+                return;
+            ShowOutput(next);
+            _presented++;
+        }
+
+        private void RenderAhead()
+        {
+            if (_batches!.Sent - _batches.Finished > 2)
+                return;
+            bool started = false;
+            double pairStartMs = double.NaN;
+            int most = Math.Clamp(OutputPixels / (_width * _height), FewestOutputs, MostOutputs);
+            while ((_free.Count > 0 || _outputs < most) && _timeline.TryPlan(out double slotMs, out double position))
+            {
+                while (_historyCount > _timeline.Count)
+                    DropOldestImage();
+                if (!started)
+                    _batches.Begin();
+                started = true;
+                if (AnalyzePair())
+                    pairStartMs = _timeline.StartPair(QpcMs);
+                RenderImage? real =
+                    position <= 0 ? _history[0]
+                    : position >= 1 ? _history[1]
+                    : null;
+                if (real != null && real == _lastReal && !_redraw)
+                    continue;
+                OutputImage image = TakeOutput();
+                image.SlotMs = slotMs;
+                image.Batch = _batches.Sent;
+                _ready.Enqueue(image);
+                if (real != null)
+                    DrawBlit(_psPass!, image.Target, real.Read);
+                else
+                {
+                    _interpolator!.Render(_history[0]!.Read, _history[1]!.Read, (float)position, image.Target);
+                    _generated++;
+                }
+                _lastReal = real;
+                _redraw = false;
+                if (!FinishImage(image))
+                    return;
+            }
+            if (started)
+                _batches.End(pairStartMs);
+        }
+
+        private OutputImage TakeOutput()
+        {
+            if (_free.TryPop(out OutputImage? image))
+                return image;
+            _outputs++;
+            return CreateOutput(2);
+        }
+
+        private bool AnalyzePair()
+        {
+            if (_analyzed == 0)
+            {
+                _interpolator!.Reset();
+                _interpolator.Push(null, _history[0]!.Read);
+                _analyzed = 1;
+            }
+            if (_analyzed != 1)
+                return false;
+            _interpolator!.Push(_history[0]!.Read, _history[1]!.Read);
+            _analyzed = 2;
+            return true;
+        }
+
+        private void MeasureGpu()
+        {
+            while (_batches!.TryFinish(out double busyMs, out double pairStartMs))
+            {
+                _gpuTimes.Add(busyMs);
+                if (!double.IsNaN(pairStartMs))
+                    _timeline.PairReady(pairStartMs);
+            }
+            double now = QpcMs;
+            double window = now - _gpuWindowStartMs;
+            if (window < GpuWindowMs)
+                return;
+            _gpuTimes.Sort();
+            _gpuShare =
+                window < GpuWindowMs * 1.2 && _gpuTimes.Count > 0 ? _gpuTimes[_gpuTimes.Count / 2] * _gpuTimes.Count / window : 0;
+            _gpuTimes.Clear();
+            _gpuWindowStartMs = now;
+            _gpuOverloads = _gpuShare > HighestGpuShare ? _gpuOverloads + 1 : 0;
+            if (_gpuOverloads < 2)
+                return;
+            _gpuOverloads = 0;
+            if (_workSize == WorkSizes.Length - 1)
+            {
+                if (_gpuShare > UselessGpuShare)
+                    throw new InvalidOperationException($"This graphics card is too slow, it needs {_gpuShare * 100:0} percent of its time");
+                return;
+            }
+            _workSize++;
+            _interpolator!.Resize(_width, _height, WorkSizes[_workSize]);
+            _analyzed = 0;
+            App.Logger.WriteLine(LOG_IDENT, $"Frame Generation took {_gpuShare * 100:0} percent of the graphics card, using less detailed motion now");
+        }
+
+        private void SyncReadout(bool on)
+        {
+            const string LOG_IDENT = "OverlayCompositor::SyncReadout";
+            if (!on || _readoutFailed)
+            {
+                _readout?.Dispose();
+                _readout = null;
+                return;
+            }
+            double now = QpcMs;
+            double seconds = (now - _readoutMs) / 1000;
+            if (_readout != null && seconds < 1)
+                return;
+            try
+            {
+                string text = "FPS";
+                if (_readout == null)
+                    _readout = new OverlayHud(_device!);
+                else if (_generated > _readoutGenerated)
+                    text = $"{(_captured - _readoutCaptured) / seconds:0} → {(_presented - _readoutPresented) / seconds:0} FPS";
+                else
+                    text = $"{(_captured - _readoutCaptured) / seconds:0} FPS";
+                _redraw |= _readout.Update(_context!, text);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+                _readoutFailed = true;
+            }
+            _readoutMs = now;
+            _readoutCaptured = _captured;
+            _readoutPresented = _presented;
+            _readoutGenerated = _generated;
+        }
+
+        private void DrawReadout(ID3D11RenderTargetView target)
+        {
+            if (_readout != null)
+                DrawOverlay(target, _readout.Read, HudX, HudY, OverlayHud.Width, OverlayHud.Height);
+        }
+    }
+}

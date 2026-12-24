@@ -2902,20 +2902,17 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 është normale, 200 është ekstreme dhe shkon deri në 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Brezi i kornizës V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Gjenerimi i kornizave V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Shton korniza të krijuara midis atyre reale. Shton një vonesë të vogël të hyrjes.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Shton korniza të krijuara midis atyre reale. Shton një vonesë të vogël të hyrjes. Ndalet përkohësisht kur Roblox punon tashmë aq shpejt sa ekrani juaj.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Shfaq kornizat e krijuara</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Tregon sa korniza janë duke u krijuar.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Fiksoni kapakun e kornizës</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Verbëria e ngjyrave</value>
@@ -5044,9 +5041,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Njoftimet e palëve të treta</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Ky softuer përmban kodin burimor të ofruar nga NVIDIA Corporation. Gjenerimi i kornizave përdor bibliotekën NVIDIA Optical Flow SDK FRUC në GPU-të e mbështetura NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Opsioni klasik i shiritit të sipërm rindërton dy modalitete të komunitetit. Vepra artistike dhe sjellja e shiritit të sipërm dhe të menusë së lojës 2014-2015 vijnë nga "2014 2015 Topbar and Menu (Improvised GUI)" nga HockuTM. Fshehja e shiritit të sipërm modern përdor "NoGuiRBX, Hide TopBar!" nga Einshine. Të dyja përdoren me falënderime nën kushtet e tyre të Creative Commons BY NC ND 4.0, skedarët e tyre shkarkohen drejtpërdrejt nga GameBanana në vend që të bashkohen dhe asnjëri nga autorët nuk është i lidhur me Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Mbivendosja e kornizave të gjeneruara</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Krahasimi i ekranit të ndarë</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Temperatura e ngjyrave</value>

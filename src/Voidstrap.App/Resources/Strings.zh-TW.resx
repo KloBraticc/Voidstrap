@@ -3118,20 +3118,17 @@
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 為正常，200 為極強，最高可到 500。</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>影格生成 V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>影格生成 V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>在真實影格之間加入生成的影格。會稍微增加輸入延遲。</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>在真實影格之間加入生成的影格。會稍微增加輸入延遲。當 Roblox 的執行速度已經和你的螢幕一樣快時會暫停。</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>顯示生成的影格</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>顯示正在生成的影格數量。</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>修正影格率上限</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>色盲輔助</value>
@@ -5209,9 +5206,6 @@
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>第三方聲明</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>本軟體包含 NVIDIA Corporation 提供的原始碼。影格生成在支援的 NVIDIA GPU 上使用 NVIDIA Optical Flow SDK 的 FRUC 程式庫。</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>經典頂端列選項重建了兩個社群模組。2014 到 2015 年的頂端列和遊戲選單外觀與行為來自 HockuTM 的 "2014 2015 Topbar and Menu (Improvised GUI)"。隱藏現代頂端列使用了 Einshine 的 "NoGuiRBX, Hide TopBar!"。兩者皆依其 Creative Commons BY NC ND 4.0 條款懷著感謝使用，檔案直接從 GameBanana 下載而非隨附，且兩位作者皆與 Voidstrap 無關。</value>
   </data>
@@ -5265,9 +5259,6 @@
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>生成影格疊加層</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>分割畫面比較</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>色溫</value>

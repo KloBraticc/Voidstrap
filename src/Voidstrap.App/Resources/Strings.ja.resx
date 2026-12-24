@@ -3127,20 +3127,17 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 が標準、200 が最大級で、500 まで上げられます。</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>フレーム生成 V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>フレーム生成 V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>実際のフレームの間に生成フレームを追加します。入力遅延が少し増えます。</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>実際のフレームの間に生成フレームを追加します。入力遅延が少し増えます。Roblox がすでに画面と同じ速さで動いている間は一時停止します。</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>生成フレームを表示</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>生成されているフレーム数を表示します。</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>フレーム上限を修正</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>色覚補正</value>
@@ -5218,9 +5215,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>サードパーティーの表記</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>このソフトウェアには NVIDIA Corporation が提供するソースコードが含まれています。フレーム生成は、対応する NVIDIA GPU 上で NVIDIA Optical Flow SDK の FRUC ライブラリを使用します。</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>クラシックトップバーのオプションは 2 つのコミュニティ Mod を再構築します。2014 年から 2015 年のトップバーとゲームメニューのデザインと動作は HockuTM による "2014 2015 Topbar and Menu (Improvised GUI)" に基づいています。最新のトップバーの非表示には Einshine による "NoGuiRBX, Hide TopBar!" を使用しています。どちらも Creative Commons BY NC ND 4.0 の条件に従い感謝とともに使用しており、ファイルは同梱せず GameBanana から直接ダウンロードします。どちらの作者も Voidstrap とは無関係です。</value>
   </data>
@@ -5274,9 +5268,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>生成フレームのオーバーレイ</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>分割画面で比較</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>色温度</value>

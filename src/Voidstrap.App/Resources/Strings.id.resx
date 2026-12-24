@@ -3085,20 +3085,17 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 adalah Normal, 200 adalah Ekstrem, dan maksimal 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Pembuatan frame V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Pembuatan frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Menambahkan frame buatan di antara frame asli. Sedikit menambah jeda input.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Menambahkan frame buatan di antara frame asli. Sedikit menambah jeda input. Berhenti sementara saat Roblox sudah berjalan secepat layar Anda.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Tampilkan frame buatan</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Menampilkan berapa banyak frame yang dibuat.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Perbaiki batas frame</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Buta warna</value>
@@ -5176,9 +5173,6 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Pemberitahuan pihak ketiga</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Perangkat lunak ini berisi kode sumber dari NVIDIA Corporation. Pembuatan frame memakai pustaka FRUC dari NVIDIA Optical Flow SDK pada GPU NVIDIA yang didukung.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Opsi topbar klasik membangun ulang dua mod komunitas. Tampilan dan perilaku topbar serta menu game tahun 2014 hingga 2015 berasal dari "2014 2015 Topbar and Menu (Improvised GUI)" oleh HockuTM. Menyembunyikan topbar modern memakai "NoGuiRBX, Hide TopBar!" oleh Einshine. Keduanya dipakai dengan terima kasih di bawah ketentuan Creative Commons BY NC ND 4.0, filenya diunduh langsung dari GameBanana alih alih disertakan, dan tidak ada pembuat yang berafiliasi dengan Voidstrap.</value>
   </data>
@@ -5232,9 +5226,6 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Overlay frame yang dibuat</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Perbandingan layar terbagi</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Suhu warna</value>

@@ -2902,20 +2902,17 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 - гэта нармальна, 200 - гэта экстрэмальна, і даходзіць да 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Генерацыя кадраў V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Генерацыя кадраў V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Дадае згенераваныя кадры паміж рэальнымі. Дадае невялікую затрымку ўводу.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Дадае згенераваныя кадры паміж рэальнымі. Дадае невялікую затрымку ўводу. Прыпыняецца, калі Roblox ужо працуе так жа хутка, як ваш экран.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Паказаць згенераваныя кадры</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Паказвае, колькі кадраў ствараецца.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Замацаваць каўпачок рамы</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Барваслепасць</value>
@@ -5044,9 +5041,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Паведамленні трэціх асоб</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Гэта праграмнае забеспячэнне змяшчае зыходны код, прадастаўлены карпарацыяй NVIDIA. Генерацыя кадраў выкарыстоўвае бібліятэку FRUC NVIDIA Optical Flow SDK на падтрымоўваных графічных працэсарах NVIDIA.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Класічны варыянт верхняй панэлі аднаўляе два моды супольнасці. Верхняя панэль і меню гульні з 2014 па 2015 гг. Схаванне сучаснай верхняй панэлі выкарыстоўвае "NoGuiRBX, Hide TopBar!" па Einshine. Абодва выкарыстоўваюцца з падзякай у адпаведнасці з умовамі Creative Commons BY NC ND 4.0, іх файлы спампоўваюцца прама з GameBanana, а не ў камплекце, і ні адзін з аўтараў не звязаны з Voidstrap.</value>
   </data>
@@ -5100,9 +5094,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Накладанне створаных кадраў</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Параўнанне раздзеленага экрана</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Каляровая тэмпература</value>

@@ -3085,20 +3085,17 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   <data name="Ui.Mods.100IsNormal200IsExtreme" xml:space="preserve">
     <value>100 is Normaal, 200 is Extreem, en het gaat tot 500.</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV100" xml:space="preserve">
-    <value>Framegeneratie V1.0.0</value>
+  <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
+    <value>Framegeneratie V2.0.0</value>
   </data>
-  <data name="Ui.Mods.AddsGeneratedFramesBetweenRealOnes" xml:space="preserve">
-    <value>Voegt gegenereerde frames toe tussen echte frames. Geeft een beetje invoervertraging.</value>
+  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
+    <value>Voegt gegenereerde frames toe tussen echte frames. Geeft een beetje invoervertraging. Pauzeert zolang Roblox al net zo snel draait als je scherm.</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Gegenereerde frames tonen</value>
   </data>
   <data name="Ui.Mods.DisplaysHowManyFramesAreBeing" xml:space="preserve">
     <value>Toont hoeveel frames er worden gegenereerd.</value>
-  </data>
-  <data name="Ui.Mods.FixFrameCap" xml:space="preserve">
-    <value>Framelimiet herstellen</value>
   </data>
   <data name="Ui.Mods.ColorBlindness" xml:space="preserve">
     <value>Kleurenblindheid</value>
@@ -5176,9 +5173,6 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   <data name="Ui.Misc2.ThirdPartyNotices" xml:space="preserve">
     <value>Kennisgevingen van derden</value>
   </data>
-  <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Deze software bevat broncode van NVIDIA Corporation. Framegeneratie gebruikt de FRUC-bibliotheek van de NVIDIA Optical Flow SDK op ondersteunde NVIDIA GPU's.</value>
-  </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>De klassieke topbaroptie bouwt twee communitymods na. Het uiterlijk en gedrag van de topbar en het gamemenu uit 2014 tot 2015 komen uit "2014 2015 Topbar and Menu (Improvised GUI)" van HockuTM. Het verbergen van de moderne topbar gebruikt "NoGuiRBX, Hide TopBar!" van Einshine. Beide worden met dank gebruikt onder hun Creative Commons BY NC ND 4.0-voorwaarden, hun bestanden worden rechtstreeks van GameBanana gedownload in plaats van meegeleverd, en geen van beide makers is verbonden aan Voidstrap.</value>
   </data>
@@ -5232,9 +5226,6 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   </data>
   <data name="Ui.Misc2.GeneratedFramesOverlay" xml:space="preserve">
     <value>Overlay voor gegenereerde frames</value>
-  </data>
-  <data name="Ui.Misc2.SplitScreenCompare" xml:space="preserve">
-    <value>Vergelijking met gesplitst scherm</value>
   </data>
   <data name="Ui.Misc2.ColorTemperature" xml:space="preserve">
     <value>Kleurtemperatuur</value>
