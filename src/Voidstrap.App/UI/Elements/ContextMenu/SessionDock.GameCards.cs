@@ -30,9 +30,7 @@ public partial class SessionDock
     private bool _deckShown;
     private long _nextCardEntrance;
     private DispatcherTimer? _cardTimer;
-    private long _cardFrameTime;
     private long _transitionStart;
-    private Button? _frameHighlight;
     private Button? _deckHighlight;
     private Point? _deckPointer;
     private FluentMessageBox? _deckJoinDialog;
@@ -223,7 +221,6 @@ public partial class SessionDock
     private void ClearExperienceCards()
     {
         _cardTimer?.Stop();
-        _frameHighlight = null;
         _deckHighlight = null;
         _deckPointer = null;
         _nextCardEntrance = 0;
@@ -726,7 +723,29 @@ public partial class SessionDock
         _deckPointer = position;
         Button? hovered = _experienceCards.FirstOrDefault(card => card.Button.IsMouseOver)?.Button
             ?? _experienceCards.FirstOrDefault(card => IsPointerOverCard(card.Button, e))?.Button;
+        // Crossing the margin between cards should not briefly select the running game.
+        if (hovered == null && _deckHighlight != null && Voidstrap.Utility.Platform.UsesLinuxHost && IsBetweenCards(e))
+            return;
         SelectDeckHighlight(hovered ?? FocusedDeckCard());
+    }
+
+    private bool IsBetweenCards(MouseEventArgs e)
+    {
+        bool vertical = DeckCards.Orientation == Orientation.Vertical;
+        bool pastCard = false;
+        foreach (ExperienceCard card in _experienceCards)
+        {
+            Button button = card.Button;
+            Point local = e.GetPosition(button);
+            double across = vertical ? local.X : local.Y;
+            if (across < 0 || across > (vertical ? button.ActualWidth : button.ActualHeight))
+                continue;
+            double along = vertical ? local.Y : local.X;
+            if (along < 0)
+                return pastCard;
+            pastCard = along > (vertical ? button.ActualHeight : button.ActualWidth);
+        }
+        return false;
     }
 
     private void ExperienceCard_MouseEnter(object sender, MouseEventArgs e)
@@ -799,14 +818,19 @@ public partial class SessionDock
                 _cardTimer = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = TimeSpan.FromMilliseconds(16) };
                 _cardTimer.Tick += OnCardFrame;
             }
+            // Count time spent waiting for the next render tick toward the transition.
+            _transitionStart = Environment.TickCount64 - 10;
             if (!_cardTimer.IsEnabled)
             {
                 foreach (ExperienceCard card in _experienceCards)
-                    card.Weight = ReferenceEquals(card.Button, previous) ? 1 : 0;
-                _frameHighlight = previous;
-                _cardFrameTime = Environment.TickCount64 - 12;
+                    card.StartWeight = ReferenceEquals(card.Button, previous) ? 1 : 0;
                 _cardTimer.Start();
                 OnCardFrame(null, EventArgs.Empty);
+            }
+            else
+            {
+                foreach (ExperienceCard card in _experienceCards)
+                    card.StartWeight = card.Weight;
             }
             return;
         }
@@ -831,17 +855,7 @@ public partial class SessionDock
 
     private void OnCardFrame(object? sender, EventArgs e)
     {
-        long now = Environment.TickCount64;
-        Button? target = _deckHighlight ?? _experienceCards.FirstOrDefault(card => card.IsCurrent)?.Button;
-        if (!ReferenceEquals(_frameHighlight, target))
-        {
-            _frameHighlight = target;
-            foreach (ExperienceCard card in _experienceCards)
-                card.StartWeight = card.Weight;
-            _transitionStart = Math.Max(_cardFrameTime, now - 32);
-        }
-        _cardFrameTime = now;
-        double remaining = 1 - (now - _transitionStart) / 120.0;
+        double remaining = 1 - (Environment.TickCount64 - _transitionStart) / 90.0;
         if (remaining <= 0 || _closed || !_deckShown)
             FinishCardTransition();
         else
