@@ -218,12 +218,12 @@ internal static partial class HiddenErrorLog
         {
             if (operation == null)
                 return "";
-            System.Reflection.MethodInfo? method = (
-                operation
-                    .GetType()
-                    .GetField("_method", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
-                    ?.GetValue(operation) as Delegate
-            )?.Method;
+            const System.Reflection.BindingFlags Hidden = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            Type type = operation.GetType();
+            Delegate? work = type.GetField("_method", Hidden)?.GetValue(operation) as Delegate;
+            if (type.GetField("_args", Hidden)?.GetValue(operation) is DispatcherTimer timer)
+                work = typeof(DispatcherTimer).GetField("Tick", Hidden)?.GetValue(timer) as Delegate ?? work;
+            System.Reflection.MethodInfo? method = work?.Method;
             if (method == null)
                 return " while running " + operation.Priority + " work";
             return " while running " + (method.DeclaringType?.FullName ?? "?") + "." + method.Name;
@@ -247,9 +247,10 @@ internal static partial class HiddenErrorLog
             long now = DateTime.UtcNow.Ticks;
             if (Volatile.Read(ref _probePending) == 1)
             {
-                long waited = now - Interlocked.Read(ref _probeSentTicks);
+                long probe = Interlocked.Read(ref _probeSentTicks);
+                long waited = now - probe;
                 if (waited >= FreezeThreshold && Interlocked.Exchange(ref _stackCapturedForProbe, 1) == 0)
-                    Volatile.Write(ref _frozenStack, CaptureUiStack());
+                    CaptureFrozenStack(probe);
                 if (
                     waited >= StuckThreshold
                     && Volatile.Read(ref _freezeReports) < MaxFreezeReports
@@ -445,51 +446,82 @@ internal static partial class HiddenErrorLog
         }
     }
 
-    private static string CaptureUiStack()
+    private static void CaptureFrozenStack(long probe)
+    {
+        long started = Stopwatch.GetTimestamp();
+        string captured;
+        try
+        {
+            captured = CaptureUiStack(probe);
+        }
+        catch (Exception ex)
+        {
+            captured = "\n  UI thread stack unavailable: " + ex.GetType().Name + " " + ex.Message;
+        }
+        Volatile.Write(ref _frozenStack, captured);
+        if (IsFrozen(probe))
+            return;
+        string late = Interlocked.Exchange(ref _frozenStack, "");
+        if (late.Length > 0)
+            App.Logger.WriteLine(
+                "UiFreeze",
+                "The stack of the last freeze needed " + (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds + " ms and arrived after it ended" + late
+            );
+    }
+
+    private static bool IsFrozen(long probe) => Volatile.Read(ref _probePending) == 1 && Interlocked.Read(ref _probeSentTicks) == probe;
+
+    private static string CaptureUiStack(long probe)
     {
         if (!OperatingSystem.IsWindows() || Interlocked.Increment(ref _stackCaptures) > MaxStackCaptures)
             return "";
 #if !CROSSPLAT
+        return DescribeUiStack(NativeStack.Capture(), probe);
+#else
+        return "";
+#endif
+    }
+
+#if !CROSSPLAT
+    private static string DescribeUiStack(ulong[] frames, long probe)
+    {
         bool wasInside = _inside;
         _inside = true;
-        string native = NativeStack.Capture();
         try
         {
             using Microsoft.Diagnostics.Runtime.DataTarget target = Microsoft.Diagnostics.Runtime.DataTarget.CreateSnapshotAndAttach(Environment.ProcessId);
             using Microsoft.Diagnostics.Runtime.ClrRuntime runtime = target.ClrVersions[0].CreateRuntime();
+            string stack = NativeStack.Describe(frames, address => runtime.GetMethodByInstructionPointer(address)?.Signature);
+            if (!IsFrozen(probe))
+                return stack;
             Microsoft.Diagnostics.Runtime.ClrThread? thread = runtime.Threads.FirstOrDefault(t => t.ManagedThreadId == _uiThreadId);
             if (thread == null)
-                return native + "\n  UI thread stack: not found";
-            System.Text.StringBuilder builder = new("\n  UI thread stack at the freeze:");
-            int frames = 0;
-            foreach (Microsoft.Diagnostics.Runtime.ClrStackFrame frame in thread.EnumerateStackTrace())
+                return stack + "\n  UI thread stack: not found";
+            System.Text.StringBuilder builder = new(stack);
+            if (frames.Length == 0)
             {
-                string? text = frame.Method?.Signature ?? frame.FrameName;
-                if (string.IsNullOrEmpty(text))
-                    continue;
-                builder.Append("\n    at ").Append(text);
-                if (++frames >= 60)
+                builder.Append("\n  UI thread stack at the freeze:");
+                foreach (Microsoft.Diagnostics.Runtime.ClrStackFrame frame in thread.EnumerateStackTrace().Take(60))
                 {
-                    builder.Append("\n    ...");
-                    break;
+                    string? text = frame.Method?.Signature ?? frame.FrameName;
+                    if (!string.IsNullOrEmpty(text))
+                        builder.Append("\n    at ").Append(text);
                 }
             }
             if (thread.CurrentException is { } exception)
                 builder.Append("\n  UI thread is handling ").Append(exception.Type?.Name).Append(": ").Append(exception.Message);
-            return native + builder.ToString();
+            return builder.ToString();
         }
         catch (Exception ex)
         {
-            return native + "\n  UI thread stack unavailable: " + ex.GetType().Name + " " + ex.Message;
+            return NativeStack.Describe(frames, null) + "\n  Managed names unavailable: " + ex.GetType().Name + " " + ex.Message;
         }
         finally
         {
             _inside = wasInside;
         }
-#else
-        return "";
-#endif
     }
+#endif
 
     private static void PaceWatchdog()
     {
@@ -509,9 +541,9 @@ internal static partial class HiddenErrorLog
         string frozenWindow = _activeWindow;
         _activeWindow = DescribeActiveWindow();
         PaceWatchdog();
-        string stack = Interlocked.Exchange(ref _frozenStack, "");
         Volatile.Write(ref _stackCapturedForProbe, 0);
         Volatile.Write(ref _probePending, 0);
+        string stack = Interlocked.Exchange(ref _frozenStack, "");
         bool wasStuck = Interlocked.Exchange(ref _stuckReported, 0) == 1;
         if (waited < FreezeThreshold)
             return;
