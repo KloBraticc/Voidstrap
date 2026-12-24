@@ -8,6 +8,10 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 {
     public partial class AccountsPage : UiPage
     {
+        private const double StackedLinksWidth = 500;
+
+        private const double OutfitTileWidth = 124;
+
         private readonly AccountsViewModel _viewModel;
 
         private readonly PageSidebar _sidebar;
@@ -70,6 +74,26 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             AddMenu.Placement = PlacementMode.Bottom;
             AddMenu.DataContext = _viewModel;
             AddMenu.IsOpen = true;
+        }
+
+        private void ActionsButton_Click(object sender, RoutedEventArgs e)
+        {
+            ActionsMenu.PlacementTarget = ActionsButton;
+            ActionsMenu.Placement = PlacementMode.Bottom;
+            ActionsMenu.DataContext = _viewModel;
+            ActionsMenu.IsOpen = true;
+        }
+
+        private void LinksGrid_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            bool stacked = e.NewSize.Width < StackedLinksWidth;
+            LinksGrid.Rows = stacked ? 0 : 1;
+            LinksGrid.Columns = stacked ? 1 : 0;
+        }
+
+        private void Outfits_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            _viewModel.OutfitColumns = (int)(e.NewSize.Width / OutfitTileWidth);
         }
 
         private void SetSidebarIconsOnly(bool iconsOnly)
