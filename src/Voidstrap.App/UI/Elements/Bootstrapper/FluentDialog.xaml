@@ -15,7 +15,7 @@
         <ScaleTransform x:Name="ContentScale" ScaleX="1" ScaleY="1" />
       </StackPanel.LayoutTransform>
       <Image Width="82" Height="82" Margin="0,0,0,14" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Icon, Mode=OneWay, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
-      <TextBlock HorizontalAlignment="Center" FontSize="16" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Message, Mode=OneWay, Converter={StaticResource StatusLineConverter}}" />
+      <TextBlock x:Name="StatusText" HorizontalAlignment="Center" FontSize="16" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Message, Mode=OneWay, Converter={StaticResource StatusLineConverter}}" />
       <TextBlock x:Name="DetailText" Margin="0,5,0,0" HorizontalAlignment="Center" FontSize="12" IsVisibleChanged="OnDetailVisibleChanged" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Message, Mode=OneWay, Converter={StaticResource StatusLineConverter}, ConverterParameter=rest}">
         <TextBlock.Style>
           <Style TargetType="TextBlock">

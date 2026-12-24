@@ -240,7 +240,7 @@ public partial class Bootstrapper
             _launchCommandLine,
             _launchMode,
             ct,
-            () => SetStatus(string.Format(Strings.Bootstrapper_Status_JoiningGame, gameName ?? "Roblox"))
+            () => SetJoiningStatus(gameName ?? "Roblox")
         );
         if (!string.Equals(rewritten, _launchCommandLine, StringComparison.Ordinal))
         {
@@ -248,6 +248,9 @@ public partial class Bootstrapper
             App.LaunchSettings.RobloxLaunchArgs = rewritten;
         }
     }
+
+    private void SetJoiningStatus(string gameName) =>
+        SetStatus(string.Format(Strings.Bootstrapper_Status_JoiningGame, gameName), joining: true);
 
     private async Task<string?> ShowLaunchGameAsync(CancellationToken ct)
     {
@@ -272,7 +275,7 @@ public partial class Bootstrapper
             if (string.IsNullOrEmpty(name))
                 name = null;
             if (name != null)
-                SetStatus(string.Format(Strings.Bootstrapper_Status_JoiningGame, name));
+                SetJoiningStatus(name);
             if (App.Settings.Prop.LaunchGameIcon && details?.Thumbnail?.ImageUrl is { Length: > 0 } url)
             {
                 BitmapSource? icon = await SafeImaging.FromHttpAsync(url, 256, timeout.Token).ConfigureAwait(false);

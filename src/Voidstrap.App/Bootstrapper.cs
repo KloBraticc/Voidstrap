@@ -14,6 +14,7 @@ using Voidstrap.Integrations;
 using Voidstrap.Platform;
 using Voidstrap.Platform.Linux;
 using Voidstrap.RobloxInterfaces;
+using Voidstrap.UI.Elements.Bootstrapper;
 
 namespace Voidstrap;
 
@@ -356,7 +357,9 @@ public partial class Bootstrapper
         }
     }
 
-    private void SetStatus(string message)
+    private void SetStatus(string message) => SetStatus(message, joining: false);
+
+    private void SetStatus(string message, bool joining)
     {
         if (!string.IsNullOrEmpty(message) && message.Contains("{product}"))
         {
@@ -383,7 +386,10 @@ public partial class Bootstrapper
         InvokeOnDialog(
             delegate
             {
-                Dialog!.Message = message;
+                if (joining && Dialog is FluentDialog fluent)
+                    fluent.ShowJoining(message);
+                else
+                    Dialog!.Message = message;
             }
         );
         PublishLaunchStatus(message);

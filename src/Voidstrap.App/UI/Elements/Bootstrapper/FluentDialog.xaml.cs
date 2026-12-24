@@ -216,13 +216,25 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
 
     private void OnDetailVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
-        if (e.NewValue is not true)
+        if (e.NewValue is true)
+            FadeUp(DetailText);
+    }
+
+    internal void ShowJoining(string message)
+    {
+        if (Message == message)
             return;
+        Message = message;
+        FadeUp(StatusText);
+    }
+
+    private static void FadeUp(TextBlock text)
+    {
         TranslateTransform shift = new(0, 8);
-        DetailText.RenderTransform = shift;
+        text.RenderTransform = shift;
         Duration duration = new(TimeSpan.FromMilliseconds(450));
         CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
-        DetailText.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease });
+        text.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease });
         shift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(8, 0, duration) { EasingFunction = ease });
     }
 
