@@ -18,6 +18,7 @@ public static partial class LinuxWindowInterop
 		private const nint DragEvents = (1 << 2) | (1 << 3) | (1 << 8);
 		private readonly object _sync = new();
 		private readonly nint _display;
+		private readonly nint _window;
 		private readonly nint _frame;
 		private readonly nint _title;
 		private readonly Action<PanelDrag, int, int> _released;
@@ -37,6 +38,7 @@ public static partial class LinuxWindowInterop
 		private PanelDrag(nint display, nint window, Limits limits, Action<PanelDrag, int, int> released)
 		{
 			_display = display;
+			_window = window;
 			_frame = ResolveFrameWindow(display, window);
 			_limits = limits;
 			_released = released;
@@ -46,6 +48,8 @@ public static partial class LinuxWindowInterop
 			_ = XFlush(display);
 			new Thread(Watch) { IsBackground = true, Name = "Panel title drag" }.Start();
 		}
+
+		public bool IsAttachedTo(nint window) => !_disposed && _window == window;
 
 		public void Update(Limits limits)
 		{

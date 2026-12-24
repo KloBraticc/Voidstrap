@@ -738,7 +738,11 @@ public sealed partial class SessionPanelWindow : Window
                     inset, Math.Max(1, pixelWidth - inset - actions), (int)(CaptionHeight * dpi.DpiScaleY),
                     minX, minY, minX + Math.Max(0, UsableWidth(bounds, dpi) - pixelWidth), minY + Math.Max(0, usableHeight - pixelHeight)
                 );
-                _titleDrag ??= LinuxWindowInterop.PanelDrag.Attach(_handle, limits, OnTitleReleased);
+                if (_titleDrag?.IsAttachedTo(_handle) != true)
+                {
+                    _titleDrag?.Dispose();
+                    _titleDrag = LinuxWindowInterop.PanelDrag.Attach(_handle, limits, OnTitleReleased);
+                }
                 _titleDrag?.Update(limits);
             }
         }
@@ -978,9 +982,11 @@ public sealed partial class SessionPanelWindow : Window
             DpiScale dpi = PortableOverlay.Scale(this);
             _x = Math.Clamp((double)(left - UsableLeft(bounds, dpi)) / Math.Max(1, UsableWidth(bounds, dpi) - _lastWidth), 0, 1);
             _y = Math.Clamp((double)(top - bounds.Top - UsableTopOffset(bounds, dpi)) / Math.Max(1, UsableHeight(bounds, dpi) - _lastHeight), 0, 1);
-            _lastLeft = left;
-            _lastTop = top;
             PortableOverlay.ForgetBounds(this);
+            _placed = false;
+            ApplyBounds(bounds);
+            if (_interactive)
+                PortableOverlay.Focus(this);
             SaveLayout();
         }));
     }
