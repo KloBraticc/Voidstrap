@@ -6,11 +6,7 @@ namespace Voidstrap.UI.Elements.About.Pages;
 
 public partial class LicensesPage : UiPage
 {
-    public sealed record Project(string Name, string License, string Url);
-
-    public sealed record Notice(string Title, string Detail, string[] Lines, bool Inventory = false);
-
-    private static readonly Project[] Projects =
+    private static readonly LicenseProject[] Projects =
     [
         new("Voidstrap", "GPL3", "https://github.com/KloBraticc/Voidstrap/blob/main/LICENSE"),
         new("WPF-UI", "MIT", "https://github.com/lepoco/wpfui/blob/main/LICENSE"),
@@ -32,12 +28,12 @@ public partial class LicensesPage : UiPage
         new("Twemoji Mozilla", "CC BY 4.0", "https://github.com/mozilla/twemoji-colr/blob/master/LICENSE.md"),
     ];
 
-    private static Task<List<Notice>>? _notices;
+    private static Task<List<LicenseNotice>>? _notices;
 
     public LicensesPage()
     {
         InitializeComponent();
-        ProjectRows.ItemsSource = Projects;
+        ShowRows(LicenseCaption.Loading);
         Loaded += OnLoaded;
     }
 
@@ -49,18 +45,24 @@ public partial class LicensesPage : UiPage
         try
         {
             _notices ??= Task.Run(ReadNotices);
-            List<Notice> notices = await _notices;
-            NoticeRows.ItemsSource = notices;
-            NoticesCard.Visibility = notices.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            NoticesStatus.Visibility = Visibility.Collapsed;
+            ShowRows([.. AsCard(await _notices)]);
         }
         catch (Exception ex)
         {
             _notices = null;
             App.Logger.WriteException(LOG_IDENT, ex);
-            NoticesStatus.Visibility = Visibility.Collapsed;
-            NoticesFailed.Visibility = Visibility.Visible;
+            ShowRows(LicenseCaption.Failed);
         }
+    }
+
+    private void ShowRows(params object[] notices)
+    {
+        Rows.ItemsSource = new List<object>([LicenseCaption.Title, .. AsCard(Projects), LicenseCaption.Notices, .. notices]);
+    }
+
+    private static IEnumerable<LicenseRow> AsCard(IReadOnlyList<LicenseRow> rows)
+    {
+        return rows.Select((row, index) => row with { First = index == 0, Last = index == rows.Count - 1 });
     }
 
     private void OnProjectClick(object sender, RoutedEventArgs e)
@@ -71,11 +73,11 @@ public partial class LicensesPage : UiPage
 
     private void OnNoticeClick(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.Tag is not Notice notice)
+        if ((sender as FrameworkElement)?.Tag is not LicenseNotice notice)
             return;
         DetailTitle.Text = notice.Inventory ? Strings.About_Licenses_Inventory_Title : notice.Title.Length == 0 ? Strings.Ui_Misc3_ThirdPartyNotices : notice.Title;
         DetailLines.ItemsSource = notice.Lines;
-        ListView.Visibility = Visibility.Collapsed;
+        Rows.Visibility = Visibility.Collapsed;
         DetailView.Visibility = Visibility.Visible;
         if (notice.Lines.Length > 0)
             DetailLines.ScrollIntoView(notice.Lines[0]);
@@ -85,10 +87,10 @@ public partial class LicensesPage : UiPage
     {
         DetailView.Visibility = Visibility.Collapsed;
         DetailLines.ItemsSource = null;
-        ListView.Visibility = Visibility.Visible;
+        Rows.Visibility = Visibility.Visible;
     }
 
-    private static List<Notice> ReadNotices()
+    private static List<LicenseNotice> ReadNotices()
     {
         Stream? compressed = typeof(LicensesPage).Assembly.GetManifestResourceStream("Voidstrap.Licenses.Notices.br");
         using Stream stream = compressed is not null
@@ -100,13 +102,13 @@ public partial class LicensesPage : UiPage
         while (reader.ReadLine() is string line)
             lines.Add(line);
 
-        List<Notice> notices = [];
+        List<LicenseNotice> notices = [];
         int components = lines.FindIndex(line => line.StartsWith("## Components", StringComparison.Ordinal));
         int texts = lines.FindIndex(line => line.StartsWith("## Full license texts", StringComparison.Ordinal));
         if (components >= 0)
         {
             int end = texts > components ? texts : lines.Count;
-            notices.Add(new Notice(string.Empty, string.Empty, [.. lines.GetRange(components + 1, end - components - 1)], true));
+            notices.Add(new LicenseNotice(string.Empty, string.Empty, [.. lines.GetRange(components + 1, end - components - 1)], true));
         }
 
         if (texts < 0)
@@ -125,7 +127,7 @@ public partial class LicensesPage : UiPage
         return notices;
     }
 
-    private static Notice CreateNotice(List<string> lines, int from, int to)
+    private static LicenseNotice CreateNotice(List<string> lines, int from, int to)
     {
         string title = string.Empty;
         string detail = string.Empty;
@@ -150,6 +152,6 @@ public partial class LicensesPage : UiPage
         }
         while (body < to && lines[body].Trim().Length == 0)
             body++;
-        return new Notice(title, detail, [.. lines.GetRange(body, Math.Max(0, to - body))]);
+        return new LicenseNotice(title, detail, [.. lines.GetRange(body, Math.Max(0, to - body))]);
     }
 }

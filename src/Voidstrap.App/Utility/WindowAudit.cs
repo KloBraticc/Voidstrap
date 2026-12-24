@@ -10252,15 +10252,15 @@ internal static class WindowAudit
                 Title = "Voidstrap licenses audit",
             };
             host.Show();
-            System.Windows.Controls.ItemsControl? rows = page.FindName("NoticeRows") as System.Windows.Controls.ItemsControl;
-            bool loaded = PumpUntil(() => rows?.ItemsSource is System.Collections.ICollection { Count: > 0 }, 15000);
-            if (!loaded || rows?.ItemsSource is not IEnumerable<UI.Elements.About.Pages.LicensesPage.Notice> notices)
+            System.Windows.Controls.ItemsControl? rows = page.FindName("Rows") as System.Windows.Controls.ItemsControl;
+            bool loaded = PumpUntil(() => rows?.Items.OfType<LicenseNotice>().Any() == true, 15000);
+            if (!loaded || rows is null)
             {
                 Emit("licenses page audit: FAIL, the notices did not load");
                 return;
             }
-            List<UI.Elements.About.Pages.LicensesPage.Notice> list = notices.ToList();
-            UI.Elements.About.Pages.LicensesPage.Notice largest = list.OrderByDescending(notice => notice.Lines.Length).First();
+            List<LicenseNotice> list = rows.Items.OfType<LicenseNotice>().ToList();
+            LicenseNotice largest = list.OrderByDescending(notice => notice.Lines.Length).First();
             System.Reflection.MethodInfo open = typeof(UI.Elements.About.Pages.LicensesPage).GetMethod(
                 "OnNoticeClick",
                 BindingFlags.NonPublic | BindingFlags.Instance
@@ -10278,8 +10278,8 @@ internal static class WindowAudit
                 lines?.Items.Count == largest.Lines.Length && (page.FindName("DetailView") as UIElement)?.Visibility == Visibility.Visible;
             back.Invoke(page, [null, new RoutedEventArgs()]);
             Pump(120);
-            bool returned = (page.FindName("ListView") as UIElement)?.Visibility == Visibility.Visible;
-            foreach (UI.Elements.About.Pages.LicensesPage.Notice notice in list.Where(notice => notice.Lines.Length == 0).Take(1))
+            bool returned = (page.FindName("Rows") as UIElement)?.Visibility == Visibility.Visible;
+            foreach (LicenseNotice notice in list.Where(notice => notice.Lines.Length == 0).Take(1))
             {
                 open.Invoke(page, [new FrameworkElement { Tag = notice }, new RoutedEventArgs()]);
                 Pump(60);

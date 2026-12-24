@@ -3,6 +3,7 @@
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
             xmlns:resources="clr-namespace:Voidstrap.Resources"
+            xmlns:models="clr-namespace:Voidstrap.Models"
             Title="LicensesPage"
             Scrollable="False">
   <ui:UiPage.Resources>
@@ -14,12 +15,29 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
       <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
+    <Style x:Key="RowCard" TargetType="Border" BasedOn="{StaticResource GroupCard}">
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="BorderThickness" Value="1,0" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding First}" Value="True">
+          <Setter Property="CornerRadius" Value="8,8,0,0" />
+          <Setter Property="Padding" Value="4,4,4,0" />
+          <Setter Property="BorderThickness" Value="1,1,1,0" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding Last}" Value="True">
+          <Setter Property="CornerRadius" Value="0,0,8,8" />
+          <Setter Property="Padding" Value="4,0,4,4" />
+          <Setter Property="BorderThickness" Value="1,0,1,1" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
     <Style x:Key="Divider" TargetType="Border">
       <Setter Property="Height" Value="1" />
       <Setter Property="Margin" Value="10,2" />
       <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
       <Style.Triggers>
-        <DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}">
+        <DataTrigger Binding="{Binding First}" Value="True">
           <Setter Property="Visibility" Value="Collapsed" />
         </DataTrigger>
       </Style.Triggers>
@@ -31,10 +49,30 @@
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     </Style>
-    <Style x:Key="SectionHeader" TargetType="TextBlock">
-      <Setter Property="Margin" Value="2,20,0,8" />
-      <Setter Property="FontSize" Value="14" />
-      <Setter Property="FontWeight" Value="SemiBold" />
+    <Style x:Key="Caption" TargetType="TextBlock">
+      <Setter Property="Margin" Value="2,0,0,8" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding}" Value="{x:Static models:LicenseCaption.Title}">
+          <Setter Property="Margin" Value="0,0,0,16" />
+          <Setter Property="FontSize" Value="24" />
+          <Setter Property="FontWeight" Value="Medium" />
+          <Setter Property="Text" Value="{resources:Loc Menu_About_Licenses}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding}" Value="{x:Static models:LicenseCaption.Notices}">
+          <Setter Property="Margin" Value="2,20,0,8" />
+          <Setter Property="FontSize" Value="14" />
+          <Setter Property="FontWeight" Value="SemiBold" />
+          <Setter Property="Text" Value="{resources:Loc Ui_Misc3_ThirdPartyNotices}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding}" Value="{x:Static models:LicenseCaption.Loading}">
+          <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+          <Setter Property="Text" Value="{resources:Loc Ui_Misc3_LoadingNotices}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding}" Value="{x:Static models:LicenseCaption.Failed}">
+          <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+          <Setter Property="Text" Value="{resources:Loc About_Licenses_NoticesFailed}" />
+        </DataTrigger>
+      </Style.Triggers>
     </Style>
     <Style x:Key="LicenseText" TargetType="TextBlock">
       <Setter Property="FontSize" Value="12" />
@@ -87,64 +125,65 @@
   </ui:UiPage.Resources>
 
   <Grid Margin="0,0,14,14">
-    <ScrollViewer x:Name="ListView" VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="0,0,14,0">
-        <TextBlock FontSize="24" FontWeight="Medium" Text="{resources:Loc Menu_About_Licenses}" />
-
-        <Border Margin="0,16,0,0" Style="{StaticResource GroupCard}">
-          <ItemsControl x:Name="ProjectRows">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <StackPanel>
-                  <Border Style="{StaticResource Divider}" />
-                  <ui:Button Style="{StaticResource RowButton}" Tag="{Binding Url}" ToolTip="{Binding Url}" Click="OnProjectClick">
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-                      <StackPanel>
-                        <TextBlock FontSize="14" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Margin="0,2,0,0" Style="{StaticResource LicenseText}" />
-                      </StackPanel>
-                      <ui:SymbolIcon Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="16" Symbol="Open24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    </Grid>
-                  </ui:Button>
-                </StackPanel>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </Border>
-
-        <TextBlock Style="{StaticResource SectionHeader}" Text="{resources:Loc Ui_Misc3_ThirdPartyNotices}" />
-        <TextBlock x:Name="NoticesStatus" Margin="2,0,0,8" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc3_LoadingNotices}" />
-        <TextBlock x:Name="NoticesFailed" Margin="2,0,0,8" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc About_Licenses_NoticesFailed}" Visibility="Collapsed" />
-        <Border x:Name="NoticesCard" Style="{StaticResource GroupCard}" Visibility="Collapsed">
-          <ItemsControl x:Name="NoticeRows">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <StackPanel>
-                  <Border Style="{StaticResource Divider}" />
-                  <ui:Button Style="{StaticResource RowButton}" Tag="{Binding}" Click="OnNoticeClick">
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-                      <StackPanel>
-                        <TextBlock Style="{StaticResource NoticeTitle}" />
-                        <TextBlock Style="{StaticResource NoticeDetail}" />
-                      </StackPanel>
-                      <ui:SymbolIcon Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="16" Symbol="ChevronRight24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    </Grid>
-                  </ui:Button>
-                </StackPanel>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </Border>
-      </StackPanel>
-    </ScrollViewer>
+    <ItemsControl x:Name="Rows" UseLayoutRounding="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.ScrollUnit="Pixel">
+      <ItemsControl.Resources>
+        <DataTemplate DataType="{x:Type models:LicenseCaption}">
+          <TextBlock Style="{StaticResource Caption}" />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type models:LicenseProject}">
+          <Border Style="{StaticResource RowCard}">
+            <StackPanel>
+              <Border Style="{StaticResource Divider}" />
+              <ui:Button Style="{StaticResource RowButton}" Tag="{Binding Url}" ToolTip="{Binding Url}" Click="OnProjectClick">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock FontSize="14" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Margin="0,2,0,0" Style="{StaticResource LicenseText}" />
+                  </StackPanel>
+                  <ui:SymbolIcon Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="16" Symbol="Open24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </Grid>
+              </ui:Button>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type models:LicenseNotice}">
+          <Border Style="{StaticResource RowCard}">
+            <StackPanel>
+              <Border Style="{StaticResource Divider}" />
+              <ui:Button Style="{StaticResource RowButton}" Tag="{Binding}" Click="OnNoticeClick">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource NoticeTitle}" />
+                    <TextBlock Style="{StaticResource NoticeDetail}" />
+                  </StackPanel>
+                  <ui:SymbolIcon Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="16" Symbol="ChevronRight24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </Grid>
+              </ui:Button>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.Resources>
+      <ItemsControl.Template>
+        <ControlTemplate TargetType="ItemsControl">
+          <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <ItemsPresenter Margin="0,0,14,0" />
+          </ScrollViewer>
+        </ControlTemplate>
+      </ItemsControl.Template>
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <VirtualizingStackPanel />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+    </ItemsControl>
 
     <Grid x:Name="DetailView" Visibility="Collapsed">
       <Grid.RowDefinitions>
