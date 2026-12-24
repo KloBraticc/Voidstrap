@@ -155,6 +155,8 @@ public static class OrcHostsCleanup
 
     private static void FlushDns()
     {
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return;
         try
         {
             using Process? process = Process.Start(

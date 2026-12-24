@@ -115,6 +115,8 @@ internal static partial class AssetWarpLegacyCleanup
 
     private static void FlushDns()
     {
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return;
         try
         {
             using Process? process = Process.Start(new ProcessStartInfo
@@ -135,6 +137,8 @@ internal static partial class AssetWarpLegacyCleanup
 
     private static void RunScheduler(string[] arguments)
     {
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return;
         try
         {
             ProcessStartInfo startInfo = new()
