@@ -3700,6 +3700,12 @@ public partial class SessionDock : Window
             _heartbeat.Tick -= OnHeartbeat;
             _heartbeat = null;
         }
+        if (_cardTimer != null)
+        {
+            _cardTimer.Stop();
+            _cardTimer.Tick -= OnCardFrame;
+            _cardTimer = null;
+        }
         PreviewKeyDown -= OnDockKey;
         PortableOverlay.Release(this);
         SourceInitialized -= OnSourceInitialized;

@@ -1077,6 +1077,11 @@ public sealed partial class SessionPanelWindow : Window
             return;
         SetHostedViewVisible(false);
         StopEntrance();
+        if (_entrance != null)
+        {
+            _entrance.Tick -= OnEntranceTick;
+            _entrance = null;
+        }
         _titleDrag?.Dispose();
         _titleDrag = null;
         _closed = true;
