@@ -245,7 +245,6 @@ internal static class LinuxWindowUpdatePump
 			}
 		}
 
-		// Render requests still run immediately. Only slow the safety timer for unattended panels.
 		private bool IsIdlePanel =>
 			_renderWakeup != null
 			&& Voidstrap.Utility.Platform.UsesLinuxHost
@@ -318,7 +317,7 @@ internal static class LinuxWindowUpdatePump
 				OnRenderWakeupOnDispatcher();
 				return;
 			}
-			// A burst of invalidations needs one dispatcher callback per window.
+			
 			if (!_window.Dispatcher.HasShutdownStarted && Interlocked.Exchange(ref _wakeupQueued, 1) == 0)
 				_window.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(FlushRenderWakeup));
 		}
