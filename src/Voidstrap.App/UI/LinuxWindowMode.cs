@@ -109,7 +109,7 @@ internal static class LinuxWindowMode
 
     public static void ToggleMaximize(Window window)
     {
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost || window.ResizeMode is ResizeMode.NoResize or ResizeMode.CanMinimize)
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || window.ResizeMode is ResizeMode.NoResize or ResizeMode.CanMinimize || window is IBootstrapperDialog)
             return;
         if (IsFullscreen(window))
         {
@@ -264,24 +264,8 @@ internal static class LinuxWindowMode
 #if CROSSPLAT
 		try
 		{
-			if (!System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetWindowHost(window, out System.Windows.Media.ProGPU.ProGpuWpfWindowHost? host)
-				|| host?.SilkWindow?.Native?.Glfw is not { } handle
-				|| handle == 0)
-				return;
-			double scale = GetScale(window);
-			int maxWidth = MaxSizeLimit(window.MaxWidth, scale);
-			int maxHeight = MaxSizeLimit(window.MaxHeight, scale);
-			int minWidth = Math.Min(SizeLimit(window.MinWidth, scale), maxWidth);
-			int minHeight = Math.Min(SizeLimit(window.MinHeight, scale), maxHeight);
-			unsafe
-			{
-				Silk.NET.GLFW.Glfw.GetApi().SetWindowSizeLimits(
-					(Silk.NET.GLFW.WindowHandle*)handle,
-					minWidth,
-					minHeight,
-					maxWidth,
-					maxHeight);
-			}
+			if (System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetWindowHost(window, out System.Windows.Media.ProGPU.ProGpuWpfWindowHost? host) && host is not null)
+				ApplySizeLimits(window, host);
 		}
 		catch (Exception ex)
 		{
@@ -289,6 +273,28 @@ internal static class LinuxWindowMode
 		}
 #endif
     }
+
+#if CROSSPLAT
+	internal static void ApplySizeLimits(Window window, System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (host.SilkWindow?.Native?.Glfw is not { } handle || handle == 0)
+			return;
+		double scale = GetScale(window);
+		int maxWidth = MaxSizeLimit(window.MaxWidth, scale);
+		int maxHeight = MaxSizeLimit(window.MaxHeight, scale);
+		int minWidth = Math.Min(SizeLimit(window.MinWidth, scale), maxWidth);
+		int minHeight = Math.Min(SizeLimit(window.MinHeight, scale), maxHeight);
+		unsafe
+		{
+			Silk.NET.GLFW.Glfw.GetApi().SetWindowSizeLimits(
+				(Silk.NET.GLFW.WindowHandle*)handle,
+				minWidth,
+				minHeight,
+				maxWidth,
+				maxHeight);
+		}
+	}
+#endif
 
     private static int MaxSizeLimit(double value, double scale)
     {

@@ -294,8 +294,9 @@ public static class LinuxSharedGpuDevice
 			macWindow.Closed += OnMacWindowClosed;
 		if (window is System.Windows.Window wpf && !RoundedWindowChrome.IsOverlaySurface(wpf))
 		{
-			LinuxInterfaceScale.PrepareWindow(wpf);
 			LinuxWindowSize.RespectLimits(wpf);
+			LinuxLauncherTile.Prepare(wpf);
+			LinuxInterfaceScale.PrepareWindow(wpf);
 			LinuxTextGuard.PrepareWindow(wpf);
 		}
 		try
@@ -377,7 +378,11 @@ public static class LinuxSharedGpuDevice
 
 		System.Windows.Media.ProGPU.ProGpuWpfWindowHost host = AttachRenderGuard(WithOwnImageContext(new(options)));
 		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+		{
 			LinuxWindowReveal.Prepare(window, host);
+			if (window is System.Windows.Window wpf)
+				LinuxLauncherTile.ApplyLimitsBeforeShow(wpf, host);
+		}
 		return host;
 	}
 
