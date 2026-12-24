@@ -10,6 +10,7 @@
     <string name="matchmaker_signed_in">Signed in to Roblox</string>
     <string name="matchmaker_signed_out">Signed out of Roblox in Voidstrap</string>
     <string name="matchmaker_location_finding">Finding your location…</string>
+    <string name="matchmaker_location_failed">Your location could not be found. Check your connection.</string>
     <string name="matchmaker_location_learning">Location found, learning which datacenters are near you.</string>
     <string name="matchmaker_location">Nearest known datacenter: %1$s, about %2$dms</string>
     <string name="matchmaker_login">Roblox login</string>

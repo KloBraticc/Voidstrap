@@ -114,7 +114,7 @@ final class UpdateSource {
                     apk.delete();
                     download(app, r, apk);
                 }
-            } catch (IOException | RuntimeException e) {
+            } catch (Throwable e) {
                 failure = Crash.describe(e);
             }
             String message = failure;
@@ -146,7 +146,7 @@ final class UpdateSource {
                 Updater.report(Updater.State.INSTALLING, "");
                 Updater.changed(app);
                 store.work.execute(() -> {
-                    String problem = commit(app, apk);
+                    String problem = install(app, apk);
                     store.main.post(() -> {
                         done.run();
                         if (problem != null) {
@@ -172,7 +172,13 @@ final class UpdateSource {
         }
         localBusy = true;
         store.work.execute(() -> {
-            String failure = verify(a.getApplicationContext(), apk, 0);
+            String checked;
+            try {
+                checked = verify(a.getApplicationContext(), apk, 0);
+            } catch (Throwable e) {
+                checked = Crash.describe(e);
+            }
+            String failure = checked;
             store.main.post(() -> {
                 if (failure != null) {
                     localBusy = false;
@@ -203,7 +209,7 @@ final class UpdateSource {
             try {
                 copy(app, uri, apk);
                 failure = verify(app, apk, 0);
-            } catch (IOException | RuntimeException e) {
+            } catch (Throwable e) {
                 failure = Crash.describe(e);
             }
             String result = failure;
@@ -264,12 +270,20 @@ final class UpdateSource {
         Updater.changed(app);
         Ui.say(a, R.string.update_local_ready);
         store.work.execute(() -> {
-            String failure = commit(app, apk);
+            String failure = install(app, apk);
             store.main.post(() -> {
                 localBusy = false;
                 if (failure != null) failLocal(a, failure);
             });
         });
+    }
+
+    private static String install(Context app, File apk) {
+        try {
+            return commit(app, apk);
+        } catch (Throwable e) {
+            return Crash.describe(e);
+        }
     }
 
     private static void failLocal(AppCompatActivity a, String message) {
