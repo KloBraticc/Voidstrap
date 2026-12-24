@@ -8031,6 +8031,18 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Επιλογή εικόνας</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Αλλάζει τον ουρανό στα παιχνίδια που χρησιμοποιούν τον προεπιλεγμένο ουρανό του Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Κλασικό Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Επιλέξτε μία εικόνα για όλες τις πλευρές ή έξι εικόνες με αυτά τα ονόματα: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Επεξεργασία διάταξης</value>
   </data>

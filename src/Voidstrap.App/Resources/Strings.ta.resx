@@ -8031,6 +8031,18 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>படத்தைத் தேர்ந்தெடு</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>ஸ்கைபாக்ஸ்</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Roblox இன் இயல்புநிலை வானத்தைப் பயன்படுத்தும் கேம்களில் வானத்தை மாற்றுகிறது.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>கிளாசிக் Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>எல்லா பக்கங்களுக்கும் ஒரு படம், அல்லது இந்தப் பெயர்கள் கொண்ட ஆறு படங்களைத் தேர்ந்தெடுக்கவும்: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>தளவமைப்பைத் திருத்து</value>
   </data>

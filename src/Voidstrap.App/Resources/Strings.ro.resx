@@ -8338,6 +8338,18 @@ Permiți?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Alege imaginea</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Schimbă cerul în jocurile care folosesc cerul implicit Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox clasic</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Alege o imagine pentru toate laturile sau șase imagini cu aceste nume: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Editează aspectul</value>
   </data>

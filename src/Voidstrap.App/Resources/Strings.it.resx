@@ -8338,6 +8338,18 @@ Consentire?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Scegli immagine</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Cambia il cielo nei giochi che usano il cielo predefinito di Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox classico</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Scegli un'immagine per tutti i lati oppure sei immagini con questi nomi: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Modifica il layout</value>
   </data>

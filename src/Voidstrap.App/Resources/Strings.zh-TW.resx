@@ -8337,6 +8337,18 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>選擇圖片</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>天空盒</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>變更使用 Roblox 預設天空的遊戲中的天空。</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>經典 Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>為所有面選擇一張圖片，或選擇六張以下名稱的圖片：up, down, left, right, front, back。</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>編輯版面</value>
   </data>

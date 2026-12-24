@@ -8337,6 +8337,18 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Изберете изображение</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Променя небето в игрите, които използват стандартното небе на Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Класически Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Изберете едно изображение за всички страни или шест изображения с тези имена: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Редактиране на подредбата</value>
   </data>

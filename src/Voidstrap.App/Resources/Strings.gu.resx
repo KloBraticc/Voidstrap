@@ -8032,6 +8032,18 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>છબી પસંદ કરો</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>સ્કાયબોક્સ</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Robloxનું ડિફૉલ્ટ આકાશ વાપરતી ગેમમાં આકાશ બદલે છે.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>ક્લાસિક Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>બધી બાજુઓ માટે એક છબી અથવા આ નામોવાળી છ છબીઓ પસંદ કરો: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>લેઆઉટ સંપાદિત કરો</value>
   </data>

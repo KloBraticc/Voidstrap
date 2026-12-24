@@ -8031,6 +8031,18 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Elekti bildon</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Ĉielkesto</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Ŝanĝas la ĉielon en ludoj, kiuj uzas la implicitan ĉielon de Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Klasika Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Elektu unu bildon por ĉiuj flankoj aŭ ses bildojn kun ĉi tiuj nomoj: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Redakti aranĝon</value>
   </data>

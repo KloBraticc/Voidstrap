@@ -8032,6 +8032,18 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Изабери слику</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Скајбокс</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Мења небо у играма које користе подразумевано небо Roblox-а.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Класични Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Изаберите једну слику за све стране или шест слика са овим називима: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Измени распоред</value>
   </data>

@@ -8032,6 +8032,18 @@ Voidstrap әрбір файлды орнатпас бұрын оны кітап�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Сурет таңдау</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Аспан жәшігі</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Roblox әдепкі аспанын қолданатын ойындардағы аспанды өзгертеді.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Классикалық Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Барлық жағына бір сурет немесе мына атаулары бар алты сурет таңдаңыз: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Жобалауды өңдеу</value>
   </data>

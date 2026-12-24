@@ -8032,6 +8032,18 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>ເລືອກຮູບ</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>ປ່ຽນທ້ອງຟ້າໃນເກມທີ່ໃຊ້ທ້ອງຟ້າເລີ່ມຕົ້ນຂອງ Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox ຄລາສສິກ</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>ເລືອກຮູບດຽວສຳລັບທຸກດ້ານ ຫຼື ຫົກຮູບທີ່ມີຊື່ເຫຼົ່ານີ້: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>ແກ້ໄຂການຈັດວາງ</value>
   </data>

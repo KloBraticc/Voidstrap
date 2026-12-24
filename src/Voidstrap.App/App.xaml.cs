@@ -127,16 +127,6 @@ public partial class App : Application
 
     public const string RobloxPlayerExeName = "RobloxPlayerBeta.exe";
 
-    internal const string SkyboxCommitApiUrl = "https://api.github.com/repos/KloBraticc/SkyboxPackV2/commits/main";
-
-    internal const string SkyboxRawBaseUrl = "https://raw.githubusercontent.com/KloBraticc/SkyboxPackV2/";
-
-    internal const string SkyboxPackCommitFile = ".commit";
-
-    internal const long SkyboxMaxFaceBytes = 16777216L;
-
-    internal const long SkyboxMinSegmentBytes = 524288L;
-
     internal const int MaxPackageDownloadAttempts = 5;
 
     internal static readonly string[] SkyboxFileNames =

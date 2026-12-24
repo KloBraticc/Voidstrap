@@ -8031,6 +8031,18 @@ Voidstrap لائبریری کے خلاف ہر فائل کو انسٹال کرن�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>تصویر منتخب کریں</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>اسکائی باکس</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>ان گیمز میں آسمان بدلتا ہے جو Roblox کا ڈیفالٹ آسمان استعمال کرتی ہیں۔</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>کلاسک Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>تمام اطراف کے لیے ایک تصویر، یا ان ناموں والی چھ تصاویر منتخب کریں: up, down, left, right, front, back۔</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>لے آؤٹ ترمیم کریں</value>
   </data>

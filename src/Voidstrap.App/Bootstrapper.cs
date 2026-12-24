@@ -30,8 +30,6 @@ public partial class Bootstrapper
 
     internal readonly record struct MatchmakerDispatchTarget(string Target, MatchmakerRewriteOutcome Outcome, string? Error);
 
-    private bool _modSkyPatchApplied;
-
     private const string VersionOwnershipFileName = ".voidstrap-managed";
 
     private const string AppSettingsXml =
@@ -107,8 +105,6 @@ public partial class Bootstrapper
 
     private bool _noConnection;
 
-    private static readonly string PackFolder = Paths.SkyboxPack;
-
     private const long TargetSegmentBytes = 4L * 1024L * 1024L;
 
     private const int MaxSegmentCount = 64;
@@ -133,8 +129,6 @@ public partial class Bootstrapper
 
     private int _segmentPickCount;
 
-    private static readonly HttpClient SkyboxHttpClient = Voidstrap.Utility.VpnHttpClient.Create(TimeSpan.FromMinutes(30L));
-
     private static readonly HttpClient RobloxPackageClient = Voidstrap.Utility.VpnHttpClient.Create(
         Timeout.InfiniteTimeSpan,
         handler =>
@@ -155,18 +149,6 @@ public partial class Bootstrapper
     private readonly SemaphoreSlim _networkRequestSlots;
 
     private string? _packageExtractionDirectory;
-
-    private static readonly Dictionary<string, string> SkyboxPatchFolderMap = new()
-    {
-        { "a564ec8aeef3614e788d02f0090089d8", "a5" },
-        { "7328622d2d509b95dd4dd2c721d1ca8b", "73" },
-        { "a50f6563c50ca4d5dcb255ee5cfab097", "a5" },
-        { "6c94b9385e52d221f0538aadaceead2d", "6c" },
-        { "9244e00ff9fd6cee0bb40a262bb35d31", "92" },
-        { "78cb2e93aee0cdbd79b15a866bc93a54", "78" },
-    };
-
-    private const string SkyboxPatchSha256 = "5e710f0e8ff474aa78b2b472e371cb869268c3e033626dc6bca0d33bae704eeb";
 
     public IBootstrapperDialog? Dialog;
 

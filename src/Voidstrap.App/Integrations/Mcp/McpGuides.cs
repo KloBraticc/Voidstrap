@@ -187,7 +187,7 @@ public static class McpGuides
 		THE LAUNCH PIPELINE
 		Command line flags land in LaunchHandler.ProcessLaunchArgs: installer, settings, watcher, Roblox launch, Bloxshade, quiet.
 		A Roblox launch creates Bootstrapper.Run, which shows the launch dialog, checks the Roblox version, applies modifications in
-		this order: ApplySkyboxModifications, custom font, CursorManager.ApplyOnLaunch, FileModManager.ApplyFromSettings (textures
+		this order: ApplySkyboxAsync, custom font, CursorManager.ApplyOnLaunch, FileModManager.ApplyFromSettings (textures
 		through a shared folder gate), ModAutoFixer.PrepareModSources (converts sky textures), the mods folder enumeration,
 		ModGenerator.RefreshOutdatedAsync, ManagedModStore.ScanEnabledFiles, then a parallel copy of every selected file into the
 		Roblox version folder, FastFlags written to ClientAppSettings.json, and the process start. Sober (Linux) and macOS reuse the

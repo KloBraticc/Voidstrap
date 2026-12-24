@@ -178,6 +178,7 @@ internal static class RobloxAssetCache
                 App.Logger?.WriteLine(LogIdent, "Could not replace cached asset " + entry.Hash + ": " + ex.Message);
             }
         }
+        RobloxCacheIndex.Sync(manifest);
         if (manifest.Count > 0)
         {
             try
@@ -217,7 +218,7 @@ internal static class RobloxAssetCache
                     : Path.GetFileNameWithoutExtension(name))
                 .Where(IsValidHash)
                 .Distinct(StringComparer.OrdinalIgnoreCase);
-        int restored = 0;
+        List<string> restored = [];
         foreach (string hash in hashes)
         {
             try
@@ -233,15 +234,16 @@ internal static class RobloxAssetCache
                 {
                     File.Delete(destination);
                 }
-                restored++;
+                restored.Add(hash);
             }
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LogIdent, "Could not restore cached asset " + hash + ": " + ex.Message);
             }
         }
-        App.Logger?.WriteLine(LogIdent, "Restored " + restored + " cached Roblox assets");
-        return restored;
+        App.Logger?.WriteLine(LogIdent, "Restored " + restored.Count + " cached Roblox assets");
+        RobloxCacheIndex.Sync(restored);
+        return restored.Count;
     }
 
     public static int Reapply(string backupFolder)
@@ -259,7 +261,7 @@ internal static class RobloxAssetCache
         {
             return 0;
         }
-        int applied = 0;
+        List<string> applied = [];
         foreach (string hash in ReadManifest(manifestPath))
         {
             try
@@ -274,20 +276,26 @@ internal static class RobloxAssetCache
                 ClearReadOnly(destination);
                 File.Copy(modded, destination, overwrite: true);
                 SetReadOnly(destination);
-                applied++;
+                applied.Add(hash);
             }
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LogIdent, "Could not reapply cached asset " + hash + ": " + ex.Message);
             }
         }
-        App.Logger?.WriteLine(LogIdent, "Reapplied " + applied + " cached Roblox assets");
-        return applied;
+        App.Logger?.WriteLine(LogIdent, "Reapplied " + applied.Count + " cached Roblox assets");
+        RobloxCacheIndex.Sync(applied);
+        return applied.Count;
     }
 
     public static bool HasBackups(string backupFolder)
     {
         return File.Exists(Path.Combine(backupFolder, ManifestName));
+    }
+
+    public static IEnumerable<string> InstalledHashes(string backupFolder)
+    {
+        return HasBackups(backupFolder) ? ReadManifest(Path.Combine(backupFolder, ManifestName)) : [];
     }
 
     private static IEnumerable<string> ReadManifest(string manifestPath)

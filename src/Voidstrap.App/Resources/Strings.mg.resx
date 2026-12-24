@@ -8026,6 +8026,18 @@ Avelao izany?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Mifidiana sary</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Manova ny lanitra amin'ny lalao mampiasa ny lanitra fototra an'i Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox klasika</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Mifidiana sary iray ho an'ny lafiny rehetra, na sary enina manana ireto anarana ireto: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Hanova ny fandaharana</value>
   </data>

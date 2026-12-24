@@ -1,0 +1,162 @@
+{
+  "Beautfil": {
+    "sky512_bk.tex": "6ceb6ff3796b1d7e5c4cb5e27e5995c2502e03d8",
+    "sky512_dn.tex": "de20f05c84a4cd3077f162f7fbf4a0198ae8a232",
+    "sky512_ft.tex": "50a61dd15d96b6ad8a9fac8dac1e817ff13cd1e3",
+    "sky512_lf.tex": "ebff53e4968d457c51bc835cd63a7f60fe066237",
+    "sky512_rt.tex": "92f5cb1b55dd818ddcd6071f19c30abc48030c73",
+    "sky512_up.tex": "2a088a63c7dc303710687e5acbee16939c4e487f"
+  },
+  "Blue": {
+    "sky512_bk.tex": "4602da6d0f5111e4d53fc7bef154bb133c08ba6f",
+    "sky512_dn.tex": "737e4f8c9c17b15a1d75f2d956c18acfcef9f9ff",
+    "sky512_ft.tex": "8e99c50ff222cc1810b54e970959f952809c8638",
+    "sky512_lf.tex": "0d4495e72c5cd244c22cda5517e7f03f328cbf8c",
+    "sky512_rt.tex": "71b0da28c29a566e416170942193b1afc73c70ea",
+    "sky512_up.tex": "b26a5093b4c45e63d1ef5ede543825f3d27988e1"
+  },
+  "Chill gray": {
+    "sky512_bk.tex": "883f0bfe8f45ab8b99060f76a34ea388eec7fc33",
+    "sky512_dn.tex": "a398d381e4c54cc9895cf16c96a4947270e24488",
+    "sky512_ft.tex": "70cfbc9ede84b62f1a42e3ce09fa98adc86cc1c4",
+    "sky512_lf.tex": "4d821e7cbb1b8cecf046216a76b2275d3b5e03ec",
+    "sky512_rt.tex": "462e9e1aecd17443584faa3a7b9d4b1e3760a06c",
+    "sky512_up.tex": "d33cfef3531c122234b49a3769b7085b32044d4c"
+  },
+  "ChromaKey": {
+    "sky512_bk.tex": "3ae04aef36da77e3e1aaf9f12c5473b9d1416976",
+    "sky512_dn.tex": "3ae04aef36da77e3e1aaf9f12c5473b9d1416976",
+    "sky512_ft.tex": "3ae04aef36da77e3e1aaf9f12c5473b9d1416976",
+    "sky512_lf.tex": "3ae04aef36da77e3e1aaf9f12c5473b9d1416976",
+    "sky512_rt.tex": "3ae04aef36da77e3e1aaf9f12c5473b9d1416976",
+    "sky512_up.tex": "3ae04aef36da77e3e1aaf9f12c5473b9d1416976"
+  },
+  "Default": {
+    "sky512_bk.tex": "3f550614efb325ece92fcb55cff95f103b8a36d5",
+    "sky512_dn.tex": "96fa75c968198bd6216e5a11f9ac86b84690ef9a",
+    "sky512_ft.tex": "bf370f1a4aa1c839379db67896d64e7f9160e2c9",
+    "sky512_lf.tex": "af7f1cde3468c655cccb2257c44a4250f0b2ebb7",
+    "sky512_rt.tex": "a78b9679777af93d7ae38badc132a94bb6641739",
+    "sky512_up.tex": "9c2aae71b75365910f661821dc8f1003f59b084f"
+  },
+  "Light Blue": {
+    "sky512_bk.tex": "8342e5ed817808699ac907ccb0d02ef47fb737bb",
+    "sky512_dn.tex": "44ce0e29f181270131652fef1298c5d9e3955412",
+    "sky512_ft.tex": "30074e09fe53aed6c9a73d1bd6f21d12da4849a6",
+    "sky512_lf.tex": "e32fe18b733eab285763ecc0ec42b0db7763578e",
+    "sky512_rt.tex": "b359ea362d853324679037018df23b882ee16cfc",
+    "sky512_up.tex": "2c3134b6eb612bbf195e9fd8c67d585d0db167fe"
+  },
+  "Light pink": {
+    "sky512_bk.tex": "1dd002edf152233cb714881d026cd39e4ba5736d",
+    "sky512_dn.tex": "8f5df1609cbeeb0be23a54d1075f43394b943fca",
+    "sky512_ft.tex": "fe35cc3dc14d9b7dce36d4948de4e736c58ce217",
+    "sky512_lf.tex": "39afb08b92a4c8cc2a3661de71c91327435027c0",
+    "sky512_rt.tex": "de6b512f159c312b750b1893cc8cdfd303250c71",
+    "sky512_up.tex": "81d28241dd30d91ea272d1ef469e5daf74120446"
+  },
+  "Minesky": {
+    "sky512_bk.tex": "7cd66cf2f1d0f05cc01c25cb578b689549eea80b",
+    "sky512_dn.tex": "d555e4054437c93d7e930ba7cd7fc781b4a813f8",
+    "sky512_ft.tex": "592b2e7d605d9f6a2727ea93d776f72a824e5295",
+    "sky512_lf.tex": "3981a0b2c872dff4d80c80816637ddacfc9e2ecf",
+    "sky512_rt.tex": "c4c1bd2941719c937a30bfeeb294450c5ba91bde",
+    "sky512_up.tex": "0e615a621a26e83033206d43a47cea22eba12cd7"
+  },
+  "NeonSky": {
+    "sky512_bk.tex": "eb74e94dd44c3a0c80f749299a0e963f16e3258b",
+    "sky512_dn.tex": "632b45c0db50de7c2421c53644c582156e229718",
+    "sky512_ft.tex": "b50cfbcec57c0dae5492cb73c5b069929a999369",
+    "sky512_lf.tex": "2cc9c9ae29cf3a3cabb82abd455f0b13f8bfc97a",
+    "sky512_rt.tex": "824158db4ed2a800e02774f6faa2019ac7f31169",
+    "sky512_up.tex": "99f0b5b7e1399b75b23fc3579f7a7f7f5cfaca51"
+  },
+  "NeonSky2": {
+    "sky512_bk.tex": "ce8fcdb429ad23d60a78f7908b54a4ca095a8f28",
+    "sky512_dn.tex": "6ca5a88f0f37123ed45eb6e022aa03783bfa18d4",
+    "sky512_ft.tex": "7ffbc518065af5aef7e08f89c6433838089774f5",
+    "sky512_lf.tex": "d1220f51c81670d32e389ba613684372dd064d98",
+    "sky512_rt.tex": "3df0f9653979797d9bee16b640b1e4d10f7d3a6f",
+    "sky512_up.tex": "cecd172a20cf83fd0b1fd1d7e52963b704a65d3c"
+  },
+  "Pandora": {
+    "sky512_bk.tex": "19feecc4bfd9eff456c6147eef4f988b62f5161a",
+    "sky512_dn.tex": "671f531648a825d1333d2c6b65bd4d58f966221e",
+    "sky512_ft.tex": "817a705bd62611ad1394f9c86a8d5c1f6a64484a",
+    "sky512_lf.tex": "209b2747ec7778cb53d209635f3f81558d92ead5",
+    "sky512_rt.tex": "6f12962a17176d3f368cfec071ac6c85f151ebad",
+    "sky512_up.tex": "b14d7272bcf19cd14fb5c32c4ecb02ad97de46cd"
+  },
+  "PlanetCyan": {
+    "sky512_bk.tex": "6e5a08b44e5b280b2a287ef39a527762052d73bd",
+    "sky512_dn.tex": "d32da53b1fa45b0b0f9a3b97bde6a6d3d0340a35",
+    "sky512_ft.tex": "b164098e00d84352dbf49b01da14778603358d63",
+    "sky512_lf.tex": "cfea748507f1513d79fac620f55d52ed7f669987",
+    "sky512_rt.tex": "74864acbacf78f0b6a2609cda86a3973e99afadb",
+    "sky512_up.tex": "424f5e5c0cc7e58fed9e8c84b30d81f2920bdd34"
+  },
+  "PurpleVoid": {
+    "sky512_bk.tex": "62f5c2ba4277887437ec5db17c636d085b658a3c",
+    "sky512_dn.tex": "3720510c4044448b3e681aba0b34855629db6a2d",
+    "sky512_ft.tex": "6a395d71e2cd6e06a15de9cb7220602c751d775c",
+    "sky512_lf.tex": "33c0ea3ef8b80eca10b1f56f4120520890f7f1c8",
+    "sky512_rt.tex": "7e2c157bab1cff93fa0a9b56cd129eaa23e8a5b6",
+    "sky512_up.tex": "01f5f2d1c81be902362997a0ab3e71455d26da42"
+  },
+  "RemRam": {
+    "sky512_bk.tex": "145192905535f9154396cd6ae2d754891b70ec4f",
+    "sky512_dn.tex": "2558f7dbdaabd2fa1e09cbcdb199300cf24c5cf1",
+    "sky512_ft.tex": "9cdddf024ffb57a90b8f6cb2b1636652c888c3c9",
+    "sky512_lf.tex": "fa9bc3751cb4e9a625165aed9a5b5d5df86fc8e5",
+    "sky512_rt.tex": "09ba86c02f55c69bcc9fe2c30f1f59d65b3c9579",
+    "sky512_up.tex": "843eb6da9c851a47ef4c8ee112a22c48f7cdd4aa"
+  },
+  "Yumeko": {
+    "sky512_bk.tex": "b9ac66059f91f8118f03b70d1399a3c4d9fd4fb1",
+    "sky512_dn.tex": "5b7641e71e735acb88a223dc664cfe7708a8dac0",
+    "sky512_ft.tex": "15cc1cfe20b5293928403e2aacf975de2494a3ca",
+    "sky512_lf.tex": "6aa038f97e0a3309bda995bac7956a9c15f3d54e",
+    "sky512_rt.tex": "3a67a5e60d0bade3ea55a5cec975d8068aef2576",
+    "sky512_up.tex": "f0e08a37610d3bc007fe0da611560117b2b8fc5d"
+  },
+  "grimnight": {
+    "sky512_bk.tex": "d8df955d63099bcba3733fad61ee5391b006a9c6",
+    "sky512_dn.tex": "4b77bbc90227894680ef030b15eeebf2defe3c9e",
+    "sky512_ft.tex": "4adc92506f1cab9f0ea0767f0cc0ba9b9541bdeb",
+    "sky512_lf.tex": "bdb3bc09cdf9563674b451ebd137b591652675ad",
+    "sky512_rt.tex": "125d89271acc6a462bfbc47342f2a1e2fecc81e5",
+    "sky512_up.tex": "6df33e0f5f024e7ed47c64844f589d30a4a9d46b"
+  },
+  "homer uchiha skybox": {
+    "sky512_bk.tex": "c3bb46ca5dd3a85c5f91b5b41b08a9ebf7d31dec",
+    "sky512_dn.tex": "bd4af764ea055dc3ef4f79c329d860847ed2ffb5",
+    "sky512_ft.tex": "48ac617e6b93b69690f0e27e22ce1671a8c68768",
+    "sky512_lf.tex": "7d1eba999a64250ba88cd90aa57a6c1fd97cb4a0",
+    "sky512_rt.tex": "75ccd88e68c7cb1687d4a28247902a3d113f7422",
+    "sky512_up.tex": "36c619229d19925491aa0d0c13ee4e863aaa1f94"
+  },
+  "jungle csgo": {
+    "sky512_bk.tex": "d30fc07ea138139bb5a1178fae72b3fcde049618",
+    "sky512_dn.tex": "494fc2349d595b3861feb2ee64c290bc2d1097e1",
+    "sky512_ft.tex": "5a77ff082afebadc8db0bdf8be5624e2b036a3b7",
+    "sky512_lf.tex": "7a2549ba603c4584715bce06612497d13f28bb95",
+    "sky512_rt.tex": "ae0c8ee55d8f3b1c3710ab728bac1fcae6f78c4b",
+    "sky512_up.tex": "4bb35464110a53fc0bbe27ef4489cb81eda15172"
+  },
+  "sky purple": {
+    "sky512_bk.tex": "a39ed294610bc03d2afc3e0c2932c87c4a0b48f5",
+    "sky512_dn.tex": "76787d2f3a78101d4936f8b38cb891a48b39a3a5",
+    "sky512_ft.tex": "bf14dad52dd2ebe17a8e27110bb5fc3141322006",
+    "sky512_lf.tex": "03a6f285149187602998eb086dffe877129ff183",
+    "sky512_rt.tex": "0f84d6428bf8e322670afbf83bf4a6c3d4588712",
+    "sky512_up.tex": "1916896827736c65a66fa155c0aa529279efce8d"
+  },
+  "sky2006": {
+    "sky512_bk.tex": "9e042e22d748e61c8e125975e002e0985e9a747d",
+    "sky512_dn.tex": "e9281a29a375c7a7d8fa8dd10bc54d76c6cf87e1",
+    "sky512_ft.tex": "c20ed2174d58ecaee198ca1943a78d03c2c15e22",
+    "sky512_lf.tex": "12a95c1251242bcb5afd1571dd56fc67e8ef7e03",
+    "sky512_rt.tex": "ef1c45d47de819d718588db127dff57729b9b35a",
+    "sky512_up.tex": "efff81e1cb7d68f860b870c2aa5f1d67d9a07856"
+  }
+}

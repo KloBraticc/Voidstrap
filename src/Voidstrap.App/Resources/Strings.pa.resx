@@ -8032,6 +8032,18 @@ Voidstrap ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਸਥਾਪਿਤ ਕਰਨ ਤ
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>ਚਿੱਤਰ ਚੁਣੋ</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>ਸਕਾਈਬਾਕਸ</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Roblox ਦਾ ਡਿਫਾਲਟ ਅਸਮਾਨ ਵਰਤਣ ਵਾਲੀਆਂ ਗੇਮਾਂ ਵਿੱਚ ਅਸਮਾਨ ਬਦਲਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>ਕਲਾਸਿਕ Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>ਸਾਰੇ ਪਾਸਿਆਂ ਲਈ ਇੱਕ ਚਿੱਤਰ, ਜਾਂ ਇਹਨਾਂ ਨਾਵਾਂ ਵਾਲੇ ਛੇ ਚਿੱਤਰ ਚੁਣੋ: up, down, left, right, front, back।</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>ਲੇਆਉਟ ਸੋਧੋ</value>
   </data>

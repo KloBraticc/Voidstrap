@@ -8032,6 +8032,18 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>انځور وټاکئ</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>اسکائي بکس</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>په هغو لوبو کې اسمان بدلوي چې د Roblox اصلي اسمان کاروي.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>کلاسیک Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>د ټولو خواوو لپاره یو انځور، یا د دې نومونو شپږ انځورونه وټاکئ: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>بڼه سمول</value>
   </data>

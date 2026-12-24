@@ -1,87 +1,9 @@
 using System.Collections.Concurrent;
-using System.Runtime.CompilerServices;
 
 namespace Voidstrap;
 
 public partial class Bootstrapper
 {
-    private async Task ApplySkyboxModifications(bool allowStoragePatch)
-    {
-        const string LOG_IDENT = "Bootstrapper::ApplyModifications";
-
-        string[] files;
-        if (IsStudioLaunch)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "Skipping skybox (Roblox Studio).");
-        }
-        else if (!App.Settings.Prop.SkyBoxDataSending)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "Skipping skybox (disabled).");
-            try
-            {
-                InlineArray5<string> buffer = default;
-                buffer[0] = Paths.Mods;
-                buffer[1] = "PlatformContent";
-                buffer[2] = "pc";
-                buffer[3] = "textures";
-                buffer[4] = "sky";
-                string path = Path.Combine(buffer);
-                FileModManager.FolderGate.Wait();
-                try
-                {
-                    if (Directory.Exists(path))
-                    {
-                        files = Directory.GetFiles(path, "*.*", SearchOption.AllDirectories);
-                        for (int i = 0; i < files.Length; i++)
-                        {
-                            File.SetAttributes(files[i], FileAttributes.Normal);
-                        }
-                        Directory.Delete(path, recursive: true);
-                    }
-                }
-                finally
-                {
-                    FileModManager.FolderGate.Release();
-                }
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Skybox cleanup failed: " + ex.Message);
-            }
-        }
-        else
-        {
-            try
-            {
-                try
-                {
-                    if (allowStoragePatch)
-                        await ApplySkyboxPatchToRobloxStorageAsync(_cancelTokenSource.Token);
-                }
-                catch (OperationCanceledException) when (_cancelTokenSource.IsCancellationRequested)
-                {
-                    throw;
-                }
-                catch (Exception patchException)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, "Skybox storage patch unavailable: " + patchException.Message);
-                }
-                if (!App.Settings.Prop.SkyboxName.Equals(SkyboxImageConverter.CustomPackName, StringComparison.OrdinalIgnoreCase))
-                    await EnsureSkyboxPackDownloadedAsync(App.Settings.Prop.SkyboxName);
-                await ApplySkyboxAsync(App.Settings.Prop.SkyboxName, Paths.Mods);
-                App.Logger.WriteLine(LOG_IDENT, "Skybox applied: " + App.Settings.Prop.SkyboxName);
-            }
-            catch (OperationCanceledException) when (_cancelTokenSource.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception ex2)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Skybox failed: " + ex2.Message);
-            }
-        }
-    }
-
     private async Task ReportModApplyProgressAsync(
         Func<(int Done, string? Current)> read,
         int total,
@@ -142,7 +64,7 @@ public partial class Bootstrapper
         SetStatus(Strings.Bootstrapper_Status_ApplyingModifications);
         File.Delete(Path.Combine(Paths.Base, "ModManifest.txt"));
         Directory.CreateDirectory(Paths.Mods);
-        await ApplySkyboxModifications(true);
+        await ApplySkyboxAsync();
         _cancelTokenSource.Token.ThrowIfCancellationRequested();
         string installedFontDir = Path.Combine(_latestVersionDirectory, "content", "fonts", "families");
         try
@@ -329,35 +251,8 @@ public partial class Bootstrapper
                     + " mod files that Roblox cannot load from the client folder: app scripts, configs and translations tied to another Roblox version, duplicate copies, and classic terrain and material textures, which Roblox now downloads instead."
             );
         }
-        if (
-            !IsStudioLaunch
-            && !App.Settings.Prop.SkyBoxDataSending
-            && selectedMods.Keys.Any(relative =>
-                relative.StartsWith(ModAutoFixer.SkyFolder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
-            )
-        )
-        {
-            try
-            {
-                _modSkyPatchApplied = true;
-                await ApplySkyboxPatchToRobloxStorageAsync(_cancelTokenSource.Token);
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "A mod replaces the sky, so the skybox storage patch was applied to let Roblox use it."
-                );
-            }
-            catch (OperationCanceledException) when (_cancelTokenSource.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception patchException)
-            {
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "The skybox storage patch for a mod sky is unavailable: " + patchException.Message
-                );
-            }
-        }
+        if (!IsStudioLaunch)
+            SkyboxCachePatch.Update(selectedMods.Keys.Any(SkyboxMod.IsFace));
         List<(string Source, string Relative, string Target)> pendingMods = new(selectedMods.Count);
         foreach ((string relative, string source) in selectedMods)
         {
@@ -694,19 +589,5 @@ public partial class Bootstrapper
     {
         return File.Exists(package.DownloadPath)
             && string.Equals(MD5Hash.FromFile(package.DownloadPath), package.Signature, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static async Task<string> GetLatestCommitShaAsync(CancellationToken ct)
-    {
-        using HttpRequestMessage req = new(HttpMethod.Get, App.SkyboxCommitApiUrl);
-        req.Headers.UserAgent.ParseAdd("SkyboxInstaller");
-        using HttpResponseMessage res = await SkyboxHttpClient.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
-        res.EnsureSuccessStatusCode();
-        using Stream stream = await res.Content.ReadAsStreamAsync(ct);
-        using JsonDocument jsonDocument = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
-        string? sha = jsonDocument.RootElement.GetProperty("sha").GetString();
-        if (sha == null || sha.Length != 40 || !sha.All(Uri.IsHexDigit))
-            throw new InvalidDataException("The skybox version is invalid");
-        return sha;
     }
 }

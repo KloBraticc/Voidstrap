@@ -8032,6 +8032,18 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Agħżel immaġni</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Ibiddel is-sema fil-logħob li juża s-sema awtomatiku ta' Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox klassiku</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Agħżel immaġni waħda għan-naħat kollha, jew sitt immaġnijiet b'dawn l-ismijiet: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Editja t-tqassim</value>
   </data>

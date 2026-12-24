@@ -8337,6 +8337,18 @@
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>اختر صورة</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>السماء</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>يغيّر السماء في الألعاب التي تستخدم سماء Roblox الافتراضية.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox الكلاسيكية</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>اختر صورة واحدة لكل الجوانب، أو ست صور بهذه الأسماء: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>تعديل التنسيق</value>
   </data>

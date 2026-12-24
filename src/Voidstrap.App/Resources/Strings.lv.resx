@@ -8032,6 +8032,18 @@ Vai atļaut?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Izvēlēties attēlu</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Maina debesis spēlēs, kas izmanto Roblox noklusējuma debesis.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Klasiskais Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Izvēlieties vienu attēlu visām pusēm vai sešus attēlus ar šādiem nosaukumiem: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Rediģēt izkārtojumu</value>
   </data>

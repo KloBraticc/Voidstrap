@@ -8031,6 +8031,18 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Интихоби тасвир</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Қуттии осмон</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Осмонро дар бозиҳое, ки осмони пешфарзи Roblox-ро истифода мебаранд, иваз мекунад.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox-и классикӣ</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Барои ҳамаи тарафҳо як тасвир ё шаш тасвирро бо ин номҳо интихоб кунед: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Тарҳбандиро тағйир додан</value>
   </data>

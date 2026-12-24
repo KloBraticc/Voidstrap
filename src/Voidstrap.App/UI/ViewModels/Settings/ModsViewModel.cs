@@ -41,18 +41,6 @@ namespace Voidstrap.UI.ViewModels.Settings;
 
 public partial class ModsViewModel : NotifyPropertyChangedViewModel
 {
-    public class SkyboxPack
-    {
-        public string Name { get; set; } = "";
-
-        public Uri? DownloadUri { get; set; }
-
-        public override string ToString()
-        {
-            return Name;
-        }
-    }
-
     public enum CrosshairShape
     {
         Cross,
@@ -60,8 +48,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         Circle,
         Image,
     }
-
-    private static readonly string RepoRoot = "https://api.github.com/repos/KloBraticc/SkyboxPackV2/contents";
 
     private static readonly HttpClient _http = CreateHttpClient();
     private static readonly SemaphoreSlim PreviewProbeGate = new SemaphoreSlim(8, 8);
@@ -73,39 +59,15 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         return client;
     }
 
-    private SkyboxPack? _selectedSkyboxPack;
-
     private GoogleFontOption? _selectedGoogleFont;
 
     private CancellationTokenSource? _fontManagerCts;
 
     private CancellationTokenSource? _fontPreviewCts;
 
-    private CancellationTokenSource? _skyboxManagerCts;
-
-    private CancellationTokenSource? _skyboxImportCts;
-
     private bool _fontManagerBusy;
 
-    private bool _skyboxManagerBusy;
-
-    private bool _customSkyboxBusy;
-
-    private string _customSkyboxBack = string.Empty;
-
-    private string _customSkyboxDown = string.Empty;
-
-    private string _customSkyboxFront = string.Empty;
-
-    private string _customSkyboxLeft = string.Empty;
-
-    private string _customSkyboxRight = string.Empty;
-
-    private string _customSkyboxUp = string.Empty;
-
     private string _fontManagerStatus = "Loading the font catalog...";
-
-    private string _skyboxManagerStatus = "Loading skyboxes...";
 
     private string _activePreviewFontPath = string.Empty;
 
@@ -660,19 +622,9 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     public ICommand ApplyCursorCodeCommand { get; }
 
-    public ObservableCollection<SkyboxPack> AvailableSkyboxPacks { get; } = new ObservableCollection<SkyboxPack>();
-
     public ObservableCollection<GoogleFontOption> AvailableGoogleFonts { get; private set; } = [];
 
-    public ICommand RefreshSkyboxesCommand { get; }
-
-    public ICommand ChooseSkyboxFaceCommand { get; }
-
-    public ICommand ChooseSingleSkyboxImageCommand { get; }
-
-    public ICommand ApplyCustomSkyboxCommand { get; }
-
-    public ICommand RemoveCustomSkyboxCommand { get; }
+    public ICommand ChooseSkyboxImagesCommand { get; }
 
     public ICommand RefreshGoogleFontsCommand { get; }
 
@@ -681,23 +633,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     public ICommand ChooseLocalFontCommand { get; }
 
     public ICommand RemoveCustomFontCommand { get; }
-
-    public SkyboxPack? SelectedSkyboxPack
-    {
-        get { return _selectedSkyboxPack; }
-        set
-        {
-            if (_selectedSkyboxPack != value)
-            {
-                _selectedSkyboxPack = value;
-                OnPropertyChanged(nameof(SelectedSkyboxPack));
-                if (_selectedSkyboxPack != null)
-                {
-                    App.Settings.Prop.SkyboxName = _selectedSkyboxPack.Name;
-                }
-            }
-        }
-    }
 
     public GoogleFontOption? SelectedGoogleFont
     {
@@ -728,19 +663,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
-    public bool SkyboxManagerBusy
-    {
-        get => _skyboxManagerBusy;
-        private set
-        {
-            if (_skyboxManagerBusy == value)
-                return;
-            _skyboxManagerBusy = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(SkyboxManagerReady));
-        }
-    }
-
     public string FontManagerStatus
     {
         get => _fontManagerStatus;
@@ -753,63 +675,9 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
-        public string SkyboxManagerStatus
-        {
-            get => _skyboxManagerStatus;
-            private set
-            {
-                if (_skyboxManagerStatus == value)
-                    return;
-                _skyboxManagerStatus = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public int SkyboxPreviewVersion { get; private set; }
-
-        private void BumpSkyboxPreviewVersion()
-        {
-            SkyboxPreviewVersion++;
-            OnPropertyChanged(nameof(SkyboxPreviewVersion));
-        }
-
     public bool FontManagerCanApply => !FontManagerBusy && SelectedGoogleFont != null;
 
     public bool FontManagerReady => !FontManagerBusy;
-
-    public bool SkyboxManagerReady => !SkyboxManagerBusy && AvailableSkyboxPacks.Count > 0;
-
-    public bool CustomSkyboxBusy
-    {
-        get => _customSkyboxBusy;
-        private set
-        {
-            if (_customSkyboxBusy == value)
-                return;
-            _customSkyboxBusy = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(CustomSkyboxCanApply));
-            OnPropertyChanged(nameof(CustomSkyboxControlsEnabled));
-        }
-    }
-
-    public bool CustomSkyboxControlsEnabled => !CustomSkyboxBusy;
-
-    public bool CustomSkyboxCanApply => !CustomSkyboxBusy && GetCustomSkyboxSources().Values.All(File.Exists);
-
-    public bool HasCustomSkybox => SkyboxImageConverter.HasCustomPack();
-
-    public string CustomSkyboxBack => GetSkyboxFaceDisplayName(_customSkyboxBack);
-
-    public string CustomSkyboxDown => GetSkyboxFaceDisplayName(_customSkyboxDown);
-
-    public string CustomSkyboxFront => GetSkyboxFaceDisplayName(_customSkyboxFront);
-
-    public string CustomSkyboxLeft => GetSkyboxFaceDisplayName(_customSkyboxLeft);
-
-    public string CustomSkyboxRight => GetSkyboxFaceDisplayName(_customSkyboxRight);
-
-    public string CustomSkyboxUp => GetSkyboxFaceDisplayName(_customSkyboxUp);
 
     public bool HasCustomFont => !string.IsNullOrEmpty(TextFontTask.NewState);
 
@@ -1113,18 +981,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     public EmojiModPresetTask EmojiFontTask { get; } = new EmojiModPresetTask();
 
     public CursorSettingsViewModel CursorSettings { get; } = new CursorSettingsViewModel();
-
-    public bool SkyboxEnabled
-    {
-        get { return App.Settings.Prop.SkyBoxDataSending; }
-        set
-        {
-            if (App.Settings.Prop.SkyBoxDataSending == value)
-                return;
-            App.Settings.Prop.SkyBoxDataSending = value;
-            OnPropertyChanged();
-        }
-    }
 
     public bool HomepageBackgroundOverlayEnabled
     {
@@ -2611,337 +2467,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
-    public async Task LoadSkyboxPacksFromGithub(bool force = false)
-    {
-        CancellationTokenSource cancellation = new();
-        CancellationToken token = cancellation.Token;
-        CancellationTokenSource? previous = Interlocked.Exchange(ref _skyboxManagerCts, cancellation);
-        previous?.Cancel();
-        previous?.Dispose();
-        SkyboxManagerBusy = true;
-        SkyboxManagerStatus = force ? "Refreshing skyboxes..." : "Loading skyboxes...";
-        bool online = false;
-        List<string> names = [];
-        try
-        {
-            using HttpResponseMessage response = await _http.GetAsync(
-                RepoRoot,
-                HttpCompletionOption.ResponseHeadersRead,
-                token
-            );
-            response.EnsureSuccessStatusCode();
-            if (response.Content.Headers.ContentLength is long contentLength && (contentLength <= 0 || contentLength > 2097152))
-                throw new InvalidDataException("The skybox catalog size is invalid");
-            byte[] data = await Voidstrap
-                .Utility.Http.ReadBytesBoundedAsync(response.Content, 2097152, token)
-                .ConfigureAwait(false);
-            if (data.Length == 0 || data.Length > 2097152)
-                throw new InvalidDataException("The skybox catalog size is invalid");
-            JsonElement[] entries = JsonSerializer.Deserialize<JsonElement[]>(data, JsonOptions.Tolerant) ?? [];
-            names = entries
-                .Where(entry => entry.TryGetProperty("type", out JsonElement type) && type.GetString() == "dir")
-                .Select(entry => entry.TryGetProperty("name", out JsonElement name) ? name.GetString() : null)
-                .Where(name => IsSafeSkyboxName(name))
-                .Select(name => name!)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .OrderBy(name => name.Equals("Default", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
-                .ThenBy(name => name, StringComparer.CurrentCultureIgnoreCase)
-                .ToList();
-            online = names.Count > 0;
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            return;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("ModsViewModel::LoadSkyboxes", "Skybox catalog unavailable: " + ex.Message);
-            try
-            {
-                if (Directory.Exists(Paths.SkyboxPack))
-                    names = Directory
-                        .EnumerateDirectories(Paths.SkyboxPack)
-                        .Select(Path.GetFileName)
-                        .Where(IsSafeSkyboxName)
-                        .Select(name => name!)
-                        .ToList();
-            }
-            catch (Exception localEx)
-            {
-                App.Logger.WriteLine("ModsViewModel::LoadSkyboxes", "Could not read saved skyboxes: " + localEx.Message);
-            }
-        }
-        finally
-        {
-            if (ReferenceEquals(_skyboxManagerCts, cancellation))
-            {
-                if (
-                    SkyboxImageConverter.HasCustomPack()
-                    && !names.Contains(SkyboxImageConverter.CustomPackName, StringComparer.OrdinalIgnoreCase)
-                )
-                {
-                    int customIndex = names.FindIndex(name => name.Equals("Default", StringComparison.OrdinalIgnoreCase));
-                    names.Insert(customIndex >= 0 ? customIndex + 1 : 0, SkyboxImageConverter.CustomPackName);
-                }
-                if (!online)
-                {
-                    string saved = App.Settings.Prop.SkyboxName;
-                    if (IsSafeSkyboxName(saved) && !names.Contains(saved, StringComparer.OrdinalIgnoreCase))
-                        names.Add(saved);
-                    if (names.Count == 0)
-                        names.Add("Default");
-                }
-                List<string> resolved = names.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-                RunOnDispatcher(() => ApplySkyboxPacks(resolved, online));
-                Interlocked.CompareExchange(ref _skyboxManagerCts, null, cancellation);
-            }
-            cancellation.Dispose();
-        }
-    }
-
-    private void ApplySkyboxPacks(List<string> names, bool online)
-    {
-        AvailableSkyboxPacks.Clear();
-        foreach (string name in names)
-            AvailableSkyboxPacks.Add(new SkyboxPack { Name = name });
-        SelectedSkyboxPack =
-            AvailableSkyboxPacks.FirstOrDefault(pack => pack.Name.Equals(App.Settings.Prop.SkyboxName, StringComparison.OrdinalIgnoreCase))
-            ?? AvailableSkyboxPacks.FirstOrDefault();
-        SkyboxManagerStatus = online
-            ? AvailableSkyboxPacks.Count.ToString("N0") + " skyboxes ready. The selected pack downloads when Roblox starts."
-            : "Saved choices are ready. Refresh to check for every skybox.";
-        SkyboxManagerBusy = false;
-        OnPropertyChanged(nameof(SkyboxManagerReady));
-        BumpSkyboxPreviewVersion();
-    }
-
-    private static void RunOnDispatcher(Action action)
-    {
-        Dispatcher? dispatcher = System.Windows.Application.Current?.Dispatcher;
-        if (dispatcher is null || dispatcher.CheckAccess() || dispatcher.HasShutdownStarted)
-        {
-            action();
-            return;
-        }
-        dispatcher.Invoke(action);
-    }
-
-    private static bool IsSafeSkyboxName(string? name)
-    {
-        return !string.IsNullOrWhiteSpace(name)
-            && name.Length <= 128
-            && name != "."
-            && name != ".."
-            && name.IndexOfAny([Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar]) < 0;
-    }
-
-    private void ChooseSkyboxFace(string? face)
-    {
-        if (CustomSkyboxBusy || string.IsNullOrWhiteSpace(face))
-            return;
-        string? source = ShowSkyboxImagePicker(string.Format(Strings.Ui_Mods_Skybox_ChooseFace, SkyboxFaceName(face)));
-        if (source == null)
-            return;
-        SetSkyboxFace(face, source);
-    }
-
-    private void ChooseSingleSkyboxImage()
-    {
-        if (CustomSkyboxBusy)
-            return;
-        string? source = ShowSkyboxImagePicker(Strings.Ui_Mods_Skybox_ChooseOneImage);
-        if (source == null)
-            return;
-        _customSkyboxBack = source;
-        _customSkyboxDown = source;
-        _customSkyboxFront = source;
-        _customSkyboxLeft = source;
-        _customSkyboxRight = source;
-        _customSkyboxUp = source;
-        NotifyCustomSkyboxSelectionChanged();
-    }
-
-    private static string? ShowSkyboxImagePicker(string title)
-    {
-        try
-        {
-            Microsoft.Win32.OpenFileDialog dialog = new()
-            {
-                Title = title,
-                CheckFileExists = true,
-                Multiselect = false,
-                Filter =
-                    "Image files|*.png;*.jpg;*.jpeg;*.webp;*.gif;*.bmp;*.tif;*.tiff;*.tga;*.pbm;*.pgm;*.ppm;*.qoi;*.ico;*.heic;*.heif;*.avif;*.jfif;*.dds;*.tex|All files|*.*",
-            };
-            return dialog.ShowDialog() == true ? dialog.FileName : null;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ModsViewModel::SkyboxPicker", ex);
-            Frontend.ShowMessageBox(Strings.Ui_Mods_Skybox_PickerFailed, MessageBoxImage.Hand);
-            return null;
-        }
-    }
-
-    private void SetSkyboxFace(string face, string source)
-    {
-        switch (face)
-        {
-            case "Back":
-                _customSkyboxBack = source;
-                break;
-            case "Down":
-                _customSkyboxDown = source;
-                break;
-            case "Front":
-                _customSkyboxFront = source;
-                break;
-            case "Left":
-                _customSkyboxLeft = source;
-                break;
-            case "Right":
-                _customSkyboxRight = source;
-                break;
-            case "Up":
-                _customSkyboxUp = source;
-                break;
-            default:
-                return;
-        }
-        NotifyCustomSkyboxSelectionChanged();
-    }
-
-    private Dictionary<string, string> GetCustomSkyboxSources()
-    {
-        return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
-            ["sky512_bk.tex"] = _customSkyboxBack,
-            ["sky512_dn.tex"] = _customSkyboxDown,
-            ["sky512_ft.tex"] = _customSkyboxFront,
-            ["sky512_lf.tex"] = _customSkyboxLeft,
-            ["sky512_rt.tex"] = _customSkyboxRight,
-            ["sky512_up.tex"] = _customSkyboxUp,
-        };
-    }
-
-    private async Task ApplyCustomSkyboxAsync()
-    {
-        if (!CustomSkyboxCanApply)
-        {
-            Frontend.ShowMessageBox(Strings.Ui_Mods_Skybox_ChooseAllFaces, MessageBoxImage.Information);
-            return;
-        }
-        CancellationTokenSource cancellation = new();
-        CancellationTokenSource? previous = Interlocked.Exchange(ref _skyboxImportCts, cancellation);
-        previous?.Cancel();
-        previous?.Dispose();
-        CustomSkyboxBusy = true;
-        try
-        {
-            await SkyboxImageConverter.ImportAsync(GetCustomSkyboxSources(), cancellation.Token);
-            if (!ReferenceEquals(_skyboxImportCts, cancellation))
-                return;
-            SkyboxPack? customPack = AvailableSkyboxPacks.FirstOrDefault(pack =>
-                pack.Name.Equals(SkyboxImageConverter.CustomPackName, StringComparison.OrdinalIgnoreCase)
-            );
-            if (customPack == null)
-            {
-                customPack = new SkyboxPack { Name = SkyboxImageConverter.CustomPackName };
-                int defaultIndex = AvailableSkyboxPacks
-                    .ToList()
-                    .FindIndex(pack => pack.Name.Equals("Default", StringComparison.OrdinalIgnoreCase));
-                AvailableSkyboxPacks.Insert(defaultIndex >= 0 ? defaultIndex + 1 : 0, customPack);
-            }
-            SelectedSkyboxPack = customPack;
-            SkyboxEnabled = true;
-            App.Settings.SaveDeferred();
-            App.Logger.WriteLine("ModsViewModel::ApplyCustomSkybox", "Custom skybox saved: " + SkyboxImageConverter.CustomPackDirectory);
-            OnPropertyChanged(nameof(HasCustomSkybox));
-            OnPropertyChanged(nameof(SkyboxManagerReady));
-            BumpSkyboxPreviewVersion();
-        }
-        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ModsViewModel::ApplyCustomSkybox", ex);
-            Frontend.ShowMessageBox(string.Format(Strings.Ui_Mods_Skybox_SaveFailed, ex.Message), MessageBoxImage.Hand);
-        }
-        finally
-        {
-            if (ReferenceEquals(_skyboxImportCts, cancellation))
-            {
-                Interlocked.CompareExchange(ref _skyboxImportCts, null, cancellation);
-                CustomSkyboxBusy = false;
-            }
-            cancellation.Dispose();
-        }
-    }
-
-    private void RemoveCustomSkybox()
-    {
-        if (CustomSkyboxBusy || !HasCustomSkybox)
-            return;
-        if (
-            Frontend.ShowMessageBox(
-                Strings.Ui_Mods_Skybox_RemoveConfirm,
-                MessageBoxImage.Warning,
-                MessageBoxButton.YesNo,
-                MessageBoxResult.No
-            ) != MessageBoxResult.Yes
-        )
-            return;
-        try
-        {
-            SkyboxImageConverter.Remove();
-            SkyboxPack? customPack = AvailableSkyboxPacks.FirstOrDefault(pack =>
-                pack.Name.Equals(SkyboxImageConverter.CustomPackName, StringComparison.OrdinalIgnoreCase)
-            );
-            if (customPack != null)
-                AvailableSkyboxPacks.Remove(customPack);
-            if (App.Settings.Prop.SkyboxName.Equals(SkyboxImageConverter.CustomPackName, StringComparison.OrdinalIgnoreCase))
-                SelectedSkyboxPack =
-                    AvailableSkyboxPacks.FirstOrDefault(pack => pack.Name.Equals("Default", StringComparison.OrdinalIgnoreCase))
-                    ?? AvailableSkyboxPacks.FirstOrDefault();
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(HasCustomSkybox));
-            OnPropertyChanged(nameof(SkyboxManagerReady));
-            BumpSkyboxPreviewVersion();
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("ModsViewModel::RemoveCustomSkybox", ex);
-            Frontend.ShowMessageBox(string.Format(Strings.Ui_Mods_Skybox_RemoveFailed, ex.Message), MessageBoxImage.Hand);
-        }
-    }
-
-    private static string SkyboxFaceName(string face) =>
-        face switch
-        {
-            "Back" => Strings.Menu_FastFlagEditor_Back,
-            "Down" => Strings.Ui_Mods_Down,
-            "Front" => Strings.Ui_Mods_Front,
-            "Left" => Strings.Ui_Mods_Left,
-            "Right" => Strings.Ui_Mods_Right,
-            "Up" => Strings.Ui_Mods_Up,
-            _ => face,
-        };
-
-    private static string GetSkyboxFaceDisplayName(string path)
-    {
-        return string.IsNullOrWhiteSpace(path) ? Strings.Ui_Mods_Skybox_ChooseImage : Path.GetFileName(path);
-    }
-
-    private void NotifyCustomSkyboxSelectionChanged()
-    {
-        OnPropertyChanged(nameof(CustomSkyboxBack));
-        OnPropertyChanged(nameof(CustomSkyboxDown));
-        OnPropertyChanged(nameof(CustomSkyboxFront));
-        OnPropertyChanged(nameof(CustomSkyboxLeft));
-        OnPropertyChanged(nameof(CustomSkyboxRight));
-        OnPropertyChanged(nameof(CustomSkyboxUp));
-        OnPropertyChanged(nameof(CustomSkyboxCanApply));
-    }
-
     private void OpenCompatSettings()
     {
         string executablePath = new RobloxPlayerData().ExecutablePath;
@@ -3216,11 +2741,8 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         ToggleManagedModCommand = new AsyncRelayCommand<ManagedModItem>(ToggleManagedModAsync);
         CopyManagedModIdCommand = new RelayCommand<ManagedModItem>(CopyManagedModId);
         ViewModPackCommand = new AsyncRelayCommand<ManagedModItem>(ViewModPackAsync);
-        RefreshSkyboxesCommand = new AsyncRelayCommand(() => LoadSkyboxPacksFromGithub(true));
-        ChooseSkyboxFaceCommand = new RelayCommand<string>(ChooseSkyboxFace);
-        ChooseSingleSkyboxImageCommand = new RelayCommand(ChooseSingleSkyboxImage);
-        ApplyCustomSkyboxCommand = new AsyncRelayCommand(ApplyCustomSkyboxAsync);
-        RemoveCustomSkyboxCommand = new RelayCommand(RemoveCustomSkybox);
+        ChooseSkyboxImagesCommand = new AsyncRelayCommand(ChooseSkyboxImagesAsync);
+        System.ComponentModel.PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnSkyboxLanguageChanged, string.Empty);
         RefreshGoogleFontsCommand = new AsyncRelayCommand(() => LoadGoogleFontsAsync(true));
         ApplyGoogleFontCommand = new AsyncRelayCommand(ApplyGoogleFontAsync);
         ChooseLocalFontCommand = new AsyncRelayCommand(ChooseLocalFontAsync);
@@ -3359,16 +2881,16 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         long now = Environment.TickCount64;
         if (_catalogsLoadedAt != 0 && now - _catalogsLoadedAt < CatalogRefreshMilliseconds)
         {
-            await LoadManagedModsAsync();
+            await Task.WhenAll(LoadManagedModsAsync(), LoadSkyboxesAsync());
             return;
         }
         _catalogsLoadedAt = now;
-        await Task.WhenAll(LoadModsAsync(), LoadManagedModsAsync(), LoadSkyboxPacksFromGithub(), LoadGoogleFontsAsync());
+        await Task.WhenAll(LoadModsAsync(), LoadManagedModsAsync(), LoadSkyboxesAsync(), LoadGoogleFontsAsync());
     }
 
     public void CancelTransientOperations()
     {
-        if (FontManagerBusy || SkyboxManagerBusy)
+        if (FontManagerBusy)
             _catalogsLoadedAt = 0;
         CancellationTokenSource? explorer = Interlocked.Exchange(ref _explorerCts, null);
         explorer?.Cancel();
@@ -3379,16 +2901,8 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         CancellationTokenSource? fontPreview = Interlocked.Exchange(ref _fontPreviewCts, null);
         fontPreview?.Cancel();
         fontPreview?.Dispose();
-        CancellationTokenSource? skyboxes = Interlocked.Exchange(ref _skyboxManagerCts, null);
-        skyboxes?.Cancel();
-        skyboxes?.Dispose();
-        CancellationTokenSource? skyboxImport = Interlocked.Exchange(ref _skyboxImportCts, null);
-        skyboxImport?.Cancel();
-        skyboxImport?.Dispose();
         CancelDeathSoundConversion();
         FontManagerBusy = false;
-        SkyboxManagerBusy = false;
-        CustomSkyboxBusy = false;
     }
 
     private async Task LoadManagedModsAsync()

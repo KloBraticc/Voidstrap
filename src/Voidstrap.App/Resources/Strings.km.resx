@@ -8032,6 +8032,18 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>ជ្រើសរើសរូបភាព</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>ប្តូរមេឃនៅក្នុងហ្គេមដែលប្រើមេឃលំនាំដើមរបស់ Roblox។</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox បុរាណ</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>ជ្រើសរើសរូបភាពមួយសម្រាប់គ្រប់ជ្រុង ឬរូបភាពប្រាំមួយដែលមានឈ្មោះទាំងនេះ៖ up, down, left, right, front, back។</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>កែសម្រួលប្លង់</value>
   </data>

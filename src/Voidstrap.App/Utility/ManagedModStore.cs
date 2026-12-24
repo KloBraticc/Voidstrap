@@ -358,6 +358,7 @@ internal static class ManagedModStore
         lock (Sync)
         {
             ManagedModScanResult result = new();
+            bool skyboxActive = target == ModInstallTargets.Roblox && SkyboxMod.IsActive;
             HashSet<string> claimed = new(StringComparer.OrdinalIgnoreCase);
             foreach (
                 ManagedModRecord record in LoadCore().Where(record => record.Enabled && record.AppliesTo(target)).OrderByDescending(record => onTop.Contains(record.Id))
@@ -379,6 +380,8 @@ internal static class ManagedModStore
                     {
                         if (ModAutoFixer.IsIgnoredModFile(file.Relative))
                             result.IgnoredSkipped++;
+                        else if (skyboxActive && SkyboxMod.IsFace(file.Relative))
+                            continue;
                         else if (claimed.Add(file.Relative.Replace('\\', '/')))
                             result.Files.Add(file);
                     }

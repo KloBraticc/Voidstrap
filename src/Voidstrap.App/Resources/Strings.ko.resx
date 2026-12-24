@@ -8338,6 +8338,18 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>이미지 선택</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>스카이박스</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Roblox 기본 하늘을 사용하는 게임의 하늘을 바꿉니다.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>클래식 Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>모든 면에 사용할 이미지 한 장을 선택하거나 다음 이름의 이미지 여섯 장을 선택하세요: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>레이아웃 편집</value>
   </data>

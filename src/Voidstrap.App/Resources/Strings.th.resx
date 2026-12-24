@@ -8337,6 +8337,18 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>เลือกรูปภาพ</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>สกายบ็อกซ์</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>เปลี่ยนท้องฟ้าในเกมที่ใช้ท้องฟ้าเริ่มต้นของ Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox คลาสสิก</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>เลือกรูปภาพหนึ่งรูปสำหรับทุกด้าน หรือหกรูปที่มีชื่อเหล่านี้: up, down, left, right, front, back</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>แก้ไขเลย์เอาต์</value>
   </data>

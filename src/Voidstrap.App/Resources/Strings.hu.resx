@@ -8338,6 +8338,18 @@ Engedélyezed?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Kép kiválasztása</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Megváltoztatja az eget azokban a játékokban, amelyek a Roblox alapértelmezett egét használják.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Klasszikus Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Válassz egy képet minden oldalhoz, vagy hat képet ezekkel a nevekkel: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Elrendezés szerkesztése</value>
   </data>

@@ -8027,6 +8027,18 @@ Uyakuvumela?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Khetha isithombe</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>I-skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Ishintsha isibhakabhaka emidlalweni esebenzisa isibhakabhaka esizenzakalelayo se-Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>I-Roblox yakudala</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Khetha isithombe esisodwa sazo zonke izinhlangothi, noma izithombe eziyisithupha ezinalawa magama: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Hlela uhlelo lokumisa</value>
   </data>

@@ -8031,6 +8031,18 @@ Voidstrap ဖိုင်တိုင်းကို ၎င်းကိုမထ
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>ပုံရွေးပါ</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Roblox ၏ မူလကောင်းကင်ကို အသုံးပြုသော ဂိမ်းများတွင် ကောင်းကင်ကို ပြောင်းလဲပေးသည်။</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>ဂန္ထဝင် Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>ဘက်အားလုံးအတွက် ပုံတစ်ပုံ သို့မဟုတ် ဤအမည်များပါသော ပုံခြောက်ပုံကို ရွေးပါ- up, down, left, right, front, back။</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>အစီအစဉ်ကို တည်းဖြတ်သည်</value>
   </data>

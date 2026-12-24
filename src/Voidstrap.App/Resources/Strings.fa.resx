@@ -8337,6 +8337,18 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>انتخاب تصویر</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>آسمان</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>آسمان را در بازی‌هایی که از آسمان پیش‌فرض Roblox استفاده می‌کنند تغییر می‌دهد.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox کلاسیک</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>یک تصویر برای همهٔ سمت‌ها یا شش تصویر با این نام‌ها انتخاب کنید: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>ویرایش چیدمان</value>
   </data>

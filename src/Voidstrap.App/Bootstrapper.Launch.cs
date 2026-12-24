@@ -117,7 +117,7 @@ public partial class Bootstrapper
         try
         {
             if (!_safeMode && RobloxAssetCache.ConsumeStorageCleared())
-                await RestoreStoragePatchesAsync(ct);
+                RestoreStoragePatches();
             if (!_safeMode)
                 await LaunchCustomIntegrations(LOG_IDENT, preLaunch: true, ct);
             if (_launchMode == LaunchMode.Player && !_noConnection)

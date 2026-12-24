@@ -8337,6 +8337,18 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>选择图像</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>天空盒</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>更改使用 Roblox 默认天空的游戏中的天空。</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>经典 Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>为所有面选择一张图像，或选择六张以下名称的图像：up, down, left, right, front, back。</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>编辑布局</value>
   </data>

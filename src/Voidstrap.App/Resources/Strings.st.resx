@@ -8025,6 +8025,18 @@ E lumella?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Kgetha setshwantsho</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>E fetola leholimo lipapaling tse sebelisang leholimo la kamehla la Roblox.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox ya kgale</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Kgetha setshwantsho se le seng bakeng sa mahlakore ohle, kapa ditshwantsho tse tsheletseng tse nang le mabitso ana: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Fetola peele</value>
   </data>

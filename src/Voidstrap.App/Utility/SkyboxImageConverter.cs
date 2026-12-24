@@ -1,25 +1,25 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-
 namespace Voidstrap.Utility;
 
 public static class SkyboxImageConverter
 {
     public const string CustomPackName = "Voidstrap Custom";
 
-    private static readonly string[] FaceFileNames =
-    [
-        "sky512_bk.tex",
-        "sky512_dn.tex",
-        "sky512_ft.tex",
-        "sky512_lf.tex",
-        "sky512_rt.tex",
-        "sky512_up.tex",
-    ];
+    private static readonly Dictionary<string, string> FaceNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["bk"] = "sky512_bk.tex",
+        ["back"] = "sky512_bk.tex",
+        ["dn"] = "sky512_dn.tex",
+        ["down"] = "sky512_dn.tex",
+        ["bottom"] = "sky512_dn.tex",
+        ["ft"] = "sky512_ft.tex",
+        ["front"] = "sky512_ft.tex",
+        ["lf"] = "sky512_lf.tex",
+        ["left"] = "sky512_lf.tex",
+        ["rt"] = "sky512_rt.tex",
+        ["right"] = "sky512_rt.tex",
+        ["up"] = "sky512_up.tex",
+        ["top"] = "sky512_up.tex",
+    };
 
     private const long MaximumInputBytes = 67108864L;
 
@@ -27,7 +27,7 @@ public static class SkyboxImageConverter
 
     private const int MaximumDimension = 16384;
 
-    private const int FaceSize = 512;
+    private const int FaceSize = 1024;
 
     public static string CustomPackDirectory => Paths.CustomSkybox;
 
@@ -40,7 +40,7 @@ public static class SkyboxImageConverter
     {
         try
         {
-            return FaceFileNames.All(name => IsValidFaceFile(Path.Combine(directory, name)));
+            return App.SkyboxFileNames.All(name => IsValidFaceFile(Path.Combine(directory, name)));
         }
         catch
         {
@@ -69,6 +69,26 @@ public static class SkyboxImageConverter
             && (long)width * height <= MaximumPixels;
     }
 
+    public static IReadOnlyDictionary<string, string>? MatchFaces(IReadOnlyList<string> files)
+    {
+        if (files.Count == 1)
+            return App.SkyboxFileNames.ToDictionary(face => face, _ => files[0]);
+        Dictionary<string, string> matched = new(StringComparer.OrdinalIgnoreCase);
+        foreach (string file in files)
+        {
+            if (FindFace(Path.GetFileNameWithoutExtension(file)) is not { } face || !matched.TryAdd(face, file))
+                return null;
+        }
+        return matched.Count == App.SkyboxFileNames.Length ? matched : null;
+    }
+
+    private static string? FindFace(string name)
+    {
+        string? word = Regex.Split(name, "[^A-Za-z]+").LastOrDefault(FaceNames.ContainsKey)
+            ?? FaceNames.Keys.OrderByDescending(key => key.Length).FirstOrDefault(key => name.EndsWith(key, StringComparison.OrdinalIgnoreCase));
+        return word == null ? null : FaceNames[word];
+    }
+
     public static Task ImportAsync(IReadOnlyDictionary<string, string> sourceFiles, CancellationToken token)
     {
         return Task.Run(() => Import(sourceFiles, token), token);
@@ -85,19 +105,17 @@ public static class SkyboxImageConverter
     private static void Import(IReadOnlyDictionary<string, string> sourceFiles, CancellationToken token)
     {
         if (
-            sourceFiles.Count != FaceFileNames.Length
-            || FaceFileNames.Any(name => !sourceFiles.TryGetValue(name, out string? source) || string.IsNullOrWhiteSpace(source))
+            sourceFiles.Count != App.SkyboxFileNames.Length
+            || App.SkyboxFileNames.Any(name => !sourceFiles.TryGetValue(name, out string? source) || string.IsNullOrWhiteSpace(source))
         )
             throw new InvalidDataException("Choose an image for every skybox face");
 
-        string operationId = Guid.NewGuid().ToString("N");
-        string stagingDirectory = CustomPackDirectory + ".new." + operationId;
-        string backupDirectory = CustomPackDirectory + ".backup." + operationId;
+        string stagingDirectory = CustomPackDirectory + ".new." + Guid.NewGuid().ToString("N");
         Dictionary<string, byte[]> converted = new(StringComparer.OrdinalIgnoreCase);
         try
         {
             Directory.CreateDirectory(stagingDirectory);
-            foreach (string faceName in FaceFileNames)
+            foreach (string faceName in App.SkyboxFileNames)
             {
                 token.ThrowIfCancellationRequested();
                 string sourcePath = Path.GetFullPath(sourceFiles[faceName]);
@@ -110,24 +128,31 @@ public static class SkyboxImageConverter
             }
             if (!IsValidPackDirectory(stagingDirectory))
                 throw new InvalidDataException("The custom skybox could not be completed");
-            if (Directory.Exists(CustomPackDirectory))
-                Directory.Move(CustomPackDirectory, backupDirectory);
-            Directory.Move(stagingDirectory, CustomPackDirectory);
-            TryDeleteDirectory(backupDirectory);
-        }
-        catch
-        {
-            if (!Directory.Exists(CustomPackDirectory) && Directory.Exists(backupDirectory))
-                Directory.Move(backupDirectory, CustomPackDirectory);
-            throw;
+            ReplaceDirectory(stagingDirectory, CustomPackDirectory);
         }
         finally
         {
             TryDeleteDirectory(stagingDirectory);
-            if (Directory.Exists(CustomPackDirectory))
-                TryDeleteDirectory(backupDirectory);
             converted.Clear();
         }
+    }
+
+    internal static void ReplaceDirectory(string source, string destination)
+    {
+        string backup = destination + ".backup." + Guid.NewGuid().ToString("N");
+        if (Directory.Exists(destination))
+            Directory.Move(destination, backup);
+        try
+        {
+            Directory.Move(source, destination);
+        }
+        catch
+        {
+            if (Directory.Exists(backup))
+                Directory.Move(backup, destination);
+            throw;
+        }
+        TryDeleteDirectory(backup);
     }
 
     private static byte[] ConvertImage(string sourcePath, CancellationToken token)
@@ -246,7 +271,7 @@ public static class SkyboxImageConverter
             File.SetAttributes(file, FileAttributes.Normal);
     }
 
-    private static void TryDeleteDirectory(string directory)
+    internal static void TryDeleteDirectory(string directory)
     {
         try
         {

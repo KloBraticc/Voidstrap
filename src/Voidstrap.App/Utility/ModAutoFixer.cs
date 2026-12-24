@@ -194,7 +194,7 @@ internal static class ModAutoFixer
         return Directory.Exists(current) ? current : null;
     }
 
-    private static bool NeedsSkyConversion(string path)
+    internal static bool NeedsSkyConversion(string path)
     {
         FileInfo info = new(path);
         if (info.Length < 8 || info.Length > MaxSkyFaceBytes)

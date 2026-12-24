@@ -8106,6 +8106,30 @@ namespace Voidstrap.Resources {
             }
         }
 
+        public static string Ui_Mods_Skybox_Title {
+            get {
+                return ResourceManager.GetString("Ui.Mods.Skybox.Title", resourceCulture);
+            }
+        }
+
+        public static string Ui_Mods_Skybox_Description {
+            get {
+                return ResourceManager.GetString("Ui.Mods.Skybox.Description", resourceCulture);
+            }
+        }
+
+        public static string Ui_Mods_Skybox_Classic {
+            get {
+                return ResourceManager.GetString("Ui.Mods.Skybox.Classic", resourceCulture);
+            }
+        }
+
+        public static string Ui_Mods_Skybox_PickHelp {
+            get {
+                return ResourceManager.GetString("Ui.Mods.Skybox.PickHelp", resourceCulture);
+            }
+        }
+
         public static string Ui_VoidEdit_AlphaNotice {
             get {
                 return ResourceManager.GetString("Ui.VoidEdit.AlphaNotice", resourceCulture);

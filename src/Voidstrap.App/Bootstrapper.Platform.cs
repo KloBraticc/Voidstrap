@@ -56,19 +56,6 @@ public partial class Bootstrapper
         SetStatus(Strings.Bootstrapper_Status_ApplyingModifications);
         Directory.CreateDirectory(Paths.Mods);
 
-        try
-        {
-            await ApplySkyboxModifications(false);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(logIdent, "Skybox could not be applied: " + ex.Message);
-        }
-
         RepairFlattenedModNames();
         RepairModRootCase();
         try
@@ -110,18 +97,7 @@ public partial class Bootstrapper
         SetStatus(Strings.Bootstrapper_Status_ApplyingModifications);
         Directory.CreateDirectory(Paths.Mods);
 
-        try
-        {
-            await ApplySkyboxModifications(false);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(logIdent, "Skybox could not be applied: " + ex.Message);
-        }
+        await ApplySkyboxAsync();
 
         try
         {
@@ -138,6 +114,7 @@ public partial class Bootstrapper
 
         if (!ModsAllowedForThisLaunch())
         {
+            SkyboxCachePatch.Update(false);
             App.Logger.WriteLine(
                 logIdent,
                 $"Mods are set to {App.Settings.Prop.ModApplyTarget}, so this Sober launch runs unmodded. Mod files are kept on disk."
@@ -171,6 +148,8 @@ public partial class Bootstrapper
         }
 
         FileModManager.ApplyFromSettings(client?.ClientDirectory, client?.VersionGuid);
+        if (!IsStudioLaunch)
+            SkyboxCachePatch.Update(SkyboxMod.IsSkyReplaced());
         if (client is not { } tree)
         {
             return;
@@ -219,18 +198,7 @@ public partial class Bootstrapper
         SetStatus(Strings.Bootstrapper_Status_ApplyingModifications);
         Directory.CreateDirectory(Paths.Mods);
 
-        try
-        {
-            await ApplySkyboxModifications(false);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(logIdent, "Skybox could not be applied: " + ex.Message);
-        }
+        await ApplySkyboxAsync();
 
         try
         {
@@ -244,6 +212,7 @@ public partial class Bootstrapper
         if (!ModsAllowedForThisLaunch())
         {
             MacModSync.Apply(resources, new Dictionary<string, string>());
+            SkyboxCachePatch.Update(false);
             App.Logger.WriteLine(
                 logIdent,
                 $"Mods are set to {App.Settings.Prop.ModApplyTarget}, so this launch runs unmodded. Mod files are kept on disk."
@@ -263,6 +232,8 @@ public partial class Bootstrapper
         }
 
         FileModManager.ApplyFromSettings(resources, MacVersionGuid(robloxVersion));
+        if (!IsStudioLaunch)
+            SkyboxCachePatch.Update(SkyboxMod.IsSkyReplaced());
         try
         {
             ModAutoFixer.PrepareModSources(resources);

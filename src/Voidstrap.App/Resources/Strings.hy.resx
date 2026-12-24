@@ -8032,6 +8032,18 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Ընտրել պատկեր</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Փոխում է երկինքը այն խաղերում, որոնք օգտագործում են Roblox-ի լռելյայն երկինքը։</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Դասական Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Ընտրեք մեկ պատկեր բոլոր կողմերի համար կամ վեց պատկեր այս անուններով՝ up, down, left, right, front, back։</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Դասավորության խմբագրում</value>
   </data>

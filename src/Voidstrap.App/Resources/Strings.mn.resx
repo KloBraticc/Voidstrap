@@ -8032,6 +8032,18 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Зураг сонгох</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Roblox-ийн үндсэн тэнгэрийг ашигладаг тоглоомуудын тэнгэрийг өөрчилнө.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Сонгодог Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Бүх талд нэг зураг эсвэл дараах нэртэй зургаан зураг сонгоно уу: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Байрлалыг засах</value>
   </data>

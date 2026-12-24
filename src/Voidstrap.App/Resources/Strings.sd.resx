@@ -8032,6 +8032,18 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>تصوير چونڊيو</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>اسڪائي باڪس</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>انهن راندين ۾ آسمان بدلائي ٿو جيڪي Roblox جو ڊفالٽ آسمان استعمال ڪن ٿيون.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>ڪلاسڪ Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>سڀني پاسن لاءِ هڪ تصوير، يا انهن نالن واريون ڇهه تصويرون چونڊيو: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>ترتيب سنواريو</value>
   </data>

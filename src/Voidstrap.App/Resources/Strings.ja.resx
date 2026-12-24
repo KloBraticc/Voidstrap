@@ -8338,6 +8338,18 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>画像を選択</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>スカイボックス</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Roblox の標準の空を使うゲームの空を変更します。</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>クラシック Roblox</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>すべての面に使う画像を 1 枚、または次の名前の画像を 6 枚選択してください: up, down, left, right, front, back。</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>レイアウトを編集</value>
   </data>

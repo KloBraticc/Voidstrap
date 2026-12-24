@@ -8031,6 +8031,18 @@ Baimendu al duzu?</value>
   <data name="Ui.Mods.Skybox.ChooseImage" xml:space="preserve">
     <value>Aukeratu irudia</value>
   </data>
+  <data name="Ui.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skyboxa</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Description" xml:space="preserve">
+    <value>Zerua aldatzen du Robloxen zeru lehenetsia erabiltzen duten jokoetan.</value>
+  </data>
+  <data name="Ui.Mods.Skybox.Classic" xml:space="preserve">
+    <value>Roblox klasikoa</value>
+  </data>
+  <data name="Ui.Mods.Skybox.PickHelp" xml:space="preserve">
+    <value>Aukeratu irudi bat alde guztietarako, edo izen hauek dituzten sei irudi: up, down, left, right, front, back.</value>
+  </data>
   <data name="Ui.Home.EditLayout" xml:space="preserve">
     <value>Diseinua editatu</value>
   </data>
