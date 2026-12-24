@@ -118,7 +118,7 @@ pub fn decode_reader(input: impl Read, sink: &mut dyn Sink) -> Result<(), Error>
         if method == 0 {
             let mut left = csize;
             while left > 0 {
-                let n = (left as usize).min(out.len());
+                let n = left.min(out.len() as u64) as usize;
                 exact(&mut r, &mut out[..n])?;
                 hash.update(&out[..n]);
                 if !directory {
