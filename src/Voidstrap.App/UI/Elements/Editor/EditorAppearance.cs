@@ -164,7 +164,7 @@ internal static class EditorFileIcons
         {
             ".ts" or ".tsx" => (SymbolRegular.Code24, Color.FromRgb(0x3B, 0x9B, 0xEB)),
             ".js" or ".mjs" or ".jsx" => (SymbolRegular.Code24, Color.FromRgb(0xE8, 0xD4, 0x4D)),
-            ".json" => (SymbolRegular.BracesVariable24, Color.FromRgb(0xE2, 0xB9, 0x4B)),
+            ".json" => (SymbolRegular.Settings24, Color.FromRgb(0xE2, 0xB9, 0x4B)),
             ".xml" or ".xaml" or ".html" or ".htm" => (SymbolRegular.Code24, Color.FromRgb(0xE3, 0x7B, 0x4A)),
             ".css" => (SymbolRegular.Color24, Color.FromRgb(0x56, 0x9C, 0xD6)),
             ".md" or ".txt" => (SymbolRegular.DocumentText24, Color.FromRgb(0x9C, 0xC4, 0xE4)),

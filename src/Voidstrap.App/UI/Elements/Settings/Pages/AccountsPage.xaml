@@ -204,7 +204,7 @@
         </ItemsControl.ItemTemplate>
       </ListBox>
       <StackPanel x:Name="SidebarFooter" Grid.Row="4" Margin="0,8,0,0">
-        <ui:Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Appearance="Transparent" Icon="CheckmarkCircle24" Content="{resources:Loc Accounts_CheckAll}" Command="{Binding CheckAllCommand}" />
+        <ui:Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Appearance="Transparent" Icon="ShieldCheckmark24" Content="{resources:Loc Accounts_CheckAll}" Command="{Binding CheckAllCommand}" />
         <ui:Button Margin="0,2,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Appearance="Transparent" Icon="SignOut24" Content="{resources:Loc Accounts_SignOut}" Command="{Binding SignOutCommand}" IsEnabled="{Binding CanSwitch}" />
       </StackPanel>
       <Border x:Name="SidebarResizer" Grid.Row="0" Grid.RowSpan="5" Width="8" Margin="0,0,-4,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" Panel.ZIndex="50" ToolTip="{resources:Loc Ui_Main_ResizeSidebar}" MouseLeftButtonDown="SidebarResizer_MouseLeftButtonDown" MouseMove="SidebarResizer_MouseMove" MouseLeftButtonUp="SidebarResizer_MouseLeftButtonUp" />
