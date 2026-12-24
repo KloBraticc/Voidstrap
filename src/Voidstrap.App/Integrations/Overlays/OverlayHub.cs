@@ -89,6 +89,7 @@ namespace Voidstrap.Integrations.Overlays
         internal static void SetCompositorLive(bool live)
         {
             _compositorLive = live;
+            MemoryManager.SetOverlayActive(live);
             RefreshCrosshair();
         }
 

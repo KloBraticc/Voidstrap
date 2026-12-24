@@ -70,6 +70,7 @@ namespace Voidstrap.Utility
         private const int StartupDelayMs = 20000;
 
         private static readonly object _sync = new();
+        private static readonly object _speedSync = new();
         private static volatile MemoryTier _currentTier = MemoryTier.Active;
         private static bool _bgModeSet;
 
@@ -78,6 +79,7 @@ namespace Voidstrap.Utility
         private static Task? _escalationTask;
         private static Task? _loopTask;
         private static int _gameplayActive;
+        private static int _overlayActive;
         private static bool _efficiencyModeSet;
         private static bool _lowPrioritySet;
         private static bool _lowMemoryPrioritySet;
@@ -122,10 +124,7 @@ namespace Voidstrap.Utility
             Wait(escalationTask);
             loopCts?.Dispose();
             escalationCts?.Dispose();
-            SetEfficiencyMode(false);
-            SetLowMemoryPriority(false);
-            EndBackgroundMode();
-            SetLowPriority(false);
+            RestoreFullSpeed();
             _currentTier = MemoryTier.Active;
         }
 
@@ -133,21 +132,30 @@ namespace Voidstrap.Utility
         {
             Volatile.Write(ref _windowActive, 1);
             CancelEscalation();
-
-            SetEfficiencyMode(false);
-            SetLowMemoryPriority(false);
-
-            if (_bgModeSet)
-            {
-                EndBackgroundMode();
-            }
-
-            SetLowPriority(false);
-
-            if (_currentTier == MemoryTier.Active)
-                return;
-
+            RestoreFullSpeed();
             _currentTier = MemoryTier.Active;
+        }
+
+        public static void SetOverlayActive(bool active)
+        {
+            Volatile.Write(ref _overlayActive, active ? 1 : 0);
+            if (active)
+                RestoreFullSpeed();
+            else if (Volatile.Read(ref _gameplayActive) != 0 && !IsAppForeground())
+                EnterQuietMode();
+            else
+                ApplyTier(_currentTier);
+        }
+
+        private static void RestoreFullSpeed()
+        {
+            lock (_speedSync)
+            {
+                SetEfficiencyMode(false);
+                SetLowMemoryPriority(false);
+                EndBackgroundMode();
+                SetLowPriority(false);
+            }
         }
 
         public static void SetGameplayActive(bool active)
@@ -167,10 +175,14 @@ namespace Voidstrap.Utility
         private static void EnterQuietMode()
         {
             CancelEscalation();
-            EndBackgroundMode();
-            SetLowPriority(true);
-            SetLowMemoryPriority(true);
-            SetEfficiencyMode(true);
+            lock (_speedSync)
+            {
+                EndBackgroundMode();
+                bool quiet = Volatile.Read(ref _overlayActive) == 0;
+                SetLowPriority(quiet);
+                SetLowMemoryPriority(quiet);
+                SetEfficiencyMode(quiet);
+            }
             TryTrimImageCache(0L);
             if (_currentTier != MemoryTier.Deep)
             {
@@ -282,15 +294,23 @@ namespace Voidstrap.Utility
 
         private static void BeginBackgroundMode()
         {
-            if (_bgModeSet || !Platform.IsWindows || Volatile.Read(ref _gameplayActive) != 0)
-                return;
-            try
+            lock (_speedSync)
             {
-                using Process self = Process.GetCurrentProcess();
-                _bgModeSet = SetPriorityClass(self.Handle, PROCESS_MODE_BACKGROUND_BEGIN);
-            }
-            catch
-            {
+                if (
+                    _bgModeSet
+                    || !Platform.IsWindows
+                    || Volatile.Read(ref _gameplayActive) != 0
+                    || Volatile.Read(ref _overlayActive) != 0
+                )
+                    return;
+                try
+                {
+                    using Process self = Process.GetCurrentProcess();
+                    _bgModeSet = SetPriorityClass(self.Handle, PROCESS_MODE_BACKGROUND_BEGIN);
+                }
+                catch
+                {
+                }
             }
         }
 
