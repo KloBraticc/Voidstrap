@@ -5973,18 +5973,6 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>ಇನ್ಸ್ಟಂಟ್ ರಿಪ್ಲೇ ಬಫರ್ನಲ್ಲಿ ಎಷ್ಟು ಸೆಕೆಂಡ್ಗಳ ಗೇಮ್ಪ್ಲೇ ಇರಿಸಿಕೊಳ್ಳಬೇಕು.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 ಸೆ</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 ಸೆ</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 ಸೆ</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 ಸೆ</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>ಆಟದ ಪ್ರಾರಂಭದಲ್ಲಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
     <value>ವೀಡಿಯೊ ಗುಣಮಟ್ಟ</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ಹಾರ್ಡ್ವೇರ್ GPU ಎನ್ಕೋಡರ್ ಬಳಸಿದ ಬಿಟ್ರೇಟ್ ಪೂರ್ವನಿಗದಿ.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>ಕಡಿಮೆ (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>ಮಧ್ಯಮ (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>ಅಧಿಕ (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>ಅಲ್ಟ್ರಾ (50 Mbps)</value>
+    <value>ಹೆಚ್ಚಿನ ಗುಣಮಟ್ಟವು ಹೆಚ್ಚು ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತದೆ ಆದರೆ ದೊಡ್ಡ ಫೈಲ್ಗಳನ್ನು ಮಾಡುತ್ತದೆ.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>ಕಡಿಮೆ</value>
@@ -6093,9 +6069,6 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>ಗುಣಮಟ್ಟ, ರೆಸಲ್ಯೂಶನ್ &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>ಹಾರ್ಡ್ವೇರ್ GPU ಎನ್ಕೋಡಿಂಗ್ ಶೂನ್ಯ ಆಟದ ಫ್ರೇಮ್ ಪ್ರಭಾವದೊಂದಿಗೆ ಅಸಮಕಾಲಿಕವಾಗಿ ಚಲಿಸುತ್ತದೆ.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>ಸೂಚಕಗಳು ಮತ್ತು ಆಡಿಯೋ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>ಬಾಕ್ಸ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಟಾಗಲ್ ಮಾಡಲು ಅಥವಾ ಕ್ಲಿಪ್ ಅನ್ನು ಉಳಿಸಲು ಕೀ ಸಂಯೋಜನೆಯನ್ನು ಒತ್ತಿರಿ.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift ಅನ್ನು ಸೇರಿಸಿ ಅಥವಾ F1 ರಿಂದ F12 ಗೆ ಫಂಕ್ಷನ್ ಕೀಯನ್ನು ಬಳಸಿ.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>ಕೀಲಿಗಳನ್ನು ಒತ್ತಿ...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>ಮುಚ್ಚಿ</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>ಪ್ರಾರಂಭಿಸಿ</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>ಅಂತ್ಯ</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>ನಕಲು ಎಂದು ಉಳಿಸಿ</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ಉಳಿಸಲಾಗಿದೆ</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>ಐಡಲ್</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>ಮೋಡ್ಗಳನ್ನು ನಿರ್ವಹಿಸಿ</value>
@@ -8640,6 +8601,27 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>ರಿಪ್ಲೇ ಬಫರ್ ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} ಸೆ</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಕ್ಲಿಪ್ ಫೋಲ್ಡರ್ ಇರುವ ಡ್ರೈವ್ ತುಂಬಿದೆ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>ಪರದೆಯನ್ನು ಸೆರೆಹಿಡಿಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>ಕಾರ್ಯನಿರ್ವಹಿಸುವ ವೀಡಿಯೊ ಎನ್ಕೋಡರ್ ಕಂಡುಬಂದಿಲ್ಲ. ನಿಮ್ಮ ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್ ಅನ್ನು ನವೀಕರಿಸುವುದು ಸಹಾಯ ಮಾಡಬಹುದು.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows ನಲ್ಲಿ ಮಾಧ್ಯಮ ಘಟಕಗಳು ಇಲ್ಲ. Media Feature Pack ಅನ್ನು ಸ್ಥಾಪಿಸಿ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg ಅಥವಾ GStreamer ಅನ್ನು ಹುಡುಕಲು ಅಥವಾ ಹೊಂದಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>ಇನ್ನೂ ಏನನ್ನೂ ಸೆರೆಹಿಡಿಯಲಾಗಿಲ್ಲ. ಕೆಲವು ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>ನಿಮ್ಮ ಮತವನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. VPN, ಪ್ರಾಕ್ಸಿ ಅಥವಾ ಹೋಸ್ಟಿಂಗ್ ನೆಟ್‌ವರ್ಕ್‌ಗಳಿಂದ ಬರುವ ಮತಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುವುದಿಲ್ಲ.</value>

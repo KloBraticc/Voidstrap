@@ -5973,18 +5973,6 @@ Ikosa: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Amasegonda angahe yo gukina kugirango ubike muri ako kanya gusubiramo buffer.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 amasegonda</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 amasegonda</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 amasegonda</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 amasegonda</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Andika umukino utangire</value>
   </data>
@@ -6004,19 +5992,7 @@ Ikosa: {0}</value>
     <value>Ubwiza bwa Video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitrate preset ikoreshwa nibikoresho bya GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Hasi (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Hagati (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Hejuru (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Ubwiza bwo hejuru bugaragara neza kurushaho ariko bukora dosiye nini.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Hasi</value>
@@ -6093,9 +6069,6 @@ Ikosa: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Ubwiza, Icyemezo &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Kode ya Hardware GPU ikora idahwitse hamwe ningaruka zumukino wa zeru.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Ibipimo &amp; Ijwi</value>
   </data>
@@ -6107,9 +6080,6 @@ Ikosa: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Kanda agasanduku hanyuma ukande urufunguzo rwo guhuza amajwi cyangwa kubika clip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Shyiramo Ctrl, Alt, Shift, cyangwa ukoreshe urufunguzo rwimikorere F1 kugeza F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Kanda urufunguzo...</value>
@@ -6183,12 +6153,6 @@ Ikosa: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Funga</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Tangira</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Iherezo</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Bika nka Kopi</value>
   </data>
@@ -6209,9 +6173,6 @@ Ikosa: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>Yakijijwe</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Gucunga uburyo</value>
@@ -8640,6 +8601,27 @@ Abakinnyi: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Ntibyashobotse gufungura ububiko bwo gusubiramo</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} amasegonda</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Disiki irimo ububiko bwa clip zawe yuzuye.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ntibyashobotse gufata ecran.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Nta encoder ya videwo ikora yabonetse. Kuvugurura driver ya graphics yawe bishobora gufasha.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows ibura ibice byayo by'itangazamakuru. Shyiramo Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg cyangwa GStreamer ntibyabonetse cyangwa ntibyashoboye gushyirwaho.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Nta kintu kirafatwa. Ongera ugerageze mu masegonda make.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ijwi ryawe ntiryashoboye kwemezwa. Amajwi aturuka ku miyoboro ya VPN, proxy cyangwa hosting ntiyemerwa.</value>

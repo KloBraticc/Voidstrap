@@ -5973,18 +5973,6 @@ Errorea: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Jokatzeko zenbat segundo gorde behar diren berehalako erreprodukzio-bufferean.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 seg</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 seg</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 seg</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 seg</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Grabatu jokoa hasten denean</value>
   </data>
@@ -6004,19 +5992,7 @@ Errorea: {0}</value>
     <value>Bideoaren kalitatea</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Hardware GPU kodetzaileak erabiltzen duen bit-tasa aurrez ezarrita.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Baxua (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Ertaina (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Altua (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Kalitate handiagoa zorrotzagoa da, baina fitxategi handiagoak sortzen ditu.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Baxua</value>
@@ -6093,9 +6069,6 @@ Errorea: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kalitatea, Ebazpena eta FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Hardware GPU kodeketa modu asinkronoan exekutatzen da zero jokoaren fotograma-eraginarekin.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Adierazleak eta audioa</value>
   </data>
@@ -6107,9 +6080,6 @@ Errorea: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Egin klik laukian eta sakatu tekla-konbinazio bat grabaketa aldatzeko edo klip bat gordetzeko.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Sartu Ctrl, Alt, Maius edo erabili funtzio-tekla bat F1tik F12ra.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Sakatu teklak...</value>
@@ -6183,12 +6153,6 @@ Errorea: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Itxi</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Hasi</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Amaiera</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Gorde kopia gisa</value>
   </data>
@@ -6209,9 +6173,6 @@ Errorea: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>GORDETU</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>NAGUSIA</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Kudeatu mods</value>
@@ -8639,6 +8600,27 @@ Jokalariak: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Ezin izan da errepikapen bufferra kargatu</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} seg</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Klipen karpeta duen unitatea beteta dago.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ezin izan da pantaila kapturatu.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Ez da funtzionatzen duen bideo-kodetzailerik aurkitu. Zure grafikoen kontrolatzailea eguneratzeak lagun dezake.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows-i multimedia osagaiak falta zaizkio. Instalatu Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Ezin izan da FFmpeg edo GStreamer aurkitu edo konfiguratu.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Oraindik ez da ezer kapturatu. Saiatu berriro segundo batzuk barru.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ezin izan da zure botoa egiaztatu. Ez dira onartzen VPN, proxy edo ostatatze sareetatik emandako botoak.</value>

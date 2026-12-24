@@ -5967,18 +5967,6 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Ole sekọnd ole nke egwuregwu ga-edobe n'ihe nchekwa nkwugharị ozugbo.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 nkeji</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sk</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sk</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sk</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Dekọọ na mmalite egwuregwu</value>
   </data>
@@ -5998,19 +5986,7 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
     <value>Ogo vidiyo</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Ihe ngbanwe Bitrate nke ngwaike GPU na-eji.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Obere (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Ọkara (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Elu (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50Mbps)</value>
+    <value>Ogo dị elu na-adị nkọ karịa mana ọ na-eme faịlụ buru ibu karịa.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Dị ala</value>
@@ -6087,9 +6063,6 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Ogo, mkpebi &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Ndokwa ngwaike GPU na-aga n'otu n'otu na mmetụta etiti egwuregwu efu.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Ihe ngosi &amp; ọdịyo</value>
   </data>
@@ -6101,9 +6074,6 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Pịa igbe ahụ wee pịa nchikota igodo ka ịgbanwee ndekọ ma ọ bụ chekwaa obere vidiyo.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Tinye Ctrl, Alt, Shift, ma ọ bụ jiri igodo ọrụ F1 ruo F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Pịa igodo...</value>
@@ -6177,12 +6147,6 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Mechie</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Malite</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Ọgwụgwụ</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Chekwa dị ka Detuo</value>
   </data>
@@ -6203,9 +6167,6 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>echekwabara</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Jikwaa Mods</value>
@@ -8634,6 +8595,27 @@ Ndị egwuregwu: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Enweghị ike ibunye nchekwa nlọghachi</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sk</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Draịvụ nwere folda vidiyo gị ejula.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Enweghị ike ijide ihuenyo ahụ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Ahụghị ihe ntụgharị vidiyo na-arụ ọrụ. Imelite draịva eserese gị nwere ike inyere aka.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows enweghị akụkụ mgbasa ozi ya. Wụnye Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Enweghị ike ịchọta ma ọ bụ hazie FFmpeg ma ọ bụ GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Ejidebeghị ihe ọ bụla. Nwaa ọzọ n'ime sekọnd ole na ole.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Enweghị ike ịkwado votu gị. Anaghị anabata votu sitere na netwọk VPN, proxy ma ọ bụ hosting.</value>

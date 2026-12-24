@@ -6195,18 +6195,6 @@ Lỗi: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Số giây chơi trò chơi được giữ trong bộ đệm phát lại tức thì.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 giây</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 giây</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 giây</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 giây</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Ghi khi bắt đầu trò chơi</value>
   </data>
@@ -6226,19 +6214,7 @@ Lỗi: {0}</value>
     <value>Chất lượng video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Mức bitrate được bộ mã hóa GPU phần cứng sử dụng.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Thấp (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Trung bình (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Cao (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Tối đa (50 Mbps)</value>
+    <value>Chất lượng cao hơn trông sắc nét hơn nhưng tạo ra tệp lớn hơn.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Thấp</value>
@@ -6315,9 +6291,6 @@ Lỗi: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Chất lượng, Độ phân giải &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Mã hóa GPU phần cứng chạy bất đồng bộ mà không ảnh hưởng đến FPS trong trò chơi.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Chỉ báo &amp; Âm thanh</value>
   </data>
@@ -6329,9 +6302,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Nhấp vào ô và nhấn tổ hợp phím để bật/tắt ghi hình hoặc lưu clip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Bao gồm Ctrl, Alt, Shift hoặc dùng phím chức năng từ F1 đến F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Nhấn phím...</value>
@@ -6405,12 +6375,6 @@ Lỗi: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Đóng</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Bắt đầu</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Kết thúc</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Lưu thành bản sao</value>
   </data>
@@ -6431,9 +6395,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ĐÃ LƯU</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>CHỜ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Quản lý Mod</value>
@@ -8945,6 +8906,27 @@ Người chơi: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Không thể tải bộ đệm phát lại</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} giây</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Ổ đĩa chứa thư mục clip của bạn đã đầy.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Không thể ghi lại màn hình.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Không tìm thấy bộ mã hóa video nào hoạt động. Cập nhật trình điều khiển đồ họa có thể giúp ích.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows thiếu các thành phần đa phương tiện. Hãy cài đặt Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Không thể tìm thấy hoặc thiết lập FFmpeg hay GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Chưa ghi được gì. Hãy thử lại sau vài giây.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Không thể xác minh phiếu bầu của bạn. Phiếu bầu từ mạng VPN, proxy hoặc lưu trữ không được chấp nhận.</value>

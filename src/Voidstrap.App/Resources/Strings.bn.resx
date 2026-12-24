@@ -5973,18 +5973,6 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>ইনস্ট্যান্ট রিপ্লে বাফারে কত সেকেন্ড গেমপ্লে রাখতে হবে।</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 সেকেন্ড</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 সেকেন্ড</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 সেকেন্ড</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 সেকেন্ড</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>খেলা শুরুতে রেকর্ড</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>ভিডিও গুণমান</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>হার্ডওয়্যার GPU এনকোডার দ্বারা ব্যবহৃত বিটরেট প্রিসেট।</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>কম (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>মাঝারি (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>উচ্চ (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>আল্ট্রা (50 Mbps)</value>
+    <value>উচ্চতর গুণমান আরও স্পষ্ট দেখায় কিন্তু বড় ফাইল তৈরি করে।</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>কম</value>
@@ -6093,9 +6069,6 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>গুণমান, রেজোলিউশন এবং FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>হার্ডওয়্যার GPU এনকোডিং শূন্য গেম ফ্রেম প্রভাব সহ অ্যাসিঙ্ক্রোনাসভাবে চলে।</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>সূচক এবং অডিও</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>বাক্সে ক্লিক করুন এবং রেকর্ডিং টগল করতে বা একটি ক্লিপ সংরক্ষণ করতে একটি কী সমন্বয় টিপুন।</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift অন্তর্ভুক্ত করুন বা F1 থেকে F12 ফাংশন কী ব্যবহার করুন।</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>কী টিপুন...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>বন্ধ</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>শুরু করুন</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>শেষ</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>কপি হিসাবে সংরক্ষণ করুন</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>সংরক্ষিত</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>আইডিএল</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>মোড পরিচালনা করুন</value>
@@ -8639,6 +8600,27 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>রিপ্লে বাফার লোড করা যায়নি</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} সেকেন্ড</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>আপনার ক্লিপ ফোল্ডার থাকা ড্রাইভটি পূর্ণ।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>স্ক্রিন ক্যাপচার করা যায়নি।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>কোনো কার্যকর ভিডিও এনকোডার পাওয়া যায়নি। আপনার গ্রাফিক্স ড্রাইভার আপডেট করলে সাহায্য হতে পারে।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows-এর মিডিয়া উপাদান নেই। Media Feature Pack ইনস্টল করুন।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg বা GStreamer খুঁজে পাওয়া বা সেট আপ করা যায়নি।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>এখনও কিছু ক্যাপচার করা হয়নি। কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>আপনার ভোট যাচাই করা যায়নি। VPN, প্রক্সি বা হোস্টিং নেটওয়ার্ক থেকে ভোট গ্রহণ করা হয় না।</value>

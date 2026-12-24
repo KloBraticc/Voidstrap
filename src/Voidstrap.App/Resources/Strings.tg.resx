@@ -5973,18 +5973,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Дар буфери такрории фаврӣ чанд сония бозӣ кардан лозим аст.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 сония</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 сония</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 сония</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 сония</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Сабт дар оғози бозӣ</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
     <value>Сифати видео</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Пешниҳоди суръати бит, ки аз ҷониби рамзгузори сахтафзори GPU истифода мешавад.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Кам (8 Мбит/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Миёна (16 Мбит/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Баланд (28 Мбит/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ультра (50 Мбит/с)</value>
+    <value>Сифати баландтар равшантар менамояд, вале файлҳои калонтар месозад.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Кам</value>
@@ -6093,9 +6069,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Сифат, ҳалли &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Рамзгузории сахтафзори GPU асинхронӣ бо таъсири сифр чаҳорчӯбаи бозӣ кор мекунад.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Нишондиҳандаҳо ва аудио</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Қуттиро клик кунед ва комбинатсияи калидҳоро барои иваз кардани сабт ё захира кардани клип пахш кунед.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift-ро дохил кунед ё калиди функсионалии F1 то F12 -ро истифода баред.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Тугмаҳоро пахш кунед...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Пӯшед</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Оғоз</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Поён</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Ҳамчун Нусха захира кунед</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>САХТА ШУД</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>БОР</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Модулҳоро идора кунед</value>
@@ -8639,6 +8600,27 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Буфери такрор бор нашуд</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} сония</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Диске, ки папкаи клипҳои шумо дар он аст, пур шудааст.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Экранро сабт кардан нашуд.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Рамзгузори видеоии корӣ ёфт нашуд. Навсозии драйвери графикӣ метавонад кӯмак кунад.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Дар Windows ҷузъҳои медиа намерасанд. Media Feature Pack-ро насб кунед.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg ё GStreamer-ро ёфтан ё танзим кардан нашуд.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Ҳоло чизе сабт нашудааст. Пас аз чанд сония бори дигар кӯшиш кунед.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Овози шуморо тасдиқ кардан нашуд. Овозҳо аз шабакаҳои VPN, прокси ё хостинг қабул карда намешаванд.</value>

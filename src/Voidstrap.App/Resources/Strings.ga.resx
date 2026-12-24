@@ -5973,18 +5973,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Cé mhéad soicind de gameplay a choinneáil ar an maolán athimeartha toirt.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 soic</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 soic</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 soic</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 soic</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Taifead ar thús an chluiche</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
     <value>Cáilíocht físeán</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Réamhshocrú giotán a úsáideann an t-ionchódóir crua-earraí GPU .</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Íseal (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Meánach (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Ard (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Tá cuma níos géire ar chaighdeán níos airde ach cruthaíonn sé comhaid níos mó.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Íseal</value>
@@ -6093,9 +6069,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Cáilíocht, Rún &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Ritheann ionchódú Crua-earraí GPU go asincrónach le tionchar fráma cluiche nialasach.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Táscairí &amp; Fuaime</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Cliceáil an bosca agus brúigh teaglaim eochair chun taifeadadh a scoránaigh nó gearrthóg a shábháil.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Cuir Ctrl, Alt, Shift san áireamh nó bain úsáid as eochair feidhme F1 go F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Brúigh eochracha...</value>
@@ -6183,12 +6153,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Dún</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Tosaigh</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Deireadh</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Sábháil mar Chóip</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SÁBHÁILTE</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Bainistigh mods</value>
@@ -8640,6 +8601,27 @@ Rannpháirtithe: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Níorbh fhéidir an maolán athsheinnte a lódáil</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} soic</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Tá an tiomántán ina bhfuil d'fhillteán gearrthóg lán.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Níorbh fhéidir an scáileán a ghabháil.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Níor aimsíodh aon ionchódóir físe atá ag obair. D'fhéadfadh nuashonrú do thiománaí grafaicí cabhrú.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Tá na comhpháirteanna meán in easnamh ar Windows. Suiteáil an Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Níorbh fhéidir FFmpeg ná GStreamer a aimsiú ná a shocrú.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Níl aon rud gafa fós. Bain triail eile as i gceann cúpla soicind.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Níorbh fhéidir do vóta a fhíorú. Ní ghlactar le vótaí ó líonraí VPN, seachfhreastalaí ná óstála.</value>

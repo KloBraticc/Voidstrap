@@ -7357,10 +7357,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_ModeClip => ResourceManager.GetString("Ui.Clipper.ModeClip", resourceCulture);
         public static string Ui_Clipper_BufferLength => ResourceManager.GetString("Ui.Clipper.BufferLength", resourceCulture);
         public static string Ui_Clipper_BufferLengthHint => ResourceManager.GetString("Ui.Clipper.BufferLengthHint", resourceCulture);
-        public static string Ui_Clipper_Sec15 => ResourceManager.GetString("Ui.Clipper.Sec15", resourceCulture);
-        public static string Ui_Clipper_Sec30 => ResourceManager.GetString("Ui.Clipper.Sec30", resourceCulture);
-        public static string Ui_Clipper_Sec60 => ResourceManager.GetString("Ui.Clipper.Sec60", resourceCulture);
-        public static string Ui_Clipper_Sec120 => ResourceManager.GetString("Ui.Clipper.Sec120", resourceCulture);
         public static string Ui_Clipper_RecordOnGameStart => ResourceManager.GetString("Ui.Clipper.RecordOnGameStart", resourceCulture);
         public static string Ui_Clipper_RecordOnGameStartHint => ResourceManager.GetString("Ui.Clipper.RecordOnGameStartHint", resourceCulture);
         public static string Ui_Clipper_RedBorder => ResourceManager.GetString("Ui.Clipper.RedBorder", resourceCulture);
@@ -7368,10 +7364,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_RedBorderShort => ResourceManager.GetString("Ui.Clipper.RedBorderShort", resourceCulture);
         public static string Ui_Clipper_VideoQuality => ResourceManager.GetString("Ui.Clipper.VideoQuality", resourceCulture);
         public static string Ui_Clipper_VideoQualityHint => ResourceManager.GetString("Ui.Clipper.VideoQualityHint", resourceCulture);
-        public static string Ui_Clipper_QualityLow => ResourceManager.GetString("Ui.Clipper.QualityLow", resourceCulture);
-        public static string Ui_Clipper_QualityMedium => ResourceManager.GetString("Ui.Clipper.QualityMedium", resourceCulture);
-        public static string Ui_Clipper_QualityHigh => ResourceManager.GetString("Ui.Clipper.QualityHigh", resourceCulture);
-        public static string Ui_Clipper_QualityUltra => ResourceManager.GetString("Ui.Clipper.QualityUltra", resourceCulture);
         public static string Ui_Clipper_QualityLowShort => ResourceManager.GetString("Ui.Clipper.QualityLowShort", resourceCulture);
         public static string Ui_Clipper_QualityMediumShort => ResourceManager.GetString("Ui.Clipper.QualityMediumShort", resourceCulture);
         public static string Ui_Clipper_QualityHighShort => ResourceManager.GetString("Ui.Clipper.QualityHighShort", resourceCulture);
@@ -7397,12 +7389,10 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_OpenFolder => ResourceManager.GetString("Ui.Clipper.OpenFolder", resourceCulture);
         public static string Ui_Clipper_CaptureSettings => ResourceManager.GetString("Ui.Clipper.CaptureSettings", resourceCulture);
         public static string Ui_Clipper_QualitySection => ResourceManager.GetString("Ui.Clipper.QualitySection", resourceCulture);
-        public static string Ui_Clipper_QualitySectionHint => ResourceManager.GetString("Ui.Clipper.QualitySectionHint", resourceCulture);
         public static string Ui_Clipper_IndicatorsAndAudio => ResourceManager.GetString("Ui.Clipper.IndicatorsAndAudio", resourceCulture);
         public static string Ui_Clipper_IndicatorsAndAudioHint => ResourceManager.GetString("Ui.Clipper.IndicatorsAndAudioHint", resourceCulture);
         public static string Ui_Clipper_ShortcutLabel => ResourceManager.GetString("Ui.Clipper.ShortcutLabel", resourceCulture);
         public static string Ui_Clipper_ShortcutHint => ResourceManager.GetString("Ui.Clipper.ShortcutHint", resourceCulture);
-        public static string Ui_Clipper_ShortcutModifierHint => ResourceManager.GetString("Ui.Clipper.ShortcutModifierHint", resourceCulture);
         public static string Ui_Clipper_PressKeys => ResourceManager.GetString("Ui.Clipper.PressKeys", resourceCulture);
         public static string Ui_Clipper_Reset => ResourceManager.GetString("Ui.Clipper.Reset", resourceCulture);
         public static string Ui_Clipper_StartRecording => ResourceManager.GetString("Ui.Clipper.StartRecording", resourceCulture);
@@ -7413,6 +7403,13 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_MarkEnd => ResourceManager.GetString("Ui.Clipper.MarkEnd", resourceCulture);
         public static string Ui_Clipper_SecondsAgo => ResourceManager.GetString("Ui.Clipper.SecondsAgo", resourceCulture);
         public static string Ui_Clipper_RewindFailed => ResourceManager.GetString("Ui.Clipper.RewindFailed", resourceCulture);
+        public static string Ui_Clipper_Seconds => ResourceManager.GetString("Ui.Clipper.Seconds", resourceCulture);
+        public static string Ui_Clipper_ErrorDiskFull => ResourceManager.GetString("Ui.Clipper.ErrorDiskFull", resourceCulture);
+        public static string Ui_Clipper_ErrorCapture => ResourceManager.GetString("Ui.Clipper.ErrorCapture", resourceCulture);
+        public static string Ui_Clipper_ErrorEncoder => ResourceManager.GetString("Ui.Clipper.ErrorEncoder", resourceCulture);
+        public static string Ui_Clipper_ErrorMediaPack => ResourceManager.GetString("Ui.Clipper.ErrorMediaPack", resourceCulture);
+        public static string Ui_Clipper_ErrorMediaTools => ResourceManager.GetString("Ui.Clipper.ErrorMediaTools", resourceCulture);
+        public static string Ui_Clipper_ErrorEmpty => ResourceManager.GetString("Ui.Clipper.ErrorEmpty", resourceCulture);
         public static string Ui_Clipper_Saving => ResourceManager.GetString("Ui.Clipper.Saving", resourceCulture);
         public static string Ui_Clipper_SaveFailed => ResourceManager.GetString("Ui.Clipper.SaveFailed", resourceCulture);
         public static string Ui_Clipper_DeleteFailed => ResourceManager.GetString("Ui.Clipper.DeleteFailed", resourceCulture);
@@ -7432,8 +7429,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_Trim => ResourceManager.GetString("Ui.Clipper.Trim", resourceCulture);
         public static string Ui_Clipper_Delete => ResourceManager.GetString("Ui.Clipper.Delete", resourceCulture);
         public static string Ui_Clipper_Close => ResourceManager.GetString("Ui.Clipper.Close", resourceCulture);
-        public static string Ui_Clipper_Start => ResourceManager.GetString("Ui.Clipper.Start", resourceCulture);
-        public static string Ui_Clipper_End => ResourceManager.GetString("Ui.Clipper.End", resourceCulture);
         public static string Ui_Clipper_SaveAsCopy => ResourceManager.GetString("Ui.Clipper.SaveAsCopy", resourceCulture);
         public static string Ui_Clipper_TrimOriginal => ResourceManager.GetString("Ui.Clipper.TrimOriginal", resourceCulture);
         public static string Ui_Clipper_TrimFailed => ResourceManager.GetString("Ui.Clipper.TrimFailed", resourceCulture);
@@ -7441,7 +7436,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_BadgeRec => ResourceManager.GetString("Ui.Clipper.BadgeRec", resourceCulture);
         public static string Ui_Clipper_BadgeClip => ResourceManager.GetString("Ui.Clipper.BadgeClip", resourceCulture);
         public static string Ui_Clipper_BadgeSaved => ResourceManager.GetString("Ui.Clipper.BadgeSaved", resourceCulture);
-        public static string Ui_Clipper_BadgeIdle => ResourceManager.GetString("Ui.Clipper.BadgeIdle", resourceCulture);
         public static string Ui_Main_ManageMods => ResourceManager.GetString("Ui.Main.ManageMods", resourceCulture);
         public static string Ui_Main_OneModApplied => ResourceManager.GetString("Ui.Main.OneModApplied", resourceCulture);
         public static string Ui_Main_ModsApplied => ResourceManager.GetString("Ui.Main.ModsApplied", resourceCulture);

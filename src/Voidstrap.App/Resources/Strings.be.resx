@@ -5973,18 +5973,6 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Колькі секунд гульнявога працэсу захоўваць у буферы імгненнага прайгравання.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 сек</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 сек</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Запіс аб пачатку гульні</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
     <value>Якасць відэа</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Прадустаноўка бітрэйту, якая выкарыстоўваецца апаратным кадавальнікам GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Нізкі (8 Мбіт/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Сярэдні (16 Мбіт/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Высокі (28 Мбіт/с)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ультра (50 Мбіт/с)</value>
+    <value>Вышэйшая якасць выглядае больш выразна, але стварае большыя файлы.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Нізкі</value>
@@ -6093,9 +6069,6 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Якасць, разрозненне і FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Апаратнае кадзіраванне GPU працуе асінхронна без уплыву на гульнявыя кадры.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Індыкатары і аўдыё</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Націсніце поле і націсніце камбінацыю клавіш, каб пераключыць запіс або захаваць кліп.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Уключыце Ctrl, Alt, Shift або скарыстайцеся функцыянальнай клавішай ад F1 да F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Націсніце клавішы...</value>
@@ -6183,12 +6153,6 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Блізка</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Пачаць</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Канец</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Захаваць як копію</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ЗАХАВАНА</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>ХАЛАСТЫ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Кіраванне модамі</value>
@@ -8639,6 +8600,27 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Не ўдалося загрузіць буфер паўтору</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} сек</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Дыск з вашай тэчкай кліпаў запоўнены.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Не ўдалося захапіць экран.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Не знойдзены працоўны кадавальнік відэа. Можа дапамагчы абнаўленне драйвера відэакарты.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>У Windows адсутнічаюць мультымедыйныя кампаненты. Усталюйце Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Не ўдалося знайсці або наладзіць FFmpeg ці GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Пакуль нічога не запісана. Паўтарыце спробу праз некалькі секунд.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Не ўдалося праверыць ваш голас. Галасы з VPN, проксі або сетак хостынгу не прымаюцца.</value>

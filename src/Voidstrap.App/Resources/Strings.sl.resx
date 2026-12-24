@@ -5973,18 +5973,6 @@ Napaka: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Koliko sekund igranja naj ostane v medpomnilniku za takojšnje predvajanje.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sekund</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sekund</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sekund</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Posnetek ob začetku igre</value>
   </data>
@@ -6004,19 +5992,7 @@ Napaka: {0}</value>
     <value>Kakovost videa</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Prednastavitev bitne hitrosti, ki jo uporablja strojni kodirnik GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Nizka (8 Mb/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Srednje (16 Mb/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Visoko (28 Mb/s)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mb/s)</value>
+    <value>Višja kakovost je videti ostrejša, vendar ustvari večje datoteke.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Nizka</value>
@@ -6093,9 +6069,6 @@ Napaka: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kakovost, ločljivost in FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Strojno kodiranje GPU teče asinhrono brez vpliva na okvir igre.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikatorji in zvok</value>
   </data>
@@ -6107,9 +6080,6 @@ Napaka: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Kliknite polje in pritisnite kombinacijo tipk, da preklopite med snemanjem ali shranite posnetek.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Vključite Ctrl, Alt, Shift ali uporabite funkcijsko tipko F1 do F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Pritisnite tipke ...</value>
@@ -6183,12 +6153,6 @@ Napaka: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Zapri</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Začetek</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Konec</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Shrani kot kopijo</value>
   </data>
@@ -6209,9 +6173,6 @@ Napaka: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SHRANJENO</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>PRAZNEGA DELA</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Upravljaj modifikacije</value>
@@ -8640,6 +8601,27 @@ Igralci: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Medpomnilnika posnetka ni bilo mogoče naložiti</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sekund</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Pogon z vašo mapo posnetkov je poln.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Zaslona ni bilo mogoče zajeti.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Delujočega kodirnika videa ni bilo mogoče najti. Morda bo pomagala posodobitev gonilnika za grafiko.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Sistemu Windows manjkajo predstavnostne komponente. Namestite Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg ali GStreamer ni bilo mogoče najti ali nastaviti.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Nič še ni bilo zajeto. Poskusite znova čez nekaj sekund.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Vašega glasu ni bilo mogoče preveriti. Glasovi iz omrežij VPN, posredniških strežnikov ali gostovanja niso sprejeti.</value>

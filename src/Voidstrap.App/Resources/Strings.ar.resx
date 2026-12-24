@@ -6219,18 +6219,6 @@
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>عدد ثواني اللعب المحفوظة في ذاكرة الإعادة الفورية.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 ثانية</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 ثانية</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 ثانية</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 ثانية</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>التسجيل عند بدء اللعبة</value>
   </data>
@@ -6250,19 +6238,7 @@
     <value>جودة الفيديو</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>إعداد معدل البت المستخدم بواسطة ترميز GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>منخفضة (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>متوسطة (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>عالية (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>فائقة (50 Mbps)</value>
+    <value>الجودة الأعلى تبدو أوضح لكنها تنتج ملفات أكبر.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>منخفضة</value>
@@ -6339,9 +6315,6 @@
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>الجودة والدقة و FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>يعمل ترميز GPU بشكل غير متزامن دون أي تأثير على إطارات اللعبة.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>المؤشرات والصوت</value>
   </data>
@@ -6353,9 +6326,6 @@
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>انقر على المربع واضغط مجموعة مفاتيح لتبديل التسجيل أو حفظ مقطع.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>استخدم Ctrl أو Alt أو Shift أو مفتاح وظيفي من F1 إلى F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>اضغط المفاتيح...</value>
@@ -6429,12 +6399,6 @@
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>البداية</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>النهاية</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>حفظ كنسخة</value>
   </data>
@@ -6455,9 +6419,6 @@
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>تم الحفظ</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>خامل</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>إدارة التعديلات</value>
@@ -8945,6 +8906,27 @@
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>تعذر تحميل مخزن الإعادة</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} ثانية</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>محرك الأقراص الذي يحتوي على مجلد مقاطعك ممتلئ.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>تعذر التقاط الشاشة.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>لم يتم العثور على مرمز فيديو يعمل. قد يساعد تحديث برنامج تشغيل الرسومات لديك.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>مكونات الوسائط مفقودة من Windows. ثبت Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>تعذر العثور على FFmpeg أو GStreamer أو إعدادهما.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>لم يتم التقاط أي شيء بعد. حاول مرة أخرى بعد بضع ثوان.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>تعذّر التحقق من تصويتك. لا تُقبل الأصوات من شبكات VPN أو الوكيل أو الاستضافة.</value>

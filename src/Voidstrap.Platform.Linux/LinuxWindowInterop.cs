@@ -33,6 +33,7 @@ public static partial class LinuxWindowInterop
 	private const int IsUnmapped = 0;
 	private const int IsViewable = 2;
 	private const int ZPixmap = 2;
+	private const int CompositeRedirectAutomatic = 0;
 	private const int LsbFirst = 0;
 	private const int IpcCreate = 512;
 	private const int OwnerReadWrite = 384;
@@ -49,6 +50,7 @@ public static partial class LinuxWindowInterop
 	private static bool _initialized;
 	private static bool _unavailable;
 	private static int _compositeState;
+	private static nint _redirectedWindow;
 	private static int _shapeState;
 	private static nint _captureWindow;
 	private static nint _capturePixmap;
@@ -1137,9 +1139,7 @@ public static partial class LinuxWindowInterop
 					|| attributes.Width <= 0
 					|| attributes.Height <= 0)
 					return false;
-				if (_compositeState == 0)
-					_compositeState = XCompositeQueryExtension(display, out _, out _) != 0 ? 1 : -1;
-				if (_compositeState < 0)
+				if (!SupportsComposite(display))
 					return false;
 				if (XTranslateCoordinates(display, window, attributes.Root, 0, 0, out left, out top, out _) == 0)
 					return false;
@@ -1392,19 +1392,26 @@ public static partial class LinuxWindowInterop
 		}
 	}
 
-	private static bool TryGetCompositePixmap(nint display, nint window, int width, int height, out nint pixmap)
+	public static void KeepWindowContents(nint window)
 	{
-		if (_capturePixmap != 0
-			&& _captureWindow == window
-			&& _captureWidth == width
-			&& _captureHeight == height)
+		lock (Sync)
 		{
-			pixmap = _capturePixmap;
-			return true;
+			if (window == _redirectedWindow)
+				return;
+			nint display = Display;
+			if (display == 0 || !SupportsComposite(display))
+				return;
+			if (_redirectedWindow != 0)
+				XCompositeUnredirectWindow(display, _redirectedWindow, CompositeRedirectAutomatic);
+			_redirectedWindow = window != 0 && !HasActiveX11Compositor ? window : 0;
+			if (_redirectedWindow != 0)
+				XCompositeRedirectWindow(display, _redirectedWindow, CompositeRedirectAutomatic);
+			_ = XFlush(display);
 		}
+	}
 
-		ReleaseCapturePixmap(display, 0);
-		pixmap = 0;
+	private static bool SupportsComposite(nint display)
+	{
 		if (_compositeState == 0)
 		{
 			try
@@ -1420,7 +1427,23 @@ public static partial class LinuxWindowInterop
 				_compositeState = -1;
 			}
 		}
-		if (_compositeState < 0)
+		return _compositeState > 0;
+	}
+
+	private static bool TryGetCompositePixmap(nint display, nint window, int width, int height, out nint pixmap)
+	{
+		if (_capturePixmap != 0
+			&& _captureWindow == window
+			&& _captureWidth == width
+			&& _captureHeight == height)
+		{
+			pixmap = _capturePixmap;
+			return true;
+		}
+
+		ReleaseCapturePixmap(display, 0);
+		pixmap = 0;
+		if (!SupportsComposite(display))
 			return false;
 
 		try
@@ -4499,6 +4522,12 @@ public static partial class LinuxWindowInterop
 
 	[LibraryImport("libXcomposite.so.1")]
 	private static partial nint XCompositeNameWindowPixmap(nint display, nint window);
+
+	[LibraryImport("libXcomposite.so.1")]
+	private static partial void XCompositeRedirectWindow(nint display, nint window, int update);
+
+	[LibraryImport("libXcomposite.so.1")]
+	private static partial void XCompositeUnredirectWindow(nint display, nint window, int update);
 
 	[LibraryImport("libXdamage.so.1")]
 	private static partial int XDamageQueryExtension(nint display, out int eventBase, out int errorBase);

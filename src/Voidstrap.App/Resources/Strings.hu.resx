@@ -6195,18 +6195,6 @@ Hiba: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Hány másodpercnyi játékmenet maradjon az azonnali visszajátszás pufferében.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 mp</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 mp</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 mp</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 mp</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Felvétel a játék indításakor</value>
   </data>
@@ -6226,19 +6214,7 @@ Hiba: {0}</value>
     <value>Videóminőség</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>A hardveres GPU kódoló által használt bitráta profil.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Alacsony (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Közepes (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Magas (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Maximális (50 Mbps)</value>
+    <value>A jobb minőség élesebb képet ad, de nagyobb fájlokat hoz létre.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Alacsony</value>
@@ -6315,9 +6291,6 @@ Hiba: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Minőség, felbontás és FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>A hardveres GPU kódolás aszinkron módon fut, a játék FPS befolyásolása nélkül.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Jelzők és hang</value>
   </data>
@@ -6329,9 +6302,6 @@ Hiba: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Kattintson a mezőre, és nyomjon le egy billentyűkombinációt a felvételhez vagy klip mentéséhez.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Használja a Ctrl, Alt, Shift billentyűt vagy az F1–F12 funkcióbillentyűket.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Nyomja le a billentyűket...</value>
@@ -6405,12 +6375,6 @@ Hiba: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Bezárás</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Kezdet</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Vége</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Mentés másolatként</value>
   </data>
@@ -6431,9 +6395,6 @@ Hiba: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>MENTVE</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>KÉSZ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Modok kezelése</value>
@@ -8946,6 +8907,27 @@ Játékosok: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Nem sikerült betölteni a visszajátszási puffert</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} mp</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Megtelt a klipmappádat tartalmazó meghajtó.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Nem sikerült rögzíteni a képernyőt.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Nem található működő videókódoló. Segíthet, ha frissíted a grafikus illesztőprogramot.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>A Windowsból hiányoznak a médiaösszetevők. Telepítsd a Media Feature Pack csomagot.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Az FFmpeg vagy a GStreamer nem található, vagy nem sikerült beállítani.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Még semmi sem lett rögzítve. Próbáld újra néhány másodperc múlva.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Nem sikerült ellenőrizni a szavazatodat. VPN, proxy vagy tárhelyszolgáltatói hálózatokról érkező szavazatokat nem fogadunk el.</value>

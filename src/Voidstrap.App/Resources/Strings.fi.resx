@@ -6183,18 +6183,6 @@ Virhe: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Kuinka monta sekuntia pelikuvaa pidetään pikauusintapuskurissa.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 s</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 s</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Tallenna pelin käynnistyessä</value>
   </data>
@@ -6214,19 +6202,7 @@ Virhe: {0}</value>
     <value>Videon laatu</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>GPU laitteistopakkaajan käyttämä bittinopeuden esiasetus.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Matala (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Keskitaso (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Korkea (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Huippu (50 Mbps)</value>
+    <value>Korkeampi laatu näyttää terävämmältä mutta tekee suurempia tiedostoja.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Matala</value>
@@ -6303,9 +6279,6 @@ Virhe: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Laatu, tarkkuus ja FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>GPU laitteistopakkaus toimii asynkronisesti vaikuttamatta pelin ruutunopeuteen.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Ilmaisimet ja ääni</value>
   </data>
@@ -6317,9 +6290,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Napsauta kenttää ja paina näppäinyhdistelmää tallennuksen vaihtamiseksi tai klipin tallentamiseksi.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Sisällytä Ctrl, Alt, Shift tai funktionäppäin F1–F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Paina näppäimiä...</value>
@@ -6393,12 +6363,6 @@ Virhe: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Sulje</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Alku</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Loppu</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Tallenna kopiona</value>
   </data>
@@ -6419,9 +6383,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>TALLENNETTU</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>VALMIS</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Hallitse modeja</value>
@@ -8945,6 +8906,27 @@ Pelaajat: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Uusintapuskuria ei voitu ladata</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Klippikansiosi asema on täynnä.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Näyttöä ei voitu tallentaa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Toimivaa videopakkaajaa ei löytynyt. Näytönohjaimen ajurin päivittäminen voi auttaa.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windowsista puuttuvat mediakomponentit. Asenna Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpegiä tai GStreameria ei löytynyt tai niitä ei voitu ottaa käyttöön.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Mitään ei ole vielä tallennettu. Yritä uudelleen muutaman sekunnin kuluttua.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ääntäsi ei voitu vahvistaa. VPN-, välityspalvelin- tai hosting-verkoista annettuja ääniä ei hyväksytä.</value>

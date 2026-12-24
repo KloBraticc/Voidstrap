@@ -5973,18 +5973,6 @@ Fout: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Hoeveel sekondes se spel om in die onmiddellike herhalingsbuffer te hou.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekord op wedstryd begin</value>
   </data>
@@ -6004,19 +5992,7 @@ Fout: {0}</value>
     <value>Video kwaliteit</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Vooraf ingestelde bitsnelheid wat deur die hardeware GPU -enkodeerder gebruik word.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Laag (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Medium (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Hoog (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Hoër gehalte lyk skerper, maar maak groter lêers.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Laag</value>
@@ -6093,9 +6069,6 @@ Fout: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kwaliteit, resolusie en FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Hardeware GPU -kodering loop asynchroon met geen spelraamimpak nie.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Aanwysers en oudio</value>
   </data>
@@ -6107,9 +6080,6 @@ Fout: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Klik op die blokkie en druk 'n sleutelkombinasie om opname te wissel of 'n snit te stoor.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Sluit Ctrl, Alt, Shift in of gebruik 'n funksiesleutel F1 tot F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Druk sleutels...</value>
@@ -6183,12 +6153,6 @@ Fout: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Maak toe</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Begin</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Einde</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Stoor as kopie</value>
   </data>
@@ -6209,9 +6173,6 @@ Fout: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>GERED</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Bestuur Mods</value>
@@ -8639,6 +8600,27 @@ Spelers: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Kon nie die herspeelbuffer laai nie</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Die skyf met jou snitte-lêergids is vol.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Die skerm kon nie opgeneem word nie.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Geen werkende video-enkodeerder is gevind nie. Dit kan help om jou grafiese drywer op te dateer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows se mediakomponente ontbreek. Installeer die Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg of GStreamer kon nie gevind of opgestel word nie.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Niks is nog opgeneem nie. Probeer weer oor 'n paar sekondes.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Jou stem kon nie geverifieer word nie. Stemme van VPN, proxy of hostingnetwerke word nie aanvaar nie.</value>

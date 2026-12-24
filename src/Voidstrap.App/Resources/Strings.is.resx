@@ -5973,18 +5973,6 @@ Villa: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Hversu margar sekúndur af spilun á að geyma í endurspilunarbuffi.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 sek</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 sek</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Met við upphaf leiks</value>
   </data>
@@ -6004,19 +5992,7 @@ Villa: {0}</value>
     <value>Myndbandsgæði</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Forstilling bitahraða notað af GPU vélbúnaðarkóðaranum.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Lágt (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Miðlungs (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Hár (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Ultra (50 Mbps)</value>
+    <value>Meiri gæði eru skarpari en búa til stærri skrár.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Lágt</value>
@@ -6093,9 +6069,6 @@ Villa: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Gæði, upplausn og FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Vélbúnaður GPU kóðun keyrir ósamstilltur með engin áhrif á leikramma.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Vísar og hljóð</value>
   </data>
@@ -6107,9 +6080,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Smelltu á reitinn og ýttu á takkasamsetningu til að skipta um upptöku eða vista bút.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Láttu Ctrl, Alt, Shift fylgja með eða notaðu aðgerðarlykla F1 til F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Ýttu á takka...</value>
@@ -6183,12 +6153,6 @@ Villa: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Loka</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Byrjaðu</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Enda</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Vista sem afrita</value>
   </data>
@@ -6209,9 +6173,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>VISTAÐ</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>AÐGERÐ</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Stjórna Mods</value>
@@ -8640,6 +8601,27 @@ Leikmenn: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Ekki tókst að hlaða endurspilunarbiðminni</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} sek</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Drifið með klippumöppunni þinni er fullt.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Ekki tókst að taka upp skjáinn.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Enginn nothæfur myndkóðari fannst. Það gæti hjálpað að uppfæra skjákortsrekilinn.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Margmiðlunarhluta vantar í Windows. Settu upp Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Ekki tókst að finna eða setja upp FFmpeg eða GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Ekkert hefur verið tekið upp enn. Reyndu aftur eftir nokkrar sekúndur.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Ekki tókst að staðfesta atkvæðið þitt. Atkvæði frá VPN, proxy eða hýsingarnetum eru ekki tekin gild.</value>

@@ -6156,18 +6156,6 @@ Kesalahan: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Berapa detik gameplay yang disimpan dalam buffer tayangan ulang instan.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 dtk</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 dtk</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 dtk</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 dtk</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Rekam saat game dimulai</value>
   </data>
@@ -6187,19 +6175,7 @@ Kesalahan: {0}</value>
     <value>Kualitas video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Preset bitrate yang digunakan oleh encoder GPU perangkat keras.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Rendah (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Sedang (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Tinggi (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Maksimal (50 Mbps)</value>
+    <value>Kualitas lebih tinggi terlihat lebih tajam, tetapi menghasilkan file yang lebih besar.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Rendah</value>
@@ -6276,9 +6252,6 @@ Kesalahan: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Kualitas, Resolusi &amp; FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>Encoding GPU perangkat keras berjalan secara asinkron tanpa memengaruhi FPS game.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indikator &amp; Audio</value>
   </data>
@@ -6290,9 +6263,6 @@ Kesalahan: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Klik kotak dan tekan kombinasi tombol untuk beralih perekaman atau menyimpan klip.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Sertakan Ctrl, Alt, Shift, atau gunakan tombol fungsi F1 hingga F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Tekan tombol...</value>
@@ -6366,12 +6336,6 @@ Kesalahan: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Tutup</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Mulai</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Selesai</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Simpan sebagai Salinan</value>
   </data>
@@ -6392,9 +6356,6 @@ Kesalahan: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>TERSIMPAN</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>SIAGA</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Kelola Mod</value>
@@ -8946,6 +8907,27 @@ Pemain: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Tidak dapat memuat buffer tayangan ulang</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} dtk</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>Drive yang berisi folder klip Anda sudah penuh.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Layar tidak dapat direkam.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Tidak ditemukan encoder video yang berfungsi. Memperbarui driver grafis Anda mungkin membantu.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Komponen media Windows tidak ada. Instal Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg atau GStreamer tidak dapat ditemukan atau disiapkan.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Belum ada yang direkam. Coba lagi dalam beberapa detik.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Suara Anda tidak dapat diverifikasi. Suara dari jaringan VPN, proksi, atau hosting tidak diterima.</value>

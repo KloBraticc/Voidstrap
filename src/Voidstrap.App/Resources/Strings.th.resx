@@ -6186,18 +6186,6 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>จำนวนวินาทีของการเล่นเกมที่จะเก็บไว้ในบัฟเฟอร์รีเพลย์ทันที</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 วินาที</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 วินาที</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 วินาที</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 วินาที</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>บันทึกเมื่อเริ่มเกม</value>
   </data>
@@ -6217,19 +6205,7 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
     <value>คุณภาพวิดีโอ</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>ค่าบิตเรตที่ใช้โดยตัวเข้ารหัส GPU ฮาร์ดแวร์</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>ต่ำ (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>ปานกลาง (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>สูง (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>อัลตร้า (50 Mbps)</value>
+    <value>คุณภาพสูงขึ้นจะดูคมชัดกว่า แต่ไฟล์จะมีขนาดใหญ่ขึ้น</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>ต่ำ</value>
@@ -6306,9 +6282,6 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>คุณภาพ ความละเอียด และ FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>การเข้ารหัส GPU ฮาร์ดแวร์ทำงานแบบอะซิงโครนัสโดยไม่กระทบต่อเฟรมเรตของเกม</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>ตัวบ่งชี้และเสียง</value>
   </data>
@@ -6320,9 +6293,6 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>คลิกที่ช่องแล้วกดปุ่มลัดเพื่อสลับการบันทึกหรือบันทึกคลิป</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>ใช้ร่วมกับ Ctrl, Alt, Shift หรือใช้ปุ่มฟังก์ชัน F1 ถึง F12</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>กดปุ่ม...</value>
@@ -6396,12 +6366,6 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>ปิด</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>เริ่มต้น</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>สิ้นสุด</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>บันทึกเป็นสำเนา</value>
   </data>
@@ -6422,9 +6386,6 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>บันทึกแล้ว</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>ว่าง</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>จัดการม็อด</value>
@@ -8945,6 +8906,27 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>ไม่สามารถโหลดบัฟเฟอร์รีเพลย์ได้</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} วินาที</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>ไดรฟ์ที่มีโฟลเดอร์คลิปของคุณเต็มแล้ว</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>ไม่สามารถจับภาพหน้าจอได้</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>ไม่พบตัวเข้ารหัสวิดีโอที่ใช้งานได้ การอัปเดตไดรเวอร์กราฟิกของคุณอาจช่วยได้</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows ไม่มีคอมโพเนนต์สื่อ โปรดติดตั้ง Media Feature Pack</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>ไม่พบหรือไม่สามารถตั้งค่า FFmpeg หรือ GStreamer ได้</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>ยังไม่มีการบันทึกใด ๆ ลองอีกครั้งในอีกไม่กี่วินาที</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>ไม่สามารถยืนยันการโหวตของคุณได้ ไม่รับการโหวตจากเครือข่าย VPN พร็อกซี หรือโฮสติ้ง</value>

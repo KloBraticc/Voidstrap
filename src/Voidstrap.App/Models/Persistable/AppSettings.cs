@@ -441,8 +441,6 @@ namespace Voidstrap.Models.Persistable
 
         public bool ClipperMicrophone { get; set; } = false;
 
-        public bool ClipperCaptureCursor { get; set; } = false;
-
         public bool ClipperShowIndicator { get; set; } = true;
 
         public bool VoidEditAskForRecordings { get; set; } = true;

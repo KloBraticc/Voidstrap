@@ -329,7 +329,7 @@ public partial class SessionNotificationSettings : Window
         App.Settings.Prop.ClipperEnabled = ClipperInlineToggle.IsChecked == true;
         App.Settings.SaveDeferred();
         MenuContainer.SyncClipperHotkey();
-        Voidstrap.Integrations.Clipper.ClipperService.ReconcileWithSettings();
+        Voidstrap.Integrations.Clipper.ClipperService.ApplySettings();
     }
 
     private void SendTest_Click(object sender, RoutedEventArgs e)

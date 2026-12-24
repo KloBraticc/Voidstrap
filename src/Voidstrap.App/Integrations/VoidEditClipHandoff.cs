@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Windows.Threading;
-using Voidstrap.Integrations.Clipper;
 using Voidstrap.UI;
 
 namespace Voidstrap.Integrations;
@@ -9,62 +8,57 @@ internal static class VoidEditClipHandoff
 {
     private static readonly object Gate = new();
 
-    private static readonly List<string> Pending = new();
+    private static readonly List<string> Pending = [];
 
-    private static bool _prompting;
+    private static Task _prompt = Task.CompletedTask;
 
-    public static void Add(SavedClipInfo clip)
+    public static void Add(string clip)
     {
-        if (!VoidEditLauncher.IsAvailable || !App.Settings.Prop.VoidEditAskForRecordings || string.IsNullOrEmpty(clip.FullPath))
+        if (!VoidEditLauncher.IsAvailable || !App.Settings.Prop.VoidEditAskForRecordings)
             return;
         lock (Gate)
         {
-            if (!Pending.Contains(clip.FullPath, StringComparer.OrdinalIgnoreCase))
-                Pending.Add(clip.FullPath);
+            if (!Pending.Contains(clip, StringComparer.OrdinalIgnoreCase))
+                Pending.Add(clip);
         }
-        if (!ClipperService.InGame)
-            Prompt();
     }
 
-    public static void Prompt()
+    public static Task PromptAsync()
     {
-        Dispatcher? dispatcher = Application.Current?.Dispatcher;
-        if (dispatcher == null || dispatcher.HasShutdownStarted)
-            return;
-        dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(ShowPrompt));
+        lock (Gate)
+            return _prompt = PromptAfterAsync(_prompt);
     }
 
-    private static void ShowPrompt()
+    private static async Task PromptAfterAsync(Task previous)
     {
-        const string LOG_IDENT = "VoidEditClipHandoff::ShowPrompt";
+        const string LOG_IDENT = "VoidEditClipHandoff::PromptAfterAsync";
+        await previous.ConfigureAwait(false);
         List<string> clips;
         lock (Gate)
         {
-            if (_prompting || Pending.Count == 0)
-                return;
-            _prompting = true;
             clips = Pending.Where(File.Exists).ToList();
             Pending.Clear();
         }
+        Dispatcher? dispatcher = Application.Current?.Dispatcher;
+        if (clips.Count == 0 || dispatcher == null || dispatcher.HasShutdownStarted)
+            return;
         try
         {
-            if (clips.Count == 0)
-                return;
-            string message = string.Format(Strings.Ui_VoidEdit_AskRecordings_Prompt, clips.Count);
-            if (Frontend.ShowMessageBox(message, MessageBoxImage.Question, MessageBoxButton.YesNo, MessageBoxResult.No) != MessageBoxResult.Yes)
-                return;
-            App.Logger.WriteLine(LOG_IDENT, "Opening " + clips.Count + " recordings in Void Edit");
-            _ = OpenAllAsync(clips);
+            await await dispatcher.InvokeAsync(() => AskAsync(clips), DispatcherPriority.Background);
         }
-        finally
+        catch (Exception ex)
         {
-            lock (Gate)
-                _prompting = false;
+            App.Logger.WriteException(LOG_IDENT, ex);
         }
     }
 
-    private static async Task OpenAllAsync(List<string> clips)
+    private static async Task AskAsync(List<string> clips)
     {
+        const string LOG_IDENT = "VoidEditClipHandoff::AskAsync";
+        string message = string.Format(Strings.Ui_VoidEdit_AskRecordings_Prompt, clips.Count);
+        if (Frontend.ShowMessageBox(message, MessageBoxImage.Question, MessageBoxButton.YesNo, MessageBoxResult.No) != MessageBoxResult.Yes)
+            return;
+        App.Logger.WriteLine(LOG_IDENT, $"Opening {clips.Count} recordings in Void Edit");
         foreach (string clip in clips)
             await VoidEditLauncher.OpenAsync(clip);
     }

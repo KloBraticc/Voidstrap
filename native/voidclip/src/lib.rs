@@ -1,341 +1,157 @@
-pub mod audio;
-pub mod ffmpeg;
-pub mod pipeline;
-pub mod ring;
-pub mod session;
-pub mod ts;
+mod error;
+mod media;
+mod mp4;
+mod ring;
+mod session;
 
-use pipeline::Config;
-use session::{Session, Status};
+#[cfg(windows)]
+#[path = "windows/mod.rs"]
+mod platform;
+
+#[cfg(unix)]
+#[path = "unix/mod.rs"]
+mod platform;
+
+#[cfg(test)]
+mod tests;
+
+use error::{Code, Error, Result};
+use session::{Config, Session, Status, Target};
+use std::ffi::{c_char, CStr};
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use std::slice;
-use std::sync::{Mutex, OnceLock};
+use std::path::Path;
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-struct GlobalState {
-    session: Option<Session>,
-    last_error: String,
+static SESSION: Mutex<Option<Session>> = Mutex::new(None);
+static DETAIL: Mutex<String> = Mutex::new(String::new());
+
+fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-fn state() -> &'static Mutex<GlobalState> {
-    static STATE: OnceLock<Mutex<GlobalState>> = OnceLock::new();
-    STATE.get_or_init(|| {
-        Mutex::new(GlobalState {
-            session: None,
-            last_error: String::new(),
-        })
+fn note(error: &Error) {
+    *lock(&DETAIL) = error.to_string();
+}
+
+fn guard<T>(work: impl FnOnce() -> Result<T>) -> std::result::Result<T, i32> {
+    let result = catch_unwind(AssertUnwindSafe(work)).unwrap_or_else(|_| Err(Error::new(Code::Internal, "unexpected failure")));
+    result.map_err(|error| {
+        note(&error);
+        error.code as i32
     })
 }
 
-unsafe fn read_utf8<'a>(ptr: *const u8, len: usize) -> Result<&'a str, String> {
-    if ptr.is_null() {
-        return Err("null string pointer".into());
-    }
-    let bytes = slice::from_raw_parts(ptr, len);
-    std::str::from_utf8(bytes).map_err(|e| e.to_string())
+fn call(work: impl FnOnce() -> Result<()>) -> i32 {
+    guard(work).err().unwrap_or(0)
 }
 
-unsafe fn write_owned_bytes(bytes: Vec<u8>, out_ptr: *mut *mut u8, out_len: *mut usize) -> i32 {
-    if out_ptr.is_null() || out_len.is_null() {
-        return 0;
-    }
-    let boxed = bytes.into_boxed_slice();
-    let len = boxed.len();
-    let raw = Box::into_raw(boxed) as *mut u8;
-    *out_ptr = raw;
-    *out_len = len;
-    1
+fn hub() -> Result<Arc<session::Hub>> {
+    lock(&SESSION).as_ref().map(|session| session.hub.clone()).ok_or_else(|| Error::new(Code::NotRunning, "the clipper is not running"))
 }
 
-fn set_error(msg: impl Into<String>) -> i32 {
-    if let Ok(mut g) = state().lock() {
-        g.last_error = msg.into();
+unsafe fn path<'a>(text: *const c_char) -> Result<&'a Path> {
+    if text.is_null() {
+        return Err(Error::new(Code::Internal, "missing path"));
     }
-    0
+    CStr::from_ptr(text).to_str().map(Path::new).map_err(|error| Error::new(Code::Internal, error))
+}
+
+#[cfg(unix)]
+#[no_mangle]
+pub unsafe extern "C" fn vc_setup(ffmpeg: *const c_char, display: *const c_char) -> i32 {
+    call(|| {
+        platform::setup(path(ffmpeg)?, path(display)?);
+        Ok(())
+    })
 }
 
 #[no_mangle]
-pub extern "C" fn vc_version() -> u32 {
-    1
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn vc_start(config_ptr: *const u8, config_len: usize) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let json = match read_utf8(config_ptr, config_len) {
-            Ok(s) => s,
-            Err(e) => return set_error(e),
-        };
-        let cfg: Config = match serde_json::from_str(json) {
-            Ok(c) => c,
-            Err(e) => return set_error(format!("invalid config json: {e}")),
-        };
-        let mut g = match state().lock() {
-            Ok(g) => g,
-            Err(_) => return 0,
-        };
-        if let Some(mut old) = g.session.take() {
-            old.stop();
-        }
-        match Session::start(cfg) {
-            Ok(sess) => {
-                g.last_error.clear();
-                g.session = Some(sess);
-                1
-            }
-            Err(e) => {
-                g.last_error = e;
-                0
-            }
-        }
-    }))
-    .unwrap_or(0)
+pub unsafe extern "C" fn vc_start(config: *const Config) -> i32 {
+    call(|| {
+        let config = *config.as_ref().ok_or_else(|| Error::new(Code::Internal, "missing settings"))?;
+        let old = lock(&SESSION).take();
+        drop(old);
+        let session = Session::start(config, platform::capture)?;
+        *lock(&SESSION) = Some(session);
+        Ok(())
+    })
 }
 
 #[no_mangle]
 pub extern "C" fn vc_stop() -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        if let Ok(mut g) = state().lock() {
-            if let Some(mut s) = g.session.take() {
-                s.stop();
-            }
-            1
-        } else {
-            0
-        }
-    }))
-    .unwrap_or(0)
+    call(|| {
+        let session = lock(&SESSION).take();
+        drop(session);
+        Ok(())
+    })
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_reconfigure(config_ptr: *const u8, config_len: usize) -> i32 {
-    vc_start(config_ptr, config_len)
+pub extern "C" fn vc_aim(target: Target) {
+    if let Ok(hub) = hub() {
+        hub.aim(target);
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_save(output_ptr: *const u8, output_len: usize, seconds: u32) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let output = match read_utf8(output_ptr, output_len) {
-            Ok(s) => s.to_owned(),
-            Err(e) => return set_error(e),
-        };
-        let mut g = match state().lock() {
-            Ok(g) => g,
-            Err(_) => return 0,
-        };
-        let res = match g.session.as_ref() {
-            Some(s) => s.save(&output, seconds),
-            None => Err("Clipper is not running".into()),
-        };
-        match res {
-            Ok(()) => {
-                g.last_error.clear();
-                1
-            }
-            Err(e) => {
-                g.last_error = e;
-                0
-            }
-        }
-    }))
-    .unwrap_or(0)
+pub unsafe extern "C" fn vc_status(status: *mut Status) {
+    if let Some(status) = status.as_mut() {
+        *status = hub().map(|hub| hub.status()).unwrap_or_default();
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_record_start(temp_ptr: *const u8, temp_len: usize) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let temp_path = match read_utf8(temp_ptr, temp_len) {
-            Ok(s) => s.to_owned(),
-            Err(e) => return set_error(e),
-        };
-        let mut g = match state().lock() {
-            Ok(g) => g,
-            Err(_) => return 0,
-        };
-        let res = match g.session.as_ref() {
-            Some(s) => s.start_recording(&temp_path),
-            None => Err("Clipper is not running".into()),
-        };
-        match res {
-            Ok(()) => {
-                g.last_error.clear();
-                1
-            }
-            Err(e) => {
-                g.last_error = e;
-                0
-            }
-        }
-    }))
-    .unwrap_or(0)
+pub unsafe extern "C" fn vc_save(output: *const c_char, seconds: u32) -> i32 {
+    call(|| hub()?.save(path(output)?, seconds))
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_record_stop(output_ptr: *const u8, output_len: usize) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let output = match read_utf8(output_ptr, output_len) {
-            Ok(s) => s.to_owned(),
-            Err(e) => return set_error(e),
-        };
-        let mut g = match state().lock() {
-            Ok(g) => g,
-            Err(_) => return 0,
-        };
-        let res = match g.session.as_ref() {
-            Some(s) => s.stop_recording(&output),
-            None => Err("Clipper is not running".into()),
-        };
-        match res {
-            Ok(()) => {
-                g.last_error.clear();
-                1
-            }
-            Err(e) => {
-                g.last_error = e;
-                0
-            }
-        }
-    }))
-    .unwrap_or(0)
+pub unsafe extern "C" fn vc_record_start(output: *const c_char) -> i32 {
+    call(|| hub()?.record(path(output)?))
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_trim(
-    ffmpeg_ptr: *const u8,
-    ffmpeg_len: usize,
-    input_ptr: *const u8,
-    input_len: usize,
-    output_ptr: *const u8,
-    output_len: usize,
-    start_ms: u64,
-    end_ms: u64,
-) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let ffmpeg_bin = match read_utf8(ffmpeg_ptr, ffmpeg_len) {
-            Ok(s) => s,
-            Err(e) => return set_error(e),
-        };
-        let input = match read_utf8(input_ptr, input_len) {
-            Ok(s) => s,
-            Err(e) => return set_error(e),
-        };
-        let output = match read_utf8(output_ptr, output_len) {
-            Ok(s) => s,
-            Err(e) => return set_error(e),
-        };
-        match session::trim(ffmpeg_bin, input, output, start_ms, end_ms) {
-            Ok(()) => 1,
-            Err(e) => set_error(e),
-        }
-    }))
-    .unwrap_or(0)
+pub extern "C" fn vc_record_stop() -> i32 {
+    call(|| hub()?.finish())
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_thumbnail(
-    ffmpeg_ptr: *const u8,
-    ffmpeg_len: usize,
-    input_ptr: *const u8,
-    input_len: usize,
-    output_ptr: *const u8,
-    output_len: usize,
-    time_ms: u64,
-    width: u32,
-) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let ffmpeg_bin = match read_utf8(ffmpeg_ptr, ffmpeg_len) {
-            Ok(s) => s,
-            Err(e) => return set_error(e),
-        };
-        let input = match read_utf8(input_ptr, input_len) {
-            Ok(s) => s,
-            Err(e) => return set_error(e),
-        };
-        let output = match read_utf8(output_ptr, output_len) {
-            Ok(s) => s,
-            Err(e) => return set_error(e),
-        };
-        match session::thumbnail(ffmpeg_bin, input, output, time_ms, width) {
-            Ok(()) => 1,
-            Err(e) => set_error(e),
-        }
-    }))
-    .unwrap_or(0)
+pub unsafe extern "C" fn vc_trim(input: *const c_char, output: *const c_char, start_ms: i64, end_ms: i64) -> i32 {
+    call(|| mp4::read(path(input)?)?.cut(path(output)?, start_ms * 1000..end_ms * 1000))
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_probe_duration_ms(
-    ffmpeg_ptr: *const u8,
-    ffmpeg_len: usize,
-    input_ptr: *const u8,
-    input_len: usize,
-) -> i64 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let ffmpeg_bin = match read_utf8(ffmpeg_ptr, ffmpeg_len) {
-            Ok(s) => s,
-            Err(_) => return -1,
-        };
-        let input = match read_utf8(input_ptr, input_len) {
-            Ok(s) => s,
-            Err(_) => return -1,
-        };
-        ffmpeg::duration_ms(ffmpeg_bin, input)
-    }))
-    .unwrap_or(-1)
+pub unsafe extern "C" fn vc_length(input: *const c_char) -> i64 {
+    let length = guard(|| {
+        let input = path(input)?;
+        let movie = mp4::read(input)?;
+        let length = (movie.window.end - movie.window.start) / 1000;
+        let _ = movie.repair(input);
+        Ok(length)
+    });
+    length.unwrap_or_else(|code| -(code as i64))
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn vc_status_json(out_ptr: *mut *mut u8, out_len: *mut usize) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let status = match state().lock() {
-            Ok(g) => match g.session.as_ref() {
-                Some(s) => {
-                    let mut st = s.status();
-                    if st.last_error.is_empty() && !g.last_error.is_empty() {
-                        st.last_error = g.last_error.clone();
-                    }
-                    st
-                }
-                None => Status {
-                    running: false,
-                    last_error: g.last_error.clone(),
-                    ..Default::default()
-                },
-            },
-            Err(_) => Status::default(),
-        };
-        let json = serde_json::to_vec(&status).unwrap_or_else(|_| b"{}".to_vec());
-        write_owned_bytes(json, out_ptr, out_len)
-    }))
-    .unwrap_or(0)
+pub unsafe extern "C" fn vc_still(input: *const c_char, output: *const c_char, time_ms: i64, width: u32) -> i32 {
+    call(|| platform::still(path(input)?, path(output)?, time_ms, width))
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn vc_last_error(out_ptr: *mut *mut u8, out_len: *mut usize) -> i32 {
-    catch_unwind(AssertUnwindSafe(|| {
-        let err = match state().lock() {
-            Ok(g) => {
-                if !g.last_error.is_empty() {
-                    g.last_error.clone()
-                } else if let Some(s) = g.session.as_ref() {
-                    s.status().last_error
-                } else {
-                    String::new()
-                }
-            }
-            Err(_) => String::new(),
-        };
-        write_owned_bytes(err.into_bytes(), out_ptr, out_len)
-    }))
-    .unwrap_or(0)
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn vc_free(ptr: *mut u8, len: usize) {
-    if ptr.is_null() {
+unsafe fn copy(from: &str, text: *mut c_char, capacity: u32) {
+    if text.is_null() || capacity == 0 {
         return;
     }
-    let _ = catch_unwind(AssertUnwindSafe(|| {
-        let slice = slice::from_raw_parts_mut(ptr, len);
-        drop(Box::from_raw(slice as *mut [u8]));
-    }));
+    let length = from.floor_char_boundary(from.len().min(capacity as usize - 1));
+    std::ptr::copy_nonoverlapping(from.as_ptr() as *const c_char, text, length);
+    *text.add(length) = 0;
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vc_detail(text: *mut c_char, capacity: u32) {
+    copy(&lock(&DETAIL), text, capacity);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vc_about(text: *mut c_char, capacity: u32) {
+    copy(&hub().map(|hub| hub.about()).unwrap_or_default(), text, capacity);
 }

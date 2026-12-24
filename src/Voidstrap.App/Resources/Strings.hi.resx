@@ -5973,18 +5973,6 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>तत्काल रीप्ले बफ़र में कितने सेकंड का गेमप्ले रखना है।</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 सेकंड</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 सेकंड</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 सेकंड</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 सेकंड</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>खेल शुरू होने पर रिकॉर्ड करें</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
     <value>विडियो की गुणवत्ता</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>हार्डवेयर GPU एनकोडर द्वारा उपयोग किया जाने वाला बिटरेट प्रीसेट।</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>कम (8 एमबीपीएस)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>मध्यम (16 एमबीपीएस)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>उच्च (28 एमबीपीएस)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>अल्ट्रा (50 एमबीपीएस)</value>
+    <value>उच्च गुणवत्ता ज़्यादा साफ़ दिखती है लेकिन बड़ी फ़ाइलें बनाती है।</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>कम</value>
@@ -6093,9 +6069,6 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>गुणवत्ता, रिज़ॉल्यूशन और FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>हार्डवेयर GPU एन्कोडिंग शून्य गेम फ्रेम प्रभाव के साथ अतुल्यकालिक रूप से चलता है।</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>संकेतक और ऑडियो</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>बॉक्स पर क्लिक करें और रिकॉर्डिंग चालू करने या क्लिप सहेजने के लिए कुंजी संयोजन दबाएँ।</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl, Alt, Shift शामिल करें, या फ़ंक्शन कुंजी F1 से F12 का उपयोग करें।</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>कुँजियाँ दबाएँ...</value>
@@ -6183,12 +6153,6 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>बंद करना</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>शुरू</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>अंत</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>कॉपी के रूप में सहेजें</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>सहेजा गया</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>निठल्ला</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>मॉड प्रबंधित करें</value>
@@ -8640,6 +8601,27 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>रीप्ले बफ़र लोड नहीं हो सका</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} सेकंड</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>आपके क्लिप फ़ोल्डर वाली ड्राइव भर गई है।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>स्क्रीन कैप्चर नहीं की जा सकी।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>कोई काम करने वाला वीडियो एनकोडर नहीं मिला। अपना ग्राफ़िक्स ड्राइवर अपडेट करने से मदद मिल सकती है।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Windows के मीडिया घटक मौजूद नहीं हैं। Media Feature Pack इंस्टॉल करें।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg या GStreamer नहीं मिला या सेट अप नहीं किया जा सका।</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>अभी तक कुछ भी कैप्चर नहीं हुआ है। कुछ सेकंड में फिर से कोशिश करें।</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>आपका वोट सत्यापित नहीं हो सका। VPN, प्रॉक्सी या होस्टिंग नेटवर्क से आने वाले वोट स्वीकार नहीं किए जाते।</value>

@@ -149,14 +149,13 @@
 		</ItemGroup>
 	</Target>
 
-	<PropertyGroup Condition="'$(VoidstrapElfRid)' == 'true' Or $(RuntimeIdentifier.StartsWith('osx'))">
-		<VoidClipFileName Condition="'$(VoidstrapElfRid)' == 'true'">libvoidclip.so</VoidClipFileName>
-		<VoidClipFileName Condition="$(RuntimeIdentifier.StartsWith('osx'))">libvoidclip.dylib</VoidClipFileName>
+	<PropertyGroup Condition="'$(VoidstrapElfRid)' == 'true'">
+		<VoidClipFileName>libvoidclip.so</VoidClipFileName>
 		<VoidClipLibrary>$(BaseIntermediateOutputPath)voidclip/$(RuntimeIdentifier)/$(VoidClipFileName)</VoidClipLibrary>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<VoidClipSources Include="$(MSBuildProjectDirectory)/../../native/voidclip/src/**/*.rs" />
+		<VoidClipSources Include="$(MSBuildProjectDirectory)/../../native/voidclip/src/**/*" />
 	</ItemGroup>
 
 	<Target Name="BuildVoidClip" BeforeTargets="AssignTargetPaths" Condition="('$(VoidClipLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))) And '$(VoidstrapFreeBSDNativeDirectory)' == ''" Inputs="$(MSBuildProjectDirectory)/../../native/voidclip/Cargo.toml;$(MSBuildProjectDirectory)/../../native/voidclip/Cargo.lock;@(VoidClipSources);$(MSBuildProjectDirectory)/../../build/Packaging/build-voidclip.sh" Outputs="$(VoidClipLibrary)">

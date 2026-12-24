@@ -1938,6 +1938,7 @@ public partial class Bootstrapper
             && Voidstrap.Utility.Platform.SupportsInputHooks
             && (App.Settings?.Prop.SnapTapEnabled ?? false);
         bool shouldManageFullscreen = _launchMode == LaunchMode.Player && Watcher.FullscreenModeActive;
+        bool shouldHostHotkeys = _launchMode == LaunchMode.Player && Watcher.NeedsInGameHotkeys;
         bool controllerFeedbackSupported = _launchMode == LaunchMode.Player && Voidstrap.Utility.Platform.IsWindows;
         bool shouldManageController = controllerFeedbackSupported && DualSenseFeedback.ReadPresets(App.Settings?.Prop).Enabled;
         if (
@@ -1948,6 +1949,7 @@ public partial class Bootstrapper
                 || shouldTrackOverlays
                 || shouldKeepSnapTap
                 || shouldManageFullscreen
+                || shouldHostHotkeys
                 || shouldManageController
                 || CursorManager.OverrideActive
             ) && !(App.LaunchSettings.TestModeFlag?.Active ?? false)

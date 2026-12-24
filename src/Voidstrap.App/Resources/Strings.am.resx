@@ -5973,18 +5973,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>በቅጽበት ድጋሚ አጫውት ቋት ውስጥ ስንት ሴኮንድ ጨዋታ ይቀራል።</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 ሰከንድ</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 ሰከንድ</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 ሰከንድ</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 ሰከንድ</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>በጨዋታው መጀመሪያ ላይ ይመዝገቡ</value>
   </data>
@@ -6004,19 +5992,7 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>የቪዲዮ ጥራት</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>በሃርድዌር GPU ኢንኮደር ጥቅም ላይ የዋለው የቢትሬት ቅድመ-ቅምጥ።</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>ዝቅተኛ (8 ሜባበሰ)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>መካከለኛ (16 ሜባበሰ)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>ከፍተኛ (28 ሜጋ ባይት)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>አልትራ (50 ሜባበሰ)</value>
+    <value>ከፍተኛ ጥራት ይበልጥ ጥርት ያለ ይመስላል ነገር ግን ትላልቅ ፋይሎችን ይፈጥራል።</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>ዝቅተኛ</value>
@@ -6093,9 +6069,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>ጥራት፣ ጥራት እና FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>የሃርድዌር GPU ኢንኮዲንግ ከዜሮ የጨዋታ ፍሬም ተጽእኖ ጋር በተመሳሳይ መልኩ ይሰራል።</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>ጠቋሚዎች እና ኦዲዮ</value>
   </data>
@@ -6107,9 +6080,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>ቀረጻ ለመቀየር ወይም ክሊፕ ለማስቀመጥ ሳጥኑ ላይ ጠቅ ያድርጉ እና የቁልፍ ጥምርን ይጫኑ።</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Ctrl፣ Alt፣ Shift ያካትቱ ወይም የተግባር ቁልፍ ከF1 እስከ F12 ይጠቀሙ።</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>ቁልፎችን ተጫን...</value>
@@ -6183,12 +6153,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>ገጠመ</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>ጀምር</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>መጨረሻ</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>እንደ ቅጂ አስቀምጥ</value>
   </data>
@@ -6209,9 +6173,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>ተቀምጧል</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>IDLE</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Mods ያስተዳድሩ</value>
@@ -8639,6 +8600,27 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>የድጋሚ ማጫወቻ ቋቱን መጫን አልተቻለም</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} ሰከንድ</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>የቅንጥቦች አቃፊዎ ያለበት ድራይቭ ሞልቷል።</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>ማያ ገጹን መቅረጽ አልተቻለም።</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>የሚሰራ የቪዲዮ መቀየሪያ አልተገኘም። የግራፊክስ ነጂዎን ማዘመን ሊረዳ ይችላል።</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>የWindows የሚዲያ ክፍሎች ይጎድላሉ። Media Feature Pack ይጫኑ።</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>FFmpeg ወይም GStreamer ሊገኝ ወይም ሊዋቀር አልቻለም።</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>እስካሁን ምንም አልተቀረጸም። ከጥቂት ሰከንዶች በኋላ እንደገና ይሞክሩ።</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>ድምጽዎ ሊረጋገጥ አልቻለም። ከVPN፣ ከፕሮክሲ ወይም ከሆስቲንግ አውታረ መረቦች የሚመጡ ድምጾች ተቀባይነት የላቸውም።</value>

@@ -409,7 +409,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<VoidClipSources Include="$(MSBuildThisFileDirectory)../../native/voidclip/src/**/*.rs" />
+		<VoidClipSources Include="$(MSBuildThisFileDirectory)../../native/voidclip/src/**/*" />
 	</ItemGroup>
 
 	<Target Name="BuildVoidClip" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidClipCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidClipCrate)/Cargo.toml;$(VoidClipCrate)/Cargo.lock;@(VoidClipSources)" Outputs="$(VoidClipDll)">

@@ -6177,18 +6177,6 @@ Erro: {0}</value>
   <data name="Ui.Clipper.BufferLengthHint" xml:space="preserve">
     <value>Quantos segundos de jogo manter no buffer de replay instantâneo.</value>
   </data>
-  <data name="Ui.Clipper.Sec15" xml:space="preserve">
-    <value>15 seg</value>
-  </data>
-  <data name="Ui.Clipper.Sec30" xml:space="preserve">
-    <value>30 seg</value>
-  </data>
-  <data name="Ui.Clipper.Sec60" xml:space="preserve">
-    <value>60 seg</value>
-  </data>
-  <data name="Ui.Clipper.Sec120" xml:space="preserve">
-    <value>120 seg</value>
-  </data>
   <data name="Ui.Clipper.RecordOnGameStart" xml:space="preserve">
     <value>Gravar ao iniciar o jogo</value>
   </data>
@@ -6208,19 +6196,7 @@ Erro: {0}</value>
     <value>Qualidade do vídeo</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Predefinição de taxa de bits usada pelo codificador de hardware da GPU.</value>
-  </data>
-  <data name="Ui.Clipper.QualityLow" xml:space="preserve">
-    <value>Baixa (8 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityMedium" xml:space="preserve">
-    <value>Média (16 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityHigh" xml:space="preserve">
-    <value>Alta (28 Mbps)</value>
-  </data>
-  <data name="Ui.Clipper.QualityUltra" xml:space="preserve">
-    <value>Máxima (50 Mbps)</value>
+    <value>Uma qualidade maior fica mais nítida, mas gera arquivos maiores.</value>
   </data>
   <data name="Ui.Clipper.QualityLowShort" xml:space="preserve">
     <value>Baixa</value>
@@ -6297,9 +6273,6 @@ Erro: {0}</value>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
     <value>Qualidade, Resolução e FPS</value>
   </data>
-  <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
-    <value>A codificação por GPU funciona de forma assíncrona sem impacto nos quadros do jogo.</value>
-  </data>
   <data name="Ui.Clipper.IndicatorsAndAudio" xml:space="preserve">
     <value>Indicadores e Áudio</value>
   </data>
@@ -6311,9 +6284,6 @@ Erro: {0}</value>
   </data>
   <data name="Ui.Clipper.ShortcutHint" xml:space="preserve">
     <value>Clique na caixa e pressione uma combinação de teclas para gravar ou salvar um clipe.</value>
-  </data>
-  <data name="Ui.Clipper.ShortcutModifierHint" xml:space="preserve">
-    <value>Inclua Ctrl, Alt, Shift ou use uma tecla de função de F1 a F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
     <value>Pressione as teclas...</value>
@@ -6387,12 +6357,6 @@ Erro: {0}</value>
   <data name="Ui.Clipper.Close" xml:space="preserve">
     <value>Fechar</value>
   </data>
-  <data name="Ui.Clipper.Start" xml:space="preserve">
-    <value>Início</value>
-  </data>
-  <data name="Ui.Clipper.End" xml:space="preserve">
-    <value>Fim</value>
-  </data>
   <data name="Ui.Clipper.SaveAsCopy" xml:space="preserve">
     <value>Salvar como Cópia</value>
   </data>
@@ -6413,9 +6377,6 @@ Erro: {0}</value>
   </data>
   <data name="Ui.Clipper.BadgeSaved" xml:space="preserve">
     <value>SALVO</value>
-  </data>
-  <data name="Ui.Clipper.BadgeIdle" xml:space="preserve">
-    <value>INATIVO</value>
   </data>
   <data name="Ui.Main.ManageMods" xml:space="preserve">
     <value>Gerenciar mods</value>
@@ -8946,6 +8907,27 @@ Jogadores: {2}</value>
   </data>
   <data name="Ui.Clipper.RewindFailed" xml:space="preserve">
     <value>Não foi possível carregar o buffer de replay</value>
+  </data>
+  <data name="Ui.Clipper.Seconds" xml:space="preserve">
+    <value>{0} seg</value>
+  </data>
+  <data name="Ui.Clipper.ErrorDiskFull" xml:space="preserve">
+    <value>A unidade com sua pasta de clipes está cheia.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorCapture" xml:space="preserve">
+    <value>Não foi possível capturar a tela.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEncoder" xml:space="preserve">
+    <value>Nenhum codificador de vídeo funcional foi encontrado. Atualizar o driver gráfico pode ajudar.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaPack" xml:space="preserve">
+    <value>Os componentes de mídia do Windows estão ausentes. Instale o Media Feature Pack.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorMediaTools" xml:space="preserve">
+    <value>Não foi possível encontrar ou configurar o FFmpeg ou o GStreamer.</value>
+  </data>
+  <data name="Ui.Clipper.ErrorEmpty" xml:space="preserve">
+    <value>Nada foi capturado ainda. Tente novamente em alguns segundos.</value>
   </data>
   <data name="Ui.VoidstrapMods.VoteBlocked" xml:space="preserve">
     <value>Não foi possível verificar seu voto. Votos de redes VPN, proxy ou de hospedagem não são aceitos.</value>
