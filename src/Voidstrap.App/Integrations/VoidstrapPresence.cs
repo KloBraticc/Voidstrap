@@ -302,7 +302,7 @@ internal sealed class DiscordActivityPipe : INamedPipeClient
     {
         if (!_inner.ReadFrame(out frame))
             return false;
-        if (!OperatingSystem.IsLinux() || frame.Opcode != Opcode.Frame || frame.Data.AsSpan().IndexOf("SET_ACTIVITY"u8) < 0)
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || frame.Opcode != Opcode.Frame || frame.Data.AsSpan().IndexOf("SET_ACTIVITY"u8) < 0)
             return true;
 
         try
