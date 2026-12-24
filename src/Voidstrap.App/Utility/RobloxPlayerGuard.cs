@@ -37,7 +37,12 @@ internal static partial class RobloxPlayerGuard
     private static int _messageOpen;
 
     private static bool ReplacesRunningPlayer =>
-        App.LaunchSettings.MatchmakerRejoinFlag.Active || App.LaunchSettings.OverlayServerJoinFlag.Active;
+        App.LaunchSettings.MatchmakerRejoinFlag.Active
+        || App.LaunchSettings.OverlayServerJoinFlag.Active
+        || JoinsFromLink(App.LaunchSettings.RobloxLaunchArgs);
+
+    private static bool JoinsFromLink(string link) =>
+        link.Length > 0 && !link.Contains("launchmode:app", StringComparison.OrdinalIgnoreCase);
 
     internal static bool NeedsConfirmation() => Platform.IsWindows && !ReplacesRunningPlayer && IsRunning();
 
