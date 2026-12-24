@@ -6309,12 +6309,6 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>צוריקקומען</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>שלייף</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>געזונט</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>ניצן סיסטעם אַקצענט</value>
   </data>
@@ -10859,5 +10853,35 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>דאָס אַרבעט נאָר אויף NTFS דיסקן, און Roblox איז אינסטאַלירט אויף אַ דיסק פֿון אַן אַנדער סאָרט.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>קאָליר פֿון קלאַוויש</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>קאָליר ביים דריקן</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>טעקסט קאָליר ביים דריקן</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>ראַם קאָליר</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>קלאַווישן צו ווייַזן</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>אַלע קלאַווישן</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>קלאַוויש</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>קלאַוויש נאָמען</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>פּינטל קאָליר</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>בילד ביים דריקן</value>
   </data>
 </root>

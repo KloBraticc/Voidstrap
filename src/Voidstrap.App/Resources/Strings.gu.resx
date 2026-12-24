@@ -6309,12 +6309,6 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>પાછા ફરો</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>લૂપ</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ધ્વનિ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>સિસ્ટમ એક્સેંટનો ઉપયોગ કરો</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade ચાલુ કરીએ?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>આ ફક્ત NTFS ડ્રાઇવ પર કામ કરે છે, અને Roblox બીજા પ્રકારની ડ્રાઇવ પર ઇન્સ્ટોલ છે.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>કીનો રંગ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>દબાવતી વખતે રંગ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>દબાવતી વખતે ટેક્સ્ટનો રંગ</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>કિનારીનો રંગ</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>બતાવવાની કીઓ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>બધી કીઓ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>કી</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>કીનું લેબલ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>ટપકાનો રંગ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>દબાવતી વખતે છબી</value>
   </data>
 </root>

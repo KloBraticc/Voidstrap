@@ -6309,12 +6309,6 @@ Feil: {0}</value>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Gå tilbake</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>Løkke</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>Lyd</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Bruk System Accent</value>
   </data>
@@ -10860,5 +10854,35 @@ Aktivere RiShade?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Dette fungerer bare på NTFS-disker, og Roblox er installert på en disk av en annen type.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>Tastefarge</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>Farge ved trykk</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>Tekstfarge ved trykk</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>Kantfarge</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>Taster som vises</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>Alle taster</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>Tast</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>Tastens tekst</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>Prikkens farge</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>Bilde ved trykk</value>
   </data>
 </root>

@@ -6309,12 +6309,6 @@ Feeler: {0}</value>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Zréck</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>Loop</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>Toun</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Benotzt System Accent</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade aktivéieren?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Dat funktionéiert nëmmen op NTFS-Drives, an Roblox ass op engem Drive vun engem aneren Typ installéiert.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>Tastefaarf</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>Faarf beim Drécken</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>Textfaarf beim Drécken</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>Rummfaarf</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>Tasten déi ugewise ginn</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>All Tasten</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>Tast</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>Tastebezeechnung</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>Punktfaarf</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>Bild beim Drécken</value>
   </data>
 </root>

@@ -1039,7 +1039,7 @@
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{resources:Loc Ui_OverlayStudio_KeystrokesScale}" Style="{StaticResource Label}" />
-                <Slider x:Name="KeystrokesScaleSlider" Grid.Column="1" Minimum="70" Maximum="150" TickFrequency="5" Style="{StaticResource RowSlider}" ValueChanged="KeystrokesSlider_Changed" />
+                <Slider x:Name="KeystrokesScaleSlider" Grid.Column="1" Minimum="50" Maximum="200" TickFrequency="5" Style="{StaticResource RowSlider}" ValueChanged="KeystrokesSlider_Changed" />
                 <TextBlock x:Name="KeystrokesScaleText" Grid.Column="2" Style="{StaticResource Value}" />
               </Grid>
             </Border>

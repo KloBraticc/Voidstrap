@@ -21,6 +21,8 @@ public sealed class OverlayLayoutSettings
     public const double DefaultKeystrokesVertical = 100;
     public const double DefaultKeystrokesEdgeSpacing = 0;
     public const double DefaultKeystrokesScale = 1.0;
+    public const double MinKeystrokesScale = 0.50;
+    public const double MaxKeystrokesScale = 2.00;
     public const double DefaultKeystrokesOpacity = 0.95;
 
     public double ReadoutHorizontal { get; set; } = DefaultReadoutHorizontal;
@@ -91,7 +93,7 @@ public sealed class OverlayLayoutSettings
     public double SafeKeystrokesEdgeSpacing => Clamp(KeystrokesEdgeSpacing, 0, 64, DefaultKeystrokesEdgeSpacing);
 
     [JsonIgnore]
-    public double SafeKeystrokesScale => Clamp(KeystrokesScale, 0.70, 1.50, DefaultKeystrokesScale);
+    public double SafeKeystrokesScale => Clamp(KeystrokesScale, MinKeystrokesScale, MaxKeystrokesScale, DefaultKeystrokesScale);
 
     [JsonIgnore]
     public double SafeKeystrokesOpacity => Clamp(KeystrokesOpacity, 0.35, 1.0, DefaultKeystrokesOpacity);

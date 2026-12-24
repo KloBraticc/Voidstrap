@@ -6309,12 +6309,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ተመለስ</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>ሉፕ</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ድምፅ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>የስርዓት አነጋገር ተጠቀም</value>
   </data>
@@ -10859,5 +10853,35 @@ RiShade ይንቃ?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ይህ የሚሠራው በNTFS ዲስኮች ላይ ብቻ ሲሆን Roblox የተጫነው በሌላ ዓይነት ዲስክ ላይ ነው።</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>የቁልፍ ቀለም</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>ሲጫን ቀለም</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>ሲጫን የጽሑፍ ቀለም</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>የድንበር ቀለም</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>የሚታዩ ቁልፎች</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>ሁሉም ቁልፎች</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>ቁልፍ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>የቁልፍ መለያ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>የነጥብ ቀለም</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>ሲጫን ምስል</value>
   </data>
 </root>

@@ -1,145 +1,82 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.IO.Compression;
-using System.Linq;
-using System.Text.Json;
-using Voidstrap.Utility;
+using System.Xml;
+using System.Xml.Linq;
+using Voidstrap.UI.Elements.Bootstrapper;
 
 namespace Voidstrap.Integrations.Keystrokes;
 
-public static class KeystrokeThemeManager
+internal static class KeystrokeThemeManager
 {
-    private static readonly object Gate = new();
-    private static readonly Dictionary<string, KeystrokeTheme> BuiltIns = new(StringComparer.OrdinalIgnoreCase);
+    public const string DefaultThemeName = "Voidstrap (Default)";
+
     private const string ThemeFileName = "Theme.xml";
-
     private const string LegacyFileName = "Theme.json";
-    private static KeystrokeTheme? _activeTheme;
-    private static string? _activeThemeName;
+    private const int MaxImportedFiles = 500;
+    private const long MaxImportedBytes = 100L * 1024 * 1024;
 
-    public static event Action? ActiveThemeChanged;
-
-    static KeystrokeThemeManager()
-    {
-        RegisterBuiltIn(new KeystrokeTheme
-        {
-            Name = "Voidstrap (Default)",
-            IsBuiltIn = true,
-            KeyBackground = "#202020",
-            KeyPressedBackground = "Accent",
-            KeyBorderColor = "#363638",
-            KeyBorderThickness = 1.0,
-            KeyCornerRadius = 8.0,
-            KeyTextColor = "#FFFFFF",
-            KeyPressedTextColor = "#FFFFFF",
-            CpsTextColor = "#A0A0A5",
-            KeyPressedCpsTextColor = "#FFFFFF",
-            BackdropBlur = false,
-            KeyScaleOnPress = 0.96,
-            FontFamily = "Segoe UI",
-            FontWeight = "SemiBold"
-        });
-
-        RegisterBuiltIn(new KeystrokeTheme
+    private static readonly Lock Gate = new();
+    private static readonly KeystrokeTheme[] BuiltIns =
+    [
+        new() { Name = DefaultThemeName },
+        new()
         {
             Name = "Voidstrap (Glass)",
-            IsBuiltIn = true,
             KeyBackground = "#2418181E",
-            KeyPressedBackground = "Accent",
             KeyBorderColor = "#38FFFFFF",
-            KeyBorderThickness = 1.0,
-            KeyCornerRadius = 8.0,
-            KeyTextColor = "#FFFFFF",
-            KeyPressedTextColor = "#FFFFFF",
             CpsTextColor = "#94A3B8",
             KeyPressedCpsTextColor = "#E2E8F0",
-            BackdropBlur = true,
-            KeyScaleOnPress = 0.96,
-            FontFamily = "Segoe UI",
-            FontWeight = "SemiBold"
-        });
-
-        RegisterBuiltIn(new KeystrokeTheme
+        },
+        new()
         {
             Name = "Fluent Dark",
-            IsBuiltIn = true,
             KeyBackground = "#2B2B2B",
-            KeyPressedBackground = "Accent",
             KeyBorderColor = "#3D3D3D",
-            KeyBorderThickness = 1.0,
             KeyCornerRadius = 6.0,
             KeyTextColor = "#F3F3F3",
-            KeyPressedTextColor = "#FFFFFF",
             CpsTextColor = "#A6A6A6",
             KeyPressedCpsTextColor = "#E0E0E0",
-            BackdropBlur = false,
             KeyScaleOnPress = 0.98,
-            FontFamily = "Segoe UI",
-            FontWeight = "Normal"
-        });
-
-        RegisterBuiltIn(new KeystrokeTheme
+            FontWeight = "Normal",
+        },
+        new()
         {
             Name = "Fluent Light",
-            IsBuiltIn = true,
             KeyBackground = "#EBEBEB",
-            KeyPressedBackground = "Accent",
             KeyBorderColor = "#D0D0D0",
-            KeyBorderThickness = 1.0,
             KeyCornerRadius = 6.0,
             KeyTextColor = "#1C1C1C",
-            KeyPressedTextColor = "#FFFFFF",
             CpsTextColor = "#606060",
             KeyPressedCpsTextColor = "#E0E0E0",
-            BackdropBlur = false,
             KeyScaleOnPress = 0.98,
-            FontFamily = "Segoe UI",
-            FontWeight = "Normal"
-        });
-
-        RegisterBuiltIn(new KeystrokeTheme
+            FontWeight = "Normal",
+        },
+        new()
         {
             Name = "Clean Minimal",
-            IsBuiltIn = true,
             KeyBackground = "#18181A",
-            KeyPressedBackground = "Accent",
             KeyBorderColor = "#00000000",
             KeyBorderThickness = 0.0,
             KeyCornerRadius = 5.0,
             KeyTextColor = "#EDEDED",
-            KeyPressedTextColor = "#FFFFFF",
             CpsTextColor = "#707078",
-            KeyPressedCpsTextColor = "#FFFFFF",
-            BackdropBlur = false,
             KeyScaleOnPress = 1.0,
-            FontFamily = "Segoe UI",
-            FontWeight = "Medium"
-        });
-
-        RegisterBuiltIn(new KeystrokeTheme
+            FontWeight = "Medium",
+        },
+        new()
         {
             Name = "Chroma Accent",
-            IsBuiltIn = true,
             KeyBackground = "#1A1028",
-            KeyPressedBackground = "Accent",
             KeyBorderColor = "Accent",
             KeyBorderThickness = 1.5,
             KeyCornerRadius = 9.0,
             KeyTextColor = "#F5F3FF",
-            KeyPressedTextColor = "#FFFFFF",
             CpsTextColor = "#D8B4FE",
-            KeyPressedCpsTextColor = "#FFFFFF",
-            BackdropBlur = true,
             KeyScaleOnPress = 0.95,
-            FontFamily = "Segoe UI",
-            FontWeight = "Bold"
-        });
-
-        RegisterBuiltIn(new KeystrokeTheme
+            FontWeight = "Bold",
+        },
+        new()
         {
             Name = "Neumorphic (Jax-Core)",
-            IsBuiltIn = true,
             KeyBackground = "#202227",
             KeyPressedBackground = "#131417",
             KeyBorderColor = "#2F333B",
@@ -149,16 +86,11 @@ public static class KeystrokeThemeManager
             KeyPressedTextColor = "#38BDF8",
             CpsTextColor = "#8292A6",
             KeyPressedCpsTextColor = "#38BDF8",
-            BackdropBlur = false,
             KeyScaleOnPress = 0.94,
-            FontFamily = "Segoe UI",
-            FontWeight = "SemiBold"
-        });
-
-        RegisterBuiltIn(new KeystrokeTheme
+        },
+        new()
         {
             Name = "Retro Classic",
-            IsBuiltIn = true,
             KeyBackground = "#111111",
             KeyPressedBackground = "#33FF33",
             KeyBorderColor = "#33FF33",
@@ -168,106 +100,72 @@ public static class KeystrokeThemeManager
             KeyPressedTextColor = "#000000",
             CpsTextColor = "#22AA22",
             KeyPressedCpsTextColor = "#000000",
-            BackdropBlur = false,
             KeyScaleOnPress = 1.0,
             FontFamily = "Consolas",
-            FontWeight = "Bold"
-        });
-    }
+            FontWeight = "Bold",
+        },
+    ];
 
-    private static void RegisterBuiltIn(KeystrokeTheme theme)
+    private static KeystrokeTheme? _activeTheme;
+
+    public static event Action? ActiveThemeChanged;
+
+    public static IReadOnlyList<KeystrokeTheme> GetBuiltInThemes() => BuiltIns;
+
+    public static IReadOnlyList<string> GetCustomThemeNames()
     {
-        BuiltIns[theme.Name] = theme;
-    }
+        const string LOG_IDENT = "KeystrokeThemeManager::GetCustomThemeNames";
 
-    public static IReadOnlyList<KeystrokeTheme> GetBuiltInThemes()
-    {
-        lock (Gate)
-        {
-            return BuiltIns.Values.ToList();
-        }
-    }
-
-    public static IReadOnlyList<KeystrokeTheme> GetCustomThemes()
-    {
-        lock (Gate)
-        {
-            List<KeystrokeTheme> list = new();
-            string root = Paths.CustomKeystrokeThemes;
-            if (string.IsNullOrWhiteSpace(root) || !Directory.Exists(root))
-                return list;
-
-            foreach (string dir in Directory.GetDirectories(root))
-            {
-                if (LoadCustomTheme(dir, Path.GetFileName(dir)) is KeystrokeTheme theme)
-                    list.Add(theme);
-            }
-
-            return list;
-        }
-    }
-
-    private static KeystrokeTheme? LoadCustomTheme(string dir, string name)
-    {
-        const string LOG_IDENT = "KeystrokeThemeManager::LoadCustomTheme";
-
-        string file = Path.Combine(dir, ThemeFileName);
-        string legacy = Path.Combine(dir, LegacyFileName);
         try
         {
-            if (File.Exists(file))
-                return new KeystrokeTheme { Name = name, IsBuiltIn = false, XmlSource = File.ReadAllText(file) };
-            if (!File.Exists(legacy))
-                return null;
-            KeystrokeTheme? theme = JsonSerializer.Deserialize<KeystrokeTheme>(File.ReadAllText(legacy));
-            if (theme == null)
-                return null;
-            theme.Name = name;
-            theme.IsBuiltIn = false;
-            theme.Keycaps = new(theme.Keycaps ?? [], StringComparer.OrdinalIgnoreCase);
-            theme.KeyImages = new(theme.KeyImages ?? [], StringComparer.OrdinalIgnoreCase);
-            theme.KeyPressedImages = new(theme.KeyPressedImages ?? [], StringComparer.OrdinalIgnoreCase);
-            theme.LayoutRows ??= [];
-            theme.XmlSource = KeystrokeXmlTemplates.FromTheme(theme);
-            File.WriteAllText(file, theme.XmlSource);
-            App.Logger?.WriteLine(LOG_IDENT, "Converted theme " + name + " to Theme.xml");
-            return theme;
+            if (!Directory.Exists(Paths.CustomKeystrokeThemes))
+                return [];
+            return Directory
+                .EnumerateDirectories(Paths.CustomKeystrokeThemes)
+                .Where(static folder => File.Exists(Path.Combine(folder, ThemeFileName)) || File.Exists(Path.Combine(folder, LegacyFileName)))
+                .Select(static folder => Path.GetFileName(folder))
+                .Where(IsValidName)
+                .Order(StringComparer.CurrentCultureIgnoreCase)
+                .ToArray();
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Could not load theme " + name + ": " + ex.Message);
-            return null;
+            App.Logger.WriteLine(LOG_IDENT, "The theme folder could not be read: " + ex.Message);
+            return [];
         }
     }
 
-    public static IReadOnlyList<string> GetAllThemeNames()
+    public static IReadOnlyList<string> GetAllThemeNames() =>
+        BuiltIns.Select(static theme => theme.Name).Union(GetCustomThemeNames(), StringComparer.OrdinalIgnoreCase).ToArray();
+
+    public static bool IsBuiltIn(string name) => FindBuiltIn(name) != null && !IsCustom(name);
+
+    public static bool IsCustom(string? name) => GetCustomThemeNames().Contains(name, StringComparer.OrdinalIgnoreCase);
+
+    public static bool IsValidName(string? name) =>
+        !string.IsNullOrWhiteSpace(name)
+        && name[^1] is not (' ' or '.')
+        && PathValidator.IsFileNameValid(name) == PathValidator.ValidationResult.Ok;
+
+    public static string GetUniqueName(string name)
     {
-        List<string> names = GetBuiltInThemes().Select(t => t.Name).ToList();
-        names.AddRange(GetCustomThemes().Select(t => t.Name));
-        return names;
+        IReadOnlyList<string> taken = GetAllThemeNames();
+        string candidate = name;
+        for (int number = 2; taken.Contains(candidate, StringComparer.OrdinalIgnoreCase); number++)
+            candidate = $"{name} {number}";
+        return candidate;
     }
+
+    public static string GetThemeFolder(string name) => Path.Combine(Paths.CustomKeystrokeThemes, name);
 
     public static KeystrokeTheme GetTheme(string? name)
     {
         lock (Gate)
         {
-            if (!string.IsNullOrWhiteSpace(name))
-            {
-                string root = Paths.CustomKeystrokeThemes;
-                if (!string.IsNullOrWhiteSpace(root) && Directory.Exists(root))
-                {
-                    if (LoadCustomTheme(Path.Combine(root, name), name) is KeystrokeTheme custom)
-                        return custom;
-                }
-
-                if (BuiltIns.TryGetValue(name, out var builtIn))
-                    return builtIn.Clone(builtIn.Name);
-            }
-
-            if (BuiltIns.TryGetValue("Voidstrap (Default)", out var defaultTheme))
-                return defaultTheme.Clone(defaultTheme.Name);
-
-            return BuiltIns.Values.First().Clone(BuiltIns.Values.First().Name);
+            if (IsValidName(name) && LoadCustomTheme(GetThemeFolder(name!), name!) is { } custom)
+                return custom;
+            KeystrokeTheme builtIn = FindBuiltIn(name) ?? BuiltIns[0];
+            return builtIn.Clone(builtIn.Name);
         }
     }
 
@@ -275,14 +173,11 @@ public static class KeystrokeThemeManager
     {
         get
         {
-            string? name = App.Settings.Prop.KeystrokesThemeName;
+            string name = App.Settings.Prop.KeystrokesThemeName;
             lock (Gate)
             {
-                if (_activeTheme == null || !string.Equals(_activeThemeName, name, StringComparison.OrdinalIgnoreCase))
-                {
+                if (_activeTheme == null || !string.Equals(_activeTheme.Name, name, StringComparison.OrdinalIgnoreCase))
                     _activeTheme = GetTheme(name);
-                    _activeThemeName = name;
-                }
                 return _activeTheme;
             }
         }
@@ -291,138 +186,121 @@ public static class KeystrokeThemeManager
     public static void NotifyThemeChanged()
     {
         lock (Gate)
-        {
             _activeTheme = null;
-        }
         ActiveThemeChanged?.Invoke();
+    }
+
+    public static void ActivateTheme(string name)
+    {
+        App.Settings.Prop.KeystrokesThemeName = name;
+        App.Settings.Save();
+        NotifyThemeChanged();
     }
 
     public static bool SaveCustomTheme(KeystrokeTheme theme)
     {
-        if (string.IsNullOrWhiteSpace(theme.Name))
+        const string LOG_IDENT = "KeystrokeThemeManager::SaveCustomTheme";
+
+        if (!IsValidName(theme.Name))
             return false;
 
         lock (Gate)
         {
             try
             {
-                string root = Paths.CustomKeystrokeThemes;
-                Directory.CreateDirectory(root);
-                string dir = Path.Combine(root, theme.Name);
-                Directory.CreateDirectory(dir);
-                File.WriteAllText(Path.Combine(dir, ThemeFileName), theme.GetXml());
+                string folder = GetThemeFolder(theme.Name);
+                Directory.CreateDirectory(folder);
+                string partial = Path.Combine(folder, ThemeFileName + ".tmp");
+                File.WriteAllText(partial, theme.GetXml());
+                File.Move(partial, Path.Combine(folder, ThemeFileName), overwrite: true);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine("KeystrokeThemeManager::SaveCustomTheme", ex.Message);
+                App.Logger.WriteLine(LOG_IDENT, "The theme could not be saved: " + ex.Message);
                 return false;
             }
         }
-
-        if (string.Equals(App.Settings.Prop.KeystrokesThemeName, theme.Name, StringComparison.OrdinalIgnoreCase))
+        if (IsActive(theme.Name))
             NotifyThemeChanged();
-
         return true;
     }
 
     public static bool DeleteCustomTheme(string name)
     {
-        if (string.IsNullOrWhiteSpace(name))
+        const string LOG_IDENT = "KeystrokeThemeManager::DeleteCustomTheme";
+
+        if (!IsCustom(name))
             return false;
 
         lock (Gate)
         {
             try
             {
-                string dir = Path.Combine(Paths.CustomKeystrokeThemes, name);
-                if (Directory.Exists(dir))
-                {
-                    Directory.Delete(dir, recursive: true);
-                }
+                Directory.Delete(GetThemeFolder(name), recursive: true);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine("KeystrokeThemeManager::DeleteCustomTheme", ex.Message);
+                App.Logger.WriteLine(LOG_IDENT, "The theme could not be deleted: " + ex.Message);
                 return false;
             }
         }
-
-        if (string.Equals(App.Settings.Prop.KeystrokesThemeName, name, StringComparison.OrdinalIgnoreCase))
-        {
-            App.Settings.Prop.KeystrokesThemeName = "Voidstrap (Default)";
-            App.Settings.SaveDeferred();
-            NotifyThemeChanged();
-        }
-
+        KeystrokeThemeLook.Store(name, new());
+        if (IsActive(name))
+            ActivateTheme(DefaultThemeName);
         return true;
     }
 
     public static bool RenameCustomTheme(string oldName, string newName)
     {
-        if (string.IsNullOrWhiteSpace(oldName) || string.IsNullOrWhiteSpace(newName))
+        const string LOG_IDENT = "KeystrokeThemeManager::RenameCustomTheme";
+
+        bool sameTheme = string.Equals(oldName, newName, StringComparison.OrdinalIgnoreCase);
+        if (!IsCustom(oldName) || !IsValidName(newName) || !sameTheme && GetAllThemeNames().Contains(newName, StringComparer.OrdinalIgnoreCase))
             return false;
 
-        bool renamedActive = false;
         lock (Gate)
         {
             try
             {
-                string oldDir = Path.Combine(Paths.CustomKeystrokeThemes, oldName);
-                string newDir = Path.Combine(Paths.CustomKeystrokeThemes, newName);
-                if (!Directory.Exists(oldDir) || Directory.Exists(newDir))
-                    return false;
-
-                Directory.Move(oldDir, newDir);
-
-                if (string.Equals(App.Settings.Prop.KeystrokesThemeName, oldName, StringComparison.OrdinalIgnoreCase))
-                {
-                    App.Settings.Prop.KeystrokesThemeName = newName;
-                    App.Settings.SaveDeferred();
-                    renamedActive = true;
-                }
+                Directory.Move(GetThemeFolder(oldName), GetThemeFolder(newName));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger?.WriteLine("KeystrokeThemeManager::RenameCustomTheme", ex.Message);
+                App.Logger.WriteLine(LOG_IDENT, "The theme could not be renamed: " + ex.Message);
                 return false;
             }
         }
-
-        if (renamedActive)
-            NotifyThemeChanged();
+        KeystrokesLook look = KeystrokeThemeLook.For(oldName);
+        KeystrokeThemeLook.Store(oldName, new());
+        KeystrokeThemeLook.Store(newName, look);
+        if (IsActive(oldName))
+            ActivateTheme(newName);
         return true;
     }
 
     public static bool ExportCustomTheme(string name, string targetPath)
     {
+        const string LOG_IDENT = "KeystrokeThemeManager::ExportCustomTheme";
+
         lock (Gate)
         {
             try
             {
-                string dir = Path.Combine(Paths.CustomKeystrokeThemes, name);
-                string file = Path.Combine(dir, ThemeFileName);
-                if (LoadCustomTheme(dir, name) == null || !File.Exists(file))
+                string folder = GetThemeFolder(name);
+                if (LoadCustomTheme(folder, name) == null)
                     return false;
-
-                if (targetPath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                if (!targetPath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (File.Exists(targetPath))
-                        File.Delete(targetPath);
-
-                    using var zip = ZipFile.Open(targetPath, ZipArchiveMode.Create);
-                    foreach (string filePath in Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories))
-                    {
-                        string relative = Path.GetRelativePath(dir, filePath);
-                        zip.CreateEntryFromFile(filePath, relative);
-                    }
+                    File.Copy(Path.Combine(folder, ThemeFileName), targetPath, overwrite: true);
                     return true;
                 }
-
-                File.Copy(file, targetPath, overwrite: true);
+                File.Delete(targetPath);
+                ZipFile.CreateFromDirectory(folder, targetPath);
                 return true;
             }
-            catch
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
+                App.Logger.WriteLine(LOG_IDENT, "The theme could not be exported: " + ex.Message);
                 return false;
             }
         }
@@ -430,102 +308,114 @@ public static class KeystrokeThemeManager
 
     public static bool ImportCustomTheme(string sourcePath, out string importedName)
     {
-        importedName = string.Empty;
-        if (!File.Exists(sourcePath))
-            return false;
+        const string LOG_IDENT = "KeystrokeThemeManager::ImportCustomTheme";
 
+        importedName = string.Empty;
+        string name = Path.GetFileNameWithoutExtension(sourcePath).TrimEnd(' ', '.');
+        name = GetUniqueName(IsValidName(name) ? name : "Imported Theme");
+        string folder = GetThemeFolder(name);
         lock (Gate)
         {
+            bool imported = false;
             try
             {
-                string root = Paths.CustomKeystrokeThemes;
-                Directory.CreateDirectory(root);
-
-                string candidateName = Path.GetFileNameWithoutExtension(sourcePath);
-                if (string.IsNullOrWhiteSpace(candidateName))
-                    candidateName = "Imported Theme";
-
-                string targetDir = Path.Combine(root, candidateName);
-                int counter = 1;
-                while (Directory.Exists(targetDir))
-                {
-                    candidateName = $"{Path.GetFileNameWithoutExtension(sourcePath)} ({counter++})";
-                    targetDir = Path.Combine(root, candidateName);
-                }
-
-                Directory.CreateDirectory(targetDir);
-                bool legacy = sourcePath.EndsWith(".json", StringComparison.OrdinalIgnoreCase);
-                string targetFile = Path.Combine(targetDir, legacy ? LegacyFileName : ThemeFileName);
-
+                Directory.CreateDirectory(folder);
                 if (sourcePath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
-                {
-                    using var zip = ZipFile.OpenRead(sourcePath);
-                    var entry = zip.GetEntry(ThemeFileName) ?? zip.GetEntry(LegacyFileName);
-                    if (entry == null)
-                    {
-                        Directory.Delete(targetDir, recursive: true);
-                        return false;
-                    }
-
-                    foreach (var zEntry in zip.Entries)
-                    {
-                        if (string.IsNullOrEmpty(zEntry.Name))
-                            continue;
-
-                        string dest = Path.GetFullPath(Path.Combine(targetDir, zEntry.FullName));
-                        if (!dest.StartsWith(targetDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-                            continue;
-
-                        Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-                        zEntry.ExtractToFile(dest, overwrite: true);
-                    }
-                }
+                    ExtractTheme(sourcePath, folder);
                 else
-                {
-                    File.Copy(sourcePath, targetFile, overwrite: true);
-                }
-
-                if (LoadCustomTheme(targetDir, candidateName) == null)
-                {
-                    Directory.Delete(targetDir, recursive: true);
-                    return false;
-                }
-
-                importedName = candidateName;
-                return true;
+                    File.Copy(sourcePath, Path.Combine(folder, sourcePath.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? LegacyFileName : ThemeFileName));
+                imported = LoadCustomTheme(folder, name) is { } theme && IsThemeSource(theme.GetXml());
             }
-            catch
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
+                App.Logger.WriteLine(LOG_IDENT, "The theme could not be imported: " + ex.Message);
+            }
+            if (!imported)
+            {
+                RemovePartialImport(folder);
                 return false;
             }
         }
+        importedName = name;
+        return true;
     }
 
-    public static bool IsKeyAllowedBySettings(string keyName, Models.Persistable.AppSettings? settings)
+    private static void ExtractTheme(string archivePath, string folder)
     {
-        if (settings == null)
-            return true;
+        using ZipArchive archive = ZipFile.OpenRead(archivePath);
+        ZipArchiveEntry theme = archive.Entries
+            .Where(static entry => entry.Name is ThemeFileName or LegacyFileName)
+            .OrderBy(static entry => entry.FullName.Length)
+            .FirstOrDefault() ?? throw new InvalidDataException("The archive holds no theme file");
+        string root = theme.FullName[..^theme.Name.Length];
+        ZipArchiveEntry[] files = archive.Entries.Where(entry => entry.Name.Length > 0 && entry.FullName.StartsWith(root, StringComparison.Ordinal)).ToArray();
+        if (files.Length > MaxImportedFiles || files.Sum(static entry => entry.Length) > MaxImportedBytes)
+            throw new InvalidDataException("The archive is too large for a theme");
 
-        if (string.Equals(keyName, "W", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(keyName, "A", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(keyName, "S", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(keyName, "D", StringComparison.OrdinalIgnoreCase))
+        string prefix = Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
+        foreach (ZipArchiveEntry entry in files)
         {
-            return settings.KeystrokesShowKeys;
+            string target = Path.GetFullPath(Path.Combine(folder, entry.FullName[root.Length..]));
+            if (!target.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("The archive writes outside the theme folder");
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            entry.ExtractToFile(target, overwrite: true);
         }
+    }
 
-        if (string.Equals(keyName, "LMB", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(keyName, "RMB", StringComparison.OrdinalIgnoreCase))
+    private static bool IsThemeSource(string source)
+    {
+        try
         {
-            return settings.KeystrokesShowMouseButtons;
+            return XElement.Parse(source).Name.LocalName == CustomDialog.KeystrokeRootName;
         }
-
-        if (string.Equals(keyName, "Shift", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(keyName, "Space", StringComparison.OrdinalIgnoreCase))
+        catch (XmlException)
         {
-            return settings.KeystrokesShowSpaceAndShift;
+            return false;
         }
+    }
 
-        return true;
+    private static void RemovePartialImport(string folder)
+    {
+        const string LOG_IDENT = "KeystrokeThemeManager::RemovePartialImport";
+
+        try
+        {
+            if (Directory.Exists(folder))
+                Directory.Delete(folder, recursive: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The unfinished import could not be removed: " + ex.Message);
+        }
+    }
+
+    private static bool IsActive(string name) => string.Equals(App.Settings.Prop.KeystrokesThemeName, name, StringComparison.OrdinalIgnoreCase);
+
+    private static KeystrokeTheme? FindBuiltIn(string? name) =>
+        Array.Find(BuiltIns, theme => string.Equals(theme.Name, name, StringComparison.OrdinalIgnoreCase));
+
+    private static KeystrokeTheme? LoadCustomTheme(string folder, string name)
+    {
+        const string LOG_IDENT = "KeystrokeThemeManager::LoadCustomTheme";
+
+        string file = Path.Combine(folder, ThemeFileName);
+        string legacy = Path.Combine(folder, LegacyFileName);
+        try
+        {
+            if (File.Exists(file))
+                return new KeystrokeTheme { Name = name, XmlSource = File.ReadAllText(file) };
+            if (!File.Exists(legacy) || JsonSerializer.Deserialize<KeystrokeTheme>(File.ReadAllText(legacy)) is not { } theme)
+                return null;
+            theme.Name = name;
+            File.WriteAllText(file, theme.GetXml());
+            App.Logger.WriteLine(LOG_IDENT, "Converted theme " + name + " to Theme.xml");
+            return theme;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Could not load theme " + name + ": " + ex.Message);
+            return null;
+        }
     }
 }

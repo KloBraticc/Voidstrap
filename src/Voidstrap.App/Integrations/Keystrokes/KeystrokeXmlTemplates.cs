@@ -14,8 +14,8 @@ internal static class KeystrokeXmlTemplates
         <MouseCircle Size="88" />           circle with a dot that follows the mouse
 
         Key and KeyStyle:
-          Input                 W, A, S, D, Space, Shift, Ctrl, Alt, Tab, Enter, Esc, LMB, RMB, MMB,
-                                A to Z, 0 to 9, F1 to F12, Num0 to Num9, Up, Down, Left, Right
+          Input                 W, A, S, D, Space, Shift, Ctrl, Alt, Tab, Enter, Esc, A to Z, 0 to 9,
+                                F1 to F12, Num0 to Num9, Up, Down, Left, Right, LMB, RMB, MMB, MB4, MB5
           Text  HideText        label, defaults to the key name
           Width  Height  Margin  CornerRadius  BorderThickness
           Background  PressedBackground  BorderBrush
@@ -138,7 +138,7 @@ internal static class KeystrokeXmlTemplates
             style.SetAttributeValue("ImageOpacity", Number(theme.KeyImageOpacity));
 
         XElement rows = new("StackPanel", new XAttribute("Orientation", "Vertical"));
-        List<List<string>> layout = theme.GetEffectiveLayoutRows();
+        List<List<string>> layout = theme.EffectiveRows;
         for (int r = 0; r < layout.Count; r++)
         {
             XElement row = new("StackPanel", new XAttribute("Orientation", "Horizontal"), new XAttribute("HorizontalAlignment", "Center"));
@@ -151,7 +151,7 @@ internal static class KeystrokeXmlTemplates
                 XElement key = new("Key", new XAttribute("Input", name));
                 if (i < keys.Count - 1)
                     key.SetAttributeValue("Margin", "0,0,3,0");
-                if (theme.Keycaps.TryGetValue(name, out KeycapConfig? cap))
+                if (Find(theme.Keycaps, name) is { } cap)
                 {
                     if (!string.IsNullOrEmpty(cap.Text))
                         key.SetAttributeValue("Text", cap.Text);
@@ -166,10 +166,10 @@ internal static class KeystrokeXmlTemplates
                     SetImage(key, "Image", cap.Image);
                     SetImage(key, "PressedImage", cap.PressedImage);
                 }
-                if (key.Attribute("Image") == null && theme.KeyImages.TryGetValue(name, out string? image))
-                    SetImage(key, "Image", image);
-                if (key.Attribute("PressedImage") == null && theme.KeyPressedImages.TryGetValue(name, out string? pressed))
-                    SetImage(key, "PressedImage", pressed);
+                if (key.Attribute("Image") == null)
+                    SetImage(key, "Image", Find(theme.KeyImages, name));
+                if (key.Attribute("PressedImage") == null)
+                    SetImage(key, "PressedImage", Find(theme.KeyPressedImages, name));
                 row.Add(key);
             }
             rows.Add(row);
@@ -190,6 +190,10 @@ internal static class KeystrokeXmlTemplates
         XElement root = new("VoidstrapKeystrokes", new XAttribute("Version", "1"), style, body);
         return root.ToString();
     }
+
+    private static T? Find<T>(Dictionary<string, T>? values, string name)
+        where T : class =>
+        values?.FirstOrDefault(pair => string.Equals(pair.Key, name, StringComparison.OrdinalIgnoreCase)).Value;
 
     private static void SetImage(XElement element, string attribute, string? path)
     {

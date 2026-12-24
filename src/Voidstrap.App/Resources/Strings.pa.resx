@@ -6309,12 +6309,6 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ਵਾਪਸੀ ਕਰੋ</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>ਲੂਪ</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ਧੁਨੀ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>ਸਿਸਟਮ ਲਹਿਜ਼ਾ ਦੀ ਵਰਤੋਂ ਕਰੋ</value>
   </data>
@@ -10860,5 +10854,35 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ਇਹ ਸਿਰਫ਼ NTFS ਡਰਾਈਵਾਂ 'ਤੇ ਕੰਮ ਕਰਦਾ ਹੈ, ਅਤੇ Roblox ਕਿਸੇ ਹੋਰ ਕਿਸਮ ਦੀ ਡਰਾਈਵ 'ਤੇ ਇੰਸਟਾਲ ਹੈ।</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>ਕੁੰਜੀ ਦਾ ਰੰਗ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>ਦਬਾਉਣ ਤੇ ਰੰਗ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>ਦਬਾਉਣ ਤੇ ਟੈਕਸਟ ਦਾ ਰੰਗ</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>ਕਿਨਾਰੇ ਦਾ ਰੰਗ</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>ਦਿਖਾਉਣ ਵਾਲੀਆਂ ਕੁੰਜੀਆਂ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>ਸਾਰੀਆਂ ਕੁੰਜੀਆਂ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>ਕੁੰਜੀ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>ਕੁੰਜੀ ਦਾ ਲੇਬਲ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>ਬਿੰਦੀ ਦਾ ਰੰਗ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>ਦਬਾਉਣ ਤੇ ਚਿੱਤਰ</value>
   </data>
 </root>

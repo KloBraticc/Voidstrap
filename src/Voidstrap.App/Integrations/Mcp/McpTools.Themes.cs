@@ -58,7 +58,7 @@ public static partial class McpTools
                             KeystrokeThemeManager.GetBuiltInThemes().Select(t => (JsonNode)t.Name).ToArray()
                         ),
                         ["customKeystrokeThemes"] = new JsonArray(
-                            KeystrokeThemeManager.GetCustomThemes().Select(t => (JsonNode)t.Name).ToArray()
+                            KeystrokeThemeManager.GetCustomThemeNames().Select(t => (JsonNode)t).ToArray()
                         ),
                         ["cursorType"] = App.Settings.Prop.CursorType.ToString(),
                         ["customFontInstalled"] = File.Exists(Paths.CustomFont),
@@ -131,7 +131,6 @@ public static partial class McpTools
                     string? code = McpArgs.String(args, "code");
 
                     KeystrokeTheme theme = KeystrokeThemeManager.GetTheme(baseTheme).Clone(name);
-                    theme.IsBuiltIn = false;
 
                     if (!string.IsNullOrWhiteSpace(code))
                     {
@@ -147,7 +146,6 @@ public static partial class McpTools
                     if (activate)
                     {
                         App.Settings.Prop.KeystrokesThemeName = name;
-                        App.Settings.Prop.SelectedCustomKeystrokeTheme = name;
                         App.Settings.Prop.KeystrokesOverlayEnabled = true;
                         App.Settings.Save();
                         KeystrokeThemeManager.NotifyThemeChanged();
@@ -173,7 +171,6 @@ public static partial class McpTools
                         return new McpToolResult("Missing 'name' for activate_keystroke_theme.", true);
 
                     App.Settings.Prop.KeystrokesThemeName = name;
-                    App.Settings.Prop.SelectedCustomKeystrokeTheme = name;
                     App.Settings.Prop.KeystrokesOverlayEnabled = true;
                     App.Settings.Save();
                     KeystrokeThemeManager.NotifyThemeChanged();

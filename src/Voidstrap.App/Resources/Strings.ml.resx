@@ -6309,12 +6309,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>പഴയപടിയാക്കുക</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>ലൂപ്പ്</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ശബ്ദം</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>സിസ്റ്റം ആക്സൻ്റ് ഉപയോഗിക്കുക</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ഇത് NTFS ഡ്രൈവുകളിൽ മാത്രമേ പ്രവർത്തിക്കൂ, Roblox മറ്റൊരു തരം ഡ്രൈവിലാണ് ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നത്.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>കീയുടെ നിറം</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>അമർത്തുമ്പോഴുള്ള നിറം</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>അമർത്തുമ്പോഴുള്ള വാചക നിറം</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>അരികിന്റെ നിറം</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>കാണിക്കേണ്ട കീകൾ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>എല്ലാ കീകളും</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>കീ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>കീയുടെ ലേബൽ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>ബിന്ദുവിന്റെ നിറം</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>അമർത്തുമ്പോഴുള്ള ചിത്രം</value>
   </data>
 </root>

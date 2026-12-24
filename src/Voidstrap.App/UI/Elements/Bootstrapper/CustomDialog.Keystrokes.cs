@@ -135,7 +135,11 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                 value = fallback;
             }
             if (string.Equals(value.Trim(), "Accent", StringComparison.OrdinalIgnoreCase))
-                return KeystrokeTheme.CreateBrush("Accent", Colors.DodgerBlue);
+            {
+                SolidColorBrush accent = new(Voidstrap.Utility.SystemAccent.Get());
+                accent.Freeze();
+                return accent;
+            }
             if (value.StartsWith('{') && value.EndsWith('}'))
                 return Application.Current?.TryFindResource(value[1..^1]) as Brush
                     ?? throw new CustomThemeException(
@@ -167,7 +171,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
         private static (double Width, double Height) DefaultKeySize(string input) => input.ToUpperInvariant() switch
         {
-            "LMB" or "RMB" => (71, 46),
+            KeystrokeKeyNames.LeftMouse or KeystrokeKeyNames.RightMouse => (71, 46),
             "SHIFT" => (51, 34),
             "SPACE" => (91, 34),
             _ => (46, 46),
@@ -247,9 +251,8 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             StackPanel content = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             content.Children.Add(label);
 
-            bool mouseButton = input.Equals("LMB", StringComparison.OrdinalIgnoreCase) || input.Equals("RMB", StringComparison.OrdinalIgnoreCase);
             TextBlock? cps = null;
-            if (mouseButton && ParseXmlAttribute<bool>(merged, "ShowCps", true) && App.Settings.Prop.KeystrokesShowCps)
+            if (KeystrokeKeyNames.IsClickButton(input) && ParseXmlAttribute<bool>(merged, "ShowCps", true) && App.Settings.Prop.KeystrokesShowCps)
             {
                 cps = new TextBlock
                 {
@@ -274,7 +277,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             layers.Children.Add(content);
             key.Child = layers;
 
-            if (!KeystrokeThemeManager.IsKeyAllowedBySettings(input, App.Settings.Prop))
+            if (!KeystrokeKeyNames.IsAllowedBySettings(input, App.Settings.Prop))
                 key.Visibility = Visibility.Collapsed;
 
             host.AddKey(
@@ -302,7 +305,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             string input = GetXmlAttribute(xmlElement, "Input", "LMB").Trim();
             TextBlock text = new();
             HandleXmlElement_TextBlock_Base(host, text, xmlElement);
-            if (!App.Settings.Prop.KeystrokesShowCps || !KeystrokeThemeManager.IsKeyAllowedBySettings(input, App.Settings.Prop))
+            if (!App.Settings.Prop.KeystrokesShowCps || !KeystrokeKeyNames.IsAllowedBySettings(input, App.Settings.Prop))
                 text.Visibility = Visibility.Collapsed;
             host.AddCpsText(input, text, xmlElement.Attribute("Format")?.Value ?? "{0} CPS");
             return text;

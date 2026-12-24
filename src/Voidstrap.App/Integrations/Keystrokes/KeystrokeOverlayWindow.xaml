@@ -11,6 +11,7 @@
         SnapsToDevicePixels="True"
         UseLayoutRounding="True"
         SizeToContent="WidthAndHeight"
+        SizeChanged="OnOverlaySizeChanged"
         Loaded="OnOverlayLoaded"
         Closed="OnOverlayClosed">
   <Grid x:Name="RootLayout" Margin="4">

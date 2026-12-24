@@ -515,6 +515,7 @@ public partial class Watcher : IDisposable
     {
         return OverlayWindow.SurfaceRequired
             || App.Settings.Prop.Crosshair
+            || Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Wanted
             || (Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.ClassicTopBarEnabled)
             || Voidstrap.Integrations.Overlays.OverlaySettings.HomepageBackgroundEnabled
             || (!Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Integrations.Overlays.OverlaySettings.GameEffectsEnabled);

@@ -173,7 +173,6 @@ public static partial class McpTools
             return;
 
         KeystrokeTheme theme = KeystrokeThemeManager.GetTheme(baseTheme).Clone(name);
-        theme.IsBuiltIn = false;
         KeystrokeThemeManager.SaveCustomTheme(theme);
     }
 

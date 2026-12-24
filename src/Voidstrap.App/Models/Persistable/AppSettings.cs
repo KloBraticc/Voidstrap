@@ -472,7 +472,12 @@ namespace Voidstrap.Models.Persistable
             get => _keystrokesScalePreset;
             set => _keystrokesScalePreset = string.IsNullOrWhiteSpace(value) ? "Normal" : value;
         }
-        public string? SelectedCustomKeystrokeTheme { get; set; } = null;
+        private Dictionary<string, KeystrokesLook> _keystrokesLooks = [];
+        public Dictionary<string, KeystrokesLook> KeystrokesLooks
+        {
+            get => _keystrokesLooks;
+            set => _keystrokesLooks = value ?? [];
+        }
 
         // Off shows the server details as a Windows notification instead of the in game one
         public bool ServerDetailsInOverlay { get; set; } = true;

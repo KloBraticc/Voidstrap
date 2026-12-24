@@ -6309,12 +6309,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Буцах</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>Гогцоо</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>Дуу</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Системийн өргөлтийг ашиглах</value>
   </data>
@@ -10862,5 +10856,35 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Энэ нь зөвхөн NTFS диск дээр ажилладаг бөгөөд Roblox өөр төрлийн диск дээр суулгагдсан байна.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>Товчны өнгө</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>Дарах үеийн өнгө</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>Дарах үеийн текстийн өнгө</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>Хүрээний өнгө</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>Харуулах товчнууд</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>Бүх товч</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>Товч</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>Товчны нэр</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>Цэгийн өнгө</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>Дарах үеийн зураг</value>
   </data>
 </root>

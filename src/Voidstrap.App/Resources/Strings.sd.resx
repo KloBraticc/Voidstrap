@@ -6309,12 +6309,6 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>موٽڻ</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>لوپ</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>آواز</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>سسٽم ايڪسنٽ استعمال ڪريو</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>هي صرف NTFS ڊرائيو تي ڪم ڪري ٿو، ۽ Roblox ٻي قسم جي ڊرائيو تي انسٽال ٿيل آهي.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>ڪي جو رنگ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>دٻائڻ تي رنگ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>دٻائڻ تي متن جو رنگ</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>ڪناري جو رنگ</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>ڏيکارڻ لاءِ ڪيز</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>سڀ ڪيز</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>ڪي</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>ڪي جو ليبل</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>نقطي جو رنگ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>دٻائڻ تي تصوير</value>
   </data>
 </root>

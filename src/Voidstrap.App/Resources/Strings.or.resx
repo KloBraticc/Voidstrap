@@ -6309,12 +6309,6 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ଓଲଟା</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>ଲୁପ୍ |</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ଶବ୍ଦ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>ସିଷ୍ଟମ୍ Accent ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ଏହା କେବଳ NTFS ଡ୍ରାଇଭରେ କାମ କରେ, ଏବଂ Roblox ଅନ୍ୟ ପ୍ରକାରର ଡ୍ରାଇଭରେ ଇନଷ୍ଟଲ୍ ହୋଇଛି।</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>କୀ ର ରଙ୍ଗ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>ଦବାଇବା ବେଳେ ରଙ୍ଗ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>ଦବାଇବା ବେଳେ ପାଠ୍ୟ ରଙ୍ଗ</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>ଧାର ରଙ୍ଗ</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>ଦେଖାଇବାକୁ ଥିବା କୀ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>ସମସ୍ତ କୀ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>କୀ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>କୀ ର ଲେବଲ୍</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>ବିନ୍ଦୁ ରଙ୍ଗ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>ଦବାଇବା ବେଳେ ପ୍ରତିଛବି</value>
   </data>
 </root>

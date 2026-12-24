@@ -6309,12 +6309,6 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ಹಿಂತಿರುಗಿ</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>ಲೂಪ್</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ಧ್ವನಿ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>ಸಿಸ್ಟಮ್ ಉಚ್ಚಾರಣೆಯನ್ನು ಬಳಸಿ</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ಇದು NTFS ಡ್ರೈವ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮತ್ತು Roblox ಬೇರೆ ಬಗೆಯ ಡ್ರೈವ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>ಕೀಲಿಯ ಬಣ್ಣ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>ಒತ್ತಿದಾಗ ಬಣ್ಣ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>ಒತ್ತಿದಾಗ ಪಠ್ಯದ ಬಣ್ಣ</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>ಅಂಚಿನ ಬಣ್ಣ</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>ತೋರಿಸಬೇಕಾದ ಕೀಲಿಗಳು</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>ಎಲ್ಲಾ ಕೀಲಿಗಳು</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>ಕೀಲಿ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>ಕೀಲಿಯ ಲೇಬಲ್</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>ಚುಕ್ಕೆಯ ಬಣ್ಣ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>ಒತ್ತಿದಾಗ ಚಿತ್ರ</value>
   </data>
 </root>

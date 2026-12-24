@@ -7499,8 +7499,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_Editor_Title => ResourceManager.GetString("Ui.Keystrokes.Editor.Title", resourceCulture);
         public static string Ui_Keystrokes_Editor_ThemeControls => ResourceManager.GetString("Ui.Keystrokes.Editor.ThemeControls", resourceCulture);
         public static string Ui_Keystrokes_Editor_Revert => ResourceManager.GetString("Ui.Keystrokes.Editor.Revert", resourceCulture);
-        public static string Ui_Keystrokes_Preview_Loop => ResourceManager.GetString("Ui.Keystrokes.Preview.Loop", resourceCulture);
-        public static string Ui_Keystrokes_Preview_Sound => ResourceManager.GetString("Ui.Keystrokes.Preview.Sound", resourceCulture);
         public static string Ui_Keystrokes_Editor_UseAccent => ResourceManager.GetString("Ui.Keystrokes.Editor.UseAccent", resourceCulture);
         public static string Ui_Keystrokes_AddTheme_ErrorEmpty => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorEmpty", resourceCulture);
         public static string Ui_Keystrokes_AddTheme_ErrorInvalid => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorInvalid", resourceCulture);
@@ -7510,6 +7508,16 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_AddTheme_ErrorSelectFile => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorSelectFile", resourceCulture);
         public static string Ui_Keystrokes_AddTheme_ErrorImportFailed => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorImportFailed", resourceCulture);
         public static string Ui_Keystrokes_DeleteConfirm => ResourceManager.GetString("Ui.Keystrokes.DeleteConfirm", resourceCulture);
+        public static string Ui_Keystrokes_KeyColor => ResourceManager.GetString("Ui.Keystrokes.KeyColor", resourceCulture);
+        public static string Ui_Keystrokes_PressedColor => ResourceManager.GetString("Ui.Keystrokes.PressedColor", resourceCulture);
+        public static string Ui_Keystrokes_PressedTextColor => ResourceManager.GetString("Ui.Keystrokes.PressedTextColor", resourceCulture);
+        public static string Ui_Keystrokes_BorderColor => ResourceManager.GetString("Ui.Keystrokes.BorderColor", resourceCulture);
+        public static string Ui_Keystrokes_VisibleKeys => ResourceManager.GetString("Ui.Keystrokes.VisibleKeys", resourceCulture);
+        public static string Ui_Keystrokes_Editor_AllKeys => ResourceManager.GetString("Ui.Keystrokes.Editor.AllKeys", resourceCulture);
+        public static string Ui_Keystrokes_Editor_Key => ResourceManager.GetString("Ui.Keystrokes.Editor.Key", resourceCulture);
+        public static string Ui_Keystrokes_Editor_KeyLabel => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyLabel", resourceCulture);
+        public static string Ui_Keystrokes_Editor_DotColor => ResourceManager.GetString("Ui.Keystrokes.Editor.DotColor", resourceCulture);
+        public static string Ui_Keystrokes_Editor_PressedImage => ResourceManager.GetString("Ui.Keystrokes.Editor.PressedImage", resourceCulture);
         public static string Ui_Keystrokes_RenameError => ResourceManager.GetString("Ui.Keystrokes.RenameError", resourceCulture);
         public static string Ui_Keystrokes_Editor_ImageOpacity => ResourceManager.GetString("Ui.Keystrokes.Editor.ImageOpacity", resourceCulture);
         public static string Ui_Keystrokes_Editor_AddImage => ResourceManager.GetString("Ui.Keystrokes.Editor.AddImage", resourceCulture);

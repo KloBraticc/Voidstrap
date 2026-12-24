@@ -1,203 +1,341 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Xml;
 using System.Xml.Linq;
+using Voidstrap.Integrations.Keystrokes;
+using Voidstrap.UI.Elements.Controls;
 
 namespace Voidstrap.UI.Elements.Editor;
 
 public partial class KeystrokeThemeEditorWindow
 {
-    private static readonly string[] ThemeElementNames =
-        ["Key", "KeyStyle", "CpsText", "MouseCircle", "StackPanel", "Grid", "Border", "TextBlock", "Image", "Ellipse", "Rectangle", "Line"];
+    private const string KeyPart = "Key";
+    private const string AllKeysPart = "KeyStyle";
+    private const string MousePart = "MouseCircle";
+    private const string CpsPart = "CpsText";
+    private const string InputField = "Input";
+    private const string RadiusField = "CornerRadius";
 
-    private static readonly string[] CommonThemeAttributes =
-        ["Name", "Width", "Height", "Margin", "Opacity", "Visibility", "HorizontalAlignment", "VerticalAlignment", "Grid.Row", "Grid.Column"];
+    private static readonly string[] SharedFields =
+        ["Background", "PressedBackground", "Foreground", "PressedForeground", "BorderBrush", RadiusField, "Image", "PressedImage"];
 
-    private XDocument? _visualDocument;
-    private string? _visualSource;
-
-    private sealed record ThemeElementChoice(XElement Element)
+    private static readonly Dictionary<string, string[]> PartFields = new()
     {
-        public override string ToString()
-        {
-            string indent = new(' ', Math.Min(20, Element.Ancestors().Count()) * 2);
-            string? label = (string?)Element.Attribute("Input") ?? (string?)Element.Attribute("Name");
-            return label == null ? indent + Element.Name.LocalName : $"{indent}{Element.Name.LocalName} ({label})";
-        }
+        [KeyPart] = [InputField, "Text", "Width", "Height", .. SharedFields],
+        [AllKeysPart] = SharedFields,
+        [MousePart] = ["Size", "Background", "DotFill", "BorderBrush"],
+        [CpsPart] = [InputField, "FontSize", "Foreground"],
+    };
+
+    private XDocument? _themeParts;
+    private string? _themePartsSource;
+    private bool _showingPart;
+    private bool _capturingInput;
+
+    private sealed record ThemePart(XElement Element)
+    {
+        public string Kind => Element.Name.LocalName;
+
+        public override string ToString() =>
+            Kind switch
+            {
+                AllKeysPart => Strings.Ui_Keystrokes_Editor_AllKeys,
+                MousePart => Strings.Ui_Keystrokes_Editor_ExampleMouse,
+                CpsPart => $"{Strings.Ui_Keystrokes_Editor_ExampleCps}: {(string?)Element.Attribute(InputField) ?? KeystrokeKeyNames.LeftMouse}",
+                _ => (string?)Element.Attribute(InputField) ?? KeyPart,
+            };
     }
 
-    private XElement? SelectedThemeElement => (ThemeElementPicker.SelectedItem as ThemeElementChoice)?.Element;
+    private ThemePart? SelectedPart => PartPicker.SelectedItem as ThemePart;
 
-    private void OnEditingTabChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (ReferenceEquals(e.OriginalSource, EditingTabs) && VisualThemeTab?.IsSelected == true && CodeEditor != null)
-            RefreshThemeElements();
-    }
-
-    private void RefreshThemeElements()
+    private void ReadThemeParts()
     {
         string source = CodeEditor.Text;
-        if (string.Equals(source, _visualSource, StringComparison.Ordinal))
+        if (source == _themePartsSource)
             return;
 
-        _visualSource = source;
+        int selected = PartPicker.SelectedIndex;
+        _themePartsSource = source;
         try
         {
             using StringReader input = new(source);
             using XmlReader reader = XmlReader.Create(input, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit });
-            _visualDocument = XDocument.Load(reader, LoadOptions.PreserveWhitespace);
+            _themeParts = XDocument.Load(reader, LoadOptions.PreserveWhitespace);
+            KeystrokeThemeLook.GetKeyStyle(_themeParts.Root!);
         }
         catch (XmlException)
         {
-            _visualDocument = null;
+            _themeParts = null;
         }
-        NewThemeElement.ItemsSource = ThemeElementNames;
-        if (string.IsNullOrEmpty(NewThemeElement.Text))
-            NewThemeElement.SelectedIndex = 0;
-        ShowThemeElements();
+        VisualPanel.IsEnabled = _themeParts != null;
+        ShowParts(null, selected);
     }
 
-    private void ShowThemeElements(XElement? selected = null)
+    private void ShowParts(XElement? selected, int fallback = 0)
     {
-        ThemeElementChoice[] elements = _visualDocument?.Root?.DescendantsAndSelf().Select(node => new ThemeElementChoice(node)).ToArray() ?? [];
-        ThemeElementPicker.ItemsSource = elements;
-        ThemeElementPicker.SelectedItem = elements.FirstOrDefault(item => ReferenceEquals(item.Element, selected)) ?? elements.FirstOrDefault();
+        ThemePart[] parts =
+            _themeParts?.Root?.Descendants().Where(static element => PartFields.ContainsKey(element.Name.LocalName)).Select(static element => new ThemePart(element)).ToArray() ?? [];
+        _showingPart = true;
+        PartPicker.ItemsSource = parts;
+        PartPicker.SelectedItem = parts.FirstOrDefault(part => part.Element == selected) ?? parts.ElementAtOrDefault(fallback) ?? parts.FirstOrDefault();
+        _showingPart = false;
+        ShowPart();
     }
 
-    private void OnThemeElementChanged(object sender, SelectionChangedEventArgs e)
+    private void OnPartChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (ThemeAttributePicker == null || ThemeAttributeValue == null)
-            return;
+        if (!_showingPart)
+            ShowPart();
+    }
 
-        XElement? element = SelectedThemeElement;
-        string[] specific = element?.Name.LocalName switch
+    private void ShowPart()
+    {
+        StopInputCapture();
+        ThemePart? part = SelectedPart;
+        string[] fields = part == null ? [] : PartFields[part.Kind];
+        bool single = part != null && part.Kind != AllKeysPart;
+        PartActions.Visibility = single ? Visibility.Visible : Visibility.Collapsed;
+        ResetPartButton.Visibility = part?.Kind == KeyPart ? Visibility.Visible : Visibility.Collapsed;
+
+        _showingPart = true;
+        foreach (FrameworkElement row in FieldRows.Children)
         {
-            "Key" or "KeyStyle" => ["Input", "Text", "HideText", "Background", "PressedBackground", "Foreground", "PressedForeground",
-                "BorderBrush", "BorderThickness", "CornerRadius", "FontFamily", "FontWeight", "FontSize", "ShowCps", "CpsFormat",
-                "CpsFontSize", "CpsForeground", "PressedCpsForeground", "PressedScale", "Image", "PressedImage", "ImageStretch", "ImageOpacity"],
-            "MouseCircle" => ["Size", "DotSize", "DotFill", "Background", "BorderBrush", "BorderThickness"],
-            "CpsText" => ["Input", "Format", "Foreground", "FontFamily", "FontWeight", "FontSize"],
-            _ => ["Background", "Foreground", "BorderBrush", "BorderThickness", "CornerRadius", "Padding", "Orientation",
-                "Text", "FontFamily", "FontWeight", "FontSize", "Source", "Stretch"],
+            string field = (string)row.Tag;
+            bool shown = fields.Contains(field);
+            row.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
+            if (shown)
+                ShowField(field);
+        }
+        _showingPart = false;
+    }
+
+    private void ShowField(string field)
+    {
+        string? own = (string?)SelectedPart!.Element.Attribute(field);
+        string? value = own ?? InheritedValue(field);
+        switch (FindFieldControl(field))
+        {
+            case ColorSwatchButton swatch:
+                swatch.Value = value;
+                break;
+            case TextBox { IsKeyboardFocused: false } box:
+                box.Text = own ?? string.Empty;
+                break;
+            case Slider slider:
+                slider.Value = double.TryParse(value?.Split(',')[0], NumberStyles.Float, CultureInfo.InvariantCulture, out double number) ? number : 0;
+                break;
+            case TextBlock image:
+                image.Text = value?.Replace("theme://", string.Empty);
+                break;
+            case Button capture:
+                capture.Content = value ?? KeystrokeKeyNames.LeftMouse;
+                break;
+        }
+    }
+
+    private string? InheritedValue(string field)
+    {
+        XElement root = _themeParts!.Root!;
+        if (SelectedPart!.Kind is KeyPart or AllKeysPart && (string?)KeystrokeThemeLook.GetKeyStyle(root).Attribute(field) is { } shared)
+            return shared;
+        KeystrokesLook defaults = KeystrokeThemeLook.Defaults;
+        return field switch
+        {
+            "Background" => defaults.KeyColor,
+            "PressedBackground" or "DotFill" => defaults.PressedColor,
+            "Foreground" => defaults.TextColor,
+            "PressedForeground" => defaults.PressedTextColor,
+            "BorderBrush" => defaults.BorderColor,
+            RadiusField => defaults.CornerRadius?.ToString(CultureInfo.InvariantCulture),
+            _ => null,
         };
-        ThemeAttributePicker.ItemsSource = element == null ? [] : element.Attributes().Where(attribute => !attribute.IsNamespaceDeclaration)
-            .Select(attribute => attribute.Name.LocalName).Concat(specific).Concat(CommonThemeAttributes).Distinct().ToArray();
-        ThemeAttributePicker.SelectedIndex = -1;
-        ThemeAttributePicker.Text = string.Empty;
-        ThemeAttributeValue.Text = string.Empty;
     }
 
-    private void OnThemeAttributeChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (ThemeAttributePicker.SelectedItem is string name && ThemeAttributeValue != null)
-            ThemeAttributeValue.Text = (string?)SelectedThemeElement?.Attribute(name) ?? string.Empty;
-    }
-
-    private void OnApplyThemeAttribute(object sender, RoutedEventArgs e) => EditThemeAttribute(ThemeAttributeValue.Text);
-
-    private void OnDeleteThemeAttribute(object sender, RoutedEventArgs e) => EditThemeAttribute(null);
-
-    private void EditThemeAttribute(string? value)
-    {
-        string name = ThemeAttributePicker.Text.Trim();
-        if (!CanEditVisualTheme() || SelectedThemeElement is not { } element || !IsThemeName(name) || name == "xmlns")
-            return;
-
-        element.SetAttributeValue(name, value);
-        ApplyVisualEdit(element);
-    }
-
-    private void OnAddThemeElement(object sender, RoutedEventArgs e)
-    {
-        string name = NewThemeElement.Text.Trim();
-        if (!CanEditVisualTheme() || SelectedThemeElement is not { } selected || _visualDocument?.Root is not { } root || !IsThemeName(name))
-            return;
-
-        XElement element = new(name);
-        if (name == "KeyStyle")
+    private FrameworkElement? FindFieldControl(string field) =>
+        field switch
         {
-            if (root.Element(name) is { } existing)
-            {
-                ShowThemeElements(existing);
-                return;
-            }
-            root.AddFirst(element);
+            InputField => InputButton,
+            RadiusField => RadiusSlider,
+            "Image" => ImageName,
+            "PressedImage" => PressedImageName,
+            _ => FieldRows.Children.Cast<FrameworkElement>().Where(row => (string)row.Tag == field).Select(FindEditor).FirstOrDefault(),
+        };
+
+    private static FrameworkElement? FindEditor(FrameworkElement row) =>
+        row is Panel panel ? panel.Children.OfType<TextBox>().FirstOrDefault() : row;
+
+    private void SetField(string field, string? value)
+    {
+        if (_showingPart || SelectedPart is not { } part || _themeParts?.Root is not { } root)
+            return;
+        if (part.Kind == AllKeysPart && value != null)
+            KeystrokeThemeLook.SetForKeys(root, field, value);
+        else if (value == null)
+            KeystrokeThemeLook.Clear(part.Element, field);
+        else
+            KeystrokeThemeLook.Set(part.Element, field, value);
+        ApplyParts(part.Element);
+    }
+
+    private void ApplyParts(XElement? selected)
+    {
+        _themePartsSource = _themeParts!.ToString(SaveOptions.DisableFormatting);
+        ReplaceCode(_themePartsSource);
+        ShowParts(selected);
+    }
+
+    private void OnColorChanged(object? sender, EventArgs e)
+    {
+        if (sender is ColorSwatchButton { Tag: string field, Value: { } value })
+            SetField(field, value);
+    }
+
+    private void OnFieldTextChanged(object sender, TextChangedEventArgs e)
+    {
+        TextBox box = (TextBox)sender;
+        string field = (string)((FrameworkElement)box.Parent).Tag;
+        string text = box.Text.Trim();
+        if (text.Length == 0)
+            SetField(field, null);
+        else if (field == "Text")
+            SetField(field, box.Text);
+        else if (double.TryParse(text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double number) && number is > 0 and <= 1000)
+            SetField(field, number.ToString(CultureInfo.InvariantCulture));
+    }
+
+    private void OnRadiusChanged(object sender, RoutedPropertyChangedEventArgs<double> e) =>
+        SetField(RadiusField, Math.Round(e.NewValue).ToString(CultureInfo.InvariantCulture));
+
+    private void OnChooseImage(object sender, RoutedEventArgs e)
+    {
+        if (ImportImage() is { } image)
+            SetField((string)((FrameworkElement)sender).Tag, image);
+    }
+
+    private void OnClearImage(object sender, RoutedEventArgs e) => SetField((string)((FrameworkElement)sender).Tag, null);
+
+    private void OnInputClicked(object sender, RoutedEventArgs e)
+    {
+        _capturingInput = true;
+        InputButton.Content = Strings.Ui_RiShade_OverlayKey_Press;
+        InputButton.Focus();
+    }
+
+    private void OnInputKeyDown(object sender, KeyEventArgs e)
+    {
+        if (!_capturingInput)
+            return;
+        e.Handled = true;
+        if (e.Key == Key.Escape)
+            ShowPart();
+        else
+            FinishInputCapture(KeystrokeKeyNames.FromEvent(e));
+    }
+
+    private void OnInputMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!_capturingInput)
+            return;
+        e.Handled = true;
+        FinishInputCapture(KeystrokeKeyNames.FromButton(e.ChangedButton));
+    }
+
+    private void OnInputLostFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        if (_capturingInput)
+            ShowPart();
+    }
+
+    private void FinishInputCapture(string? name)
+    {
+        if (name == null)
+            return;
+        StopInputCapture();
+        SetField(InputField, name);
+    }
+
+    private void StopInputCapture() => _capturingInput = false;
+
+    private void OnResetPart(object sender, RoutedEventArgs e)
+    {
+        if (SelectedPart is not { } part || _themeParts == null)
+            return;
+        foreach (string field in PartFields[KeyPart].Where(static field => field != InputField))
+            KeystrokeThemeLook.Clear(part.Element, field);
+        ApplyParts(part.Element);
+    }
+
+    private void OnAddPart(object sender, RoutedEventArgs e)
+    {
+        if (_themeParts?.Root is not { } root)
+            return;
+        string kind = (string)((FrameworkElement)sender).Tag;
+        XElement part = new(kind);
+        if (kind != MousePart)
+            part.SetAttributeValue(InputField, kind == CpsPart ? KeystrokeKeyNames.LeftMouse : "E");
+        XElement? anchor = SelectedPart is { Kind: not AllKeysPart } selected
+            ? selected.Element
+            : root.Descendants().LastOrDefault(static element => element.Name.LocalName == KeyPart);
+        if (kind == KeyPart && anchor != null)
+        {
+            part.SetAttributeValue("Margin", "3,0,0,0");
+            anchor.AddAfterSelf(part);
         }
         else
         {
-            if (name == "Key")
-                element.SetAttributeValue("Input", "W");
-            else if (name == "CpsText")
-                element.SetAttributeValue("Input", "LMB");
-
-            if (selected == root && !name.Contains('.'))
-                (root.Element("StackPanel") ?? root).Add(element);
-            else if (selected == root || selected.Name.LocalName is "Grid" or "StackPanel" || name.StartsWith(selected.Name.LocalName + ".", StringComparison.Ordinal))
-                selected.Add(element);
-            else
-                selected.AddAfterSelf(element);
+            part.SetAttributeValue("Margin", "0,3,0,0");
+            (root.Elements().FirstOrDefault(static element => element.Name.LocalName == "StackPanel") ?? root).Add(part);
         }
-        ApplyVisualEdit(element);
+        ApplyParts(part);
     }
 
-    private void OnDeleteThemeElement(object sender, RoutedEventArgs e)
+    private void OnDeletePart(object sender, RoutedEventArgs e)
     {
-        if (CanEditVisualTheme() && SelectedThemeElement is { Parent: { } parent } element)
+        if (SelectedPart is not { Kind: not AllKeysPart } part)
+            return;
+        part.Element.Remove();
+        ApplyParts(null);
+    }
+
+    private void OnMovePartUp(object sender, RoutedEventArgs e) => MovePart(-1);
+
+    private void OnMovePartDown(object sender, RoutedEventArgs e) => MovePart(1);
+
+    private void MovePart(int step)
+    {
+        if (SelectedPart is not { Kind: not AllKeysPart } part)
+            return;
+        XElement element = part.Element;
+        XElement? neighbor = step < 0 ? element.ElementsBeforeSelf().LastOrDefault() : element.ElementsAfterSelf().FirstOrDefault();
+        XElement? row = element.Parent;
+        if (neighbor != null && neighbor.Name.LocalName != AllKeysPart)
         {
             element.Remove();
-            ApplyVisualEdit(parent);
+            if (step < 0)
+                neighbor.AddBeforeSelf(element);
+            else
+                neighbor.AddAfterSelf(element);
         }
-    }
-
-    private void OnMoveThemeElementUp(object sender, RoutedEventArgs e) => MoveThemeElement(up: true);
-
-    private void OnMoveThemeElementDown(object sender, RoutedEventArgs e) => MoveThemeElement(up: false);
-
-    private void MoveThemeElement(bool up)
-    {
-        if (!CanEditVisualTheme() || SelectedThemeElement is not { Parent: not null } element)
-            return;
-        XElement? sibling = up ? element.ElementsBeforeSelf().LastOrDefault() : element.ElementsAfterSelf().FirstOrDefault();
-        if (sibling == null)
-            return;
-
-        element.Remove();
-        if (up)
-            sibling.AddBeforeSelf(element);
+        else if (row != null && NeighborRow(row, step) is { } target)
+        {
+            element.Remove();
+            if (step < 0)
+                target.Add(element);
+            else
+                target.AddFirst(element);
+        }
         else
-            sibling.AddAfterSelf(element);
-        ApplyVisualEdit(element);
-    }
-
-    private bool CanEditVisualTheme()
-    {
-        if (string.Equals(_visualSource, CodeEditor.Text, StringComparison.Ordinal))
-            return _visualDocument != null;
-
-        RefreshThemeElements();
-        return false;
-    }
-
-    private void ApplyVisualEdit(XElement selected)
-    {
-        string source = _visualDocument!.ToString(SaveOptions.DisableFormatting);
-        _visualSource = source;
-        CodeEditor.Document.Replace(0, CodeEditor.Document.TextLength, source);
-        ShowThemeElements(selected);
-    }
-
-    private static bool IsThemeName(string name)
-    {
-        if (name.Length == 0)
-            return false;
-        try
         {
-            XmlConvert.VerifyNCName(name);
-            return true;
+            return;
         }
-        catch (XmlException)
-        {
-            return false;
-        }
+        ApplyParts(element);
+    }
+
+    private static XElement? NeighborRow(XElement row, int step)
+    {
+        XElement? neighbor = step < 0 ? row.ElementsBeforeSelf().LastOrDefault() : row.ElementsAfterSelf().FirstOrDefault();
+        return neighbor?.Name.LocalName == "StackPanel" ? neighbor : null;
     }
 }

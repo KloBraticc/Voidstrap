@@ -1,11 +1,7 @@
-using System;
-using System.IO;
-using System.Linq;
 using System.Windows;
 using Microsoft.Win32;
 using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.UI.Elements.Base;
-using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Dialogs;
 
@@ -17,33 +13,14 @@ public partial class AddKeystrokeThemeDialog : WpfUiWindow
 
     public string ThemeName { get; private set; } = string.Empty;
 
-    public bool OpenEditor { get; private set; } = true;
+    public bool OpenEditor { get; private set; }
 
     public AddKeystrokeThemeDialog()
     {
         InitializeComponent();
-        PopulateTemplates();
-        ThemeNameBox.Text = GenerateUniqueThemeName();
-    }
-
-    private void PopulateTemplates()
-    {
-        var builtIns = KeystrokeThemeManager.GetBuiltInThemes();
-        TemplateComboBox.ItemsSource = builtIns.Select(t => t.Name).ToList();
-        if (TemplateComboBox.Items.Count > 0)
-            TemplateComboBox.SelectedIndex = 0;
-    }
-
-    private static string GenerateUniqueThemeName()
-    {
-        int count = KeystrokeThemeManager.GetCustomThemes().Count + 1;
-        string candidate = $"Custom Theme {count}";
-        int extra = 1;
-        while (KeystrokeThemeManager.GetCustomThemes().Any(t => string.Equals(t.Name, candidate, StringComparison.OrdinalIgnoreCase)))
-        {
-            candidate = $"Custom Theme {count + extra++}";
-        }
-        return candidate;
+        TemplateComboBox.ItemsSource = KeystrokeThemeManager.GetAllThemeNames();
+        TemplateComboBox.SelectedItem = KeystrokeThemeManager.ActiveTheme.Name;
+        ThemeNameBox.Text = KeystrokeThemeManager.GetUniqueName("Custom Theme");
     }
 
     private void OnBrowseImportClicked(object sender, RoutedEventArgs e)
@@ -65,79 +42,50 @@ public partial class AddKeystrokeThemeDialog : WpfUiWindow
     private void OnOkClicked(object sender, RoutedEventArgs e)
     {
         if (Tabs.SelectedIndex == 0)
-        {
-            string name = ThemeNameBox.Text.Trim();
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                ShowError(Voidstrap.Resources.Strings.Ui_Keystrokes_AddTheme_ErrorEmpty);
-                return;
-            }
-
-            var validation = PathValidator.IsFileNameValid(name);
-            if (validation != PathValidator.ValidationResult.Ok)
-            {
-                ShowError(Voidstrap.Resources.Strings.Ui_Keystrokes_AddTheme_ErrorInvalid);
-                return;
-            }
-
-            if (Voidstrap.Utility.Platform.IsWindows && (name.EndsWith(' ') || name.EndsWith('.')))
-            {
-                ShowError(Voidstrap.Resources.Strings.Ui_Keystrokes_AddTheme_ErrorWindowsReserved);
-                return;
-            }
-
-            if (KeystrokeThemeManager.GetBuiltInThemes().Any(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase)) ||
-                KeystrokeThemeManager.GetCustomThemes().Any(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase)))
-            {
-                ShowError(Voidstrap.Resources.Strings.Ui_Keystrokes_AddTheme_ErrorExists);
-                return;
-            }
-
-            string templateName = TemplateComboBox.SelectedItem as string ?? "Voidstrap (Default)";
-            var templateTheme = KeystrokeThemeManager.GetTheme(templateName);
-            var newTheme = templateTheme.Clone(name);
-
-            if (!KeystrokeThemeManager.SaveCustomTheme(newTheme))
-            {
-                ShowError(Voidstrap.Resources.Strings.Ui_Keystrokes_AddTheme_ErrorSaveFailed);
-                return;
-            }
-
-            ThemeName = name;
-            Created = true;
-            DialogResult = true;
-            Close();
-        }
+            CreateTheme();
         else
-        {
-            if (string.IsNullOrWhiteSpace(_importFilePath) || !File.Exists(_importFilePath))
-            {
-                ShowImportError(Voidstrap.Resources.Strings.Ui_Keystrokes_AddTheme_ErrorSelectFile);
-                return;
-            }
-
-            if (!KeystrokeThemeManager.ImportCustomTheme(_importFilePath, out string importedName))
-            {
-                ShowImportError(Voidstrap.Resources.Strings.Ui_Keystrokes_AddTheme_ErrorImportFailed);
-                return;
-            }
-
-            ThemeName = importedName;
-            Created = true;
-            DialogResult = true;
-            Close();
-        }
+            ImportTheme();
     }
 
-    private void ShowError(string message)
+    private void CreateTheme()
     {
-        ErrorText.Text = message;
-        ErrorText.Visibility = Visibility.Visible;
+        string name = ThemeNameBox.Text.Trim();
+        string? error =
+            name.Length == 0 ? Strings.Ui_Keystrokes_AddTheme_ErrorEmpty
+            : name.EndsWith('.') ? Strings.Ui_Keystrokes_AddTheme_ErrorWindowsReserved
+            : !KeystrokeThemeManager.IsValidName(name) ? Strings.Ui_Keystrokes_AddTheme_ErrorInvalid
+            : KeystrokeThemeManager.GetAllThemeNames().Contains(name, StringComparer.OrdinalIgnoreCase) ? Strings.Ui_Keystrokes_AddTheme_ErrorExists
+            : null;
+        if (error == null && !KeystrokeThemeManager.SaveCustomTheme(KeystrokeThemeManager.GetTheme(TemplateComboBox.SelectedItem as string).Clone(name)))
+            error = Strings.Ui_Keystrokes_AddTheme_ErrorSaveFailed;
+
+        if (error == null)
+            Finish(name, openEditor: true);
+        else
+            ShowError(ErrorText, error);
     }
 
-    private void ShowImportError(string message)
+    private void ImportTheme()
     {
-        ImportErrorText.Text = message;
-        ImportErrorText.Visibility = Visibility.Visible;
+        if (!File.Exists(_importFilePath))
+            ShowError(ImportErrorText, Strings.Ui_Keystrokes_AddTheme_ErrorSelectFile);
+        else if (!KeystrokeThemeManager.ImportCustomTheme(_importFilePath, out string importedName))
+            ShowError(ImportErrorText, Strings.Ui_Keystrokes_AddTheme_ErrorImportFailed);
+        else
+            Finish(importedName, openEditor: false);
+    }
+
+    private void Finish(string name, bool openEditor)
+    {
+        ThemeName = name;
+        OpenEditor = openEditor;
+        Created = true;
+        DialogResult = true;
+    }
+
+    private static void ShowError(System.Windows.Controls.TextBlock target, string message)
+    {
+        target.Text = message;
+        target.Visibility = Visibility.Visible;
     }
 }

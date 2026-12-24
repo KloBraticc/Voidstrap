@@ -3023,10 +3023,9 @@ internal static class WindowAudit
             {
                 Name = "legacy",
                 ShowMouseCircle = true,
-                LayoutRows = new() { new() { "Q", "W", "E" }, new() { "LMB", "RMB" } },
+                LayoutRows = [["Q", "W", "E"], ["LMB", "RMB"]],
+                Keycaps = new() { ["Q"] = new() { Text = "ability" }, ["E"] = new() { Width = 60 } },
             };
-            legacy.GetOrCreateKeycap("Q").Text = "ability";
-            legacy.GetOrCreateKeycap("E").Width = 60;
             themes.Add(("converted legacy theme", legacy.GetXml()));
 
             Voidstrap.Integrations.Keystrokes.KeystrokeXmlView view = new();

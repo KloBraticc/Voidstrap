@@ -6309,12 +6309,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>திரும்பவும்</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>லூப்</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ஒலி</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>கணினி உச்சரிப்பைப் பயன்படுத்தவும்</value>
   </data>
@@ -10859,5 +10853,35 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>இது NTFS இயக்ககங்களில் மட்டுமே வேலை செய்யும், Roblox வேறு வகை இயக்ககத்தில் நிறுவப்பட்டுள்ளது.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>விசையின் நிறம்</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>அழுத்தும்போது நிறம்</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>அழுத்தும்போது உரை நிறம்</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>விளிம்பு நிறம்</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>காட்ட வேண்டிய விசைகள்</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>அனைத்து விசைகளும்</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>விசை</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>விசையின் பெயர்</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>புள்ளியின் நிறம்</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>அழுத்தும்போது படம்</value>
   </data>
 </root>

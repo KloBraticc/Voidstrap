@@ -6309,12 +6309,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ပြန်ပြောင်း</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>ဒကာ</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>အသံ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>System Accent ကိုသုံးပါ။</value>
   </data>
@@ -10859,5 +10853,35 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>၎င်းသည် NTFS ဒရိုက်များတွင်သာ အလုပ်လုပ်ပြီး Roblox ကို အခြားအမျိုးအစား ဒရိုက်တွင် ထည့်သွင်းထားသည်။</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>ခလုတ်အရောင်</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>နှိပ်ချိန်အရောင်</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>နှိပ်ချိန်စာသားအရောင်</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>ဘောင်အရောင်</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>ပြသမည့်ခလုတ်များ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>ခလုတ်အားလုံး</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>ခလုတ်</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>ခလုတ်အညွှန်း</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>အစက်အရောင်</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>နှိပ်ချိန်ပုံ</value>
   </data>
 </root>

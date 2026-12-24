@@ -100,7 +100,7 @@
         <ui:ToggleSwitch IsChecked="{Binding ScreenshotNotifications, Mode=TwoWay}" />
       </controls:OptionControl>
 
-      <ui:CardExpander Icon="Keyboard24" Margin="0,8,0,0" IsExpanded="False">
+      <ui:CardExpander x:Name="KeystrokesCard" DataContext="{x:Null}" Icon="Keyboard24" Margin="0,8,0,0" IsExpanded="False">
         <HeaderedContentControl.Header>
           <Grid>
             <Grid.ColumnDefinitions>
@@ -111,162 +111,119 @@
               <TextBlock FontSize="14" Text="{resources:Loc Ui_Keystrokes_Title}" />
               <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Keystrokes_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
-            <ui:ToggleSwitch Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center" IsChecked="{Binding KeystrokesOverlayEnabled, Mode=TwoWay}" />
+            <ui:ToggleSwitch Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center" IsChecked="{Binding OverlayEnabled, Mode=TwoWay}" />
           </Grid>
         </HeaderedContentControl.Header>
         <StackPanel>
-          <ui:InfoBar Margin="0,0,0,12" Padding="8" Severity="Warning" IsClosable="False" IsOpen="True" Message="{resources:Loc Ui_Keystrokes_LinuxInputNotice}" Visibility="{Binding KeystrokesLinuxInputNoticeVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+          <ui:InfoBar Margin="0,0,0,12" Padding="8" Severity="Warning" IsClosable="False" IsOpen="True" Message="{resources:Loc Ui_Keystrokes_LinuxInputNotice}" Visibility="{Binding LinuxInputNotice, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
-          <controls:OptionControl Header="{resources:Loc Ui_Integrations_KeyboardAccess}" Description="{resources:Loc Ui_Keystrokes_MacInputNotice}" Visibility="{Binding KeystrokesMacInputNoticeVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <ui:Button Content="{resources:Loc Ui_Integrations_GrantAccess}" Command="{Binding GrantKeystrokesMacInputCommand}" />
+          <controls:OptionControl Header="{resources:Loc Ui_Integrations_KeyboardAccess}" Description="{resources:Loc Ui_Keystrokes_MacInputNotice}" Visibility="{Binding MacInputNotice, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ui:Button Content="{resources:Loc Ui_Integrations_GrantAccess}" Command="{Binding GrantMacInputCommand}" />
           </controls:OptionControl>
+
+          <controls:KeystrokeTryPad x:Name="KeystrokePad" Height="230" CornerRadius="8" PlaysSounds="True" IsVisibleChanged="OnKeystrokePadVisibleChanged" />
 
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/overlays/#keystrokes" Header="{resources:Loc Ui_Keystrokes_Theme}" Description="{resources:Loc Ui_Keystrokes_ThemeDescription}">
             <StackPanel Orientation="Horizontal">
-              <ComboBox MinWidth="210" Padding="10,5" ItemsSource="{Binding KeystrokeThemeOptions}" SelectedItem="{Binding SelectedKeystrokeTheme, Mode=TwoWay}" SelectedIndex="{Binding SelectedKeystrokeThemeIndex, Mode=TwoWay}" />
-              <ui:Button Margin="8,0,0,0" Icon="Play24" Content="{resources:Loc CustomTheme_Editor_Preview}" VerticalAlignment="Center" Command="{Binding PreviewKeystrokesCommand}" />
-              <ui:Button Margin="8,0,0,0" Icon="DesktopEdit24" Content="{resources:Loc Ui_Appearance_OpenEditor}" VerticalAlignment="Center" Command="{Binding EditKeystrokeThemeCommand}" />
+              <ComboBox MinWidth="210" Padding="10,5" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" />
+              <ui:Button Margin="8,0,0,0" Icon="DesktopEdit24" Content="{resources:Loc Ui_Appearance_OpenEditor}" VerticalAlignment="Center" Command="{Binding EditThemeCommand}" />
+            </StackPanel>
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Ui_Mods_Colors}">
+            <StackPanel Width="400">
+              <WrapPanel HorizontalAlignment="Right">
+                <controls:ColorSwatchButton Margin="6,0,0,6" Label="{resources:Loc Ui_Keystrokes_KeyColor}" Value="{Binding KeyColor, Mode=TwoWay}" />
+                <controls:ColorSwatchButton Margin="6,0,0,6" Label="{resources:Loc Ui_EditorSettings_TextColor}" Value="{Binding TextColor, Mode=TwoWay}" />
+                <controls:ColorSwatchButton Margin="6,0,0,6" Label="{resources:Loc Ui_Keystrokes_BorderColor}" Value="{Binding BorderColor, Mode=TwoWay}" />
+                <controls:ColorSwatchButton Margin="6,0,0,6" Label="{resources:Loc Ui_Keystrokes_PressedColor}" Value="{Binding PressedColor, Mode=TwoWay}" />
+                <controls:ColorSwatchButton Margin="6,0,0,6" Label="{resources:Loc Ui_Keystrokes_PressedTextColor}" Value="{Binding PressedTextColor, Mode=TwoWay}" />
+              </WrapPanel>
+              <ui:Button HorizontalAlignment="Right" Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Command="{Binding ResetLookCommand}" Visibility="{Binding LookChanged, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            </StackPanel>
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Ui_Appearance_CornerRoundness}">
+            <StackPanel Orientation="Horizontal">
+              <Slider Width="200" Minimum="0" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CornerRadius, Mode=TwoWay}" />
+              <TextBlock Width="48" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CornerRadius, StringFormat={}{0:0}}" />
             </StackPanel>
           </controls:OptionControl>
 
           <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_Size}" Description="{resources:Loc Ui_Keystrokes_SizeDescription}">
-            <ComboBox MinWidth="150" Padding="10,5" ItemsSource="{Binding KeystrokesScalePresets}" SelectedItem="{Binding SelectedKeystrokesScalePreset, Mode=TwoWay}" />
-          </controls:OptionControl>
-
-          <Grid Margin="0,8,0,12">
-            <ui:CardExpander Icon="Color24" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="True">
-              <HeaderedContentControl.Header>
-                <StackPanel>
-                  <TextBlock FontSize="14" Text="{resources:Loc Ui_Keystrokes_ThemeCreator}" />
-                  <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Keystrokes_ThemeCreatorDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
-                </StackPanel>
-              </HeaderedContentControl.Header>
-              <Grid>
-                <Grid.RowDefinitions>
-                  <RowDefinition Height="*" />
-                  <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="250" />
-                  <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-
-                <ListBox Name="CustomKeystrokeThemesListBox" Height="220" Grid.Row="0" Grid.Column="0" Margin="0,0,5,0" ItemsSource="{Binding CustomKeystrokeThemes, Mode=OneWay}" SelectedIndex="{Binding SelectedCustomKeystrokeThemeIndex, Mode=TwoWay}" />
-
-                <Grid Grid.Row="1" Grid.Column="0" Margin="0,8,5,0">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-                  <ui:Button Grid.Column="0" Margin="0,0,4,0" Icon="Add24" Content="{resources:Loc Ui_Appearance_NewTheme}" Appearance="Primary" HorizontalAlignment="Stretch" Command="{Binding AddCustomKeystrokeThemeCommand, Mode=OneTime}" />
-                  <ui:Button Grid.Column="1" Margin="4,0,0,0" Icon="Delete24" Content="{resources:Loc Common_Delete}" Appearance="Danger" HorizontalAlignment="Stretch" IsEnabled="{Binding IsCustomKeystrokeThemeSelected, Mode=OneWay}" Command="{Binding DeleteCustomKeystrokeThemeCommand, Mode=OneTime}" />
-                </Grid>
-
-                <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="8,0,0,0">
-                  <StackPanel.Style>
-                    <Style TargetType="StackPanel">
-                      <Setter Property="Visibility" Value="Visible" />
-                      <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsCustomKeystrokeThemeSelected}" Value="False">
-                          <Setter Property="Visibility" Value="Collapsed" />
-                        </DataTrigger>
-                      </Style.Triggers>
-                    </Style>
-                  </StackPanel.Style>
-
-                  <TextBlock Text="{resources:Loc Ui_Appearance_ThemeName}" FontWeight="SemiBold" />
-                  <Grid Margin="0,5,0,0">
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ui:TextBox Grid.Column="0" Text="{Binding SelectedCustomKeystrokeThemeName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <ui:Button Grid.Column="1" Margin="8,0,0,0" Icon="Save24" Content="{resources:Loc Ui_Appearance_SaveName}" Command="{Binding RenameCustomKeystrokeThemeCommand, Mode=OneTime}" />
-                  </Grid>
-
-                  <Grid Margin="0,12,0,0">
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <ui:Button Grid.Column="0" Margin="0,0,4,0" Icon="DesktopEdit24" Content="{resources:Loc Ui_Appearance_OpenEditor}" Appearance="Primary" HorizontalAlignment="Stretch" Command="{Binding EditCustomKeystrokeThemeCommand, Mode=OneTime}" />
-                    <ui:Button Grid.Column="1" Margin="4,0,0,0" Icon="Play24" Content="{resources:Loc CustomTheme_Editor_Preview}" HorizontalAlignment="Stretch" Command="{Binding PreviewCustomKeystrokeThemeCommand}" />
-                  </Grid>
-
-                  <Expander controls:ExpanderIcon.Symbol="MoreHorizontal24" Margin="0,10,0,0" Header="{resources:Loc Ui_Appearance_MoreActions}" IsExpanded="False">
-                    <Grid Margin="0,8,0,0">
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                      </Grid.ColumnDefinitions>
-                      <ui:Button Grid.Column="0" Margin="0,0,4,0" Icon="ImageMultiple24" Content="{resources:Loc Ui_Appearance_ViewFiles}" HorizontalAlignment="Stretch" Command="{Binding ViewCustomKeystrokeThemeFilesCommand, Mode=OneTime}" />
-                      <ui:Button Grid.Column="1" Margin="4,0,0,0" Icon="ArrowExportRtl24" Content="{resources:Loc Common_Export}" HorizontalAlignment="Stretch" Command="{Binding ExportCustomKeystrokeThemeCommand, Mode=OneTime}" />
-                    </Grid>
-                  </Expander>
-                </StackPanel>
-
-                <TextBlock Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="8,0,0,0" Text="{resources:Loc Ui_Appearance_SelectThemeHint}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-                  <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                      <Setter Property="Visibility" Value="Visible" />
-                      <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsCustomKeystrokeThemeSelected}" Value="True">
-                          <Setter Property="Visibility" Value="Collapsed" />
-                        </DataTrigger>
-                      </Style.Triggers>
-                    </Style>
-                  </TextBlock.Style>
-                </TextBlock>
-              </Grid>
-            </ui:CardExpander>
-          </Grid>
-
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_ShowKeys}" Description="{resources:Loc Ui_Keystrokes_ShowKeysHint}">
-            <ui:ToggleSwitch IsChecked="{Binding KeystrokesShowKeys, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_ShowMouseButtons}" Description="{resources:Loc Ui_Keystrokes_ShowMouseButtonsHint}">
-            <ui:ToggleSwitch IsChecked="{Binding KeystrokesShowMouseButtons, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_ShowSpaceAndShift}" Description="{resources:Loc Ui_Keystrokes_ShowSpaceAndShiftHint}">
-            <ui:ToggleSwitch IsChecked="{Binding KeystrokesShowSpaceAndShift, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_ShowCps}" Description="{resources:Loc Ui_Keystrokes_ShowCpsHint}">
-            <ui:ToggleSwitch IsChecked="{Binding KeystrokesShowCps, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardSound}" Description="{resources:Loc Ui_Keystrokes_KeyboardSoundHint}">
-            <ui:ToggleSwitch IsChecked="{Binding KeystrokesKeyboardSound, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardSoundPack}" Description="{resources:Loc Ui_Keystrokes_KeyboardSoundPackHint}" Visibility="{Binding KeystrokesKeyboardSound, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <ComboBox Width="200" Padding="10,5" ItemsSource="{Binding KeystrokesKeyboardSoundPackOptions}" SelectedItem="{Binding SelectedKeystrokesKeyboardSoundPack, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardCustomWav}" Description="{Binding KeystrokesKeyboardCustomWavName}" Visibility="{Binding KeystrokesKeyboardIsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
             <StackPanel Orientation="Horizontal">
-              <Button Width="110" Content="{resources:Loc Ui_Keystrokes_ChooseFile}" Command="{Binding BrowseKeyboardCustomWavCommand}" />
-              <Button Width="80" Margin="8,0,0,0" Content="{resources:Loc Ui_Clipper_Reset}" Command="{Binding ClearKeyboardCustomWavCommand}" />
+              <Slider Width="200" Minimum="50" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding Size, Mode=TwoWay}" />
+              <TextBlock Width="48" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding Size, StringFormat={}{0:0}%}" />
             </StackPanel>
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardVolume}" Description="{resources:Loc Ui_Keystrokes_KeyboardVolumeHint}" Visibility="{Binding KeystrokesKeyboardSound, Converter={StaticResource BooleanToVisibilityConverter}}">
+
+          <controls:OptionControl Header="{resources:Loc Ui_Mods_Opacity}">
             <StackPanel Orientation="Horizontal">
-              <Slider Width="200" Minimum="0" Maximum="100" TickFrequency="5" VerticalAlignment="Center" Value="{Binding KeystrokesKeyboardVolume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding KeystrokesKeyboardVolumeText}" />
+              <Slider Width="200" Minimum="35" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding Opacity, Mode=TwoWay}" />
+              <TextBlock Width="48" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding Opacity, StringFormat={}{0:0}%}" />
+            </StackPanel>
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Ui_SessionNotify_Position}">
+            <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding Positions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Position, Mode=TwoWay}" />
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_VisibleKeys}">
+            <StackPanel>
+              <CheckBox Content="{resources:Loc Ui_Keystrokes_ShowKeys}" ToolTip="{resources:Loc Ui_Keystrokes_ShowKeysHint}" IsChecked="{Binding ShowKeys, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Keystrokes_ShowMouseButtons}" ToolTip="{resources:Loc Ui_Keystrokes_ShowMouseButtonsHint}" IsChecked="{Binding ShowMouseButtons, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Keystrokes_ShowSpaceAndShift}" ToolTip="{resources:Loc Ui_Keystrokes_ShowSpaceAndShiftHint}" IsChecked="{Binding ShowSpaceAndShift, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Keystrokes_ShowCps}" ToolTip="{resources:Loc Ui_Keystrokes_ShowCpsHint}" IsChecked="{Binding ShowCps, Mode=TwoWay}" />
+            </StackPanel>
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardSound}" Description="{resources:Loc Ui_Keystrokes_KeyboardSoundHint}">
+            <ui:ToggleSwitch IsChecked="{Binding KeyboardSound, Mode=TwoWay}" />
+          </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardSoundPack}" Description="{resources:Loc Ui_Keystrokes_KeyboardSoundPackHint}" Visibility="{Binding KeyboardSound, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal">
+              <ComboBox Width="170" Padding="10,5" ItemsSource="{Binding KeyboardPacks}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding KeyboardPack, Mode=TwoWay}" />
+              <Slider Width="120" Margin="12,0,0,0" Minimum="0" Maximum="100" TickFrequency="5" VerticalAlignment="Center" ToolTip="{resources:Loc Ui_Keystrokes_KeyboardVolumeHint}" AutomationProperties.Name="{resources:Loc Ui_Keystrokes_KeyboardVolume}" Value="{Binding KeyboardVolume, Mode=TwoWay}" />
+              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding KeyboardVolume, StringFormat={}{0:0}%}" />
+            </StackPanel>
+          </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardCustomWav}" Description="{Binding KeyboardWavName}" Visibility="{Binding KeyboardPackIsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal">
+              <ui:Button Content="{resources:Loc Ui_Keystrokes_ChooseFile}" Command="{Binding ChooseKeyboardWavCommand}" />
+              <ui:Button Margin="8,0,0,0" Content="{resources:Loc Ui_Clipper_Reset}" Command="{Binding ClearKeyboardWavCommand}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_MouseSound}" Description="{resources:Loc Ui_Keystrokes_MouseSoundHint}">
-            <ui:ToggleSwitch IsChecked="{Binding KeystrokesMouseSound, Mode=TwoWay}" />
+            <ui:ToggleSwitch IsChecked="{Binding MouseSound, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_MouseSoundPack}" Description="{resources:Loc Ui_Keystrokes_MouseSoundPackHint}" Visibility="{Binding KeystrokesMouseSound, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <ComboBox Width="200" Padding="10,5" ItemsSource="{Binding KeystrokesMouseSoundPackOptions}" SelectedItem="{Binding SelectedKeystrokesMouseSoundPack, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_MouseCustomWav}" Description="{Binding KeystrokesMouseCustomWavName}" Visibility="{Binding KeystrokesMouseIsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_MouseSoundPack}" Description="{resources:Loc Ui_Keystrokes_MouseSoundPackHint}" Visibility="{Binding MouseSound, Converter={StaticResource BooleanToVisibilityConverter}}">
             <StackPanel Orientation="Horizontal">
-              <Button Width="110" Content="{resources:Loc Ui_Keystrokes_ChooseFile}" Command="{Binding BrowseMouseCustomWavCommand}" />
-              <Button Width="80" Margin="8,0,0,0" Content="{resources:Loc Ui_Clipper_Reset}" Command="{Binding ClearMouseCustomWavCommand}" />
+              <ComboBox Width="170" Padding="10,5" ItemsSource="{Binding MousePacks}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MousePack, Mode=TwoWay}" />
+              <Slider Width="120" Margin="12,0,0,0" Minimum="0" Maximum="100" TickFrequency="5" VerticalAlignment="Center" ToolTip="{resources:Loc Ui_Keystrokes_MouseVolumeHint}" AutomationProperties.Name="{resources:Loc Ui_Keystrokes_MouseVolume}" Value="{Binding MouseVolume, Mode=TwoWay}" />
+              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding MouseVolume, StringFormat={}{0:0}%}" />
             </StackPanel>
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_MouseVolume}" Description="{resources:Loc Ui_Keystrokes_MouseVolumeHint}" Visibility="{Binding KeystrokesMouseSound, Converter={StaticResource BooleanToVisibilityConverter}}">
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_MouseCustomWav}" Description="{Binding MouseWavName}" Visibility="{Binding MousePackIsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
             <StackPanel Orientation="Horizontal">
-              <Slider Width="200" Minimum="0" Maximum="100" TickFrequency="5" VerticalAlignment="Center" Value="{Binding KeystrokesMouseVolume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding KeystrokesMouseVolumeText}" />
+              <ui:Button Content="{resources:Loc Ui_Keystrokes_ChooseFile}" Command="{Binding ChooseMouseWavCommand}" />
+              <ui:Button Margin="8,0,0,0" Content="{resources:Loc Ui_Clipper_Reset}" Command="{Binding ClearMouseWavCommand}" />
+            </StackPanel>
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_ThemeCreator}" Description="{resources:Loc Ui_Keystrokes_ThemeCreatorDescription}">
+            <StackPanel Orientation="Horizontal">
+              <ui:Button Icon="Add24" Content="{resources:Loc Ui_Appearance_NewTheme}" Command="{Binding NewThemeCommand}" />
+              <StackPanel Orientation="Horizontal" Visibility="{Binding ThemeIsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ui:Button Margin="8,0,0,0" Icon="Folder24" ToolTip="{resources:Loc Ui_Appearance_ViewFiles}" AutomationProperties.Name="{resources:Loc Ui_Appearance_ViewFiles}" Command="{Binding OpenThemeFolderCommand}" />
+                <ui:Button Margin="8,0,0,0" Icon="ArrowExportRtl24" ToolTip="{resources:Loc Common_Export}" AutomationProperties.Name="{resources:Loc Common_Export}" Command="{Binding ExportThemeCommand}" />
+                <ui:Button Margin="8,0,0,0" Icon="Delete24" Appearance="Danger" ToolTip="{resources:Loc Common_Delete}" AutomationProperties.Name="{resources:Loc Common_Delete}" Command="{Binding DeleteThemeCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_Appearance_ThemeName}" Visibility="{Binding ThemeIsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal">
+              <ui:TextBox Width="210" Text="{Binding ThemeName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <ui:Button Margin="8,0,0,0" Icon="Save24" Content="{resources:Loc Ui_Appearance_SaveName}" Command="{Binding RenameThemeCommand}" />
             </StackPanel>
           </controls:OptionControl>
         </StackPanel>

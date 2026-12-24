@@ -1,253 +1,169 @@
-using System;
-using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Threading;
 using Voidstrap.Integrations.Overlays;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Utility;
 
 namespace Voidstrap.Integrations.Keystrokes;
 
 public partial class KeystrokeOverlayWindow : Window
 {
-    private const string ResourceKey = "KeystrokeOverlayWindow";
-    private static readonly object InstanceGate = new();
-    private static KeystrokeOverlayWindow? _activeInstance;
+    private const int ThemeReloadMilliseconds = 500;
+    private const int ExtendedStyleIndex = -20;
+    private const int ClickThroughStyle = 0x20 | 0x80 | 0x08000000;
 
+    private static KeystrokeOverlayWindow? _active;
     private static bool _screenDragHidden;
-
-    internal static void SetScreenDragHidden(bool hidden)
-    {
-        _screenDragHidden = hidden;
-        if (_activeInstance is { _disposed: false } active)
-            active.Opacity = hidden ? 0 : 1;
-    }
     private static int _reconcilePending;
 
     private readonly RobloxOverlayAnchor _anchor;
     private readonly KeystrokeXmlView _themeView = new(liveInput: true);
-    private string? _loadedTheme;
+    private readonly DispatcherTimer _themeReload = new() { Interval = TimeSpan.FromMilliseconds(ThemeReloadMilliseconds) };
+    private FileSystemWatcher? _themeFiles;
     private string? _themeFailure;
-    private bool _disposed;
+    private bool _closed;
 
-    public static KeystrokeOverlayWindow? ActiveInstance => _activeInstance;
-
-    public static KeystrokeOverlayWindow GetOrCreate()
+    private KeystrokeOverlayWindow()
     {
-        Application application = Application.Current ?? throw new InvalidOperationException("The application is unavailable");
-        if (!application.Dispatcher.CheckAccess())
-            return application.Dispatcher.Invoke(GetOrCreate);
-
-        KeystrokeOverlayWindow instance;
-        lock (InstanceGate)
-        {
-            if (_activeInstance is { _disposed: false } active)
-                instance = active;
-            else
-                instance = new KeystrokeOverlayWindow();
-            application.Resources[ResourceKey] = instance;
-        }
-        CloseDuplicates(application, instance);
-        return instance;
-    }
-
-    public static void Reconcile()
-    {
-        Application? application = Application.Current;
-        if (application == null || application.Dispatcher.HasShutdownStarted || application.Dispatcher.HasShutdownFinished)
-            return;
-
-        if (!application.Dispatcher.CheckAccess())
-        {
-            if (System.Threading.Interlocked.Exchange(ref _reconcilePending, 1) != 0)
-                return;
-            try
-            {
-                application.Dispatcher.BeginInvoke(new Action(ReconcileCore));
-            }
-            catch (InvalidOperationException)
-            {
-                System.Threading.Interlocked.Exchange(ref _reconcilePending, 0);
-            }
-            return;
-        }
-        ReconcileCore();
-    }
-
-    private static void ReconcileCore()
-    {
-        System.Threading.Interlocked.Exchange(ref _reconcilePending, 0);
-        bool overlayWanted = App.Settings.Prop.KeystrokesOverlayEnabled;
-        bool audioWanted = App.Settings.Prop.KeystrokesKeyboardSound || App.Settings.Prop.KeystrokesMouseSound;
-
-        if (overlayWanted || audioWanted)
-            KeystrokeInputService.Start();
-        else
-            KeystrokeInputService.Stop();
-
-        if (!overlayWanted)
-        {
-            CloseAll();
-            return;
-        }
-
-        GetOrCreate().RefreshConfiguration();
-    }
-
-    public static void CloseAll()
-    {
-        Application? application = Application.Current;
-        if (application == null || application.Dispatcher.HasShutdownStarted || application.Dispatcher.HasShutdownFinished)
-            return;
-
-        if (!application.Dispatcher.CheckAccess())
-        {
-            application.Dispatcher.BeginInvoke(new Action(CloseAll));
-            return;
-        }
-
-        lock (InstanceGate)
-        {
-            if (_activeInstance != null)
-            {
-                try
-                {
-                    _activeInstance.Close();
-                }
-                catch
-                {
-                }
-                _activeInstance = null;
-            }
-            application.Resources.Remove(ResourceKey);
-        }
-    }
-
-    private static void CloseDuplicates(Application application, KeystrokeOverlayWindow keep)
-    {
-        List<Window> duplicates = new();
-        foreach (Window window in application.Windows)
-        {
-            if (window is KeystrokeOverlayWindow overlay && !ReferenceEquals(overlay, keep))
-                duplicates.Add(overlay);
-        }
-        foreach (Window duplicate in duplicates)
-        {
-            try
-            {
-                duplicate.Close();
-            }
-            catch
-            {
-            }
-        }
-    }
-
-    public KeystrokeOverlayWindow()
-    {
-        lock (InstanceGate)
-        {
-            if (_activeInstance is { _disposed: false } existing && !ReferenceEquals(existing, this))
-                throw new InvalidOperationException("A keystroke overlay surface is already active");
-            _activeInstance = this;
-        }
         Opacity = _screenDragHidden ? 0 : 1;
         Voidstrap.UI.CornerStyle.SetKeep(this, true);
-
-        try
-        {
-            InitializeComponent();
-        }
-        catch
-        {
-            lock (InstanceGate)
-            {
-                if (ReferenceEquals(_activeInstance, this))
-                    _activeInstance = null;
-            }
-            throw;
-        }
+        InitializeComponent();
         LinuxOverlaySurface.ReleaseMainWindowClaim(this);
         ThemeHost.Content = _themeView;
-        _themeView.ThemeStateChanged += OnThemeStateChanged;
 
+        _themeView.ThemeStateChanged += OnThemeStateChanged;
+        _themeReload.Tick += OnThemeReload;
         if (Voidstrap.Utility.Platform.IsWindows)
             new WindowInteropHelper(this).EnsureHandle();
-        _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputeKeystrokesPosition);
-
+        _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputePosition);
+        KeystrokeInputService.KeyChanged += OnKeyChanged;
+        KeystrokeThemeManager.ActiveThemeChanged += OnActiveThemeChanged;
+        WatchThemeFiles();
         RefreshConfiguration();
         if (!Voidstrap.Utility.Platform.IsWindows)
             Show();
     }
 
-    public static (int Left, int Top) ComputeKeystrokesPosition(RobloxWindowRect rect, double scaleX, double scaleY, int width, int height)
+    private static bool InGame => Watcher.Current?.ActivityWatcher?.InGame == true;
+
+    internal static bool Wanted => App.Settings.Prop.KeystrokesOverlayEnabled || SoundsWanted;
+
+    private static bool SoundsWanted => App.Settings.Prop.KeystrokesKeyboardSound || App.Settings.Prop.KeystrokesMouseSound;
+
+    internal static void SetScreenDragHidden(bool hidden)
     {
-        var layout = App.Settings.Prop.OverlayLayout ?? new OverlayLayoutSettings();
-        int marginX = (int)Math.Round(layout.SafeKeystrokesEdgeSpacing * scaleX);
-        int marginY = (int)Math.Round(layout.SafeKeystrokesEdgeSpacing * scaleY);
-        int minLeft = rect.Left + marginX;
-        int maxLeft = Math.Max(minLeft, rect.Left + rect.Width - width - marginX);
-        int minTop = rect.Top + marginY;
-        int maxTop = Math.Max(minTop, rect.Top + rect.Height - height - marginY);
-        int left = minLeft + (int)Math.Round((maxLeft - minLeft) * (layout.SafeKeystrokesHorizontal / 100.0));
-        int top = minTop + (int)Math.Round((maxTop - minTop) * (layout.SafeKeystrokesVertical / 100.0));
-        return (left, top);
+        _screenDragHidden = hidden;
+        if (_active != null)
+            _active.Opacity = hidden ? 0 : 1;
     }
 
-    public void RefreshConfiguration()
+    public static void Reconcile()
     {
-        if (_disposed)
-            return;
-
-        var settings = App.Settings.Prop;
-        var layout = settings.OverlayLayout ?? new OverlayLayoutSettings();
-
-        double presetFactor = settings.KeystrokesScalePreset switch
-        {
-            "Compact" => 0.80,
-            "Large" => 1.25,
-            _ => 1.00
-        };
-        double scale = layout.SafeKeystrokesScale * presetFactor;
-        OverlayScaleTransform.ScaleX = scale;
-        OverlayScaleTransform.ScaleY = scale;
-        RootLayout.Opacity = layout.SafeKeystrokesOpacity;
-
-        ApplyActiveTheme();
-        _anchor?.Refresh();
+        if (Interlocked.Exchange(ref _reconcilePending, 1) == 0 && !RunOnUi(ReconcileCore))
+            Interlocked.Exchange(ref _reconcilePending, 0);
     }
 
-    public void ApplyActiveTheme()
-    {
-        if (_disposed || Dispatcher.HasShutdownStarted)
-            return;
+    public static void CloseAll() => RunOnUi(CloseCore);
 
-        if (!Dispatcher.CheckAccess())
+    private static bool RunOnUi(Action action)
+    {
+        Dispatcher? dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher == null || dispatcher.HasShutdownStarted)
+            return false;
+        if (dispatcher.CheckAccess())
+            action();
+        else
+            dispatcher.BeginInvoke(action);
+        return true;
+    }
+
+    private static void ReconcileCore()
+    {
+        Interlocked.Exchange(ref _reconcilePending, 0);
+        if (!InGame || !Wanted)
         {
-            Dispatcher.BeginInvoke(new Action(ApplyActiveTheme));
+            CloseCore();
             return;
         }
 
-        KeystrokeTheme theme = KeystrokeThemeManager.ActiveTheme;
-        AppSettings settings = App.Settings.Prop;
-        string source = theme.GetXml();
-        string signature = string.Join(
-            '|',
-            source,
-            settings.KeystrokesShowKeys,
-            settings.KeystrokesShowMouseButtons,
-            settings.KeystrokesShowSpaceAndShift,
-            settings.KeystrokesShowCps
-        );
-        if (signature == _loadedTheme && _themeView.IsRunning)
-            return;
-        _loadedTheme = signature;
-        _themeFailure = null;
-        string directory = System.IO.Path.Combine(Paths.CustomKeystrokeThemes, theme.Name);
-        if (_themeView.Load(source, directory) != null)
-            _themeView.Load(KeystrokeXmlTemplates.Classic, directory);
+        KeystrokeInputService.Start();
+        KeystrokeAudioService.PrepareKeySounds();
+        if (!App.Settings.Prop.KeystrokesOverlayEnabled)
+            _active?.Close();
+        else if (_active == null)
+            _active = new KeystrokeOverlayWindow();
+        else
+            _active.RefreshConfiguration();
     }
+
+    private static void CloseCore()
+    {
+        KeystrokeInputService.Stop();
+        _active?.Close();
+    }
+
+    private static (int Left, int Top) ComputePosition(RobloxWindowRect rect, double scaleX, double scaleY, int width, int height)
+    {
+        OverlayLayoutSettings layout = App.Settings.Prop.OverlayLayout ?? new();
+        return (
+            Place(rect.Left, rect.Width, width, layout.SafeKeystrokesEdgeSpacing * scaleX, layout.SafeKeystrokesHorizontal),
+            Place(rect.Top, rect.Height, height, layout.SafeKeystrokesEdgeSpacing * scaleY, layout.SafeKeystrokesVertical)
+        );
+    }
+
+    private static int Place(int start, int available, int size, double margin, double percent)
+    {
+        double room = Math.Max(0, available - size - margin * 2);
+        return start + (int)Math.Round(margin + room * percent / 100.0);
+    }
+
+    private void RefreshConfiguration()
+    {
+        if (_closed)
+            return;
+        OverlayLayoutSettings layout = App.Settings.Prop.OverlayLayout ?? new();
+        OverlayScaleTransform.ScaleX = OverlayScaleTransform.ScaleY = layout.SafeKeystrokesScale;
+        RootLayout.Opacity = layout.SafeKeystrokesOpacity;
+        _themeView.LoadConfigured();
+        _anchor.Refresh();
+    }
+
+    private void WatchThemeFiles()
+    {
+        const string LOG_IDENT = "KeystrokeOverlayWindow::WatchThemeFiles";
+
+        try
+        {
+            _themeFiles = new FileSystemWatcher(Paths.CustomKeystrokeThemes) { IncludeSubdirectories = true };
+            _themeFiles.Changed += OnThemeFileChanged;
+            _themeFiles.Created += OnThemeFileChanged;
+            _themeFiles.Renamed += OnThemeFileChanged;
+            _themeFiles.EnableRaisingEvents = true;
+        }
+        catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Theme edits will show after the next game join: " + ex.Message);
+        }
+    }
+
+    private void OnThemeFileChanged(object sender, FileSystemEventArgs e) => Dispatcher.BeginInvoke(RestartThemeReload);
+
+    private void RestartThemeReload()
+    {
+        if (_closed)
+            return;
+        _themeReload.Stop();
+        _themeReload.Start();
+    }
+
+    private void OnThemeReload(object? sender, EventArgs e)
+    {
+        _themeReload.Stop();
+        KeystrokeThemeManager.NotifyThemeChanged();
+        _themeView.LoadConfigured(force: true);
+    }
+
+    private void OnActiveThemeChanged() => Dispatcher.BeginInvoke(RefreshConfiguration);
 
     private void OnThemeStateChanged(string? error)
     {
@@ -259,67 +175,40 @@ public partial class KeystrokeOverlayWindow : Window
         App.Logger.WriteLine(LOG_IDENT, "Keystroke theme error: " + error);
     }
 
-    private void OnOverlaySizeChanged(object sender, SizeChangedEventArgs e) => _anchor.Refresh();
+    private void OnKeyChanged(string name, bool isDown) => Dispatcher.BeginInvoke(DispatcherPriority.Input, () => _themeView.SetKey(name, isDown));
+
+    private void OnOverlaySizeChanged(object sender, SizeChangedEventArgs e) => _anchor?.Refresh();
 
     private void OnOverlayLoaded(object? sender, RoutedEventArgs e)
-    {
-        MakeClickThrough();
-        KeystrokeInputService.KeyNamedChanged += OnKeyNamedChanged;
-        KeystrokeThemeManager.ActiveThemeChanged += OnActiveThemeChanged;
-        SizeChanged += OnOverlaySizeChanged;
-        RefreshConfiguration();
-    }
-
-    private void OnActiveThemeChanged()
-    {
-        ApplyActiveTheme();
-    }
-
-    private void OnOverlayClosed(object? sender, EventArgs e)
-    {
-        _disposed = true;
-        KeystrokeInputService.KeyNamedChanged -= OnKeyNamedChanged;
-        KeystrokeThemeManager.ActiveThemeChanged -= OnActiveThemeChanged;
-        SizeChanged -= OnOverlaySizeChanged;
-        _themeView.ThemeStateChanged -= OnThemeStateChanged;
-        _themeView.Dispose();
-        _anchor.Dispose();
-
-        lock (InstanceGate)
-        {
-            if (ReferenceEquals(_activeInstance, this))
-            {
-                _activeInstance = null;
-                Application.Current?.Resources.Remove(ResourceKey);
-            }
-        }
-    }
-
-    private void OnKeyNamedChanged(string keyName, bool isDown)
-    {
-        if (_disposed || Dispatcher.HasShutdownStarted)
-            return;
-
-        if (!Dispatcher.CheckAccess())
-        {
-            Dispatcher.BeginInvoke(new Action(() => OnKeyNamedChanged(keyName, isDown)));
-            return;
-        }
-
-        _themeView.SetKey(keyName, isDown);
-    }
-
-    private void MakeClickThrough()
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
         {
             LinuxOverlaySurface.MakeClickThrough(this);
             return;
         }
+        nint handle = new WindowInteropHelper(this).Handle;
+        _ = SetWindowLongW(handle, ExtendedStyleIndex, GetWindowLongW(handle, ExtendedStyleIndex) | ClickThroughStyle);
+    }
 
-        nint hwnd = new WindowInteropHelper(this).Handle;
-        int style = GetWindowLongW(hwnd, -20);
-        _ = SetWindowLongW(hwnd, -20, style | 0x20 | 0x80 | 0x08000000);
+    private void OnOverlayClosed(object? sender, EventArgs e)
+    {
+        _closed = true;
+        if (ReferenceEquals(_active, this))
+            _active = null;
+        KeystrokeInputService.KeyChanged -= OnKeyChanged;
+        KeystrokeThemeManager.ActiveThemeChanged -= OnActiveThemeChanged;
+        if (_themeFiles != null)
+        {
+            _themeFiles.Changed -= OnThemeFileChanged;
+            _themeFiles.Created -= OnThemeFileChanged;
+            _themeFiles.Renamed -= OnThemeFileChanged;
+            _themeFiles.Dispose();
+        }
+        _themeReload.Stop();
+        _themeReload.Tick -= OnThemeReload;
+        _themeView.ThemeStateChanged -= OnThemeStateChanged;
+        _themeView.Dispose();
+        _anchor.Dispose();
     }
 
     [LibraryImport("user32.dll", EntryPoint = "GetWindowLongW", SetLastError = true)]

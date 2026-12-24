@@ -992,37 +992,11 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
 
     internal static void ApplyExactKeystrokesConfiguration(Border host, double factor)
     {
-        AppSettings settings = App.Settings.Prop;
-        OverlayLayoutSettings layout = settings.OverlayLayout ?? new OverlayLayoutSettings();
-
+        OverlayLayoutSettings layout = App.Settings.Prop.OverlayLayout ?? new OverlayLayoutSettings();
         host.Opacity = layout.SafeKeystrokesOpacity;
-        double presetFactor = settings.KeystrokesScalePreset switch
-        {
-            "Compact" => 0.80,
-            "Large" => 1.25,
-            _ => 1.00,
-        };
-        double scale = layout.SafeKeystrokesScale * factor * presetFactor;
+        double scale = layout.SafeKeystrokesScale * factor;
         host.LayoutTransform = Math.Abs(scale - 1.0) > 0.005 ? new ScaleTransform(scale, scale) : Transform.Identity;
-
-        if (host.Child is not KeystrokeXmlView view)
-            return;
-        KeystrokeTheme theme = KeystrokeThemeManager.ActiveTheme;
-        string source = theme.GetXml();
-        string signature = string.Join(
-            '|',
-            source,
-            settings.KeystrokesShowKeys,
-            settings.KeystrokesShowMouseButtons,
-            settings.KeystrokesShowSpaceAndShift,
-            settings.KeystrokesShowCps
-        );
-        if (view.Tag as string == signature)
-            return;
-        view.Tag = signature;
-        string directory = System.IO.Path.Combine(Paths.CustomKeystrokeThemes, theme.Name);
-        if (view.Load(source, directory) != null)
-            view.Load(KeystrokeXmlTemplates.Classic, directory);
+        (host.Child as KeystrokeXmlView)?.LoadConfigured();
     }
 
     private Border WrapExactElement(OverlayStudioLayer layer, UIElement child)

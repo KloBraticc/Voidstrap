@@ -24,6 +24,8 @@ public sealed class LocalizedStrings : INotifyPropertyChanged
         Strings.ResourceManager.GetString(name.Replace('_', '.'), Strings.Culture)
         ?? Strings.ResourceManager.GetString(name, Strings.Culture);
 
+    internal static Binding CreateBinding(string name) => new($"[{name}]") { Source = Instance, Mode = BindingMode.OneWay };
+
     public void Refresh()
     {
         PropertyChanged?.Invoke(this, _indexerChanged);
@@ -60,11 +62,6 @@ public sealed class LocExtension : MarkupExtension
         {
             return LocalizedStrings.Instance[Key];
         }
-        Binding binding = new Binding($"[{Key}]")
-        {
-            Source = LocalizedStrings.Instance,
-            Mode = BindingMode.OneWay
-        };
-        return binding.ProvideValue(serviceProvider);
+        return LocalizedStrings.CreateBinding(Key).ProvideValue(serviceProvider);
     }
 }

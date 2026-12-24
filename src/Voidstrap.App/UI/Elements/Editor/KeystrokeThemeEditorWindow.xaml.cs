@@ -1,45 +1,39 @@
 using System.ComponentModel;
-using System.IO;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Voidstrap.Integrations.Keystrokes;
-using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Base;
-using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Editor;
 
 public partial class KeystrokeThemeEditorWindow : WpfUiWindow
 {
+    private const string ImageFilter = "Image Files (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp|All Files (*.*)|*.*";
+
     private readonly string _themeName;
-    private readonly KeystrokeTheme _workingTheme;
     private readonly string _themeDirectory;
-    private readonly KeystrokeXmlView _preview = new();
+    private readonly bool _selectOnSave;
     private readonly DispatcherTimer _compileTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private string _savedCode;
-    private Point? _lastMouse;
-    private string? _lastError;
 
     public KeystrokeThemeEditorWindow(string themeName)
     {
         InitializeComponent();
         VisualStudioTheme.Apply(this);
 
-        _themeName = themeName;
-        _workingTheme = KeystrokeThemeManager.GetTheme(themeName).Clone(themeName);
-        _themeDirectory = Path.Combine(Paths.CustomKeystrokeThemes, themeName);
-        _savedCode = _workingTheme.GetXml();
+        KeystrokeTheme theme = KeystrokeThemeManager.GetTheme(themeName);
+        _selectOnSave = KeystrokeThemeManager.IsBuiltIn(theme.Name);
+        _themeName = _selectOnSave ? KeystrokeThemeManager.GetUniqueName(theme.Name) : themeName;
+        _themeDirectory = KeystrokeThemeManager.GetThemeFolder(_themeName);
+        _savedCode = KeystrokeThemeLook.Apply(theme.GetXml(), KeystrokeThemeLook.For(theme.Name));
 
-        Title = $"{Strings.Ui_Keystrokes_Editor_Title} - {themeName}";
+        Title = $"{Strings.Ui_Keystrokes_Editor_Title}: {_themeName}";
         TitleBarControl.Title = Title;
         ReferenceView.Text = KeystrokeXmlTemplates.Reference;
         CodeEditor.Text = _savedCode;
-        PreviewHost.Content = _preview;
 
-        _preview.ThemeStateChanged += OnThemeStateChanged;
+        TryPad.View.ThemeStateChanged += OnThemeStateChanged;
         _compileTimer.Tick += OnCompileTick;
         CodeEditor.TextChanged += OnCodeEditorTextChanged;
         CodeEditor.TextArea.Caret.PositionChanged += OnCaretPositionChanged;
@@ -54,10 +48,10 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
         Closed -= OnWindowClosed;
         _compileTimer.Stop();
         _compileTimer.Tick -= OnCompileTick;
-        _preview.ThemeStateChanged -= OnThemeStateChanged;
+        TryPad.View.ThemeStateChanged -= OnThemeStateChanged;
         CodeEditor.TextChanged -= OnCodeEditorTextChanged;
         CodeEditor.TextArea.Caret.PositionChanged -= OnCaretPositionChanged;
-        _preview.Dispose();
+        TryPad.View.Dispose();
     }
 
     private void OnCodeEditorTextChanged(object? sender, EventArgs e)
@@ -66,126 +60,72 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
         _compileTimer.Start();
     }
 
-    private void OnCompileTick(object? sender, EventArgs e)
-    {
-        _compileTimer.Stop();
-        CompileNow();
-    }
+    private void OnCompileTick(object? sender, EventArgs e) => CompileNow();
 
     private string? CompileNow()
     {
         _compileTimer.Stop();
-        if (VisualThemeTab.IsSelected)
-            RefreshThemeElements();
-        return _preview.Load(CodeEditor.Text, _themeDirectory);
+        ReadThemeParts();
+        return TryPad.View.Load(CodeEditor.Text, _themeDirectory);
     }
 
     private void OnThemeStateChanged(string? error)
     {
-        if (error == _lastError && StatusText.Tag != null)
-            return;
-        _lastError = error;
-        StatusText.Tag = true;
         StatusText.Text = error == null ? Strings.Ui_Keystrokes_Editor_CodeValid : $"{Strings.Ui_Keystrokes_Editor_CodeInvalid}: {error}";
-        StatusText.Foreground = error == null ? System.Windows.Media.Brushes.LightGreen : System.Windows.Media.Brushes.IndianRed;
+        StatusText.Foreground = error == null ? Brushes.LightGreen : Brushes.IndianRed;
     }
 
     private void OnCaretPositionChanged(object? sender, EventArgs e)
     {
         var caret = CodeEditor.TextArea.Caret;
-        CaretText.Text = $"Ln {caret.Line}, Col {caret.Column}";
+        CaretText.Text = $"{caret.Line}:{caret.Column}";
     }
 
-    private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
+    private void ReplaceCode(string code)
     {
-        PreviewSurface.Focus();
-        PreviewSurface.CaptureMouse();
-        if (MouseName(e.ChangedButton) is string name)
-            _preview.SetKey(name, true);
-    }
-
-    private void OnPreviewMouseUp(object sender, MouseButtonEventArgs e)
-    {
-        if (MouseName(e.ChangedButton) is string name)
-            _preview.SetKey(name, false);
-        if (e.LeftButton == MouseButtonState.Released && e.RightButton == MouseButtonState.Released && e.MiddleButton == MouseButtonState.Released)
-            PreviewSurface.ReleaseMouseCapture();
-    }
-
-    private void OnPreviewMouseMove(object sender, MouseEventArgs e)
-    {
-        Point now = e.GetPosition(PreviewSurface);
-        if (_lastMouse is Point last)
-            _preview.AddMouse(now.X - last.X, now.Y - last.Y, 0);
-        _lastMouse = now;
-    }
-
-    private void OnPreviewMouseWheel(object sender, MouseWheelEventArgs e) => _preview.AddMouse(0, 0, e.Delta / 120.0);
-
-    private void OnPreviewKeyDown(object sender, KeyEventArgs e)
-    {
-        if (PreviewKeyName(e) is string name)
-        {
-            _preview.SetKey(name, true);
-            e.Handled = true;
-        }
-    }
-
-    private void OnPreviewKeyUp(object sender, KeyEventArgs e)
-    {
-        if (PreviewKeyName(e) is string name)
-        {
-            _preview.SetKey(name, false);
-            e.Handled = true;
-        }
-    }
-
-    private void OnPreviewLostFocus(object sender, KeyboardFocusChangedEventArgs e) => CompileNow();
-
-    private static string? MouseName(MouseButton button) =>
-        button switch
-        {
-            MouseButton.Left => "LMB",
-            MouseButton.Right => "RMB",
-            MouseButton.Middle => "MMB",
-            _ => null,
-        };
-
-    private static string? PreviewKeyName(KeyEventArgs e)
-    {
-        Key key = e.Key == Key.System ? e.SystemKey : e.Key;
-        return KeystrokeInputService.MapVirtualKeyToString(KeyInterop.VirtualKeyFromKey(key));
-    }
-
-    private void OnExampleClicked(object sender, RoutedEventArgs e)
-    {
-        if (sender is not FrameworkElement { Tag: string tag })
-            return;
-        CodeEditor.Text = tag switch
-        {
-            "Minimal" => KeystrokeXmlTemplates.Minimal,
-            "Mouse" => KeystrokeXmlTemplates.Mouse,
-            "Cps" => KeystrokeXmlTemplates.Cps,
-            _ => KeystrokeXmlTemplates.Classic,
-        };
+        CodeEditor.Document.Replace(0, CodeEditor.Document.TextLength, code);
         CompileNow();
     }
 
+    private void OnExampleClicked(object sender, RoutedEventArgs e) =>
+        ReplaceCode(
+            (sender as FrameworkElement)?.Tag switch
+            {
+                "Minimal" => KeystrokeXmlTemplates.Minimal,
+                "Mouse" => KeystrokeXmlTemplates.Mouse,
+                "Cps" => KeystrokeXmlTemplates.Cps,
+                _ => KeystrokeXmlTemplates.Classic,
+            }
+        );
+
     private void OnAddImageClicked(object sender, RoutedEventArgs e)
     {
-        var dialog = new Microsoft.Win32.OpenFileDialog
-        {
-            Filter = "Image Files (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp|All Files (*.*)|*.*",
-            Title = Strings.Ui_Keystrokes_Editor_AddImage,
-        };
+        if (ImportImage() is { } image)
+            CodeEditor.Document.Insert(CodeEditor.CaretOffset, $"\"{image}\"");
+    }
+
+    private string? ImportImage()
+    {
+        const string LOG_IDENT = "KeystrokeThemeEditorWindow::ImportImage";
+
+        Microsoft.Win32.OpenFileDialog dialog = new() { Filter = ImageFilter, Title = Strings.Ui_Keystrokes_Editor_AddImage };
         if (dialog.ShowDialog() != true)
-            return;
-        Directory.CreateDirectory(_themeDirectory);
+            return null;
         string fileName = Path.GetFileName(dialog.FileName);
         string destination = Path.Combine(_themeDirectory, fileName);
-        if (!string.Equals(Path.GetFullPath(dialog.FileName), Path.GetFullPath(destination), StringComparison.OrdinalIgnoreCase))
-            File.Copy(dialog.FileName, destination, true);
-        CodeEditor.Document.Insert(CodeEditor.CaretOffset, "\"theme://" + fileName + "\"");
+        try
+        {
+            Directory.CreateDirectory(_themeDirectory);
+            if (!string.Equals(Path.GetFullPath(dialog.FileName), Path.GetFullPath(destination), StringComparison.OrdinalIgnoreCase))
+                File.Copy(dialog.FileName, destination, overwrite: true);
+            return "theme://" + fileName;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The image could not be added: " + ex.Message);
+            Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Hand);
+            return null;
+        }
     }
 
     private void OnOpenFolderClicked(object sender, RoutedEventArgs e)
@@ -194,42 +134,45 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
         Utilities.ShellExecute(_themeDirectory);
     }
 
-    private void OnRevertClicked(object sender, RoutedEventArgs e)
-    {
-        CodeEditor.Text = _savedCode;
-        CompileNow();
-    }
+    private void OnRevertClicked(object sender, RoutedEventArgs e) => ReplaceCode(_savedCode);
 
     private void EditorSettings_Click(object sender, RoutedEventArgs e) => new EditorSettingsWindow().ShowOwnedDialog();
 
     private bool SaveCode()
     {
-        _workingTheme.XmlSource = CodeEditor.Text;
-        if (!KeystrokeThemeManager.SaveCustomTheme(_workingTheme))
+        string code = CodeEditor.Text;
+        if (!KeystrokeThemeManager.SaveCustomTheme(new KeystrokeTheme { Name = _themeName, XmlSource = code }))
             return false;
-        _savedCode = CodeEditor.Text;
+        _savedCode = code;
+        KeystrokeThemeLook.Store(_themeName, new());
+        if (_selectOnSave)
+            KeystrokeThemeManager.ActivateTheme(_themeName);
         return true;
     }
 
-    private void OnSaveClicked(object sender, RoutedEventArgs e)
+    private bool TrySave()
     {
-        if (CompileNow() is string error)
-        {
-            if (Frontend.ShowMessageBox(error, MessageBoxImage.Warning, MessageBoxButton.OKCancel) != MessageBoxResult.OK)
-                return;
-        }
-        SaveCode();
+        if (CompileNow() is { } error && Frontend.ShowMessageBox(error, MessageBoxImage.Warning, MessageBoxButton.OKCancel) != MessageBoxResult.OK)
+            return false;
+        if (SaveCode())
+            return true;
+        Frontend.ShowMessageBox(Strings.Ui_Keystrokes_AddTheme_ErrorSaveFailed, MessageBoxImage.Hand);
+        return false;
     }
+
+    private void OnSaveClicked(object sender, RoutedEventArgs e) => TrySave();
 
     private void OnWindowClosing(object? sender, CancelEventArgs e)
     {
         if (CodeEditor.Text == _savedCode)
             return;
         MessageBoxResult answer = Frontend.ShowMessageBox(Strings.Ui_Keystrokes_Editor_UnsavedPrompt, MessageBoxImage.Question, MessageBoxButton.YesNoCancel);
-        if (answer == MessageBoxResult.Yes)
-            SaveCode();
-        else if (answer == MessageBoxResult.Cancel)
-            e.Cancel = true;
+        e.Cancel = answer switch
+        {
+            MessageBoxResult.Yes => !TrySave(),
+            MessageBoxResult.No => false,
+            _ => true,
+        };
     }
 
     private void OnCloseClicked(object sender, RoutedEventArgs e) => Close();

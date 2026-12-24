@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Voidstrap.Integrations.Keystrokes;
 using Voidstrap.Integrations.Mcp;
 
@@ -39,7 +37,7 @@ public partial class KeystrokeThemeEditorWindow : IMcpEditor
 
     McpEditResult IMcpEditor.SetCode(string code)
     {
-        CodeEditor.Document.Replace(0, CodeEditor.Document.TextLength, code ?? string.Empty);
+        CodeEditor.Document.Replace(0, CodeEditor.Document.TextLength, code);
 
         if (CompileNow() is string error)
             return new McpEditResult(false, error);

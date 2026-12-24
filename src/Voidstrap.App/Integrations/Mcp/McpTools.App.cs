@@ -80,7 +80,7 @@ public static partial class McpTools
             $"  Bootstrapper Style: {s.BootstrapperStyle} | SelectedCustomTheme: {s.SelectedCustomTheme ?? "none"} | Title: {s.BootstrapperTitle} | Icon: {s.BootstrapperIcon}"
         );
         sb.AppendLine(
-            $"  Keystrokes Overlay: {s.KeystrokesOverlayEnabled} | Theme: {s.KeystrokesThemeName} | Scale: {s.KeystrokesScalePreset}"
+            $"  Keystrokes Overlay: {s.KeystrokesOverlayEnabled} | Theme: {s.KeystrokesThemeName} | Scale: {(s.OverlayLayout ?? new()).SafeKeystrokesScale:0.##}"
         );
         sb.AppendLine(
             $"  RiShade: {s.RiShadeEnabled} | AntiAliasing: {s.AntiAliasingMethodIndex} | MotionBlur: {s.MotionBlurStrengthIndex}"

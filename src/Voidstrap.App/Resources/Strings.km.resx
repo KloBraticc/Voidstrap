@@ -6309,12 +6309,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ត្រឡប់</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>រង្វិលជុំ</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>សំឡេង</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>ប្រើការសង្កត់សំឡេងប្រព័ន្ធ</value>
   </data>
@@ -10860,5 +10854,35 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>វាដំណើរការតែលើថាស NTFS ប៉ុណ្ណោះ ហើយ Roblox ត្រូវបានដំឡើងលើថាសប្រភេទផ្សេង។</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>ពណ៌គ្រាប់ចុច</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>ពណ៌ពេលចុច</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>ពណ៌អត្ថបទពេលចុច</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>ពណ៌ស៊ុម</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>គ្រាប់ចុចដែលត្រូវបង្ហាញ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>គ្រាប់ចុចទាំងអស់</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>គ្រាប់ចុច</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>ស្លាកគ្រាប់ចុច</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>ពណ៌ចំណុច</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>រូបភាពពេលចុច</value>
   </data>
 </root>

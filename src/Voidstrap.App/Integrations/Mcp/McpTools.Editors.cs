@@ -120,12 +120,16 @@ public static partial class McpTools
             if (!McpArgs.IsSafeName(name))
                 return new McpToolResult(UnsafeThemeName, true);
             string? baseTheme = McpArgs.String(args, "baseTheme")?.Trim();
+            if (KeystrokeThemeManager.IsBuiltIn(name))
+            {
+                baseTheme = name;
+                name = KeystrokeThemeManager.GetUniqueName(name);
+            }
             EnsureKeystrokeThemeExists(name, baseTheme);
 
             if (activate)
             {
                 App.Settings.Prop.KeystrokesThemeName = name;
-                App.Settings.Prop.SelectedCustomKeystrokeTheme = name;
                 App.Settings.Prop.KeystrokesOverlayEnabled = true;
                 App.Settings.Save();
                 KeystrokeThemeManager.NotifyThemeChanged();

@@ -6309,12 +6309,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>తిరిగి మార్చు</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>లూప్</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ధ్వని</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>సిస్టమ్ యాసను ఉపయోగించండి</value>
   </data>
@@ -10859,5 +10853,35 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>ఇది NTFS డ్రైవ్‌లలో మాత్రమే పని చేస్తుంది, Roblox వేరే రకం డ్రైవ్‌లో ఇన్‌స్టాల్ అయి ఉంది.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>కీ రంగు</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>నొక్కినప్పుడు రంగు</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>నొక్కినప్పుడు టెక్స్ట్ రంగు</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>అంచు రంగు</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>చూపించాల్సిన కీలు</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>అన్ని కీలు</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>కీ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>కీ లేబుల్</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>చుక్క రంగు</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>నొక్కినప్పుడు చిత్రం</value>
   </data>
 </root>

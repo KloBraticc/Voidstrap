@@ -16,13 +16,13 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
 
     private static AppSettings Settings => App.Settings.Prop;
 
-    public IReadOnlyList<ClipperOption<string>> ClipperModes { get; } =
+    public IReadOnlyList<ChoiceOption<string>> ClipperModes { get; } =
         [new("record", static () => Strings.Ui_Clipper_ModeRecord), new("clip", static () => Strings.Ui_Clipper_ModeClip)];
 
-    public IReadOnlyList<ClipperOption<int>> ClipperBuffers { get; } =
+    public IReadOnlyList<ChoiceOption<int>> ClipperBuffers { get; } =
         Options(ClipperService.BufferSeconds, static seconds => string.Format(Strings.Ui_Clipper_Seconds, seconds), 15, 30, 60, 120);
 
-    public IReadOnlyList<ClipperOption<int>> ClipperQualities { get; } =
+    public IReadOnlyList<ChoiceOption<int>> ClipperQualities { get; } =
     [
         new(0, static () => Strings.Ui_Clipper_QualityLowShort),
         new(1, static () => Strings.Ui_Clipper_QualityMediumShort),
@@ -30,13 +30,13 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
         new(3, static () => Strings.Ui_Clipper_QualityUltraShort),
     ];
 
-    public IReadOnlyList<ClipperOption<int>> ClipperResolutions { get; } =
+    public IReadOnlyList<ChoiceOption<int>> ClipperResolutions { get; } =
         Options(ClipperService.Height, static height => height == 0 ? Strings.Ui_Clipper_ResNative : height + "p", 0, 720, 1080, 1440);
 
-    public IReadOnlyList<ClipperOption<int>> ClipperFrameRates { get; } =
+    public IReadOnlyList<ChoiceOption<int>> ClipperFrameRates { get; } =
         Options(ClipperService.FrameRate, static rate => rate + " FPS", 30, 60, 120);
 
-    public IReadOnlyList<ClipperOption<string>> ClipperCodecs { get; } = [new("h264", static () => "H.264"), new("hevc", static () => "HEVC")];
+    public IReadOnlyList<ChoiceOption<string>> ClipperCodecs { get; } = [new("h264", static () => "H.264"), new("hevc", static () => "HEVC")];
 
     public ICommand OpenClipsFolderCommand { get; } = new RelayCommand(static () => Utilities.ShellExecute(ClipLibrary.Folder));
 
@@ -137,8 +137,8 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
 
     public void Refresh() => OnPropertyChanged(string.Empty);
 
-    private static List<ClipperOption<int>> Options(int current, Func<int, string> label, params int[] presets) =>
-        [.. presets.Append(current).Distinct().Order().Select(value => new ClipperOption<int>(value, () => label(value)))];
+    private static List<ChoiceOption<int>> Options(int current, Func<int, string> label, params int[] presets) =>
+        [.. presets.Append(current).Distinct().Order().Select(value => new ChoiceOption<int>(value, () => label(value)))];
 
     private void Set<T>(T current, T value, Action<T> store)
     {
@@ -153,9 +153,9 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
 
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
     {
-        foreach (ClipperOption<string> option in ClipperModes)
+        foreach (ChoiceOption<string> option in ClipperModes)
             option.Refresh();
-        foreach (ClipperOption<int> option in ClipperBuffers.Concat(ClipperQualities).Concat(ClipperResolutions))
+        foreach (ChoiceOption<int> option in ClipperBuffers.Concat(ClipperQualities).Concat(ClipperResolutions))
             option.Refresh();
         Refresh();
     }

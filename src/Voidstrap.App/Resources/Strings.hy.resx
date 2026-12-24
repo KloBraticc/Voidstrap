@@ -6309,12 +6309,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Վերադարձ</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>Օղակ</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>Ձայն</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Օգտագործեք System Accent-ը</value>
   </data>
@@ -10860,5 +10854,35 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>Սա աշխատում է միայն NTFS սկավառակների վրա, իսկ Roblox-ը տեղադրված է այլ տեսակի սկավառակի վրա։</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>Ստեղնի գույնը</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>Գույնը սեղմելիս</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>Տեքստի գույնը սեղմելիս</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>Եզրագծի գույնը</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>Ցուցադրվող ստեղները</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>Բոլոր ստեղները</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>Ստեղն</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>Ստեղնի պիտակը</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>Կետի գույնը</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>Պատկերը սեղմելիս</value>
   </data>
 </root>

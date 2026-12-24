@@ -6309,12 +6309,6 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>उल्टाउनुहोस्</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>लुप</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ध्वनि</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>प्रणाली एक्सेन्ट प्रयोग गर्नुहोस्</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade सक्षम गर्ने?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>यो NTFS ड्राइभमा मात्र काम गर्छ, र Roblox अर्को प्रकारको ड्राइभमा इन्स्टल गरिएको छ।</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>कुञ्जीको रङ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>थिच्दा रङ</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>थिच्दा पाठको रङ</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>किनाराको रङ</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>देखाउने कुञ्जीहरू</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>सबै कुञ्जीहरू</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>कुञ्जी</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>कुञ्जीको लेबल</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>थोप्लाको रङ</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>थिच्दा छवि</value>
   </data>
 </root>

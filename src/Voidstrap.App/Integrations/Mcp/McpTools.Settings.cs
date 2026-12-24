@@ -162,10 +162,7 @@ public static partial class McpTools
                     previousSettings.Add((prop, prop.GetValue(instance)));
                     prop.SetValue(instance, converted);
                     updated.Add($"{prop.Name} = {kv.Value?.ToJsonString() ?? "null"}");
-                    if (
-                        prop.Name.StartsWith("Keystrokes", StringComparison.OrdinalIgnoreCase)
-                        || string.Equals(prop.Name, nameof(AppSettings.SelectedCustomKeystrokeTheme), StringComparison.OrdinalIgnoreCase)
-                    )
+                    if (prop.Name.StartsWith("Keystrokes", StringComparison.OrdinalIgnoreCase))
                         keystrokeChanged = true;
                 }
                 catch (Exception ex)

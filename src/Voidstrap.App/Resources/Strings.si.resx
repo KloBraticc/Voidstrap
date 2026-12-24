@@ -6309,12 +6309,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ආපසු හරවන්න</value>
   </data>
-  <data name="Ui.Keystrokes.Preview.Loop" xml:space="preserve">
-    <value>ලූප්</value>
-  </data>
-  <data name="Ui.Keystrokes.Preview.Sound" xml:space="preserve">
-    <value>ශබ්දය</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>පද්ධති උච්චාරණය භාවිතා කරන්න</value>
   </data>
@@ -10860,5 +10854,35 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Ui.Channel.InstallCompression.Unsupported" xml:space="preserve">
     <value>මෙය ක්‍රියා කරන්නේ NTFS ධාවකවල පමණි, Roblox ස්ථාපනය කර ඇත්තේ වෙනත් වර්ගයක ධාවකයකය.</value>
+  </data>
+  <data name="Ui.Keystrokes.KeyColor" xml:space="preserve">
+    <value>යතුරේ වර්ණය</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedColor" xml:space="preserve">
+    <value>එබූ විට වර්ණය</value>
+  </data>
+  <data name="Ui.Keystrokes.PressedTextColor" xml:space="preserve">
+    <value>එබූ විට පෙළ වර්ණය</value>
+  </data>
+  <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
+    <value>මායිම් වර්ණය</value>
+  </data>
+  <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
+    <value>පෙන්වන යතුරු</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.AllKeys" xml:space="preserve">
+    <value>සියලුම යතුරු</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.Key" xml:space="preserve">
+    <value>යතුර</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.KeyLabel" xml:space="preserve">
+    <value>යතුරේ ලේබලය</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.DotColor" xml:space="preserve">
+    <value>තිතේ වර්ණය</value>
+  </data>
+  <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
+    <value>එබූ විට රූපය</value>
   </data>
 </root>

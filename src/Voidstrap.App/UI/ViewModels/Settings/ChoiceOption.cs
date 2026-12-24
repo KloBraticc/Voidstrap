@@ -1,6 +1,6 @@
 namespace Voidstrap.UI.ViewModels.Settings;
 
-public sealed class ClipperOption<T>(T value, Func<string> label) : NotifyPropertyChangedViewModel
+public sealed class ChoiceOption<T>(T value, Func<string> label) : NotifyPropertyChangedViewModel
 {
     public T Value => value;
 

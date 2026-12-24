@@ -58,25 +58,69 @@
         <ColumnDefinition Width="420" MinWidth="280" />
       </Grid.ColumnDefinitions>
 
-      <TabControl x:Name="EditingTabs" SelectionChanged="OnEditingTabChanged">
-        <TabItem x:Name="VisualThemeTab" Header="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}">
+      <TabControl>
+        <TabItem Header="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}">
           <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="12">
-              <ComboBox x:Name="ThemeElementPicker" AutomationProperties.Name="{resources:Loc Common_Name}" SelectionChanged="OnThemeElementChanged" />
-              <StackPanel Margin="0,8,0,14" Orientation="Horizontal">
-                <Button Margin="0,0,6,0" Content="{resources:Loc Ui_Appearance_MoveUp}" Click="OnMoveThemeElementUp" />
-                <Button Margin="0,0,6,0" Content="{resources:Loc Ui_Appearance_MoveDown}" Click="OnMoveThemeElementDown" />
-                <Button Content="{resources:Loc Common_Delete}" Click="OnDeleteThemeElement" />
-              </StackPanel>
-              <ComboBox x:Name="NewThemeElement" IsEditable="True" AutomationProperties.Name="{resources:Loc Common_Type}" />
-              <Button Margin="0,6,0,16" HorizontalAlignment="Left" Content="{resources:Loc Common_AddSingle}" Click="OnAddThemeElement" />
-              <TextBlock Text="{resources:Loc Common_Name}" />
-              <ComboBox x:Name="ThemeAttributePicker" Margin="0,4,0,8" IsEditable="True" SelectionChanged="OnThemeAttributeChanged" />
-              <TextBlock Text="{resources:Loc Common_Value}" />
-              <TextBox x:Name="ThemeAttributeValue" Margin="0,4,0,8" />
-              <StackPanel Orientation="Horizontal">
-                <Button Margin="0,0,6,0" Content="{resources:Loc Ui_Pages_ApplyChanges}" Click="OnApplyThemeAttribute" />
-                <Button Content="{resources:Loc Common_Delete}" Click="OnDeleteThemeAttribute" />
+            <StackPanel x:Name="VisualPanel" Margin="12" Width="440" HorizontalAlignment="Left">
+              <WrapPanel Margin="0,0,0,8">
+                <ui:Button Tag="Key" Margin="0,0,6,6" Icon="Add24" Content="{resources:Loc Ui_Keystrokes_Editor_Key}" Click="OnAddPart" />
+                <ui:Button Tag="MouseCircle" Margin="0,0,6,6" Icon="Add24" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Click="OnAddPart" />
+                <ui:Button Tag="CpsText" Margin="0,0,6,6" Icon="Add24" Content="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Click="OnAddPart" />
+              </WrapPanel>
+              <ComboBox x:Name="PartPicker" AutomationProperties.Name="{resources:Loc Ui_Keystrokes_Editor_ThemeControls}" SelectionChanged="OnPartChanged" />
+              <WrapPanel x:Name="PartActions" Margin="0,8,0,0">
+                <Button Margin="0,0,6,0" Content="{resources:Loc Ui_Appearance_MoveUp}" Click="OnMovePartUp" />
+                <Button Margin="0,0,6,0" Content="{resources:Loc Ui_Appearance_MoveDown}" Click="OnMovePartDown" />
+                <Button x:Name="ResetPartButton" Margin="0,0,6,0" Content="{resources:Loc Common_Reset}" Click="OnResetPart" />
+                <Button Content="{resources:Loc Common_Delete}" Click="OnDeletePart" />
+              </WrapPanel>
+              <StackPanel x:Name="FieldRows" Margin="0,16,0,0">
+                <DockPanel Tag="Input" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Keystrokes_Editor_Key}" />
+                  <Button x:Name="InputButton" MinWidth="120" HorizontalAlignment="Left" Click="OnInputClicked" PreviewKeyDown="OnInputKeyDown" PreviewMouseDown="OnInputMouseDown" LostKeyboardFocus="OnInputLostFocus" />
+                </DockPanel>
+                <DockPanel Tag="Text" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Keystrokes_Editor_KeyLabel}" />
+                  <TextBox AutomationProperties.Name="{resources:Loc Ui_Keystrokes_Editor_KeyLabel}" TextChanged="OnFieldTextChanged" />
+                </DockPanel>
+                <DockPanel Tag="Width" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Accounts_Avatar_Width}" />
+                  <TextBox AutomationProperties.Name="{resources:Loc Accounts_Avatar_Width}" TextChanged="OnFieldTextChanged" />
+                </DockPanel>
+                <DockPanel Tag="Height" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Accounts_Avatar_Height}" />
+                  <TextBox AutomationProperties.Name="{resources:Loc Accounts_Avatar_Height}" TextChanged="OnFieldTextChanged" />
+                </DockPanel>
+                <DockPanel Tag="Size" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Mods_Size}" />
+                  <TextBox AutomationProperties.Name="{resources:Loc Ui_Mods_Size}" TextChanged="OnFieldTextChanged" />
+                </DockPanel>
+                <DockPanel Tag="FontSize" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Mods_Size}" />
+                  <TextBox AutomationProperties.Name="{resources:Loc Ui_Mods_Size}" TextChanged="OnFieldTextChanged" />
+                </DockPanel>
+                <controls:ColorSwatchButton Tag="Background" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_KeyColor}" ValueChanged="OnColorChanged" />
+                <controls:ColorSwatchButton Tag="PressedBackground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_PressedColor}" ValueChanged="OnColorChanged" />
+                <controls:ColorSwatchButton Tag="DotFill" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_Editor_DotColor}" ValueChanged="OnColorChanged" />
+                <controls:ColorSwatchButton Tag="Foreground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_EditorSettings_TextColor}" ValueChanged="OnColorChanged" />
+                <controls:ColorSwatchButton Tag="PressedForeground" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_PressedTextColor}" ValueChanged="OnColorChanged" />
+                <controls:ColorSwatchButton Tag="BorderBrush" Margin="0,0,0,8" HorizontalAlignment="Left" Label="{resources:Loc Ui_Keystrokes_BorderColor}" ValueChanged="OnColorChanged" />
+                <DockPanel Tag="CornerRadius" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Appearance_CornerRoundness}" />
+                  <Slider x:Name="RadiusSlider" Minimum="0" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="{resources:Loc Ui_Appearance_CornerRoundness}" ValueChanged="OnRadiusChanged" />
+                </DockPanel>
+                <DockPanel Tag="Image" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_EditorSettings_Image}" />
+                  <Button Tag="Image" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
+                  <Button Tag="Image" Margin="6,0,0,0" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
+                  <TextBlock x:Name="ImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </DockPanel>
+                <DockPanel Tag="PressedImage" Margin="0,0,0,8">
+                  <TextBlock Width="170" VerticalAlignment="Center" Text="{resources:Loc Ui_Keystrokes_Editor_PressedImage}" />
+                  <Button Tag="PressedImage" Content="{resources:Loc Ui_Appearance_ChooseImage}" Click="OnChooseImage" />
+                  <Button Tag="PressedImage" Margin="6,0,0,0" Content="{resources:Loc Ui_EditorSettings_ClearImage}" Click="OnClearImage" />
+                  <TextBlock x:Name="PressedImageName" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </DockPanel>
               </StackPanel>
             </StackPanel>
           </ScrollViewer>
@@ -105,15 +149,7 @@
         </Grid.RowDefinitions>
 
         <TextBlock Style="{StaticResource VsPaneHeader}" Text="{resources:Loc Ui_Keystrokes_Editor_Preview}" />
-        <Border x:Name="PreviewSurface" Grid.Row="1" Background="#141416" Focusable="True" FocusVisualStyle="{x:Null}" ClipToBounds="True"
-                MouseDown="OnPreviewMouseDown" MouseUp="OnPreviewMouseUp" MouseMove="OnPreviewMouseMove" MouseWheel="OnPreviewMouseWheel"
-                KeyDown="OnPreviewKeyDown" KeyUp="OnPreviewKeyUp" LostKeyboardFocus="OnPreviewLostFocus">
-          <Grid>
-            <TextBlock Margin="8" VerticalAlignment="Bottom" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="11" IsHitTestVisible="False"
-                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Keystrokes_Editor_OverlayPreviewHint}" />
-            <ContentPresenter x:Name="PreviewHost" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-          </Grid>
-        </Border>
+        <controls:KeystrokeTryPad x:Name="TryPad" Grid.Row="1" />
 
         <GridSplitter Grid.Row="2" Height="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource CardStrokeColorDefaultBrush}" />
 

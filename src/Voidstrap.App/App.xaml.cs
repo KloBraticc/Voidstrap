@@ -1698,9 +1698,31 @@ public partial class App : Application
         ResetHardwareAccelerationOnce();
         ResetWindowBackdropOnce();
         Voidstrap.UI.Effects.AmbientEffects.MigrateLegacySnow();
+        FoldKeystrokesScalePreset();
         ResetServerInfoInTitleOnce();
         ResetClockOverlayOnce();
         LegacyInstallArchives.RestoreAll();
+    }
+
+    private static void FoldKeystrokesScalePreset()
+    {
+        AppSettings settings = Settings.Prop;
+        double factor = settings.KeystrokesScalePreset switch
+        {
+            "Compact" => 0.80,
+            "Large" => 1.25,
+            _ => 1.00,
+        };
+        settings.KeystrokesScalePreset = "Normal";
+        if (factor == 1.00)
+            return;
+        IEnumerable<OverlayLayoutSettings?> layouts = (settings.SessionOverlayPresets ?? [])
+            .Select(static preset => preset.Settings?.OverlayLayout)
+            .Append(settings.SessionOverlayPresetSnapshot?.OverlayLayout)
+            .Append(settings.OverlayLayout ??= new());
+        foreach (OverlayLayoutSettings layout in layouts.OfType<OverlayLayoutSettings>())
+            layout.KeystrokesScale = Math.Round(layout.SafeKeystrokesScale * factor, 2);
+        Settings.Save();
     }
 
     private static string WindowMenuText(string key) =>

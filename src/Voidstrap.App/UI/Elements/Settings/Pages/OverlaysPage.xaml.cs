@@ -1,4 +1,4 @@
-using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -17,6 +17,10 @@ public partial class OverlaysPage : UiPage
 
     private bool _recordingCrosshairKey;
 
+    private readonly KeystrokesViewModel _keystrokes = new();
+
+    private bool _keystrokePadQueued;
+
     private Window? _macHost;
 
     private Wpf.Ui.Controls.Button? _crosshairKeyBox;
@@ -33,6 +37,7 @@ public partial class OverlaysPage : UiPage
         DataContext = new ModsViewModel();
         InitializeComponent();
         ClipperCard.DataContext = new ClipperViewModel();
+        KeystrokesCard.DataContext = _keystrokes;
         Loaded += OnOverlaysPageLoaded;
         Unloaded += OnOverlaysPageUnloaded;
     }
@@ -42,6 +47,7 @@ public partial class OverlaysPage : UiPage
         DataContext = viewModel;
         InitializeComponent();
         ClipperCard.DataContext = new ClipperViewModel();
+        KeystrokesCard.DataContext = _keystrokes;
         Loaded += OnOverlaysPageLoaded;
         Unloaded += OnOverlaysPageUnloaded;
     }
@@ -49,7 +55,9 @@ public partial class OverlaysPage : UiPage
     private void OnOverlaysPageLoaded(object sender, RoutedEventArgs e)
     {
         DataContext ??= new ModsViewModel();
-        (DataContext as ModsViewModel)?.PopulateKeystrokeThemes();
+        _keystrokes.Refresh();
+        _keystrokes.PropertyChanged -= OnKeystrokesChanged;
+        _keystrokes.PropertyChanged += OnKeystrokesChanged;
         ShowCrosshairKey(null);
         if (Voidstrap.Utility.Platform.IsMacOS && Window.GetWindow(this) is { } host)
         {
@@ -92,10 +100,31 @@ public partial class OverlaysPage : UiPage
         VoidEditCard.IsEnabled = true;
     }
 
-    private void OnMacHostActivated(object? sender, EventArgs e) => (DataContext as ModsViewModel)?.RefreshKeystrokesMacInputNotice();
+    private void OnMacHostActivated(object? sender, EventArgs e) => _keystrokes.RefreshMacInputNotice();
+
+    private void OnKeystrokesChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (_keystrokePadQueued || !KeystrokePad.IsVisible)
+            return;
+        _keystrokePadQueued = true;
+        Dispatcher.BeginInvoke(ShowKeystrokePad);
+    }
+
+    private void OnKeystrokePadVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (KeystrokePad.IsVisible)
+            ShowKeystrokePad();
+    }
+
+    private void ShowKeystrokePad()
+    {
+        _keystrokePadQueued = false;
+        KeystrokePad.ShowConfigured();
+    }
 
     private void OnOverlaysPageUnloaded(object sender, RoutedEventArgs e)
     {
+        _keystrokes.PropertyChanged -= OnKeystrokesChanged;
         if (_macHost != null)
         {
             _macHost.Activated -= OnMacHostActivated;
