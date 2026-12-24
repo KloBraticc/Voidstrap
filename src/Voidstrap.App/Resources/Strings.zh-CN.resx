@@ -125,8 +125,17 @@
 
 接下来 Windows 会请您确认删除该证书。请点击 Yes 完成清理，以便 Roblox 继续正常运行。</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox 正在运行，启动另一个实例会将其关闭。确定要继续启动吗？</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox 表示，同时运行多个 Roblox 违反其使用条款。您的账号可能会因此受到处罚。</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>有第二个 Roblox 启动，因此 Voidstrap 已将其关闭。</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>有多个 Roblox 正在运行。请关闭多余的那个。</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap 没有启动 {0}，因为它可能会打开第二个 Roblox。</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>你必须先安装 Voidstrap 后才能卸载。(难不成你想卸载安装包？)</value>
@@ -743,12 +752,6 @@
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>自动更新 Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>防止因意外启动另外一个 Roblox 进程从而导致您当前正在进行的进程被关闭。</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>在启动另一个 Roblox 进程时提示确认信息</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>您可以在此处配置 Voidstrap 在启动时应执行的操作。</value>

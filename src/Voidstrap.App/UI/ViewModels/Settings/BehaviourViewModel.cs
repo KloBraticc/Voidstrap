@@ -942,12 +942,6 @@ public class BehaviourViewModel : NotifyPropertyChangedViewModel
         }
     }
 
-    public bool ConfirmLaunches
-    {
-        get { return App.Settings.Prop.ConfirmLaunches; }
-        set { App.Settings.Prop.ConfirmLaunches = value; }
-    }
-
     public bool LaunchRobloxWebsite
     {
         get { return false; }

@@ -3368,15 +3368,6 @@ namespace Voidstrap.Resources {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Roblox is currently running, and launching another instance will close it. Are you sure you want to continue launching?.
-        /// </summary>
-        public static string Bootstrapper_ConfirmLaunch {
-            get {
-                return ResourceManager.GetString("Bootstrapper.ConfirmLaunch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to You must first install Voidstrap before uninstalling..
         /// </summary>
         public static string Bootstrapper_FirstRunUninstall {
@@ -5946,24 +5937,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Prevent against closures of your existing game from accidentally launching another one..
-        /// </summary>
-        public static string Menu_Behaviour_ConfirmLaunches_Description {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.ConfirmLaunches.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Prompt to confirm when launching another Roblox instance.
-        /// </summary>
-        public static string Menu_Behaviour_ConfirmLaunches_Title {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.ConfirmLaunches.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Configure what Voidstrap should do when launching Roblox..
         /// </summary>
         public static string Menu_Behaviour_Description {
@@ -7622,6 +7595,10 @@ namespace Voidstrap.Resources {
         public static string Accounts_MissingLogin => ResourceManager.GetString("Accounts.MissingLogin", resourceCulture);
         public static string Accounts_CloseRobloxPrompt => ResourceManager.GetString("Accounts.CloseRobloxPrompt", resourceCulture);
         public static string Accounts_CloseRobloxFailed => ResourceManager.GetString("Accounts.CloseRobloxFailed", resourceCulture);
+        public static string Bootstrapper_SecondRoblox_Terms => ResourceManager.GetString("Bootstrapper.SecondRoblox.Terms", resourceCulture);
+        public static string Bootstrapper_SecondRoblox_Closed => ResourceManager.GetString("Bootstrapper.SecondRoblox.Closed", resourceCulture);
+        public static string Bootstrapper_SecondRoblox_CloseExtra => ResourceManager.GetString("Bootstrapper.SecondRoblox.CloseExtra", resourceCulture);
+        public static string Bootstrapper_SecondRoblox_Integration => ResourceManager.GetString("Bootstrapper.SecondRoblox.Integration", resourceCulture);
         public static string Accounts_RemoveConfirm => ResourceManager.GetString("Accounts.RemoveConfirm", resourceCulture);
         public static string Accounts_Status_SignedOut => ResourceManager.GetString("Accounts.Status.SignedOut", resourceCulture);
         public static string Accounts_Status_Checked => ResourceManager.GetString("Accounts.Status.Checked", resourceCulture);

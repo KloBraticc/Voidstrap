@@ -830,9 +830,9 @@ public sealed class ServerMatchmaker : IDisposable
                     WorkingDirectory = Path.GetDirectoryName(playerPath) ?? "",
                 };
                 startInfo.ArgumentList.Add(launchUri);
-                using Process? player = Process.Start(startInfo);
+                using Process? player = await RobloxPlayerGuard.StartPlayerAsync(startInfo, true, token).ConfigureAwait(false);
                 if (player == null)
-                    throw new InvalidOperationException("RobloxPlayerBeta did not start");
+                    return;
                 App.Logger.WriteLine(LOG_IDENT, "Spawned RobloxPlayerBeta directly");
             }
             catch (Exception ex)

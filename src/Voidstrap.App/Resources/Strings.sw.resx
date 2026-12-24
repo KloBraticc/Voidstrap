@@ -125,8 +125,17 @@
 
 Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumaliza kusafisha ili Roblox iendelee kufanya kazi kama kawaida.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox inaendesha kwa sasa, na kuzindua mfano mwingine kutaifunga. Je, una uhakika ungependa kuendelea kuzindua?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox inasema kuendesha zaidi ya Roblox moja kwa wakati mmoja kunakiuka Masharti yake ya Matumizi. Akaunti yako inaweza kuchukuliwa hatua kwa hilo.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Roblox ya pili ilianzishwa, kwa hivyo Voidstrap iliifunga.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Zaidi ya Roblox moja inaendeshwa. Funga ile ya ziada.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap haikuanzisha {0} kwa sababu inaweza kufungua Roblox ya pili.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Lazima kwanza usakinishe Voidstrap kabla ya kusanidua.</value>
@@ -803,12 +812,6 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Sasisha Voidstrap kiotomatiki</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Zuia dhidi ya kufungwa kwa mchezo wako uliopo dhidi ya kuzindua mwingine kimakosa.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Uliza kuthibitisha wakati wa kuzindua mfano mwingine wa Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Sanidi kile Voidstrap inapaswa kufanya wakati wa kuzindua Roblox.</value>

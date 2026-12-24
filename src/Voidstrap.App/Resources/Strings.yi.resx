@@ -125,8 +125,17 @@
 
 Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינג די באַווייַזן ווייַטער. דריקט יאָ צו ענדיקן די קלינאַפּ אַזויRoblox האלט פליסנדיק נאָרמאַלי.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox איז איצט פליסנדיק, און די קאַטער פון אן אנדער בייַשפּיל וועט פאַרמאַכן עס. זענט איר זיכער אַז איר ווילן צו פאָרזעצן לאָנטשינג?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox זאָגט אַז לויפֿן מער ווי איין Roblox אין דער זעלבער צײַט ברעכט אירע באַניץ־תּנאָים. מען קען אָננעמען מיטלען קעגן אײַער קאָנטע צוליב דעם.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>אַ צווייטער Roblox איז געעפֿנט געוואָרן, האָט Voidstrap אים פֿאַרמאַכט.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>מער ווי איין Roblox לויפֿט. פֿאַרמאַכט דעם איבעריקן.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap האָט נישט געעפֿנט {0} ווײַל עס קען עפֿענען אַ צווייטן Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>איר מוזן ערשטער ינסטאַלירן Voidstrap איידער איר ונינסטאַללינג.</value>
@@ -803,12 +812,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>אויטאָמאַטיש דערהייַנטיקן Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>פאַרהיטן די קלאָוזשערז פון דיין יגזיסטינג שפּיל דורך אַקסאַדענאַלי קאַטער אן אנדער איינער.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>פּינטלעך צו באַשטעטיקן ווען קאַטער אן אנדער Roblox בייַשפּיל</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>קאַנפיגיער וואָס Voidstrap זאָל טאָן ווען קאַטער Roblox.</value>

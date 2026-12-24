@@ -125,8 +125,17 @@
 
 Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳಿಸುವುದನ್ನು ಖಚಿತಪಡಿಸಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ಶುದ್ಧೀಕರಣವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಹೌದು ಕ್ಲಿಕ್ ಮಾಡಿ ಆದ್ದರಿಂದRoblox ಸಾಮಾನ್ಯವಾಗಿ ಚಾಲನೆಯಲ್ಲಿದೆ.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox ಪ್ರಸ್ತುತ ಚಾಲನೆಯಲ್ಲಿದೆ ಮತ್ತು ಇನ್ನೊಂದು ನಿದರ್ಶನವನ್ನು ಪ್ರಾರಂಭಿಸುವುದರಿಂದ ಅದನ್ನು ಮುಚ್ಚಲಾಗುತ್ತದೆ. ಪ್ರಾರಂಭಿಸುವುದನ್ನು ಮುಂದುವರಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>ಒಂದೇ ಸಮಯದಲ್ಲಿ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು Roblox ಚಲಾಯಿಸುವುದು ತನ್ನ ಬಳಕೆಯ ನಿಯಮಗಳನ್ನು ಉಲ್ಲಂಘಿಸುತ್ತದೆ ಎಂದು Roblox ಹೇಳುತ್ತದೆ. ಇದಕ್ಕಾಗಿ ನಿಮ್ಮ ಖಾತೆಯ ಮೇಲೆ ಕ್ರಮ ಕೈಗೊಳ್ಳಬಹುದು.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>ಎರಡನೇ Roblox ಪ್ರಾರಂಭವಾಯಿತು, ಆದ್ದರಿಂದ Voidstrap ಅದನ್ನು ಮುಚ್ಚಿದೆ.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು Roblox ಚಾಲನೆಯಲ್ಲಿವೆ. ಹೆಚ್ಚುವರಿಯಾದುದನ್ನು ಮುಚ್ಚಿ.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>{0} ಎರಡನೇ Roblox ತೆರೆಯಬಹುದಾದ್ದರಿಂದ Voidstrap ಅದನ್ನು ಪ್ರಾರಂಭಿಸಲಿಲ್ಲ.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>ಅನ್ಇನ್ಸ್ಟಾಲ್ ಮಾಡುವ ಮೊದಲು ನೀವು ಮೊದಲು Voidstrap ಅನ್ನು ಸ್ಥಾಪಿಸಬೇಕು.</value>
@@ -803,12 +812,6 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸಿ</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>ನಿಮ್ಮ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಆಟದ ಮುಚ್ಚುವಿಕೆಯಿಂದ ಆಕಸ್ಮಿಕವಾಗಿ ಇನ್ನೊಂದನ್ನು ಪ್ರಾರಂಭಿಸುವುದನ್ನು ತಡೆಯಿರಿ.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>ಮತ್ತೊಂದು Roblox ನಿದರ್ಶನವನ್ನು ಪ್ರಾರಂಭಿಸುವಾಗ ಖಚಿತಪಡಿಸಲು ಪ್ರಾಂಪ್ಟ್ ಮಾಡಿ</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxಅನ್ನು ಪ್ರಾರಂಭಿಸುವಾಗ Voidstrap ಏನು ಮಾಡಬೇಕೆಂದು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ.</value>

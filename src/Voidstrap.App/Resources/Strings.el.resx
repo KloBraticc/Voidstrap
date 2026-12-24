@@ -125,8 +125,17 @@
 
 ΤοWindows θα σας ζητήσει να επιβεβαιώσετε τη διαγραφή του πιστοποιητικού στη συνέχεια. Κάντε κλικ στο Ναι για να ολοκληρώσετε την εκκαθάριση, ώστε το Roblox να συνεχίσει να λειτουργεί κανονικά.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Το Roblox εκτελείται αυτήν τη στιγμή και η εκκίνηση μιας άλλης παρουσίας θα το κλείσει. Είστε βέβαιοι ότι θέλετε να συνεχίσετε την κυκλοφορία;</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Σύμφωνα με τη Roblox, η εκτέλεση περισσότερων από ενός Roblox ταυτόχρονα παραβιάζει τους Όρους Χρήσης της. Ο λογαριασμός σας μπορεί να υποστεί κυρώσεις για αυτό.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Ξεκίνησε ένα δεύτερο Roblox, οπότε το Voidstrap το έκλεισε.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Εκτελούνται περισσότερα από ένα Roblox. Κλείστε το επιπλέον.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Το Voidstrap δεν ξεκίνησε το {0} επειδή μπορεί να ανοίξει ένα δεύτερο Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Πρέπει πρώτα να εγκαταστήσετε το Voidstrap πριν απεγκαταστήσετε.</value>
@@ -803,12 +812,6 @@
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Αυτόματη ενημέρωση Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Αποτρέψτε το κλείσιμο του υπάρχοντος παιχνιδιού σας από την κατά λάθος εκκίνηση ενός άλλου.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Ζητήστε επιβεβαίωση κατά την εκκίνηση μιας άλλης παρουσίας Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Διαμορφώστε τι πρέπει να κάνει το Voidstrap κατά την εκκίνηση του Roblox.</value>

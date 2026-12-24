@@ -68,6 +68,8 @@ public partial class Bootstrapper
 
     internal bool UserRequestedCancellation => Volatile.Read(ref _userRequestedCancellation) != 0;
 
+    internal bool LaunchRefused { get; private set; }
+
     private bool ReinstallRequested => ForceReinstall || App.Settings.Prop.ForceRobloxReinstall;
 
     private bool UseVng => AppData is RobloxPlayerData { UseVng: true };
@@ -573,6 +575,23 @@ public partial class Bootstrapper
         {
             Dialog?.CloseBootstrapper();
             return;
+        }
+        if (
+            _launchMode == LaunchMode.Player
+            && Voidstrap.Utility.Platform.SupportsWindowsClient
+            && !App.LaunchSettings.NoLaunchFlag.Active
+            && !InstallOnly
+        )
+        {
+            bool replacesPlayer = RobloxPlayerGuard.NeedsConfirmation();
+            if (!await RobloxPlayerGuard.ConfirmLaunchAsync(_cancelTokenSource.Token))
+            {
+                LaunchRefused = true;
+                Dialog?.CloseBootstrapper();
+                return;
+            }
+            if (replacesPlayer)
+                LaunchHandler.CloseOtherInstances(LaunchHandler.KeepSettingsOpenAfterPlayerLaunch);
         }
         Stopwatch launchTimer = Stopwatch.StartNew();
         App.Logger.WriteLine(LOG_IDENT, "Running bootstrapper");
@@ -1771,6 +1790,10 @@ public partial class Bootstrapper
             if (string.IsNullOrWhiteSpace(integration.Location) || !File.Exists(integration.Location))
             {
                 App.Logger.WriteLine(logIdent, "Integration missing: " + integration.Name);
+                continue;
+            }
+            if (RobloxPlayerGuard.RefuseIntegration(integration))
+            {
                 continue;
             }
             try

@@ -125,8 +125,17 @@
 
 Windows తదుపరి ప్రమాణపత్రాన్ని తొలగించడాన్ని నిర్ధారించమని మిమ్మల్ని అడుగుతుంది. క్లీనప్ని పూర్తి చేయడానికి అవును క్లిక్ చేయండి, తద్వారాRoblox సాధారణంగా అమలవుతుంది.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox ప్రస్తుతం అమలవుతోంది మరియు మరొక ఉదాహరణను ప్రారంభించడం వలన అది మూసివేయబడుతుంది. మీరు లాంచ్ చేయడాన్ని ఖచ్చితంగా కొనసాగించాలనుకుంటున్నారా?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>ఒకేసారి ఒకటి కంటే ఎక్కువ Roblox నడపడం తన వినియోగ నిబంధనలను ఉల్లంఘిస్తుందని Roblox చెబుతోంది. దీని కోసం మీ ఖాతాపై చర్య తీసుకోవచ్చు.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>రెండవ Roblox ప్రారంభమైంది, కాబట్టి Voidstrap దాన్ని మూసివేసింది.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>ఒకటి కంటే ఎక్కువ Roblox నడుస్తున్నాయి. అదనపు దాన్ని మూసివేయండి.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>{0} రెండవ Roblox ను తెరవగలదు కాబట్టి Voidstrap దాన్ని ప్రారంభించలేదు.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>అన్ఇన్స్టాల్ చేసే ముందు మీరు ముందుగా Voidstrap ని ఇన్స్టాల్ చేయాలి.</value>
@@ -803,12 +812,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapని స్వయంచాలకంగా నవీకరించండి</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>మీ ప్రస్తుత గేమ్ను మూసివేసే అవకాశం లేకుండా అనుకోకుండా మరొకదాన్ని ప్రారంభించకుండా నిరోధించండి.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>మరొక Roblox ఉదాహరణను ప్రారంభించేటప్పుడు నిర్ధారించమని ప్రాంప్ట్ చేయండి</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxని ప్రారంభించేటప్పుడు Voidstrap ఏమి చేయాలో కాన్ఫిగర్ చేయండి.</value>

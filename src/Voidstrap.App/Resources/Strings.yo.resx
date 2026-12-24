@@ -125,8 +125,17 @@
 
 Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle. Tẹ Bẹẹni lati pari afọmọ naa ki Roblox ma ṣiṣẹ ni deede.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox n ṣiṣẹ lọwọlọwọ, ati ifilọlẹ apẹẹrẹ miiran yoo tii. Ṣe o da ọ loju pe o fẹ tẹsiwaju ifilọlẹ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox sọ pé ṣíṣiṣẹ́ ju Roblox kan lọ lẹ́ẹ̀kan náà rú Àwọn Òfin Ìlò rẹ̀. Wọ́n lè gbé ìgbésẹ̀ lórí àkántì rẹ nítorí rẹ̀.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Roblox kejì ti bẹ̀rẹ̀, nítorí náà Voidstrap ti pa á.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Ju Roblox kan lọ ló ń ṣiṣẹ́. Pa èyí tó lé.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap kò bẹ̀rẹ̀ {0} nítorí ó lè ṣí Roblox kejì.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>O gbọdọ kọkọ fi Voidstrap sori ẹrọ ṣaaju yiyọ kuro.</value>
@@ -803,12 +812,6 @@ Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Ṣe imudojuiwọn Voidstrap laifọwọyi</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Ṣe idiwọ awọn pipade ti ere ti o wa tẹlẹ lati ṣe ifilọlẹ ọkan miiran lairotẹlẹ.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Tọ lati jẹrisi nigba ifilọlẹ apẹẹrẹ Roblox miiran</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Ṣe atunto kini Voidstrap yẹ ki o ṣe nigbati o ṣe ifilọlẹ Roblox.</value>

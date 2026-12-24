@@ -24,7 +24,6 @@ internal static class BootstrapperSettingsImport
     private static readonly HashSet<string> BooleanSettings = new(StringComparer.Ordinal)
     {
         "CheckForUpdates",
-        "ConfirmLaunches",
         "UseFastFlagManager",
         "WPFSoftwareRender",
         "EnableAnalytics",

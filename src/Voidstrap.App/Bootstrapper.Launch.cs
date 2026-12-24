@@ -179,6 +179,8 @@ public partial class Bootstrapper
                 Voidstrap.Utility.AppNotifications.RecordInfo("roblox:safelaunchworked", "Roblox started in a safe launch", safeWorked);
                 Frontend.ShowMessageBox(safeWorked, MessageBoxImage.Information);
             }
+            if (LaunchRefused)
+                return;
             if (string.IsNullOrEmpty(logFileName))
             {
                 App.Logger.WriteLine(LOG_IDENT, "Unable to identify log file.");
@@ -575,7 +577,14 @@ public partial class Bootstrapper
         DateTime launchStartedUtc = DateTime.UtcNow;
         try
         {
-            _robloxProcess = Process.Start(startInfo) ?? throw new InvalidOperationException("Failed to start Roblox process.");
+            _robloxProcess = _launchMode == LaunchMode.Player
+                ? await RobloxPlayerGuard.StartPlayerAsync(startInfo, false, ct).ConfigureAwait(false)
+                : Process.Start(startInfo) ?? throw new InvalidOperationException("Failed to start Roblox process.");
+            if (_robloxProcess == null)
+            {
+                LaunchRefused = true;
+                return (null, false, false);
+            }
             int initialProcessId = _robloxProcess.Id;
             if (_launchMode == LaunchMode.Player && FleasionBridge.ManagesPlayerLaunch)
                 _robloxProcess = await FleasionBridge.FollowPlayerAsync(_robloxProcess, AppData.ExecutablePath, ct).ConfigureAwait(false);

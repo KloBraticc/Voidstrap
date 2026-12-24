@@ -125,8 +125,17 @@
 
 Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବିଲୋପ କରିବାକୁ ନିଶ୍ଚିତ କରିବାକୁ କହିବ | ସଫେଇ କାର୍ଯ୍ୟ ଶେଷ କରିବାକୁ ହଁ କ୍ଲିକ୍ କରନ୍ତୁ ତେଣୁRoblox ସାଧାରଣ ଭାବରେ ଚାଲିବ |</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox ବର୍ତ୍ତମାନ ଚାଲୁଛି, ଏବଂ ଅନ୍ୟ ଏକ ଉଦାହରଣ ଆରମ୍ଭ କରିବା ଦ୍ୱାରା ଏହା ବନ୍ଦ ହୋଇଯିବ | ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଲଞ୍ଚ ଜାରି ରଖିବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox କହେ ଯେ ଏକା ସମୟରେ ଏକରୁ ଅଧିକ Roblox ଚଲାଇବା ଏହାର ବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ ଉଲ୍ଲଂଘନ କରେ। ଏଥିପାଇଁ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବିରୁଦ୍ଧରେ କାର୍ଯ୍ୟାନୁଷ୍ଠାନ ନିଆଯାଇପାରେ।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>ଦ୍ୱିତୀୟ Roblox ଆରମ୍ଭ ହୋଇଥିଲା, ତେଣୁ Voidstrap ଏହାକୁ ବନ୍ଦ କଲା।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>ଏକରୁ ଅଧିକ Roblox ଚାଲୁଛି। ଅତିରିକ୍ତଟିକୁ ବନ୍ଦ କରନ୍ତୁ।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap {0} ଆରମ୍ଭ କଲା ନାହିଁ କାରଣ ଏହା ଦ୍ୱିତୀୟ Roblox ଖୋଲିପାରେ।</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଆପଣଙ୍କୁ ପ୍ରଥମେ Voidstrap ସଂସ୍ଥାପନ କରିବାକୁ ପଡିବ |</value>
@@ -803,12 +812,6 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapକୁ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଦ୍ୟତନ କରନ୍ତୁ |</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>ଆପଣଙ୍କର ବିଦ୍ୟମାନ ଖେଳର ବନ୍ଦକୁ ହଠାତ୍ ଅନ୍ୟ ଏକ ଲଞ୍ଚରୁ ରୋକନ୍ତୁ |</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>ଅନ୍ୟ ଏକ Roblox ଉଦାହରଣ ଆରମ୍ଭ କରିବା ସମୟରେ ନିଶ୍ଚିତ କରିବାକୁ କୁହନ୍ତୁ |</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxଆରମ୍ଭ କରିବା ସମୟରେ Voidstrap କ’ଣ କରିବା ଉଚିତ ତାହା ବିନ୍ୟାସ କରନ୍ତୁ |</value>

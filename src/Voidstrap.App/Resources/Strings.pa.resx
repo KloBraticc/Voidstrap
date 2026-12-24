@@ -125,8 +125,17 @@
 
 Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟਾਉਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਕਹੇਗਾ। ਸਫਾਈ ਨੂੰ ਪੂਰਾ ਕਰਨ ਲਈ ਹਾਂ 'ਤੇ ਕਲਿੱਕ ਕਰੋ ਤਾਂ ਕਿRoblox ਆਮ ਤੌਰ 'ਤੇ ਚੱਲਦਾ ਰਹੇ।</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox ਵਰਤਮਾਨ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੈ, ਅਤੇ ਇੱਕ ਹੋਰ ਉਦਾਹਰਨ ਲਾਂਚ ਕਰਨ ਨਾਲ ਇਹ ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ਲਾਂਚ ਕਰਨਾ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox ਅਨੁਸਾਰ, ਇੱਕੋ ਸਮੇਂ ਇੱਕ ਤੋਂ ਵੱਧ Roblox ਚਲਾਉਣਾ ਇਸ ਦੀਆਂ ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ ਦੀ ਉਲੰਘਣਾ ਹੈ। ਇਸ ਲਈ ਤੁਹਾਡੇ ਖਾਤੇ 'ਤੇ ਕਾਰਵਾਈ ਹੋ ਸਕਦੀ ਹੈ।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>ਦੂਜਾ Roblox ਸ਼ੁਰੂ ਹੋਇਆ ਸੀ, ਇਸ ਲਈ Voidstrap ਨੇ ਇਸਨੂੰ ਬੰਦ ਕਰ ਦਿੱਤਾ।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>ਇੱਕ ਤੋਂ ਵੱਧ Roblox ਚੱਲ ਰਹੇ ਹਨ। ਵਾਧੂ ਵਾਲਾ ਬੰਦ ਕਰੋ।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap ਨੇ {0} ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਕਿਉਂਕਿ ਇਹ ਦੂਜਾ Roblox ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>ਅਨਇੰਸਟੌਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ Voidstrap ਨੂੰ ਸਥਾਪਿਤ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।</value>
@@ -803,12 +812,6 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapਨੂੰ ਆਟੋਮੈਟਿਕਲੀ ਅੱਪਡੇਟ ਕਰੋ</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>ਆਪਣੀ ਮੌਜੂਦਾ ਗੇਮ ਦੇ ਬੰਦ ਹੋਣ ਤੋਂ ਅਚਾਨਕ ਕਿਸੇ ਹੋਰ ਗੇਮ ਨੂੰ ਲਾਂਚ ਕਰਨ ਤੋਂ ਰੋਕੋ।</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>ਇੱਕ ਹੋਰ Roblox ਉਦਾਹਰਨ ਲਾਂਚ ਕਰਨ ਵੇਲੇ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਪ੍ਰੋਂਪਟ ਕਰੋ</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>ਸੰਰਚਿਤ ਕਰੋ ਕਿ Robloxਨੂੰ ਲਾਂਚ ਕਰਨ ਵੇਲੇ Voidstrap ਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।</value>

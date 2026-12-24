@@ -125,8 +125,17 @@
 
 Windows vil be deg om å bekrefte sletting av sertifikatet neste gang. Klikk Ja for å fullføre oppryddingen slik atRoblox fortsetter å kjøre normalt.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox kjører for øyeblikket, og lansering av en annen forekomst vil lukke den. Er du sikker på at du vil fortsette lanseringen?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox sier at det bryter bruksvilkårene å kjøre mer enn én Roblox samtidig. Kontoen din kan bli moderert for det.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>En ekstra Roblox ble startet, så Voidstrap lukket den.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Mer enn én Roblox kjører. Lukk den ekstra.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap startet ikke {0} fordi den kan åpne en ekstra Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Du må først installere Voidstrap før du avinstallerer.</value>
@@ -803,12 +812,6 @@ Vil du oppgradere din installerte versjon?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Oppdater Voidstrapautomatisk</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Forhindre at stenginger av det eksisterende spillet ditt åpner et nytt ved et uhell.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Be om å bekrefte når du starter en annen Roblox-forekomst</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Konfigurer hva Voidstrap skal gjøre når du starter Roblox.</value>

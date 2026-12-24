@@ -125,8 +125,17 @@
 
 Em seguida, o Windows vai pedir que você confirme a exclusão do certificado. Clique em Yes para concluir a limpeza e o Roblox continuar funcionando normalmente.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>O Roblox já está em execução, tentar executar outra instância resultará em seu encerramento. Tem certeza de que deseja continuar?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Segundo o Roblox, executar mais de um Roblox ao mesmo tempo viola os Termos de Uso. Sua conta pode ser moderada por isso.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Um segundo Roblox foi iniciado, então o Voidstrap o fechou.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Há mais de um Roblox em execução. Feche o que está sobrando.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>O Voidstrap não iniciou {0} porque ele pode abrir um segundo Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Instalação do Voidstrap não encontrada, instale-o antes de desinstalá-lo.</value>
@@ -743,12 +752,6 @@ Você quer atualizar para a versão instalada?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Atualizar o Voidstrap automaticamente</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Evite que o encerramento do seu jogo existente inicie acidentalmente outro.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Pedir confirmação ao abrir outra janela do Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Configure o que o Voidstrap deve fazer quando abrir o Roblox.</value>

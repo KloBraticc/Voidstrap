@@ -125,8 +125,17 @@
 
 Windows ayaa ku weydiin doona inaad xaqiijiso tirtirida shahaadada xigta. Guji Haa si aad u dhamaystirto nadiifinta si Roblox uu si caadi ah u shaqeeyo.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox hadda wuu socdaa, oo bilaabista tusaale kale ayaa xidhi doonta. Ma hubtaa inaad doonayso inaad sii waddo bilaabista?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox waxay sheegaysaa in la wado wax ka badan hal Roblox isku mar ay jebinayso Shuruudaha Isticmaalka. Akoonkaaga tallaabo ayaa laga qaadi karaa arrintaas darteed.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Roblox labaad ayaa la bilaabay, markaa Voidstrap ayaa xirtay.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Wax ka badan hal Roblox ayaa socda. Xir kan dheeraadka ah.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap ma bilaabin {0} sababtoo ah waxay furi kartaa Roblox labaad.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Waa inaad marka hore rakibtaa Voidstrap ka hor intaanad dajin.</value>
@@ -803,12 +812,6 @@ Ma jeclaan lahayd inaad cusboonaysiiso noocaaga hadda lagu rakibay?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Si toos ah u cusboonaysii Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Ka ilaali xiritaanka ciyaartaada jirta inay si lama filaan ah mid kale u bilowdo.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Isku day inaad xaqiijiso markaad bilaabayso tusaale kale Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Habee waxa ay tahay in Voidstrap sameeyo marka la bilaabayo Roblox.</value>

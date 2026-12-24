@@ -125,8 +125,17 @@
 
 Windows келесіде сертификатты жоюды растауды сұрайды.Roblox қалыпты жұмысын жалғастыру үшін тазалауды аяқтау үшін Иә түймесін басыңыз.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox қазір жұмыс істеп тұр және басқа дананы іске қосу оны жабады. Іске қосуды жалғастырғыңыз келетініне сенімдісіз бе?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox мәліметінше, бір уақытта бірнеше Roblox іске қосу оның Пайдалану шарттарын бұзады. Бұл үшін есептік жазбаңызға шара қолданылуы мүмкін.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Екінші Roblox іске қосылды, сондықтан Voidstrap оны жапты.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Бірнеше Roblox жұмыс істеп тұр. Артығын жабыңыз.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap {0} қолданбасын іске қоспады, себебі ол екінші Roblox аша алады.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Жою алдында алдымен Voidstrap орнату керек.</value>
@@ -803,12 +812,6 @@ Windows келесіде сертификатты жоюды растауды с
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapавтоматты түрде жаңарту</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Қолданыстағы ойынның жабылуынан басқасын кездейсоқ іске қосудың алдын алыңыз.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Басқа Roblox данасын іске қосқан кезде растауды сұраңыз</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxіске қосқан кезде Voidstrap не істеу керектігін конфигурациялаңыз.</value>

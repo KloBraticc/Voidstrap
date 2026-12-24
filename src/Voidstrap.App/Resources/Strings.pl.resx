@@ -125,8 +125,17 @@
 
 Następnie Windows poprosi cię o potwierdzenie usunięcia certyfikatu. Kliknij Yes, aby dokończyć czyszczenie, dzięki czemu Roblox będzie nadal działał normalnie.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox jest aktualnie uruchomiony. Uruchomienie następnej instancji spowoduje zamknięcie procesu. Czy jesteś pewien, że chcesz kontynuować uruchamianie?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Według Roblox uruchamianie więcej niż jednego Robloxa naraz narusza Warunki użytkowania. Twoje konto może zostać za to objęte moderacją.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Uruchomiono drugiego Robloxa, więc Voidstrap go zamknął.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Działa więcej niż jeden Roblox. Zamknij ten dodatkowy.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap nie uruchomił {0}, ponieważ może to otworzyć drugiego Robloxa.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Musisz najpierw zainstalować Voidstrap, żeby móc go odinstalować.</value>
@@ -749,12 +758,6 @@ Czy chcesz zaktualizować aktualnie zainstalowaną wersję?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Automatycznie zaktualizuj Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Zapobiegnij zamknięciu istniejącej sesji przed przypadkowym uruchomieniem innej.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Prośba o potwierdzenie podczas uruchamiania innej instancji Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Skonfiguruj, co Voidstrap powinien zrobić podczas uruchamiania Roblox.</value>

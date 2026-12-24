@@ -125,8 +125,17 @@
 
 Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, lai pabeigtu tīrīšanu, lai Roblox turpinātu darboties kā parasti.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox pašlaik darbojas, un, palaižot citu gadījumu, tas tiks aizvērts. Vai tiešām vēlaties turpināt palaišanu?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox norāda, ka vairāku Roblox darbināšana vienlaikus pārkāpj tā lietošanas noteikumus. Jūsu konts par to var tikt moderēts.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Tika palaists otrs Roblox, tāpēc Voidstrap to aizvēra.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Darbojas vairāk nekā viens Roblox. Aizveriet lieko.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap nepalaida {0}, jo tas var atvērt otru Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Pirms atinstalēšanas vispirms jāinstalē Voidstrap.</value>
@@ -803,12 +812,6 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Automātiski atjaunināt Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Nepieļaujiet esošās spēles slēgšanu no nejaušas citas spēles palaišanas.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Palaižot citu Roblox gadījumu, tiek prasīts apstiprināt</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Konfigurējiet, kas Voidstrap jādara, palaižot Roblox.</value>

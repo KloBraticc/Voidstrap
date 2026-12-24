@@ -125,8 +125,17 @@
 
 Windows va ensuite vous demander de confirmer la suppression du certificat. Cliquez sur Yes pour terminer le nettoyage afin que Roblox continue de fonctionner normalement.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Une instance Roblox est actuellement ouverte, lancer une nouvelle instance fermera l'instance existante. Êtes-vous sûr de vouloir continuer ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Selon Roblox, exécuter plusieurs Roblox en même temps enfreint ses Conditions d'utilisation. Votre compte pourrait être modéré pour cela.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Un deuxième Roblox a été lancé, Voidstrap l'a donc fermé.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Plusieurs Roblox sont en cours d'exécution. Fermez celui en trop.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap n'a pas lancé {0}, car il pourrait ouvrir un deuxième Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Vous devez d'abord installer Voidstrap avant de le désinstaller.</value>
@@ -709,12 +718,6 @@ Voulez vous mettre à jour la version installée ?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Mettre à jour Voidstrap automatiquement</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Empêche la fermeture accidentelle de votre instance existante lors du lancement accidentel d'une autre instance.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Demande de confirmation lors du lancement d'une autre instance de Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Configure ce que Voidstrap doit faire en lançant Roblox.</value>

@@ -125,8 +125,17 @@
 
 Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pentru a finaliza curățarea, astfel încât Roblox să funcționeze în continuare normal.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox rulează în acest moment, și lansând o altă instanță îl va închide. Ești sigur că vrei să continui lansarea?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Potrivit Roblox, rularea mai multor Roblox în același timp încalcă Termenii de utilizare. Contul tău ar putea fi moderat pentru asta.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>A fost pornit un al doilea Roblox, așa că Voidstrap l-a închis.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Rulează mai mult de un Roblox. Închide-l pe cel în plus.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap nu a pornit {0} deoarece ar putea deschide un al doilea Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Trebuie să instalați Voidstrap înainte de a îl dezinstala.</value>
@@ -737,12 +746,6 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Actualizează Voidstrap automat</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Previne închiderea jocului tău de la deschiderea accidentală a altuia.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Cere confirmarea utilizatorului când se deschide altă instanță de Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Configurează ce ar trebui să facă Voidstrap când pornești Roblox.</value>

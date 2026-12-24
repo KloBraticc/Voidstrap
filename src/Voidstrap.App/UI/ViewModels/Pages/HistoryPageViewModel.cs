@@ -13,7 +13,6 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
-using Voidstrap.AppData;
 using Voidstrap.Enums;
 using Voidstrap.Integrations;
 using Voidstrap.Models.Entities;
@@ -385,31 +384,16 @@ internal sealed class HistoryPageViewModel : NotifyPropertyChangedViewModel
         {
             string text = $"roblox://experiences/start?placeId={entry.PlaceId}";
             string process = Paths.LaunchExecutable;
-            if (!string.IsNullOrEmpty(process))
+            ProcessStartInfo startInfo = new ProcessStartInfo
             {
-                ProcessStartInfo startInfo = new ProcessStartInfo
-                {
-                    FileName = process,
-                    UseShellExecute = false,
-                    CreateNoWindow = true,
-                    WorkingDirectory = (Path.GetDirectoryName(process) ?? ""),
-                };
-                startInfo.ArgumentList.Add("-player");
-                startInfo.ArgumentList.Add(text);
-                Process.Start(startInfo);
-            }
-            else
-            {
-                string executablePath = new RobloxPlayerData().ExecutablePath;
-                ProcessStartInfo startInfo = new ProcessStartInfo
-                {
-                    FileName = executablePath,
-                    UseShellExecute = false,
-                    WorkingDirectory = (Path.GetDirectoryName(executablePath) ?? ""),
-                };
-                startInfo.ArgumentList.Add(text);
-                Process.Start(startInfo);
-            }
+                FileName = process,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                WorkingDirectory = (Path.GetDirectoryName(process) ?? ""),
+            };
+            startInfo.ArgumentList.Add("-player");
+            startInfo.ArgumentList.Add(text);
+            Process.Start(startInfo);
             if (!LaunchHandler.ShouldKeepCurrentSettingsWindow())
                 Application.Current.Shutdown();
         }

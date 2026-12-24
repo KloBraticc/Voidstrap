@@ -125,8 +125,17 @@
 
 در مرحلهٔ بعد Windows از شما می‌خواهد حذف گواهی را تأیید کنید. روی Yes کلیک کنید تا پاک‌سازی تمام شود و Roblox به‌طور عادی به کار خود ادامه دهد.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>روبلاکس در حال اجرا شدن است؛ و باز کردن دوباره آن باعث می‌شود که بسته شود. آیا می خواهید به باز کردن ادامه بدهید؟</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox می‌گوید اجرای هم‌زمان بیش از یک Roblox شرایط استفاده آن را نقض می‌کند. ممکن است حساب شما به همین دلیل مشمول اقدام نظارتی شود.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>یک Roblox دوم اجرا شد، بنابراین Voidstrap آن را بست.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>بیش از یک Roblox در حال اجراست. مورد اضافی را ببندید.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap برنامه {0} را اجرا نکرد، چون ممکن است Roblox دومی را باز کند.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>شما باید بلاکسترپ را نصب داشته باشید که بتواند آنرا حذف نصب کنید.</value>
@@ -773,12 +782,6 @@
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>بروزرسانی بلاکسترپ به صورت خودکار</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>از بسته شدن بازی موجود خود از راه‌اندازی تصادفی دیگری جلوگیری کنید.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>صفحه جهت تایید کردن باز شدن یک مورد روبلاکس دیگر</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>تنظیم کنید که بلاکسترپ چه کاری هنگام باز شدن روبلاکس انجام دهد.</value>

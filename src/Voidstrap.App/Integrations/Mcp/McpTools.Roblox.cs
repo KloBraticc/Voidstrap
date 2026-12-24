@@ -88,7 +88,7 @@ public static partial class McpTools
             return new McpToolResult("Launched Roblox Studio via Voidstrap.");
         }
 
-        if (Voidstrap.Utility.RobloxProcesses.PlayerRunning())
+        if (Voidstrap.Utility.Platform.IsWindows ? RobloxPlayerGuard.IsRunning() : RobloxProcesses.PlayerRunning())
             return new McpToolResult(
                 "Roblox Player is already running. Multi instance is blocked; close the existing Roblox instance first or call launch_roblox with mode 'close'.",
                 true

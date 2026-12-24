@@ -125,8 +125,17 @@
 
 Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee don gama tsaftacewa don haka Roblox ya ci gaba da gudana akai-akai.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox yana gudana a halin yanzu, kuma ƙaddamar da wani misali zai rufe shi. Shin kun tabbata kuna son ci gaba da ƙaddamarwa?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox ya ce gudanar da Roblox fiye da ɗaya a lokaci guda ya saɓa wa Sharuɗɗan Amfani nasa. Ana iya ɗaukar mataki a kan asusunka saboda haka.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>An buɗe Roblox na biyu, don haka Voidstrap ya rufe shi.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Roblox fiye da ɗaya yana gudana. Ka rufe wanda ya wuce.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap bai buɗe {0} ba domin zai iya buɗe Roblox na biyu.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Dole ne ka fara shigar da Voidstrap kafin cirewa.</value>
@@ -803,12 +812,6 @@ Kuna so ku haɓaka sigar ku a halin yanzu?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Sabunta Voidstrap ta atomatik</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Hana rufewar wasan da kuke da shi daga ƙaddamar da wani da gangan.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Buga don tabbatarwa lokacin ƙaddamar da wani misalin Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Sanya abin da Voidstrap yakamata yayi lokacin ƙaddamar da Roblox.</value>

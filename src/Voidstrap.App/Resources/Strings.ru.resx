@@ -125,8 +125,17 @@
 
 Далее Windows попросит Вас подтвердить удаление сертификата. Нажмите Yes, чтобы завершить очистку и Roblox продолжил работать в обычном режиме.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox сейчас запущен, и запуск другого окна закроет его. Вы уверены, что хотите продолжить запуск?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>По словам Roblox, одновременный запуск нескольких Roblox нарушает Условия использования. За это к Вашему аккаунту могут применить меры модерации.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Был запущен второй Roblox, поэтому Voidstrap закрыл его.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Запущено несколько Roblox. Закройте лишний.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap не запустил {0}, так как это может открыть второй Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Вы не можете удалить Voidstrap, если он не установлен.</value>
@@ -743,12 +752,6 @@
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Автоматически обновлять Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Предотвратить закрытие запущенной игры из-за случайного запуска другого окна.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Запрос на подтверждение при запуске другого окна Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Настройте действия Voidstrap при запуске Roblox.</value>

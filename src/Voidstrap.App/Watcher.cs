@@ -1005,6 +1005,7 @@ public partial class Watcher : IDisposable
         DateTime sessionStartedUtc = ModCrashGuard.BeginSession();
         Task crashMonitor = MonitorModCrashAsync(sessionStartedUtc, _lifetimeCancellation.SafeToken());
         _ = DisableCrashHandlerWhenSettledAsync(sessionStartedUtc, _lifetimeCancellation.SafeToken());
+        _ = RobloxPlayerGuard.WatchAsync(_lifetimeCancellation.SafeToken());
         using CancellationTokenSource controllerCancellation = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCancellation.SafeToken());
         Task controllerFeedback = _watcherData.ControllerFeedbackSupported
             ? Task.Run(() => DualSenseFeedback.RunAsync(_watcherData.ProcessId, controllerCancellation.Token))
@@ -1024,6 +1025,7 @@ public partial class Watcher : IDisposable
         }
         Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(false);
         Voidstrap.Integrations.Fullscreen.RobloxTitleBarGuard.Shutdown();
+        await RobloxPlayerGuard.WaitForLaunchAsync(_lifetimeCancellation.SafeToken()).ConfigureAwait(false);
         if (AnotherRobloxRunning(_watcherData.ProcessId))
         {
             App.Logger.WriteLine("Watcher::Run", "Another Roblox took over this session, handing the watcher to it");

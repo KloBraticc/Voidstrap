@@ -125,8 +125,17 @@
 
 Windows do t'ju kërkojë të konfirmoni fshirjen e certifikatës më pas. Klikoni Po për të përfunduar pastrimin në mënyrë që Roblox të vazhdojë të funksionojë normalisht.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox aktualisht po funksionon dhe nisja e një shembulli tjetër do ta mbyllë atë. Je i sigurt që dëshiron të vazhdosh lëshimin?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox thotë se ekzekutimi i më shumë se një Roblox në të njëjtën kohë shkel Kushtet e tij të Përdorimit. Llogaria juaj mund të moderohet për këtë.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>U nis një Roblox i dytë, ndaj Voidstrap e mbylli.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Po funksionon më shumë se një Roblox. Mbyllni atë të tepërt.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap nuk e nisi {0} sepse mund të hapë një Roblox të dytë.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Së pari duhet të instaloni Voidstrap përpara se ta çinstaloni.</value>
@@ -803,12 +812,6 @@ Dëshironi të përmirësoni versionin tuaj të instaluar aktualisht?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Përditësoni automatikisht Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Parandaloni mbylljen e lojës tuaj ekzistuese nga nisja aksidentale e një tjetër.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Kërkoni të konfirmoni kur lëshoni një shembull tjetër Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Konfiguro se çfarë duhet të bëjë Voidstrap kur lëshon Roblox.</value>

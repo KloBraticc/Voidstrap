@@ -125,8 +125,17 @@
 
 Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግጡ ይጠይቅዎታል።Roblox በመደበኛነት መስራቱን እንዲቀጥል ጽዳትውን ለመጨረስ አዎ የሚለውን ጠቅ ያድርጉ።</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox በአሁኑ ጊዜ እየሰራ ነው፣ እና ሌላ ምሳሌ ማስጀመር ይዘጋዋል። እርግጠኛ ነህ ማስጀመር መቀጠል ትፈልጋለህ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox ከአንድ በላይ Roblox በአንድ ጊዜ ማስኬድ የአጠቃቀም ደንቦቹን እንደሚጥስ ይገልጻል። በዚህ ምክንያት በመለያዎ ላይ እርምጃ ሊወሰድ ይችላል።</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>ሁለተኛ Roblox ስለተጀመረ Voidstrap ዘግቶታል።</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>ከአንድ በላይ Roblox እየሰራ ነው። ተጨማሪውን ይዝጉ።</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>{0} ሁለተኛ Roblox ሊከፍት ስለሚችል Voidstrap አላስጀመረውም።</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>ከማራገፍዎ በፊት መጀመሪያ Voidstrap ን መጫን አለብዎት።</value>
@@ -803,12 +812,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapን በራስ-ሰር ያዘምኑ</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>ያለህ ጨዋታ መዘጋት በስህተት ሌላ እንዳይጀምር መከላከል።</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>ሌላ የ Roblox ምሳሌ ሲጀመር ለማረጋገጥ ጠይቅ</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxን ሲጀምር Voidstrap ምን ማድረግ እንዳለበት ያዋቅሩ።</value>

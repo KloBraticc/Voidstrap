@@ -125,8 +125,17 @@
 
 Windows ඊළඟට සහතිකය මකා දැමීම තහවුරු කිරීමට ඔබෙන් අසනු ඇත.Roblox සාමාන්‍ය පරිදි ක්‍රියාත්මක වන පරිදි පිරිසිදු කිරීම අවසන් කිරීමට ඔව් ක්ලික් කරන්න.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox දැනට ක්‍රියාත්මක වන අතර තවත් අවස්ථාවක් දියත් කිරීමෙන් එය වැසී යයි. ඔබට දිගටම දියත් කිරීමට අවශ්‍ය බව විශ්වාසද?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>එකවර Roblox එකකට වඩා ධාවනය කිරීම එහි භාවිත කොන්දේසි උල්ලංඝනය කරන බව Roblox පවසයි. ඒ සඳහා ඔබගේ ගිණුමට එරෙහිව පියවර ගත හැකිය.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>දෙවන Roblox එකක් ආරම්භ වූ බැවින් Voidstrap එය වසා දැමීය.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Roblox එකකට වඩා ධාවනය වේ. අමතර එක වසන්න.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>{0} මගින් දෙවන Roblox එකක් විවෘත කළ හැකි බැවින් Voidstrap එය ආරම්භ කළේ නැත.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>අස්ථාපනය කිරීමට පෙර ඔබ පළමුව Voidstrap ස්ථාපනය කළ යුතුය.</value>
@@ -803,12 +812,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapස්වයංක්‍රීයව යාවත්කාලීන කරන්න</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>ඔබගේ පවතින ක්‍රීඩාව වැසීමෙන් අහම්බෙන් තවත් එකක් දියත් කිරීමෙන් වළක්වන්න.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>තවත් Roblox අවස්ථාවක් දියත් කරන විට තහවුරු කිරීමට විමසන්න</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxදියත් කිරීමේදී Voidstrap කළ යුතු දේ වින්‍යාස කරන්න.</value>

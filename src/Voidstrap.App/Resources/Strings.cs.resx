@@ -125,8 +125,17 @@
 
 Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte na Yes, abyste dokončili čištění a Roblox nadále fungoval normálně.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox už běží, a spouštění další objektů se roblox zavře. Opravdu chcete pokračovat se spuštění?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox uvádí, že spuštění více než jednoho Robloxu současně porušuje jeho podmínky použití. Váš účet za to může být moderován.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Byl spuštěn druhý Roblox, proto ho Voidstrap zavřel.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Běží více než jeden Roblox. Zavřete ten navíc.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap nespustil {0}, protože by mohl otevřít druhý Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>První si musíš nainstalovat Voidstrap než odinstaluješ.</value>
@@ -734,12 +743,6 @@ Chcete nainstalovanou verzi aktualizovat?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Automaticky aktualizovat Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Prevence proti uzavření vaší existující hry při omylnému spuštění další.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Zeptat se k potvrzení při spouštění další instance Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Konfigurovat co by měl Voidstrap udělat při spuštění Robloxu.</value>

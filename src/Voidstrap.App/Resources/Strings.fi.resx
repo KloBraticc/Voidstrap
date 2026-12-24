@@ -125,8 +125,17 @@
 
 Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse Yes, jotta siivous valmistuu ja Roblox toimii edelleen normaalisti.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox on tällä hetkellä käynnissä, ja toisen instanssin käynnistäminen tulee sulkemaan aiemman. Oletko varma, että haluat jatkaa?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Robloxin mukaan useamman kuin yhden Robloxin käyttäminen samaan aikaan rikkoo sen käyttöehtoja. Tiliäsi voidaan moderoida sen vuoksi.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Toinen Roblox käynnistettiin, joten Voidstrap sulki sen.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Useampi kuin yksi Roblox on käynnissä. Sulje ylimääräinen.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap ei käynnistänyt kohdetta {0}, koska se voi avata toisen Robloxin.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Sinun pitää asentaa Voidstrap ennen poistamista.</value>
@@ -737,12 +746,6 @@ Haluatko päivittää tällä hetkellä asennetun version?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Päivitä Voidstrap automaattisesti</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Estä valmiiksi käynnissä olevan pelin sulkemisen sen takia, että vahingossa käynnistit toisen.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Kysy varmistusta ennen kuin käynnistät toisen Roblox-instanssin</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Määritä, mitä Voidstrapin pitäisi tehdä käynnistäessään Robloxin.</value>

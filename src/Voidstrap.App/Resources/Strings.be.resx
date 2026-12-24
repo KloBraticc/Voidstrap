@@ -125,8 +125,17 @@
 
 Windows папросіць вас пацвердзіць выдаленне сертыфіката. Націсніце "Так", каб завяршыць ачыстку, кабRoblox працягваў нармальна працаваць.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox зараз працуе, і запуск іншага асобніка закрые яго. Вы ўпэўнены, што хочаце працягнуць запуск?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox паведамляе, што запуск некалькіх Roblox адначасова парушае Умовы выкарыстання. За гэта да вашага ўліковага запісу могуць прымяніць меры мадэрацыі.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Быў запушчаны другі Roblox, таму Voidstrap закрыў яго.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Запушчана больш за адзін Roblox. Закрыйце лішні.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap не запусціў {0}, бо гэта можа адкрыць другі Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Вы павінны спачатку ўсталяваць Voidstrap перад выдаленнем.</value>
@@ -803,12 +812,6 @@ Windows папросіць вас пацвердзіць выдаленне се
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Аўтаматычнае абнаўленне Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Прадухіліце закрыццё існуючай гульні ад выпадковага запуску іншай.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Прапанаваць пацвердзіць пры запуску іншага асобніка Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Наладзьце, што павінен рабіць Voidstrap пры запуску Roblox.</value>

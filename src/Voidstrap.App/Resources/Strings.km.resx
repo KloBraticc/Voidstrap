@@ -125,8 +125,17 @@
 
 Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីការលុបវិញ្ញាបនបត្របន្ទាប់។ ចុច Yes ដើម្បីបញ្ចប់ការសម្អាត ដូច្នេះRoblox បន្តដំណើរការជាធម្មតា។</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>បច្ចុប្បន្នRoblox កំពុងដំណើរការ ហើយការបើកដំណើរការវត្ថុមួយផ្សេងទៀតនឹងបិទវា។ តើអ្នកប្រាកដថាចង់បន្តការបើកដំណើរការទេ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox និយាយថា ការដំណើរការ Roblox លើសពីមួយក្នុងពេលតែមួយ បំពានលក្ខខណ្ឌប្រើប្រាស់របស់ខ្លួន។ គណនីរបស់អ្នកអាចត្រូវចាត់វិធានការដោយសារវា។</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Roblox ទីពីរត្រូវបានបើក ដូច្នេះ Voidstrap បានបិទវា។</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>មាន Roblox លើសពីមួយកំពុងដំណើរការ។ សូមបិទមួយដែលលើស។</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap មិនបានបើក {0} ទេ ព្រោះវាអាចបើក Roblox ទីពីរ។</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>ដំបូងអ្នកត្រូវតែដំឡើង Voidstrap មុនពេលលុប។</value>
@@ -803,12 +812,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>ធ្វើបច្ចុប្បន្នភាព Voidstrapដោយស្វ័យប្រវត្តិ</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>ការពារប្រឆាំងនឹងការបិទហ្គេមដែលមានស្រាប់របស់អ្នកពីការបើកដំណើរការហ្គេមមួយផ្សេងទៀតដោយចៃដន្យ។</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>ជម្រុញឱ្យបញ្ជាក់នៅពេលបើកដំណើរការវត្ថុ Roblox ផ្សេងទៀត។</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>កំណត់រចនាសម្ព័ន្ធអ្វីដែល Voidstrap គួរតែធ្វើនៅពេលចាប់ផ្តើម Roblox។</value>

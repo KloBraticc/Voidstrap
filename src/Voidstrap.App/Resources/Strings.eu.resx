@@ -125,8 +125,17 @@
 
 Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai garbiketa amaitzeko,Roblox-k normal exekutatzen jarrai dezan.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox exekutatzen ari da, eta beste instantzia bat abiaraziz gero, itxi egingo da. Ziur abiarazten jarraitu nahi duzula?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox-en arabera, Roblox bat baino gehiago aldi berean exekutatzeak bere erabilera-baldintzak hausten ditu. Zure kontua horregatik moderatua izan daiteke.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Bigarren Roblox bat abiarazi da, beraz Voidstrap-ek itxi egin du.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Roblox bat baino gehiago dago martxan. Itxi soberan dagoena.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap-ek ez du {0} abiarazi, bigarren Roblox bat ireki dezakeelako.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Voidstrap instalatu behar duzu desinstalatu aurretik.</value>
@@ -803,12 +812,6 @@ Une honetan instalatutako bertsioa berritu nahi al duzu?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Eguneratu automatikoki Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Saihestu lehendik duzun jokoaren itxierak ustekabean beste bat abiarazteko.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Beste Roblox instantzia bat abiarazten duzunean berresteko eskatu</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Konfiguratu Voidstrap-k zer egin behar duen Roblox abiaraztean.</value>

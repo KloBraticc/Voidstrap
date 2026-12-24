@@ -125,8 +125,17 @@
 
 Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-click ang Yes para matapos ang paglilinis at patuloy na gumana nang normal ang Roblox.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Nakabukas pa rin ang Roblox, at ang pag-launch ng iba pang instance ay isasarado ito. Sigurado ka bang gusto mong ituloy ang pag-launch?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Ayon sa Roblox, labag sa Terms of Use nito ang sabay na pagpapatakbo ng higit sa isang Roblox. Maaaring ma-moderate ang account mo dahil dito.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>May pangalawang Roblox na binuksan, kaya isinara ito ng Voidstrap.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Higit sa isang Roblox ang tumatakbo. Isara mo ang sobra.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Hindi binuksan ng Voidstrap ang {0} dahil maaari itong magbukas ng pangalawang Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Kailangan mo munang i-install ang Voidstrap bago mo ito i-uninstall.</value>
@@ -665,12 +674,6 @@ Gusto mo bang i upgrade ang kasalukuyang naka install na bersyon?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Awtomatikong i-update ang Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Pigilan ang pagsasara ng kasalukuyang laro mo mula sa aksidenteng pagbukas ng isa pa.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>I-prompt upang kumpirmahin kapag mag-launch ng iba pang Roblox instance</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>I-configure kung ano ang dapat gawin ng Voidstrap kapag ito'y binubuksan.</value>

@@ -141,7 +141,6 @@ namespace Voidstrap.Models.Persistable
         public int MaxDownloadSegments { get; set; } = 12;
         public int DownloadBufferKb { get; set; } = 2048;
         public int DownloadPipelineVersion { get; set; } = 3;
-        public bool ConfirmLaunches { get; set; } = true;
         public bool CompressRobloxInstalls { get; set; }
         public bool LaunchWithoutVoidstrap { get; set; }
         public bool ReopenAfterRobloxCloses { get; set; }

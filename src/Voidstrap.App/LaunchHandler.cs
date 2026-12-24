@@ -174,7 +174,7 @@ public static class LaunchHandler
             _ = JoinFromDiscordAsync();
             return;
         }
-        if (!App.LaunchSettings.WatcherFlag.Active)
+        if (!App.LaunchSettings.WatcherFlag.Active && !AwaitsPlayerConfirmation(App.LaunchSettings.RobloxLaunchMode))
         {
             CloseOtherInstances(PreserveSettingsWindowForLaunch);
         }
@@ -664,22 +664,8 @@ public static class LaunchHandler
             App.Terminate(ErrorCode.ERROR_FILE_NOT_FOUND);
             return;
         }
-        if (
-            launchMode == LaunchMode.Player
-            && App.Settings.Prop.ConfirmLaunches
-            && !App.LaunchSettings.MatchmakerRejoinFlag.Active
-            && !App.LaunchSettings.OverlayServerJoinFlag.Active
-            && (!App.Settings.Prop.IsGameEnabled || string.IsNullOrWhiteSpace(App.Settings.Prop.LaunchGameID))
-            && (IsPlayerMutexOpen("Global\\ROBLOX_singletonMutex") || IsPlayerMutexOpen("ROBLOX_singletonMutex"))
-            && Frontend.ShowMessageBox(Strings.Bootstrapper_ConfirmLaunch, MessageBoxImage.Exclamation, MessageBoxButton.YesNo)
-                != MessageBoxResult.Yes
-        )
-        {
-            App.Terminate();
-            return;
-        }
         bool flag2 = string.Equals(Environment.GetEnvironmentVariable("VOIDSTRAP_FORCE_NATIVE"), "1", StringComparison.Ordinal);
-        if (!flag2)
+        if (!flag2 && !AwaitsPlayerConfirmation(launchMode))
         {
             CloseOtherInstances(launchMode == LaunchMode.Player && KeepSettingsOpenAfterPlayerLaunch);
         }
@@ -711,9 +697,10 @@ public static class LaunchHandler
                     bool keepSettingsOpen = false;
                     try
                     {
-                        if (cancelled)
+                        if (cancelled || bootstrapper.LaunchRefused)
                         {
-                            bootstrapper.StopCancelledLaunch();
+                            if (cancelled)
+                                bootstrapper.StopCancelledLaunch();
                             try
                             {
                                 bootstrapperDialog?.CloseBootstrapper();
@@ -724,7 +711,7 @@ public static class LaunchHandler
                                 keepSettingsOpen = application.Dispatcher.Invoke(() => application.Windows.Cast<Window>().Contains(settingsWindow));
                             if (keepSettingsOpen)
                                 App.Logger.WriteLine("LaunchHandler::LaunchRoblox", "Roblox launch cancelled, keeping the settings window open");
-                            else
+                            else if (cancelled)
                                 Watcher.ReopenHomeIfEnabled("Roblox launch cancelled");
                         }
                         else if (t.IsFaulted)
@@ -773,21 +760,6 @@ public static class LaunchHandler
         {
             App.Logger.WriteException(LOG_IDENT, ex);
             Frontend.ShowMessageBox(string.Format(Strings.Ui_Shortcuts_LaunchFailed, ex.Message), MessageBoxImage.Error);
-        }
-    }
-
-    private static bool IsPlayerMutexOpen(string name)
-    {
-        try
-        {
-            if (!Mutex.TryOpenExisting(name, out Mutex? mutex))
-                return false;
-            mutex.Dispose();
-            return true;
-        }
-        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or WaitHandleCannotBeOpenedException)
-        {
-            return false;
         }
     }
 
@@ -2799,6 +2771,9 @@ public static class LaunchHandler
 
         application.Dispatcher.Invoke(show);
     }
+
+    private static bool AwaitsPlayerConfirmation(LaunchMode launchMode) =>
+        launchMode == LaunchMode.Player && RobloxPlayerGuard.NeedsConfirmation();
 
     internal static void CloseOtherInstances(bool preserveSettings = false)
     {

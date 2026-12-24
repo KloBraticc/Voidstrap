@@ -125,8 +125,17 @@
 
 Ezután a Windows megkér, hogy erősítsd meg a tanúsítvány törlését. Kattints a Yes gombra a tisztítás befejezéséhez, hogy a Roblox továbbra is normálisan működjön.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>A Roblox jelenleg fut, és egy másik példány elindítása bezárja azt. Biztos, hogy folytatni akarod az indítást?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>A Roblox szerint egynél több Roblox egyidejű futtatása megsérti a Felhasználási feltételeit. A fiókodat ezért moderálhatják.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Elindult egy második Roblox, ezért a Voidstrap bezárta.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Egynél több Roblox fut. Zárd be a feleslegeset.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>A Voidstrap nem indította el ezt: {0}, mert megnyithat egy második Robloxot.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Először telepítenie kell Voidstrap-et az eltávolítás előtt.</value>
@@ -749,12 +758,6 @@ Szeretné frissíteni a jelenleg telepített verzióját?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrap automatikus frissítése</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Megakadályozza, hogy a meglévő játéka bezárjódjon, amikor véletlenül egy újat indít el.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Kérdezzen rá, amikor egy másik Roblox feladatot indítok el</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Annak beállítása, hogy a Voidstrap mit tegyen a Roblox indításakor.</value>

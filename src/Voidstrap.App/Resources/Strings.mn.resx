@@ -125,8 +125,17 @@
 
 Windows танаас дараагийн гэрчилгээг устгахыг баталгаажуулахыг хүсэх болно.Roblox хэвийн ажиллахын тулд цэвэрлэгээг дуусгахын тулд Тийм гэснийг товшино уу.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox одоогоор ажиллаж байгаа бөгөөд өөр жишээ ажиллуулснаар үүнийг хаах болно. Та үргэлжлүүлэхдээ итгэлтэй байна уу?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox-ийн мэдэгдсэнээр нэгэн зэрэг нэгээс олон Roblox ажиллуулах нь Үйлчилгээний нөхцөлийг нь зөрчдөг. Үүний улмаас таны бүртгэлд арга хэмжээ авч болзошгүй.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Хоёр дахь Roblox эхэлсэн тул Voidstrap түүнийг хаалаа.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Нэгээс олон Roblox ажиллаж байна. Илүүг нь хаана уу.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>{0} нь хоёр дахь Roblox нээж болзошгүй тул Voidstrap эхлүүлсэнгүй.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Та эхлээд устгахаасаа өмнө Voidstrap-г суулгах ёстой.</value>
@@ -803,12 +812,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrap-г автоматаар шинэчлэх</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Одоо байгаа тоглоомоо хаах үед өөр тоглоомыг санамсаргүйгээр эхлүүлэхээс сэргийлээрэй.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Өөр Roblox жишээг эхлүүлэх үед баталгаажуулахыг сануул</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Roblox-г эхлүүлэх үед Voidstrap юу хийх ёстойг тохируулна уу.</value>

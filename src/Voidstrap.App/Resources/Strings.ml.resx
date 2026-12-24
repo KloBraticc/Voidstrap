@@ -125,8 +125,17 @@
 
 Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്ലീനപ്പ് പൂർത്തിയാക്കാൻ അതെ ക്ലിക്ക് ചെയ്യുക, അതുവഴിRoblox സാധാരണ രീതിയിൽ പ്രവർത്തിക്കുന്നു.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox നിലവിൽ പ്രവർത്തിക്കുന്നു, മറ്റൊരു സന്ദർഭം സമാരംഭിക്കുന്നത് അത് അടയ്ക്കും. സമാരംഭിക്കുന്നത് തുടരണമെന്ന് തീർച്ചയാണോ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>ഒരേ സമയം ഒന്നിലധികം Roblox പ്രവർത്തിപ്പിക്കുന്നത് അതിന്റെ ഉപയോഗ നിബന്ധനകൾ ലംഘിക്കുന്നുവെന്ന് Roblox പറയുന്നു. ഇതിന്റെ പേരിൽ നിങ്ങളുടെ അക്കൗണ്ടിനെതിരെ നടപടി ഉണ്ടായേക്കാം.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>രണ്ടാമതൊരു Roblox ആരംഭിച്ചതിനാൽ Voidstrap അത് അടച്ചു.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>ഒന്നിലധികം Roblox പ്രവർത്തിക്കുന്നു. അധികമായത് അടയ്ക്കുക.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>{0} രണ്ടാമതൊരു Roblox തുറന്നേക്കാമെന്നതിനാൽ Voidstrap അത് ആരംഭിച്ചില്ല.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>അൺഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് മുമ്പ് നിങ്ങൾ ആദ്യം Voidstrap ഇൻസ്റ്റാൾ ചെയ്യണം.</value>
@@ -803,12 +812,6 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrapയാന്ത്രികമായി അപ്ഡേറ്റ് ചെയ്യുക</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>നിങ്ങളുടെ നിലവിലുള്ള ഗെയിം അബദ്ധത്തിൽ മറ്റൊന്ന് സമാരംഭിക്കുന്നതിൽ നിന്ന് തടയുക.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>മറ്റൊരു Roblox ഇൻസ്റ്റൻസ് സമാരംഭിക്കുമ്പോൾ സ്ഥിരീകരിക്കാൻ ആവശ്യപ്പെടുക</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxസമാരംഭിക്കുമ്പോൾ Voidstrap എന്താണ് ചെയ്യേണ്ടതെന്ന് കോൺഫിഗർ ചെയ്യുക.</value>

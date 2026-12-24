@@ -129,6 +129,10 @@ public class IntegrationWatcher : IDisposable
                 App.Logger.WriteLine("IntegrationWatcher::LaunchIntegration", "Integration missing: " + integration.Name);
                 return;
             }
+            if (RobloxPlayerGuard.RefuseIntegration(integration))
+            {
+                return;
+            }
             if (integration.Delay > 0)
             {
                 await Task.Delay(Math.Min(integration.Delay, 30000), token);

@@ -125,8 +125,17 @@
 
 Windows ले तपाईंलाई अर्को प्रमाणपत्र मेटाउने पुष्टि गर्न सोध्नेछ।Roblox सामान्य रूपमा चलिरहने गरी सफा गर्नको लागि हो क्लिक गर्नुहोस्।</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox हाल चलिरहेको छ, र अर्को उदाहरण सुरु गर्दा यो बन्द हुनेछ। के तपाई साँच्चिकै लन्च जारी राख्न चाहनुहुन्छ?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox का अनुसार, एकै समयमा एकभन्दा बढी Roblox चलाउनु यसको प्रयोगका सर्तहरूको उल्लङ्घन हो। यसका लागि तपाईंको खातामा कारबाही हुन सक्छ।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>दोस्रो Roblox सुरु भएको थियो, त्यसैले Voidstrap ले त्यसलाई बन्द गरेको छ।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>एकभन्दा बढी Roblox चलिरहेका छन्। बढी भएको बन्द गर्नुहोस्।</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap ले {0} सुरु गरेन किनभने यसले दोस्रो Roblox खोल्न सक्छ।</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>स्थापना रद्द गर्नु अघि तपाईंले पहिले Voidstrap स्थापना गर्नुपर्छ।</value>
@@ -803,12 +812,6 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>स्वचालित रूपमा Voidstrapअद्यावधिक गर्नुहोस्</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>गल्तिले अर्को खेल सुरु गर्नबाट तपाइँको अवस्थित खेल बन्द हुनबाट रोक्नुहोस्।</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>अर्को Roblox उदाहरण सुरु गर्दा पुष्टि गर्न प्रोम्प्ट गर्नुहोस्</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Robloxसुरु गर्दा Voidstrap के गर्नुपर्छ कन्फिगर गर्नुहोस्।</value>

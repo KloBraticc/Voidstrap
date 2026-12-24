@@ -125,8 +125,17 @@
 
 Windows მოგთხოვთ შემდეგ დაადასტუროთ სერთიფიკატის წაშლა. დააწკაპუნეთ დიახ გასუფთავების დასასრულებლად, რათაRoblox ნორმალურად იმუშაოს.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox ამჟამად მუშაობს და სხვა ინსტანციის გაშვება დახურავს მას. დარწმუნებული ხართ, რომ გსურთ გაშვების გაგრძელება?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox-ის თანახმად, ერთდროულად ერთზე მეტი Roblox-ის გაშვება არღვევს მის გამოყენების პირობებს. ამის გამო თქვენს ანგარიშზე შეიძლება ზომები მიიღონ.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>გაეშვა მეორე Roblox, ამიტომ Voidstrap-მა დახურა ის.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>გაშვებულია ერთზე მეტი Roblox. დახურეთ ზედმეტი.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap-მა არ გაუშვა {0}, რადგან მას შეუძლია მეორე Roblox-ის გახსნა.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>ჯერ უნდა დააინსტალიროთ Voidstrap დეინსტალაციამდე.</value>
@@ -803,12 +812,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>ავტომატური განახლება Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>თავიდან აიცილეთ თქვენი არსებული თამაშის დახურვა სხვა თამაშის შემთხვევით გაშვებისგან.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>მოითხოვეთ დაადასტუროთ Roblox სხვა ინსტანციის გაშვებისას</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>დააკონფიგურირეთ რა უნდა გააკეთოს Voidstrap-მა Roblox-ის გაშვებისას.</value>

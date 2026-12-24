@@ -125,8 +125,17 @@
 
 Windows vas bo nato prosil za potrditev izbrisa potrdila. Kliknite Da, da dokončate čiščenje, tako da bo Roblox deloval normalno.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox se trenutno izvaja in zagon drugega primerka ga bo zaprl. Ali ste prepričani, da želite nadaljevati z zagonom?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox navaja, da hkratno izvajanje več kot enega Robloxa krši njegove pogoje uporabe. Vaš račun je lahko zaradi tega moderiran.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Zagnan je bil drugi Roblox, zato ga je Voidstrap zaprl.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Teče več kot en Roblox. Zaprite odvečnega.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap ni zagnal {0}, ker bi lahko odprl drugi Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Pred odstranitvijo morate najprej namestiti Voidstrap.</value>
@@ -803,12 +812,6 @@ Ali želite nadgraditi trenutno nameščeno različico?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Samodejno posodobi Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Preprečite zaprtje svoje obstoječe igre zaradi nenamernega zagona druge.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Poziv za potrditev ob zagonu drugega primerka Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Konfigurirajte, kaj naj naredi Voidstrap, ko zažene Roblox.</value>

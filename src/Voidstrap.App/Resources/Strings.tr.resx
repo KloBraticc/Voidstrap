@@ -125,8 +125,17 @@
 
 Ardından Windows sizden sertifikanın silinmesini onaylamanızı isteyecek. Temizliği tamamlamak ve Roblox'un normal şekilde çalışmaya devam etmesi için Yes'e tıklayın.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Roblox şu anda çalışıyor ve başka bir istemcinin başlatılması onu kapatacaktır. Başlatmak istediğinizden emin misiniz?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Roblox, aynı anda birden fazla Roblox çalıştırmanın Kullanım Koşullarını ihlal ettiğini belirtiyor. Hesabınıza bu nedenle yaptırım uygulanabilir.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>İkinci bir Roblox başlatıldı, bu yüzden Voidstrap onu kapattı.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Birden fazla Roblox çalışıyor. Fazla olanı kapatın.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Voidstrap, ikinci bir Roblox açabileceği için {0} uygulamasını başlatmadı.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Voidstrap'i silmek için ilk önce kurmalısınız.</value>
@@ -740,12 +749,6 @@ Yüklü sürümü yükseltmek ister misiniz?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Voidstrap'i otomatik olarak güncelle</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Mevcut oyununuzun kapanmasını önlemek için başka bir oyunun yanlışlıkla başlatılmasını engelleyin.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Başka bir Roblox istemcisi başlatılırken onay iste</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Voidstrap'ın Roblox'u başlatınca yapması gerektiğini yapılandırın.</value>

@@ -125,8 +125,17 @@
 
 Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Patohia te Ae ki te whakaoti i te horoi kia rere noa te Roblox.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>Kei te whakahaere a Roblox i tenei wa, a ka whakarewahia tetahi atu tauira ka kati. Kei te tino hiahia koe ki te whakarewa tonu?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>E kī ana a Roblox ko te whakahaere i te neke atu i te kotahi Roblox i te wā kotahi he takahi i ōna Tikanga Whakamahi. Tērā pea ka whiua tō pūkete mō tēnei.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>I whakarewahia tētahi Roblox tuarua, nā reira i katia e Voidstrap.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Neke atu i te kotahi Roblox e rere ana. Katia te mea tāpiri.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Kāore a Voidstrap i whakarewa i a {0} nā te mea ka taea e ia te huaki i tētahi Roblox tuarua.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Me whakauru tuatahi koe i te Voidstrap i mua i te tango.</value>
@@ -803,12 +812,6 @@ Kei te pirangi koe ki te whakahou i to putanga kua whakauruhia inaianei?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Whakahou aunoatia te Voidstrap</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Aukati i te katinga o to keemu o naianei mai i te whakarewa pohehe i tetahi atu.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Aki ki te whakau i te wa e whakarewa ana i tetahi atu tauira Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Whakaritea he aha te mahi a Voidstrap ina whakarewahia te Roblox.</value>

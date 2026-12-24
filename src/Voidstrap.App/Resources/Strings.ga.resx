@@ -125,8 +125,17 @@
 
 IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. Cliceáil Sea chun an glantachán a chríochnú ionas go mbeidhRoblox ag rith de ghnáth.</value>
   </data>
-  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>TáRoblox ag rith faoi láthair, agus má sheoltar cás eile dúnfar é. An bhfuil tú cinnte gur mhaith leat leanúint ar aghaidh ag seoladh?</value>
+  <data name="Bootstrapper.SecondRoblox.Terms" xml:space="preserve">
+    <value>Deir Roblox go sáraíonn sé a Théarmaí Úsáide níos mó ná Roblox amháin a rith ag an am céanna. D'fhéadfaí do chuntas a mhodhnú dá bharr.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Closed" xml:space="preserve">
+    <value>Tosaíodh an dara Roblox, mar sin dhún Voidstrap é.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.CloseExtra" xml:space="preserve">
+    <value>Tá níos mó ná Roblox amháin ag rith. Dún an ceann breise.</value>
+  </data>
+  <data name="Bootstrapper.SecondRoblox.Integration" xml:space="preserve">
+    <value>Níor thosaigh Voidstrap {0} mar d'fhéadfadh sé an dara Roblox a oscailt.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Ní mór duit Voidstrap a shuiteáil ar dtús roimh dhíshuiteáil.</value>
@@ -803,12 +812,6 @@ Ar mhaith leat do leagan suiteáilte faoi láthair a uasghrádú?</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Nuashonraigh Voidstrapgo huathoibríoch</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
-    <value>Cosc a chur ar dhúnadh do chluiche reatha ó sheoladh ceann eile de thaisme.</value>
-  </data>
-  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
-    <value>Leid le deimhniú agus tú ag seoladh sampla Roblox eile</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
     <value>Cumraigh cad ba cheart do Voidstrap a dhéanamh agus Robloxá sheoladh .</value>
