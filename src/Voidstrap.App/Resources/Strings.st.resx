@@ -8949,8 +8949,8 @@ Kenya SteamVR hona joale?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Ditheko tse {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · ho sebedisitswe R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Kakaretso e sebedisitsweng</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Theko</value>

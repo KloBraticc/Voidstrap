@@ -8955,8 +8955,8 @@ Uptime: {1}
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} سېتىۋېلىش</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} خەجلەندى</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>جەمئىي خەجلەنگەن</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>سېتىۋېلىش</value>

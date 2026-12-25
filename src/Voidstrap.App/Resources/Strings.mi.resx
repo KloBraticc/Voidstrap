@@ -8955,8 +8955,8 @@ Tāuta SteamVR ināianei?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ngā hoko</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} i whakapaua</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Tapeke kua whakapaua</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Hoko</value>

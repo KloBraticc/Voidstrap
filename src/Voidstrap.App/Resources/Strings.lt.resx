@@ -9262,8 +9262,8 @@ Veikimo laikas: {1}
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} pirkimų</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · išleista R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Iš viso išleista</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Pirkimas</value>

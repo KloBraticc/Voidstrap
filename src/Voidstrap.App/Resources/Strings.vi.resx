@@ -9261,8 +9261,8 @@ Cài đặt SteamVR ngay bây giờ?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} giao dịch mua</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · đã chi R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Tổng đã chi</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Giao dịch mua</value>

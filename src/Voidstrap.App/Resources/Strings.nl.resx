@@ -9262,8 +9262,8 @@ SteamVR nu installeren?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} aankopen</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} uitgegeven</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Totaal uitgegeven</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Aankoop</value>

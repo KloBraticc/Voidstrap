@@ -8956,8 +8956,8 @@ SteamVR elo installéieren?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} Akeef</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ausginn</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Total ausginn</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Akaf</value>

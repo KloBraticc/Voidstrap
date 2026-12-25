@@ -9260,8 +9260,8 @@ SteamVR jetzt installieren?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} Käufe</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ausgegeben</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Insgesamt ausgegeben</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Kauf</value>

@@ -4,6 +4,7 @@
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:platform="clr-namespace:Voidstrap.UI"
         xmlns:overlay="clr-namespace:Voidstrap.UI.Elements.Overlay"
+        xmlns:util="clr-namespace:Voidstrap.Utility"
         Title="{resources:Loc Ui_Session_VoidstrapSession}" Width="1060" Height="96" WindowStyle="None"
         AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
         ShowInTaskbar="False" ShowActivated="False" Topmost="True"
@@ -344,40 +345,74 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <TextBlock Text="{resources:Loc Ui_Session_Robux_PurchasesTitle}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
-                     Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-          <TextBlock x:Name="RobuxTotalText" Grid.Column="1" FontSize="12" VerticalAlignment="Center"
-                     Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        </Grid>
-        <ScrollViewer Grid.Row="1" MaxHeight="260" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-          <Grid>
-            <ItemsControl x:Name="RobuxList">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                  <Border Margin="0,0,0,6" Padding="12,8" CornerRadius="8" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-                      <StackPanel Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                        <TextBlock Text="{Binding Subtitle}" Margin="0,2,0,0" FontSize="11" TextTrimming="CharacterEllipsis"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                      </StackPanel>
-                      <TextBlock Grid.Column="1" Text="{Binding AmountText}" FontSize="13" FontWeight="SemiBold"
-                                 VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"
-                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                    </Grid>
-                  </Border>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <TextBlock x:Name="RobuxStatus" FontSize="13" TextWrapping="Wrap" Visibility="Collapsed"
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Text="{resources:Loc Ui_Session_Robux_PurchasesTitle}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock x:Name="RobuxCountText" Margin="0,2,0,0" FontSize="12" TextTrimming="CharacterEllipsis"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          </Grid>
+          </StackPanel>
+          <StackPanel x:Name="RobuxTotal" Grid.Column="1" VerticalAlignment="Center" Visibility="Collapsed">
+            <TextBlock Text="{resources:Loc Ui_Session_Robux_TotalSpent}" FontSize="12" HorizontalAlignment="Right"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,2,0,0">
+              <Path Width="15" Height="16" Stretch="Uniform" VerticalAlignment="Center" Fill="{StaticResource RobuxGoldBrush}" Data="{StaticResource RobuxGoldGeometry}" />
+              <TextBlock x:Name="RobuxTotalText" Margin="6,0,0,0" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"
+                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+        <ScrollViewer Grid.Row="1" Margin="0,0,-14,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <ItemsControl x:Name="RobuxList" Margin="-4,0,10,0" VerticalAlignment="Top">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="2" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Margin="4,0,4,8" Padding="8" CornerRadius="10" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="48" Height="48" CornerRadius="8" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                      <Grid>
+                        <Path x:Name="ItemFallback" Width="20" Height="22" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6"
+                              Fill="{StaticResource RobuxGoldBrush}" Data="{StaticResource RobuxGoldGeometry}" Visibility="Collapsed" />
+                        <Image x:Name="ItemImage" Width="48" Height="48" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"
+                               util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl}">
+                          <Image.Clip>
+                            <RectangleGeometry RadiusX="8" RadiusY="8" Rect="0,0,48,48" />
+                          </Image.Clip>
+                        </Image>
+                      </Grid>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                      <TextBlock Text="{Binding Subtitle}" Margin="0,2,0,0" FontSize="11" TextTrimming="CharacterEllipsis"
+                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,6,0" Orientation="Horizontal" VerticalAlignment="Center">
+                      <Path Width="13" Height="14" Stretch="Uniform" VerticalAlignment="Center" Fill="{StaticResource RobuxGoldBrush}" Data="{StaticResource RobuxGoldGeometry}" />
+                      <TextBlock Text="{Binding AmountText}" Margin="5,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"
+                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <DataTemplate.Triggers>
+                  <DataTrigger Binding="{Binding Source, ElementName=ItemImage}" Value="{x:Null}">
+                    <Setter TargetName="ItemFallback" Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
         </ScrollViewer>
+        <TextBlock x:Name="RobuxStatus" Grid.Row="1" FontSize="13" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Visibility="Collapsed" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
       </Grid>
     </Border>
     <Grid x:Name="DockCommands" Grid.Row="1" HorizontalAlignment="Center" Opacity="0">

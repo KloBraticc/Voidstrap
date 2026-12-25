@@ -8955,8 +8955,8 @@ Instalirati SteamVR sada?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} kupovina</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} potrošeno</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Ukupno potrošeno</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Kupovina</value>

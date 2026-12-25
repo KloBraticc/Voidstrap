@@ -8949,8 +8949,8 @@ Sakinisha SteamVR sasa?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Manunuzi {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} zimetumika</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Jumla iliyotumika</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Ununuzi</value>

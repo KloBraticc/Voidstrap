@@ -9261,8 +9261,8 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} покупок</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · витрачено R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Усього витрачено</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Покупка</value>

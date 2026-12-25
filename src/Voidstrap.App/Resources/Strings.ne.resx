@@ -8956,8 +8956,8 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} खरिदहरू</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} खर्च भयो</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>कुल खर्च</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>खरिद</value>

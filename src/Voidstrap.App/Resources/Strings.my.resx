@@ -8955,8 +8955,8 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>ဝယ်ယူမှု {0} ခု</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} သုံးစွဲထားသည်</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>စုစုပေါင်း သုံးစွဲမှု</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>ဝယ်ယူမှု</value>

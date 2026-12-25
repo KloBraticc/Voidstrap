@@ -9262,8 +9262,8 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>구매 {0}건</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} 사용</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>총 사용액</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>구매</value>

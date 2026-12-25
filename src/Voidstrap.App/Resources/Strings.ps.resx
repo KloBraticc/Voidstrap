@@ -8956,8 +8956,8 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} پېرودنې</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} مصرف شوي</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>ټول لګښت</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>پېرودنه</value>

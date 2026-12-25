@@ -9262,8 +9262,8 @@ Telepítse most az SteamVR-t?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} vásárlás</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} elköltve</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Összes költés</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Vásárlás</value>

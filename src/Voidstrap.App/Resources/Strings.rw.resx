@@ -8956,8 +8956,8 @@ Shyiramo SteamVR ubungubu?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Ibyaguzwe {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · hakoreshejwe R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Yose yakoreshejwe</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Igicuruzwa cyaguzwe</value>

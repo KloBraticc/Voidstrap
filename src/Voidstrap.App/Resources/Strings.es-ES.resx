@@ -9261,8 +9261,8 @@ Jugadores: {2}</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} compras</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} gastados</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Total gastado</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Compra</value>

@@ -8956,8 +8956,8 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} худалдан авалт</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} зарцуулсан</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Нийт зарцуулсан</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Худалдан авалт</value>

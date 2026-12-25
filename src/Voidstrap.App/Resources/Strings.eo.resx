@@ -8955,8 +8955,8 @@ Ludantoj: {2}</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} aĉetoj</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} elspezitaj</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Entute elspezita</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Aĉeto</value>

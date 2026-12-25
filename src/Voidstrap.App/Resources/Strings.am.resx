@@ -8955,8 +8955,8 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ግዢዎች</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ወጪ ተደርጓል</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>ጠቅላላ ወጪ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>ግዢ</value>

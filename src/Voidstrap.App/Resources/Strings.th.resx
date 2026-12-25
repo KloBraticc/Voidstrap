@@ -9261,8 +9261,8 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} รายการซื้อ</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · ใช้ไป R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>ใช้ไปทั้งหมด</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>การซื้อ</value>

@@ -8955,8 +8955,8 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} கொள்முதல்கள்</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} செலவிடப்பட்டது</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>மொத்தச் செலவு</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>கொள்முதல்</value>

@@ -8956,8 +8956,8 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>මිලදී ගැනීම් {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} වැය විය</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>මුළු වියදම</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>මිලදී ගැනීම</value>

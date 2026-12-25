@@ -8949,8 +8949,8 @@ Fi sori ẹrọ SteamVR bayi?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Awọn rira {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ti lo</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Àpapọ̀ tí a ná</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Rira</value>

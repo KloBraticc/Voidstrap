@@ -8669,7 +8669,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Session_Robux_None => ResourceManager.GetString("Ui.Session.Robux.None", resourceCulture);
         public static string Ui_Session_Robux_OnePurchase => ResourceManager.GetString("Ui.Session.Robux.OnePurchase", resourceCulture);
         public static string Ui_Session_Robux_PurchaseCount => ResourceManager.GetString("Ui.Session.Robux.PurchaseCount", resourceCulture);
-        public static string Ui_Session_Robux_Spent => ResourceManager.GetString("Ui.Session.Robux.Spent", resourceCulture);
+        public static string Ui_Session_Robux_TotalSpent => ResourceManager.GetString("Ui.Session.Robux.TotalSpent", resourceCulture);
         public static string Ui_Session_Robux_DefaultName => ResourceManager.GetString("Ui.Session.Robux.DefaultName", resourceCulture);
         public static string Ui_Session_Robux_DeveloperProduct => ResourceManager.GetString("Ui.Session.Robux.DeveloperProduct", resourceCulture);
         public static string Ui_Session_Robux_GamePass => ResourceManager.GetString("Ui.Session.Robux.GamePass", resourceCulture);

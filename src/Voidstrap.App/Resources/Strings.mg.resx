@@ -8950,8 +8950,8 @@ Hametraka SteamVR izao?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Fividianana {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} no lany</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Totalin'ny lany</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Fividianana</value>

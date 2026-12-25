@@ -8955,8 +8955,8 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} харид</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} сарф шуд</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Ҳамагӣ сарф шуд</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Харид</value>

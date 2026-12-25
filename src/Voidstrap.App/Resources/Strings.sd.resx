@@ -8956,8 +8956,8 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} خريداريون</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} خرچ ٿيا</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>ڪل خرچ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>خريداري</value>

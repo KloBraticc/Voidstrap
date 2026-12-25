@@ -8955,8 +8955,8 @@ Gosod SteamVR nawr?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} o bryniadau</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} wedi'i wario</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Cyfanswm a wariwyd</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Pryniant</value>

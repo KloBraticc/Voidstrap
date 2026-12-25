@@ -8950,8 +8950,8 @@ Wụnye SteamVR ugbu a?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Ịzụ {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · ejiri R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Ngụkọta ego e mefuru</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Ịzụ ahịa</value>

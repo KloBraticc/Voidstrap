@@ -8955,8 +8955,8 @@ SteamVR hozir o'rnatilsinmi?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ta xarid</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} sarflandi</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Jami sarflandi</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Xarid</value>

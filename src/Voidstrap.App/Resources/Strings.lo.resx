@@ -8956,8 +8956,8 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ການຊື້</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · ໃຊ້ຈ່າຍ R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>ໃຊ້ຈ່າຍທັງໝົດ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>ການຊື້</value>

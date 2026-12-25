@@ -8956,8 +8956,8 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ਖਰੀਦਦਾਰੀਆਂ</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ਖਰਚ ਕੀਤੇ</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>ਕੁੱਲ ਖਰਚ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>ਖਰੀਦਦਾਰੀ</value>

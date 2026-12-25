@@ -8956,8 +8956,8 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ખરીદીઓ</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ખર્ચ્યા</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>કુલ ખર્ચ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>ખરીદી</value>

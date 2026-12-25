@@ -9261,8 +9261,8 @@ SteamVR şimdi kurulsun mu?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} satın alma</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} harcandı</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Toplam harcama</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Satın alma</value>
