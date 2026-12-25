@@ -151,7 +151,10 @@ namespace Voidstrap.Utility
             long now = Environment.TickCount64;
             bool foreground = IsAppForeground();
             if (foreground)
+            {
                 _lastForegroundTicks = now;
+                EnsureActive();
+            }
             bool gameplay = Volatile.Read(ref _gameplayActive) != 0;
             if (!gameplay)
                 _trimmedForGameplay = false;

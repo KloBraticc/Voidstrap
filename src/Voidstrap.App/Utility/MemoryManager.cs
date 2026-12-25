@@ -50,9 +50,6 @@ namespace Voidstrap.Utility
             public uint MemoryPriority;
         }
 
-        private const uint PROCESS_MODE_BACKGROUND_BEGIN = 1048576u;
-        private const uint PROCESS_MODE_BACKGROUND_END = 2097152u;
-
         private const uint BELOW_NORMAL_PRIORITY_CLASS = 0x4000u;
         private const uint NORMAL_PRIORITY_CLASS = 0x20u;
 
@@ -72,7 +69,6 @@ namespace Voidstrap.Utility
         private static readonly object _sync = new();
         private static readonly object _speedSync = new();
         private static volatile MemoryTier _currentTier = MemoryTier.Active;
-        private static bool _bgModeSet;
 
         private static CancellationTokenSource? _escalationCts;
         private static CancellationTokenSource? _loopCts;
@@ -153,7 +149,6 @@ namespace Voidstrap.Utility
             {
                 SetEfficiencyMode(false);
                 SetLowMemoryPriority(false);
-                EndBackgroundMode();
                 SetLowPriority(false);
             }
         }
@@ -177,7 +172,6 @@ namespace Voidstrap.Utility
             CancelEscalation();
             lock (_speedSync)
             {
-                EndBackgroundMode();
                 bool quiet = Volatile.Read(ref _overlayActive) == 0;
                 SetLowPriority(quiet);
                 SetLowMemoryPriority(quiet);
@@ -262,7 +256,7 @@ namespace Voidstrap.Utility
                 case MemoryTier.Medium:
                     TryTrimImageCache(Platform.IsLinux ? 2L * 1024 * 1024 : 6L * 1024 * 1024);
                     GC.Collect(2, GCCollectionMode.Optimized, blocking: false);
-                    BeginBackgroundMode();
+                    EnterBackgroundSpeed();
                     break;
 
                 case MemoryTier.Deep:
@@ -276,7 +270,7 @@ namespace Voidstrap.Utility
                                 Voidstrap.UI.LinuxWindowMemory.CompactAfterBackground();
                         });
                     }
-                    BeginBackgroundMode();
+                    EnterBackgroundSpeed();
                     break;
             }
         }
@@ -292,31 +286,30 @@ namespace Voidstrap.Utility
             }
         }
 
-        private static void BeginBackgroundMode()
+        private static void EnterBackgroundSpeed()
         {
             lock (_speedSync)
             {
                 if (
-                    _bgModeSet
-                    || !Platform.IsWindows
+                    Volatile.Read(ref _windowActive) != 0
                     || Volatile.Read(ref _gameplayActive) != 0
                     || Volatile.Read(ref _overlayActive) != 0
                 )
                     return;
-                try
-                {
-                    using Process self = Process.GetCurrentProcess();
-                    _bgModeSet = SetPriorityClass(self.Handle, PROCESS_MODE_BACKGROUND_BEGIN);
-                }
-                catch
-                {
-                }
+                SetLowPriority(true);
+                SetEfficiencyMode(true);
             }
+        }
+
+        private static void EnsureActive()
+        {
+            if (_currentTier != MemoryTier.Active || _efficiencyModeSet || _lowPrioritySet || _lowMemoryPrioritySet)
+                SetActive();
         }
 
         private static void SetLowPriority(bool enabled)
         {
-            if (_lowPrioritySet == enabled || !Platform.IsWindows || _bgModeSet)
+            if (_lowPrioritySet == enabled || !Platform.IsWindows)
                 return;
             try
             {
@@ -395,23 +388,6 @@ namespace Voidstrap.Utility
             }
         }
 
-        private static void EndBackgroundMode()
-        {
-            if (!_bgModeSet || !Platform.IsWindows)
-                return;
-            try
-            {
-                using Process self = Process.GetCurrentProcess();
-                if (SetPriorityClass(self.Handle, PROCESS_MODE_BACKGROUND_END))
-                {
-                    _bgModeSet = false;
-                }
-            }
-            catch
-            {
-            }
-        }
-
         private static void CancelEscalation()
         {
             CancellationTokenSource? cts;
@@ -442,8 +418,7 @@ namespace Voidstrap.Utility
                 {
                     if (IsAppForeground())
                     {
-                        if (_currentTier != MemoryTier.Active || _bgModeSet || _efficiencyModeSet || _lowPrioritySet || _lowMemoryPrioritySet)
-                            SetActive();
+                        EnsureActive();
                     }
                     else if (gameplay)
                     {
