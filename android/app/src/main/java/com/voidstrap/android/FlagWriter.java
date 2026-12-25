@@ -147,7 +147,7 @@ public final class FlagWriter {
 
     public static int remove(Context c, Mode mode, boolean stopRoblox) {
         String pkgs = stopRoblox ? Targets.GLOBAL + " " + Targets.VN : "";
-        return run(mode, script("removeScript", "pkg", pkgs, "restore", RESTORE_REFRESH), 60);
+        return run(mode, RenderScale.RESET + script("removeScript", "pkg", pkgs, "restore", RESTORE_REFRESH), 60);
     }
 
     public static boolean removedFromRoblox(Context c) {

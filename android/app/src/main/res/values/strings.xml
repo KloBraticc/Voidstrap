@@ -574,7 +574,9 @@
     <string name="presets_section_network">Network</string>
     <string name="presets_section_debug">Debug</string>
     <string name="presets_resolution">Render resolution</string>
-    <string name="presets_resolution_short">Fixed resolution Roblox renders at</string>
+    <string name="presets_resolution_short">Lower is faster. Android stretches the picture to fill the screen.</string>
+    <string name="presets_resolution_automatic">Automatic</string>
+    <string name="presets_resolution_failed">This device did not accept the render resolution.</string>
     <string name="presets_shadows">Disable shadows</string>
     <string name="presets_shadows_short">Turns off Roblox shadows</string>
     <string name="presets_remove_grass">Remove grass</string>
@@ -596,18 +598,6 @@
     <string name="presets_ping">Ping breakdown</string>
     <string name="presets_ping_short">Prints ping details to the Roblox console</string>
     <string name="presets_off">Off</string>
-    <string-array name="presets_resolution">
-        <item>Automatic</item>
-        <item>144p</item>
-        <item>240p</item>
-        <item>360p</item>
-        <item>480p</item>
-        <item>720p</item>
-        <item>1080p</item>
-        <item>1440p</item>
-        <item>2160p</item>
-        <item>4320p</item>
-    </string-array>
     <string-array name="settings_themes">
         <item>@string/settings_theme_system</item>
         <item>@string/settings_theme_dark</item>

@@ -37,11 +37,14 @@ public final class Launcher {
         boolean removed = FlagWriter.removedFromRoblox(app);
         String flags = removed ? "{}" : store.flags.active().valuesJson().toString();
         boolean unlocked = !removed && FlagPresets.targetFps(store.flags.active().values) > 60;
+        String renderScale = removed ? "" : RenderScale.ratio(app, store.flags.active().values);
         busy = true;
         store.work.execute(() -> {
             try {
                 Helper.ensureRunning(app);
-                int flagIssue = FlagWriter.syncForLaunch(app, pkg, flags, unlocked);
+                int flagSync = FlagWriter.syncForLaunch(app, pkg, flags, unlocked);
+                int scaleSync = RenderScale.sync(app, pkg, renderScale, true);
+                int flagIssue = flagSync != 0 ? flagSync : scaleSync;
                 boolean mods = ModEngine.syncForLaunch(app, pkg);
                 if (flagIssue != 0) ModLog.add("launch flags sync reported issue for " + pkg);
                 if (!mods) ModLog.add("launch mods sync failed for " + pkg);

@@ -45,8 +45,6 @@ public final class FlagPresets {
     private static final long[] FPS_VALUES = {0, 30, 60, 90, 120, 144, 165, 240, 360, 480, 9999};
     private static final long[] MSAA_VALUES = {0, 1, 2, 4, 8};
     private static final String[] SHADOWS = {"DFFlagDebugPauseVoxelizer", "FIntRenderShadowmapBias"};
-    private static final String RESOLUTION = "DFIntDebugDynamicRenderKiloPixels";
-    private static final int[] RESOLUTIONS = {0, 144, 240, 360, 480, 720, 1080, 1440, 2160, 4320};
     private static final String BLUR = "FIntRobloxGuiBlurIntensity";
     private static final String HIDE_GUI_GROUP = "DFIntCanHideGuiGroupId";
     private static final String HIDE_GUI_TOGGLES = "FFlagUserShowGuiHideToggles";
@@ -66,7 +64,7 @@ public final class FlagPresets {
 
     static {
         java.util.Collections.addAll(KEYS, GRASS_MOTION, FRM, SKY, MSAA, MSAA_OPTIONAL, TEXTURE, TEXTURE_ON, DPI, GRASS_MIN, GRASS_MAX,
-                VULKAN, OPENGL, D3D11, NO_D3D11, TARGET_FPS, VSYNC, LIMIT_240, SHOW_FPS, RESOLUTION, BLUR, HIDE_GUI_GROUP,
+                VULKAN, OPENGL, D3D11, NO_D3D11, TARGET_FPS, VSYNC, LIMIT_240, SHOW_FPS, RenderScale.KEY, BLUR, HIDE_GUI_GROUP,
                 HIDE_GUI_TOGGLES, FONT_PADDING, MTU, FLAG_STATE, PING);
         java.util.Collections.addAll(KEYS, LOD);
         java.util.Collections.addAll(KEYS, SHADOWS);
@@ -191,10 +189,7 @@ public final class FlagPresets {
             commit.run();
         });
 
-        choice(graphics, R.string.presets_resolution, R.string.presets_resolution_short, labels(R.array.presets_resolution), resolutionIndex(), null, i -> {
-            put(RESOLUTION, i == 0 ? null : (Object) kiloPixels(RESOLUTIONS[i]));
-            commit.run();
-        });
+        resolution(graphics);
         toggle(graphics, R.string.presets_shadows, R.string.presets_shadows_short, on(SHADOWS[0]) && values().containsKey(SHADOWS[1]), checked -> {
             put(SHADOWS[0], checked ? Boolean.TRUE : null);
             put(SHADOWS[1], checked ? (Object) (-1L) : null);
@@ -360,17 +355,21 @@ public final class FlagPresets {
         return box;
     }
 
-    private static long kiloPixels(int height) {
-        long width = Math.round(height * 16.0 / 9.0);
-        return width * height / 1000;
-    }
-
-    private int resolutionIndex() {
-        long kp = num(RESOLUTION, -1);
-        if (kp <= 0) return 0;
-        int best = 1;
-        for (int i = 1; i < RESOLUTIONS.length; i++) if (Math.abs(kiloPixels(RESOLUTIONS[i]) - kp) < Math.abs(kiloPixels(RESOLUTIONS[best]) - kp)) best = i;
-        return best;
+    private void resolution(LinearLayout parent) {
+        int[] heights = RenderScale.heights(a);
+        if (heights.length == 0) return;
+        int current = RenderScale.height(a, values());
+        int selected = 0;
+        String[] shown = new String[heights.length + 1];
+        shown[0] = a.getString(R.string.presets_resolution_automatic);
+        for (int i = 0; i < heights.length; i++) {
+            shown[i + 1] = heights[i] + "p";
+            if (heights[i] == current) selected = i + 1;
+        }
+        choice(parent, R.string.presets_resolution, R.string.presets_resolution_short, shown, selected, null, i -> {
+            put(RenderScale.KEY, i == 0 ? null : (Object) RenderScale.kiloPixels(heights[i - 1]));
+            commit.run();
+        });
     }
 
     private interface ValueChange {

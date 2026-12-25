@@ -20,6 +20,7 @@ public final class HelperServer {
             + "[ -e " + FlagWriter.REFRESH_BACKUP + " ] && K=1\n"
             + "[ \"$(getprop " + FlagWriter.GAME_FPS_CAP + ")\" = true ] && K=1\n"
             + FlagWriter.RESTORE_REFRESH
+            + RenderScale.RESET
             + "setprop " + FlagWriter.GAME_FPS_CAP + " false\n"
             + "NS=''\n"
             + "if nsenter -t 1 -m -- true 2>/dev/null; then NS='nsenter -t 1 -m --'; fi\n"

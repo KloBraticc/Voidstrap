@@ -270,6 +270,7 @@ public class MainActivity extends AppCompatActivity {
         int flagCount = values.length();
         String json = values.toString();
         boolean flagsRemoved = FlagWriter.removedFromRoblox(app);
+        String renderScale = flagsRemoved ? "" : RenderScale.ratio(app, store.flags.active().values);
         store.work.execute(() -> {
             boolean wantMods = ModEngine.enabled(app) && ModEngine.hasMods(app);
             Helper.ensureRunning(app);
@@ -291,6 +292,7 @@ public class MainActivity extends AppCompatActivity {
                     flagsFailed = true;
                 }
             }
+            if (RenderScale.sync(app, pkg, renderScale, false) != 0) flagsFailed = true;
             ModEngine.Result modResult = null;
             boolean noRootForMods = false;
             if (FlagWriter.rootMode(app) == FlagWriter.Mode.NONE) {
