@@ -518,6 +518,39 @@ internal static class Paths
 
     private const string DataFormatVersion = "1.1.0.6";
 
+    private static readonly string[] OwnedFiles =
+    [
+        "State.json",
+        "AppSettings.json",
+        "DownloadStats.json",
+        "RobloxState.json",
+        "ServerHistory.json",
+        "PlayTimeStore.json",
+        "PlaySessions.json",
+        "BackgroundSettings.json",
+        "ModManifest.txt",
+    ];
+
+    private static readonly string[] LegacyEntries =
+    [
+        .. OwnedFiles,
+        "Config",
+        "Data",
+        "Cache",
+        "Backups",
+        "Themes",
+        "CustomThemes",
+        "SavedBackups",
+        "Media",
+        "Extensions",
+        "Logs",
+        "Downloads",
+        "Integrations",
+        "Modifications",
+        "VoidstrapMods",
+        "AppMods",
+    ];
+
     private static string VersionStampPath => Path.Combine(Config, ".version");
 
     private static string CurrentVersion => typeof(Paths).Assembly.GetName().Version?.ToString() ?? DataFormatVersion;
@@ -536,10 +569,9 @@ internal static class Paths
             return false;
         }
 
-        string? stamp = ReadVersionStamp();
-        if (stamp != null)
+        if (File.Exists(VersionStampPath))
         {
-            return IsBelowDataFormat(stamp);
+            return IsBelowDataFormat(ReadVersionStamp());
         }
 
         if (File.Exists(Path.Combine(Config, ".legacy-layout-reset-v1")))
@@ -547,12 +579,7 @@ internal static class Paths
             return false;
         }
 
-        if (IsBelowDataFormat(ReadApplicationVersion()))
-        {
-            return true;
-        }
-
-        return HasInstalledContent();
+        return IsBelowDataFormat(ReadApplicationVersion()) || File.Exists(Path.Combine(Base, "AppSettings.json"));
     }
 
     private static string? ReadVersionStamp()
@@ -577,24 +604,6 @@ internal static class Paths
         {
             return null;
         }
-    }
-
-    private static bool HasInstalledContent()
-    {
-        try
-        {
-            string applicationName = Path.GetFileName(Application);
-            foreach (string entry in Directory.EnumerateFileSystemEntries(Base))
-            {
-                string name = Path.GetFileName(entry);
-                if (name.Length > 0 && !string.Equals(name, applicationName, PathComparison))
-                {
-                    return true;
-                }
-            }
-        }
-        catch { }
-        return false;
     }
 
     private static void WriteVersionStamp()
@@ -647,206 +656,40 @@ internal static class Paths
             return;
         }
 
-        if (!Directory.Exists(root))
+        string backup = Path.Combine(root, "LegacyBackup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture));
+        App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Legacy install detected, moving its data to " + backup);
+        int moved = 0;
+        foreach (string name in LegacyEntries)
         {
-            return;
-        }
-
-        App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Legacy install detected, clearing it for a fresh install: " + root);
-
-        string keep = "";
-        try
-        {
-            keep = Path.GetFullPath(Application);
-        }
-        catch { }
-
-        string running = "";
-        try
-        {
-            running = string.IsNullOrWhiteSpace(Process) ? "" : Path.GetFullPath(Process);
-        }
-        catch { }
-
-        int removed = ClearDirectoryContents(root, keep, running);
-        App.Logger?.WriteLine("Paths::ResetLegacyInstall", $"Removed {removed} entries from {root}");
-        ResetLegacyUserData(root);
-    }
-
-    private static int ClearDirectoryContents(string root, string keep, string running)
-    {
-        int removed = 0;
-        foreach (string entry in SafeEntries(root))
-        {
-            string full;
+            string source = Path.Combine(root, name);
+            string target = Path.Combine(backup, name);
             try
             {
-                full = Path.GetFullPath(entry);
-            }
-            catch
-            {
-                continue;
-            }
-
-            if (
-                (keep.Length > 0 && string.Equals(full, keep, PathComparison))
-                || (running.Length > 0 && string.Equals(full, running, PathComparison))
-            )
-            {
-                continue;
-            }
-
-            if (Directory.Exists(full) && (ContainsPath(full, keep) || ContainsPath(full, running)))
-            {
-                removed += ClearDirectoryContents(full, keep, running);
-                continue;
-            }
-
-            if (TryRemove(full))
-            {
-                removed++;
-            }
-        }
-        return removed;
-    }
-
-    private static void ResetLegacyUserData(string root)
-    {
-        string userData;
-        try
-        {
-            userData = Path.GetFullPath(Path.Combine(LocalAppData, "Voidstrap"))
-                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        }
-        catch
-        {
-            return;
-        }
-
-        if (!string.Equals(userData, root, PathComparison) && Directory.Exists(userData))
-        {
-            int removed = ClearDirectoryContents(userData, "", "");
-            App.Logger?.WriteLine("Paths::ResetLegacyInstall", $"Removed {removed} entries from {userData}");
-        }
-
-        RemoveLegacyDocumentsData();
-
-        try
-        {
-            Directory.CreateDirectory(userData);
-            WriteMigrationMarker(Path.Combine(userData, ".legacy-documents-migrated-v1"));
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Could not seal the documents migration marker: " + ex.Message);
-        }
-    }
-
-    private static void RemoveLegacyDocumentsData()
-    {
-        try
-        {
-            string documents = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
-            if (string.IsNullOrWhiteSpace(documents))
-            {
-                return;
-            }
-
-            string documentsRoot = Path.GetFullPath(documents).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            string legacy = Path.GetFullPath(Path.Combine(documentsRoot, "Voidstrap"))
-                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-
-            if (!string.Equals(Path.GetDirectoryName(legacy), documentsRoot, PathComparison) || !Directory.Exists(legacy))
-            {
-                return;
-            }
-
-            if (new DirectoryInfo(legacy).LinkTarget != null)
-            {
-                App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Leaving the linked legacy documents folder alone: " + legacy);
-                return;
-            }
-
-            int removed = 0;
-            bool keptLibrary = false;
-            foreach (string entry in SafeEntries(legacy))
-            {
-                if (
-                    string.Equals(Path.GetFileName(Path.TrimEndingDirectorySeparator(entry)), "Library", StringComparison.OrdinalIgnoreCase)
-                )
+                if (File.Exists(source))
                 {
-                    keptLibrary = true;
-                    continue;
+                    Directory.CreateDirectory(backup);
+                    File.Move(source, target);
+                    moved++;
                 }
-
-                if (TryRemove(entry))
+                else if (Directory.Exists(source))
                 {
-                    removed++;
+                    Directory.CreateDirectory(backup);
+                    Directory.Move(source, target);
+                    moved++;
                 }
             }
-
-            if (!keptLibrary)
+            catch (Exception ex)
             {
-                TryRemove(legacy);
-            }
-
-            App.Logger?.WriteLine("Paths::ResetLegacyInstall", $"Cleared the legacy documents data at {legacy} ({removed} removed)");
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Could not remove the legacy documents data: " + ex.Message);
-        }
-    }
-
-    private static string[] SafeEntries(string root)
-    {
-        try
-        {
-            return Directory.GetFileSystemEntries(root);
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Could not list " + root + ": " + ex.Message);
-            return [];
-        }
-    }
-
-    private static bool ContainsPath(string directory, string path)
-    {
-        if (path.Length == 0)
-            return false;
-        string prefix = directory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        return path.StartsWith(prefix, PathComparison);
-    }
-
-    private static bool TryRemove(string path)
-    {
-        try
-        {
-            if (Directory.Exists(path))
-            {
-                DirectoryInfo info = new(path);
-                if (info.LinkTarget != null)
-                {
-                    info.Delete();
-                    return true;
-                }
-                ClearReadOnly(path);
-                Directory.Delete(path, recursive: true);
-                return true;
-            }
-            if (File.Exists(path))
-            {
-                File.SetAttributes(path, FileAttributes.Normal);
-                File.Delete(path);
-                return true;
+                App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Could not move " + source + ": " + ex.Message);
             }
         }
-        catch (Exception ex)
+        App.Logger?.WriteLine("Paths::ResetLegacyInstall", $"Moved {moved} entries, nothing was deleted");
+
+        string userData = Path.GetFullPath(Path.Combine(LocalAppData, "Voidstrap")).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        if (string.Equals(userData, root, PathComparison))
         {
-            App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Could not remove " + path + ": " + ex.Message);
+            WriteMigrationMarker(Path.Combine(root, ".legacy-documents-migrated-v1"));
         }
-        return false;
     }
 
     public static void ResetUserData()
@@ -891,20 +734,7 @@ internal static class Paths
             DeleteOwnedDirectory(directory, basePath);
         }
 
-        string[] files =
-        [
-            "State.json",
-            "AppSettings.json",
-            "DownloadStats.json",
-            "RobloxState.json",
-            "ServerHistory.json",
-            "PlayTimeStore.json",
-            "PlaySessions.json",
-            "BackgroundSettings.json",
-            "ModManifest.txt",
-        ];
-
-        foreach (string fileName in files)
+        foreach (string fileName in OwnedFiles)
         {
             string path = Path.Combine(basePath, fileName);
             if (File.Exists(path))
