@@ -40,8 +40,8 @@ public final class FlagSettingsFragment extends Page {
         Flags.Profile p = store.flags.active();
         p.updated = System.currentTimeMillis();
         store.saveFlags();
-        FlagWriter.setRemovedFromRoblox(requireContext(), false);
         shown = signature();
+        FlagWriter.setRemovedFromRoblox(requireContext(), false);
         store.changed();
     }
 
