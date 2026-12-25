@@ -19,6 +19,37 @@
           <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_TASXOptimization}" Description="{resources:Loc Ui_Bootstrapper_FullSpeedWhileRobloxIsFocused}" Visibility="{x:Static platform:PlatformFeatureVisibility.TasxOptimization}">
             <ui:ToggleSwitch IsChecked="{Binding TasxOptimization, Mode=TwoWay}" />
           </controls:OptionControl>
+          <ui:CardExpander Margin="0,8,0,0" Icon="Broom24" IsExpanded="False">
+            <HeaderedContentControl.Header>
+              <StackPanel>
+                <TextBlock FontSize="14" Text="{resources:Loc Ui_Bootstrapper_Cleaner}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Bootstrapper_VoidstrapWillRemoveOldDataTo}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+              </StackPanel>
+            </HeaderedContentControl.Header>
+            <StackPanel>
+              <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/launching/#saving-disk-space" Header="{resources:Loc Ui_Bootstrapper_WhenShouldTheFilesGetDeleted}" Description="{resources:Loc Ui_Bootstrapper_FilesOlderThanTheSetAmount}">
+                <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding CleanerOptions, Mode=OneTime}" SelectedItem="{Binding CleanerOption, Mode=TwoWay}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ComboBox>
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_Cache}" Description="{resources:Loc Ui_Bootstrapper_WhenShouldTheSetAmountBe}">
+                <ui:ToggleSwitch IsChecked="{Binding CleanerCache, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_Logs}" Description="{resources:Loc Ui_Bootstrapper_OldLogFilesWillBeDeleted}">
+                <ui:ToggleSwitch IsChecked="{Binding CleanerLogs, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_VoidstrapLogs}" Description="{resources:Loc Ui_Bootstrapper_VoidstrapLogsWillBeDeleted}">
+                <ui:ToggleSwitch IsChecked="{Binding CleanerVoidstrap, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_CleanRobloxCache}" Description="{resources:Loc Ui_Bootstrapper_DeletesAllFilesInRobloxS}" Visibility="{Binding CleanRobloxCacheVisibility, Mode=OneWay}">
+                <ui:Button Icon="Delete48" Content="{resources:Loc Ui_Bootstrapper_Clean}" Appearance="Danger" Command="{Binding CleanRobloxCacheCommand}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </ui:CardExpander>
           <ui:CardAction Margin="0,8,0,0" MinHeight="78" Icon="Wrench24" Click="OpenAdvancedGeneral_Click">
             <StackPanel>
               <TextBlock FontSize="14" Text="{resources:Loc Ui_Bootstrapper_AdvancedGeneral}" FontWeight="Medium" />
