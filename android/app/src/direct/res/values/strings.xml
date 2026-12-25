@@ -2,7 +2,6 @@
 <resources>
     <string name="nav_smart">Matchmaker</string>
     <string name="matchmaker_title">Voidstrap Matchmaker</string>
-    <string name="matchmaker_subtitle">Picks the closest Roblox server for you when you join a game from Voidstrap.</string>
     <string name="matchmaker_open_body">Smart Join and server regions</string>
     <string name="matchmaker_finding">Finding the closest server…</string>
     <string name="matchmaker_joining">Joining %1$s, about %2$dms</string>
@@ -126,4 +125,6 @@
     <string name="update_error_generic">The install did not finish</string>
     <string name="update_error_no_prompt">The device did not offer the install screen</string>
     <string name="update_error_check">Could not check for updates. Check your connection and try again</string>
+    <string name="matchmaker_advanced_show">Show advanced options</string>
+    <string name="matchmaker_advanced_hide">Hide advanced options</string>
 </resources>

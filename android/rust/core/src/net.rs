@@ -52,9 +52,13 @@ impl Client {
     }
 
     pub fn cached_json(&self, cache: &Path, url: &str, max_age_ms: i64) -> Option<Value> {
+        self.cached_json_as(cache, url, url, max_age_ms)
+    }
+
+    pub fn cached_json_as(&self, cache: &Path, key: &str, url: &str, max_age_ms: i64) -> Option<Value> {
         let dir = cache.join("feeds");
         let _ = std::fs::create_dir_all(&dir);
-        let f: PathBuf = dir.join(format!("{}.json", sha1_hex(url.as_bytes())));
+        let f: PathBuf = dir.join(format!("{}.json", sha1_hex(key.as_bytes())));
         let read = |f: &Path| -> Option<Value> { serde_json::from_slice::<Value>(&std::fs::read(f).ok()?).ok().filter(Value::is_object) };
         let fresh = std::fs::metadata(&f)
             .ok()
@@ -67,7 +71,7 @@ impl Client {
         match self.get(url, 1024 * 1024) {
             Some(data) => match serde_json::from_slice::<Value>(&data).ok().filter(Value::is_object) {
                 Some(v) => {
-                    let tmp = dir.join(format!("{}.{}.tmp", sha1_hex(url.as_bytes()), crate::java::now_nanos()));
+                    let tmp = dir.join(format!("{}.{}.tmp", sha1_hex(key.as_bytes()), crate::java::now_nanos()));
                     if std::fs::write(&tmp, &data).and_then(|_| std::fs::rename(&tmp, &f)).is_err() {
                         let _ = std::fs::remove_file(&tmp);
                     }

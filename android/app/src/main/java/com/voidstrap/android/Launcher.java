@@ -38,9 +38,11 @@ public final class Launcher {
         String flags = removed ? "{}" : store.flags.active().valuesJson().toString();
         boolean unlocked = !removed && FlagPresets.targetFps(store.flags.active().values) > 60;
         String renderScale = removed ? "" : RenderScale.ratio(app, store.flags.active().values);
+        String pendingFlags = Pending.flags(app);
         busy = true;
         store.work.execute(() -> {
             try {
+                String pending = Pending.state(app, pendingFlags);
                 Helper.ensureRunning(app);
                 int flagSync = FlagWriter.syncForLaunch(app, pkg, flags, unlocked);
                 int scaleSync = RenderScale.sync(app, pkg, renderScale, true);
@@ -48,6 +50,7 @@ public final class Launcher {
                 boolean mods = ModEngine.syncForLaunch(app, pkg);
                 if (flagIssue != 0) ModLog.add("launch flags sync reported issue for " + pkg);
                 if (!mods) ModLog.add("launch mods sync failed for " + pkg);
+                if (flagIssue == 0 && mods) Pending.mark(app, pending);
                 boolean track = Integrations.on(store, Integrations.TRACKING) && ActivityService.available(app);
                 Deeplink target = SmartJoin.rewrite(app, destination);
                 store.main.post(() -> {

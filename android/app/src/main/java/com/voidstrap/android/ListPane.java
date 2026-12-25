@@ -8,19 +8,26 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class ListPane extends RecyclerView {
     private final Scrollbar bar;
+    private final Width width;
 
     public ListPane(Context context) {
         this(context, null);
     }
 
     public ListPane(Context context, AttributeSet attrs) {
-        super(context, attrs);
-        bar = Scrollbar.attach(this, offset -> scrollBy(0, offset - computeVerticalScrollOffset()));
+        this(context, attrs, androidx.recyclerview.R.attr.recyclerViewStyle);
     }
 
     public ListPane(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         bar = Scrollbar.attach(this, offset -> scrollBy(0, offset - computeVerticalScrollOffset()));
+        width = new Width(this, attrs);
+    }
+
+    @Override
+    protected void onMeasure(int widthSpec, int heightSpec) {
+        if (width != null) width.fit(widthSpec);
+        super.onMeasure(widthSpec, heightSpec);
     }
 
     @Override

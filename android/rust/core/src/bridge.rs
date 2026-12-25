@@ -168,7 +168,12 @@ fn feed_call(op: &str, a: &Value) -> Result<Value, Error> {
         }
         "news" => v(feed::news(&client, &cache, n(a, "latest").max(0) as usize).ok_or_else(missing)?),
         "catalog" => v(feed::catalog(&client, &cache).ok_or_else(missing)?),
-        "cards" => v(feed::cards(&client, &cache, &list("cards"))),
+        "charts" => {
+            let played: Vec<i64> = list("played").iter().filter_map(Value::as_i64).collect();
+            feed::charts(&client, &cache, &played, n(a, "limit").clamp(1, 40) as usize).ok_or_else(missing)?
+        }
+        "find" => v(feed::find(&client, &cache, &s(a, "query")).ok_or_else(missing)?),
+        "month" => feed::month(&client, &cache, java::opt_bool(a, "fresh", false)).ok_or_else(missing)?,
         "meta" => v(feed::meta(&client, n(a, "place"))),
         "game" => feed::game(&client, n(a, "place"), n(a, "universe"), &s(a, "address"), java::opt_bool(a, "location", false)),
         "cardTitle" => v(feed::card_title(&s(a, "title"))),

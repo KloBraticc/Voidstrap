@@ -43,7 +43,14 @@ final class LibraryData {
                     "updated", updated, "likePercent", likePercent);
         }
 
+        static Game from(JSONObject o) {
+            Game g = new Game();
+            g.apply(o);
+            return g;
+        }
+
         void apply(JSONObject o) {
+            placeId = o.optLong("placeId", placeId);
             universeId = o.optLong("universeId");
             name = o.optString("name");
             iconUrl = Core.opt(o, "iconUrl");
@@ -123,6 +130,16 @@ final class LibraryData {
             for (int i = 0; i < games.size() && i < out.size(); i++) games.get(i).apply(out.get(i));
         } catch (IOException ignored) {
         }
+    }
+
+    static List<Game> find(Context c, String query) {
+        List<Game> found = new ArrayList<>();
+        try {
+            for (JSONObject o : Core.objects(Core.value("feed.find", Core.feed(c, "query", query)))) found.add(Game.from(o));
+        } catch (IOException e) {
+            return null;
+        }
+        return found;
     }
 
     static List<Event> events(Context c, List<Game> games) {

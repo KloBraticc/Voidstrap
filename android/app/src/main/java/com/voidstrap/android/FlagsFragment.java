@@ -9,7 +9,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -30,12 +29,9 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -159,6 +155,7 @@ public final class FlagsFragment extends Page {
         empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
         empty.setText(p.values.isEmpty() ? R.string.flags_empty : query.isEmpty() ? R.string.flags_presets_hidden : R.string.flags_no_match);
         deleteSelected.setVisibility(selected.isEmpty() ? View.GONE : View.VISIBLE);
+        requireView().findViewById(R.id.add).setVisibility(selected.isEmpty() ? View.VISIBLE : View.GONE);
         clearSelection.setEnabled(!selected.isEmpty());
     }
 

@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.slider.Slider;
 
@@ -81,7 +82,7 @@ public final class FlagPresets {
     private final Store store;
     private final Runnable commit;
     private final LinearLayout root;
-    private int profile;
+    private int section;
 
     public FlagPresets(AppCompatActivity a, Store store, Runnable commit) {
         this.a = a;
@@ -158,46 +159,117 @@ public final class FlagPresets {
         return a.getResources().getStringArray(array);
     }
 
-    public void build() {
-        root.removeAllViews();
+    void show(int section) {
+        this.section = section;
+        build();
+    }
 
-        LinearLayout graphics = section(R.string.presets_section_graphics);
+    void build() {
+        root.removeAllViews();
+        MaterialCardView card = new MaterialCardView(a);
+        LinearLayout body = new LinearLayout(a);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 4));
+        card.addView(body);
+        root.addView(card);
+        switch (section) {
+            case FlagSettingsFragment.GRAPHICS:
+                texture(body);
+                resolution(body);
+                smoothing(body);
+                quality(body);
+                shadows(body);
+                graySky(body);
+                renderer(body);
+                dpi(body);
+                break;
+            case FlagSettingsFragment.PERFORMANCE:
+                fpsLimit(body);
+                showFps(body);
+                lagSpikes(body);
+                fastLoad(body);
+                break;
+            case FlagSettingsFragment.WORLD:
+                mesh(body);
+                removeGrass(body);
+                grassMotion(body);
+                grassDistance(body);
+                break;
+            case FlagSettingsFragment.INTERFACE:
+                blur(body);
+                fontSize(body);
+                hideGui(body);
+                break;
+            case FlagSettingsFragment.ADVANCED:
+                mtu(body);
+                flagState(body);
+                ping(body);
+                allowlistRow(body);
+                break;
+            default:
+                recommended(body);
+                fpsLimit(body);
+                showFps(body);
+                resolution(body);
+                texture(body);
+                shadows(body);
+                graySky(body);
+                removeGrass(body);
+                break;
+        }
+    }
+
+    private void texture(LinearLayout parent) {
         long texture = num(TEXTURE, -1);
-        choice(graphics, R.string.presets_texture, R.string.presets_texture_short, labels(R.array.presets_texture), !values().containsKey(TEXTURE) ? 0 : texture >= 0 && texture <= 3 ? (int) texture + 1 : -1, TEXTURE, i -> {
+        choice(parent, R.string.presets_texture, R.string.presets_texture_short, labels(R.array.presets_texture), !values().containsKey(TEXTURE) ? 0 : texture >= 0 && texture <= 3 ? (int) texture + 1 : -1, TEXTURE, i -> {
             put(TEXTURE, i == 0 ? null : (Object) (long) (i - 1));
             put(TEXTURE_ON, i == 0 ? null : Boolean.TRUE);
             commit.run();
         });
-        choice(graphics, R.string.presets_msaa, R.string.presets_msaa_short, labels(R.array.presets_msaa), pick(MSAA_VALUES, MSAA), MSAA, i -> {
+    }
+
+    private void smoothing(LinearLayout parent) {
+        choice(parent, R.string.presets_msaa, R.string.presets_msaa_short, labels(R.array.presets_msaa), pick(MSAA_VALUES, MSAA), MSAA, i -> {
             put(MSAA, i == 0 ? null : (Object) MSAA_VALUES[i]);
             put(MSAA_OPTIONAL, null);
             commit.run();
         });
-        choice(graphics, R.string.presets_render_mode, R.string.presets_render_mode_short, labels(R.array.presets_render_mode), on(VULKAN) ? 1 : on(OPENGL) ? 2 : 0, null, i -> {
+    }
+
+    private void renderer(LinearLayout parent) {
+        choice(parent, R.string.presets_render_mode, R.string.presets_render_mode_short, labels(R.array.presets_render_mode), on(VULKAN) ? 1 : on(OPENGL) ? 2 : 0, null, i -> {
             put(D3D11, null);
             put(VULKAN, i == 1 ? Boolean.TRUE : null);
             put(OPENGL, i == 2 ? Boolean.TRUE : null);
             put(NO_D3D11, null);
             commit.run();
         });
-        toggle(graphics, R.string.presets_gray_sky, R.string.presets_gray_sky_short, on(SKY), checked -> {
+    }
+
+    private void graySky(LinearLayout parent) {
+        toggle(parent, R.string.presets_gray_sky, R.string.presets_gray_sky_short, on(SKY), checked -> {
             put(SKY, checked ? Boolean.TRUE : null);
             commit.run();
         });
-        toggle(graphics, R.string.presets_dpi_title, R.string.presets_dpi_short, on(DPI), checked -> {
+    }
+
+    private void dpi(LinearLayout parent) {
+        toggle(parent, R.string.presets_dpi_title, R.string.presets_dpi_short, on(DPI), checked -> {
             put(DPI, checked ? Boolean.TRUE : null);
             commit.run();
         });
+    }
 
-        resolution(graphics);
-        toggle(graphics, R.string.presets_shadows, R.string.presets_shadows_short, on(SHADOWS[0]) && values().containsKey(SHADOWS[1]), checked -> {
+    private void shadows(LinearLayout parent) {
+        toggle(parent, R.string.presets_shadows, R.string.presets_shadows_short, on(SHADOWS[0]) && values().containsKey(SHADOWS[1]), checked -> {
             put(SHADOWS[0], checked ? Boolean.TRUE : null);
             put(SHADOWS[1], checked ? (Object) (-1L) : null);
             commit.run();
         });
+    }
 
-        LinearLayout performance = section(R.string.presets_performance);
-        choice(performance, R.string.presets_fps_limit, R.string.presets_fps_limit_short, labels(R.array.presets_fps_limit), pick(FPS_VALUES, TARGET_FPS), TARGET_FPS, i -> {
+    private void fpsLimit(LinearLayout parent) {
+        choice(parent, R.string.presets_fps_limit, R.string.presets_fps_limit_short, labels(R.array.presets_fps_limit), pick(FPS_VALUES, TARGET_FPS), TARGET_FPS, i -> {
             setFps(values(), FPS_VALUES[i]);
             commit.run();
             if (FPS_VALUES[i] > 240) {
@@ -208,18 +280,22 @@ public final class FlagPresets {
             }
             build();
         });
-        toggle(performance, R.string.presets_show_fps, R.string.presets_show_fps_short, on(SHOW_FPS), checked -> {
+    }
+
+    private void showFps(LinearLayout parent) {
+        toggle(parent, R.string.presets_show_fps, R.string.presets_show_fps_short, on(SHOW_FPS), checked -> {
             put(SHOW_FPS, checked ? Boolean.TRUE : null);
             commit.run();
         });
+    }
 
-        LinearLayout detail = section(R.string.presets_section_detail);
+    private void mesh(LinearLayout parent) {
         boolean meshOn = values().containsKey(LOD[0]);
         View meshSlider = slider(MESH_MIN, MESH_MAX, (int) Math.max(MESH_MIN, Math.min(MESH_MAX, num(LOD[0], MESH_MAX))), v -> {
             for (int i = 0; i < LOD.length; i++) put(LOD[i], (long) Math.max(0, Math.min(3, v - i)));
             commit.run();
         });
-        toggle(detail, R.string.presets_mesh, R.string.presets_mesh_short, meshOn, checked -> {
+        toggle(parent, R.string.presets_mesh, R.string.presets_mesh_short, meshOn, checked -> {
             if (checked) {
                 for (int i = 0; i < LOD.length; i++) put(LOD[i], (long) Math.max(0, Math.min(3, MESH_MAX - i)));
             } else {
@@ -228,71 +304,87 @@ public final class FlagPresets {
             commit.run();
             build();
         });
-        if (meshOn) detail.addView(meshSlider);
+        if (meshOn) parent.addView(meshSlider);
+    }
 
+    private void quality(LinearLayout parent) {
         boolean frmOn = values().containsKey(FRM);
         View frmSlider = slider(FRM_MIN, FRM_MAX, (int) Math.max(FRM_MIN, Math.min(FRM_MAX, num(FRM, FRM_MAX))), v -> {
             put(FRM, (long) v);
             commit.run();
         });
-        toggle(detail, R.string.presets_frm_title, R.string.presets_frm_short, frmOn, checked -> {
+        toggle(parent, R.string.presets_frm_title, R.string.presets_frm_short, frmOn, checked -> {
             put(FRM, checked ? (Object) (long) FRM_MAX : null);
             commit.run();
             build();
         });
-        if (frmOn) detail.addView(frmSlider);
+        if (frmOn) parent.addView(frmSlider);
+    }
 
+    private void grassMotion(LinearLayout parent) {
         long motion = num(GRASS_MOTION, -1);
-        choice(detail, R.string.presets_grass_motion_title, R.string.presets_grass_motion_short, labels(R.array.presets_grass_motion), !values().containsKey(GRASS_MOTION) ? 5 : motion >= 0 && motion <= 4 ? (int) motion : -1, GRASS_MOTION, i -> {
+        choice(parent, R.string.presets_grass_motion_title, R.string.presets_grass_motion_short, labels(R.array.presets_grass_motion), !values().containsKey(GRASS_MOTION) ? 5 : motion >= 0 && motion <= 4 ? (int) motion : -1, GRASS_MOTION, i -> {
             put(GRASS_MOTION, i == 5 ? null : (Object) (long) i);
             commit.run();
         });
-        toggle(detail, R.string.presets_remove_grass, R.string.presets_remove_grass_short, num(GRASS_MIN, -1) == 0 && num(GRASS_MAX, -1) == 0, checked -> {
+    }
+
+    private void removeGrass(LinearLayout parent) {
+        toggle(parent, R.string.presets_remove_grass, R.string.presets_remove_grass_short, num(GRASS_MIN, -1) == 0 && num(GRASS_MAX, -1) == 0, checked -> {
             put(GRASS_MIN, checked ? (Object) 0L : null);
             put(GRASS_MAX, checked ? (Object) 0L : null);
             commit.run();
             build();
         });
-        grassDistance(detail);
+    }
 
-        LinearLayout ui = section(R.string.presets_section_interface);
-        toggle(ui, R.string.presets_blur, R.string.presets_blur_short, values().containsKey(BLUR) && num(BLUR, -1) == 0, checked -> {
+    private void blur(LinearLayout parent) {
+        toggle(parent, R.string.presets_blur, R.string.presets_blur_short, values().containsKey(BLUR) && num(BLUR, -1) == 0, checked -> {
             put(BLUR, checked ? (Object) 0L : null);
             commit.run();
         });
-        input(ui, R.string.presets_hide_gui, R.string.presets_hide_gui_short, HIDE_GUI_GROUP, true, v -> {
+    }
+
+    private void hideGui(LinearLayout parent) {
+        input(parent, R.string.presets_hide_gui, R.string.presets_hide_gui_short, HIDE_GUI_GROUP, true, v -> {
             put(HIDE_GUI_GROUP, v);
             put(HIDE_GUI_TOGGLES, v == null ? null : Boolean.TRUE);
         });
-        input(ui, R.string.presets_font_size, R.string.presets_font_size_short, FONT_PADDING, true, v -> put(FONT_PADDING, v));
+    }
 
-        LinearLayout network = section(R.string.presets_section_network);
-        toggle(network, R.string.presets_lag_spikes, R.string.presets_lag_spikes_short, values().containsKey(LAG_SPIKES[0]) && values().containsKey(LAG_SPIKES[1]), checked -> {
+    private void fontSize(LinearLayout parent) {
+        input(parent, R.string.presets_font_size, R.string.presets_font_size_short, FONT_PADDING, true, v -> put(FONT_PADDING, v));
+    }
+
+    private void lagSpikes(LinearLayout parent) {
+        toggle(parent, R.string.presets_lag_spikes, R.string.presets_lag_spikes_short, values().containsKey(LAG_SPIKES[0]) && values().containsKey(LAG_SPIKES[1]), checked -> {
             put(LAG_SPIKES[0], checked ? (Object) 96000L : null);
             put(LAG_SPIKES[1], checked ? (Object) 50L : null);
             commit.run();
         });
-        toggle(network, R.string.presets_fast_load, R.string.presets_fast_load_short, num(FAST_LOAD[0], 0) == 2147483647L, checked -> {
+    }
+
+    private void fastLoad(LinearLayout parent) {
+        toggle(parent, R.string.presets_fast_load, R.string.presets_fast_load_short, num(FAST_LOAD[0], 0) == 2147483647L, checked -> {
             put(FAST_LOAD[0], checked ? (Object) 2147483647L : null);
             put(FAST_LOAD[1], checked ? "1" : null);
             commit.run();
         });
-        input(network, R.string.presets_mtu, R.string.presets_mtu_short, MTU, true, v -> put(MTU, v));
+    }
 
-        LinearLayout debug = section(R.string.presets_section_debug);
-        input(debug, R.string.presets_flag_state, R.string.presets_flag_state_short, FLAG_STATE, false, v -> put(FLAG_STATE, v));
-        toggle(debug, R.string.presets_ping, R.string.presets_ping_short, on(PING), checked -> {
+    private void mtu(LinearLayout parent) {
+        input(parent, R.string.presets_mtu, R.string.presets_mtu_short, MTU, true, v -> put(MTU, v));
+    }
+
+    private void flagState(LinearLayout parent) {
+        input(parent, R.string.presets_flag_state, R.string.presets_flag_state_short, FLAG_STATE, false, v -> put(FLAG_STATE, v));
+    }
+
+    private void ping(LinearLayout parent) {
+        toggle(parent, R.string.presets_ping, R.string.presets_ping_short, on(PING), checked -> {
             put(PING, checked ? Boolean.TRUE : null);
             commit.run();
         });
-
-        LinearLayout quick = section(R.string.presets_section_quick);
-        recommended(quick);
-        allowlistRow(quick);
-    }
-
-    private LinearLayout section(int title) {
-        return SettingRows.section(root, a.getString(title));
     }
 
     private LinearLayout row(LinearLayout parent, int title, int summary, View control) {
@@ -475,33 +567,22 @@ public final class FlagPresets {
 
     private void recommended(LinearLayout parent) {
         String[] names = labels(R.array.presets_profiles);
-        Dropdown pick = new Dropdown(a, names, profile, i -> profile = i);
-        MaterialButton apply = new MaterialButton(a);
-        apply.setText(R.string.presets_apply_profile);
-        apply.setOnClickListener(v -> {
-            put(TEXTURE_ON, Boolean.TRUE);
-            put(TEXTURE, PROFILES[profile][0]);
-            put(MSAA, PROFILES[profile][1]);
-            commit.run();
-            Notify.say(a, Notify.FLAGS, a.getString(R.string.presets_profile_applied, names[profile]));
-            build();
-        });
-        LinearLayout controls = new LinearLayout(a);
-        controls.setOrientation(LinearLayout.HORIZONTAL);
-        controls.setGravity(Gravity.CENTER_VERTICAL);
-        controls.addView(pick.view);
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        ap.setMarginStart(Ui.dp(a, 4));
-        controls.addView(apply, ap);
-        row(parent, R.string.presets_recommended_title, R.string.presets_recommended_short, controls);
+        row(parent, R.string.presets_recommended_title, R.string.presets_recommended_short, SettingRows.chevron(a)).setOnClickListener(v -> Ui.alert(a)
+                .setTitle(R.string.presets_recommended_title)
+                .setItems(names, (d, i) -> {
+                    put(TEXTURE_ON, Boolean.TRUE);
+                    put(TEXTURE, PROFILES[i][0]);
+                    put(MSAA, PROFILES[i][1]);
+                    commit.run();
+                    Notify.say(a, Notify.FLAGS, a.getString(R.string.presets_profile_applied, names[i]));
+                    build();
+                })
+                .setNegativeButton(R.string.common_cancel, null)
+                .show());
     }
 
     private void allowlistRow(LinearLayout parent) {
-        android.widget.ImageView chevron = new android.widget.ImageView(a);
-        chevron.setImageResource(R.drawable.ic_chevron_right);
-        chevron.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.attr(a, R.attr.vsTextTertiary)));
-        chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout row = row(parent, R.string.presets_allowlist, R.string.presets_allowlist_short, chevron);
+        LinearLayout row = row(parent, R.string.presets_allowlist, R.string.presets_allowlist_short, SettingRows.chevron(a));
         row.setOnClickListener(v -> {
             LinearLayout list = new LinearLayout(a);
             list.setOrientation(LinearLayout.VERTICAL);

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="nav_smart" type="id" />
+    <item name="nav_flag_editor" type="id" />
+    <item name="nav_integrations" type="id" />
+    <item name="nav_month" type="id" />
+    <item name="nav_search" type="id" />
+    <item name="nav_game" type="id" />
+    <item name="vs_row_key" type="id" />
     <item name="tag_image" type="id" />
     <item name="vs_no_translate" type="id" />
     <item name="app_font" type="id" />

@@ -2,7 +2,6 @@ package com.voidstrap.android;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
@@ -17,7 +16,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
@@ -55,7 +53,6 @@ final class ModsCustomizeTab {
         boolean shiftLock;
         List<String> sets;
         boolean oldSounds;
-        boolean deathSound;
         int deathVolume;
         boolean oldAvatar;
         int emoji;
@@ -70,7 +67,7 @@ final class ModsCustomizeTab {
         boolean noGui;
 
         String sig() {
-            return cursor + "|" + customCursor + "|" + shiftLock + "|" + sets + "|" + oldSounds + "|" + deathSound + "|" + deathVolume + "|" + oldAvatar + "|" + emoji
+            return cursor + "|" + customCursor + "|" + shiftLock + "|" + sets + "|" + oldSounds + "|" + deathVolume + "|" + oldAvatar + "|" + emoji
                     + "|" + skyEnabled + "|" + skyName + "|" + customSky + "|" + java.util.Arrays.toString(customFaces) + "|" + font + "|" + fontName + "|" + fontScale
                     + "|" + ps4 + "|" + noGui;
         }
@@ -93,7 +90,6 @@ final class ModsCustomizeTab {
             s.shiftLock = ModPresets.ws(app, ModPresets.SHIFTLOCK).isFile();
             s.sets = ModPresets.cursorSets(app);
             s.oldSounds = ModPresets.presetOn(app, ModPresets.OLD_SOUNDS);
-            s.deathSound = ModPresets.hasDeathSound(app);
             s.deathVolume = ModPresets.deathVolume(app);
             s.oldAvatar = ModPresets.presetOn(app, ModPresets.OLD_AVATAR);
             s.emoji = ModPresets.emoji(app);
@@ -133,13 +129,13 @@ final class ModsCustomizeTab {
     private void build() {
         Snapshot s = snap;
         rows.removeAllViews();
-        LinearLayout g = section(rows, R.string.mods_section_cursor);
+        LinearLayout g = SettingRows.section(rows, c.getString(R.string.mods_section_cursor));
         String[] styles = c.getResources().getStringArray(R.array.mods_cursor_styles);
         nav(g, c.getString(R.string.mods_section_cursor), styles[cursorIndex(s)], R.string.mods_cursor_style_body, this::fillCursor);
         nav(g, c.getString(R.string.mods_sets_title), s.sets.isEmpty() ? c.getString(R.string.mods_value_none)
                 : c.getResources().getQuantityString(R.plurals.mods_sets_count, s.sets.size(), s.sets.size()), R.string.mods_sets_body, this::fillSets);
 
-        g = section(rows, R.string.mods_section_interface);
+        g = SettingRows.section(rows, c.getString(R.string.mods_section_interface));
         toggle(g, R.string.mods_ps4, s.ps4, on -> work(R.string.mods_working, (app, cancel) -> {
             ModInterface.setPs4(app, on, cancel);
             return app.getString(on ? R.string.mods_ps4_on : R.string.mods_ps4_off);
@@ -149,7 +145,7 @@ final class ModsCustomizeTab {
             return app.getString(on ? R.string.mods_nogui_on : R.string.mods_nogui_off);
         }));
 
-        g = section(rows, R.string.mods_section_appearance);
+        g = SettingRows.section(rows, c.getString(R.string.mods_section_appearance));
         toggle(g, R.string.mods_old_avatar, s.oldAvatar, on -> work(R.string.mods_working, (app, cancel) -> {
             ModPresets.setPreset(app, ModPresets.OLD_AVATAR, on);
             return app.getString(on ? R.string.mods_preset_on : R.string.mods_preset_off, app.getString(R.string.mods_old_avatar));
@@ -163,8 +159,9 @@ final class ModsCustomizeTab {
         nav(g, c.getString(R.string.mods_font_short), !s.font ? c.getString(R.string.mods_value_default)
                 : s.fontName.isEmpty() ? c.getString(R.string.mods_value_local_font) : s.fontName, R.string.mods_font_body, this::fillFont);
 
-        g = section(rows, R.string.mods_section_help);
-        SettingRows.row(g, c.getString(R.string.common_help), null, chevron()).setOnClickListener(x -> Ui.openWeb(c, HELP_URL));
+        g = SettingRows.section(rows, c.getString(R.string.mods_section_help));
+        link(g, c.getString(R.string.mods_find_more), null, () -> Ui.openWeb(c, ModsFragment.GAMEBANANA));
+        SettingRows.row(g, c.getString(R.string.common_help), null, SettingRows.chevron(c)).setOnClickListener(x -> Ui.openWeb(c, HELP_URL));
 
         if (sheetBody != null) {
             sheetBody.removeAllViews();
@@ -187,38 +184,12 @@ final class ModsCustomizeTab {
         d.show();
     }
 
-    private LinearLayout section(LinearLayout parent, int title) {
-        TextView t = new TextView(c);
-        t.setTextAppearance(R.style.TextAppearance_Voidstrap_Section);
-        t.setText(title);
-        androidx.core.view.ViewCompat.setAccessibilityHeading(t, true);
-        t.setPadding(Ui.dp(c, 16), Ui.dp(c, 20), 0, Ui.dp(c, 8));
-        parent.addView(t);
-        LinearLayout group = new LinearLayout(c);
-        group.setOrientation(LinearLayout.VERTICAL);
-        group.setBackgroundResource(R.drawable.vs_group);
-        group.setClipToOutline(true);
-        group.setPadding(0, Ui.dp(c, 4), 0, Ui.dp(c, 4));
-        parent.addView(group);
-        return group;
-    }
-
-    private ImageView chevron() {
-        ImageView v = new ImageView(c);
-        int size = Ui.dp(c, 20);
-        v.setLayoutParams(new LinearLayout.LayoutParams(size, size));
-        v.setImageResource(R.drawable.ic_chevron_right);
-        v.setImageTintList(ColorStateList.valueOf(Ui.attr(c, R.attr.vsTextSecondary)));
-        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        return v;
-    }
-
     private void nav(LinearLayout parent, CharSequence title, CharSequence value, int subtitle, Consumer<LinearLayout> fill) {
-        SettingRows.row(parent, title, value, chevron()).setOnClickListener(x -> open(title, subtitle, fill));
+        SettingRows.row(parent, title, value, SettingRows.chevron(c)).setOnClickListener(x -> open(title, subtitle, fill));
     }
 
     private void link(LinearLayout parent, CharSequence title, CharSequence value, Runnable action) {
-        SettingRows.row(parent, title, value, chevron()).setOnClickListener(x -> action.run());
+        SettingRows.row(parent, title, value, SettingRows.chevron(c)).setOnClickListener(x -> action.run());
     }
 
     private MaterialSwitch toggle(LinearLayout parent, int title, boolean on, Consumer<Boolean> change) {
@@ -475,31 +446,6 @@ final class ModsCustomizeTab {
         });
     }
 
-    private void fillDeath(LinearLayout box) {
-        Snapshot s = snap;
-        LinearLayout row = SettingRows.row(box, c.getString(R.string.mods_death_choose), c.getString(s.deathSound ? R.string.mods_value_custom : R.string.mods_value_default),
-                s.deathSound ? iconButton(R.drawable.ic_delete, R.string.mods_death_remove, x -> work(R.string.mods_working, (app, cancel) -> {
-                    ModPresets.removeDeathSound(app);
-                    return app.getString(R.string.mods_death_removed);
-                })) : chevron());
-        row.setOnClickListener(x -> host.pick(new String[]{"audio/*", "application/ogg", "video/mp4", "application/octet-stream"}, uri -> work(R.string.mods_death_converting, (app, cancel) -> {
-            ModPresets.importDeathSound(app, uri);
-            return app.getString(R.string.mods_death_set);
-        })));
-        if (!s.deathSound || !ModPresets.deathSource(c).isFile()) return;
-        int[] volumes = ModPresets.DEATH_VOLUMES;
-        String[] labels = new String[volumes.length];
-        int sel = 4;
-        for (int i = 0; i < volumes.length; i++) {
-            labels[i] = volumes[i] + "%";
-            if (volumes[i] == s.deathVolume) sel = i;
-        }
-        SettingRows.choice(box, c.getString(R.string.mods_death_volume), null, labels, sel, i -> work(R.string.mods_death_converting, (app, cancel) -> {
-            ModPresets.setDeathVolume(app, volumes[i]);
-            return app.getString(R.string.mods_death_volume_set, labels[i]);
-        }));
-    }
-
     private void fillSky(LinearLayout box) {
         Snapshot s = snap;
         List<String> packs = skyPacks == null ? new ArrayList<>() : new ArrayList<>(skyPacks);
@@ -514,7 +460,7 @@ final class ModsCustomizeTab {
             ModPresets.setSky(app, packs.get(i), i != 0, cancel);
             return i == 0 ? app.getString(R.string.mods_sky_off) : app.getString(R.string.mods_sky_set, packs.get(i));
         }));
-        LinearLayout custom = SettingRows.row(box, c.getString(R.string.mods_sky_custom), c.getString(R.string.mods_sky_custom_body), chevron());
+        LinearLayout custom = SettingRows.row(box, c.getString(R.string.mods_sky_custom), c.getString(R.string.mods_sky_custom_body), SettingRows.chevron(c));
         custom.getChildAt(custom.getChildCount() - 1).setRotation(customSkyOpen ? 90 : 0);
         custom.setOnClickListener(x -> {
             customSkyOpen = !customSkyOpen;

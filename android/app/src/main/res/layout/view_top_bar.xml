@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/top_bar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingStart="4dp"
+    android:paddingEnd="12dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/top_back"
+        style="@style/Widget.Voidstrap.IconButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/top_back"
+        android:visibility="gone"
+        app:icon="@drawable/ic_arrow_left"
+        app:iconTint="?attr/vsTextPrimary" />
+
+    <ImageView
+        android:id="@+id/top_logo"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="12dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/vs_logo"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/top_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:accessibilityHeading="true"
+        android:accessibilityLiveRegion="polite"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Voidstrap.PageTitle"
+        tools:targetApi="p" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/top_search"
+        style="@style/Widget.Voidstrap.IconButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="@string/top_search"
+        app:icon="@drawable/ic_search"
+        app:iconTint="?attr/vsTextPrimary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/top_launch"
+        style="@style/Widget.Voidstrap.Button.Split"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:text="@string/top_launch"
+        app:icon="@drawable/ic_play_filled"
+        app:iconPadding="6dp"
+        app:iconSize="14dp"
+        app:shapeAppearance="@style/Shape.Voidstrap.SplitStart" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/top_target"
+        style="@style/Widget.Voidstrap.Button.Split"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:contentDescription="@string/target_sheet_title"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        app:icon="@drawable/ic_chevron_down"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="16dp"
+        app:shapeAppearance="@style/Shape.Voidstrap.SplitEnd" />
+</LinearLayout>

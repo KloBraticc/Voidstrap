@@ -4,7 +4,6 @@
     <string name="nav_smart">Smart Join</string>
     <string name="smart_title">Smart Join</string>
     <string name="smart_open_body">Join servers near you with good performance.</string>
-    <string name="smart_page_body">Gets you into a good server near you, without ever signing in to Roblox.</string>
     <string name="smart_section">Server choice</string>
     <string name="smart_enable">Smart Join</string>
     <string name="smart_enable_body">When you launch a game, Voidstrap checks the public server list and your region before Roblox opens.</string>

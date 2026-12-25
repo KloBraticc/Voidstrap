@@ -18,8 +18,9 @@ public final class Row {
     public final TextView detail;
     public final TextView badge;
     public final MaterialButton more;
-    public final View chevron;
+    public final ImageView chevron;
     public final RadioButton radio;
+    public final MaterialButton action;
 
     public Row(View v) {
         view = v;
@@ -31,6 +32,7 @@ public final class Row {
         more = v.findViewById(R.id.row_more);
         chevron = v.findViewById(R.id.row_chevron);
         radio = v.findViewById(R.id.row_radio);
+        action = v.findViewById(R.id.row_action);
     }
 
     public static Row inflate(ViewGroup parent) {
@@ -42,6 +44,7 @@ public final class Row {
         icon.setImageResource(iconRes);
         if (image != null) image.setVisibility(View.GONE);
         title.setText(t);
+        Reveal.mark(view, t);
         detail.setText(d);
         detail.setVisibility(d == null || d.length() == 0 ? View.GONE : View.VISIBLE);
         return this;

@@ -2,7 +2,6 @@ package com.voidstrap.android;
 
 import android.content.Context;
 
-import java.util.List;
 
 final class SmartJoin {
     interface Alert {
@@ -28,8 +27,8 @@ final class SmartJoin {
         return c.getString(R.string.matchmaker_notify_alerts_body);
     }
 
-    static String openBody(Context c) {
-        return c.getString(R.string.matchmaker_open_body);
+    static int openBody() {
+        return R.string.matchmaker_open_body;
     }
 
     static Page page() {

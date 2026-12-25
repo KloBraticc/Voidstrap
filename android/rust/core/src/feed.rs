@@ -8,6 +8,8 @@ use std::sync::Mutex;
 const MINUTE: i64 = 60_000;
 const NEWS_FEED: &str = "https://devforum.roblox.com/c/updates/announcements/36.json";
 const CATALOG: &str = "https://catalog.roblox.com/v1/search/items/details?Category=1&Limit=10&SortType=3";
+const GAME_OF_THE_MONTH: &str = "https://voidstrapp.pages.dev/api/game-of-the-month";
+const HERO_SKIP: &str = "brookhaven";
 const ACRONYMS: [&str; 15] = ["rdc", "ip", "ugc", "api", "sdk", "ai", "ui", "ux", "vr", "ar", "os", "fps", "cdn", "npc", "id"];
 const LIMITED: [&str; 3] = ["limited", "limitedunique", "collectible"];
 const TYPES: &[(i32, &str)] = &[
@@ -134,6 +136,9 @@ pub fn enrich(c: &Client, cache: &Path, games: &mut [Game]) {
         for o in strict(&d, "data") {
             for &i in by.get(&opt_long(o, "id", 0)).into_iter().flatten() {
                 let g = &mut games[i];
+                if g.place <= 0 {
+                    g.place = opt_long(o, "rootPlaceId", 0);
+                }
                 let name = opt_str(o, "name", "");
                 if !name.is_empty() {
                     g.name = clip(&name, 200);
@@ -559,65 +564,140 @@ pub fn catalog(c: &Client, cache: &Path) -> Option<Vec<Value>> {
     )
 }
 
-pub fn cards(c: &Client, cache: &Path, cards: &[Value]) -> Vec<Value> {
-    let mut out: Vec<Map<String, Value>> = cards.iter().map(|v| v.as_object().cloned().unwrap_or_default()).collect();
-    let mut universes = vec![0i64; out.len()];
-    for (i, g) in cards.iter().enumerate() {
-        universes[i] = opt_long(g, "universeId", 0);
-        if let Some(o) = c.cached_json(cache, &format!("https://apis.roblox.com/universes/v1/places/{}/universe", opt_long(g, "placeId", 0)), 7 * 24 * 60 * MINUTE) {
-            universes[i] = opt_long(&o, "universeId", 0);
-        }
-        out[i].insert("universeId".into(), universes[i].into());
+fn session() -> String {
+    let h = java::uuid_hex();
+    format!("{}-{}-{}-{}-{}", &h[..8], &h[8..12], &h[12..16], &h[16..20], &h[20..])
+}
+
+fn listed(o: &Value) -> Game {
+    let up = opt_long(o, "totalUpVotes", 0);
+    let total = up.saturating_add(opt_long(o, "totalDownVotes", 0));
+    Game {
+        place: opt_long(o, "rootPlaceId", 0),
+        universe: opt_long(o, "universeId", 0),
+        name: clip(java::trim(&opt_str(o, "name", "")), 200),
+        creator: clip(&opt_str(o, "creatorName", ""), 80),
+        playing: opt_long(o, "playerCount", 0),
+        like: if total > 0 { java::round(up as f64 * 100.0 / total as f64) as i32 } else { -1 },
+        ..Game::default()
     }
-    let mut order: Vec<i64> = Vec::new();
-    let mut by: HashMap<i64, usize> = HashMap::new();
-    for (i, &u) in universes.iter().enumerate() {
-        if u > 0 {
-            if by.insert(u, i).is_none() {
-                order.push(u);
-            }
-        }
-    }
-    if !order.is_empty() {
-        let ids = join(&order);
-        let d = c.cached_json(cache, &format!("https://games.roblox.com/v1/games?universeIds={ids}"), 5 * MINUTE);
+}
+
+fn wide_images(c: &Client, cache: &Path, games: &mut [Game]) {
+    let ids: Vec<i64> = games.iter().map(|g| g.universe).filter(|&u| u > 0).collect();
+    for chunk in ids.chunks(25) {
+        let url = format!("https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds={}&countPerUniverse=1&size=768x432&format=Png&isCircular=false", join(chunk));
+        let d = c.cached_json(cache, &url, 24 * 60 * MINUTE);
         for o in loose(&d, "data") {
-            let Some(&i) = by.get(&opt_long(o, "id", 0)) else { continue };
-            let name = opt_str(o, "name", "");
-            if !name.is_empty() {
-                out[i].insert("name".into(), clip(&name, 200).into());
-            }
-            if let Some(cr) = obj(o, "creator") {
-                out[i].insert("creator".into(), clip(&opt_str(cr, "name", ""), 80).into());
-            }
-            let playing = opt_long(o, "playing", 0);
-            out[i].insert("players".into(), (if playing > 0 { count(playing) } else { "?".into() }).into());
-        }
-        let d = c.cached_json(cache, &format!("https://games.roblox.com/v1/games/votes?universeIds={ids}"), 5 * MINUTE);
-        for o in loose(&d, "data") {
-            let Some(&i) = by.get(&opt_long(o, "id", 0)) else { continue };
-            let up = opt_long(o, "upVotes", 0);
-            let total = up.wrapping_add(opt_long(o, "downVotes", 0));
-            out[i].insert("likes".into(), (if total > 0 { format!("{}%", java::round(up as f64 * 100.0 / total as f64)) } else { "?".into() }).into());
-        }
-        let d = c.cached_json(cache, &format!("https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds={ids}&countPerUniverse=1&size=768x432&format=Png&isCircular=false"), 24 * 60 * MINUTE);
-        for o in loose(&d, "data") {
-            let i = by.get(&opt_long(o, "universeId", 0));
-            let t = o.get("thumbnails").and_then(Value::as_array);
-            let (Some(&i), Some(t)) = (i, t) else { continue };
-            if t.is_empty() {
-                continue;
-            }
-            if !t[0].is_object() {
-                break;
-            }
-            let url = opt_str(&t[0], "imageUrl", "");
-            if url.starts_with("https://") {
-                out[i].insert("thumbnail".into(), url.into());
+            let id = opt_long(o, "universeId", 0);
+            let Some(image) = o.get("thumbnails").and_then(Value::as_array).and_then(|t| t.first()).map(|t| opt_str(t, "imageUrl", "")) else { continue };
+            if image.starts_with("https://") {
+                for g in games.iter_mut().filter(|g| g.universe == id) {
+                    g.thumb = Some(image.clone());
+                }
             }
         }
     }
-    out.into_iter().map(Value::Object).collect()
+}
+
+pub fn charts(c: &Client, cache: &Path, played: &[i64], limit: usize) -> Option<Value> {
+    let url = format!("https://apis.roblox.com/explore-api/v1/get-sorts?sessionId={}&device=computer&country=all", session());
+    let sorts = c.cached_json_as(cache, "charts", &url, 10 * MINUTE)?;
+    let mut top: Vec<Game> = Vec::new();
+    let mut rest: Vec<Vec<Game>> = Vec::new();
+    for sort in sorts.get("sorts").and_then(Value::as_array).into_iter().flatten() {
+        let games: Vec<Game> = sort.get("games").and_then(Value::as_array).into_iter().flatten().map(listed).filter(|g| g.universe > 0 && g.place > 0 && !g.name.is_empty()).collect();
+        if games.is_empty() {
+            continue;
+        }
+        if opt_str(sort, "sortId", "").contains("top-playing") {
+            top = games;
+        } else {
+            rest.push(games);
+        }
+    }
+    let first = top.iter().position(|g| !java::lower(&g.name).contains(HERO_SKIP));
+    let featured = first.map(|i| top.swap_remove(i));
+    let mut seen: Vec<i64> = played.to_vec();
+    seen.extend(featured.iter().map(|g| g.universe));
+    let mut queues: Vec<std::vec::IntoIter<Game>> = rest.into_iter().map(Vec::into_iter).collect();
+    let mut picks: Vec<Game> = Vec::new();
+    while picks.len() < limit && !queues.is_empty() {
+        queues.retain_mut(|queue| {
+            for g in queue.by_ref() {
+                if seen.contains(&g.universe) || seen.contains(&g.place) {
+                    continue;
+                }
+                seen.push(g.universe);
+                if picks.len() < limit {
+                    picks.push(g);
+                }
+                return true;
+            }
+            false
+        });
+    }
+    if featured.is_none() && picks.is_empty() {
+        return None;
+    }
+    let has_featured = featured.is_some();
+    let mut all: Vec<Game> = featured.into_iter().chain(picks).collect();
+    wide_images(c, cache, &mut all);
+    let mut out: Vec<Value> = all.iter().map(Game::to_json).collect();
+    let featured = if has_featured { out.remove(0) } else { Value::Null };
+    Some(json!({"featured": featured, "games": out}))
+}
+
+pub fn find(c: &Client, cache: &Path, query: &str) -> Option<Vec<Value>> {
+    let query = clip(java::trim(query), 80);
+    if query.is_empty() {
+        return Some(Vec::new());
+    }
+    let key = format!("find:{}", java::lower(&query));
+    let url = format!("https://apis.roblox.com/search-api/omni-search?searchQuery={}&pageToken=&sessionId={}&pageType=all", crate::net::uri_encode(&query), session());
+    let found = c.cached_json_as(cache, &key, &url, 10 * MINUTE)?;
+    let mut games: Vec<Game> = Vec::new();
+    for group in found.get("searchResults").and_then(Value::as_array).into_iter().flatten() {
+        for o in group.get("contents").and_then(Value::as_array).into_iter().flatten() {
+            let g = listed(o);
+            if g.universe > 0 && g.place > 0 && !g.name.is_empty() && games.len() < 24 && games.iter().all(|x| x.universe != g.universe) {
+                games.push(g);
+            }
+        }
+    }
+    enrich(c, cache, &mut games);
+    Some(games.iter().map(Game::to_json).collect())
+}
+
+fn candidate(o: &Value) -> Option<Value> {
+    let id = opt_long(o, "id", 0);
+    let name = clip(java::trim(&opt_str(o, "name", "")), 120);
+    if id <= 0 || name.is_empty() {
+        return None;
+    }
+    let icon = opt_str(o, "icon", "");
+    let host = icon.strip_prefix("https://").and_then(|rest| rest.split(['/', '?', '#']).next()).unwrap_or("");
+    let icon = if host.ends_with(".rbxcdn.com") { icon } else { String::new() };
+    Some(json!({"id": id, "name": name, "visits": opt_long(o, "visits", 0), "votes": opt_long(o, "votes", 0).max(0), "icon": icon, "month": opt_str(o, "month", "")}))
+}
+
+pub fn month(c: &Client, cache: &Path, fresh: bool) -> Option<Value> {
+    let o = c.cached_json(cache, GAME_OF_THE_MONTH, if fresh { 0 } else { 5 * MINUTE })?;
+    let month = opt_str(&o, "month", "");
+    let resets = opt_long(&o, "resetsAt", 0);
+    if month.is_empty() || resets <= 0 {
+        return None;
+    }
+    let mut games: Vec<Value> = Vec::new();
+    for g in o.get("games").and_then(Value::as_array).into_iter().flatten().filter_map(candidate) {
+        if games.iter().all(|x| x["id"] != g["id"]) {
+            games.push(g);
+        }
+    }
+    games.sort_by_key(|g| std::cmp::Reverse(g["votes"].as_i64().unwrap_or(0)));
+    Some(json!({"month": month, "locked": opt_bool(&o, "locked", false), "closesAt": opt_long(&o, "closesAt", 0), "resetsAt": resets,
+        "minVisits": opt_long(&o, "minVisits", 0), "open": !opt_str(&o, "siteKey", "").is_empty(), "mine": opt_long(&o, "mine", 0),
+        "winner": o.get("winner").and_then(candidate), "games": games}))
 }
 
 static META: Mutex<Option<HashMap<i64, Value>>> = Mutex::new(None);

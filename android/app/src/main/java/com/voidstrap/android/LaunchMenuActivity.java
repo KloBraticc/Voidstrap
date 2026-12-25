@@ -2,7 +2,6 @@ package com.voidstrap.android;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,11 +11,11 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.ChipGroup;
 
 public final class LaunchMenuActivity extends AppCompatActivity {
     static final int LAUNCH = RESULT_FIRST_USER;
     static final int SETTINGS = RESULT_FIRST_USER + 1;
-    static final int ABOUT = RESULT_FIRST_USER + 2;
     private static final String DONATE = "https://github.com/sponsors/KloBraticc";
     private static final String GITHUB = "https://github.com/KloBraticc/Voidstrap";
 
@@ -41,23 +40,14 @@ public final class LaunchMenuActivity extends AppCompatActivity {
         launch.setText(getString(R.string.onboarding_launch, getString(Targets.nameRes(Targets.selected(this)))));
         launch.setOnClickListener(v -> done(LAUNCH));
         findViewById(R.id.launch_open).setOnClickListener(v -> finish());
-        LinearLayout rows = findViewById(R.id.launch_rows);
-        row(rows, R.drawable.ic_settings, R.string.settings_title, R.string.launch_settings_body, () -> done(SETTINGS));
-        row(rows, R.drawable.ic_question_circle, R.string.launch_about, R.string.launch_about_body, () -> done(ABOUT));
-        row(rows, R.drawable.ic_code, R.string.launch_github, R.string.launch_github_body, () -> Ui.openWeb(this, GITHUB));
-        row(rows, R.drawable.ic_heart, R.string.launch_donate, R.string.launch_donate_body, () -> Ui.openWeb(this, DONATE));
+        ChipGroup links = findViewById(R.id.launch_links);
+        Chips.action(links, R.drawable.ic_settings, R.string.settings_title, () -> done(SETTINGS));
+        Chips.action(links, R.drawable.ic_code, R.string.launch_github, () -> Ui.openWeb(this, GITHUB));
+        Chips.action(links, R.drawable.ic_heart, R.string.launch_donate, () -> Ui.openWeb(this, DONATE));
     }
 
     private void done(int code) {
         setResult(code);
         finish();
-    }
-
-    private void row(LinearLayout parent, int icon, int title, int detail, Runnable click) {
-        Row row = Row.inflate(parent);
-        row.set(icon, getString(title), getString(detail));
-        row.chevron.setVisibility(android.view.View.VISIBLE);
-        row.view.setOnClickListener(v -> click.run());
-        parent.addView(row.view);
     }
 }

@@ -15,10 +15,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
-import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.chip.ChipGroup;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -31,12 +29,13 @@ import java.util.function.Consumer;
 
 public final class ModsFragment extends Page {
     static final String[] ARCHIVE_TYPES = {"application/zip", "application/x-zip-compressed", "application/x-rar-compressed", "application/vnd.rar", "application/rar", "application/x-rar", "application/x-7z-compressed", "application/octet-stream"};
-    static final int TAB_CUSTOMIZE = 0;
-    static final int TAB_PACKS = 1;
-    static final int TAB_LIBRARY = 2;
-    static final int TAB_FILES = 3;
+    static final int CUSTOMIZE = 0;
+    static final int PACKS = 1;
+    static final int LIBRARY = 2;
+    static final int FILES = 3;
+    private static final int[] LABELS = {R.string.mods_tab_customize, R.string.mods_tab_packs, R.string.mods_tab_library, R.string.mods_tab_files};
     private static final String STATE_TAB = "modsTab";
-    private static final String GAMEBANANA = "https://gamebanana.com/games/2879";
+    static final String GAMEBANANA = "https://gamebanana.com/games/2879";
 
     interface Job {
         String run(Context app, AtomicBoolean cancel) throws IOException;
@@ -44,7 +43,7 @@ public final class ModsFragment extends Page {
 
     private int tab;
     private View[] pages;
-    private TabLayout tabs;
+    private View chips;
     private ModsFilesTab files;
     private ModsLibraryTab library;
     private ModsCustomizeTab customize;
@@ -52,9 +51,7 @@ public final class ModsFragment extends Page {
     private TextView statusText;
     private ImageView statusIcon;
     private MaterialSwitch enabled;
-    private MaterialButton apply;
-    private MaterialButton root;
-    private MaterialButton remove;
+    private ChipGroup actions;
     private volatile int statusGeneration;
     private AlertDialog progress;
     private boolean applying;
@@ -102,46 +99,22 @@ public final class ModsFragment extends Page {
         statusText = v.findViewById(R.id.mods_status_text);
         statusIcon = v.findViewById(R.id.mods_status_icon);
         enabled = v.findViewById(R.id.mods_enabled);
-        apply = v.findViewById(R.id.mods_apply);
-        root = v.findViewById(R.id.mods_root);
-        remove = v.findViewById(R.id.mods_remove);
+        actions = v.findViewById(R.id.mods_actions);
         enabled.setChecked(ModEngine.enabled(requireContext()));
         enabled.setOnCheckedChangeListener((b, on) -> {
             ModEngine.setEnabled(requireContext(), on);
             refreshStatus();
         });
         v.findViewById(R.id.mods_status_row).setOnClickListener(x -> enabled.toggle());
-        apply.setOnClickListener(x -> applyNow());
-        root.setOnClickListener(x -> useRoot());
-        remove.setOnClickListener(x -> restore());
-        v.findViewById(R.id.mods_gamebanana).setOnClickListener(x -> Ui.openWeb(requireContext(), GAMEBANANA));
         pages = new View[]{v.findViewById(R.id.tab_customize), v.findViewById(R.id.tab_packs), v.findViewById(R.id.tab_library), v.findViewById(R.id.tab_files)};
         customize = new ModsCustomizeTab(this, v);
-        packs = new ModsPacksTab(this, pages[TAB_PACKS]);
-        library = new ModsLibraryTab(this, pages[TAB_LIBRARY]);
-        files = new ModsFilesTab(this, pages[TAB_FILES], saved);
-        tabs = v.findViewById(R.id.mods_tabs);
-        int[] labels = {R.string.mods_tab_customize, R.string.mods_tab_packs, R.string.mods_tab_library, R.string.mods_tab_files};
-        int[] icons = {R.drawable.ic_wrench_screwdriver, R.drawable.ic_arrow_download, R.drawable.ic_apps, R.drawable.ic_folder};
-        for (int i = 0; i < labels.length; i++) tabs.addTab(tabs.newTab().setText(labels[i]).setIcon(icons[i]));
-        tab = saved == null ? TAB_CUSTOMIZE : saved.getInt(STATE_TAB, TAB_CUSTOMIZE);
-        TabLayout.Tab initial = tabs.getTabAt(tab);
-        if (initial != null) initial.select();
+        packs = new ModsPacksTab(this, pages[PACKS]);
+        library = new ModsLibraryTab(this, pages[LIBRARY]);
+        files = new ModsFilesTab(this, pages[FILES], saved);
+        chips = v.findViewById(R.id.mods_chips);
+        tab = saved == null ? CUSTOMIZE : saved.getInt(STATE_TAB, CUSTOMIZE);
+        Chips.fill(chips, LABELS, tab, this::showTab);
         showTab(tab);
-        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab t) {
-                showTab(t.getPosition());
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab t) {
-            }
-
-            @Override
-            public void onTabReselected(TabLayout.Tab t) {
-            }
-        });
         Context app = requireContext().getApplicationContext();
         store.work.execute(() -> {
             Mods.sweepStaging(app);
@@ -176,6 +149,11 @@ public final class ModsFragment extends Page {
         refreshTab();
     }
 
+    @Override
+    protected void open(int section) {
+        selectTab(section);
+    }
+
     Store store() {
         return store;
     }
@@ -188,36 +166,33 @@ public final class ModsFragment extends Page {
     private void showTab(int index) {
         tab = index;
         for (int i = 0; i < pages.length; i++) pages[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
+        requireView().findViewById(R.id.mods_status).setVisibility(index == CUSTOMIZE || index == LIBRARY ? View.VISIBLE : View.GONE);
         refreshTab();
         publishPresence();
     }
 
     void publishPresence() {
-        TabLayout.Tab t = tabs == null ? null : tabs.getTabAt(tab);
-        String name = t == null || t.getText() == null ? "" : t.getText().toString();
         String activity;
-        if (tab == TAB_CUSTOMIZE) activity = "Customizing cursors, sounds and the interface";
-        else if (tab == TAB_PACKS) activity = "Browsing community mod packs";
-        else if (tab == TAB_LIBRARY) activity = "Managing installed mods";
+        if (tab == CUSTOMIZE) activity = "Customizing cursors, sounds and the interface";
+        else if (tab == PACKS) activity = "Browsing community mod packs";
+        else if (tab == LIBRARY) activity = "Managing installed mods";
         else activity = "Cursors, sounds, overlays, skyboxes";
-        AppPresence.set(R.id.nav_mods, name.isEmpty() ? "Mods" : "Mods, " + name, activity);
+        AppPresence.set(R.id.nav_mods, "Mods, " + getString(LABELS[tab]), activity);
     }
 
     void selectTab(int index) {
-        TabLayout.Tab t = tabs.getTabAt(index);
-        if (t != null) t.select();
-        else showTab(index);
+        Chips.select(chips, index);
     }
 
     private void refreshTab() {
         switch (tab) {
-            case TAB_CUSTOMIZE:
+            case CUSTOMIZE:
                 customize.reload();
                 break;
-            case TAB_PACKS:
+            case PACKS:
                 packs.refresh();
                 break;
-            case TAB_LIBRARY:
+            case LIBRARY:
                 library.reload();
                 break;
             default:
@@ -228,7 +203,7 @@ public final class ModsFragment extends Page {
 
     void openManaged(ManagedMods.Record r) {
         files.showFolder(ManagedMods.folder(requireContext(), r.id), r.name);
-        selectTab(TAB_FILES);
+        selectTab(FILES);
     }
 
     void pick(String[] types, Consumer<Uri> cb) {
@@ -334,7 +309,7 @@ public final class ModsFragment extends Page {
                 } catch (IOException ignored) {
                 }
                 store.main.post(() -> {
-                    if (isAdded()) selectTab(TAB_LIBRARY);
+                    if (isAdded()) selectTab(LIBRARY);
                 });
                 return app.getString(R.string.mods_library_added, r.name);
             } finally {
@@ -409,14 +384,16 @@ public final class ModsFragment extends Page {
         statusIcon.setImageResource(icon);
         statusIcon.setImageTintList(android.content.res.ColorStateList.valueOf(tint == 0 ? Ui.attr(c, com.google.android.material.R.attr.colorSecondary) : c.getColor(tint)));
         boolean hasRoot = FlagWriter.rootMode(c) != FlagWriter.Mode.NONE;
-        apply.setVisibility(hasRoot && s != ModEngine.State.NOT_INSTALLED ? View.VISIBLE : View.GONE);
-        apply.setEnabled(canApply && !applying);
-        root.setVisibility(s == ModEngine.State.NO_ROOT && rootAvailable ? View.VISIBLE : View.GONE);
-        remove.setVisibility(hasRoot && mounted ? View.VISIBLE : View.GONE);
-        remove.setEnabled(!applying);
+        actions.removeAllViews();
+        if (hasRoot && canApply) Chips.action(actions, R.drawable.ic_checkmark_circle, R.string.mods_apply_now, this::applyNow);
+        if (s == ModEngine.State.NO_ROOT && rootAvailable) Chips.action(actions, R.drawable.ic_shield_checkmark, R.string.mods_use_root, this::useRoot);
+        if (hasRoot && mounted) Chips.action(actions, R.drawable.ic_arrow_sync, R.string.mods_restore, this::restore);
+        actions.setVisibility(actions.getChildCount() == 0 ? View.GONE : View.VISIBLE);
+        LiveTranslator.translateTree(actions);
     }
 
     private void applyNow() {
+        if (applying) return;
         Context app = requireContext().getApplicationContext();
         String pkg = Targets.selected(app);
         AtomicBoolean cancel = new AtomicBoolean();
@@ -430,7 +407,6 @@ public final class ModsFragment extends Page {
                 .create();
         show(dialog);
         applying = true;
-        apply.setEnabled(false);
         store.work.execute(() -> {
             ModEngine.Result r = Crash.call("mods apply", () -> {
                 Helper.ensureRunning(app);
@@ -468,10 +444,10 @@ public final class ModsFragment extends Page {
     }
 
     private void restore() {
+        if (applying) return;
         Context app = requireContext().getApplicationContext();
         String pkg = Targets.selected(app);
         applying = true;
-        remove.setEnabled(false);
         store.work.execute(() -> {
             ModEngine.Result r = Crash.call("mods removal", () -> {
                 Helper.ensureRunning(app);
@@ -485,8 +461,9 @@ public final class ModsFragment extends Page {
     }
 
     private void useRoot() {
+        if (applying) return;
         Context app = requireContext().getApplicationContext();
-        root.setEnabled(false);
+        applying = true;
         store.work.execute(() -> {
             int r = Crash.call("root test", () -> {
                 int tested = FlagWriter.testRoot();
@@ -497,10 +474,10 @@ public final class ModsFragment extends Page {
                 return tested;
             }, FlagWriter.DENIED);
             store.main.post(() -> {
+                applying = false;
                 if (r != FlagWriter.OK) FlagWriter.setRootEnabled(app, false);
                 store.changed();
                 if (!isAdded()) return;
-                root.setEnabled(true);
                 Notify.say(host(), r == FlagWriter.OK ? Notify.MODS : null, r == FlagWriter.OK ? R.string.settings_root_ready : R.string.settings_root_denied);
             });
         });
