@@ -852,7 +852,7 @@ public partial class MenuContainer : WpfUiWindow
                 _sessionDock?.ShowTool(
                     "notifications",
                     "Settings",
-                    () => new SessionNotificationSettings(CurrentGameIconSource, _activityWatcher?.Data?.GameName, SendTestNotification)
+                    () => new SessionNotificationSettings()
                 );
                 break;
             case "keybindings":

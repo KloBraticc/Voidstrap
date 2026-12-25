@@ -2,7 +2,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 using Voidstrap.Models.Persistable;
 using Voidstrap.UI.Elements.ContextMenu;
 
@@ -17,25 +16,9 @@ public partial class SessionNotificationSettings : Window
     private bool _panelVisible;
     internal bool IsRecordingShortcut => _recording;
 
-    public SessionNotificationSettings(Func<ImageSource?> iconSource, string? gameName, Action? sendTest = null)
-        : this(iconSource(), gameName, sendTest, iconSource)
-    {
-    }
-
-    public SessionNotificationSettings(ImageSource? gameIcon, string? gameName, Action? sendTest = null)
-        : this(gameIcon, gameName, sendTest, null)
-    {
-    }
-
-    private SessionNotificationSettings(
-        ImageSource? gameIcon,
-        string? gameName,
-        Action? sendTest,
-        Func<ImageSource?>? iconSource
-    )
+    public SessionNotificationSettings()
     {
         InitializeComponent();
-        SettingsPanel.Initialize(iconSource, gameIcon, sendTest);
         _ready = true;
         ShowShortcut();
         RefreshClipperToggle();
@@ -52,7 +35,6 @@ public partial class SessionNotificationSettings : Window
             StopRecording(false);
         else
             RefreshClipperToggle();
-        SettingsPanel.SetPanelVisible(visible);
     }
 
     private void OnClosed(object? sender, EventArgs e)
