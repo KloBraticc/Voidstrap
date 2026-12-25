@@ -9483,7 +9483,7 @@ SteamVR ابھی انسٹال کریں؟</value>
     <value>پہلی درج کلید ہمیشہ جیتتی ہے۔</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS کی حد کو ہٹا دیں۔ فریم جنریشن کے فعال ہونے کے دوران دستیاب نہیں ہے۔</value>
+    <value>240 FPS کی حد کو ہٹا دیں۔</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ڈبل موومنٹ</value>

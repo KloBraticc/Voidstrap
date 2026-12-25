@@ -9790,7 +9790,7 @@ Pilih folder lain dan cuba lagi.</value>
     <value>Kunci tersenarai pertama sentiasa menang</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Keluarkan had 240 FPS. Tidak tersedia semasa Penjanaan Bingkai didayakan.</value>
+    <value>Keluarkan had 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Pergerakan Berganda</value>

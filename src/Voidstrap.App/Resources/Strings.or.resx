@@ -9484,7 +9484,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ପ୍ରଥମ ତାଲିକାଭୁକ୍ତ ଚାବି ସର୍ବଦା ଜିତେ |</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS ସୀମା ହଟାନ୍ତୁ | ଫ୍ରେମ୍ ଜେନେରେସନ୍ ସକ୍ଷମ ଥିବାବେଳେ ଉପଲବ୍ଧ ନାହିଁ |</value>
+    <value>240 FPS ସୀମା ହଟାନ୍ତୁ |</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ଦୁଇଥର ଗତି</value>

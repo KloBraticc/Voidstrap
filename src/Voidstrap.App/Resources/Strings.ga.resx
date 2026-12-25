@@ -9484,7 +9484,7 @@ Roghnaigh fillteán eile agus bain triail eile as.</value>
     <value>Bhuaigh eochair chéad liostaithe i gcónaí</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Bain an teorainn 240 CCT. Níl sé ar fáil agus Frame Generation cumasaithe.</value>
+    <value>Bain an teorainn 240 CCT.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Gluaiseacht Dúbailte</value>

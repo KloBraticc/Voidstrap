@@ -9484,7 +9484,7 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>پهرين لسٽ ڪيل ڪي هميشه کٽي ٿي</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS جي حد کي هٽايو. دستياب ناهي جڏهن فريم ٺاهڻ فعال آهي.</value>
+    <value>240 FPS جي حد کي هٽايو.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ٻيڻو تحريڪ</value>

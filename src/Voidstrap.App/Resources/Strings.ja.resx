@@ -9790,7 +9790,7 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>最初にリストされたキーが常に優先されます</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS 制限を削除します。フレーム生成が有効な場合は使用できません。</value>
+    <value>240 FPS 制限を削除します。</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ダブルムーブメント</value>

@@ -9485,7 +9485,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Калиди дар аввал номбаршуда ҳамеша ғолиб меояд</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Маҳдудияти 240 FPS-ро хориҷ кунед. Дар ҳоле ки тавлиди чаҳорчӯба фаъол аст, дастрас нест.</value>
+    <value>Маҳдудияти 240 FPS-ро хориҷ кунед.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Ҳаракати дукарата</value>

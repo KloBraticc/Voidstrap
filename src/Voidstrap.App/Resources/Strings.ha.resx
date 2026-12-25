@@ -9478,7 +9478,7 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
     <value>Maɓallin da aka jera na farko koyaushe yana yin nasara</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Cire iyakar 240 FPS. Babu shi yayin da aka kunna Ƙarfafa Tsarin.</value>
+    <value>Cire iyakar 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Motsi Biyu</value>

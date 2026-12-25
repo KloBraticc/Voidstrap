@@ -9788,7 +9788,7 @@ Välj en annan mapp och försök igen.</value>
     <value>Den första nyckeln vinner alltid</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Ta bort gränsen på 240 FPS. Ej tillgängligt när Frame Generation är aktiverat.</value>
+    <value>Ta bort gränsen på 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dubbel rörelse</value>

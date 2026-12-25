@@ -9479,7 +9479,7 @@ Chagua folda tofauti na ujaribu tena.</value>
     <value>Kitufe cha kwanza kilichoorodheshwa hushinda kila wakati</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Ondoa kikomo cha FPS 240. Haipatikani wakati Uundaji wa Fremu umewashwa.</value>
+    <value>Ondoa kikomo cha FPS 240.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Mwendo Mbili</value>

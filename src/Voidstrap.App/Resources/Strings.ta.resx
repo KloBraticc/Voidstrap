@@ -9483,7 +9483,7 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>முதலில் பட்டியலிடப்பட்ட விசை எப்போதும் வெற்றி பெறும்</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS வரம்பை அகற்றவும். ஃபிரேம் உருவாக்கம் இயக்கப்பட்டிருக்கும் போது கிடைக்காது.</value>
+    <value>240 FPS வரம்பை அகற்றவும்.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>இரட்டை இயக்கம்</value>

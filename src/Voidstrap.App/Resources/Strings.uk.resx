@@ -9789,7 +9789,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Перший зазначений ключ завжди виграє</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Зніміть обмеження 240 FPS. Недоступно, якщо ввімкнено генерацію кадрів.</value>
+    <value>Зніміть обмеження 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Подвійний рух</value>

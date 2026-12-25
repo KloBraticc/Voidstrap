@@ -9789,7 +9789,7 @@ Valitse toinen kansio ja yritä uudelleen.</value>
     <value>Ensimmäinen listattu avain voittaa aina</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Poista 240 FPS:n rajoitus. Ei käytettävissä, kun kehyksen luominen on käytössä.</value>
+    <value>Poista 240 FPS:n rajoitus.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Kaksoisliike</value>

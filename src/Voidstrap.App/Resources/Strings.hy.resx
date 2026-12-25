@@ -9484,7 +9484,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Առաջին թվարկված բանալին միշտ հաղթում է</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Հեռացրեք 240 FPS սահմանաչափը: Հասանելի չէ, քանի դեռ Frame Generation-ը միացված է:</value>
+    <value>Հեռացրեք 240 FPS սահմանաչափը:</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Կրկնակի շարժում</value>

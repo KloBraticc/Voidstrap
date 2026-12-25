@@ -9484,7 +9484,7 @@ Agħżel folder differenti u erġa' pprova.</value>
     <value>L-ewwel ċavetta elenkata dejjem tirbaħ</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Neħħi l-limitu ta '240 FPS. Mhux disponibbli waqt li l-Ġenerazzjoni tal-Frame hija attivata.</value>
+    <value>Neħħi l-limitu ta '240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Moviment Doppju</value>

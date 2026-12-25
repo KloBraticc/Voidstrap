@@ -9483,7 +9483,7 @@ Kies 'n ander vouer en probeer weer.</value>
     <value>Eerste genoteerde sleutel wen altyd</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Verwyder die limiet van 240 FPS. Onbeskikbaar terwyl raamgenerering geaktiveer is.</value>
+    <value>Verwyder die limiet van 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dubbele Beweging</value>

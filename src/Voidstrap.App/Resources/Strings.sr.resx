@@ -9486,7 +9486,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Први наведени кључ увек побеђује</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Уклоните ограничење од 240 ФПС. Није доступно док је генерисање оквира омогућено.</value>
+    <value>Уклоните ограничење од 240 ФПС.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Доубле Мовемент</value>

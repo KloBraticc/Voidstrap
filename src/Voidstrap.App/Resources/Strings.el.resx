@@ -9483,7 +9483,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Το πρώτο κλειδί κερδίζει πάντα</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Καταργήστε το όριο των 240 FPS. Μη διαθέσιμο ενώ είναι ενεργοποιημένη η Δημιουργία πλαισίων.</value>
+    <value>Καταργήστε το όριο των 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Διπλή Κίνηση</value>

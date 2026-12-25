@@ -9484,7 +9484,7 @@ Izberite drugo mapo in poskusite znova.</value>
     <value>Prvi naveden ključ vedno zmaga</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Odstranite omejitev 240 FPS. Ni na voljo, ko je omogočeno ustvarjanje okvirjev.</value>
+    <value>Odstranite omejitev 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dvojno gibanje</value>

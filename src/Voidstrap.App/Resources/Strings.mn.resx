@@ -9486,7 +9486,7 @@ SteamVR-г одоо суулгах уу?</value>
     <value>Эхний жагсаасан түлхүүр үргэлж ялдаг</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS хязгаарыг арилгана уу. Frame Generation идэвхжсэн үед боломжгүй.</value>
+    <value>240 FPS хязгаарыг арилгана уу.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Давхар хөдөлгөөн</value>

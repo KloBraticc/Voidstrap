@@ -9483,7 +9483,7 @@ Valige mõni muu kaust ja proovige uuesti.</value>
     <value>Esimene loetletud võti võidab alati</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Eemaldage 240 kaadrit sekundis piirang. Pole saadaval, kui raami genereerimine on lubatud.</value>
+    <value>Eemaldage 240 kaadrit sekundis piirang.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Kahekordne liikumine</value>

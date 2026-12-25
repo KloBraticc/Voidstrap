@@ -138,7 +138,6 @@ public partial class IntegrationsPage : UiPage
             SelectRuntimeTabByRuntime();
         }
         _viewModel.OnPropertyChanged(nameof(IntegrationsViewModel.LinuxPlayerRuntime));
-        _viewModel.OnPropertyChanged("UncapFpsToggleEnabled");
         _viewModel.OnPropertyChanged("UncapFPS");
         StartRpcPreview();
     }

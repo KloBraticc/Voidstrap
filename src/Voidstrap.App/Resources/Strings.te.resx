@@ -9483,7 +9483,7 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>మొదట జాబితా చేయబడిన కీ ఎల్లప్పుడూ గెలుస్తుంది</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS పరిమితిని తీసివేయండి. ఫ్రేమ్ జనరేషన్ ప్రారంభించబడినప్పుడు అందుబాటులో ఉండదు.</value>
+    <value>240 FPS పరిమితిని తీసివేయండి.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>డబుల్ ఉద్యమం</value>

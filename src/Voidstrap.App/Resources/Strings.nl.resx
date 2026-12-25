@@ -9790,7 +9790,7 @@ Kies een andere map en probeer het opnieuw.</value>
     <value>De eerst genoemde sleutel wint altijd</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Verwijder de limiet van 240 FPS. Niet beschikbaar terwijl Framegeneratie is ingeschakeld.</value>
+    <value>Verwijder de limiet van 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dubbele beweging</value>

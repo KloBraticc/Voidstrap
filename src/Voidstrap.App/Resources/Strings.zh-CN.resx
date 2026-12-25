@@ -9789,7 +9789,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>第一个列出的密钥总是获胜</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>取消 240 FPS 限制。启用帧生成时不可用。</value>
+    <value>取消 240 FPS 限制。</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>双机芯</value>

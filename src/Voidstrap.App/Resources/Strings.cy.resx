@@ -9483,7 +9483,7 @@ Dewiswch ffolder gwahanol a rhowch gynnig arall arni.</value>
     <value>Allwedd restredig gyntaf bob amser yn ennill</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Dileu'r terfyn 240 FPS. Ddim ar gael tra bod Frame Generation wedi'i alluogi.</value>
+    <value>Dileu'r terfyn 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Symudiad Dwbl</value>

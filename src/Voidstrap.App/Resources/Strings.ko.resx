@@ -9790,7 +9790,7 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
     <value>첫 번째로 나열된 키가 항상 승리합니다.</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240FPS 제한을 제거합니다. 프레임 생성이 활성화된 동안에는 사용할 수 없습니다.</value>
+    <value>240FPS 제한을 제거합니다.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>이중 운동</value>

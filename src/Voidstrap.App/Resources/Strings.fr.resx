@@ -9788,7 +9788,7 @@ Choisissez un autre dossier et réessayez.</value>
     <value>La première clé répertoriée gagne toujours</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Supprimez la limite de 240 FPS. Indisponible lorsque la génération de trames est activée.</value>
+    <value>Supprimez la limite de 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Double mouvement</value>

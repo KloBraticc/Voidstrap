@@ -9790,7 +9790,7 @@ Odaberite drugu mapu i pokušajte ponovno.</value>
     <value>Prvi naveden ključ uvijek pobjeđuje</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Uklonite ograničenje od 240 FPS. Nije dostupno dok je omogućeno Generiranje okvira.</value>
+    <value>Uklonite ograničenje od 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dvostruki pokret</value>

@@ -9790,7 +9790,7 @@ Pasirinkite kitą aplanką ir bandykite dar kartą.</value>
     <value>Pirmas sąraše esantis raktas visada laimi</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Pašalinkite 240 FPS ribą. Nepasiekiamas, kai įjungta kadrų generavimo funkcija.</value>
+    <value>Pašalinkite 240 FPS ribą.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dvigubas judėjimas</value>

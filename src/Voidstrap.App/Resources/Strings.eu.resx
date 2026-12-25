@@ -9483,7 +9483,7 @@ Aukeratu beste karpeta bat eta saiatu berriro.</value>
     <value>Lehen zerrendatutako giltzak beti irabazten du</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Kendu 240 FPS muga. Ez dago erabilgarri fotograma sortzea gaituta dagoen bitartean.</value>
+    <value>Kendu 240 FPS muga.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Mugimendu Bikoitza</value>

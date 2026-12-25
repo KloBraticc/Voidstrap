@@ -9481,7 +9481,7 @@ Khetha ifolda ehlukile bese uzama futhi.</value>
     <value>Ukhiye wokuqala esohlwini uhlala ewina</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Susa umkhawulo we-240 FPS. Ayitholakali ngenkathi i-Frame Generation inikwe amandla.</value>
+    <value>Susa umkhawulo we-240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>I-Double Movement</value>

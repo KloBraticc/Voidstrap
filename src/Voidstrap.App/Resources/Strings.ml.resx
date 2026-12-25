@@ -9484,7 +9484,7 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>ആദ്യം ലിസ്റ്റ് ചെയ്ത കീ എപ്പോഴും വിജയിക്കും</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS പരിധി നീക്കം ചെയ്യുക. ഫ്രെയിം ജനറേഷൻ പ്രവർത്തനക്ഷമമാക്കിയിരിക്കുമ്പോൾ ലഭ്യമല്ല.</value>
+    <value>240 FPS പരിധി നീക്കം ചെയ്യുക.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ഇരട്ട ചലനം</value>

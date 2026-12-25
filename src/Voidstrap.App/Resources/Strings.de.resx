@@ -9788,7 +9788,7 @@ Wählen Sie einen anderen Ordner und versuchen Sie es erneut.</value>
     <value>Der zuerst aufgeführte Schlüssel gewinnt immer</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Entfernen Sie die 240-FPS-Grenze. Nicht verfügbar, solange die Frame-Generierung aktiviert ist.</value>
+    <value>Entfernen Sie die 240-FPS-Grenze.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Doppelte Bewegung</value>

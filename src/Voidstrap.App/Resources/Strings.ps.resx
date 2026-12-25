@@ -9484,7 +9484,7 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>لومړی لیست شوی کیلي تل ګټل کیږي</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>د 240 FPS حد لرې کړئ. شتون نلري پداسې حال کې چې د چوکاټ تولید فعال شوی وي.</value>
+    <value>د 240 FPS حد لرې کړئ.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>دوه ګونی حرکت</value>

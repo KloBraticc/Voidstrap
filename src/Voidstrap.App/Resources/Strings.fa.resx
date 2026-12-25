@@ -9789,7 +9789,7 @@ SteamVR را الان نصب کنم؟</value>
     <value>اولین کلید لیست شده همیشه برنده است</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>محدودیت 240 FPS را بردارید. زمانی که Frame Generation فعال است، در دسترس نیست.</value>
+    <value>محدودیت 240 FPS را بردارید.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>حرکت دوگانه</value>

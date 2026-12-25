@@ -9478,7 +9478,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>המפתח הראשון ברשימה תמיד מנצח</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>הסר את מגבלת 240 FPS. לא זמין כאשר יצירת מסגרות מופעלת.</value>
+    <value>הסר את מגבלת 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>תנועה כפולה</value>

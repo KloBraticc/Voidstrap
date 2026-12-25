@@ -9484,7 +9484,7 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>පළමු ලැයිස්තුගත යතුර සෑම විටම ජය ගනී</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS සීමාව ඉවත් කරන්න. Frame Generation සබල කර ඇති අතරතුර ලබා ගත නොහැක.</value>
+    <value>240 FPS සීමාව ඉවත් කරන්න.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ද්විත්ව චලනය</value>

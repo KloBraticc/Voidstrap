@@ -9484,7 +9484,7 @@ Toranya ubundi bubiko hanyuma ugerageze.</value>
     <value>Urufunguzo rwa mbere urutonde rwatsinze</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Kuraho imipaka 240 ya FPS. Ntibishoboka mugihe Ikadiri ya Frame ishoboye.</value>
+    <value>Kuraho imipaka 240 ya FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Kwimuka kabiri</value>

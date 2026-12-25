@@ -9789,7 +9789,7 @@ Elija una carpeta diferente e inténtelo de nuevo.</value>
     <value>La primera clave en la lista siempre gana</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Elimina el límite de 240 FPS. No disponible mientras la Generación de fotogramas está habilitada.</value>
+    <value>Elimina el límite de 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Doble movimiento</value>

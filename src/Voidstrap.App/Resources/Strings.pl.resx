@@ -9790,7 +9790,7 @@ Wybierz inny folder i spróbuj ponownie.</value>
     <value>Pierwszy wymieniony klucz zawsze wygrywa</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Usuń limit 240 FPS. Niedostępne, gdy włączone jest generowanie ramek.</value>
+    <value>Usuń limit 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Podwójny ruch</value>

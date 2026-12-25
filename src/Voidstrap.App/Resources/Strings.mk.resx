@@ -9484,7 +9484,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Прво наведениот клуч секогаш победува</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Отстранете ја границата од 240 FPS. Недостапно додека е овозможено генерирање рамки.</value>
+    <value>Отстранете ја границата од 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Двојно движење</value>

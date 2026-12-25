@@ -9478,7 +9478,7 @@ Mifidiana lahatahiry hafa ary andramo indray.</value>
     <value>Ny fanalahidy voatanisa voalohany dia mandresy foana</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Esory ny fetra 240 FPS. Tsy misy raha mandeha ny Frame Generation.</value>
+    <value>Esory ny fetra 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Hetsika roa sosona</value>

@@ -9483,7 +9483,7 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>প্রথম তালিকাভুক্ত কী সবসময় জয়ী হয়</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS সীমা সরান। ফ্রেম জেনারেশন সক্ষম থাকা অবস্থায় অনুপলব্ধ৷</value>
+    <value>240 FPS সীমা সরান।</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ডাবল মুভমেন্ট</value>

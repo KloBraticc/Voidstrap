@@ -9789,7 +9789,7 @@ Hãy chọn một thư mục khác và thử lại.</value>
     <value>Khóa được liệt kê đầu tiên luôn thắng</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Xóa giới hạn 240 FPS. Không khả dụng khi Tạo khung được bật.</value>
+    <value>Xóa giới hạn 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Chuyển động kép</value>

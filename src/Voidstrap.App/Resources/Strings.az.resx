@@ -9485,7 +9485,7 @@ Fərqli qovluq seçin və yenidən cəhd edin.</value>
     <value>İlk sadalanan açar həmişə qalib gəlir</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS limitini silin. Çərçivə Yaradılması aktiv olduqda əlçatan deyil.</value>
+    <value>240 FPS limitini silin.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>İkiqat Hərəkət</value>

@@ -9790,7 +9790,7 @@ Pilih folder lain dan coba lagi.</value>
     <value>Kunci terdaftar pertama selalu menang</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Hapus batas 240 FPS. Tidak tersedia saat Pembuatan Bingkai diaktifkan.</value>
+    <value>Hapus batas 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Gerakan Ganda</value>

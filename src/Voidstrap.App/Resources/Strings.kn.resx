@@ -9484,7 +9484,7 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
     <value>ಮೊದಲ ಪಟ್ಟಿ ಮಾಡಲಾದ ಕೀ ಯಾವಾಗಲೂ ಗೆಲ್ಲುತ್ತದೆ</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS ಮಿತಿಯನ್ನು ತೆಗೆದುಹಾಕಿ. ಫ್ರೇಮ್ ಉತ್ಪಾದನೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಲಭ್ಯವಿರುವುದಿಲ್ಲ.</value>
+    <value>240 FPS ಮಿತಿಯನ್ನು ತೆಗೆದುಹಾಕಿ.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ಡಬಲ್ ಮೂವ್ಮೆಂಟ್</value>

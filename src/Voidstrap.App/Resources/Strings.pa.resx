@@ -9484,7 +9484,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਪਹਿਲੀ ਸੂਚੀਬੱਧ ਕੁੰਜੀ ਹਮੇਸ਼ਾ ਜਿੱਤਦੀ ਹੈ</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS ਸੀਮਾ ਹਟਾਓ। ਫ੍ਰੇਮ ਜਨਰੇਸ਼ਨ ਚਾਲੂ ਹੋਣ 'ਤੇ ਅਣਉਪਲਬਧ।</value>
+    <value>240 FPS ਸੀਮਾ ਹਟਾਓ।</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>ਡਬਲ ਅੰਦੋਲਨ</value>

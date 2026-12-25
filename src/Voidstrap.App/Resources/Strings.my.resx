@@ -9483,7 +9483,7 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
     <value>ပထမစာရင်းဝင်သော့သည် အမြဲတမ်းအနိုင်ရသည်။</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS ကန့်သတ်ချက်ကို ဖယ်ရှားပါ။ Frame Generation ကို ဖွင့်ထားချိန်တွင် မရရှိနိုင်ပါ။</value>
+    <value>240 FPS ကန့်သတ်ချက်ကို ဖယ်ရှားပါ။</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>နှစ်ချက်လှုပ်ရှားမှု</value>

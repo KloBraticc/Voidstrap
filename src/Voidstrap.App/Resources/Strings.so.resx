@@ -9480,7 +9480,7 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>Furaha ugu horreeya ee la taxay had iyo jeer wuu guuleystaa</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Ka saar xadka 240 FPS. Lama heli karo inta Frame Generation shaqaynayo</value>
+    <value>Ka saar xadka 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dhaqdhaqaaq laba jibaaran</value>

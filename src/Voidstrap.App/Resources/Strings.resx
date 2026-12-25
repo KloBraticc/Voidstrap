@@ -9494,7 +9494,7 @@ Pick a different folder and try again.</value>
     <value>First listed key always wins</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Remove the 240 FPS limit. Unavailable while Frame Generation is enabled.</value>
+    <value>Remove the 240 FPS limit.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Double Movement</value>

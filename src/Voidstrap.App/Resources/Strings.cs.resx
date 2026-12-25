@@ -9789,7 +9789,7 @@ Vyberte jinou složku a zkuste to znovu.</value>
     <value>První uvedený klíč vždy vyhrává</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Odstraňte limit 240 FPS. Není k dispozici, když je povoleno generování rámců.</value>
+    <value>Odstraňte limit 240 FPS.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Dvojitý pohyb</value>

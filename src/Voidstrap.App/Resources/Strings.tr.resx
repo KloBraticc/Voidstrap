@@ -9789,7 +9789,7 @@ Farklı bir klasör seçip tekrar deneyin.</value>
     <value>İlk listelenen anahtar her zaman kazanır</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>240 FPS sınırını kaldırın. Çerçeve Oluşturma etkinken kullanılamaz.</value>
+    <value>240 FPS sınırını kaldırın.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Çift Hareket</value>

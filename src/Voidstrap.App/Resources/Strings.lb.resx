@@ -9484,7 +9484,7 @@ Wielt en aneren Dossier a probéiert nach eng Kéier.</value>
     <value>Éischt opgezielt Schlëssel gewënnt ëmmer</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Ewechzehuelen der 240 FPS Limite. Net verfügbar wärend Frame Generatioun aktivéiert ass.</value>
+    <value>Ewechzehuelen der 240 FPS Limite.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Duebel Bewegung</value>

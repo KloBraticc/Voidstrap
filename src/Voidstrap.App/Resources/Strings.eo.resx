@@ -9483,7 +9483,7 @@ Elektu alian dosierujon kaj provu denove.</value>
     <value>La unua listigita ŝlosilo ĉiam gajnas</value>
   </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
-    <value>Forigu la 240 FPS-limon. Nehavebla dum Frame Generation estas ebligita.</value>
+    <value>Forigu la 240 FPS-limon.</value>
   </data>
   <data name="DoubleMovement.Title" xml:space="preserve">
     <value>Duobla Movado</value>
