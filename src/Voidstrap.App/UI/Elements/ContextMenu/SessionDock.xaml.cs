@@ -530,7 +530,7 @@ public partial class SessionDock : Window
         _nowPlayingPolling = false;
         if (_closed || !_nowPlayingTimer.IsEnabled)
             return;
-        _nowPlaying = track != null && (track.Playing || _islandExpanded) ? track : null;
+        _nowPlaying = track;
         bool trackChanged = false;
         if (_nowPlaying != null)
         {
