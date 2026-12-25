@@ -7244,9 +7244,6 @@ Aika waccan fayil ɗin ga duk wanda yake taimakon ku. An cire bayanan sirri kama
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Wurare na dabam</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Nuna wuraren da ke ƙarƙashin wannan ƙwarewar</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Saita icon</value>
   </data>
@@ -7268,38 +7265,14 @@ Aika waccan fayil ɗin ga duk wanda yake taimakon ku. An cire bayanan sirri kama
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Mayar da alamar taga ta al'ada don wannan wurin</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Kowane wasa yana amfani da alamar tagar tsoho ko gogewa.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>Wasan 1 ko wuri yana amfani da gunkin taga na al'ada.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Wasannin {0} ko wuraren zama suna amfani da gumakan taga na al'ada.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Icon da fayilolin hoto|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Neman...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Babu wasannin da aka samu.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Babu bincike a yanzu, manna ID na Wuri maimakon.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Ba a sami ƙarin wuraren zama na {0} ba.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>An ɗora Kwatancen {0} don {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Ba za a iya loda wuraren ƙasa don wannan ƙwarewar ba.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Matsayi na {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Matsayi {0}</value>

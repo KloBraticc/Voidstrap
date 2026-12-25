@@ -7250,9 +7250,6 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>সাবপ্লেস</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>এই অভিজ্ঞতার জন্য সাবপ্লেস দেখান</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>আইকন সেট করুন</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>এই জায়গার জন্য সাধারণ উইন্ডো আইকন পুনরুদ্ধার করুন</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>প্রতিটি গেম ডিফল্ট বা অভিজ্ঞতা উইন্ডো আইকন ব্যবহার করে।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 গেম বা সাবপ্লেস একটি কাস্টম উইন্ডো আইকন ব্যবহার করে।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} গেম বা সাবপ্লেস কাস্টম উইন্ডো আইকন ব্যবহার করে।</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>আইকন এবং ইমেজ ফাইল|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>অনুসন্ধান করা হচ্ছে...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>কোনো গেম পাওয়া যায়নি।</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>অনুসন্ধান এই মুহূর্তে অনুপলব্ধ, পরিবর্তে একটি স্থান আইডি পেস্ট করুন.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}এর জন্য কোনো অতিরিক্ত সাবপ্লেস পাওয়া যায়নি।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}এর জন্য {0} সাবপ্লেসগুলি লোড করা হয়েছে৷</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>এই অভিজ্ঞতার জন্য সাবপ্লেস লোড করা যায়নি।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}এর সাবপ্লেস</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}রাখুন</value>

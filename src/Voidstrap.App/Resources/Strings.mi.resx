@@ -7249,9 +7249,6 @@ Tukua taua kōnae ki te tangata e awhina ana ia koe. Ko nga taipitopito whaiaro 
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Nga waahi iti</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Whakaatuhia nga waahi mo tenei wheako</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Tautuhi ata</value>
   </data>
@@ -7273,38 +7270,14 @@ Tukua taua kōnae ki te tangata e awhina ana ia koe. Ko nga taipitopito whaiaro 
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Whakahokia te ata matapihi mo tenei waahi</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Ka whakamahia e ia keemu te tohu matapihi taunoa, wheako ranei.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 te keemu, te waahi whakakapi ranei e whakamahi ana i te tohu matapihi ritenga.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Ko nga keemu {0}, ko nga waahi taapiri ranei e whakamahi ana i nga tohu matapihi ritenga.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Ko nga konae ata me nga whakaahua|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Kei te rapu...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Kāore he kēmu i kitea.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Kaore i te waatea te rapu inaianei, whakapirihia he ID Wahi.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Karekau he waahi taapiri i kitea mo {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Kua utaina nga waahi whakakapi {0} mo {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Kaore i taea te uta i nga waahi whakakapi mo tenei wheako.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Te waahi o {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Whakanohoia {0}</value>

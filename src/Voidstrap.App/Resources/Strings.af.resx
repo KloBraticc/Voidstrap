@@ -7250,9 +7250,6 @@ Stuur daardie lêer aan wie ook al jou help. Persoonlike besonderhede soos jou r
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Subplekke</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Wys subplekke vir hierdie ervaring</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Stel ikoon</value>
   </data>
@@ -7274,38 +7271,14 @@ Stuur daardie lêer aan wie ook al jou help. Persoonlike besonderhede soos jou r
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Herstel die normale vensterikoon vir hierdie plek</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Elke speletjie gebruik die verstek- of ervaringsvenster-ikoon.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 speletjie of subplek gebruik 'n pasgemaakte vensterikoon.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} -speletjies of subplekke gebruik pasgemaakte vensterikone.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Ikoon en beeldlêers|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Soek tans …</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Geen speletjies gevind nie.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Soek is tans nie beskikbaar nie, plak eerder 'n plek-ID.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Geen bykomende subplekke gevind vir {0}nie.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Gelaaide {0} -subplekke vir {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Kon nie subplekke vir hierdie ervaring laai nie.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Subplek van {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Plaas {0}</value>

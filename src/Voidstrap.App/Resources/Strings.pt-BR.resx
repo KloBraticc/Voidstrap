@@ -7556,9 +7556,6 @@ Envie esse arquivo para quem está te ajudando. Dados pessoais, como o nome de u
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Sublugares</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Mostrar os sublugares desta experiência</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Definir ícone</value>
   </data>
@@ -7580,38 +7577,14 @@ Envie esse arquivo para quem está te ajudando. Dados pessoais, como o nome de u
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Restaurar o ícone normal da janela para este lugar</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Todos os jogos usam o ícone padrão da janela ou o ícone da experiência.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 jogo ou sublugar usa um ícone de janela personalizado.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} jogos ou sublugares usam ícones de janela personalizados.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Arquivos de ícone e imagem|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Pesquisando...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Nenhum jogo encontrado.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>A pesquisa não está disponível no momento, cole um ID do lugar em vez disso.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Nenhum sublugar adicional encontrado para {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{0} sublugares carregados para {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Não foi possível carregar os sublugares desta experiência.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Sublugar de {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Lugar {0}</value>

@@ -7250,9 +7250,6 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Pastki joylar</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Bu tajriba uchun pastki joylarni koʻrsating</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Belgini o'rnatish</value>
   </data>
@@ -7274,38 +7271,14 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Bu joy uchun oddiy oyna belgisini tiklang</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Har bir o'yin standart yoki tajriba oynasi belgisidan foydalanadi.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 ta oʻyin yoki pastki joy maxsus oyna belgisidan foydalanadi.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} o'yinlari yoki pastki joylari maxsus oyna belgilaridan foydalanadi.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>piktogramma va tasvir fayllari|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Qidirilmoqda...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Hech qanday oʻyin topilmadi.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Qidiruv hozirda mavjud emas, uning o‘rniga Joy identifikatorini qo‘ying.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}uchun qo'shimcha joy topilmadi.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}uchun yuklangan {0} pastki o'rinlari.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Bu tajriba uchun pastki joylarni yuklab boʻlmadi.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}o'rni</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}joylashtiring</value>

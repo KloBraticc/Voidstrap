@@ -7250,9 +7250,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>ഉപസ്ഥാനങ്ങൾ</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>ഈ അനുഭവത്തിനായി ഉപസ്ഥലങ്ങൾ കാണിക്കുക</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>ഐക്കൺ സജ്ജമാക്കുക</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>ഈ സ്ഥലത്തിനായുള്ള സാധാരണ വിൻഡോ ഐക്കൺ പുനഃസ്ഥാപിക്കുക</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>എല്ലാ ഗെയിമുകളും ഡിഫോൾട്ട് അല്ലെങ്കിൽ അനുഭവ വിൻഡോ ഐക്കൺ ഉപയോഗിക്കുന്നു.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>ഒരു ഗെയിം അല്ലെങ്കിൽ സബ്പ്ലേസ് ഒരു ഇഷ്ടാനുസൃത വിൻഡോ ഐക്കൺ ഉപയോഗിക്കുന്നു.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} ഗെയിമുകൾ അല്ലെങ്കിൽ ഉപപ്ലേസുകൾ ഇഷ്ടാനുസൃത വിൻഡോ ഐക്കണുകൾ ഉപയോഗിക്കുന്നു.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>ഐക്കണും ഇമേജ് ഫയലുകളും|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>തിരയുന്നു...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>ഗെയിമുകളൊന്നും കണ്ടെത്തിയില്ല.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>തിരയൽ ഇപ്പോൾ ലഭ്യമല്ല, പകരം ഒരു സ്ഥല ഐഡി ഒട്ടിക്കുക.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}നായി അധിക ഉപസ്ഥലങ്ങളൊന്നും കണ്ടെത്തിയില്ല.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}-നായി {0} സബ്പ്ലേസുകൾ ലോഡുചെയ്തു.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>ഈ അനുഭവത്തിനായി സബ്പ്ലേസുകൾ ലോഡ് ചെയ്യാനായില്ല.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}ൻ്റെ ഉപസ്ഥാനം</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}സ്ഥാപിക്കുക</value>

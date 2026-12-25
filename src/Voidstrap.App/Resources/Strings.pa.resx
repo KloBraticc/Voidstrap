@@ -7250,9 +7250,6 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>ਸਬਪਲੇਸ</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>ਇਸ ਅਨੁਭਵ ਲਈ ਉਪ-ਸਥਾਨਾਂ ਦਿਖਾਓ</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>ਆਈਕਨ ਸੈੱਟ ਕਰੋ</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>ਇਸ ਸਥਾਨ ਲਈ ਸਧਾਰਣ ਵਿੰਡੋ ਆਈਕਨ ਨੂੰ ਰੀਸਟੋਰ ਕਰੋ</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>ਹਰ ਗੇਮ ਡਿਫੌਲਟ ਜਾਂ ਅਨੁਭਵ ਵਿੰਡੋ ਆਈਕਨ ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 ਗੇਮ ਜਾਂ ਸਬਪਲੇਸ ਇੱਕ ਕਸਟਮ ਵਿੰਡੋ ਆਈਕਨ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} ਗੇਮਾਂ ਜਾਂ ਸਬਪਲੇਸ ਕਸਟਮ ਵਿੰਡੋ ਆਈਕਨਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ।</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>ਆਈਕਨ ਅਤੇ ਚਿੱਤਰ ਫਾਈਲਾਂ|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>ਖੋਜ ਰਿਹਾ ਹੈ...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>ਕੋਈ ਗੇਮ ਨਹੀਂ ਮਿਲੀ।</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>ਖੋਜ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਇਸਦੀ ਬਜਾਏ ਇੱਕ ਸਥਾਨ ID ਪੇਸਟ ਕਰੋ।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}ਲਈ ਕੋਈ ਵਾਧੂ ਉਪ-ਪਲੇਸ ਨਹੀਂ ਮਿਲੇ।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}ਲਈ {0} ਸਬਪਲੇਸ ਲੋਡ ਕੀਤੇ ਗਏ।</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>ਇਸ ਅਨੁਭਵ ਲਈ ਉਪ-ਸਥਾਨਾਂ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}ਦਾ ਉਪ-ਸਥਾਨ</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}ਰੱਖੋ</value>

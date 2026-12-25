@@ -7244,9 +7244,6 @@ Alefaso any amin'izay manampy anao io rakitra io. Ny antsipirian'ny tena manokan
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Subplaces</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Asehoy ny solon-toerana ho an'ity traikefa ity</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Set kisary</value>
   </data>
@@ -7268,38 +7265,14 @@ Alefaso any amin'izay manampy anao io rakitra io. Ny antsipirian'ny tena manokan
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Avereno ny kisary fikandrana mahazatra ho an'ity toerana ity</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Ny lalao tsirairay dia mampiasa ny kisary fikandrana default na traikefa.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>Lalao na solon-toerana 1 dia mampiasa kisary fikandrana manokana.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Ny lalao {0} na ny subplaces dia mampiasa kisary fikandrana mahazatra.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Kisary sy fisie sary|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Mikaroka...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Tsy misy lalao hita.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Tsy misy ny karoka amin'izao fotoana izao, apetaho ny ID toerana.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Tsy misy fisoloana toerana fanampiny hita ho an'ny {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Ireo solon'ny {0} feno ho an'ny {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Tsy afaka mampiditra solon-toerana ho an'ity traikefa ity.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Ampahany {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Toerana {0}</value>

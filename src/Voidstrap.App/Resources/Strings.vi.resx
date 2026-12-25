@@ -7556,9 +7556,6 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Địa điểm phụ</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Hiển thị các địa điểm phụ cho trải nghiệm này</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Đặt biểu tượng</value>
   </data>
@@ -7580,38 +7577,14 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Khôi phục biểu tượng cửa sổ bình thường cho địa điểm này</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Mọi trò chơi đều dùng biểu tượng cửa sổ mặc định hoặc biểu tượng của trải nghiệm.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 trò chơi hoặc địa điểm phụ đang dùng biểu tượng cửa sổ tùy chỉnh.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} trò chơi hoặc địa điểm phụ đang dùng biểu tượng cửa sổ tùy chỉnh.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Tệp biểu tượng và hình ảnh|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Đang tìm kiếm...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Không tìm thấy trò chơi nào.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Tìm kiếm hiện không khả dụng, hãy dán Place ID thay thế.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Không tìm thấy địa điểm phụ bổ sung nào cho {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Đã tải {0} địa điểm phụ cho {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Không thể tải danh sách địa điểm phụ cho trải nghiệm này.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Địa điểm phụ của {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Địa điểm {0}</value>

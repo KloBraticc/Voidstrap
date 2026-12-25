@@ -7244,9 +7244,6 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>מקומות משנה</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>הצג מקומות משנה עבור החוויה הזו</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>סמל הגדר</value>
   </data>
@@ -7268,38 +7265,14 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>שחזר את סמל החלון הרגיל עבור המקום הזה</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>כל משחק משתמש בסמל ברירת המחדל או חלון החוויה.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>משחק אחד או מקום משנה משתמש בסמל חלון מותאם אישית.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>משחקים או מקומות משנה של{0} משתמשים בסמלי חלונות מותאמים אישית.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>קבצי אייקונים ותמונה|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>מחפש...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>לא נמצאו משחקים.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>החיפוש אינו זמין כעת, הדבק במקום מזהה מקום.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>לא נמצאו מקומות משנה נוספים עבור {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>טעון מקומות משנה {0} עבור {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>לא ניתן לטעון מקומות משנה עבור החוויה הזו.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>מקום משנה של {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>מקום {0}</value>

@@ -7250,9 +7250,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>උප ස්ථාන</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>මෙම අත්දැකීම සඳහා උප ස්ථාන පෙන්වන්න</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>නිරූපකය සකසන්න</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>මෙම ස්ථානය සඳහා සාමාන්‍ය කවුළු නිරූපකය ප්‍රතිසාධනය කරන්න</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>සෑම ක්‍රීඩාවක්ම පෙරනිමි හෝ අත්දැකීම් කවුළු නිරූපකය භාවිතා කරයි.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 ක්‍රීඩාවක් හෝ උපස්ථානයක් අභිරුචි කවුළු නිරූපකයක් භාවිතා කරයි.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} ක්‍රීඩා හෝ උප ස්ථාන අභිරුචි කවුළු අයිකන භාවිතා කරයි.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>අයිකන සහ රූප ගොනු|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>සොයමින්...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>ක්‍රීඩා කිසිවක් හමු නොවීය.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>සෙවීම දැන් නොමැත, ඒ වෙනුවට ස්ථාන හැඳුනුම්පතක් අලවන්න.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}සඳහා අමතර උප ස්ථාන හමු නොවීය.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}සඳහා {0} උපස්ථාන පූරණය කරන ලදී.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>මෙම අත්දැකීම සඳහා උපස්ථාන පූරණය කළ නොහැකි විය.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}හි උප ස්ථානය</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}ස්ථානය</value>

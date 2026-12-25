@@ -7248,9 +7248,6 @@ Thumela lelo fayela kunoma ubani okusizayo. Imininingwane yomuntu efana negama l
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Izindawo ezingaphansi</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Bonisa izindawo ezingaphansi zalesi senzo</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Setha isithonjana</value>
   </data>
@@ -7272,38 +7269,14 @@ Thumela lelo fayela kunoma ubani okusizayo. Imininingwane yomuntu efana negama l
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Buyisela isithonjana sewindi esijwayelekile sale ndawo</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Wonke umdlalo usebenzisa isithonjana sewindi elizenzakalelayo noma lomuzwa.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>Igeyimu engu-1 noma indawo encane isebenzisa isithonjana sewindi langokwezifiso.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Imidlalo ye-{0} noma izindawo ezingaphansi zisebenzisa izithonjana zewindi zangokwezifiso.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Isithonjana namafayela wesithombe|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Iyasesha...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Ayikho imidlalo etholiwe.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Usesho alutholakali okwamanje, namathisela i-ID Yendawo esikhundleni salokho.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Azikho ezinye izindawo ezingaphansi ezitholakele ze- {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Kulayishwe izindawo ezingaphansi ze- {0} ze- {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Ayikwazanga ukulayisha izindawo ezingaphansi zalo mkhiqizo.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Indawo engaphansi kwe- {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Le yindawo ka {0}</value>

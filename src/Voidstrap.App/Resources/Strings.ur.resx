@@ -7250,9 +7250,6 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>ذیلی جگہیں</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>اس تجربے کے لیے ذیلی جگہیں دکھائیں۔</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>آئیکن سیٹ کریں۔</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>اس جگہ کے لیے عام ونڈو آئیکن کو بحال کریں۔</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>ہر گیم ڈیفالٹ یا تجربہ ونڈو آئیکن استعمال کرتی ہے۔</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 گیم یا ذیلی جگہ حسب ضرورت ونڈو آئیکن استعمال کرتی ہے۔</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} گیمز یا ذیلی جگہیں حسب ضرورت ونڈو آئیکنز استعمال کرتی ہیں۔</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>آئیکن اور امیج فائلز|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>تلاش کر رہا ہے...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>کوئی گیمز نہیں ملے۔</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>تلاش ابھی دستیاب نہیں ہے، اس کے بجائے ایک جگہ کی شناخت چسپاں کریں۔</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}کے لیے کوئی اضافی ذیلی جگہ نہیں ملی۔</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}کے لیے {0} ذیلی جگہیں بھری ہوئی ہیں۔</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>اس تجربے کے لیے ذیلی جگہوں کو لوڈ نہیں کیا جا سکا۔</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}کی ذیلی جگہ</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}رکھیں</value>

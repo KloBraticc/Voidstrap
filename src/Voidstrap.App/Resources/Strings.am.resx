@@ -7250,9 +7250,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>ምትክ ቦታዎች</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>ለዚህ ተሞክሮ ንዑስ ቦታዎችን አሳይ</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>አዶ አዘጋጅ</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>ለዚህ ቦታ የተለመደው የመስኮት አዶን ወደነበረበት ይመልሱ</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>እያንዳንዱ ጨዋታ ነባሪውን ወይም የልምድ መስኮት አዶን ይጠቀማል።</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 ጨዋታ ወይም ምትክ ቦታ ብጁ የመስኮት አዶን ይጠቀማል።</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} ጨዋታዎች ወይም ንዑስ ቦታዎች ብጁ የመስኮት አዶዎችን ይጠቀማሉ።</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>አዶ እና ምስል ፋይሎች|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>በመፈለግ ላይ...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>ምንም ጨዋታዎች አልተገኙም።</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>ፍለጋ አሁን አይገኝም፣ በምትኩ የቦታ መታወቂያ ለጥፍ።</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>ለ {0}ምንም ተጨማሪ ንዑስ ቦታዎች አልተገኙም።</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>ለ {1}የ {0} ንዑስ ቦታዎች ተጭነዋል።</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>ለዚህ ተሞክሮ ንዑስ ቦታዎችን መጫን አልተቻለም።</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>የ {0}ምትክ</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>ቦታ {0}</value>

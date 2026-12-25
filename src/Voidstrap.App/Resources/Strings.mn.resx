@@ -7250,9 +7250,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Дэд газрууд</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Энэ туршлагын дэд газруудыг харуул</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Дүрсийг тохируулах</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Энэ газрын ердийн цонхны дүрсийг сэргээнэ үү</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Тоглоом бүр анхдагч эсвэл туршлага цонхны дүрсийг ашигладаг.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 тоглоом эсвэл дэд газар нь захиалгат цонхны дүрсийг ашигладаг.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} тоглоомууд эсвэл дэд газрууд нь тусгай цонхны дүрсийг ашигладаг.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>дүрс ба зургийн файлууд|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Хайж байна...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Тоглоом олдсонгүй.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Яг одоо хайлт хийх боломжгүй, оронд нь Газрын ID-г буулгана уу.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}-д нэмэлт дэд газар олдсонгүй.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}-д зориулсан {0} дэд хэсгүүдийг ачааллаа.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Энэ туршлагын дэд газрыг ачаалж чадсангүй.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}-ийн дэд газар</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}байрлуул</value>

@@ -7555,9 +7555,6 @@ Sende diese Datei an die Person, die dir hilft. Persönliche Daten wie dein Comp
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Unterorte</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Unterorte für dieses Erlebnis anzeigen</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Symbol festlegen</value>
   </data>
@@ -7579,38 +7576,14 @@ Sende diese Datei an die Person, die dir hilft. Persönliche Daten wie dein Comp
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Das normale Fenstersymbol für diesen Ort wiederherstellen</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Jedes Spiel verwendet das Standard- oder Erlebnis-Fenstersymbol.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 Spiel oder Unterort verwendet ein eigenes Fenstersymbol.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} Spiele oder Unterorte verwenden eigene Fenstersymbole.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Symbol- und Bilddateien|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Suche läuft...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Keine Spiele gefunden.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Die Suche ist gerade nicht verfügbar, füge stattdessen eine Place-ID ein.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Keine weiteren Unterorte für {0} gefunden.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{0} Unterorte für {1} geladen.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Unterorte für dieses Erlebnis konnten nicht geladen werden.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Unterort von {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Ort {0}</value>

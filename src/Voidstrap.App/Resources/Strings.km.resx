@@ -7250,9 +7250,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>កន្លែងរង</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>បង្ហាញកន្លែងរងសម្រាប់បទពិសោធន៍នេះ។</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>កំណត់រូបតំណាង</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>ស្តាររូបតំណាងបង្អួចធម្មតាសម្រាប់កន្លែងនេះ។</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>ហ្គេមនីមួយៗប្រើរូបតំណាងបង្អួចលំនាំដើម ឬបទពិសោធន៍។</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>ហ្គេម 1 ឬកន្លែងរងប្រើរូបតំណាងបង្អួចផ្ទាល់ខ្លួន។</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>ហ្គេម{0} ឬកន្លែងរងប្រើរូបតំណាងបង្អួចផ្ទាល់ខ្លួន។</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>រូបតំណាង និងឯកសាររូបភាព|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>កំពុងស្វែងរក...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>រកមិនឃើញហ្គេមទេ។</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>ការស្វែងរកមិនអាចប្រើបានទេឥឡូវនេះ សូមបិទភ្ជាប់លេខសម្គាល់ទីកន្លែងជំនួសវិញ។</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>រកមិនឃើញកន្លែងរងបន្ថែមសម្រាប់ {0}ទេ។</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>បានផ្ទុកកន្លែងរង {0} សម្រាប់ {1}។</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>មិនអាចផ្ទុកកន្លែងរងសម្រាប់បទពិសោធន៍នេះទេ។</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>កន្លែងរងនៃ {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>ដាក់  {0}</value>

@@ -7250,9 +7250,6 @@
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Υποθέσεις</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Εμφάνιση δευτερευόντων μερών για αυτήν την εμπειρία</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Σετ εικονίδιο</value>
   </data>
@@ -7274,38 +7271,14 @@
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Επαναφέρετε το κανονικό εικονίδιο παραθύρου για αυτό το μέρος</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Κάθε παιχνίδι χρησιμοποιεί το εικονίδιο του παραθύρου προεπιλογής ή εμπειρίας.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 παιχνίδι ή δευτερεύον μέρος χρησιμοποιεί ένα προσαρμοσμένο εικονίδιο παραθύρου.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} παιχνίδια ή υποτοποθεσίες χρησιμοποιούν προσαρμοσμένα εικονίδια παραθύρου.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Αρχεία εικονιδίων και εικόνων|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Ερευνητικός...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Δεν βρέθηκαν παιχνίδια.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Η αναζήτηση δεν είναι διαθέσιμη αυτήν τη στιγμή, επικολλήστε ένα αναγνωριστικό μέρους.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Δεν βρέθηκαν επιπλέον υποθέσεις για το {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Φορτώθηκαν δευτερεύουσες θέσεις {0} για το {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η φόρτωση δευτερευόντων θέσεων για αυτήν την εμπειρία.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Υποθέση του {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Θέση {0}</value>

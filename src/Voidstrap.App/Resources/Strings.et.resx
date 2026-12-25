@@ -7250,9 +7250,6 @@ Saatke see fail sellele, kes teid aitab. Isikuandmed, nagu teie arvuti kasutajan
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Alamkohad</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Kuva selle kogemuse alamkohad</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Määra ikoon</value>
   </data>
@@ -7274,38 +7271,14 @@ Saatke see fail sellele, kes teid aitab. Isikuandmed, nagu teie arvuti kasutajan
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Taasta selle koha tavaline aknaikoon</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Iga mäng kasutab vaike- või kogemusakna ikooni.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 mäng või alamkoht kasutab kohandatud aknaikooni.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} mängud või alamkohad kasutavad kohandatud aknaikoone.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Ikooni- ja pildifailid|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Otsimine...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Ühtegi mängu ei leitud.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Otsing pole praegu saadaval, kleepige selle asemel koha ID.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}jaoks ei leitud täiendavaid alamkohti.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Laaditud {0} alamkohad {1}jaoks.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Selle kogemuse jaoks ei saanud alamkohti laadida.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}alamkoht</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Koht {0}</value>

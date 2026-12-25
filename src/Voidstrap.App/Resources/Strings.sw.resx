@@ -7244,9 +7244,6 @@ Tuma faili hiyo kwa yeyote anayekusaidia. Maelezo ya kibinafsi kama jina la mtum
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Sehemu ndogo</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Onyesha sehemu ndogo za matumizi haya</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Weka ikoni</value>
   </data>
@@ -7268,38 +7265,14 @@ Tuma faili hiyo kwa yeyote anayekusaidia. Maelezo ya kibinafsi kama jina la mtum
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Rejesha ikoni ya kawaida ya dirisha ya mahali hapa</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Kila mchezo hutumia aikoni ya chaguo-msingi au ya matumizi ya dirisha.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>Mchezo 1 au sehemu ndogo hutumia aikoni ya dirisha maalum.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Michezo ya {0} au sehemu ndogo hutumia aikoni za dirisha maalum.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Aikoni na faili za picha|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Inatafuta...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Hakuna michezo iliyopatikana.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Utafutaji haupatikani kwa sasa, bandika Kitambulisho cha Mahali badala yake.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Hakuna nafasi ndogo za ziada zilizopatikana za {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Imepakia sehemu ndogo za {0} za {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Haikuweza kupakia vituo vidogo vya matumizi haya.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Sehemu ndogo ya {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Nafasi ya {0}</value>

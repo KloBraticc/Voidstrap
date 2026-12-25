@@ -7250,9 +7250,6 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Apakšvietas</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Rādīt šīs pieredzes apakšvietas</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Iestatīt ikonu</value>
   </data>
@@ -7274,38 +7271,14 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Atjaunojiet šīs vietas parasto loga ikonu</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Katrā spēlē tiek izmantota noklusējuma vai pieredzes loga ikona.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 spēlē vai apakšvietā tiek izmantota pielāgota loga ikona.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} spēlēs vai apakšvietās tiek izmantotas pielāgotas logu ikonas.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Ikonu un attēlu faili|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Notiek meklēšana...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Nav atrasta neviena spēle.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Meklēšana šobrīd nav pieejama. Tā vietā ielīmējiet vietas ID.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}papildu apakšvietas netika atrastas.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Ielādētas {0} apakšvietas priekš {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Nevarēja ielādēt apakšvietas šai pieredzei.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}apakšvieta</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Vieta {0}</value>

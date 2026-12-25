@@ -7250,9 +7250,6 @@ Thumela loo fayile kuye nabani na okuncedayo. Iinkcukacha zomntu ezifana negama 
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Iindawo ezingaphantsi</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Bonisa iindawo ezisezantsi zala mava</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Seta i icon</value>
   </data>
@@ -7274,38 +7271,14 @@ Thumela loo fayile kuye nabani na okuncedayo. Iinkcukacha zomntu ezifana negama 
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Buyisela i icon eqhelekileyo yefestile yale ndawo</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Wonke umdlalo usebenzisa i icon yefestile engagqibekanga okanye yamava.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>Umdlalo om-1 okanye indawo encinci isebenzisa i icon yefestile yesiko.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Imidlalo ye-{0} okanye iindawo ezisezantsi zisebenzisa ii-icon zefestile zesiko.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Iifayile zomfanekiso kunye neefayile ze|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Iyakhangela...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Akukho midlalo ifunyenweyo.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Uphendlo alufumaneki ngoku, coma iSazisi seNdawo endaweni yoko.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Azikho iindawo ezisezantsi zongezelelweyo ezifunyenweyo ze- {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Ilayishiwe {0} subplaces ze {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Ayikwazanga ukulayisha indawo zala mava.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Indawo engaphantsi kwe {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Indawo ye- {0}</value>

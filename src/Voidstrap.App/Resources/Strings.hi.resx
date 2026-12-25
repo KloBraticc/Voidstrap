@@ -7250,9 +7250,6 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>उपस्थान</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>इस अनुभव के लिए उपस्थान दिखाएँ</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>आइकन सेट करें</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>इस स्थान के लिए सामान्य विंडो आइकन पुनर्स्थापित करें</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>प्रत्येक गेम डिफ़ॉल्ट या अनुभव विंडो आइकन का उपयोग करता है।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 गेम या सबप्लेस एक कस्टम विंडो आइकन का उपयोग करता है।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} गेम या सबप्लेस कस्टम विंडो आइकन का उपयोग करते हैं।</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>चिह्न और छवि फ़ाइलें|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>खोज रहे हैं...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>कोई गेम नहीं मिला.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>खोज अभी अनुपलब्ध है, इसके स्थान पर एक स्थान आईडी चिपकाएँ।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}के लिए कोई अतिरिक्त उपस्थान नहीं मिला।</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}के लिए {0} उपस्थान लोड किए गए।</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>इस अनुभव के लिए उपस्थान लोड नहीं किया जा सका.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}का उपस्थान</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}रखें</value>

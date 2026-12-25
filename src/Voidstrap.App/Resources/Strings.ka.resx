@@ -7250,9 +7250,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>ქვეადგილები</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>ამ გამოცდილებისთვის ქვეადგილების ჩვენება</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>დაყენების ხატულა</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>აღადგინეთ ჩვეულებრივი ფანჯრის ხატულა ამ ადგილისთვის</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>ყველა თამაში იყენებს ნაგულისხმევი ან გამოცდილების ფანჯრის ხატულას.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 თამაში ან ქვეადგილი იყენებს მორგებულ ფანჯრის ხატულას.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} თამაშები ან ქვეადგილები იყენებენ მორგებულ ფანჯრის ხატულებს.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>ხატულა და გამოსახულების ფაილები|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>ძიება...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>თამაშები ვერ მოიძებნა.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>ძიება ამჟამად მიუწვდომელია, ჩასვით ადგილის ID.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}-სთვის დამატებითი ქვეადგილები ვერ მოიძებნა.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>ჩატვირთულია {0} ქვეადგილები {1}-ისთვის.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>ამ გამოცდილებისთვის ქვეადგილების ჩატვირთვა ვერ მოხერხდა.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}-ის ქვეადგილი</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>ადგილი {0}</value>

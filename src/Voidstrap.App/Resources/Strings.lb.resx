@@ -7250,9 +7250,6 @@ Schéckt dës Datei un wien Iech hëlleft. Perséinlech Detailer wéi Äre Compu
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Ënnerplazen</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Show subplaces fir dës Erfahrung</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Set Ikon</value>
   </data>
@@ -7274,38 +7271,14 @@ Schéckt dës Datei un wien Iech hëlleft. Perséinlech Detailer wéi Äre Compu
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Restauréiert déi normal Fënster Ikon fir dës Plaz</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>All Spill benotzt d'Standard- oder Erfarungsfenster Ikon.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 Spill oder Ënnerplaz benotzt eng personaliséiert Fënsterikon.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} Spiller oder subplaces benotzt Benotzerdefinéiert Fënster Symboler.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Ikon a Bilddateien|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Sichen ...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Keng Spiller fonnt.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Sich ass elo net verfügbar, paste amplaz eng Plaz ID.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Keng zousätzlech Ënnerplaze fir {0}fonnt.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Lueden {0} subplaces fir {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Konnt keng Ënnerplaze fir dës Erfahrung lueden.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Subplace vun {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Plaz {0}</value>

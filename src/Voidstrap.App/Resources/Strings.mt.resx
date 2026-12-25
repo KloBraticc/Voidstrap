@@ -7250,9 +7250,6 @@ Ibgħat dak il-fajl lil min qed jgħinek. Dettalji personali bħall-isem tal-ute
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Sottopostijiet</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Uri s-subpostijiet għal din l-esperjenza</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Issettja l-ikona</value>
   </data>
@@ -7274,38 +7271,14 @@ Ibgħat dak il-fajl lil min qed jgħinek. Dettalji personali bħall-isem tal-ute
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Irrestawra l-ikona tat-tieqa normali għal dan il-post</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Kull logħba tuża l-ikona tat-tieqa default jew tal-esperjenza.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>Logħba 1 jew subpost juża ikona tat-tieqa tad-dwana.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} logħob jew subplaces jużaw ikoni tat-twieqi tad-dwana.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Fajls tal-ikoni u tal-immaġni|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Qed tfittex...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Ma nstab l-ebda logħob.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>It-tfittxija mhix disponibbli bħalissa, waħħal ID tal-Post minflok.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Ma nstab l-ebda subpost addizzjonali għal {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{0} sottoposti mgħobbija għal {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Ma setgħetx tagħbija sottoposti għal din l-esperjenza.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Sottopost ta' {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Poġġi {0}</value>

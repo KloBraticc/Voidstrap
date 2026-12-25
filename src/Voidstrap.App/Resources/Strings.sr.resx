@@ -7250,9 +7250,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Подместа</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Прикажи подместа за ово искуство</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Подесите икону</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Вратите нормалну икону прозора за ово место</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Свака игра користи подразумевану или икону прозора искуства.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 игра или подместо користи прилагођену икону прозора.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} игре или подместа користе прилагођене иконе прозора.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Датотеке икона и слика|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Тражи се...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Нема пронађених игара.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Претрага тренутно није доступна, уместо тога налепите ИД места.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Нису пронађена додатна подместа за {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Лоадед {0} подместа за {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Није могуће учитати подместа за ово искуство.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Субплаце оф {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Место {0}</value>

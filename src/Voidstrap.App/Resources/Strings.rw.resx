@@ -7250,9 +7250,6 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Gusimburwa</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Erekana ibibanza byuburambe</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Shiraho agashusho</value>
   </data>
@@ -7274,38 +7271,14 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Ongera usubize idirishya risanzwe ryahantu</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Umukino wose ukoresha igishushanyo cyangwa uburambe bwidirishya.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>Umukino 1 cyangwa gusimbuza ikoresha idirishya ryihariye.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Imikino ya {0} cyangwa insimburangingo ikoresha amashusho yihariye.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Agashusho n'amashusho ya dosiye|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Gushakisha...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Nta mukino wabonetse.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Ishakisha ntiriboneka nonaha, andika ID ID aho.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Ntamwanya wongeyeho wabonetse kuri {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Yapakiye {0} ibibanza bya {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Ntushobora gupakira ibibanza byuburambe.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Gusimbuza {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Shyira {0}</value>

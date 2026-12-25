@@ -7250,9 +7250,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Зерҷойҳо</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Барои ин таҷриба зерҷоро нишон диҳед</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Танзими нишона</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Тасвири равзанаи муқаррарии ин ҷойро барқарор кунед</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Ҳар як бозӣ тасвири равзанаи пешфарз ё таҷрибаро истифода мебарад.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 бозӣ ё зерҷой тасвири равзанаи фармоиширо истифода мебарад.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Бозиҳои{0} ё зерҷойҳо нишонаҳои тирезаи фармоиширо истифода мебаранд.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Нишонаҳо ва файлҳои тасвирӣ|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Ҷустуҷӯ...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Ягон бозиҳо ёфт нашуд.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Ҷустуҷӯ ҳоло дастнорас аст, ба ҷои он ID Ҷойгирро часбонед.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Барои {0}ягон зерҷои иловагӣ ёфт нашуд.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Зерҷойҳои {0} барои {1}бор карда шудааст.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Зерҷойҳоро барои ин таҷриба бор карда натавонист.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Ҷойгиршавии {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Ҷойгир кардани {0}</value>

@@ -7250,9 +7250,6 @@ Pošlite tento súbor tomu, kto vám pomáha. Osobné údaje, ako je používate
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Podmiesta</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Zobraziť podmiesta tohto zážitku</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Nastaviť ikonu</value>
   </data>
@@ -7274,38 +7271,14 @@ Pošlite tento súbor tomu, kto vám pomáha. Osobné údaje, ako je používate
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Obnovte normálnu ikonu okna pre toto miesto</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Každá hra používa predvolenú ikonu alebo ikonu okna zážitkov.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 hra alebo podmiesto používa vlastnú ikonu okna.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Hry alebo podmiesta{0} používajú vlastné ikony okien.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Súbory ikon a obrázkov|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Hľadá sa...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Nenašli sa žiadne hry.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Vyhľadávanie je momentálne nedostupné, namiesto toho prilepte ID miesta.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Pre {0}sa nenašli žiadne ďalšie podmiesta.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Načítané podmiesta {0} pre {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Nepodarilo sa načítať podmiesta tohto prostredia.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Podmiesto {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Miesto {0}</value>

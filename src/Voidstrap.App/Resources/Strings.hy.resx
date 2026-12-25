@@ -7250,9 +7250,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Ենթատեղեր</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Ցուցադրել ենթատեղերը այս փորձի համար</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Սահմանել պատկերակը</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Վերականգնել այս վայրի սովորական պատուհանի պատկերակը</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Յուրաքանչյուր խաղ օգտագործում է լռելյայն կամ փորձառության պատուհանի պատկերակը:</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 խաղ կամ ենթատեղ օգտագործում է հատուկ պատուհանի պատկերակ:</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} խաղերը կամ ենթատեղերը օգտագործում են հատուկ պատուհանի պատկերակներ:</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Icon և պատկերային ֆայլեր|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Որոնում...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Խաղեր չեն գտնվել:</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Որոնումն այս պահին անհասանելի է, փոխարենը տեղադրեք Place ID:</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}-ի համար լրացուցիչ ենթատեղեր չեն գտնվել:</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Բեռնված {0} ենթատեղեր {1}-ի համար:</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Չհաջողվեց բեռնել ենթատեղերը այս փորձի համար:</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}-ի ենթատեղ</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Տեղ {0}</value>

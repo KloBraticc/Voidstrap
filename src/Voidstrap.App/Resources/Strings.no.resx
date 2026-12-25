@@ -7250,9 +7250,6 @@ Send den filen til den som hjelper deg. Personlige detaljer som datamaskinens br
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Underplasser</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Vis understeder for denne opplevelsen</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Sett ikon</value>
   </data>
@@ -7274,38 +7271,14 @@ Send den filen til den som hjelper deg. Personlige detaljer som datamaskinens br
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Gjenopprett det vanlige vindusikonet for dette stedet</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Hvert spill bruker standard- eller opplevelsesvinduikonet.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 spill eller understed bruker et tilpasset vindu-ikon.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} -spill eller underplasser bruker tilpassede vindusikoner.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Ikon og bildefiler|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Søker...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Ingen spill funnet.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Søk er utilgjengelig akkurat nå, lim inn en steds-ID i stedet.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>Ingen ekstra underplasser funnet for {0}.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>Lastet inn {0} -underplasser for {1}.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Kunne ikke laste inn underplasser for denne opplevelsen.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>Subplace av {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>Plasser {0}</value>

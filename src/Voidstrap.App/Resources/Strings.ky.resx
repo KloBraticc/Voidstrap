@@ -7250,9 +7250,6 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>Subplaces</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>Бул тажрыйба үчүн кошумча жерлерди көрсөтүү</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>Белги коюу</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>Бул жердин кадимки терезе сөлөкөтүн калыбына келтириңиз</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>Ар бир оюн демейки же тажрыйба терезе сөлөкөтүн колдонот.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 оюн же кошумча орун ыңгайлаштырылган терезе сөлөкөтүн колдонот.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} оюндары же кошумча орундар ыңгайлаштырылган терезе сүрөтчөлөрүн колдонушат.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>сөлөкөтү жана сүрөт файлдары|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Издөө...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Оюндар табылган жок.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>Издөө азыр жеткиликсиз, анын ордуна Place ID чаптаңыз.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}үчүн кошумча кошумча орундар табылган жок.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}үчүн {0} кошумча орундары жүктөлдү.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>Бул тажрыйба үчүн кошумча орундар жүктөлгөн жок.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}жери</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}жери</value>

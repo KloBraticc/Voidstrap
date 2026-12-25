@@ -7250,9 +7250,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>ఉపస్థానాలు</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>ఈ అనుభవం కోసం సబ్ప్లేస్లను చూపండి</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>చిహ్నాన్ని సెట్ చేయండి</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>ఈ స్థలం కోసం సాధారణ విండో చిహ్నాన్ని పునరుద్ధరించండి</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>ప్రతి గేమ్ డిఫాల్ట్ లేదా అనుభవ విండో చిహ్నాన్ని ఉపయోగిస్తుంది.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 గేమ్ లేదా సబ్ప్లేస్ అనుకూల విండో చిహ్నాన్ని ఉపయోగిస్తుంది.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} గేమ్లు లేదా సబ్ప్లేస్లు అనుకూల విండో చిహ్నాలను ఉపయోగిస్తాయి.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>చిహ్నం మరియు ఇమేజ్ ఫైల్లు|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>శోధిస్తోంది...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>గేమ్లు ఏవీ కనుగొనబడలేదు.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>శోధన ప్రస్తుతం అందుబాటులో లేదు, బదులుగా స్థలం IDని అతికించండి.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}కోసం అదనపు ఉపస్థలాలు ఏవీ కనుగొనబడలేదు.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}కోసం {0} సబ్ప్లేస్లు లోడ్ చేయబడ్డాయి.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>ఈ అనుభవం కోసం సబ్ప్లేస్లను లోడ్ చేయడం సాధ్యపడలేదు.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}యొక్క ఉపస్థానం</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}ఉంచండి</value>

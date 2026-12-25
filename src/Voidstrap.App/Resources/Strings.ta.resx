@@ -7250,9 +7250,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>துணை இடங்கள்</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>இந்த அனுபவத்திற்கான துணை இடங்களைக் காட்டு</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>ஐகானை அமைக்கவும்</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>இந்த இடத்திற்கான சாதாரண சாளர ஐகானை மீட்டமைக்கவும்</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>ஒவ்வொரு கேமும் இயல்புநிலை அல்லது அனுபவ சாளர ஐகானைப் பயன்படுத்துகிறது.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>1 கேம் அல்லது துணை இடம் தனிப்பயன் சாளர ஐகானைப் பயன்படுத்துகிறது.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} கேம்கள் அல்லது துணை இடங்கள் தனிப்பயன் சாளர ஐகான்களைப் பயன்படுத்துகின்றன.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>ஐகான் மற்றும் படக் கோப்புகள்|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>தேடுகிறது...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>கேம்கள் எதுவும் இல்லை.</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>இப்போது தேடல் கிடைக்கவில்லை, அதற்குப் பதிலாக இட ஐடியை ஒட்டவும்.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}க்கான கூடுதல் துணை இடங்கள் எதுவும் இல்லை.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}க்கான {0} துணை இடங்கள் ஏற்றப்பட்டது.</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>இந்த அனுபவத்திற்கான துணை இடங்களை ஏற்ற முடியவில்லை.</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}இன் துணை இடம்</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}வைக்கவும்</value>

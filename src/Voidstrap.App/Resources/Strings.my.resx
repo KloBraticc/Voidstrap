@@ -7250,9 +7250,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Bootstrapper.Subplaces" xml:space="preserve">
     <value>နေရာခွဲများ</value>
   </data>
-  <data name="Ui.Bootstrapper.LoadSubplacesTooltip" xml:space="preserve">
-    <value>ဤအတွေ့အကြုံအတွက် နေရာခွဲများကို ပြပါ။</value>
-  </data>
   <data name="Ui.Bootstrapper.SetIcon" xml:space="preserve">
     <value>အိုင်ကွန်ကို သတ်မှတ်ပါ။</value>
   </data>
@@ -7274,38 +7271,14 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Bootstrapper.RemoveIconTooltip" xml:space="preserve">
     <value>ဤနေရာအတွက် ပုံမှန်ဝင်းဒိုးအိုင်ကွန်ကို ပြန်ယူပါ။</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryNone" xml:space="preserve">
-    <value>ဂိမ်းတိုင်းသည် မူရင်း သို့မဟုတ် အတွေ့အကြုံဝင်းဒိုးအိုင်ကွန်ကို အသုံးပြုသည်။</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryOne" xml:space="preserve">
-    <value>ဂိမ်း သို့မဟုတ် နေရာခွဲ 1 သည် စိတ်ကြိုက်ဝင်းဒိုးအိုင်ကွန်ကို အသုံးပြုသည်။</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>{0} ဂိမ်းများ သို့မဟုတ် နေရာခွဲများသည် စိတ်ကြိုက်ဝင်းဒိုးအိုင်ကွန်များကို အသုံးပြုသည်။</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>အိုင်ကွန်နှင့် ရုပ်ပုံဖိုင်များ|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>ရှာဖွေနေသည်...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>ဂိမ်းမတွေ့ပါ။</value>
   </data>
-  <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
-    <value>ရှာဖွေမှုကို ယခုမရနိုင်ပါ၊ ၎င်းအစား Place ID ကို ကူးထည့်ပါ။</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}အတွက် နောက်ထပ် နေရာခွဲများ မတွေ့ပါ။</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
-    <value>{1}အတွက် {0} နေရာခွဲများကို တင်ထားသည်။</value>
-  </data>
   <data name="Ui.Bootstrapper.WindowIconsSubplacesFailed" xml:space="preserve">
     <value>ဤအတွေ့အကြုံအတွက် နေရာခွဲများကို မတင်နိုင်ပါ။</value>
-  </data>
-  <data name="Ui.Bootstrapper.WindowIconsSubplaceOf" xml:space="preserve">
-    <value>{0}၏ အစားထိုး</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
     <value>{0}ကိုနေရာချပါ။</value>
