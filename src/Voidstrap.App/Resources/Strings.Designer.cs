@@ -7268,6 +7268,11 @@ namespace Voidstrap.Resources {
         public static string Ui_OverlayStudio_StageHint => ResourceManager.GetString("Ui.OverlayStudio.StageHint", resourceCulture);
         public static string Ui_OverlayStudio_QuickAnchor => ResourceManager.GetString("Ui.OverlayStudio.QuickAnchor", resourceCulture);
         public static string Ui_OverlayStudio_LayerReadout => ResourceManager.GetString("Ui.OverlayStudio.LayerReadout", resourceCulture);
+        public static string Ui_OverlayStudio_Section_General => ResourceManager.GetString("Ui.OverlayStudio.Section.General", resourceCulture);
+        public static string Ui_OverlayStudio_Section_ContentAndFormat => ResourceManager.GetString("Ui.OverlayStudio.Section.ContentAndFormat", resourceCulture);
+        public static string Ui_OverlayStudio_Section_Content => ResourceManager.GetString("Ui.OverlayStudio.Section.Content", resourceCulture);
+        public static string Ui_OverlayStudio_Section_Behaviour => ResourceManager.GetString("Ui.OverlayStudio.Section.Behaviour", resourceCulture);
+        public static string Ui_OverlayStudio_Section_Actions => ResourceManager.GetString("Ui.OverlayStudio.Section.Actions", resourceCulture);
         public static string Ui_OverlayStudio_LayerNotifications => ResourceManager.GetString("Ui.OverlayStudio.LayerNotifications", resourceCulture);
         public static string Ui_OverlayStudio_LayerDock => ResourceManager.GetString("Ui.OverlayStudio.LayerDock", resourceCulture);
         public static string Ui_OverlayStudio_DockActionLayout => ResourceManager.GetString("Ui.OverlayStudio.DockActionLayout", resourceCulture);

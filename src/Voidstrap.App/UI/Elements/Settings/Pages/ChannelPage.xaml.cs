@@ -64,12 +64,29 @@ public partial class ChannelPage : UiPage
         PendingNotificationsTab = false;
         if (NotificationsTab.Visibility == Visibility.Visible)
             SettingsTabs.SelectedItem = NotificationsTab;
+        RefreshOverlayStudioButton();
     }
+
+    private void OpenOverlayStudio_Click(object sender, RoutedEventArgs e)
+    {
+        if (Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance is not { } dock)
+        {
+            OpenOverlayStudioButton.IsEnabled = false;
+            return;
+        }
+        dock.OpenAction("layout");
+        Voidstrap.UI.Elements.Overlay.SessionOverlayLayoutEditor.ShowNotificationsForActive();
+    }
+
+    private void RefreshOverlayStudioButton() =>
+        OpenOverlayStudioButton.IsEnabled = Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance != null;
 
     private void OnChannelPageLoaded(object sender, RoutedEventArgs e)
     {
         if (PendingNotificationsTab)
             ShowNotificationsTab();
+        else
+            RefreshOverlayStudioButton();
         if (base.DataContext is ChannelViewModel viewModel)
         {
             viewModel.Resume();

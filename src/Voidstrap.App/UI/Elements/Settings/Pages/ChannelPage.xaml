@@ -329,26 +329,12 @@
           </StackPanel>
         </TabItem.Header>
         <StackPanel Margin="10">
-          <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/overlays/#notifications" Header="{resources:Loc Notifications_App}" Description="{resources:Loc Notifications_AppDescription}">
-            <ui:ToggleSwitch IsChecked="{Binding VoidNotify, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <StackPanel IsEnabled="{Binding VoidNotify}">
-            <controls:OptionControl Header="{resources:Loc Notifications_Updates}">
-              <ui:ToggleSwitch IsChecked="{Binding NotifyUpdates, Mode=TwoWay}" />
-            </controls:OptionControl>
-            <controls:OptionControl Header="{resources:Loc Notifications_Roblox}">
-              <ui:ToggleSwitch IsChecked="{Binding NotifyRoblox, Mode=TwoWay}" />
-            </controls:OptionControl>
-            <controls:OptionControl Header="{resources:Loc Notifications_Recovery}">
-              <ui:ToggleSwitch IsChecked="{Binding NotifyRecovery, Mode=TwoWay}" />
-            </controls:OptionControl>
-            <controls:OptionControl Header="{resources:Loc Notifications_Errors}">
-              <ui:ToggleSwitch IsChecked="{Binding NotifyErrors, Mode=TwoWay}" />
-            </controls:OptionControl>
-            <controls:OptionControl Header="{resources:Loc Notifications_GameJoins}">
-              <ui:ToggleSwitch IsChecked="{Binding NotifyGameJoins, Mode=TwoWay}" />
-            </controls:OptionControl>
-          </StackPanel>
+          <TextBlock FontSize="14" Text="{resources:Loc Ui_OverlayStudio_OpenBannerTitle}" />
+          <TextBlock Margin="0,4,0,12" FontSize="12" TextWrapping="Wrap"
+                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                     Text="{resources:Loc Ui_OverlayStudio_OpenBannerHint}" />
+          <ui:Button x:Name="OpenOverlayStudioButton" HorizontalAlignment="Left" Appearance="Secondary" Padding="14,7"
+                     Content="{resources:Loc Ui_OverlayStudio_OpenStudioButton}" Click="OpenOverlayStudio_Click" />
         </StackPanel>
       </TabItem>
 
