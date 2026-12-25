@@ -652,6 +652,7 @@ jobs:
           {
               internal static class ExternalModConfigs { public static void RemoveConfigs(string id) { } }
               internal static class ModAutoFixer { public static bool IsIgnoredModFile(string path) => false; }
+              internal static class SkyboxMod { public static bool IsActive => false; public static bool IsFace(string path) => false; }
           }
           namespace Voidstrap.Integrations.ClassicTopBar
           {
