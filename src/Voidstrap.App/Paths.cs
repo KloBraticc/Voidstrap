@@ -322,8 +322,6 @@ internal static class Paths
 
     public static bool CloudSynced { get; private set; }
 
-    public static bool LegacyLayoutReset { get; private set; }
-
     public static void Initialize(string baseDirectory, string? robloxBaseDirectory = null)
     {
         if (string.IsNullOrWhiteSpace(baseDirectory))
@@ -394,10 +392,10 @@ internal static class Paths
         RobloxCache = Voidstrap.Utility.Platform.UsesLinuxHost
             ? Path.Combine(home, ".var", "app", "org.vinegarhq.Sober", "cache", "sober")
             : Path.Combine(Path.GetTempPath(), "Roblox");
-        InitializeDerivedPaths(Voidstrap.Utility.Platform.IsWindows);
+        InitializeDerivedPaths();
     }
 
-    private static void InitializeDerivedPaths(bool resetLegacyLayout = true)
+    private static void InitializeDerivedPaths()
     {
         SavedBackups = Path.Combine(Backups, "FlagProfiles");
         AccountBackups = Path.Combine(Backups, "Accounts");
@@ -421,21 +419,7 @@ internal static class Paths
         PlayTimeStore = Path.Combine(Library, "PlayTimeStore.json");
         BackgroundSettings = Path.Combine(Config, "BackgroundSettings.json");
         MigrateLibrary();
-        try
-        {
-            LegacyLayoutReset = resetLegacyLayout && IsLegacyInstall();
-            if (LegacyLayoutReset)
-            {
-                ResetLegacyInstall();
-            }
-            Directory.CreateDirectory(Config);
-            WriteVersionStamp();
-        }
-        catch (Exception ex)
-        {
-            LegacyLayoutReset = false;
-            App.Logger?.WriteLine("Paths::InitializeDerivedPaths", "Legacy install check failed: " + ex.Message);
-        }
+        WriteVersionStamp();
     }
 
     private static string ResolveLibraryRoot()
@@ -516,8 +500,6 @@ internal static class Paths
         EnsureDirectoryExists(CustomKeystrokeThemes);
     }
 
-    private const string DataFormatVersion = "1.1.0.6";
-
     private static readonly string[] OwnedFiles =
     [
         "State.json",
@@ -531,56 +513,7 @@ internal static class Paths
         "ModManifest.txt",
     ];
 
-    private static readonly string[] LegacyEntries =
-    [
-        .. OwnedFiles,
-        "Config",
-        "Data",
-        "Cache",
-        "Backups",
-        "Themes",
-        "CustomThemes",
-        "SavedBackups",
-        "Media",
-        "Extensions",
-        "Logs",
-        "Downloads",
-        "Integrations",
-        "Modifications",
-        "VoidstrapMods",
-        "AppMods",
-    ];
-
     private static string VersionStampPath => Path.Combine(Config, ".version");
-
-    private static string CurrentVersion => typeof(Paths).Assembly.GetName().Version?.ToString() ?? DataFormatVersion;
-
-    private static bool IsBelowDataFormat(string? candidate)
-    {
-        return Version.TryParse(candidate, out Version? parsed)
-            && Version.TryParse(DataFormatVersion, out Version? required)
-            && parsed < required;
-    }
-
-    private static bool IsLegacyInstall()
-    {
-        if (!Directory.Exists(Base))
-        {
-            return false;
-        }
-
-        if (File.Exists(VersionStampPath))
-        {
-            return IsBelowDataFormat(ReadVersionStamp());
-        }
-
-        if (File.Exists(Path.Combine(Config, ".legacy-layout-reset-v1")))
-        {
-            return false;
-        }
-
-        return IsBelowDataFormat(ReadApplicationVersion()) || File.Exists(Path.Combine(Base, "AppSettings.json"));
-    }
 
     private static string? ReadVersionStamp()
     {
@@ -594,25 +527,13 @@ internal static class Paths
         }
     }
 
-    private static string? ReadApplicationVersion()
-    {
-        try
-        {
-            return File.Exists(Application) ? FileVersionInfo.GetVersionInfo(Application).FileVersion : null;
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
     private static void WriteVersionStamp()
     {
         try
         {
-            string current = CurrentVersion;
+            string? current = typeof(Paths).Assembly.GetName().Version?.ToString();
             string? stored = ReadVersionStamp();
-            if (string.Equals(stored, current, StringComparison.Ordinal))
+            if (current == null || string.Equals(stored, current, StringComparison.Ordinal))
             {
                 return;
             }
@@ -625,70 +546,12 @@ internal static class Paths
             {
                 return;
             }
+            Directory.CreateDirectory(Config);
             WriteMigrationMarker(VersionStampPath, current);
         }
         catch (Exception ex)
         {
             App.Logger?.WriteLine("Paths::WriteVersionStamp", "Could not write the install version stamp: " + ex.Message);
-        }
-    }
-
-    private static void ResetLegacyInstall()
-    {
-        string root;
-        try
-        {
-            root = Path.GetFullPath(Base).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        }
-        catch
-        {
-            return;
-        }
-
-        string? rootDrive = Path.GetPathRoot(root)?.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        if (
-            root.Length <= 3
-            || string.Equals(root, rootDrive, PathComparison)
-            || string.Equals(root, UserProfile.TrimEnd(Path.DirectorySeparatorChar), PathComparison)
-        )
-        {
-            App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Refusing to reset an unsafe install location: " + root);
-            return;
-        }
-
-        string backup = Path.Combine(root, "LegacyBackup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture));
-        App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Legacy install detected, moving its data to " + backup);
-        int moved = 0;
-        foreach (string name in LegacyEntries)
-        {
-            string source = Path.Combine(root, name);
-            string target = Path.Combine(backup, name);
-            try
-            {
-                if (File.Exists(source))
-                {
-                    Directory.CreateDirectory(backup);
-                    File.Move(source, target);
-                    moved++;
-                }
-                else if (Directory.Exists(source))
-                {
-                    Directory.CreateDirectory(backup);
-                    Directory.Move(source, target);
-                    moved++;
-                }
-            }
-            catch (Exception ex)
-            {
-                App.Logger?.WriteLine("Paths::ResetLegacyInstall", "Could not move " + source + ": " + ex.Message);
-            }
-        }
-        App.Logger?.WriteLine("Paths::ResetLegacyInstall", $"Moved {moved} entries, nothing was deleted");
-
-        string userData = Path.GetFullPath(Path.Combine(LocalAppData, "Voidstrap")).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        if (string.Equals(userData, root, PathComparison))
-        {
-            WriteMigrationMarker(Path.Combine(root, ".legacy-documents-migrated-v1"));
         }
     }
 
@@ -744,7 +607,6 @@ internal static class Paths
             }
         }
 
-        Directory.CreateDirectory(Config);
         WriteVersionStamp();
     }
 
