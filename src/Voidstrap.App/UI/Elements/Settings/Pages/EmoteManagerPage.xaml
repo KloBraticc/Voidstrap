@@ -8,6 +8,6 @@
     ui:Breadcrumb.Header="{resources:Loc Ui_EmoteMgr_Title}"
     Scrollable="True">
     <StackPanel Margin="0,0,14,14">
-        <pages:EmoteManagerSection Margin="0,-24,0,0" />
+        <pages:EmoteManagerSection />
     </StackPanel>
 </ui:UiPage>

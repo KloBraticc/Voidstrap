@@ -16,7 +16,9 @@ internal static class EmoteWheelGenerator
 
     private const int ImageLimit = 1024;
 
-    private const string EmotesFolder = "content/textures/ui/Emotes";
+    private const long PreviewCheckInterval = 60000;
+
+    internal const string EmotesFolder = "content/textures/ui/Emotes";
 
     private const double GlowAngle = -45.0;
 
@@ -39,6 +41,8 @@ internal static class EmoteWheelGenerator
     private static readonly object PreviewGate = new object();
 
     private static PreviewTextures? _previewTextures;
+
+    private static long _previewCheckedAt;
 
     private static string Root => Path.Combine(Paths.Base, "EmoteManager");
 
@@ -85,9 +89,6 @@ internal static class EmoteWheelGenerator
         public required Texture Glow { get; init; }
 
         public required Texture Marker { get; init; }
-
-        public BitmapSource? Before { get; set; }
-
     }
 
     private sealed class Placed
@@ -157,7 +158,13 @@ internal static class EmoteWheelGenerator
         }
         try
         {
-            return JsonSerializer.Deserialize<EmoteWheelSettings>(File.ReadAllText(path));
+            EmoteWheelSettings? settings = JsonSerializer.Deserialize<EmoteWheelSettings>(File.ReadAllText(path));
+            if (settings != null)
+            {
+                settings.CenterImage = Restore(settings.CenterImage, Path.Combine(Root, modId, CenterImageName));
+                settings.BackgroundImage = Restore(settings.BackgroundImage, Path.Combine(Root, modId, BackgroundImageName));
+            }
+            return settings;
         }
         catch (Exception ex)
         {
@@ -166,31 +173,25 @@ internal static class EmoteWheelGenerator
         }
     }
 
-    public static string? Validate(EmoteWheelSettings settings)
+    private static EmoteImagePlacement Restore(EmoteImagePlacement? placement, string stored)
     {
-        string?[] required = [settings.CenterColor, settings.LineColor, settings.BackgroundColor, settings.GlowColor, settings.MarkerColor];
-        if (required.Any(value => !TryParseColor(value, out _)))
-        {
-            return Strings.Ui_ModGen_EnterHexColour;
-        }
-        string?[] optional = [settings.CenterColorEnd, settings.GlowColorEnd];
-        if (optional.Any(value => !string.IsNullOrWhiteSpace(value) && !TryParseColor(value, out _)))
-        {
-            return Strings.Ui_ModGen_EnterHexColour;
-        }
-        if (settings.RecolorIcons && !TryParseColor(settings.IconColor, out _))
-        {
-            return Strings.Ui_ModGen_EnterHexColour;
-        }
-        return null;
+        EmoteImagePlacement restored = placement ?? new EmoteImagePlacement();
+        restored.Path = !string.IsNullOrWhiteSpace(restored.Path) && File.Exists(stored) ? stored : null;
+        return restored;
     }
 
-    public static async Task<int> GenerateAsync(EmoteWheelSettings settings, IProgress<double>? progress, CancellationToken token)
+    public static bool CanRead(string path) => LoadImage(path) != null;
+
+    public static async Task<int> GenerateAsync(EmoteWheelSettings settings, IProgress<double>? progress)
     {
-        await ModGenerator.GenerateGate.WaitAsync(token).ConfigureAwait(false);
+        await ModGenerator.GenerateGate.WaitAsync().ConfigureAwait(false);
         try
         {
-            return await Task.Run(() => GenerateCore(settings, FindModId(), progress, token, null, null), token).ConfigureAwait(false);
+            return await Task.Run(() =>
+            {
+                (string folder, string guid) = ModGenerator.ResolveInstall(new RobloxPlayerData());
+                return Generate(settings, FindModId(), false, progress, folder, guid, CancellationToken.None);
+            }).ConfigureAwait(false);
         }
         finally
         {
@@ -200,11 +201,12 @@ internal static class EmoteWheelGenerator
 
     public static async Task RefreshOutdatedAsync(string versionDirectory, string versionGuid, CancellationToken token)
     {
+        const string LOG_IDENT = "EmoteWheelGenerator::RefreshOutdatedAsync";
         await ModGenerator.GenerateGate.WaitAsync(token).ConfigureAwait(false);
         try
         {
             string? modId = FindModId();
-            if (modId == null)
+            if (modId == null || !IsEnabled(modId))
             {
                 return;
             }
@@ -213,8 +215,8 @@ internal static class EmoteWheelGenerator
             {
                 return;
             }
-            App.Logger?.WriteLine(LogIdent, "Roblox updated, rebuilding " + settings.ModName + " for the new emote textures");
-            await Task.Run(() => GenerateCore(settings, modId, null, token, versionDirectory, versionGuid), token).ConfigureAwait(false);
+            App.Logger?.WriteLine(LOG_IDENT, "Rebuilding the emote wheel mod for Roblox " + versionGuid);
+            await Task.Run(() => Generate(settings, modId, true, null, versionDirectory, versionGuid, token), token).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
@@ -222,7 +224,7 @@ internal static class EmoteWheelGenerator
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "The emote wheel mod could not be refreshed: " + ex.Message);
+            App.Logger?.WriteLine(LOG_IDENT, "The emote wheel mod could not be refreshed: " + ex.Message);
         }
         finally
         {
@@ -230,24 +232,21 @@ internal static class EmoteWheelGenerator
         }
     }
 
-    public static async Task<bool> RemoveAsync(CancellationToken token)
+    public static async Task RemoveAsync()
     {
-        await ModGenerator.GenerateGate.WaitAsync(token).ConfigureAwait(false);
+        const string LOG_IDENT = "EmoteWheelGenerator::RemoveAsync";
+        await ModGenerator.GenerateGate.WaitAsync().ConfigureAwait(false);
         try
         {
-            string? modId = FindModId();
-            if (modId == null)
+            await Task.Run(() =>
             {
-                return false;
-            }
-            ManagedModStore.Delete(modId);
-            string state = Path.Combine(Root, modId);
-            if (Directory.Exists(state))
-            {
-                Directory.Delete(state, recursive: true);
-            }
-            App.Logger?.WriteLine(LogIdent, "Removed the emote wheel mod");
-            return true;
+                if (FindModId() is { } modId)
+                {
+                    ManagedModStore.Delete(modId);
+                }
+                RemoveLeftovers();
+            }).ConfigureAwait(false);
+            App.Logger?.WriteLine(LOG_IDENT, "Removed the emote wheel mod");
         }
         finally
         {
@@ -255,7 +254,31 @@ internal static class EmoteWheelGenerator
         }
     }
 
-    public static (BitmapSource Before, BitmapSource After)? RenderPreview(EmoteWheelSettings settings)
+    private static bool IsEnabled(string modId) =>
+        ManagedModStore.Load().Any(record => record.Enabled && string.Equals(record.Id, modId, StringComparison.OrdinalIgnoreCase));
+
+    private static void RemoveLeftovers()
+    {
+        ManagedModStore.DiscardUnfinished();
+        if (!Directory.Exists(Root))
+        {
+            return;
+        }
+        HashSet<string> live = new HashSet<string>(ManagedModStore.Load().Select(record => record.Id), StringComparer.OrdinalIgnoreCase);
+        foreach (string folder in Directory.EnumerateDirectories(Root).Where(folder => !live.Contains(Path.GetFileName(folder))))
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger?.WriteLine(LogIdent, "Old emote wheel files could not be removed: " + ex.Message);
+            }
+        }
+    }
+
+    public static BitmapSource? RenderPreview(EmoteWheelSettings settings)
     {
         try
         {
@@ -264,17 +287,12 @@ internal static class EmoteWheelGenerator
             {
                 return null;
             }
-            Painter painter = BuildPainter(settings, null);
-            Texture wheel = BakeWheel(textures.Wheel, textures.Background, painter);
-            Texture glow = Process(Part.Glow, textures.Glow, painter);
-            Texture marker = Process(Part.Marker, textures.Marker, painter);
-            BitmapSource? before = textures.Before;
-            if (before == null)
-            {
-                before = Compose(textures.Wheel, textures.Glow, textures.Marker);
-                textures.Before = before;
-            }
-            return (before, Compose(wheel, glow, marker));
+            Painter painter = BuildPainter(settings);
+            return Compose(
+                BakeWheel(textures.Wheel, textures.Background, painter),
+                Process(Part.Glow, textures.Glow, painter),
+                Process(Part.Marker, textures.Marker, painter)
+            );
         }
         catch (Exception ex)
         {
@@ -285,9 +303,14 @@ internal static class EmoteWheelGenerator
 
     private static PreviewTextures? GetPreviewTextures()
     {
-        RobloxPlayerData data = new RobloxPlayerData();
         lock (PreviewGate)
         {
+            if (_previewTextures != null && Environment.TickCount64 - _previewCheckedAt < PreviewCheckInterval)
+            {
+                return _previewTextures;
+            }
+            _previewCheckedAt = Environment.TickCount64;
+            RobloxPlayerData data = new RobloxPlayerData();
             (string folder, string guid) = ModGenerator.ResolveInstall(data);
             if (_previewTextures != null && string.Equals(_previewTextures.Guid, guid, StringComparison.OrdinalIgnoreCase))
             {
@@ -324,23 +347,79 @@ internal static class EmoteWheelGenerator
         }
     }
 
-    private static int GenerateCore(
+    private static int Generate(
         EmoteWheelSettings settings,
         string? existingId,
+        bool refresh,
         IProgress<double>? progress,
-        CancellationToken token,
-        string? versionDirectory,
-        string? versionGuid
+        string versionDirectory,
+        string versionGuid,
+        CancellationToken token
     )
     {
-        const string LOG_IDENT = "EmoteWheelGenerator::GenerateCore";
-        RobloxPlayerData data = new RobloxPlayerData();
-        if (versionDirectory == null || versionGuid == null)
+        string staging = Path.Combine(Paths.ManagedMods, "Generating", Guid.NewGuid().ToString("N"));
+        try
         {
-            (string folder, string guid) = ModGenerator.ResolveInstall(data);
-            versionDirectory ??= folder;
-            versionGuid ??= guid;
+            (int written, int skipped) = Paint(settings, staging, progress, versionDirectory, versionGuid, token);
+            token.ThrowIfCancellationRequested();
+            Install(settings, existingId, refresh, staging, skipped == 0 ? versionGuid : "");
+            progress?.Report(1.0);
+            return written;
         }
+        finally
+        {
+            ManagedModStore.Discard(staging);
+        }
+    }
+
+    private static void Install(EmoteWheelSettings settings, string? existingId, bool refresh, string staging, string versionGuid)
+    {
+        const string LOG_IDENT = "EmoteWheelGenerator::Install";
+        if (refresh && (FindModId() != existingId || LoadSettings(existingId!)?.GeneratedUtc != settings.GeneratedUtc))
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "The emote wheel changed while it was being rebuilt, keeping the newer one");
+            return;
+        }
+        string modId = existingId ?? ManagedModStore.Create(settings.ModName).Id;
+        try
+        {
+            string stateFolder = Path.Combine(Root, modId);
+            Directory.CreateDirectory(stateFolder);
+            settings.CenterImage.Path = StoreImage(settings.CenterImage.Path, Path.Combine(stateFolder, CenterImageName));
+            settings.BackgroundImage.Path = StoreImage(settings.BackgroundImage.Path, Path.Combine(stateFolder, BackgroundImageName));
+            settings.RobloxVersion = versionGuid;
+            settings.GeneratedUtc = DateTime.UtcNow;
+            ManagedModStore.ReplacePackageFiles(modId, staging);
+            JsonFile.SerializeAtomic(Path.Combine(stateFolder, SettingsFileName), settings, JsonOptions.Indented);
+        }
+        catch when (existingId == null)
+        {
+            ManagedModStore.Delete(modId);
+            throw;
+        }
+        if (refresh)
+        {
+            return;
+        }
+        ManagedModStore.SetEnabled(modId, true);
+        string first = ManagedModStore.Load()[0].Id;
+        if (first != modId)
+        {
+            ManagedModStore.MoveRelative(modId, first, insertAfter: false);
+        }
+        RemoveLeftovers();
+    }
+
+    private static (int Written, int Skipped) Paint(
+        EmoteWheelSettings settings,
+        string staging,
+        IProgress<double>? progress,
+        string versionDirectory,
+        string versionGuid,
+        CancellationToken token
+    )
+    {
+        const string LOG_IDENT = "EmoteWheelGenerator::Paint";
         if (!Directory.Exists(Path.Combine(versionDirectory, EmotesFolder.Replace('/', Path.DirectorySeparatorChar))))
         {
             throw new InvalidOperationException(Strings.Ui_EmoteMgr_NoTextures);
@@ -351,23 +430,8 @@ internal static class EmoteWheelGenerator
             throw new InvalidOperationException(Strings.Ui_EmoteMgr_NoTextures);
         }
         progress?.Report(0.02);
-        string name = string.IsNullOrWhiteSpace(settings.ModName) ? "Emote wheel" : settings.ModName.Trim();
-        string modId = existingId ?? ManagedModStore.Create(name).Id;
-        string stateFolder = Path.Combine(Root, modId);
-        Directory.CreateDirectory(stateFolder);
-        settings.CenterImage.Path = StoreImage(settings.CenterImage.Path, Path.Combine(stateFolder, CenterImageName));
-        settings.BackgroundImage.Path = StoreImage(settings.BackgroundImage.Path, Path.Combine(stateFolder, BackgroundImageName));
-
-        string output = ManagedModStore.GetFolder(modId);
-        string staging = output + ".generating";
-        if (Directory.Exists(staging))
-        {
-            Directory.Delete(staging, recursive: true);
-        }
-        Directory.CreateDirectory(staging);
-
-        HashSet<string> manifest = ModGenerator.CurrentManifest(data);
-        Painter painter = BuildPainter(settings, stateFolder);
+        HashSet<string> manifest = ModGenerator.CurrentManifest(new RobloxPlayerData());
+        Painter painter = BuildPainter(settings);
         int written = 0;
         int skipped = 0;
         int done = 0;
@@ -402,32 +466,15 @@ internal static class EmoteWheelGenerator
                 progress?.Report(0.05 + 0.9 * Interlocked.Increment(ref done) / targets.Count);
             }
         );
-        token.ThrowIfCancellationRequested();
         if (written == 0)
         {
-            Directory.Delete(staging, recursive: true);
             throw new InvalidOperationException(Strings.Ui_EmoteMgr_NoTextures);
         }
-
-        if (Directory.Exists(output))
-        {
-            Directory.Delete(output, recursive: true);
-        }
-        Directory.Move(staging, output);
-        if (existingId != null && !string.IsNullOrWhiteSpace(settings.ModName))
-        {
-            ManagedModStore.Rename(modId, name);
-        }
-
-        settings.RobloxVersion = versionGuid;
-        settings.GeneratedUtc = DateTime.UtcNow;
-        JsonFile.SerializeAtomic(Path.Combine(stateFolder, SettingsFileName), settings, JsonOptions.Indented);
-        progress?.Report(1.0);
         App.Logger?.WriteLine(
             LOG_IDENT,
             "Restyled " + written + " emote textures for Roblox " + versionGuid + (skipped > 0 ? ", skipped " + skipped : "")
         );
-        return written;
+        return (written, skipped);
     }
 
     private static Texture? LoadBackgroundFor(string wheelRelative, string versionDirectory, string versionGuid, HashSet<string> manifest)
@@ -575,7 +622,7 @@ internal static class EmoteWheelGenerator
         if (!File.Exists(source))
         {
             App.Logger?.WriteLine(LogIdent, "The image " + Path.GetFileName(source) + " no longer exists, leaving it out");
-            return File.Exists(destination) ? destination : null;
+            return null;
         }
         (byte[] pixels, int width, int height) = ModGenerator.Load(source);
         (pixels, width, height) = ModGenerator.Shrink(pixels, width, height, ImageLimit);
@@ -583,7 +630,7 @@ internal static class EmoteWheelGenerator
         return destination;
     }
 
-    private static Painter BuildPainter(EmoteWheelSettings settings, string? stateFolder)
+    private static Painter BuildPainter(EmoteWheelSettings settings)
     {
         Painter painter = new Painter
         {
@@ -600,28 +647,20 @@ internal static class EmoteWheelGenerator
             Icons = settings.RecolorIcons,
             Icon = ParseOr(settings.IconColor, Colors.White),
         };
-        painter.CenterImage = LoadPlaced(settings.CenterImage, stateFolder == null ? null : Path.Combine(stateFolder, CenterImageName));
-        painter.BackgroundImage = LoadPlaced(
-            settings.BackgroundImage,
-            stateFolder == null ? null : Path.Combine(stateFolder, BackgroundImageName)
-        );
+        painter.CenterImage = LoadPlaced(settings.CenterImage);
+        painter.BackgroundImage = LoadPlaced(settings.BackgroundImage);
         return painter;
     }
 
     private static Color ParseOr(string? text, Color fallback) => TryParseColor(text, out Color color) ? color : fallback;
 
-    private static Placed? LoadPlaced(EmoteImagePlacement placement, string? stored)
+    private static Placed? LoadPlaced(EmoteImagePlacement placement)
     {
-        string? path = placement.Path;
-        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
-        {
-            path = stored != null && File.Exists(stored) ? stored : null;
-        }
-        if (path == null)
+        if (string.IsNullOrWhiteSpace(placement.Path) || !File.Exists(placement.Path))
         {
             return null;
         }
-        LoadedImage? image = LoadImage(path);
+        LoadedImage? image = LoadImage(placement.Path);
         return image == null ? null : new Placed { Image = image, Placement = placement };
     }
 

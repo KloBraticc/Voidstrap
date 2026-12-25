@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text.Json;
 using System.Threading;
@@ -1098,6 +1099,7 @@ public static partial class ModGenerator
     private static IEnumerable<string> FindUiTextures(string versionDirectory, int scale)
     {
         HashSet<string> logos = new HashSet<string>(LogoTargets, StringComparer.OrdinalIgnoreCase);
+        bool emotesStyled = EmoteWheelGenerator.FindModId() != null;
         foreach (string rootName in TextureRoots)
         {
             string root = Path.Combine(versionDirectory, rootName.Replace('/', Path.DirectorySeparatorChar));
@@ -1113,6 +1115,7 @@ public static partial class ModGenerator
                     name.StartsWith("img_set_", StringComparison.OrdinalIgnoreCase)
                     || relative.Contains("/ImageSet/", StringComparison.OrdinalIgnoreCase)
                     || logos.Contains(relative)
+                    || (emotesStyled && relative.StartsWith(EmoteWheelGenerator.EmotesFolder + "/", StringComparison.OrdinalIgnoreCase))
                 )
                 {
                     continue;
@@ -1216,13 +1219,67 @@ public static partial class ModGenerator
         {
             throw new FileNotFoundException("The original file is missing", relative);
         }
+        if (Platform.IsMacOS && MacModSync.FindOriginal(versionDirectory, relative) is { } backup)
+        {
+            return backup;
+        }
+        byte[]? packaged = null;
         if (manifest.Contains(relative))
         {
-            return installed;
+            packaged = ReadPackagedOriginal(versionGuid, relative);
+            if (packaged == null)
+            {
+                return installed;
+            }
         }
         Directory.CreateDirectory(Path.GetDirectoryName(cached)!);
-        File.Copy(installed, cached, overwrite: true);
+        string temporary = cached + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            if (packaged != null)
+            {
+                File.WriteAllBytes(temporary, packaged);
+            }
+            else
+            {
+                File.Copy(installed, temporary);
+            }
+            File.Move(temporary, cached);
+        }
+        catch (IOException) when (File.Exists(cached))
+        {
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
         return cached;
+    }
+
+    private static byte[]? ReadPackagedOriginal(string versionGuid, string relative)
+    {
+        RobloxPlayerData data = new RobloxPlayerData();
+        if (!string.Equals(data.State.VersionGuid, versionGuid, StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+        Dictionary<string, ZipArchive?> archives = new Dictionary<string, ZipArchive?>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            return ReadPackagedOriginal(data, relative, archives);
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            App.Logger?.WriteLine(LogIdent, "The original of " + relative + " could not be read from the Roblox package: " + ex.Message);
+            return null;
+        }
+        finally
+        {
+            foreach (ZipArchive? archive in archives.Values)
+            {
+                archive?.Dispose();
+            }
+        }
     }
 
     private static void PruneOriginals(string versionGuid)

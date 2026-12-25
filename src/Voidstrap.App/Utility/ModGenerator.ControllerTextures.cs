@@ -159,6 +159,11 @@ public static partial class ModGenerator
         if (!manifest.Contains(relative))
             return Raster.Load(ResolveSource(versionDirectory, versionGuid, relative, manifest));
 
+        return ReadPackagedOriginal(data, relative, archives) is { } original ? Raster.Decode(original) : null;
+    }
+
+    private static byte[]? ReadPackagedOriginal(RobloxPlayerData data, string relative, Dictionary<string, ZipArchive?> archives)
+    {
         foreach ((string package, string prefix) in data.PackageDirectoryMap.OrderByDescending(pair => pair.Value.Length))
         {
             string normalizedPrefix = prefix.Replace('\\', '/');
@@ -180,7 +185,7 @@ public static partial class ModGenerator
             using Stream stream = entry.Open();
             using MemoryStream content = new((int)entry.Length);
             stream.CopyTo(content);
-            return Raster.Decode(content.ToArray());
+            return content.ToArray();
         }
         return null;
     }

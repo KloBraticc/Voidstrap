@@ -11,17 +11,13 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class EmoteManagerSection : UserControl
 {
-    private EmoteImagePlacement _centerImage = new EmoteImagePlacement();
-
-    private EmoteImagePlacement _backgroundImage = new EmoteImagePlacement();
-
-    private CancellationTokenSource? _generateCts;
+    private EmoteWheelSettings _settings = new EmoteWheelSettings();
 
     private bool _loading;
 
     private bool _initialized;
 
-    private bool _generating;
+    private bool _working;
 
     private bool _previewRunning;
 
@@ -38,125 +34,136 @@ public partial class EmoteManagerSection : UserControl
         InitializeComponent();
     }
 
-    private EmoteImagePlacement Target => TargetPicker.SelectedIndex == 1 ? _backgroundImage : _centerImage;
+    private EmoteImagePlacement Target => TargetPicker.SelectedIndex == 1 ? _settings.BackgroundImage : _settings.CenterImage;
 
-    private void Section_Loaded(object sender, RoutedEventArgs e)
+    private bool CanAdjustImage => !_working && !string.IsNullOrWhiteSpace(Target.Path);
+
+    private async void Section_Loaded(object sender, RoutedEventArgs e)
     {
+        const string LOG_IDENT = "EmoteManagerSection::Section_Loaded";
         if (!_initialized)
         {
             _initialized = true;
-            LoadSettings();
+            SetWorking(true);
+            try
+            {
+                (string? modId, EmoteWheelSettings? saved) = await Task.Run(() =>
+                {
+                    string? id = EmoteWheelGenerator.FindModId();
+                    return (id, id == null ? null : EmoteWheelGenerator.LoadSettings(id));
+                });
+                _settings = saved ?? _settings;
+                ShowInstalled(modId != null);
+                if (saved != null && saved.GeneratedUtc != default)
+                {
+                    StatusText.Text = string.Format(
+                        CultureInfo.CurrentCulture,
+                        Strings.Ui_ModGen_LastGenerated,
+                        saved.GeneratedUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The saved emote wheel could not be loaded: " + ex.Message);
+            }
+            finally
+            {
+                SetWorking(false);
+            }
         }
+        ShowSettings();
+    }
+
+    private void ShowInstalled(bool installed)
+    {
+        RemoveButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
+        GenerateButton.Content = installed ? Strings.Ui_ModGen_RegenerateMod : Strings.Ui_ModGen_GenerateMod;
+    }
+
+    private void ShowSettings()
+    {
+        bool hasCenter = !string.IsNullOrWhiteSpace(_settings.CenterImage.Path);
+        bool hasBackground = !string.IsNullOrWhiteSpace(_settings.BackgroundImage.Path);
+        _loading = true;
+        try
+        {
+            if (hasCenter != hasBackground)
+            {
+                TargetPicker.SelectedIndex = hasBackground ? 1 : 0;
+            }
+            BackgroundOpacitySlider.Value = Math.Round(_settings.BackgroundOpacity * 100.0);
+            WheelOpacitySlider.Value = Math.Round(_settings.WheelOpacity * 100.0);
+            SizeSlider.Value = Math.Round(Target.Scale * 100.0);
+            RotationSlider.Value = Math.Round(Target.Rotation);
+            ImageOpacitySlider.Value = Math.Round(Target.Opacity * 100.0);
+            EditorToggle.IsChecked = _settings.RecolorEditor;
+            IconsToggle.IsChecked = _settings.RecolorIcons;
+        }
+        finally
+        {
+            _loading = false;
+        }
+        CenterImageText.Text = hasCenter ? Path.GetFileName(_settings.CenterImage.Path) : Strings.Ui_ModGen_NoImageChosen;
+        BackgroundImageText.Text = hasBackground ? Path.GetFileName(_settings.BackgroundImage.Path) : Strings.Ui_ModGen_NoImageChosen;
+        ClearCenterButton.Visibility = hasCenter ? Visibility.Visible : Visibility.Collapsed;
+        ClearBackgroundButton.Visibility = hasBackground ? Visibility.Visible : Visibility.Collapsed;
+        ImageTools.Visibility = hasCenter || hasBackground ? Visibility.Visible : Visibility.Collapsed;
+        TargetRow.Visibility = hasCenter && hasBackground ? Visibility.Visible : Visibility.Collapsed;
+        PreviewImage.Cursor = hasCenter || hasBackground ? Cursors.SizeAll : null;
+        IconSwatch.Visibility = _settings.RecolorIcons ? Visibility.Visible : Visibility.Collapsed;
+        ClearCenterEndButton.Visibility = string.IsNullOrWhiteSpace(_settings.CenterColorEnd) ? Visibility.Collapsed : Visibility.Visible;
+        ClearGlowEndButton.Visibility = string.IsNullOrWhiteSpace(_settings.GlowColorEnd) ? Visibility.Collapsed : Visibility.Visible;
+        foreach (Button swatch in new[] { CenterSwatch, CenterEndSwatch, LineSwatch, BackgroundSwatch, GlowSwatch, GlowEndSwatch, MarkerSwatch, IconSwatch })
+        {
+            swatch.Background = EmoteWheelGenerator.TryParseColor(ColorOf(swatch), out Color color) ? new SolidColorBrush(color) : Brushes.Transparent;
+        }
+        UpdateSliderTexts();
         SchedulePreview();
     }
 
-    private void Section_Unloaded(object sender, RoutedEventArgs e)
-    {
-        _previewPending = false;
-        _generateCts?.Cancel();
-    }
-
-    private void LoadSettings()
-    {
-        string? modId = EmoteWheelGenerator.FindModId();
-        EmoteWheelSettings settings = (modId != null ? EmoteWheelGenerator.LoadSettings(modId) : null) ?? new EmoteWheelSettings();
-        ApplySettings(settings);
-        if (modId != null)
+    private string? ColorOf(Button swatch) =>
+        swatch.Name switch
         {
-            RemoveButton.Visibility = Visibility.Visible;
-            GenerateButton.Content = Strings.Ui_ModGen_RegenerateMod;
-            if (settings.GeneratedUtc != default)
-            {
-                StatusText.Text = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Strings.Ui_ModGen_LastGenerated,
-                    settings.GeneratedUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)
-                );
-            }
-        }
-    }
-
-    private void ApplySettings(EmoteWheelSettings settings)
-    {
-        bool wasLoading = _loading;
-        _loading = true;
-        try
-        {
-            CenterBox.Text = settings.CenterColor;
-            CenterEndBox.Text = settings.CenterColorEnd ?? "";
-            LineBox.Text = settings.LineColor;
-            BackgroundBox.Text = settings.BackgroundColor;
-            GlowBox.Text = settings.GlowColor;
-            GlowEndBox.Text = settings.GlowColorEnd ?? "";
-            MarkerBox.Text = settings.MarkerColor;
-            IconBox.Text = settings.IconColor;
-            BackgroundOpacitySlider.Value = Math.Round(Math.Clamp(settings.BackgroundOpacity, 0.0, 1.0) * 100.0);
-            WheelOpacitySlider.Value = Math.Round(Math.Clamp(settings.WheelOpacity, 0.1, 1.0) * 100.0);
-            EditorToggle.IsChecked = settings.RecolorEditor;
-            IconsToggle.IsChecked = settings.RecolorIcons;
-            ModNameBox.Text = settings.ModName;
-            _centerImage = Copy(settings.CenterImage);
-            _backgroundImage = Copy(settings.BackgroundImage);
-            LoadTarget();
-        }
-        finally
-        {
-            _loading = wasLoading;
-        }
-        UpdateSliderTexts();
-        UpdateSwatches();
-        UpdateImageLabels();
-    }
-
-    private static EmoteImagePlacement Copy(EmoteImagePlacement? source) =>
-        source == null
-            ? new EmoteImagePlacement()
-            : new EmoteImagePlacement
-            {
-                Path = source.Path,
-                Scale = double.IsFinite(source.Scale) ? Math.Clamp(source.Scale, 0.1, 5.0) : 1.0,
-                OffsetX = double.IsFinite(source.OffsetX) ? Math.Clamp(source.OffsetX, -1.0, 1.0) : 0.0,
-                OffsetY = double.IsFinite(source.OffsetY) ? Math.Clamp(source.OffsetY, -1.0, 1.0) : 0.0,
-                Rotation = double.IsFinite(source.Rotation) ? Math.Clamp(source.Rotation, -180.0, 180.0) : 0.0,
-                Opacity = double.IsFinite(source.Opacity) ? Math.Clamp(source.Opacity, 0.0, 1.0) : 1.0,
-            };
-
-    private EmoteWheelSettings ReadSettings() =>
-        new EmoteWheelSettings
-        {
-            CenterColor = CenterBox.Text.Trim(),
-            CenterColorEnd = string.IsNullOrWhiteSpace(CenterEndBox.Text) ? null : CenterEndBox.Text.Trim(),
-            LineColor = LineBox.Text.Trim(),
-            BackgroundColor = BackgroundBox.Text.Trim(),
-            BackgroundOpacity = BackgroundOpacitySlider.Value / 100.0,
-            GlowColor = GlowBox.Text.Trim(),
-            GlowColorEnd = string.IsNullOrWhiteSpace(GlowEndBox.Text) ? null : GlowEndBox.Text.Trim(),
-            MarkerColor = MarkerBox.Text.Trim(),
-            WheelOpacity = WheelOpacitySlider.Value / 100.0,
-            RecolorEditor = EditorToggle.IsChecked == true,
-            RecolorIcons = IconsToggle.IsChecked == true,
-            IconColor = IconBox.Text.Trim(),
-            CenterImage = Copy(_centerImage),
-            BackgroundImage = Copy(_backgroundImage),
-            ModName = string.IsNullOrWhiteSpace(ModNameBox.Text) ? new EmoteWheelSettings().ModName : ModNameBox.Text.Trim(),
+            nameof(CenterSwatch) => _settings.CenterColor,
+            nameof(CenterEndSwatch) => _settings.CenterColorEnd,
+            nameof(LineSwatch) => _settings.LineColor,
+            nameof(BackgroundSwatch) => _settings.BackgroundColor,
+            nameof(GlowSwatch) => _settings.GlowColor,
+            nameof(GlowEndSwatch) => _settings.GlowColorEnd,
+            nameof(MarkerSwatch) => _settings.MarkerColor,
+            _ => _settings.IconColor,
         };
 
-    private void LoadTarget()
+    private void SetColor(Button swatch, string color)
     {
-        bool wasLoading = _loading;
-        _loading = true;
-        try
+        switch (swatch.Name)
         {
-            EmoteImagePlacement target = Target;
-            SizeSlider.Value = Math.Round(target.Scale * 100.0);
-            RotationSlider.Value = Math.Round(target.Rotation);
-            ImageOpacitySlider.Value = Math.Round(target.Opacity * 100.0);
+            case nameof(CenterSwatch):
+                _settings.CenterColor = color;
+                break;
+            case nameof(CenterEndSwatch):
+                _settings.CenterColorEnd = color;
+                break;
+            case nameof(LineSwatch):
+                _settings.LineColor = color;
+                break;
+            case nameof(BackgroundSwatch):
+                _settings.BackgroundColor = color;
+                break;
+            case nameof(GlowSwatch):
+                _settings.GlowColor = color;
+                break;
+            case nameof(GlowEndSwatch):
+                _settings.GlowColorEnd = color;
+                break;
+            case nameof(MarkerSwatch):
+                _settings.MarkerColor = color;
+                break;
+            default:
+                _settings.IconColor = color;
+                break;
         }
-        finally
-        {
-            _loading = wasLoading;
-        }
-        UpdateSliderTexts();
     }
 
     private void UpdateSliderTexts()
@@ -168,61 +175,32 @@ public partial class EmoteManagerSection : UserControl
         ImageOpacitySliderText.Text = Math.Round(ImageOpacitySlider.Value) + "%";
     }
 
-    private void UpdateSwatches()
-    {
-        SetSwatch(CenterSwatch, CenterBox.Text);
-        SetSwatch(CenterEndSwatch, CenterEndBox.Text);
-        SetSwatch(LineSwatch, LineBox.Text);
-        SetSwatch(BackgroundSwatch, BackgroundBox.Text);
-        SetSwatch(GlowSwatch, GlowBox.Text);
-        SetSwatch(GlowEndSwatch, GlowEndBox.Text);
-        SetSwatch(MarkerSwatch, MarkerBox.Text);
-        SetSwatch(IconSwatch, IconBox.Text);
-        IconBox.IsEnabled = IconsToggle.IsChecked == true;
-    }
-
-    private static void SetSwatch(Border swatch, string text)
-    {
-        swatch.Background = EmoteWheelGenerator.TryParseColor(text, out Color color) ? new SolidColorBrush(color) : Brushes.Transparent;
-    }
-
-    private void UpdateImageLabels()
-    {
-        bool hasCenter = !string.IsNullOrWhiteSpace(_centerImage.Path);
-        bool hasBackground = !string.IsNullOrWhiteSpace(_backgroundImage.Path);
-        CenterImageText.Text = hasCenter ? Path.GetFileName(_centerImage.Path) : Strings.Ui_ModGen_NoImageChosen;
-        BackgroundImageText.Text = hasBackground ? Path.GetFileName(_backgroundImage.Path) : Strings.Ui_ModGen_NoImageChosen;
-        ClearCenterButton.Visibility = hasCenter ? Visibility.Visible : Visibility.Collapsed;
-        ClearBackgroundButton.Visibility = hasBackground ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    private void Input_Changed(object sender, RoutedEventArgs e)
-    {
-        if (_loading)
-        {
-            return;
-        }
-        UpdateSwatches();
-        SchedulePreview();
-    }
-
     private void Slider_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (!IsInitialized || _loading)
         {
             return;
         }
+        double value = e.NewValue;
         if (ReferenceEquals(sender, SizeSlider))
         {
-            Target.Scale = SizeSlider.Value / 100.0;
+            Target.Scale = value / 100.0;
         }
         else if (ReferenceEquals(sender, RotationSlider))
         {
-            Target.Rotation = RotationSlider.Value;
+            Target.Rotation = value;
         }
         else if (ReferenceEquals(sender, ImageOpacitySlider))
         {
-            Target.Opacity = ImageOpacitySlider.Value / 100.0;
+            Target.Opacity = value / 100.0;
+        }
+        else if (ReferenceEquals(sender, BackgroundOpacitySlider))
+        {
+            _settings.BackgroundOpacity = value / 100.0;
+        }
+        else
+        {
+            _settings.WheelOpacity = value / 100.0;
         }
         UpdateSliderTexts();
         SchedulePreview();
@@ -230,21 +208,23 @@ public partial class EmoteManagerSection : UserControl
 
     private void Target_Changed(object sender, SelectionChangedEventArgs e)
     {
-        if (!IsInitialized)
+        if (IsInitialized && !_loading)
         {
-            return;
+            ShowSettings();
         }
-        LoadTarget();
     }
 
-    private void Swatch_Click(object sender, MouseButtonEventArgs e)
+    private void Toggle_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Border { Tag: TextBox box } || !box.IsEnabled)
-        {
-            return;
-        }
-        e.Handled = true;
-        if (!EmoteWheelGenerator.TryParseColor(box.Text, out Color initial))
+        _settings.RecolorEditor = EditorToggle.IsChecked == true;
+        _settings.RecolorIcons = IconsToggle.IsChecked == true;
+        ShowSettings();
+    }
+
+    private void Swatch_Click(object sender, RoutedEventArgs e)
+    {
+        Button swatch = (Button)sender;
+        if (!EmoteWheelGenerator.TryParseColor(ColorOf(swatch), out Color initial))
         {
             initial = Colors.White;
         }
@@ -253,15 +233,24 @@ public partial class EmoteManagerSection : UserControl
         {
             return;
         }
-        Color picked = dialog.SelectedColor;
-        box.Text =
-            "#"
-            + picked.R.ToString("X2", CultureInfo.InvariantCulture)
-            + picked.G.ToString("X2", CultureInfo.InvariantCulture)
-            + picked.B.ToString("X2", CultureInfo.InvariantCulture);
+        SetColor(swatch, ToHex(dialog.SelectedColor));
+        ShowSettings();
     }
 
-    private void ChooseImage_Click(object sender, RoutedEventArgs e)
+    private void ClearFade_Click(object sender, RoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, ClearGlowEndButton))
+        {
+            _settings.GlowColorEnd = null;
+        }
+        else
+        {
+            _settings.CenterColorEnd = null;
+        }
+        ShowSettings();
+    }
+
+    private async void ChooseImage_Click(object sender, RoutedEventArgs e)
     {
         OpenFileDialog dialog = new OpenFileDialog
         {
@@ -272,27 +261,32 @@ public partial class EmoteManagerSection : UserControl
         {
             return;
         }
+        SetWorking(true);
+        bool readable = await Task.Run(() => EmoteWheelGenerator.CanRead(dialog.FileName));
+        SetWorking(false);
+        if (!readable)
+        {
+            StatusText.Text = Strings.HomepageMedia_Preview_DecodeError;
+            return;
+        }
+        StatusText.Text = Strings.Ui_ModGen_ReadyToGenerate;
         bool background = ReferenceEquals(sender, ChooseBackgroundButton);
-        EmoteImagePlacement placement = background ? _backgroundImage : _centerImage;
-        placement.Path = dialog.FileName;
+        (background ? _settings.BackgroundImage : _settings.CenterImage).Path = dialog.FileName;
         TargetPicker.SelectedIndex = background ? 1 : 0;
-        LoadTarget();
-        UpdateImageLabels();
-        SchedulePreview();
+        ShowSettings();
     }
 
     private void ClearImage_Click(object sender, RoutedEventArgs e)
     {
         if (ReferenceEquals(sender, ClearBackgroundButton))
         {
-            _backgroundImage.Path = null;
+            _settings.BackgroundImage = new EmoteImagePlacement();
         }
         else
         {
-            _centerImage.Path = null;
+            _settings.CenterImage = new EmoteImagePlacement();
         }
-        UpdateImageLabels();
-        SchedulePreview();
+        ShowSettings();
     }
 
     private void ResetPosition_Click(object sender, RoutedEventArgs e)
@@ -302,34 +296,38 @@ public partial class EmoteManagerSection : UserControl
         target.OffsetY = 0;
         target.Scale = 1.0;
         target.Rotation = 0;
-        LoadTarget();
-        SchedulePreview();
+        ShowSettings();
     }
 
     private void Preview_MouseDown(object sender, MouseButtonEventArgs e)
     {
-        if (_generating || AfterImage.ActualWidth <= 0)
+        if (!CanAdjustImage || PreviewImage.ActualWidth <= 0)
         {
             return;
         }
-        _dragStart = e.GetPosition(AfterImage);
+        _dragStart = e.GetPosition(PreviewImage);
         _dragOffsetX = Target.OffsetX;
         _dragOffsetY = Target.OffsetY;
-        AfterImage.CaptureMouse();
+        PreviewImage.CaptureMouse();
         e.Handled = true;
     }
 
     private void Preview_MouseMove(object sender, MouseEventArgs e)
     {
-        if (_dragStart is not Point start || e.LeftButton != MouseButtonState.Pressed)
+        if (_dragStart is not Point start)
         {
             return;
         }
-        Point now = e.GetPosition(AfterImage);
-        double side = Math.Max(1.0, Math.Min(AfterImage.ActualWidth, AfterImage.ActualHeight));
-        EmoteImagePlacement target = Target;
-        target.OffsetX = Math.Clamp(_dragOffsetX + (now.X - start.X) / side, -1.0, 1.0);
-        target.OffsetY = Math.Clamp(_dragOffsetY + (now.Y - start.Y) / side, -1.0, 1.0);
+        if (e.LeftButton != MouseButtonState.Pressed || !CanAdjustImage)
+        {
+            _dragStart = null;
+            PreviewImage.ReleaseMouseCapture();
+            return;
+        }
+        Point now = e.GetPosition(PreviewImage);
+        double side = Math.Max(1.0, Math.Min(PreviewImage.ActualWidth, PreviewImage.ActualHeight));
+        Target.OffsetX = Math.Clamp(_dragOffsetX + (now.X - start.X) / side, -1.0, 1.0);
+        Target.OffsetY = Math.Clamp(_dragOffsetY + (now.Y - start.Y) / side, -1.0, 1.0);
         SchedulePreview();
     }
 
@@ -340,13 +338,13 @@ public partial class EmoteManagerSection : UserControl
             return;
         }
         _dragStart = null;
-        AfterImage.ReleaseMouseCapture();
+        PreviewImage.ReleaseMouseCapture();
         e.Handled = true;
     }
 
     private void Preview_MouseWheel(object sender, MouseWheelEventArgs e)
     {
-        if (_generating)
+        if (!CanAdjustImage)
         {
             return;
         }
@@ -356,115 +354,62 @@ public partial class EmoteManagerSection : UserControl
 
     private void SchedulePreview()
     {
-        if (_previewRunning)
+        _previewPending = true;
+        if (!_previewRunning)
         {
-            _previewPending = true;
-            return;
+            _ = RenderPreviewAsync();
         }
-        _ = RenderPreviewAsync();
     }
 
     private async Task RenderPreviewAsync()
     {
-        const string LOG_IDENT = "EmoteManagerSection::RenderPreviewAsync";
-        EmoteWheelSettings settings = ReadSettings();
-        string? problem = EmoteWheelGenerator.Validate(settings);
-        if (problem != null)
-        {
-            PreviewNote.Text = problem;
-            return;
-        }
         _previewRunning = true;
-        bool first = AfterImage.Source == null;
-        if (first)
-        {
-            PreviewRing.Visibility = Visibility.Visible;
-        }
-        (BitmapSource Before, BitmapSource After)? preview = null;
+        PreviewRing.Visibility = PreviewImage.Source == null ? Visibility.Visible : Visibility.Collapsed;
         try
         {
-            preview = await Task.Run(() => EmoteWheelGenerator.RenderPreview(settings));
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "The preview could not be rendered: " + ex.Message);
+            while (_previewPending && IsLoaded)
+            {
+                _previewPending = false;
+                EmoteWheelSettings settings = _settings.Clone();
+                BitmapSource? preview = await Task.Run(() => EmoteWheelGenerator.RenderPreview(settings));
+                PreviewImage.Source = preview;
+                PreviewRing.Visibility = Visibility.Collapsed;
+                PreviewNote.Visibility = preview == null ? Visibility.Visible : Visibility.Collapsed;
+            }
         }
         finally
         {
             _previewRunning = false;
-            PreviewRing.Visibility = Visibility.Collapsed;
-        }
-        if (!IsLoaded)
-        {
-            _previewPending = false;
-            return;
-        }
-        if (preview is (BitmapSource before, BitmapSource after))
-        {
-            if (!ReferenceEquals(BeforeImage.Source, before))
-            {
-                BeforeImage.Source = before;
-            }
-            AfterImage.Source = after;
-            PreviewNote.Text = Strings.Ui_EmoteMgr_DragHint;
-        }
-        else if (!_previewPending)
-        {
-            BeforeImage.Source = null;
-            AfterImage.Source = null;
-            PreviewNote.Text = Strings.Ui_EmoteMgr_NoTextures;
-        }
-        if (_previewPending)
-        {
-            _previewPending = false;
-            SchedulePreview();
         }
     }
 
     private async void Generate_Click(object sender, RoutedEventArgs e)
     {
         const string LOG_IDENT = "EmoteManagerSection::Generate_Click";
-        if (_generating)
+        if (_working)
         {
             return;
         }
-        EmoteWheelSettings settings = ReadSettings();
-        string? problem = EmoteWheelGenerator.Validate(settings);
-        if (problem != null)
-        {
-            StatusText.Text = problem;
-            return;
-        }
-        _generating = true;
-        _generateCts?.Dispose();
-        _generateCts = new CancellationTokenSource();
-        CancellationToken token = _generateCts.Token;
+        SetWorking(true);
         bool waiting = ModGenerator.IsGenerating;
-        SetToolsEnabled(false);
-        CancelButton.Visibility = Visibility.Visible;
         GenerateProgress.Visibility = Visibility.Visible;
         GenerateProgress.IsIndeterminate = waiting;
         GenerateProgress.Value = 0;
         StatusText.Text = waiting ? Strings.Ui_ModGen_WaitingForOther : Strings.Ui_EmoteMgr_Restyling;
-        Progress<double> progress = new Progress<double>(OnProgress);
+        EmoteWheelSettings settings = _settings.Clone();
         try
         {
-            int written = await EmoteWheelGenerator.GenerateAsync(settings, progress, token);
-            _centerImage.Path = settings.CenterImage.Path;
-            _backgroundImage.Path = settings.BackgroundImage.Path;
-            UpdateImageLabels();
+            int written = await EmoteWheelGenerator.GenerateAsync(settings, new Progress<double>(OnProgress));
+            _settings.CenterImage.Path = settings.CenterImage.Path;
+            _settings.BackgroundImage.Path = settings.BackgroundImage.Path;
             StatusText.Text = string.Format(
                 CultureInfo.CurrentCulture,
                 Strings.Ui_EmoteMgr_Generated,
                 written.ToString("N0", CultureInfo.CurrentCulture)
             );
-            GenerateButton.Content = Strings.Ui_ModGen_RegenerateMod;
-            RemoveButton.Visibility = Visibility.Visible;
+            ShowInstalled(true);
+            ShowSettings();
             RefreshMods();
-        }
-        catch (OperationCanceledException)
-        {
-            StatusText.Text = Strings.Ui_ModGen_Cancelled;
         }
         catch (Exception ex)
         {
@@ -473,16 +418,18 @@ public partial class EmoteManagerSection : UserControl
         }
         finally
         {
-            _generating = false;
-            SetToolsEnabled(true);
-            CancelButton.Visibility = Visibility.Collapsed;
             GenerateProgress.Visibility = Visibility.Collapsed;
             GenerateProgress.IsIndeterminate = false;
+            SetWorking(false);
         }
     }
 
     private void OnProgress(double value)
     {
+        if (!_working)
+        {
+            return;
+        }
         GenerateProgress.IsIndeterminate = false;
         GenerateProgress.Value = value;
         StatusText.Text = Strings.Ui_EmoteMgr_Restyling;
@@ -491,21 +438,20 @@ public partial class EmoteManagerSection : UserControl
     private async void Remove_Click(object sender, RoutedEventArgs e)
     {
         const string LOG_IDENT = "EmoteManagerSection::Remove_Click";
-        if (_generating)
+        if (_working)
         {
             return;
         }
-        _generating = true;
-        SetToolsEnabled(false);
+        SetWorking(true);
         try
         {
-            if (await EmoteWheelGenerator.RemoveAsync(CancellationToken.None))
-            {
-                StatusText.Text = Strings.Ui_EmoteMgr_Removed;
-                RemoveButton.Visibility = Visibility.Collapsed;
-                GenerateButton.Content = Strings.Ui_ModGen_GenerateMod;
-                RefreshMods();
-            }
+            await EmoteWheelGenerator.RemoveAsync();
+            _settings.CenterImage = new EmoteImagePlacement();
+            _settings.BackgroundImage = new EmoteImagePlacement();
+            StatusText.Text = Strings.Ui_EmoteMgr_Removed;
+            ShowInstalled(false);
+            ShowSettings();
+            RefreshMods();
         }
         catch (Exception ex)
         {
@@ -514,8 +460,7 @@ public partial class EmoteManagerSection : UserControl
         }
         finally
         {
-            _generating = false;
-            SetToolsEnabled(true);
+            SetWorking(false);
         }
     }
 
@@ -527,38 +472,32 @@ public partial class EmoteManagerSection : UserControl
         }
     }
 
-    private void SetToolsEnabled(bool enabled)
+    private void SetWorking(bool working)
     {
-        GenerateButton.IsEnabled = enabled;
-        RemoveButton.IsEnabled = enabled;
-        ResetButton.IsEnabled = enabled;
-        RandomizeButton.IsEnabled = enabled;
-        ChooseCenterButton.IsEnabled = enabled;
-        ChooseBackgroundButton.IsEnabled = enabled;
+        _working = working;
+        GenerateButton.IsEnabled = !working;
+        RemoveButton.IsEnabled = !working;
+        ResetButton.IsEnabled = !working;
+        RandomizeButton.IsEnabled = !working;
+        ChooseCenterButton.IsEnabled = !working;
+        ChooseBackgroundButton.IsEnabled = !working;
+        ClearCenterButton.IsEnabled = !working;
+        ClearBackgroundButton.IsEnabled = !working;
     }
 
     private void Randomize_Click(object sender, RoutedEventArgs e)
     {
         double hue = Random.Shared.NextDouble() * 360.0;
         double accent = (hue + 20.0 + Random.Shared.NextDouble() * 60.0) % 360.0;
-        _loading = true;
-        try
-        {
-            CenterBox.Text = FromHsv(hue, 0.8, 0.25);
-            CenterEndBox.Text = Random.Shared.Next(2) == 0 ? "" : FromHsv(accent, 0.8, 0.35);
-            LineBox.Text = FromHsv(hue, 0.6, 1.0);
-            BackgroundBox.Text = FromHsv(hue, 0.8, 0.12);
-            GlowBox.Text = FromHsv(accent, 0.75, 1.0);
-            GlowEndBox.Text = "";
-            MarkerBox.Text = FromHsv(accent, 0.3, 1.0);
-            IconBox.Text = LineBox.Text;
-        }
-        finally
-        {
-            _loading = false;
-        }
-        UpdateSwatches();
-        SchedulePreview();
+        _settings.CenterColor = FromHsv(hue, 0.8, 0.25);
+        _settings.CenterColorEnd = Random.Shared.Next(2) == 0 ? null : FromHsv(accent, 0.8, 0.35);
+        _settings.LineColor = FromHsv(hue, 0.6, 1.0);
+        _settings.BackgroundColor = FromHsv(hue, 0.8, 0.12);
+        _settings.GlowColor = FromHsv(accent, 0.75, 1.0);
+        _settings.GlowColorEnd = null;
+        _settings.MarkerColor = FromHsv(accent, 0.3, 1.0);
+        _settings.IconColor = _settings.LineColor;
+        ShowSettings();
     }
 
     private static string FromHsv(double hue, double saturation, double value)
@@ -575,20 +514,16 @@ public partial class EmoteManagerSection : UserControl
             < 300 => (x, 0.0, chroma),
             _ => (chroma, 0.0, x),
         };
-        return "#"
-            + ((byte)Math.Round((r + m) * 255)).ToString("X2", CultureInfo.InvariantCulture)
-            + ((byte)Math.Round((g + m) * 255)).ToString("X2", CultureInfo.InvariantCulture)
-            + ((byte)Math.Round((b + m) * 255)).ToString("X2", CultureInfo.InvariantCulture);
+        return ToHex(
+            Color.FromRgb((byte)Math.Round((r + m) * 255), (byte)Math.Round((g + m) * 255), (byte)Math.Round((b + m) * 255))
+        );
     }
+
+    private static string ToHex(Color color) => string.Create(CultureInfo.InvariantCulture, $"#{color.R:X2}{color.G:X2}{color.B:X2}");
 
     private void Reset_Click(object sender, RoutedEventArgs e)
     {
-        ApplySettings(new EmoteWheelSettings { ModName = ModNameBox.Text });
-        SchedulePreview();
-    }
-
-    private void Cancel_Click(object sender, RoutedEventArgs e)
-    {
-        _generateCts?.Cancel();
+        _settings = new EmoteWheelSettings();
+        ShowSettings();
     }
 }

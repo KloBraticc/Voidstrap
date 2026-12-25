@@ -35,4 +35,12 @@ public sealed class EmoteWheelSettings
     public string RobloxVersion { get; set; } = "";
 
     public DateTime GeneratedUtc { get; set; }
+
+    public EmoteWheelSettings Clone()
+    {
+        EmoteWheelSettings copy = (EmoteWheelSettings)MemberwiseClone();
+        copy.CenterImage = CenterImage.Clone();
+        copy.BackgroundImage = BackgroundImage.Clone();
+        return copy;
+    }
 }

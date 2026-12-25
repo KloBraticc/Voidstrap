@@ -68,16 +68,77 @@ internal static class ManagedModStore
 {
     private const long MaxIndexBytes = 2 * 1024 * 1024;
     private const int MaxFilesPerMod = 100000;
+    private const string UnfinishedSuffix = ".generating";
     private static readonly object Sync = new();
+    private static readonly Mutex? SharedSync = CreateSharedSync();
 
     internal static readonly SemaphoreSlim SourcesGate = new(1, 1);
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
     public static event Action? Changed;
 
+    private static Mutex? CreateSharedSync()
+    {
+        try
+        {
+            return new Mutex(false, "Local\\Voidstrap.ManagedMods");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or WaitHandleCannotBeOpenedException or PlatformNotSupportedException)
+        {
+            App.Logger?.WriteLine("ManagedModStore::CreateSharedSync", "The mod library is only protected inside this process: " + ex.Message);
+            return null;
+        }
+    }
+
+    private static Lease Hold()
+    {
+        const string LOG_IDENT = "ManagedModStore::Hold";
+        Monitor.Enter(Sync);
+        bool shared = false;
+        try
+        {
+            shared = SharedSync?.WaitOne(TimeSpan.FromSeconds(10)) == true;
+            if (!shared && SharedSync != null)
+                App.Logger?.WriteLine(LOG_IDENT, "Another Voidstrap is still using the mod library, continuing without it");
+        }
+        catch (AbandonedMutexException)
+        {
+            shared = true;
+        }
+        catch
+        {
+            Monitor.Exit(Sync);
+            throw;
+        }
+        return new Lease(shared);
+    }
+
+    private readonly struct Lease(bool shared) : IDisposable
+    {
+        public void Dispose()
+        {
+            if (shared)
+                SharedSync!.ReleaseMutex();
+            Monitor.Exit(Sync);
+        }
+    }
+
+    internal static void DiscardUnfinished()
+    {
+        foreach (ManagedModRecord record in Load())
+        {
+            string name = record.Name;
+            if (!name.EndsWith(UnfinishedSuffix, StringComparison.OrdinalIgnoreCase) || !IsValidId(name[..^UnfinishedSuffix.Length]))
+                continue;
+            string folder = GetFolder(record.Id);
+            if (Directory.Exists(Path.Combine(folder, "content", "textures", "ui", "Emotes")) && !Directory.Exists(Path.Combine(folder, "ExtraContent")))
+                Delete(record.Id);
+        }
+    }
+
     public static int GetEnabledModCount()
     {
-        lock (Sync)
+        using (Hold())
         {
             return LoadCore().Count(record => record.Enabled);
         }
@@ -85,7 +146,7 @@ internal static class ManagedModStore
 
     public static IReadOnlyList<ManagedModRecord> Load()
     {
-        lock (Sync)
+        using (Hold())
         {
             return LoadCore().Select(Clone).ToArray();
         }
@@ -93,7 +154,7 @@ internal static class ManagedModStore
 
     public static ManagedModRecord Create(string name)
     {
-        lock (Sync)
+        using (Hold())
         {
             List<ManagedModRecord> records = LoadCore();
             ManagedModRecord record = new()
@@ -127,7 +188,7 @@ internal static class ManagedModStore
 
     public static void MoveRelative(string id, string targetId, bool insertAfter)
     {
-        lock (Sync)
+        using (Hold())
         {
             List<ManagedModRecord> records = LoadCore();
             int sourceIndex = records.FindIndex(record => string.Equals(record.Id, id, StringComparison.OrdinalIgnoreCase));
@@ -155,7 +216,7 @@ internal static class ManagedModStore
         SourcesGate.Wait();
         try
         {
-            lock (Sync)
+            using (Hold())
             {
                 List<ManagedModRecord> records = LoadCore();
                 int removed = records.RemoveAll(record => string.Equals(record.Id, id, StringComparison.OrdinalIgnoreCase));
@@ -285,7 +346,7 @@ internal static class ManagedModStore
     {
         string destination = GetFolderCore(id);
         string backup = staging + ".previous";
-        lock (Sync)
+        using (Hold())
         {
             Directory.Move(destination, backup);
             try
@@ -304,7 +365,7 @@ internal static class ManagedModStore
     public static IReadOnlyList<ManagedModLibraryEntry> ScanLibrary()
     {
         HashSet<string> onTop = Voidstrap.Integrations.ClassicTopBar.ClassicTopBarMod.FeatureModIds();
-        lock (Sync)
+        using (Hold())
         {
             List<ManagedModLibraryEntry> entries = [];
             foreach (ManagedModRecord record in LoadCore())
@@ -337,7 +398,7 @@ internal static class ManagedModStore
     public static IReadOnlyList<string> EnabledFoldersByPriority(ModInstallTargets target = ModInstallTargets.Roblox)
     {
         HashSet<string> onTop = Voidstrap.Integrations.ClassicTopBar.ClassicTopBarMod.FeatureModIds();
-        lock (Sync)
+        using (Hold())
         {
             return
             [
@@ -355,7 +416,7 @@ internal static class ManagedModStore
     )
     {
         HashSet<string> onTop = Voidstrap.Integrations.ClassicTopBar.ClassicTopBarMod.FeatureModIds();
-        lock (Sync)
+        using (Hold())
         {
             ManagedModScanResult result = new();
             bool skyboxActive = target == ModInstallTargets.Roblox && SkyboxMod.IsActive;
@@ -432,7 +493,7 @@ internal static class ManagedModStore
 
     private static void Mutate(string id, Action<ManagedModRecord> mutation)
     {
-        lock (Sync)
+        using (Hold())
         {
             List<ManagedModRecord> records = LoadCore();
             ManagedModRecord? record = records.FirstOrDefault(item => string.Equals(item.Id, id, StringComparison.OrdinalIgnoreCase));
@@ -467,6 +528,11 @@ internal static class ManagedModStore
                     );
                     changed = true;
                 }
+                continue;
+            }
+            if (folderName.EndsWith(UnfinishedSuffix, StringComparison.OrdinalIgnoreCase) && IsValidId(folderName[..^UnfinishedSuffix.Length]))
+            {
+                Discard(folder);
                 continue;
             }
             string id = Guid.NewGuid().ToString("N");

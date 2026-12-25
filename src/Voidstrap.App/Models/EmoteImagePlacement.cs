@@ -13,4 +13,6 @@ public sealed class EmoteImagePlacement
     public double Rotation { get; set; }
 
     public double Opacity { get; set; } = 1.0;
+
+    public EmoteImagePlacement Clone() => (EmoteImagePlacement)MemberwiseClone();
 }

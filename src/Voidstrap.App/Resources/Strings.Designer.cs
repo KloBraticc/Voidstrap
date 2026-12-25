@@ -3149,6 +3149,7 @@ namespace Voidstrap.Resources {
         public static string Ui_EmoteMgr_Generated => ResourceManager.GetString("Ui.EmoteMgr.Generated", resourceCulture);
         public static string Ui_EmoteMgr_Removed => ResourceManager.GetString("Ui.EmoteMgr.Removed", resourceCulture);
         public static string Ui_EmoteMgr_NoTextures => ResourceManager.GetString("Ui.EmoteMgr.NoTextures", resourceCulture);
+        public static string HomepageMedia_Preview_DecodeError => ResourceManager.GetString("HomepageMedia.Preview.DecodeError", resourceCulture);
 
         public static string Ui_ModGen_EnterGradientColours => ResourceManager.GetString("Ui.ModGen.EnterGradientColours", resourceCulture);
 
