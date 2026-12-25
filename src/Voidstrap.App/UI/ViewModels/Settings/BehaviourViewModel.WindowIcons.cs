@@ -9,11 +9,6 @@ namespace Voidstrap.UI.ViewModels.Settings;
 
 public partial class BehaviourViewModel
 {
-    public sealed record WindowIconPlace(long PlaceId, string Name, string? Icon)
-    {
-        public bool IsWholeGame => PlaceId == 0;
-    }
-
     public sealed class WindowIconOverrideItem : NotifyPropertyChangedViewModel
     {
         private string _name;
@@ -98,11 +93,8 @@ public partial class BehaviourViewModel
                 Model.IconPath = _iconPath;
                 ReloadCustomPreview();
                 OnPropertyChanged(nameof(IconPath));
-                OnPropertyChanged(nameof(IconFileName));
             }
         }
-
-        public string IconFileName => string.IsNullOrWhiteSpace(_iconPath) ? "" : Path.GetFileName(_iconPath);
 
         public ImageSource? CustomIconPreview => _customIconPreview;
 
@@ -134,65 +126,36 @@ public partial class BehaviourViewModel
 
     private static readonly TimeSpan WindowIconPlacesTimeout = TimeSpan.FromSeconds(25);
 
-    private GameSuggestion? _windowIconGame;
+    private WindowIconOverrideItem? _windowIconPlacesOwner;
 
-    private WindowIconPlace? _windowIconPlace;
-
-    private bool _windowIconPlacesFailed;
+    private string _windowIconPlacesStatus = "";
 
     private CancellationTokenSource? _windowIconPlacesCts;
 
-    public ObservableCollection<WindowIconPlace> WindowIconPlaces { get; } = [];
+    public ObservableCollection<RobloxSubplaces.Place> WindowIconPlaces { get; } = [];
 
     public ObservableCollection<WindowIconOverrideItem> WindowIconOverrides { get; } = [];
 
-    public GameSuggestion? WindowIconGame
+    public string WindowIconPlacesStatus
     {
-        get => _windowIconGame;
-        set
-        {
-            if (_windowIconGame == value)
-                return;
-            _windowIconGame = value;
-            OnPropertyChanged(nameof(WindowIconGame));
-            OnPropertyChanged(nameof(HasWindowIconGame));
-            _ = LoadWindowIconPlacesAsync(value);
-        }
-    }
-
-    public WindowIconPlace? SelectedWindowIconPlace
-    {
-        get => _windowIconPlace;
-        set
-        {
-            if (_windowIconPlace == value)
-                return;
-            _windowIconPlace = value;
-            OnPropertyChanged(nameof(SelectedWindowIconPlace));
-        }
-    }
-
-    public bool WindowIconPlacesFailed
-    {
-        get => _windowIconPlacesFailed;
+        get => _windowIconPlacesStatus;
         private set
         {
-            if (_windowIconPlacesFailed == value)
+            if (_windowIconPlacesStatus == value)
                 return;
-            _windowIconPlacesFailed = value;
-            OnPropertyChanged(nameof(WindowIconPlacesFailed));
+            _windowIconPlacesStatus = value;
+            OnPropertyChanged(nameof(WindowIconPlacesStatus));
+            OnPropertyChanged(nameof(HasWindowIconPlacesStatus));
         }
     }
 
-    public bool HasWindowIconGame => _windowIconGame != null;
-
-    public bool HasWindowIconPlaces => WindowIconPlaces.Count > 0;
+    public bool HasWindowIconPlacesStatus => _windowIconPlacesStatus.Length > 0;
 
     public bool HasWindowIconOverrides => WindowIconOverrides.Count > 0;
 
-    public ICommand SetWindowIconCommand => new RelayCommand(SetWindowIcon);
+    public ICommand AddWindowIconGameCommand => new RelayCommand<GameSuggestion>(AddWindowIconGame);
 
-    public ICommand BrowseOverrideSubplacesCommand => new RelayCommand<WindowIconOverrideItem>(BrowseOverrideSubplaces);
+    public ICommand BrowseWindowIconPlacesCommand => new AsyncRelayCommand<WindowIconOverrideItem>(BrowseWindowIconPlacesAsync);
 
     public ICommand ChangeWindowIconOverrideCommand => new RelayCommand<WindowIconOverrideItem>(ChangeWindowIconOverride);
 
@@ -200,53 +163,93 @@ public partial class BehaviourViewModel
 
     public ICommand ClearWindowIconOverridesCommand => new RelayCommand(ClearWindowIconOverrides);
 
-    private async Task LoadWindowIconPlacesAsync(GameSuggestion? game)
+    private void AddWindowIconGame(GameSuggestion? game)
     {
-        const string LOG_IDENT = "BehaviourViewModel::LoadWindowIconPlacesAsync";
-        _windowIconPlacesCts?.Cancel();
-        _windowIconPlacesCts = null;
-        ShowWindowIconPlaces(game, []);
-        WindowIconPlacesFailed = false;
         if (game == null)
             return;
+        if (WindowIconOverrides.FirstOrDefault(item => item.PlaceId == game.PlaceId) is { } existing)
+        {
+            WindowIconOverrides.Move(WindowIconOverrides.IndexOf(existing), 0);
+            SaveWindowIconOverrides();
+            return;
+        }
+        bool isSubplace = UniverseDetails.TryGetRootPlaceId(game.UniverseId, out long rootPlaceId) && rootPlaceId != game.PlaceId;
+        InsertWindowIconOverride(0, game.PlaceId, game.UniverseId, game.Name, isSubplace ? null : game.Icon, !isSubplace);
+    }
+
+    public void AddWindowIconPlace(RobloxSubplaces.Place place)
+    {
+        if (_windowIconPlacesOwner is not { } owner || !WindowIconPlaces.Remove(place))
+            return;
+        InsertWindowIconOverride(
+            WindowIconOverrides.IndexOf(owner) + 1,
+            place.Id,
+            owner.UniverseId,
+            string.IsNullOrWhiteSpace(place.Name) ? place.DisplayName : place.Name,
+            place.IconUrl,
+            false
+        );
+    }
+
+    private void InsertWindowIconOverride(int index, long placeId, long universeId, string name, string? icon, bool allPlaces)
+    {
+        RobloxWindowIconOverride model = new()
+        {
+            PlaceId = placeId,
+            UniverseId = universeId,
+            Name = name,
+            AllPlaces = allPlaces,
+        };
+        WindowIconOverrides.Insert(index, new WindowIconOverrideItem(model) { IconUrl = icon ?? "" });
+        SaveWindowIconOverrides();
+        _ = ResolveWindowIconOverrideDetailsAsync();
+    }
+
+    private void SaveWindowIconOverrides()
+    {
+        App.Settings.Prop.RobloxWindowIconOverrides = WindowIconOverrides.Select(static item => item.Model).ToList();
+        App.Settings.SaveDeferred();
+        OnPropertyChanged(nameof(HasWindowIconOverrides));
+    }
+
+    private async Task BrowseWindowIconPlacesAsync(WindowIconOverrideItem? item)
+    {
+        const string LOG_IDENT = "BehaviourViewModel::BrowseWindowIconPlacesAsync";
+        _windowIconPlacesCts?.Cancel();
+        _windowIconPlacesCts = null;
+        _windowIconPlacesOwner = item;
+        WindowIconPlaces.Clear();
+        if (item == null)
+            return;
+        WindowIconPlacesStatus = Strings.Shortcuts_SubplaceLoading;
         using CancellationTokenSource cts = new(WindowIconPlacesTimeout);
         _windowIconPlacesCts = cts;
         try
         {
             IReadOnlyList<RobloxSubplaces.Place> places = await RobloxSubplaces.GetAsync(
                 App.HttpClient,
-                game.PlaceId,
+                item.PlaceId,
                 cts.Token,
-                game.UniverseId
+                item.UniverseId
             );
-            if (ReferenceEquals(_windowIconPlacesCts, cts))
-                ShowWindowIconPlaces(game, places);
+            if (!ReferenceEquals(_windowIconPlacesCts, cts))
+                return;
+            foreach (RobloxSubplaces.Place place in places.Where(place => WindowIconOverrides.All(saved => saved.PlaceId != place.Id)))
+                WindowIconPlaces.Add(place);
+            WindowIconPlacesStatus = WindowIconPlaces.Count == 0 ? Strings.Shortcuts_SubplaceEmpty : "";
         }
         catch (Exception ex)
         {
             if (!ReferenceEquals(_windowIconPlacesCts, cts))
                 return;
             App.Logger.WriteLine(LOG_IDENT, "The subplaces could not be loaded: " + ex.Message);
-            WindowIconPlacesFailed = true;
+            WindowIconPlacesStatus = Strings.Ui_Bootstrapper_WindowIconsSubplacesFailed;
         }
         finally
         {
             if (ReferenceEquals(_windowIconPlacesCts, cts))
                 _windowIconPlacesCts = null;
         }
-    }
-
-    private void ShowWindowIconPlaces(GameSuggestion? game, IReadOnlyList<RobloxSubplaces.Place> places)
-    {
-        WindowIconPlaces.Clear();
-        if (game != null && places.Count > 0)
-        {
-            WindowIconPlaces.Add(new WindowIconPlace(0, "", game.Icon));
-            foreach (RobloxSubplaces.Place place in places)
-                WindowIconPlaces.Add(new WindowIconPlace(place.Id, place.DisplayName, place.IconUrl.Length > 0 ? place.IconUrl : null));
-        }
-        SelectedWindowIconPlace = WindowIconPlaces.FirstOrDefault(place => place.PlaceId == game?.PlaceId) ?? WindowIconPlaces.FirstOrDefault();
-        OnPropertyChanged(nameof(HasWindowIconPlaces));
     }
 
     private static string? PickWindowIcon(long placeId)
@@ -268,64 +271,13 @@ public partial class BehaviourViewModel
         }
     }
 
-    private void SetWindowIcon()
-    {
-        if (_windowIconGame is not { } game)
-            return;
-        WindowIconPlace? subplace = _windowIconPlace is { IsWholeGame: false } place ? place : null;
-        long placeId = subplace?.PlaceId ?? game.PlaceId;
-        if (PickWindowIcon(placeId) is not { } imported)
-            return;
-
-        string name = subplace?.Name ?? game.Name;
-        string icon = (subplace == null ? game.Icon : subplace.Icon) ?? "";
-        WindowIconOverrideItem? item = WindowIconOverrides.FirstOrDefault(existing => existing.PlaceId == placeId);
-        if (item == null)
-        {
-            RobloxWindowIconOverride model = new()
-            {
-                PlaceId = placeId,
-                UniverseId = game.UniverseId,
-                Name = name,
-                IconPath = imported,
-                AllPlaces = subplace == null,
-            };
-            (App.Settings.Prop.RobloxWindowIconOverrides ??= []).Add(model);
-            WindowIconOverrides.Add(new WindowIconOverrideItem(model) { IconUrl = icon });
-        }
-        else
-        {
-            ReplaceWindowIcon(item, imported);
-            item.Name = name;
-            if (game.UniverseId > 0)
-                item.UniverseId = game.UniverseId;
-            if (icon.Length > 0)
-                item.IconUrl = icon;
-        }
-        App.Settings.SaveDeferred();
-        OnPropertyChanged(nameof(HasWindowIconOverrides));
-        WindowIconGame = null;
-        _ = ResolveWindowIconOverrideDetailsAsync();
-    }
-
-    private static void ReplaceWindowIcon(WindowIconOverrideItem item, string imported)
-    {
-        string previous = item.IconPath;
-        item.IconPath = imported;
-        RobloxWindowIcons.TryDelete(previous);
-    }
-
-    private void BrowseOverrideSubplaces(WindowIconOverrideItem? item)
-    {
-        if (item != null)
-            WindowIconGame = new GameSuggestion(item.PlaceId, item.UniverseId, item.Name, "", item.HasIcon ? item.IconUrl : null);
-    }
-
     private static void ChangeWindowIconOverride(WindowIconOverrideItem? item)
     {
         if (item == null || PickWindowIcon(item.PlaceId) is not { } imported)
             return;
-        ReplaceWindowIcon(item, imported);
+        string previous = item.IconPath;
+        item.IconPath = imported;
+        RobloxWindowIcons.TryDelete(previous);
         App.Settings.SaveDeferred();
     }
 
@@ -334,11 +286,9 @@ public partial class BehaviourViewModel
         if (item == null)
             return;
 
-        (App.Settings.Prop.RobloxWindowIconOverrides ??= []).RemoveAll(o => o == null || o.PlaceId == item.PlaceId);
         WindowIconOverrides.Remove(item);
         RobloxWindowIcons.TryDelete(item.IconPath);
-        App.Settings.SaveDeferred();
-        OnPropertyChanged(nameof(HasWindowIconOverrides));
+        SaveWindowIconOverrides();
     }
 
     private void ClearWindowIconOverrides()
@@ -346,10 +296,8 @@ public partial class BehaviourViewModel
         foreach (WindowIconOverrideItem item in WindowIconOverrides.ToList())
             RobloxWindowIcons.TryDelete(item.IconPath);
 
-        (App.Settings.Prop.RobloxWindowIconOverrides ??= []).Clear();
         WindowIconOverrides.Clear();
-        App.Settings.SaveDeferred();
-        OnPropertyChanged(nameof(HasWindowIconOverrides));
+        SaveWindowIconOverrides();
     }
 
     public void RefreshWindowIconOverrides()

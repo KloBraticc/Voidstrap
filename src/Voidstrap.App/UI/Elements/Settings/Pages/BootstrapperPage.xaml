@@ -180,74 +180,104 @@
                 <ui:ToggleSwitch IsChecked="{Binding UseGameIconForRobloxWindow, Mode=TwoWay}" />
               </controls:OptionControl>
               <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_CustomGameIcons}" Description="{resources:Loc Ui_Bootstrapper_CustomGameIconsDescription}">
-                <StackPanel Width="280">
-                  <controls:GameSearchBox PlaceholderText="{resources:Loc Ui_Bootstrapper_SearchGameOrPlaceId}" SelectedGame="{Binding WindowIconGame, Mode=TwoWay}" />
-                  <ComboBox Margin="0,8,0,0" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_Subplaces}" ToolTip="{resources:Loc Ui_Bootstrapper_SetIconTooltip}" ItemsSource="{Binding WindowIconPlaces}" SelectedItem="{Binding SelectedWindowIconPlace, Mode=TwoWay}" TextSearch.TextPath="Name" Visibility="{Binding HasWindowIconPlaces, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <ComboBox.ItemTemplate>
-                      <DataTemplate>
-                        <Grid>
-                          <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                          </Grid.ColumnDefinitions>
-                          <Grid Width="24" Height="24" util:RoundedClip.Radius="5">
-                            <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
-                            <Image Width="24" Height="24" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding Icon, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
-                          </Grid>
-                          <TextBlock x:Name="PlaceName" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
-                          <TextBlock x:Name="WholeGame" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{resources:Loc Ui_Bootstrapper_AllSubplacesColumn}" Visibility="Collapsed" />
-                        </Grid>
-                        <DataTemplate.Triggers>
-                          <DataTrigger Binding="{Binding IsWholeGame}" Value="True">
-                            <Setter TargetName="PlaceName" Property="Visibility" Value="Collapsed" />
-                            <Setter TargetName="WholeGame" Property="Visibility" Value="Visible" />
-                          </DataTrigger>
-                        </DataTemplate.Triggers>
-                      </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                  </ComboBox>
-                  <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Bootstrapper_WindowIconsSubplacesFailed}" Visibility="{Binding WindowIconPlacesFailed, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                  <ui:Button Margin="0,8,0,0" HorizontalAlignment="Stretch" Icon="ImageAdd24" Appearance="Primary" Content="{resources:Loc Ui_Bootstrapper_SetIcon}" ToolTip="{resources:Loc Ui_Bootstrapper_SetIconTooltip}" Visibility="{Binding HasWindowIconGame, Converter={StaticResource BooleanToVisibilityConverter}}" Command="{Binding SetWindowIconCommand}" />
-                </StackPanel>
+                <controls:GameSearchBox Width="280" PlaceholderText="{resources:Loc Ui_Bootstrapper_SearchGameOrPlaceId}" PickCommand="{Binding AddWindowIconGameCommand}" />
               </controls:OptionControl>
-              <StackPanel Margin="16,8,16,0" Visibility="{Binding HasWindowIconOverrides, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <ItemsControl ItemsSource="{Binding WindowIconOverrides}">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                      <Border Margin="0,0,0,6" Padding="10,8" CornerRadius="6" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
-                        <Grid>
-                          <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                          </Grid.ColumnDefinitions>
-                          <Border Width="40" Height="40" CornerRadius="6" ClipToBounds="True" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
-                          </Border>
-                          <ui:SymbolIcon Grid.Column="1" Margin="8,0" Symbol="ArrowRight24" FontSize="14" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                          <Border Grid.Column="2" Width="40" Height="40" Margin="0,0,12,0" CornerRadius="6" Background="{DynamicResource SubtleFillColorSecondaryBrush}" ToolTip="{resources:Loc Ui_Bootstrapper_CustomIconColumn}">
-                            <Image Width="32" Height="32" RenderOptions.BitmapScalingMode="Linear" Source="{Binding CustomIconPreview, TargetNullValue={x:Null}}" />
-                          </Border>
-                          <StackPanel Grid.Column="3" VerticalAlignment="Center">
-                            <TextBlock FontWeight="Medium" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
-                            <TextBlock Margin="0,2,0,0" FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis">
-                              <Run Text="{resources:Loc Ui_Bootstrapper_PlaceId}" /><Run Text=" " /><Run Text="{Binding PlaceIdDisplay, Mode=OneWay}" />
-                            </TextBlock>
-                            <CheckBox Margin="0,4,0,0" Content="{resources:Loc Ui_Bootstrapper_AllSubplacesColumn}" ToolTip="{resources:Loc Ui_Bootstrapper_AllSubplacesTooltip}" IsChecked="{Binding AllPlaces, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding CanApplyToSubplaces, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                          </StackPanel>
-                          <StackPanel Grid.Column="4" Margin="12,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
-                            <ui:Button Margin="0,0,2,0" Icon="Branch24" Padding="8" Appearance="Transparent" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_Subplaces}" ToolTip="{resources:Loc Ui_Bootstrapper_Subplaces}" Visibility="{Binding CanApplyToSubplaces, Converter={StaticResource BooleanToVisibilityConverter}}" Command="{Binding DataContext.BrowseOverrideSubplacesCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}" />
-                            <ui:Button Margin="0,0,2,0" Icon="Edit24" Padding="8" Appearance="Transparent" AutomationProperties.Name="{resources:Loc Common_Edit}" ToolTip="{resources:Loc Ui_Bootstrapper_ChangeIconTooltip}" Command="{Binding DataContext.ChangeWindowIconOverrideCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}" />
-                            <ui:Button Icon="Delete24" Padding="8" Appearance="Transparent" AutomationProperties.Name="{resources:Loc Common_Delete}" ToolTip="{resources:Loc Ui_Bootstrapper_RemoveIconTooltip}" Command="{Binding DataContext.RemoveWindowIconOverrideCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}" />
-                          </StackPanel>
-                        </Grid>
-                      </Border>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <ui:Button Margin="0,2,0,8" HorizontalAlignment="Right" Icon="ArrowReset24" Content="{resources:Loc FlagSearch_Label25}" Command="{Binding ClearWindowIconOverridesCommand}" />
+              <StackPanel Margin="0,8,0,0" Visibility="{Binding HasWindowIconOverrides, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Border BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4" MaxHeight="380">
+                  <DataGrid AutoGenerateColumns="False" HeadersVisibility="Column" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" GridLinesVisibility="None" IsReadOnly="True" RowHeaderWidth="0" Background="#00FFFFFF" BorderThickness="0" RowHeight="52" AlternatingRowBackground="{DynamicResource SubtleFillColorTertiaryBrush}" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_CustomGameIcons}" ItemsSource="{Binding WindowIconOverrides}">
+                    <DataGrid.Columns>
+                      <DataGridTemplateColumn Header="{resources:Loc Shortcuts_GameTab}" Width="2*" MinWidth="150" SortMemberPath="Name">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <Grid VerticalAlignment="Center">
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                              </Grid.ColumnDefinitions>
+                              <Grid Width="36" Height="36" util:RoundedClip.Radius="6">
+                                <Border Background="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                                <Image Width="36" Height="36" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
+                              </Grid>
+                              <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock FontWeight="Medium" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding PlaceIdDisplay}" ToolTip="{resources:Loc Ui_Bootstrapper_PlaceId}" />
+                              </StackPanel>
+                            </Grid>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="{resources:Loc Ui_Bootstrapper_AllSubplacesColumn}" Width="*" MinWidth="110" CanUserSort="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <CheckBox MinWidth="0" Margin="4,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_AllSubplacesColumn}" ToolTip="{resources:Loc Ui_Bootstrapper_AllSubplacesTooltip}" IsEnabled="{Binding CanApplyToSubplaces}" IsChecked="{Binding AllPlaces, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="{resources:Loc Ui_Bootstrapper_CustomIconColumn}" Width="*" MinWidth="110" CanUserSort="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <Grid HorizontalAlignment="Left" VerticalAlignment="Center">
+                              <ui:Button x:Name="ChangeIcon" Padding="4" Appearance="Transparent" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_ChangeIconTooltip}" ToolTip="{resources:Loc Ui_Bootstrapper_ChangeIconTooltip}" Command="{Binding DataContext.ChangeWindowIconOverrideCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}">
+                                <Image Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding CustomIconPreview, TargetNullValue={x:Null}}" />
+                              </ui:Button>
+                              <ui:Button x:Name="SetIcon" Margin="4,0,0,0" Padding="8" Icon="ImageAdd24" Appearance="Primary" Visibility="Collapsed" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_SetIcon}" ToolTip="{resources:Loc Ui_Bootstrapper_SetIconTooltip}" Command="{Binding DataContext.ChangeWindowIconOverrideCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}" />
+                            </Grid>
+                            <DataTemplate.Triggers>
+                              <DataTrigger Binding="{Binding HasCustomIconPreview}" Value="False">
+                                <Setter TargetName="ChangeIcon" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="SetIcon" Property="Visibility" Value="Visible" />
+                              </DataTrigger>
+                            </DataTemplate.Triggers>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="" Width="96" CanUserSort="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                              <ui:Button Margin="0,0,2,0" Padding="8" Icon="Branch24" Appearance="Transparent" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_Subplaces}" ToolTip="{resources:Loc Ui_Bootstrapper_Subplaces}" Visibility="{Binding CanApplyToSubplaces, Converter={StaticResource BooleanToVisibilityConverter}}" Click="BrowseWindowIconPlaces_Click" Command="{Binding DataContext.BrowseWindowIconPlacesCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}" />
+                              <ui:Button Padding="8" Icon="Delete24" Appearance="Transparent" AutomationProperties.Name="{resources:Loc Common_Delete}" ToolTip="{resources:Loc Ui_Bootstrapper_RemoveIconTooltip}" Command="{Binding DataContext.RemoveWindowIconOverrideCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}" />
+                            </StackPanel>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </Border>
+                <ui:Button Margin="0,8,0,8" HorizontalAlignment="Right" Icon="ArrowReset24" Content="{resources:Loc FlagSearch_Label25}" Command="{Binding ClearWindowIconOverridesCommand}" />
+                <Popup x:Name="WindowIconPlacesPopup" Placement="Bottom" VerticalOffset="4" Width="300" AllowsTransparency="True" StaysOpen="False">
+                  <Border Margin="0,0,0,8" Padding="4" CornerRadius="8" Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel>
+                      <TextBlock Margin="8,7" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite" Text="{Binding WindowIconPlacesStatus}" Visibility="{Binding HasWindowIconPlacesStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                      <ListBox x:Name="WindowIconPlacesList" MaxHeight="300" BorderThickness="0" Background="Transparent" AutomationProperties.Name="{resources:Loc Ui_Bootstrapper_Subplaces}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding WindowIconPlaces}" PreviewMouseLeftButtonUp="WindowIconPlaces_Click" PreviewKeyDown="WindowIconPlaces_KeyDown">
+                        <ListBox.Style>
+                          <Style TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+                            <Style.Triggers>
+                              <Trigger Property="HasItems" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                              </Trigger>
+                            </Style.Triggers>
+                          </Style>
+                        </ListBox.Style>
+                        <ListBox.ItemTemplate>
+                          <DataTemplate>
+                            <Grid Margin="2,3">
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                              </Grid.ColumnDefinitions>
+                              <Grid Width="32" Height="32" util:RoundedClip.Radius="6">
+                                <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                <Image Width="32" Height="32" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
+                              </Grid>
+                              <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding DisplayName}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" />
+                            </Grid>
+                          </DataTemplate>
+                        </ListBox.ItemTemplate>
+                      </ListBox>
+                    </StackPanel>
+                  </Border>
+                </Popup>
               </StackPanel>
             </StackPanel>
           </ui:CardExpander>

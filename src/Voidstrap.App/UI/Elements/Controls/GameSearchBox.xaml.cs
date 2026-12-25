@@ -28,6 +28,12 @@ public partial class GameSearchBox : UserControl
         new FrameworkPropertyMetadata(string.Empty, OnPlaceholderTextChanged)
     );
 
+    public static readonly DependencyProperty PickCommandProperty = DependencyProperty.Register(
+        nameof(PickCommand),
+        typeof(ICommand),
+        typeof(GameSearchBox)
+    );
+
     private CancellationTokenSource? _searchCts;
 
     public GameSuggestion? SelectedGame
@@ -40,6 +46,12 @@ public partial class GameSearchBox : UserControl
     {
         get => (string)GetValue(PlaceholderTextProperty);
         set => SetValue(PlaceholderTextProperty, value);
+    }
+
+    public ICommand? PickCommand
+    {
+        get => (ICommand?)GetValue(PickCommandProperty);
+        set => SetValue(PickCommandProperty, value);
     }
 
     public GameSearchBox()
@@ -147,7 +159,13 @@ public partial class GameSearchBox : UserControl
     {
         SearchBox.Text = string.Empty;
         CloseSuggestions();
-        SetCurrentValue(SelectedGameProperty, game);
+        if (PickCommand == null)
+        {
+            SetCurrentValue(SelectedGameProperty, game);
+            return;
+        }
+        PickCommand.Execute(game);
+        SearchBox.Focus();
     }
 
     private void Clear_Click(object sender, RoutedEventArgs e)

@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 using Voidstrap.Integrations;
 using Voidstrap.UI.Converters;
 using Voidstrap.UI.Elements.Controls;
@@ -98,12 +99,47 @@ public partial class BehaviourPage : UiPage
     private void OnPageUnloaded(object sender, RoutedEventArgs e)
     {
         _settingsRevision = App.Settings.Revision;
+        WindowIconPlacesPopup.IsOpen = false;
         if (base.DataContext is BehaviourViewModel behaviourViewModel)
         {
             behaviourViewModel.RobloxIntegrations?.Dispose();
             behaviourViewModel.RobloxIntegrations = null;
             behaviourViewModel.Mtu.RefreshCommand.Cancel();
         }
+    }
+
+    private void BrowseWindowIconPlaces_Click(object sender, RoutedEventArgs e)
+    {
+        FrameworkElement button = (FrameworkElement)sender;
+        WindowIconPlacesPopup.PlacementTarget = button;
+        WindowIconPlacesPopup.HorizontalOffset = button.ActualWidth - WindowIconPlacesPopup.Width;
+        WindowIconPlacesPopup.IsOpen = true;
+    }
+
+    private void WindowIconPlaces_Click(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is DependencyObject source && ItemsControl.ContainerFromElement(WindowIconPlacesList, source) is ListBoxItem { DataContext: RobloxSubplaces.Place place })
+            AddWindowIconPlace(place);
+    }
+
+    private void WindowIconPlaces_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+            WindowIconPlacesPopup.IsOpen = false;
+        else if (e.Key == Key.Enter && WindowIconPlacesList.SelectedItem is RobloxSubplaces.Place place)
+            AddWindowIconPlace(place);
+        else
+            return;
+        e.Handled = true;
+    }
+
+    private void AddWindowIconPlace(RobloxSubplaces.Place place)
+    {
+        if (DataContext is not BehaviourViewModel viewModel)
+            return;
+        viewModel.AddWindowIconPlace(place);
+        if (viewModel.WindowIconPlaces.Count == 0)
+            WindowIconPlacesPopup.IsOpen = false;
     }
 
     private void OpenAdvancedMatchmaker_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(AdvancedMatchmakerPage));
