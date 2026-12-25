@@ -132,7 +132,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
     {
         if (_closed)
             return;
-        SectionText.Text = "Continue";
+        SectionText.Text = Voidstrap.Resources.Strings.ContextMenu_GameBrowser_Continue;
         if (_continueLoaded)
         {
             ReplaceGames(_continue);
@@ -483,7 +483,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
             if (SessionDock.ActiveInstance is { } dock)
             {
                 dock.CloseTool("browser");
-                dock.ShowTool("browser", "Servers", () => new SessionServerBrowser(_activity, _matchmaker, tile.PlaceId, tile.Name));
+                dock.ShowTool("browser", Voidstrap.Resources.Strings.Ui_Session_Servers, () => new SessionServerBrowser(_activity, _matchmaker, tile.PlaceId, tile.Name));
             }
             else
             {

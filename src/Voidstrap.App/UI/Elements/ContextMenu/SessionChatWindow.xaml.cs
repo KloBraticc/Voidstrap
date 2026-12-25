@@ -112,7 +112,7 @@ public partial class SessionChatWindow : Window
 
     private async Task StartAsync()
     {
-        ShowListStatus("Loading chats");
+        ShowListStatus(Voidstrap.Resources.Strings.Ui_Misc2_Loading);
         RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(_lifetimeToken);
         if (_closed)
             return;
