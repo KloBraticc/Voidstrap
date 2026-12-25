@@ -9465,6 +9465,21 @@ Wielt en aneren Dossier a probéiert nach eng Kéier.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Éischt opgezielt Schlëssel gewënnt ëmmer</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Keng Tastatur fonnt</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap kann Är Tastatur nach net benotzen</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Elo Zougang zur Tastatur ginn? Äert Passwuert gëtt eemol gefrot.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Déi éischt gedréckten Tast gewënnt</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Dës Taste kënnen net benotzt ginn: {0}. All Grupp brauch op d'mannst zwou verschidden Tasten, zum Beispill: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Ewechzehuelen der 240 FPS Limite.</value>
   </data>

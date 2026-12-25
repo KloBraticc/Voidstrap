@@ -9769,6 +9769,21 @@ Wählen Sie einen anderen Ordner und versuchen Sie es erneut.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Der zuerst aufgeführte Schlüssel gewinnt immer</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Es wurde keine Tastatur gefunden</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap kann deine Tastatur noch nicht verwenden</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Jetzt Tastaturzugriff gewähren? Dein Passwort wird einmal abgefragt.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Zuerst gedrückte Taste gewinnt</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Diese Tasten können nicht verwendet werden: {0}. Jede Gruppe braucht mindestens zwei verschiedene Tasten, zum Beispiel: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Entfernen Sie die 240-FPS-Grenze.</value>
   </data>

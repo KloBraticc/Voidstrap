@@ -9465,6 +9465,21 @@ Izvēlieties citu mapi un mēģiniet vēlreiz.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Pirmā sarakstā iekļautā atslēga vienmēr uzvar</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Tastatūra nav atrasta</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap vēl nevar izmantot jūsu tastatūru</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Vai piešķirt piekļuvi tastatūrai tagad? Parole tiks prasīta vienu reizi.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Uzvar pirmais nospiestais taustiņš</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Šos taustiņus nevar izmantot: {0}. Katrai grupai vajadzīgi vismaz divi dažādi taustiņi, piemēram: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Noņemiet 240 kadri sekundē ierobežojumu.</value>
   </data>

@@ -9465,6 +9465,21 @@ Agħżel folder differenti u erġa' pprova.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>L-ewwel ċavetta elenkata dejjem tirbaħ</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ma nstabet l-ebda tastiera</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap għadu ma jistax juża t-tastiera tiegħek</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Tagħti aċċess għat-tastiera issa? Il-password tintalab darba biss.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Jirbaħ l-ewwel tast magħfus</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Dawn it-tasti ma jistgħux jintużaw: {0}. Kull grupp jeħtieġ mill-inqas żewġ tasti differenti, pereżempju: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Neħħi l-limitu ta '240 FPS.</value>
   </data>

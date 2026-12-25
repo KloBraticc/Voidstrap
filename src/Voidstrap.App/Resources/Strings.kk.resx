@@ -9467,6 +9467,21 @@ SteamVR қазір орнатыңыз ба?</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Бірінші тізімдегі кілт әрқашан жеңеді</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Пернетақта табылмады</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap әлі пернетақтаңызды пайдалана алмайды</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Пернетақтаға қазір рұқсат берілсін бе? Құпиясөз бір рет сұралады.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Бірінші басылған перне жеңеді</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Бұл пернелерді пайдалану мүмкін емес: {0}. Әр топқа кемінде екі түрлі перне керек, мысалы: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS шегін алып тастаңыз.</value>
   </data>

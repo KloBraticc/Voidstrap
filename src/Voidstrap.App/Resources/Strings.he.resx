@@ -9459,6 +9459,21 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>המפתח הראשון ברשימה תמיד מנצח</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>לא נמצאה מקלדת</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap עדיין לא יכול להשתמש במקלדת שלך</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>להעניק גישה למקלדת עכשיו? הסיסמה שלך תתבקש פעם אחת.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>המקש הראשון שנלחץ מנצח</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>לא ניתן להשתמש במקשים האלה: {0}. כל קבוצה צריכה לפחות שני מקשים שונים, לדוגמה: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>הסר את מגבלת 240 FPS.</value>
   </data>

@@ -9464,6 +9464,21 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Το πρώτο κλειδί κερδίζει πάντα</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Δεν βρέθηκε πληκτρολόγιο</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Το Voidstrap δεν μπορεί ακόμη να χρησιμοποιήσει το πληκτρολόγιό σας</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Να παραχωρηθεί πρόσβαση στο πληκτρολόγιο τώρα; Ο κωδικός σας θα ζητηθεί μία φορά.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Υπερισχύει το πρώτο πλήκτρο που πατήθηκε</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Αυτά τα πλήκτρα δεν μπορούν να χρησιμοποιηθούν: {0}. Κάθε ομάδα χρειάζεται τουλάχιστον δύο διαφορετικά πλήκτρα, για παράδειγμα: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Καταργήστε το όριο των 240 FPS.</value>
   </data>

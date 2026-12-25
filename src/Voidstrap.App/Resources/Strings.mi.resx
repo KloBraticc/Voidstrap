@@ -9464,6 +9464,21 @@ Tīpakohia he kōpaki kē ka ngana anō.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>I nga wa katoa ka wikitoria nga taviri kua whakarārangihia tuatahi</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Kāore i kitea he papapātuhi</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Kāore anō a Voidstrap kia āhei te whakamahi i tō papapātuhi</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Tukua te uru papapātuhi ināianei? Ka tonoa tō kupuhipa kia kotahi noa.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Ka toa te pātuhi i pēhia tuatahi</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Kāore e taea te whakamahi ēnei pātuhi: {0}. Me rua, neke atu rānei, ngā pātuhi rerekē o ia rōpū, hei tauira: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Tangohia te tepe 240 FPS.</value>
   </data>

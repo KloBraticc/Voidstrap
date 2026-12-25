@@ -9465,6 +9465,21 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Прво наведениот клуч секогаш победува</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Не е пронајдена тастатура</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap сѐ уште не може да ја користи вашата тастатура</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Да се даде пристап до тастатурата сега? Лозинката се бара еднаш.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Победува првото притиснато копче</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Овие копчиња не можат да се користат: {0}. Секоја група треба да има најмалку две различни копчиња, на пример: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Отстранете ја границата од 240 FPS.</value>
   </data>

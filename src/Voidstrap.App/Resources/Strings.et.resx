@@ -9464,6 +9464,21 @@ Valige mõni muu kaust ja proovige uuesti.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Esimene loetletud võti võidab alati</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Klaviatuuri ei leitud</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ei saa veel teie klaviatuuri kasutada</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Kas anda klaviatuurile juurdepääs kohe? Parooli küsitakse üks kord.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Võidab esimesena vajutatud klahv</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Neid klahve ei saa kasutada: {0}. Iga rühm vajab vähemalt kahte erinevat klahvi, näiteks: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Eemaldage 240 kaadrit sekundis piirang.</value>
   </data>

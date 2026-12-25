@@ -9771,6 +9771,21 @@ Pilih folder lain dan cuba lagi.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Kunci tersenarai pertama sentiasa menang</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Tiada papan kekunci ditemui</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap belum dapat menggunakan papan kekunci anda</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Beri akses papan kekunci sekarang? Kata laluan anda diminta sekali sahaja.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Kekunci pertama ditekan menang</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Kekunci ini tidak boleh digunakan: {0}. Setiap kumpulan memerlukan sekurang-kurangnya dua kekunci berbeza, contohnya: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Keluarkan had 240 FPS.</value>
   </data>

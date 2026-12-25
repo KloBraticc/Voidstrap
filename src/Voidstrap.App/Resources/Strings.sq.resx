@@ -9465,6 +9465,21 @@ Zgjidh një dosje tjetër dhe provo sërish.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Çelësi i renditur së pari fiton gjithmonë</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nuk u gjet asnjë tastierë</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap nuk mund ta përdorë ende tastierën tuaj</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Të jepet qasja në tastierë tani? Fjalëkalimi kërkohet një herë.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Fiton tasti i shtypur i pari</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Këto taste nuk mund të përdoren: {0}. Çdo grup ka nevojë për të paktën dy taste të ndryshme, për shembull: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Hiqni kufirin 240 FPS.</value>
   </data>

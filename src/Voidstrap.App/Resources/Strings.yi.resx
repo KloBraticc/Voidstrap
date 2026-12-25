@@ -9464,6 +9464,21 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>ערשטער ליסטעד שליסל שטענדיק ווינס</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>קיין קלאַוויאַטור איז נישט געפֿונען געוואָרן</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap קען נאָך נישט ניצן אײַער קלאַוויאַטור</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>געבן צוטריט צו דער קלאַוויאַטור איצט? אײַער פּאַראָל ווערט געפֿרעגט איין מאָל.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>דער ערשטער געדריקטער קלאַוויש געווינט</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>די דאָזיקע קלאַווישן קען מען נישט ניצן: {0}. יעדע גרופּע דאַרף לכל הפּחות צוויי פֿאַרשיידענע קלאַווישן, למשל: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>אַראָפּנעמען די 240 FPS שיעור.</value>
   </data>

@@ -9464,6 +9464,21 @@ Aukeratu beste karpeta bat eta saiatu berriro.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Lehen zerrendatutako giltzak beti irabazten du</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ez da teklaturik aurkitu</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap-ek ezin du oraindik zure teklatua erabili</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Teklaturako sarbidea orain eman? Pasahitza behin eskatuko da.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Sakatutako lehen teklak irabazten du</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Tekla hauek ezin dira erabili: {0}. Talde bakoitzak gutxienez bi tekla desberdin behar ditu, adibidez: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Kendu 240 FPS muga.</value>
   </data>

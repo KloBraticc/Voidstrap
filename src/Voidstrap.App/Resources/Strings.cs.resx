@@ -9770,6 +9770,21 @@ Vyberte jinou složku a zkuste to znovu.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>První uvedený klíč vždy vyhrává</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nebyla nalezena žádná klávesnice</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap zatím nemůže používat vaši klávesnici</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Udělit přístup ke klávesnici nyní? Heslo bude vyžádáno jednou.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Vyhrává první stisknutá klávesa</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Tyto klávesy nelze použít: {0}. Každá skupina potřebuje alespoň dvě různé klávesy, například: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Odstraňte limit 240 FPS.</value>
   </data>

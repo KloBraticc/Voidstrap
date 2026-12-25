@@ -9460,6 +9460,21 @@ Chagua folda tofauti na ujaribu tena.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Kitufe cha kwanza kilichoorodheshwa hushinda kila wakati</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Hakuna kibodi iliyopatikana</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap bado haiwezi kutumia kibodi yako</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Ruhusu ufikiaji wa kibodi sasa? Nenosiri lako litaulizwa mara moja.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Kitufe cha kwanza kubonyezwa hushinda</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Vitufe hivi haviwezi kutumika: {0}. Kila kikundi kinahitaji angalau vitufe viwili tofauti, kwa mfano: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Ondoa kikomo cha FPS 240.</value>
   </data>

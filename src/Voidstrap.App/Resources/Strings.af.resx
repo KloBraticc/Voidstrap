@@ -9464,6 +9464,21 @@ Kies 'n ander vouer en probeer weer.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Eerste genoteerde sleutel wen altyd</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Geen sleutelbord is gevind nie</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap kan nog nie jou sleutelbord gebruik nie</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Verleen nou sleutelbordtoegang? Jou wagwoord word een keer gevra.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Eerste toets wat gedruk word, wen</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Hierdie toetse kan nie gebruik word nie: {0}. Elke groep benodig ten minste twee verskillende toetse, byvoorbeeld: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Verwyder die limiet van 240 FPS.</value>
   </data>

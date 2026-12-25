@@ -9459,6 +9459,21 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Igodo e depụtara nke mbụ na-emeri mgbe niile</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ahụghị ahụigodo ọ bụla</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap enweghị ike iji ahụigodo gị ugbu a</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Nye ohere ịnweta ahụigodo ugbu a? A ga-ajụ okwuntughe gị otu ugboro.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Igodo mbụ a pịrị na-emeri</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Enweghị ike iji igodo ndị a: {0}. Otu ọ bụla chọrọ ma ọ dịkarịa ala igodo abụọ dị iche, dịka ọmụmaatụ: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Wepu oke 240 FPS.</value>
   </data>

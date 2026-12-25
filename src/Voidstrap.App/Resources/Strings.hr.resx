@@ -9771,6 +9771,21 @@ Odaberite drugu mapu i pokušajte ponovno.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Prvi naveden ključ uvijek pobjeđuje</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nije pronađena nijedna tipkovnica</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap još ne može koristiti tvoju tipkovnicu</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Dodijeliti pristup tipkovnici sada? Lozinka se traži jednom.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Pobjeđuje prva pritisnuta tipka</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ove tipke ne mogu se koristiti: {0}. Svaka grupa treba najmanje dvije različite tipke, na primjer: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Uklonite ograničenje od 240 FPS.</value>
   </data>

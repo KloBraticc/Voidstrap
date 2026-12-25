@@ -9771,6 +9771,21 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>첫 번째로 나열된 키가 항상 승리합니다.</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>키보드를 찾을 수 없습니다</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap이 아직 키보드를 사용할 수 없습니다</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>지금 키보드 접근을 허용하시겠습니까? 비밀번호는 한 번만 묻습니다.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>먼저 누른 키 우선</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>다음 키는 사용할 수 없습니다: {0}. 각 그룹에는 서로 다른 키가 두 개 이상 필요합니다. 예: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240FPS 제한을 제거합니다.</value>
   </data>

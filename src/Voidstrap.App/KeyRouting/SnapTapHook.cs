@@ -1,9 +1,9 @@
-using System;
-using System.Collections.Generic;
+using System.Runtime;
 using System.Runtime.InteropServices;
-using System.Threading;
+using Voidstrap.Integrations.Overlays;
 using Windows.Win32;
 using Windows.Win32.Foundation;
+using Windows.Win32.UI.Accessibility;
 using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Voidstrap.KeyRouting;
@@ -56,14 +56,19 @@ public static unsafe partial class SnapTapHook
     private const string MutexName = "Local\\VoidstrapSnapTap";
     private const uint StopMessage = 0x8000 + 0x5354;
     private const uint TimerMessage = 0x0113;
-    private const uint RehookIntervalMs = 1000;
+    private const uint CheckIntervalMs = 1000;
+    private const uint EventSystemForeground = 3;
+    private const uint WinEventOutOfContext = 0;
+    private const uint SlashScanCode = 0x35;
     private const uint LlkhfExtended = 0x01;
     private const uint LlkhfInjected = 0x10;
     private const uint InputKeyboard = 1;
     private const uint KeyeventfExtendedKey = 0x01;
     private const uint KeyeventfKeyUp = 0x02;
     private const uint KeyeventfScanCode = 0x08;
-    private const uint MapvkVkToVsc = 0;
+    private const uint MapvkVscToVk = 1;
+    private const uint MapvkVkToVscEx = 4;
+    private const uint ExtendedPrefix = 0xE000;
     private const uint PmNoRemove = 0;
     private const uint ProcessQueryLimitedInformation = 0x1000;
     private const nuint InjectedTag = 0x56535450;
@@ -71,9 +76,14 @@ public static unsafe partial class SnapTapHook
 
     private static readonly Lock _gate = new();
     private static readonly HOOKPROC _hookProc = OnKeyboardEvent;
+    private static readonly WINEVENTPROC _foregroundProc = OnForegroundChanged;
+    private static readonly Func<int, bool> _isKeyDown = IsKeyDown;
     private static readonly OpposingKeyResolver _resolver = new();
+    private static readonly ChatTypingGuard _typing = new();
+    private static readonly bool[] _positional = new bool[256];
     private static readonly List<RoutedKey> _routed = new(MaxBatch);
     private static readonly ushort[] _scanCodes = new ushort[256];
+    private static readonly ushort[] _virtualKeys = new ushort[256];
     private static readonly bool[] _extended = new bool[256];
     private static readonly char[] _classBuffer = new char[32];
     private static readonly char[] _pathBuffer = new char[1024];
@@ -84,11 +94,12 @@ public static unsafe partial class SnapTapHook
     private static string? _configDescription;
     private static Config? _appliedConfig;
     private static UnhookWindowsHookExSafeHandle? _hook;
-    private static HWND _lastForeground;
-    private static uint _lastForegroundPid;
-    private static bool _robloxFocused;
+    private static HWND _robloxWindow;
+    private static GCLatencyMode _latencyBefore;
     private static bool _swapReported;
     private static bool _injectFailureReported;
+    private static bool _hookFailureReported;
+    private static bool _eventFailureReported;
 
     public static void ApplyFromSettings()
     {
@@ -197,6 +208,28 @@ public static unsafe partial class SnapTapHook
         Stop();
     }
 
+    public static List<int[]> ToKeyboardLayout(List<int[]> groups)
+    {
+        return groups.ConvertAll(static group => OpposingKeyResolver.IsMovementGroup(group) ? Array.ConvertAll(group, LayoutKey) : group);
+    }
+
+    public static List<int[]> FromKeyboardLayout(List<int[]> groups)
+    {
+        int[] movement = ['W', 'A', 'S', 'D'];
+        int[] local = Array.ConvertAll(movement, LayoutKey);
+        return groups.ConvertAll(group =>
+            Array.TrueForAll(group, key => Array.IndexOf(local, key) >= 0)
+                ? Array.ConvertAll(group, key => movement[Array.IndexOf(local, key)])
+                : group
+        );
+    }
+
+    private static int LayoutKey(int key)
+    {
+        uint local = Voidstrap.Utility.Platform.IsWindows ? MapVirtualKeyW(PositionScanCode(key), MapvkVscToVk) : 0;
+        return local != 0 ? (int)local : key;
+    }
+
     private static Config ReadConfig()
     {
         int mode = App.Settings.Prop.SnapTapMode;
@@ -215,6 +248,7 @@ public static unsafe partial class SnapTapHook
         Mutex? mutex = null;
         bool owned = false;
         nuint timer = 0;
+        UnhookWinEventSafeHandle? foregroundEvents = null;
         try
         {
             mutex = new Mutex(false, MutexName);
@@ -223,34 +257,38 @@ public static unsafe partial class SnapTapHook
                 return;
 
             PeekMessageW(out _, 0, 0, 0, PmNoRemove);
-            _resolver.Reset();
+            CompositorPriority.SetThread(CompositorPriority.TimeCritical);
+            CompositorPriority.LeaveEfficiencyMode();
             _appliedConfig = null;
-            _lastForeground = HWND.Null;
-            _lastForegroundPid = 0;
-            _robloxFocused = false;
+            _robloxWindow = HWND.Null;
             _swapReported = false;
             _injectFailureReported = false;
+            _hookFailureReported = false;
+            _eventFailureReported = false;
             ApplyPendingConfig();
-
-            _hook = InstallHook();
-            if (_hook is null || _hook.IsInvalid)
-            {
-                App.Logger?.WriteLine(LOG_IDENT, "Keyboard hook could not be installed, error " + Marshal.GetLastWin32Error());
-                return;
-            }
-            timer = SetTimer(0, 0, RehookIntervalMs, 0);
+            foregroundEvents = PInvoke.SetWinEventHook(
+                EventSystemForeground,
+                EventSystemForeground,
+                null,
+                _foregroundProc,
+                0,
+                0,
+                WinEventOutOfContext
+            );
+            timer = SetTimer(0, 0, CheckIntervalMs, 0);
 
             session.ThreadId = GetCurrentThreadId();
             if (session.StopEvent.WaitOne(0))
                 return;
 
-            App.Logger?.WriteLine(LOG_IDENT, "Keyboard hook active, waiting for Roblox focus");
+            App.Logger?.WriteLine(LOG_IDENT, "Snap Tap ready, waiting for Roblox focus");
+            UpdateFocus();
             while (GetMessageW(out Msg msg, 0, 0, 0) > 0)
             {
                 if (msg.Message == StopMessage)
                     break;
                 if (msg.Message == TimerMessage)
-                    Rehook();
+                    Check();
             }
         }
         catch (Exception ex)
@@ -262,14 +300,9 @@ public static unsafe partial class SnapTapHook
             session.ThreadId = 0;
             if (timer != 0)
                 _ = KillTimer(0, timer);
-            try
-            {
-                _hook?.Dispose();
-            }
-            catch
-            {
-            }
-            _hook = null;
+            foregroundEvents?.Dispose();
+            if (_robloxWindow != HWND.Null)
+                Disengage();
             if (owned)
             {
                 try
@@ -284,29 +317,82 @@ public static unsafe partial class SnapTapHook
         }
     }
 
-    private static UnhookWindowsHookExSafeHandle InstallHook()
+    private static void InstallHook()
     {
         using var module = new FreeLibrarySafeHandle(GetModuleHandleW(null), ownsHandle: false);
-        return PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_KEYBOARD_LL, _hookProc, module, 0);
-    }
-
-    private static void Rehook()
-    {
-        UnhookWindowsHookExSafeHandle replacement = InstallHook();
+        UnhookWindowsHookExSafeHandle replacement = PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_KEYBOARD_LL, _hookProc, module, 0);
         if (replacement.IsInvalid)
         {
+            int error = Marshal.GetLastWin32Error();
             replacement.Dispose();
+            if (!_hookFailureReported)
+                Report("Keyboard hook could not be installed, error " + error);
+            _hookFailureReported = true;
             return;
         }
         UnhookWindowsHookExSafeHandle? previous = _hook;
         _hook = replacement;
-        try
+        previous?.Dispose();
+    }
+
+    private static void Check()
+    {
+        UpdateFocus();
+        if (_robloxWindow == HWND.Null)
+            return;
+        InstallHook();
+        ApplyPendingConfig();
+        if (_resolver.ReleaseMissed(_isKeyDown))
+            Report("A key release was missed, Snap Tap let go of the key");
+    }
+
+    private static void OnForegroundChanged(HWINEVENTHOOK hook, uint eventType, HWND window, int objectId, int childId, uint thread, uint time)
+    {
+        UpdateFocus();
+    }
+
+    private static void UpdateFocus()
+    {
+        HWND foreground = PInvoke.GetForegroundWindow();
+        if (foreground == _robloxWindow)
+            return;
+        bool engaged = _robloxWindow != HWND.Null;
+        if (foreground != HWND.Null && IsRobloxWindow(foreground))
         {
-            previous?.Dispose();
+            _robloxWindow = foreground;
+            ApplyPendingConfig();
+            _typing.Reset();
+            _resolver.Synchronize(_isKeyDown);
+            if (engaged)
+                return;
+            _latencyBefore = GCSettings.LatencyMode;
+            GCSettings.LatencyMode = GCLatencyMode.SustainedLowLatency;
+            InstallHook();
+            Report("Roblox focused, Snap Tap engaged");
         }
-        catch
+        else if (engaged)
         {
+            Disengage();
         }
+    }
+
+    private static void Disengage()
+    {
+        _robloxWindow = HWND.Null;
+        _hook?.Dispose();
+        _hook = null;
+        _resolver.Reset();
+        _swapReported = false;
+        GCSettings.LatencyMode = _latencyBefore;
+        Report("Roblox unfocused, Snap Tap idle");
+    }
+
+    private static bool IsKeyDown(int key)
+    {
+        uint virtualKey = _virtualKeys[key];
+        if (virtualKey == 0)
+            virtualKey = _positional[key] ? MapVirtualKeyW(PositionScanCode(key), MapvkVscToVk) : (uint)key;
+        return virtualKey != 0 && GetAsyncKeyState((int)virtualKey) < 0;
     }
 
     private static bool AcquireOwnership(Mutex mutex, WaitHandle stop)
@@ -336,75 +422,137 @@ public static unsafe partial class SnapTapHook
         if (config == null || ReferenceEquals(config, _appliedConfig))
             return;
         _resolver.Configure(config.Groups, config.Priority);
+        Array.Clear(_positional);
+        Array.Clear(_virtualKeys);
+        Array.Clear(_scanCodes);
+        Array.Clear(_extended);
+        foreach (int[] group in config.Groups)
+        {
+            if (!OpposingKeyResolver.IsMovementGroup(group))
+                continue;
+            foreach (int key in group)
+                _positional[key] = true;
+        }
         _appliedConfig = config;
+        if (_robloxWindow != HWND.Null)
+            _resolver.Synchronize(_isKeyDown);
+    }
+
+    private static uint PositionScanCode(int key)
+    {
+        return key switch
+        {
+            'W' => 0x11,
+            'A' => 0x1E,
+            'S' => 0x1F,
+            'D' => 0x20,
+            _ => 0
+        };
+    }
+
+    private static int MovementKeyAt(uint scanCode)
+    {
+        return scanCode switch
+        {
+            0x11 => 'W',
+            0x1E => 'A',
+            0x1F => 'S',
+            0x20 => 'D',
+            _ => 0
+        };
+    }
+
+    private static int IdentifyKey(int virtualKey, uint scanCode, bool extended)
+    {
+        int position = scanCode == 0 ? virtualKey : extended ? 0 : MovementKeyAt(scanCode);
+        if (position != 0 && _positional[position])
+            return position;
+        return _resolver.IsMapped(virtualKey) && !_positional[virtualKey] ? virtualKey : 0;
     }
 
     private static LRESULT OnKeyboardEvent(int code, WPARAM wParam, LPARAM lParam)
     {
         if (code >= 0)
         {
-            try
+            var data = (KBDLLHOOKSTRUCT*)lParam.Value;
+            uint flags = (uint)data->flags;
+            uint message = (uint)wParam.Value;
+            bool down = message == PInvoke.WM_KEYDOWN || message == PInvoke.WM_SYSKEYDOWN;
+            bool up = message == PInvoke.WM_KEYUP || message == PInvoke.WM_SYSKEYUP;
+            bool ours = (flags & LlkhfInjected) != 0 && data->dwExtraInfo == InjectedTag;
+            if (!ours && (down || up) && data->vkCode < 256 && PInvoke.GetForegroundWindow() == _robloxWindow)
             {
-                var data = (KBDLLHOOKSTRUCT*)lParam.Value;
-                uint flags = (uint)data->flags;
-                uint message = (uint)wParam.Value;
-                bool down = message == PInvoke.WM_KEYDOWN || message == PInvoke.WM_SYSKEYDOWN;
-                bool up = message == PInvoke.WM_KEYUP || message == PInvoke.WM_SYSKEYUP;
-                if ((flags & LlkhfInjected) == 0 && (down || up))
+                try
                 {
-                    ApplyPendingConfig();
-                    int key = (int)data->vkCode;
-                    if (_resolver.IsMapped(key))
-                    {
-                        _scanCodes[key] = (ushort)data->scanCode;
-                        _extended[key] = (flags & LlkhfExtended) != 0;
-                        _routed.Clear();
-                        if (_resolver.Route(key, down, IsRobloxForeground(), _routed) == KeyRouteDecision.Swallow)
-                        {
-                            if (_routed.Count == 0 || Inject(_routed))
-                                return (LRESULT)1;
-                            _resolver.Reset();
-                        }
-                    }
+                    if (RouteKey((int)data->vkCode, data->scanCode, (flags & LlkhfExtended) != 0, down))
+                        return (LRESULT)1;
                 }
-            }
-            catch
-            {
+                catch (Exception ex)
+                {
+                    _resolver.Reset();
+                    if (!_eventFailureReported)
+                        Report("A key could not be processed: " + ex.Message);
+                    _eventFailureReported = true;
+                }
             }
         }
         return PInvoke.CallNextHookEx(_hook, code, wParam, lParam);
     }
 
-    private static bool Inject(List<RoutedKey> keys)
+    private static bool RouteKey(int virtualKey, uint scanCode, bool extended, bool down)
+    {
+        ApplyPendingConfig();
+        int key = IdentifyKey(virtualKey, scanCode, extended);
+        int typedKey = scanCode == SlashScanCode && !extended ? ChatTypingGuard.ChatKey : virtualKey == ChatTypingGuard.ChatKey ? 0 : virtualKey;
+        bool typing = _typing.Observe(typedKey, key != 0, _resolver.IsHeld(key), down, Environment.TickCount64);
+        if (key == 0)
+            return false;
+
+        _virtualKeys[key] = (ushort)virtualKey;
+        _scanCodes[key] = (ushort)scanCode;
+        _extended[key] = extended;
+        _routed.Clear();
+        bool swallow = _resolver.Route(key, down, !typing, _routed) == KeyRouteDecision.Swallow;
+        if (_routed.Count == 0)
+            return swallow;
+        RoutedKey first = _routed[0];
+        RoutedKey last = swallow ? _routed[^1] : new RoutedKey(key, down);
+        uint sent = Inject(_routed);
+        if (sent != (uint)_routed.Count)
+        {
+            _resolver.Reset();
+            return swallow && sent != 0;
+        }
+        if (!_swapReported && !first.Down && last.Down)
+        {
+            _swapReported = true;
+            Report("Snap Tap switched " + OpposingKeyResolver.KeyName(first.VirtualKey) + " to " + OpposingKeyResolver.KeyName(last.VirtualKey));
+        }
+        return swallow;
+    }
+
+    private static uint Inject(List<RoutedKey> keys)
     {
         int count = Math.Min(keys.Count, MaxBatch);
         KeyboardInput* inputs = stackalloc KeyboardInput[count];
-        int released = -1;
-        int pressed = -1;
         for (int i = 0; i < count; i++)
         {
-            RoutedKey routed = keys[i];
-            int key = routed.VirtualKey;
-            ushort scan = _scanCodes[key];
+            (int key, bool down) = keys[i];
+            uint scan = _extended[key] ? _scanCodes[key] | ExtendedPrefix : _scanCodes[key];
             if (scan == 0)
-                scan = (ushort)MapVirtualKeyW((uint)key, MapvkVkToVsc);
+                scan = _positional[key] ? PositionScanCode(key) : MapVirtualKeyW((uint)key, MapvkVkToVscEx);
             uint keyFlags = KeyeventfScanCode;
-            if (_extended[key])
+            if (scan >= ExtendedPrefix)
                 keyFlags |= KeyeventfExtendedKey;
-            if (routed.Down)
-                pressed = key;
-            else
-            {
+            if (!down)
                 keyFlags |= KeyeventfKeyUp;
-                released = key;
-            }
             inputs[i] = new KeyboardInput
             {
                 Type = InputKeyboard,
                 Ki = new KeybdInput
                 {
-                    Vk = (ushort)key,
-                    Scan = scan,
+                    Vk = _virtualKeys[key] != 0 ? _virtualKeys[key] : (ushort)key,
+                    Scan = (ushort)(scan & 0xFF),
                     Flags = keyFlags,
                     ExtraInfo = InjectedTag
                 }
@@ -412,50 +560,12 @@ public static unsafe partial class SnapTapHook
         }
 
         uint sent = SendInput((uint)count, inputs, sizeof(KeyboardInput));
-        if (sent != (uint)count)
+        if (sent != (uint)count && !_injectFailureReported)
         {
-            if (!_injectFailureReported)
-            {
-                _injectFailureReported = true;
-                Report("Windows rejected the Snap Tap key event, error " + Marshal.GetLastWin32Error() + ". Run Voidstrap with the same rights as Roblox");
-            }
-            return sent != 0;
+            _injectFailureReported = true;
+            Report("Windows rejected the Snap Tap key event, error " + Marshal.GetLastWin32Error() + ". Run Voidstrap with the same rights as Roblox");
         }
-
-        if (!_swapReported && released >= 0 && pressed >= 0)
-        {
-            _swapReported = true;
-            Report("Snap Tap switched " + OpposingKeyResolver.KeyName(released) + " to " + OpposingKeyResolver.KeyName(pressed));
-        }
-        return true;
-    }
-
-    private static bool IsRobloxForeground()
-    {
-        HWND foreground = PInvoke.GetForegroundWindow();
-        if (foreground == HWND.Null)
-        {
-            _lastForeground = HWND.Null;
-            _lastForegroundPid = 0;
-            return SetFocused(false);
-        }
-        PInvoke.GetWindowThreadProcessId(foreground, out uint pid);
-        if (foreground == _lastForeground && pid == _lastForegroundPid)
-            return _robloxFocused;
-        _lastForeground = foreground;
-        _lastForegroundPid = pid;
-        return SetFocused(IsRobloxWindow(foreground, pid));
-    }
-
-    private static bool SetFocused(bool focused)
-    {
-        if (focused != _robloxFocused)
-        {
-            _robloxFocused = focused;
-            _swapReported = false;
-            Report(focused ? "Roblox focused, Snap Tap engaged" : "Roblox unfocused, Snap Tap idle");
-        }
-        return focused;
+        return sent;
     }
 
     private static void Report(string message)
@@ -468,31 +578,30 @@ public static unsafe partial class SnapTapHook
         App.Logger?.WriteLine(LOG_IDENT, (string)message!);
     }
 
-    private static bool IsRobloxWindow(HWND hwnd, uint pid)
+    private static bool IsRobloxWindow(HWND hwnd)
     {
-        if (pid == 0)
-            return false;
         int classLength;
         fixed (char* buffer = _classBuffer)
             classLength = GetClassNameW(hwnd, buffer, _classBuffer.Length);
         if (!_classBuffer.AsSpan(0, Math.Max(0, classLength)).SequenceEqual("WINDOWSCLIENT"))
             return false;
 
+        PInvoke.GetWindowThreadProcessId(hwnd, out uint pid);
         nint process = OpenProcess(ProcessQueryLimitedInformation, 0, pid);
         if (process == 0)
-            return false;
+            return true;
         try
         {
             uint length = (uint)_pathBuffer.Length;
             fixed (char* buffer = _pathBuffer)
             {
                 if (QueryFullProcessImageNameW(process, 0, buffer, &length) == 0)
-                    return false;
+                    return true;
             }
             ReadOnlySpan<char> path = _pathBuffer.AsSpan(0, (int)length);
             ReadOnlySpan<char> name = path[(path.LastIndexOf('\\') + 1)..];
             return name.StartsWith("RobloxPlayer", StringComparison.OrdinalIgnoreCase)
-                && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase);
+                || name.Equals(App.RobloxRenamedExecutable, StringComparison.OrdinalIgnoreCase);
         }
         finally
         {
@@ -505,6 +614,9 @@ public static unsafe partial class SnapTapHook
 
     [LibraryImport("user32.dll", EntryPoint = "MapVirtualKeyW")]
     private static partial uint MapVirtualKeyW(uint code, uint mapType);
+
+    [LibraryImport("user32.dll")]
+    private static partial short GetAsyncKeyState(int virtualKey);
 
     [LibraryImport("user32.dll", EntryPoint = "GetMessageW")]
     private static partial int GetMessageW(out Msg msg, nint hwnd, uint filterMin, uint filterMax);

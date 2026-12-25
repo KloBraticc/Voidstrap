@@ -1,5 +1,4 @@
-using System;
-using System.Collections.Generic;
+using Voidstrap.Integrations.Overlays;
 using Voidstrap.Platform.Linux;
 
 namespace Voidstrap.KeyRouting;
@@ -10,7 +9,6 @@ internal static class LinuxSnapTap
 
     private static readonly object Gate = new();
     private static readonly ushort[] VirtualToEvdev = BuildVirtualToEvdev();
-    private static readonly int[] EvdevToVirtual = BuildEvdevToVirtual(VirtualToEvdev);
 
     private static LinuxKeyboardInterceptor? _interceptor;
     private static Router? _router;
@@ -38,7 +36,7 @@ internal static class LinuxSnapTap
             LinuxInputAccessState access = LinuxKeyboardInterceptor.CheckAccess();
             if (access != LinuxInputAccessState.Ready)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "Snap Tap cannot start: " + DescribeAccess(access));
+                App.Logger?.WriteLine(LOG_IDENT, "Snap Tap cannot start, keyboard access is " + access);
                 return false;
             }
 
@@ -69,14 +67,9 @@ internal static class LinuxSnapTap
 
     public static string DescribeAccess(LinuxInputAccessState access)
     {
-        return access switch
-        {
-            LinuxInputAccessState.Ready => "Keyboard access is ready",
-            LinuxInputAccessState.MissingKeyboardAccess => "Voidstrap cannot read your keyboard yet",
-            LinuxInputAccessState.MissingUinputAccess => "Voidstrap cannot create its virtual keyboard yet",
-            LinuxInputAccessState.NoKeyboards => "No keyboard was found",
-            _ => "This system does not provide the Linux input devices Snap Tap needs"
-        };
+        return access == LinuxInputAccessState.NoKeyboards
+            ? Strings.Ui_Integrations_SnapTapAccess_NoKeyboard
+            : Strings.Ui_Integrations_SnapTapAccess_NotAllowed;
     }
 
     private static List<int[]> FilterSupported(List<int[]> groups)
@@ -102,9 +95,13 @@ internal static class LinuxSnapTap
     {
         private sealed record Settings(List<int[]> Groups, OpposingKeyPriority Priority);
 
-        private readonly OpposingKeyResolver _resolver = new();
-        private readonly List<RoutedKey> _routed = new(16);
         private const long FocusCacheMilliseconds = 2000;
+
+        private readonly OpposingKeyResolver _resolver = new();
+        private readonly ChatTypingGuard _typing = new();
+        private readonly List<RoutedKey> _routed = new(16);
+        private readonly ushort[] _codes = new ushort[256];
+        private readonly int[] _keys = new int[LinuxKeyboardInterceptor.KeyCodeCount];
 
         private volatile Settings? _pending;
         private bool _focused;
@@ -112,6 +109,8 @@ internal static class LinuxSnapTap
         private nint _focusWindow;
         private bool _focusResult;
         private long _focusCheckedAt;
+        private bool _hasX11Window;
+        private long _windowsCheckedAt = -FocusCacheMilliseconds;
 
         public void Configure(List<int[]> groups, OpposingKeyPriority priority)
         {
@@ -134,42 +133,59 @@ internal static class LinuxSnapTap
                 _focusResult = focused;
                 _focusCheckedAt = now;
             }
+            focused |= IsNativeSoberFocused(now);
             if (focused != _focused)
                 _swapReported = false;
             _focused = focused;
             return focused;
         }
 
+        private bool IsNativeSoberFocused(long now)
+        {
+            if (!(OverlayHub.InGame || LinuxGameOverlay.Active) || !OverlaySettings.LinuxSessionIsWayland)
+                return false;
+            if (now - _windowsCheckedAt >= FocusCacheMilliseconds)
+            {
+                _hasX11Window = LinuxWindowInterop.FindRuntimeWindow().Valid;
+                _windowsCheckedAt = now;
+            }
+            if (_hasX11Window)
+                return false;
+            nint focus = LinuxWindowInterop.GetSessionFocusWindow();
+            return LinuxWindowInterop.IsNativeSessionForeground(focus, OverlayDiagnostics.IsOverlayHandle(focus));
+        }
+
         public void Route(LinuxKeyEvent input, bool focused, List<LinuxKeyEvent> output)
         {
             ApplyPending();
-            int key = input.Code < EvdevToVirtual.Length ? EvdevToVirtual[input.Code] : 0;
-            if (key == 0 || !_resolver.IsMapped(key))
+            int key = _keys[input.Code];
+            bool down = input.Value != 0;
+            if (!focused)
+                _typing.Reset();
+            bool typing = focused && _typing.Observe(TypedKey(input.Code), key != 0, _resolver.IsHeld(key), down, Environment.TickCount64);
+            if (key == 0)
             {
                 output.Add(input);
                 return;
             }
 
             _routed.Clear();
-            if (_resolver.Route(key, input.Value != 0, focused, _routed) == KeyRouteDecision.Forward)
-            {
-                output.Add(input);
-                return;
-            }
-
+            bool forward = _resolver.Route(key, down, focused && !typing, _routed) == KeyRouteDecision.Forward;
             int released = -1;
             int pressed = -1;
             foreach (RoutedKey routed in _routed)
             {
-                ushort code = VirtualToEvdev[routed.VirtualKey];
-                if (code == 0)
-                    continue;
-                int value = routed.Down ? (input.Value == 2 && routed.VirtualKey == key ? 2 : 1) : 0;
-                output.Add(new LinuxKeyEvent(code, value));
-                if (value == 0)
-                    released = routed.VirtualKey;
-                else if (value == 1)
+                output.Add(new LinuxKeyEvent(_codes[routed.VirtualKey], routed.Down ? 1 : 0));
+                if (routed.Down)
                     pressed = routed.VirtualKey;
+                else
+                    released = routed.VirtualKey;
+            }
+            if (forward)
+            {
+                output.Add(input);
+                if (down)
+                    pressed = key;
             }
 
             if (!_swapReported && released >= 0 && pressed >= 0)
@@ -183,6 +199,7 @@ internal static class LinuxSnapTap
         {
             ApplyPending();
             _resolver.Reset();
+            _typing.Reset();
         }
 
         private void ApplyPending()
@@ -192,8 +209,32 @@ internal static class LinuxSnapTap
                 return;
             _pending = null;
             _resolver.Configure(settings.Groups, settings.Priority);
-            _resolver.Reset();
+            Array.Clear(_codes);
+            Array.Clear(_keys);
+            foreach (int[] group in settings.Groups)
+            {
+                bool positional = OpposingKeyResolver.IsMovementGroup(group);
+                foreach (int key in group)
+                {
+                    ushort code = positional ? (ushort)0 : LinuxGlobalHotkey.GetKeyCode((uint)key);
+                    if (code == 0 || code >= _keys.Length || _keys[code] != 0)
+                        code = VirtualToEvdev[key];
+                    _codes[key] = code;
+                    _keys[code] = key;
+                }
+            }
             App.Logger?.WriteLine(LOG_IDENT, "Snap Tap on Linux uses " + settings.Priority + " on " + OpposingKeyResolver.FormatGroups(settings.Groups));
+        }
+
+        private static int TypedKey(ushort code)
+        {
+            return code switch
+            {
+                28 or 96 => ChatTypingGuard.EnterKey,
+                1 => ChatTypingGuard.EscapeKey,
+                53 => ChatTypingGuard.ChatKey,
+                _ => 0
+            };
         }
     }
 
@@ -248,18 +289,6 @@ internal static class LinuxSnapTap
         map[0xDC] = 43;
         map[0xDD] = 27;
         map[0xDE] = 40;
-        return map;
-    }
-
-    private static int[] BuildEvdevToVirtual(ushort[] virtualToEvdev)
-    {
-        int[] map = new int[256];
-        for (int key = 0; key < virtualToEvdev.Length; key++)
-        {
-            ushort code = virtualToEvdev[key];
-            if (code != 0 && map[code] == 0)
-                map[code] = key;
-        }
         return map;
     }
 }

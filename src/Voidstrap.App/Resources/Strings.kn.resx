@@ -9465,6 +9465,21 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>ಮೊದಲ ಪಟ್ಟಿ ಮಾಡಲಾದ ಕೀ ಯಾವಾಗಲೂ ಗೆಲ್ಲುತ್ತದೆ</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>ಯಾವುದೇ ಕೀಬೋರ್ಡ್ ಕಂಡುಬಂದಿಲ್ಲ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ಇನ್ನೂ ನಿಮ್ಮ ಕೀಬೋರ್ಡ್ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>ಈಗ ಕೀಬೋರ್ಡ್ ಪ್ರವೇಶವನ್ನು ನೀಡಬೇಕೆ? ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಒಮ್ಮೆ ಕೇಳಲಾಗುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>ಮೊದಲು ಒತ್ತಿದ ಕೀ ಗೆಲ್ಲುತ್ತದೆ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>ಈ ಕೀಗಳನ್ನು ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ: {0}. ಪ್ರತಿ ಗುಂಪಿಗೆ ಕನಿಷ್ಠ ಎರಡು ಬೇರೆ ಕೀಗಳು ಬೇಕು, ಉದಾಹರಣೆಗೆ: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS ಮಿತಿಯನ್ನು ತೆಗೆದುಹಾಕಿ.</value>
   </data>

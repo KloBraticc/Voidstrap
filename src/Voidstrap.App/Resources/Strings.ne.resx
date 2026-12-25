@@ -9465,6 +9465,21 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>पहिलो सूचीबद्ध कुञ्जी सधैं जित्छ</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>कुनै किबोर्ड फेला परेन</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ले अझै तपाईंको किबोर्ड प्रयोग गर्न सक्दैन</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>अहिले किबोर्ड पहुँच दिने? तपाईंको पासवर्ड एक पटक सोधिनेछ।</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>पहिले थिचिएको कुञ्जी जित्छ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>यी कुञ्जीहरू प्रयोग गर्न सकिँदैन: {0}। प्रत्येक समूहमा कम्तीमा दुई फरक कुञ्जी चाहिन्छ, उदाहरणका लागि: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS सीमा हटाउनुहोस्।</value>
   </data>

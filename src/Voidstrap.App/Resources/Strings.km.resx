@@ -9465,6 +9465,21 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>កូនសោដែលបានចុះបញ្ជីដំបូងតែងតែឈ្នះ</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>រកមិនឃើញក្តារចុចទេ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap មិនទាន់អាចប្រើក្តារចុចរបស់អ្នកបានទេ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>ផ្តល់សិទ្ធិប្រើក្តារចុចឥឡូវនេះទេ? ពាក្យសម្ងាត់របស់អ្នកនឹងត្រូវបានសួរម្តង។</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>គ្រាប់ចុចដែលចុចមុនគេឈ្នះ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>មិនអាចប្រើគ្រាប់ចុចទាំងនេះបានទេ៖ {0}។ ក្រុមនីមួយៗត្រូវការគ្រាប់ចុចខុសគ្នាយ៉ាងតិចពីរ ឧទាហរណ៍៖ A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>លុបដែនកំណត់ 240 FPS ។</value>
   </data>

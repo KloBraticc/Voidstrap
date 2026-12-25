@@ -9771,6 +9771,21 @@ Pilih folder lain dan coba lagi.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Kunci terdaftar pertama selalu menang</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Tidak ada keyboard yang ditemukan</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap belum dapat menggunakan keyboard Anda</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Berikan akses keyboard sekarang? Kata sandi Anda diminta satu kali.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Tombol yang pertama ditekan menang</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Tombol ini tidak dapat digunakan: {0}. Setiap grup memerlukan minimal dua tombol berbeda, misalnya: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Hapus batas 240 FPS.</value>
   </data>

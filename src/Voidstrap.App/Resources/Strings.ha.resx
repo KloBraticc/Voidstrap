@@ -9459,6 +9459,21 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Maɓallin da aka jera na farko koyaushe yana yin nasara</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ba a sami madannai ba</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ba zai iya amfani da madannanka ba tukuna</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>A ba da damar shiga madannai yanzu? Za a tambayi kalmar sirrinka sau ɗaya.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Maɓallin da aka fara dannawa ne ke nasara</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ba za a iya amfani da waɗannan maɓallan ba: {0}. Kowane rukuni yana buƙatar aƙalla maɓallai biyu daban, misali: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Cire iyakar 240 FPS.</value>
   </data>

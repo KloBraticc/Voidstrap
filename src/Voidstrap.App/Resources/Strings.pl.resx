@@ -9771,6 +9771,21 @@ Wybierz inny folder i spróbuj ponownie.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Pierwszy wymieniony klucz zawsze wygrywa</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nie znaleziono klawiatury</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap nie może jeszcze używać twojej klawiatury</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Przyznać teraz dostęp do klawiatury? Pytanie o hasło pojawi się raz.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Wygrywa pierwszy wciśnięty klawisz</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Tych klawiszy nie można użyć: {0}. Każda grupa potrzebuje co najmniej dwóch różnych klawiszy, na przykład: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Usuń limit 240 FPS.</value>
   </data>

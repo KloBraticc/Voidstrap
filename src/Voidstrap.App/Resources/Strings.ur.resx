@@ -9464,6 +9464,21 @@ SteamVR ابھی انسٹال کریں؟</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>پہلی درج کلید ہمیشہ جیتتی ہے۔</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>کوئی کی بورڈ نہیں ملا</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ابھی آپ کا کی بورڈ استعمال نہیں کر سکتا</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>ابھی کی بورڈ تک رسائی دیں؟ آپ کا پاس ورڈ ایک بار پوچھا جائے گا۔</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>پہلے دبائی گئی کلید جیتتی ہے</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>یہ کلیدیں استعمال نہیں ہو سکتیں: {0}۔ ہر گروپ میں کم از کم دو مختلف کلیدیں چاہئیں، مثال کے طور پر: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS کی حد کو ہٹا دیں۔</value>
   </data>

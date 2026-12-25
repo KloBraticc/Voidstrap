@@ -9465,6 +9465,21 @@ Velg en annen mappe og prøv igjen.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Først oppført nøkkel vinner alltid</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Fant ikke noe tastatur</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap kan ikke bruke tastaturet ditt ennå</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Vil du gi tilgang til tastaturet nå? Du blir bedt om passordet én gang.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Den først trykkede tasten vinner</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Disse tastene kan ikke brukes: {0}. Hver gruppe trenger minst to ulike taster, for eksempel: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Fjern grensen på 240 FPS.</value>
   </data>

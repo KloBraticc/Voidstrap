@@ -9771,6 +9771,21 @@ Válasszon egy másik mappát, és próbálja újra.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Az első listán szereplő kulcs mindig nyer</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nem található billentyűzet</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>A Voidstrap még nem tudja használni a billentyűzetedet</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Megadod most a hozzáférést a billentyűzethez? A jelszavadat egyszer kéri a rendszer.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Az elsőként lenyomott billentyű nyer</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ezek a billentyűk nem használhatók: {0}. Minden csoporthoz legalább két különböző billentyű kell, például: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Távolítsa el a 240 FPS korlátot.</value>
   </data>

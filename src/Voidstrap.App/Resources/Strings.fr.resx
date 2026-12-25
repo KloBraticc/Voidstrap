@@ -9769,6 +9769,21 @@ Choisissez un autre dossier et réessayez.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>La première clé répertoriée gagne toujours</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Aucun clavier n'a été trouvé</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ne peut pas encore utiliser votre clavier</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Accorder l'accès au clavier maintenant ? Votre mot de passe est demandé une seule fois.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>La première touche enfoncée l'emporte</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ces touches ne peuvent pas être utilisées : {0}. Chaque groupe doit contenir au moins deux touches différentes, par exemple : A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Supprimez la limite de 240 FPS.</value>
   </data>

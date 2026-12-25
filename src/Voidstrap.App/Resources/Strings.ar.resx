@@ -9770,6 +9770,21 @@
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>المفتاح الأول المدرج يفوز دائمًا</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>لم يتم العثور على لوحة مفاتيح</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>لا يستطيع Voidstrap استخدام لوحة مفاتيحك بعد</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>هل تريد منح الوصول إلى لوحة المفاتيح الآن؟ ستُطلب كلمة مرورك مرة واحدة.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>الأولوية لأول مفتاح يُضغط</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>لا يمكن استخدام هذه المفاتيح: {0}. تحتاج كل مجموعة إلى مفتاحين مختلفين على الأقل، مثال: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>قم بإزالة حد 240 إطارًا في الثانية.</value>
   </data>

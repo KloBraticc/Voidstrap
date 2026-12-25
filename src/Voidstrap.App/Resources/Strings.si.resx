@@ -9465,6 +9465,21 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>පළමු ලැයිස්තුගත යතුර සෑම විටම ජය ගනී</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>යතුරුපුවරුවක් හමු නොවීය</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap හට තවම ඔබගේ යතුරුපුවරුව භාවිත කළ නොහැක</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>දැන් යතුරුපුවරු ප්‍රවේශය ලබා දෙන්නද? ඔබගේ මුරපදය එක් වරක් විමසනු ලැබේ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>පළමුව එබූ යතුර ජය ගනී</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>මෙම යතුරු භාවිත කළ නොහැක: {0}. සෑම කණ්ඩායමකටම අවම වශයෙන් වෙනස් යතුරු දෙකක් අවශ්‍යයි, උදාහරණයක් ලෙස: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS සීමාව ඉවත් කරන්න.</value>
   </data>

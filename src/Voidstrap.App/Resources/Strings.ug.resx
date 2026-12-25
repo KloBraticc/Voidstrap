@@ -9464,6 +9464,21 @@ Uptime: {1}
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>بىرىنچى تىزىملىكتىكى ئاچقۇچ ھەمىشە غەلىبە قىلىدۇ</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>كۇنۇپكا تاختىسى تېپىلمىدى</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap تېخى كۇنۇپكا تاختىڭىزنى ئىشلىتەلمەيدۇ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>كۇنۇپكا تاختىسىغا ھازىر رۇخسەت بېرەمسىز؟ پارولىڭىز بىر قېتىم سورىلىدۇ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>بىرىنچى بېسىلغان كۇنۇپكا يېڭىدۇ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>بۇ كۇنۇپكىلارنى ئىشلەتكىلى بولمايدۇ: {0}. ھەر بىر گۇرۇپپىغا ئاز دېگەندە ئىككى ئوخشىمىغان كۇنۇپكا كېرەك، مەسىلەن: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS چەكلىمىسىنى چىقىرىۋېتىڭ.</value>
   </data>

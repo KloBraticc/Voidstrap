@@ -9460,6 +9460,21 @@ Khetha sephutheli se seng 'me u leke hape.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Senotlolo sa pele se thathamisitsoeng se hlola kamehla</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ha ho keyboard e fumanoeng</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ha e so khone ho sebelisa keyboard ea hau</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Fana ka phihlello ea keyboard hona joale? Password ea hau e tla botsoa hang feela.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Konopo e tobetsoeng pele e ea hlola</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Likonopo tsena li ke ke tsa sebelisoa: {0}. Sehlopha ka seng se hloka bonyane likonopo tse peli tse fapaneng, mohlala: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Tlosa moeli oa 240 FPS.</value>
   </data>

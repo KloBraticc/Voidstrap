@@ -8814,6 +8814,11 @@ namespace Voidstrap.Resources {
         public static string Ui_Integrations_SnapTapMode_LastKeyWins => ResourceManager.GetString("Ui.Integrations.SnapTapMode.LastKeyWins", resourceCulture);
         public static string Ui_Integrations_SnapTapMode_Neutral => ResourceManager.GetString("Ui.Integrations.SnapTapMode.Neutral", resourceCulture);
         public static string Ui_Integrations_SnapTapMode_FirstKeyWins => ResourceManager.GetString("Ui.Integrations.SnapTapMode.FirstKeyWins", resourceCulture);
+        public static string Ui_Integrations_SnapTapAccess_NoKeyboard => ResourceManager.GetString("Ui.Integrations.SnapTapAccess.NoKeyboard", resourceCulture);
+        public static string Ui_Integrations_SnapTapAccess_NotAllowed => ResourceManager.GetString("Ui.Integrations.SnapTapAccess.NotAllowed", resourceCulture);
+        public static string Ui_Integrations_SnapTapAccess_LinuxQuestion => ResourceManager.GetString("Ui.Integrations.SnapTapAccess.LinuxQuestion", resourceCulture);
+        public static string Ui_Integrations_SnapTapMode_FirstPressed => ResourceManager.GetString("Ui.Integrations.SnapTapMode.FirstPressed", resourceCulture);
+        public static string Ui_Integrations_SnapTapKeysRejected => ResourceManager.GetString("Ui.Integrations.SnapTapKeysRejected", resourceCulture);
         public static string Ui_Integrations_UncapFps_Description => ResourceManager.GetString("Ui.Integrations.UncapFps.Description", resourceCulture);
         public static string DoubleMovement_Title => ResourceManager.GetString("DoubleMovement.Title", resourceCulture);
         public static string DoubleMovement_Section_ControllerEmulation => ResourceManager.GetString("DoubleMovement.Section.ControllerEmulation", resourceCulture);

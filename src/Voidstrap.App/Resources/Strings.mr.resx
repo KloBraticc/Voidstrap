@@ -9465,6 +9465,21 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>प्रथम सूचीबद्ध की नेहमी जिंकते</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>कोणताही कीबोर्ड सापडला नाही</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap अजून तुमचा कीबोर्ड वापरू शकत नाही</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>आता कीबोर्ड प्रवेश द्यायचा का? तुमचा पासवर्ड एकदाच विचारला जाईल.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>प्रथम दाबलेली की जिंकते</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>या की वापरता येत नाहीत: {0}. प्रत्येक गटात किमान दोन वेगळ्या की हव्यात, उदाहरणार्थ: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS मर्यादा काढा.</value>
   </data>

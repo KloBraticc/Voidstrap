@@ -9465,6 +9465,21 @@ Toranya ubundi bubiko hanyuma ugerageze.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Urufunguzo rwa mbere urutonde rwatsinze</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nta mwandikisho wabonetse</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ntirashobora gukoresha mwandikisho yawe</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Gutanga uburenganzira bwa mwandikisho ubu? Ijambobanga ryawe risabwa rimwe gusa.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Urufunguzo rukanzwe mbere ni rwo rutsinda</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Izi mfunguzo ntizishobora gukoreshwa: {0}. Buri tsinda rikeneye nibura imfunguzo ebyiri zitandukanye, urugero: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Kuraho imipaka 240 ya FPS.</value>
   </data>

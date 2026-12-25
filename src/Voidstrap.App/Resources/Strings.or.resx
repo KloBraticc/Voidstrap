@@ -9465,6 +9465,21 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>ପ୍ରଥମ ତାଲିକାଭୁକ୍ତ ଚାବି ସର୍ବଦା ଜିତେ |</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>କୌଣସି କୀବୋର୍ଡ ମିଳିଲା ନାହିଁ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ଏପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ କୀବୋର୍ଡ ବ୍ୟବହାର କରିପାରୁନାହିଁ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>ବର୍ତ୍ତମାନ କୀବୋର୍ଡ ଆକ୍ସେସ୍ ଦେବେ କି? ଆପଣଙ୍କ ପାସୱାର୍ଡ ଥରେ ପଚରାଯିବ।</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>ପ୍ରଥମେ ଦବାଯାଇଥିବା କୀ ଜିତେ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>ଏହି କୀଗୁଡ଼ିକ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ: {0}। ପ୍ରତ୍ୟେକ ଗୋଷ୍ଠୀରେ ଅତି କମରେ ଦୁଇଟି ଅଲଗା କୀ ଆବଶ୍ୟକ, ଉଦାହରଣ: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS ସୀମା ହଟାନ୍ତୁ |</value>
   </data>

@@ -9770,6 +9770,21 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Първият изброен ключ винаги печели</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Не е намерена клавиатура</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap все още не може да използва клавиатурата Ви</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Да се предостави ли достъп до клавиатурата сега? Паролата Ви ще бъде поискана веднъж.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Първият натиснат клавиш печели</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Тези клавиши не могат да се използват: {0}. Всяка група се нуждае от поне два различни клавиша, например: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Премахнете ограничението от 240 FPS.</value>
   </data>

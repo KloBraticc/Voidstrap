@@ -9464,6 +9464,21 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>ပထမစာရင်းဝင်သော့သည် အမြဲတမ်းအနိုင်ရသည်။</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>ကီးဘုတ် မတွေ့ပါ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap သည် သင့်ကီးဘုတ်ကို မသုံးနိုင်သေးပါ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>ကီးဘုတ်အသုံးပြုခွင့်ကို ယခုပေးမလား။ သင့်စကားဝှက်ကို တစ်ကြိမ်သာ မေးပါမည်။</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>ပထမဆုံးနှိပ်သော ခလုတ်က အနိုင်ရသည်</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>ဤခလုတ်များကို သုံး၍မရပါ- {0}။ အုပ်စုတစ်ခုစီတွင် မတူညီသော ခလုတ် အနည်းဆုံးနှစ်ခု လိုအပ်သည်၊ ဥပမာ- A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS ကန့်သတ်ချက်ကို ဖယ်ရှားပါ။</value>
   </data>

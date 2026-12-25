@@ -9464,6 +9464,21 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>முதலில் பட்டியலிடப்பட்ட விசை எப்போதும் வெற்றி பெறும்</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>விசைப்பலகை எதுவும் கிடைக்கவில்லை</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap இன்னும் உங்கள் விசைப்பலகையைப் பயன்படுத்த முடியவில்லை</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>இப்போது விசைப்பலகை அணுகலை வழங்கவா? உங்கள் கடவுச்சொல் ஒருமுறை கேட்கப்படும்.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>முதலில் அழுத்திய விசை வெற்றி பெறும்</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>இந்த விசைகளைப் பயன்படுத்த முடியாது: {0}. ஒவ்வொரு குழுவிற்கும் குறைந்தது இரண்டு வெவ்வேறு விசைகள் தேவை, எடுத்துக்காட்டாக: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS வரம்பை அகற்றவும்.</value>
   </data>

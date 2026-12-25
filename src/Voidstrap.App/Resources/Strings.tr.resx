@@ -9770,6 +9770,21 @@ Farklı bir klasör seçip tekrar deneyin.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>İlk listelenen anahtar her zaman kazanır</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Klavye bulunamadı</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap henüz klavyenizi kullanamıyor</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Klavye erişimi şimdi verilsin mi? Parolanız bir kez sorulur.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>İlk basılan tuş kazanır</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Bu tuşlar kullanılamaz: {0}. Her grupta en az iki farklı tuş olmalıdır, örneğin: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS sınırını kaldırın.</value>
   </data>

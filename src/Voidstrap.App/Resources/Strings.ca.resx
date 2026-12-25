@@ -9464,6 +9464,21 @@ Tria una carpeta diferent i torna-ho a provar.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>La primera clau de la llista sempre guanya</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>No s'ha trobat cap teclat</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap encara no pot utilitzar el vostre teclat</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Voleu concedir l'accés al teclat ara? La contrasenya es demana una sola vegada.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Guanya la primera tecla premuda</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Aquestes tecles no es poden utilitzar: {0}. Cada grup necessita com a mínim dues tecles diferents, per exemple: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Elimina el límit de 240 FPS.</value>
   </data>

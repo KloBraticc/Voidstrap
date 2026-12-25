@@ -9769,6 +9769,21 @@ Välj en annan mapp och försök igen.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Den första nyckeln vinner alltid</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Inget tangentbord hittades</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap kan inte använda ditt tangentbord än</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Vill du ge åtkomst till tangentbordet nu? Du får ange lösenordet en gång.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Först nedtryckta tangenten vinner</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>De här tangenterna kan inte användas: {0}. Varje grupp behöver minst två olika tangenter, till exempel: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Ta bort gränsen på 240 FPS.</value>
   </data>

@@ -9460,6 +9460,21 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Akọkọ akojọ bọtini nigbagbogbo AamiEye</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>A kò rí bọ́tìnì ìtẹ̀wé kankan</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap kò tíì lè lo kíbọọ̀dù rẹ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Ṣé kí a fúnni ní ìwọlé sí kíbọọ̀dù báyìí? A ó béèrè ọ̀rọ̀ aṣínà rẹ lẹ́ẹ̀kan.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Bọ́tìnì àkọ́kọ́ tí a tẹ̀ ló borí</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>A kò lè lo àwọn bọ́tìnì wọ̀nyí: {0}. Ẹgbẹ́ kọ̀ọ̀kan nílò ó kéré tán bọ́tìnì méjì tó yàtọ̀, fún àpẹẹrẹ: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Yọ 240 FPS opin.</value>
   </data>

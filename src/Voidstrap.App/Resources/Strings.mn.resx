@@ -9467,6 +9467,21 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Эхний жагсаасан түлхүүр үргэлж ялдаг</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Гар олдсонгүй</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap таны гарыг одоогоор ашиглах боломжгүй</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Гарт хандах эрхийг одоо өгөх үү? Нууц үгийг нэг удаа асууна.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Эхэнд дарсан товч ялна</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Эдгээр товчийг ашиглах боломжгүй: {0}. Бүлэг бүрд дор хаяж хоёр өөр товч хэрэгтэй, жишээ нь: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS хязгаарыг арилгана уу.</value>
   </data>

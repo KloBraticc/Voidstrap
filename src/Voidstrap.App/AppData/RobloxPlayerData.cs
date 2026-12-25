@@ -35,7 +35,7 @@ public class RobloxPlayerData : CommonAppData, IAppData
             {
                 return "RobloxPlayerBeta.exe";
             }
-            return "eurotrucks2.exe";
+            return App.RobloxRenamedExecutable;
         }
     }
 

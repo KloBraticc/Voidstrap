@@ -9465,6 +9465,21 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Առաջին թվարկված բանալին միշտ հաղթում է</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ստեղնաշար չի գտնվել</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap-ը դեռ չի կարող օգտագործել ձեր ստեղնաշարը</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Թույլատրե՞լ ստեղնաշարի հասանելիությունը հիմա։ Գաղտնաբառը կհարցվի մեկ անգամ։</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Հաղթում է առաջինը սեղմված ստեղնը</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Այս ստեղները հնարավոր չէ օգտագործել՝ {0}։ Յուրաքանչյուր խմբին պետք է առնվազն երկու տարբեր ստեղն, օրինակ՝ A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Հեռացրեք 240 FPS սահմանաչափը:</value>
   </data>

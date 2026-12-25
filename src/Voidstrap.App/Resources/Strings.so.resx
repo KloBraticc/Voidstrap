@@ -9461,6 +9461,21 @@ Dooro gal ka duwan oo isku day mar kale.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Furaha ugu horreeya ee la taxay had iyo jeer wuu guuleystaa</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Lama helin kiiboodh</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap weli ma isticmaali karo kiiboodhkaaga</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Hadda ma la siiyaa gelitaanka kiiboodhka? Furahaaga sirta ah hal mar ayaa la weydiin doonaa.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Badhanka ugu horreeya ee la riixo ayaa guuleysta</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Badhamadan lama isticmaali karo: {0}. Koox kastaa waxay u baahan tahay ugu yaraan laba badhan oo kala duwan, tusaale: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Ka saar xadka 240 FPS.</value>
   </data>

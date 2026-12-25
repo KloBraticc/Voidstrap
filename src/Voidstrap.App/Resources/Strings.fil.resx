@@ -9769,6 +9769,21 @@ Pumili ng ibang folder at subukang muli.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Palaging panalo ang unang nakalistang key</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Walang nakitang keyboard</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Hindi pa magamit ng Voidstrap ang keyboard mo</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Magbigay ng access sa keyboard ngayon? Isang beses lang hihingin ang password mo.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Panalo ang unang pinindot na key</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Hindi magagamit ang mga key na ito: {0}. Kailangan ng bawat grupo ng hindi bababa sa dalawang magkaibang key, halimbawa: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Alisin ang 240 FPS na limitasyon.</value>
   </data>

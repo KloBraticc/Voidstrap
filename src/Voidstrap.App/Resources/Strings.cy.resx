@@ -9464,6 +9464,21 @@ Dewiswch ffolder gwahanol a rhowch gynnig arall arni.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Allwedd restredig gyntaf bob amser yn ennill</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ni chanfuwyd bysellfwrdd</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Ni all Voidstrap ddefnyddio eich bysellfwrdd eto</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Caniatáu mynediad i'r bysellfwrdd nawr? Gofynnir am eich cyfrinair unwaith.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Y fysell gyntaf a wasgwyd sy'n ennill</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ni ellir defnyddio'r bysellau hyn: {0}. Mae angen o leiaf dwy fysell wahanol ar bob grŵp, er enghraifft: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Dileu'r terfyn 240 FPS.</value>
   </data>

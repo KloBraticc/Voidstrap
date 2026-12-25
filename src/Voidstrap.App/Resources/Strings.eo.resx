@@ -9464,6 +9464,21 @@ Elektu alian dosierujon kaj provu denove.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>La unua listigita ŝlosilo ĉiam gajnas</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Neniu klavaro estis trovita</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ankoraŭ ne povas uzi vian klavaron</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Ĉu doni aliron al la klavaro nun? Via pasvorto estas petata unu fojon.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>La unue premita klavo gajnas</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ĉi tiuj klavoj ne povas esti uzataj: {0}. Ĉiu grupo bezonas almenaŭ du malsamajn klavojn, ekzemple: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Forigu la 240 FPS-limon.</value>
   </data>

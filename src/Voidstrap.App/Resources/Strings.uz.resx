@@ -9466,6 +9466,21 @@ Boshqa jildni tanlang va qaytadan urining.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Birinchi sanab o'tilgan kalit har doim g'alaba qozonadi</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Klaviatura topilmadi</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap hali klaviaturangizdan foydalana olmaydi</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Klaviaturaga hozir ruxsat berilsinmi? Parolingiz bir marta soʻraladi.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Birinchi bosilgan tugma yutadi</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Bu tugmalardan foydalanib boʻlmaydi: {0}. Har bir guruhga kamida ikkita turli tugma kerak, masalan: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS chegarasini olib tashlang.</value>
   </data>

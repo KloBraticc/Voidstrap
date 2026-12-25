@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Threading;
 using Voidstrap.Platform.MacOS;
 
 namespace Voidstrap.KeyRouting;
@@ -110,11 +107,14 @@ internal static unsafe partial class MacSnapTap
         public string Description;
         public volatile bool Ready;
         private readonly OpposingKeyResolver _resolver = new();
+        private readonly ChatTypingGuard _typing = new();
         private readonly List<RoutedKey> _output = new(256);
         private readonly bool[] _delivered = new bool[256];
         private readonly nint[] _events = new nint[256];
-        private ushort[] _keyCodes = (ushort[])KeyCodes.Clone();
-        private int[] _virtualKeys = BuildVirtualKeys(KeyCodes);
+        private readonly ushort[] _keyCodes = (ushort[])KeyCodes.Clone();
+        private readonly int[] _virtualKeys = new int[128];
+        private ushort[] _layoutCodes = KeyCodes;
+        private List<int[]> _groups = [];
         private MacOSKeyboardLayout? _layout;
         private nint _tap;
         private int _foregroundPid;
@@ -230,7 +230,8 @@ internal static unsafe partial class MacSnapTap
                 return;
             Release(true);
             _resolver.Configure(config.Groups, config.Priority);
-            _resolver.Reset();
+            _groups = config.Groups;
+            MapKeys();
             Report("Snap Tap on macOS uses " + config.Priority + " on " + OpposingKeyResolver.FormatGroups(config.Groups));
         }
 
@@ -243,6 +244,8 @@ internal static unsafe partial class MacSnapTap
                 _foregroundPid = pid;
                 _target = IsRoblox(pid);
                 _targetPid = _target ? pid : 0;
+                if (_target)
+                    Synchronize();
                 Report(_target ? "Roblox focused, Snap Tap engaged" : "Roblox unfocused, Snap Tap idle");
             }
             return _target;
@@ -253,10 +256,39 @@ internal static unsafe partial class MacSnapTap
             if (_layout == null || !_layout.Refresh(KeyCodes, keyboardType, out ushort[] keys))
                 return;
             Release(true);
-            _keyCodes = keys;
-            _virtualKeys = BuildVirtualKeys(keys);
+            _layoutCodes = keys;
+            MapKeys();
             Report("Snap Tap keyboard layout updated");
         }
+
+        private void MapKeys()
+        {
+            Array.Clear(_virtualKeys);
+            _layoutCodes.CopyTo(_keyCodes, 0);
+            foreach (int[] group in _groups)
+            {
+                bool positional = OpposingKeyResolver.IsMovementGroup(group);
+                foreach (int key in group)
+                {
+                    if (positional)
+                        _keyCodes[key] = KeyCodes[key];
+                    if (_keyCodes[key] < _virtualKeys.Length && (positional || _virtualKeys[_keyCodes[key]] == 0))
+                        _virtualKeys[_keyCodes[key]] = key;
+                }
+            }
+            Synchronize();
+        }
+
+        private void Synchronize()
+        {
+            if (!_target)
+                return;
+            _resolver.Synchronize(IsPhysicallyDown);
+            for (int key = 0; key < _delivered.Length; key++)
+                _delivered[key] = _resolver.IsHeld(key);
+        }
+
+        private bool IsPhysicallyDown(int key) => CGEventSourceKeyState(1, _keyCodes[key]);
 
         public nint Handle(nint proxy, uint type, nint input)
         {
@@ -273,15 +305,16 @@ internal static unsafe partial class MacSnapTap
             bool focused = UpdateFocus();
             if (focused)
                 RefreshLayout((uint)CGEventGetIntegerValueField(input, 10));
-            long code = CGEventGetIntegerValueField(input, 9);
-            int key = (ulong)code < (ulong)_virtualKeys.Length ? _virtualKeys[code] : 0;
-            if (key == 0 || !_resolver.IsMapped(key))
-                return input;
             if (StopEvent.IsSet || !focused || IsSecureEventInputEnabled())
                 return input;
-            _output.Clear();
-            if (_resolver.Route(key, type == 10, true, _output) == KeyRouteDecision.Forward)
+            long code = CGEventGetIntegerValueField(input, 9);
+            int key = (ulong)code < (ulong)_virtualKeys.Length ? _virtualKeys[code] : 0;
+            bool down = type == 10;
+            bool typing = _typing.Observe(TypedKey(code), key != 0, _resolver.IsHeld(key), down, Environment.TickCount64);
+            if (key == 0)
                 return input;
+            _output.Clear();
+            bool forward = _resolver.Route(key, down, !typing, _output) == KeyRouteDecision.Forward;
             int count = 0;
             try
             {
@@ -297,15 +330,17 @@ internal static unsafe partial class MacSnapTap
                     CGEventSetType(copy, routed.Down ? 10U : 11U);
                     CGEventSetIntegerValueField(copy, 9, _keyCodes[routed.VirtualKey]);
                     CGEventSetIntegerValueField(copy, 42, EventTag);
-                    if (!routed.Down || routed.VirtualKey != key)
-                        CGEventSetIntegerValueField(copy, 8, 0);
+                    CGEventSetIntegerValueField(copy, 8, 0);
                 }
                 for (int index = 0; index < count; index++)
                 {
                     CGEventTapPostEvent(proxy, _events[index]);
                     _delivered[_output[index].VirtualKey] = _output[index].Down;
                 }
-                return 0;
+                if (!forward)
+                    return 0;
+                _delivered[key] = down;
+                return input;
             }
             finally
             {
@@ -320,7 +355,7 @@ internal static unsafe partial class MacSnapTap
                 restorePhysical && _targetPid != 0 && MacOSProcessPolicy.FrontmostProcessId() == _targetPid && !IsSecureEventInputEnabled();
             for (int key = 0; key < _delivered.Length; key++)
             {
-                bool down = restore && _resolver.IsMapped(key) && CGEventSourceKeyState(1, _keyCodes[key]);
+                bool down = restore && _resolver.IsMapped(key) && IsPhysicallyDown(key);
                 if (_targetPid != 0 && _delivered[key] != down)
                 {
                     nint input = CGEventCreateKeyboardEvent(0, _keyCodes[key], down);
@@ -334,6 +369,7 @@ internal static unsafe partial class MacSnapTap
                 _delivered[key] = false;
             }
             _resolver.Reset();
+            _typing.Reset();
         }
 
         public void Dispose()
@@ -447,13 +483,15 @@ internal static unsafe partial class MacSnapTap
         return map;
     }
 
-    private static int[] BuildVirtualKeys(ushort[] keyCodes)
+    private static int TypedKey(long code)
     {
-        int[] map = new int[128];
-        for (int key = 0; key < keyCodes.Length; key++)
-            if (keyCodes[key] < map.Length && map[keyCodes[key]] == 0)
-                map[keyCodes[key]] = key;
-        return map;
+        return code switch
+        {
+            36 or 76 => ChatTypingGuard.EnterKey,
+            53 => ChatTypingGuard.EscapeKey,
+            44 => ChatTypingGuard.ChatKey,
+            _ => 0
+        };
     }
 
     [LibraryImport(CoreGraphics)]

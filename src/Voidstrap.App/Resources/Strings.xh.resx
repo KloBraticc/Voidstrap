@@ -9464,6 +9464,21 @@ Khetha isiqulathi seefayili esahlukileyo uze uzame kwakhona.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Iqhosha lokuqala elidweliswe rhoqo liphumelela</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Akukho khibhodi ifunyenweyo</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>I-Voidstrap ayikakwazi ukusebenzisa ikhibhodi yakho</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Nika ufikelelo lwekhibhodi ngoku? Iphasiwedi yakho iya kubuzwa kube kanye.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Iqhosha elicinezelwe kuqala liyaphumelela</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>La maqhosha akanakusetyenziswa: {0}. Iqela ngalinye lifuna ubuncinane amaqhosha amabini ahlukeneyo, umzekelo: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Susa umda we-240 FPS.</value>
   </data>

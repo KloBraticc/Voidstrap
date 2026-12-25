@@ -9467,6 +9467,21 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Први наведени кључ увек побеђује</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Тастатура није пронађена</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap још не може да користи вашу тастатуру</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Одобрити приступ тастатури сада? Лозинка се тражи једном.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Побеђује први притиснути тастер</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ови тастери не могу да се користе: {0}. Свакој групи су потребна бар два различита тастера, на пример: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Уклоните ограничење од 240 ФПС.</value>
   </data>

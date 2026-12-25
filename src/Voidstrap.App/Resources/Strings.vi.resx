@@ -9770,6 +9770,21 @@ Hãy chọn một thư mục khác và thử lại.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Khóa được liệt kê đầu tiên luôn thắng</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Không tìm thấy bàn phím</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap chưa thể sử dụng bàn phím của bạn</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Cấp quyền truy cập bàn phím ngay bây giờ? Mật khẩu của bạn chỉ được hỏi một lần.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Phím nhấn đầu tiên thắng</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Không thể dùng các phím này: {0}. Mỗi nhóm cần ít nhất hai phím khác nhau, ví dụ: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Xóa giới hạn 240 FPS.</value>
   </data>

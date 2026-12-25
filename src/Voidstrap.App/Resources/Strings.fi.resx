@@ -9770,6 +9770,21 @@ Valitse toinen kansio ja yritä uudelleen.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Ensimmäinen listattu avain voittaa aina</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Näppäimistöä ei löytynyt</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ei voi vielä käyttää näppäimistöäsi</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Myönnetäänkö näppäimistön käyttöoikeus nyt? Salasanaasi kysytään kerran.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Ensin painettu näppäin voittaa</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Näitä näppäimiä ei voi käyttää: {0}. Jokainen ryhmä tarvitsee vähintään kaksi eri näppäintä, esimerkiksi: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Poista 240 FPS:n rajoitus.</value>
   </data>

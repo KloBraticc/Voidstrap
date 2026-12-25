@@ -9465,6 +9465,21 @@ Uptime: {1}
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>პირველი ჩამოთვლილი გასაღები ყოველთვის იმარჯვებს</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>კლავიატურა ვერ მოიძებნა</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ჯერ ვერ იყენებს თქვენს კლავიატურას</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>მიენიჭოს კლავიატურაზე წვდომა ახლა? პაროლი ერთხელ მოგეთხოვებათ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>იმარჯვებს პირველად დაჭერილი ღილაკი</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>ამ ღილაკების გამოყენება შეუძლებელია: {0}. თითოეულ ჯგუფს სჭირდება მინიმუმ ორი განსხვავებული ღილაკი, მაგალითად: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>ამოიღეთ 240 FPS ლიმიტი.</value>
   </data>

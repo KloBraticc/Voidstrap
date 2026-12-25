@@ -9771,6 +9771,21 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Ключ, указанный первым, всегда выигрывает.</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Клавиатура не найдена</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap пока не может использовать вашу клавиатуру</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Предоставить доступ к клавиатуре сейчас? Пароль запрашивается один раз.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Побеждает первая нажатая клавиша</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Эти клавиши нельзя использовать: {0}. В каждой группе нужно не меньше двух разных клавиш, например: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Уберите ограничение в 240 FPS.</value>
   </data>

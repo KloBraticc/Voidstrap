@@ -9462,6 +9462,21 @@ Khetha ifolda ehlukile bese uzama futhi.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Ukhiye wokuqala esohlwini uhlala ewina</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Akukho khibhodi etholakele</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>I-Voidstrap ayikakwazi ukusebenzisa ikhibhodi yakho</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Nikeza ukufinyelela kwekhibhodi manje? Iphasiwedi yakho izobuzwa kanye.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Ukhiye wokuqala ocindezelwe uyawina</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Lokhu okhiye akunakusetshenziswa: {0}. Iqembu ngalinye lidinga okungenani okhiye ababili abahlukene, isibonelo: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Susa umkhawulo we-240 FPS.</value>
   </data>

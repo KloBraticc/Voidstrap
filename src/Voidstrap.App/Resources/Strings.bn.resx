@@ -9464,6 +9464,21 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>প্রথম তালিকাভুক্ত কী সবসময় জয়ী হয়</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>কোনো কীবোর্ড পাওয়া যায়নি</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap এখনও আপনার কীবোর্ড ব্যবহার করতে পারছে না</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>এখনই কীবোর্ড অ্যাক্সেস দেবেন? আপনার পাসওয়ার্ড একবার চাওয়া হবে।</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>প্রথমে চাপা কী জয়ী হয়</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>এই কীগুলো ব্যবহার করা যাবে না: {0}। প্রতিটি গ্রুপে অন্তত দুটি ভিন্ন কী লাগবে, যেমন: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS সীমা সরান।</value>
   </data>

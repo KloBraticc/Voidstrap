@@ -9465,6 +9465,21 @@ Roghnaigh fillteán eile agus bain triail eile as.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Bhuaigh eochair chéad liostaithe i gcónaí</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Níor aimsíodh méarchlár</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Ní féidir le Voidstrap do mhéarchlár a úsáid fós</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Rochtain ar an méarchlár a dheonú anois? Iarrtar do phasfhocal uair amháin.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Buann an chéad eochair a bhrúitear</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ní féidir na heochracha seo a úsáid: {0}. Teastaíonn dhá eochair éagsúla ar a laghad ó gach grúpa, mar shampla: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Bain an teorainn 240 CCT.</value>
   </data>

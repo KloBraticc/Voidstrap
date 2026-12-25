@@ -9465,6 +9465,21 @@ Veldu aðra möppu og reyndu aftur.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Fyrsti skráður lykill vinnur alltaf</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Ekkert lyklaborð fannst</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap getur ekki notað lyklaborðið þitt ennþá</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Veita aðgang að lyklaborði núna? Beðið er um lykilorðið þitt einu sinni.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Fyrsti hnappurinn sem ýtt er á vinnur</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Ekki er hægt að nota þessa hnappa: {0}. Hver hópur þarf að minnsta kosti tvo ólíka hnappa, til dæmis: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Fjarlægðu 240 FPS mörkin.</value>
   </data>

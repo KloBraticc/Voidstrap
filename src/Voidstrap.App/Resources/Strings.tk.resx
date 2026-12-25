@@ -9464,6 +9464,21 @@ Başga bukjany saýlaň we gaýtadan synanyşyň.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Ilkinji sanalan açar hemişe ýeňýär</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Klawiatura tapylmady</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap heniz klawiaturaňyzy ulanyp bilmeýär</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Klawiatura rugsady häzir berilsinmi? Parolyňyz bir gezek soralýar.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Ilki basylan düwme ýeňýär</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Bu düwmeleri ulanyp bolmaýar: {0}. Her topara azyndan iki dürli düwme gerek, meselem: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS çägini aýyryň.</value>
   </data>

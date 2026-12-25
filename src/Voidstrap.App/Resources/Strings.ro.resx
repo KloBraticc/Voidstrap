@@ -9771,6 +9771,21 @@ Alegeți un alt dosar și încercați din nou.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Prima cheie listată câștigă întotdeauna</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nu a fost găsită nicio tastatură</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap nu poate folosi încă tastatura ta</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Acorzi acum acces la tastatură? Parola ți se cere o singură dată.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Câștigă prima tastă apăsată</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Aceste taste nu pot fi folosite: {0}. Fiecare grup are nevoie de cel puțin două taste diferite, de exemplu: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Eliminați limita de 240 FPS.</value>
   </data>

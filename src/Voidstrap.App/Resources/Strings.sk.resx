@@ -9465,6 +9465,21 @@ Vyberte iný priečinok a skúste to znova.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Prvý uvedený kľúč vždy vyhráva</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nenašla sa žiadna klávesnica</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap zatiaľ nemôže používať vašu klávesnicu</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Udeliť prístup ku klávesnici teraz? Heslo sa vyžiada raz.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Vyhráva prvý stlačený kláves</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Tieto klávesy sa nedajú použiť: {0}. Každá skupina potrebuje aspoň dva rôzne klávesy, napríklad: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Odstráňte limit 240 FPS.</value>
   </data>

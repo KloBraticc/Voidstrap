@@ -127,6 +127,8 @@ public partial class App : Application
 
     public const string RobloxPlayerExeName = "RobloxPlayerBeta.exe";
 
+    internal const string RobloxRenamedExecutable = "eurotrucks2.exe";
+
     internal const int MaxPackageDownloadAttempts = 5;
 
     internal static readonly string[] SkyboxFileNames =

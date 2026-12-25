@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace Voidstrap.KeyRouting;
@@ -8,7 +6,8 @@ public enum OpposingKeyPriority
 {
     LastPressed = 0,
     Neutral = 1,
-    FirstListed = 2
+    FirstListed = 2,
+    FirstPressed = 3
 }
 
 public enum KeyRouteDecision
@@ -25,22 +24,61 @@ public sealed class OpposingKeyResolver
 
     private const int KeyCount = 256;
 
+    private const int MissedReleaseChecks = 2;
+
     private static readonly char[] GroupSeparators = [',', ';', '|'];
 
     private static readonly char[] KeySeparators = [' ', '\t', '/', '+'];
+
+    private static readonly Dictionary<string, Keys> KeyAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["LeftArrow"] = Keys.Left,
+        ["RightArrow"] = Keys.Right,
+        ["UpArrow"] = Keys.Up,
+        ["DownArrow"] = Keys.Down,
+        ["←"] = Keys.Left,
+        ["→"] = Keys.Right,
+        ["↑"] = Keys.Up,
+        ["↓"] = Keys.Down,
+        ["Spacebar"] = Keys.Space,
+        ["Esc"] = Keys.Escape,
+        ["Comma"] = Keys.Oemcomma,
+        ["Period"] = Keys.OemPeriod,
+        ["Slash"] = Keys.OemQuestion,
+        ["Semicolon"] = Keys.OemSemicolon,
+        ["Quote"] = Keys.OemQuotes,
+        ["OpenBracket"] = Keys.OemOpenBrackets,
+        ["CloseBracket"] = Keys.OemCloseBrackets,
+        ["Backslash"] = Keys.OemPipe,
+        ["Minus"] = Keys.OemMinus,
+        ["Equals"] = Keys.Oemplus,
+        ["Backquote"] = Keys.Oemtilde,
+        ["."] = Keys.OemPeriod,
+        ["'"] = Keys.OemQuotes,
+        ["["] = Keys.OemOpenBrackets,
+        ["]"] = Keys.OemCloseBrackets,
+        ["\\"] = Keys.OemPipe,
+        ["-"] = Keys.OemMinus,
+        ["="] = Keys.Oemplus,
+        ["`"] = Keys.Oemtilde,
+    };
+
+    private static readonly Dictionary<int, string> PunctuationNames = KeyAliases
+        .Where(static alias => alias.Key.Length > 1 && (int)alias.Value >= 0xBA)
+        .ToDictionary(static alias => (int)alias.Value, static alias => alias.Key);
 
     private readonly int[] _groupIndex = new int[KeyCount];
     private readonly bool[] _held = new bool[KeyCount];
     private readonly bool[] _sent = new bool[KeyCount];
     private readonly long[] _order = new long[KeyCount];
+    private readonly int[] _missedChecks = new int[KeyCount];
     private int[][] _groups = [];
     private OpposingKeyPriority _priority;
     private long _clock;
 
-    public int GroupCount => _groups.Length;
-
     public void Configure(IReadOnlyList<int[]> groups, OpposingKeyPriority priority)
     {
+        Reset();
         Array.Clear(_groupIndex);
         var accepted = new List<int[]>(groups.Count);
         foreach (int[] group in groups)
@@ -66,6 +104,7 @@ public sealed class OpposingKeyResolver
         Array.Clear(_held);
         Array.Clear(_sent);
         Array.Clear(_order);
+        Array.Clear(_missedChecks);
         _clock = 0;
     }
 
@@ -74,33 +113,54 @@ public sealed class OpposingKeyResolver
         return (uint)virtualKey < KeyCount && _groupIndex[virtualKey] != 0;
     }
 
+    public bool IsHeld(int virtualKey)
+    {
+        return (uint)virtualKey < KeyCount && _held[virtualKey];
+    }
+
+    public void Synchronize(Func<int, bool> isDown)
+    {
+        Reset();
+        foreach (int[] group in _groups)
+        {
+            foreach (int key in group)
+                _held[key] = _sent[key] = isDown(key);
+        }
+    }
+
+    public bool ReleaseMissed(Func<int, bool> isDown)
+    {
+        bool released = false;
+        foreach (int[] group in _groups)
+        {
+            foreach (int key in group)
+            {
+                if (!_held[key] || !_sent[key] || isDown(key))
+                {
+                    _missedChecks[key] = 0;
+                    continue;
+                }
+                if (++_missedChecks[key] < MissedReleaseChecks)
+                    continue;
+                _held[key] = _sent[key] = false;
+                _order[key] = _missedChecks[key] = 0;
+                released = true;
+            }
+        }
+        return released;
+    }
+
     public KeyRouteDecision Route(int virtualKey, bool down, bool takeOver, List<RoutedKey> output)
     {
         if (!IsMapped(virtualKey))
             return KeyRouteDecision.Forward;
 
-        bool held = _held[virtualKey];
-        if (!down && !held)
-        {
-            _sent[virtualKey] = false;
-            return KeyRouteDecision.Forward;
-        }
-        if (down && held)
-        {
-            if (!takeOver)
-            {
-                _sent[virtualKey] = true;
-                return KeyRouteDecision.Forward;
-            }
-            if (_sent[virtualKey])
-                output.Add(new RoutedKey(virtualKey, true));
-            return KeyRouteDecision.Swallow;
-        }
-
-        _held[virtualKey] = down;
-        if (down)
+        if (down && (!_held[virtualKey] || _order[virtualKey] == 0))
             _order[virtualKey] = ++_clock;
-        if (!takeOver)
+        bool released = !down && _held[virtualKey];
+        _held[virtualKey] = down;
+        _missedChecks[virtualKey] = 0;
+        if (!takeOver || (!down && !released))
         {
             _sent[virtualKey] = down;
             return KeyRouteDecision.Forward;
@@ -121,7 +181,15 @@ public sealed class OpposingKeyResolver
             _sent[active] = true;
             output.Add(new RoutedKey(active, true));
         }
-        return KeyRouteDecision.Swallow;
+        else if (down && virtualKey == active)
+        {
+            return KeyRouteDecision.Forward;
+        }
+
+        if (output.Count == 0 || output[^1] != new RoutedKey(virtualKey, down))
+            return KeyRouteDecision.Swallow;
+        output.RemoveAt(output.Count - 1);
+        return KeyRouteDecision.Forward;
     }
 
     private int PickActive(int[] group)
@@ -133,13 +201,21 @@ public sealed class OpposingKeyResolver
             if (!_held[key])
                 continue;
             heldCount++;
-            if (active < 0 || (_priority == OpposingKeyPriority.LastPressed && _order[key] > _order[active]))
+            bool wins = _priority switch
+            {
+                OpposingKeyPriority.LastPressed => active >= 0 && _order[key] > _order[active],
+                OpposingKeyPriority.FirstPressed => active >= 0 && _order[key] < _order[active],
+                _ => false
+            };
+            if (active < 0 || wins)
                 active = key;
         }
         return heldCount > 1 && _priority == OpposingKeyPriority.Neutral ? -1 : active;
     }
 
-    public static List<int[]> ParseGroups(string? text)
+    public static bool IsMovementGroup(int[] group) => Array.TrueForAll(group, static key => key is 'W' or 'A' or 'S' or 'D');
+
+    public static List<int[]> ParseGroups(string? text, List<string>? rejected = null)
     {
         var groups = new List<int[]>();
         if (string.IsNullOrWhiteSpace(text))
@@ -153,9 +229,15 @@ public sealed class OpposingKeyResolver
                 int key = ParseKey(token);
                 if (key != 0 && !used.Contains(key) && !keys.Contains(key))
                     keys.Add(key);
+                else
+                    rejected?.Add(token);
             }
             if (keys.Count < 2)
+            {
+                foreach (int key in keys)
+                    rejected?.Add(KeyName(key));
                 continue;
+            }
             used.UnionWith(keys);
             groups.Add([.. keys]);
         }
@@ -172,6 +254,8 @@ public sealed class OpposingKeyResolver
 
     public static int ParseKey(string token)
     {
+        if (KeyAliases.TryGetValue(token, out Keys alias))
+            return (int)alias;
         if (token.Length == 1)
         {
             char c = char.ToUpperInvariant(token[0]);
@@ -185,9 +269,9 @@ public sealed class OpposingKeyResolver
 
     public static string KeyName(int virtualKey)
     {
-        return virtualKey is >= 'A' and <= 'Z' or >= '0' and <= '9'
-            ? ((char)virtualKey).ToString()
-            : ((Keys)virtualKey).ToString();
+        if (virtualKey is >= 'A' and <= 'Z' or >= '0' and <= '9')
+            return ((char)virtualKey).ToString();
+        return PunctuationNames.TryGetValue(virtualKey, out string? name) ? name : ((Keys)virtualKey).ToString();
     }
 
     private static bool IsAllowedKey(int key)

@@ -9771,6 +9771,21 @@ Escolha uma pasta diferente e tente novamente.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>A primeira chave listada sempre vence</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Nenhum teclado foi encontrado</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>O Voidstrap ainda não pode usar o seu teclado</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Conceder acesso ao teclado agora? Sua senha será pedida uma única vez.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>A primeira tecla pressionada vence</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Estas teclas não podem ser usadas: {0}. Cada grupo precisa de pelo menos duas teclas diferentes, por exemplo: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Remova o limite de 240 FPS.</value>
   </data>

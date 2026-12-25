@@ -9464,6 +9464,21 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>በመጀመሪያ የተዘረዘረው ቁልፍ ሁል ጊዜ ያሸንፋል</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>ምንም የቁልፍ ሰሌዳ አልተገኘም</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap የቁልፍ ሰሌዳዎን ገና መጠቀም አይችልም</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>አሁን የቁልፍ ሰሌዳ መዳረሻ ይስጡ? የይለፍ ቃልዎ አንድ ጊዜ ይጠየቃል።</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>መጀመሪያ የተጫነው ቁልፍ ያሸንፋል</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>እነዚህን ቁልፎች መጠቀም አይቻልም፦ {0}። እያንዳንዱ ቡድን ቢያንስ ሁለት የተለያዩ ቁልፎች ያስፈልጉታል፣ ለምሳሌ፦ A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>የ240 FPS ገደብ ያስወግዱ።</value>
   </data>

@@ -9466,6 +9466,21 @@ Fərqli qovluq seçin və yenidən cəhd edin.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>İlk sadalanan açar həmişə qalib gəlir</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Klaviatura tapılmadı</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap hələ klaviaturanızdan istifadə edə bilmir</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Klaviatura girişinə indi icazə verilsin? Parolunuz bir dəfə soruşulacaq.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>İlk basılan düymə üstündür</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Bu düymələr istifadə edilə bilməz: {0}. Hər qrupda ən azı iki fərqli düymə olmalıdır, məsələn: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS limitini silin.</value>
   </data>

@@ -9467,6 +9467,21 @@ SteamVR азыр орнотулбу?</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Биринчи тизмеленген ачкыч ар дайым утат</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Баскычтоп табылган жок</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap азырынча баскычтобуңузду колдоно албайт</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Баскычтопко азыр уруксат берилсинби? Сырсөз бир жолу суралат.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Биринчи басылган баскыч жеңет</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Бул баскычтарды колдонууга болбойт: {0}. Ар бир топко кеминде эки башка баскыч керек, мисалы: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS чегин алып салуу.</value>
   </data>

@@ -9465,6 +9465,21 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>پهرين لسٽ ڪيل ڪي هميشه کٽي ٿي</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>ڪو به ڪي بورڊ نه مليو</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap اڃا توهان جو ڪي بورڊ استعمال نٿو ڪري سگهي</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>هاڻي ڪي بورڊ جي رسائي ڏيو؟ توهان جو پاسورڊ هڪ ڀيرو پڇيو ويندو.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>پهرين دٻايل ڪي کٽي ٿي</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>هي ڪيز استعمال نٿيون ٿي سگهن: {0}. هر گروپ کي گهٽ ۾ گهٽ ٻه مختلف ڪيز گهرجن، مثال طور: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>240 FPS جي حد کي هٽايو.</value>
   </data>

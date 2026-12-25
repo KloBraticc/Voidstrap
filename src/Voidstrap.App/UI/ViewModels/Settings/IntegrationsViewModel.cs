@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -311,9 +312,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
                 {
                     OnPropertyChanged(nameof(SnapTapEnabled));
                     MessageBoxResult answer = Frontend.ShowMessageBox(
-                        "Snap Tap on Linux needs permission to read your keyboard and to create a virtual keyboard. "
-                            + Voidstrap.KeyRouting.LinuxSnapTap.DescribeAccess(_snapTapAccess)
-                            + ".\n\nGrant keyboard access now? Your password is asked once.",
+                        SnapTapAccessDescription + "\n\n" + Strings.Ui_Integrations_SnapTapAccess_LinuxQuestion,
                         MessageBoxImage.Question,
                         MessageBoxButton.YesNo
                     );
@@ -358,21 +357,20 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         }
     }
 
-    public IReadOnlyList<string> SnapTapModes { get; } =
-        new[]
-        {
+    public IReadOnlyList<string> SnapTapModes =>
+        [
             Strings.Ui_Integrations_SnapTapMode_LastKeyWins,
             Strings.Ui_Integrations_SnapTapMode_Neutral,
-            Strings.Ui_Integrations_SnapTapMode_FirstKeyWins
-        };
+            Strings.Ui_Integrations_SnapTapMode_FirstKeyWins,
+            Strings.Ui_Integrations_SnapTapMode_FirstPressed
+        ];
 
     public int SnapTapMode
     {
         get { return Math.Clamp(App.Settings.Prop.SnapTapMode, 0, SnapTapModes.Count - 1); }
         set
         {
-            value = Math.Clamp(value, 0, SnapTapModes.Count - 1);
-            if (App.Settings.Prop.SnapTapMode == value)
+            if (value < 0 || App.Settings.Prop.SnapTapMode == value)
             {
                 return;
             }
@@ -388,15 +386,26 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 
     public string SnapTapKeys
     {
-        get { return App.Settings.Prop.SnapTapKeys; }
+        get
+        {
+            List<int[]> groups = Voidstrap.KeyRouting.OpposingKeyResolver.ParseGroups(App.Settings.Prop.SnapTapKeys);
+            return Voidstrap.KeyRouting.OpposingKeyResolver.FormatGroups(Voidstrap.KeyRouting.SnapTapHook.ToKeyboardLayout(groups));
+        }
         set
         {
-            List<int[]> groups = Voidstrap.KeyRouting.OpposingKeyResolver.ParseGroups(value);
-            string normalized =
-                groups.Count == 0 ? App.Settings.Prop.SnapTapKeys : Voidstrap.KeyRouting.OpposingKeyResolver.FormatGroups(groups);
+            List<string> rejected = [];
+            List<int[]> groups = Voidstrap.KeyRouting.OpposingKeyResolver.ParseGroups(value, rejected);
+            string normalized = Voidstrap.KeyRouting.OpposingKeyResolver.FormatGroups(Voidstrap.KeyRouting.SnapTapHook.FromKeyboardLayout(groups));
+            if (rejected.Count > 0)
+            {
+                Frontend.ShowMessageBox(
+                    string.Format(Strings.Ui_Integrations_SnapTapKeysRejected, string.Join(" ", rejected)),
+                    MessageBoxImage.Warning
+                );
+            }
             if (groups.Count == 0)
             {
-                Frontend.ShowMessageBox("Enter at least two keys per group, for example: A D, W S", MessageBoxImage.Warning);
+                normalized = rejected.Count > 0 ? App.Settings.Prop.SnapTapKeys : Voidstrap.KeyRouting.OpposingKeyResolver.DefaultKeys;
             }
             if (App.Settings.Prop.SnapTapKeys != normalized)
             {
@@ -1021,6 +1030,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         AddToSteamCommand = new AsyncRelayCommand(AddToSteamAsync);
         RefreshAudioOutputsCommand = new AsyncRelayCommand(RefreshAudioOutputsAsync);
         ResetAudioOutputs([]);
+        PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
         if (RobloxAudioRouting.SupportsOutputDevice)
         {
             _ = RefreshAudioOutputsAsync();
@@ -1029,6 +1039,13 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         {
             _snapTapAccess = Voidstrap.KeyRouting.LinuxSnapTap.Access;
         }
+    }
+
+    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(SnapTapModes));
+        OnPropertyChanged(nameof(SnapTapMode));
+        OnPropertyChanged(nameof(SnapTapAccessDescription));
     }
 
     private void RefreshSnapTapAccess()

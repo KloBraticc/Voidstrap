@@ -9464,6 +9464,21 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Першы ключ у спісе заўсёды выйграе</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Клавіятура не знойдзена</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap пакуль не можа выкарыстоўваць вашу клавіятуру</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Даць доступ да клавіятуры зараз? Пароль будзе запытаны адзін раз.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Перамагае першая націснутая клавіша</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Гэтыя клавішы нельга выкарыстаць: {0}. У кожнай групе павінна быць не менш за дзве розныя клавішы, напрыклад: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Зніміце абмежаванне ў 240 FPS.</value>
   </data>

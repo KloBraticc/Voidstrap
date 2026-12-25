@@ -9459,6 +9459,21 @@ Mifidiana lahatahiry hafa ary andramo indray.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>Ny fanalahidy voatanisa voalohany dia mandresy foana</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Tsy nahitana kitendry</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Mbola tsy afaka mampiasa ny kitendrinao i Voidstrap</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Homena alalana hampiasa ny kitendry ve izao? Indray mandeha ihany no angatahina ny tenimiafinao.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Mandresy ny tsindry voatsindry voalohany</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Tsy azo ampiasaina ireto tsindry ireto: {0}. Mila tsindry roa samy hafa farafahakeliny ny vondrona tsirairay, ohatra: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Esory ny fetra 240 FPS.</value>
   </data>

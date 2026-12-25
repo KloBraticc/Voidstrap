@@ -9770,6 +9770,21 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>คีย์ที่อยู่ในรายการแรกจะชนะเสมอ</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>ไม่พบคีย์บอร์ด</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ยังใช้คีย์บอร์ดของคุณไม่ได้</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>ให้สิทธิ์เข้าถึงคีย์บอร์ดตอนนี้หรือไม่ ระบบจะถามรหัสผ่านของคุณเพียงครั้งเดียว</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>ปุ่มที่กดก่อนชนะ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>ใช้ปุ่มเหล่านี้ไม่ได้: {0} แต่ละกลุ่มต้องมีปุ่มที่ต่างกันอย่างน้อยสองปุ่ม ตัวอย่างเช่น: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>ลบขีดจำกัด 240 FPS</value>
   </data>

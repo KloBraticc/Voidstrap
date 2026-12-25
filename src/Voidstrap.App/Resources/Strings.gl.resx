@@ -9465,6 +9465,21 @@ Escolle un cartafol diferente e téntao de novo.</value>
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>A primeira clave da lista sempre gaña</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>Non se atopou ningún teclado</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap aínda non pode usar o teu teclado</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>Conceder acceso ao teclado agora? O contrasinal pídese unha soa vez.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>Gaña a primeira tecla premida</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>Estas teclas non se poden usar: {0}. Cada grupo necesita polo menos dúas teclas diferentes, por exemplo: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>Elimina o límite de 240 FPS.</value>
   </data>

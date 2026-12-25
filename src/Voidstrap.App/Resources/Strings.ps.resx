@@ -9465,6 +9465,21 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>لومړی لیست شوی کیلي تل ګټل کیږي</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>هیڅ کیبورډ ونه موندل شو</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap لا ستاسو کیبورډ نشي کارولی</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>اوس کیبورډ ته لاسرسی ورکړئ؟ ستاسو پاسورډ یو ځل غوښتل کیږي.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>لومړۍ کېکښل شوې تڼۍ ګټي</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>دا تڼۍ نشي کارول کېدای: {0}. هره ډله لږ تر لږه دوه بېلابېلې تڼۍ غواړي، د بېلګې په توګه: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>د 240 FPS حد لرې کړئ.</value>
   </data>

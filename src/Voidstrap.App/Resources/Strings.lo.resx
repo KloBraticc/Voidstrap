@@ -9465,6 +9465,21 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
     <value>ລະຫັດລາຍຊື່ທໍາອິດຊະນະສະເຫມີ</value>
   </data>
+  <data name="Ui.Integrations.SnapTapAccess.NoKeyboard" xml:space="preserve">
+    <value>ບໍ່ພົບແປ້ນພິມ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.NotAllowed" xml:space="preserve">
+    <value>Voidstrap ຍັງບໍ່ສາມາດໃຊ້ແປ້ນພິມຂອງທ່ານໄດ້</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxQuestion" xml:space="preserve">
+    <value>ໃຫ້ການເຂົ້າເຖິງແປ້ນພິມດຽວນີ້ບໍ? ລະຫັດຜ່ານຂອງທ່ານຈະຖືກຖາມຄັ້ງດຽວ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstPressed" xml:space="preserve">
+    <value>ປຸ່ມທີ່ກົດກ່ອນຊະນະ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapKeysRejected" xml:space="preserve">
+    <value>ບໍ່ສາມາດໃຊ້ປຸ່ມເຫຼົ່ານີ້ໄດ້: {0}. ແຕ່ລະກຸ່ມຕ້ອງມີຢ່າງໜ້ອຍສອງປຸ່ມທີ່ຕ່າງກັນ, ຕົວຢ່າງ: A D, W S</value>
+  </data>
   <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
     <value>ເອົາຂອບເຂດຈໍາກັດ 240 FPS.</value>
   </data>
