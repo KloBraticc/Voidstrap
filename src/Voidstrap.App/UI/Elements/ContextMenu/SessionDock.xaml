@@ -13,9 +13,10 @@
   <Window.Resources>
     <SolidColorBrush x:Key="IslandGreen" Color="#FF32D74B" />
     <LinearGradientBrush x:Key="GameCardShade" StartPoint="0,0" EndPoint="0,1">
-      <GradientStop Color="#200A0D13" Offset="0" />
-      <GradientStop Color="#220A0D13" Offset="0.35" />
-      <GradientStop Color="#EA090D16" Offset="1" />
+      <GradientStop Color="#0A080A0F" Offset="0" />
+      <GradientStop Color="#1A080A0F" Offset="0.42" />
+      <GradientStop Color="#C4080A0F" Offset="0.74" />
+      <GradientStop Color="#F2080A0F" Offset="1" />
     </LinearGradientBrush>
     <Style x:Key="ExperienceCardButton" TargetType="Button">
       <Setter Property="Cursor" Value="Hand" />
@@ -27,7 +28,7 @@
               <AdornerDecorator>
                 <ContentPresenter />
               </AdornerDecorator>
-              <Border x:Name="Frame" CornerRadius="14" BorderThickness="1" BorderBrush="#45FFFFFF" IsHitTestVisible="False" />
+              <Border x:Name="Frame" CornerRadius="12" BorderThickness="1" BorderBrush="#33FFFFFF" IsHitTestVisible="False" />
             </Grid>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
@@ -65,7 +66,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ToolTip">
-            <Border Padding="12,7,12,7" BorderThickness="1" CornerRadius="14"
+            <Border Padding="10,6,10,6" BorderThickness="1" CornerRadius="8"
                     Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
               <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" TextWrapping="Wrap" Foreground="{TemplateBinding Foreground}" />
             </Border>
@@ -77,36 +78,50 @@
       <Setter Property="Margin" Value="3,0" />
       <Setter Property="Padding" Value="10,8" />
       <Setter Property="MinWidth" Value="42" />
-      <Setter Property="Height" Value="38" />
+      <Setter Property="Height" Value="36" />
       <Setter Property="Appearance" Value="Secondary" />
       <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-      <Setter Property="Border.CornerRadius" Value="19" />
+      <Setter Property="Border.CornerRadius" Value="8" />
       <Setter Property="Focusable" Value="False" />
     </Style>
-    <Style x:Key="DockIcon" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
-      <Setter Property="Margin" Value="2,0" />
-      <Setter Property="Padding" Value="0" />
-      <Setter Property="Width" Value="36" />
-      <Setter Property="Height" Value="36" />
-      <Setter Property="MinWidth" Value="36" />
+    <Style x:Key="DockIcon" TargetType="ui:Button">
       <Setter Property="Appearance" Value="Transparent" />
-      <Setter Property="Border.CornerRadius" Value="18" />
-      <Setter Property="Focusable" Value="False" />
-    </Style>
-    <Style x:Key="DockRound" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
-      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="1,0" />
       <Setter Property="Width" Value="40" />
       <Setter Property="Height" Value="40" />
-      <Setter Property="MinWidth" Value="40" />
-      <Setter Property="Appearance" Value="Secondary" />
-      <Setter Property="Border.CornerRadius" Value="20" />
+      <Setter Property="Cursor" Value="Hand" />
       <Setter Property="Focusable" Value="False" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="ToolTipService.InitialShowDelay" Value="350" />
+      <Setter Property="ToolTipService.BetweenShowDelay" Value="0" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ui:Button">
+            <Grid Background="Transparent">
+              <Border x:Name="Active" CornerRadius="10" Opacity="0" Background="{DynamicResource SystemAccentColorPrimaryBrush}" />
+              <Border x:Name="Hover" CornerRadius="10" Opacity="0" Background="#2EFFFFFF" />
+              <ContentPresenter x:Name="Glyph" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" />
+              <Border x:Name="Indicator" Width="16" Height="3" CornerRadius="1.5" Margin="0,0,0,2" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                      Visibility="Collapsed" Background="{DynamicResource SystemAccentColorPrimaryBrush}" />
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Appearance" Value="Primary">
+                <Setter TargetName="Active" Property="Opacity" Value="0.2" />
+                <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Glyph" Property="Opacity" Value="0.38" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
     <Style x:Key="DockDivider" TargetType="Rectangle">
       <Setter Property="Width" Value="1" />
-      <Setter Property="Height" Value="30" />
-      <Setter Property="Margin" Value="10,0" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Margin" Value="8,0" />
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Fill" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
     </Style>
@@ -120,7 +135,7 @@
     <!-- A section that reads as one big button: highlights on hover -->
     <Style x:Key="DockCard" TargetType="Border">
       <Setter Property="Padding" Value="8,6" />
-      <Setter Property="CornerRadius" Value="24" />
+      <Setter Property="CornerRadius" Value="10" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Background" Value="Transparent" />
@@ -153,9 +168,9 @@
   <Border x:Name="DockBackdrop" Opacity="0" MouseLeftButtonDown="DockBackdrop_MouseLeftButtonDown">
     <Border.Background>
       <LinearGradientBrush x:Name="DockEdgeFade" StartPoint="0,1" EndPoint="0,0">
-        <GradientStop Color="#FF030406" Offset="0" />
-        <GradientStop Color="#D6030406" Offset="0.26" />
-        <GradientStop Color="#71030406" Offset="0.68" />
+        <GradientStop Color="#C8030406" Offset="0" />
+        <GradientStop Color="#8C030406" Offset="0.3" />
+        <GradientStop Color="#3C030406" Offset="0.7" />
         <GradientStop Color="#00030406" Offset="1" />
       </LinearGradientBrush>
     </Border.Background>
@@ -419,7 +434,7 @@
     <Grid.RenderTransform>
       <TranslateTransform x:Name="DockCommandMotion" />
     </Grid.RenderTransform>
-    <Border x:Name="Pill" Padding="14,0,12,0" TextElement.Foreground="White" SnapsToDevicePixels="True">
+    <Border x:Name="Pill" Padding="8,0,8,0" CornerRadius="16" Background="#F0121419" BorderBrush="#26FFFFFF" BorderThickness="1" TextElement.Foreground="White" SnapsToDevicePixels="True">
       <Border.Resources>
         <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFF6F7FA" />
         <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#D6E1E4EF" />
@@ -442,11 +457,9 @@
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
-        <Border x:Name="RobuxCard" Grid.Column="0" Style="{StaticResource DockCard}" CornerRadius="8" ToolTip="{resources:Loc Accounts_Robux}" Visibility="Collapsed" MouseLeftButtonUp="RobuxCard_MouseLeftButtonUp">
+        <Border x:Name="RobuxCard" Grid.Column="0" Style="{StaticResource DockCard}" ToolTip="{resources:Loc Accounts_Robux}" Visibility="Collapsed" MouseLeftButtonUp="RobuxCard_MouseLeftButtonUp">
           <StackPanel Orientation="Horizontal">
             <TextBlock x:Name="RobuxGlyph" Text="&#xE8C7;" Style="{StaticResource DockGlyph}" Margin="0,0,6,0" />
             <TextBlock x:Name="RobuxText" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" />
@@ -511,9 +524,9 @@
                   </Ellipse>
                 </Grid>
                 <TextBlock FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Session_Session}" />
-                <TextBlock x:Name="SessionClock" FontSize="12" VerticalAlignment="Center" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" Foreground="{StaticResource IslandGreen}" Text="0:00" />
+                <TextBlock x:Name="SessionClock" FontSize="12" VerticalAlignment="Center" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="0:00" />
                 <TextBlock FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Session_Server}" />
-                <TextBlock x:Name="ServerClock" FontSize="12" VerticalAlignment="Center" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" Foreground="{StaticResource IslandGreen}" Text="--" />
+                <TextBlock x:Name="ServerClock" FontSize="12" VerticalAlignment="Center" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="--" />
               </StackPanel>
             </StackPanel>
             <TextBlock x:Name="GameChevron" Text="&#xE70E;" Style="{StaticResource DockChevron}" />
@@ -521,7 +534,7 @@
         </Border>
         <Rectangle x:Name="GameDivider" Grid.Column="5" Style="{StaticResource DockDivider}" HorizontalAlignment="Left" />
 
-        <StackPanel x:Name="ActionButtons" Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,6,0">
+        <StackPanel x:Name="ActionButtons" Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,4,0">
           <ui:Button ToolTip="{resources:Loc Ui_Session_ChatWithFriends}" Tag="chat" Click="OnAction" Style="{StaticResource DockIcon}">
             <TextBlock Text="&#xE8BD;" Style="{StaticResource DockGlyph}" />
           </ui:Button>
@@ -571,18 +584,19 @@
             <TextBlock Text="&#xE713;" Style="{StaticResource DockGlyph}" />
           </ui:Button>
         </StackPanel>
-        <Rectangle x:Name="ActionsDivider" Grid.Column="7" Style="{StaticResource DockDivider}" />
 
       </Grid>
       </ScrollViewer>
-        <StackPanel x:Name="TrailingButtons" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-          <ui:Button ToolTip="{resources:Loc Ui_Session_CopyInviteLink}" Tag="invite" Click="OnAction" Style="{StaticResource DockRound}">
+        <Border x:Name="TrailingTray" Grid.Column="1" CornerRadius="12" Padding="2" Background="#14FFFFFF" VerticalAlignment="Center">
+        <StackPanel x:Name="TrailingButtons" Orientation="Horizontal">
+          <ui:Button ToolTip="{resources:Loc Ui_Session_CopyInviteLink}" Tag="invite" Click="OnAction" Style="{StaticResource DockIcon}">
             <TextBlock Text="&#xE71B;" Style="{StaticResource DockGlyph}" />
           </ui:Button>
-          <ui:Button x:Name="CloseButton" ToolTip="{resources:Loc Common_Close}" Tag="close" Click="OnAction" Style="{StaticResource DockRound}" Margin="8,0,0,0">
+          <ui:Button x:Name="CloseButton" ToolTip="{resources:Loc Common_Close}" Tag="close" Click="OnAction" Style="{StaticResource DockIcon}" Margin="4,0,0,0">
             <TextBlock Text="&#xE711;" Style="{StaticResource DockGlyph}" FontSize="14" />
           </ui:Button>
         </StackPanel>
+        </Border>
       </Grid>
       </AdornerDecorator>
     </Border>

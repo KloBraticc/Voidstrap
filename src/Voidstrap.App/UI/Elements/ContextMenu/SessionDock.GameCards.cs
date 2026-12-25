@@ -7,7 +7,6 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
-using System.Windows.Threading;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.UI.Elements.Dialogs;
@@ -19,7 +18,7 @@ public partial class SessionDock
     private const int DeckCardLimit = 8;
     private const double DockSizeMultiplier = 1.32;
     private const int CardStaggerMilliseconds = 36;
-    private const double ExperienceCardRadius = 14;
+    private const double ExperienceCardRadius = 12;
     private readonly List<ExperienceCard> _experienceCards = new();
     private readonly ServerMatchmaker? _gameMatchmaker;
     private CancellationTokenSource? _deckRequest;
@@ -29,8 +28,8 @@ public partial class SessionDock
     private bool _deckOpening;
     private bool _deckShown;
     private long _nextCardEntrance;
-    private DispatcherTimer? _cardTimer;
-    private long _transitionStart;
+    private const double CardMotionMilliseconds = 100;
+    private OverlayMotion? _cardMotion;
     private Button? _deckHighlight;
     private Point? _deckPointer;
     private FluentMessageBox? _deckJoinDialog;
@@ -39,19 +38,22 @@ public partial class SessionDock
     private static readonly TimeSpan CardHoverLength = TimeSpan.FromMilliseconds(150);
     private const double DeckSlideDistance = 26;
 
-    private sealed class ExperienceCard(Button button, Border artwork, Image artworkImage, Image icon, StackPanel labels, TextBlock caption, TextBlock title, bool isCurrent)
+    private sealed class ExperienceCard(Button button, Border artwork, Image artworkImage, Image icon, StackPanel labels, StackPanel caption, TextBlock captionText, TextBlock title, bool isCurrent)
     {
         public Button Button { get; } = button;
         public Border Artwork { get; } = artwork;
         public Image ArtworkImage { get; set; } = artworkImage;
         public Image Icon { get; } = icon;
         public StackPanel Labels { get; } = labels;
-        public TextBlock Caption { get; } = caption;
+        public StackPanel Caption { get; } = caption;
+        public TextBlock CaptionText { get; } = captionText;
         public TextBlock Title { get; } = title;
         public bool IsCurrent { get; } = isCurrent;
         public ScaleTransform Scale { get; } = new();
         public TranslateTransform Offset { get; } = new();
         public TranslateTransform Entrance { get; } = new();
+        public ScaleTransform LabelScale { get; } = new();
+        public ScaleTransform IconScale { get; } = new();
         public double StartWeight { get; set; }
         public double Weight { get; set; }
         public bool HasCover { get; set; }
@@ -220,7 +222,7 @@ public partial class SessionDock
 
     private void ClearExperienceCards()
     {
-        _cardTimer?.Stop();
+        _cardMotion?.Stop();
         _deckHighlight = null;
         _deckPointer = null;
         _nextCardEntrance = 0;
@@ -315,24 +317,36 @@ public partial class SessionDock
         content.Children.Add(icon);
 
         StackPanel labels = new() { Margin = new Thickness(12, 0, 12, 12), VerticalAlignment = VerticalAlignment.Bottom };
-        TextBlock caption = new()
+        StackPanel caption = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 3) };
+        SolidColorBrush captionBrush = new(featured ? Color.FromRgb(74, 222, 102) : Color.FromRgb(200, 207, 222));
+        if (featured)
+            caption.Children.Add(new Border
+            {
+                Width = 7,
+                Height = 7,
+                CornerRadius = new CornerRadius(3.5),
+                Background = captionBrush,
+                Margin = new Thickness(0, 1, 6, 0),
+                VerticalAlignment = VerticalAlignment.Center
+            });
+        TextBlock captionText = new()
         {
-            Foreground = new SolidColorBrush(Color.FromRgb(218, 226, 244)),
+            Foreground = captionBrush,
+            FontWeight = featured ? FontWeights.SemiBold : FontWeights.Normal,
             FontSize = 12,
-            TextTrimming = TextTrimming.CharacterEllipsis
+            VerticalAlignment = VerticalAlignment.Center
         };
-        BindDeckText(caption, TextBlock.TextProperty,
+        caption.Children.Add(captionText);
+        BindDeckText(captionText, TextBlock.TextProperty,
             featured ? nameof(Strings.Ui_Misc2_NowPlaying) : nameof(Strings.ContextMenu_GameBrowser_Continue));
         labels.Children.Add(caption);
         TextBlock title = new()
         {
             Text = name,
             Foreground = Brushes.White,
-            FontSize = featured ? 22 : 16,
+            FontSize = 17,
             FontWeight = FontWeights.SemiBold,
-            TextWrapping = TextWrapping.Wrap,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            MaxHeight = featured ? 57 : 42
+            TextTrimming = TextTrimming.CharacterEllipsis
         };
         labels.Children.Add(title);
         content.Children.Add(labels);
@@ -359,7 +373,10 @@ public partial class SessionDock
             button.MouseLeave += ExperienceCard_MouseLeave;
         }
         button.IsKeyboardFocusWithinChanged += ExperienceCardFocusChanged;
-        ExperienceCard card = new(button, artwork, artworkImage, icon, labels, caption, title, featured);
+        ExperienceCard card = new(button, artwork, artworkImage, icon, labels, caption, captionText, title, featured);
+        labels.RenderTransformOrigin = new Point(0, 1);
+        labels.RenderTransform = card.LabelScale;
+        icon.RenderTransform = card.IconScale;
         button.RenderTransform = new TransformGroup { Children = { card.Scale, card.Offset, card.Entrance } };
         _experienceCards.Add(card);
         SizeExperienceCard(card, VisualSide != OverlayDockSide.None);
@@ -543,14 +560,12 @@ public partial class SessionDock
     {
         bool expanded = IsExpanded(card, _deckHighlight);
         Size size = CardSize(sideways, expanded ? 1 : 0);
-        double fontSize = Math.Max(9, _deckScale * (expanded ? 22 : 16));
-        card.Title.MaxHeight = fontSize * 2.6;
         card.Button.Width = size.Width;
         card.Button.Height = size.Height;
-        card.Title.FontSize = fontSize;
+        card.Title.FontSize = Math.Max(9, _deckScale * 17);
         double contentScale = Math.Min(1, _deckScale);
         double padding = 12 * contentScale;
-        card.Caption.FontSize = Math.Max(8, padding);
+        card.CaptionText.FontSize = Math.Max(8, padding);
         card.Labels.Margin = new Thickness(padding, 0, padding, padding);
         card.Icon.Margin = new Thickness(padding, padding, 0, 0);
         if (card.Icon.LayoutTransform is not ScaleTransform iconScale || iconScale.ScaleX != contentScale)
@@ -812,24 +827,10 @@ public partial class SessionDock
                 SettleCardSizes();
                 return;
             }
-            if (_cardTimer == null)
-            {
-                _cardTimer = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = TimeSpan.FromMilliseconds(16) };
-                _cardTimer.Tick += OnCardFrame;
-            }
-            _transitionStart = Environment.TickCount64 - 10;
-            if (!_cardTimer.IsEnabled)
-            {
-                foreach (ExperienceCard card in _experienceCards)
-                    card.StartWeight = ReferenceEquals(card.Button, previous) ? 1 : 0;
-                _cardTimer.Start();
-                OnCardFrame(null, EventArgs.Empty);
-            }
-            else
-            {
-                foreach (ExperienceCard card in _experienceCards)
-                    card.StartWeight = card.Weight;
-            }
+            _cardMotion ??= new OverlayMotion(SetCardFrame, SettleCardSizes);
+            foreach (ExperienceCard card in _experienceCards)
+                card.StartWeight = _cardMotion.IsRunning ? card.Weight : ReferenceEquals(card.Button, previous) ? 1 : 0;
+            _cardMotion.Restart(1, 0, CardMotionMilliseconds);
             return;
         }
 
@@ -851,24 +852,15 @@ public partial class SessionDock
         Wpf.Ui.Animations.RenderReady.Hold(this, CardHoverLength);
     }
 
-    private void OnCardFrame(object? sender, EventArgs e)
-    {
-        double remaining = 1 - (Environment.TickCount64 - _transitionStart) / 90.0;
-        if (remaining <= 0 || _closed || !_deckShown)
-            FinishCardTransition();
-        else
-            SetCardFrame(remaining * remaining);
-    }
-
     private void FinishCardTransition()
     {
-        if (_cardTimer?.IsEnabled == true)
+        if (_cardMotion?.IsRunning == true)
             SettleCardSizes();
     }
 
     private void SettleCardSizes()
     {
-        _cardTimer?.Stop();
+        _cardMotion?.Stop();
         bool sideways = VisualSide != OverlayDockSide.None;
         foreach (ExperienceCard card in _experienceCards)
         {
@@ -876,6 +868,8 @@ public partial class SessionDock
             if (card.Button.Width != CardSize(sideways, card.Weight).Width)
                 SizeExperienceCard(card, sideways);
             card.Scale.ScaleX = card.Scale.ScaleY = 1;
+            card.LabelScale.ScaleX = card.LabelScale.ScaleY = 1;
+            card.IconScale.ScaleX = card.IconScale.ScaleY = 1;
             card.Offset.X = card.Offset.Y = 0;
         }
     }
@@ -893,6 +887,8 @@ public partial class SessionDock
             double dh = size.Height - card.Button.Height;
             card.Scale.ScaleX = size.Width / card.Button.Width;
             card.Scale.ScaleY = size.Height / card.Button.Height;
+            card.LabelScale.ScaleX = card.IconScale.ScaleX = 1 / card.Scale.ScaleX;
+            card.LabelScale.ScaleY = card.IconScale.ScaleY = 1 / card.Scale.ScaleY;
             card.Offset.X = sideways ? VisualSide == OverlayDockSide.Right ? -dw : 0 : shift;
             card.Offset.Y = sideways ? shift : _appliedTopEdge ? 0 : -dh;
             shift += sideways ? dh : dw;

@@ -27,14 +27,14 @@ namespace Voidstrap.UI.Elements.Overlay;
 
 public partial class SessionDock : Window
 {
-    private const double DockHeight = 62;
+    private const double DockHeight = 64;
     private const double PopoutHeight = 388;
     private const double PopoutGap = 12;
     private static readonly double DimmerOpacity = Voidstrap.Utility.Platform.IsWindows ? 0.45 : 0.22;
     private const int GwlExStyle = -20;
     private const nint WsExToolWindow = 0x80;
     private const nint WsExNoActivate = 0x08000000;
-    private const double DimmerFadeMs = 190;
+    private const double DimmerFadeMs = 150;
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(30);
     private static readonly IntPtr HwndTopmost = new(-1);
     private readonly ActivityWatcher _activity;
@@ -79,9 +79,10 @@ public partial class SessionDock : Window
     );
     private static readonly AnimationTimeline DotBeat = Frozen(CreateDotBeat());
     private DispatcherTimer? _heartbeat;
+    private readonly List<DockButtonMotion> _dockButtonMotions = new();
 
-    private static readonly TimeSpan EntranceLength = TimeSpan.FromMilliseconds(300);
-    private static readonly TimeSpan ExitLength = TimeSpan.FromMilliseconds(220);
+    private static readonly TimeSpan EntranceLength = TimeSpan.FromMilliseconds(180);
+    private static readonly TimeSpan ExitLength = TimeSpan.FromMilliseconds(130);
 
     private const double MaxDockWidth = 1180;
     private int _availableWidth;
@@ -190,8 +191,7 @@ public partial class SessionDock : Window
             WebButton.Visibility = Visibility.Collapsed;
         ClipsButton.Visibility = ClipperService.Enabled ? Visibility.Visible : Visibility.Collapsed;
         InitializeDockActionLayout();
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            UseImmediateDockFeedback();
+        AttachDockButtonMotion();
         ApplyQuickToggleVisibility();
         ClipperService.StateChanged += OnClipperStateChanged;
         FitWidth();
@@ -422,7 +422,7 @@ public partial class SessionDock : Window
             panel = new SessionPanelWindow(key, title, create());
             panel.Closed += OnPanelClosed;
             panel.DismissRequested += OnPanelDismissed;
-            panel.HiddenByUser += UpdateActiveButtons;
+            panel.HiddenByUser += OnPanelHiddenByUser;
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
         }
@@ -458,13 +458,19 @@ public partial class SessionDock : Window
             return;
         panel.Closed -= OnPanelClosed;
         panel.DismissRequested -= OnPanelDismissed;
-        panel.HiddenByUser -= UpdateActiveButtons;
+        panel.HiddenByUser -= OnPanelHiddenByUser;
         panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
         string? key = _panels.FirstOrDefault(pair => ReferenceEquals(pair.Value, panel)).Key;
         if (key != null)
             _panels.Remove(key);
         if (key == "web" && panel.IsPinned)
             _pinnedRestored = false;
+        UpdateActiveButtons();
+        RefreshDeckVisibility();
+    }
+
+    private void OnPanelHiddenByUser()
+    {
         UpdateActiveButtons();
         RefreshDeckVisibility();
     }
@@ -1141,31 +1147,11 @@ public partial class SessionDock : Window
 
     internal static System.Windows.Media.Imaging.BitmapSource? LoadNowPlayingCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 120);
 
-    private void UseImmediateDockFeedback()
+    private void AttachDockButtonMotion()
     {
-        FrameworkElementFactory face = new(typeof(Border), "Face");
-        face.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
-        face.SetValue(Border.CornerRadiusProperty, new TemplateBindingExtension(Border.CornerRadiusProperty));
-        FrameworkElementFactory content = new(typeof(ContentPresenter));
-        content.SetValue(HorizontalAlignmentProperty, HorizontalAlignment.Center);
-        content.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
-        face.AppendChild(content);
-        ControlTemplate template = new(typeof(Wpf.Ui.Controls.Button)) { VisualTree = face };
-        Trigger hover = new() { Property = IsMouseOverProperty, Value = true };
-        hover.Setters.Add(new Setter(Border.BackgroundProperty, new System.Windows.Data.Binding("MouseOverBackground")
-        {
-            RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent
-        }, "Face"));
-        template.Triggers.Add(hover);
-        Trigger press = new() { Property = ButtonBase.IsPressedProperty, Value = true };
-        press.Setters.Add(new Setter(OpacityProperty, 0.7, "Face"));
-        template.Triggers.Add(press);
-        foreach (Wpf.Ui.Controls.Button button in ActionButtons.Children.OfType<Wpf.Ui.Controls.Button>())
-        {
-            button.Template = template;
-            ToolTipService.SetBetweenShowDelay(button, 0);
-            ToolTipService.SetInitialShowDelay(button, 350);
-        }
+        foreach (Wpf.Ui.Controls.Button button in ActionButtons.Children.OfType<Wpf.Ui.Controls.Button>()
+            .Concat(TrailingButtons.Children.OfType<Wpf.Ui.Controls.Button>()))
+            _dockButtonMotions.Add(new DockButtonMotion(button));
     }
 
     private void UpdateActiveButtons()
@@ -1187,13 +1173,7 @@ public partial class SessionDock : Window
                 button.Appearance = appearance;
             if (button.Content is TextBlock glyph)
             {
-                // Black on a light accent and white on a dark one, a near white accent left white icons unreadable
-                if (open)
-                    glyph.Foreground = Voidstrap.UI.Converters.ContrastForegroundConverter.For(
-                        TryFindResource("AccentFillColorDefaultBrush")
-                    );
-                else
-                    glyph.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
+                glyph.SetResourceReference(TextBlock.ForegroundProperty, open ? "SystemAccentColorPrimaryBrush" : "TextFillColorPrimaryBrush");
             }
         }
         _dimmer?.SetCatchesPointer(_panels.Values.Any(static panel => panel.IsRequested && !panel.IsPinned));
@@ -1908,7 +1888,7 @@ public partial class SessionDock : Window
         }
 
         double opacity = DockBackdrop.Opacity;
-        Vector edge = DockEdgeDirection * 28;
+        Vector edge = DockEdgeDirection * 16;
         Vector from = opening && opacity <= 0.001 ? edge : new Vector(DockCommandMotion.X, DockCommandMotion.Y);
         Vector to = opening ? default : edge;
         TimeSpan duration = opening ? EntranceLength : ExitLength;
@@ -2016,7 +1996,7 @@ public partial class SessionDock : Window
         }
         Pill.Width = vertical ? DockHeight : double.NaN;
         Pill.Height = vertical ? double.NaN : DockHeight;
-        Pill.Padding = vertical ? new Thickness(0, 14, 0, 12) : new Thickness(14, 0, 12, 0);
+        Pill.Padding = vertical ? new Thickness(0, 8, 0, 8) : new Thickness(8, 0, 8, 0);
         PillLayout.VerticalAlignment = vertical ? VerticalAlignment.Stretch : VerticalAlignment.Center;
         PillLayout.HorizontalAlignment = vertical ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
         SwapAxis(PillLayout, vertical);
@@ -2026,11 +2006,11 @@ public partial class SessionDock : Window
         DockScroll.HorizontalScrollBarVisibility = vertical ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Hidden;
         DockScroll.VerticalScrollBarVisibility = vertical ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Disabled;
         DockScroll.ScrollToHome();
-        foreach (FrameworkElement divider in new FrameworkElement[] { ProfileDivider, RobuxDivider, GameDivider, ActionsDivider })
+        foreach (FrameworkElement divider in new FrameworkElement[] { ProfileDivider, RobuxDivider, GameDivider })
         {
-            divider.Width = vertical ? 30 : 1;
-            divider.Height = vertical ? 1 : 30;
-            divider.Margin = vertical ? new Thickness(0, 10, 0, 10) : new Thickness(10, 0, 10, 0);
+            divider.Width = vertical ? 28 : 1;
+            divider.Height = vertical ? 1 : 28;
+            divider.Margin = vertical ? new Thickness(0, 8, 0, 8) : new Thickness(8, 0, 8, 0);
             divider.HorizontalAlignment = vertical ? HorizontalAlignment.Center : ReferenceEquals(divider, GameDivider) ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
             divider.VerticalAlignment = vertical && ReferenceEquals(divider, GameDivider) ? VerticalAlignment.Top : VerticalAlignment.Center;
         }
@@ -2048,14 +2028,14 @@ public partial class SessionDock : Window
         RobuxCard.HorizontalAlignment = HorizontalAlignment.Center;
         GameCard.HorizontalAlignment = HorizontalAlignment.Center;
         ActionButtons.Orientation = flow;
-        ActionButtons.Margin = vertical ? new Thickness(0, 6, 0, 6) : new Thickness(6, 0, 6, 0);
+        ActionButtons.Margin = vertical ? new Thickness(0, 0, 0, 4) : new Thickness(0, 0, 4, 0);
         ActionButtons.HorizontalAlignment = HorizontalAlignment.Center;
         foreach (object child in ActionButtons.Children)
             if (child is FrameworkElement button)
-                button.Margin = vertical ? new Thickness(0, 2, 0, 2) : new Thickness(2, 0, 2, 0);
+                button.Margin = vertical ? new Thickness(0, 1, 0, 1) : new Thickness(1, 0, 1, 0);
         TrailingButtons.Orientation = flow;
-        TrailingButtons.HorizontalAlignment = HorizontalAlignment.Center;
-        CloseButton.Margin = vertical ? new Thickness(0, 8, 0, 0) : new Thickness(8, 0, 0, 0);
+        TrailingTray.HorizontalAlignment = HorizontalAlignment.Center;
+        CloseButton.Margin = vertical ? new Thickness(0, 4, 0, 0) : new Thickness(4, 0, 0, 0);
     }
 
     private static void SwapAxis(Grid grid, bool vertical)
@@ -3680,7 +3660,7 @@ public partial class SessionDock : Window
         {
             panel.Closed -= OnPanelClosed;
             panel.DismissRequested -= OnPanelDismissed;
-            panel.HiddenByUser -= UpdateActiveButtons;
+            panel.HiddenByUser -= OnPanelHiddenByUser;
             panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
             panel.Close();
         }
@@ -3709,12 +3689,10 @@ public partial class SessionDock : Window
             _heartbeat.Tick -= OnHeartbeat;
             _heartbeat = null;
         }
-        if (_cardTimer != null)
-        {
-            _cardTimer.Stop();
-            _cardTimer.Tick -= OnCardFrame;
-            _cardTimer = null;
-        }
+        _cardMotion?.Stop();
+        foreach (DockButtonMotion motion in _dockButtonMotions)
+            motion.Dispose();
+        _dockButtonMotions.Clear();
         PreviewKeyDown -= OnDockKey;
         PortableOverlay.Release(this);
         SourceInitialized -= OnSourceInitialized;

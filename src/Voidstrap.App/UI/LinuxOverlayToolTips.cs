@@ -54,8 +54,8 @@ internal static class LinuxOverlayToolTips
 
     private sealed class TipWindow : Window
     {
-        private static readonly Duration FadeDuration = new(TimeSpan.FromMilliseconds(120));
-        private static readonly Duration MotionDuration = new(TimeSpan.FromMilliseconds(180));
+        private static readonly Duration FadeDuration = new(TimeSpan.FromMilliseconds(100));
+        private static readonly Duration MotionDuration = new(TimeSpan.FromMilliseconds(130));
         private static readonly CubicEase EntranceEase = CreateEase();
 
         internal readonly TextBlock Label = new() { FontSize = 12, TextWrapping = TextWrapping.Wrap };
@@ -178,7 +178,7 @@ internal static class LinuxOverlayToolTips
                 _tip.PlayEntrance(_owner is not Elements.Overlay.SessionDock);
                 nint handle = PortableOverlay.Handle(_tip);
                 LinuxWindowInterop.TrySetClickThrough(handle);
-                LinuxWindowInterop.TrySetRoundedCorners(handle, (int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 6);
+                LinuxWindowInterop.TrySetRoundedCorners(handle, (int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 8);
                 _target = target;
                 target.MouseLeave += OnTargetLeave;
                 _duration.Interval = TimeSpan.FromMilliseconds(Math.Clamp(ToolTipService.GetShowDuration(target), 100, 10000));
