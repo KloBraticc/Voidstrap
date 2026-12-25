@@ -107,7 +107,7 @@ public sealed class SpotifyEngine
               duration: this.text(document.querySelector('[data-testid="playback-duration"]')),
               progress: this.fraction('[data-testid="playback-progressbar"] input[type="range"]'),
               volume: this.fraction('[data-testid="volume-bar"] input[type="range"]'),
-              shuffle: /^Disable/.test((this.shuffleButton() || { getAttribute: function () { return ''; } }).getAttribute('aria-label') || ''),
+              shuffle: this.shuffleOn(),
               repeat: this.repeatState(),
               liked: this.isLiked(this.likeButton())
             };
@@ -122,6 +122,14 @@ public sealed class SpotifyEngine
               if (pattern.test(buttons[i].getAttribute('aria-label') || '')) return buttons[i];
             }
             return null;
+          },
+          shuffleOn: function () {
+            var b = this.shuffleButton();
+            if (!b) return false;
+            var checked = b.getAttribute('aria-checked');
+            if (checked) return checked === 'true';
+            var accent = '.encore-internal-color-text-bright-accent';
+            return b.matches(accent) || !!b.querySelector(accent) || /^(Disable|Enable Smart)/i.test(b.getAttribute('aria-label') || '');
           },
           shuffleButton: function () {
             return document.querySelector('[data-testid="control-button-shuffle"]') || this.labeled(this.playerArea(), /shuffle/i) || document.querySelector('[data-testid="general-controls"] button');
@@ -215,7 +223,9 @@ public sealed class SpotifyEngine
             row.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true, view: window }));
             return true;
           },
+          stale: [],
           go: function (path) {
+            if (location.pathname !== path) this.stale = Array.from(document.querySelectorAll('main [data-testid="play-button"]'));
             history.pushState({}, '', path);
             dispatchEvent(new PopStateEvent('popstate', { state: {} }));
           },
@@ -223,15 +233,30 @@ public sealed class SpotifyEngine
             var b = document.querySelector('[data-testid="' + id + '"]');
             return this.press(b);
           },
-          playPage: function () {
-            var b = document.querySelector('[data-testid="action-bar-row"] [data-testid="play-button"]') || document.querySelector('main [data-testid="play-button"]');
-            if (b) b.click();
-            return !!b;
+          playPage: function (path, name, settled) {
+            if (location.pathname !== path) return false;
+            var bar = document.querySelector('main [data-testid="action-bar-row"]');
+            var b = bar ? bar.querySelector('[data-testid="play-button"]') : null;
+            if (!b && !bar && settled && !/^\/(track|album|playlist|collection)\b/.test(path)) b = document.querySelector('main [data-testid="play-button"]');
+            if (!b) return false;
+            var title = document.querySelector('main h1');
+            var named = settled && !!title && title.textContent.trim() === name;
+            if (this.stale.indexOf(b) >= 0 && !named) return false;
+            if (!/^Pause/i.test(b.getAttribute('aria-label') || '')) b.click();
+            return true;
           }
         };
         """;
 
+    private const int PlayAttempts = 50;
+
+    private const int SettledAttempt = 10;
+
+    private static readonly TimeSpan PlayAttemptDelay = TimeSpan.FromMilliseconds(300);
+
     private static readonly HttpClient HttpClient = VpnHttpClient.Create(TimeSpan.FromSeconds(15));
+
+    private int _playRequest;
 
     private CoreWebView2Controller? _controller;
 
@@ -428,14 +453,19 @@ public sealed class SpotifyEngine
 
     private async Task ResumePlaybackAsync()
     {
+        int request = _playRequest;
         for (int attempt = 0; attempt < 10 && _controller != null; attempt++)
         {
+            if (request != _playRequest)
+                return;
             if (IsPlayingAudio)
             {
                 App.Logger.WriteLine(LOG_IDENT, "The music is playing again");
                 return;
             }
             SpotifyState? state = await GetStateAsync();
+            if (request != _playRequest)
+                return;
             if (state is { SignedIn: true, Playing: false } && state.Title.Length > 0)
             {
                 await PressAsync("control-button-playpause");
@@ -843,16 +873,24 @@ public sealed class SpotifyEngine
 
     public async Task PlayAsync(SpotifyItem item)
     {
+        const string LOG_IDENT = "SpotifyEngine::PlayAsync";
         if (!item.Href.StartsWith('/'))
             return;
-        (await RunAsync("go(" + JsonSerializer.Serialize(item.Href) + ")"))?.Dispose();
-        for (int attempt = 0; attempt < 16; attempt++)
+        int request = ++_playRequest;
+        string href = JsonSerializer.Serialize(item.Href);
+        string name = JsonSerializer.Serialize(item.Name.Trim());
+        (await RunAsync("go(" + href + ")"))?.Dispose();
+        for (int attempt = 0; attempt < PlayAttempts; attempt++)
         {
-            await Task.Delay(500);
-            using JsonDocument? clicked = await RunAsync("playPage()");
+            await Task.Delay(PlayAttemptDelay);
+            if (request != _playRequest)
+                return;
+            string settled = attempt >= SettledAttempt ? "true" : "false";
+            using JsonDocument? clicked = await RunAsync("playPage(" + href + "," + name + "," + settled + ")");
             if (clicked?.RootElement.ValueKind == JsonValueKind.True)
                 return;
         }
+        App.Logger.WriteLine(LOG_IDENT, $"The page for {item.Href} did not offer a play button in time");
     }
 
     public async Task<List<SpotifyItem>> OpenAsync(string href)
@@ -866,6 +904,7 @@ public sealed class SpotifyEngine
 
     public async Task PlayRowAsync(SpotifyItem item)
     {
+        _playRequest++;
         (await RunAsync("playRow(" + JsonSerializer.Serialize(item.Href) + ")"))?.Dispose();
     }
 
