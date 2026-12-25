@@ -8267,6 +8267,12 @@ Izinkan?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Antrean</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Acak</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ulangi</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit adalah ekstensi alfa untuk Voidstrap dan masih terus dikembangkan.</value>
   </data>

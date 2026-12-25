@@ -7960,6 +7960,12 @@ tillade det?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Kø</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Bland</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Gentag</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit er en alfaudvidelse til Voidstrap, og der arbejdes stadig på den.</value>
   </data>

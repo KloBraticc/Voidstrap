@@ -8266,6 +8266,12 @@ Sallitaanko?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Jono</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Satunnaistoisto</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Jatkuva toisto</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit on Voidstrapin alfavaiheen laajennus, ja sen parissa työskennellään yhä.</value>
   </data>

@@ -7960,6 +7960,12 @@ Rugsat beriň?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Nobat</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Garyşdyr</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Gaýtala</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit Voidstrap üçin alfa giňeltmesidir we onuň üstünde henizem işlenýär.</value>
   </data>

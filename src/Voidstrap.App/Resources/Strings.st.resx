@@ -7954,6 +7954,12 @@ E lumella?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Mola</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Tsoaka</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Pheta</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ke katoloso ya alpha ya Voidstrap mme e ntse e sebetswa.</value>
   </data>

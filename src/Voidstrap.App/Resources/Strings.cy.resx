@@ -7960,6 +7960,12 @@ Caniatáu iddo?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Ciw</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Cymysgu</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ailadrodd</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Mae Void Edit yn estyniad alffa ar gyfer Voidstrap ac mae gwaith yn dal i fynd rhagddo arno.</value>
   </data>

@@ -7961,6 +7961,12 @@ Vai atļaut?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Rinda</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Jaukt</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Atkārtot</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ir Voidstrap alfa paplašinājums, un pie tā joprojām tiek strādāts.</value>
   </data>

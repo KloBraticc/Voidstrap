@@ -7961,6 +7961,12 @@ Emera?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Umurongo</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Kuvanga</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Gusubiramo</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ni umugereka wa alpha wa Voidstrap kandi uracyakorwaho.</value>
   </data>

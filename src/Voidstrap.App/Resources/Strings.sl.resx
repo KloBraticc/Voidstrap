@@ -7961,6 +7961,12 @@ Dovoli?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Čakalna vrsta</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Naključno predvajanje</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ponavljanje</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit je alfa razširitev za Voidstrap, na kateri se še vedno dela.</value>
   </data>

@@ -7955,6 +7955,12 @@ Oggolow?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Saf</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Isku qas</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ku celi</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit waa kordhin alfa ah oo loogu talagalay Voidstrap, weli waa la shaqaynayaa.</value>
   </data>

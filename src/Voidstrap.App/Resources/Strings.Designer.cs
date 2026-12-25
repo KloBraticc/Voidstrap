@@ -8590,6 +8590,8 @@ namespace Voidstrap.Resources {
         public static string Accounts_Vault_Wrong => ResourceManager.GetString("Accounts.Vault.Wrong", resourceCulture);
         public static string Ui_Spotify_ShowInTopBar => ResourceManager.GetString("Ui.Spotify.ShowInTopBar", resourceCulture);
         public static string Ui_Spotify_Queue => ResourceManager.GetString("Ui.Spotify.Queue", resourceCulture);
+        public static string Ui_Spotify_Shuffle => ResourceManager.GetString("Ui.Spotify.Shuffle", resourceCulture);
+        public static string Ui_Spotify_Repeat => ResourceManager.GetString("Ui.Spotify.Repeat", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Title => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Title", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Description => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Description", resourceCulture);
         public static string Menu_Mods_Managed_ImportZip => ResourceManager.GetString("Menu.Mods.Managed.ImportZip", resourceCulture);

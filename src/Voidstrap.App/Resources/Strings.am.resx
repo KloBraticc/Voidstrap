@@ -7960,6 +7960,12 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>ወረፋ</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>በውዝ</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>ድገም</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ለVoidstrap የአልፋ ቅጥያ ነው፣ እና አሁንም እየተሰራበት ነው።</value>
   </data>

@@ -7961,6 +7961,12 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>કતાર</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>શફલ</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>પુનરાવર્તન</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit એ Voidstrap માટેનું આલ્ફા એક્સ્ટેન્શન છે અને તેના પર હજી કામ ચાલી રહ્યું છે.</value>
   </data>

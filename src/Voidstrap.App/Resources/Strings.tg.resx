@@ -7960,6 +7960,12 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Навбат</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Омехта</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Такрор</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit васеъкунандаи алфа барои Voidstrap аст ва кор дар он ҳоло идома дорад.</value>
   </data>

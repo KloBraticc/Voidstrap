@@ -8265,6 +8265,12 @@ Autoriser ?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>File d'attente</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Lecture aléatoire</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Répéter</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit est une extension alpha pour Voidstrap et son développement se poursuit.</value>
   </data>

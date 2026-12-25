@@ -8266,6 +8266,12 @@ Povolit?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Fronta</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Náhodné přehrávání</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Opakování</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit je alfa rozšíření pro Voidstrap a stále se na něm pracuje.</value>
   </data>

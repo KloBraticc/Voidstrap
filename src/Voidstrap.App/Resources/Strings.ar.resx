@@ -8266,6 +8266,12 @@
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>قائمة الانتظار</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>تشغيل عشوائي</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit هو امتداد تجريبي (ألفا) لـ Voidstrap ولا يزال العمل عليه جاريًا.</value>
   </data>

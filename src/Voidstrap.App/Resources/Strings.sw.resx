@@ -7954,6 +7954,12 @@ Je, unairuhusu?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Foleni</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Changanya</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Rudia</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ni kiendelezi cha alfa cha Voidstrap na bado kinaendelea kufanyiwa kazi.</value>
   </data>

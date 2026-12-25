@@ -8267,6 +8267,12 @@ Leisti?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Eilė</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Maišyti</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Kartoti</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit yra alfa versijos Voidstrap plėtinys, ir jį vis dar tobuliname.</value>
   </data>

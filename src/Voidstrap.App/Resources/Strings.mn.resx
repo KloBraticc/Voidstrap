@@ -7961,6 +7961,12 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Дараалал</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Холих</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Давтах</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit нь Voidstrap-ын альфа өргөтгөл бөгөөд одоо ч хөгжүүлэлт нь үргэлжилж байна.</value>
   </data>

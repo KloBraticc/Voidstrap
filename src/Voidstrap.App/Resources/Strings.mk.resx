@@ -7961,6 +7961,12 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Редица</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Измешај</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Повтори</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit е алфа проширување за Voidstrap и работата на него сè уште продолжува.</value>
   </data>

@@ -7960,6 +7960,12 @@ Kas lubada?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Järjekord</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Juhuesitus</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Korda</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit on Voidstrapi alfaversioonis laiendus ja selle kallal töötatakse veel.</value>
   </data>

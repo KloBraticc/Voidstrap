@@ -8267,6 +8267,12 @@ Permiți?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Coadă</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Redare aleatorie</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Repetă</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit este o extensie alfa pentru Voidstrap și se lucrează în continuare la ea.</value>
   </data>

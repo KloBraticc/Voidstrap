@@ -8267,6 +8267,12 @@ Zezwolić?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Kolejka</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Losowe odtwarzanie</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Powtarzanie</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit to rozszerzenie Voidstrap w wersji alfa, nad którym wciąż trwają prace.</value>
   </data>

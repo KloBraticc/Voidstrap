@@ -7960,6 +7960,12 @@ Whakaaetia?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Tūtira</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Purei matapōkere</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Tāruarua</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>He toronga arepa a Void Edit mō Voidstrap, ā, kei te mahia tonutia.</value>
   </data>

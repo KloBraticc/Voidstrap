@@ -8267,6 +8267,12 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Очередь</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Случайный порядок</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit — это альфа-расширение для Voidstrap, работа над ним продолжается.</value>
   </data>

@@ -7961,6 +7961,12 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Ред</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Насумично</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Понављање</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit је алфа проширење за Voidstrap и на њему се још увек ради.</value>
   </data>

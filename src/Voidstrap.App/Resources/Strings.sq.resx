@@ -7961,6 +7961,12 @@ E lejon atë?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Radha</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Përziej</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Përsërit</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit është një shtesë alfa për Voidstrap dhe ende po punohet për të.</value>
   </data>

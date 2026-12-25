@@ -7961,6 +7961,12 @@ Voidstrap ар бир файлды орнотуудан мурун китепк�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Кезек</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Аралаштыруу</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Кайталоо</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit — Voidstrap үчүн альфа кеңейтүүсү, анын үстүндө иш дагы эле улантылууда.</value>
   </data>

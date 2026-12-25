@@ -7961,6 +7961,12 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Kju</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Ħallat</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Irrepeti</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit huwa estensjoni alfa għal Voidstrap u għadu qed jinħadem fuqu.</value>
   </data>

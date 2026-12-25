@@ -7961,6 +7961,12 @@ Ceadaigh é?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Scuaine</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Suaitheadh</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Athsheinm</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Is síneadh alfa do Voidstrap é Void Edit agus táthar fós ag obair air.</value>
   </data>

@@ -7961,6 +7961,12 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>ຄິວ</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>ຫຼິ້ນແບບສຸ່ມ</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>ຫຼິ້ນຊ້ຳ</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ເປັນສ່ວນຂະຫຍາຍລຸ້ນອັລຟາສຳລັບ Voidstrap ແລະ ຍັງຢູ່ໃນລະຫວ່າງການພັດທະນາ.</value>
   </data>

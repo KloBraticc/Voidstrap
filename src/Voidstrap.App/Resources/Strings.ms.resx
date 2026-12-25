@@ -8267,6 +8267,12 @@ Benarkan?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Baris gilir</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Rombak</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ulang</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ialah sambungan alfa untuk Voidstrap dan masih sedang diusahakan.</value>
   </data>

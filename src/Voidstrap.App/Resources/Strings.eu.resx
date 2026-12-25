@@ -7960,6 +7960,12 @@ Baimendu al duzu?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Ilara</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Ausazko erreprodukzioa</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Errepikatu</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit Voidstrap-erako alfa luzapen bat da, eta oraindik lanean ari gara harekin.</value>
   </data>
