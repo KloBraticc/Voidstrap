@@ -1166,7 +1166,15 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 
     private void MusicPlayerWindow()
     {
-        new MusicPlayer(_watcher).Show();
+        MusicPlayer? existing = Application.Current.Windows.OfType<MusicPlayer>().FirstOrDefault(window => window.IsVisible);
+        if (existing != null)
+        {
+            if (existing.WindowState == System.Windows.WindowState.Minimized)
+                existing.WindowState = System.Windows.WindowState.Normal;
+            existing.Activate();
+        }
+        else
+            new MusicPlayer(_watcher).Show();
     }
 
     private void DeleteIntegration()

@@ -304,10 +304,14 @@ public partial class MenuContainer : WpfUiWindow
             }
             if (command == "Music" && App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame)
             {
-                if (_activityWatcher != null)
+                if (_activityWatcher is { InGame: true })
                 {
                     SessionDock activeDock = EnsureSessionDock(_activityWatcher);
                     activeDock.RunCatalogKeybinding(command);
+                }
+                else if (_activityWatcher != null)
+                {
+                    ShowMusicPlayerWindow();
                 }
                 return;
             }
@@ -1103,7 +1107,7 @@ public partial class MenuContainer : WpfUiWindow
         ShowChildWindow(ref _serverInformationWindow, () => new ServerInformation(_watcher));
     }
 
-    private void ShowChildWindow<T>(ref T? window, Func<T> factory)
+    private void ShowChildWindow<T>(ref T? window, Func<T> factory, bool modal = true)
         where T : Window
     {
         if (_closed)
@@ -1117,8 +1121,10 @@ public partial class MenuContainer : WpfUiWindow
             }
             if (window.IsVisible)
                 window.Activate();
-            else
+            else if (modal)
                 window.ShowOwnedDialog();
+            else
+                window.Show();
         }
         catch (Exception ex)
         {
@@ -1127,6 +1133,21 @@ public partial class MenuContainer : WpfUiWindow
                 window.Closed -= ChildWindow_Closed;
             window = null;
         }
+    }
+
+    private void ShowMusicPlayerWindow()
+    {
+        if (_closed)
+            return;
+        if (_musicPlayerWindow == null)
+        {
+            _musicPlayerWindow = Application.Current?.Windows.OfType<MusicPlayer>().FirstOrDefault(window => window.IsVisible);
+            if (_musicPlayerWindow != null)
+                _musicPlayerWindow.Closed += ChildWindow_Closed;
+        }
+        if (_musicPlayerWindow is { IsVisible: true, WindowState: System.Windows.WindowState.Minimized })
+            _musicPlayerWindow.WindowState = System.Windows.WindowState.Normal;
+        ShowChildWindow(ref _musicPlayerWindow, () => new MusicPlayer(), modal: false);
     }
 
     private async Task<ServerInfo?> FetchClosestServerAsync(long placeId, CancellationToken token)
@@ -2438,7 +2459,7 @@ public partial class MenuContainer : WpfUiWindow
     {
         if (_activityWatcher == null)
             return;
-        ShowChildWindow(ref _musicPlayerWindow, () => new MusicPlayer());
+        ShowMusicPlayerWindow();
     }
 
     private void OutputConsoleMenuItem_Click(object sender, RoutedEventArgs e)
