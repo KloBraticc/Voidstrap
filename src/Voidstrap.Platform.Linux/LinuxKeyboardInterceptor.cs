@@ -27,12 +27,16 @@ public enum LinuxInputAccessState
 public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 {
 	public const string VirtualDeviceName = "Voidstrap Snap Tap";
+	public const int KeyCodeCount = 0x300;
+	private const string PointerDeviceName = VirtualDeviceName + " Pointer";
 
 	private const int EventSize = 24;
-	private const int KeyBitmapBytes = 96;
-	private const int MaxKeyCode = 248;
+	private const int MaxBatch = 64;
+	private const int KeyBitmapBytes = KeyCodeCount / 8;
 	private const ushort EvSyn = 0;
 	private const ushort EvKey = 1;
+	private const ushort EvRelative = 2;
+	private const ushort EvAbsolute = 3;
 	private const ushort EvLed = 0x11;
 	private const ushort SynReport = 0;
 	private const ushort SynDropped = 3;
@@ -58,18 +62,22 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 	private static readonly nuint EviocGetKeyState = HostSystem.IsFreeBSD ? 0x40604518U : 0x80604518U;
 	private static readonly nuint EviocGetKeyBits = HostSystem.IsFreeBSD ? 0x40604521U : 0x80604521U;
 	private static readonly nuint EviocGetEventBits = HostSystem.IsFreeBSD ? 0x40044520U : 0x80044520U;
-	private const int EvRelative = 2;
-	private const int EvAbsolute = 3;
+	private static readonly nuint EviocGetAbsoluteBits = HostSystem.IsFreeBSD ? 0x40084523U : 0x80084523U;
+	private const ulong AbsolutePointerBits = 0b11;
 	private const int ButtonLeft = 0x110;
+	private const int RelativeCount = 16;
 	private static readonly nuint EviocGetName = HostSystem.IsFreeBSD ? 0x41004506U : 0x81004506U;
 	private static readonly nuint UiSetEventBit = HostSystem.IsFreeBSD ? 0x20045564U : 0x40045564U;
 	private static readonly nuint UiSetKeyBit = HostSystem.IsFreeBSD ? 0x20045565U : 0x40045565U;
+	private static readonly nuint UiSetRelativeBit = HostSystem.IsFreeBSD ? 0x20045566U : 0x40045566U;
 	private static readonly nuint UiSetLedBit = HostSystem.IsFreeBSD ? 0x20045569U : 0x40045569U;
 	private static readonly nuint UiDeviceSetup = HostSystem.IsFreeBSD ? 0x805c5503U : 0x405c5503U;
 	private static readonly nuint UiDeviceCreate = HostSystem.IsFreeBSD ? 0x20005501U : 0x5501U;
 	private static readonly nuint UiDeviceDestroy = HostSystem.IsFreeBSD ? 0x20005502U : 0x5502U;
 
 	private static readonly ushort[] KeyboardProbeKeys = [30, 31, 32, 17, 44, 57, 28];
+	private static readonly (int First, int Last)[] KeyRanges = [(1, 0xFF), (0x160, 0x21F), (0x230, 0x2BF)];
+	private static readonly (int First, int Last)[] ButtonRanges = [(0x110, 0x117)];
 
 	private readonly ILinuxKeyRouter _router;
 	private readonly Action<string>? _log;
@@ -77,7 +85,8 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 	private readonly Dictionary<string, Device> _devices = new(StringComparer.Ordinal);
 	private readonly List<LinuxKeyEvent> _routed = new(16);
 	private readonly List<LinuxKeyEvent> _pending = new(32);
-	private readonly bool[] _emitted = new bool[MaxKeyCode + 1];
+	private readonly List<(ushort Type, ushort Code, int Value)> _pointerPending = new(8);
+	private readonly bool[] _emitted = new bool[KeyCodeCount];
 	private readonly byte[] _eventBuffer = new byte[EventSize * 64];
 	private readonly byte[] _ledBuffer = new byte[EventSize * 16];
 	private readonly Dictionary<string, DateTime> _ignoredNodes = new(StringComparer.Ordinal);
@@ -90,6 +99,7 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 	private int _wakeRead = -1;
 	private int _wakeWrite = -1;
 	private int _uinput = -1;
+	private int _pointer = -1;
 	private int _lockFile = -1;
 	private bool _grabbed;
 	private bool _focused;
@@ -110,7 +120,8 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 		public string Name { get; }
 		public int Descriptor { get; }
 		public bool Writable { get; init; }
-		public bool[] Down { get; } = new bool[MaxKeyCode + 1];
+		public bool Grabbed { get; set; }
+		public bool[] Down { get; } = new bool[KeyCodeCount];
 	}
 
 	public LinuxKeyboardInterceptor(ILinuxKeyRouter router, Action<string>? log = null, Func<string, bool>? deviceFilter = null)
@@ -151,7 +162,7 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 				}
 				try
 				{
-					if (IsKeyboard(descriptor) && ReadName(descriptor) != VirtualDeviceName)
+					if (IsKeyboard(descriptor, out _) && !IsOwnDevice(ReadName(descriptor)))
 						anyKeyboard = true;
 				}
 				finally
@@ -217,7 +228,10 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 			return;
 		Wake();
 		if (!thread.Join(2000))
+		{
 			Log("Snap Tap input thread did not stop in time");
+			return;
+		}
 		if (focusThread != null && !focusThread.Join(2000))
 			Log("Snap Tap focus watcher did not stop in time");
 		CloseDescriptor(ref _wakeRead);
@@ -271,36 +285,52 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 
 	private bool CreateVirtualKeyboard()
 	{
-		_uinput = open(UinputPath(), OpenReadWrite | OpenNonBlocking | OpenCloseOnExec, 0);
-		if (_uinput < 0)
+		_uinput = CreateVirtualDevice(VirtualDeviceName, 0x5354, KeyRanges, pointer: false);
+		return _uinput >= 0;
+	}
+
+	private int CreateVirtualDevice(string name, ushort product, (int First, int Last)[] keys, bool pointer)
+	{
+		int descriptor = open(UinputPath(), OpenReadWrite | OpenNonBlocking | OpenCloseOnExec, 0);
+		if (descriptor < 0)
 		{
 			Log("Snap Tap cannot open /dev/uinput, error " + Marshal.GetLastPInvokeError().ToString(CultureInfo.InvariantCulture));
-			return false;
+			return -1;
 		}
-		_ = ioctl(_uinput, UiSetEventBit, EvKey);
-		_ = ioctl(_uinput, UiSetEventBit, EvSyn);
-		_ = ioctl(_uinput, UiSetEventBit, EvLed);
-		for (int code = 1; code <= MaxKeyCode; code++)
-			_ = ioctl(_uinput, UiSetKeyBit, code);
-		for (int led = 0; led < LedCount; led++)
-			_ = ioctl(_uinput, UiSetLedBit, led);
+		_ = ioctl(descriptor, UiSetEventBit, EvKey);
+		_ = ioctl(descriptor, UiSetEventBit, EvSyn);
+		foreach ((int first, int last) in keys)
+		{
+			for (int code = first; code <= last; code++)
+				_ = ioctl(descriptor, UiSetKeyBit, code);
+		}
+		if (pointer)
+		{
+			_ = ioctl(descriptor, UiSetEventBit, EvRelative);
+			for (int axis = 0; axis < RelativeCount; axis++)
+				_ = ioctl(descriptor, UiSetRelativeBit, axis);
+		}
+		else
+		{
+			_ = ioctl(descriptor, UiSetEventBit, EvLed);
+			for (int led = 0; led < LedCount; led++)
+				_ = ioctl(descriptor, UiSetLedBit, led);
+		}
 
 		byte* setup = stackalloc byte[92];
 		new Span<byte>(setup, 92).Clear();
 		*(ushort*)setup = 0x06;
 		*(ushort*)(setup + 2) = 0x5654;
-		*(ushort*)(setup + 4) = 0x5354;
+		*(ushort*)(setup + 4) = product;
 		*(ushort*)(setup + 6) = 1;
-		byte[] name = Encoding.ASCII.GetBytes(VirtualDeviceName);
-		for (int index = 0; index < name.Length && index < 79; index++)
-			setup[8 + index] = name[index];
-		if (ioctl(_uinput, UiDeviceSetup, setup) < 0 || ioctl(_uinput, UiDeviceCreate, 0) < 0)
+		Encoding.ASCII.GetBytes(name, new Span<byte>(setup + 8, 79));
+		if (ioctl(descriptor, UiDeviceSetup, setup) < 0 || ioctl(descriptor, UiDeviceCreate, 0) < 0)
 		{
-			Log("Snap Tap could not create its virtual keyboard, error " + Marshal.GetLastPInvokeError().ToString(CultureInfo.InvariantCulture));
-			CloseDescriptor(ref _uinput);
-			return false;
+			Log("Snap Tap could not create " + name + ", error " + Marshal.GetLastPInvokeError().ToString(CultureInfo.InvariantCulture));
+			_ = close(descriptor);
+			return -1;
 		}
-		return true;
+		return descriptor;
 	}
 
 	private void WatchFocus()
@@ -398,7 +428,8 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 		int grabbed = 0;
 		foreach (Device device in _devices.Values)
 		{
-			if (ioctl(device.Descriptor, EviocGrab, grab ? 1 : 0) == 0)
+			device.Grabbed = ioctl(device.Descriptor, EviocGrab, grab ? 1 : 0) == 0 && grab;
+			if (device.Grabbed)
 				grabbed++;
 			if (grab)
 				DiscardPending(device);
@@ -474,7 +505,15 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 			if (descriptor < 0)
 				continue;
 			string name = ReadName(descriptor);
-			if (name == VirtualDeviceName || !IsKeyboard(descriptor) || !_deviceFilter(name))
+			if (IsOwnDevice(name) || !IsKeyboard(descriptor, out bool pointer) || !_deviceFilter(name))
+			{
+				_ = close(descriptor);
+				_ignoredNodes[path] = stamp;
+				continue;
+			}
+			if (pointer && _pointer < 0)
+				_pointer = CreateVirtualDevice(PointerDeviceName, 0x5355, ButtonRanges, pointer: true);
+			if (pointer && _pointer < 0)
 			{
 				_ = close(descriptor);
 				_ignoredNodes[path] = stamp;
@@ -483,21 +522,26 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 			_ignoredNodes.Remove(path);
 			Device device = new(path, name, descriptor) { Writable = writable };
 			_devices[path] = device;
-			if (_grabbed)
-			{
-				if (PhysicalKeysIdle(device))
-				{
-					_ = ioctl(descriptor, EviocGrab, 1);
-					DiscardPending(device);
-				}
-			}
 			Log("Snap Tap watching keyboard " + name);
 		}
 
 		foreach (string path in _devices.Keys.Where(path => !present.Contains(path)).ToList())
 			RemoveDevice(path);
+		if (_grabbed)
+			GrabNewDevices();
 		foreach (string path in _ignoredNodes.Keys.Where(path => !present.Contains(path)).ToList())
 			_ignoredNodes.Remove(path);
+	}
+
+	private void GrabNewDevices()
+	{
+		foreach (Device device in _devices.Values)
+		{
+			if (device.Grabbed || !PhysicalKeysIdle(device) || ioctl(device.Descriptor, EviocGrab, 1) != 0)
+				continue;
+			device.Grabbed = true;
+			DiscardPending(device);
+		}
 	}
 
 	private void RemoveDevice(string path)
@@ -505,6 +549,8 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 		if (!_devices.Remove(path, out Device? device))
 			return;
 		_ = close(device.Descriptor);
+		if (device.Grabbed)
+			Resynchronize();
 		Log("Snap Tap stopped watching keyboard " + device.Name);
 	}
 
@@ -524,7 +570,7 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 			}
 			if (read == 0)
 				return;
-			if (!_grabbed)
+			if (!device.Grabbed)
 			{
 				if (read < _eventBuffer.Length)
 					return;
@@ -536,15 +582,20 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 				ushort type = BitConverter.ToUInt16(_eventBuffer, offset + 16);
 				ushort code = BitConverter.ToUInt16(_eventBuffer, offset + 18);
 				int value = BitConverter.ToInt32(_eventBuffer, offset + 20);
-				if (type == EvKey && code <= MaxKeyCode)
+				if (type == EvKey && code < KeyCodeCount)
 				{
 					if (value == 1)
 						device.Down[code] = true;
 					else if (value == 0)
 						device.Down[code] = false;
-					_routed.Clear();
-					_router.Route(new LinuxKeyEvent(code, value), _focused, _routed);
-					_pending.AddRange(_routed);
+					if (IsButton(code))
+						_pointerPending.Add((type, code, value));
+					else
+						RouteKey(code, value);
+				}
+				else if (type == EvRelative)
+				{
+					_pointerPending.Add((type, code, value));
 				}
 				else if (type == EvSyn && code == SynReport)
 				{
@@ -552,10 +603,8 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 				}
 				else if (type == EvSyn && code == SynDropped)
 				{
-					_pending.Clear();
-					ReleaseEmitted();
-					_router.Reset();
-					SyncKeyState(device);
+					Resynchronize();
+					break;
 				}
 			}
 			if (read < _eventBuffer.Length)
@@ -563,40 +612,92 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 		}
 	}
 
+	private void RouteKey(ushort code, int value)
+	{
+		_routed.Clear();
+		_router.Route(new LinuxKeyEvent(code, value), _focused, _routed);
+		_pending.AddRange(_routed);
+	}
+
+	private void Resynchronize()
+	{
+		_pending.Clear();
+		_pointerPending.Clear();
+		ReleaseEmitted();
+		_router.Reset();
+		foreach (Device device in _devices.Values)
+		{
+			if (!device.Grabbed)
+				continue;
+			SyncKeyState(device);
+			for (ushort code = 1; code < KeyCodeCount; code++)
+			{
+				if (device.Down[code] && !IsButton(code))
+					RouteKey(code, 1);
+			}
+		}
+		for (int code = ButtonRanges[0].First; code <= ButtonRanges[0].Last; code++)
+			_pointerPending.Add((EvKey, (ushort)code, _devices.Values.Any(device => device.Grabbed && device.Down[code]) ? 1 : 0));
+		Flush();
+	}
+
 	private void Flush()
 	{
+		FlushPointer();
 		if (_pending.Count == 0)
 			return;
-		int total = _pending.Count + 1;
-		byte* buffer = stackalloc byte[EventSize * Math.Min(total, 64)];
+		byte* buffer = stackalloc byte[EventSize * MaxBatch];
 		int written = 0;
 		foreach (LinuxKeyEvent key in _pending)
 		{
-			if (written == 63)
+			if (written == MaxBatch - 1)
 				break;
-			if (key.Code == 0 || key.Code > MaxKeyCode)
+			if (key.Code is 0 or >= KeyCodeCount)
 				continue;
-			if (key.Value == 1)
-				_emitted[key.Code] = true;
-			else if (key.Value == 0)
-				_emitted[key.Code] = false;
-			WriteEvent(buffer + written * EventSize, EvKey, key.Code, key.Value);
+			int value = key.Value == 2 && !_emitted[key.Code] ? 1 : key.Value;
+			_emitted[key.Code] = value != 0;
+			WriteEvent(buffer + written * EventSize, EvKey, key.Code, value);
 			written++;
 		}
 		_pending.Clear();
-		if (written == 0)
-			return;
-		WriteEvent(buffer + written * EventSize, EvSyn, SynReport, 0);
-		written++;
-		_ = LibcWrite(_uinput, buffer, (nuint)(written * EventSize));
+		Send(_uinput, buffer, written);
 	}
+
+	private void FlushPointer()
+	{
+		if (_pointerPending.Count == 0)
+			return;
+		byte* buffer = stackalloc byte[EventSize * MaxBatch];
+		int written = 0;
+		foreach ((ushort type, ushort code, int value) in _pointerPending)
+		{
+			if (written == MaxBatch - 1)
+				break;
+			WriteEvent(buffer + written * EventSize, type, code, value);
+			written++;
+		}
+		_pointerPending.Clear();
+		Send(_pointer, buffer, written);
+	}
+
+	private static void Send(int descriptor, byte* buffer, int count)
+	{
+		if (descriptor < 0 || count == 0)
+			return;
+		WriteEvent(buffer + count * EventSize, EvSyn, SynReport, 0);
+		_ = LibcWrite(descriptor, buffer, (nuint)((count + 1) * EventSize));
+	}
+
+	private static bool IsButton(ushort code) => code >= ButtonRanges[0].First && code <= ButtonRanges[0].Last;
+
+	private static bool IsOwnDevice(string name) => name.StartsWith(VirtualDeviceName, StringComparison.Ordinal);
 
 	private void ReleaseEmitted()
 	{
 		if (_uinput < 0)
 			return;
 		byte* buffer = stackalloc byte[EventSize * 2];
-		for (ushort code = 1; code <= MaxKeyCode; code++)
+		for (ushort code = 1; code < KeyCodeCount; code++)
 		{
 			if (!_emitted[code])
 				continue;
@@ -652,7 +753,7 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 	{
 		foreach (Device device in _devices.Values)
 		{
-			if (_grabbed ? !TrackedKeysIdle(device) : !PhysicalKeysIdle(device))
+			if (device.Grabbed ? !TrackedKeysIdle(device) : !_grabbed && !PhysicalKeysIdle(device))
 				return false;
 		}
 		return true;
@@ -683,7 +784,7 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 			Array.Clear(device.Down);
 			return;
 		}
-		for (int code = 0; code <= MaxKeyCode; code++)
+		for (int code = 0; code < KeyCodeCount; code++)
 			device.Down[code] = (state[code / 8] & (1 << (code % 8))) != 0;
 	}
 
@@ -718,6 +819,11 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 		{
 			_ = ioctl(_uinput, UiDeviceDestroy, 0);
 			CloseDescriptor(ref _uinput);
+		}
+		if (_pointer >= 0)
+		{
+			_ = ioctl(_pointer, UiDeviceDestroy, 0);
+			CloseDescriptor(ref _pointer);
 		}
 		CloseDescriptor(ref _lockFile);
 		Log("Snap Tap released the keyboard");
@@ -784,13 +890,14 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 	{
 		try
 		{
-			string capabilities = File.ReadAllText("/sys/class/input/" + Path.GetFileName(path) + "/device/capabilities/key").Trim();
-			string[] words = capabilities.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+			string folder = "/sys/class/input/" + Path.GetFileName(path) + "/device/capabilities/";
+			string[] words = File.ReadAllText(folder + "key").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
 			if (words.Length == 0)
 				return false;
 			ulong lowest = ulong.Parse(words[^1], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
-			string relative = File.ReadAllText("/sys/class/input/" + Path.GetFileName(path) + "/device/capabilities/rel").Trim();
-			return (lowest & (1UL << 30)) != 0 && (lowest & (1UL << 57)) != 0 && relative == "0";
+			return (lowest & (1UL << 30)) != 0
+				&& (lowest & (1UL << 57)) != 0
+				&& (File.ReadAllText(folder + "rel").Trim() == "0" || File.ReadAllText(folder + "led").Trim() != "0");
 		}
 		catch (Exception)
 		{
@@ -798,19 +905,22 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 		}
 	}
 
-	private static bool IsKeyboard(int descriptor)
+	private static bool IsKeyboard(int descriptor, out bool pointer)
 	{
+		pointer = false;
 		uint types = 0;
 		if (ioctl(descriptor, EviocGetEventBits, &types) < 0)
 			return false;
-		if ((types & (1u << EvRelative)) != 0 || (types & (1u << EvAbsolute)) != 0)
+		ulong absolute = 0;
+		if ((types & (1u << EvAbsolute)) != 0 && (ioctl(descriptor, EviocGetAbsoluteBits, &absolute) < 0 || (absolute & AbsolutePointerBits) != 0))
 			return false;
 
 		byte* bits = stackalloc byte[KeyBitmapBytes];
 		new Span<byte>(bits, KeyBitmapBytes).Clear();
 		if (ioctl(descriptor, EviocGetKeyBits, bits) < 0)
 			return false;
-		if ((bits[ButtonLeft / 8] & (1 << (ButtonLeft % 8))) != 0)
+		pointer = (types & (1u << EvRelative)) != 0 || (bits[ButtonLeft / 8] & (1 << (ButtonLeft % 8))) != 0;
+		if (pointer && (types & (1u << EvLed)) == 0)
 			return false;
 		foreach (ushort key in KeyboardProbeKeys)
 		{

@@ -252,6 +252,26 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
         GC.SuppressFinalize(this);
     }
 
+    public static ushort GetKeyCode(uint key)
+    {
+        nuint symbol = KeySym(key);
+        if (symbol == 0)
+            return 0;
+        try
+        {
+            nint display = XOpenDisplay(0);
+            if (display == 0)
+                return 0;
+            byte code = XKeysymToKeycode(display, symbol);
+            XCloseDisplay(display);
+            return code > 8 ? (ushort)(code - 8) : (ushort)0;
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return 0;
+        }
+    }
+
     private static nuint KeySym(uint key) => key switch
     {
         >= 0x41 and <= 0x5A => key + 32,
