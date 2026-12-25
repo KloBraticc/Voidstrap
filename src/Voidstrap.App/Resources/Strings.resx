@@ -7298,6 +7298,15 @@ Send that file to whoever is helping you. Personal details like your computer us
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Custom game icons</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Window title and icon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Controls</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Search for a Roblox game by name or Place ID, browse its subplaces, and assign a custom icon to overwrite that game's window icon.</value>
   </data>

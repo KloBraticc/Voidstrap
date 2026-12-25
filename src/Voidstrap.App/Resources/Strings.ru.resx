@@ -7538,6 +7538,15 @@ Voidstrap не смог записать в папку рабочего стол
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Пользовательские значки игр</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Заголовок и значок окна</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Управление</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Найдите игру Roblox по названию или ID места, просмотрите её подместа и назначьте собственный значок, который заменит значок окна этой игры.</value>
   </data>

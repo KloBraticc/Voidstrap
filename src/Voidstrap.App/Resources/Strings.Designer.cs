@@ -7648,6 +7648,9 @@ namespace Voidstrap.Resources {
         public static string Ui_Bootstrapper_DefaultWindowIconDescription => ResourceManager.GetString("Ui.Bootstrapper.DefaultWindowIconDescription", resourceCulture);
         public static string Ui_Bootstrapper_ChooseCustomIcon => ResourceManager.GetString("Ui.Bootstrapper.ChooseCustomIcon", resourceCulture);
         public static string Ui_Bootstrapper_CustomGameIcons => ResourceManager.GetString("Ui.Bootstrapper.CustomGameIcons", resourceCulture);
+        public static string Ui_Bootstrapper_Group_Display => ResourceManager.GetString("Ui.Bootstrapper.Group.Display", resourceCulture);
+        public static string Ui_Bootstrapper_Group_TitleAndIcon => ResourceManager.GetString("Ui.Bootstrapper.Group.TitleAndIcon", resourceCulture);
+        public static string Ui_Bootstrapper_Group_Controls => ResourceManager.GetString("Ui.Bootstrapper.Group.Controls", resourceCulture);
         public static string Ui_Bootstrapper_CustomGameIconsDescription => ResourceManager.GetString("Ui.Bootstrapper.CustomGameIconsDescription", resourceCulture);
         public static string Ui_Bootstrapper_SearchGameOrPlaceId => ResourceManager.GetString("Ui.Bootstrapper.SearchGameOrPlaceId", resourceCulture);
         public static string Ui_Bootstrapper_Subplaces => ResourceManager.GetString("Ui.Bootstrapper.Subplaces", resourceCulture);

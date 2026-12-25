@@ -7537,6 +7537,15 @@ Sende diese Datei an die Person, die dir hilft. Persönliche Daten wie dein Comp
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Eigene Spielsymbole</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Anzeige</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Fenstertitel und Symbol</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Steuerung</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Suche ein Roblox-Spiel nach Namen oder Place-ID, durchsuche seine Unterorte und weise ein eigenes Symbol zu, das das Fenstersymbol dieses Spiels überschreibt.</value>
   </data>

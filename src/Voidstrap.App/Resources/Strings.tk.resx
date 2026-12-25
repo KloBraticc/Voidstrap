@@ -7232,6 +7232,15 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Gameörite oýun nyşanlary</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Penjiräniň ady we nyşany</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Dolandyryş</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Ady ýa-da Place ID-si boýunça Roblox oýnuny gözläň, onuň ýerlerine göz aýlaň we şol oýnuň penjire nyşanynyň üstünden ýazmak üçin ýörite nyşan belläň.</value>
   </data>

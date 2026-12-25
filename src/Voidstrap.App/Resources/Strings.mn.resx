@@ -7232,6 +7232,15 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Тусгай тоглоомын дүрс</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Дэлгэц</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Цонхны гарчиг ба дүрс</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Удирдлага</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Roblox тоглоомыг нэрээр нь эсвэл газрын ID-аар нь хайж, дэд газруудыг нь үзэж, тухайн тоглоомын цонхны дүрсийг дарж бичихийн тулд тусгай дүрс тэмдэг оноож өгнө үү.</value>
   </data>

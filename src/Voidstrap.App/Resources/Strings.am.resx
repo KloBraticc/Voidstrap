@@ -7232,6 +7232,15 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>ብጁ የጨዋታ አዶዎች</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ማሳያ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>የመስኮት ርዕስ እና አዶ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>መቆጣጠሪያዎች</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>የ Roblox ጨዋታ በስም ወይም በቦታ መታወቂያ ይፈልጉ፣ ንዑስ ቦታዎቹን ያስሱ እና የጨዋታውን መስኮት አዶ ለመተካት ብጁ አዶ ይመድቡ።</value>
   </data>

@@ -7232,6 +7232,15 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>అనుకూల గేమ్ చిహ్నాలు</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>డిస్ప్లే</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>విండో శీర్షిక మరియు చిహ్నం</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>నియంత్రణలు</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>పేరు లేదా ప్లేస్ ID ద్వారా Roblox గేమ్ కోసం శోధించండి, దాని సబ్ప్లేస్లను బ్రౌజ్ చేయండి మరియు ఆ గేమ్ విండో చిహ్నాన్ని ఓవర్రైట్ చేయడానికి అనుకూల చిహ్నాన్ని కేటాయించండి.</value>
   </data>

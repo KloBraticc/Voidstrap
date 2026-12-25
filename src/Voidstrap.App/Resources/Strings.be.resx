@@ -7232,6 +7232,15 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Карыстальніцкія значкі гульні</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Загаловак і значок акна</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Кіраванне</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Шукайце гульню Roblox па назве або ідэнтыфікатары месца, праглядайце яе падмесцы і прызначце карыстальніцкі значок, каб перазапісаць значок акна гэтай гульні.</value>
   </data>

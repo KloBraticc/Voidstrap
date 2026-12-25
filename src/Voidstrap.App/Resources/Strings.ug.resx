@@ -7232,6 +7232,15 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>ئىختىيارى ئويۇن سىنبەلگىسى</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ئېكران</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>كۆزنەك ماۋزۇسى ۋە سىنبەلگىسى</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>كونترول</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ئىسىم ياكى ئورۇن كىملىكى ئارقىلىق Roblox ئويۇنىنى ئىزدەڭ ، ئۇنىڭ ئورۇنلىرىنى كۆرۈڭ ۋە بۇ ئويۇننىڭ كۆزنەك سىنبەلگىسىنى قاپلاش ئۈچۈن ئىختىيارى سىنبەلگە تەقسىم قىلىڭ.</value>
   </data>

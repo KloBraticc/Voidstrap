@@ -7537,6 +7537,15 @@ Skicka filen till den som hjälper dig. Personliga uppgifter som datorns använd
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Anpassade spelikoner</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Skärm</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Fönstertitel och ikon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Sök efter ett Roblox-spel med namn eller plats-ID, bläddra bland dess underplatser och tilldela en anpassad ikon som skriver över spelets fönsterikon.</value>
   </data>

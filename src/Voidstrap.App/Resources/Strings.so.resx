@@ -7226,6 +7226,15 @@ U dir faylkaas cid kasta oo ku caawinaysa. Faahfaahinta gaarka ah sida magaca is
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Astaamaha ciyaarta gaarka ah</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Shaashadda</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Ciwaanka iyo astaanta daaqadda</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontaroolada</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Ku raadi ciyaarta Roblox magac ahaan ama Aqoonsiga Goobta, baadh meelo-hoosaadkeeda, oo u qoondee summada caadiga ah si aad u qorto astaanta daaqadda ciyaarta.</value>
   </data>

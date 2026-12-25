@@ -29,6 +29,18 @@ public class BehaviourViewModel : NotifyPropertyChangedViewModel
 {
     public NetworkMtuViewModel Mtu { get; } = new();
 
+    private IntegrationsViewModel? _robloxIntegrations;
+
+    public IntegrationsViewModel? RobloxIntegrations
+    {
+        get => _robloxIntegrations;
+        set
+        {
+            _robloxIntegrations = value;
+            OnPropertyChanged(nameof(RobloxIntegrations));
+        }
+    }
+
     private GBSEditorViewModel? _controllerGlobalSettings;
 
     public GBSEditorViewModel ControllerGlobalSettings => _controllerGlobalSettings ??= new();

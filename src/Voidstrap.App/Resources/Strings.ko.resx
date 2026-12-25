@@ -7538,6 +7538,15 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>사용자 지정 게임 아이콘</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>화면</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>창 제목 및 아이콘</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>조작</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>이름이나 플레이스 ID로 Roblox 게임을 검색하고, 하위 플레이스를 찾아 해당 게임의 창 아이콘을 덮어쓸 사용자 지정 아이콘을 지정합니다.</value>
   </data>

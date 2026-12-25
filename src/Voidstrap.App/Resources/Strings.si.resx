@@ -7232,6 +7232,15 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>අභිරුචි ක්‍රීඩා අයිකන</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>තිරය</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>කවුළුවේ මාතෘකාව සහ නිරූපකය</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>පාලන</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>නම හෝ ස්ථාන හැඳුනුම්පත අනුව Roblox ක්‍රීඩාවක් සොයන්න, එහි උප ස්ථාන බ්‍රවුස් කරන්න, සහ එම ක්‍රීඩාවේ කවුළු නිරූපකය උඩින් ලිවීමට අභිරුචි නිරූපකයක් පවරන්න.</value>
   </data>

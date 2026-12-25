@@ -7538,6 +7538,15 @@ Trimite acest fișier persoanei care te ajută. Datele personale, cum ar fi nume
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Pictograme personalizate pentru jocuri</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ecran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Titlul și pictograma ferestrei</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Comenzi</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Caută un joc Roblox după nume sau ID-ul locului, răsfoiește sublocurile sale și atribuie o pictogramă personalizată pentru a înlocui pictograma ferestrei acelui joc.</value>
   </data>

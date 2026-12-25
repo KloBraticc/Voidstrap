@@ -7538,6 +7538,15 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>自定义游戏图标</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>窗口标题和图标</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>控制</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>按名称或场景 ID 搜索 Roblox 游戏，浏览其子场景，并指定自定义图标以覆盖该游戏的窗口图标。</value>
   </data>

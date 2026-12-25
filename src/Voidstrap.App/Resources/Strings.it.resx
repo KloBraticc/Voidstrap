@@ -7538,6 +7538,15 @@ Invia questo file a chi ti sta aiutando. I dati personali, come il nome utente d
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Icone di gioco personalizzate</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Schermo</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Titolo e icona della finestra</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Comandi</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Cerca un gioco Roblox per nome o ID luogo, esplora i suoi sottoluoghi e assegna un'icona personalizzata per sostituire l'icona della finestra di quel gioco.</value>
   </data>

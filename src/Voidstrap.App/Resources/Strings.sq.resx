@@ -7232,6 +7232,15 @@ Dërgojani atë skedar kujtdo që ju ndihmon. Të dhënat personale si emri i p�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Ikonat e personalizuara të lojës</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekrani</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Titulli dhe ikona e dritares</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontrollet</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Kërkoni për një lojë Roblox me emër ose ID Vendi, shfletoni nënvendet e saj dhe caktoni një ikonë të personalizuar për të mbishkruar ikonën e dritares së asaj loje.</value>
   </data>

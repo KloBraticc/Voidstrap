@@ -7538,6 +7538,15 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>自訂遊戲圖示</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>視窗標題與圖示</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>控制</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>以名稱或地點 ID 搜尋 Roblox 遊戲、瀏覽其子地點，並指定自訂圖示以覆寫該遊戲的視窗圖示。</value>
   </data>

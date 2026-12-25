@@ -7537,6 +7537,15 @@ Envoyez ce fichier à la personne qui vous aide. Les informations personnelles, 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Icônes de jeu personnalisées</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Affichage</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Titre et icône de la fenêtre</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Commandes</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Recherchez un jeu Roblox par nom ou identifiant de place, parcourez ses sous-places et attribuez une icône personnalisée pour remplacer l'icône de fenêtre de ce jeu.</value>
   </data>

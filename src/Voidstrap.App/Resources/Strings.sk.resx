@@ -7232,6 +7232,15 @@ Pošlite tento súbor tomu, kto vám pomáha. Osobné údaje, ako je používate
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Vlastné herné ikony</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Obrazovka</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Názov a ikona okna</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Ovládanie</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Vyhľadajte hru Roblox podľa názvu alebo ID miesta, prehliadajte jej podmiesta a priraďte vlastnú ikonu na prepísanie ikony okna tejto hry.</value>
   </data>

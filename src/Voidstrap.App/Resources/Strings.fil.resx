@@ -7537,6 +7537,15 @@ Ipadala mo ang file na iyon sa tumutulong sa iyo. Inalis dito ang mga personal n
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Mga custom na icon ng laro</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Pamagat at icon ng window</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Mga kontrol</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Maghanap ng laro sa Roblox gamit ang pangalan o Place ID, tingnan ang mga subplace nito, at magtakda ng custom na icon para palitan ang icon ng window ng larong iyon.</value>
   </data>

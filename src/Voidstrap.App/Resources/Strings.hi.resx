@@ -7232,6 +7232,15 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>कस्टम गेम आइकन</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>डिस्प्ले</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>विंडो का शीर्षक और आइकन</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>नियंत्रण</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>नाम या स्थान आईडी के आधार पर Roblox गेम खोजें, उसके उपस्थानों को ब्राउज़ करें, और उस गेम के विंडो आइकन को ओवरराइट करने के लिए एक कस्टम आइकन असाइन करें।</value>
   </data>

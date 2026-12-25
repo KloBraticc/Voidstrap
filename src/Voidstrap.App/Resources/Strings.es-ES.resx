@@ -7538,6 +7538,15 @@ Envía ese archivo a quien te esté ayudando. Se eliminaron de él los datos per
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Iconos personalizados de juegos</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Pantalla</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Título e icono de la ventana</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Controles</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Busca un juego de Roblox por nombre o ID de lugar, explora sus sublugares y asigna un icono personalizado para sobrescribir el icono de la ventana de ese juego.</value>
   </data>

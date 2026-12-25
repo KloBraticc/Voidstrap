@@ -7538,6 +7538,15 @@ Bu dosyayı size yardım eden kişiye gönderin. Bilgisayar kullanıcı adınız
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Özel oyun simgeleri</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Pencere başlığı ve simgesi</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Bir Roblox oyununu adına veya Mekan Kimliğine göre arayın, alt mekanlarına göz atın ve o oyunun pencere simgesinin üzerine yazmak için özel bir simge atayın.</value>
   </data>

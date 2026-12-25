@@ -7232,6 +7232,15 @@ Anfonwch y ffeil honno at bwy bynnag sy'n eich helpu. Cafodd manylion personol f
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Eiconau gêm personol</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Sgrin</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Teitl ac eicon y ffenestr</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Rheolyddion</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Chwiliwch am gêm Roblox yn ôl enw neu ID Lle, porwch ei his-fannau, a neilltuwch eicon wedi'i deilwra i drosysgrifo eicon ffenestr y gêm honno.</value>
   </data>

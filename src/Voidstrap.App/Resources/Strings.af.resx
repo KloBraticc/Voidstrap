@@ -7232,6 +7232,15 @@ Stuur daardie lêer aan wie ook al jou help. Persoonlike besonderhede soos jou r
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Pasgemaakte speletjie-ikone</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Skerm</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Venstertitel en ikoon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontroles</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Soek vir 'n Roblox-speletjie volgens naam of plek-ID, blaai deur sy subplekke en wys 'n pasgemaakte ikoon toe om daardie speletjie se vensterikoon te oorskryf.</value>
   </data>

@@ -7232,6 +7232,15 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Shaxsiy o'yin piktogrammalari</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Oyna sarlavhasi va belgisi</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Boshqaruv</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Roblox oʻyinini nomi yoki joy identifikatori boʻyicha qidiring, uning pastki joylarini koʻrib chiqing va oʻyin oynasi belgisini qayta yozish uchun maxsus belgi belgilang.</value>
   </data>

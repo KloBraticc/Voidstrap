@@ -7232,6 +7232,15 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>କଷ୍ଟମ୍ ଗେମ୍ ଆଇକନ୍ |</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ଡିସପ୍ଲେ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ୱିଣ୍ଡୋ ଶୀର୍ଷକ ଏବଂ ଆଇକନ୍</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>ନିୟନ୍ତ୍ରଣ</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ନାମ କିମ୍ବା ସ୍ଥାନ ID ଦ୍ୱାରା ଏକ Roblox ଖେଳ ପାଇଁ ସନ୍ଧାନ କରନ୍ତୁ, ଏହାର ଉପପ୍ଲେସ୍ ବ୍ରାଉଜ୍ କରନ୍ତୁ ଏବଂ ସେହି ଖେଳର ୱିଣ୍ଡୋ ଆଇକନ୍ ଉପରେ ନବଲିଖନ କରିବାକୁ ଏକ କଷ୍ଟମ୍ ଆଇକନ୍ ନ୍ୟସ୍ତ କରନ୍ତୁ |</value>
   </data>

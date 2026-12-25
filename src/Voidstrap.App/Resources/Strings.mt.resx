@@ -7232,6 +7232,15 @@ Ibgħat dak il-fajl lil min qed jgħinek. Dettalji personali bħall-isem tal-ute
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Ikoni tal-logħob apposta</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Skrin</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Titlu u ikona tat-tieqa</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontrolli</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Fittex għal logħba Roblox bl-isem jew l-ID tal-Post, ibbrawżja s-subpostijiet tagħha, u assenja ikona tad-dwana biex tikteb fuqha l-ikona tat-tieqa ta’ dik il-logħba.</value>
   </data>

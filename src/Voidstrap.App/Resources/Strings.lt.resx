@@ -7538,6 +7538,15 @@ Nusiųskite šį failą tam, kas jums padeda. Asmeniniai duomenys, pavyzdžiui, 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Pasirinktinės žaidimų piktogramos</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekranas</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Lango pavadinimas ir piktograma</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Valdymas</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Ieškokite Roblox žaidimo pagal pavadinimą arba vietos ID, naršykite jo antrines vietas ir priskirkite pasirinktinę piktogramą, kuri pakeis to žaidimo lango piktogramą.</value>
   </data>

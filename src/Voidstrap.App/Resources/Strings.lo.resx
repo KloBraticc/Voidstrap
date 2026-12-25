@@ -7232,6 +7232,15 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>ໄອຄອນເກມແບບກຳນົດເອງ</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ໜ້າຈໍ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ຫົວຂໍ້ ແລະ ໄອຄອນໜ້າຕ່າງ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>ການຄວບຄຸມ</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ຊອກຫາເກມ Roblox ຕາມຊື່ ຫຼື ID ສະຖານທີ່, ຄົ້ນຫາສະຖານທີ່ຍ່ອຍຂອງມັນ, ແລະກຳນົດໄອຄອນແບບກຳນົດເອງເພື່ອຂຽນທັບໄອຄອນໜ້າຕ່າງຂອງເກມນັ້ນ.</value>
   </data>

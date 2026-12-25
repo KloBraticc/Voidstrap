@@ -7232,6 +7232,15 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Sérsniðin leikjatákn</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Skjár</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Titill og tákn glugga</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Stýringar</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Leitaðu að Roblox leik eftir nafni eða staðauðkenni, skoðaðu undirstaði hans og úthlutaðu sérsniðnu tákni til að skrifa yfir gluggatákn leiksins.</value>
   </data>

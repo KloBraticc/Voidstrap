@@ -7538,6 +7538,15 @@
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>أيقونات ألعاب مخصصة</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>الشاشة</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>عنوان النافذة وأيقونتها</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>عناصر التحكم</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ابحث عن لعبة Roblox بالاسم أو معرف المكان، واستعرض الأماكن الفرعية الخاصة بها، وعيّن أيقونة مخصصة لاستبدال أيقونة نافذة تلك اللعبة.</value>
   </data>

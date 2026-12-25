@@ -7538,6 +7538,15 @@ Lähetä tiedosto sille, joka auttaa sinua. Henkilötiedot, kuten tietokoneesi k
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Mukautetut pelikuvakkeet</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Ikkunan otsikko ja kuvake</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Ohjaus</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Hae Roblox-peliä nimellä tai paikan tunnuksella, selaa sen alipaikkoja ja aseta mukautettu kuvake korvaamaan kyseisen pelin ikkunakuvake.</value>
   </data>

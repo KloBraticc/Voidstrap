@@ -7538,6 +7538,15 @@ Küldd el ezt a fájlt annak, aki segít neked. A személyes adatokat, például
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Egyéni játékikonok</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Kijelző</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Ablak címe és ikonja</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Irányítás</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Keress egy Roblox-játékot név vagy helyazonosító alapján, tallózd az alhelyeit, és állíts be egyéni ikont az adott játék ablakikonjának felülírásához.</value>
   </data>

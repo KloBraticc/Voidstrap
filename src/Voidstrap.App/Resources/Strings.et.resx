@@ -7232,6 +7232,15 @@ Saatke see fail sellele, kes teid aitab. Isikuandmed, nagu teie arvuti kasutajan
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Kohandatud mängu ikoonid</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekraan</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Akna pealkiri ja ikoon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Juhtimine</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Otsige Roblox mängu nime või koha ID järgi, sirvige selle alamkohti ja määrake kohandatud ikoon selle mängu aknaikooni ülekirjutamiseks.</value>
   </data>

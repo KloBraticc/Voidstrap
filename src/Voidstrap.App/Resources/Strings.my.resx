@@ -7232,6 +7232,15 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>စိတ်ကြိုက်ဂိမ်းအိုင်ကွန်များ</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>မျက်နှာပြင်</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ဝင်းဒိုးခေါင်းစဉ်နှင့် အိုင်ကွန်</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>ထိန်းချုပ်မှုများ</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Roblox ဂိမ်းကို အမည် သို့မဟုတ် နေရာ ID ဖြင့် ရှာဖွေပါ၊ ၎င်း၏ နေရာခွဲများကို ရှာဖွေပြီး ထိုဂိမ်း၏ ဝင်းဒိုးအိုင်ကွန်ကို ထပ်ရေးရန် စိတ်ကြိုက်အိုင်ကွန်တစ်ခု သတ်မှတ်ပေးပါ။</value>
   </data>

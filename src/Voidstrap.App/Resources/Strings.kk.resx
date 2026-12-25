@@ -7232,6 +7232,15 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Арнаулы ойын белгішелері</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Терезе тақырыбы мен белгішесі</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Басқару</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Roblox ойынын аты немесе Орын идентификаторы бойынша іздеңіз, оның ішкі орындарын шолыңыз және сол ойынның терезе белгішесін қайта жазу үшін реттелетін белгішені тағайындаңыз.</value>
   </data>

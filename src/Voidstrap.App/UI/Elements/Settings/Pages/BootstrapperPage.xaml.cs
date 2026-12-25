@@ -1,12 +1,8 @@
-﻿using System;
-using System.CodeDom.Compiler;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Markup;
+using System.Windows.Data;
 using Voidstrap.Integrations;
-using Voidstrap.Models;
+using Voidstrap.UI.Converters;
 using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
@@ -22,14 +18,40 @@ public partial class BehaviourPage : UiPage
     {
         base.DataContext = new BehaviourViewModel();
         InitializeComponent();
+        ShowOptionNames(DisplaySummary, DisplayOptions);
+        ShowOptionNames(TitleAndIconSummary, TitleAndIconOptions);
+        ShowOptionNames(ControlsSummary, ControlsOptions);
         _settingsRevision = App.Settings.Revision;
         base.Loaded += OnPageLoaded;
         base.Unloaded += OnPageUnloaded;
     }
 
+    private static void ShowOptionNames(TextBlock summary, Panel options)
+    {
+        MultiBinding names = new() { Converter = new OptionNamesConverter(), Mode = BindingMode.OneWay };
+        foreach (OptionControl option in EnumerateOptions(options))
+        {
+            names.Bindings.Add(new Binding(nameof(OptionControl.Header)) { Source = option });
+            names.Bindings.Add(new Binding(nameof(Visibility)) { Source = option });
+        }
+        summary.SetBinding(TextBlock.TextProperty, names);
+    }
+
+    private static IEnumerable<OptionControl> EnumerateOptions(Panel panel)
+    {
+        foreach (UIElement child in panel.Children)
+        {
+            if (child is OptionControl option)
+                yield return option;
+            else if (child is Panel nested)
+                foreach (OptionControl nestedOption in EnumerateOptions(nested))
+                    yield return nestedOption;
+        }
+    }
+
     public void CustomIntegrationSelection(object sender, SelectionChangedEventArgs e)
     {
-        if (RobloxIntegrations.DataContext is IntegrationsViewModel viewModel)
+        if (DataContext is BehaviourViewModel { RobloxIntegrations: { } viewModel })
         {
             viewModel.SelectedCustomIntegration = (CustomIntegration)((ListBox)sender).SelectedItem;
             viewModel.OnPropertyChanged("SelectedCustomIntegration");
@@ -56,10 +78,10 @@ public partial class BehaviourPage : UiPage
 
     private void OnPageLoaded(object sender, RoutedEventArgs e)
     {
-        ActivityWatcher? watcher = Watcher.Current?.ActivityWatcher;
-        RobloxIntegrations.DataContext = new IntegrationsViewModel(watcher ?? new ActivityWatcher(), watcher == null);
         if (base.DataContext is BehaviourViewModel behaviourViewModel)
         {
+            ActivityWatcher? watcher = Watcher.Current?.ActivityWatcher;
+            behaviourViewModel.RobloxIntegrations = new IntegrationsViewModel(watcher ?? new ActivityWatcher(), watcher == null);
             if (App.Settings.Revision != _settingsRevision)
             {
                 behaviourViewModel.OnPropertyChanged(string.Empty);
@@ -75,11 +97,13 @@ public partial class BehaviourPage : UiPage
 
     private void OnPageUnloaded(object sender, RoutedEventArgs e)
     {
-        (RobloxIntegrations.DataContext as IDisposable)?.Dispose();
-        RobloxIntegrations.DataContext = null;
         _settingsRevision = App.Settings.Revision;
         if (base.DataContext is BehaviourViewModel behaviourViewModel)
+        {
+            behaviourViewModel.RobloxIntegrations?.Dispose();
+            behaviourViewModel.RobloxIntegrations = null;
             behaviourViewModel.Mtu.RefreshCommand.Cancel();
+        }
     }
 
     private void OpenAdvancedMatchmaker_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(AdvancedMatchmakerPage));

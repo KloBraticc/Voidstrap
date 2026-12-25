@@ -7226,6 +7226,15 @@ Alefaso any amin'izay manampy anao io rakitra io. Ny antsipirian'ny tena manokan
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Kisary lalao mahazatra</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Efijery</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Lohateny sy kisary varavarankely</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Fanaraha-maso</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Mitadiava lalao Roblox amin'ny anarana na Place ID, tsidiho ny toerana misy azy, ary manendre kisary manokana hanoratana ny kisary fikandrana an'io lalao io.</value>
   </data>

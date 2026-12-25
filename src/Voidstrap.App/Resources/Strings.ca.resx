@@ -7232,6 +7232,15 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Icones de joc personalitzades</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Pantalla</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Títol i icona de la finestra</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Controls</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Cerqueu un joc Roblox per nom o identificador de lloc, navegueu pels seus subllocs i assigneu una icona personalitzada per sobreescriure la icona de la finestra del joc.</value>
   </data>

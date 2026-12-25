@@ -7232,6 +7232,15 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>ಕಸ್ಟಮ್ ಆಟದ ಐಕಾನ್ಗಳು</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ಪರದೆ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ವಿಂಡೋ ಶೀರ್ಷಿಕೆ ಮತ್ತು ಐಕಾನ್</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>ನಿಯಂತ್ರಣಗಳು</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ಹೆಸರು ಅಥವಾ ಸ್ಥಳ ID ಮೂಲಕ Roblox ಆಟಕ್ಕಾಗಿ ಹುಡುಕಿ, ಅದರ ಉಪಸ್ಥಳಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ ಮತ್ತು ಆ ಆಟದ ವಿಂಡೋ ಐಕಾನ್ ಅನ್ನು ಓವರ್ರೈಟ್ ಮಾಡಲು ಕಸ್ಟಮ್ ಐಕಾನ್ ಅನ್ನು ನಿಯೋಜಿಸಿ.</value>
   </data>

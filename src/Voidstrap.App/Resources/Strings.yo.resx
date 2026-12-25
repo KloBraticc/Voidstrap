@@ -7226,6 +7226,15 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Aṣa game aami</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Iboju</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Akọle ati aami window</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Awọn iṣakoso</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Ṣewadii fun ere Roblox nipasẹ orukọ tabi ID Ibi, ṣawari awọn aaye abẹlẹ rẹ, ki o si fi aami aṣa kan si lati kọ aami window ere yẹn.</value>
   </data>

@@ -7226,6 +7226,15 @@ Tuma faili hiyo kwa yeyote anayekusaidia. Maelezo ya kibinafsi kama jina la mtum
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Aikoni za mchezo maalum</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Skrini</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Kichwa na aikoni ya dirisha</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Vidhibiti</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Tafuta mchezo wa Roblox kwa jina au Kitambulisho cha Mahali, vinjari sehemu zake ndogo, na uweke aikoni maalum ili kubatilisha aikoni ya dirisha la mchezo huo.</value>
   </data>

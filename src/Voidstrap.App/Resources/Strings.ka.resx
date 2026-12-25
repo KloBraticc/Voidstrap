@@ -7232,6 +7232,15 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>მორგებული თამაშის ხატები</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ეკრანი</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ფანჯრის სათაური და ხატულა</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>მართვა</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>მოძებნეთ Roblox თამაში სახელით ან ადგილის ID-ით, დაათვალიერეთ მისი ქვეადგილები და მიანიჭეთ მორგებული ხატულა ამ თამაშის ფანჯრის ხატის გადასაწერად.</value>
   </data>

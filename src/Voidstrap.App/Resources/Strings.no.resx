@@ -7232,6 +7232,15 @@ Send den filen til den som hjelper deg. Personlige detaljer som datamaskinens br
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Egendefinerte spillikoner</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Skjerm</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Vindustittel og ikon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Søk etter et Roblox-spill etter navn eller steds-ID, bla gjennom underplasseringene og tilordne et tilpasset ikon for å overskrive spillets vinduikon.</value>
   </data>

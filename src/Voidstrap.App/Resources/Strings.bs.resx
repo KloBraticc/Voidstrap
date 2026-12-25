@@ -7232,6 +7232,15 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Prilagođene ikone igara</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Naslov i ikona prozora</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontrole</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Potražite Roblox igru po imenu ili ID-u mjesta, pregledajte njena podmjesta i dodijelite prilagođenu ikonu za prepisivanje ikone prozora te igre.</value>
   </data>

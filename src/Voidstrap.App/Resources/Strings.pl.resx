@@ -7538,6 +7538,15 @@ Wyślij ten plik osobie, która Ci pomaga. Dane osobowe, takie jak nazwa użytko
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Własne ikony gier</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Tytuł i ikona okna</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Sterowanie</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Wyszukaj grę Roblox według nazwy lub identyfikatora miejsca, przeglądaj jej podmiejsca i przypisz własną ikonę, aby zastąpić ikonę okna tej gry.</value>
   </data>

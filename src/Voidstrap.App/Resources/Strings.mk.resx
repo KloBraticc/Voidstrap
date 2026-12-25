@@ -7232,6 +7232,15 @@ Voidstrap не можеше да запише во папката на рабо�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Прилагодени икони за игри</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Екран</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Наслов и икона на прозорецот</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Контроли</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Пребарајте игра Roblox по име или ID на место, прелистајте ги нејзините подместа и доделете приспособена икона за презапишување на иконата на прозорецот на таа игра.</value>
   </data>

@@ -7232,6 +7232,15 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>د دودیز لوبې عکسونه</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>سکرین</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>د کړکۍ سرلیک او نښه</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>کنټرولونه</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>د Roblox لوبې د نوم یا ځای ID په واسطه وپلټئ، د هغې فرعي ځایونه وپلټئ، او د لوبې کړکۍ آیکون د بیا لیکلو لپاره دودیز آئیکون وټاکئ.</value>
   </data>

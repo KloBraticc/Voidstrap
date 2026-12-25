@@ -7538,6 +7538,15 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Власні піктограми ігор</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Екран</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Заголовок і піктограма вікна</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Керування</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Знайдіть гру Roblox за назвою або ID місця, перегляньте її підмісця та призначте власну піктограму, щоб замінити піктограму вікна цієї гри.</value>
   </data>

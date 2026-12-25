@@ -7232,6 +7232,15 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>حسب ضرورت گیم آئیکنز</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ڈسپلے</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ونڈو کا عنوان اور آئیکن</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>کنٹرولز</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Roblox گیم کو نام یا پلیس آئی ڈی سے تلاش کریں، اس کے ذیلی مقامات کو براؤز کریں، اور اس گیم کے ونڈو آئیکن کو اوور رائٹ کرنے کے لیے ایک حسب ضرورت آئیکن تفویض کریں۔</value>
   </data>

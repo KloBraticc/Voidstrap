@@ -7538,6 +7538,15 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Biểu tượng trò chơi tùy chỉnh</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Màn hình</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Tiêu đề và biểu tượng cửa sổ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Điều khiển</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Tìm kiếm trò chơi Roblox theo tên hoặc Place ID, duyệt các địa điểm phụ và gán biểu tượng tùy chỉnh để ghi đè biểu tượng cửa sổ của trò chơi đó.</value>
   </data>

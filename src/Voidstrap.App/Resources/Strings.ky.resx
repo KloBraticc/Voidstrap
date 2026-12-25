@@ -7232,6 +7232,15 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Ыңгайлаштырылган оюн сүрөтчөлөрү</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Терезенин аталышы жана сөлөкөтү</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Башкаруу</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Roblox оюнун аты же Place ID боюнча издеңиз, анын ички жерлерин карап чыгыңыз жана ал оюндун терезе сөлөкөтүн үстүнө жазуу үчүн ыңгайлаштырылган сүрөтчө дайындаңыз.</value>
   </data>

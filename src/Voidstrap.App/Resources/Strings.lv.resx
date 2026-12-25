@@ -7232,6 +7232,15 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Pielāgotas spēļu ikonas</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekrāns</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Loga nosaukums un ikona</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Vadība</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Meklējiet Roblox spēli pēc nosaukuma vai vietas ID, pārlūkojiet tās apakšvietas un piešķiriet pielāgotu ikonu, lai pārrakstītu šīs spēles loga ikonu.</value>
   </data>

@@ -7231,6 +7231,15 @@ Tukua taua kōnae ki te tangata e awhina ana ia koe. Ko nga taipitopito whaiaro 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Tohu kēmu ritenga</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Mata</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Taitara me te ata matapihi</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Ngā whakahaere</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Rapua he keemu Roblox ma te ingoa, ma te Wahi ID ranei, tirotirohia ona waahi, ka tohua he ata ritenga hei tuhirua i te ata matapihi o taua keemu.</value>
   </data>

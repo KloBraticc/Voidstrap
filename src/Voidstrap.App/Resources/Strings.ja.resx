@@ -7538,6 +7538,15 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>カスタムゲームアイコン</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>画面</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ウィンドウのタイトルとアイコン</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>操作</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Robloxのゲームを名前またはプレースIDで検索し、サブプレースを参照して、そのゲームのウィンドウアイコンを上書きするカスタムアイコンを設定します。</value>
   </data>

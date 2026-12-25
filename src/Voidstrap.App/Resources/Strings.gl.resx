@@ -7232,6 +7232,15 @@ Envía ese ficheiro a quen te estea axudando. Os datos persoais como o nome de u
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Iconas de xogo personalizadas</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Pantalla</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Título e icona da xanela</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Controis</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Busca un xogo Roblox por nome ou ID de lugar, explora os seus sublugares e asigna unha icona personalizada para sobrescribir a icona da xanela dese xogo.</value>
   </data>

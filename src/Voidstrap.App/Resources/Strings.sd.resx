@@ -7232,6 +7232,15 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>حسب ضرورت راند شبیہیں</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ڊسپلي</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ونڊو جو عنوان ۽ آئڪن</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>ڪنٽرول</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>هڪ Roblox راند لاءِ ڳولا ڪريو نالي يا جاءِ جي ID سان، ان جي ذيلي جڳهن کي براؤز ڪريو، ۽ ان راند جي ونڊو آئڪن کي اوور رائٽ ڪرڻ لاءِ ڪسٽم آئڪن تفويض ڪريو.</value>
   </data>

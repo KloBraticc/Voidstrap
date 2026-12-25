@@ -7232,6 +7232,15 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>தனிப்பயன் விளையாட்டு சின்னங்கள்</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>திரை</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>சாளர தலைப்பு மற்றும் ஐகான்</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>கட்டுப்பாடுகள்</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>பெயர் அல்லது இட ஐடி மூலம் Roblox கேமைத் தேடவும், அதன் துணை இடங்களை உலாவவும், அந்த கேமின் சாளர ஐகானை மேலெழுத தனிப்பயன் ஐகானை ஒதுக்கவும்.</value>
   </data>

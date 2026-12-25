@@ -7232,6 +7232,15 @@ Həmin faylı sizə kömək edənə göndərin. Kompüterinizin istifadəçi ad�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Fərdi oyun nişanları</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Pəncərə başlığı və nişanı</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>İdarəetmə</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Roblox oyununu ad və ya Yer ID-si ilə axtarın, onun alt yerlərini gözdən keçirin və həmin oyunun pəncərə ikonasının üzərinə yazmaq üçün fərdi ikona təyin edin.</value>
   </data>

@@ -7232,6 +7232,15 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>কাস্টম গেম আইকন</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ডিসপ্লে</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>উইন্ডোর শিরোনাম ও আইকন</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>নিয়ন্ত্রণ</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>নাম বা প্লেস আইডি দ্বারা একটি Roblox গেমের জন্য অনুসন্ধান করুন, এর সাবপ্লেসগুলি ব্রাউজ করুন এবং সেই গেমের উইন্ডো আইকনটি ওভাররাইট করতে একটি কাস্টম আইকন বরাদ্দ করুন৷</value>
   </data>

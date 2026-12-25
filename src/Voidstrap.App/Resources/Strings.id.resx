@@ -7538,6 +7538,15 @@ Kirim file tersebut kepada orang yang membantu Anda. Data pribadi seperti nama p
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Ikon game kustom</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Tampilan</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Judul dan ikon jendela</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontrol</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Cari game Roblox berdasarkan nama atau Place ID, telusuri subplace miliknya, dan tetapkan ikon kustom untuk menimpa ikon jendela game tersebut.</value>
   </data>

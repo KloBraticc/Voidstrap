@@ -7232,6 +7232,15 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>ਕਸਟਮ ਗੇਮ ਆਈਕਨ</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ਡਿਸਪਲੇ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ਵਿੰਡੋ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਆਈਕਨ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>ਕੰਟਰੋਲ</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ਨਾਮ ਜਾਂ ਪਲੇਸ ਆਈਡੀ ਦੁਆਰਾ ਇੱਕ Roblox ਗੇਮ ਦੀ ਖੋਜ ਕਰੋ, ਇਸਦੇ ਉਪ-ਸਥਾਨਾਂ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਕਰੋ, ਅਤੇ ਉਸ ਗੇਮ ਦੇ ਵਿੰਡੋ ਆਈਕਨ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰਨ ਲਈ ਇੱਕ ਕਸਟਮ ਆਈਕਨ ਨਿਰਧਾਰਤ ਕਰੋ।</value>
   </data>

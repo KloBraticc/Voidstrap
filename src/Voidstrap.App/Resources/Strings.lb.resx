@@ -7232,6 +7232,15 @@ Schéckt dës Datei un wien Iech hëlleft. Perséinlech Detailer wéi Äre Compu
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Benotzerdefinéiert Spill Symboler</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ecran</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Fënstertitel an Ikon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Steierung</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Sich no engem Roblox Spill mam Numm oder Plaz ID, duerchsichen seng Ënnerplazen, an zougewisen eng personaliséiert Ikon fir dat Spillfensterikon ze iwwerschreiwen.</value>
   </data>

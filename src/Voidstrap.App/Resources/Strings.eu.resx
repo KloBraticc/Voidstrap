@@ -7232,6 +7232,15 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Joko pertsonalizatuen ikonoak</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Pantaila</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Leihoaren izenburua eta ikonoa</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kontrolak</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Bilatu Roblox joko bat izenaren edo leku IDaren arabera, arakatu haren azpitokiak eta esleitu ikono pertsonalizatu bat joko horren leihoaren ikonoa gainidazteko.</value>
   </data>

@@ -7232,6 +7232,15 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>अनुकूलन खेल आइकनहरू</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>डिस्प्ले</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>विन्डोको शीर्षक र आइकन</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>नियन्त्रणहरू</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>नाम वा प्लेस ID द्वारा Roblox खेल खोज्नुहोस्, यसको सबप्लेसहरू ब्राउज गर्नुहोस्, र त्यो खेलको सञ्झ्याल आइकन अधिलेखन गर्न अनुकूलन आइकन नियुक्त गर्नुहोस्।</value>
   </data>

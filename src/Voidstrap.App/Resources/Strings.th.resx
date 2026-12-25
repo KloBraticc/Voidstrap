@@ -7538,6 +7538,15 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>ไอคอนเกมแบบกำหนดเอง</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>หน้าจอ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ชื่อและไอคอนหน้าต่าง</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>การควบคุม</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ค้นหาเกม Roblox ด้วยชื่อหรือ Place ID ดูสถานที่ย่อยของเกม และกำหนดไอคอนแบบกำหนดเองเพื่อเขียนทับไอคอนหน้าต่างของเกมนั้น</value>
   </data>

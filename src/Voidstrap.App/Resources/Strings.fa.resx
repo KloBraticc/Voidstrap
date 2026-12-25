@@ -7538,6 +7538,15 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>نمادهای سفارشی بازی‌ها</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>نمایشگر</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>عنوان و نماد پنجره</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>کنترل‌ها</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>یک بازی Roblox را با نام یا شناسه مکان جستجو کنید، مکان‌های فرعی آن را مرور کنید و یک نماد سفارشی برای جایگزینی نماد پنجره آن بازی اختصاص دهید.</value>
   </data>

@@ -7232,6 +7232,15 @@
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Προσαρμοσμένα εικονίδια παιχνιδιού</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Οθόνη</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Τίτλος και εικονίδιο παραθύρου</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Χειρισμός</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Αναζητήστε ένα παιχνίδι Roblox με όνομα ή αναγνωριστικό μέρους, περιηγηθείτε στα δευτερεύοντα μέρη του και αντιστοιχίστε ένα προσαρμοσμένο εικονίδιο για να αντικαταστήσετε το εικονίδιο παραθύρου αυτού του παιχνιδιού.</value>
   </data>

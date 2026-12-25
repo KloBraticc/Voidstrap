@@ -7232,6 +7232,15 @@ Pošlji to datoteko tistemu, ki ti pomaga. Osebni podatki, kot so uporabniško i
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Ikone iger po meri</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Zaslon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Naslov in ikona okna</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Upravljanje</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Poiščite igro Roblox po imenu ali ID-ju mesta, brskajte po njenih podmestih in dodelite ikono po meri, da prepišete ikono okna te igre.</value>
   </data>

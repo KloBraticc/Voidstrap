@@ -7226,6 +7226,15 @@ Ziga faịlụ ahụ na onye ọ bụla na-enyere gị aka. E wepụrụ nkọwa
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Akara ngosi egwuregwu omenala</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ihuenyo</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Aha na akara ngosi mpio</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Njikwa</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Chọọ egwuregwu Roblox n'aha ma ọ bụ NJ Ebe, chọgharịa n'okpuru ebe ọ dị, ma kenye akara ngosi omenala iji degharịa akara ngosi mpio egwuregwu ahụ.</value>
   </data>

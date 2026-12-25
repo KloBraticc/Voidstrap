@@ -7226,6 +7226,15 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Litšoantšo tse ikhethileng tsa papali</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Skrini</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Sehlooho le letšoao la fensetere</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Litaolo</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Batla papali ea Roblox ka lebitso kapa ID ea Sebaka, sheba libaka tsa eona tse tlase, 'me u fane ka lets'oao la tloaelo ho hlakola letšoao la fensetere la papali eo.</value>
   </data>

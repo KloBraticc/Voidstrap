@@ -7232,6 +7232,15 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>કસ્ટમ ગેમ ચિહ્નો</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ડિસ્પ્લે</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>વિન્ડોનું શીર્ષક અને આઇકન</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>નિયંત્રણો</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>નામ અથવા પ્લેસ ID દ્વારા Roblox ગેમ શોધો, તેના સબપ્લેસને બ્રાઉઝ કરો અને તે ગેમના વિન્ડો આઇકન પર ફરીથી લખવા માટે કસ્ટમ આઇકન અસાઇન કરો.</value>
   </data>

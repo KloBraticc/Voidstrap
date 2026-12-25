@@ -7538,6 +7538,15 @@ Stuur dat bestand naar degene die je helpt. Persoonlijke gegevens zoals de gebru
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Aangepaste spelpictogrammen</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Beeldscherm</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Venstertitel en pictogram</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Besturing</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Zoek een Roblox-spel op naam of plaats-ID, bekijk de subplaatsen en wijs een aangepast pictogram toe om het vensterpictogram van dat spel te overschrijven.</value>
   </data>

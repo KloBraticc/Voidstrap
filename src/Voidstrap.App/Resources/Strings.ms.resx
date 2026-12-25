@@ -7538,6 +7538,15 @@ Hantar fail itu kepada orang yang membantu anda. Butiran peribadi seperti nama p
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Ikon permainan tersuai</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Paparan</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Tajuk dan ikon tetingkap</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Kawalan</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Cari permainan Roblox mengikut nama atau ID Tempat, semak imbas subtempatnya, dan tetapkan ikon tersuai untuk menggantikan ikon tetingkap permainan tersebut.</value>
   </data>

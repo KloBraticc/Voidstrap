@@ -7226,6 +7226,15 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>סמלי משחק מותאמים אישית</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>תצוגה</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>כותרת החלון והסמל</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>פקדים</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>חפש משחק Roblox לפי שם או מזהה מקום, עיין במקומות המשנה שלו והקצה סמל מותאם אישית כדי להחליף את סמל החלון של המשחק הזה.</value>
   </data>

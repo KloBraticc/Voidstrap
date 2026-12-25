@@ -7232,6 +7232,15 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Deilbhíní cluiche saincheaptha</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Scáileán</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Teideal agus deilbhín na fuinneoige</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Rialtáin</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Cuardaigh cluiche Roblox de réir ainm nó ID Áite, brabhsáil a chuid fo-áiteanna, agus sann íocón saincheaptha chun íocón fuinneoige an chluiche sin a fhorscríobh.</value>
   </data>

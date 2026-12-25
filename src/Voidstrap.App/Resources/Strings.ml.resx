@@ -7232,6 +7232,15 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>ഇഷ്ടാനുസൃത ഗെയിം ഐക്കണുകൾ</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>ഡിസ്പ്ലേ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>വിൻഡോ തലക്കെട്ടും ഐക്കണും</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>നിയന്ത്രണങ്ങൾ</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>പേരോ സ്ഥല ഐഡിയോ ഉപയോഗിച്ച് ഒരു Roblox ഗെയിമിനായി തിരയുക, അതിൻ്റെ ഉപപ്ലേസുകൾ ബ്രൗസ് ചെയ്യുക, ആ ഗെയിമിൻ്റെ വിൻഡോ ഐക്കൺ തിരുത്തിയെഴുതാൻ ഒരു ഇഷ്ടാനുസൃത ഐക്കൺ നൽകുക.</value>
   </data>

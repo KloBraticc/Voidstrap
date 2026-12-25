@@ -7232,6 +7232,15 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>រូបតំណាងហ្គេមផ្ទាល់ខ្លួន</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>អេក្រង់</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>ចំណងជើង និងរូបតំណាងបង្អួច</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>ការបញ្ជា</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>ស្វែងរកហ្គេម Roblox តាមឈ្មោះ ឬលេខសម្គាល់ទីកន្លែង រកមើលកន្លែងរងរបស់វា និងកំណត់រូបតំណាងផ្ទាល់ខ្លួនដើម្បីសរសេរជាន់លើរូបតំណាងបង្អួចរបស់ហ្គេមនោះ។</value>
   </data>

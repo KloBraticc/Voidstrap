@@ -7232,6 +7232,15 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Պատվերով խաղի սրբապատկերներ</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Էկրան</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Պատուհանի վերնագիր և պատկերակ</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Կառավարում</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Որոնեք Roblox խաղ անունով կամ Place ID-ով, զննեք դրա ենթատեղերը և նշանակեք հատուկ պատկերակ՝ այդ խաղի պատուհանի պատկերակը վերագրելու համար:</value>
   </data>

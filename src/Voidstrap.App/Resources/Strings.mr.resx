@@ -7232,6 +7232,15 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>सानुकूल गेम चिन्ह</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>डिस्प्ले</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>विंडोचे शीर्षक आणि चिन्ह</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>नियंत्रणे</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>नाव किंवा प्लेस आयडीनुसार Roblox गेम शोधा, त्याचे सबप्लेस ब्राउझ करा आणि त्या गेमच्या विंडो आयकॉनला ओव्हरराइट करण्यासाठी कस्टम चिन्ह नियुक्त करा.</value>
   </data>

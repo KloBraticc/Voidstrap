@@ -7232,6 +7232,15 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>מנהג שפּיל ייקאַנז</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>עקראַן</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>פֿענצטער טיטל און בילדל</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>קאָנטראָלן</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>זוכן פֿאַר אַ Roblox שפּיל דורך נאָמען אָדער אָרט שייַן, בלעטער די סאַבפּלייסיז און באַשטימען אַ מנהג ייקאַן צו אָווועררייט דעם שפּיל ס פֿענצטער ייקאַן.</value>
   </data>

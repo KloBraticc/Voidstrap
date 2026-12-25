@@ -7232,6 +7232,15 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Нишонаҳои бозии фармоишӣ</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Унвон ва нишонаи равзана</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Идоракунӣ</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Бозии Roblox-ро аз рӯи ном ё Ҷойгиршавӣ ҷустуҷӯ кунед, зерҷоиҳоро аз назар гузаронед ва нишонаи фармоиширо таъин кунед, то тасвири равзанаи он бозӣро аз нав нависед.</value>
   </data>

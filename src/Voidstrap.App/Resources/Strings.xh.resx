@@ -7232,6 +7232,15 @@ Thumela loo fayile kuye nabani na okuncedayo. Iinkcukacha zomntu ezifana negama 
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Iimpawu zomdlalo oqhelekileyo</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Isikrini</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Isihloko ne icon yefestile</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Izilawuli</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Khangela umdlalo we-Roblox ngegama okanye i-ID yeNdawo, ukhangele iindawo ezisezantsi, kwaye unike i-icon yesiko ukubhala ngaphezulu kwe icon yefestile yalo mdlalo.</value>
   </data>

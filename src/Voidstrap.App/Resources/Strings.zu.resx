@@ -7230,6 +7230,15 @@ Thumela lelo fayela kunoma ubani okusizayo. Imininingwane yomuntu efana negama l
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Izithonjana zegeyimu yangokwezifiso</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Isikrini</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Isihloko nesithonjana sewindi</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Izilawuli</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Sesha igeyimu ye-Roblox ngegama noma nge-ID Yendawo, uphequlule izindawo zayo ezingaphansi, futhi unikeze isithonjana sangokwezifiso ukuze ubhale phezu kwesithonjana sewindi lalowo mdlalo.</value>
   </data>

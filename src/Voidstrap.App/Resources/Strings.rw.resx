@@ -7232,6 +7232,15 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Udushushondanga twimikino</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Ekara</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Umutwe n'agashusho by'idirishya</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Igenzura</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Shakisha umukino wa Roblox mwizina cyangwa Ikibanza ID, reba ahabigenewe, hanyuma utange igishushanyo cyihariye kugirango wandike agashusho k'idirishya ry'umukino.</value>
   </data>

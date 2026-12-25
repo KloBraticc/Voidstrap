@@ -7226,6 +7226,15 @@ Aika waccan fayil ɗin ga duk wanda yake taimakon ku. An cire bayanan sirri kama
   <data name="Ui.Bootstrapper.CustomGameIcons" xml:space="preserve">
     <value>Gumakan wasan al'ada</value>
   </data>
+  <data name="Ui.Bootstrapper.Group.Display" xml:space="preserve">
+    <value>Allo</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.TitleAndIcon" xml:space="preserve">
+    <value>Taken taga da ikon</value>
+  </data>
+  <data name="Ui.Bootstrapper.Group.Controls" xml:space="preserve">
+    <value>Sarrafawa</value>
+  </data>
   <data name="Ui.Bootstrapper.CustomGameIconsDescription" xml:space="preserve">
     <value>Nemo wasan Roblox da suna ko ID na Wuri, bincika wuraren da ke ƙarƙashinsa, kuma sanya alamar al'ada don sake rubuta alamar tagar wasan.</value>
   </data>
