@@ -302,14 +302,18 @@ public partial class MenuContainer : WpfUiWindow
                     SessionDock.TryRunGlobalCatalogKeybinding(command);
                 return;
             }
-            if (command == "Music" && App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame)
+            if (command == "Music")
             {
-                if (_activityWatcher is { InGame: true })
+                if (_activityWatcher is { InGame: true } activityWatcher)
                 {
-                    SessionDock activeDock = EnsureSessionDock(_activityWatcher);
+                    SessionDock activeDock = EnsureSessionDock(activityWatcher);
+                    ActivityData data = activityWatcher.Data;
+                    BitmapSource? icon = _currentGameIconPlaceId == data.PlaceId ? CurrentGameIcon.Source as BitmapSource : null;
+                    activeDock.SetGame(data, data.GameName, icon);
+                    activeDock.OpenForCatalogAction();
                     activeDock.RunCatalogKeybinding(command);
                 }
-                else if (_activityWatcher != null)
+                else if (_activityWatcher != null && App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame)
                 {
                     ShowMusicPlayerWindow();
                 }

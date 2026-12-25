@@ -363,6 +363,18 @@ public partial class SessionDock : Window
             Toggle();
     }
 
+    public void OpenForCatalogAction()
+    {
+        if (_closed || _opened || _showingDockWindow || _pickerSuspended)
+            return;
+        if (!App.Settings.Prop.SessionDockEnabled || !_activity.InGame)
+            return;
+        RobloxWindowTracker.Refresh();
+        if (!RobloxWindowTracker.IsRobloxForeground())
+            return;
+        Open();
+    }
+
     public void SetGame(ActivityData data, string name, BitmapSource? image)
     {
         if (_closed)
