@@ -11202,4 +11202,31 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>按下时的图片</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>响应游戏声音</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox 声音变大时调整 Spotify 音量，游戏安静下来后再恢复。</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>当游戏声音变大时</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>调高模式会在平静时让音乐更轻，并且绝不会超过您设置的音量。</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>降低音乐</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>调高音乐</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>音量变化</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>数值越高，对越轻的游戏声音也会有反应。</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>请安装 PipeWire 工具 pw-dump、wpctl 和 pw-record 以使用此功能。</value>
+  </data>
 </root>

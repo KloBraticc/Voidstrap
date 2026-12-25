@@ -11203,4 +11203,31 @@ Omogućiti RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Slika pri pritisku</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reagiraj na zvukove igre</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Mijenja glasnoću Spotifyja kad Roblox postane glasan i vraća je kad se igra smiri.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kad igra postane glasna</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Pojačavanje drži glazbu tišom u mirnim trenucima i nikad ne prelazi glasnoću koju si postavio.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Stišaj glazbu</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Pojačaj glazbu</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Promjena glasnoće</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Veće vrijednosti reagiraju na tiše zvukove igre.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instaliraj PipeWire alate pw-dump, wpctl i pw-record za korištenje ove opcije.</value>
+  </data>
 </root>

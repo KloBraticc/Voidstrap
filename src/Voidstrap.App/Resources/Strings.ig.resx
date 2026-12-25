@@ -10891,4 +10891,31 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Onyonyo mgbe apịrị</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Zaghachi ụda egwuregwu</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Na-agbanwe olu Spotify mgbe Roblox dara ụda ma weghachi ya mgbe egwuregwu dajụrụ.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Mgbe egwuregwu dara ụda</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ibuli na-eme ka egwu dị nwayọọ n'oge udo ma ọ naghị agafe olu ị họọrọ.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Wedata egwu</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Bulie egwu</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Mgbanwe olu</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ụkpụrụ dị elu na-azaghachi ụda egwuregwu dị nwayọọ karị.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Wụnye ngwaọrụ PipeWire pw-dump, wpctl na pw-record iji jiri nke a.</value>
+  </data>
 </root>

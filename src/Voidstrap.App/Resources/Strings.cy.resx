@@ -10896,4 +10896,31 @@ Galluogi RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Delwedd wrth bwyso</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Ymateb i synau'r gêm</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Mae'n newid lefel sain Spotify pan fydd Roblox yn mynd yn uchel ac yn ei hadfer pan fydd y gêm yn tawelu.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Pan fydd y gêm yn mynd yn uchel</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Mae codi yn cadw'r gerddoriaeth yn dawelach mewn eiliadau tawel a byth yn mynd uwchlaw'r lefel rwyt ti wedi'i gosod.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Gostwng y gerddoriaeth</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Codi'r gerddoriaeth</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Newid lefel sain</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Mae gwerthoedd uwch yn ymateb i synau tawelach yn y gêm.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Gosod offer PipeWire pw-dump, wpctl a pw-record i ddefnyddio hyn.</value>
+  </data>
 </root>

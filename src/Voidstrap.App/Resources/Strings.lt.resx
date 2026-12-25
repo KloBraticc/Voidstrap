@@ -11203,4 +11203,31 @@ Pavyzdys:
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Vaizdas paspaudus</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reaguoti į žaidimo garsus</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Keičia Spotify garsumą, kai Roblox tampa garsus, ir grąžina jį, kai žaidimas nurimsta.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kai žaidimas tampa garsus</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Didinimas ramiomis akimirkomis laiko muziką tylesnę ir niekada neviršija jūsų nustatyto garsumo.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Tylinti muziką</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Garsinti muziką</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Garsumo pokytis</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Didesnės reikšmės reaguoja į tylesnius žaidimo garsus.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Norėdami tai naudoti, įdiekite PipeWire įrankius pw-dump, wpctl ir pw-record.</value>
+  </data>
 </root>

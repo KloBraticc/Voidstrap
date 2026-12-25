@@ -10891,4 +10891,31 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Sary rehefa tsindriana</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Mamaly amin'ny feon'ny lalao</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Manova ny feon'ny Spotify rehefa mafy ny feon'i Roblox ary mamerina azy rehefa mitony ny lalao.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Rehefa mafy ny feon'ny lalao</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ny fampiakarana dia mitazona ny mozika ho malemy kokoa amin'ny fotoana mangina ary tsy mihoatra mihitsy ny feo napetrakao.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Ampidino ny mozika</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Ampiakaro ny mozika</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Fiovan'ny feo</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ny sanda ambony kokoa dia mamaly ny feon'ny lalao malemy kokoa.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Apetraho ny fitaovana PipeWire pw-dump, wpctl ary pw-record mba hampiasana ity.</value>
+  </data>
 </root>

@@ -123,6 +123,8 @@ public partial class App : Application
 
     public const string RobloxStudioAppName = "RobloxStudioBeta";
 
+    internal const string SpotifyAppName = "Spotify";
+
     public const string RobloxCrashHandlerAppName = "RobloxCrashHandler";
 
     public const string RobloxPlayerExeName = "RobloxPlayerBeta.exe";
@@ -2480,6 +2482,7 @@ public partial class App : Application
         TryShutdown(Voidstrap.Integrations.RobloxAudioRouting.Shutdown);
         TryShutdown(Voidstrap.Integrations.HeadsetAudio.Shutdown);
         TryShutdown(Voidstrap.Integrations.AudioDucker.Shutdown);
+        TryShutdown(Voidstrap.Integrations.MusicDucking.MusicDucker.Shutdown);
         TryShutdown(Voidstrap.KeyRouting.SnapTapHook.Shutdown);
         TryShutdown(Voidstrap.Integrations.Rojo.RojoManager.Shutdown);
         TryShutdown(Voidstrap.Integrations.Studio.StudioIntegration.Shutdown);

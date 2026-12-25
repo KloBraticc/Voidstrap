@@ -10897,4 +10897,31 @@ RiShade فعال شي؟</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>د فشار پر مهال انځور</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>د لوبې غږونو ته غبرګون</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>کله چې د Roblox غږ لوړ شي د Spotify غږ بدلوي او کله چې لوبه ارامه شي بېرته یې ګرځوي.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>کله چې د لوبې غږ لوړ شي</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>لوړول په ارامو شېبو کې موسیقي ټیټه ساتي او هېڅکله ستاسو له ټاکل شوي غږ څخه نه لوړېږي.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>موسیقي ټیټول</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>موسیقي لوړول</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>د غږ بدلون</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>لوړ ارزښتونه د لوبې نرمو غږونو ته هم غبرګون ښيي.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>د دې کارولو لپاره د PipeWire وسیلې pw-dump، wpctl او pw-record نصب کړئ.</value>
+  </data>
 </root>

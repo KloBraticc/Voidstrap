@@ -10897,4 +10897,31 @@ Tixgħel RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Immaġini meta tingħafas</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Irreaġixxi għall-ħsejjes tal-logħba</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ibiddel il-volum ta' Spotify meta Roblox isir qawwi u jreġġgħu lura meta l-logħba tikkalma.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Meta l-logħba ssir qawwija</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Iż-żieda żżomm il-mużika aktar baxxa f'mumenti kalmi u qatt ma taqbeż il-volum li ssettjajt.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Baxxi l-mużika</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Għolli l-mużika</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Bidla fil-volum</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Valuri ogħla jirreaġixxu għal ħsejjes tal-logħba aktar baxxi.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Installa l-għodod ta' PipeWire pw-dump, wpctl u pw-record biex tuża dan.</value>
+  </data>
 </root>

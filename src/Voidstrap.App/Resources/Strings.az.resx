@@ -10898,4 +10898,31 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Basıldıqda şəkil</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Oyun səslərinə reaksiya ver</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox səsi yüksələndə Spotify səsini dəyişir, oyun sakitləşəndə isə geri qaytarır.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Oyunun səsi yüksələndə</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Qaldırma sakit anlarda musiqini daha alçaq saxlayır və təyin etdiyiniz səs səviyyəsini heç vaxt keçmir.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Musiqini azalt</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Musiqini qaldır</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Səs dəyişikliyi</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Yüksək dəyərlər daha zəif oyun səslərinə reaksiya verir.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Bundan istifadə etmək üçün PipeWire alətlərini pw-dump, wpctl və pw-record quraşdırın.</value>
+  </data>
 </root>

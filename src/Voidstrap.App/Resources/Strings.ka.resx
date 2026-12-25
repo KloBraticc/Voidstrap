@@ -10897,4 +10897,31 @@ Uptime: {1}
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>სურათი დაჭერისას</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>რეაგირება თამაშის ხმებზე</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>ცვლის Spotify-ის ხმას, როცა Roblox ხმამაღალია, და აბრუნებს მას, როცა თამაში წყნარდება.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>როცა თამაში ხმამაღალია</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>აწევა მშვიდ მომენტებში მუსიკას უფრო დაბალ ხმაზე ტოვებს და არასდროს აჭარბებს თქვენ მიერ დაყენებულ ხმას.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>მუსიკის დაწევა</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>მუსიკის აწევა</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ხმის ცვლილება</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>მაღალი მნიშვნელობები თამაშის უფრო სუსტ ხმებზეც რეაგირებს.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ამის გამოსაყენებლად დააყენეთ PipeWire-ის ხელსაწყოები pw-dump, wpctl და pw-record.</value>
+  </data>
 </root>

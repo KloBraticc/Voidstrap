@@ -10899,4 +10899,31 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Басқандағы сурет</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Ойын дыбыстарына жауап беру</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox дыбысы күшейгенде Spotify дыбыс деңгейін өзгертеді, ойын тынышталғанда оны қайтарады.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Ойын дыбысы күшейгенде</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Көтеру тыныш сәттерде музыканы баяуырақ ұстайды және сіз орнатқан деңгейден ешқашан аспайды.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Музыканы бәсеңдету</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Музыканы көтеру</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Дыбыс деңгейінің өзгеруі</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Жоғары мәндер ойынның баяу дыбыстарына да жауап береді.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Мұны пайдалану үшін PipeWire құралдарын pw-dump, wpctl және pw-record орнатыңыз.</value>
+  </data>
 </root>

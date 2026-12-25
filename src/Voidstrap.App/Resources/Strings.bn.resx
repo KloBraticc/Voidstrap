@@ -10896,4 +10896,31 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>চাপলে ছবি</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>গেমের শব্দে সাড়া দিন</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox জোরে হলে Spotify এর ভলিউম বদলায় এবং গেম শান্ত হলে আবার আগের মতো করে দেয়।</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>গেমের শব্দ জোরে হলে</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>বাড়ানো বেছে নিলে শান্ত মুহূর্তে গান আস্তে থাকে এবং আপনার ঠিক করা ভলিউমের উপরে কখনও যায় না।</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>গান আস্তে করুন</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>গান জোরে করুন</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ভলিউমের পরিবর্তন</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>বেশি মান গেমের আরও মৃদু শব্দেও সাড়া দেয়।</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>এটি ব্যবহার করতে PipeWire এর টুল pw-dump, wpctl এবং pw-record ইনস্টল করুন।</value>
+  </data>
 </root>

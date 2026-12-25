@@ -10896,4 +10896,31 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Малюнак пры націску</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Рэагаваць на гукі гульні</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Змяняе гучнасць Spotify, калі Roblox становіцца гучным, і вяртае яе, калі гульня сціхае.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Калі гульня становіцца гучнай</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Павышэнне трымае музыку цішэйшай у спакойныя моманты і ніколі не перавышае зададзеную вамі гучнасць.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Прыцішаць музыку</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Рабіць музыку гучнейшай</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Змена гучнасці</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Больш высокія значэнні рэагуюць на цішэйшыя гукі гульні.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Каб карыстацца гэтым, усталюйце інструменты PipeWire: pw-dump, wpctl і pw-record.</value>
+  </data>
 </root>

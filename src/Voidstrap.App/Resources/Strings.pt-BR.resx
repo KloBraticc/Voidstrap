@@ -11203,4 +11203,31 @@ Ativar o RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Imagem ao pressionar</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reagir aos sons do jogo</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Muda o volume do Spotify quando o Roblox fica alto e o restaura quando o jogo se acalma.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Quando o jogo fica alto</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Aumentar mantém a música mais baixa nos momentos calmos e nunca passa do volume que você definiu.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Abaixar a música</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Aumentar a música</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Mudança de volume</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Valores maiores reagem a sons do jogo mais suaves.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instale as ferramentas do PipeWire pw-dump, wpctl e pw-record para usar isto.</value>
+  </data>
 </root>

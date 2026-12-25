@@ -10896,4 +10896,31 @@ RiShade açylsynmy?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Basylandaky surat</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Oýun seslerine jogap ber</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox sesi güýçlenende Spotify sesini üýtgedýär we oýun ýuwaşanda ony yzyna gaýtarýar.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Oýun sesi güýçlenende</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Galdyrmak asuda pursatlarda sazy has pes saklaýar we siziň goýan sesiňizden hiç haçan geçmeýär.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Sazy peselt</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Sazy galdyr</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ses üýtgemesi</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ýokary bahalar oýnuň has pes seslerine hem jogap berýär.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Muny ulanmak üçin PipeWire gurallaryny pw-dump, wpctl we pw-record guruň.</value>
+  </data>
 </root>

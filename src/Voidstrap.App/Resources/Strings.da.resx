@@ -10896,4 +10896,31 @@ Aktivér RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Billede ved tryk</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reager på spillets lyde</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ændrer lydstyrken i Spotify, når Roblox bliver højt, og sætter den tilbage, når spillet falder til ro.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Når spillet bliver højt</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Hæv holder musikken lavere i rolige øjeblikke og går aldrig over den lydstyrke, du har valgt.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Sænk musikken</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Hæv musikken</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ændring af lydstyrke</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Højere værdier reagerer på svagere lyde i spillet.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Installer PipeWire-værktøjerne pw-dump, wpctl og pw-record for at bruge dette.</value>
+  </data>
 </root>

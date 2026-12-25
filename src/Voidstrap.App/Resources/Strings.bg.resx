@@ -11202,4 +11202,31 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Изображение при натискане</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Реагиране на звуците в играта</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Променя силата на звука на Spotify, когато Roblox стане шумен, и я връща, когато играта утихне.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Когато играта стане шумна</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Усилването държи музиката по-тиха в спокойните моменти и никога не надвишава силата, която сте задали.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Намаляване на музиката</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Усилване на музиката</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Промяна на силата</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>По-високите стойности реагират на по-тихи звуци в играта.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Инсталирайте инструментите на PipeWire pw-dump, wpctl и pw-record, за да използвате това.</value>
+  </data>
 </root>

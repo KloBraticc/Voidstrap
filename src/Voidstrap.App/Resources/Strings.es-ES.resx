@@ -11202,4 +11202,31 @@ Ejemplo:
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Imagen al pulsar</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reaccionar a los sonidos del juego</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Cambia el volumen de Spotify cuando Roblox suena fuerte y lo restaura cuando el juego se calma.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Cuando el juego suena fuerte</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Subir mantiene la música más baja en los momentos tranquilos y nunca supera el volumen que has elegido.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Bajar la música</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Subir la música</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Cambio de volumen</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Los valores más altos reaccionan a sonidos del juego más suaves.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instala las herramientas de PipeWire pw-dump, wpctl y pw-record para usar esto.</value>
+  </data>
 </root>

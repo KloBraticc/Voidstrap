@@ -10891,4 +10891,31 @@ A kunna RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Hoto idan an danna</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Amsa sautin wasa</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Yana canza ƙarar Spotify idan Roblox ya yi ƙara kuma ya mayar da ita idan wasan ya lafa.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Idan wasan ya yi ƙara</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ƙarawa yana sa kiɗa ya yi ƙasa a lokutan natsuwa kuma ba ya taɓa wuce ƙarar da ka saita.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Rage kiɗa</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Ƙara kiɗa</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Canjin ƙara</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Manyan ƙima suna amsa sautunan wasa masu laushi.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Shigar da kayan aikin PipeWire pw-dump, wpctl da pw-record don amfani da wannan.</value>
+  </data>
 </root>

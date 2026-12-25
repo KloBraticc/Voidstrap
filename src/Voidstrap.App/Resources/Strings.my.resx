@@ -10896,4 +10896,31 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>နှိပ်ချိန်ပုံ</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ဂိမ်းအသံများကို တုံ့ပြန်ရန်</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox အသံကျယ်လာသောအခါ Spotify အသံအတိုးအကျယ်ကို ပြောင်းပြီး ဂိမ်းငြိမ်သွားသောအခါ ပြန်ထားပေးသည်။</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ဂိမ်းအသံကျယ်လာသောအခါ</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>မြှင့်ခြင်းသည် ငြိမ်သက်သောအချိန်တွင် သီချင်းကို ပိုတိုးစေပြီး သင်သတ်မှတ်ထားသော အသံထက် ဘယ်တော့မှ မကျော်ပါ။</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>သီချင်းကို တိုးရန်</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>သီချင်းကို မြှင့်ရန်</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>အသံပြောင်းလဲမှု</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>တန်ဖိုးမြင့်လေ ပိုတိုးသော ဂိမ်းအသံများကို တုံ့ပြန်လေဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>၎င်းကို အသုံးပြုရန် PipeWire ကိရိယာများဖြစ်သော pw-dump၊ wpctl နှင့် pw-record ကို ထည့်သွင်းပါ။</value>
+  </data>
 </root>

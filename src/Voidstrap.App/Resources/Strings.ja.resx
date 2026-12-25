@@ -11203,4 +11203,31 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>押したときの画像</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ゲームの音に反応する</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox の音が大きくなると Spotify の音量を変え、ゲームが落ち着くと元に戻します。</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ゲームの音が大きくなったとき</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>「上げる」は静かな場面で音楽を小さめに保ち、設定した音量を超えることはありません。</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>音楽を下げる</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>音楽を上げる</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>音量の変化量</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>値を大きくすると、より小さなゲーム音にも反応します。</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>使用するには PipeWire のツール pw-dump、wpctl、pw-record をインストールしてください。</value>
+  </data>
 </root>

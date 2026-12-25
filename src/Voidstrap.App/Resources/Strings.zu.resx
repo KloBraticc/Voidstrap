@@ -10894,4 +10894,31 @@ Vula i-RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Isithombe uma ucindezelwe</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Phendula emisindweni yomdlalo</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ishintsha ivolumu ye-Spotify lapho i-Roblox iba nomsindo bese iyibuyisela lapho umdlalo wehlisa umoya.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Lapho umdlalo uba nomsindo</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ukukhuphula kugcina umculo uphansi ngezikhathi ezizolile futhi akulokothi kudlule ivolumu oyibekile.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Yehlisa umculo</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Khuphula umculo</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ushintsho lwevolumu</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Amanani aphezulu aphendula nasemisindweni yomdlalo ethambile.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Faka amathuluzi e-PipeWire i-pw-dump, i-wpctl ne-pw-record ukuze usebenzise lokhu.</value>
+  </data>
 </root>

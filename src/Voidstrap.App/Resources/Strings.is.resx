@@ -10897,4 +10897,31 @@ Virkja RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Mynd þegar ýtt er</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Bregðast við leikjahljóðum</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Breytir hljóðstyrk Spotify þegar Roblox verður hávært og setur hann til baka þegar leikurinn róast.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Þegar leikurinn verður hávær</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Hækkun heldur tónlistinni lægri á rólegum stundum og fer aldrei yfir hljóðstyrkinn sem þú stilltir.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Lækka tónlistina</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Hækka tónlistina</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Breyting á hljóðstyrk</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Hærri gildi bregðast við lágværari leikjahljóðum.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Settu upp PipeWire-verkfærin pw-dump, wpctl og pw-record til að nota þetta.</value>
+  </data>
 </root>

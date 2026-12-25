@@ -11202,4 +11202,31 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>รูปภาพเมื่อกด</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ตอบสนองต่อเสียงเกม</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>เปลี่ยนระดับเสียง Spotify เมื่อ Roblox เสียงดัง และปรับกลับเมื่อเกมสงบลง</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>เมื่อเกมเสียงดัง</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>การเพิ่มจะทำให้เพลงเบากว่าในช่วงที่สงบ และไม่ดังเกินระดับเสียงที่คุณตั้งไว้</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>ลดเสียงเพลง</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>เพิ่มเสียงเพลง</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>การเปลี่ยนระดับเสียง</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ค่าที่สูงขึ้นจะตอบสนองต่อเสียงเกมที่เบากว่า</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ติดตั้งเครื่องมือ PipeWire ได้แก่ pw-dump, wpctl และ pw-record เพื่อใช้งานฟีเจอร์นี้</value>
+  </data>
 </root>

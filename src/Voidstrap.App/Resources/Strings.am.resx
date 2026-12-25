@@ -10896,4 +10896,31 @@ RiShade ይንቃ?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>ሲጫን ምስል</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ለጨዋታ ድምፆች ምላሽ ስጥ</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox ሲጮህ የSpotify ድምፅ መጠንን ይቀይራል፣ ጨዋታው ሲረጋጋ ደግሞ ይመልሰዋል።</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ጨዋታው ሲጮህ</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>ከፍ ማድረግ በተረጋጉ ጊዜያት ሙዚቃውን ዝቅ ያደርጋል፣ ካስቀመጡት የድምፅ መጠን በላይ ግን ፈጽሞ አይሄድም።</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>ሙዚቃውን ዝቅ አድርግ</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>ሙዚቃውን ከፍ አድርግ</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>የድምፅ መጠን ለውጥ</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ከፍ ያሉ እሴቶች ለዝቅተኛ የጨዋታ ድምፆችም ምላሽ ይሰጣሉ።</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ይህን ለመጠቀም የPipeWire መሣሪያዎችን pw-dump፣ wpctl እና pw-record ይጫኑ።</value>
+  </data>
 </root>

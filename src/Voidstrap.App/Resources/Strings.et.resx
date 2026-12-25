@@ -10896,4 +10896,31 @@ Kas lubada RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Pilt vajutamisel</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reageeri mängu helidele</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Muudab Spotify helitugevust, kui Roblox läheb valjuks, ja taastab selle, kui mäng rahuneb.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kui mäng läheb valjuks</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Tõstmine hoiab muusika rahulikel hetkedel vaiksemana ega ületa kunagi sinu määratud helitugevust.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Muuda muusika vaiksemaks</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Muuda muusika valjemaks</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Helitugevuse muutus</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Suuremad väärtused reageerivad ka vaiksematele mänguhelidele.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Selle kasutamiseks paigalda PipeWire'i tööriistad pw-dump, wpctl ja pw-record.</value>
+  </data>
 </root>

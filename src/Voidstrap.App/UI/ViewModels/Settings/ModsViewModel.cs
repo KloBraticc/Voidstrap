@@ -1167,6 +1167,69 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
+    public bool MusicDucking
+    {
+        get => App.Settings.Prop.MusicDucking;
+        set
+        {
+            if (App.Settings.Prop.MusicDucking == value)
+                return;
+            App.Settings.Prop.MusicDucking = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(MusicDucking));
+        }
+    }
+
+    public bool MusicDuckingLinuxNotice =>
+        Voidstrap.Utility.Platform.UsesLinuxHost && !Voidstrap.Platform.Linux.LinuxAudioLevelMeter.IsAvailable;
+
+    public IReadOnlyList<ChoiceOption<MusicDuckingMode>> MusicDuckingModes { get; } =
+        [
+            new(MusicDuckingMode.Lower, () => Strings.Ui_MusicDucking_Lower),
+            new(MusicDuckingMode.Raise, () => Strings.Ui_MusicDucking_Raise),
+        ];
+
+    public MusicDuckingMode MusicDuckingMode
+    {
+        get => App.Settings.Prop.MusicDuckingMode;
+        set
+        {
+            if (App.Settings.Prop.MusicDuckingMode == value)
+                return;
+            App.Settings.Prop.MusicDuckingMode = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(MusicDuckingMode));
+        }
+    }
+
+    public int MusicDuckingAmount
+    {
+        get => App.Settings.Prop.MusicDuckingAmount;
+        set
+        {
+            value = Math.Clamp(value, 10, 100);
+            if (App.Settings.Prop.MusicDuckingAmount == value)
+                return;
+            App.Settings.Prop.MusicDuckingAmount = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(MusicDuckingAmount));
+        }
+    }
+
+    public int MusicDuckingSensitivity
+    {
+        get => App.Settings.Prop.MusicDuckingSensitivity;
+        set
+        {
+            value = Math.Clamp(value, 0, 100);
+            if (App.Settings.Prop.MusicDuckingSensitivity == value)
+                return;
+            App.Settings.Prop.MusicDuckingSensitivity = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(MusicDuckingSensitivity));
+        }
+    }
+
     public bool SessionDockEnabled
     {
         get => App.Settings.Prop.SessionDockEnabled;
@@ -2655,7 +2718,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         CopyManagedModIdCommand = new RelayCommand<ManagedModItem>(CopyManagedModId);
         ViewModPackCommand = new AsyncRelayCommand<ManagedModItem>(ViewModPackAsync);
         ChooseSkyboxImagesCommand = new AsyncRelayCommand(ChooseSkyboxImagesAsync);
-        System.ComponentModel.PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnSkyboxLanguageChanged, string.Empty);
+        System.ComponentModel.PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
         RefreshGoogleFontsCommand = new AsyncRelayCommand(() => LoadGoogleFontsAsync(true));
         ApplyGoogleFontCommand = new AsyncRelayCommand(ApplyGoogleFontAsync);
         ChooseLocalFontCommand = new AsyncRelayCommand(ChooseLocalFontAsync);

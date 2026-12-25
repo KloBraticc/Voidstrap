@@ -11203,4 +11203,31 @@ Activezi RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Imagine la apăsare</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reacționează la sunetele jocului</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Schimbă volumul Spotify când Roblox devine zgomotos și îl readuce când jocul se liniștește.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Când jocul devine zgomotos</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Creșterea ține muzica mai încet în momentele liniștite și nu depășește niciodată volumul setat de tine.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Dă muzica mai încet</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Dă muzica mai tare</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Modificarea volumului</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Valorile mai mari reacționează la sunete mai slabe din joc.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instalează instrumentele PipeWire pw-dump, wpctl și pw-record pentru a folosi această opțiune.</value>
+  </data>
 </root>

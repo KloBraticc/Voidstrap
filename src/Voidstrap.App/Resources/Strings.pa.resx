@@ -10897,4 +10897,31 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>ਦਬਾਉਣ ਤੇ ਚਿੱਤਰ</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ਗੇਮ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੇ ਪ੍ਰਤੀਕਿਰਿਆ ਦਿਓ</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox ਦੀ ਆਵਾਜ਼ ਉੱਚੀ ਹੋਣ ਤੇ Spotify ਦੀ ਆਵਾਜ਼ ਬਦਲਦਾ ਹੈ ਅਤੇ ਗੇਮ ਸ਼ਾਂਤ ਹੋਣ ਤੇ ਵਾਪਸ ਕਰ ਦਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ਜਦੋਂ ਗੇਮ ਦੀ ਆਵਾਜ਼ ਉੱਚੀ ਹੋਵੇ</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>ਵਧਾਉਣ ਨਾਲ ਸ਼ਾਂਤ ਪਲਾਂ ਵਿੱਚ ਸੰਗੀਤ ਹੌਲੀ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੀ ਸੈੱਟ ਕੀਤੀ ਆਵਾਜ਼ ਤੋਂ ਕਦੇ ਉੱਪਰ ਨਹੀਂ ਜਾਂਦਾ।</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>ਸੰਗੀਤ ਘਟਾਓ</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>ਸੰਗੀਤ ਵਧਾਓ</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ਆਵਾਜ਼ ਵਿੱਚ ਬਦਲਾਅ</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ਵੱਧ ਮੁੱਲ ਗੇਮ ਦੀਆਂ ਹੌਲੀ ਆਵਾਜ਼ਾਂ ਤੇ ਵੀ ਪ੍ਰਤੀਕਿਰਿਆ ਦਿੰਦੇ ਹਨ।</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ਇਸਨੂੰ ਵਰਤਣ ਲਈ PipeWire ਦੇ ਟੂਲ pw-dump, wpctl ਅਤੇ pw-record ਇੰਸਟਾਲ ਕਰੋ।</value>
+  </data>
 </root>

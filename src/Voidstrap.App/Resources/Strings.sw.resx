@@ -10892,4 +10892,31 @@ Washa RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Picha kikibonyezwa</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Itikia sauti za mchezo</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Hubadilisha sauti ya Spotify Roblox inapokuwa na sauti kubwa na kuirudisha mchezo unapotulia.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Mchezo unapokuwa na sauti kubwa</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Kuongeza huweka muziki chini wakati wa utulivu na kamwe hauzidi sauti uliyoweka.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Punguza muziki</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Ongeza muziki</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Mabadiliko ya sauti</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Thamani za juu huitikia sauti za mchezo zilizo laini zaidi.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Sakinisha zana za PipeWire pw-dump, wpctl na pw-record ili kutumia hii.</value>
+  </data>
 </root>

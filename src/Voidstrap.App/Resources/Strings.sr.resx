@@ -10899,4 +10899,31 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Слика при притиску</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Реагуј на звукове игре</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Мења јачину звука у Spotify када Roblox постане гласан и враћа је када се игра смири.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Када игра постане гласна</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Појачавање држи музику тишом у мирним тренуцима и никада не прелази јачину коју сте подесили.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Утишај музику</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Појачај музику</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Промена јачине звука</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Веће вредности реагују на тише звукове игре.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Инсталирајте PipeWire алате pw-dump, wpctl и pw-record да бисте ово користили.</value>
+  </data>
 </root>

@@ -10892,4 +10892,31 @@ Apeere:
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Aworan nigba titẹ</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Dáhùn sí ìró eré</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ó máa ń yí ohùn Spotify padà nígbà tí Roblox bá pariwo, ó sì máa ń dá a padà nígbà tí eré bá rọlẹ̀.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Nígbà tí eré bá pariwo</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Gbígbé sókè máa ń jẹ́ kí orin rẹlẹ̀ ní àkókò ìdákẹ́jẹ́, kò sì ní kọjá ohùn tí o ṣètò láé.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Rẹ orin sílẹ̀</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Gbé orin sókè</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ìyípadà ohùn</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Iye tó ga jù máa ń dáhùn sí ìró eré tó rọra jù.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Fi àwọn irinṣẹ́ PipeWire pw-dump, wpctl àti pw-record sori ẹ̀rọ láti lo èyí.</value>
+  </data>
 </root>

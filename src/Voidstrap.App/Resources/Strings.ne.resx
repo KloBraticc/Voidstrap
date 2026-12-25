@@ -10897,4 +10897,31 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>थिच्दा छवि</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>गेमको आवाजमा प्रतिक्रिया दिनुहोस्</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox को आवाज चर्को हुँदा Spotify को भोल्युम बदल्छ र गेम शान्त हुँदा फिर्ता गर्छ।</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>गेमको आवाज चर्को हुँदा</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>बढाउनेले शान्त क्षणमा सङ्गीत सानो राख्छ र तपाईंले सेट गरेको भोल्युमभन्दा माथि कहिल्यै जाँदैन।</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>सङ्गीत घटाउनुहोस्</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>सङ्गीत बढाउनुहोस्</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>भोल्युम परिवर्तन</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>उच्च मानले गेमका अझ मसिना आवाजमा पनि प्रतिक्रिया दिन्छ।</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>यो प्रयोग गर्न PipeWire का उपकरण pw-dump, wpctl र pw-record स्थापना गर्नुहोस्।</value>
+  </data>
 </root>

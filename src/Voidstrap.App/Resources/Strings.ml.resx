@@ -10897,4 +10897,31 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>അമർത്തുമ്പോഴുള്ള ചിത്രം</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ഗെയിം ശബ്ദങ്ങളോട് പ്രതികരിക്കുക</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox ഉച്ചത്തിലാകുമ്പോൾ Spotify യുടെ ശബ്ദം മാറ്റുകയും ഗെയിം ശാന്തമാകുമ്പോൾ പഴയപടിയാക്കുകയും ചെയ്യുന്നു.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ഗെയിം ഉച്ചത്തിലാകുമ്പോൾ</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>കൂട്ടുന്നത് ശാന്തമായ നിമിഷങ്ങളിൽ സംഗീതം കുറച്ച് നിർത്തും, നിങ്ങൾ സജ്ജമാക്കിയ ശബ്ദത്തിന് മുകളിൽ ഒരിക്കലും പോകില്ല.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>സംഗീതം കുറയ്ക്കുക</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>സംഗീതം കൂട്ടുക</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ശബ്ദത്തിലെ മാറ്റം</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ഉയർന്ന മൂല്യങ്ങൾ ഗെയിമിലെ കുറഞ്ഞ ശബ്ദങ്ങളോടും പ്രതികരിക്കും.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ഇത് ഉപയോഗിക്കാൻ PipeWire ടൂളുകളായ pw-dump, wpctl, pw-record എന്നിവ ഇൻസ്റ്റാൾ ചെയ്യുക.</value>
+  </data>
 </root>

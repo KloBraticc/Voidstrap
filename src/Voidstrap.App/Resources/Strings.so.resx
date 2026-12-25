@@ -10893,4 +10893,31 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Sawirka marka la riixo</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Ka falceli codadka ciyaarta</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Wuxuu beddelaa codka Spotify marka Roblox codkiisu kor u kaco wuuna soo celiyaa marka ciyaartu degto.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Marka ciyaartu cod dheeraato</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Kor u qaadistu waxay muusigga ka dhigtaa mid hooseeya xilliyada degan marnabana kama gudubto codka aad dejisay.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Hoos u dhig muusigga</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Kor u qaad muusigga</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Isbeddelka codka</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Qiimayaasha sare waxay ka falceliyaan codadka ciyaarta ee jilicsan.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Ku rakib qalabka PipeWire ee pw-dump, wpctl iyo pw-record si aad tan u isticmaasho.</value>
+  </data>
 </root>

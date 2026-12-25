@@ -10897,4 +10897,31 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Imazhi kur shtypet</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reago ndaj tingujve të lojës</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ndryshon volumin e Spotify kur Roblox bëhet i zhurmshëm dhe e kthen kur loja qetësohet.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kur loja bëhet e zhurmshme</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ngritja e mban muzikën më të ulët në çastet e qeta dhe nuk e kalon kurrë volumin që ke caktuar.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Ul muzikën</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Ngri muzikën</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ndryshimi i volumit</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Vlerat më të larta reagojnë ndaj tingujve më të ulët të lojës.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instalo mjetet e PipeWire pw-dump, wpctl dhe pw-record për ta përdorur këtë.</value>
+  </data>
 </root>

@@ -10898,4 +10898,31 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Тасвир ҳангоми пахш</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Ба садоҳои бозӣ вокуниш нишон додан</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Вақте ки Roblox баланд мешавад, садои Spotify-ро тағйир медиҳад ва ҳангоми ором шудани бозӣ онро бармегардонад.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Вақте ки бозӣ баланд мешавад</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Баланд кардан дар лаҳзаҳои ором мусиқиро пасттар нигоҳ медорад ва ҳеҷ гоҳ аз садои таъинкардаи шумо намегузарад.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Паст кардани мусиқӣ</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Баланд кардани мусиқӣ</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Тағйири садо</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Қиматҳои баландтар ба садоҳои пасттари бозӣ низ вокуниш нишон медиҳанд.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Барои истифодаи ин абзорҳои PipeWire pw-dump, wpctl ва pw-record-ро насб кунед.</value>
+  </data>
 </root>

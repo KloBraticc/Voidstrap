@@ -11203,4 +11203,31 @@ RiShade inschakelen?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Afbeelding bij indrukken</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reageren op spelgeluiden</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Verandert het volume van Spotify wanneer Roblox luid wordt en zet het terug wanneer het spel rustiger wordt.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Wanneer het spel luid wordt</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Verhogen houdt de muziek zachter in rustige momenten en komt nooit boven het volume dat je hebt ingesteld.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Muziek verlagen</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Muziek verhogen</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Volumeverandering</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Hogere waarden reageren op zachtere spelgeluiden.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Installeer de PipeWire-tools pw-dump, wpctl en pw-record om dit te gebruiken.</value>
+  </data>
 </root>

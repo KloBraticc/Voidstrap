@@ -10896,4 +10896,31 @@ Ekzemplo:
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Bildo dum premo</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reagi al ludsonoj</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ŝanĝas la laŭtecon de Spotify kiam Roblox iĝas laŭta kaj restarigas ĝin kiam la ludo kvietiĝas.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kiam la ludo iĝas laŭta</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Plilaŭtigo tenas la muzikon pli mallaŭta en kvietaj momentoj kaj neniam superas la laŭtecon, kiun vi agordis.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Mallaŭtigi la muzikon</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Plilaŭtigi la muzikon</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ŝanĝo de laŭteco</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Pli altaj valoroj reagas al pli mallaŭtaj ludsonoj.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instalu la ilojn de PipeWire pw-dump, wpctl kaj pw-record por uzi ĉi tion.</value>
+  </data>
 </root>

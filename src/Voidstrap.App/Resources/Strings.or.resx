@@ -10897,4 +10897,31 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>ଦବାଇବା ବେଳେ ପ୍ରତିଛବି</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ଗେମ୍ ଶବ୍ଦକୁ ପ୍ରତିକ୍ରିୟା ଦିଅନ୍ତୁ</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox ର ଶବ୍ଦ ବଡ଼ ହେଲେ Spotify ର ଭଲ୍ୟୁମ୍ ବଦଳାଏ ଏବଂ ଗେମ୍ ଶାନ୍ତ ହେଲେ ପୁଣି ପୂର୍ବ ଅବସ୍ଥାକୁ ଫେରାଏ।</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ଗେମ୍ ଶବ୍ଦ ବଡ଼ ହେଲେ</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>ବଢ଼ାଇବା ଶାନ୍ତ ସମୟରେ ସଙ୍ଗୀତକୁ କମ୍ ରଖେ ଏବଂ ଆପଣ ସେଟ୍ କରିଥିବା ଭଲ୍ୟୁମ୍ ଉପରକୁ କେବେ ଯାଏ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>ସଙ୍ଗୀତ କମାନ୍ତୁ</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>ସଙ୍ଗୀତ ବଢ଼ାନ୍ତୁ</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ଭଲ୍ୟୁମ୍ ପରିବର୍ତ୍ତନ</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ଅଧିକ ମୂଲ୍ୟ ଗେମ୍‌ର ଧୀର ଶବ୍ଦକୁ ମଧ୍ୟ ପ୍ରତିକ୍ରିୟା ଦିଏ।</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ଏହା ବ୍ୟବହାର କରିବାକୁ PipeWire ଉପକରଣ pw-dump, wpctl ଏବଂ pw-record ଇନଷ୍ଟଲ୍ କରନ୍ତୁ।</value>
+  </data>
 </root>

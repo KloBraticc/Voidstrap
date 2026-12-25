@@ -10896,4 +10896,31 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>בילד ביים דריקן</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>רעאגירן אויף שפּיל קלאַנגען</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>ענדערט די הויכקייט פון Spotify ווען Roblox ווערט הויך און שטעלט זי צוריק ווען די שפּיל באַרויִקט זיך.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ווען די שפּיל ווערט הויך</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>העכערן האַלט די מוזיק שטילער אין רויִקע מאָמענטן און גייט קיינמאָל נישט איבער דער הויכקייט וואָס איר האָט באַשטימט.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>פאַרשטילן די מוזיק</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>העכערן די מוזיק</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ענדערונג פון הויכקייט</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>העכערע ווערטן רעאגירן אויף שטילערע שפּיל קלאַנגען.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>אינסטאַלירט די PipeWire מכשירים pw-dump, wpctl און pw-record צו ניצן דאָס.</value>
+  </data>
 </root>

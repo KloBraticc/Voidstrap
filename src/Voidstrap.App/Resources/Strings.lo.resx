@@ -10897,4 +10897,31 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>ຮູບເມື່ອກົດ</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ຕອບສະໜອງຕໍ່ສຽງເກມ</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>ປ່ຽນລະດັບສຽງຂອງ Spotify ເມື່ອ Roblox ດັງຂຶ້ນ ແລະ ປັບກັບຄືນເມື່ອເກມສະຫງົບລົງ.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ເມື່ອເກມດັງຂຶ້ນ</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>ການເພີ່ມຈະຮັກສາເພງໃຫ້ຄ່ອຍກວ່າໃນຊ່ວງທີ່ສະຫງົບ ແລະ ບໍ່ເກີນລະດັບສຽງທີ່ທ່ານຕັ້ງໄວ້.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>ຫຼຸດສຽງເພງ</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>ເພີ່ມສຽງເພງ</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ການປ່ຽນແປງລະດັບສຽງ</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ຄ່າທີ່ສູງກວ່າຈະຕອບສະໜອງຕໍ່ສຽງເກມທີ່ຄ່ອຍກວ່າ.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ຕິດຕັ້ງເຄື່ອງມື PipeWire ຄື pw-dump, wpctl ແລະ pw-record ເພື່ອໃຊ້ສິ່ງນີ້.</value>
+  </data>
 </root>

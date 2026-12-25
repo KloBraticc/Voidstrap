@@ -11203,4 +11203,31 @@ Aktifkan RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Gambar saat ditekan</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Bereaksi terhadap suara game</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Mengubah volume Spotify saat Roblox menjadi keras dan mengembalikannya saat game mereda.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Saat game menjadi keras</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Naikkan membuat musik lebih pelan di saat tenang dan tidak pernah melebihi volume yang Anda atur.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Kecilkan musik</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Naikkan musik</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Perubahan volume</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Nilai lebih tinggi bereaksi terhadap suara game yang lebih pelan.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instal alat PipeWire pw-dump, wpctl, dan pw-record untuk menggunakan ini.</value>
+  </data>
 </root>

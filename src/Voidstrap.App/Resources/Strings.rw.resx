@@ -10897,4 +10897,31 @@ Gufungura RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Ishusho iyo ikanzwe</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Kwitabira amajwi y'umukino</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ihindura ijwi rya Spotify iyo Roblox isakuje ikarisubizaho iyo umukino utuje.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Iyo umukino usakuje</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Kuzamura bituma umuziki uba hasi mu bihe bituje kandi ntibirenga na rimwe ijwi washyizeho.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Manura umuziki</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Zamura umuziki</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ihinduka ry'ijwi</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Agaciro kari hejuru kitabira amajwi y'umukino yoroheje.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Shyiramo ibikoresho bya PipeWire pw-dump, wpctl na pw-record kugira ngo ukoreshe ibi.</value>
+  </data>
 </root>

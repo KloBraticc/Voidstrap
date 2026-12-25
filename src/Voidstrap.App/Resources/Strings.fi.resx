@@ -11202,4 +11202,31 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Kuva painettaessa</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Reagoi pelin ääniin</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Muuttaa Spotifyn äänenvoimakkuutta, kun Roblox käy kovalla, ja palauttaa sen, kun peli rauhoittuu.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kun peli käy kovalla</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Nosto pitää musiikin hiljaisempana rauhallisina hetkinä eikä koskaan ylitä asettamaasi äänenvoimakkuutta.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Hiljennä musiikkia</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Voimista musiikkia</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Äänenvoimakkuuden muutos</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Suuremmat arvot reagoivat hiljaisempiin pelin ääniin.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Asenna PipeWire-työkalut pw-dump, wpctl ja pw-record käyttääksesi tätä.</value>
+  </data>
 </root>

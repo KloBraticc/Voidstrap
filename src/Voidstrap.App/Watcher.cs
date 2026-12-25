@@ -517,6 +517,7 @@ public partial class Watcher : IDisposable
         return OverlayWindow.SurfaceRequired
             || App.Settings.Prop.Crosshair
             || Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Wanted
+            || Voidstrap.Integrations.MusicDucking.MusicDucker.Wanted
             || (Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.ClassicTopBarEnabled)
             || Voidstrap.Integrations.Overlays.OverlaySettings.HomepageBackgroundEnabled
             || (!Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Integrations.Overlays.OverlaySettings.GameEffectsEnabled);
@@ -650,6 +651,7 @@ public partial class Watcher : IDisposable
         RunRuntimeAction(() => OverlayWindow.Reconcile(ActivityWatcher), "CreateOverlay");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Reconcile, "CreateKeystrokes");
         RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile, "CreateMusicIsland");
+        RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Reconcile, "StartMusicDucking");
     }
 
     internal void RefreshOverlayLive()
@@ -677,6 +679,7 @@ public partial class Watcher : IDisposable
         RunRuntimeAction(() => OverlayWindow.Reconcile(ActivityWatcher), "RefreshOverlay");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Reconcile, "RefreshKeystrokes");
         RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile, "RefreshMusicIsland");
+        RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Reconcile, "RefreshMusicDucking");
     }
 
     private static void CloseRuntimeSessionWindows()
@@ -691,6 +694,7 @@ public partial class Watcher : IDisposable
         RunRuntimeAction(Voidstrap.UI.Elements.ClassicTopBar.ClassicTopBarOverlay.CloseAll, "CloseClassicTopBar");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.CloseAll, "CloseKeystrokes");
         RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.CloseAll, "CloseMusicIsland");
+        RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Stop, "StopMusicDucking");
         if (application.Resources["OverlayWindow"] is OverlayWindow overlay)
         {
             RunRuntimeAction(overlay.Close, "CloseOverlay");

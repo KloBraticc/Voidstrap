@@ -11202,4 +11202,31 @@
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>الصورة عند الضغط</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>التفاعل مع أصوات اللعبة</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>يغيّر مستوى صوت Spotify عندما يعلو صوت Roblox ويعيده عندما تهدأ اللعبة.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>عندما يعلو صوت اللعبة</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>الرفع يُبقي الموسيقى أهدأ في اللحظات الهادئة ولا يتجاوز أبدًا المستوى الذي حددته.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>خفض الموسيقى</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>رفع الموسيقى</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>تغيّر مستوى الصوت</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>القيم الأعلى تتفاعل مع أصوات اللعبة الأخفض.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ثبّت أدوات PipeWire وهي pw-dump وwpctl وpw-record لاستخدام هذه الميزة.</value>
+  </data>
 </root>

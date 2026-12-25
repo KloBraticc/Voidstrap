@@ -10896,4 +10896,31 @@ RiShade gaitu?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Irudia sakatzean</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Erreakzionatu jokoaren soinuei</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Spotify aplikazioaren bolumena aldatzen du Roblox ozen jartzen denean, eta lehengora itzultzen du jokoa lasaitzean.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Jokoa ozen jartzen denean</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Igotzeak musika baxuago mantentzen du une lasaietan, eta inoiz ez du gainditzen zuk ezarritako bolumena.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Jaitsi musika</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Igo musika</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Bolumen aldaketa</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Balio altuagoek jokoaren soinu leunagoei erantzuten diete.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instalatu PipeWire tresnak pw-dump, wpctl eta pw-record hau erabiltzeko.</value>
+  </data>
 </root>

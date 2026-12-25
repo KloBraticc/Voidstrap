@@ -10897,4 +10897,31 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>દબાવતી વખતે છબી</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ગેમના અવાજ પર પ્રતિક્રિયા આપો</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox નો અવાજ મોટો થાય ત્યારે Spotify નું વૉલ્યૂમ બદલે છે અને ગેમ શાંત થાય ત્યારે પાછું કરી દે છે.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ગેમનો અવાજ મોટો થાય ત્યારે</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>વધારો પસંદ કરવાથી શાંત ક્ષણોમાં સંગીત ધીમું રહે છે અને તમે સેટ કરેલા વૉલ્યૂમથી ક્યારેય ઉપર જતું નથી.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>સંગીત ધીમું કરો</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>સંગીત વધારો</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>વૉલ્યૂમમાં ફેરફાર</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ઊંચાં મૂલ્યો ગેમના વધુ ધીમા અવાજ પર પણ પ્રતિક્રિયા આપે છે.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>આનો ઉપયોગ કરવા માટે PipeWire નાં સાધનો pw-dump, wpctl અને pw-record ઇન્સ્ટોલ કરો.</value>
+  </data>
 </root>

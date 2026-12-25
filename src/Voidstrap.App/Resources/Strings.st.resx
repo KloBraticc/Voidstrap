@@ -10892,4 +10892,31 @@ Bulela RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Setšoantšo ha e hatisitsoe</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Arabela melumo ya papadi</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>E fetola modumo wa Spotify ha Roblox e etsa lerata mme e o kgutlisetsa ha papadi e kgutsa.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Ha papadi e etsa lerata</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ho phahamisa ho boloka mmino o le tlase dinakong tse kgutsitseng mme ha ho mohla o fetang modumo oo o o behileng.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Theola mmino</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Phahamisa mmino</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Phetoho ya modumo</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Boleng bo phahameng bo arabela melumo e bonolo ya papadi.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Kenya disebediswa tsa PipeWire pw-dump, wpctl le pw-record ho sebedisa sena.</value>
+  </data>
 </root>

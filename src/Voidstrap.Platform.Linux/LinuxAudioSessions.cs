@@ -4,7 +4,10 @@ using Voidstrap.Core;
 
 namespace Voidstrap.Platform.Linux;
 
-public sealed record LinuxAudioStream(int NodeId, float Volume);
+public sealed record LinuxAudioStream(int NodeId, float Volume)
+{
+	public long Serial { get; init; } = NodeId;
+}
 
 public sealed record LinuxAudioSink(string Name, string Description);
 
@@ -17,6 +20,7 @@ public static class LinuxAudioSessions
 	private const string MocktailApplicationName = "Mocktail";
 	private const string MocktailBinary = "mocktail";
 
+	private static readonly string[] MusicClientProperties = ["application.name", "application.process.binary", "pipewire.access.portal.app_id", "node.name"];
 	private static readonly SystemProcessService Processes = new();
 
 	public static bool IsAvailable
@@ -67,10 +71,31 @@ public static class LinuxAudioSessions
 		}
 	}
 
+	public static async Task<LinuxGameMusicStreams?> FindGameMusicStreamsAsync(Func<string, bool> isMusicClient, CancellationToken cancellationToken = default)
+	{
+		IReadOnlyList<int> soberProcessIds = LinuxSoberProcessProbe.GetSandboxProcessIds();
+		IReadOnlyList<int> rosemaryProcessIds = RosemaryPlayerProcessIds();
+		IReadOnlyList<int> mocktailProcessIds = LinuxMocktailRuntimeProvider.GetMocktailProcessIds();
+		OperationResult<ProcessExecution> result = await RunAsync("pw-dump", [], cancellationToken).ConfigureAwait(false);
+		if (!result.Succeeded || result.Value is null || result.Value.ExitCode != 0)
+			return null;
+		try
+		{
+			string dump = result.Value.StandardOutput;
+			return new LinuxGameMusicStreams(
+				ParseRobloxStreams(dump, soberProcessIds, rosemaryProcessIds, mocktailProcessIds),
+				ParseMusicStreams(dump, isMusicClient));
+		}
+		catch (JsonException)
+		{
+			return null;
+		}
+	}
+
 	public static async Task<IReadOnlyList<LinuxAudioStream>?> FindRobloxStreamsAsync(CancellationToken cancellationToken = default)
 	{
 		IReadOnlyList<int> soberProcessIds = LinuxSoberProcessProbe.GetSandboxProcessIds();
-		IReadOnlyList<int> rosemaryProcessIds = LinuxRosemary.IsSupportedHost ? LinuxRosemary.RunningProcessIds(RosemaryApplication.Player) : [];
+		IReadOnlyList<int> rosemaryProcessIds = RosemaryPlayerProcessIds();
 		IReadOnlyList<int> mocktailProcessIds = LinuxMocktailRuntimeProvider.GetMocktailProcessIds();
 		if (soberProcessIds.Count == 0 && rosemaryProcessIds.Count == 0 && mocktailProcessIds.Count == 0 && !LinuxFlatpakHost.IsSandboxed)
 			return [];
@@ -153,6 +178,29 @@ public static class LinuxAudioSessions
 		return result.Succeeded && result.Value is not null && result.Value.ExitCode == 0;
 	}
 
+	public static async Task<float?> ReadVolumeAsync(int nodeId, CancellationToken cancellationToken = default)
+	{
+		OperationResult<ProcessExecution> result = await RunAsync(
+			"pw-dump",
+			[nodeId.ToString(CultureInfo.InvariantCulture)],
+			cancellationToken).ConfigureAwait(false);
+		if (!result.Succeeded || result.Value is null || result.Value.ExitCode != 0)
+			return null;
+		try
+		{
+			return ParseStreams(result.Value.StandardOutput, static _ => true).FirstOrDefault(stream => stream.NodeId == nodeId)?.Volume;
+		}
+		catch (JsonException)
+		{
+			return null;
+		}
+	}
+
+	public static IReadOnlyList<LinuxAudioStream> ParseMusicStreams(string dump, Func<string, bool> isMusicClient)
+	{
+		return ParseStreams(dump, props => MusicClientProperties.Any(name => TryGetString(props, name) is { Length: > 0 } value && isMusicClient(value)));
+	}
+
 	public static IReadOnlyList<LinuxAudioStream> ParseRobloxStreams(string dump, IReadOnlyCollection<int> soberProcessIds, IReadOnlyCollection<int> rosemaryProcessIds)
 	{
 		return ParseRobloxStreams(dump, soberProcessIds, rosemaryProcessIds, Array.Empty<int>());
@@ -163,6 +211,11 @@ public static class LinuxAudioSessions
 		IReadOnlyCollection<int> soberProcessIds,
 		IReadOnlyCollection<int> rosemaryProcessIds,
 		IReadOnlyCollection<int> mocktailProcessIds)
+	{
+		return ParseStreams(dump, props => IsRoblox(props, soberProcessIds, rosemaryProcessIds, mocktailProcessIds));
+	}
+
+	private static List<LinuxAudioStream> ParseStreams(string dump, Func<JsonElement, bool> matches)
 	{
 		List<LinuxAudioStream> streams = [];
 		if (string.IsNullOrWhiteSpace(dump))
@@ -195,11 +248,10 @@ public static class LinuxAudioSessions
 			if (TryGetInt(props, "client.id") is int clientId && clients.TryGetValue(clientId, out JsonElement clientProps))
 				client = clientProps;
 
-			if (!IsRoblox(props, soberProcessIds, rosemaryProcessIds, mocktailProcessIds)
-				&& (client is not JsonElement found || !IsRoblox(found, soberProcessIds, rosemaryProcessIds, mocktailProcessIds)))
+			if (!matches(props) && (client is not JsonElement found || !matches(found)))
 				continue;
 
-			streams.Add(new LinuxAudioStream(nodeId, ReadLinearVolume(item)));
+			streams.Add(new LinuxAudioStream(nodeId, ReadLinearVolume(item)) { Serial = TryGetInt(props, "object.serial") ?? nodeId });
 		}
 
 		return streams;
@@ -309,24 +361,16 @@ public static class LinuxAudioSessions
 
 	private static Task<OperationResult<ProcessExecution>> RunAsync(string tool, IReadOnlyList<string> arguments, CancellationToken cancellationToken)
 	{
-		string? fileName;
-		List<string> commandArguments = [];
-		if (LinuxFlatpakHost.IsSandboxed)
-		{
-			fileName = Processes.FindExecutable("flatpak-spawn");
-			commandArguments.Add("--host");
-			commandArguments.Add("--directory=/");
-			commandArguments.Add(tool);
-		}
-		else
-		{
-			fileName = Processes.FindExecutable(tool);
-		}
+		return TryResolveTool(tool, arguments, out string fileName, out IReadOnlyList<string> commandArguments)
+			? Processes.ExecuteAsync(new ProcessCommand(fileName, commandArguments), cancellationToken)
+			: Task.FromResult(OperationResult<ProcessExecution>.Fail("AudioToolMissing", tool + " is not installed"));
+	}
 
-		if (string.IsNullOrWhiteSpace(fileName))
-			return Task.FromResult(OperationResult<ProcessExecution>.Fail("AudioToolMissing", tool + " is not installed"));
-
-		commandArguments.AddRange(arguments);
-		return Processes.ExecuteAsync(new ProcessCommand(fileName, commandArguments), cancellationToken);
+	internal static bool TryResolveTool(string tool, IReadOnlyList<string> arguments, out string fileName, out IReadOnlyList<string> commandArguments)
+	{
+		bool sandboxed = LinuxFlatpakHost.IsSandboxed;
+		fileName = Processes.FindExecutable(sandboxed ? "flatpak-spawn" : tool) ?? string.Empty;
+		commandArguments = sandboxed ? ["--host", "--watch-bus", "--directory=/", tool, .. arguments] : arguments;
+		return !string.IsNullOrWhiteSpace(fileName);
 	}
 }

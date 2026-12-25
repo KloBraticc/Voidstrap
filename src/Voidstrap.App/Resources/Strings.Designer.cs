@@ -830,6 +830,24 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_SessionDock => ResourceManager.GetString("Ui.Mods.SessionDock", resourceCulture);
 
+        public static string Ui_MusicDucking_Title => ResourceManager.GetString("Ui.MusicDucking.Title", resourceCulture);
+
+        public static string Ui_MusicDucking_Description => ResourceManager.GetString("Ui.MusicDucking.Description", resourceCulture);
+
+        public static string Ui_MusicDucking_Mode => ResourceManager.GetString("Ui.MusicDucking.Mode", resourceCulture);
+
+        public static string Ui_MusicDucking_ModeDescription => ResourceManager.GetString("Ui.MusicDucking.ModeDescription", resourceCulture);
+
+        public static string Ui_MusicDucking_Lower => ResourceManager.GetString("Ui.MusicDucking.Lower", resourceCulture);
+
+        public static string Ui_MusicDucking_Raise => ResourceManager.GetString("Ui.MusicDucking.Raise", resourceCulture);
+
+        public static string Ui_MusicDucking_Amount => ResourceManager.GetString("Ui.MusicDucking.Amount", resourceCulture);
+
+        public static string Ui_MusicDucking_SensitivityDescription => ResourceManager.GetString("Ui.MusicDucking.SensitivityDescription", resourceCulture);
+
+        public static string Ui_MusicDucking_LinuxNotice => ResourceManager.GetString("Ui.MusicDucking.LinuxNotice", resourceCulture);
+
         public static string Ui_MusicIsland_Interactive => ResourceManager.GetString("Ui.MusicIsland.Interactive", resourceCulture);
 
         public static string Ui_MusicIsland_InteractiveDescription => ResourceManager.GetString("Ui.MusicIsland.InteractiveDescription", resourceCulture);

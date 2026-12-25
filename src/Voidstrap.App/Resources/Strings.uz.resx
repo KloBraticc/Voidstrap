@@ -10898,4 +10898,31 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Bosilgandagi rasm</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>O‘yin tovushlariga javob berish</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox ovozi balandlashganda Spotify ovozini o‘zgartiradi va o‘yin tinchlanganda uni qaytaradi.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>O‘yin ovozi balandlashganda</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ko‘tarish sokin paytlarda musiqani pastroq ushlaydi va siz belgilagan ovozdan hech qachon oshmaydi.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Musiqani pasaytirish</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Musiqani ko‘tarish</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ovoz o‘zgarishi</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Yuqori qiymatlar o‘yinning pastroq tovushlariga ham javob beradi.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Bundan foydalanish uchun PipeWire vositalari pw-dump, wpctl va pw-record ni o‘rnating.</value>
+  </data>
 </root>

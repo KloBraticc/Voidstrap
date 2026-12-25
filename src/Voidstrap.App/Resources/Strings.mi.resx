@@ -10896,4 +10896,31 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Whakaahua ina pēhia</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Urupare ki ngā oro kēmu</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ka huri i te kaha oro o Spotify ina hoihoi a Roblox, ā, ka whakahoki ina mārire te kēmu.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Ina hoihoi te kēmu</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Mā te whakapiki ka iti iho te puoro i ngā wā mārire, ā, kāore rawa e neke atu i te kaha oro i tautuhia e koe.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Whakahekea te puoro</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Whakapikia te puoro</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Huringa kaha oro</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ka urupare ngā uara teitei ki ngā oro kēmu ngāwari ake.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Tāutahia ngā taputapu PipeWire pw-dump, wpctl me pw-record hei whakamahi i tēnei.</value>
+  </data>
 </root>

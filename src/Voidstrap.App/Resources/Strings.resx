@@ -10898,4 +10898,31 @@ Enable RiShade?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Pressed image</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>React to game sounds</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Changes the Spotify volume when Roblox gets loud and puts it back when the game calms down.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>When the game gets loud</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Raise keeps the music quieter in calm moments and never goes above the volume you set.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Lower the music</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Raise the music</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Volume change</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Higher values react to softer game sounds.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Install the PipeWire tools pw-dump, wpctl and pw-record to use this.</value>
+  </data>
 </root>

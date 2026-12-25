@@ -10899,4 +10899,31 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Басылгандагы сүрөт</value>
   </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Оюн үндөрүнө жооп берүү</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox үнү күчөгөндө Spotify үнүн өзгөртөт жана оюн тынчыганда кайра калыбына келтирет.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Оюндун үнү күчөгөндө</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Көтөрүү тынч учурларда музыканы акырыныраак кармайт жана сиз койгон үндөн эч качан ашпайт.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Музыканы акырындатуу</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Музыканы көтөрүү</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Үндүн өзгөрүшү</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Жогорку маанилер оюндун акырын үндөрүнө да жооп берет.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Муну колдонуу үчүн PipeWire куралдарын pw-dump, wpctl жана pw-record орнотуңуз.</value>
+  </data>
 </root>
