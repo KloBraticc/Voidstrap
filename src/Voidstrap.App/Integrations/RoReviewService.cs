@@ -18,6 +18,7 @@ public static partial class RoReviewService
     private const int MaxReasonLength = 200;
     private const int MaxLookupIds = 100;
     private const int MaxFetchAttempts = 3;
+    internal const int MaxConcurrentRequests = 3;
     private const long MaxUnixTime = 32503680000;
     private const int MaxUserCacheEntries = 4000;
     private const int MaxRecentPlaces = 64;
@@ -37,6 +38,7 @@ public static partial class RoReviewService
         {
             handler.UseCookies = false;
             handler.AllowAutoRedirect = false;
+            handler.MaxConnectionsPerServer = MaxConcurrentRequests;
         }
     );
 

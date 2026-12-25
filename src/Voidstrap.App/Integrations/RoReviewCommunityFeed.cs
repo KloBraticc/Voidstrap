@@ -14,7 +14,6 @@ public static class RoReviewCommunityFeed
 
     private const int MaxPlaces = 20000;
     private const int MaxReviews = 40000;
-    private const int ReviewConcurrency = 3;
     private static readonly long ReviewIntervalTicks = TimeSpan.FromMilliseconds(250).Ticks;
     private static long _nextReviewSlotTicks;
     private const int SearchConcurrency = 4;
@@ -108,7 +107,7 @@ public static class RoReviewCommunityFeed
         {
             return;
         }
-        using SemaphoreSlim gate = new(ReviewConcurrency, ReviewConcurrency);
+        using SemaphoreSlim gate = new(RoReviewService.MaxConcurrentRequests, RoReviewService.MaxConcurrentRequests);
         List<Task> work = new();
         try
         {
