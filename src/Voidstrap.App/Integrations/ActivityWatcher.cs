@@ -918,6 +918,7 @@ public partial class ActivityWatcher : IDisposable
         StartLogWatcher(logFileInfo);
         RaiseEvent(OnLogOpen, "OnLogOpen");
         StreamReader streamReader = new StreamReader(fileStream);
+        LogLineReader lines = new(streamReader);
         try
         {
             while (!IsDisposed && !token.IsCancellationRequested)
@@ -925,7 +926,7 @@ public partial class ActivityWatcher : IDisposable
                 string? text;
                 try
                 {
-                    text = await streamReader.ReadLineAsync(token);
+                    text = await lines.NextAsync(token);
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested)
                 {
@@ -942,6 +943,7 @@ public partial class ActivityWatcher : IDisposable
                     {
                         fileStream.Seek(0, SeekOrigin.Begin);
                         streamReader.DiscardBufferedData();
+                        lines = new LogLineReader(streamReader);
                         App.Logger.WriteLine("ActivityWatcher::Start", "The Roblox log started over, reading it again from the top");
                         continue;
                     }
@@ -953,6 +955,7 @@ public partial class ActivityWatcher : IDisposable
                             streamReader.Dispose();
                             fileStream = reopened;
                             streamReader = new StreamReader(fileStream);
+                            lines = new LogLineReader(streamReader);
                             LogLocation = replacement.FullName;
                             StopLogWatcher();
                             StartLogWatcher(replacement);
