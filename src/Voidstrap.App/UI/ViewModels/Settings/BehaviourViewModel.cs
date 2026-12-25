@@ -481,6 +481,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
                 )
                 {
                     App.Settings.Prop.VoidstrapMatchmakerEnabled = true;
+                    App.Settings.SaveDeferred();
                     OnPropertyChanged(nameof(VoidstrapMatchmakerEnabled));
                     RefreshLoginStatus();
                     try
