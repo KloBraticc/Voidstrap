@@ -390,7 +390,7 @@ internal static partial class RobloxPlayerGuard
         }
     }
 
-    private static string? ReadExecutablePath(int processId)
+    internal static string? ReadExecutablePath(int processId)
     {
         IntPtr process = OpenProcess(QueryLimitedInformation, false, (uint)processId);
         if (process == IntPtr.Zero)

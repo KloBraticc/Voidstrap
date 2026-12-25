@@ -116,6 +116,9 @@ public partial class ActivityWatcher : IDisposable
     }
 
     private const int MaxRpcMessagesPerSecond = 60;
+    private static readonly TimeSpan IdleReadDelay = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan GameMessageReadDelay = TimeSpan.FromMilliseconds(250);
+    private static readonly TimeSpan FastReadDelay = TimeSpan.FromMilliseconds(10);
 
     private static readonly string? LaunchStatusFile = Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE");
 
@@ -128,6 +131,7 @@ public partial class ActivityWatcher : IDisposable
     private bool _teleportDisconnectPending;
 
     private DateTime _rpcWindowStarted;
+    private long _fastReadsUntil;
 
     private int _rpcMessagesInWindow;
 
@@ -195,6 +199,20 @@ public partial class ActivityWatcher : IDisposable
     public event EventHandler<ActivityData.UserMessage>? OnNewMessageRequest;
 
     public event EventHandler<Message>? OnRPCMessage;
+
+    internal bool ExpectsGameMessages { get; set; }
+
+    private TimeSpan ReadDelay =>
+        Environment.TickCount64 < Volatile.Read(ref _fastReadsUntil) ? FastReadDelay
+        : ExpectsGameMessages && InGame ? GameMessageReadDelay
+        : IdleReadDelay;
+
+    internal void ReadFasterFor(TimeSpan duration)
+    {
+        long until = Environment.TickCount64 + (long)duration.TotalMilliseconds;
+        if (until > Volatile.Read(ref _fastReadsUntil))
+            Volatile.Write(ref _fastReadsUntil, until);
+    }
 
     private readonly DateTime _createdUtc = DateTime.UtcNow;
 
@@ -949,7 +967,7 @@ public partial class ActivityWatcher : IDisposable
                     }
                     try
                     {
-                        await _logSignal.WaitAsync(TimeSpan.FromSeconds(1), token);
+                        await _logSignal.WaitAsync(ReadDelay, token);
                     }
                     catch (OperationCanceledException) when (token.IsCancellationRequested)
                     {
@@ -1024,7 +1042,7 @@ public partial class ActivityWatcher : IDisposable
                 }
                 try
                 {
-                    await _logSignal.WaitAsync(TimeSpan.FromSeconds(1), token);
+                    await _logSignal.WaitAsync(ReadDelay, token);
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested)
                 {
@@ -1495,13 +1513,8 @@ public partial class ActivityWatcher : IDisposable
                     return;
                 }
                 string payload = rpcMatch.Groups[1].Value.Trim();
-                DateTime now = DateTime.Now;
-                if ((now - _rpcWindowStarted).TotalSeconds >= 1.0)
-                {
-                    _rpcWindowStarted = now;
-                    _rpcMessagesInWindow = 0;
-                }
-                if (++_rpcMessagesInWindow > MaxRpcMessagesPerSecond)
+                bool windowMessage = payload.Contains("Window", StringComparison.Ordinal);
+                if (!windowMessage && !TakeRpcSlot())
                 {
                     return;
                 }
@@ -1514,7 +1527,7 @@ public partial class ActivityWatcher : IDisposable
                 {
                     return;
                 }
-                if (rpcMessage == null)
+                if (rpcMessage == null || (windowMessage && !WindowController.Handles(rpcMessage.Command) && !TakeRpcSlot()))
                 {
                     return;
                 }
@@ -1573,6 +1586,17 @@ public partial class ActivityWatcher : IDisposable
                 }
             }
         }
+    }
+
+    private bool TakeRpcSlot()
+    {
+        DateTime now = DateTime.Now;
+        if ((now - _rpcWindowStarted).TotalSeconds >= 1.0)
+        {
+            _rpcWindowStarted = now;
+            _rpcMessagesInWindow = 0;
+        }
+        return ++_rpcMessagesInWindow <= MaxRpcMessagesPerSecond;
     }
 
     private void RecordPlayerEvent(string type, long userId, string? username)

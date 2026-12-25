@@ -510,6 +510,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             OnPropertyChanged(nameof(DisableAppPatchEnabled));
             OnPropertyChanged(nameof(DiscordActivityEnabled));
             OnPropertyChanged(nameof(DiscordActivityJoinEnabled));
+            OnPropertyChanged(nameof(WindowControlActive));
         }
     }
 
@@ -800,8 +801,11 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             }
             App.Settings.Prop.WindowControlEnabled = value;
             SaveAppSetting(nameof(WindowControlEnabled));
+            OnPropertyChanged(nameof(WindowControlActive));
         }
     }
+
+    public bool WindowControlActive => ActivityTrackingEnabled && WindowControlEnabled;
 
     public bool WindowControlMove
     {

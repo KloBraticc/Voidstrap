@@ -41,6 +41,9 @@ namespace Voidstrap.Integrations
         private nint _ownedBigIcon;
 
         private volatile string _currentDesiredTitle;
+        private readonly object _titleGate = new object();
+        private string _ownTitle;
+        private string? _gameTitle;
 
         private readonly ActivityWatcher? _activityWatcher;
 
@@ -60,9 +63,10 @@ namespace Voidstrap.Integrations
             _robloxPID = (uint)robloxProcessId;
             _activityWatcher = activityWatcher;
 
-            _currentDesiredTitle = string.IsNullOrWhiteSpace(App.Settings.Prop.RobloxTitle)
+            _ownTitle = string.IsNullOrWhiteSpace(App.Settings.Prop.RobloxTitle)
                 ? "Voidstrap"
                 : App.Settings.Prop.RobloxTitle;
+            _currentDesiredTitle = _ownTitle;
         }
 
         public void Start()
@@ -182,10 +186,24 @@ namespace Voidstrap.Integrations
 
         public void SetGameTitle(string? title)
         {
-            ApplyTitle(title ?? (string.IsNullOrWhiteSpace(App.Settings.Prop.RobloxTitle) ? "Voidstrap" : App.Settings.Prop.RobloxTitle));
+            lock (_titleGate)
+            {
+                _gameTitle = title;
+                ShowTitle(title ?? _ownTitle);
+            }
         }
 
         private void ApplyTitle(string title)
+        {
+            lock (_titleGate)
+            {
+                _ownTitle = title;
+                if (_gameTitle == null)
+                    ShowTitle(title);
+            }
+        }
+
+        private void ShowTitle(string title)
         {
             if (_disposed)
                 return;
@@ -219,7 +237,7 @@ namespace Voidstrap.Integrations
             if (_disposed || hWnd != _hWnd || idObject != 0)
                 return;
 
-            Span<char> titleBuffer = stackalloc char[256];
+            Span<char> titleBuffer = stackalloc char[512];
             int length = PInvoke.GetWindowText(_hWnd, titleBuffer);
             string currentTitle = length > 0 ? new string(titleBuffer.Slice(0, length)) : string.Empty;
 

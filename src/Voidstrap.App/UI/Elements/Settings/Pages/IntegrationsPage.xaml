@@ -189,16 +189,19 @@
           </StackPanel>
         </TabItem.Header>
         <StackPanel Margin="10">
+          <controls:OptionControl Description="{resources:Loc Menu_Integrations_EnableActivityTracking_Description}" Header="{resources:Loc Menu_Integrations_EnableActivityTracking_Title}" Visibility="{Binding ActivityTrackingEnabled, Mode=OneWay, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+            <ui:ToggleSwitch IsChecked="{Binding ActivityTrackingEnabled, Mode=TwoWay}" />
+          </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Menu_Integrations_WindowControl_Title}" Description="{resources:Loc Menu_Integrations_WindowControl_Description}" IsEnabled="{Binding ActivityTrackingEnabled, Mode=OneWay}">
             <ui:ToggleSwitch IsChecked="{Binding WindowControlEnabled, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Menu_Integrations_WindowControl_Move_Title}" Description="{resources:Loc Menu_Integrations_WindowControl_Move_Description}" IsEnabled="{Binding WindowControlEnabled, Mode=OneWay}">
+          <controls:OptionControl Header="{resources:Loc Menu_Integrations_WindowControl_Move_Title}" Description="{resources:Loc Menu_Integrations_WindowControl_Move_Description}" IsEnabled="{Binding WindowControlActive, Mode=OneWay}">
             <ui:ToggleSwitch IsChecked="{Binding WindowControlMove, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Menu_Integrations_WindowControl_TitleText_Title}" Description="{resources:Loc Menu_Integrations_WindowControl_TitleText_Description}" IsEnabled="{Binding WindowControlEnabled, Mode=OneWay}">
+          <controls:OptionControl Header="{resources:Loc Menu_Integrations_WindowControl_TitleText_Title}" Description="{resources:Loc Menu_Integrations_WindowControl_TitleText_Description}" IsEnabled="{Binding WindowControlActive, Mode=OneWay}">
             <ui:ToggleSwitch IsChecked="{Binding WindowControlTitle, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Menu_Integrations_WindowControl_Transparency_Title}" Description="{resources:Loc Menu_Integrations_WindowControl_Transparency_Description}" IsEnabled="{Binding WindowControlEnabled, Mode=OneWay}">
+          <controls:OptionControl Header="{resources:Loc Menu_Integrations_WindowControl_Transparency_Title}" Description="{resources:Loc Menu_Integrations_WindowControl_Transparency_Description}" IsEnabled="{Binding WindowControlActive, Mode=OneWay}">
             <ui:ToggleSwitch IsChecked="{Binding WindowControlTransparency, Mode=TwoWay}" />
           </controls:OptionControl>
           <ui:CardAction Margin="0,8,0,0" Icon="DocumentTextToolbox24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://wiki.voidstrapp.pages.dev/guides/window-control/">

@@ -55,6 +55,7 @@ namespace Voidstrap.Integrations.Fullscreen
         private static int _savedExStyle;
         private static bool _saved;
         private static bool _logged;
+        private static bool _yielded;
         private static DateTime _burstStart;
         private static int _burstCount;
 
@@ -98,6 +99,29 @@ namespace Voidstrap.Integrations.Fullscreen
         public static void OnGameJoin()
         {
             Start();
+        }
+
+        public static void Yield(bool yielded)
+        {
+            lock (_sync)
+            {
+                if (_yielded == yielded)
+                    return;
+                _yielded = yielded;
+            }
+            if (!yielded)
+                Refit();
+        }
+
+        private static void Refit()
+        {
+            if (!OnDispatcher(Refit))
+                return;
+            lock (_sync)
+            {
+                if (_started)
+                    EnforceLocked();
+            }
         }
 
         public static void Shutdown()
@@ -189,6 +213,9 @@ namespace Voidstrap.Integrations.Fullscreen
 
         private static bool EnforceLocked()
         {
+            if (_yielded)
+                return true;
+
             Mode mode = CurrentMode;
             IntPtr hwnd = RobloxWindowTracker.Current.Hwnd;
             if (mode == Mode.Normal || hwnd == IntPtr.Zero || !IsWindow(hwnd))

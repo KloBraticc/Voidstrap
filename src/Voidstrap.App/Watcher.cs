@@ -153,7 +153,7 @@ public partial class Watcher : IDisposable
             {
                 IntegrationWatcher = new IntegrationWatcher(ActivityWatcher);
                 if (Voidstrap.Utility.Platform.IsWindows)
-                    WindowController = new WindowController(ActivityWatcher, FindControlledWindow, ApplyGameTitle);
+                    WindowController = new WindowController(ActivityWatcher, _watcherData.ProcessId, FindControlledWindow, ApplyGameTitle);
                 HistoryPersister = new HistoryPersister(ActivityWatcher);
                 ServerMatchmaker = new ServerMatchmaker(ActivityWatcher, this);
             }
@@ -345,6 +345,7 @@ public partial class Watcher : IDisposable
         UpdateVirtualDisplay();
         Voidstrap.KeyRouting.SnapTapHook.ApplyFromSettings();
         _notifyIcon?.RefreshGameJoinSubscription();
+        WindowController?.ApplySettings();
         Voidstrap.Integrations.Overlays.OverlayHub.Refresh();
         RunOnApplicationDispatcher(ReconcileRuntimeSessionWindows);
         MenuContainer.SyncClipperHotkey();
@@ -473,7 +474,7 @@ public partial class Watcher : IDisposable
         }
         IntegrationWatcher ??= new IntegrationWatcher(ActivityWatcher);
         if (Voidstrap.Utility.Platform.IsWindows)
-            WindowController ??= new WindowController(ActivityWatcher, FindControlledWindow, ApplyGameTitle);
+            WindowController ??= new WindowController(ActivityWatcher, _watcherData.ProcessId, FindControlledWindow, ApplyGameTitle);
         HistoryPersister ??= new HistoryPersister(ActivityWatcher);
         ServerMatchmaker ??= new ServerMatchmaker(ActivityWatcher, this);
         if (ServerMatchmaker != null)
@@ -1266,7 +1267,7 @@ public partial class Watcher : IDisposable
     private IntPtr FindControlledWindow()
     {
         int pid = _watcherData?.ProcessId ?? 0;
-        return pid > 0 ? FindRobloxGameWindow(pid) : IntPtr.Zero;
+        return pid > 0 ? FindRobloxGameWindow(pid, includeMinimized: true) : IntPtr.Zero;
     }
 
     private void ApplyGameTitle(IntPtr hwnd, string? title)
@@ -1284,17 +1285,17 @@ public partial class Watcher : IDisposable
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool SetWindowTitle(IntPtr hWnd, string text);
 
-    private static IntPtr FindRobloxGameWindow(int processId)
+    private static IntPtr FindRobloxGameWindow(int processId, bool includeMinimized = false)
     {
         IntPtr best = IntPtr.Zero;
-        long bestArea = 0;
+        long bestArea = includeMinimized ? -1 : 0;
         uint target = (uint)processId;
 
         try
         {
             WatcherEnumWindowsProc callback = delegate (IntPtr hwnd, IntPtr lparam)
             {
-                if (!IsWindowVisible(hwnd) || IsIconic(hwnd))
+                if (!IsWindowVisible(hwnd) || (!includeMinimized && IsIconic(hwnd)))
                     return true;
 
                 GetWindowThreadProcessId(hwnd, out uint owner);
@@ -1468,6 +1469,12 @@ public partial class Watcher : IDisposable
         catch { }
         try
         {
+            WindowController?.Dispose();
+            WindowController = null;
+        }
+        catch { }
+        try
+        {
             _windowManipulation?.Dispose();
             _windowManipulation = null;
             _linuxRobloxWindow?.Dispose();
@@ -1488,8 +1495,6 @@ public partial class Watcher : IDisposable
         catch { }
         try
         {
-            WindowController?.Dispose();
-            WindowController = null;
             IntegrationWatcher?.Dispose();
             IntegrationWatcher = null;
         }
