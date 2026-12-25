@@ -112,7 +112,19 @@ internal static partial class RobloxAvatar
 
     private static readonly TimeSpan AssetCacheLifetime = TimeSpan.FromDays(7);
 
+    private static readonly TimeSpan SceneLifetime = TimeSpan.FromMinutes(5);
+
     private static readonly ConcurrentDictionary<long, byte[]> AssetCache = new();
+
+    private static readonly ConcurrentDictionary<long, bool> RefusedAssets = new();
+
+    private static readonly Lock SceneGate = new();
+
+    private static readonly System.Threading.Timer SceneExpiry = new(_ => ForgetScene());
+
+    private static (string Signature, AvatarScene Scene)? _lastScene;
+
+    private static (string Signature, Task<AvatarScene?> Build)? _preparing;
 
     private static readonly HttpClient CdnClient = new(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All })
     {
@@ -126,6 +138,17 @@ internal static partial class RobloxAvatar
         LayeredOrder.TryGetValue(typeName, out int order) ? "{\"order\":" + order.ToString(CultureInfo.InvariantCulture) + ",\"version\":1}" : null;
 
     private static string SavedStatePath(long userId) => Path.Combine(Paths.Cache, "AvatarStates", userId.ToString(CultureInfo.InvariantCulture) + ".json");
+
+    public static string SnapshotPath(long userId) => Path.ChangeExtension(SavedStatePath(userId), ".frame");
+
+    public static string Signature(AvatarState state) =>
+        state.AvatarType
+        + "|"
+        + string.Join(",", state.Assets.Select(a => a.Id.ToString(CultureInfo.InvariantCulture) + ":" + a.MetaJson))
+        + "|"
+        + string.Join(",", state.Scales.OrderBy(s => s.Key, StringComparer.Ordinal).Select(s => s.Key + "=" + s.Value.ToString("0.###", CultureInfo.InvariantCulture)))
+        + "|"
+        + string.Join(",", state.BodyColors.OrderBy(c => c.Key, StringComparer.Ordinal).Select(c => c.Key + "=" + c.Value));
 
     public static async Task<AvatarState?> ReadSavedAsync(long userId, CancellationToken token)
     {
@@ -142,7 +165,7 @@ internal static partial class RobloxAvatar
         }
     }
 
-    private static async Task SaveCacheAsync(string path, byte[] bytes)
+    internal static async Task SaveCacheAsync(string path, byte[] bytes)
     {
         const string LOG_IDENT = "RobloxAvatar::SaveCacheAsync";
         string partial = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
@@ -539,20 +562,26 @@ internal static partial class RobloxAvatar
         return null;
     }
 
+    private static string AssetPath(string name) => Path.Combine(Paths.Cache, "AvatarAssets", name + ".bin");
+
     public static async Task<byte[]?> DownloadAssetAsync(long id, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxAvatar::DownloadAssetAsync";
         if (AssetCache.TryGetValue(id, out byte[]? cached))
             return cached;
+        if (RefusedAssets.ContainsKey(id))
+            return null;
         string number = id.ToString(CultureInfo.InvariantCulture);
-        string cachePath = Path.Combine(Paths.Cache, "AvatarAssets", number + ".bin");
+        string cachePath = AssetPath(number);
         try
         {
             FileInfo file = new(cachePath);
-            if (file.Exists && file.Length > 0 && DateTime.UtcNow - file.LastWriteTimeUtc < AssetCacheLifetime)
+            if (file.Exists && file.Length > 0)
             {
                 byte[] stored = await File.ReadAllBytesAsync(cachePath, token);
                 AssetCache[id] = stored;
+                if (DateTime.UtcNow - file.LastWriteTimeUtc >= AssetCacheLifetime)
+                    _ = Task.Run(() => FetchAssetAsync(id, cookie, CancellationToken.None), CancellationToken.None);
                 return stored;
             }
         }
@@ -560,12 +589,29 @@ internal static partial class RobloxAvatar
         {
             App.Logger?.WriteLine(LOG_IDENT, "The saved copy of asset " + number + " could not be read: " + ex.Message);
         }
-        string? location =
-            await FindAssetLocationAsync("https://assetdelivery.roblox.com/v2/assetId/" + number, cookie, token)
-            ?? await FindAssetLocationAsync("https://assetdelivery.roblox.com/v1/assetId/" + number, cookie, token)
-            ?? (string.IsNullOrEmpty(cookie) ? null : await FindAssetLocationAsync("https://assetdelivery.roblox.com/v2/assetId/" + number, null, token));
+        return await FetchAssetAsync(id, cookie, token);
+    }
+
+    private static async Task<byte[]?> FetchAssetAsync(long id, string? cookie, CancellationToken token)
+    {
+        const string LOG_IDENT = "RobloxAvatar::FetchAssetAsync";
+        string number = id.ToString(CultureInfo.InvariantCulture);
+        List<(string Version, string? Login)> attempts = [("v2", cookie), ("v1", cookie)];
+        if (!string.IsNullOrEmpty(cookie))
+            attempts.Add(("v2", null));
+        string? location = null;
+        bool refused = true;
+        foreach ((string version, string? login) in attempts)
+        {
+            (location, bool answered) = await FindAssetLocationAsync("https://assetdelivery.roblox.com/" + version + "/assetId/" + number, login, token);
+            refused &= answered;
+            if (location != null)
+                break;
+        }
         if (location == null)
         {
+            if (refused)
+                RefusedAssets[id] = true;
             App.Logger?.WriteLine(LOG_IDENT, "Asset " + number + " has no download location");
             return null;
         }
@@ -575,7 +621,7 @@ internal static partial class RobloxAvatar
             if (AssetCache.Count >= AssetCacheLimit)
                 AssetCache.Clear();
             AssetCache[id] = bytes;
-            await SaveCacheAsync(cachePath, bytes);
+            await SaveCacheAsync(AssetPath(number), bytes);
             return bytes;
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException)
@@ -585,14 +631,18 @@ internal static partial class RobloxAvatar
         }
     }
 
-    public static void ReleaseAssets() => AssetCache.Clear();
+    public static void ReleaseAssets()
+    {
+        AssetCache.Clear();
+        RefusedAssets.Clear();
+    }
 
-    private static async Task<string?> FindAssetLocationAsync(string url, string? cookie, CancellationToken token)
+    private static async Task<(string? Location, bool Answered)> FindAssetLocationAsync(string url, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxAvatar::FindAssetLocationAsync";
         RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token);
         if (response.StatusCode != 200 || string.IsNullOrEmpty(response.Body))
-            return null;
+            return (null, response.StatusCode is 400 or 403 or 404);
         try
         {
             using JsonDocument doc = JsonDocument.Parse(response.Body);
@@ -611,23 +661,79 @@ internal static partial class RobloxAvatar
                 string detail = found.Count > 0 ? "hosts " + hosts : response.Body.Length > 200 ? response.Body[..200] : response.Body;
                 App.Logger?.WriteLine(LOG_IDENT, "No usable location from " + new Uri(url).AbsolutePath + (cookie == null ? " without sign in: " : ": ") + detail);
             }
-            return location;
+            return (location, true);
         }
         catch (JsonException ex)
         {
             App.Logger?.WriteLine(LOG_IDENT, "The asset location could not be read: " + ex.Message);
-            return null;
+            return (null, false);
         }
     }
 
     private static bool IsAssetHost(string url) =>
         IsCdnUrl(url) || RobloxCookie.IsRobloxUrl(Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) ? uri : null);
 
-    public static async Task<AvatarScene?> BuildLiveSceneAsync(AvatarState state, string? cookie, CancellationToken token)
+    public static async Task PrepareAsync(SavedAccount account)
+    {
+        AvatarState? saved = await ReadSavedAsync(account.UserId, CancellationToken.None);
+        if (saved == null || SavedAccounts.ReadCurrentCookie(account) is not { Length: > 0 } cookie)
+            return;
+        string signature = Signature(saved);
+        lock (SceneGate)
+        {
+            if (_lastScene?.Signature == signature || _preparing?.Signature == signature && !_preparing.Value.Build.IsCompleted)
+                return;
+            _preparing = (signature, BuildLiveSceneAsync(saved, cookie, CancellationToken.None, false));
+        }
+        SceneExpiry.Change(SceneLifetime, Timeout.InfiniteTimeSpan);
+    }
+
+    private static void ForgetScene()
+    {
+        lock (SceneGate)
+        {
+            _lastScene = null;
+            _preparing = null;
+        }
+        ReleaseAssets();
+    }
+
+    private static void KeepScene(string signature, AvatarScene scene)
+    {
+        lock (SceneGate)
+            _lastScene = (signature, scene);
+        SceneExpiry.Change(SceneLifetime, Timeout.InfiniteTimeSpan);
+    }
+
+    private static async Task<AvatarScene?> FindSceneAsync(string signature, CancellationToken token)
+    {
+        Task<AvatarScene?>? preparing;
+        lock (SceneGate)
+        {
+            if (_lastScene is { } last && last.Signature == signature)
+                return last.Scene;
+            preparing = _preparing is { } next && next.Signature == signature ? next.Build : null;
+            _preparing = null;
+        }
+        return preparing == null ? null : await preparing.WaitAsync(token);
+    }
+
+    public static async Task<AvatarScene?> BuildLiveSceneAsync(AvatarState state, string? cookie, CancellationToken token, bool reuse = true)
     {
         const string LOG_IDENT = "RobloxAvatar::BuildLiveSceneAsync";
+        string signature = Signature(state);
         try
         {
+            if (reuse && await FindSceneAsync(signature, token) is AvatarScene ready)
+                return ready;
+            bool complete = true;
+            async Task<byte[]?> Fetch(long id, CancellationToken inner)
+            {
+                byte[]? bytes = await DownloadAssetAsync(id, cookie, inner);
+                if (bytes == null && !RefusedAssets.ContainsKey(id))
+                    complete = false;
+                return bytes;
+            }
             string? root = await ClassicTopBar.ClassicTopBarMod.FindRobloxInstallAsync(token);
             if (root == null)
             {
@@ -635,10 +741,12 @@ internal static partial class RobloxAvatar
                 return null;
             }
             Task<AvatarScene?> Build() =>
-                AvatarAssembler.BuildAsync(state, root, (id, inner) => DownloadAssetAsync(id, cookie, inner), message => App.Logger?.WriteLine(LOG_IDENT, message), token);
+                AvatarAssembler.BuildAsync(state, root, Fetch, message => App.Logger?.WriteLine(LOG_IDENT, message), token);
             AvatarScene? scene = await Task.Run(Build, token);
             if (scene == null)
                 App.Logger?.WriteLine(LOG_IDENT, "The live preview could not be built, so the Roblox render is shown");
+            else if (complete)
+                KeepScene(signature, scene);
             return scene;
         }
         catch (OperationCanceledException)
@@ -798,22 +906,25 @@ internal static partial class RobloxAvatar
         return new AvatarScene(pieces, bounds, yaw);
     }
 
-    public static async Task<ImageSource?> LoadBitmapAsync(string? url, CancellationToken token)
+    public static async Task<ImageSource?> LoadBackgroundAsync(long id, string? url, CancellationToken token)
     {
-        const string LOG_IDENT = "RobloxAvatar::LoadBitmapAsync";
-        if (url == null || !IsCdnUrl(url))
-            return null;
+        const string LOG_IDENT = "RobloxAvatar::LoadBackgroundAsync";
+        string path = AssetPath("background" + id.ToString(CultureInfo.InvariantCulture));
         try
         {
-            return Utility.Platform.IsWindows ? await Task.Run(() => LoadImageAsync(url, token), token) : await LoadImageAsync(url, token);
+            if (File.Exists(path) && DecodeImage(await File.ReadAllBytesAsync(path, token)) is ImageSource kept)
+                return kept;
+            if (url == null || !IsCdnUrl(url))
+                return null;
+            byte[] bytes = await CdnClient.GetByteArrayAsync(url, token);
+            if (DecodeImage(bytes) is not ImageSource image)
+                return null;
+            await SaveCacheAsync(path, bytes);
+            return image;
         }
-        catch (OperationCanceledException)
+        catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException)
         {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine(LOG_IDENT, "The picture could not be loaded: " + ex.Message);
+            App.Logger?.WriteLine(LOG_IDENT, "The background could not be loaded: " + ex.Message);
             return null;
         }
     }
@@ -829,9 +940,8 @@ internal static partial class RobloxAvatar
             ? new Point3D(x.GetDouble(), y.GetDouble(), z.GetDouble())
             : null;
 
-    private static async Task<ImageSource?> LoadImageAsync(string url, CancellationToken token)
+    private static ImageSource? DecodeImage(byte[] bytes)
     {
-        byte[] bytes = await CdnClient.GetByteArrayAsync(url, token);
         try
         {
             using MemoryStream stream = new(bytes);

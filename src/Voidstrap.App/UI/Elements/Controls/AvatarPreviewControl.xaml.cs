@@ -1,39 +1,18 @@
-using System.Numerics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Media.Media3D;
-using System.Windows.Threading;
 
 namespace Voidstrap.UI.Elements.Controls
 {
     public partial class AvatarPreviewControl : UserControl
     {
-        private const double DefaultPitch = 6.0;
+        private const double YawPerPixel = 0.6;
 
-        private const double DefaultZoom = 1.0;
+        private const double PitchPerPixel = 0.4;
 
-        private const double MinZoom = 0.3;
-
-        private const double MaxZoom = 1.5;
-
-        private const double FieldOfView = 30.0;
-
-        private const int FrameLimit = 900;
-
-        private const double FrameBudget = 24.0;
-
-        private const double MinDetail = 0.75;
-
-        private const int WarmupFrames = 4;
-
-        private const double RotateDegreesPerSecond = 14.0;
-
-        private static readonly TimeSpan RotateInterval = TimeSpan.FromMilliseconds(30);
-
-        private static readonly TimeSpan RotateResumeDelay = TimeSpan.FromSeconds(2.5);
+        private static readonly TimeSpan SnapshotDelay = TimeSpan.FromMilliseconds(800);
 
         public static readonly DependencyProperty SceneProperty = DependencyProperty.Register(
             nameof(Scene),
@@ -67,16 +46,15 @@ namespace Voidstrap.UI.Elements.Controls
             nameof(IsLoading),
             typeof(bool),
             typeof(AvatarPreviewControl),
-            new PropertyMetadata(false)
+            new PropertyMetadata(false, OnIsLoadingChanged)
         );
 
-        private double _yaw;
-
-        private double _pitch = DefaultPitch;
-
-        private double _zoom = DefaultZoom;
-
-        private Vector3D _pan;
+        public static readonly DependencyProperty SnapshotPathProperty = DependencyProperty.Register(
+            nameof(SnapshotPath),
+            typeof(string),
+            typeof(AvatarPreviewControl),
+            new PropertyMetadata(null, OnSnapshotPathChanged)
+        );
 
         private Point _lastMouse;
 
@@ -84,41 +62,19 @@ namespace Voidstrap.UI.Elements.Controls
 
         private bool _panning;
 
-        private AvatarRenderer? _renderer;
+        private bool _live;
 
-        private AvatarTexture? _backdrop;
+        private bool _failed;
 
-        private AvatarCamera _camera;
+        private int _snapshotVersion;
 
-        private WriteableBitmap? _bitmap;
-
-        private int[] _frame = [];
-
-        private bool _renderPending;
-
-        private bool _renderRequested;
-
-        private double _detail = 1.0;
-
-        private double _frameCost;
-
-        private int _framesDrawn;
-
-        private DispatcherTimer? _rotateTimer;
-
-        private bool _autoRotate = true;
-
-        private DateTime _lastInteraction = DateTime.MinValue;
-
-        private DateTime _lastRotateTick;
-
-        private double _animationTime;
-
-        private double _renderedTime;
+        private Window? _window;
 
         public AvatarPreviewControl()
         {
             InitializeComponent();
+            Stage.Shown += OnStageShown;
+            Stage.Failed += OnStageFailed;
         }
 
         public AvatarScene? Scene
@@ -151,6 +107,12 @@ namespace Voidstrap.UI.Elements.Controls
             set => SetValue(IsLoadingProperty, value);
         }
 
+        public string? SnapshotPath
+        {
+            get => (string?)GetValue(SnapshotPathProperty);
+            set => SetValue(SnapshotPathProperty, value);
+        }
+
         private static void OnSceneChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
             if (sender is AvatarPreviewControl control)
@@ -163,263 +125,144 @@ namespace Voidstrap.UI.Elements.Controls
                 control.ApplyBackdrop();
         }
 
+        private static void OnIsLoadingChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is AvatarPreviewControl control)
+                control.UpdateLayers();
+        }
+
+        private static void OnSnapshotPathChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is AvatarPreviewControl control)
+                control.ShowSnapshot();
+        }
+
         private void ApplyScene(bool resetView)
         {
-            const string LOG_IDENT = "AvatarPreviewControl::ApplyScene";
             AvatarScene? scene = Scene;
-            _renderer = null;
-            try
-            {
-                if (scene != null)
-                    _renderer = new AvatarRenderer(scene);
-            }
-            catch (Exception ex)
-            {
-                App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be shown: " + ex.Message);
-            }
-            ShowControls(_renderer != null);
-            UpdateRotateTimer();
-            if (scene == null || _renderer == null)
-                return;
-            if (resetView)
-                ResetView(scene);
-            UpdateCamera(scene);
+            _failed = false;
+            if (scene != null && resetView)
+                Stage.Motion.Place(scene.Yaw);
+            if (scene == null)
+                _live = false;
+            if (IsLoaded)
+                Stage.Show(scene);
+            UpdateLayers();
         }
 
-        private void ShowControls(bool show)
+        private void ShowSnapshot()
         {
-            Visibility visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            ResetButton.Visibility = visibility;
-            RotateButton.Visibility = visibility;
-            Cursor = show ? Cursors.SizeAll : null;
-            if (show)
-                return;
-            SceneView.Visibility = Visibility.Collapsed;
-            FlatHost.Visibility = Visibility.Visible;
+            _snapshotVersion++;
+            SnapshotView.Source = _live ? null : AvatarSnapshot.Read(SnapshotPath);
+            UpdateLayers();
         }
 
-        private void ResetView(AvatarScene scene)
+        private void UpdateLayers()
         {
-            _yaw = scene.Yaw;
-            _pitch = DefaultPitch;
-            _zoom = DefaultZoom;
-            _pan = default;
+            bool picture = !_live && !_failed && SnapshotView.Source != null;
+            bool solid = _live || picture;
+            SnapshotView.Visibility = picture ? Visibility.Visible : Visibility.Collapsed;
+            FlatHost.Visibility = solid ? Visibility.Collapsed : Visibility.Visible;
+            ResetButton.Visibility = RotateButton.Visibility = solid ? Visibility.Visible : Visibility.Collapsed;
+            LoadingRing.Visibility = IsLoading && !picture ? Visibility.Visible : Visibility.Collapsed;
+            Cursor = solid ? Cursors.SizeAll : null;
+        }
+
+        private void OnStageShown(object? sender, EventArgs e)
+        {
+            _live = true;
+            UpdateLayers();
+            SnapshotView.Source = null;
+            _ = KeepSnapshotAsync();
+        }
+
+        private void OnStageFailed(object? sender, string message)
+        {
+            const string LOG_IDENT = "AvatarPreviewControl::OnStageFailed";
+            App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be drawn: " + message);
+            _live = false;
+            _failed = true;
+            Stage.Stop();
+            UpdateLayers();
+        }
+
+        private async Task KeepSnapshotAsync()
+        {
+            int version = ++_snapshotVersion;
+            await Task.Delay(SnapshotDelay);
+            if (version == _snapshotVersion && _live && SnapshotPath is { Length: > 0 } path)
+                await Stage.SaveSnapshotAsync(path);
         }
 
         private void ApplyBackdrop()
         {
             const string LOG_IDENT = "AvatarPreviewControl::ApplyBackdrop";
-            _backdrop = null;
+            AvatarTexture? backdrop = null;
             try
             {
                 if (BackgroundImage is BitmapSource image && AvatarTexture.Read(image) is (byte[] pixels, int width, int height))
-                    _backdrop = AvatarTexture.Create(pixels, width, height);
+                    backdrop = AvatarTexture.Create(pixels, width, height);
             }
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The 3D background could not be shown: " + ex.Message);
             }
-            if (Scene is AvatarScene current)
-                UpdateCamera(current);
+            Stage.SetBackdrop(backdrop);
+            if (_live)
+                _ = KeepSnapshotAsync();
         }
 
-        private void RequestRender()
+        private void UpdateActivity()
         {
-            if (_renderer == null || !IsLoaded || !IsVisible)
-                return;
-            _renderRequested = true;
-            if (_renderPending)
-                return;
-            _renderPending = true;
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RenderFrame));
+            bool shown = IsLoaded && IsVisible && _window is { WindowState: not System.Windows.WindowState.Minimized };
+            Stage.SetActive(shown, _window is { IsActive: false } || LinuxUiPerformance.ReducedMotion);
         }
 
-        private async void RenderFrame()
-        {
-            const string LOG_IDENT = "AvatarPreviewControl::RenderFrame";
-            AvatarRenderer? renderer = _renderer;
-            try
-            {
-                _renderRequested = false;
-                if (renderer == null || !IsLoaded)
-                    return;
-                DpiScale dpi = VisualTreeHelper.GetDpi(this);
-                double pixelWidth = ActualWidth * dpi.DpiScaleX;
-                double pixelHeight = ActualHeight * dpi.DpiScaleY;
-                double scale = Math.Min(1.0, FrameLimit / Math.Max(Math.Max(pixelWidth, pixelHeight), 1.0)) * _detail;
-                int width = (int)Math.Round(pixelWidth * scale);
-                int height = (int)Math.Round(pixelHeight * scale);
-                if (width <= 0 || height <= 0)
-                    return;
-                if (_frame.Length != width * height)
-                    _frame = new int[width * height];
-                int[] frame = _frame;
-                AvatarCamera camera = _camera;
-                AvatarTexture? backdrop = _backdrop;
-                double time = _animationTime;
-                double elapsed = Math.Clamp(time - _renderedTime, 0.0, 0.25);
-                _renderedTime = time;
-                double cost = await Task.Run(() =>
-                {
-                    long started = Stopwatch.GetTimestamp();
-                    renderer.Render(frame, width, height, camera, time, elapsed, backdrop);
-                    return Stopwatch.GetElapsedTime(started).TotalMilliseconds;
-                });
-                if (!ReferenceEquals(renderer, _renderer) || !IsLoaded)
-                    return;
-                if (_bitmap == null || _bitmap.PixelWidth != width || _bitmap.PixelHeight != height)
-                {
-                    _bitmap = new WriteableBitmap(width, height, 96.0, 96.0, PixelFormats.Pbgra32, null);
-                    SceneView.Source = _bitmap;
-                }
-                _bitmap.WritePixels(new Int32Rect(0, 0, width, height), frame, width * 4, 0);
-                SceneView.Visibility = Visibility.Visible;
-                FlatHost.Visibility = Visibility.Collapsed;
-                AdaptDetail(cost);
-            }
-            catch (Exception ex)
-            {
-                if (ReferenceEquals(renderer, _renderer))
-                {
-                    App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be drawn: " + ex.Message);
-                    _renderer = null;
-                    StopRotateTimer();
-                    ShowControls(false);
-                }
-            }
-            finally
-            {
-                _renderPending = false;
-                if (_renderRequested)
-                    RequestRender();
-            }
-        }
-
-        private void AdaptDetail(double cost)
-        {
-            if (++_framesDrawn <= WarmupFrames)
-                return;
-            _frameCost = _frameCost <= 0.0 ? cost : _frameCost * 0.9 + cost * 0.1;
-            if (_framesDrawn % 15 != 0 || _frameCost <= FrameBudget || _detail <= MinDetail)
-                return;
-            _detail = Math.Max(MinDetail, _detail * Math.Clamp(Math.Sqrt(FrameBudget / _frameCost), 0.7, 0.95));
-            _frameCost = 0.0;
-        }
-
-        private void UpdateRotateTimer()
-        {
-            bool run = (_autoRotate || Moves(Scene)) && IsLoaded && IsVisible && _renderer != null;
-            if (run && _rotateTimer == null)
-            {
-                _lastRotateTick = DateTime.UtcNow;
-                _rotateTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = RotateInterval };
-                _rotateTimer.Tick += OnRotateTick;
-                _rotateTimer.Start();
-            }
-            else if (!run)
-                StopRotateTimer();
-        }
-
-        private static bool Moves(AvatarScene? scene) => scene != null && (scene.Rig?.Animation != null || scene.Effects.Count > 0);
-
-        private void StopRotateTimer()
-        {
-            if (_rotateTimer == null)
-                return;
-            _rotateTimer.Stop();
-            _rotateTimer.Tick -= OnRotateTick;
-            _rotateTimer = null;
-        }
-
-        private void OnRotateTick(object? sender, EventArgs e)
-        {
-            if (_renderPending || Scene is not AvatarScene scene)
-                return;
-            DateTime now = DateTime.UtcNow;
-            double elapsed = Math.Min((now - _lastRotateTick).TotalSeconds, 0.25);
-            _lastRotateTick = now;
-            if (Window.GetWindow(this) is { WindowState: System.Windows.WindowState.Minimized })
-                return;
-            _animationTime += elapsed;
-            if (_autoRotate && !_orbiting && !_panning && now - _lastInteraction >= RotateResumeDelay)
-            {
-                _yaw = (_yaw + RotateDegreesPerSecond * elapsed) % 360.0;
-                UpdateCamera(scene);
-            }
-            else if (Moves(scene))
-            {
-                RequestRender();
-            }
-        }
+        private void OnWindowChanged(object? sender, EventArgs e) => UpdateActivity();
 
         private void OnRotateClick(object sender, RoutedEventArgs e)
         {
-            _autoRotate = !_autoRotate;
-            RotateButton.Icon = _autoRotate ? Wpf.Ui.Common.SymbolRegular.Pause24 : Wpf.Ui.Common.SymbolRegular.Play24;
-            UpdateRotateTimer();
+            Stage.Motion.AutoRotate = !Stage.Motion.AutoRotate;
+            RotateButton.Icon = Stage.Motion.AutoRotate ? Wpf.Ui.Common.SymbolRegular.Pause24 : Wpf.Ui.Common.SymbolRegular.Play24;
+            Stage.Wake();
         }
 
         private void OnPreviewLoaded(object sender, RoutedEventArgs e)
         {
-            if (Scene != null && _renderer == null)
+            DetachWindow();
+            _window = Window.GetWindow(this);
+            if (_window != null)
+            {
+                _window.StateChanged += OnWindowChanged;
+                _window.Activated += OnWindowChanged;
+                _window.Deactivated += OnWindowChanged;
+            }
+            if (SnapshotView.Source == null)
+                ShowSnapshot();
+            if (Scene != null)
                 ApplyScene(false);
-            UpdateRotateTimer();
-            RequestRender();
+            UpdateActivity();
         }
 
-        private void OnPreviewVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-            UpdateRotateTimer();
-            RequestRender();
-        }
+        private void OnPreviewVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => UpdateActivity();
 
         private void OnPreviewUnloaded(object sender, RoutedEventArgs e)
         {
-            StopRotateTimer();
-            _renderer = null;
-            _bitmap = null;
-            _frame = [];
-            SceneView.Source = null;
+            DetachWindow();
+            _snapshotVersion++;
+            _live = false;
+            Stage.Stop();
+            UpdateLayers();
         }
 
-        private void OnPreviewSizeChanged(object sender, SizeChangedEventArgs e)
+        private void DetachWindow()
         {
-            if (Scene is AvatarScene scene)
-                UpdateCamera(scene);
-        }
-
-        private static (Point3D Center, double Radius) Measure(AvatarScene scene)
-        {
-            Rect3D bounds = scene.Bounds;
-            Point3D center = new(bounds.X + bounds.SizeX / 2, bounds.Y + bounds.SizeY / 2, bounds.Z + bounds.SizeZ / 2);
-            double radius = Math.Max(0.5 * Math.Sqrt(bounds.SizeX * bounds.SizeX + bounds.SizeY * bounds.SizeY + bounds.SizeZ * bounds.SizeZ), 0.01);
-            return (center, radius);
-        }
-
-        private void UpdateCamera(AvatarScene scene)
-        {
-            (Point3D center, double radius) = Measure(scene);
-            double maxPitch = _backdrop != null ? 28.0 : 60.0;
-            double minPitch = _backdrop != null ? -18.0 : -35.0;
-            _pitch = Math.Clamp(_pitch, minPitch, maxPitch);
-            double maxPan = radius * 1.4;
-            if (_pan.Length > maxPan)
-                _pan *= maxPan / _pan.Length;
-            double tanX = Math.Tan(FieldOfView * Math.PI / 360.0);
-            double tanY = tanX * (ActualWidth > 1.0 && ActualHeight > 1.0 ? ActualHeight / ActualWidth : 1.25);
-            double halfWidth = Math.Max(0.5 * Math.Sqrt(scene.Bounds.SizeX * scene.Bounds.SizeX + scene.Bounds.SizeZ * scene.Bounds.SizeZ), 0.01);
-            double halfHeight = Math.Max(0.5 * scene.Bounds.SizeY, 0.01);
-            double distance = (Math.Max(halfHeight / tanY, halfWidth / tanX) * 1.12 + halfWidth) * _zoom;
-            double yaw = _yaw * Math.PI / 180.0;
-            double pitch = _pitch * Math.PI / 180.0;
-            Vector3D offset = new(Math.Sin(yaw) * Math.Cos(pitch) * distance, Math.Sin(pitch) * distance, Math.Cos(yaw) * Math.Cos(pitch) * distance);
-            Point3D position = center + _pan + offset;
-            _camera = new AvatarCamera(
-                new Vector3((float)position.X, (float)position.Y, (float)position.Z),
-                new Vector3((float)-offset.X, (float)-offset.Y, (float)-offset.Z),
-                (float)FieldOfView
-            );
-            RequestRender();
+            if (_window == null)
+                return;
+            _window.StateChanged -= OnWindowChanged;
+            _window.Activated -= OnWindowChanged;
+            _window.Deactivated -= OnWindowChanged;
+            _window = null;
         }
 
         private void OnPreviewDown(object sender, MouseButtonEventArgs e)
@@ -427,12 +270,13 @@ namespace Voidstrap.UI.Elements.Controls
             if (Scene == null || _orbiting || _panning || e.OriginalSource is DependencyObject source && IsInsideButton(source))
                 return;
             _lastMouse = e.GetPosition(this);
-            _lastInteraction = DateTime.UtcNow;
             bool pan = e.ChangedButton == MouseButton.Right || Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
             if (!CaptureMouse())
                 return;
             _panning = pan;
             _orbiting = !pan;
+            Stage.Motion.Hold();
+            Stage.SetHeld(true);
             e.Handled = true;
         }
 
@@ -453,24 +297,14 @@ namespace Voidstrap.UI.Elements.Controls
             double dy = position.Y - _lastMouse.Y;
             _lastMouse = position;
             if (_panning)
-            {
-                double radius = Measure(scene).Radius;
-                double step = radius * 2.4 * _zoom / Math.Max(ActualHeight, 1.0);
-                double yaw = _yaw * Math.PI / 180.0;
-                Vector3D right = new(Math.Cos(yaw), 0, -Math.Sin(yaw));
-                _pan += right * (-dx * step) + new Vector3D(0, dy * step, 0);
-            }
+                Stage.Motion.Shift(-dx, dy, ActualHeight, scene);
             else
-            {
-                _yaw -= dx * 0.6;
-                _pitch += dy * 0.4;
-            }
-            UpdateCamera(scene);
+                Stage.Motion.Turn(-dx * YawPerPixel, dy * PitchPerPixel);
+            Stage.Wake();
         }
 
         private void OnPreviewUp(object sender, MouseButtonEventArgs e)
         {
-            _lastInteraction = DateTime.UtcNow;
             if (_orbiting || _panning)
                 ReleaseMouseCapture();
         }
@@ -479,15 +313,16 @@ namespace Voidstrap.UI.Elements.Controls
         {
             _orbiting = false;
             _panning = false;
+            Stage.Motion.Release();
+            Stage.SetHeld(false);
         }
 
         private void OnPreviewWheel(object sender, MouseWheelEventArgs e)
         {
-            if (Scene is not AvatarScene scene)
+            if (Scene == null)
                 return;
-            _lastInteraction = DateTime.UtcNow;
-            _zoom = Math.Clamp(_zoom * (e.Delta > 0 ? 0.9 : 1.1), MinZoom, MaxZoom);
-            UpdateCamera(scene);
+            Stage.Motion.Zoom(e.Delta > 0 ? 0.9 : 1.1);
+            Stage.Wake();
             e.Handled = true;
         }
 
@@ -495,8 +330,8 @@ namespace Voidstrap.UI.Elements.Controls
         {
             if (Scene is not AvatarScene scene)
                 return;
-            ResetView(scene);
-            UpdateCamera(scene);
+            Stage.Motion.Recenter(scene.Yaw);
+            Stage.Wake();
         }
     }
 }

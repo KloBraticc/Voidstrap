@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using Voidstrap.Integrations;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
 
@@ -60,6 +61,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         {
             if (_viewModel.SelectedAccount is AccountRow row && row.Model.UserId > 0)
                 NavigationService?.Navigate(new AvatarPage(row.Model));
+        }
+
+        private void PrepareAvatar_MouseEnter(object sender, MouseEventArgs e)
+        {
+            if (_viewModel.SelectedAccount is AccountRow row && row.Model.UserId > 0)
+                _ = Task.Run(() => RobloxAvatar.PrepareAsync(row.Model));
         }
 
         private void OpenStatistics_Click(object sender, RoutedEventArgs e)

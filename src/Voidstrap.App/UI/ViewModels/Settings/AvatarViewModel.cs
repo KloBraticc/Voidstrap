@@ -106,6 +106,8 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private long _backgroundId;
 
+        private long _backgroundShown;
+
         private bool _backgroundChosen;
 
         private bool _isR15 = true;
@@ -338,6 +340,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             private set => SetProperty(ref _backgroundUrl, value);
         }
 
+        public string SnapshotPath => RobloxAvatar.SnapshotPath(_account.UserId);
+
         public AvatarScene? Scene
         {
             get => _scene;
@@ -561,15 +565,6 @@ namespace Voidstrap.UI.ViewModels.Settings
             _ = RefreshPreviewAsync(cookie);
         }
 
-        private static string Signature(AvatarState state) =>
-            state.AvatarType
-            + "|"
-            + string.Join(",", state.Assets.Select(a => a.Id.ToString(CultureInfo.InvariantCulture) + ":" + a.MetaJson))
-            + "|"
-            + string.Join(",", state.Scales.OrderBy(s => s.Key, StringComparer.Ordinal).Select(s => s.Key + "=" + s.Value.ToString("0.###", CultureInfo.InvariantCulture)))
-            + "|"
-            + string.Join(",", state.BodyColors.OrderBy(c => c.Key, StringComparer.Ordinal).Select(c => c.Key + "=" + c.Value));
-
         private void Predict(Action<AvatarState> change)
         {
             if (_state == null || _disposed)
@@ -594,8 +589,19 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 string? cookie = SavedAccounts.ReadCurrentCookie(_account);
                 AvatarState? saved = await RobloxAvatar.ReadSavedAsync(_account.UserId, _cts.Token);
-                if (_state == null && saved != null && !string.IsNullOrEmpty(cookie))
-                    await RefreshSceneAsync(saved, cookie);
+                if (_state != null || saved == null || string.IsNullOrEmpty(cookie))
+                    return;
+                Task scene = RefreshSceneAsync(saved, cookie);
+                if (saved.Assets.FirstOrDefault(a => a.TypeName == RobloxAvatar.BackgroundType)?.Id is > 0 and long background)
+                {
+                    ImageSource? picture = await RobloxAvatar.LoadBackgroundAsync(background, null, _cts.Token);
+                    if (picture != null && _state == null && !_backgroundChosen)
+                    {
+                        _backgroundShown = background;
+                        BackgroundImage = picture;
+                    }
+                }
+                await scene;
             }
             catch (OperationCanceledException) { }
             catch (ObjectDisposedException) { }
@@ -606,7 +612,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             const string LOG_IDENT = "AvatarViewModel::RefreshSceneAsync";
             if (state == null || _disposed)
                 return;
-            string signature = Signature(state);
+            string signature = RobloxAvatar.Signature(state);
             if (signature == _renderedSignature && (Scene != null || PreviewLoading))
                 return;
             int version = ++_sceneVersion;
@@ -649,12 +655,14 @@ namespace Voidstrap.UI.ViewModels.Settings
                 string? imageUrl = await image;
                 if (version != _previewVersion)
                     return;
-                if (backgroundUrl != BackgroundUrl || backgroundUrl == null)
+                BackgroundUrl = backgroundUrl;
+                long backgroundId = _backgroundId;
+                if (backgroundId != _backgroundShown || BackgroundImage == null)
                 {
-                    BackgroundUrl = backgroundUrl;
-                    ImageSource? picture = await RobloxAvatar.LoadBitmapAsync(backgroundUrl, token);
+                    ImageSource? picture = backgroundId > 0 ? await RobloxAvatar.LoadBackgroundAsync(backgroundId, backgroundUrl, token) : null;
                     if (version != _previewVersion)
                         return;
+                    _backgroundShown = backgroundId;
                     BackgroundImage = picture;
                 }
                 AvatarImageUrl = imageUrl ?? AvatarImageUrl;

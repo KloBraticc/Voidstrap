@@ -374,7 +374,7 @@
           </Grid>
 
           <UniformGrid x:Name="LinksGrid" Rows="1" Margin="0,0,-8,2" SizeChanged="LinksGrid_SizeChanged">
-            <ui:CardAction Margin="0,0,8,8" Padding="14,12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Icon="Person24" IsChevronVisible="False" ToolTip="{resources:Loc Accounts_Avatar_Description}" Click="OpenAvatar_Click" Visibility="{Binding AvatarToolsVisibility}">
+            <ui:CardAction Margin="0,0,8,8" Padding="14,12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Icon="Person24" IsChevronVisible="False" ToolTip="{resources:Loc Accounts_Avatar_Description}" Click="OpenAvatar_Click" MouseEnter="PrepareAvatar_MouseEnter" Visibility="{Binding AvatarToolsVisibility}">
               <TextBlock Style="{StaticResource LinkTitle}" Text="{resources:Loc Accounts_Avatar_Title}" />
             </ui:CardAction>
             <ui:CardAction Margin="0,0,8,8" Padding="14,12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Icon="DataHistogram24" IsChevronVisible="False" ToolTip="{resources:Loc Stats_Card_Description}" Click="OpenStatistics_Click">
