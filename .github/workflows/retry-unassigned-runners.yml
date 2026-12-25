@@ -1,0 +1,54 @@
+name: Retry unassigned runners
+
+on:
+  workflow_run:
+    workflows: [Desktop validation]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Run jobs again when no runner was assigned
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          run="repos/$REPO/actions/runs/$RUN_ID"
+          for attempt in 2 3 4 5 6; do
+            jobs=$(gh api --paginate "$run/jobs?per_page=100" --jq '.jobs[] | select(.conclusion | IN("success", "skipped", "neutral") | not) | if .conclusion == "cancelled" and (.runner_id // 0) == 0 and (.steps | length) == 0 then "unassigned" else "failed" end')
+            if [ -z "$jobs" ]; then
+              echo "Every job passed"
+              exit 0
+            fi
+            if grep -qx failed <<< "$jobs"; then
+              echo "A job failed after it started, leaving the result as it is"
+              exit 0
+            fi
+            current=$(gh api "repos/$HEAD_REPO/git/ref/heads/$HEAD_BRANCH" --jq .object.sha) || current=""
+            if [ -n "$current" ] && [ "$current" != "$HEAD_SHA" ]; then
+              echo "A newer commit replaced this one"
+              exit 0
+            fi
+            echo "No runner was assigned to $(wc -l <<< "$jobs") job(s), starting attempt $attempt"
+            gh api -X POST "$run/rerun-failed-jobs"
+            until [ "$(gh api "$run" --jq '"\(.run_attempt) \(.status)"' || true)" = "$attempt completed" ]; do
+              sleep 60
+            done
+            if [ "$(gh api "$run" --jq .conclusion)" = cancelled ]; then
+              echo "The run was cancelled"
+              exit 0
+            fi
+          done
