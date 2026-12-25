@@ -5679,7 +5679,7 @@ internal static class WindowAudit
     private static string? ResolveDesktopOpener()
     {
         Voidstrap.Core.SystemProcessService processes = new();
-        foreach (string command in new[] { "xdg-open", "gio", "kde-open6", "kde-open5", "exo-open" })
+        foreach (string command in new[] { "xdg-open", "gio", "kde-open", "kde-open5", "exo-open" })
         {
             string? executable = processes.FindExecutable(command);
             if (!string.IsNullOrWhiteSpace(executable))

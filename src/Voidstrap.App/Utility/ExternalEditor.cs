@@ -140,8 +140,16 @@ namespace Voidstrap.Utility
 
         private static bool OpenLinux(ExternalEditorInfo editor, string filePath)
         {
-            if (editor.Path == LinuxDefaultApp)
-                return PlatformShell.TryOpenUrl(filePath);
+            return (editor.Path != LinuxDefaultApp && StartLinuxEditor(editor, filePath)) || PlatformShell.TryOpenUrl(filePath);
+        }
+
+        internal static bool TryOpenInstalledLinuxEditor(string filePath)
+        {
+            return DetectLinux().Where(editor => editor.Path != LinuxDefaultApp).Reverse().Any(editor => StartLinuxEditor(editor, filePath));
+        }
+
+        private static bool StartLinuxEditor(ExternalEditorInfo editor, string filePath)
+        {
             try
             {
                 ProcessStartInfo startInfo = new ProcessStartInfo(editor.Path)
@@ -157,7 +165,7 @@ namespace Voidstrap.Utility
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "Could not open " + editor.Name + ": " + ex.Message);
-                return PlatformShell.TryOpenUrl(filePath);
+                return false;
             }
         }
 

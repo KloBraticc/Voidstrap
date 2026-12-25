@@ -186,11 +186,11 @@ public partial class ExceptionDialog : WpfUiWindow
         return string.Format(Strings.Dialog_Exception_Info_2, wikiUrl, issueUrl);
     }
 
-    private void OnLocateLogFileClick(object sender, RoutedEventArgs e)
+    private async void OnLocateLogFileClick(object sender, RoutedEventArgs e)
     {
         if (App.Logger.Initialized && !string.IsNullOrEmpty(App.Logger.FileLocation))
         {
-            Utilities.OpenTextFile(App.Logger.FileLocation);
+            await Utilities.OpenLogFileAsync(App.Logger.FileLocation);
         }
         else
         {

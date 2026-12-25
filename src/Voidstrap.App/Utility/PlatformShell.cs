@@ -66,6 +66,36 @@ internal static class PlatformShell
         return !string.IsNullOrWhiteSpace(url) && TryStart(url);
     }
 
+    public static bool TryOpenTextFile(string file)
+    {
+        const string LOG_IDENT = "PlatformShell::TryOpenTextFile";
+
+        if (!File.Exists(file))
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "The file no longer exists: " + file);
+            return false;
+        }
+
+        if (!Platform.UsesLinuxHost)
+        {
+            return TryStart(file);
+        }
+
+        bool isKde = (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Contains("KDE", StringComparison.OrdinalIgnoreCase);
+        if (
+            (isKde && (TryLinuxOpener("kde-open", null, file) || TryLinuxOpener("kde-open5", null, file)))
+            || TryLinuxOpener("gio", "open", file)
+            || ExternalEditor.TryOpenInstalledLinuxEditor(file)
+            || LinuxOpeners.Any(opener => TryLinuxOpener(opener.Command, opener.Verb, file))
+        )
+        {
+            return true;
+        }
+
+        App.Logger?.WriteLine(LOG_IDENT, "No installed app could open " + file);
+        return false;
+    }
+
     private static bool TryStart(string target)
     {
         try
@@ -199,34 +229,55 @@ internal static class PlatformShell
 
     private static bool TryStartLinux(string target)
     {
-        SystemProcessService processes = new();
-        foreach (
-            (string command, string? verb) in new (string, string?)[]
-            {
-                ("xdg-open", null),
-                ("gio", "open"),
-                ("kde-open6", null),
-                ("kde-open5", null),
-            }
-        )
+        foreach ((string command, string? verb) in LinuxOpeners)
         {
-            string? executable = processes.FindExecutable(command);
-            if (string.IsNullOrWhiteSpace(executable))
-                continue;
-
-            try
-            {
-                ProcessStartInfo startInfo = new(executable) { UseShellExecute = false, CreateNoWindow = true };
-                if (verb != null)
-                    startInfo.ArgumentList.Add(verb);
-                startInfo.ArgumentList.Add(target);
-                using Process? opened = Process.Start(startInfo);
-                if (opened != null)
-                    return true;
-            }
-            catch (Exception) { }
+            using Process? opened = StartLinuxOpener(command, verb, target);
+            if (opened != null)
+                return true;
         }
 
         return false;
+    }
+
+    private static readonly (string Command, string? Verb)[] LinuxOpeners =
+    [
+        ("xdg-open", null),
+        ("gio", "open"),
+        ("kde-open", null),
+        ("kde-open5", null),
+    ];
+
+    private const int LinuxOpenerResultTimeoutMs = 3000;
+
+    private static bool TryLinuxOpener(string command, string? verb, string target)
+    {
+        using Process? opener = StartLinuxOpener(command, verb, target);
+        if (opener == null)
+            return false;
+        if (!opener.WaitForExit(LinuxOpenerResultTimeoutMs) || opener.ExitCode == 0)
+            return true;
+        App.Logger?.WriteLine("PlatformShell::TryLinuxOpener", command + " could not open " + target + ", exit code " + opener.ExitCode);
+        return false;
+    }
+
+    private static Process? StartLinuxOpener(string command, string? verb, string target)
+    {
+        string? executable = new SystemProcessService().FindExecutable(command);
+        if (string.IsNullOrWhiteSpace(executable))
+            return null;
+
+        try
+        {
+            ProcessStartInfo startInfo = new(executable) { UseShellExecute = false, CreateNoWindow = true };
+            if (verb != null)
+                startInfo.ArgumentList.Add(verb);
+            startInfo.ArgumentList.Add(target);
+            return Process.Start(startInfo);
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine("PlatformShell::StartLinuxOpener", command + " could not start: " + ex.Message);
+            return null;
+        }
     }
 }

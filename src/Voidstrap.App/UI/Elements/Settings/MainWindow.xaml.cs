@@ -7111,7 +7111,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (!string.IsNullOrEmpty(item.LogPath) && File.Exists(item.LogPath))
         {
             CloseSimpleModal();
-            Utilities.ShellExecute(item.LogPath);
+            _ = Utilities.OpenLogFileAsync(item.LogPath);
             return;
         }
         LoadTopBarNotifications();
