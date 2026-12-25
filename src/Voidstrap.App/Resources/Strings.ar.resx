@@ -138,7 +138,7 @@
     <value>لم يشغّل Voidstrap {0} لأنه قد يفتح نسخة ثانية من Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
-    <value>يجب تحميل بلوكس ستراب  قبل حذفه.</value>
+    <value>يجب تحميل Voidstrap  قبل حذفه.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
     <value>لا يحتوي Voidstrap على مساحة كافية على القرص لتنزيل Roblox وتثبيته. الرجاء تحرير بعض مساحة القرص والمحاولة مرة أخرى.</value>
@@ -3521,7 +3521,7 @@
     <value>تقليل الموارد عندما لا يكون Roblox في التركيز</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>صانع الثقاب Voidstrap</value>
+    <value>اختيار الخوادم من Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>تفعيل</value>

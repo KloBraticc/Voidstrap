@@ -3275,7 +3275,7 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
     <value>Zvogëloni burimet kur Roblox nuk është i fokusuar</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Ndeshës Voidstrap</value>
+    <value>Zgjedhja e serverit Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Aktivizo</value>

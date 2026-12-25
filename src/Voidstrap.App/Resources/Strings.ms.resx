@@ -3467,7 +3467,7 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
     <value>Kurangkan sumber apabila Roblox tidak difokuskan</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Jodoh</value>
+    <value>Pencari pelayan Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Hidupkan</value>

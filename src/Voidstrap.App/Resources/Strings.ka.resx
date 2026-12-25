@@ -3275,7 +3275,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>შეამცირეთ რესურსები, როდესაც Roblox არ არის ფოკუსირებული</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap მაჭანკალი</value>
+    <value>Voidstrap სერვერების შერჩევა</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>ჩართვა</value>

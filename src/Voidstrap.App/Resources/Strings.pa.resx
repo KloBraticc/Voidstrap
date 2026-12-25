@@ -3635,7 +3635,7 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
     <value>Voidstrapਰੈਂਡਰ ਕਰਨ ਲਈ GPU ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਅਨੁਕੂਲਤਾ ਜਾਂ ਘੱਟ ਵੀਡੀਓ ਮੈਮੋਰੀ ਵਰਤੋਂ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>ਵੋਇਡਸਟ੍ਰੈਪ ਡਿਸਕਾਰਡ ਆਰਪੀਸੀ ਦਿਖਾਉਂਦਾ ਹੈ।</value>
+    <value>Voidstrap ਦਾ Discord RPC ਦਿਖਾਉਂਦਾ ਹੈ।</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
     <value>Voidstrap RPC</value>

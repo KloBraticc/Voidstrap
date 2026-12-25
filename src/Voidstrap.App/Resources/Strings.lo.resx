@@ -3275,7 +3275,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ຫຼຸດຊັບພະຍາກອນເມື່ອ Roblox ບໍ່ໄດ້ສຸມໃສ່</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>ຜູ້ຈັບຄູ່Voidstrap</value>
+    <value>ການເລືອກເຊີບເວີ Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>ເປີດໃຊ້</value>

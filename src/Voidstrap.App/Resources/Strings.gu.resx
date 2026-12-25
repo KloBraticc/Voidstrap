@@ -3635,7 +3635,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>Voidstrapરેન્ડર કરવા માટે GPU નો ઉપયોગ કરે છે. સુસંગતતા અથવા ઓછી વિડિઓ મેમરી વપરાશ માટે આને બંધ કરો.</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>વોઈડસ્ટ્રેપ્સ ડિસકોર્ડ આરપીસી દર્શાવે છે.</value>
+    <value>Voidstrap નું Discord RPC દર્શાવે છે.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
     <value>Voidstrap RPC</value>
@@ -10268,7 +10268,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>Voidstrap માંથી દૂર કરો</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>આ વોઇડસ્ટ્રેપમાંથી સાચવેલ લોગિનને કાઢી નાખે છે. તમારું Roblox એકાઉન્ટ બદલાયું નથી.</value>
+    <value>આ Voidstrap માંથી સાચવેલ લોગિનને કાઢી નાખે છે. તમારું Roblox એકાઉન્ટ બદલાયું નથી.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>વ્યવહારો</value>

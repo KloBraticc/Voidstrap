@@ -3500,7 +3500,7 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
     <value>Roblox が非フォーカスのときにリソースを減らす</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>ヴォイドストラップの仲人</value>
+    <value>Voidstrap サーバーマッチング</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>有効化</value>
@@ -3863,7 +3863,7 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
     <value>Voidstrap の Discord RPC を表示します。</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>ボイドストラップ RPC</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>初期化</value>
@@ -10571,7 +10571,7 @@ RiShade を有効にしますか?</value>
     <value>アカウントのアクション</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>ヴォイドストラップから外す</value>
+    <value>Voidstrap から削除</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
     <value>これにより、保存されたログインが Voidstrap から削除されます。 Roblox アカウントは変更されません。</value>

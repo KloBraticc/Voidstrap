@@ -3275,7 +3275,7 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
     <value>Lleihau adnoddau pan nad yw Roblox yn canolbwyntio</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>MatchmakerVoidstrap</value>
+    <value>Dewis gweinydd Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Galluogi</value>

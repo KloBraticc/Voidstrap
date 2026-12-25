@@ -3497,7 +3497,7 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
     <value>Giảm tài nguyên khi Roblox không được chọn</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Người mai mối Voidtrap</value>
+    <value>Tìm máy chủ Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Bật</value>
@@ -3860,7 +3860,7 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
     <value>Hiển thị Discord RPC của Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC Voidtrap</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Khôi phục cài đặt gốc</value>

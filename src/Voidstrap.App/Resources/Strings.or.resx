@@ -3275,7 +3275,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>Roblox ଅବ୍ୟବହୃତ ହେଲେ ଉତ୍ସଗୁଡିକ ହ୍ରାସ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap ମ୍ୟାଚ୍ ମେକର୍ |</value>
+    <value>Voidstrap ସର୍ଭର ମ୍ୟାଚମେକର</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>ସକ୍ଷମ କରନ୍ତୁ |</value>
@@ -9059,7 +9059,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ରୋବ୍ଲକ୍ସ ହାପ୍ଟିକ୍ ଫିଡବ୍ୟାକ୍ ସକ୍ଷମ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Controller.HapticsConflictWarning" xml:space="preserve">
-    <value>ଉଭୟ ସକ୍ଷମ ହେଲେ ରୋବ୍ଲକ୍ସ ଏବଂ ଭୋଇଡଷ୍ଟ୍ରାପ୍ ପରସ୍ପରର ନିୟନ୍ତ୍ରକ ମତାମତକୁ ନବଲିଖନ କରିପାରନ୍ତି |</value>
+    <value>ଉଭୟ ସକ୍ଷମ ହେଲେ ରୋବ୍ଲକ୍ସ ଏବଂ Voidstrap ପରସ୍ପରର ନିୟନ୍ତ୍ରକ ମତାମତକୁ ନବଲିଖନ କରିପାରନ୍ତି |</value>
   </data>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>ନିୟନ୍ତ୍ରକ କମ୍ପନ ଏବଂ ଆଡାପ୍ଟିଭ୍ ଟ୍ରିଗରଗୁଡ଼ିକୁ ବିନ୍ୟାସ କରନ୍ତୁ |</value>

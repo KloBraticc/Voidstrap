@@ -3275,7 +3275,7 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
     <value>Rage albarkatu lokacin da Roblox ba a mai da hankali ba</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Saukewa:Voidstrap</value>
+    <value>Zaɓin sabar Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Kunna</value>
@@ -10259,10 +10259,10 @@ A kunna RiShade?</value>
     <value>Ayyukan asusu</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>Cire daga Voostrap</value>
+    <value>Cire daga Voidstrap</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>Wannan yana share ajiyar shiga daga Voostrap. Ba a canza asusun ku na Roblox ba.</value>
+    <value>Wannan yana share ajiyar shiga daga Voidstrap. Ba a canza asusun ku na Roblox ba.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>Ma'amaloli</value>

@@ -3635,10 +3635,10 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>Voidstrap রেন্ডার করতে GPU ব্যবহার করে। সামঞ্জস্যপূর্ণ বা কম ভিডিও মেমরি ব্যবহারের জন্য এটি বন্ধ করুন।</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>ভয়ডস্ট্র্যাপ ডিসকর্ড RPC প্রদর্শন করে।</value>
+    <value>Voidstrap এর Discord RPC দেখায়।</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>ভয়ডস্ট্র্যাপ আরপিসি</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>ফ্যাক্টরি রিসেট</value>

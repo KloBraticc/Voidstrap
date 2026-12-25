@@ -894,7 +894,7 @@ Selectarea „Nu” va ignora acest avertisment și va continua instalarea.</val
     <value>Nu ieși în aplicația de desktop</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>Permite ca Bootstrap să detecteze ce joc de pe Roblox joci. Anumite funcții pot necesita setarea asta.</value>
+    <value>Permite ca Voidstrap să detecteze ce joc de pe Roblox joci. Anumite funcții pot necesita setarea asta.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>Activează urmărirea activității</value>

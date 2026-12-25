@@ -2084,7 +2084,7 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Library.PrivateServersTab" xml:space="preserve"><value>निजी सर्वर</value></data>
   <data name="SettingsProfiles.Title" xml:space="preserve"><value>सेटिंग्स प्रोफ़ाइल</value></data>
   <data name="SettingsProfiles.Name" xml:space="preserve"><value>प्रोफ़ाइल नाम</value></data>
-  <data name="SettingsProfiles.NameHint" xml:space="preserve"><value>उदाहरण: वॉयडस्ट्रैपप्रोफाइल</value></data>
+  <data name="SettingsProfiles.NameHint" xml:space="preserve"><value>उदाहरण: VoidstrapProfile</value></data>
   <data name="SettingsProfiles.Save" xml:space="preserve"><value>प्रोफ़ाइल बचा</value></data>
   <data name="SettingsProfiles.Saved" xml:space="preserve"><value>सहेजे गए प्रोफ़ाइल</value></data>
   <data name="SettingsProfiles.Apply" xml:space="preserve"><value>प्रोफ़ाइल लागू करें</value></data>
@@ -3275,7 +3275,7 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
     <value>Roblox के फोकसहीन होने पर संसाधनों को कम करें</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap दियासलाई बनानेवाला</value>
+    <value>Voidstrap सर्वर मैचमेकर</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>सक्षम</value>
@@ -3635,7 +3635,7 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
     <value>Voidstrapको प्रस्तुत करने के लिए GPU का उपयोग करता है। अनुकूलता या कम वीडियो मेमोरी उपयोग के लिए इसे बंद करें।</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>वॉयडस्ट्रैप्स डिसॉर्डर आरपीसी प्रदर्शित करता है।</value>
+    <value>Voidstrap का Discord RPC दिखाता है।</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
     <value>Voidstrap आरपीसी</value>
@@ -10265,7 +10265,7 @@ RiShade चालू करें?</value>
     <value>खाता क्रियाएँ</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>वॉयडस्ट्रैप से निकालें</value>
+    <value>Voidstrap से निकालें</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
     <value>यह Voidstrap से सहेजा गया लॉगिन हटा देता है। आपका Roblox खाता नहीं बदला गया है.</value>

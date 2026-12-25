@@ -3275,7 +3275,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>רעדוצירן רעסורסן ווען Roblox איז אַנפאָוקיסט</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap מאַטטשמאַקער</value>
+    <value>Voidstrap סערווער אויסוואַל</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>געבן</value>
@@ -9058,7 +9058,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>געבן ראָבלאָקס האַפּטיק באַמערקונגען</value>
   </data>
   <data name="Ui.Controller.HapticsConflictWarning" xml:space="preserve">
-    <value>ראָבלאָקס און וואָידסטראַפּ קען אָווועררייט יעדער אנדערע ס קאָנטראָללער באַמערקונגען ווען ביידע זענען ענייבאַלד.</value>
+    <value>ראָבלאָקס און Voidstrap קען אָווועררייט יעדער אנדערע ס קאָנטראָללער באַמערקונגען ווען ביידע זענען ענייבאַלד.</value>
   </data>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>קאַנפיגיער קאָנטראָללער ווייבריישאַן און אַדאַפּטיוו טריגערז.</value>

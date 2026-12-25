@@ -3527,7 +3527,7 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
     <value>Mažinti išteklius, kai Roblox neaktyvus</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap piršlys</value>
+    <value>Voidstrap serverių parinkimas</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Įjungti</value>

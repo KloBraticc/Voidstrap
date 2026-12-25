@@ -3494,7 +3494,7 @@
     <value>Снижать потребление ресурсов, когда Roblox не в фокусе</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Сваха из ремней Бездны</value>
+    <value>Подбор серверов Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Включить</value>
@@ -3857,7 +3857,7 @@
     <value>Показывает Discord RPC от Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC Бездны</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Сброс до заводских настроек</value>

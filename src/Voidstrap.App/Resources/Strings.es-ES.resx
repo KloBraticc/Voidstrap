@@ -3485,7 +3485,7 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
     <value>Reducir recursos cuando Roblox no está en primer plano</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Casamentero de Trampa del Vacío</value>
+    <value>Buscador de servidores Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Activar</value>
@@ -3848,7 +3848,7 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
     <value>Muestra la RPC de Discord de Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC de correa del vacío</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Restablecer de fábrica</value>

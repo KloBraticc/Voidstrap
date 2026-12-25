@@ -3275,7 +3275,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>Roblox ကို အာရုံစိုက်ခြင်းမရှိသည့်အခါ အရင်းအမြစ်များကို လျှော့ချပါ။</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap အောင်သွယ်</value>
+    <value>Voidstrap ဆာဗာ ရွေးချယ်မှု</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>ဖွင့်ပါ။</value>

@@ -3491,7 +3491,7 @@
     <value>Roblox 失去焦点时减少资源</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>虚空带媒婆</value>
+    <value>Voidstrap 服务器匹配</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>启用</value>
@@ -3854,7 +3854,7 @@
     <value>显示 Voidstrap 的 Discord RPC。</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>虚空带 RPC</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>恢复出厂设置</value>
@@ -10570,7 +10570,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>账户操作</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>从虚空束带中移除</value>
+    <value>从 Voidstrap 中移除</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
     <value>这将从 Voidstrap 中删除已保存的登录信息。您的 Roblox 帐户未更改。</value>

@@ -3275,7 +3275,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>צמצם משאבים כאשר Roblox אינו ממוקד</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>שדכנית Voidstrap</value>
+    <value>בחירת שרתים של Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>לְאַפשֵׁר</value>

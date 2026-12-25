@@ -2084,7 +2084,7 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Library.PrivateServersTab" xml:space="preserve"><value>Приватни сервери</value></data>
   <data name="SettingsProfiles.Title" xml:space="preserve"><value>Подешавања профила</value></data>
   <data name="SettingsProfiles.Name" xml:space="preserve"><value>Име профила</value></data>
-  <data name="SettingsProfiles.NameHint" xml:space="preserve"><value>Пример: ВоидстрапПрофиле</value></data>
+  <data name="SettingsProfiles.NameHint" xml:space="preserve"><value>Пример: VoidstrapProfile</value></data>
   <data name="SettingsProfiles.Save" xml:space="preserve"><value>Сачувај профил</value></data>
   <data name="SettingsProfiles.Saved" xml:space="preserve"><value>Сачувани профили</value></data>
   <data name="SettingsProfiles.Apply" xml:space="preserve"><value>Примени профил</value></data>
@@ -3275,7 +3275,7 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Смањите ресурсе када Roblox није фокусиран</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Матцхмакер</value>
+    <value>Избор сервера Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Омогући</value>
@@ -3635,7 +3635,7 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Користи GPU то рендер Voidstrap. Искључите ово ради компатибилности или мање употребе видео меморије.</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>Приказује Воидстрапс дисцорд РПЦ.</value>
+    <value>Приказује Voidstrap Discord RPC.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
     <value>Voidstrap РПЦ</value>
@@ -9059,7 +9059,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Омогућите повратне информације Роблок-а</value>
   </data>
   <data name="Ui.Controller.HapticsConflictWarning" xml:space="preserve">
-    <value>Роблок и Воидстрап могу заменити повратне информације контролора једног другог када су оба омогућена.</value>
+    <value>Роблок и Voidstrap могу заменити повратне информације контролора једног другог када су оба омогућена.</value>
   </data>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Конфигуришите вибрације контролера и прилагодљиве окидаче.</value>
@@ -9353,7 +9353,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Одмах</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>Воидстрап није могао да заврши инсталацију на овој локацији.
+    <value>Voidstrap није могао да заврши инсталацију на овој локацији.
 
 {0}
 
@@ -9444,7 +9444,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Није могуће уклонити Sober</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
-    <value>Пребаците се на режим радне површине да бисте додали Роблок и Воидстрап у вашу Стеам библиотеку, Стеам мора да се затвори на тренутак док се његова библиотека ажурира.</value>
+    <value>Пребаците се на режим радне површине да бисте додали Роблок и Voidstrap у вашу Стеам библиотеку, Стеам мора да се затвори на тренутак док се његова библиотека ажурира.</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
     <value>Додаје Roblox и Voidstrap вашој Steam библиотеци са уметничким делима, тако да се отварају из режима игре на SteamOS и Steam Deck.</value>
@@ -10267,10 +10267,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Радње налога</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>Уклоните са Воидстрапа</value>
+    <value>Уклоните из Voidstrap</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>Ово брише сачувану пријаву са Воидстрапа. Ваш Роблок налог није промењен.</value>
+    <value>Ово брише сачувану пријаву из Voidstrap. Ваш Roblox налог није промењен.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>Трансакције</value>

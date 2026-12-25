@@ -3491,7 +3491,7 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
     <value>Roblox odakta değilken kaynakları azalt</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Çöpçatan</value>
+    <value>Voidstrap Sunucu Eşleştirici</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Etkinleştir</value>

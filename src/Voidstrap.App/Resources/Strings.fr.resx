@@ -3418,7 +3418,7 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
     <value>Réduire les ressources quand Roblox n'a pas le focus</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Entremetteur de la sangle du Vide</value>
+    <value>Recherche de serveurs Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Activer</value>

@@ -3275,7 +3275,7 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
     <value>Znížte zdroje, keď Roblox nie je zaostrené</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Dohadzovač Voidstrap</value>
+    <value>Výber serverov Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Povoliť</value>

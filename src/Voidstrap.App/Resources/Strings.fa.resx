@@ -138,7 +138,7 @@
     <value>Voidstrap برنامه {0} را اجرا نکرد، چون ممکن است Roblox دومی را باز کند.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
-    <value>شما باید بلاکسترپ را نصب داشته باشید که بتواند آنرا حذف نصب کنید.</value>
+    <value>شما باید Voidstrap را نصب داشته باشید که بتواند آنرا حذف نصب کنید.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
     <value>Voidstrap فضای کافی برای دانلود و نصب Roblox ندارد. لطفاً مقداری حافظه را آزاد کنید و دوباره تلاش کنید.</value>
@@ -545,22 +545,22 @@
     <value>مشکل اتصال</value>
   </data>
   <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
-    <value>بلاکسترپ نمیتواند به {0} وصل شود</value>
+    <value>Voidstrap نمیتواند به {0} وصل شود</value>
     <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
   </data>
   <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
     <value>کپی اطلاعات لاگ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>یک مشکل در هنگام اجرای بلاکسترپ رخ داد</value>
+    <value>یک مشکل در هنگام اجرای Voidstrap رخ داد</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>چک کنید [ویکی بلاکسترپ]({0}) اول ببینید کسی این مشکل را گزارش داده است با فیکس 
+    <value>چک کنید [ویکی Voidstrap]({0}) اول ببینید کسی این مشکل را گزارش داده است با فیکس 
 
 اگر نه، لطفا این مشکل را از [مشکلات گیتهاب]({1}) به همراه کپی فایل از لاگ که ساخته شده است گزارش نمایید.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>استثنا های بلاکسترپ</value>
+    <value>استثنا های Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>دلخواه</value>
@@ -575,10 +575,10 @@
     <value>Byfron دروغی (2023)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ClassicFluentDialog" xml:space="preserve">
-    <value>بلاکسترپ (کلاسیک)</value>
+    <value>Voidstrap (کلاسیک)</value>
   </data>
   <data name="Enums.BootstrapperStyle.FluentAeroDialog" xml:space="preserve">
-    <value>بلاکسترپ (شیشه ای)</value>
+    <value>Voidstrap (شیشه ای)</value>
   </data>
   <data name="Enums.BootstrapperStyle.LegacyDialog2008" xml:space="preserve">
     <value>قدیمی (2008 - 2011)</value>
@@ -686,7 +686,7 @@
     <value>Voidstrap به نسخه جدید ارتقا یافت</value>
   </data>
   <data name="InstallChecker.VersionDifferentThanInstalled" xml:space="preserve">
-    <value>ورژن بلاکسترپی که شما باز کردید با نسخه نصب شده فرق میکنید.
+    <value>ورژن Voidstrap که شما باز کردید با نسخه نصب شده فرق میکنید.
 آِیا شما میخواد به این نسخه آپگرید کنید؟</value>
   </data>
   <data name="Menu.About.Contributors" xml:space="preserve">
@@ -696,7 +696,7 @@
     <value>کد</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>اینها افرادی هستند که کمک های قابل توجهی به بلاکسترپ کرده اند و آن را که آنچه هست تبدیل کرده اند.</value>
+    <value>اینها افرادی هستند که کمک های قابل توجهی به Voidstrap کرده اند و آن را که آنچه هست تبدیل کرده اند.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ایده های قابلیت</value>
@@ -739,7 +739,7 @@
     <value>لطفا بدانید که تمام تغییرات انجام شده نمیتوانند همین الان انجام شوند تا وقتی که شما تمامی اینستنس های روبلاکس را ببندید.</value>
   </data>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
-    <value>بلاکس استرپ درحال حاضر باز است</value>
+    <value>Voidstrap درحال حاضر باز است</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>بوت استرپر</value>
@@ -760,7 +760,7 @@
     <value>عنوان</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>پیکربندی کنید که بلاکسترپ چگونه باشد.</value>
+    <value>پیکربندی کنید که Voidstrap چگونه باشد.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>تم</value>
@@ -778,13 +778,13 @@
     <value>ظاهر</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>بلاکسترپ آپدیت های جدید را به صورت خودکار درهنگام باز کردن روبلاکس چک خواهد کرد.</value>
+    <value>Voidstrap آپدیت های جدید را به صورت خودکار درهنگام باز کردن روبلاکس چک خواهد کرد.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
-    <value>بروزرسانی بلاکسترپ به صورت خودکار</value>
+    <value>بروزرسانی Voidstrap به صورت خودکار</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
-    <value>تنظیم کنید که بلاکسترپ چه کاری هنگام باز شدن روبلاکس انجام دهد.</value>
+    <value>تنظیم کنید که Voidstrap چه کاری هنگام باز شدن روبلاکس انجام دهد.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
     <value>روبلاکس در باز شدن بعدی از اول نصب خواهد شد.</value>
@@ -863,10 +863,10 @@
     <value>فایل های آیکون</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>بلاکسترپ نمیتواند اینجا نصب شود. لطفا محل دیگری را انتخاب کنید، و یا از محل پیش فرض با کلیک بر روی دکمه ریست استفاده نمایید.</value>
+    <value>Voidstrap نمیتواند اینجا نصب شود. لطفا محل دیگری را انتخاب کنید، و یا از محل پیش فرض با کلیک بر روی دکمه ریست استفاده نمایید.</value>
   </data>
   <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>پوشه ای که برای نصب بلاکسترپ انتخاب کرده اید از قبل وجود دارد و خالی نیست. اکیداً توصیه می شود که بلاکسترپ در پوشه مستقل خود نصب شود.
+    <value>پوشه ای که برای نصب Voidstrap انتخاب کرده اید از قبل وجود دارد و خالی نیست. اکیداً توصیه می شود که Voidstrap در پوشه مستقل خود نصب شود.
 
 تغییر به مکان زیر پیشنهاد می شود:
 {0}
@@ -879,7 +879,7 @@
     <value>شما باید یه محل نصب انتخاب کنید</value>
   </data>
   <data name="Menu.InstallLocation.NoWritePerms" xml:space="preserve">
-    <value>بلاکسترپ در محل نصبی که انتخاب کردید دسترسی نوشتن ندارد. لطفا محل دیگری را انتخاب کنید.</value>
+    <value>Voidstrap در محل نصبی که انتخاب کردید دسترسی نوشتن ندارد. لطفا محل دیگری را انتخاب کنید.</value>
   </data>
   <data name="Menu.Integrations.ActivityTracking" xml:space="preserve">
     <value>پیدا کردن فعالیت</value>
@@ -930,7 +930,7 @@
     <value>از دسکتاپ خارج نشوید</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>اجازه دادن به بلاکسترپ برای فهمیدن اینکه چه بازی ای دارید میکنید. بعضی از قابلیت ها نیازمند این آپشن هستند.</value>
+    <value>اجازه دادن به Voidstrap برای فهمیدن اینکه چه بازی ای دارید میکنید. بعضی از قابلیت ها نیازمند این آپشن هستند.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>فعال سازی پیدا کردن فعالیت</value>
@@ -1006,7 +1006,7 @@
     <value>تنظیمات ذخیره شد!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>تنظیمات بلاکسترپ</value>
+    <value>تنظیمات Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>انتخاب کردن زبان موردنیاز</value>
@@ -1040,7 +1040,7 @@
     <value>رندر ها و گرافیک ها</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
-    <value>اجازه بدید بلاکسترپ فست فلگس هارا مدیریت کند</value>
+    <value>اجازه بدید Voidstrap فست فلگس هارا مدیریت کند</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
     <value>غیرفعال کردن این گزینه باعث میشود هیچ کانفیگی بر روی روبلاکس انجام نگردد.</value>
@@ -1071,7 +1071,7 @@
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
-    <value>هیچ لاگ فایلی برای این لانچ نوشتنه نخواهد شد زیرا بلاکسترپ نمیتواد در فولدر '{0}' فایل بنویسد</value>
+    <value>هیچ لاگ فایلی برای این لانچ نوشتنه نخواهد شد زیرا Voidstrap نمیتواد در فولدر '{0}' فایل بنویسد</value>
   </data>
   <data name="Common.Default" xml:space="preserve">
     <value>پیش‌فرض</value>
@@ -1083,7 +1083,7 @@
     <value>پیش فرض سیستم</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>نصب کننده بلاکسترپ</value>
+    <value>نصب کننده Voidstrap</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>خوش آمدید</value>
@@ -1114,7 +1114,7 @@
     <value>ایکون منوی استارت</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
-    <value>تنظیمات بلاکسترپ را پیکربندی کنید</value>
+    <value>تنظیمات Voidstrap را پیکربندی کنید</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
     <value>تغییر جزئی با قابلیت هایی که دردسترس هستند</value>
@@ -1126,7 +1126,7 @@
     <value>بعد از اینکه همه چی تمام شد، شما را به اپلیکیشن دسکتاپ میبرد</value>
   </data>
   <data name="Uninstaller.Title" xml:space="preserve">
-    <value>حذف نصب بلاکسترپ</value>
+    <value>حذف نصب Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
     <value>حذف Voidstrap آن را از سیستم شما پاک می‌کند و اگر لانچر پیش‌فرض Roblox هنوز نصب باشد، آن را بازمی‌گرداند.
@@ -1137,7 +1137,7 @@
     <value>تنظیمات و مود های من را ذخیره کن</value>
   </data>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
-    <value>آنها در مکانی که بلاکسترپ نصب شده نگهداری میشوند، و در یک نصب مجدد به طور خودکار برمیگردند.</value>
+    <value>آنها در مکانی که Voidstrap نصب شده نگهداری میشوند، و در یک نصب مجدد به طور خودکار برمیگردند.</value>
   </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>حذف نصب</value>
@@ -1146,16 +1146,16 @@
     <value>بازکردن روبلاکس</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
-    <value>بلاکسترپ نتوانست یک میانبر برای دسکتاپ و صفحه شروع بسازد. تلاش کنید که آنها را بعدا از طریق تنظیمات بسازید.</value>
+    <value>Voidstrap نتوانست یک میانبر برای دسکتاپ و صفحه شروع بسازد. تلاش کنید که آنها را بعدا از طریق تنظیمات بسازید.</value>
   </data>
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>اول [ویکی بلاکسترپ]({0}) را بررسی کنید تا ببینید مشکل شما قبلاً برطرف شده است یا خیر.
+    <value>اول [ویکی Voidstrap]({0}) را بررسی کنید تا ببینید مشکل شما قبلاً برطرف شده است یا خیر.
 
-اگر نه، لطفاً این استثنا را به مدیرهای این فورک گزارش دهید. این مشکلات را در گیتهاب بلاکسترپ گزارش نکنید، زیرا این یک نسخه غیر رسمی است.</value>
+اگر نه، لطفاً این استثنا را به مدیرهای این فورک گزارش دهید. این مشکلات را در گیتهاب Voidstrap گزارش نکنید، زیرا این یک نسخه غیر رسمی است.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
-    <value>تنظیم کنید چگونه بلاکسترپ به راحتی باز شود.</value>
+    <value>تنظیم کنید چگونه Voidstrap به راحتی باز شود.</value>
   </data>
   <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
     <value>عمومی</value>
@@ -1185,7 +1185,7 @@
     <value>اطفا صبر کنید تا حذف نصب کردن به اتمام برسد.</value>
   </data>
   <data name="About.Title" xml:space="preserve">
-    <value>درباره بلاکسترپ</value>
+    <value>درباره Voidstrap</value>
   </data>
   <data name="About.Licenses.Title" xml:space="preserve">
     <value>مجوز ها</value>
@@ -1195,7 +1195,7 @@
     <value>مترجمان</value>
   </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
-    <value>نسخه بلاکسترپ که اکنون باز کرده اید از نسخه ای که نصب دارید قدیمی تر است.
+    <value>نسخه Voidstrap که اکنون باز کرده اید از نسخه ای که نصب دارید قدیمی تر است.
 امکان دارد مشکلاتی به وجود بیاید و تنظیمات شما دچار اشکال شود. پیشنهاد میشود یک نصب مجدد انجام شود.
 آیا مطمئن هستید که میخواهید ادامه دهید؟</value>
   </data>
@@ -1224,7 +1224,7 @@
     <value>لطفا بعدا دوباره تلاش کنید.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>بلاکسترپ قبلا در این مسیر نصب شده و هنوز در این مسیر وجود دارد، اما نصب کننده نمیتواند فایل اجرایی قدیمی را بازنویسی کند.
+    <value>Voidstrap قبلا در این مسیر نصب شده و هنوز در این مسیر وجود دارد، اما نصب کننده نمیتواند فایل اجرایی قدیمی را بازنویسی کند.
 
 لطفا به طور دستی "Voidstrap.exe" را از مسیر نصب کننده پاک کنید و یا سیستم خود را خاموش و روشن کنید، و بعد از آن دوباره نصب کننده را اجرا کنید.</value>
   </data>
@@ -1241,7 +1241,7 @@
     <value>پارامترهای برنامه مانند رفتار مقیاس DPI و [بهینه‌سازی تمام صفحه] ({0}) را پیکربندی کنید.</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>روبلاکس در حال حاضر نصب نشده است. لطفا قبل از استفاده از این قابلیت روبلاکس را حداقل یک بار با بلاکسترپ باز کنید.</value>
+    <value>روبلاکس در حال حاضر نصب نشده است. لطفا قبل از استفاده از این قابلیت روبلاکس را حداقل یک بار با Voidstrap باز کنید.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>آیا مطمئن هستید که می خواهید نصب را لغو کنید؟</value>
@@ -1259,10 +1259,10 @@
     <value>استخراج کردن ایکون های روبلاکس در فولدر</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>بلاکسترپ به شما اجازه میدهد که از تعدادی آیکون های روبلاکس برای میانبر های خود استفاده کنید. [ببینید چگونه.]({0})</value>
+    <value>Voidstrap به شما اجازه میدهد که از تعدادی آیکون های روبلاکس برای میانبر های خود استفاده کنید. [ببینید چگونه.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>بلاکسترپ قادر به نوشتن در رجیستری ویندوز نیست. یک آنتی ویروس به احتمال زیاد درحال ایجاد تداخل است و درحال ایجاد مشکلات است. لطفاً بررسی کنید تا مطمئن شوید چیزی وجود ندارد که عملکرد بلاکسترپ را محدود کند.</value>
+    <value>Voidstrap قادر به نوشتن در رجیستری ویندوز نیست. یک آنتی ویروس به احتمال زیاد درحال ایجاد تداخل است و درحال ایجاد مشکلات است. لطفاً بررسی کنید تا مطمئن شوید چیزی وجود ندارد که عملکرد Voidstrap را محدود کند.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>همه چیز را به حالت پیش فرض برگردانید</value>

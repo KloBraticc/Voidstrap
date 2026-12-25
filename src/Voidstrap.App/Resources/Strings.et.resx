@@ -3275,7 +3275,7 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
     <value>Kui Roblox ei ole keskendunud, vähendage ressursse</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap kosjasobitaja</value>
+    <value>Voidstrap serverivalik</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Luba</value>

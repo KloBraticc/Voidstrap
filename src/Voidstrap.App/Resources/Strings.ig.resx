@@ -3275,7 +3275,7 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
     <value>Belata akụrụngwa mgbe Roblox na-elekwasịghị anya</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Onye nrụpụta Voidstrap</value>
+    <value>Nhọrọ sava Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Kwado</value>
@@ -10259,10 +10259,10 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>Omume akaụntụ</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>Wepu na Voostrap</value>
+    <value>Wepu na Voidstrap</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>Nke a na-ehichapụ nbanye echekwara na Voostrap. Agbanweghị akaụntụ Roblox gị.</value>
+    <value>Nke a na-ehichapụ nbanye echekwara na Voidstrap. Agbanweghị akaụntụ Roblox gị.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>Azụmahịa</value>

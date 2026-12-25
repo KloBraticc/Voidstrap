@@ -3458,7 +3458,7 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
     <value>Kurangi sumber daya saat Roblox tidak aktif</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Penjodoh Voidstrap</value>
+    <value>Pencari server Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Aktifkan</value>
@@ -3821,7 +3821,7 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
     <value>Menampilkan Discord RPC Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC tali kekosongan</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Reset pabrik</value>

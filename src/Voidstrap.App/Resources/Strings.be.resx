@@ -3275,7 +3275,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Паменшыце рэсурсы, калі Roblox не сканцэнтраваны</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Сваты</value>
+    <value>Падбор сервераў Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Уключыць</value>

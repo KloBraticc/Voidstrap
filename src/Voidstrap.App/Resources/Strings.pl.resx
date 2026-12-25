@@ -3494,7 +3494,7 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
     <value>Ogranicz zasoby, gdy Roblox jest nieaktywny</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Swatacz Voidstrap</value>
+    <value>Dobieranie serwerów Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Włącz</value>

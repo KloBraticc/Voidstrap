@@ -10265,10 +10265,10 @@ RiShade सुरू करायचे?</value>
     <value>खाते क्रिया</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>व्हॉइडस्ट्रॅपमधून काढा</value>
+    <value>Voidstrap मधून काढा</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>हे व्हॉइडस्ट्रॅपमधून जतन केलेले लॉगिन हटवते. तुमचे Roblox खाते बदललेले नाही.</value>
+    <value>हे Voidstrap मधून जतन केलेले लॉगिन हटवते. तुमचे Roblox खाते बदललेले नाही.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>व्यवहार</value>

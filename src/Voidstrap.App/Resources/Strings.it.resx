@@ -546,7 +546,7 @@ Subito dopo Windows ti chiederà di confermare l'eliminazione del certificato. F
     <value>Copia il contenuto del registro</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Si è verificata un'eccezione durante l'esecuzione di bloxtrap</value>
+    <value>Si è verificata un'eccezione durante l'esecuzione di Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Controlla la [Voidstrap Wiki]({0}) prima per vedere se il problema è già stato risolto.
@@ -3473,7 +3473,7 @@ Digita esattamente la frase mostrata qui sotto per accettare queste restrizioni 
     <value>Riduci le risorse quando Roblox non è in primo piano</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Matchmaker di Cinghia del Vuoto</value>
+    <value>Ricerca server Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Attiva</value>
@@ -3836,7 +3836,7 @@ Digita esattamente la frase mostrata qui sotto per accettare queste restrizioni 
     <value>Mostra la RPC di Discord di Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC di Cinghia del Vuoto</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Ripristino di fabbrica</value>
