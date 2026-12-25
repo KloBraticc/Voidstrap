@@ -23,6 +23,7 @@ public static partial class LinuxWindowInterop
 		private readonly nint _title;
 		private readonly Action<PanelDrag, int, int> _released;
 		private volatile bool _disposed;
+		private volatile bool _dragging;
 		private volatile Limits _limits;
 
 		public sealed record Limits(int Inset, int Width, int Height, int Left, int Top, int Right, int Bottom);
@@ -51,6 +52,8 @@ public static partial class LinuxWindowInterop
 
 		public bool IsAttachedTo(nint window) => !_disposed && _window == window;
 
+		public bool IsDragging => _dragging;
+
 		public void Update(Limits limits)
 		{
 			lock (_sync)
@@ -69,7 +72,6 @@ public static partial class LinuxWindowInterop
 			try
 			{
 				PollDescriptor descriptor = new() { Descriptor = XConnectionNumber(_display), Events = PollInput };
-				bool dragging = false;
 				int offsetX = 0, offsetY = 0;
 				while (!_disposed)
 				{
@@ -88,13 +90,13 @@ public static partial class LinuxWindowInterop
 					Limits limits = _limits;
 					if (type == ButtonPress)
 					{
-						dragging = true;
+						_dragging = true;
 						offsetX = Marshal.ReadInt32(buffer, LocalX) + limits.Inset;
 						offsetY = Marshal.ReadInt32(buffer, LocalY);
 						_ = XRaiseWindow(_display, _frame);
 						_ = XFlush(_display);
 					}
-					else if (dragging && type is MotionNotify or ButtonRelease)
+					else if (_dragging && type is MotionNotify or ButtonRelease)
 					{
 						int left = Math.Clamp(Marshal.ReadInt32(buffer, RootX) - offsetX, limits.Left, limits.Right);
 						int top = Math.Clamp(Marshal.ReadInt32(buffer, RootY) - offsetY, limits.Top, limits.Bottom);
@@ -102,7 +104,7 @@ public static partial class LinuxWindowInterop
 						_ = XFlush(_display);
 						if (type == ButtonRelease)
 						{
-							dragging = false;
+							_dragging = false;
 							_released(this, left, top);
 						}
 					}

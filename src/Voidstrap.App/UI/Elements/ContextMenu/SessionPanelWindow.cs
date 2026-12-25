@@ -6,7 +6,6 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using System.Windows.Threading;
@@ -37,9 +36,13 @@ public sealed partial class SessionPanelWindow : Window
     private static readonly IntPtr HwndTopmost = new(-1);
     private IntPtr _handle;
     private LinuxWindowInterop.PanelDrag? _titleDrag;
-    private DispatcherTimer? _entrance;
-    private long _entranceStart;
-    private nint _entranceHandle;
+    private const double EntranceOpacity = 0.15;
+    private const double EntranceMilliseconds = 160;
+    private const double ExitMilliseconds = 110;
+    private const double PresenceTravel = 10;
+    private OverlayMotion? _presence;
+    private nint _fadeHandle;
+    private bool _exiting;
     private bool _placed;
     private int _lastLeft;
     private int _lastTop;
@@ -120,11 +123,10 @@ public sealed partial class SessionPanelWindow : Window
         _drag.DragDelta += OnDrag;
         _drag.DragCompleted += OnGeometryFinished;
         header.Children.Add(_drag);
-        // Laid out like the Voidstrap title bar: small title on the left, caption buttons flush in the corner
         StackPanel caption = new()
         {
             Orientation = Orientation.Horizontal,
-            Margin = new Thickness(14, 0, 100, 0),
+            Margin = new Thickness(14, 0, 88, 0),
             VerticalAlignment = VerticalAlignment.Center,
             IsHitTestVisible = false,
         };
@@ -134,18 +136,18 @@ public sealed partial class SessionPanelWindow : Window
             {
                 Text = glyph,
                 FontFamily = TitleIconFont,
-                FontSize = 13,
-                Margin = new Thickness(0, 0, 9, 0),
+                FontSize = 15,
+                Margin = new Thickness(0, 0, 10, 0),
                 VerticalAlignment = VerticalAlignment.Center,
             };
-            icon.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
+            icon.SetResourceReference(TextBlock.ForegroundProperty, "SystemAccentColorPrimaryBrush");
             caption.Children.Add(icon);
         }
         TextBlock captionText = new()
         {
             Text = title,
-            FontSize = 12,
-            FontWeight = FontWeights.Normal,
+            FontSize = 13,
+            FontWeight = FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
         };
@@ -157,10 +159,11 @@ public sealed partial class SessionPanelWindow : Window
             Orientation = Orientation.Horizontal,
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, 0, CaptionInset, 0),
         };
-        _pin = new CaptionButton(PinGlyph, 13, false, "Pin panel");
+        _pin = new CaptionButton(PinGlyph, 13, false, Voidstrap.Resources.Strings.Library_Pin);
         _pin.Visibility = key == SessionDock.HubKey ? Visibility.Collapsed : Visibility.Visible;
-        _close = new CaptionButton("\uE8BB", 10, true, "Close panel");
+        _close = new CaptionButton("\uE8BB", 10, true, Voidstrap.Resources.Strings.Common_Close);
         _pin.Click += OnPin;
         _close.Click += OnClosePanel;
         actions.Children.Add(_pin);
@@ -193,6 +196,15 @@ public sealed partial class SessionPanelWindow : Window
         FrameworkElementFactory gripVisual = new(typeof(Border));
         gripVisual.SetValue(Border.BackgroundProperty, Brushes.Transparent);
         ControlTemplate resizeTemplate = new(typeof(Thumb)) { VisualTree = gripVisual };
+        FrameworkElementFactory cornerVisual = new(typeof(Border));
+        cornerVisual.SetValue(Border.BackgroundProperty, Brushes.Transparent);
+        FrameworkElementFactory cornerMark = new(typeof(System.Windows.Shapes.Path));
+        cornerMark.SetValue(System.Windows.Shapes.Path.DataProperty, Geometry.Parse("M 13,5 L 5,13 M 13,10 L 10,13"));
+        cornerMark.SetValue(Shape.StrokeThicknessProperty, 1.5);
+        cornerMark.SetValue(OpacityProperty, 0.55);
+        cornerMark.SetValue(IsHitTestVisibleProperty, false);
+        cornerMark.SetResourceReference(Shape.StrokeProperty, "TextFillColorSecondaryBrush");
+        cornerVisual.AppendChild(cornerMark);
 
         _resize = new Thumb
         {
@@ -201,7 +213,7 @@ public sealed partial class SessionPanelWindow : Window
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Bottom,
             Cursor = Cursors.SizeNWSE,
-            Template = resizeTemplate,
+            Template = new ControlTemplate(typeof(Thumb)) { VisualTree = cornerVisual },
         };
         _resize.DragStarted += OnGestureStarted;
         _resize.DragDelta += OnResize;
@@ -295,7 +307,8 @@ public sealed partial class SessionPanelWindow : Window
         _tracker = RobloxWindowTracker.Acquire();
     }
 
-    private const double CaptionHeight = 30;
+    private const double CaptionInset = 4;
+    private const double CaptionHeight = 38;
 
     // The dock's strip along the bottom of the game (its gap from the edge, the pill and a little room above it).
     // Panels stop above it, so they can never be moved or sized over the dock.
@@ -413,7 +426,7 @@ public sealed partial class SessionPanelWindow : Window
         // A pinned panel shows a filled pin in the accent colour
         _pin.SetGlyph(IsPinned ? PinnedGlyph : PinGlyph);
         _pin.SetAccent(IsPinned);
-        _pin.ToolTip = IsPinned ? "Unpin, closes with the dock" : "Pin, opens here with the dock every time";
+        _pin.ToolTip = IsPinned ? Voidstrap.Resources.Strings.Library_Unpin : Voidstrap.Resources.Strings.Library_Pin;
     }
 
     private static void DetachTitleBar(Window view)
@@ -437,7 +450,9 @@ public sealed partial class SessionPanelWindow : Window
         if (_closed)
             return;
         _requested = true;
+        _userClosed = false;
         _interactive = interactive;
+        CancelExit();
         try
         {
             _handle = PortableOverlay.Active ? PortableOverlay.Handle(this) : new WindowInteropHelper(this).EnsureHandle();
@@ -536,51 +551,92 @@ public sealed partial class SessionPanelWindow : Window
 
     internal void PrepareEntrance(nint handle)
     {
-        if (!_requested || handle == 0 || _entranceHandle == handle || Wpf.Ui.Animations.RenderReady.ReducedMotion)
+        if (!_requested || handle == 0 || _fadeHandle == handle || OverlayMotion.Reduced)
             return;
-        if (LinuxGameOverlay.SetWindowOpacity(handle, 0.15))
-            _entranceHandle = handle;
+        if (LinuxGameOverlay.SetWindowOpacity(handle, EntranceOpacity))
+            _fadeHandle = handle;
     }
 
     private void StartEntrance()
     {
-        if (_entranceHandle == 0)
+        if (_fadeHandle == 0)
             return;
-        _entranceStart = Environment.TickCount64;
-        if (_entrance == null)
+        _presence ??= new OverlayMotion(ApplyPresence, FinishPresence);
+        _presence.Restart(0, 1, EntranceMilliseconds);
+    }
+
+    private bool StartExit()
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || OverlayMotion.Reduced || _handle == IntPtr.Zero || !IsVisible || !_placed)
+            return false;
+        _exiting = true;
+        _requested = false;
+        IsHitTestVisible = false;
+        double from = _presence?.IsRunning == true ? _presence.Value : 1;
+        _fadeHandle = _handle;
+        _presence ??= new OverlayMotion(ApplyPresence, FinishPresence);
+        _presence.Restart(from, 0, ExitMilliseconds);
+        return true;
+    }
+
+    private void CancelExit()
+    {
+        if (!_exiting)
+            return;
+        _exiting = false;
+        IsHitTestVisible = true;
+        _presence?.Restart(_presence.Value, 1, EntranceMilliseconds);
+    }
+
+    private void ApplyPresence(double value)
+    {
+        if (_fadeHandle == 0)
+            return;
+        LinuxGameOverlay.SetWindowOpacity(_fadeHandle, EntranceOpacity + (1 - EntranceOpacity) * value);
+        if (_placed && _titleDrag?.IsDragging != true)
+            PortableOverlay.Slide(this, _lastLeft, _lastTop + (int)Math.Round(PresenceTravel * (1 - value)), _lastWidth, _lastHeight);
+    }
+
+    private void FinishPresence()
+    {
+        if (!_exiting)
         {
-            _entrance = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = TimeSpan.FromMilliseconds(12) };
-            _entrance.Tick += OnEntranceTick;
-        }
-        _entrance.Start();
-    }
-
-    private void OnEntranceTick(object? sender, EventArgs e)
-    {
-        double progress = (Environment.TickCount64 - _entranceStart) / 170.0;
-        if (progress >= 1 || !IsVisible || _closed)
-            StopEntrance();
-        else
-            LinuxGameOverlay.SetWindowOpacity(_entranceHandle, 1 - 0.85 * (1 - progress) * (1 - progress));
-    }
-
-    private void StopEntrance()
-    {
-        _entrance?.Stop();
-        if (_entranceHandle == 0)
+            StopPresence();
             return;
-        LinuxGameOverlay.SetWindowOpacity(_entranceHandle, 1);
-        _entranceHandle = 0;
+        }
+        HidePanel();
+    }
+
+    private void StopPresence()
+    {
+        _presence?.Stop();
+        if (_fadeHandle == 0)
+            return;
+        if (!_exiting)
+            ApplyPresence(1);
+        _fadeHandle = 0;
     }
 
     private void HidePanel()
     {
-        StopEntrance();
+        bool exiting = _exiting;
+        nint faded = _fadeHandle;
+        StopPresence();
         _placed = false;
         EndGesture();
         SetHostedViewVisible(false);
         if (_closed)
             return;
+        if (exiting)
+        {
+            _exiting = false;
+            IsHitTestVisible = true;
+            if (!KeepsPrepared)
+            {
+                Close();
+                return;
+            }
+        }
         if (_key == "web" && !KeepsRunning)
         {
             Close();
@@ -591,9 +647,16 @@ public sealed partial class SessionPanelWindow : Window
         try
         {
             Hide();
+            if (exiting)
+            {
+                LinuxGameOverlay.SetWindowOpacity(faded, 1);
+                PortableOverlay.ForgetBounds(this);
+            }
         }
         catch (InvalidOperationException) { }
     }
+
+    private bool KeepsPrepared => Voidstrap.Utility.Platform.UsesLinuxHost && _view is SessionNotificationSettings;
 
     private void SetHostedViewVisible(bool visible)
     {
@@ -667,6 +730,8 @@ public sealed partial class SessionPanelWindow : Window
         if (_closed || (_handle == IntPtr.Zero && !PortableOverlay.Active))
             return;
         // Panels only show while the dock is open, pinned ones included
+        if (_exiting && _interactive && bounds.Valid && bounds.Foreground)
+            return;
         if (!_requested || !_interactive || !bounds.Valid || !bounds.Foreground)
         {
             HidePanel();
@@ -731,7 +796,7 @@ public sealed partial class SessionPanelWindow : Window
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
                 int inset = (int)Math.Ceiling(_resizeLeft.Width * dpi.DpiScaleX);
-                int actions = (int)Math.Ceiling((_close.Width + (_pin.Visibility == Visibility.Visible ? _pin.Width : 0)) * dpi.DpiScaleX);
+                int actions = (int)Math.Ceiling((_close.Width + (_pin.Visibility == Visibility.Visible ? _pin.Width : 0) + CaptionInset) * dpi.DpiScaleX);
                 int minX = UsableLeft(bounds, dpi);
                 int minY = bounds.Top + topOffset;
                 var limits = new LinuxWindowInterop.PanelDrag.Limits(
@@ -748,7 +813,7 @@ public sealed partial class SessionPanelWindow : Window
         }
         catch (InvalidOperationException ex)
         {
-            StopEntrance();
+            StopPresence();
             App.Logger.WriteLine("SessionPanelWindow", "The panel could not be placed: " + ex.Message);
         }
     }
@@ -913,15 +978,24 @@ public sealed partial class SessionPanelWindow : Window
     {
         if (_closed)
             return;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && _view is SessionNotificationSettings)
-        {
+        if (_exiting)
+            return;
+        _userClosed = !KeepsPrepared;
+        if (KeepsPrepared)
             SetPinStateLive(false);
+        if (StartExit())
+        {
+            HiddenByUser?.Invoke();
+            PortableOverlay.ReturnFocus();
+            return;
+        }
+        if (KeepsPrepared)
+        {
             HideForSession();
             HiddenByUser?.Invoke();
             PortableOverlay.ReturnFocus();
             return;
         }
-        _userClosed = true;
         if (PortableOverlay.Active)
             Dispatcher.BeginInvoke(new Action(CloseRequested));
         else
@@ -1076,12 +1150,7 @@ public sealed partial class SessionPanelWindow : Window
         if (_closed)
             return;
         SetHostedViewVisible(false);
-        StopEntrance();
-        if (_entrance != null)
-        {
-            _entrance.Tick -= OnEntranceTick;
-            _entrance = null;
-        }
+        StopPresence();
         _titleDrag?.Dispose();
         _titleDrag = null;
         _closed = true;
@@ -1150,12 +1219,10 @@ public sealed partial class SessionPanelWindow : Window
     [LibraryImport("dwmapi.dll")]
     private static partial int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
-    // Drawn the same way as the Voidstrap title bar's caption buttons: 44 by 30, flush in the corner,
-    // a subtle fill that fades in on hover, and the red close hover. Self contained so it never depends
-    // on a style being found at runtime.
     private sealed class CaptionButton : Border
     {
-        private static readonly Duration Fade = new(TimeSpan.FromMilliseconds(100));
+        private const double FadeMilliseconds = 80;
+        private readonly OverlayMotion _fade;
         private readonly Border _hover;
         private readonly Border _toggled;
         private readonly TextBlock _icon;
@@ -1168,19 +1235,20 @@ public sealed partial class SessionPanelWindow : Window
         public CaptionButton(string glyph, double size, bool close, string tip)
         {
             _close = close;
-            Width = 44;
+            Width = 38;
             Height = CaptionHeight;
             Background = Brushes.Transparent;
             ToolTip = tip;
             Focusable = false;
             SnapsToDevicePixels = true;
-            _hover = new Border { Opacity = 0 };
+            _hover = new Border { Opacity = 0, Margin = new Thickness(3, 5, 3, 5), CornerRadius = new CornerRadius(7) };
+            _fade = new OverlayMotion(value => _hover.Opacity = value);
             // A tinted chip that stays behind a toggled button, the pin while the panel is pinned
             _toggled = new Border
             {
                 Opacity = 0,
-                Margin = new Thickness(6, 3, 6, 3),
-                CornerRadius = new CornerRadius(5),
+                Margin = new Thickness(3, 5, 3, 5),
+                CornerRadius = new CornerRadius(7),
             };
             _toggled.SetResourceReference(BackgroundProperty, "SystemAccentColorPrimaryBrush");
             _hover.SetResourceReference(BackgroundProperty, close ? "RinCaptionCloseBrush" : "SubtleFillColorSecondaryBrush");
@@ -1255,10 +1323,7 @@ public sealed partial class SessionPanelWindow : Window
                 _pressed && hovered ? 0.8
                 : hovered ? 1.0
                 : 0.0;
-            _hover.BeginAnimation(
-                OpacityProperty,
-                new DoubleAnimation(target, Fade) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseInOut } }
-            );
+            _fade.To(target, FadeMilliseconds);
             if (_close)
                 _icon.SetResourceReference(
                     TextBlock.ForegroundProperty,
