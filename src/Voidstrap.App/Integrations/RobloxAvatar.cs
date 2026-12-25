@@ -1,8 +1,10 @@
 using System.Collections.Concurrent;
+using System.Numerics;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
+using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.Integrations;
@@ -123,15 +125,61 @@ internal static partial class RobloxAvatar
     public static string? DefaultMeta(string typeName) =>
         LayeredOrder.TryGetValue(typeName, out int order) ? "{\"order\":" + order.ToString(CultureInfo.InvariantCulture) + ",\"version\":1}" : null;
 
-    public static async Task<AvatarState?> GetAsync(string? cookie, CancellationToken token)
+    private static string SavedStatePath(long userId) => Path.Combine(Paths.Cache, "AvatarStates", userId.ToString(CultureInfo.InvariantCulture) + ".json");
+
+    public static async Task<AvatarState?> ReadSavedAsync(long userId, CancellationToken token)
     {
-        const string LOG_IDENT = "RobloxAvatar::GetAsync";
+        const string LOG_IDENT = "RobloxAvatar::ReadSavedAsync";
+        try
+        {
+            string path = SavedStatePath(userId);
+            return File.Exists(path) ? ParseState(await File.ReadAllTextAsync(path, token)) : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "The last avatar could not be read: " + ex.Message);
+            return null;
+        }
+    }
+
+    private static async Task SaveCacheAsync(string path, byte[] bytes)
+    {
+        const string LOG_IDENT = "RobloxAvatar::SaveCacheAsync";
+        string partial = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            await File.WriteAllBytesAsync(partial, bytes);
+            File.Move(partial, path, true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, Path.GetFileName(path) + " could not be saved for next time: " + ex.Message);
+            try
+            {
+                File.Delete(partial);
+            }
+            catch (Exception cleanup) when (cleanup is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    public static async Task<AvatarState?> GetAsync(long userId, string? cookie, CancellationToken token)
+    {
         RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync("https://avatar.roblox.com/v2/avatar/avatar", cookie, token);
         if (response.StatusCode != 200 || string.IsNullOrEmpty(response.Body))
             return null;
+        AvatarState? state = ParseState(response.Body);
+        if (state != null)
+            await SaveCacheAsync(SavedStatePath(userId), Encoding.UTF8.GetBytes(response.Body));
+        return state;
+    }
+
+    private static AvatarState? ParseState(string body)
+    {
+        const string LOG_IDENT = "RobloxAvatar::ParseState";
         try
         {
-            using JsonDocument doc = JsonDocument.Parse(response.Body);
+            using JsonDocument doc = JsonDocument.Parse(body);
             JsonElement root = doc.RootElement;
             AvatarState state = new();
             if (root.TryGetProperty("playerAvatarType", out JsonElement type) && type.ValueKind == JsonValueKind.String)
@@ -527,15 +575,7 @@ internal static partial class RobloxAvatar
             if (AssetCache.Count >= AssetCacheLimit)
                 AssetCache.Clear();
             AssetCache[id] = bytes;
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(cachePath)!);
-                await File.WriteAllBytesAsync(cachePath, bytes, token);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                App.Logger?.WriteLine(LOG_IDENT, "Asset " + number + " could not be saved for next time: " + ex.Message);
-            }
+            await SaveCacheAsync(cachePath, bytes);
             return bytes;
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException)
@@ -544,6 +584,8 @@ internal static partial class RobloxAvatar
             return null;
         }
     }
+
+    public static void ReleaseAssets() => AssetCache.Clear();
 
     private static async Task<string?> FindAssetLocationAsync(string url, string? cookie, CancellationToken token)
     {
@@ -594,7 +636,7 @@ internal static partial class RobloxAvatar
             }
             Task<AvatarScene?> Build() =>
                 AvatarAssembler.BuildAsync(state, root, (id, inner) => DownloadAssetAsync(id, cookie, inner), message => App.Logger?.WriteLine(LOG_IDENT, message), token);
-            AvatarScene? scene = Utility.Platform.IsWindows ? await Task.Run(Build, token) : await Build();
+            AvatarScene? scene = await Task.Run(Build, token);
             if (scene == null)
                 App.Logger?.WriteLine(LOG_IDENT, "The live preview could not be built, so the Roblox render is shown");
             return scene;
@@ -637,7 +679,7 @@ internal static partial class RobloxAvatar
             }
             if (manifest == null || !IsCdnUrl(manifest))
                 return null;
-            return Utility.Platform.IsWindows ? await Task.Run(() => BuildSceneAsync(manifest, token), token) : await BuildSceneAsync(manifest, token);
+            return await Task.Run(() => BuildSceneAsync(manifest, token), token);
         }
         catch (OperationCanceledException)
         {
@@ -686,7 +728,7 @@ internal static partial class RobloxAvatar
         string mtl = mtlUrl == null ? "" : await CdnClient.GetStringAsync(mtlUrl, token);
         string obj = await objTask;
         Dictionary<string, (Color Color, string? Map)> materials = ParseMaterials(mtl);
-        Dictionary<string, ImageSource?> images = new(StringComparer.Ordinal);
+        Dictionary<string, AvatarTexture?> images = new(StringComparer.Ordinal);
         int fallbackIndex = 0;
         foreach ((_, (_, string? map)) in materials)
         {
@@ -696,15 +738,15 @@ internal static partial class RobloxAvatar
             if (url == null && fallbackIndex < textures.Count)
                 url = CdnUrl(textures[fallbackIndex]);
             fallbackIndex++;
-            images[map] = url == null ? null : await LoadImageAsync(url, token);
+            images[map] = url != null && AvatarTexture.Decode(await CdnClient.GetByteArrayAsync(url, token)) is (byte[] pixels, int width, int height) ? AvatarTexture.Create(pixels, width, height) : null;
         }
         token.ThrowIfCancellationRequested();
-        Model3DGroup group = new();
+        List<AvatarPiece> pieces = new();
         double minX = double.MaxValue, minY = double.MaxValue, minZ = double.MaxValue;
         double maxX = double.MinValue, maxY = double.MinValue, maxZ = double.MinValue;
-        foreach ((string name, MeshGeometry3D mesh) in ParseMeshes(obj))
+        foreach ((string name, TexturedMesh mesh) in ParseMeshes(obj))
         {
-            if (mesh.TriangleIndices.Count == 0)
+            if (mesh.Indices.Count == 0)
                 continue;
             foreach (Point3D p in mesh.Positions)
             {
@@ -715,27 +757,18 @@ internal static partial class RobloxAvatar
                 maxY = Math.Max(maxY, p.Y);
                 maxZ = Math.Max(maxZ, p.Z);
             }
-            mesh.Freeze();
-            Brush brush;
-            if (materials.TryGetValue(name, out (Color Color, string? Map) material) && material.Map != null && images.GetValueOrDefault(material.Map) is ImageSource image)
-                brush = new ImageBrush(image)
-                {
-                    ViewportUnits = BrushMappingMode.Absolute,
-                    Viewport = new Rect(0, 0, 1, 1),
-                    TileMode = TileMode.Tile,
-                    Stretch = Stretch.Fill,
-                };
-            else
-                brush = new SolidColorBrush(materials.TryGetValue(name, out material) ? material.Color : Colors.LightGray);
-            RenderOptions.SetBitmapScalingMode(brush, BitmapScalingMode.HighQuality);
-            brush.Freeze();
-            DiffuseMaterial diffuse = new(brush);
-            diffuse.Freeze();
-            group.Children.Add(new GeometryModel3D(mesh, diffuse) { BackMaterial = diffuse });
+            AvatarTexture? texture = materials.TryGetValue(name, out (Color Color, string? Map) material) && material.Map != null ? images.GetValueOrDefault(material.Map) : null;
+            AvatarMesh shape = new(
+                mesh.Positions.Select(p => new Vector3((float)p.X, (float)p.Y, (float)p.Z)).ToArray(),
+                mesh.Normals.Select(n => new Vector3((float)n.X, (float)n.Y, (float)n.Z)).ToArray(),
+                mesh.Coords.Select(c => new Vector2((float)c.X, (float)c.Y)).ToArray(),
+                mesh.Indices.ToArray()
+            );
+            Vector3 tint = texture != null ? Vector3.One : AvatarRenderer.ToLinear(materials.ContainsKey(name) ? material.Color : Colors.LightGray);
+            pieces.Add(new AvatarPiece(shape, texture, tint, "", Matrix3D.Identity));
         }
-        if (group.Children.Count == 0)
+        if (pieces.Count == 0)
             return null;
-        group.Freeze();
         Rect3D bounds = new(minX, minY, minZ, maxX - minX, maxY - minY, maxZ - minZ);
         if (
             root.TryGetProperty("aabb", out JsonElement aabb)
@@ -750,7 +783,7 @@ internal static partial class RobloxAvatar
             bounds = new Rect3D(lowPoint.X, lowPoint.Y, lowPoint.Z, highPoint.X - lowPoint.X, highPoint.Y - lowPoint.Y, highPoint.Z - lowPoint.Z);
         App.Logger?.WriteLine(
             LOG_IDENT,
-            "Roblox render loaded with " + group.Children.Count + " meshes, size " + bounds.SizeX.ToString("0.##", CultureInfo.InvariantCulture) + " by " + bounds.SizeY.ToString("0.##", CultureInfo.InvariantCulture) + " by " + bounds.SizeZ.ToString("0.##", CultureInfo.InvariantCulture) + ", mesh extent " + (maxX - minX).ToString("0.##", CultureInfo.InvariantCulture) + " by " + (maxY - minY).ToString("0.##", CultureInfo.InvariantCulture) + " by " + (maxZ - minZ).ToString("0.##", CultureInfo.InvariantCulture)
+            "Roblox render loaded with " + pieces.Count + " meshes, size " + bounds.SizeX.ToString("0.##", CultureInfo.InvariantCulture) + " by " + bounds.SizeY.ToString("0.##", CultureInfo.InvariantCulture) + " by " + bounds.SizeZ.ToString("0.##", CultureInfo.InvariantCulture) + ", mesh extent " + (maxX - minX).ToString("0.##", CultureInfo.InvariantCulture) + " by " + (maxY - minY).ToString("0.##", CultureInfo.InvariantCulture) + " by " + (maxZ - minZ).ToString("0.##", CultureInfo.InvariantCulture)
         );
         double yaw = 180.0;
         if (
@@ -762,7 +795,7 @@ internal static partial class RobloxAvatar
             && pz.ValueKind == JsonValueKind.Number
         )
             yaw = Math.Atan2(px.GetDouble() - (minX + maxX) / 2, pz.GetDouble() - (minZ + maxZ) / 2) * 180.0 / Math.PI;
-        return new AvatarScene(group, bounds, yaw);
+        return new AvatarScene(pieces, bounds, yaw);
     }
 
     public static async Task<ImageSource?> LoadBitmapAsync(string? url, CancellationToken token)
@@ -843,12 +876,12 @@ internal static partial class RobloxAvatar
     private static double Number(string text) =>
         double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value) ? value : 0;
 
-    private static Dictionary<string, MeshGeometry3D> ParseMeshes(string obj)
+    private static Dictionary<string, TexturedMesh> ParseMeshes(string obj)
     {
         List<Point3D> positions = new();
         List<Point> coords = new();
         List<Vector3D> normals = new();
-        Dictionary<string, MeshGeometry3D> meshes = new(StringComparer.Ordinal);
+        Dictionary<string, TexturedMesh> meshes = new(StringComparer.Ordinal);
         Dictionary<string, Dictionary<(int, int, int), int>> lookups = new(StringComparer.Ordinal);
         string material = "";
         List<int> corners = new();
@@ -872,9 +905,9 @@ internal static partial class RobloxAvatar
                     material = parts[1];
                     break;
                 case "f" when parts.Length >= 4:
-                    if (!meshes.TryGetValue(material, out MeshGeometry3D? mesh))
+                    if (!meshes.TryGetValue(material, out TexturedMesh? mesh))
                     {
-                        mesh = new MeshGeometry3D();
+                        mesh = new TexturedMesh();
                         meshes[material] = mesh;
                         lookups[material] = new Dictionary<(int, int, int), int>();
                     }
@@ -896,16 +929,16 @@ internal static partial class RobloxAvatar
                             index = mesh.Positions.Count;
                             lookup[(v, t, n)] = index;
                             mesh.Positions.Add(positions[v]);
-                            mesh.TextureCoordinates.Add(t >= 0 ? coords[t] : new Point(0, 0));
+                            mesh.Coords.Add(t >= 0 ? coords[t] : new Point(0, 0));
                             mesh.Normals.Add(n >= 0 ? normals[n] : new Vector3D(0, 1, 0));
                         }
                         corners.Add(index);
                     }
                     for (int i = 1; i + 1 < corners.Count; i++)
                     {
-                        mesh.TriangleIndices.Add(corners[0]);
-                        mesh.TriangleIndices.Add(corners[i]);
-                        mesh.TriangleIndices.Add(corners[i + 1]);
+                        mesh.Indices.Add(corners[0]);
+                        mesh.Indices.Add(corners[i]);
+                        mesh.Indices.Add(corners[i + 1]);
                     }
                     break;
             }

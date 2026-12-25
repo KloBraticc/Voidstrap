@@ -1,8 +1,10 @@
-using System.Windows;
+using System.Collections.Concurrent;
+using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using Voidstrap.Integrations.Animation;
+using Voidstrap.UI.Elements.Controls;
 
 namespace Voidstrap.Integrations;
 
@@ -91,6 +93,8 @@ internal static partial class AvatarAssembler
     )
     {
         string content = Path.Combine(installRoot, "content");
+        fetchAsset = Shared(fetchAsset);
+        _ = WarmAsync(state, content, fetchAsset, token);
         if (state.AvatarType == "R6")
             return await BuildR6Async(state, content, fetchAsset, log, token);
         string rigPath = RigFiles.Select(name => Path.Combine(content, "avatar", name)).FirstOrDefault(File.Exists) ?? "";
@@ -134,7 +138,7 @@ internal static partial class AvatarAssembler
         }
         if (!parts.ContainsKey(RootPart))
             return null;
-        Dictionary<string, BitmapSource?> painted = await PaintLimbsAsync(state, parts, content, fetchAsset, log, token);
+        Dictionary<string, AvatarTexture?> painted = await PaintLimbsAsync(state, parts, content, fetchAsset, log, token);
         Vector3D bodyScale = new(Scale(state, "width"), Scale(state, "height"), Scale(state, "depth"));
         double headScale = Scale(state, "head");
         Dictionary<string, RobloxCFrame> world = new(StringComparer.Ordinal) { [RootPart] = RobloxCFrame.Identity };
@@ -161,7 +165,6 @@ internal static partial class AvatarAssembler
             world[childName] = parentFrame * scaledC0 * scaledC1.Inverse();
             joints.Add(new AvatarJoint(parentName, childName, scaledC0, scaledC1));
         }
-        List<GeometryModel3D> models = new();
         Bounds bounds = new();
         foreach ((string name, RbxmInstance part) in parts)
         {
@@ -171,11 +174,8 @@ internal static partial class AvatarAssembler
             try
             {
                 Color color = ParseColor(state.BodyColors.GetValueOrDefault(PartColors[name]));
-                BitmapSource? skin = AvatarClothing.PartLimbs.TryGetValue(name, out string? limb) ? painted.GetValueOrDefault(limb) : null;
-                GeometryModel3D? model = await BuildPartAsync(part, frame, name == HeadPart ? Uniform(headScale) : bodyScale, color, true, name == HeadPart, skin, name, frame, pieces, content, fetchAsset, bounds, token);
-                if (model != null)
-                    models.Add(model);
-                else
+                AvatarTexture? skin = AvatarClothing.PartLimbs.TryGetValue(name, out string? limb) ? painted.GetValueOrDefault(limb) : null;
+                if (!await BuildPartAsync(part, frame, name == HeadPart ? Uniform(headScale) : bodyScale, color, true, name == HeadPart, skin, name, frame, pieces, content, fetchAsset, bounds, token))
                     log("The " + name + " part has no mesh: " + string.Join(", ", part.Strings.Keys));
             }
             catch (Exception ex) when (ex is InvalidDataException or IOException or HttpRequestException or NotSupportedException or ArgumentException)
@@ -183,16 +183,15 @@ internal static partial class AvatarAssembler
                 log("The " + name + " part could not be built: " + ex.Message);
             }
         }
-        if (models.Count < MinimumParts || !bounds.Valid)
+        if (pieces.Count < MinimumParts || !bounds.Valid)
             return null;
+        double ground = bounds.ToRect().Y;
         Dictionary<(long, long), AvatarLayering.CagePoint> cage = await BuildCageAsync(parts, world, bodyScale, headScale, content, fetchAsset, log, token);
-        await AddAccessoriesAsync(state, parts, world, bodyScale, headScale, cage, models, pieces, effects, bounds, content, fetchAsset, log, token);
-        Model3DGroup group = new();
-        foreach (GeometryModel3D model in models)
-            group.Children.Add(model);
-        group.Freeze();
+        int bodyPieces = pieces.Count;
+        await AddAccessoriesAsync(state, parts, world, bodyScale, headScale, cage, pieces, effects, bounds, content, fetchAsset, log, token);
+        AvatarTucking.Apply(pieces, bodyPieces, world, HeadPart);
         AnimationData? animation = await LoadAnimationAsync(state, fetchAsset, log, DefaultIdleAnimation, true, token);
-        return new AvatarScene(group, bounds.ToRect(), 180.0) { Pieces = pieces, Rig = new AvatarRig(RootPart, joints, animation), Effects = effects };
+        return new AvatarScene(pieces, bounds.ToRect(), 180.0) { Ground = ground, Rig = new AvatarRig(RootPart, joints, animation), Effects = effects };
     }
 
     private static (RobloxCFrame Frame, Vector3D Scale) Adjust(string? metaJson, RobloxCFrame frame, Vector3D scale)
@@ -261,7 +260,7 @@ internal static partial class AvatarAssembler
                 byte[]? bytes = await ResolveAsync(FirstValue(target, CageKeys), content, fetchAsset, token);
                 if (bytes == null)
                     continue;
-                TexturedMesh mesh = MeshParser.ParseTextured(bytes);
+                TexturedMesh mesh = ReadMesh(bytes);
                 Matrix3D origin = (target.CFrames.TryGetValue("CageOrigin", out RobloxCFrame cageOrigin) ? cageOrigin : RobloxCFrame.Identity).ToMatrix3D();
                 Matrix3D placed = frame.ToMatrix3D();
                 Vector3D scale = MeshScale(part);
@@ -283,7 +282,7 @@ internal static partial class AvatarAssembler
         return cage;
     }
 
-    private static async Task<GeometryModel3D?> BuildLayeredAsync(
+    private static async Task<bool> BuildLayeredAsync(
         RbxmInstance handle,
         RbxmInstance layer,
         Dictionary<(long, long), AvatarLayering.CagePoint> cage,
@@ -299,21 +298,16 @@ internal static partial class AvatarAssembler
         byte[]? referenceBytes = await ResolveAsync(FirstValue(layer, ReferenceKeys), content, fetchAsset, token);
         byte[]? textureBytes = await ResolveAsync(TextureUri(handle), content, fetchAsset, token);
         if (meshBytes == null || referenceBytes == null)
-            return null;
-        TexturedMesh source = MeshParser.ParseTextured(meshBytes);
-        AvatarLayering.Wrapped? wrapped = AvatarLayering.Wrap(
-            source,
-            MeshScale(handle),
-            MeshParser.ParseTextured(referenceBytes),
-            layer.CFrames.TryGetValue("ReferenceOrigin", out RobloxCFrame referenceOrigin) ? referenceOrigin : RobloxCFrame.Identity,
-            cage,
-            RootPart
-        );
+            return false;
+        TexturedMesh source = ReadMesh(meshBytes);
+        TexturedMesh reference = ReadMesh(referenceBytes);
+        RobloxCFrame referenceOrigin = layer.CFrames.TryGetValue("ReferenceOrigin", out RobloxCFrame origin) ? origin : RobloxCFrame.Identity;
+        AvatarLayering.Wrapped? wrapped = AvatarLayering.Wrap(source, MeshScale(handle), reference, referenceOrigin, cage, RootPart);
         if (wrapped == null)
-            return null;
-        string[] bones = wrapped.Parts.Distinct().Where(world.ContainsKey).ToArray();
+            return false;
+        string[] bones = wrapped.Owners.SelectMany(o => new[] { o.First, o.Second }).Distinct().Where(world.ContainsKey).ToArray();
         if (bones.Length == 0)
-            return null;
+            return false;
         Dictionary<string, int> boneIndex = new(StringComparer.Ordinal);
         Matrix3D[] inverse = new Matrix3D[bones.Length];
         for (int i = 0; i < bones.Length; i++)
@@ -321,38 +315,36 @@ internal static partial class AvatarAssembler
             boneIndex[bones[i]] = i;
             inverse[i] = world[bones[i]].Inverse().ToMatrix3D();
         }
-        MeshGeometry3D mesh = new();
-        Point3D[] local = new Point3D[wrapped.Positions.Length];
-        int[] bone = new int[wrapped.Positions.Length];
-        for (int i = 0; i < wrapped.Positions.Length; i++)
+        int count = wrapped.Positions.Length;
+        int[] indices = source.Indices.ToArray();
+        Vector3D[] normals = SmoothNormals(wrapped.Positions, source, indices);
+        AvatarMesh mesh = new(new Vector3[count], new Vector3[count], source.Coords.Select(ToVector).ToArray(), indices);
+        AvatarSkin skin = new(bones, new int[count], new int[count], new float[count], new Vector3[count], new Vector3[count]);
+        for (int i = 0; i < count; i++)
         {
-            mesh.Positions.Add(wrapped.Positions[i]);
             bounds.Add(wrapped.Positions[i]);
-            bone[i] = boneIndex.GetValueOrDefault(wrapped.Parts[i]);
-            local[i] = inverse[bone[i]].Transform(wrapped.Positions[i]);
+            AvatarLayering.Owner owner = wrapped.Owners[i];
+            int first = skin.First[i] = boneIndex.GetValueOrDefault(owner.First);
+            int second = skin.Second[i] = boneIndex.GetValueOrDefault(owner.Second);
+            skin.Weights[i] = owner.Weight;
+            mesh.Positions[i] = ToVector(inverse[first].Transform(wrapped.Positions[i]));
+            mesh.Normals[i] = ToVector(inverse[first].Transform(normals[i]));
+            skin.SecondPositions[i] = ToVector(inverse[second].Transform(wrapped.Positions[i]));
+            skin.SecondNormals[i] = ToVector(inverse[second].Transform(normals[i]));
         }
-        foreach (Point coord in source.Coords)
-            mesh.TextureCoordinates.Add(coord);
-        foreach (int index in source.Indices)
-            mesh.TriangleIndices.Add(index);
-        mesh.Freeze();
-        Brush brush = new SolidColorBrush(Color.FromRgb(0xA3, 0xA2, 0xA5));
-        if (textureBytes != null && textureBytes.Length <= MaxTextureBytes && Composite(textureBytes, null) is BitmapSource texture)
-            brush = new ImageBrush(texture)
-            {
-                ViewportUnits = BrushMappingMode.Absolute,
-                Viewport = new Rect(0, 0, 1, 1),
-                TileMode = TileMode.Tile,
-                Stretch = Stretch.Fill,
-            };
-        RenderOptions.SetBitmapScalingMode(brush, BitmapScalingMode.HighQuality);
-        DiffuseMaterial material = new(brush);
-        material.Freeze();
-        pieces.Add(new AvatarPiece(mesh, material, "", Matrix3D.Identity) { Skin = new AvatarSkin(local, bone, bones) });
-        GeometryModel3D model = new(mesh, material) { BackMaterial = material };
-        model.Freeze();
-        return model;
+        (AvatarTexture? texture, Vector3 tint) = Surface(handle, textureBytes);
+        pieces.Add(new AvatarPiece(mesh, texture, tint, "", Matrix3D.Identity) { Skin = skin });
+        byte[]? outerBytes = await ResolveAsync(FirstValue(layer, CageKeys), content, fetchAsset, token);
+        if (outerBytes != null)
+            AvatarLayering.Grow(cage, reference, referenceOrigin, ReadMesh(outerBytes), layer.CFrames.TryGetValue("CageOrigin", out RobloxCFrame cageOrigin) ? cageOrigin : RobloxCFrame.Identity);
+        return true;
     }
+
+    private static readonly ConditionalWeakTable<byte[], Lazy<TexturedMesh>> ParsedMeshes = new();
+
+    private static readonly ConditionalWeakTable<byte[], Lazy<AvatarTexture?>> ParsedTextures = new();
+
+    private static readonly HashSet<string> WarmKeys = new([.. MeshKeys, .. TextureKeys, .. SurfaceKeys, "ShirtTemplate", "PantsTemplate", "Graphic", "CageMeshId", "CageMeshContent", "ReferenceMeshId", "ReferenceMeshContent"], StringComparer.Ordinal);
 
     private static readonly string[] CageKeys = ["CageMeshId", "CageMeshContent"];
 
@@ -365,7 +357,6 @@ internal static partial class AvatarAssembler
         Vector3D bodyScale,
         double headScale,
         Dictionary<(long, long), AvatarLayering.CagePoint> cage,
-        List<GeometryModel3D> models,
         List<AvatarPiece> pieces,
         List<AvatarEffect> effects,
         Bounds bounds,
@@ -375,7 +366,7 @@ internal static partial class AvatarAssembler
         CancellationToken token
     )
     {
-        foreach (AvatarAsset asset in state.Assets)
+        foreach (AvatarAsset asset in state.Assets.OrderBy(LayerOrder))
         {
             token.ThrowIfCancellationRequested();
             if (BodyPartTypes.Contains(asset.TypeName) || !(asset.TypeName == "Hat" || asset.TypeName.EndsWith("Accessory", StringComparison.Ordinal)))
@@ -394,12 +385,8 @@ internal static partial class AvatarAssembler
                 RbxmInstance? attachment = handle?.Children.FirstOrDefault(c => c.ClassName == "Attachment" && c.CFrames.ContainsKey("CFrame"));
                 if (handle != null && cage.Count > 0 && handle.Children.FirstOrDefault(c => c.ClassName == "WrapLayer") is RbxmInstance layer)
                 {
-                    GeometryModel3D? wrapped = await BuildLayeredAsync(handle, layer, cage, world, pieces, bounds, content, fetchAsset, token);
-                    if (wrapped != null)
-                    {
-                        models.Add(wrapped);
+                    if (await BuildLayeredAsync(handle, layer, cage, world, pieces, bounds, content, fetchAsset, token))
                         continue;
-                    }
                     log("Layered item " + asset.Id + " could not be fitted to the body, so it is placed without bending");
                 }
                 RobloxCFrame frame;
@@ -431,10 +418,7 @@ internal static partial class AvatarAssembler
                     continue;
                 }
                 (frame, scale) = Adjust(asset.MetaJson, frame, scale);
-                GeometryModel3D? model = await BuildPartAsync(handle, frame, scale, Color.FromRgb(0xA3, 0xA2, 0xA5), false, false, null, owner, world[owner], pieces, content, fetchAsset, bounds, token);
-                if (model != null)
-                    models.Add(model);
-                else
+                if (!await BuildPartAsync(handle, frame, scale, Color.FromRgb(0xA3, 0xA2, 0xA5), false, false, null, owner, world[owner], pieces, content, fetchAsset, bounds, token))
                     log("Accessory " + asset.Id + " has no mesh: " + Outline(bytes, roots));
                 Matrix3D offset = (world[owner].Inverse() * frame).ToMatrix3D();
                 foreach (RbxmInstance child in handle.Descendants())
@@ -445,8 +429,8 @@ internal static partial class AvatarAssembler
                                 owner,
                                 offset,
                                 child.Vectors.TryGetValue(effect.Property, out Vector3D tint)
-                                    ? Color.FromRgb((byte)Math.Clamp(tint.X * 255, 0, 255), (byte)Math.Clamp(tint.Y * 255, 0, 255), (byte)Math.Clamp(tint.Z * 255, 0, 255))
-                                    : effect.Fallback
+                                    ? Vector3.Clamp(ToVector(tint), Vector3.Zero, Vector3.One)
+                                    : new Vector3(effect.Fallback.R, effect.Fallback.G, effect.Fallback.B) / 255f
                             )
                         );
             }
@@ -512,14 +496,14 @@ internal static partial class AvatarAssembler
     private static RobloxCFrame Scaled(RobloxCFrame frame, Vector3D scale) =>
         new(frame.X * scale.X, frame.Y * scale.Y, frame.Z * scale.Z, frame.R00, frame.R01, frame.R02, frame.R10, frame.R11, frame.R12, frame.R20, frame.R21, frame.R22);
 
-    private static async Task<GeometryModel3D?> BuildPartAsync(
+    private static async Task<bool> BuildPartAsync(
         RbxmInstance part,
         RobloxCFrame frame,
         Vector3D bodyScale,
         Color color,
         bool opaque,
         bool defaultHead,
-        BitmapSource? painted,
+        AvatarTexture? painted,
         string owner,
         RobloxCFrame ownerFrame,
         List<AvatarPiece> pieces,
@@ -561,66 +545,139 @@ internal static partial class AvatarAssembler
             }
         }
         if (meshBytes == null)
-            return null;
+            return false;
         byte[]? textureBytes = painted != null || string.IsNullOrEmpty(textureUri) ? null : await ResolveAsync(textureUri, content, fetchAsset, token);
-        TexturedMesh source = MeshParser.ParseTextured(meshBytes);
+        TexturedMesh source = ReadMesh(meshBytes);
         Matrix3D matrix = frame.ToMatrix3D();
-        MeshGeometry3D mesh = new();
-        MeshGeometry3D local = new();
-        foreach (Point3D position in source.Positions)
+        Vector3D scale = new(meshScale.X * bodyScale.X, meshScale.Y * bodyScale.Y, meshScale.Z * bodyScale.Z);
+        Vector3[] positions = new Vector3[source.Positions.Count];
+        Vector3[] normals = new Vector3[positions.Length];
+        for (int i = 0; i < positions.Length; i++)
         {
-            Point3D sized = new(position.X * meshScale.X * bodyScale.X, position.Y * meshScale.Y * bodyScale.Y, position.Z * meshScale.Z * bodyScale.Z);
-            Point3D placed = matrix.Transform(sized);
-            local.Positions.Add(sized);
-            mesh.Positions.Add(placed);
-            bounds.Add(placed);
+            Point3D sized = new(source.Positions[i].X * scale.X, source.Positions[i].Y * scale.Y, source.Positions[i].Z * scale.Z);
+            positions[i] = ToVector(sized);
+            normals[i] = ToVector(new Vector3D(source.Normals[i].X / scale.X, source.Normals[i].Y / scale.Y, source.Normals[i].Z / scale.Z));
+            bounds.Add(matrix.Transform(sized));
         }
-        foreach (Vector3D normal in source.Normals)
+        AvatarTexture? texture = painted;
+        Vector3 tint = Vector3.One;
+        if (opaque && painted == null)
         {
-            local.Normals.Add(normal);
-            mesh.Normals.Add(matrix.Transform(normal));
+            texture = Composite(textureBytes, color);
+            tint = texture == null ? AvatarRenderer.ToLinear(color) : Vector3.One;
         }
-        foreach (Point coord in source.Coords)
+        else if (!opaque)
         {
-            local.TextureCoordinates.Add(coord);
-            mesh.TextureCoordinates.Add(coord);
+            (texture, tint) = Surface(part, textureBytes);
         }
-        foreach (int index in source.Indices)
-        {
-            local.TriangleIndices.Add(index);
-            mesh.TriangleIndices.Add(index);
-        }
-        Brush brush = new SolidColorBrush(color);
-        if ((painted ?? (textureBytes != null && textureBytes.Length <= MaxTextureBytes ? Composite(textureBytes, opaque ? color : null) : null)) is BitmapSource texture)
-            brush = new ImageBrush(texture)
-            {
-                ViewportUnits = BrushMappingMode.Absolute,
-                Viewport = new Rect(0, 0, 1, 1),
-                TileMode = TileMode.Tile,
-                Stretch = Stretch.Fill,
-            };
-        RenderOptions.SetBitmapScalingMode(brush, BitmapScalingMode.HighQuality);
-        DiffuseMaterial material = new(brush);
-        material.Freeze();
-        local.Freeze();
-        pieces.Add(new AvatarPiece(local, material, owner, (ownerFrame.Inverse() * frame).ToMatrix3D()));
-        GeometryModel3D model = new(mesh, material) { BackMaterial = material };
-        model.Freeze();
-        return model;
+        AvatarMesh mesh = new(positions, normals, source.Coords.Select(ToVector).ToArray(), source.Indices.ToArray());
+        pieces.Add(new AvatarPiece(mesh, texture, tint, owner, (ownerFrame.Inverse() * frame).ToMatrix3D()));
+        return true;
     }
 
-    private static string? TextureUri(RbxmInstance part)
+    private static Vector3 ToVector(Point3D point) => new((float)point.X, (float)point.Y, (float)point.Z);
+
+    private static Vector3 ToVector(Vector3D vector) => new((float)vector.X, (float)vector.Y, (float)vector.Z);
+
+    private static Vector2 ToVector(System.Windows.Point point) => new((float)point.X, (float)point.Y);
+
+    private static int LayerOrder(AvatarAsset asset)
     {
-        foreach (string key in TextureKeys)
-            if (part.Strings.TryGetValue(key, out string? value) && value.Length > 0)
-                return value;
-        RbxmInstance? surface = part.Children.FirstOrDefault(c => c.ClassName == "SurfaceAppearance");
-        if (surface != null)
-            foreach (string key in SurfaceKeys)
-                if (surface.Strings.TryGetValue(key, out string? value) && value.Length > 0)
-                    return value;
-        return null;
+        if (string.IsNullOrEmpty(asset.MetaJson))
+            return 0;
+        try
+        {
+            using JsonDocument doc = JsonDocument.Parse(asset.MetaJson);
+            return doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("order", out JsonElement order) && order.TryGetInt32(out int value) ? value : 0;
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)
+        {
+            return 0;
+        }
     }
+
+    private static Vector3D[] SmoothNormals(Point3D[] positions, TexturedMesh source, int[] indices)
+    {
+        Dictionary<(Point3D, Vector3D), Vector3D> sums = new();
+        Vector3D[] faces = new Vector3D[indices.Length / 3];
+        for (int t = 0; t < faces.Length; t++)
+        {
+            int a = indices[t * 3];
+            int b = indices[t * 3 + 1];
+            int c = indices[t * 3 + 2];
+            Vector3D face = Vector3D.CrossProduct(positions[b] - positions[a], positions[c] - positions[a]);
+            if (Vector3D.DotProduct(face, source.Normals[a] + source.Normals[b] + source.Normals[c]) < 0)
+                face = -face;
+            foreach (int index in new ReadOnlySpan<int>(indices, t * 3, 3))
+            {
+                (Point3D, Vector3D) key = (source.Positions[index], source.Normals[index]);
+                sums[key] = sums.GetValueOrDefault(key) + face;
+            }
+        }
+        Vector3D[] normals = new Vector3D[positions.Length];
+        for (int i = 0; i < normals.Length; i++)
+        {
+            normals[i] = sums.GetValueOrDefault((source.Positions[i], source.Normals[i]));
+            if (normals[i].LengthSquared < 1e-18)
+                normals[i] = source.Normals[i];
+            else
+                normals[i].Normalize();
+        }
+        return normals;
+    }
+
+    private static TexturedMesh ReadMesh(byte[] bytes) => ParsedMeshes.GetValue(bytes, data => new Lazy<TexturedMesh>(() => MeshParser.ParseTextured(data))).Value;
+
+    private static AvatarTexture? ReadTexture(byte[]? bytes) =>
+        bytes == null || bytes.Length > MaxTextureBytes ? null : ParsedTextures.GetValue(bytes, data => new Lazy<AvatarTexture?>(() => Composite(data, null))).Value;
+
+    private static (AvatarTexture? Texture, Vector3 Tint) Surface(RbxmInstance part, byte[]? textureBytes)
+    {
+        Color color = part.Vectors.TryGetValue("Color3uint8", out Vector3D painted)
+            ? Color.FromRgb((byte)Math.Clamp(painted.X * 255, 0, 255), (byte)Math.Clamp(painted.Y * 255, 0, 255), (byte)Math.Clamp(painted.Z * 255, 0, 255))
+            : Color.FromRgb(0xA3, 0xA2, 0xA5);
+        RbxmInstance? surface = part.Children.FirstOrDefault(c => c.ClassName == "SurfaceAppearance");
+        AvatarTexture? texture = surface != null && surface.Numbers.TryGetValue("AlphaMode", out double mode) && mode == 0 ? Composite(textureBytes, color) : ReadTexture(textureBytes);
+        if (texture == null)
+            return (null, AvatarRenderer.ToLinear(color));
+        RbxmInstance? special = part.Children.FirstOrDefault(c => c.ClassName == "SpecialMesh");
+        return (texture, special != null && special.Vectors.TryGetValue("VertexColor", out Vector3D tint) ? Vector3.Max(ToVector(tint), Vector3.Zero) : Vector3.One);
+    }
+
+    private static Func<long, CancellationToken, Task<byte[]?>> Shared(Func<long, CancellationToken, Task<byte[]?>> fetchAsset)
+    {
+        ConcurrentDictionary<long, Lazy<Task<byte[]?>>> running = new();
+        return (id, token) => running.GetOrAdd(id, key => new Lazy<Task<byte[]?>>(() => fetchAsset(key, token))).Value;
+    }
+
+    private static Task WarmAsync(AvatarState state, string content, Func<long, CancellationToken, Task<byte[]?>> fetchAsset, CancellationToken token)
+    {
+        async Task Load(AvatarAsset asset)
+        {
+            try
+            {
+                if (await fetchAsset(asset.Id, token) is not byte[] bytes)
+                    return;
+                List<RbxmInstance> roots = RbxmModelParser.ReadTree(bytes);
+                IEnumerable<RbxmInstance> nodes = roots.Where(r => PreferredFolders.Contains(r.Name)).Take(1).DefaultIfEmpty(null!).SelectMany(folder => folder == null ? roots.SelectMany(r => r.Descendants().Prepend(r)) : folder.Descendants());
+                await Task.WhenAll(nodes.SelectMany(node => node.Strings.Where(value => WarmKeys.Contains(value.Key)).Select(value => (value.Key, value.Value))).Distinct().Select(async value =>
+                {
+                    byte[]? data = await ResolveAsync(value.Value, content, fetchAsset, token);
+                    if (data == null)
+                        return;
+                    if (value.Key.Contains("Mesh", StringComparison.Ordinal))
+                        ReadMesh(data);
+                    else if (!BodyPartTypes.Contains(asset.TypeName) && !ClothingProperties.ContainsKey(asset.TypeName))
+                        ReadTexture(data);
+                }));
+            }
+            catch (Exception ex) when (ex is OperationCanceledException or InvalidDataException or IOException or HttpRequestException or NotSupportedException or ArgumentException) { }
+        }
+        return Task.WhenAll(state.Assets.Select(asset => Task.Run(() => Load(asset), token)));
+    }
+
+    private static string? TextureUri(RbxmInstance part) =>
+        (part.Children.FirstOrDefault(c => c.ClassName == "SurfaceAppearance") is RbxmInstance surface ? FirstValue(surface, SurfaceKeys) : null) ?? FirstValue(part, TextureKeys);
 
     private static async Task<Dictionary<string, AvatarClothing.Picture?>> LoadClothingAsync(
         AvatarState state,
@@ -646,7 +703,7 @@ internal static partial class AvatarAssembler
         return layers;
     }
 
-    private static async Task<Dictionary<string, BitmapSource?>> PaintLimbsAsync(
+    private static async Task<Dictionary<string, AvatarTexture?>> PaintLimbsAsync(
         AvatarState state,
         Dictionary<string, RbxmInstance> parts,
         string content,
@@ -655,7 +712,7 @@ internal static partial class AvatarAssembler
         CancellationToken token
     )
     {
-        Dictionary<string, BitmapSource?> painted = new(StringComparer.Ordinal);
+        Dictionary<string, AvatarTexture?> painted = new(StringComparer.Ordinal);
         Dictionary<string, AvatarClothing.Picture?> layers = await LoadClothingAsync(state, content, fetchAsset, log, token);
         foreach (string limb in AvatarClothing.PartLimbs.Values.Distinct())
         {
@@ -684,30 +741,11 @@ internal static partial class AvatarAssembler
         return Color.FromRgb(0xA3, 0xA2, 0xA5);
     }
 
-    private static BitmapSource? Composite(byte[] bytes, Color? underlay)
+    private static AvatarTexture? Composite(byte[]? bytes, Color? underlay)
     {
-        try
-        {
-            using MemoryStream stream = new(bytes);
-            BitmapImage image = new();
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.StreamSource = stream;
-            image.EndInit();
-            image.Freeze();
-            BitmapSource source = image;
-            if (source.Format != PixelFormats.Bgra32)
-            {
-                FormatConvertedBitmap converted = new(source, PixelFormats.Bgra32, null, 0);
-                converted.Freeze();
-                source = converted;
-            }
-            int width = source.PixelWidth;
-            int height = source.PixelHeight;
-            byte[] pixels = new byte[width * height * 4];
-            source.CopyPixels(pixels, width * 4, 0);
-            if (underlay is not Color color)
-                return source;
+        if (bytes == null || bytes.Length > MaxTextureBytes || AvatarTexture.Decode(bytes) is not (byte[] pixels, int width, int height))
+            return null;
+        if (underlay is Color color)
             for (int i = 0; i < pixels.Length; i += 4)
             {
                 int alpha = pixels[i + 3];
@@ -716,14 +754,7 @@ internal static partial class AvatarAssembler
                 pixels[i + 2] = (byte)((pixels[i + 2] * alpha + color.R * (255 - alpha)) / 255);
                 pixels[i + 3] = 255;
             }
-            BitmapSource result = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, pixels, width * 4);
-            result.Freeze();
-            return result;
-        }
-        catch (Exception ex) when (ex is NotSupportedException or IOException or ArgumentException or InvalidOperationException)
-        {
-            return null;
-        }
+        return AvatarTexture.Create(pixels, width, height);
     }
 
     private static async Task<byte[]?> ResolveAsync(string? uri, string content, Func<long, CancellationToken, Task<byte[]?>> fetchAsset, CancellationToken token)

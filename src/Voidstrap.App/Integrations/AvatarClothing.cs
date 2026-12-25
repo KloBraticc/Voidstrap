@@ -1,7 +1,6 @@
 using System.Collections.Concurrent;
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace Voidstrap.Integrations;
 
@@ -16,6 +15,8 @@ internal static class AvatarClothing
     public const string LeftLeg = "LeftLeg";
 
     public const string RightLeg = "RightLeg";
+
+    private const int Detail = 2;
 
     private const double TemplateWidth = 585.0;
 
@@ -58,41 +59,9 @@ internal static class AvatarClothing
 
     public sealed record Picture(byte[] Pixels, int Width, int Height);
 
-    public static Picture? Decode(byte[]? bytes)
-    {
-        if (bytes == null || bytes.Length == 0)
-            return null;
-        try
-        {
-            using MemoryStream stream = new(bytes);
-            BitmapImage image = new();
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.StreamSource = stream;
-            image.EndInit();
-            image.Freeze();
-            BitmapSource source = image;
-            if (source.Format != PixelFormats.Bgra32)
-            {
-                FormatConvertedBitmap converted = new(source, PixelFormats.Bgra32, null, 0);
-                converted.Freeze();
-                source = converted;
-            }
-            int width = source.PixelWidth;
-            int height = source.PixelHeight;
-            if (width <= 0 || height <= 0 || (long)width * height > 16L * 1024 * 1024)
-                return null;
-            byte[] pixels = new byte[width * height * 4];
-            source.CopyPixels(pixels, width * 4, 0);
-            return new Picture(pixels, width, height);
-        }
-        catch (Exception ex) when (ex is NotSupportedException or IOException or ArgumentException or InvalidOperationException)
-        {
-            return null;
-        }
-    }
+    public static Picture? Decode(byte[]? bytes) => AvatarTexture.Decode(bytes) is (byte[] pixels, int width, int height) ? new Picture(pixels, width, height) : null;
 
-    public static BitmapSource? Paint(string limb, Color skin, Picture? own, Picture? pants, Picture? shirt, Picture? graphic, string content)
+    public static AvatarTexture? Paint(string limb, Color skin, Picture? own, Picture? pants, Picture? shirt, Picture? graphic, string content)
     {
         if (!Limbs.TryGetValue(limb, out (string Mesh, int Width, int Height) layout))
             return null;
@@ -103,24 +72,11 @@ internal static class AvatarClothing
         Picture? front = torso ? graphic : null;
         if (own == null && lower == null && upper == null && front == null)
             return null;
-        TexturedMesh? mesh = Meshes.GetOrAdd(
-            Path.Combine(content, "avatar", "compositing", layout.Mesh),
-            path =>
-            {
-                try
-                {
-                    return File.Exists(path) ? MeshParser.ParseTextured(File.ReadAllBytes(path)) : null;
-                }
-                catch (Exception ex) when (ex is InvalidDataException or IOException)
-                {
-                    return null;
-                }
-            }
-        );
+        TexturedMesh? mesh = LoadMesh(content, layout.Mesh);
         if (mesh == null && (lower != null || upper != null || front != null))
             return null;
-        int width = layout.Width;
-        int height = layout.Height;
+        int width = layout.Width * Detail;
+        int height = layout.Height * Detail;
         byte[] canvas = new byte[width * height * 4];
         for (int i = 0; i < canvas.Length; i += 4)
         {
@@ -136,18 +92,16 @@ internal static class AvatarClothing
         if (mesh != null)
         {
             if (lower != null)
-                Draw(canvas, width, height, mesh, lower, false, null);
+                Draw(canvas, width, height, Detail, mesh, lower, false, null);
             if (upper != null)
-                Draw(canvas, width, height, mesh, upper, false, null);
+                Draw(canvas, width, height, Detail, mesh, upper, false, null);
             if (front != null)
-                Draw(canvas, width, height, mesh, front, true, null);
+                Draw(canvas, width, height, Detail, mesh, front, true, null);
         }
-        BitmapSource result = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, canvas, width * 4);
-        result.Freeze();
-        return result;
+        return AvatarTexture.Create(canvas, width, height);
     }
 
-    public static BitmapSource? PaintClassic(IReadOnlyDictionary<string, Color> colors, Picture? pants, Picture? shirt, Picture? graphic, string content)
+    public static AvatarTexture? PaintClassic(IReadOnlyDictionary<string, Color> colors, Picture? pants, Picture? shirt, Picture? graphic, string content)
     {
         const int width = 1024;
         const int height = 512;
@@ -162,16 +116,14 @@ internal static class AvatarClothing
         }
         foreach ((string limb, string file) in ClassicBases)
             if (colors.TryGetValue(limb, out Color color) && LoadMesh(content, file) is TexturedMesh mesh)
-                Draw(canvas, width, height, mesh, null, false, color);
+                Draw(canvas, width, height, 1, mesh, null, false, color);
         if (pants != null && LoadMesh(content, "CompositPantsTemplate.mesh") is TexturedMesh pantsMesh)
-            Draw(canvas, width, height, pantsMesh, pants, false, null);
+            Draw(canvas, width, height, 1, pantsMesh, pants, false, null);
         if (shirt != null && LoadMesh(content, "CompositShirtTemplate.mesh") is TexturedMesh shirtMesh)
-            Draw(canvas, width, height, shirtMesh, shirt, false, null);
+            Draw(canvas, width, height, 1, shirtMesh, shirt, false, null);
         if (graphic != null && LoadMesh(content, "CompositTShirt.mesh") is TexturedMesh graphicMesh)
-            Draw(canvas, width, height, graphicMesh, graphic, false, null);
-        BitmapSource result = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, canvas, width * 4);
-        result.Freeze();
-        return result;
+            Draw(canvas, width, height, 1, graphicMesh, graphic, false, null);
+        return AvatarTexture.Create(canvas, width, height);
     }
 
     private static readonly (string Limb, string File)[] ClassicBases =
@@ -199,16 +151,16 @@ internal static class AvatarClothing
             }
         );
 
-    private static void Draw(byte[] canvas, int width, int height, TexturedMesh mesh, Picture? source, bool frontOnly, Color? fill)
+    private static void Draw(byte[] canvas, int width, int height, int detail, TexturedMesh mesh, Picture? source, bool frontOnly, Color? fill)
     {
         for (int t = 0; t + 2 < mesh.Indices.Count; t += 3)
         {
             int a = mesh.Indices[t];
             int b = mesh.Indices[t + 1];
             int c = mesh.Indices[t + 2];
-            double ax = mesh.Positions[a].X, ay = height - mesh.Positions[a].Y;
-            double bx = mesh.Positions[b].X, by = height - mesh.Positions[b].Y;
-            double cx = mesh.Positions[c].X, cy = height - mesh.Positions[c].Y;
+            double ax = mesh.Positions[a].X * detail, ay = height - mesh.Positions[a].Y * detail;
+            double bx = mesh.Positions[b].X * detail, by = height - mesh.Positions[b].Y * detail;
+            double cx = mesh.Positions[c].X * detail, cy = height - mesh.Positions[c].Y * detail;
             double area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
             if (Math.Abs(area) < 1e-9)
                 continue;
@@ -255,14 +207,37 @@ internal static class AvatarClothing
 
     private static void Blend(byte[] canvas, int offset, Picture source, double u, double v)
     {
-        int x = Math.Clamp((int)(u * source.Width), 0, source.Width - 1);
-        int y = Math.Clamp((int)(v * source.Height), 0, source.Height - 1);
-        int from = (y * source.Width + x) * 4;
-        int alpha = source.Pixels[from + 3];
-        if (alpha == 0)
+        double fx = Math.Clamp(u * source.Width - 0.5, 0, source.Width - 1);
+        double fy = Math.Clamp(v * source.Height - 0.5, 0, source.Height - 1);
+        int x = (int)fx;
+        int y = (int)fy;
+        double tx = fx - x;
+        double ty = fy - y;
+        int right = Math.Min(x + 1, source.Width - 1);
+        int below = Math.Min(y + 1, source.Height - 1);
+        double alpha = 0;
+        double blue = 0;
+        double green = 0;
+        double red = 0;
+        Add(x, y, (1 - tx) * (1 - ty));
+        Add(right, y, tx * (1 - ty));
+        Add(x, below, (1 - tx) * ty);
+        Add(right, below, tx * ty);
+        if (alpha < 0.5)
             return;
-        canvas[offset] = (byte)((source.Pixels[from] * alpha + canvas[offset] * (255 - alpha)) / 255);
-        canvas[offset + 1] = (byte)((source.Pixels[from + 1] * alpha + canvas[offset + 1] * (255 - alpha)) / 255);
-        canvas[offset + 2] = (byte)((source.Pixels[from + 2] * alpha + canvas[offset + 2] * (255 - alpha)) / 255);
+        double keep = 1 - alpha / 255;
+        canvas[offset] = (byte)Math.Min(255, blue / 255 + canvas[offset] * keep + 0.5);
+        canvas[offset + 1] = (byte)Math.Min(255, green / 255 + canvas[offset + 1] * keep + 0.5);
+        canvas[offset + 2] = (byte)Math.Min(255, red / 255 + canvas[offset + 2] * keep + 0.5);
+
+        void Add(int px, int py, double weight)
+        {
+            int from = (py * source.Width + px) * 4;
+            double part = source.Pixels[from + 3] * weight;
+            alpha += part;
+            blue += source.Pixels[from] * part;
+            green += source.Pixels[from + 1] * part;
+            red += source.Pixels[from + 2] * part;
+        }
     }
 }

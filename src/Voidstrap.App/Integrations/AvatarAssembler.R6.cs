@@ -1,5 +1,4 @@
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using Voidstrap.Integrations.Animation;
 
@@ -90,10 +89,9 @@ internal static partial class AvatarAssembler
                 progressed = true;
             }
         }
-        BitmapSource? atlas = await PaintClassicAsync(state, content, fetchAsset, log, token);
+        AvatarTexture? atlas = await PaintClassicAsync(state, content, fetchAsset, log, token);
         List<AvatarPiece> pieces = new();
         List<AvatarEffect> effects = new();
-        List<GeometryModel3D> models = new();
         Bounds bounds = new();
         Vector3D unit = new(1, 1, 1);
         foreach (string name in R6BodyParts)
@@ -112,10 +110,7 @@ internal static partial class AvatarAssembler
                     part.Children.Add(special);
                 }
                 Color color = ParseColor(state.BodyColors.GetValueOrDefault(R6Parts[name].Color));
-                GeometryModel3D? model = await BuildPartAsync(part, frame, unit, color, true, name == HeadPart, name == HeadPart ? null : atlas, name, frame, pieces, content, fetchAsset, bounds, token);
-                if (model != null)
-                    models.Add(model);
-                else
+                if (!await BuildPartAsync(part, frame, unit, color, true, name == HeadPart, name == HeadPart ? null : atlas, name, frame, pieces, content, fetchAsset, bounds, token))
                     log("The " + name + " part has no mesh");
             }
             catch (Exception ex) when (ex is InvalidDataException or IOException or HttpRequestException or NotSupportedException or ArgumentException)
@@ -123,15 +118,12 @@ internal static partial class AvatarAssembler
                 log("The " + name + " part could not be built: " + ex.Message);
             }
         }
-        if (models.Count < R6MinimumParts || !bounds.Valid)
+        if (pieces.Count < R6MinimumParts || !bounds.Valid)
             return null;
-        await AddAccessoriesAsync(state, parts, world, unit, 1.0, new Dictionary<(long, long), AvatarLayering.CagePoint>(), models, pieces, effects, bounds, content, fetchAsset, log, token);
-        Model3DGroup group = new();
-        foreach (GeometryModel3D model in models)
-            group.Children.Add(model);
-        group.Freeze();
+        double ground = bounds.ToRect().Y;
+        await AddAccessoriesAsync(state, parts, world, unit, 1.0, new Dictionary<(long, long), AvatarLayering.CagePoint>(), pieces, effects, bounds, content, fetchAsset, log, token);
         AnimationData? animation = await LoadAnimationAsync(state, fetchAsset, log, R6IdleAnimation, false, token);
-        return new AvatarScene(group, bounds.ToRect(), 180.0) { Pieces = pieces, Rig = new AvatarRig(R6Root, joints, animation), Effects = effects };
+        return new AvatarScene(pieces, bounds.ToRect(), 180.0) { Ground = ground, Rig = new AvatarRig(R6Root, joints, animation), Effects = effects };
     }
 
     private static RbxmInstance? ClassicHead(List<RbxmInstance> all) =>
@@ -162,7 +154,7 @@ internal static partial class AvatarAssembler
         return head;
     }
 
-    private static async Task<BitmapSource?> PaintClassicAsync(
+    private static async Task<AvatarTexture?> PaintClassicAsync(
         AvatarState state,
         string content,
         Func<long, CancellationToken, Task<byte[]?>> fetchAsset,

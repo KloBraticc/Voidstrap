@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -18,19 +19,21 @@ namespace Voidstrap.UI.Elements.Controls
 
         private const double MaxZoom = 1.5;
 
-        private const double BackdropRadius = 9.0;
+        private const double FieldOfView = 30.0;
 
-        private const int BackdropSegments = 64;
+        private const int FrameLimit = 900;
 
-        private const int SoftwareFrameLimit = 512;
+        private const double FrameBudget = 24.0;
+
+        private const double MinDetail = 0.75;
+
+        private const int WarmupFrames = 4;
 
         private const double RotateDegreesPerSecond = 14.0;
 
-        private static readonly TimeSpan RotateInterval = TimeSpan.FromMilliseconds(33);
+        private static readonly TimeSpan RotateInterval = TimeSpan.FromMilliseconds(30);
 
         private static readonly TimeSpan RotateResumeDelay = TimeSpan.FromSeconds(2.5);
-
-        private static readonly bool Supports3D = Voidstrap.Utility.Platform.IsWindows;
 
         public static readonly DependencyProperty SceneProperty = DependencyProperty.Register(
             nameof(Scene),
@@ -81,19 +84,25 @@ namespace Voidstrap.UI.Elements.Controls
 
         private bool _panning;
 
-        private bool _hasBackdrop;
+        private AvatarRenderer? _renderer;
 
-        private readonly AvatarSoftwareRenderer? _renderer = Supports3D ? null : new AvatarSoftwareRenderer();
+        private AvatarTexture? _backdrop;
 
-        private WriteableBitmap? _softwareBitmap;
+        private AvatarCamera _camera;
 
-        private int[] _softwareFrame = [];
+        private WriteableBitmap? _bitmap;
 
-        private bool _softwarePending;
+        private int[] _frame = [];
 
-        private bool _softwareRequested;
+        private bool _renderPending;
 
-        private CancellationTokenSource? _softwareCancellation;
+        private bool _renderRequested;
+
+        private double _detail = 1.0;
+
+        private double _frameCost;
+
+        private int _framesDrawn;
 
         private DispatcherTimer? _rotateTimer;
 
@@ -103,19 +112,13 @@ namespace Voidstrap.UI.Elements.Controls
 
         private DateTime _lastRotateTick;
 
-        private List<(AvatarPiece Piece, MatrixTransform3D Transform, MeshGeometry3D? Skinned)>? _pieces;
-
         private double _animationTime;
 
-        private AvatarParticles? _particles;
+        private double _renderedTime;
 
         public AvatarPreviewControl()
         {
             InitializeComponent();
-            if (!Supports3D)
-                Host.Children.Remove(Viewport);
-            else
-                Host.Children.Remove(SoftwareView);
         }
 
         public AvatarScene? Scene
@@ -164,130 +167,35 @@ namespace Voidstrap.UI.Elements.Controls
         {
             const string LOG_IDENT = "AvatarPreviewControl::ApplyScene";
             AvatarScene? scene = Scene;
+            _renderer = null;
             try
             {
-                Model3D? model = BuildPieces(scene) ?? scene?.Model;
-                _particles = scene?.Effects is { Count: > 0 } effects && _pieces != null ? new AvatarParticles(effects) : null;
-                if (_particles is { Any: true } && Supports3D && model is Model3DGroup holder)
-                    foreach (GeometryModel3D effect in _particles.Models)
-                        holder.Children.Add(effect);
-                if (_renderer != null)
-                    _renderer.SetAvatar(model);
-                else
-                    AvatarVisual.Content = model;
                 if (scene != null)
-                    ApplyPose(scene);
+                    _renderer = new AvatarRenderer(scene);
             }
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be shown: " + ex.Message);
-                _pieces = null;
-                _particles = null;
-                _renderer?.SetAvatar(null);
-                if (_renderer == null)
-                    AvatarVisual.Content = null;
-                scene = null;
             }
-            bool show = scene != null;
-            CancelSoftwareRender();
-            if (show && _renderer != null)
-                _softwareCancellation = new CancellationTokenSource();
-            Viewport.Visibility = show && Supports3D ? Visibility.Visible : Visibility.Collapsed;
-            SoftwareView.Visibility = Visibility.Collapsed;
-            FlatHost.Visibility = show && Supports3D ? Visibility.Collapsed : Visibility.Visible;
-            ResetButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            RotateButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            ShowControls(_renderer != null);
             UpdateRotateTimer();
-            Cursor = show ? Cursors.SizeAll : null;
-            if (scene != null && resetView)
+            if (scene == null || _renderer == null)
+                return;
+            if (resetView)
                 ResetView(scene);
-            ApplyBackdrop();
-            if (scene != null)
-                UpdateCamera(scene);
+            UpdateCamera(scene);
         }
 
-        private Model3DGroup? BuildPieces(AvatarScene? scene)
+        private void ShowControls(bool show)
         {
-            _pieces = null;
-            if (scene?.Pieces == null || scene.Rig == null || scene.Pieces.Count == 0)
-                return null;
-            List<(AvatarPiece Piece, MatrixTransform3D Transform, MeshGeometry3D? Skinned)> pieces = new();
-            Model3DGroup group = new();
-            foreach (AvatarPiece piece in scene.Pieces)
-            {
-                MatrixTransform3D transform = new();
-                MeshGeometry3D? skinned = piece.Skin == null
-                    ? null
-                    : new MeshGeometry3D { Positions = piece.Mesh.Positions, TextureCoordinates = piece.Mesh.TextureCoordinates, TriangleIndices = piece.Mesh.TriangleIndices };
-                group.Children.Add(new GeometryModel3D(skinned ?? piece.Mesh, piece.Material) { BackMaterial = piece.Material, Transform = transform });
-                pieces.Add((piece, transform, skinned));
-            }
-            _pieces = pieces;
-            return group;
-        }
-
-        private void ApplyPose(AvatarScene scene)
-        {
-            if (_pieces == null || scene.Rig == null)
+            Visibility visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            ResetButton.Visibility = visibility;
+            RotateButton.Visibility = visibility;
+            Cursor = show ? Cursors.SizeAll : null;
+            if (show)
                 return;
-            ApplyPose(Voidstrap.Integrations.AvatarPose.Evaluate(scene.Rig, _animationTime));
-        }
-
-        private void ApplyPose(Dictionary<string, Voidstrap.Integrations.Animation.RobloxCFrame> world)
-        {
-            if (_pieces == null)
-                return;
-            List<Matrix3D>? moved = _renderer != null ? new List<Matrix3D>(_pieces.Count) : null;
-            for (int index = 0; index < _pieces.Count; index++)
-            {
-                (AvatarPiece piece, MatrixTransform3D transform, MeshGeometry3D? skinned) = _pieces[index];
-                if (piece.Skin is AvatarSkin skin && skinned != null)
-                {
-                    Matrix3D[] bones = new Matrix3D[skin.Bones.Length];
-                    for (int b = 0; b < bones.Length; b++)
-                        bones[b] = world.TryGetValue(skin.Bones[b], out Voidstrap.Integrations.Animation.RobloxCFrame bone) ? bone.ToMatrix3D() : Matrix3D.Identity;
-                    Point3DCollection posed = new(skin.Local.Length);
-                    for (int v = 0; v < skin.Local.Length; v++)
-                        posed.Add(bones[skin.Bone[v]].Transform(skin.Local[v]));
-                    posed.Freeze();
-                    skinned.Positions = posed;
-                    _renderer?.SetPositions(index, posed);
-                    moved?.Add(Matrix3D.Identity);
-                    continue;
-                }
-                Matrix3D matrix = world.TryGetValue(piece.Part, out Voidstrap.Integrations.Animation.RobloxCFrame frame) ? piece.Offset * frame.ToMatrix3D() : piece.Offset;
-                transform.Matrix = matrix;
-                moved?.Add(matrix);
-            }
-            if (moved != null)
-            {
-                _renderer!.SetTransforms(moved);
-                RequestSoftwareRender();
-            }
-        }
-
-        private void UpdateParticles(Dictionary<string, Voidstrap.Integrations.Animation.RobloxCFrame> world, double elapsed)
-        {
-            if (_particles is not { Any: true })
-                return;
-            Vector3D look = Camera.LookDirection;
-            Vector3D right = Vector3D.CrossProduct(look, Camera.UpDirection);
-            if (right.LengthSquared < 1e-12)
-                return;
-            right.Normalize();
-            Vector3D up = Vector3D.CrossProduct(right, look);
-            up.Normalize();
-            _particles.Update(
-                elapsed,
-                effect => world.TryGetValue(effect.Part, out Voidstrap.Integrations.Animation.RobloxCFrame frame) ? effect.Offset * frame.ToMatrix3D() : effect.Offset,
-                right,
-                up
-            );
-            if (_renderer != null)
-            {
-                _renderer.SetEffects(_particles.Models);
-                RequestSoftwareRender();
-            }
+            SceneView.Visibility = Visibility.Collapsed;
+            FlatHost.Visibility = Visibility.Visible;
         }
 
         private void ResetView(AvatarScene scene)
@@ -301,113 +209,118 @@ namespace Voidstrap.UI.Elements.Controls
         private void ApplyBackdrop()
         {
             const string LOG_IDENT = "AvatarPreviewControl::ApplyBackdrop";
-            GeometryModel3D? backdrop = null;
+            _backdrop = null;
             try
             {
-                if (Scene is AvatarScene scene && BackgroundImage is ImageSource image)
-                    backdrop = BuildBackdrop(scene, image);
-                if (_renderer != null)
-                    _renderer.SetBackdrop(backdrop);
-                else
-                    BackdropVisual.Content = backdrop;
+                if (BackgroundImage is BitmapSource image && AvatarTexture.Read(image) is (byte[] pixels, int width, int height))
+                    _backdrop = AvatarTexture.Create(pixels, width, height);
             }
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The 3D background could not be shown: " + ex.Message);
-                backdrop = null;
-                _renderer?.SetBackdrop(null);
-                if (_renderer == null)
-                    BackdropVisual.Content = null;
             }
-            _hasBackdrop = backdrop != null;
             if (Scene is AvatarScene current)
                 UpdateCamera(current);
         }
 
-        private void RequestSoftwareRender()
+        private void RequestRender()
         {
-            if (_softwareCancellation == null || !IsLoaded)
+            if (_renderer == null || !IsLoaded || !IsVisible)
                 return;
-            _softwareRequested = true;
-            if (_softwarePending)
+            _renderRequested = true;
+            if (_renderPending)
                 return;
-            _softwarePending = true;
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RenderSoftware));
+            _renderPending = true;
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RenderFrame));
         }
 
-        private void CancelSoftwareRender()
+        private async void RenderFrame()
         {
-            _softwareCancellation?.Cancel();
-            _softwareCancellation?.Dispose();
-            _softwareCancellation = null;
-            _softwareRequested = false;
-        }
-
-        private async void RenderSoftware()
-        {
-            const string LOG_IDENT = "AvatarPreviewControl::RenderSoftware";
-            CancellationToken token = _softwareCancellation?.Token ?? default;
+            const string LOG_IDENT = "AvatarPreviewControl::RenderFrame";
+            AvatarRenderer? renderer = _renderer;
             try
             {
-                if (!_softwareRequested || _renderer == null || !IsLoaded)
+                _renderRequested = false;
+                if (renderer == null || !IsLoaded)
                     return;
-                _softwareRequested = false;
                 DpiScale dpi = VisualTreeHelper.GetDpi(this);
-                int width = Math.Min(SoftwareFrameLimit, (int)Math.Ceiling(ActualWidth * dpi.DpiScaleX));
-                int height = Math.Min(SoftwareFrameLimit, (int)Math.Ceiling(ActualHeight * dpi.DpiScaleY));
+                double pixelWidth = ActualWidth * dpi.DpiScaleX;
+                double pixelHeight = ActualHeight * dpi.DpiScaleY;
+                double scale = Math.Min(1.0, FrameLimit / Math.Max(Math.Max(pixelWidth, pixelHeight), 1.0)) * _detail;
+                int width = (int)Math.Round(pixelWidth * scale);
+                int height = (int)Math.Round(pixelHeight * scale);
                 if (width <= 0 || height <= 0)
                     return;
-                if (_softwareFrame.Length != width * height)
-                    _softwareFrame = new int[width * height];
-                int[] frame = _softwareFrame;
-                Action<int[], CancellationToken> render = _renderer.CaptureFrame(width, height, Camera.Position, Camera.LookDirection, Camera.UpDirection, Camera.FieldOfView);
-                await Task.Run(() => render(frame, token));
-                if (token.IsCancellationRequested || !IsLoaded)
-                    return;
-                if (_softwareBitmap == null || _softwareBitmap.PixelWidth != width || _softwareBitmap.PixelHeight != height)
+                if (_frame.Length != width * height)
+                    _frame = new int[width * height];
+                int[] frame = _frame;
+                AvatarCamera camera = _camera;
+                AvatarTexture? backdrop = _backdrop;
+                double time = _animationTime;
+                double elapsed = Math.Clamp(time - _renderedTime, 0.0, 0.25);
+                _renderedTime = time;
+                double cost = await Task.Run(() =>
                 {
-                    _softwareBitmap = new WriteableBitmap(width, height, 96.0, 96.0, PixelFormats.Pbgra32, null);
-                    SoftwareView.Source = _softwareBitmap;
+                    long started = Stopwatch.GetTimestamp();
+                    renderer.Render(frame, width, height, camera, time, elapsed, backdrop);
+                    return Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+                });
+                if (!ReferenceEquals(renderer, _renderer) || !IsLoaded)
+                    return;
+                if (_bitmap == null || _bitmap.PixelWidth != width || _bitmap.PixelHeight != height)
+                {
+                    _bitmap = new WriteableBitmap(width, height, 96.0, 96.0, PixelFormats.Pbgra32, null);
+                    SceneView.Source = _bitmap;
                 }
-                _softwareBitmap.WritePixels(new Int32Rect(0, 0, width, height), frame, width * 4, 0);
-                SoftwareView.Visibility = Visibility.Visible;
+                _bitmap.WritePixels(new Int32Rect(0, 0, width, height), frame, width * 4, 0);
+                SceneView.Visibility = Visibility.Visible;
                 FlatHost.Visibility = Visibility.Collapsed;
+                AdaptDetail(cost);
             }
             catch (Exception ex)
             {
-                if (!token.IsCancellationRequested)
+                if (ReferenceEquals(renderer, _renderer))
                 {
                     App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be drawn: " + ex.Message);
-                    CancelSoftwareRender();
+                    _renderer = null;
                     StopRotateTimer();
-                    SoftwareView.Visibility = Visibility.Collapsed;
-                    FlatHost.Visibility = Visibility.Visible;
-                    ResetButton.Visibility = Visibility.Collapsed;
-                    RotateButton.Visibility = Visibility.Collapsed;
-                    Cursor = null;
+                    ShowControls(false);
                 }
             }
             finally
             {
-                _softwarePending = false;
-                if (_softwareRequested)
-                    RequestSoftwareRender();
+                _renderPending = false;
+                if (_renderRequested)
+                    RequestRender();
             }
+        }
+
+        private void AdaptDetail(double cost)
+        {
+            if (++_framesDrawn <= WarmupFrames)
+                return;
+            _frameCost = _frameCost <= 0.0 ? cost : _frameCost * 0.9 + cost * 0.1;
+            if (_framesDrawn % 15 != 0 || _frameCost <= FrameBudget || _detail <= MinDetail)
+                return;
+            _detail = Math.Max(MinDetail, _detail * Math.Clamp(Math.Sqrt(FrameBudget / _frameCost), 0.7, 0.95));
+            _frameCost = 0.0;
         }
 
         private void UpdateRotateTimer()
         {
-            bool run = (_autoRotate || Scene?.Rig?.Animation != null || _particles is { Any: true }) && IsLoaded && Scene != null;
+            bool run = (_autoRotate || Moves(Scene)) && IsLoaded && IsVisible && _renderer != null;
             if (run && _rotateTimer == null)
             {
                 _lastRotateTick = DateTime.UtcNow;
-                _rotateTimer = new DispatcherTimer(Supports3D ? DispatcherPriority.Render : DispatcherPriority.Background) { Interval = RotateInterval };
+                _rotateTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = RotateInterval };
                 _rotateTimer.Tick += OnRotateTick;
                 _rotateTimer.Start();
             }
             else if (!run)
                 StopRotateTimer();
         }
+
+        private static bool Moves(AvatarScene? scene) => scene != null && (scene.Rig?.Animation != null || scene.Effects.Count > 0);
 
         private void StopRotateTimer()
         {
@@ -420,27 +333,23 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void OnRotateTick(object? sender, EventArgs e)
         {
-            if (_softwarePending)
+            if (_renderPending || Scene is not AvatarScene scene)
                 return;
             DateTime now = DateTime.UtcNow;
             double elapsed = Math.Min((now - _lastRotateTick).TotalSeconds, 0.25);
             _lastRotateTick = now;
-            if (Scene is not AvatarScene scene)
+            if (Window.GetWindow(this) is { WindowState: System.Windows.WindowState.Minimized })
                 return;
-            bool animate = scene.Rig?.Animation != null && _pieces != null;
-            if (scene.Rig != null && (animate || _particles is { Any: true }))
+            _animationTime += elapsed;
+            if (_autoRotate && !_orbiting && !_panning && now - _lastInteraction >= RotateResumeDelay)
             {
-                if (animate)
-                    _animationTime += elapsed;
-                Dictionary<string, Voidstrap.Integrations.Animation.RobloxCFrame> world = Voidstrap.Integrations.AvatarPose.Evaluate(scene.Rig, _animationTime);
-                if (animate)
-                    ApplyPose(world);
-                UpdateParticles(world, elapsed);
+                _yaw = (_yaw + RotateDegreesPerSecond * elapsed) % 360.0;
+                UpdateCamera(scene);
             }
-            if (!_autoRotate || _orbiting || _panning || now - _lastInteraction < RotateResumeDelay)
-                return;
-            _yaw = (_yaw + RotateDegreesPerSecond * elapsed) % 360.0;
-            UpdateCamera(scene);
+            else if (Moves(scene))
+            {
+                RequestRender();
+            }
         }
 
         private void OnRotateClick(object sender, RoutedEventArgs e)
@@ -452,28 +361,25 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void OnPreviewLoaded(object sender, RoutedEventArgs e)
         {
-            if (Scene != null && _pieces == null)
+            if (Scene != null && _renderer == null)
                 ApplyScene(false);
             UpdateRotateTimer();
-            RequestSoftwareRender();
+            RequestRender();
+        }
+
+        private void OnPreviewVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            UpdateRotateTimer();
+            RequestRender();
         }
 
         private void OnPreviewUnloaded(object sender, RoutedEventArgs e)
         {
             StopRotateTimer();
-            CancelSoftwareRender();
-            _pieces = null;
-            _particles = null;
-            _renderer?.SetAvatar(null);
-            _renderer?.SetBackdrop(null);
-            if (_renderer == null)
-            {
-                AvatarVisual.Content = null;
-                BackdropVisual.Content = null;
-            }
-            _softwareBitmap = null;
-            _softwareFrame = [];
-            SoftwareView.Source = null;
+            _renderer = null;
+            _bitmap = null;
+            _frame = [];
+            SceneView.Source = null;
         }
 
         private void OnPreviewSizeChanged(object sender, SizeChangedEventArgs e)
@@ -490,59 +396,16 @@ namespace Voidstrap.UI.Elements.Controls
             return (center, radius);
         }
 
-        private static GeometryModel3D BuildBackdrop(AvatarScene scene, ImageSource image)
-        {
-            (Point3D center, double avatarRadius) = Measure(scene);
-            double radius = avatarRadius * BackdropRadius;
-            double halfHeight = Math.PI * radius / 4.0;
-            MeshGeometry3D mesh = new();
-            for (int i = 0; i <= BackdropSegments; i++)
-            {
-                double t = (double)i / BackdropSegments;
-                double angle = t * Math.PI * 2.0;
-                double x = center.X + Math.Sin(angle) * radius;
-                double z = center.Z + Math.Cos(angle) * radius;
-                mesh.Positions.Add(new Point3D(x, center.Y + halfHeight * 3.0, z));
-                mesh.Positions.Add(new Point3D(x, center.Y - halfHeight * 3.0, z));
-                mesh.TextureCoordinates.Add(new Point(t * 4.0, -1));
-                mesh.TextureCoordinates.Add(new Point(t * 4.0, 2));
-            }
-            for (int i = 0; i < BackdropSegments; i++)
-            {
-                int a = i * 2;
-                mesh.TriangleIndices.Add(a);
-                mesh.TriangleIndices.Add(a + 1);
-                mesh.TriangleIndices.Add(a + 2);
-                mesh.TriangleIndices.Add(a + 2);
-                mesh.TriangleIndices.Add(a + 1);
-                mesh.TriangleIndices.Add(a + 3);
-            }
-            ImageBrush brush = new(image)
-            {
-                ViewportUnits = BrushMappingMode.Absolute,
-                Viewport = new Rect(0, 0, 1, 1),
-                TileMode = TileMode.FlipXY,
-                Stretch = Stretch.Fill,
-            };
-            RenderOptions.SetBitmapScalingMode(brush, BitmapScalingMode.HighQuality);
-            MaterialGroup material = new();
-            material.Children.Add(new DiffuseMaterial(Brushes.Black));
-            material.Children.Add(new EmissiveMaterial(brush));
-            GeometryModel3D model = new(mesh, material) { BackMaterial = material };
-            model.Freeze();
-            return model;
-        }
-
         private void UpdateCamera(AvatarScene scene)
         {
             (Point3D center, double radius) = Measure(scene);
-            double maxPitch = _hasBackdrop ? 28.0 : 60.0;
-            double minPitch = _hasBackdrop ? -18.0 : -35.0;
+            double maxPitch = _backdrop != null ? 28.0 : 60.0;
+            double minPitch = _backdrop != null ? -18.0 : -35.0;
             _pitch = Math.Clamp(_pitch, minPitch, maxPitch);
             double maxPan = radius * 1.4;
             if (_pan.Length > maxPan)
                 _pan *= maxPan / _pan.Length;
-            double tanX = Math.Tan(Camera.FieldOfView * Math.PI / 360.0);
+            double tanX = Math.Tan(FieldOfView * Math.PI / 360.0);
             double tanY = tanX * (ActualWidth > 1.0 && ActualHeight > 1.0 ? ActualHeight / ActualWidth : 1.25);
             double halfWidth = Math.Max(0.5 * Math.Sqrt(scene.Bounds.SizeX * scene.Bounds.SizeX + scene.Bounds.SizeZ * scene.Bounds.SizeZ), 0.01);
             double halfHeight = Math.Max(0.5 * scene.Bounds.SizeY, 0.01);
@@ -550,11 +413,13 @@ namespace Voidstrap.UI.Elements.Controls
             double yaw = _yaw * Math.PI / 180.0;
             double pitch = _pitch * Math.PI / 180.0;
             Vector3D offset = new(Math.Sin(yaw) * Math.Cos(pitch) * distance, Math.Sin(pitch) * distance, Math.Cos(yaw) * Math.Cos(pitch) * distance);
-            Camera.Position = center + _pan + offset;
-            Camera.LookDirection = -offset;
-            Camera.NearPlaneDistance = Math.Max(radius * 0.05, 0.01);
-            Camera.FarPlaneDistance = distance + radius * (BackdropRadius * 2.5);
-            RequestSoftwareRender();
+            Point3D position = center + _pan + offset;
+            _camera = new AvatarCamera(
+                new Vector3((float)position.X, (float)position.Y, (float)position.Z),
+                new Vector3((float)-offset.X, (float)-offset.Y, (float)-offset.Z),
+                (float)FieldOfView
+            );
+            RequestRender();
         }
 
         private void OnPreviewDown(object sender, MouseButtonEventArgs e)

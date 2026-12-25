@@ -413,8 +413,9 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 Loading = true;
                 Task<AvatarRules> rules = RobloxAvatar.LoadRulesAsync(_cts.Token);
-                Task<AvatarState?> avatar = Cookie() is string cookie ? RobloxAvatar.GetAsync(cookie, _cts.Token) : Task.FromResult<AvatarState?>(null);
+                Task<AvatarState?> avatar = Cookie() is string cookie ? RobloxAvatar.GetAsync(_account.UserId, cookie, _cts.Token) : Task.FromResult<AvatarState?>(null);
                 _loaded = true;
+                _ = ShowSavedSceneAsync();
                 Task category = LoadCategoryAsync();
                 _rules = await rules;
                 foreach (string hex in _rules.Palette)
@@ -448,6 +449,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             _adjustSaveCts = null;
             _cts.Cancel();
             _cts.Dispose();
+            RobloxAvatar.ReleaseAssets();
             GC.SuppressFinalize(this);
         }
 
@@ -504,7 +506,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             string? cookie = Cookie();
             if (cookie == null)
                 return;
-            ApplyAvatar(await RobloxAvatar.GetAsync(cookie, _cts.Token));
+            ApplyAvatar(await RobloxAvatar.GetAsync(_account.UserId, cookie, _cts.Token));
         }
 
         private void ApplyAvatar(AvatarState? state)
@@ -555,7 +557,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             LoadAdjust();
             MarkWorn();
             _ = FillThumbnailsAsync(Wearing.ToList(), _cts.Token);
-            _ = RefreshSceneAsync(cookie);
+            _ = RefreshSceneAsync(_state, cookie);
             _ = RefreshPreviewAsync(cookie);
         }
 
@@ -583,17 +585,29 @@ namespace Voidstrap.UI.ViewModels.Settings
             _state = predicted;
             string? cookie = SavedAccounts.ReadCurrentCookie(_account);
             if (!string.IsNullOrEmpty(cookie))
-                _ = RefreshSceneAsync(cookie);
+                _ = RefreshSceneAsync(_state, cookie);
         }
 
-        private async Task RefreshSceneAsync(string cookie)
+        private async Task ShowSavedSceneAsync()
+        {
+            try
+            {
+                string? cookie = SavedAccounts.ReadCurrentCookie(_account);
+                AvatarState? saved = await RobloxAvatar.ReadSavedAsync(_account.UserId, _cts.Token);
+                if (_state == null && saved != null && !string.IsNullOrEmpty(cookie))
+                    await RefreshSceneAsync(saved, cookie);
+            }
+            catch (OperationCanceledException) { }
+            catch (ObjectDisposedException) { }
+        }
+
+        private async Task RefreshSceneAsync(AvatarState? state, string cookie)
         {
             const string LOG_IDENT = "AvatarViewModel::RefreshSceneAsync";
-            AvatarState? state = _state;
             if (state == null || _disposed)
                 return;
             string signature = Signature(state);
-            if (signature == _renderedSignature && Scene != null)
+            if (signature == _renderedSignature && (Scene != null || PreviewLoading))
                 return;
             int version = ++_sceneVersion;
             _renderedSignature = signature;
@@ -612,6 +626,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The avatar could not be drawn: " + ex.Message);
+                if (version == _sceneVersion)
+                    _renderedSignature = "";
             }
             finally
             {
@@ -812,7 +828,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     if (!ReferenceEquals(_state, previous))
                     {
                         _state = previous;
-                        _ = RefreshSceneAsync(cookie);
+                        _ = RefreshSceneAsync(_state, cookie);
                     }
                 }
             }
