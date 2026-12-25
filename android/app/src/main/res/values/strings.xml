@@ -503,7 +503,7 @@
     <string name="setup_shizuku">Start with Shizuku</string>
     <string name="setup_shizuku_ready">No computer needed. Tap to start the helper through Shizuku.</string>
     <string name="setup_shizuku_permission">No computer needed. Tap, then allow Voidstrap in the Shizuku prompt.</string>
-    <string name="setup_shizuku_not_running">Shizuku is installed but not running. Tap to open Shizuku and start it, then come back and tap again.</string>
+    <string name="setup_shizuku_not_running">Shizuku is installed but not running. Tap to open Shizuku and start it, then come back and tap again. If Shizuku keeps stopping on Android 17, update it to version 13.6 or newer.</string>
     <string name="setup_shizuku_install">No computer needed with Shizuku. Tap to get Shizuku, start it, then come back and tap again.</string>
     <string name="shizuku_starting">Starting the helper through Shizuku</string>
     <string name="shizuku_started">The helper started through Shizuku. After a restart, start Shizuku and Voidstrap starts the helper again by itself.</string>
@@ -513,7 +513,7 @@
     <string name="setup_ladb">Start with LADB Connect</string>
     <string name="setup_ladb_open">No computer needed. Tap to copy the start command and open LADB Connect, then connect it, paste the command into its shell and run it. Do this again after every restart.</string>
     <string name="setup_ladb_install">No computer needed, and it works without Shizuku. Tap to get LADB Connect from Google Play, connect it with Wireless debugging, then come back and tap again.</string>
-    <string name="shizuku_not_running">Start Shizuku, then come back and tap Start with Shizuku again.</string>
+    <string name="shizuku_not_running">Start Shizuku, then come back and tap Start with Shizuku again. If Shizuku keeps stopping on Android 17, update it to version 13.6 or newer.</string>
     <string name="shizuku_not_installed">Install Shizuku and start it, then come back and tap Start with Shizuku again.</string>
     <string name="shizuku_too_old">This Shizuku version is too old. Update Shizuku and try again.</string>
     <string name="settings_root">Use root</string>
