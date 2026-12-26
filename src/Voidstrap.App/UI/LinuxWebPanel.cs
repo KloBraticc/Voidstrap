@@ -17,6 +17,8 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
     private static readonly List<GSourceFunc> PendingCallbacks = new();
 
+    private static readonly Dictionary<string, IntPtr> WebContexts = new(StringComparer.Ordinal);
+
     private static Thread? _gtkThread;
 
     private static bool _gtkReady;
@@ -29,11 +31,15 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
     private const int HardwareAccelerationNever = 2;
 
-    private const uint PaintPumpInterval = 33;
+    private const uint PaintInterval = 33;
+
+    private const int PaintPriority = 300;
+
+    private const int CrashesPerMinute = 3;
+
+    private const int WebKitProcessTerminatedByApi = 2;
 
     internal const int WebKitLoadFinished = 3;
-
-    private const uint PaintPumpFallbackDelay = 6000;
 
     private static IntPtr _display;
 
@@ -43,8 +49,6 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
     private IntPtr _view;
 
-    private IntPtr _manager;
-
     private uint _childXid;
 
     private uint _hostXid;
@@ -53,13 +57,11 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
     private bool _created;
 
-    private GSourceFunc? _paintPump;
-
     private long _requestedAt;
 
     private Rect _lastRect;
 
-    public string? Source { get; set; }
+    public required string Source { get; init; }
 
     public string? AccentColor { get; set; }
 
@@ -104,20 +106,18 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         }
     }
 
-    internal static Task<bool> EnsureWebKitInstalledAsync()
+    internal static async Task<bool> EnsureWebKitInstalledAsync()
     {
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-            return Task.FromResult(false);
-        if (EnsureWebKit())
-            return Task.FromResult(true);
+        if (_webKitReady || await Task.Run(EnsureWebKit))
+            return true;
 
+        Task<bool> install;
         lock (StartLock)
         {
-            if (_webKitReady)
-                return Task.FromResult(true);
-            _webKitInstallTask ??= InstallWebKitAsync();
-            return _webKitInstallTask;
+            install = _webKitReady ? Task.FromResult(true) : _webKitInstallTask ??= InstallWebKitAsync();
         }
+
+        return await install;
     }
 
     private static async Task<bool> InstallWebKitAsync()
@@ -274,80 +274,155 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         }
     }
 
-    internal static void Post(Action action)
+    internal static void Post(Action action) =>
+        g_idle_add(
+            Hold(() =>
+            {
+                action();
+                return false;
+            }),
+            IntPtr.Zero
+        );
+
+    internal static void KeepPainting(Func<IntPtr> window) =>
+        g_timeout_add_full(PaintPriority, PaintInterval, Hold(() => Paint(window())), IntPtr.Zero, IntPtr.Zero);
+
+    private static bool Paint(IntPtr window)
     {
+        if (window == IntPtr.Zero)
+            return false;
+
+        IntPtr surface = gtk_widget_get_window(window);
+        if (surface != IntPtr.Zero)
+        {
+            gdk_window_invalidate_rect(surface, IntPtr.Zero, true);
+            gdk_window_process_updates(surface, true);
+        }
+
+        return true;
+    }
+
+    private static GSourceFunc Hold(Func<bool> action)
+    {
+        const string LOG_IDENT = "LinuxWebPanel::Hold";
         GSourceFunc callback = null!;
         callback = _ =>
         {
+            bool again = false;
             try
             {
-                action();
+                again = action();
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine("LinuxWebPanel::Post", "A web panel operation failed: " + ex.Message);
+                App.Logger?.WriteLine(LOG_IDENT, "A web panel operation failed: " + ex.Message);
             }
-            finally
+
+            if (!again)
             {
                 lock (PendingCallbacks)
                     PendingCallbacks.Remove(callback);
             }
 
-            return false;
+            return again;
         };
 
         lock (PendingCallbacks)
             PendingCallbacks.Add(callback);
 
-        g_idle_add(callback, IntPtr.Zero);
+        return callback;
     }
 
-    private void OnLoaded(object sender, RoutedEventArgs e)
+    internal static IntPtr GetOrCreateContext(string folder) =>
+        GetOrCreateContext(Path.Combine(folder, "WebKitData"), Path.Combine(folder, "WebKitCache"));
+
+    internal static IntPtr GetOrCreateContext(string dataDir, string cacheDir)
     {
+        if (WebContexts.TryGetValue(dataDir, out IntPtr existing))
+            return existing;
+
+        Directory.CreateDirectory(dataDir);
+        Directory.CreateDirectory(cacheDir);
+
+        IntPtr manager = webkit_website_data_manager_new("base-data-directory", dataDir, "base-cache-directory", cacheDir, IntPtr.Zero);
+        IntPtr context = webkit_web_context_new_with_website_data_manager(manager);
+        IntPtr cookies = webkit_web_context_get_cookie_manager(context);
+        if (cookies != IntPtr.Zero)
+            webkit_cookie_manager_set_persistent_storage(cookies, Path.Combine(dataDir, "cookies.sqlite"), 1);
+
+        WebContexts[dataDir] = context;
+        return context;
+    }
+
+    internal static void EndIfHung(IntPtr view)
+    {
+        if (view != IntPtr.Zero && !webkit_web_view_get_is_web_process_responsive(view))
+            webkit_web_view_terminate_web_process(view);
+    }
+
+    internal static ProcessTerminatedHandler OpenAgainAfterCrash(string page, string start, Action failed)
+    {
+        const string LOG_IDENT = "LinuxWebPanel::OpenAgainAfterCrash";
+        RestartLimit crashes = new(CrashesPerMinute);
+        return (view, reason, _) =>
+        {
+            if (reason == WebKitProcessTerminatedByApi)
+                return;
+
+            App.Logger?.WriteLine(LOG_IDENT, $"The process of {page} ended, reason {reason}");
+            if (crashes.TryUse())
+                webkit_web_view_load_uri(view, start);
+            else
+                failed();
+        };
+    }
+
+    private async void OnLoaded(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, OpenAsync);
+
+    private async Task OpenAsync()
+    {
+        const string LOG_IDENT = "LinuxWebPanel::OpenAsync";
         if (_created || _disposed || !IsSupported)
             return;
 
-        Window? host = Window.GetWindow(this);
-        if (host == null)
+        _requestedAt = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (!await EnsureWebKitInstalledAsync() || _created || _disposed || Window.GetWindow(this) is not { } host)
             return;
 
         _hostXid = ResolveHostWindow(host);
         if (_hostXid == 0)
         {
-            App.Logger?.WriteLine("LinuxWebPanel::OnLoaded", "The host window could not be resolved for " + (host.Title ?? "no title"));
+            App.Logger?.WriteLine(LOG_IDENT, "The host window could not be resolved for " + (host.Title ?? "no title"));
             return;
         }
 
         _created = true;
         Rect rect = ResolveRect(host);
-        App.Logger?.WriteLine("LinuxWebPanel::OnLoaded",
+        App.Logger?.WriteLine(LOG_IDENT,
             $"host {_hostXid:X} rect {rect.X:F0},{rect.Y:F0} {rect.Width:F0}x{rect.Height:F0} source {Source}");
         _lastRect = rect;
-        string? source = Source;
         string accent = AccentColor ?? "#0078d4";
-
-        _requestedAt = System.Diagnostics.Stopwatch.GetTimestamp();
-        Post(() => Create(source, accent, rect));
+        Post(() => Create(accent, rect));
     }
 
-    private void Create(string? source, string accent, Rect rect)
+    private void Create(string accent, Rect rect)
     {
+        if (_disposed)
+            return;
+
         _window = gtk_window_new(GtkWindowPopup);
+        Connect(_window, "destroy", new DestroyHandler(OnDestroyed), _handlers);
         gtk_window_set_decorated(_window, false);
         gtk_window_resize(_window, Math.Max(1, (int)rect.Width), Math.Max(1, (int)rect.Height));
 
-        _manager = webkit_user_content_manager_new();
-        webkit_user_content_manager_register_script_message_handler(_manager, "voidstrap");
-
-        ScriptMessageHandler messageHandler = OnScriptMessage;
-        _handlers.Add(messageHandler);
-        g_signal_connect_data(_manager, "script-message-received::voidstrap", Marshal.GetFunctionPointerForDelegate(messageHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-        AddScript(_manager, "window.__vsAccentColor = " + System.Text.Json.JsonSerializer.Serialize(accent) + ";");
-        AddScript(_manager, WebPanelBridge);
-        AddScript(_manager, Voidstrap.UI.Elements.Bootstrapper.CustomDialog.WebPanelApi);
-
-        _view = webkit_web_view_new_with_user_content_manager(_manager);
+        _view = webkit_web_view_new_with_context(GetOrCreateContext(Paths.WebViewData));
+        IntPtr manager = webkit_web_view_get_user_content_manager(_view);
+        webkit_user_content_manager_register_script_message_handler(manager, "voidstrap");
+        Connect(manager, "script-message-received::voidstrap", new ScriptMessageHandler(OnScriptMessage), _handlers);
+        AddScript(manager, "window.__vsAccentColor = " + System.Text.Json.JsonSerializer.Serialize(accent) + ";");
+        AddScript(manager, WebPanelBridge);
+        AddScript(manager, Voidstrap.UI.Elements.Bootstrapper.CustomDialog.WebPanelApi);
 
         IntPtr settings = webkit_web_view_get_settings(_view);
         webkit_settings_set_enable_developer_extras(settings, false);
@@ -359,26 +434,10 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         GdkRGBA transparent = new() { Red = 0d, Green = 0d, Blue = 0d, Alpha = 0d };
         webkit_web_view_set_background_color(_view, ref transparent);
 
-        DecidePolicyHandler policyHandler = OnDecidePolicy;
-        _handlers.Add(policyHandler);
-        g_signal_connect_data(_view, "decide-policy", Marshal.GetFunctionPointerForDelegate(policyHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-        LoadChangedHandler loadHandler = (view, loadEvent, data) =>
-        {
-            if (loadEvent != WebKitLoadFinished || _disposed)
-                return;
-
-            App.Logger?.WriteLine("LinuxWebPanel::Create", $"panel ready in {Elapsed(_requestedAt)}ms");
-            Refresh();
-            StartPaintPump();
-            Dispatcher.BeginInvoke(new Action(() => Owner?.RequestWebPanelState()));
-        };
-        _handlers.Add(loadHandler);
-        g_signal_connect_data(_view, "load-changed", Marshal.GetFunctionPointerForDelegate(loadHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-        ContextMenuHandler contextHandler = OnContextMenu;
-        _handlers.Add(contextHandler);
-        g_signal_connect_data(_view, "context-menu", Marshal.GetFunctionPointerForDelegate(contextHandler), IntPtr.Zero, IntPtr.Zero, 0);
+        Connect(_view, "decide-policy", new DecidePolicyHandler(OnDecidePolicy), _handlers);
+        Connect(_view, "load-changed", new LoadChangedHandler(OnLoadChanged), _handlers);
+        Connect(_view, "context-menu", new ContextMenuHandler(OnContextMenu), _handlers);
+        Connect(_view, "web-process-terminated", OpenAgainAfterCrash("the launcher panel", Source, () => Dispatcher.BeginInvoke(new Action(Dispose))), _handlers);
 
         gtk_container_add(_window, _view);
         gtk_widget_realize(_window);
@@ -399,10 +458,18 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
         Refresh();
 
-        if (!string.IsNullOrEmpty(source))
-            webkit_web_view_load_uri(_view, source);
+        webkit_web_view_load_uri(_view, Source);
+        KeepPainting(() => _disposed ? IntPtr.Zero : _window);
+    }
 
-        SchedulePaintPump(PaintPumpFallbackDelay);
+    private void OnLoadChanged(IntPtr view, int loadEvent, IntPtr data)
+    {
+        if (loadEvent != WebKitLoadFinished || _disposed)
+            return;
+
+        App.Logger?.WriteLine("LinuxWebPanel::OnLoadChanged", $"panel ready in {Elapsed(_requestedAt)}ms");
+        Refresh();
+        Dispatcher.BeginInvoke(new Action(() => Owner?.RequestWebPanelState()));
     }
 
     public void Evaluate(string script)
@@ -435,74 +502,9 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         }
     }
 
-    private void SchedulePaintPump(uint delay)
-    {
-        GSourceFunc callback = null!;
-        callback = _ =>
-        {
-            try
-            {
-                if (!_disposed)
-                    StartPaintPump();
-            }
-            catch (Exception)
-            {
-            }
-            finally
-            {
-                lock (PendingCallbacks)
-                    PendingCallbacks.Remove(callback);
-            }
-
-            return false;
-        };
-
-        lock (PendingCallbacks)
-            PendingCallbacks.Add(callback);
-
-        g_timeout_add(delay, callback, IntPtr.Zero);
-    }
-
-    private void StartPaintPump()
-    {
-        if (_paintPump != null)
-            return;
-
-        _paintPump = _ =>
-        {
-            if (_disposed)
-                return false;
-
-            PaintFrame();
-            return true;
-        };
-
-        g_timeout_add(PaintPumpInterval, _paintPump, IntPtr.Zero);
-    }
-
     private static long Elapsed(long from)
     {
         return (long)((System.Diagnostics.Stopwatch.GetTimestamp() - from) * 1000d / System.Diagnostics.Stopwatch.Frequency);
-    }
-
-    private void PaintFrame()
-    {
-        if (_window == IntPtr.Zero)
-            return;
-
-        IntPtr gdkWindow = gtk_widget_get_window(_window);
-        if (gdkWindow == IntPtr.Zero)
-            return;
-
-        gdk_window_invalidate_rect(gdkWindow, IntPtr.Zero, true);
-        gdk_window_process_updates(gdkWindow, true);
-    }
-
-    private static void AddScript(IntPtr manager, string source)
-    {
-        IntPtr script = webkit_user_script_new(source, 0, 0, IntPtr.Zero, IntPtr.Zero);
-        if (script != IntPtr.Zero)
-            webkit_user_content_manager_add_script(manager, script);
     }
 
     private void OnScriptMessage(IntPtr manager, IntPtr result, IntPtr data)
@@ -513,11 +515,7 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
             if (value == IntPtr.Zero)
                 return;
 
-            IntPtr text = jsc_value_to_string(value);
-            string? message = Marshal.PtrToStringUTF8(text);
-            if (string.IsNullOrEmpty(message))
-                return;
-
+            string message = TakeText(jsc_value_to_string(value));
             Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (message == "voidstrap:cancel")
@@ -689,14 +687,23 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         Unloaded -= OnUnloaded;
         LayoutUpdated -= OnLayoutUpdated;
 
-        IntPtr window = _window;
-        _window = IntPtr.Zero;
-        _view = IntPtr.Zero;
-        _childXid = 0;
-
-        if (window != IntPtr.Zero)
-            Post(() => gtk_widget_destroy(window));
+        if (_created)
+            Post(Destroy);
 
         GC.SuppressFinalize(this);
+    }
+
+    private void Destroy()
+    {
+        if (_window != IntPtr.Zero)
+            gtk_widget_destroy(_window);
+        GC.KeepAlive(this);
+    }
+
+    private void OnDestroyed(IntPtr window, IntPtr data)
+    {
+        EndIfHung(_view);
+        _window = IntPtr.Zero;
+        _view = IntPtr.Zero;
     }
 }
