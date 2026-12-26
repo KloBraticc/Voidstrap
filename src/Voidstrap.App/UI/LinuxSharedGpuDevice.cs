@@ -294,6 +294,8 @@ public static class LinuxSharedGpuDevice
 	{
 		if (OperatingSystem.IsMacOS() && window is System.Windows.Window macWindow)
 			macWindow.Closed += OnMacWindowClosed;
+		if (Voidstrap.Utility.Platform.UsesLinuxHost && window is System.Windows.Window created)
+			LinuxGpuMessages.Watch(created);
 		if (window is System.Windows.Window wpf && !RoundedWindowChrome.IsOverlaySurface(wpf))
 		{
 			LinuxWindowSize.RespectLimits(wpf);
@@ -737,6 +739,8 @@ public static class LinuxSharedGpuDevice
 			"LinuxSharedGpuDevice",
 			"WebGPU device lost (" + reason + "): " + (string.IsNullOrWhiteSpace(message) ? "no details" : message)
 		);
+		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			App.Logger?.WriteLine("LinuxSharedGpuDevice", "Windows before the loss: " + LinuxGpuMessages.DescribeRecentWindows());
 		DispatchRecoveryForLostHosts();
 	}
 
@@ -1115,7 +1119,11 @@ public static class LinuxSharedGpuDevice
 				return;
 			}
 			if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			{
 				LinuxFrameStall.FinishAttempt();
+				if (_host.CompositionTarget?.Context is { } context)
+					LinuxGpuMessages.Attach(context);
+			}
 			if (_host.HasPresentedFrame && !_host.WpfRenderScheduler.HasPendingRenderRequest)
 				return;
 			ValidateBeforePresent();
