@@ -257,7 +257,8 @@ public static class AppFont
         try
         {
             object local = control.ReadLocalValue(TextElement.FontFamilyProperty);
-            bool ours = local == DependencyProperty.UnsetValue || local is FontFamily family && AppliedFamilies.Contains(family);
+            bool ours = local == DependencyProperty.UnsetValue
+                || local is FontFamily family && (AppliedFamilies.Contains(family) || IsMissingWindowsFont(family));
             if (!ours)
             {
                 return;
@@ -281,6 +282,10 @@ public static class AppFont
             App.Logger?.WriteLine("AppFont", "The font could not be applied: " + ex.Message);
         }
     }
+
+    // Overlay windows ask for the Windows interface font by name, which Linux replaces with an unrelated one
+    private static bool IsMissingWindowsFont(FontFamily family) =>
+        Voidstrap.Utility.Platform.UsesLinuxHost && family.Source is "Segoe UI" or "Segoe UI Variable Text";
 
     public static void Apply(Window window)
     {
