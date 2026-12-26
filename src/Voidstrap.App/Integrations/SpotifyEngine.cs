@@ -66,6 +66,8 @@ public sealed partial class SpotifyEngine
 
     private CoreWebView2Controller? _controller;
 
+    private long _runGeneration;
+
     private CoreWebView2Environment? _environment;
 
     private Task<bool>? _starting;
@@ -434,6 +436,8 @@ public sealed partial class SpotifyEngine
 
     public bool IsRunning => _controller != null;
 
+    public long RunGeneration => Interlocked.Read(ref _runGeneration);
+
     internal string CurrentSource => _controller?.CoreWebView2.Source ?? string.Empty;
 
     public bool IsPlayingAudio
@@ -510,6 +514,7 @@ public sealed partial class SpotifyEngine
                 controller.Close();
                 return false;
             }
+            Interlocked.Increment(ref _runGeneration);
             _controller = controller;
             controller.Bounds = new Rectangle(-6000, -6000, 1280, 900);
             controller.IsVisible = true;
@@ -939,6 +944,7 @@ public sealed partial class SpotifyEngine
         }
         CoreWebView2Controller? controller = _controller;
         _controller = null;
+        Interlocked.Increment(ref _runGeneration);
         try
         {
             if (controller != null)

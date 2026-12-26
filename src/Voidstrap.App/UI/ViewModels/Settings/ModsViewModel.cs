@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -972,20 +972,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     public CursorSettingsViewModel CursorSettings { get; } = new CursorSettingsViewModel();
 
-    public bool SessionDockSpotify
-    {
-        get => App.Settings.Prop.SessionDockSpotify;
-        set
-        {
-            if (App.Settings.Prop.SessionDockSpotify == value)
-                return;
-            App.Settings.Prop.SessionDockSpotify = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(SessionDockSpotify));
-            Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance?.RefreshNowPlaying();
-        }
-    }
-
     public bool AllowMusicIslandShortcutsOutsideGame
     {
         get => App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame;
@@ -1066,60 +1052,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             App.Settings.SaveDeferred();
             OnPropertyChanged(nameof(DockToggleMusicIsland));
             Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance?.RefreshQuickToggles();
-        }
-    }
-
-    public bool MusicIslandOverlay
-    {
-        get => App.Settings.Prop.MusicIslandOverlay;
-        set
-        {
-            if (App.Settings.Prop.MusicIslandOverlay == value)
-                return;
-            App.Settings.Prop.MusicIslandOverlay = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(MusicIslandOverlay));
-            Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile();
-        }
-    }
-
-    public bool MusicIslandInteractive
-    {
-        get => App.Settings.Prop.MusicIslandInteractive;
-        set
-        {
-            if (App.Settings.Prop.MusicIslandInteractive == value)
-                return;
-            App.Settings.Prop.MusicIslandInteractive = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(MusicIslandInteractive));
-            Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile();
-        }
-    }
-
-    public IReadOnlyList<string> MusicIslandPositions => MusicIslandPositionLabels();
-
-    internal static IReadOnlyList<string> MusicIslandPositionLabels() =>
-        [
-            Strings.Ui_MusicIsland_BottomRight,
-            Strings.Ui_MusicIsland_BottomCenter,
-            Strings.Ui_MusicIsland_BottomLeft,
-            Strings.Ui_MusicIsland_TopRight,
-            Strings.Ui_MusicIsland_TopCenter,
-            Strings.Ui_MusicIsland_TopLeft,
-        ];
-
-    public int MusicIslandPositionIndex
-    {
-        get => (int)App.Settings.Prop.MusicIslandPosition;
-        set
-        {
-            if (value < 0 || value > 5 || (int)App.Settings.Prop.MusicIslandPosition == value)
-                return;
-            App.Settings.Prop.MusicIslandPosition = (MusicIslandPosition)value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(MusicIslandPositionIndex));
-            Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile();
         }
     }
 

@@ -71,6 +71,8 @@ namespace Voidstrap.Integrations.Overlays
         private static int _destroyPending;
         private static IntPtr _destroyedHwnd;
         private static int _ensurePending;
+        private static int _discoveryPending;
+        private static long _trackingGeneration;
         private static int _consumerCount;
         private static Voidstrap.Platform.Linux.LinuxWindowInterop.RuntimeWindowWatch? _linuxWatch;
 
@@ -119,6 +121,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (_started)
                     return;
                 _started = true;
+                Interlocked.Increment(ref _trackingGeneration);
             }
 
             if (Voidstrap.Utility.Platform.IsWindows)
@@ -218,6 +221,7 @@ namespace Voidstrap.Integrations.Overlays
                     return;
                 }
                 _started = false;
+                Interlocked.Increment(ref _trackingGeneration);
             }
 
             var timer = _discoveryTimer;
@@ -291,23 +295,59 @@ namespace Voidstrap.Integrations.Overlays
 
             SetDiscoveryInterval(1000);
 
-            if (_hwnd != IntPtr.Zero && !(IsWindow(_hwnd) && IsWindowVisible(_hwnd)))
+            if (Interlocked.Exchange(ref _discoveryPending, 1) != 0)
+                return;
+            Dispatcher? dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+            {
+                Interlocked.Exchange(ref _discoveryPending, 0);
+                return;
+            }
+            IntPtr tracked = _hwnd;
+            long generation = Interlocked.Read(ref _trackingGeneration);
+            Task.Run(() => Discover(tracked, dispatcher, generation));
+        }
+
+        private static void Discover(IntPtr tracked, Dispatcher dispatcher, long generation)
+        {
+            IntPtr found = IntPtr.Zero;
+            uint pid = 0;
+            bool trackedVisible = false;
+            try
+            {
+                trackedVisible = tracked != IntPtr.Zero && IsWindow(tracked) && IsWindowVisible(tracked);
+                found = FindRobloxWindow(out pid);
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine("RobloxWindowTracker::Discover", "Error: " + ex.Message);
+            }
+            try
+            {
+                dispatcher.BeginInvoke(new Action(() => ApplyDiscovery(tracked, trackedVisible, found, pid, generation)));
+            }
+            catch (InvalidOperationException)
+            {
+                Interlocked.Exchange(ref _discoveryPending, 0);
+            }
+        }
+
+        private static void ApplyDiscovery(IntPtr tracked, bool trackedVisible, IntPtr found, uint pid, long generation)
+        {
+            Interlocked.Exchange(ref _discoveryPending, 0);
+            if (!_started || generation != Interlocked.Read(ref _trackingGeneration))
+                return;
+            if (!trackedVisible && _hwnd == tracked && _hwnd != IntPtr.Zero)
             {
                 ReleaseLocationHook();
                 _hwnd = IntPtr.Zero;
                 _pid = 0;
             }
-
-            IntPtr found = FindRobloxWindow(out uint pid);
-
             if (found == IntPtr.Zero)
             {
-                if (_hwnd != IntPtr.Zero)
-                {
-                    ReleaseLocationHook();
-                    _hwnd = IntPtr.Zero;
-                    _pid = 0;
-                }
+                ReleaseLocationHook();
+                _hwnd = IntPtr.Zero;
+                _pid = 0;
                 Publish();
                 return;
             }

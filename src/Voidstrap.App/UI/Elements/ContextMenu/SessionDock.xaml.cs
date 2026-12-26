@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -164,7 +164,6 @@ public partial class SessionDock : Window
     private bool _showingDockWindow;
     private Window? _popout;
     private IntPtr _popoutHandle;
-    private Window? _islandWindow;
     private long _bannerUniverse;
     private DateTime _friendsLoadedUtc = DateTime.MinValue;
     private bool _friendsRefreshing;
@@ -202,7 +201,6 @@ public partial class SessionDock : Window
         Loaded += OnDockLoaded;
         Closing += OnClosing;
         Closed += OnClosed;
-        LocationChanged += OnDockMoved;
         if (Voidstrap.Utility.Platform.IsWindows)
             DpiChanged += OnDockDpiChanged;
         Pill.SizeChanged += OnPillSizeChanged;
@@ -275,28 +273,28 @@ public partial class SessionDock : Window
         switch (command)
         {
             case "Previous track":
-                _ = SpotifyNowPlaying.SkipAsync(false);
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Previous);
                 return true;
             case "Play / pause":
-                _ = SpotifyNowPlaying.ToggleAsync();
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.PlayPause);
                 return true;
             case "Next track":
-                _ = SpotifyNowPlaying.SkipAsync(true);
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Next);
                 return true;
             case "Seek backward":
-                _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(-10));
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.SeekBackward, App.Settings.Prop.MusicIsland.SeekStep);
                 return true;
             case "Seek forward":
-                _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(10));
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.SeekForward, App.Settings.Prop.MusicIsland.SeekStep);
                 return true;
             case "Volume down":
-                _ = SpotifyNowPlaying.ChangeVolumeAsync(-0.05);
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.VolumeDown, App.Settings.Prop.MusicIsland.VolumeStep / 100.0);
                 return true;
             case "Volume up":
-                _ = SpotifyNowPlaying.ChangeVolumeAsync(0.05);
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.VolumeUp, App.Settings.Prop.MusicIsland.VolumeStep / 100.0);
                 return true;
             case "Mute":
-                _ = SpotifyNowPlaying.ToggleMuteAsync();
+                _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Mute);
                 return true;
             default:
                 return false;
@@ -321,34 +319,26 @@ public partial class SessionDock : Window
             case "Crosshair": RunQuickToggle("quick:crosshair"); break;
             case "Keystrokes": RunQuickToggle("quick:keystrokes"); break;
             case "Music island": RunQuickToggle("quick:music"); break;
-            case "Previous track": _ = SpotifyNowPlaying.SkipAsync(false); break;
-            case "Play / pause": _ = SpotifyNowPlaying.ToggleAsync(); break;
-            case "Next track": _ = SpotifyNowPlaying.SkipAsync(true); break;
-            case "Seek backward": _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(-10)); break;
-            case "Seek forward": _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(10)); break;
-            case "Volume down": _ = SpotifyNowPlaying.ChangeVolumeAsync(-0.05); break;
-            case "Volume up": _ = SpotifyNowPlaying.ChangeVolumeAsync(0.05); break;
-            case "Mute": _ = SpotifyNowPlaying.ToggleMuteAsync(); break;
+            case "Previous track": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Previous); break;
+            case "Play / pause": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.PlayPause); break;
+            case "Next track": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Next); break;
+            case "Seek backward": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.SeekBackward, App.Settings.Prop.MusicIsland.SeekStep); break;
+            case "Seek forward": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.SeekForward, App.Settings.Prop.MusicIsland.SeekStep); break;
+            case "Volume down": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.VolumeDown, App.Settings.Prop.MusicIsland.VolumeStep / 100.0); break;
+            case "Volume up": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.VolumeUp, App.Settings.Prop.MusicIsland.VolumeStep / 100.0); break;
+            case "Mute": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Mute); break;
             case "Expand / collapse island":
-                if (_nowPlaying != null)
-                    MorphIsland(!_islandExpanded);
+                MusicIslandOverlayWindow.ToggleExpanded();
                 break;
             case "Close / hide island":
-                if (Voidstrap.Utility.Platform.UsesLinuxHost)
-                    _islandWindow?.Hide();
-                else
-                    NowPlayingPopup.IsOpen = false;
+                MusicIslandOverlayWindow.HideForNow();
                 break;
         }
     }
 
     public bool IsOpen => _opened && !_closed;
 
-    private bool IsNowPlayingOpen => Voidstrap.Utility.Platform.UsesLinuxHost ? _islandWindow is { IsVisible: true } : NowPlayingPopup.IsOpen;
-
-    private Window IslandRenderHost => _islandWindow ?? this;
-
-    public bool ShowsNowPlaying => IsOpen && IsNowPlayingOpen;
+    public bool IsMusicPanelOpen => _panels.TryGetValue("music", out SessionPanelWindow? panel) && panel.IsRequested && !panel.IsClosed;
 
     // Set as soon as closing starts, showing or hiding a closing window throws
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -479,667 +469,7 @@ public partial class SessionDock : Window
             _ => action,
         };
 
-    // A dock button whose panel is open is filled with the accent colour, like a selected tab
-    private readonly DispatcherTimer _nowPlayingTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(2) };
-
-    private SpotifyDesktopTrack? _nowPlaying;
-
-    private string? _nowPlayingTitle;
-
-    private bool _nowPlayingPolling;
-
-    private readonly DispatcherTimer _islandClock = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) };
-
-    private bool _islandExpanded;
-
-    private bool _islandMeterStarted;
-
-    private const double IslandExpandedWidth = 372;
-
-    private const double IslandExpandedHeight = 172;
-
-    private const double IslandCompactHeight = 37;
-
-    private const double IslandExpandedRadius = 38;
-
-    private const double IslandStageWidth = 480;
-    private const double IslandStageHeight = 260;
-    private const double IslandGap = 8;
-    private Vector _islandDockTravel;
-
-    private static readonly Duration IslandMorph = new(TimeSpan.FromMilliseconds(560));
-
-    public void RefreshNowPlaying()
-    {
-        if (_closed)
-            return;
-        bool wanted = !Voidstrap.Utility.Platform.IsMacOS && _opened && App.Settings.Prop.SessionDockSpotify;
-        if (wanted && !_nowPlayingTimer.IsEnabled)
-        {
-            _nowPlayingTimer.Tick -= OnNowPlayingTick;
-            _nowPlayingTimer.Tick += OnNowPlayingTick;
-            _nowPlayingTimer.Start();
-            OnNowPlayingTick(null, EventArgs.Empty);
-        }
-        else if (!wanted && _nowPlayingTimer.IsEnabled)
-        {
-            _nowPlayingTimer.Stop();
-            _nowPlayingTimer.Tick -= OnNowPlayingTick;
-            _nowPlaying = null;
-        }
-        UpdateNowPlayingVisibility();
-    }
-
-    private async void OnNowPlayingTick(object? sender, EventArgs e) =>
-        await PortableOverlay.RunAsync(this, RefreshNowPlayingAsync);
-
-    private async Task RefreshNowPlayingAsync()
-    {
-        if (_nowPlayingPolling || _closed)
-            return;
-        _nowPlayingPolling = true;
-        SpotifyDesktopTrack? track = await SpotifyNowPlaying.ReadAsync(_nowPlayingTitle);
-        _nowPlayingPolling = false;
-        if (_closed || !_nowPlayingTimer.IsEnabled)
-            return;
-        _nowPlaying = track;
-        bool trackChanged = false;
-        if (_nowPlaying != null)
-        {
-            trackChanged = _nowPlaying.Title != _nowPlayingTitle || _nowPlaying.Artist != NowPlayingArtist.Text;
-            if (_nowPlaying.Title != _nowPlayingTitle)
-            {
-                NowPlayingCover.Source = null;
-                NowPlayingCoverLarge.Source = null;
-            }
-            _nowPlayingTitle = _nowPlaying.Title;
-            SetText(NowPlayingTitle, _nowPlaying.Title);
-            SetText(NowPlayingArtist, _nowPlaying.Artist);
-            NowPlayingArtist.Visibility = _nowPlaying.Artist.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-            SetText(IslandTitle, _nowPlaying.Title);
-            SetText(IslandArtist, _nowPlaying.Artist);
-            if (_nowPlaying.Cover != null)
-            {
-                System.Windows.Media.Imaging.BitmapSource? cover = LoadNowPlayingCover(_nowPlaying.Cover);
-                NowPlayingCover.Source = cover;
-                NowPlayingCoverLarge.Source = cover;
-            }
-        }
-        bool wasOpen = IsNowPlayingOpen;
-        UpdateNowPlayingVisibility();
-        if (_nowPlaying != null && IsNowPlayingOpen)
-        {
-            ApplyIslandPlayState();
-            if (trackChanged && wasOpen && !_islandExpanded)
-            {
-                double compactWidth = CompactIslandWidth();
-                AnimateIsland(NowPlayingIsland, WidthProperty, compactWidth);
-                Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
-                UpdateLinuxIslandInputShape(compactWidth);
-            }
-            UpdateIslandClock();
-        }
-    }
-
-    private double CompactIslandWidth()
-    {
-        IslandCompact.Measure(new Size(double.PositiveInfinity, IslandCompactHeight));
-        return Math.Ceiling(IslandCompact.DesiredSize.Width);
-    }
-
-    private static void AnimateIsland(IAnimatable element, DependencyProperty property, double to)
-    {
-        DoubleAnimation animation = new(to, IslandMorph) { EasingFunction = new Voidstrap.UI.SpringEase() };
-        element.BeginAnimation(property, animation, HandoffBehavior.SnapshotAndReplace);
-    }
-
-    private static void FadeIsland(UIElement element, double to, int milliseconds, int delay)
-    {
-        DoubleAnimation animation = new(to, new Duration(TimeSpan.FromMilliseconds(milliseconds)))
-        {
-            BeginTime = TimeSpan.FromMilliseconds(delay),
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-        };
-        element.BeginAnimation(OpacityProperty, animation, HandoffBehavior.SnapshotAndReplace);
-    }
-
-    private void MorphIsland(bool expand)
-    {
-        if (_closed)
-            return;
-        _islandExpanded = expand;
-        RefreshDeckVisibility();
-        if (expand)
-            SizeIslandHoverArea();
-        IslandHoverArea.Visibility = expand ? Visibility.Visible : Visibility.Collapsed;
-        MoveIslandToDeck(animate: !DockReducedMotion);
-        double width = expand ? IslandExpandedWidth : CompactIslandWidth();
-        double height = expand ? IslandExpandedHeight : IslandCompactHeight;
-        double radius = expand ? IslandExpandedRadius : IslandCompactHeight / 2;
-        AnimateIsland(NowPlayingIsland, WidthProperty, width);
-        AnimateIsland(NowPlayingIsland, HeightProperty, height);
-        AnimateIsland(IslandShape, System.Windows.Shapes.Rectangle.RadiusXProperty, radius);
-        AnimateIsland(IslandShape, System.Windows.Shapes.Rectangle.RadiusYProperty, radius);
-        Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
-        UpdateLinuxIslandInputShape(expand ? null : width);
-        if (expand)
-        {
-            IslandExpanded.Visibility = Visibility.Visible;
-            IslandCompact.IsHitTestVisible = false;
-            FadeIsland(IslandCompact, 0, 120, 0);
-            FadeIsland(IslandExpanded, 1, 220, 120);
-            UpdateIslandClock();
-            _islandClock.Tick -= OnIslandClockTick;
-            _islandClock.Tick += OnIslandClockTick;
-            _islandClock.Start();
-        }
-        else
-        {
-            IslandCompact.IsHitTestVisible = true;
-            FadeIsland(IslandExpanded, 0, 120, 0);
-            FadeIsland(IslandCompact, 1, 200, 140);
-            _islandClock.Stop();
-            _islandClock.Tick -= OnIslandClockTick;
-            if (_nowPlaying is { Playing: false })
-                OnNowPlayingTick(null, EventArgs.Empty);
-        }
-    }
-
-    private void ResetIsland()
-    {
-        _islandExpanded = false;
-        RefreshDeckVisibility();
-        IslandHoverArea.Visibility = Visibility.Collapsed;
-        MoveIslandToDeck(animate: false);
-        _islandClock.Stop();
-        _islandClock.Tick -= OnIslandClockTick;
-        if (_robuxTimer != null)
-        {
-            _robuxTimer.Stop();
-            _robuxTimer.Tick -= OnRobuxTimerTick;
-            _robuxTimer = null;
-        }
-        NowPlayingIsland.BeginAnimation(WidthProperty, null);
-        NowPlayingIsland.BeginAnimation(HeightProperty, null);
-        IslandShape.BeginAnimation(System.Windows.Shapes.Rectangle.RadiusXProperty, null);
-        IslandShape.BeginAnimation(System.Windows.Shapes.Rectangle.RadiusYProperty, null);
-        IslandCompact.BeginAnimation(OpacityProperty, null);
-        IslandExpanded.BeginAnimation(OpacityProperty, null);
-        NowPlayingIsland.Height = IslandCompactHeight;
-        IslandShape.RadiusX = IslandCompactHeight / 2;
-        IslandShape.RadiusY = IslandCompactHeight / 2;
-        IslandCompact.Opacity = 1;
-        IslandCompact.IsHitTestVisible = true;
-        IslandExpanded.Opacity = 0;
-        IslandExpanded.Visibility = Visibility.Collapsed;
-        _islandPressAt = null;
-        _islandDragging = false;
-        IslandPull.BeginAnimation(TranslateTransform.XProperty, null);
-        IslandPull.BeginAnimation(TranslateTransform.YProperty, null);
-        IslandPull.X = 0;
-        IslandPull.Y = 0;
-        if (_islandMeterStarted && IslandStage.Resources["IslandMeter"] is Storyboard meter)
-            meter.Stop(IslandStage);
-        _islandMeterStarted = false;
-        UpdateLinuxIslandInputShape();
-    }
-
-    private void IslandAppear()
-    {
-        ResetIsland();
-        double compactWidth = CompactIslandWidth();
-        NowPlayingIsland.Width = compactWidth;
-        IslandScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.6, 1, IslandMorph) { EasingFunction = new Voidstrap.UI.SpringEase() });
-        IslandScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.6, 1, IslandMorph) { EasingFunction = new Voidstrap.UI.SpringEase() });
-        NowPlayingIsland.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(180))));
-        Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
-        ApplyIslandPlayState();
-        UpdateLinuxIslandInputShape(compactWidth);
-    }
-
-    private void ApplyIslandPlayState()
-    {
-        bool playing = _nowPlaying?.Playing == true;
-        IslandToggleGlyph.Text = playing ? "\uE769" : "\uE768";
-        if (IslandStage.Resources["IslandMeter"] is not Storyboard meter)
-            return;
-        if (!_islandMeterStarted)
-        {
-            meter.Begin(IslandStage, true);
-            _islandMeterStarted = true;
-        }
-        if (playing)
-            meter.Resume(IslandStage);
-        else
-            meter.Pause(IslandStage);
-    }
-
-    private void OnIslandClockTick(object? sender, EventArgs e) => UpdateIslandClock();
-
-    private void UpdateIslandClock()
-    {
-        if (_nowPlaying == null)
-            return;
-        TimeSpan duration = _nowPlaying.Duration;
-        TimeSpan position = _nowPlaying.PositionNow;
-        IslandElapsed.Text = FormatIslandTime(position);
-        IslandRemaining.Text = duration > TimeSpan.Zero ? FormatIslandTime(duration) : string.Empty;
-        IslandProgress.ScaleX = duration > TimeSpan.Zero ? Math.Clamp(position.TotalMilliseconds / duration.TotalMilliseconds, 0, 1) : 0;
-    }
-
-    private static string FormatIslandTime(TimeSpan time) =>
-        time.TotalHours >= 1
-            ? ((int)time.TotalHours).ToString(CultureInfo.InvariantCulture) + ":" + time.Minutes.ToString("00", CultureInfo.InvariantCulture) + ":" + time.Seconds.ToString("00", CultureInfo.InvariantCulture)
-            : ((int)time.TotalMinutes).ToString(CultureInfo.InvariantCulture) + ":" + time.Seconds.ToString("00", CultureInfo.InvariantCulture);
-
-    private void NowPlayingIsland_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
-    {
-        if (!_islandExpanded && _nowPlaying != null)
-            MorphIsland(true);
-    }
-
-    private void IslandStage_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
-    {
-        if (_islandExpanded && !_islandDragging)
-            MorphIsland(false);
-    }
-
-    private async void IslandTransport_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
-    {
-        if (_closed || sender is not FrameworkElement { Tag: string action })
-            return;
-        e.Handled = true;
-        Task work = action switch
-        {
-            "previous" => SpotifyNowPlaying.SkipAsync(false),
-            "next" => SpotifyNowPlaying.SkipAsync(true),
-            _ => SpotifyNowPlaying.ToggleAsync(),
-        };
-        if (action == "toggle" && _nowPlaying != null)
-        {
-            _nowPlaying = _nowPlaying with { Playing = !_nowPlaying.Playing, Position = _nowPlaying.PositionNow, SampledAt = DateTime.UtcNow };
-            ApplyIslandPlayState();
-        }
-        await work;
-        await Task.Delay(350);
-        if (!_closed)
-            OnNowPlayingTick(null, EventArgs.Empty);
-    }
-
-    private void OnDockMoved(object? sender, EventArgs e)
-    {
-        if (IsNowPlayingOpen)
-            UpdateNowPlayingVisibility(reposition: true);
-    }
-
     private void OnDockDpiChanged(object? sender, DpiChangedEventArgs e) => QueueFitWidth();
-
-    private void DeckHost_SizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        if (IsNowPlayingOpen)
-            UpdateNowPlayingVisibility(reposition: true);
-    }
-
-    private void UpdateNowPlayingVisibility(bool reposition = false)
-    {
-        bool busy = _deckJoinDialog != null || PopoutOpen || _panels.Values.Any(static panel => panel.IsRequested);
-        bool show = !Voidstrap.Utility.Platform.IsMacOS && _opened && !_closed && !_deckOpening && _nowPlaying != null && !busy && App.Settings.Prop.SessionDockSpotify;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            UpdateLinuxNowPlayingVisibility(show, reposition);
-            return;
-        }
-        if (show)
-        {
-            NowPlayingPopup.CustomPopupPlacementCallback ??= PlaceNowPlaying;
-            if (!NowPlayingPopup.IsOpen)
-            {
-                AlignIslandToDock();
-                NowPlayingPopup.IsOpen = true;
-                IslandAppear();
-            }
-            else if (reposition)
-            {
-                AlignIslandToDock();
-                NowPlayingPopup.HorizontalOffset = NowPlayingPopup.HorizontalOffset == 0 ? 0.01 : 0;
-            }
-        }
-        else
-        {
-            if (NowPlayingPopup.IsOpen)
-                ResetIsland();
-            NowPlayingPopup.IsOpen = false;
-        }
-    }
-
-    private Window EnsureLinuxIslandWindow()
-    {
-        if (_islandWindow != null)
-            return _islandWindow;
-
-        NowPlayingPopup.IsOpen = false;
-        if (ReferenceEquals(NowPlayingPopup.Child, IslandStage))
-            NowPlayingPopup.Child = null;
-
-        NameScope islandScope = new();
-        NameScope.SetNameScope(IslandStage, islandScope);
-        islandScope.RegisterName(nameof(MeterBar0), MeterBar0);
-        islandScope.RegisterName(nameof(MeterBar1), MeterBar1);
-        islandScope.RegisterName(nameof(MeterBar2), MeterBar2);
-        islandScope.RegisterName(nameof(MeterBar3), MeterBar3);
-        islandScope.RegisterName(nameof(MeterBar4), MeterBar4);
-        islandScope.RegisterName(nameof(MeterBar5), MeterBar5);
-        islandScope.RegisterName(nameof(LargeMeterBar0), LargeMeterBar0);
-        islandScope.RegisterName(nameof(LargeMeterBar1), LargeMeterBar1);
-        islandScope.RegisterName(nameof(LargeMeterBar2), LargeMeterBar2);
-        islandScope.RegisterName(nameof(LargeMeterBar3), LargeMeterBar3);
-        islandScope.RegisterName(nameof(LargeMeterBar4), LargeMeterBar4);
-        islandScope.RegisterName(nameof(LargeMeterBar5), LargeMeterBar5);
-
-        Window window = new()
-        {
-            Title = "Voidstrap Now Playing",
-            WindowStyle = WindowStyle.None,
-            AllowsTransparency = true,
-            Background = Brushes.Transparent,
-            ResizeMode = ResizeMode.NoResize,
-            ShowInTaskbar = false,
-            ShowActivated = false,
-            Topmost = true,
-            WindowStartupLocation = WindowStartupLocation.Manual,
-            UseLayoutRounding = true,
-            FontFamily = FontFamily,
-            Content = IslandStage,
-        };
-        PortableOverlay.Prepare(window);
-        window.PreviewKeyDown += OnDockKey;
-        window.MouseLeave += LinuxIslandWindow_MouseLeave;
-        window.Loaded += OnLinuxIslandLoaded;
-        _islandWindow = window;
-        return window;
-    }
-
-    private void UpdateLinuxNowPlayingVisibility(bool show, bool reposition)
-    {
-        if (show)
-        {
-            Window window = EnsureLinuxIslandWindow();
-            if (!window.IsVisible)
-            {
-                AlignIslandToDock();
-                PlaceLinuxIslandWindow(window);
-                IslandAppear();
-                UpdateLinuxIslandInputShape();
-                RaiseDockWindow(window);
-            }
-            else if (reposition)
-            {
-                AlignIslandToDock();
-                PlaceLinuxIslandWindow(window);
-                UpdateLinuxIslandInputShape();
-            }
-        }
-        else if (_islandWindow is { IsVisible: true } window)
-        {
-            ResetIsland();
-            window.Hide();
-        }
-    }
-
-    private void PlaceLinuxIslandWindow(Window window)
-    {
-        double stageWidth = IslandStage.Width > 0 ? IslandStage.Width : IslandStageWidth;
-        double stageHeight = IslandStage.Height > 0 ? IslandStage.Height : IslandStageHeight;
-        double targetWidth = DeckHost.ActualWidth > 0 ? DeckHost.ActualWidth : (ActualWidth > 0 ? ActualWidth : Width);
-        double targetHeight = DeckHost.ActualHeight;
-        Point deckOrigin = DeckHost.IsDescendantOf(this)
-            ? DeckHost.TransformToAncestor(this).Transform(new Point(0, 0))
-            : new Point(0, 0);
-
-        double dockLeft = Left;
-        double dockTop = Top;
-        if (Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(
-                PortableOverlay.Handle(this), out int nativeLeft, out int nativeTop, out _, out _))
-        {
-            dockLeft = nativeLeft;
-            dockTop = nativeTop;
-        }
-
-        CustomPopupPlacement[] placements = PlaceNowPlaying(new Size(stageWidth, stageHeight), new Size(targetWidth, targetHeight), default);
-        Point relative = placements.Length > 0 ? placements[0].Point : default;
-        double left = dockLeft + deckOrigin.X + relative.X;
-        double top = dockTop + deckOrigin.Y + relative.Y;
-
-        double screenWidth = SystemParameters.VirtualScreenWidth;
-        double screenHeight = SystemParameters.VirtualScreenHeight;
-        if (screenWidth > 0 && screenHeight > 0)
-        {
-            double minLeft = SystemParameters.VirtualScreenLeft;
-            double minTop = SystemParameters.VirtualScreenTop;
-            left = Math.Clamp(left, minLeft, Math.Max(minLeft, minLeft + screenWidth - stageWidth));
-            top = Math.Clamp(top, minTop, Math.Max(minTop, minTop + screenHeight - stageHeight));
-        }
-
-        PortableOverlay.Place(window, left, top, stageWidth, stageHeight);
-        nint handle = PortableOverlay.Handle(window);
-        if (handle != 0)
-            Voidstrap.Platform.Linux.LinuxWindowInterop.TryClearShape(handle);
-    }
-
-    private void OnLinuxIslandLoaded(object sender, RoutedEventArgs e)
-    {
-        if (_closed || !Voidstrap.Utility.Platform.UsesLinuxHost)
-            return;
-        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
-        {
-            if (_closed || _islandWindow is not { IsVisible: true } window)
-                return;
-            nint handle = PortableOverlay.Handle(window);
-            if (handle != 0)
-                Voidstrap.Platform.Linux.LinuxWindowInterop.TryClearShape(handle);
-            UpdateLinuxIslandInputShape();
-        }));
-    }
-
-    private void LinuxIslandWindow_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
-    {
-        if (_islandExpanded && !_islandDragging)
-            MorphIsland(false);
-    }
-
-    private void UpdateLinuxIslandInputShape(double? compactWidthOverride = null)
-    {
-        if (_closed || !Voidstrap.Utility.Platform.UsesLinuxHost || _islandWindow is not { IsVisible: true } window)
-            return;
-        nint handle = PortableOverlay.Handle(window);
-        if (handle == 0)
-            return;
-        if (_islandExpanded || _islandDragging)
-        {
-            Voidstrap.Platform.Linux.LinuxWindowInterop.TryResetInputShape(handle);
-            return;
-        }
-
-        OverlayDockSide side = VisualSide;
-        bool sideways = side != OverlayDockSide.None;
-        double depth = sideways ? DeckHost.ActualWidth : DeckHost.ActualHeight;
-        double stageWidth = IslandStage.Width > 0 ? IslandStage.Width : IslandStageWidth;
-        double stageHeight = IslandStage.Height > 0 ? IslandStage.Height : IslandStageHeight;
-        double pillWidth = compactWidthOverride
-            ?? (!double.IsNaN(NowPlayingIsland.Width) && NowPlayingIsland.Width > 0 ? NowPlayingIsland.Width : CompactIslandWidth());
-        double pillHeight = IslandCompactHeight;
-        double margin = IslandDragRoom + depth;
-        double x = side switch
-        {
-            OverlayDockSide.Left => margin,
-            OverlayDockSide.Right => stageWidth - margin - pillWidth,
-            _ => (stageWidth - pillWidth) / 2,
-        };
-        double y = sideways
-            ? (stageHeight - pillHeight) / 2
-            : (_appliedTopEdge ? margin : stageHeight - margin - pillHeight);
-
-        const int pad = 2;
-        int maxWidth = Math.Max(1, (int)Math.Ceiling(stageWidth));
-        int maxHeight = Math.Max(1, (int)Math.Ceiling(stageHeight));
-        int ix = Math.Clamp((int)Math.Floor(x) - pad, 0, maxWidth - 1);
-        int iy = Math.Clamp((int)Math.Floor(y) - pad, 0, maxHeight - 1);
-        int iw = Math.Clamp((int)Math.Ceiling(pillWidth) + pad * 2, 1, maxWidth - ix);
-        int ih = Math.Clamp((int)Math.Ceiling(pillHeight) + pad * 2, 1, maxHeight - iy);
-        Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetInputRectangles(handle, [(ix, iy, iw, ih)]);
-    }
-
-    private void AlignIslandToDock()
-    {
-        OverlayDockSide side = VisualSide;
-        bool sideways = side != OverlayDockSide.None;
-        double depth = sideways ? DeckHost.ActualWidth : DeckHost.ActualHeight;
-        Vector travel = DockEdgeDirection * depth;
-        HorizontalAlignment horizontal = side switch
-        {
-            OverlayDockSide.Left => HorizontalAlignment.Left,
-            OverlayDockSide.Right => HorizontalAlignment.Right,
-            _ => HorizontalAlignment.Center
-        };
-        VerticalAlignment vertical = sideways ? VerticalAlignment.Center : _appliedTopEdge ? VerticalAlignment.Top : VerticalAlignment.Bottom;
-        IslandStage.Width = IslandStageWidth + (sideways ? depth : 0);
-        IslandStage.Height = IslandStageHeight + (sideways ? 0 : depth);
-        NowPlayingIsland.HorizontalAlignment = IslandHoverArea.HorizontalAlignment = horizontal;
-        NowPlayingIsland.VerticalAlignment = IslandHoverArea.VerticalAlignment = vertical;
-        NowPlayingIsland.Margin = IslandEdgeMargin(IslandDragRoom + depth);
-        NowPlayingIsland.RenderTransformOrigin = new Point(0.5 + DockEdgeDirection.X / 2, 0.5 + DockEdgeDirection.Y / 2);
-        IslandHoverArea.Margin = IslandEdgeMargin(IslandDragRoom);
-        if (_islandDockTravel == travel)
-            return;
-        _islandDockTravel = travel;
-        MoveIslandToDeck(animate: false);
-        if (_islandExpanded)
-            SizeIslandHoverArea();
-    }
-
-    private Thickness IslandEdgeMargin(double margin) => VisualSide switch
-    {
-        OverlayDockSide.Left => new Thickness(margin, 0, 0, 0),
-        OverlayDockSide.Right => new Thickness(0, 0, margin, 0),
-        _ => _appliedTopEdge ? new Thickness(0, margin, 0, 0) : new Thickness(0, 0, 0, margin)
-    };
-
-    private void SizeIslandHoverArea()
-    {
-        IslandHoverArea.Width = Math.Max(IslandExpandedWidth, CompactIslandWidth() + Math.Abs(_islandDockTravel.X));
-        IslandHoverArea.Height = Math.Max(IslandExpandedHeight, IslandCompactHeight + Math.Abs(_islandDockTravel.Y));
-    }
-
-    private void MoveIslandToDeck(bool animate)
-    {
-        Vector target = _islandExpanded ? _islandDockTravel : default;
-        if (animate)
-        {
-            IslandDockOffset.BeginAnimation(TranslateTransform.XProperty, DeckAnimation(IslandDockOffset.X, target.X, IslandMorph.TimeSpan, EasingMode.EaseInOut));
-            IslandDockOffset.BeginAnimation(TranslateTransform.YProperty, DeckAnimation(IslandDockOffset.Y, target.Y, IslandMorph.TimeSpan, EasingMode.EaseInOut));
-            Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
-            return;
-        }
-        IslandDockOffset.BeginAnimation(TranslateTransform.XProperty, null);
-        IslandDockOffset.BeginAnimation(TranslateTransform.YProperty, null);
-        IslandDockOffset.X = target.X;
-        IslandDockOffset.Y = target.Y;
-    }
-
-    private CustomPopupPlacement[] PlaceNowPlaying(Size popupSize, Size targetSize, Point offset)
-    {
-        if (VisualSide != OverlayDockSide.None)
-        {
-            double x = VisualSide == OverlayDockSide.Left
-                ? IslandGap - IslandDragRoom
-                : targetSize.Width - popupSize.Width + IslandDragRoom - IslandGap;
-            return [new CustomPopupPlacement(new Point(x, (targetSize.Height - popupSize.Height) / 2), PopupPrimaryAxis.None)];
-        }
-        double y = _appliedTopEdge
-            ? IslandGap - IslandDragRoom
-            : targetSize.Height - popupSize.Height + IslandDragRoom - IslandGap;
-        return [new CustomPopupPlacement(new Point((targetSize.Width - popupSize.Width) / 2, y), PopupPrimaryAxis.None)];
-    }
-
-    private const double IslandDragRoom = 28;
-
-    private const double IslandDragReach = 22;
-
-    private const double IslandDragThreshold = 3;
-
-    private Point? _islandPressAt;
-
-    private bool _islandDragging;
-
-    private static double RubberBand(double offset, double reach) =>
-        Math.Sign(offset) * reach * (1 - 1 / (Math.Abs(offset) * 0.55 / reach + 1));
-
-    private void NowPlayingIsland_PreviewMouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
-    {
-        _islandPressAt = e.GetPosition(IslandStage);
-        _islandDragging = false;
-        AnimateIsland(IslandScale, ScaleTransform.ScaleXProperty, 0.97);
-        AnimateIsland(IslandScale, ScaleTransform.ScaleYProperty, 0.97);
-    }
-
-    private void NowPlayingIsland_PreviewMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
-    {
-        if (_islandPressAt is not Point start || e.LeftButton != System.Windows.Input.MouseButtonState.Pressed)
-            return;
-        Vector delta = e.GetPosition(IslandStage) - start;
-        if (!_islandDragging)
-        {
-            if (Math.Abs(delta.X) < IslandDragThreshold && Math.Abs(delta.Y) < IslandDragThreshold)
-                return;
-            _islandDragging = true;
-            UpdateLinuxIslandInputShape();
-            NowPlayingIsland.CaptureMouse();
-        }
-        IslandPull.BeginAnimation(TranslateTransform.XProperty, null);
-        IslandPull.BeginAnimation(TranslateTransform.YProperty, null);
-        IslandPull.X = RubberBand(delta.X, IslandDragReach);
-        IslandPull.Y = RubberBand(delta.Y, IslandDragReach);
-        double stretch = 1 + Math.Min(0.06, (Math.Abs(IslandPull.X) + Math.Abs(IslandPull.Y)) / 400);
-        IslandScale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
-        IslandScale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
-        IslandScale.ScaleX = stretch;
-        IslandScale.ScaleY = stretch;
-        e.Handled = true;
-    }
-
-    private void NowPlayingIsland_PreviewMouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
-    {
-        bool dragged = _islandDragging;
-        ReleaseIsland();
-        if (dragged)
-            e.Handled = true;
-    }
-
-    private void NowPlayingIsland_LostMouseCapture(object sender, System.Windows.Input.MouseEventArgs e)
-    {
-        if (_islandDragging)
-            ReleaseIsland();
-    }
-
-    private void ReleaseIsland()
-    {
-        bool dragging = _islandDragging;
-        _islandPressAt = null;
-        _islandDragging = false;
-        if (dragging && NowPlayingIsland.IsMouseCaptured)
-            NowPlayingIsland.ReleaseMouseCapture();
-        AnimateIsland(IslandPull, TranslateTransform.XProperty, 0);
-        AnimateIsland(IslandPull, TranslateTransform.YProperty, 0);
-        AnimateIsland(IslandScale, ScaleTransform.ScaleXProperty, 1);
-        AnimateIsland(IslandScale, ScaleTransform.ScaleYProperty, 1);
-        Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
-        if (dragging && !IslandStage.IsMouseOver && _islandExpanded)
-            MorphIsland(false);
-        else
-            UpdateLinuxIslandInputShape();
-    }
-
-    internal static System.Windows.Media.Imaging.BitmapSource? LoadNowPlayingCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 120);
 
     private void UseImmediateDockFeedback()
     {
@@ -1172,7 +502,6 @@ public partial class SessionDock : Window
     {
         if (_closed)
             return;
-        UpdateNowPlayingVisibility();
         foreach (object child in ActionButtons.Children)
         {
             if (child is not Wpf.Ui.Controls.Button { Tag: string action } button)
@@ -1324,7 +653,6 @@ public partial class SessionDock : Window
         _deckOpening = false;
         SetDeckVisibility(false, animate && IsVisible);
         _deckJoinDialog?.Close();
-        RefreshNowPlaying();
         bool returnFocus = RobloxWindowTracker.IsRobloxForeground();
         _focusLoss?.Stop();
         _popoutOnSettle = false;
@@ -1550,7 +878,6 @@ public partial class SessionDock : Window
         _deckOpening = true;
         _opened = true;
         UpdateClipperVisibility();
-        RefreshNowPlaying();
         UpdateReadout();
         _showingDockWindow = true;
         try
@@ -1660,7 +987,6 @@ public partial class SessionDock : Window
         {
             _anchor?.Refresh();
             ApplyLinuxDockShape();
-            UpdateNowPlayingVisibility(reposition: true);
             if (PopoutOpen)
                 PlacePopout();
             if (_dimmer != null)
@@ -1771,7 +1097,6 @@ public partial class SessionDock : Window
         _deckOpening = false;
         RefreshDeckVisibility();
         RaiseAboveDimmer();
-        UpdateNowPlayingVisibility();
     }
 
     public void Preload()
@@ -2165,8 +1490,6 @@ public partial class SessionDock : Window
         _dimmer?.Place(bounds);
         if (PopoutOpen)
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(PlacePopout));
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && IsNowPlayingOpen)
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => UpdateNowPlayingVisibility(reposition: true)));
     }
 
     private bool _dimmerFrameHooked;
@@ -2188,10 +1511,7 @@ public partial class SessionDock : Window
 
     private void RaiseAboveDimmer(Window? active = null)
     {
-        if (Voidstrap.Utility.Platform.UsesLinuxHost || !NowPlayingPopup.IsOpen)
-            RaiseDockWindow(this);
-        if (_islandWindow is { IsVisible: true })
-            RaiseDockWindow(_islandWindow);
+        RaiseDockWindow(this);
         foreach (SessionPanelWindow panel in _panels.Values)
             if (!ReferenceEquals(panel, active))
                 RaiseDockWindow(panel);
@@ -2796,7 +2116,6 @@ public partial class SessionDock : Window
                 StartPopoutSlide();
             PlacePopout();
         }
-        UpdateNowPlayingVisibility();
         RaiseAboveDimmer(_popout);
         if (_popoutView == PopoutView.Profile)
         {
@@ -3273,7 +2592,6 @@ public partial class SessionDock : Window
         RobuxChevron.Text = "\uE70E";
         if (_popout is { IsVisible: true } popout)
             popout.Hide();
-        UpdateNowPlayingVisibility();
     }
 
     private void OnPopoutPointerDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -3641,13 +2959,8 @@ public partial class SessionDock : Window
         _closed = true;
         _opened = false;
         Closing -= OnClosing;
-        LocationChanged -= OnDockMoved;
         if (Voidstrap.Utility.Platform.IsWindows)
             DpiChanged -= OnDockDpiChanged;
-        _nowPlayingTimer.Stop();
-        _nowPlayingTimer.Tick -= OnNowPlayingTick;
-        _islandClock.Stop();
-        _islandClock.Tick -= OnIslandClockTick;
         if (_robuxTimer != null)
         {
             _robuxTimer.Stop();
@@ -3658,21 +2971,6 @@ public partial class SessionDock : Window
         {
             _popoutSlide.Stop();
             _popoutSlide.Tick -= OnPopoutSlideTick;
-        }
-        NowPlayingPopup.IsOpen = false;
-        if (_islandWindow != null)
-        {
-            PortableOverlay.Release(_islandWindow);
-            _islandWindow.PreviewKeyDown -= OnDockKey;
-            _islandWindow.MouseLeave -= LinuxIslandWindow_MouseLeave;
-            _islandWindow.Loaded -= OnLinuxIslandLoaded;
-            _islandWindow.Content = null;
-            try
-            {
-                _islandWindow.Close();
-            }
-            catch (InvalidOperationException) { }
-            _islandWindow = null;
         }
         ClipperService.StateChanged -= OnClipperStateChanged;
         RobloxWindowTracker.Changed -= OnTrackerChanged;

@@ -1,4 +1,4 @@
-﻿<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.OverlaysPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels" xmlns:pages="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:conv="clr-namespace:Voidstrap.Converters" xmlns:converters="clr-namespace:Voidstrap.UI.Converters" xmlns:settings="clr-namespace:Voidstrap.UI.ViewModels.Settings" xmlns:platform="clr-namespace:Voidstrap.UI" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Title="OverlaysPage" ui:Breadcrumb.Header="{resources:Loc Ui_Mods_Overlays}" Scrollable="True">
+<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.OverlaysPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels" xmlns:pages="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:conv="clr-namespace:Voidstrap.Converters" xmlns:converters="clr-namespace:Voidstrap.UI.Converters" xmlns:settings="clr-namespace:Voidstrap.UI.ViewModels.Settings" xmlns:platform="clr-namespace:Voidstrap.UI" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Title="OverlaysPage" ui:Breadcrumb.Header="{resources:Loc Ui_Mods_Overlays}" Scrollable="True">
   <FrameworkElement.Resources>
     <ResourceDictionary>
       <conv:EnumToVisibilityConverter x:Key="EnumToVisibilityConverter" />
@@ -38,12 +38,6 @@
             <Button Padding="14,7" VerticalAlignment="Center" Click="OpenKeybindings_Click"
                     Content="{resources:Loc Ui_Keybindings_Open}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockSpotify_Title}" Description="{resources:Loc Ui_Mods_SessionDockSpotify_Description}" IsEnabled="{Binding SessionDockEnabled}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
-            <ui:ToggleSwitch IsChecked="{Binding SessionDockSpotify, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Title}" Description="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Description}" IsEnabled="{Binding SessionDockEnabled}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
-            <ui:ToggleSwitch IsChecked="{Binding AllowMusicIslandShortcutsOutsideGame, Mode=TwoWay}" />
-          </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockSounds}" IsEnabled="{Binding SessionDockEnabled}">
             <ui:ToggleSwitch AutomationProperties.Name="{resources:Loc Ui_Mods_SessionDockSounds}" IsChecked="{Binding SoundsEnabled, Source={x:Static settings:SessionDockSettingsViewModel.Instance}, Mode=TwoWay}" />
           </controls:OptionControl>
@@ -72,35 +66,15 @@
           <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_Title}" Description="{resources:Loc Ui_Mods_SessionDockShortcut_Description}" IsEnabled="{Binding SessionDockEnabled}">
             <ui:ToggleSwitch IsChecked="{Binding DockToggleKeystrokes, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_MusicIsland_Title}" Description="{resources:Loc Ui_Mods_SessionDockShortcut_Description}" IsEnabled="{Binding SessionDockEnabled}">
+          <controls:OptionControl Header="{resources:Loc Ui_MusicIsland_QuickToggle}" Description="{resources:Loc Ui_Mods_SessionDockShortcut_Description}" IsEnabled="{Binding SessionDockEnabled}">
             <ui:ToggleSwitch IsChecked="{Binding DockToggleMusicIsland, Mode=TwoWay}" />
           </controls:OptionControl>
         </StackPanel>
       </ui:CardExpander>
 
-      <ui:CardExpander Icon="MusicNote224" Margin="0,8,0,0" IsExpanded="{Binding MusicIslandOverlay, Mode=OneWay}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
-        <HeaderedContentControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center">
-              <TextBlock FontSize="14" Text="{resources:Loc Ui_MusicIsland_Title}" />
-              <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Text="{resources:Loc Ui_MusicIsland_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </StackPanel>
-            <ui:ToggleSwitch Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" IsChecked="{Binding MusicIslandOverlay, Mode=TwoWay}" />
-          </Grid>
-        </HeaderedContentControl.Header>
-        <StackPanel>
-        <controls:OptionControl Margin="0,-8,0,0" Header="{resources:Loc Ui_MusicIsland_Position}" IsEnabled="{Binding MusicIslandOverlay}">
-          <ComboBox Width="200" ItemsSource="{Binding MusicIslandPositions}" SelectedIndex="{Binding MusicIslandPositionIndex, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="{resources:Loc Ui_MusicIsland_Interactive}" Description="{resources:Loc Ui_MusicIsland_InteractiveDescription}" IsEnabled="{Binding MusicIslandOverlay}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
-          <ui:ToggleSwitch IsChecked="{Binding MusicIslandInteractive, Mode=TwoWay}" />
-        </controls:OptionControl>
-        </StackPanel>
-      </ui:CardExpander>
+      <controls:OptionControl Margin="0,8,0,0" Header="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Title}" Description="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
+        <ui:ToggleSwitch IsChecked="{Binding AllowMusicIslandShortcutsOutsideGame, Mode=TwoWay}" />
+      </controls:OptionControl>
 
       <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/overlays/#notifications" Header="{resources:Loc Ui_Mods_ScreenshotNotify_Title}" Description="{resources:Loc Ui_Mods_ScreenshotNotify_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
         <ui:ToggleSwitch IsChecked="{Binding ScreenshotNotifications, Mode=TwoWay}" />

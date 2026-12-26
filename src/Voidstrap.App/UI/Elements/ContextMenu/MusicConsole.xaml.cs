@@ -45,8 +45,6 @@ public partial class MusicPlayer : WpfUiWindow
         SpotifyTab.ShowTopBarOption = false;
         SpotifyTab.IsVisibleChanged += SpotifyTab_IsVisibleChanged;
         SpotifyTab.Failed += SpotifyTab_Failed;
-        if (SpotifyEngine.IsSupported)
-            SpotifyEngine.Prewarm();
     }
 
     private async void SpotifyTab_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)

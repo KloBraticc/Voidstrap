@@ -678,7 +678,7 @@ public partial class Watcher : IDisposable
         RunRuntimeAction(Voidstrap.UI.Elements.ClassicTopBar.ClassicTopBarOverlay.Reconcile, "RefreshClassicTopBar");
         RunRuntimeAction(() => OverlayWindow.Reconcile(ActivityWatcher), "RefreshOverlay");
         RunRuntimeAction(Voidstrap.Integrations.Keystrokes.KeystrokeOverlayWindow.Reconcile, "RefreshKeystrokes");
-        RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile, "RefreshMusicIsland");
+        RunRuntimeAction(Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Refresh, "RefreshMusicIsland");
         RunRuntimeAction(Voidstrap.Integrations.MusicDucking.MusicDucker.Reconcile, "RefreshMusicDucking");
     }
 

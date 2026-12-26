@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json.Serialization;
 using Voidstrap.Enums;
@@ -489,6 +489,23 @@ namespace Voidstrap.Models.Persistable
         public MusicIslandPosition MusicIslandPosition { get; set; } = MusicIslandPosition.BottomRight;
 
         public bool MusicIslandInteractive { get; set; } = false;
+
+        private MusicIslandSettings _musicIsland = new();
+
+        public MusicIslandSettings MusicIsland
+        {
+            get
+            {
+                _musicIsland ??= new MusicIslandSettings();
+                _musicIsland.Normalize();
+                return _musicIsland;
+            }
+            set
+            {
+                _musicIsland = value ?? new MusicIslandSettings();
+                _musicIsland.Normalize();
+            }
+        }
 
         public bool MusicDucking { get; set; } = false;
 

@@ -131,9 +131,9 @@ public static class SpotifyDesktopSession
         return track != null && track.Title == knownTitle ? track with { Cover = null } : track;
     }
 
-    public static Task ToggleAsync() => ControlAsync(static player => player.PlayPauseAsync());
+    public static Task<bool> ToggleAsync() => ControlAsync(static player => player.PlayPauseAsync());
 
-    public static Task SkipAsync(bool next) =>
+    public static Task<bool> SkipAsync(bool next) =>
         next ? ControlAsync(static player => player.NextAsync()) : ControlAsync(static player => player.PreviousAsync());
 
     public static async Task<bool> OpenUriAsync(string uri)
@@ -164,34 +164,40 @@ public static class SpotifyDesktopSession
         }
     }
 
-    private static async Task ControlAsync(Func<IMprisPlayer, Task> linux)
+    private static async Task<bool> ControlAsync(Func<IMprisPlayer, Task> linux)
     {
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-            return;
+            return false;
         try
         {
             string? player = _player;
             Connection? bus = player != null ? await GetBusAsync().ConfigureAwait(false) : null;
             if (bus != null && player != null)
+            {
                 await WithTimeout(linux(bus.CreateProxy<IMprisPlayer>(player, MprisPath))).ConfigureAwait(false);
+                return true;
+            }
+            return false;
         }
         catch (DBusException ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "The desktop player did not take the command: " + ex.ErrorName);
+            return false;
         }
         catch (Exception ex)
         {
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 ResetBus(ex);
             App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be controlled: " + ex.GetType().Name);
+            return false;
         }
     }
 
-    public static async Task SeekAsync(double progress, TimeSpan duration)
+    public static async Task<bool> SeekAsync(double progress, TimeSpan duration)
     {
 #if CROSSPLAT
         if (duration <= TimeSpan.Zero || _player == null)
-            return;
+            return false;
         try
         {
             SpotifyDesktopTrack? track = await ReadLinuxAsync().ConfigureAwait(false);
@@ -199,21 +205,29 @@ public static class SpotifyDesktopSession
             string? trackId = _currentTrackId;
             Connection? bus = player == null ? null : await GetBusAsync().ConfigureAwait(false);
             if (track == null || !track.CanSeek || string.IsNullOrEmpty(trackId) || bus == null || player == null)
-                return;
+                return false;
             long position = (long)(duration.Ticks * Math.Clamp(progress, 0, 1) / 10d);
             await WithTimeout(bus.CreateProxy<IMprisPlayer>(player, MprisPath).SetPositionAsync(new ObjectPath(trackId), position)).ConfigureAwait(false);
+            return true;
         }
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "The desktop player could not seek: " + ex.GetType().Name);
+            return false;
         }
+#else
+        await Task.CompletedTask;
+        return false;
 #endif
     }
 
-    public static async Task SetVolumeAsync(double value)
+    public static async Task<bool> SetVolumeAsync(double value)
     {
 #if CROSSPLAT
-        await SetPlayerPropertyAsync("Volume", Math.Clamp(value, 0, 1)).ConfigureAwait(false);
+        return await SetPlayerPropertyAsync("Volume", Math.Clamp(value, 0, 1)).ConfigureAwait(false);
+#else
+        await Task.CompletedTask;
+        return false;
 #endif
     }
 
@@ -242,7 +256,7 @@ public static class SpotifyDesktopSession
 #endif
     }
 
-    private static async Task SetPlayerPropertyAsync(string property, object value)
+    private static async Task<bool> SetPlayerPropertyAsync(string property, object value)
     {
 #if CROSSPLAT
         try
@@ -251,15 +265,20 @@ public static class SpotifyDesktopSession
             string? player = _player;
             Connection? bus = player == null ? null : await GetBusAsync().ConfigureAwait(false);
             if (track == null || player == null || bus == null)
-                return;
+                return false;
             await WithTimeout(bus.CreateProxy<IMprisPlayer>(player, MprisPath)
                 .SetAsync(property, value)).ConfigureAwait(false);
+            return true;
         }
         catch (Exception ex)
         {
             ResetBus(ex);
             App.Logger.WriteLine(LOG_IDENT, "The desktop player could not change " + property + ": " + ex.GetType().Name);
+            return false;
         }
+#else
+        await Task.CompletedTask;
+        return false;
 #endif
     }
 
@@ -647,7 +666,8 @@ public static class SpotifyDesktopSession
             GlobalSystemMediaTransportControlsSessionMediaProperties media = await session.TryGetMediaPropertiesAsync().AsTask().ConfigureAwait(false);
             if (string.IsNullOrEmpty(media.Title))
                 return null;
-            bool playing = session.GetPlaybackInfo().PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
+            GlobalSystemMediaTransportControlsSessionPlaybackInfo playback = session.GetPlaybackInfo();
+            bool playing = playback.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
             byte[]? cover = media.Title == knownTitle ? null : await ReadCoverAsync(media).ConfigureAwait(false);
             GlobalSystemMediaTransportControlsSessionTimelineProperties timeline = session.GetTimelineProperties();
             TimeSpan duration = timeline.EndTime - timeline.StartTime;
@@ -655,7 +675,20 @@ public static class SpotifyDesktopSession
             DateTime sampled = timeline.LastUpdatedTime.UtcDateTime;
             if (sampled.Year < 2000 || sampled > DateTime.UtcNow)
                 sampled = DateTime.UtcNow;
-            return new SpotifyDesktopTrack(media.Title, media.Artist, playing, cover, position, duration) { SampledAt = sampled };
+            return new SpotifyDesktopTrack(
+                media.Title,
+                media.Artist,
+                playing,
+                cover,
+                position,
+                duration,
+                CanControl: playback.Controls.IsPlayPauseToggleEnabled,
+                CanGoNext: playback.Controls.IsNextEnabled,
+                CanGoPrevious: playback.Controls.IsPreviousEnabled
+            )
+            {
+                SampledAt = sampled,
+            };
         }
         catch (Exception ex)
         {
@@ -684,37 +717,45 @@ public static class SpotifyDesktopSession
         return bytes;
     }
 
-    public static async Task SkipAsync(bool next)
+    public static async Task<bool> SkipAsync(bool next)
     {
         try
         {
             GlobalSystemMediaTransportControlsSession? session = await FindAsync().ConfigureAwait(false);
-            if (session != null)
-                ReportRefused(session, next ? "next track" : "previous track", await (next ? session.TrySkipNextAsync() : session.TrySkipPreviousAsync()).AsTask().ConfigureAwait(false));
+            if (session == null)
+                return false;
+            bool accepted = await (next ? session.TrySkipNextAsync() : session.TrySkipPreviousAsync()).AsTask().ConfigureAwait(false);
+            ReportRefused(session, next ? "next track" : "previous track", accepted);
+            return accepted;
         }
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "The desktop player could not skip: " + ex.GetType().Name);
+            return false;
         }
     }
 
-    public static async Task ToggleAsync()
+    public static async Task<bool> ToggleAsync()
     {
         try
         {
             GlobalSystemMediaTransportControlsSession? session = await FindAsync().ConfigureAwait(false);
-            if (session != null)
-                ReportRefused(session, "play pause", await session.TryTogglePlayPauseAsync().AsTask().ConfigureAwait(false));
+            if (session == null)
+                return false;
+            bool accepted = await session.TryTogglePlayPauseAsync().AsTask().ConfigureAwait(false);
+            ReportRefused(session, "play pause", accepted);
+            return accepted;
         }
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be toggled: " + ex.GetType().Name);
+            return false;
         }
     }
 
-    public static Task SeekAsync(double progress, TimeSpan duration) => Task.CompletedTask;
+    public static Task<bool> SeekAsync(double progress, TimeSpan duration) => Task.FromResult(false);
 
-    public static Task SetVolumeAsync(double value) => Task.CompletedTask;
+    public static Task<bool> SetVolumeAsync(double value) => Task.FromResult(false);
 
     public static Task ToggleShuffleAsync() => Task.CompletedTask;
 

@@ -848,28 +848,94 @@ namespace Voidstrap.Resources {
 
         public static string Ui_MusicDucking_LinuxNotice => ResourceManager.GetString("Ui.MusicDucking.LinuxNotice", resourceCulture);
 
-        public static string Ui_MusicIsland_Interactive => ResourceManager.GetString("Ui.MusicIsland.Interactive", resourceCulture);
-
-        public static string Ui_MusicIsland_InteractiveDescription => ResourceManager.GetString("Ui.MusicIsland.InteractiveDescription", resourceCulture);
-
         public static string Ui_MusicIsland_Title => ResourceManager.GetString("Ui.MusicIsland.Title", resourceCulture);
-
         public static string Ui_MusicIsland_Description => ResourceManager.GetString("Ui.MusicIsland.Description", resourceCulture);
-
-
         public static string Ui_MusicIsland_Position => ResourceManager.GetString("Ui.MusicIsland.Position", resourceCulture);
-
         public static string Ui_MusicIsland_BottomRight => ResourceManager.GetString("Ui.MusicIsland.BottomRight", resourceCulture);
-
         public static string Ui_MusicIsland_BottomCenter => ResourceManager.GetString("Ui.MusicIsland.BottomCenter", resourceCulture);
-
         public static string Ui_MusicIsland_BottomLeft => ResourceManager.GetString("Ui.MusicIsland.BottomLeft", resourceCulture);
-
         public static string Ui_MusicIsland_TopRight => ResourceManager.GetString("Ui.MusicIsland.TopRight", resourceCulture);
-
         public static string Ui_MusicIsland_TopCenter => ResourceManager.GetString("Ui.MusicIsland.TopCenter", resourceCulture);
-
         public static string Ui_MusicIsland_TopLeft => ResourceManager.GetString("Ui.MusicIsland.TopLeft", resourceCulture);
+        public static string Ui_MusicIsland_Interactive => ResourceManager.GetString("Ui.MusicIsland.Interactive", resourceCulture);
+        public static string Ui_MusicIsland_InteractiveDescription => ResourceManager.GetString("Ui.MusicIsland.InteractiveDescription", resourceCulture);
+        public static string Ui_MusicIsland_Style => ResourceManager.GetString("Ui.MusicIsland.Style", resourceCulture);
+        public static string Ui_MusicIsland_StyleCapsule => ResourceManager.GetString("Ui.MusicIsland.StyleCapsule", resourceCulture);
+        public static string Ui_MusicIsland_StyleNotch => ResourceManager.GetString("Ui.MusicIsland.StyleNotch", resourceCulture);
+        public static string Ui_MusicIsland_Horizontal => ResourceManager.GetString("Ui.MusicIsland.Horizontal", resourceCulture);
+        public static string Ui_MusicIsland_Vertical => ResourceManager.GetString("Ui.MusicIsland.Vertical", resourceCulture);
+        public static string Ui_MusicIsland_EdgeSpacing => ResourceManager.GetString("Ui.MusicIsland.EdgeSpacing", resourceCulture);
+        public static string Ui_MusicIsland_PercentFormat => ResourceManager.GetString("Ui.MusicIsland.PercentFormat", resourceCulture);
+        public static string Ui_MusicIsland_ButtonSide => ResourceManager.GetString("Ui.MusicIsland.ButtonSide", resourceCulture);
+        public static string Ui_MusicIsland_ButtonRight => ResourceManager.GetString("Ui.MusicIsland.ButtonRight", resourceCulture);
+        public static string Ui_MusicIsland_ButtonLeft => ResourceManager.GetString("Ui.MusicIsland.ButtonLeft", resourceCulture);
+        public static string Ui_MusicIsland_ShortcutsFeedback => ResourceManager.GetString("Ui.MusicIsland.ShortcutsFeedback", resourceCulture);
+        public static string Ui_MusicIsland_QuickToggle => ResourceManager.GetString("Ui.MusicIsland.QuickToggle", resourceCulture);
+        public static string Ui_MusicIsland_Appearance => ResourceManager.GetString("Ui.MusicIsland.Appearance", resourceCulture);
+        public static string Ui_MusicIsland_Border => ResourceManager.GetString("Ui.MusicIsland.Border", resourceCulture);
+        public static string Ui_MusicIsland_Shadow => ResourceManager.GetString("Ui.MusicIsland.Shadow", resourceCulture);
+        public static string Ui_MusicIsland_Scale => ResourceManager.GetString("Ui.MusicIsland.Scale", resourceCulture);
+        public static string Ui_MusicIsland_Width => ResourceManager.GetString("Ui.MusicIsland.Width", resourceCulture);
+        public static string Ui_MusicIsland_CornerStyle => ResourceManager.GetString("Ui.MusicIsland.CornerStyle", resourceCulture);
+        public static string Ui_MusicIsland_CornerPill => ResourceManager.GetString("Ui.MusicIsland.CornerPill", resourceCulture);
+        public static string Ui_MusicIsland_CornerRounded => ResourceManager.GetString("Ui.MusicIsland.CornerRounded", resourceCulture);
+        public static string Ui_MusicIsland_Opacity => ResourceManager.GetString("Ui.MusicIsland.Opacity", resourceCulture);
+        public static string Ui_MusicIsland_PositionGroup => ResourceManager.GetString("Ui.MusicIsland.PositionGroup", resourceCulture);
+        public static string Ui_MusicIsland_HorizontalOffset => ResourceManager.GetString("Ui.MusicIsland.HorizontalOffset", resourceCulture);
+        public static string Ui_MusicIsland_VerticalOffset => ResourceManager.GetString("Ui.MusicIsland.VerticalOffset", resourceCulture);
+        public static string Ui_MusicIsland_ResetPosition => ResourceManager.GetString("Ui.MusicIsland.ResetPosition", resourceCulture);
+        public static string Ui_MusicIsland_Content => ResourceManager.GetString("Ui.MusicIsland.Content", resourceCulture);
+        public static string Ui_MusicIsland_ShowArtwork => ResourceManager.GetString("Ui.MusicIsland.ShowArtwork", resourceCulture);
+        public static string Ui_MusicIsland_ShowArtist => ResourceManager.GetString("Ui.MusicIsland.ShowArtist", resourceCulture);
+        public static string Ui_MusicIsland_ShowMeter => ResourceManager.GetString("Ui.MusicIsland.ShowMeter", resourceCulture);
+        public static string Ui_MusicIsland_TimeDisplay => ResourceManager.GetString("Ui.MusicIsland.TimeDisplay", resourceCulture);
+        public static string Ui_MusicIsland_TimeOff => ResourceManager.GetString("Ui.MusicIsland.TimeOff", resourceCulture);
+        public static string Ui_MusicIsland_TimeElapsed => ResourceManager.GetString("Ui.MusicIsland.TimeElapsed", resourceCulture);
+        public static string Ui_MusicIsland_TimeRemaining => ResourceManager.GetString("Ui.MusicIsland.TimeRemaining", resourceCulture);
+        public static string Ui_MusicIsland_TimeBoth => ResourceManager.GetString("Ui.MusicIsland.TimeBoth", resourceCulture);
+        public static string Ui_MusicIsland_ShowProgress => ResourceManager.GetString("Ui.MusicIsland.ShowProgress", resourceCulture);
+        public static string Ui_MusicIsland_ShowSeekButtons => ResourceManager.GetString("Ui.MusicIsland.ShowSeekButtons", resourceCulture);
+        public static string Ui_MusicIsland_ShowVolume => ResourceManager.GetString("Ui.MusicIsland.ShowVolume", resourceCulture);
+        public static string Ui_MusicIsland_ShowMusicButton => ResourceManager.GetString("Ui.MusicIsland.ShowMusicButton", resourceCulture);
+        public static string Ui_MusicIsland_Behaviour => ResourceManager.GetString("Ui.MusicIsland.Behaviour", resourceCulture);
+        public static string Ui_MusicIsland_ShowWhenPaused => ResourceManager.GetString("Ui.MusicIsland.ShowWhenPaused", resourceCulture);
+        public static string Ui_MusicIsland_HoverExpand => ResourceManager.GetString("Ui.MusicIsland.HoverExpand", resourceCulture);
+        public static string Ui_MusicIsland_HoverExpandDescription => ResourceManager.GetString("Ui.MusicIsland.HoverExpandDescription", resourceCulture);
+        public static string Ui_MusicIsland_CollapseDelay => ResourceManager.GetString("Ui.MusicIsland.CollapseDelay", resourceCulture);
+        public static string Ui_MusicIsland_ShowPin => ResourceManager.GetString("Ui.MusicIsland.ShowPin", resourceCulture);
+        public static string Ui_MusicIsland_ReturnOnTrackChange => ResourceManager.GetString("Ui.MusicIsland.ReturnOnTrackChange", resourceCulture);
+        public static string Ui_MusicIsland_Commands => ResourceManager.GetString("Ui.MusicIsland.Commands", resourceCulture);
+        public static string Ui_MusicIsland_SeekStep => ResourceManager.GetString("Ui.MusicIsland.SeekStep", resourceCulture);
+        public static string Ui_MusicIsland_VolumeStep => ResourceManager.GetString("Ui.MusicIsland.VolumeStep", resourceCulture);
+        public static string Ui_MusicIsland_Feedback => ResourceManager.GetString("Ui.MusicIsland.Feedback", resourceCulture);
+        public static string Ui_MusicIsland_ShowFeedback => ResourceManager.GetString("Ui.MusicIsland.ShowFeedback", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackDuration => ResourceManager.GetString("Ui.MusicIsland.FeedbackDuration", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackVolumeToggle => ResourceManager.GetString("Ui.MusicIsland.FeedbackVolumeToggle", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackTransport => ResourceManager.GetString("Ui.MusicIsland.FeedbackTransport", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackSeek => ResourceManager.GetString("Ui.MusicIsland.FeedbackSeek", resourceCulture);
+        public static string Ui_MusicIsland_OpenMusic => ResourceManager.GetString("Ui.MusicIsland.OpenMusic", resourceCulture);
+        public static string Ui_MusicIsland_Pin => ResourceManager.GetString("Ui.MusicIsland.Pin", resourceCulture);
+        public static string Ui_MusicIsland_Unpin => ResourceManager.GetString("Ui.MusicIsland.Unpin", resourceCulture);
+        public static string Ui_MusicIsland_Mute => ResourceManager.GetString("Ui.MusicIsland.Mute", resourceCulture);
+        public static string Ui_MusicIsland_Unmute => ResourceManager.GetString("Ui.MusicIsland.Unmute", resourceCulture);
+        public static string Ui_MusicIsland_Volume => ResourceManager.GetString("Ui.MusicIsland.Volume", resourceCulture);
+        public static string Ui_MusicIsland_Progress => ResourceManager.GetString("Ui.MusicIsland.Progress", resourceCulture);
+        public static string Ui_MusicIsland_Play => ResourceManager.GetString("Ui.MusicIsland.Play", resourceCulture);
+        public static string Ui_MusicIsland_Pause => ResourceManager.GetString("Ui.MusicIsland.Pause", resourceCulture);
+        public static string Ui_MusicIsland_SeekBack => ResourceManager.GetString("Ui.MusicIsland.SeekBack", resourceCulture);
+        public static string Ui_MusicIsland_SeekForward => ResourceManager.GetString("Ui.MusicIsland.SeekForward", resourceCulture);
+        public static string Ui_MusicIsland_Muted => ResourceManager.GetString("Ui.MusicIsland.Muted", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackPlay => ResourceManager.GetString("Ui.MusicIsland.FeedbackPlay", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackPause => ResourceManager.GetString("Ui.MusicIsland.FeedbackPause", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackPrevious => ResourceManager.GetString("Ui.MusicIsland.FeedbackPrevious", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackPreviousPending => ResourceManager.GetString("Ui.MusicIsland.FeedbackPreviousPending", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackNext => ResourceManager.GetString("Ui.MusicIsland.FeedbackNext", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackNextPending => ResourceManager.GetString("Ui.MusicIsland.FeedbackNextPending", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackSeekBack => ResourceManager.GetString("Ui.MusicIsland.FeedbackSeekBack", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackSeekForward => ResourceManager.GetString("Ui.MusicIsland.FeedbackSeekForward", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackUnavailable => ResourceManager.GetString("Ui.MusicIsland.FeedbackUnavailable", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackAtLimit => ResourceManager.GetString("Ui.MusicIsland.FeedbackAtLimit", resourceCulture);
+        public static string Ui_MusicIsland_FeedbackVolume => ResourceManager.GetString("Ui.MusicIsland.FeedbackVolume", resourceCulture);
 
         public static string Ui_OverlayStudio_LayerMusic => ResourceManager.GetString("Ui.OverlayStudio.LayerMusic", resourceCulture);
 

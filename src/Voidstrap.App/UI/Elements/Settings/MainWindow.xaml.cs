@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -2074,7 +2074,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Voidstrap.Integrations.Mcp.McpBridgeServer.EnsureStarted();
         if (!Voidstrap.Utility.Platform.UsesPortableUi)
         {
-            Voidstrap.Integrations.SpotifyEngine.Prewarm();
             _ = SpotifyPlayer.PreloadAsync();
         }
         _ = LoadCatalogOptionsAsync();
@@ -2919,7 +2918,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         e.Handled = true;
         if (_spotifyShowingDesktop)
-            await Voidstrap.Integrations.SpotifyDesktopSession.ToggleAsync();
+            await Voidstrap.Integrations.SpotifyNowPlaying.ExecuteAsync(Voidstrap.Integrations.MusicCommand.PlayPause);
         else
             await SpotifyPlayer.TogglePlaybackAsync();
     }

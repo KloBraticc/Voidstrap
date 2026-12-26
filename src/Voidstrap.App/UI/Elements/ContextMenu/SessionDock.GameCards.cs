@@ -584,7 +584,7 @@ public partial class SessionDock
     {
         if (_closed)
             return;
-        bool covered = _screenDragDimOverride || _islandExpanded || _launchingDeckGame || PopoutOpen
+        bool covered = _screenDragDimOverride || _launchingDeckGame || PopoutOpen
             || _panels.Values.Any(panel => panel.IsRequested && panel.IsVisible)
             || (_deckOpening && HasOpeningPanel());
         SetDeckVisibility(App.Settings.Prop.SessionDockGameCards && _opened && IsVisible && !covered, true);
@@ -1001,7 +1001,6 @@ public partial class SessionDock
         };
         dialog.ButtonTwo.IsCancel = true;
         _deckJoinDialog = dialog;
-        UpdateNowPlayingVisibility();
         IntPtr handle = IntPtr.Zero;
 
         void RegisterDialog(object? sender, EventArgs e)
@@ -1031,7 +1030,6 @@ public partial class SessionDock
             else
                 OverlayDiagnostics.UnregisterOverlayHandle(handle);
             _deckJoinDialog = null;
-            UpdateNowPlayingVisibility();
         }
     }
 }

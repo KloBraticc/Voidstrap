@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -1442,14 +1442,9 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         if (_draggingLayer != OverlayStudioLayer.Music)
         {
             MeasureBox(_musicWrapper);
-            MusicIslandPosition musicPosition = App.Settings.Prop.MusicIslandPosition;
-            Point musicPoint = SessionOverlayLayoutEditor.MusicStagePoint(musicPosition, stageW, stageH, _musicWrapper.DesiredSize);
-            double musicShiftX = musicPosition is MusicIslandPosition.BottomLeft or MusicIslandPosition.TopLeft ? 8
-                : musicPosition is MusicIslandPosition.BottomRight or MusicIslandPosition.TopRight ? -8
-                : 0;
-            double musicShiftY = musicPosition is MusicIslandPosition.TopLeft or MusicIslandPosition.TopCenter or MusicIslandPosition.TopRight ? 8 : -8;
-            Canvas.SetLeft(_musicWrapper, musicPoint.X + musicShiftX);
-            Canvas.SetTop(_musicWrapper, musicPoint.Y + musicShiftY);
+            Point musicPoint = SessionOverlayLayoutEditor.MusicStagePoint(App.Settings.Prop.MusicIsland, stageW, stageH, _musicWrapper.DesiredSize, 1.0);
+            Canvas.SetLeft(_musicWrapper, musicPoint.X);
+            Canvas.SetTop(_musicWrapper, musicPoint.Y);
         }
 
         UpdateActiveCoordBanner();
@@ -1693,10 +1688,26 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
 
         else if (layer == OverlayStudioLayer.Music)
         {
+            MusicIslandSettings music = App.Settings.Prop.MusicIsland;
+            double gap = music.Style == MusicIslandStyle.Capsule ? Math.Max(4, music.EdgeSpacing) : 6;
+            double minX = gap;
+            double maxX = Math.Max(minX + 1, stageW - elemW - gap);
+            double pctX = Math.Clamp((nextLeft - minX) / (maxX - minX) * 100.0, 0, 100);
+            if (_magneticSnap)
+                pctX = SnapPercent(pctX);
+            music.Horizontal = (int)Math.Round(pctX);
+            if (music.Style == MusicIslandStyle.Capsule)
+            {
+                double minY = gap;
+                double maxY = Math.Max(minY + 1, stageH - elemH - gap);
+                double pctY = Math.Clamp((nextTop - minY) / (maxY - minY) * 100.0, 0, 100);
+                if (_magneticSnap)
+                    pctY = SnapPercent(pctY);
+                music.Vertical = (int)Math.Round(pctY);
+            }
             Canvas.SetLeft(box, Math.Clamp(nextLeft, 0, Math.Max(0, stageW - elemW)));
-            Canvas.SetTop(box, Math.Clamp(nextTop, 0, Math.Max(0, stageH - elemH)));
-            e.Handled = true;
-            return;
+            if (music.Style == MusicIslandStyle.Capsule)
+                Canvas.SetTop(box, Math.Clamp(nextTop, 0, Math.Max(0, stageH - elemH)));
         }
 
         ApplyLayerLive(layer);
@@ -1709,17 +1720,6 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         if (sender is Border box && box.IsMouseCaptured)
         {
             box.ReleaseMouseCapture();
-            if (_draggingLayer == OverlayStudioLayer.Music)
-            {
-                double stageW = Math.Max(320, _stage.ActualWidth);
-                double stageH = Math.Max(240, _stage.ActualHeight);
-                MeasureBox(box);
-                double centerX = Canvas.GetLeft(box) + box.DesiredSize.Width * 0.5;
-                double centerY = Canvas.GetTop(box) + box.DesiredSize.Height * 0.5;
-                App.Settings.Prop.MusicIslandPosition = SessionOverlayLayoutEditor.MusicPositionFromPercent(centerX / stageW * 100.0, centerY / stageH * 100.0);
-                _draggingLayer = null;
-                ApplyLayerLive(OverlayStudioLayer.Music);
-            }
         }
         _draggingLayer = null;
         _toolbar.Opacity = 1.0;
@@ -1908,7 +1908,7 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
                 CultureInfo.InvariantCulture,
                 $"{Strings.Ui_OverlayStudio_LayerKeystrokes}: X {Math.Round(layout.SafeKeystrokesHorizontal)}% · Y {Math.Round(layout.SafeKeystrokesVertical)}% · {Math.Round(layout.SafeKeystrokesEdgeSpacing)} px"
             ),
-            OverlayStudioLayer.Music => Strings.Ui_OverlayStudio_LayerMusic + ": " + Voidstrap.UI.ViewModels.Settings.ModsViewModel.MusicIslandPositionLabels()[Math.Clamp((int)App.Settings.Prop.MusicIslandPosition, 0, 5)],
+            OverlayStudioLayer.Music => Strings.Ui_OverlayStudio_LayerMusic + ": " + SessionOverlayLayoutEditor.MusicIslandLabel(App.Settings.Prop.MusicIsland),
             _ => Strings.Ui_OverlayStudio_Title,
         };
     }
