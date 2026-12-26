@@ -50,6 +50,8 @@ internal static class LinuxWindowUpdatePump
     }
 
 #if CROSSPLAT
+	internal static bool IsUpdating(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host) => ReferenceEquals(Pump.UpdatingHost, host);
+
 	private static readonly ConditionalWeakTable<Window, Pump> Pumps = new();
 
 	private static readonly object ActiveSync = new();
@@ -119,6 +121,7 @@ internal static class LinuxWindowUpdatePump
 		private System.Windows.Media.ProGPU.ProGpuWpfWindowHost? _host;
 		private DispatcherTimer? _fallback;
 		private static bool _updating;
+		internal static System.Windows.Media.ProGPU.ProGpuWpfWindowHost? UpdatingHost { get; private set; }
 		private static bool _updateQueued;
 		private static readonly HashSet<Pump> Pending = [];
 		private long _lastOwnerTick;
@@ -470,6 +473,8 @@ internal static class LinuxWindowUpdatePump
 				|| Application.Current is null
 			)
 				return;
+			if (LinuxSharedGpuDevice.IsWaitingToRecover(_host))
+				return;
 			if (!LinuxSharedGpuDevice.CanHostRender(_host))
 			{
 				if (!LinuxSharedGpuDevice.TryRecoverHost(_host))
@@ -483,6 +488,7 @@ internal static class LinuxWindowUpdatePump
 					nativeWindow.IsEventDriven = false;
 				NativeLoopRunningField?.SetValue(_host, true);
 				ownsFrame = NativeLoopRunningField is not null;
+				UpdatingHost = _host;
 				_host.DoEvents();
 			}
 			catch (Exception ex)
@@ -491,6 +497,7 @@ internal static class LinuxWindowUpdatePump
 			}
 			finally
 			{
+				UpdatingHost = null;
 				try
 				{
 					if (ownsFrame)

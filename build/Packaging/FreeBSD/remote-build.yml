@@ -29,7 +29,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: .freebsd-wgpu
-          key: freebsd-wgpu-${{ hashFiles('build/Packaging/Linux/build-wgpu-native.sh', 'build/Packaging/Linux/build-glfw-native.sh') }}
+          key: freebsd-wgpu-${{ hashFiles('build/Packaging/Linux/build-wgpu-native.sh', 'build/Packaging/Linux/wgpu-*.patch', 'build/Packaging/Linux/build-glfw-native.sh') }}
 
       - id: cargo
         uses: actions/cache@v6

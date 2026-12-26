@@ -19,6 +19,12 @@ public static class LinuxSharedGpuDevice
 
 	private const int MaxHostRecoveries = 4;
 
+	private const int QuickRecoveries = 8;
+
+	private const int SlowestRecoverySeconds = 4;
+
+	private static readonly TimeSpan SettledAfter = TimeSpan.FromSeconds(15);
+
 	private static readonly string[] DeviceFields =
 	[
 		"<Wgpu>k__BackingField",
@@ -68,6 +74,16 @@ public static class LinuxSharedGpuDevice
 
 	private static readonly MethodInfo? HostEnsureTargetMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
 		"EnsureCompositionTargetLoaded",
+		InstanceMembers
+	);
+
+	private static readonly FieldInfo? HostLoopRunningField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
+		"_isNativeLoopRunning",
+		InstanceMembers
+	);
+
+	private static readonly FieldInfo? HostLoadingTargetField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
+		"_isLoadingCompositionTarget",
 		InstanceMembers
 	);
 
@@ -638,6 +654,8 @@ public static class LinuxSharedGpuDevice
 		if (target is null)
 		{
 			ClearStaleSharedContext(host);
+			if (Voidstrap.Utility.Platform.UsesLinuxHost)
+				RefreshSharedContext(host);
 			return true;
 		}
 		if (IsTargetDisposed(target))
@@ -649,6 +667,9 @@ public static class LinuxSharedGpuDevice
 
 		return true;
 	}
+
+	internal static bool IsWaitingToRecover(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host) =>
+		HostGuards.TryGetValue(host, out HostGuard? guard) && guard.IsWaiting;
 
 	internal static bool TryRecoverHost(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 	{
@@ -789,7 +810,9 @@ public static class LinuxSharedGpuDevice
 		Dispatcher? dispatcher = Application.Current?.Dispatcher;
 		if (dispatcher is null || dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
 			return;
-		if (dispatcher.CheckAccess())
+		// On Linux the loss is reported from inside the draw call that failed, and that call still uses the window's render
+		// target. It may only be replaced once the call has returned.
+		if (!Voidstrap.Utility.Platform.UsesLinuxHost && dispatcher.CheckAccess())
 		{
 			RecoverLostHostsOnDispatcher();
 			return;
@@ -1076,6 +1099,10 @@ public static class LinuxSharedGpuDevice
 		private volatile bool _detached;
 		private int _recoveries;
 		private bool _recoveryQueued;
+		private long _lastRecovery;
+		private DispatcherTimer? _retry;
+
+		internal bool IsWaiting => _retry is not null;
 
 		internal HostGuard(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 		{
@@ -1172,7 +1199,17 @@ public static class LinuxSharedGpuDevice
 		{
 			if (_detached || IsShuttingDown() || IsHostClosedOrDisposed(_host) || !IsNativeWindowLive(_host))
 				return false;
-			if (_recoveries >= MaxHostRecoveries)
+			if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			{
+				if (_recoveryQueued)
+					return true;
+				if (_lastRecovery != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(_lastRecovery) > SettledAfter)
+					_recoveries = 0;
+				_lastRecovery = System.Diagnostics.Stopwatch.GetTimestamp();
+				if (_recoveries >= QuickRecoveries && !RunsMainLoop)
+					return RetryLater();
+			}
+			else if (_recoveries >= MaxHostRecoveries)
 			{
 				App.Logger?.WriteLine("LinuxSharedGpuDevice", "Stopped recreating a window render target after repeated GPU device losses");
 				return false;
@@ -1190,7 +1227,11 @@ public static class LinuxSharedGpuDevice
 			}
 			try
 			{
-				_ = dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(WakeAfterRecovery));
+				_ = dispatcher.BeginInvoke(
+					Voidstrap.Utility.Platform.UsesLinuxHost ? DispatcherPriority.Normal : DispatcherPriority.Background,
+					new Action(WakeAfterRecovery)
+				);
+				HoldTarget(true);
 				return true;
 			}
 			catch (Exception)
@@ -1200,9 +1241,43 @@ public static class LinuxSharedGpuDevice
 			}
 		}
 
+		// A window that stays without a device would be blank until Voidstrap restarts, so it keeps trying, only slower.
+		private bool RetryLater()
+		{
+			_recoveryQueued = true;
+			HoldTarget(true);
+			int seconds = Math.Min(1 << Math.Min(_recoveries - QuickRecoveries, 5), SlowestRecoverySeconds);
+			_recoveries++;
+			App.Logger?.WriteLine(
+				"LinuxSharedGpuDevice",
+				"'" + _host.SilkWindow?.Title + "' keeps losing the GPU device, trying again in " + seconds + " s"
+			);
+			_retry = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(seconds) };
+			_retry.Tick += delegate
+			{
+				_retry?.Stop();
+				_retry = null;
+				WakeAfterRecovery();
+			};
+			_retry.Start();
+			return true;
+		}
+
+		// Every window loop rebuilds a missing target on its own, each with a new GPU device. Holding that back until the
+		// window has its turn here lets all of them share one device again.
+		private void HoldTarget(bool hold)
+		{
+			if (Voidstrap.Utility.Platform.UsesLinuxHost && (!hold || (_host.CompositionTarget is null && !RunsMainLoop)))
+				HostLoadingTargetField?.SetValue(_host, hold);
+		}
+
+		// The loop of this window also runs the dispatcher, and it stands still while the window has no target.
+		private bool RunsMainLoop => HostLoopRunningField?.GetValue(_host) is true && !LinuxWindowUpdatePump.IsUpdating(_host);
+
 		private void WakeAfterRecovery()
 		{
 			_recoveryQueued = false;
+			HoldTarget(false);
 			if (_detached || IsShuttingDown() || IsHostClosedOrDisposed(_host) || !IsNativeWindowLive(_host))
 				return;
 			ClearStaleSharedContext(_host);
@@ -1217,7 +1292,9 @@ public static class LinuxSharedGpuDevice
 			}
 			catch (Exception ex)
 			{
-				App.Logger?.WriteLine("LinuxSharedGpuDevice", "Could not rebuild a lost render target: " + ex.Message);
+				App.Logger?.WriteLine("LinuxSharedGpuDevice", "Could not rebuild a lost render target: " + ex.GetBaseException().Message);
+				if (Voidstrap.Utility.Platform.UsesLinuxHost)
+					_ = ScheduleRecovery();
 			}
 		}
 	}

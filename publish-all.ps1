@@ -1556,6 +1556,8 @@ function Get-FreeBSDKitInputs {
         'build/Packaging/FreeBSD/native-kit.sh',
         'build/Packaging/FreeBSD/remote-build.yml',
         'build/Packaging/Linux/build-wgpu-native.sh',
+        'build/Packaging/Linux/wgpu-native-device-loss.patch',
+        'build/Packaging/Linux/wgpu-core-device-loss.patch',
         'build/Packaging/Linux/build-glfw-native.sh',
         'build/Packaging/Linux/build-native-compat.sh',
         'build/Packaging/Linux/editor-compat.c',

@@ -1,0 +1,150 @@
+diff --git a/wgpu-core/src/device/global.rs b/wgpu-core/src/device/global.rs
+index 334c370..88a7d8a 100644
+--- a/wgpu-core/src/device/global.rs
++++ b/wgpu-core/src/device/global.rs
+@@ -2095,7 +2095,7 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+     ) -> Result<bool, WaitIdleError> {
+         api_log!("Device::poll");
+ 
+-        let (closures, queue_empty) = {
++        let (closures, queue_empty, lost) = {
+             if let wgt::Maintain::WaitForSubmissionIndex(submission_index) = maintain {
+                 if submission_index.queue_id != device_id {
+                     return Err(WaitIdleError::WrongSubmissionIndex(
+@@ -2112,10 +2112,14 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+                 .map_err(|_| DeviceError::Invalid)?;
+             let fence = device.fence.read();
+             let fence = fence.as_ref().unwrap();
+-            device.maintain(fence, maintain)?
++            let (closures, queue_empty) = device.maintain(fence, maintain)?;
++            (closures, queue_empty, device.lost.load(Ordering::Acquire))
+         };
+ 
+         closures.fire();
++        if lost {
++            return Err(DeviceError::Lost.into());
++        }
+ 
+         Ok(queue_empty)
+     }
+@@ -2239,11 +2243,18 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+             // need to wait for submissions or triage them. We know we were
+             // just polled, so `life_tracker.free_resources` is empty.
+             debug_assert!(device.lock_life().queue_empty());
+-            {
++            let unsent = {
+                 let mut pending_writes = device.pending_writes.lock();
+                 let pending_writes = pending_writes.as_mut().unwrap();
+                 pending_writes.deactivate();
+-            }
++                // Writes that never got submitted hold on to their resources, and those hold on to the device.
++                (
++                    std::mem::take(&mut pending_writes.temp_resources),
++                    std::mem::take(&mut pending_writes.dst_buffers),
++                    std::mem::take(&mut pending_writes.dst_textures),
++                )
++            };
++            drop(unsent);
+ 
+             drop(device);
+         }
+diff --git a/wgpu-core/src/device/queue.rs b/wgpu-core/src/device/queue.rs
+index be5c202..11fb1e3 100644
+--- a/wgpu-core/src/device/queue.rs
++++ b/wgpu-core/src/device/queue.rs
+@@ -1098,7 +1098,7 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+         profiling::scope!("Queue::submit");
+         api_log!("Queue::submit {queue_id:?}");
+ 
+-        let (submit_index, callbacks) = {
++        let (submit_index, callbacks, lost) = {
+             let hub = A::hub(self);
+ 
+             let queue = hub
+@@ -1489,11 +1489,14 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+             pending_writes.temp_resources = pending_write_resources;
+             device.lock_life().post_submit();
+ 
+-            (submit_index, closures)
++            (submit_index, closures, device.lost.load(Ordering::Acquire))
+         };
+ 
+         // the closures should execute with nothing locked!
+         callbacks.fire();
++        if lost {
++            return Err(DeviceError::Lost.into());
++        }
+ 
+         Ok(WrappedSubmissionIndex {
+             queue_id,
+diff --git a/wgpu-core/src/device/resource.rs b/wgpu-core/src/device/resource.rs
+index c179c8d..a6d2dd2 100644
+--- a/wgpu-core/src/device/resource.rs
++++ b/wgpu-core/src/device/resource.rs
+@@ -111,6 +111,9 @@ pub struct Device<A: HalApi> {
+     /// using ref-counted references for internal access.
+     pub(crate) valid: AtomicBool,
+ 
++    /// Set once the driver reported the device as lost.
++    pub(crate) lost: AtomicBool,
++
+     /// All live resources allocated with this [`Device`].
+     ///
+     /// Has to be locked temporarily only (locked last)
+@@ -261,6 +264,7 @@ impl<A: HalApi> Device<A> {
+             fence: RwLock::new(Some(fence)),
+             snatchable_lock: unsafe { SnatchLock::new() },
+             valid: AtomicBool::new(true),
++            lost: AtomicBool::new(false),
+             trackers: Mutex::new(Tracker::new()),
+             life_tracker: Mutex::new(life::LifetimeTracker::new()),
+             temp_suspected: Mutex::new(Some(life::ResourceMaps::new())),
+@@ -300,6 +304,21 @@ impl<A: HalApi> Device<A> {
+         self.life_tracker.lock()
+     }
+ 
++    /// Nothing that was submitted to a lost device will ever finish. Counting all of it as done lets go of everything it
++    /// used, otherwise the device and all of its memory would stay around for good.
++    fn done_index(
++        &self,
++        result: Result<SubmissionIndex, hal::DeviceError>,
++    ) -> Result<SubmissionIndex, DeviceError> {
++        match result {
++            Err(hal::DeviceError::Lost) => {
++                self.lost.store(true, Ordering::Release);
++                Ok(self.active_submission_index.load(Ordering::Relaxed))
++            }
++            other => other.map_err(DeviceError::from),
++        }
++    }
++
+     /// Check this device for completed commands.
+     ///
+     /// The `maintain` argument tells how the maintence function should behave, either
+@@ -328,22 +347,16 @@ impl<A: HalApi> Device<A> {
+                 }
+                 _ => self.active_submission_index.load(Ordering::Relaxed),
+             };
+-            unsafe {
++            let waited = unsafe {
+                 self.raw
+                     .as_ref()
+                     .unwrap()
+                     .wait(fence, index_to_wait_for, CLEANUP_WAIT_MS)
+-                    .map_err(DeviceError::from)?
+             };
+-            index_to_wait_for
++            self.done_index(waited.map(|_| index_to_wait_for))?
+         } else {
+-            unsafe {
+-                self.raw
+-                    .as_ref()
+-                    .unwrap()
+-                    .get_fence_value(fence)
+-                    .map_err(DeviceError::from)?
+-            }
++            let reached = unsafe { self.raw.as_ref().unwrap().get_fence_value(fence) };
++            self.done_index(reached)?
+         };
+ 
+         let mut life_tracker = self.lock_life();

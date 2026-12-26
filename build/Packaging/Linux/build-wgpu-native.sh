@@ -5,6 +5,8 @@ RID="${2:-linux-x64}"
 mkdir -p "$OUTPUT"
 OUTPUT="$(cd "$OUTPUT" && pwd)"
 REVISION=33133da4ec5a0174cb21539ef2d3346f75200411
+WGPU_REVISION=87576b72b37c6b78b41104eb25fc31893af94092
+PATCHES="$(cd "$(dirname "$0")" && pwd)"
 EXPECTED_EXPORTS=250
 CARGO_ROOT="${CARGO_HOME:-$HOME/.cargo}"
 WORK="$(mktemp -d)"
@@ -14,6 +16,20 @@ git clone --quiet https://github.com/gfx-rs/wgpu-native.git "$WORK/wgpu-native"
 cd "$WORK/wgpu-native"
 git checkout --quiet "$REVISION"
 git submodule update --init --quiet ffi/webgpu-headers
+
+# The library ended the whole process whenever the driver lost the GPU device. The patches report the loss to Voidstrap
+# instead and let go of everything the lost device still held, so its windows can carry on with a new one.
+if ! grep -q "$WGPU_REVISION" Cargo.toml; then
+    echo "wgpu-native no longer uses wgpu $WGPU_REVISION, update WGPU_REVISION and the patches" >&2
+    exit 1
+fi
+git apply "$PATCHES/wgpu-native-device-loss.patch"
+git init --quiet "$WORK/wgpu"
+git -C "$WORK/wgpu" fetch --quiet --depth 1 https://github.com/gfx-rs/wgpu.git "$WGPU_REVISION"
+git -C "$WORK/wgpu" checkout --quiet FETCH_HEAD
+git -C "$WORK/wgpu" apply "$PATCHES/wgpu-core-device-loss.patch"
+mkdir -p .cargo
+printf 'paths = ["%s/wgpu/wgpu-core"]\n' "$WORK" > .cargo/config.toml
 
 if [[ "$RID" != linux-musl-* ]]; then
     sed -i.orig '/^# We want the wgpu-core GLES backend on Unix/,/^features = \["gles"\]/d' Cargo.toml
