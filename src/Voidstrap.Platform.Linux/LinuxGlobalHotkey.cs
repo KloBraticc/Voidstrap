@@ -94,7 +94,10 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
         {
             if (XPending(_display) == 0)
             {
-                Poll(ref descriptor, 1, 500);
+                Poll(ref descriptor, 1, down ? 50 : 500);
+                // The release goes missing when the shortcut itself moves the keyboard to another window
+                if (down && XPending(_display) == 0 && !IsKeyHeld())
+                    down = false;
                 continue;
             }
             XNextEvent(_display, out KeyEvent item);
@@ -127,6 +130,13 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
             {
             }
         }
+    }
+
+    private bool IsKeyHeld()
+    {
+        byte[] keys = new byte[32];
+        XQueryKeymap(_display, keys);
+        return (keys[_key / 8] & (1 << (_key % 8))) != 0;
     }
 
     private void EvdevPump()
@@ -325,6 +335,7 @@ public sealed partial class LinuxGlobalHotkey : IDisposable
     [LibraryImport(X11)] private static partial int XPending(nint display);
     [LibraryImport(X11)] private static partial int XPeekEvent(nint display, out KeyEvent item);
     [LibraryImport(X11)] private static partial int XNextEvent(nint display, out KeyEvent item);
+    [LibraryImport(X11)] private static partial int XQueryKeymap(nint display, [Out] byte[] keys);
     [LibraryImport(X11)] private static partial int XConnectionNumber(nint display);
     [LibraryImport(X11)] private static partial int XkbSetDetectableAutoRepeat(nint display, [MarshalAs(UnmanagedType.Bool)] bool enabled, out int supported);
     [LibraryImport("libc", EntryPoint = "poll")] private static partial int PollMany([In, Out] PollDescriptor[] descriptors, nuint count, int timeout);
