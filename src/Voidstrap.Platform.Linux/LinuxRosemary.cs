@@ -25,6 +25,7 @@ public static partial class LinuxRosemary
 	private const string LatestReleaseUrl = "https://api.github.com/repos/microlift/rosemary/releases/latest";
 	private const string DownloadPrefix = "https://github.com/microlift/rosemary/releases/download/";
 	private const string VersionFileName = "version";
+	private const string RetiredPrefix = ".retired-";
 
 	private static readonly string[] CdnHosts = ["https://setup.rbxcdn.com", "https://setup-aws.rbxcdn.com", "https://setup-ak.rbxcdn.com"];
 	private static readonly string[] ClientSettingsHosts = ["https://clientsettingscdn.roblox.com", "https://clientsettings.roblox.com"];
@@ -456,11 +457,15 @@ public static partial class LinuxRosemary
 			}
 
 			if (installed != null && string.Equals(installedVersion, latest.Version, StringComparison.Ordinal))
+			{
+				RemoveOlderRuntimes(latest.Version);
 				return OperationResult<string>.Success(installed);
+			}
 
 			try
 			{
 				string path = await InstallRuntimeAsync(latest, report, cancellationToken).ConfigureAwait(false);
+				RemoveOlderRuntimes(latest.Version);
 				return OperationResult<string>.Success(path);
 			}
 			catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
@@ -913,6 +918,48 @@ public static partial class LinuxRosemary
 			TryDelete(download);
 			TryDelete(extract);
 		}
+	}
+
+	private static void RemoveOlderRuntimes(string currentVersion)
+	{
+		if (!Version.TryParse(currentVersion, out Version? current))
+			return;
+		string root = RuntimeRoot;
+		_ = Task.Run(() =>
+		{
+			try
+			{
+				foreach (string directory in Directory.EnumerateDirectories(root))
+				{
+					string name = Path.GetFileName(directory);
+					if (name.StartsWith(RetiredPrefix, StringComparison.Ordinal))
+					{
+						TryDelete(directory);
+						continue;
+					}
+					if (!VersionPattern().IsMatch(name) || !Version.TryParse(name, out Version? version) || version >= current || IsRuntimeInUse(directory))
+						continue;
+					string retired = Path.Combine(root, RetiredPrefix + Guid.NewGuid().ToString("N"));
+					Directory.Move(directory, retired);
+					TryDelete(retired);
+				}
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+			}
+		});
+	}
+
+	private static bool IsRuntimeInUse(string directory)
+	{
+		string prefix = directory + Path.DirectorySeparatorChar;
+		foreach (int processId in UnixSystem.ProcessIds())
+		{
+			if (UnixSystem.ExecutablePath(processId)?.StartsWith(prefix, StringComparison.Ordinal) == true
+				|| UnixSystem.CommandLine(processId)?.Contains(prefix, StringComparison.Ordinal) == true)
+				return true;
+		}
+		return false;
 	}
 
 	private static void PublishRuntimeVersion(string root, string version)
