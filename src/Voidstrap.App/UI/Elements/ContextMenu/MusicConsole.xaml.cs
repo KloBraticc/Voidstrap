@@ -43,6 +43,7 @@ public partial class MusicPlayer : WpfUiWindow
         base.Closed += MusicPlayer_Closed;
         base.PreviewKeyDown += MusicPlayer_PreviewKeyDown;
         SpotifyTab.ShowTopBarOption = false;
+        SpotifyTab.UseWideLayout();
         SpotifyTab.IsVisibleChanged += SpotifyTab_IsVisibleChanged;
         SpotifyTab.Failed += SpotifyTab_Failed;
         if (SpotifyEngine.IsSupported)
