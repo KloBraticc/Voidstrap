@@ -155,7 +155,7 @@ public static class LinuxTextGuard
 
     public static void Install()
     {
-        if (_installed || !Voidstrap.Utility.Platform.UsesPortableUi)
+        if (_installed || LinuxTextLayout.Active || !Voidstrap.Utility.Platform.UsesPortableUi)
         {
             return;
         }
@@ -636,6 +636,11 @@ public static class LinuxTextGuard
         {
             return;
         }
+        if (LinuxTextLayout.Active)
+        {
+            LinuxTextLayout.Refresh(block);
+            return;
+        }
 
         FlowState state = FlowStates.GetValue(block, static _ => new FlowState());
         Initialize(block, state);
@@ -653,7 +658,7 @@ public static class LinuxTextGuard
 
     internal static void AttachOwner(DependencyObject root, Window owner)
     {
-        if (root == null || owner == null || !Voidstrap.Utility.Platform.UsesPortableUi)
+        if (root == null || owner == null || LinuxTextLayout.Active || !Voidstrap.Utility.Platform.UsesPortableUi)
         {
             return;
         }
@@ -674,7 +679,7 @@ public static class LinuxTextGuard
 
     internal static void CorrectOwner(DependencyObject root, Window owner)
     {
-        if (root == null || owner == null || !Voidstrap.Utility.Platform.UsesPortableUi)
+        if (root == null || owner == null || LinuxTextLayout.Active || !Voidstrap.Utility.Platform.UsesPortableUi)
         {
             return;
         }
@@ -1019,11 +1024,11 @@ public static class LinuxTextGuard
             return true;
         }
 
-        if (HasSingleLineHeight(block))
-        {
-            return true;
-        }
+        return HasSingleLineHeight(block) || IsInsideCompactControl(block);
+    }
 
+    internal static bool IsInsideCompactControl(TextBlock block)
+    {
         DependencyObject? current = block;
         while (current is not null)
         {
