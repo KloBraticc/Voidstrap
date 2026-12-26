@@ -2353,6 +2353,9 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Válaszd ki, hová kerüljenek a Voidstrap adatai</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ez csak a Roblox sötét módjában működik.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>A kiválasztott médiafájl nem található.</value>
   </data>

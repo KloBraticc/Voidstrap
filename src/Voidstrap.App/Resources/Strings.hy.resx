@@ -2131,6 +2131,9 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Ընտրեք, թե որտեղ պետք է պահվեն Voidstrap տվյալները</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Սա աշխատում է միայն Roblox-ի մուգ ռեժիմում։</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Ընտրված մեդիա ֆայլը չհաջողվեց գտնել:</value>
   </data>

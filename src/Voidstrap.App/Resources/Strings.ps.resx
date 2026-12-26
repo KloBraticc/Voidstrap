@@ -2131,6 +2131,9 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>د Voidstrap ډیټا ذخیره کولو لپاره غوره کړئ</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>دا یوازې د Roblox په تیاره حالت کې کار کوي.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ټاکل شوې میډیا فایل ونه موندل شو.</value>
   </data>

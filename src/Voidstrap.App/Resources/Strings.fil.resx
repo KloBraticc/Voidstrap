@@ -2187,6 +2187,9 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Piliin kung saan ise-save ang data ng Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Gumagana lang ito sa dark mode ng Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Hindi mahanap ang napiling media file.</value>
   </data>

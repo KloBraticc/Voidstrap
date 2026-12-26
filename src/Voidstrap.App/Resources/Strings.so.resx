@@ -2131,6 +2131,9 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Dooro halka lagu kaydiyo xogta Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Tani waxay ku shaqaysaa oo keliya qaabka madow ee Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Faylka warbaahinta ee la doortay waa la heli waayay</value>
   </data>

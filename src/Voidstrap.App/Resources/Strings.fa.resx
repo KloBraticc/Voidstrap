@@ -2383,6 +2383,9 @@
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>محل ذخیرهٔ داده‌های Voidstrap را انتخاب کنید</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>این فقط در حالت تیره Roblox کار می‌کند.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>فایل رسانهٔ انتخاب‌شده پیدا نشد.</value>
   </data>

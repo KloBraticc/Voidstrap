@@ -2377,6 +2377,9 @@
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>اختر مكان حفظ بيانات Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>يعمل هذا في الوضع الداكن في Roblox فقط.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>تعذّر العثور على ملف الوسائط المحدد.</value>
   </data>

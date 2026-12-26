@@ -2131,6 +2131,9 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Khetha hore na u boloka data ea Voidstrap hokae</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Sena se sebetsa feela mokhoeng o lefifi oa Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Faele e khethiloeng ea media ha e fumanehe.</value>
   </data>

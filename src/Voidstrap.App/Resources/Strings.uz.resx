@@ -2131,6 +2131,9 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ma'lumotlarini saqlash joyini tanlang</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Bu faqat Roblox qorong‘i rejimida ishlaydi.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Tanlangan media fayl topilmadi.</value>
   </data>

@@ -2131,6 +2131,9 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Vyberte, kam chcete uložiť údaje Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Funguje iba v tmavom režime Robloxu.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Vybraný mediálny súbor sa nepodarilo nájsť.</value>
   </data>

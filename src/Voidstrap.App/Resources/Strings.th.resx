@@ -2344,6 +2344,9 @@
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>เลือกที่เก็บข้อมูล Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ใช้งานได้เฉพาะในโหมดมืดของ Roblox เท่านั้น</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ไม่พบไฟล์สื่อที่เลือก</value>
   </data>

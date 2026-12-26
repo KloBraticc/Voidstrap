@@ -2131,6 +2131,9 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Изаберите где ћете складиштити Voidstrap података</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ово ради само у тамном режиму Roblox-а.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Изабрана медијска датотека није пронађена.</value>
   </data>

@@ -5,7 +5,7 @@ namespace Voidstrap.Integrations.Overlays
 {
     internal sealed class RenderImage : IDisposable
     {
-        public RenderImage(ID3D11Device device, int width, int height)
+        public RenderImage(ID3D11Device device, int width, int height, Format format = Format.B8G8R8A8_UNorm)
         {
             Width = width;
             Height = height;
@@ -16,7 +16,7 @@ namespace Voidstrap.Integrations.Overlays
                     Height = (uint)height,
                     MipLevels = 1,
                     ArraySize = 1,
-                    Format = Format.B8G8R8A8_UNorm,
+                    Format = format,
                     SampleDescription = new SampleDescription(1, 0),
                     Usage = ResourceUsage.Default,
                     BindFlags = BindFlags.ShaderResource | BindFlags.RenderTarget,

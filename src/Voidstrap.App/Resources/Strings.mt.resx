@@ -2131,6 +2131,9 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Agħżel fejn taħżen id-dejta Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Dan jaħdem biss fil-modalità skura ta' Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Il-fajl tal-midja magħżul ma setax jinstab.</value>
   </data>

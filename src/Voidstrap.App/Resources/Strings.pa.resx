@@ -2131,6 +2131,9 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>ਚੁਣੋ ਕਿ Voidstrap ਡਾਟਾ ਕਿੱਥੇ ਸਟੋਰ ਕਰਨਾ ਹੈ</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ਇਹ ਸਿਰਫ਼ Roblox ਦੇ ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ।</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ਚੁਣੀ ਮੀਡੀਆ ਫਾਈਲ ਲੱਭੀ ਨਹੀਂ ਜਾ ਸਕੀ ਹੈ।</value>
   </data>

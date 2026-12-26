@@ -2131,6 +2131,9 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ಡೇಟಾವನ್ನು ಎಲ್ಲಿ ಸಂಗ್ರಹಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ಇದು Roblox ನ ಡಾರ್ಕ್ ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ಆಯ್ಕೆಮಾಡಿದ ಮಾಧ್ಯಮ ಫೈಲ್ ಕಂಡುಬಂದಿಲ್ಲ.</value>
   </data>

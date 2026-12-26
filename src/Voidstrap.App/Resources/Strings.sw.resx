@@ -2131,6 +2131,9 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Chagua mahali pa kuhifadhi data ya Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Hii inafanya kazi tu katika hali ya giza ya Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Faili ya midia iliyochaguliwa haikupatikana.</value>
   </data>

@@ -2131,6 +2131,9 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap өгөгдлийг хаана хадгалахаа сонгоно уу</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Энэ нь зөвхөн Roblox-ын бараан горимд ажиллана.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Сонгосон медиа файл олдсонгүй.</value>
   </data>

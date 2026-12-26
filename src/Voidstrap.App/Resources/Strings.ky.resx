@@ -2131,6 +2131,9 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap дайындарын сактай турган жерди тандаңыз</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Бул Roblox караңгы режиминде гана иштейт.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Тандалган медиа файл табылган жок.</value>
   </data>

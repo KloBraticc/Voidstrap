@@ -2131,6 +2131,9 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Valige, kuhu Voidstrap andmeid salvestada</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>See töötab ainult Robloxi tumedas režiimis.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Valitud meediumifaili ei leitud.</value>
   </data>

@@ -8,8 +8,5 @@ namespace Voidstrap.Integrations.Overlays
     {
         public Vector4 Dims;
         public Vector4 SrcRect;
-        public Vector4 Interp;
-        public Vector4 Extra;
-        public Vector4 Extra2;
     }
 }

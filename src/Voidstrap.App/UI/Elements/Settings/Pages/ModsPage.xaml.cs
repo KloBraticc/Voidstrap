@@ -126,7 +126,6 @@ public partial class ModsPage : UiPage
         ModsTabs.SelectionChanged -= ModsTabs_SelectionChanged;
         Voidstrap.Integrations.VoidstrapPresence.Clear(nameof(ModsPage));
         ViewModel.ModPackViewRequested -= OnModPackViewRequested;
-        ViewModel.ReleaseHomepageMediaPreview();
         ViewModel.CancelTransientOperations();
         ResetManagedModDrag();
     }

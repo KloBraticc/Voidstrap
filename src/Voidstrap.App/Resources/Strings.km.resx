@@ -2131,6 +2131,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>ជ្រើសរើសកន្លែងដែលត្រូវរក្សាទុកទិន្នន័យ Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>មុខងារនេះដំណើរការតែក្នុងរបៀបងងឹតរបស់ Roblox ប៉ុណ្ណោះ។</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>រកមិនឃើញឯកសារមេឌៀដែលបានជ្រើសរើសទេ។</value>
   </data>

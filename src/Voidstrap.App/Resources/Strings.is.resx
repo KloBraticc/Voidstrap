@@ -2131,6 +2131,9 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Veldu hvar á að geyma Voidstrap gögn</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Þetta virkar aðeins í dökkri stillingu Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Valin miðilsskrá fannst ekki.</value>
   </data>

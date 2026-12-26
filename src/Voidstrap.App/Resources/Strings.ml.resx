@@ -2131,6 +2131,9 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ഡാറ്റ എവിടെ സൂക്ഷിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ഇത് Roblox-ന്റെ ഡാർക്ക് മോഡിൽ മാത്രമേ പ്രവർത്തിക്കൂ.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>തിരഞ്ഞെടുത്ത മീഡിയ ഫയൽ കണ്ടെത്താൻ കഴിഞ്ഞില്ല.</value>
   </data>

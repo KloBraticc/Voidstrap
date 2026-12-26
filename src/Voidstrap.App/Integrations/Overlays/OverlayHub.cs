@@ -866,6 +866,7 @@ namespace Voidstrap.Integrations.Overlays
             try
             {
                 mutex = new Mutex(false, "VoidstrapOverlayCompositorActive");
+                bool homepagePrepared = false;
                 bool loggedWaitOwner = false;
                 bool loggedWaitRoblox = false;
                 int fastFailures = 0;
@@ -897,6 +898,12 @@ namespace Voidstrap.Integrations.Overlays
                         App.Logger.WriteLine("Overlays", "This process now owns the compositor");
                     }
 
+                    if (!homepagePrepared && OverlaySettings.HomepageBackgroundEnabled)
+                    {
+                        homepagePrepared = true;
+                        HomepageBackgroundRenderer.Prepare();
+                    }
+
                     if (!RobloxLightingOverlay.RobloxWindow.TryGet(out _))
                     {
                         if (!loggedWaitRoblox)
@@ -904,7 +911,7 @@ namespace Voidstrap.Integrations.Overlays
                             loggedWaitRoblox = true;
                             App.Logger.WriteLine("Overlays", "Waiting for the Roblox window");
                         }
-                        if (token.WaitHandle.WaitOne(1000))
+                        if (token.WaitHandle.WaitOne(250))
                             break;
                         continue;
                     }

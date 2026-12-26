@@ -2131,6 +2131,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Интихоб кунед, ки дар куҷо нигоҳ доштани маълумоти Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ин танҳо дар реҷаи торики Roblox кор мекунад.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Файли медиаи интихобшуда ёфт нашуд.</value>
   </data>

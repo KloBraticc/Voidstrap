@@ -2131,6 +2131,9 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Trieu on emmagatzemar les dades Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Això només funciona amb el mode fosc de Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>No s'ha pogut trobar el fitxer multimèdia seleccionat.</value>
   </data>

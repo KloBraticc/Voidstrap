@@ -2383,6 +2383,9 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Pasirinkite, kur saugoti Voidstrap duomenis</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Tai veikia tik Roblox tamsiame režime.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Pasirinktas medijos failas nerastas.</value>
   </data>

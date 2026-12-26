@@ -2131,6 +2131,9 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ડેટા ક્યાં સંગ્રહ કરવો તે પસંદ કરો</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>આ ફક્ત Roblox ના ડાર્ક મોડમાં કામ કરે છે.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>પસંદ કરેલી મીડિયા ફાઇલ શોધી શકાઈ નથી.</value>
   </data>

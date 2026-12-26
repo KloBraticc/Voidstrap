@@ -2131,6 +2131,9 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Изберете каде да се складираат податоците на Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ова работи само во темниот режим на Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Избраната медиумска датотека не може да се најде.</value>
   </data>

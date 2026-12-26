@@ -104,10 +104,7 @@ internal static class SoberConfigurationMapper
     {
         if (!settings.HomepageBackgroundOverlayEnabled || VirtualMachineProfile.ShouldForceSafeGraphics)
             return false;
-        if (Integrations.Overlays.OverlaySettings.HomepageBackgroundMode != "Media")
-            return true;
-        string path = settings.HomepageBackgroundOverlayMediaPath ?? string.Empty;
-        return Path.GetExtension(path).ToLowerInvariant() is ".png" or ".jpg" or ".jpeg" or ".bmp" or ".tga"
-            && LinuxHomepageShader.IsHighResolutionImage(path);
+        return Integrations.Overlays.OverlaySettings.HomepageBackgroundMode != "Media"
+            || LinuxHomepageShader.CanShade(settings.HomepageBackgroundOverlayMediaPath);
     }
 }

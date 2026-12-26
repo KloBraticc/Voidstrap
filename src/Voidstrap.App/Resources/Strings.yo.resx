@@ -2131,6 +2131,9 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Yan ibiti o ti fipamọ data Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Èyí ń ṣiṣẹ́ nínú ipò dúdú Roblox nìkan.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Faili media ti o yan ko ṣee ri.</value>
   </data>

@@ -35,7 +35,7 @@ public static class GlobalBackground
     {
         private readonly Image _image;
         private MediaElement? _media;
-        private readonly Voidstrap.UI.Elements.Controls.HomepageMediaPreviewVideo? _portableMedia;
+        private readonly Voidstrap.UI.Elements.Controls.MediaView? _portableMedia;
         private readonly Border _shade;
         private bool _disposed;
 
@@ -52,7 +52,7 @@ public static class GlobalBackground
             _shade = new Border { Background = Brushes.Black, IsHitTestVisible = false };
             if (Voidstrap.Utility.Platform.UsesPortableUi)
             {
-                _portableMedia = new Voidstrap.UI.Elements.Controls.HomepageMediaPreviewVideo
+                _portableMedia = new Voidstrap.UI.Elements.Controls.MediaView
                 {
                     IsHitTestVisible = false,
                     Visibility = Visibility.Collapsed,

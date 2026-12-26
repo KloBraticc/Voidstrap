@@ -356,7 +356,7 @@ public sealed class GameVideoView : ContentControl
         }
         _frameVersion = 0;
         _portableStarted = DateTime.UtcNow;
-        _media = new HomepageBackgroundMedia(path, 30d, 960, 540);
+        _media = new HomepageBackgroundMedia(path, 960, 540);
         _frameTimer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(1000d / 30d) };
         _frameTimer.Tick += FrameTimer_Tick;
         _frameTimer.Start();

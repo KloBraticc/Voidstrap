@@ -2131,6 +2131,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap දත්ත ගබඩා කළ යුතු ස්ථානය තෝරන්න</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>මෙය ක්‍රියා කරන්නේ Roblox හි අඳුරු ප්‍රකාරයේ පමණි.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>තෝරාගත් මාධ්‍ය ගොනුව සොයාගත නොහැකි විය.</value>
   </data>

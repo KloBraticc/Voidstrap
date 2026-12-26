@@ -2131,6 +2131,9 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Hitamo aho ubika amakuru ya Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ibi bikora gusa mu buryo bwijimye bwa Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Idosiye yamakuru yatoranijwe ntishobora kuboneka.</value>
   </data>

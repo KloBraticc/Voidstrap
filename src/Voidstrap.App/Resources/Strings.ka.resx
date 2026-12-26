@@ -2131,6 +2131,9 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>აირჩიეთ სად შეინახოთ Voidstrap მონაცემები</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ეს მუშაობს მხოლოდ Roblox-ის მუქ რეჟიმში.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>არჩეული მედია ფაილი ვერ მოიძებნა.</value>
   </data>

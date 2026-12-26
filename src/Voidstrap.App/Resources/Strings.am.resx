@@ -2131,6 +2131,9 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>የ Voidstrap ውሂብ የት እንደሚከማች ይምረጡ</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ይህ የሚሠራው በRoblox ጨለማ ሁነታ ብቻ ነው።</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>የተመረጠው የሚዲያ ፋይል ሊገኝ አልቻለም።</value>
   </data>

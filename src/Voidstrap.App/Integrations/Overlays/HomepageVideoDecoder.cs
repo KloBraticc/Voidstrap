@@ -1,243 +1,266 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Threading;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 using Vortice.MediaFoundation;
-using Voidstrap.Extensions;
 
-namespace Voidstrap.Integrations.Overlays
+namespace Voidstrap.Integrations.Overlays;
+
+internal sealed class HomepageVideoDecoder : IDisposable
 {
-    internal sealed class HomepageVideoDecoder : IDisposable
+    private readonly record struct QueuedFrame(IMFSample Sample, double DueMs);
+
+    private const string LOG_IDENT = "HomepageVideoDecoder";
+    private const int QueueDepth = 3;
+    private const double ResyncLateMs = 250;
+    private const int IdleWaitMs = 500;
+    private const int MaxStages = 8;
+    private static readonly Lazy<bool> MediaFoundation = new(StartMediaFoundation);
+
+    private readonly IMFDXGIDeviceManager? _manager;
+    private readonly IMFSourceReader _reader;
+    private readonly ID3D11Texture2D _texture;
+    private readonly int _stride;
+    private readonly Thread _thread;
+    private readonly CancellationTokenSource _stop = new();
+    private readonly AutoResetEvent _consumed = new(false);
+    private readonly Lock _gate = new();
+    private readonly Queue<QueuedFrame> _queue = new();
+    private readonly Stopwatch _clock = new();
+    private double _lateMs;
+    private volatile bool _failed;
+
+    public HomepageVideoDecoder(ID3D11Device device, string path, bool hardware)
     {
-        private readonly record struct QueuedFrame(IMFSample Sample, double DueMs);
-
-        private const int QueueDepth = 3;
-        private const double ResyncLateMs = 250.0;
-        private static int _mediaFoundationStarted;
-
-        private readonly IMFDXGIDeviceManager _manager;
-        private readonly IMFSourceReader _reader;
-        private readonly ID3D11Texture2D _texture;
-        private readonly Thread _thread;
-        private readonly CancellationTokenSource _cancellation = new();
-        private readonly AutoResetEvent _consumed = new(false);
-        private readonly Lock _gate = new();
-        private readonly Queue<QueuedFrame> _queue = new();
-        private readonly Stopwatch _clock = new();
-        private IMFSample? _current;
-        private double _shiftMs;
-        private volatile bool _failed;
-        private bool _disposed;
-
-        public int Width { get; }
-
-        public int Height { get; }
-
-        public ID3D11ShaderResourceView Srv { get; }
-
-        public bool HasFrame { get; private set; }
-
-        public bool Failed => _failed;
-
-        public HomepageVideoDecoder(ID3D11Device device, string path)
+        _ = MediaFoundation.Value;
+        try
         {
-            if (Interlocked.Exchange(ref _mediaFoundationStarted, 1) == 0)
-                MediaFactory.MFStartup(false).CheckError();
-
-            using (ID3D11Multithread multithread = device.QueryInterface<ID3D11Multithread>())
-                multithread.SetMultithreadProtected(true);
-
-            _manager = MediaFactory.MFCreateDXGIDeviceManager();
-            IMFSourceReader? reader = null;
-            try
+            if (hardware)
             {
+                using (ID3D11Multithread multithread = device.QueryInterface<ID3D11Multithread>())
+                    multithread.SetMultithreadProtected(true);
+                _manager = MediaFactory.MFCreateDXGIDeviceManager();
                 _manager.ResetDevice(device).CheckError();
-                using (IMFAttributes attributes = MediaFactory.MFCreateAttributes(3))
+            }
+            using (IMFAttributes attributes = MediaFactory.MFCreateAttributes(3))
+            {
+                if (_manager != null)
                 {
                     attributes.Set(SourceReaderAttributeKeys.D3DManager, _manager);
                     attributes.Set(SourceReaderAttributeKeys.EnableAdvancedVideoProcessing, true);
                     attributes.Set(SinkWriterAttributeKeys.ReadwriteEnableHardwareTransforms, true);
-                    reader = MediaFactory.MFCreateSourceReaderFromURL(path, attributes);
                 }
-                reader.SetStreamSelection(SourceReaderIndex.AllStreams, false);
-                reader.SetStreamSelection(SourceReaderIndex.FirstVideoStream, true);
-                using (IMFMediaType type = MediaFactory.MFCreateMediaType())
+                else
                 {
-                    type.Set(MediaTypeAttributeKeys.MajorType, MediaTypeGuids.Video);
-                    type.Set(MediaTypeAttributeKeys.Subtype, VideoFormatGuids.Argb32);
-                    reader.SetCurrentMediaType(SourceReaderIndex.FirstVideoStream, type);
+                    attributes.Set(SourceReaderAttributeKeys.EnableVideoProcessing, true);
                 }
-                using (IMFMediaType current = reader.GetCurrentMediaType(SourceReaderIndex.FirstVideoStream))
-                {
-                    ulong size = current.GetUInt64(MediaTypeAttributeKeys.FrameSize);
-                    Width = (int)(size >> 32);
-                    Height = (int)(size & 0xFFFFFFFF);
-                }
-                if (Width < 1 || Height < 1)
-                    throw new InvalidOperationException("The video has no frame size");
-                _texture = device.CreateTexture2D(new Texture2DDescription
-                {
-                    Width = (uint)Width,
-                    Height = (uint)Height,
-                    MipLevels = 1,
-                    ArraySize = 1,
-                    Format = Format.B8G8R8A8_UNorm,
-                    SampleDescription = new SampleDescription(1, 0),
-                    Usage = ResourceUsage.Default,
-                    BindFlags = BindFlags.ShaderResource,
-                    CPUAccessFlags = CpuAccessFlags.None,
-                });
-                Srv = device.CreateShaderResourceView(_texture);
+                _reader = MediaFactory.MFCreateSourceReaderFromURL(path, attributes);
             }
-            catch
+            _reader.SetStreamSelection(SourceReaderIndex.AllStreams, false);
+            _reader.SetStreamSelection(SourceReaderIndex.FirstVideoStream, true);
+            using (IMFMediaType type = MediaFactory.MFCreateMediaType())
             {
-                reader?.Dispose();
-                _manager.Dispose();
-                throw;
+                type.Set(MediaTypeAttributeKeys.MajorType, MediaTypeGuids.Video);
+                type.Set(MediaTypeAttributeKeys.Subtype, hardware ? VideoFormatGuids.Argb32 : VideoFormatGuids.Rgb32);
+                _reader.SetCurrentMediaType(SourceReaderIndex.FirstVideoStream, type);
             }
-            _reader = reader;
-            _thread = new Thread(Decode)
+            if (hardware)
+                KeepEveryFrame(_reader);
+            using (IMFMediaType current = _reader.GetCurrentMediaType(SourceReaderIndex.FirstVideoStream))
             {
-                IsBackground = true,
-                Name = "Homepage Video Decode",
-                Priority = ThreadPriority.BelowNormal
-            };
-            _thread.Start();
+                ulong size = current.GetUInt64(MediaTypeAttributeKeys.FrameSize);
+                Width = (int)(size >> 32);
+                Height = (int)(size & uint.MaxValue);
+                _stride = hardware ? 0 : (int)current.GetUInt32(MediaTypeAttributeKeys.DefaultStride);
+            }
+            _texture = device.CreateTexture2D(
+                new Texture2DDescription(Format.B8G8R8A8_UNorm, (uint)Width, (uint)Height, 1, 1, BindFlags.ShaderResource)
+            );
+            View = device.CreateShaderResourceView(_texture);
         }
-
-        private void Decode()
+        catch
         {
-            CancellationToken token = _cancellation.SafeToken();
-            double loopBaseMs = 0;
-            long loopFirstTicks = -1;
-            long lastTicks = 0;
-            long lastDurationTicks = 0;
-            int framesThisLoop = 0;
-            try
-            {
-                while (!token.IsCancellationRequested)
-                {
-                    bool full;
-                    lock (_gate)
-                        full = _queue.Count >= QueueDepth;
-                    if (full)
-                    {
-                        _consumed.WaitOne(8);
-                        continue;
-                    }
-
-                    IMFSample? sample = _reader.ReadSample(SourceReaderIndex.FirstVideoStream, 0, out _, out SourceReaderFlag flags, out long timestamp);
-                    if ((flags & SourceReaderFlag.Error) != 0)
-                    {
-                        sample?.Dispose();
-                        App.Logger.WriteLine("HomepageVideoDecoder", "The hardware video decoder reported an error, falling back to the software player");
-                        _failed = true;
-                        return;
-                    }
-                    if ((flags & SourceReaderFlag.EndOfStream) != 0)
-                    {
-                        sample?.Dispose();
-                        if (framesThisLoop == 0)
-                        {
-                            App.Logger.WriteLine("HomepageVideoDecoder", "The video produced no frames, falling back to the software player");
-                            _failed = true;
-                            return;
-                        }
-                        loopBaseMs += (lastTicks - loopFirstTicks + Math.Max(lastDurationTicks, 1)) / 10000.0;
-                        loopFirstTicks = -1;
-                        framesThisLoop = 0;
-                        _reader.SetCurrentPosition(0);
-                        continue;
-                    }
-                    if (sample == null)
-                        continue;
-                    if (loopFirstTicks < 0)
-                        loopFirstTicks = timestamp;
-                    lastTicks = timestamp;
-                    lastDurationTicks = sample.SampleDuration;
-                    framesThisLoop++;
-                    double due = loopBaseMs + (timestamp - loopFirstTicks) / 10000.0;
-                    lock (_gate)
-                    {
-                        if (_disposed)
-                        {
-                            sample.Dispose();
-                            return;
-                        }
-                        if (!_clock.IsRunning)
-                            _clock.Start();
-                        _queue.Enqueue(new QueuedFrame(sample, due));
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                if (!token.IsCancellationRequested)
-                {
-                    App.Logger.WriteLine("HomepageVideoDecoder", "Hardware video decoding stopped, falling back to the software player: " + ex.Message);
-                    _failed = true;
-                }
-            }
+            _texture?.Dispose();
+            _reader?.Dispose();
+            _manager?.Dispose();
+            throw;
         }
-
-        public bool Update(ID3D11DeviceContext context)
+        _thread = new Thread(Decode)
         {
-            IMFSample? next = null;
-            lock (_gate)
-            {
-                if (_disposed || !_clock.IsRunning)
-                    return false;
-                double now = _clock.Elapsed.TotalMilliseconds;
-                while (_queue.Count > 0 && _queue.Peek().DueMs + _shiftMs <= now)
-                {
-                    QueuedFrame frame = _queue.Dequeue();
-                    if (next != null)
-                        next.Dispose();
-                    next = frame.Sample;
-                    if (now - (frame.DueMs + _shiftMs) > ResyncLateMs)
-                        _shiftMs = now - frame.DueMs;
-                }
-                if (next == null)
-                    return false;
-                _consumed.Set();
-                _current?.Dispose();
-                _current = next;
-            }
-            using IMFMediaBuffer buffer = next.GetBufferByIndex(0);
-            using IMFDXGIBuffer dxgiBuffer = buffer.QueryInterface<IMFDXGIBuffer>();
-            using ID3D11Texture2D source = new(dxgiBuffer.GetResource(typeof(ID3D11Texture2D).GUID));
-            context.CopySubresourceRegion(_texture, 0, 0, 0, 0, source, dxgiBuffer.SubresourceIndex, new Vortice.Mathematics.Box(0, 0, 0, Width, Height, 1));
-            HasFrame = true;
-            return true;
-        }
+            IsBackground = true,
+            Name = "Homepage Video Decode",
+            Priority = ThreadPriority.BelowNormal,
+        };
+        _thread.Start();
+    }
 
-        public void Dispose()
+    public int Width { get; }
+
+    public int Height { get; }
+
+    public ID3D11ShaderResourceView View { get; }
+
+    public bool IsHardware => _manager != null;
+
+    public bool Failed => _failed;
+
+    private static bool StartMediaFoundation()
+    {
+        MediaFactory.MFStartup(false).CheckError();
+        return true;
+    }
+
+    private static void KeepEveryFrame(IMFSourceReader reader)
+    {
+        using IMFSourceReaderEx? stages = reader.QueryInterfaceOrNull<IMFSourceReaderEx>();
+        for (int index = 0; stages != null && index < MaxStages; index++)
         {
-            lock (_gate)
+            if (stages.GetTransformForStream((int)SourceReaderIndex.FirstVideoStream, index, out Guid category, out IMFTransform stage).Failure)
+                return;
+            using (stage)
             {
-                if (_disposed)
-                    return;
-                _disposed = true;
+                if (category != TransformCategoryGuids.VideoProcessor)
+                    continue;
+                using IMFAttributes attributes = stage.Attributes;
+                attributes.Set(MediaAttributeKeys.XvpDisableFrcGuid, true);
+                return;
             }
-            _cancellation.Cancel();
-            _consumed.Set();
-            if (_thread.IsAlive && Thread.CurrentThread != _thread)
-                _thread.Join(2000);
-            lock (_gate)
-            {
-                while (_queue.Count > 0)
-                    _queue.Dequeue().Sample.Dispose();
-                _current?.Dispose();
-                _current = null;
-            }
-            _reader.Dispose();
-            Srv.Dispose();
-            _texture.Dispose();
-            _manager.Dispose();
-            _consumed.Dispose();
-            _cancellation.Dispose();
         }
+    }
+
+    private void Decode()
+    {
+        CancellationToken token = _stop.SafeToken();
+        double loop = 0;
+        double due = 0;
+        long first = -1;
+        try
+        {
+            while (!token.IsCancellationRequested)
+            {
+                bool full;
+                lock (_gate)
+                    full = _queue.Count >= QueueDepth;
+                if (full)
+                {
+                    _consumed.WaitOne(IdleWaitMs);
+                    continue;
+                }
+
+                IMFSample? sample = _reader.ReadSample(
+                    SourceReaderIndex.FirstVideoStream,
+                    0,
+                    out _,
+                    out SourceReaderFlag flags,
+                    out long timestamp
+                );
+                bool ended = (flags & SourceReaderFlag.EndOfStream) != 0;
+                if ((flags & SourceReaderFlag.Error) != 0 || ended && first < 0)
+                {
+                    sample?.Dispose();
+                    throw new InvalidDataException("the video produced no frames");
+                }
+                if (ended)
+                {
+                    sample?.Dispose();
+                    loop = due;
+                    first = -1;
+                    _reader.SetCurrentPosition(0);
+                    continue;
+                }
+                if (sample == null)
+                    continue;
+                if (first < 0)
+                    first = timestamp;
+                double start = loop + (timestamp - first) / 10000.0;
+                due = start + Math.Max(sample.SampleDuration, 1) / 10000.0;
+                lock (_gate)
+                {
+                    _clock.Start();
+                    _queue.Enqueue(new QueuedFrame(sample, start));
+                }
+            }
+        }
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, $"{(IsHardware ? "Hardware" : "Software")} video decoding stopped: {ex.Message}");
+            _failed = true;
+        }
+        catch { }
+    }
+
+    public bool Update(ID3D11DeviceContext context)
+    {
+        IMFSample? next = null;
+        lock (_gate)
+        {
+            double now = _clock.Elapsed.TotalMilliseconds;
+            while (_queue.TryPeek(out QueuedFrame frame) && frame.DueMs + _lateMs <= now)
+            {
+                _queue.Dequeue();
+                next?.Dispose();
+                next = frame.Sample;
+                if (now - (frame.DueMs + _lateMs) > ResyncLateMs)
+                    _lateMs = now - frame.DueMs;
+            }
+        }
+        if (next == null)
+            return false;
+        _consumed.Set();
+        using (next)
+            Copy(next, context);
+        return true;
+    }
+
+    private void Copy(IMFSample sample, ID3D11DeviceContext context)
+    {
+        if (IsHardware)
+        {
+            using IMFMediaBuffer buffer = sample.GetBufferByIndex(0);
+            using IMFDXGIBuffer surface = buffer.QueryInterface<IMFDXGIBuffer>();
+            using ID3D11Texture2D source = new(surface.GetResource(typeof(ID3D11Texture2D).GUID));
+            context.CopySubresourceRegion(_texture, 0, 0, 0, 0, source, surface.SubresourceIndex, new Vortice.Mathematics.Box(0, 0, 0, Width, Height, 1));
+            return;
+        }
+        using IMFMediaBuffer memory = sample.ConvertToContiguousBuffer();
+        memory.Lock(out IntPtr pixels, out _, out _);
+        try
+        {
+            if (_stride > 0)
+            {
+                context.UpdateSubresource(_texture, 0, null, pixels, (uint)_stride, 0);
+                return;
+            }
+            int stride = -_stride;
+            for (int row = 0; row < Height; row++)
+                context.UpdateSubresource(
+                    _texture,
+                    0,
+                    new Vortice.Mathematics.Box(0, row, 0, Width, row + 1, 1),
+                    pixels + (Height - 1 - row) * stride,
+                    (uint)stride,
+                    0
+                );
+        }
+        finally
+        {
+            memory.Unlock();
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_stop.IsCancellationRequested)
+            return;
+        _stop.Cancel();
+        _consumed.Set();
+        _thread.Join();
+        while (_queue.TryDequeue(out QueuedFrame frame))
+            frame.Sample.Dispose();
+        _reader.Dispose();
+        View.Dispose();
+        _texture.Dispose();
+        _manager?.Dispose();
+        _consumed.Dispose();
+        _stop.Dispose();
+        GC.SuppressFinalize(this);
     }
 }

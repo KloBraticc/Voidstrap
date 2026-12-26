@@ -2131,6 +2131,9 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap डाटा कहाँ भण्डारण गर्ने छनौट गर्नुहोस्</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>यो Roblox को गाढा मोडमा मात्र काम गर्छ।</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>चयन गरिएको मिडिया फाइल फेला पार्न सकिएन।</value>
   </data>

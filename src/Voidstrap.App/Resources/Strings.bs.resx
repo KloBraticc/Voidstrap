@@ -2131,6 +2131,9 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Odaberite gdje ćete pohraniti Voidstrap podatke</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ovo radi samo u tamnom načinu Robloxa.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Odabrana medijska datoteka nije pronađena.</value>
   </data>

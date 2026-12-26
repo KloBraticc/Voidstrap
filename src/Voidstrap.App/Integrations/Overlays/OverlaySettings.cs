@@ -11,18 +11,9 @@ namespace Voidstrap.Integrations.Overlays
             || MotionBlurSettings.StrengthIndex > 0
             || FrameGenSettings.Enabled;
 
-        public static bool HomepageBackgroundEnabled
-        {
-            get
-            {
-                if (!App.Settings.Prop.HomepageBackgroundOverlayEnabled)
-                    return false;
-                if (!Voidstrap.Utility.Platform.UsesLinuxHost || HomepageBackgroundMode != "Media")
-                    return true;
-                string path = App.Settings.Prop.HomepageBackgroundOverlayMediaPath ?? string.Empty;
-                return IsHomepageVideo(path) || Voidstrap.Utility.LinuxHomepageShader.IsHighResolutionImage(path);
-            }
-        }
+        public static bool HomepageBackgroundEnabled =>
+            App.Settings.Prop.HomepageBackgroundOverlayEnabled
+            && (HomepageBackgroundMode != "Media" || !string.IsNullOrEmpty(App.Settings.Prop.HomepageBackgroundOverlayMediaPath));
 
         public static readonly string[] HomepageVideoExtensions =
         [

@@ -2130,6 +2130,9 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Kōwhirihia te waahi hei rokiroki raraunga Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ka mahi noa tēnei i te aratau pōuri o Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Kāore i kitea te kōnae pāpāho i tīpakohia.</value>
   </data>

@@ -2131,6 +2131,9 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Выберыце, дзе захоўваць даныя Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Гэта працуе толькі ў цёмным рэжыме Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Выбраны медыяфайл не знойдзены.</value>
   </data>

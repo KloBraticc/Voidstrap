@@ -2131,6 +2131,9 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Họrọ ebe ị ga-echekwa data Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Nke a na-arụ ọrụ naanị n'ọnọdụ gbara ọchịchịrị nke Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Enweghị ike ịchọta faịlụ mgbasa ozi ahọpụtara.</value>
   </data>

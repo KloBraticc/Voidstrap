@@ -2131,6 +2131,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>בחר היכן לאחסן נתוני Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>זה פועל רק במצב הכהה של Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>קובץ המדיה שנבחר לא נמצא.</value>
   </data>

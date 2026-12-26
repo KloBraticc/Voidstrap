@@ -2131,6 +2131,9 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ဒေတာ သိမ်းဆည်းမည့်နေရာကို ရွေးချယ်ပါ။</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ဤအရာသည် Roblox ၏ အမှောင်မုဒ်တွင်သာ အလုပ်လုပ်သည်။</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ရွေးချယ်ထားသော မီဒီယာဖိုင်ကို ရှာမတွေ့ပါ။</value>
   </data>

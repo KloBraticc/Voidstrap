@@ -670,7 +670,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     }
 
     private MediaElement? BackgroundMedia;
-    private Voidstrap.UI.Elements.Controls.HomepageMediaPreviewVideo? BackgroundPortableMedia;
+    private Voidstrap.UI.Elements.Controls.MediaView? BackgroundPortableMedia;
 
     private void CreateBackgroundMedia()
     {
@@ -682,7 +682,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             if (Voidstrap.Utility.Platform.UsesPortableUi)
             {
-                Voidstrap.UI.Elements.Controls.HomepageMediaPreviewVideo portable = new()
+                Voidstrap.UI.Elements.Controls.MediaView portable = new()
                 {
                     Name = "BackgroundPortableMedia",
                     Opacity = 1.0,
@@ -8075,7 +8075,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void ReleaseBackgroundResources()
     {
-        Voidstrap.UI.Elements.Controls.HomepageMediaPreviewVideo? portable = BackgroundPortableMedia;
+        Voidstrap.UI.Elements.Controls.MediaView? portable = BackgroundPortableMedia;
         BackgroundPortableMedia = null;
         if (portable != null)
         {

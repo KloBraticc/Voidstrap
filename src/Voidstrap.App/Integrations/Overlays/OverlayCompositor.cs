@@ -23,7 +23,7 @@ namespace Voidstrap.Integrations.Overlays
         private const int HudX = 18;
         private const int HudY = 120;
         private const int BackBuffers = 3;
-        private const long HomepageMediaProbeIntervalMs = 1000;
+        private const long CaptureStallMs = 1500;
         private const double OverlayRefreshIntervalMs = 250.0;
 
         private Interop.WndProcDelegate? _wndProc;
@@ -63,28 +63,17 @@ namespace Voidstrap.Integrations.Overlays
         private double _captureSrcMs;
         private long _lastFreshTick;
         private bool _stallHidden;
+        private bool _stallProbed;
 
         private ID3D11VertexShader? _vs;
         private ID3D11PixelShader? _psPass;
         private ID3D11PixelShader? _psCropSrgb;
         private ID3D11PixelShader? _psOverlay;
-        private ID3D11PixelShader? _psHomeBackground;
         private ID3D11SamplerState? _sampler;
         private ID3D11Buffer? _cbuffer;
         private ID3D11BlendState? _hudBlend;
 
-        private HomepageBackgroundMedia? _homepageMedia;
-        private HomepageVideoDecoder? _homepageVideo;
-        private string _homepageMediaPath = "";
-        private string _homepageMediaRequestedPath = "";
-        private string _homepageMediaResolvedPath = "";
-        private long _homepageMediaProbeMs;
-        private ID3D11Texture2D? _homepageMediaTexture;
-        private ID3D11ShaderResourceView? _homepageMediaSrv;
-        private int _homepageMediaWidth;
-        private int _homepageMediaHeight;
-        private long _homepageMediaVersion;
-        private bool _homepageMediaUploaded;
+        private HomepageBackgroundRenderer? _homepage;
         private volatile bool _homepageRepaintDue = true;
         private double _homepageIdleNextMs;
 
@@ -205,7 +194,7 @@ namespace Voidstrap.Integrations.Overlays
                     }
 
                     if (!OverlayHub.HomepageBackgroundActive)
-                        ReleaseHomepageResources();
+                        ReleaseHomepage();
 
                     if (!OverlaySettings.AnyEnabled)
                     {
@@ -659,11 +648,6 @@ namespace Voidstrap.Integrations.Overlays
             }
             previous?.Dispose();
             _homepageRepaintDue = true;
-            if (_homepageMedia != null && _homepageMediaWidth > 0 && _homepageMediaWidth < _width && _homepageMediaHeight < _height)
-            {
-                ReleaseHomepageMedia();
-                _homepageMediaPath = "";
-            }
             _dims = new Vector4(_width, _height, 1f / _width, 1f / _height);
             _captureSrcMs = 0;
             ResizeFrameGen();
@@ -1025,35 +1009,6 @@ namespace Voidstrap.Integrations.Overlays
             return 60.0;
         }
 
-        private static Vector4 ReadHomepageBackgroundColor()
-        {
-            return ReadHomepageColor(App.Settings.Prop.HomepageBackgroundOverlayColor, new Vector4(18f / 255f, 18f / 255f, 21f / 255f, 1f));
-        }
-
-        private static Vector4 ReadHomepageGradientColor()
-        {
-            return ReadHomepageColor(App.Settings.Prop.HomepageBackgroundOverlayGradientColor, new Vector4(91f / 255f, 46f / 255f, 1f, 1f));
-        }
-
-        private static Vector4 ReadHomepageColor(string? value, Vector4 fallback)
-        {
-            value ??= "";
-            if (
-                value.Length == 7
-                && value[0] == '#'
-                && int.TryParse(
-                    value.AsSpan(1),
-                    System.Globalization.NumberStyles.HexNumber,
-                    System.Globalization.CultureInfo.InvariantCulture,
-                    out int rgb
-                )
-            )
-            {
-                return new Vector4(((rgb >> 16) & 0xFF) / 255f, ((rgb >> 8) & 0xFF) / 255f, (rgb & 0xFF) / 255f, 1f);
-            }
-            return fallback;
-        }
-
         private void RestartWindowCapture()
         {
             _captureRestartAllowedAtMs = _clock.Elapsed.TotalMilliseconds + 8000.0;
@@ -1226,7 +1181,6 @@ namespace Voidstrap.Integrations.Overlays
                                 (float)(right - srcLeft) / desc.Width,
                                 (float)(bottom - srcTop) / desc.Height
                             ),
-                            Interp = Vector4.Zero,
                         },
                         _cbuffer!
                     );
@@ -1262,23 +1216,7 @@ namespace Voidstrap.Integrations.Overlays
             _context.PSSetShaderResources(0, _nullSrvs);
         }
 
-        private void DrawHomepage(ID3D11RenderTargetView target, ID3D11ShaderResourceView input, ID3D11ShaderResourceView? media)
-        {
-            _psHomeBackground ??= CompilePs("PSHomeBackground");
-            _context!.VSSetShader(_vs);
-            _context.PSSetConstantBuffer(0, _cbuffer);
-            _context.PSSetSampler(0, _sampler);
-            _context.IASetInputLayout(null);
-            _context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
-            _context.RSSetViewport(new Viewport(0, 0, _width, _height, 0, 1));
-            _context.PSSetShaderResources(0, _nullSrvs);
-            _context.OMSetRenderTargets(target);
-            _context.PSSetShader(_psHomeBackground);
-            _context.PSSetShaderResource(0, input);
-            _context.PSSetShaderResource(1, media!);
-            _context.Draw(3, 0);
-            _context.PSSetShaderResources(0, _nullSrvs);
-        }
+        private HomepageBackgroundRenderer Homepage => _homepage ??= new HomepageBackgroundRenderer(_device!, _context!);
 
         private bool TryHomepageIdlePresent()
         {
@@ -1288,185 +1226,18 @@ namespace Voidstrap.Integrations.Overlays
             if (now < _homepageIdleNextMs)
                 return false;
             _homepageIdleNextMs = now + 1000.0 / Math.Max(30.0, _refreshHz);
-            _homepageMediaUploaded = false;
-            bool hasMedia = UpdateHomepageMedia();
-            if (!_rawValid || _raw == null || _output == null)
-                return false;
-            if (!_homepageRepaintDue && !_homepageMediaUploaded)
+            bool changed = Homepage.Update(_width, _height);
+            if (!_rawValid || _raw == null || _output == null || !changed && !_homepageRepaintDue)
                 return false;
             _homepageRepaintDue = false;
-            ComposeHomepage(_output.Target, _raw.Read, hasMedia);
+            Homepage.Render(_raw.Read, _output.Target, _width, _height);
             return Present();
         }
 
-        private bool UpdateHomepageMedia()
+        private void ReleaseHomepage()
         {
-            try
-            {
-                string path =
-                    OverlaySettings.HomepageBackgroundMode == "Media" ? App.Settings.Prop.HomepageBackgroundOverlayMediaPath ?? "" : "";
-                if (!string.Equals(path, _homepageMediaRequestedPath, StringComparison.OrdinalIgnoreCase))
-                {
-                    _homepageMediaRequestedPath = path;
-                    _homepageMediaProbeMs = 0;
-                }
-                long nowMs = Environment.TickCount64;
-                if (nowMs - _homepageMediaProbeMs >= HomepageMediaProbeIntervalMs)
-                {
-                    _homepageMediaProbeMs = nowMs;
-                    _homepageMediaResolvedPath = path.Length > 0 && File.Exists(path) ? path : "";
-                }
-                string resolved = _homepageMediaResolvedPath;
-                if (!string.Equals(resolved, _homepageMediaPath, StringComparison.OrdinalIgnoreCase))
-                {
-                    ReleaseHomepageMedia();
-                    _homepageMediaPath = resolved;
-                    if (resolved.Length > 0)
-                    {
-                        _homepageVideo = TryCreateHomepageVideo(resolved);
-                        if (_homepageVideo == null)
-                            _homepageMedia = new HomepageBackgroundMedia(resolved, _refreshHz, _width, _height);
-                    }
-                }
-                if (_homepageVideo != null)
-                {
-                    if (!_homepageVideo.Failed)
-                    {
-                        if (_homepageVideo.Update(_context!))
-                            _homepageMediaUploaded = true;
-                        return _homepageVideo.HasFrame;
-                    }
-                    string failedPath = _homepageMediaPath;
-                    ReleaseHomepageMedia();
-                    _homepageMediaPath = failedPath;
-                    _homepageMedia = new HomepageBackgroundMedia(failedPath, _refreshHz, _width, _height);
-                }
-                if (_homepageMedia == null)
-                    return false;
-                _homepageMedia.TryReadFrame(_homepageMediaVersion, UploadHomepageMediaFrame);
-                return _homepageMediaSrv != null;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "The homepage background media failed, continuing without it: " + ex.Message);
-                ReleaseHomepageMedia();
-                _homepageMediaPath = "";
-                _homepageMediaResolvedPath = "";
-                return false;
-            }
-        }
-
-        private HomepageVideoDecoder? TryCreateHomepageVideo(string path)
-        {
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
-                return null;
-            string extension = Path.GetExtension(path).ToLowerInvariant();
-            if (extension is not (".mp4" or ".m4v" or ".webm" or ".avi" or ".mov" or ".wmv" or ".mpeg" or ".mpg" or ".mkv"))
-                return null;
-            try
-            {
-                HomepageVideoDecoder video = new HomepageVideoDecoder(_device!, path);
-                _homepageMediaSrv = video.Srv;
-                _homepageMediaWidth = video.Width;
-                _homepageMediaHeight = video.Height;
-                App.Logger.WriteLine(LOG_IDENT, $"Homepage background video is decoding on the GPU at {video.Width}x{video.Height}");
-                return video;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "GPU video decoding is unavailable for the homepage background, using the software player: " + ex.Message
-                );
-                return null;
-            }
-        }
-
-        private void UploadHomepageMediaFrame(byte[] pixels, int width, int height, long version)
-        {
-            if (_homepageMediaTexture == null || width != _homepageMediaWidth || height != _homepageMediaHeight)
-            {
-                _homepageMediaSrv?.Dispose();
-                _homepageMediaTexture?.Dispose();
-                _homepageMediaTexture = _device!.CreateTexture2D(
-                    new Texture2DDescription
-                    {
-                        Width = (uint)width,
-                        Height = (uint)height,
-                        MipLevels = 1,
-                        ArraySize = 1,
-                        Format = Format.B8G8R8A8_UNorm,
-                        SampleDescription = new SampleDescription(1, 0),
-                        Usage = ResourceUsage.Dynamic,
-                        BindFlags = BindFlags.ShaderResource,
-                        CPUAccessFlags = CpuAccessFlags.Write,
-                    }
-                );
-                _homepageMediaSrv = _device.CreateShaderResourceView(_homepageMediaTexture);
-                _homepageMediaWidth = width;
-                _homepageMediaHeight = height;
-            }
-            var mapped = _context!.Map(_homepageMediaTexture!, 0, MapMode.WriteDiscard, Vortice.Direct3D11.MapFlags.None);
-            try
-            {
-                int rowBytes = width * 4;
-                unsafe
-                {
-                    fixed (byte* source = pixels)
-                    {
-                        byte* targetRow = (byte*)mapped.DataPointer;
-                        for (int y = 0; y < height; y++)
-                            Buffer.MemoryCopy(source + y * rowBytes, targetRow + y * (int)mapped.RowPitch, rowBytes, rowBytes);
-                    }
-                }
-            }
-            finally
-            {
-                _context.Unmap(_homepageMediaTexture!, 0);
-            }
-            _homepageMediaVersion = version;
-            _homepageMediaUploaded = true;
-        }
-
-        private void ReleaseHomepageMedia()
-        {
-            if (_homepageVideo != null)
-            {
-                _homepageVideo.Dispose();
-                _homepageVideo = null;
-                _homepageMediaSrv = null;
-            }
-            _homepageMedia?.Dispose();
-            _homepageMedia = null;
-            _homepageMediaSrv?.Dispose();
-            _homepageMediaSrv = null;
-            _homepageMediaTexture?.Dispose();
-            _homepageMediaTexture = null;
-            _homepageMediaWidth = 0;
-            _homepageMediaHeight = 0;
-            _homepageMediaVersion = 0;
-            _homepageRepaintDue = true;
-        }
-
-        private void ReleaseHomepageResources()
-        {
-            if (
-                _homepageVideo == null
-                && _homepageMedia == null
-                && _homepageMediaSrv == null
-                && _homepageMediaTexture == null
-                && _psHomeBackground == null
-            )
-                return;
-            _context?.PSSetShaderResources(0, _nullSrvs);
-            _context?.PSSetShader(null);
-            ReleaseHomepageMedia();
-            _psHomeBackground?.Dispose();
-            _psHomeBackground = null;
-            _homepageMediaPath = "";
-            _homepageMediaResolvedPath = "";
-            _homepageMediaRequestedPath = "";
-            _homepageMediaProbeMs = 0;
+            _homepage?.Dispose();
+            _homepage = null;
         }
 
         private void SyncStages(bool aaOn, bool mbOn)
@@ -1571,7 +1342,7 @@ namespace Voidstrap.Integrations.Overlays
             if (!fresh)
             {
                 if (HandleCaptureStall() || !TryHomepageIdlePresent())
-                    WaitForCapture(_homepageMedia?.IsAnimated == true || _homepageVideo != null ? 4 : 20, token);
+                    WaitForCapture(_homepage?.IsAnimated == true ? 4 : 20, token);
                 return;
             }
             ClearCaptureStall();
@@ -1587,7 +1358,8 @@ namespace Voidstrap.Integrations.Overlays
                     ApplyEffects(frame, Stage(1).Target);
                     frame = Stage(1).Read;
                 }
-                ComposeHomepage(_output!.Target, frame, UpdateHomepageMedia());
+                Homepage.Update(_width, _height);
+                Homepage.Render(frame, _output!.Target, _width, _height);
             }
             else
                 ApplyEffects(_raw!.Read, _output!.Target);
@@ -1607,8 +1379,18 @@ namespace Voidstrap.Integrations.Overlays
             long now = Environment.TickCount64;
             if (_lastFreshTick == 0)
                 _lastFreshTick = now;
-            if (_wgc == null || now - _lastFreshTick < 1500)
+            if (_wgc == null || now - _lastFreshTick < CaptureStallMs)
                 return _stallHidden;
+            if (OverlayHub.HomepageBackgroundActive && !_stallProbed)
+            {
+                if (_clock.Elapsed.TotalMilliseconds >= _captureRestartAllowedAtMs)
+                {
+                    _stallProbed = true;
+                    _lastFreshTick = now;
+                    RestartWindowCapture();
+                }
+                return _stallHidden;
+            }
             if (!_stallHidden)
             {
                 _stallHidden = true;
@@ -1626,45 +1408,12 @@ namespace Voidstrap.Integrations.Overlays
         private void ClearCaptureStall()
         {
             _lastFreshTick = Environment.TickCount64;
+            _stallProbed = false;
             if (!_stallHidden)
                 return;
             _stallHidden = false;
             _homepageRepaintDue = true;
             App.Logger.WriteLine(LOG_IDENT, "Window capture is delivering frames again");
-        }
-
-        private void ComposeHomepage(ID3D11RenderTargetView target, ID3D11ShaderResourceView source, bool hasMedia)
-        {
-            float sourceAspect = hasMedia ? (float)_homepageMediaWidth / _homepageMediaHeight : 1f;
-            float targetAspect = (float)_width / _height;
-            float scaleX = sourceAspect > targetAspect ? targetAspect / sourceAspect : 1f;
-            float scaleY = sourceAspect > targetAspect ? 1f : sourceAspect / targetAspect;
-            bool gradientEnabled = !hasMedia && OverlaySettings.HomepageBackgroundMode == "Gradient";
-            float angle = (float)(App.Settings.Prop.HomepageBackgroundOverlayGradientAngle * Math.PI / 180.0);
-            float directionX = MathF.Cos(angle);
-            float directionY = MathF.Sin(angle);
-            Vector4 color = ReadHomepageBackgroundColor();
-            color.W = hasMedia ? 1f : 0f;
-            Vector4 gradientColor = ReadHomepageGradientColor();
-            gradientColor.W = gradientEnabled ? 1f : 0f;
-            HomepageBackgroundSourceKeys sourceKeys = HomepageBackgroundSourceKeys.ReadConfigured();
-            _context!.UpdateSubresource(
-                new OverlayParams
-                {
-                    Dims = gradientColor,
-                    SrcRect = new Vector4(
-                        hasMedia ? scaleX : directionX,
-                        hasMedia ? scaleY : directionY,
-                        hasMedia ? 1f / _homepageMediaWidth : 1f,
-                        hasMedia ? 1f / _homepageMediaHeight : 1f
-                    ),
-                    Interp = color,
-                    Extra = new Vector4(sourceKeys.AdjustedOriginal.Normalized, 0f),
-                    Extra2 = new Vector4(sourceKeys.AdjustedSober.Normalized, 0f),
-                },
-                _cbuffer!
-            );
-            DrawHomepage(target, source, _homepageMediaSrv);
         }
 
         private void LogChain()
@@ -1774,7 +1523,7 @@ namespace Voidstrap.Integrations.Overlays
         private void ReloadSettingsIfChanged()
         {
             double nowSec = _clock.Elapsed.TotalSeconds;
-            if (nowSec - _lastSettingsCheckSec < 2.0 || !_settingsCheck.IsCompleted)
+            if (nowSec - _lastSettingsCheckSec < 0.5 || !_settingsCheck.IsCompleted)
                 return;
             _lastSettingsCheckSec = nowSec;
             _settingsCheck = Task.Run(ReloadSettings);
@@ -1832,7 +1581,7 @@ namespace Voidstrap.Integrations.Overlays
                 _motionBlur.DisposeExternal();
                 ReleaseFrameGen();
                 SyncReadout(false);
-                ReleaseHomepageResources();
+                ReleaseHomepage();
                 _wgc?.Dispose();
                 _duplication?.Dispose();
                 ReleaseSizedResources();

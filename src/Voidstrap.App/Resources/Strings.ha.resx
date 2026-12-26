@@ -2131,6 +2131,9 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Zaɓi inda za a adana bayanan Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Wannan yana aiki ne kawai a yanayin duhu na Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Ba a iya samun fayil ɗin mai jarida da aka zaɓa ba.</value>
   </data>

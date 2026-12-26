@@ -2131,6 +2131,9 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap డేటాను ఎక్కడ నిల్వ చేయాలో ఎంచుకోండి</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ఇది Roblox డార్క్ మోడ్‌లో మాత్రమే పనిచేస్తుంది.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ఎంచుకున్న మీడియా ఫైల్ కనుగొనబడలేదు.</value>
   </data>

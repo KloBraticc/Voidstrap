@@ -2131,6 +2131,9 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>چونڊيو جتي Voidstrap ڊيٽا کي ذخيرو ڪرڻ لاء</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>هي صرف Roblox جي اونداهي موڊ ۾ ڪم ڪري ٿو.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>منتخب ٿيل ميڊيا فائل نه ملي سگهي.</value>
   </data>

@@ -2131,6 +2131,9 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Fidio ny toerana hitahirizana ny angona Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Tsy mandeha afa-tsy amin'ny fomba maizina ao amin'ny Roblox ity.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Tsy hita ny rakitra media voafantina.</value>
   </data>

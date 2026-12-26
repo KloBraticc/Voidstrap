@@ -2131,6 +2131,9 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>קלייַבן ווו צו קראָם Voidstrap דאַטן</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>דאָס אַרבעט נאָר אין דעם טונקעלן מאָדע פֿון Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>די אויסגעקליבן מעדיע טעקע קען ניט זיין געפֿונען.</value>
   </data>

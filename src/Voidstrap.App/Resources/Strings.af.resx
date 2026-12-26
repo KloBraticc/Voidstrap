@@ -2131,6 +2131,9 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Kies waar om Voidstrap-data te stoor</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Dit werk net in Roblox se donker modus.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Die geselekteerde medialêer kon nie gevind word nie.</value>
   </data>

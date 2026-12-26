@@ -2131,6 +2131,9 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Elektu kie stoki Voidstrap-datumojn</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ĉi tio funkcias nur en la malhela reĝimo de Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>La elektita amaskomunikila dosiero ne estis trovita.</value>
   </data>

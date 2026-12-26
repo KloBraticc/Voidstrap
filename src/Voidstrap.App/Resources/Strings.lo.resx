@@ -2131,6 +2131,9 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>ເລືອກບ່ອນເກັບຂໍ້ມູນ Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ອັນນີ້ໃຊ້ໄດ້ສະເພາະໃນໂໝດມືດຂອງ Roblox ເທົ່ານັ້ນ.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ບໍ່ພົບໄຟລ໌ສື່ທີ່ເລືອກ.</value>
   </data>

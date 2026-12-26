@@ -2341,6 +2341,9 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Valitse, minne Voidstrapin tiedot tallennetaan</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Tämä toimii vain Robloxin tummassa tilassa.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Valittua mediatiedostoa ei löytynyt.</value>
   </data>

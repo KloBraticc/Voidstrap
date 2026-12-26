@@ -2131,6 +2131,9 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap தரவை எங்கு சேமிப்பது என்பதைத் தேர்வுசெய்யவும்</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>இது Roblox இருண்ட பயன்முறையில் மட்டுமே செயல்படும்.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>தேர்ந்தெடுக்கப்பட்ட மீடியா கோப்பைக் கண்டறிய முடியவில்லை.</value>
   </data>

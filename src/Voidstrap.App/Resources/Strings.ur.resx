@@ -2131,6 +2131,9 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>منتخب کریں کہ Voidstrap ڈیٹا کہاں ذخیرہ کرنا ہے۔</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>یہ صرف Roblox کے ڈارک موڈ میں کام کرتا ہے۔</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>منتخب میڈیا فائل نہیں مل سکی۔</value>
   </data>

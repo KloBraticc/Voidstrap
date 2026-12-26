@@ -2131,6 +2131,9 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap maglumatlary nirede saklamalydygyny saýlaň</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Bu diňe Roblox garaňky tertibinde işleýär.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Saýlanan media faýly tapylmady</value>
   </data>

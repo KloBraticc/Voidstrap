@@ -2353,6 +2353,9 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Chọn nơi lưu dữ liệu Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Tính năng này chỉ hoạt động ở chế độ tối của Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Không tìm thấy tệp phương tiện đã chọn.</value>
   </data>

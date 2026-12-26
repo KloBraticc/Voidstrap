@@ -2335,6 +2335,9 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Alege unde să fie stocate datele Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Funcționează doar în modul întunecat din Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Fișierul media selectat nu a fost găsit.</value>
   </data>

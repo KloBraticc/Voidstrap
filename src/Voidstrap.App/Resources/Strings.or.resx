@@ -2131,6 +2131,9 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ଡାଟା କେଉଁଠାରେ ସଂରକ୍ଷଣ କରିବେ ତାହା ବାଛନ୍ତୁ |</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>ଏହା କେବଳ Roblox ର ଗାଢ଼ ମୋଡ୍‌ରେ କାମ କରେ।</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ମନୋନୀତ ମିଡିଆ ଫାଇଲ ମିଳିଲା ନାହିଁ |</value>
   </data>

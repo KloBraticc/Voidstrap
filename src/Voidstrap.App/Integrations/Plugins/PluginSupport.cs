@@ -1614,7 +1614,7 @@ internal static class PluginTheme
                         window.ApplyTheme();
                 }
                 else if (propertyName.StartsWith("HomepageBackgroundOverlay", StringComparison.Ordinal))
-                    Voidstrap.UI.GlobalBackground.Reload();
+                    Voidstrap.Integrations.Overlays.OverlayHub.Refresh();
                 else if (propertyName.StartsWith("Sidebar", StringComparison.Ordinal))
                     PluginSidebar.ApplyToWindows();
             })

@@ -2131,6 +2131,9 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap məlumatının harada saxlanacağını seçin</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Bu, yalnız Roblox qaranlıq rejimində işləyir.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Seçilmiş media faylı tapılmadı.</value>
   </data>

@@ -1,8 +1,4 @@
-using System;
-using System.Globalization;
-using System.IO;
 using System.Security.Cryptography;
-using System.Text;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Platform.Linux;
 
@@ -10,16 +6,12 @@ namespace Voidstrap.Utility;
 
 internal static class LinuxHomepageShader
 {
-    private const int MinimumMediaWidth = 540;
-    private const int MinimumMediaHeight = 405;
     private const int MaximumMediaEdge = 8192;
     private const long MaximumMediaBytes = 64L * 1024 * 1024;
     private const long MaximumDecodedBytes = 128L * 1024 * 1024;
-    private static readonly object MediaResolutionGate = new();
-    private static string? _cachedMediaPath;
-    private static long _cachedMediaLength = -1;
-    private static long _cachedMediaWriteTicks = -1;
-    private static bool _cachedMediaResolutionValid;
+    private static readonly Lock MediaGate = new();
+    private static (string Path, long Length, DateTime Written) _checkedMedia;
+    private static bool _canShade;
 
     internal sealed record HomepageMedia(string Path, int Width, int Height);
 
@@ -33,10 +25,7 @@ internal static class LinuxHomepageShader
         )
             return null;
         string path = App.Settings.Prop.HomepageBackgroundOverlayMediaPath ?? string.Empty;
-        if (
-            Path.GetExtension(path).ToLowerInvariant() is not (".png" or ".jpg" or ".jpeg" or ".bmp" or ".tga" or ".webp")
-            || !IsHighResolutionImage(path)
-        )
+        if (!CanShade(path))
             return null;
         try
         {
@@ -83,254 +72,142 @@ internal static class LinuxHomepageShader
     {
         if (!Platform.UsesLinuxHost || !App.Settings.Prop.HomepageBackgroundOverlayEnabled || VirtualMachineProfile.ShouldForceSafeGraphics)
             return null;
-        string mode = OverlaySettings.HomepageBackgroundMode;
-        if (mode == "Media" && media is null)
+        HomepageBackgroundSettings settings = HomepageBackgroundSettings.Read();
+        if (settings.Mode == "Media" && media is null)
             return null;
-        (float firstRed, float firstGreen, float firstBlue) = ParseColor(App.Settings.Prop.HomepageBackgroundOverlayColor, 18, 18, 21);
-        (float secondRed, float secondGreen, float secondBlue) = ParseColor(
-            App.Settings.Prop.HomepageBackgroundOverlayGradientColor,
-            91,
-            46,
-            255
-        );
-        float angle = (float)(App.Settings.Prop.HomepageBackgroundOverlayGradientAngle * Math.PI / 180d);
-        StringBuilder shader = new();
-        shader.AppendLine("texture VoidstrapHomepageBackBufferTex : COLOR;");
-        shader.AppendLine(
-            "sampler VoidstrapHomepageBackBuffer { Texture = VoidstrapHomepageBackBufferTex; MinFilter = POINT; MagFilter = POINT; AddressU = CLAMP; AddressV = CLAMP; };"
-        );
-        shader.AppendLine("texture VoidstrapHomepageStateTex");
-        shader.AppendLine("{");
-        shader.AppendLine("    Width = 1;");
-        shader.AppendLine("    Height = 1;");
-        shader.AppendLine("    Format = R16F;");
-        shader.AppendLine("};");
-        shader.AppendLine(
-            "sampler VoidstrapHomepageState { Texture = VoidstrapHomepageStateTex; MinFilter = POINT; MagFilter = POINT; AddressU = CLAMP; AddressV = CLAMP; };"
-        );
-        shader.AppendLine("texture VoidstrapHomepageHistoryTex");
-        shader.AppendLine("{");
-        shader.AppendLine("    Width = 1;");
-        shader.AppendLine("    Height = 1;");
-        shader.AppendLine("    Format = R16F;");
-        shader.AppendLine("};");
-        shader.AppendLine(
-            "sampler VoidstrapHomepageHistory { Texture = VoidstrapHomepageHistoryTex; MinFilter = POINT; MagFilter = POINT; AddressU = CLAMP; AddressV = CLAMP; };"
-        );
-        if (media is not null)
+        double angle = settings.Angle * Math.PI / 180;
+        string background = settings.Mode switch
         {
-            string mediaName = Path.GetFileName(LinuxEffectLayers.HomepageMediaFile(media.Path))
-                .Replace("\\", "\\\\", StringComparison.Ordinal)
-                .Replace("\"", "\\\"", StringComparison.Ordinal);
-            shader.AppendLine("texture VoidstrapHomepageMediaTex < source = \"" + mediaName + "\"; >");
-            shader.AppendLine("{");
-            shader.AppendLine("    Width = " + media.Width.ToString(CultureInfo.InvariantCulture) + ";");
-            shader.AppendLine("    Height = " + media.Height.ToString(CultureInfo.InvariantCulture) + ";");
-            shader.AppendLine("    Format = RGBA8;");
-            shader.AppendLine("    MipLevels = 1;");
-            shader.AppendLine("};");
-            shader.AppendLine(
-                "sampler VoidstrapHomepageMedia { Texture = VoidstrapHomepageMediaTex; MinFilter = LINEAR; MagFilter = LINEAR; MipFilter = LINEAR; AddressU = CLAMP; AddressV = CLAMP; };"
-            );
-        }
-        shader.AppendLine(
-            "void VoidstrapHomepageVS(in uint id : SV_VertexID, out float4 position : SV_Position, out float2 texcoord : TEXCOORD)"
-        );
-        shader.AppendLine("{");
-        shader.AppendLine("    texcoord.x = (id == 2) ? 2.0 : 0.0;");
-        shader.AppendLine("    texcoord.y = (id == 1) ? 2.0 : 0.0;");
-        shader.AppendLine("    position = float4(texcoord * float2(2.0, -2.0) + float2(-1.0, 1.0), 0.0, 1.0);");
-        shader.AppendLine("}");
-        shader.AppendLine("float VoidstrapHomepageWeight(float3 pixel)");
-        shader.AppendLine("{");
-        shader.AppendLine(
-            "    float originalDistance = max(abs(pixel.r - 18.0 / 255.0), max(abs(pixel.g - 18.0 / 255.0), abs(pixel.b - 21.0 / 255.0)));"
-        );
-        shader.AppendLine(
-            "    float soberDistance = max(abs(pixel.r - 18.0 / 255.0), max(abs(pixel.g - 18.0 / 255.0), abs(pixel.b - 24.0 / 255.0)));"
-        );
-        shader.AppendLine("    return 1.0 - smoothstep(1.0 / 255.0, 10.0 / 255.0, min(originalDistance, soberDistance));");
-        shader.AppendLine("}");
-        shader.AppendLine("float VoidstrapHomepageDetect(float4 pos : SV_Position, float2 texcoord : TEXCOORD) : SV_Target");
-        shader.AppendLine("{");
-        shader.AppendLine("    float matches = 0.0;");
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.03, 0.04)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.18, 0.10)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.39, 0.20)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.62, 0.18)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.82, 0.12)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.97, 0.04)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.05, 0.48)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.95, 0.48)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.04, 0.94)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.24, 0.89)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.76, 0.89)).rgb));"
-        );
-        shader.AppendLine(
-            "    matches += step(0.90, VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, float2(0.96, 0.94)).rgb));"
-        );
-        shader.AppendLine("    float previous = tex2D(VoidstrapHomepageHistory, float2(0.5, 0.5)).r;");
-        shader.AppendLine("    if (matches >= 3.5)");
-        shader.AppendLine("        return 1.0;");
-        shader.AppendLine("    if (matches >= 1.5 && previous > 0.0)");
-        shader.AppendLine("        return max(previous - 1.0 / 90.0, 0.0);");
-        shader.AppendLine("    return 0.0;");
-        shader.AppendLine("}");
-        shader.AppendLine("float VoidstrapHomepageRemember(float4 pos : SV_Position, float2 texcoord : TEXCOORD) : SV_Target");
-        shader.AppendLine("{");
-        shader.AppendLine("    return tex2D(VoidstrapHomepageState, float2(0.5, 0.5)).r;");
-        shader.AppendLine("}");
-        shader.AppendLine("float3 VoidstrapHomepagePass(float4 pos : SV_Position, float2 texcoord : TEXCOORD) : SV_Target");
-        shader.AppendLine("{");
-        shader.AppendLine("    float3 pixel = tex2D(VoidstrapHomepageBackBuffer, texcoord).rgb;");
-        shader.AppendLine("    if (tex2D(VoidstrapHomepageState, float2(0.5, 0.5)).r <= 0.0)");
-        shader.AppendLine("        return pixel;");
-        shader.AppendLine("    float own = VoidstrapHomepageWeight(pixel);");
-        shader.AppendLine("    if (own <= 0.001)");
-        shader.AppendLine("        return pixel;");
-        shader.AppendLine("    float2 sampleStep = float2(BUFFER_RCP_WIDTH, BUFFER_RCP_HEIGHT) * 2.0;");
-        shader.AppendLine("    float support = 0.0;");
-        shader.AppendLine("    [unroll] for (int y = -1; y <= 1; y++)");
-        shader.AppendLine("        [unroll] for (int x = -1; x <= 1; x++)");
-        shader.AppendLine(
-            "            support += VoidstrapHomepageWeight(tex2D(VoidstrapHomepageBackBuffer, texcoord + float2(x, y) * sampleStep).rgb);"
-        );
-        shader.AppendLine("    float replace = saturate(own * smoothstep(0.30, 0.55, support / 9.0));");
-        shader.AppendLine("    float3 background = float3(" + F(firstRed) + ", " + F(firstGreen) + ", " + F(firstBlue) + ");");
-        if (mode == "Gradient")
-        {
-            shader.AppendLine("    float2 direction = float2(" + F(MathF.Cos(angle)) + ", " + F(MathF.Sin(angle)) + ");");
-            shader.AppendLine(
-                "    float gradientPosition = saturate(dot(texcoord - 0.5, direction) / max(abs(direction.x) + abs(direction.y), 0.0001) + 0.5);"
-            );
-            shader.AppendLine(
-                "    background = lerp(background, float3("
-                    + F(secondRed)
-                    + ", "
-                    + F(secondGreen)
-                    + ", "
-                    + F(secondBlue)
-                    + "), gradientPosition);"
-            );
-        }
-        else if (media is not null)
-        {
-            shader.AppendLine("    float sourceAspect = " + F(media.Width / (float)media.Height) + ";");
-            shader.AppendLine("    float targetAspect = float(BUFFER_WIDTH) / float(BUFFER_HEIGHT);");
-            shader.AppendLine(
-                "    float2 coverScale = targetAspect > sourceAspect ? float2(1.0, sourceAspect / targetAspect) : float2(targetAspect / sourceAspect, 1.0);"
-            );
-            shader.AppendLine("    float2 mediaCoordinate = (texcoord - 0.5) * coverScale + 0.5;");
-            shader.AppendLine("    float4 mediaPixel = tex2D(VoidstrapHomepageMedia, mediaCoordinate);");
-            shader.AppendLine("    background = lerp(background, mediaPixel.rgb, mediaPixel.a);");
-        }
-        shader.AppendLine("    float keyBlue = abs(pixel.b - 21.0 / 255.0) <= abs(pixel.b - 24.0 / 255.0) ? 21.0 / 255.0 : 24.0 / 255.0;");
-        shader.AppendLine("    float3 corrected = saturate(pixel + background - float3(18.0 / 255.0, 18.0 / 255.0, keyBlue));");
-        shader.AppendLine("    return lerp(pixel, corrected, replace);");
-        shader.AppendLine("}");
-        shader.AppendLine("technique voidstrapHomepage");
-        shader.AppendLine("{");
-        shader.AppendLine("    pass VoidstrapHomepageLifecycle");
-        shader.AppendLine("    {");
-        shader.AppendLine("        VertexShader = VoidstrapHomepageVS;");
-        shader.AppendLine("        PixelShader = VoidstrapHomepageDetect;");
-        shader.AppendLine("        RenderTarget = VoidstrapHomepageStateTex;");
-        shader.AppendLine("    }");
-        shader.AppendLine("    pass VoidstrapHomepageMemory");
-        shader.AppendLine("    {");
-        shader.AppendLine("        VertexShader = VoidstrapHomepageVS;");
-        shader.AppendLine("        PixelShader = VoidstrapHomepageRemember;");
-        shader.AppendLine("        RenderTarget = VoidstrapHomepageHistoryTex;");
-        shader.AppendLine("    }");
-        shader.AppendLine("    pass");
-        shader.AppendLine("    {");
-        shader.AppendLine("        VertexShader = VoidstrapHomepageVS;");
-        shader.AppendLine("        PixelShader = VoidstrapHomepagePass;");
-        shader.AppendLine("    }");
-        shader.AppendLine("}");
-        return shader.ToString();
+            "Gradient" => $"homeGradient(position, uv, {Color(settings.First)}, {Color(settings.Second)}, float2({Number(Math.Cos(angle))}, {Number(Math.Sin(angle))}))",
+            "Media" => "VoidstrapHomepageImage(uv)",
+            _ => Color(settings.First),
+        };
+        return Header + HomepageShader.Core + (media is null ? "" : DescribeImage(media, settings.First)) + Passes.Replace("BACKGROUND", background, StringComparison.Ordinal);
     }
 
-    public static bool IsHighResolutionImage(string? path)
+    private static string DescribeImage(HomepageMedia media, uint under) =>
+        $$"""
+        texture VoidstrapHomepageMediaTex < source = "{{Path.GetFileName(LinuxEffectLayers.HomepageMediaFile(media.Path))}}"; >
+        {
+            Width = {{media.Width}};
+            Height = {{media.Height}};
+            Format = RGBA8;
+        };
+        sampler VoidstrapHomepageMedia { Texture = VoidstrapHomepageMediaTex; AddressU = CLAMP; AddressV = CLAMP; };
+
+        float3 VoidstrapHomepageImage(float2 uv)
+        {
+            float2 cover = float2(BUFFER_WIDTH, BUFFER_HEIGHT) / float2({{media.Width}}.0, {{media.Height}}.0);
+            float4 color = tex2Dlod(VoidstrapHomepageMedia, float4((uv - 0.5) * cover / max(cover.x, cover.y) + 0.5, 0.0, 0.0));
+            return lerp({{Color(under)}}, color.rgb, color.a);
+        }
+
+        """;
+
+    private static string Color(uint color) =>
+        $"float3({Number((color >> 16 & 255) / 255d)}, {Number((color >> 8 & 255) / 255d)}, {Number((color & 255) / 255d)})";
+
+    private static string Number(double value) => value.ToString("0.0#####", CultureInfo.InvariantCulture);
+
+    private const string Header = """
+        #if BUFFER_HEIGHT < 1620
+        #define VOIDSTRAP_HOMEPAGE_TILE 8
+        #elif BUFFER_HEIGHT < 2700
+        #define VOIDSTRAP_HOMEPAGE_TILE 16
+        #else
+        #define VOIDSTRAP_HOMEPAGE_TILE 24
+        #endif
+        #define VOIDSTRAP_HOMEPAGE_COLUMNS ((BUFFER_WIDTH + VOIDSTRAP_HOMEPAGE_TILE - 1) / VOIDSTRAP_HOMEPAGE_TILE)
+        #define VOIDSTRAP_HOMEPAGE_ROWS ((BUFFER_HEIGHT + VOIDSTRAP_HOMEPAGE_TILE - 1) / VOIDSTRAP_HOMEPAGE_TILE)
+
+        texture VoidstrapHomepageSourceTex : COLOR;
+        texture VoidstrapHomepageTileTex { Width = VOIDSTRAP_HOMEPAGE_COLUMNS; Height = VOIDSTRAP_HOMEPAGE_ROWS; Format = RGBA8; };
+        texture VoidstrapHomepageVoteTex { Width = 16; Height = 9; Format = RGBA8; };
+        texture VoidstrapHomepagePageTex { Width = 2; Height = 1; Format = RGBA8; };
+        texture VoidstrapHomepageFadeTex { Width = 1; Height = VOIDSTRAP_HOMEPAGE_ROWS; Format = RGBA16F; };
+        texture VoidstrapHomepagePatchTex { Width = VOIDSTRAP_HOMEPAGE_COLUMNS; Height = VOIDSTRAP_HOMEPAGE_ROWS; Format = RGBA8; };
+
+        sampler VoidstrapHomepageSource { Texture = VoidstrapHomepageSourceTex; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+        sampler VoidstrapHomepageTile { Texture = VoidstrapHomepageTileTex; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+        sampler VoidstrapHomepageVote { Texture = VoidstrapHomepageVoteTex; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+        sampler VoidstrapHomepagePage { Texture = VoidstrapHomepagePageTex; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+        sampler VoidstrapHomepageFade { Texture = VoidstrapHomepageFadeTex; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+        sampler VoidstrapHomepagePatch { Texture = VoidstrapHomepagePatchTex; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+        sampler VoidstrapHomepageShade { Texture = VoidstrapHomepagePatchTex; };
+
+        #define HOME_TILE float(VOIDSTRAP_HOMEPAGE_TILE)
+        #define HOME_CELLS float2(VOIDSTRAP_HOMEPAGE_COLUMNS, VOIDSTRAP_HOMEPAGE_ROWS)
+        #define HOME_READ(image, p, size) tex2Dlod(image, float4(((p) + 0.5) / (size), 0.0, 0.0))
+        #define HOME_SOURCE(p) HOME_READ(VoidstrapHomepageSource, p, float2(BUFFER_WIDTH, BUFFER_HEIGHT)).rgb
+        #define HOME_TILES(p) HOME_READ(VoidstrapHomepageTile, p, HOME_CELLS)
+        #define HOME_VOTES(p) HOME_READ(VoidstrapHomepageVote, p, float2(16.0, 9.0))
+        #define HOME_PAGES(i) HOME_READ(VoidstrapHomepagePage, float2(i, 0.0), float2(2.0, 1.0))
+        #define HOME_FADES(i) HOME_READ(VoidstrapHomepageFade, float2(0.0, i), float2(1.0, HOME_CELLS.y))
+        #define HOME_PATCHES(p) HOME_READ(VoidstrapHomepagePatch, p, HOME_CELLS)
+        #define HOME_SHADE(uv) tex2Dlod(VoidstrapHomepageShade, float4(uv, 0.0, 0.0)).a
+
+        """;
+
+    private const string Passes = """
+        void VoidstrapHomepageVS(in uint id : SV_VertexID, out float4 position : SV_Position)
+        {
+            position = float4(id == 2 ? 3.0 : -1.0, id == 1 ? -3.0 : 1.0, 0.0, 1.0);
+        }
+
+        float4 VoidstrapHomepageTiles(float4 position : SV_Position) : SV_Target { return homeTile(floor(position.xy)); }
+        float4 VoidstrapHomepageVotes(float4 position : SV_Position) : SV_Target { return homeVote(floor(position.xy)); }
+        float4 VoidstrapHomepagePages(float4 position : SV_Position) : SV_Target { return homePage(floor(position.x)); }
+        float4 VoidstrapHomepageFades(float4 position : SV_Position) : SV_Target { return homeFade(floor(position.y)); }
+        float4 VoidstrapHomepagePatches(float4 position : SV_Position) : SV_Target { return homePatch(floor(position.xy)); }
+
+        float4 VoidstrapHomepageCompose(float4 screen : SV_Position) : SV_Target
+        {
+            float2 position = floor(screen.xy);
+            float2 uv = (position + 0.5) / float2(BUFFER_WIDTH, BUFFER_HEIGHT);
+            return float4(homeCompose(position, BACKGROUND), 1.0);
+        }
+
+        technique voidstrapHomepage
+        {
+            pass { VertexShader = VoidstrapHomepageVS; PixelShader = VoidstrapHomepageTiles; RenderTarget = VoidstrapHomepageTileTex; }
+            pass { VertexShader = VoidstrapHomepageVS; PixelShader = VoidstrapHomepageVotes; RenderTarget = VoidstrapHomepageVoteTex; }
+            pass { VertexShader = VoidstrapHomepageVS; PixelShader = VoidstrapHomepagePages; RenderTarget = VoidstrapHomepagePageTex; }
+            pass { VertexShader = VoidstrapHomepageVS; PixelShader = VoidstrapHomepageFades; RenderTarget = VoidstrapHomepageFadeTex; }
+            pass { VertexShader = VoidstrapHomepageVS; PixelShader = VoidstrapHomepagePatches; RenderTarget = VoidstrapHomepagePatchTex; }
+            pass { VertexShader = VoidstrapHomepageVS; PixelShader = VoidstrapHomepageCompose; }
+        }
+
+        """;
+
+    public static bool CanShade(string? path)
     {
-        if (!Platform.UsesLinuxHost)
-            return true;
-        if (string.IsNullOrWhiteSpace(path))
+        if (Path.GetExtension(path)?.ToLowerInvariant() is not (".png" or ".jpg" or ".jpeg" or ".bmp" or ".tga" or ".webp"))
             return false;
         try
         {
-            FileInfo file = new(path);
-            if (!file.Exists || file.Length <= 0 || file.Length > MaximumMediaBytes)
+            FileInfo file = new(path!);
+            if (!file.Exists || file.Length is 0 or > MaximumMediaBytes)
                 return false;
-            string fullPath = file.FullName;
-            long writeTicks = file.LastWriteTimeUtc.Ticks;
-            lock (MediaResolutionGate)
+            (string, long, DateTime) identity = (file.FullName, file.Length, file.LastWriteTimeUtc);
+            lock (MediaGate)
             {
-                if (
-                    string.Equals(_cachedMediaPath, fullPath, StringComparison.Ordinal)
-                    && _cachedMediaLength == file.Length
-                    && _cachedMediaWriteTicks == writeTicks
-                )
-                    return _cachedMediaResolutionValid;
+                if (_checkedMedia != identity)
+                {
+                    byte[] encoded = File.ReadAllBytes(file.FullName);
+                    _canShade =
+                        !HomepageBackgroundMedia.IsAnimation(encoded)
+                        && Raster.TryIdentify(encoded, out int width, out int height)
+                        && width <= MaximumMediaEdge
+                        && height <= MaximumMediaEdge
+                        && (long)width * height * 4 <= MaximumDecodedBytes;
+                    _checkedMedia = identity;
+                }
+                return _canShade;
             }
-            byte[] encoded = File.ReadAllBytes(fullPath);
-            bool valid =
-                Raster.TryIdentify(encoded, out int width, out int height)
-                && width >= MinimumMediaWidth
-                && height >= MinimumMediaHeight
-                && width <= MaximumMediaEdge
-                && height <= MaximumMediaEdge
-                && (long)width * height * 4 <= MaximumDecodedBytes;
-            lock (MediaResolutionGate)
-            {
-                _cachedMediaPath = fullPath;
-                _cachedMediaLength = file.Length;
-                _cachedMediaWriteTicks = writeTicks;
-                _cachedMediaResolutionValid = valid;
-            }
-            return valid;
         }
-        catch (Exception)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
         {
             return false;
         }
-    }
-
-    private static (float Red, float Green, float Blue) ParseColor(string? value, byte fallbackRed, byte fallbackGreen, byte fallbackBlue)
-    {
-        value ??= string.Empty;
-        if (
-            value.Length == 7
-            && value[0] == '#'
-            && int.TryParse(value.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int rgb)
-        )
-            return (((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f);
-        return (fallbackRed / 255f, fallbackGreen / 255f, fallbackBlue / 255f);
-    }
-
-    private static string F(float value)
-    {
-        return value.ToString("0.0000", CultureInfo.InvariantCulture);
     }
 }

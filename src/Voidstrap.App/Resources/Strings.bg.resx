@@ -2347,6 +2347,9 @@
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Изберете къде да се съхраняват данните на Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Това работи само в тъмния режим на Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Избраният медиен файл не е намерен.</value>
   </data>

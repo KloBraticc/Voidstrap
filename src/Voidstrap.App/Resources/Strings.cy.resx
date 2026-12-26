@@ -2131,6 +2131,9 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Dewiswch ble i storio data Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Dim ond ym modd tywyll Roblox y mae hwn yn gweithio.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Nid oedd modd dod o hyd i'r ffeil cyfrwng a ddewiswyd.</value>
   </data>

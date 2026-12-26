@@ -1,5 +1,6 @@
 use std::io::Cursor;
 use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::sync::Arc;
 
 use image::imageops::FilterType;
 use image::{DynamicImage, ImageDecoder, ImageReader, Limits, RgbaImage};
@@ -12,7 +13,7 @@ pub const VI_FAILED: i32 = 4;
 
 #[no_mangle]
 pub extern "C" fn vi_version() -> u32 {
-    5
+    6
 }
 
 #[no_mangle]
@@ -283,7 +284,7 @@ fn fit_size(width: u32, height: u32, max_width: u32, max_height: u32) -> (u32, u
     (((width as f64 * scale).round().max(1.0)) as u32, ((height as f64 * scale).round().max(1.0)) as u32)
 }
 
-fn animation_frames(input: &[u8], format: image::ImageFormat) -> Option<image::Frames<'_>> {
+fn animation_frames<'a, T: AsRef<[u8]> + 'a>(input: T, format: image::ImageFormat) -> Option<image::Frames<'a>> {
     use image::AnimationDecoder;
     match format {
         image::ImageFormat::Gif => image::codecs::gif::GifDecoder::new(Cursor::new(input)).ok().map(|decoder| decoder.into_frames()),
@@ -307,6 +308,103 @@ fn animation_frames(input: &[u8], format: image::ImageFormat) -> Option<image::F
     }
 }
 
+fn frame_delay(frame: &image::Frame) -> u32 {
+    let (numerator, denominator) = frame.delay().numer_denom_ms();
+    numerator.checked_div(denominator).unwrap_or(0)
+}
+
+pub struct Animation {
+    input: Arc<[u8]>,
+    format: image::ImageFormat,
+    frames: image::Frames<'static>,
+    width: u32,
+    height: u32,
+    index: u32,
+}
+
+impl Animation {
+    fn open(input: &[u8], max_width: u32, max_height: u32) -> Result<Self, i32> {
+        let reader = open_reader(input)?;
+        let format = reader.format().ok_or(VI_UNSUPPORTED)?;
+        let (source_width, source_height) = reader.into_dimensions().map_err(|_| VI_UNSUPPORTED)?;
+        if source_width == 0 || source_height == 0 || source_width > MAX_EDGE || source_height > MAX_EDGE || (source_width as u64) * (source_height as u64) * 4 > MAX_PIXEL_BYTES {
+            return Err(VI_TOO_LARGE);
+        }
+        let (width, height) = fit_size(source_width, source_height, max_width, max_height);
+        let input: Arc<[u8]> = input.into();
+        let frames = animation_frames(input.clone(), format).ok_or(VI_UNSUPPORTED)?;
+        Ok(Self { input, format, frames, width, height, index: 0 })
+    }
+
+    fn next(&mut self, output: &mut [u8]) -> Result<(u32, u32), i32> {
+        for _ in 0..2 {
+            if let Some(Ok(frame)) = self.frames.next() {
+                let delay = frame_delay(&frame);
+                let mut image = frame.into_buffer();
+                if image.width() != self.width || image.height() != self.height {
+                    image = resize_with(&image, self.width, self.height, 2).ok_or(VI_FAILED)?;
+                }
+                for (target, source) in output.chunks_exact_mut(4).zip(image.as_raw().chunks_exact(4)) {
+                    target.copy_from_slice(&[source[2], source[1], source[0], source[3]]);
+                }
+                let index = self.index;
+                self.index += 1;
+                return Ok((delay, index));
+            }
+            self.frames = animation_frames(self.input.clone(), self.format).ok_or(VI_FAILED)?;
+            self.index = 0;
+        }
+        Err(VI_FAILED)
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_animation_open(data: *const u8, length: usize, max_width: u32, max_height: u32, out_width: *mut u32, out_height: *mut u32, out_animation: *mut *mut Animation) -> i32 {
+    if data.is_null() || length == 0 || out_width.is_null() || out_height.is_null() || out_animation.is_null() {
+        return VI_INVALID;
+    }
+    *out_animation = std::ptr::null_mut();
+    let input = std::slice::from_raw_parts(data, length);
+    match catch_unwind(AssertUnwindSafe(|| Animation::open(input, max_width, max_height))) {
+        Ok(Ok(animation)) => {
+            *out_width = animation.width;
+            *out_height = animation.height;
+            *out_animation = Box::into_raw(Box::new(animation));
+            VI_OK
+        }
+        Ok(Err(code)) => code,
+        Err(_) => VI_FAILED,
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_animation_next(animation: *mut Animation, pixels: *mut u8, length: usize, out_delay: *mut u32, out_index: *mut u32) -> i32 {
+    if animation.is_null() || pixels.is_null() || out_delay.is_null() || out_index.is_null() {
+        return VI_INVALID;
+    }
+    let animation = &mut *animation;
+    if length as u64 != (animation.width as u64) * (animation.height as u64) * 4 {
+        return VI_INVALID;
+    }
+    let output = std::slice::from_raw_parts_mut(pixels, length);
+    match catch_unwind(AssertUnwindSafe(|| animation.next(output))) {
+        Ok(Ok((delay, index))) => {
+            *out_delay = delay;
+            *out_index = index;
+            VI_OK
+        }
+        Ok(Err(code)) => code,
+        Err(_) => VI_FAILED,
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn vi_animation_close(animation: *mut Animation) {
+    if !animation.is_null() {
+        drop(Box::from_raw(animation));
+    }
+}
+
 fn decode_animation(input: &[u8], max_width: u32, max_height: u32, max_frames: u32, max_bytes: u64) -> Result<(u32, u32, Vec<u8>, Vec<u8>), i32> {
     let reader = open_reader(input)?;
     let format = reader.format().ok_or(VI_UNSUPPORTED)?;
@@ -322,8 +420,7 @@ fn decode_animation(input: &[u8], max_width: u32, max_height: u32, max_frames: u
     if let Some(frames) = animation_frames(input, format) {
         for frame in frames.take(budget) {
             let frame = frame.map_err(|_| VI_FAILED)?;
-            let (numerator, denominator) = frame.delay().numer_denom_ms();
-            let delay = if denominator == 0 { 0 } else { numerator / denominator };
+            let delay = frame_delay(&frame);
             let mut buffer = frame.into_buffer();
             if buffer.width() != width || buffer.height() != height {
                 buffer = resize_with(&buffer, width, height, 0).ok_or(VI_FAILED)?;

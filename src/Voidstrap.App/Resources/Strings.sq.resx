@@ -2131,6 +2131,9 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Zgjidhni ku të ruani të dhënat Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Kjo funksionon vetëm në modalitetin e errët të Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Skedari i zgjedhur i medias nuk mund të gjendej.</value>
   </data>

@@ -2356,6 +2356,9 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap のデータの保存先を選択</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>これは Roblox のダークモードでのみ機能します。</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>選択したメディアファイルが見つかりませんでした。</value>
   </data>

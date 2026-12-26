@@ -2347,6 +2347,9 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap verilerinin nerede saklanacağını seçin</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Bu yalnızca Roblox koyu modunda çalışır.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Seçilen medya dosyası bulunamadı.</value>
   </data>

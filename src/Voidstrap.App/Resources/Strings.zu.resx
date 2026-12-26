@@ -2131,6 +2131,9 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Khetha ukuthi uzogcina kuphi idatha ye-Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Lokhu kusebenza kuphela kwimodi emnyama ye Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Ifayela lemidiya elikhethiwe alitholakalanga.</value>
   </data>

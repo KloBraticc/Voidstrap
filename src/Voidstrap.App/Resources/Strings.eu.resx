@@ -2131,6 +2131,9 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Aukeratu non gorde Voidstrap datuak</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Hau Roblox modu ilunean bakarrik dabil.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Ezin izan da hautatutako multimedia-fitxategia aurkitu.</value>
   </data>

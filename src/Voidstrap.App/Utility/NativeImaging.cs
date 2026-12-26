@@ -98,7 +98,7 @@ internal static partial class NativeImaging
             int resolved;
             try
             {
-                resolved = Version() >= 5 ? StateReady : StateMissing;
+                resolved = Version() >= 6 ? StateReady : StateMissing;
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {

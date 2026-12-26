@@ -36,6 +36,7 @@ public partial class OverlaysPage : UiPage
     {
         DataContext = new ModsViewModel();
         InitializeComponent();
+        HomepageCard.DataContext = new HomepageBackgroundViewModel();
         ClipperCard.DataContext = new ClipperViewModel();
         KeystrokesCard.DataContext = _keystrokes;
         Loaded += OnOverlaysPageLoaded;
@@ -46,6 +47,7 @@ public partial class OverlaysPage : UiPage
     {
         DataContext = viewModel;
         InitializeComponent();
+        HomepageCard.DataContext = new HomepageBackgroundViewModel();
         ClipperCard.DataContext = new ClipperViewModel();
         KeystrokesCard.DataContext = _keystrokes;
         Loaded += OnOverlaysPageLoaded;

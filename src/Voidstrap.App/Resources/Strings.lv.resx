@@ -2131,6 +2131,9 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Izvēlieties, kur saglabāt Voidstrap datus</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Tas darbojas tikai Roblox tumšajā režīmā.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Atlasīto multivides failu nevarēja atrast.</value>
   </data>

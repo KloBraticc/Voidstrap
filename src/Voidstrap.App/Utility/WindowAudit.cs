@@ -645,172 +645,7 @@ internal static class WindowAudit
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             return;
 
-        const int width = 15;
-        const int height = 15;
-        int pixels = width * height;
-        byte[] source = new byte[pixels * 4];
-        byte[] weights = new byte[pixels];
-        byte[] mask = new byte[pixels];
-        byte[] output = new byte[pixels * 4];
-
-        FillLinuxHomepageAuditSource(source, Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.OriginalBlue);
-        int originalMatches = Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Build(source, width, height, weights, mask);
-        if (originalMatches != pixels || mask[pixels / 2] != 255)
-            throw new InvalidOperationException("The existing Sober background key #121215 was not fully replaced");
-
-        FillLinuxHomepageAuditSource(source, Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.SoberBlue);
-        Array.Clear(weights);
-        Array.Clear(mask);
-        int soberMatches = Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Build(source, width, height, weights, mask);
-        if (soberMatches != pixels || mask[pixels / 2] != 255)
-            throw new InvalidOperationException("The Linux Sober background key #121218 was not fully replaced");
-        Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Compose(
-            source,
-            mask,
-            width,
-            height,
-            new Voidstrap.Integrations.Overlays.LinuxHomepageVisualSettings("Solid", "#315A7F", string.Empty, 0d, string.Empty),
-            null,
-            0,
-            0,
-            output
-        );
-        int centerOutput = pixels / 2 * 4;
-        if (
-            output[centerOutput] != 0x7F
-            || output[centerOutput + 1] != 0x5A
-            || output[centerOutput + 2] != 0x31
-            || output[centerOutput + 3] != 0xFF
-        )
-            throw new InvalidOperationException("The Linux Sober key did not compose to the exact requested color");
-        const int sampledScale = 2;
-        int sampledWidth = (width + sampledScale - 1) / sampledScale;
-        int sampledHeight = (height + sampledScale - 1) / sampledScale;
-        byte[] sampledWeights = new byte[sampledWidth * sampledHeight];
-        byte[] sampledMask = new byte[sampledWeights.Length];
-        int sampledMatches = Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.BuildSampled(
-            source,
-            width,
-            height,
-            sampledScale,
-            sampledWeights,
-            sampledMask
-        );
-        byte[] retainedBackground = new byte[output.Length];
-        Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.BuildBackground(
-            width,
-            height,
-            new Voidstrap.Integrations.Overlays.LinuxHomepageVisualSettings("Solid", "#315A7F", string.Empty, 0d, string.Empty),
-            null,
-            0,
-            0,
-            retainedBackground,
-            new int[width],
-            new int[height]
-        );
-        Array.Clear(output);
-        Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.ApplyBackgroundMask(
-            source,
-            sampledMask,
-            retainedBackground,
-            width,
-            height,
-            output,
-            sampledScale
-        );
-        if (
-            sampledMatches != sampledMask.Length
-            || output[centerOutput] != 0x7F
-            || output[centerOutput + 1] != 0x5A
-            || output[centerOutput + 2] != 0x31
-            || output[centerOutput + 3] != 0xFF
-        )
-            throw new InvalidOperationException("The high refresh homepage mask did not preserve exact replacement pixels");
-
-        WriteableBitmap uploadProbe = new(2, 2, 96d, 96d, PixelFormats.Pbgra32, null);
-        byte[] uploadSource = [1, 2, 3, 255, 4, 5, 6, 255, 7, 8, 9, 255, 10, 11, 12, 255];
-        Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundOverlayRenderer.CopyFrame(uploadProbe, uploadSource, 2, 2);
-        byte[] uploadResult = new byte[uploadSource.Length];
-        uploadProbe.CopyPixels(uploadResult, 8, 0);
-        if (!uploadResult.AsSpan().SequenceEqual(uploadSource))
-            throw new InvalidOperationException("The Linux homepage direct bitmap upload changed frame pixels");
-
-        const int mediaAuditWidth = 3;
-        const int mediaAuditHeight = 3;
-        byte[] mediaSource = new byte[mediaAuditWidth * mediaAuditHeight * 4];
-        byte[] mediaMask = new byte[mediaAuditWidth * mediaAuditHeight];
-        byte[] mediaOutput = new byte[mediaSource.Length];
-        FillLinuxHomepageAuditSource(mediaSource, Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.SoberBlue);
-        Array.Fill(mediaMask, (byte)255);
-        byte[] media = [0, 0, 0, 255, 100, 100, 100, 255, 200, 200, 200, 255, 255, 255, 255, 255];
-        Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Compose(
-            mediaSource,
-            mediaMask,
-            mediaAuditWidth,
-            mediaAuditHeight,
-            new Voidstrap.Integrations.Overlays.LinuxHomepageVisualSettings("Media", string.Empty, string.Empty, 0d, string.Empty),
-            media,
-            2,
-            2,
-            mediaOutput
-        );
-        int mediaCenter = (mediaAuditHeight / 2 * mediaAuditWidth + mediaAuditWidth / 2) * 4;
-        if (
-            mediaOutput[mediaCenter] != 139
-            || mediaOutput[mediaCenter + 1] != 139
-            || mediaOutput[mediaCenter + 2] != 139
-            || mediaOutput[mediaCenter + 3] != 255
-        )
-            throw new InvalidOperationException("The Linux homepage media path did not use stable bilinear scaling");
-
-        for (int index = 0; index < pixels; index++)
-        {
-            int offset = index * 4;
-            source[offset] = 90;
-            source[offset + 1] = 80;
-            source[offset + 2] = 70;
-            source[offset + 3] = 255;
-        }
-        int isolatedPixel = height / 2 * width + width / 2;
-        int isolatedOffset = isolatedPixel * 4;
-        source[isolatedOffset] = Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.SoberBlue;
-        source[isolatedOffset + 1] = 18;
-        source[isolatedOffset + 2] = 18;
-        Array.Clear(weights);
-        Array.Clear(mask);
-        int isolatedMatches = Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Build(source, width, height, weights, mask);
-        if (isolatedMatches != 0 || mask[isolatedPixel] != 0)
-            throw new InvalidOperationException("An isolated UI pixel was mistaken for the Sober homepage background");
-
-        FillLinuxHomepageAuditSource(source, Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.SoberBlue);
-        source[isolatedOffset] = 255;
-        source[isolatedOffset + 1] = 255;
-        source[isolatedOffset + 2] = 255;
-        Array.Clear(weights);
-        Array.Clear(mask);
-        Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Build(source, width, height, weights, mask);
-        int cursorNeighbor = isolatedPixel + 1;
-        int cursorFar = 1 * width + 1;
-        if (mask[cursorNeighbor] == 0 || mask[cursorFar] == 0)
-            throw new InvalidOperationException("The cursor preservation audit source did not begin with a complete background mask");
-        int cursorCleared = Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.ExcludePointer(
-            weights,
-            mask,
-            width,
-            height,
-            width / 2,
-            height / 2
-        );
-        if (cursorCleared == 0 || mask[cursorNeighbor] != 0 || mask[cursorFar] == 0)
-            throw new InvalidOperationException("The Linux software cursor was not isolated from the replacement layer");
-
-        if (
-            !Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.IsLinuxSourceKey(18, 18, 21)
-            || !Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.IsLinuxSourceKey(18, 18, 24)
-            || Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.IsLinuxSourceKey(18, 18, 22)
-        )
-            throw new InvalidOperationException("The Linux background key policy does not contain exactly #121215 and #121218");
-        AuditLinuxHomepageColorRanges(source, weights, mask, output, width, height);
+        AuditHomepageComposer();
         double refreshRate = Voidstrap.Platform.Linux.LinuxDisplayMetrics.RefreshRateForWindow(0);
         if (refreshRate < 24d || refreshRate > 360d)
             throw new InvalidOperationException("The Linux homepage renderer resolved an invalid monitor refresh rate");
@@ -826,7 +661,7 @@ internal static class WindowAudit
             portableImage.Pixels[2] = 17;
             portableImage.Pixels[3] = 255;
             portableImage.SavePng(portableImagePath);
-            portableMedia = new Voidstrap.Integrations.Overlays.HomepageBackgroundMedia(portableImagePath, 30d);
+            portableMedia = new Voidstrap.Integrations.Overlays.HomepageBackgroundMedia(portableImagePath, 1920, 1080);
             bool decoded = false;
             long deadline = Environment.TickCount64 + 3000;
             while (Environment.TickCount64 < deadline)
@@ -987,152 +822,56 @@ internal static class WindowAudit
         }
 
         Emit(
-            "Linux homepage background audit: PASS, dual Sober keys, full saturation and contrast ranges, cursor isolation, "
+            "Linux homepage background audit: PASS, page replacement, dimmed page, foreign page rejection, "
                 + refreshRate.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)
-                + " Hz display timing, bilinear media, portable static decode, neighborhood isolation, strict Sober identity, X11 requirement, native click-through lifecycle "
+                + " Hz display timing, portable static decode, strict Sober identity, X11 requirement, native click-through lifecycle "
                 + (lifecycleChecked ? "verified" : "not available")
         );
     }
 
-    private static void AuditLinuxHomepageColorRanges(byte[] source, byte[] weights, byte[] mask, byte[] output, int width, int height)
+    private static void AuditHomepageComposer()
     {
-        double previousSaturation = App.Settings.Prop.Saturation;
-        double previousContrast = App.Settings.Prop.Contrast;
-        double previousTemperature = App.Settings.Prop.ColorTemperature;
-        bool previousColorBlindness = App.Settings.Prop.ColorBlindnessEnabled;
+        const int width = 640;
+        const int height = 360;
+        const int background = (20 * width + 600) * 4;
+        const int button = (100 * width + 100) * 4;
+        AppSettings settings = App.Settings.Prop;
+        (string mode, string color) previous = (settings.HomepageBackgroundOverlayMode, settings.HomepageBackgroundOverlayColor);
+        settings.HomepageBackgroundOverlayMode = "Solid";
+        settings.HomepageBackgroundOverlayColor = "#315A7F";
         try
         {
-            App.Settings.Prop.ColorTemperature = 0d;
-            App.Settings.Prop.ColorBlindnessEnabled = false;
-            (double Saturation, double Contrast)[] ranges = [(0d, 0d), (0d, 200d), (100d, 0d), (100d, 200d), (200d, 0d), (200d, 200d)];
-            foreach ((double saturation, double contrast) in ranges)
-            {
-                App.Settings.Prop.Saturation = saturation;
-                App.Settings.Prop.Contrast = contrast;
-                Voidstrap.Integrations.Overlays.HomepageBackgroundSourceKeys keys =
-                    Voidstrap.Integrations.Overlays.HomepageBackgroundSourceKeys.ReadConfigured();
-                FillLinuxHomepageAuditSource(source, keys.AdjustedSober.Red, keys.AdjustedSober.Green, keys.AdjustedSober.Blue);
-                Array.Clear(weights);
-                Array.Clear(mask);
-                Array.Clear(output);
-                int matches = Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Build(source, width, height, weights, mask);
-                if (matches != width * height || mask[mask.Length / 2] != 255)
-                    throw new InvalidOperationException($"The homepage key failed at saturation {saturation:0} and contrast {contrast:0}");
-
-                Voidstrap.Integrations.Overlays.LinuxHomepageVisualSettings settings = new(
-                    "Solid",
-                    "#315A7F",
-                    string.Empty,
-                    0d,
-                    string.Empty,
-                    saturation,
-                    contrast
-                );
-                Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.Compose(
-                    source,
-                    mask,
-                    width,
-                    height,
-                    settings,
-                    null,
-                    0,
-                    0,
-                    output
-                );
-                Voidstrap.Integrations.Overlays.HomepageBackgroundColorTransform transform = settings.CreateColorTransform();
-                transform.Apply(0x31, 0x5A, 0x7F, out byte expectedRed, out byte expectedGreen, out byte expectedBlue);
-                int center = (height / 2 * width + width / 2) * 4;
-                if (
-                    output[center] != expectedBlue
-                    || output[center + 1] != expectedGreen
-                    || output[center + 2] != expectedRed
-                    || output[center + 3] != 255
-                )
-                    throw new InvalidOperationException(
-                        $"The homepage replacement color failed at saturation {saturation:0} and contrast {contrast:0}"
-                    );
-
-                Voidstrap.Integrations.Overlays.LinuxHomepageVisualSettings gradientSettings = settings with
-                {
-                    Mode = "Gradient",
-                    GradientColor = "#C08020",
-                    GradientAngle = 0d,
-                };
-                Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.BuildBackground(
-                    width,
-                    height,
-                    gradientSettings,
-                    null,
-                    0,
-                    0,
-                    output,
-                    new int[width],
-                    new int[height]
-                );
-                byte gradientRed = (byte)Math.Round((0x31 + 0xC0) / 2d);
-                byte gradientGreen = (byte)Math.Round((0x5A + 0x80) / 2d);
-                byte gradientBlue = (byte)Math.Round((0x7F + 0x20) / 2d);
-                transform.Apply(gradientRed, gradientGreen, gradientBlue, out expectedRed, out expectedGreen, out expectedBlue);
-                if (
-                    output[center] != expectedBlue
-                    || output[center + 1] != expectedGreen
-                    || output[center + 2] != expectedRed
-                    || output[center + 3] != 255
-                )
-                    throw new InvalidOperationException(
-                        $"The homepage gradient failed at saturation {saturation:0} and contrast {contrast:0}"
-                    );
-
-                byte[] media = [0x20, 0x80, 0xC0, 0xFF];
-                Voidstrap.Integrations.Overlays.LinuxHomepageBackgroundMask.BuildBackground(
-                    width,
-                    height,
-                    settings with
-                    {
-                        Mode = "Media",
-                    },
-                    media,
-                    1,
-                    1,
-                    output,
-                    new int[width],
-                    new int[height]
-                );
-                transform.Apply(0xC0, 0x80, 0x20, out expectedRed, out expectedGreen, out expectedBlue);
-                if (
-                    output[center] != expectedBlue
-                    || output[center + 1] != expectedGreen
-                    || output[center + 2] != expectedRed
-                    || output[center + 3] != 255
-                )
-                    throw new InvalidOperationException(
-                        $"The homepage media color failed at saturation {saturation:0} and contrast {contrast:0}"
-                    );
-            }
+            using Voidstrap.Integrations.Overlays.HomepageComposer composer = new();
+            byte[] page = CreateHomepageAuditSource(width, height, 0xFF121218);
+            composer.Render(page, width, height, true);
+            if (
+                !composer.IsVisible
+                || BitConverter.ToUInt32(composer.Frame, background) != 0xFF315A7F
+                || BitConverter.ToUInt32(composer.Frame, button) != 0
+            )
+                throw new InvalidOperationException("The Sober homepage was not replaced with the exact requested color");
+            byte[] dimmed = CreateHomepageAuditSource(width, height, 0xFF09090C);
+            composer.Render(dimmed, width, height, true);
+            if (!composer.IsVisible || BitConverter.ToUInt32(composer.Frame, background) is not (> 0xFF182C3E and < 0xFF193040))
+                throw new InvalidOperationException("The background did not follow a dimmed Sober homepage");
+            byte[] other = CreateHomepageAuditSource(width, height, 0xFF46505A);
+            composer.Render(other, width, height, true);
+            if (composer.IsVisible)
+                throw new InvalidOperationException("A page that is not the Sober homepage was replaced");
         }
         finally
         {
-            App.Settings.Prop.Saturation = previousSaturation;
-            App.Settings.Prop.Contrast = previousContrast;
-            App.Settings.Prop.ColorTemperature = previousTemperature;
-            App.Settings.Prop.ColorBlindnessEnabled = previousColorBlindness;
+            (settings.HomepageBackgroundOverlayMode, settings.HomepageBackgroundOverlayColor) = previous;
         }
     }
 
-    private static void FillLinuxHomepageAuditSource(byte[] source, byte blue)
+    private static byte[] CreateHomepageAuditSource(int width, int height, uint color)
     {
-        FillLinuxHomepageAuditSource(source, 18, 18, blue);
-    }
-
-    private static void FillLinuxHomepageAuditSource(byte[] source, byte red, byte green, byte blue)
-    {
-        for (int index = 0; index < source.Length; index += 4)
-        {
-            source[index] = blue;
-            source[index + 1] = green;
-            source[index + 2] = red;
-            source[index + 3] = 255;
-        }
+        byte[] source = new byte[width * height * 4];
+        System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(source.AsSpan()).Fill(color);
+        for (int y = 80; y < 140; y++)
+            System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(source.AsSpan((y * width + 80) * 4, 200 * 4)).Fill(0xFFC0C0C0);
+        return source;
     }
 
     private static void AuditViewModels(Type[] allTypes)

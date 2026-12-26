@@ -2317,6 +2317,9 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Pilih tempat menyimpan data Voidstrap</value>
   </data>
+  <data name="Ui.Mods.Homepage.DarkModeNotice" xml:space="preserve">
+    <value>Ini hanya berfungsi dalam mode gelap Roblox.</value>
+  </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>File media yang dipilih tidak dapat ditemukan.</value>
   </data>
