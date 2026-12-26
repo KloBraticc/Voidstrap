@@ -4060,7 +4060,7 @@ public static partial class LinuxWindowInterop
 		string? commandLine = UnixSystem.CommandLine(processId);
 		if (commandLine != null)
 		{
-			int separator = commandLine.IndexOf(' ');
+			int separator = commandLine.IndexOf('\0');
 			string executable = separator >= 0 ? commandLine[..separator] : commandLine;
 			if (IsSoberExecutableName(Path.GetFileName(executable)))
 				return true;
