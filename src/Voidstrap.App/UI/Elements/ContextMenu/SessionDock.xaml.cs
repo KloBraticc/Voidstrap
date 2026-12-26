@@ -1958,6 +1958,8 @@ public partial class SessionDock : Window
             Voidstrap.Platform.Linux.LinuxWindowInterop.ReleaseFocusAnchor();
         if (IsVisible)
             Hide();
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            _prewarmIndex = 0;
         StartPrewarm();
     }
 

@@ -26,6 +26,40 @@ internal static class LinuxWindowUpdatePump
 #endif
     }
 
+    internal static void Show(Window window)
+    {
+#if CROSSPLAT
+		if (!Voidstrap.Utility.Platform.UsesLinuxHost || FlushingField is not { } flushing || ActivationProperty is not { } activationOf)
+		{
+			window.Show();
+			return;
+		}
+		object? held = null;
+		void Hold(object? sender, EventArgs e)
+		{
+			if (held is null && activationOf.GetValue(window) is { } activation && flushing.GetValue(activation) is false)
+			{
+				flushing.SetValue(activation, true);
+				held = activation;
+			}
+		}
+		Hold(null, EventArgs.Empty);
+		window.SourceInitialized += Hold;
+		try
+		{
+			window.Show();
+		}
+		finally
+		{
+			window.SourceInitialized -= Hold;
+			if (held != null)
+				flushing.SetValue(held, false);
+		}
+#else
+        window.Show();
+#endif
+    }
+
     internal static void StopAllForShutdown()
     {
 #if CROSSPLAT
@@ -51,6 +85,8 @@ internal static class LinuxWindowUpdatePump
 
 #if CROSSPLAT
 	private static readonly ConditionalWeakTable<Window, Pump> Pumps = new();
+
+	private static readonly ConditionalWeakTable<object, object> GuardedActivations = new();
 
 	private static readonly object ActiveSync = new();
 
@@ -95,6 +131,21 @@ internal static class LinuxWindowUpdatePump
 	private static readonly MethodInfo? AddRenderWakeup = RenderWakeupEvent?.GetAddMethod(true);
 
 	private static readonly MethodInfo? RemoveRenderWakeup = RenderWakeupEvent?.GetRemoveMethod(true);
+
+	private static readonly PropertyInfo? ActivationProperty = typeof(Window).GetProperty(
+		"PortableWindowActivation",
+		BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic
+	);
+
+	private static readonly MethodInfo? IdleFlushMethod = typeof(System.Windows.Media.ProGPU.WpfPortableWindowActivation).GetMethod(
+		"OnHostRenderWakeupRequested",
+		BindingFlags.Instance | BindingFlags.NonPublic
+	);
+
+	private static readonly FieldInfo? FlushingField = typeof(System.Windows.Media.ProGPU.WpfPortableWindowActivation).GetField(
+		"_isFlushingWpfDispatcher",
+		BindingFlags.Instance | BindingFlags.NonPublic
+	);
 
 	private static readonly FieldInfo? NativeLoopRunningField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
 		"_isNativeLoopRunning",
@@ -190,6 +241,7 @@ internal static class LinuxWindowUpdatePump
 					return;
 
 				SubscribeRenderWakeup();
+				GuardIdleFlush(_window);
 
 				if (AddUpdateTick is null || RemoveUpdateTick is null)
 				{
@@ -436,6 +488,7 @@ internal static class LinuxWindowUpdatePump
 				return;
 			Pump[] batch = [.. Pending];
 			Pending.Clear();
+			GuardIdleFlushes();
 			_updating = true;
 			try
 			{
@@ -454,6 +507,48 @@ internal static class LinuxWindowUpdatePump
 					ScheduleUpdates();
 				else
 					Pending.Clear();
+			}
+		}
+
+		private static void GuardIdleFlushes()
+		{
+			if (Application.Current is not { } application)
+				return;
+			foreach (Window window in application.Windows)
+				GuardIdleFlush(window);
+		}
+
+		private static void GuardIdleFlush(Window window)
+		{
+			if (
+				IdleFlushMethod is null
+				|| AddRenderWakeup is null
+				|| RemoveRenderWakeup is null
+				|| !Voidstrap.Utility.Platform.UsesLinuxHost
+				|| ActivationProperty?.GetValue(window) is not System.Windows.Media.ProGPU.WpfPortableWindowActivation activation
+				|| GuardedActivations.TryGetValue(activation, out _)
+			)
+				return;
+			try
+			{
+				if (!System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetWindowHost(window, out System.Windows.Media.ProGPU.ProGpuWpfWindowHost? host) || host is null)
+					return;
+				EventHandler flush = IdleFlushMethod.CreateDelegate<EventHandler>(activation);
+				EventHandler guarded = (sender, e) =>
+				{
+					if (!_updating && RunsNativeLoop(host))
+						flush(sender, e);
+				};
+				GuardedActivations.Add(activation, activation);
+				RemoveRenderWakeup.Invoke(host, [flush]);
+				AddRenderWakeup.Invoke(host, [guarded]);
+			}
+			catch (Exception ex)
+			{
+				App.Logger?.WriteLine(
+					"LinuxWindowUpdatePump",
+					window.GetType().Name + " still waits for idle work on every render request, " + ex.Message
+				);
 			}
 		}
 

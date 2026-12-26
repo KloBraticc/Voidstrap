@@ -43,6 +43,10 @@ public sealed partial class SessionPanelWindow : Window
     private OverlayMotion? _presence;
     private nint _fadeHandle;
     private bool _exiting;
+    private Timer? _presenceGuard;
+    private readonly ContentControl _host;
+    private object? _pendingBody;
+    private bool _warming;
     private bool _placed;
     private int _lastLeft;
     private int _lastTop;
@@ -170,6 +174,7 @@ public sealed partial class SessionPanelWindow : Window
         actions.Children.Add(_close);
         header.Children.Add(actions);
         ContentControl host = new() { Content = body, Margin = new Thickness(1, 0, 1, 1) };
+        _host = host;
         if (underTitle != null)
         {
             // The view starts under the title bar, its scrolled content is pushed down by the bar's height
@@ -452,6 +457,7 @@ public sealed partial class SessionPanelWindow : Window
         _requested = true;
         _userClosed = false;
         _interactive = interactive;
+        AttachBody();
         CancelExit();
         try
         {
@@ -478,8 +484,10 @@ public sealed partial class SessionPanelWindow : Window
             return;
         try
         {
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && _view is (SessionNotificationSettings or SessionOverlayLayoutEditor) && !_requested && !IsVisible)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && !_requested && !IsVisible)
             {
+                if (_view is not (SessionNotificationSettings or SessionOverlayLayoutEditor))
+                    DetachBody();
                 Left = Top = -32000;
                 Show();
                 LinuxOverlaySurface.WakePresentation(this);
@@ -499,6 +507,31 @@ public sealed partial class SessionPanelWindow : Window
         {
             App.Logger.WriteLine("SessionPanelWindow", "The panel could not be prepared: " + ex.Message);
         }
+    }
+
+    private void DetachBody()
+    {
+        _pendingBody = _host.Content;
+        _host.Content = null;
+        _warming = true;
+    }
+
+    private void AttachBody()
+    {
+        if (!_warming)
+            return;
+        _warming = false;
+        _host.Content = _pendingBody;
+        _pendingBody = null;
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(RaiseViewLoaded));
+    }
+
+    private void RaiseViewLoaded()
+    {
+        if (_viewLoaded || _closed)
+            return;
+        _viewLoaded = true;
+        _view.RaiseEvent(new RoutedEventArgs(LoadedEvent));
     }
 
     public void SetInteractive(bool interactive)
@@ -562,6 +595,7 @@ public sealed partial class SessionPanelWindow : Window
         if (_fadeHandle == 0)
             return;
         _presence ??= new OverlayMotion(ApplyPresence, FinishPresence);
+        GuardPresence(_fadeHandle, 1, EntranceMilliseconds);
         _presence.Restart(0, 1, EntranceMilliseconds);
     }
 
@@ -569,11 +603,12 @@ public sealed partial class SessionPanelWindow : Window
     {
         if (!Voidstrap.Utility.Platform.UsesLinuxHost || OverlayMotion.Reduced || _handle == IntPtr.Zero || !IsVisible || !_placed)
             return false;
+        double from = _presence?.IsRunning == true ? PresenceOpacity(_presence.Value) : 1;
         _exiting = true;
         _requested = false;
         IsHitTestVisible = false;
-        double from = _presence?.IsRunning == true ? _presence.Value : 1;
         _fadeHandle = _handle;
+        GuardPresence(_fadeHandle, 0, ExitMilliseconds);
         _presence ??= new OverlayMotion(ApplyPresence, FinishPresence);
         _presence.Restart(from, 0, ExitMilliseconds);
         return true;
@@ -585,14 +620,26 @@ public sealed partial class SessionPanelWindow : Window
             return;
         _exiting = false;
         IsHitTestVisible = true;
-        _presence?.Restart(_presence.Value, 1, EntranceMilliseconds);
+        GuardPresence(_fadeHandle, 1, EntranceMilliseconds);
+        _presence?.Restart(Math.Max(0, (_presence.Value - EntranceOpacity) / (1 - EntranceOpacity)), 1, EntranceMilliseconds);
+    }
+
+    private double PresenceOpacity(double value) => _exiting ? value : EntranceOpacity + (1 - EntranceOpacity) * value;
+
+    private void GuardPresence(nint handle, double opacity, double milliseconds)
+    {
+        _presenceGuard?.Dispose();
+        _presenceGuard = null;
+        if (handle == 0 || OverlayMotion.Reduced)
+            return;
+        _presenceGuard = new Timer(_ => LinuxGameOverlay.SetWindowOpacity(handle, opacity), null, (int)milliseconds, Timeout.Infinite);
     }
 
     private void ApplyPresence(double value)
     {
         if (_fadeHandle == 0)
             return;
-        LinuxGameOverlay.SetWindowOpacity(_fadeHandle, EntranceOpacity + (1 - EntranceOpacity) * value);
+        LinuxGameOverlay.SetWindowOpacity(_fadeHandle, PresenceOpacity(value));
         if (_placed && _titleDrag?.IsDragging != true)
             PortableOverlay.Slide(this, _lastLeft, _lastTop + (int)Math.Round(PresenceTravel * (1 - value)), _lastWidth, _lastHeight);
     }
@@ -610,6 +657,8 @@ public sealed partial class SessionPanelWindow : Window
     private void StopPresence()
     {
         _presence?.Stop();
+        _presenceGuard?.Dispose();
+        _presenceGuard = null;
         if (_fadeHandle == 0)
             return;
         if (!_exiting)
@@ -656,7 +705,7 @@ public sealed partial class SessionPanelWindow : Window
         catch (InvalidOperationException) { }
     }
 
-    private bool KeepsPrepared => Voidstrap.Utility.Platform.UsesLinuxHost && _view is SessionNotificationSettings;
+    private bool KeepsPrepared => Voidstrap.Utility.Platform.UsesLinuxHost && _view is SessionNotificationSettings or Voidstrap.UI.Elements.ContextMenu.MusicPlayer;
 
     private void SetHostedViewVisible(bool visible)
     {
@@ -698,10 +747,8 @@ public sealed partial class SessionPanelWindow : Window
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         ApplyLinuxRoundedCorners();
-        if (_viewLoaded)
-            return;
-        _viewLoaded = true;
-        _view.RaiseEvent(new RoutedEventArgs(LoadedEvent));
+        if (!_warming)
+            RaiseViewLoaded();
     }
 
     private void OnSizeChanged(object sender, SizeChangedEventArgs e) => ApplyLinuxRoundedCorners();
