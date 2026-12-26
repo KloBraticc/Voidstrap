@@ -11256,4 +11256,58 @@
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>الملفات التي لا تزال قيد الاستخدام وتم تخطيها: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>يتابعهم</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>المجتمعات</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>الإبداعات</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>إضافة صديق</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>تم إرسال الطلب</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>يلعب الآن</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>تعذر العثور على مستخدم Roblox هذا.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>هذا الحساب محظور من Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>لا يوجد أحد لعرضه هنا.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>قم بتسجيل الدخول إلى Roblox في Voidstrap لرؤية الأصدقاء والشارات وحالة الاتصال.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>تعذر تحميل بعض أجزاء هذا الملف الشخصي.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>عدد الأعضاء: {0}</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>عدد الزيارات: {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>الأصدقاء المشتركون: {0}</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>أسماء المستخدم السابقة</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>عرض أقل</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>غير معروض للبيع</value>
+  </data>
 </root>

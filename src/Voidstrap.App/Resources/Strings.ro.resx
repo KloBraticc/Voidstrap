@@ -11257,4 +11257,58 @@ Activezi RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Fișiere încă în uz care au fost omise: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Urmărește</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Comunități</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Creații</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Adaugă prieten</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Cerere trimisă</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Se joacă acum</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Acest utilizator Roblox nu a putut fi găsit.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Acest cont este interzis pe Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Nu este nimeni de afișat aici.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Conectează-te la Roblox în Voidstrap pentru a vedea prietenii, insignele și starea online.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Unele părți ale acestui profil nu au putut fi încărcate.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>Membri: {0}</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>Vizite: {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>Prieteni comuni: {0}</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Nume de utilizator anterioare</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Arată mai puțin</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Nu este de vânzare</value>
+  </data>
 </root>

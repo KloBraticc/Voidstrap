@@ -11257,4 +11257,58 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Пропущено файлов, которые ещё используются: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Подписки</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Сообщества</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Творения</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Добавить в друзья</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Запрос отправлен</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Сейчас играет</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Не удалось найти этого пользователя Roblox.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Этот аккаунт заблокирован в Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Здесь некого показать.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Войдите в Roblox в Voidstrap, чтобы видеть друзей, значки и статус в сети.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Некоторые части этого профиля не удалось загрузить.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>Участники: {0}</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>Посещения: {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>Общие друзья: {0}</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Предыдущие имена пользователя</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Показать меньше</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Не продаётся</value>
+  </data>
 </root>

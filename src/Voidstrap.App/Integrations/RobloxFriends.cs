@@ -187,7 +187,7 @@ public static class RobloxFriends
         return Ready(requests);
     }
 
-    public static async Task<Dictionary<long, FriendPresenceInfo>> GetPresenceAsync(IReadOnlyList<long> userIds, CancellationToken token, string? cookie = null)
+    public static async Task<Dictionary<long, FriendPresenceInfo>> GetPresenceAsync(IReadOnlyList<long> userIds, CancellationToken token, string? cookie = null, bool remember = true)
     {
         Dictionary<long, FriendPresenceInfo> result = new();
         cookie ??= Cookie();
@@ -218,6 +218,8 @@ public static class RobloxFriends
                 }
             }
         }
+        if (!remember)
+            return result;
         RecordSeen(result.Where(static pair => pair.Value.Kind != FriendPresenceKind.Offline).Select(static pair => pair.Key), null);
         FriendVisitStore.Record(result.Where(static pair => pair.Value.Kind == FriendPresenceKind.InGame).Select(static pair => (pair.Key, pair.Value.UniverseId)));
         return result;

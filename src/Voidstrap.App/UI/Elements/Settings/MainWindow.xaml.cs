@@ -356,6 +356,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["ModsPage"] = "Mods",
         ["DownloadsPage"] = "Downloads",
         ["ExtensionPage"] = "Extensions",
+        ["UserProfilePage"] = "Profile",
         ["ShortcutsPage"] = "Shortcuts",
         ["ChannelPage"] = "Settings",
         ["ReleasesPage"] = "Releases",
@@ -583,6 +584,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (msg == 0 || (uint)msg != Voidstrap.UI.TaskbarJumpList.OpenViewMessage)
             return 0;
         handled = true;
+        if (wParam == Voidstrap.UI.TaskbarJumpList.ProfileViewId)
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, () => ShowUserProfile(lParam, null));
+            return 0;
+        }
         string? view = Voidstrap.UI.TaskbarJumpList.FromViewId(wParam);
         if (view != null)
             Dispatcher.BeginInvoke(DispatcherPriority.Input, () => OpenView(view));
@@ -973,7 +979,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool IsCachedPage(FrameworkElement page)
     {
-        if (page is Pages.ModCustomPage)
+        if (page is Pages.ModCustomPage or UserProfilePage)
             return true;
         if (
             ReferenceEquals(page, _libraryPage)
@@ -1130,7 +1136,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (content is not DownloadsPage)
             SetClientBackdrop(null);
         bool hasOwnSidebar = content is LibraryPage or PrivateServersPage or AccountsPage;
-        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or ThemeEditorPage or EffectsPage;
+        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or UserProfilePage or ThemeEditorPage or EffectsPage;
         SetRootNavigationShown(!hasOwnSidebar && !hidesSidebar);
         SidebarToggle.Visibility = hidesSidebar ? Visibility.Collapsed : Visibility.Visible;
         SynchronizeSidebarSelection(content);
@@ -3237,7 +3243,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private FriendsPage? _friendsPage;
 
-    private void FriendsButton_Click(object sender, RoutedEventArgs e)
+    private void FriendsButton_Click(object sender, RoutedEventArgs e) => ShowFriendsPage();
+
+    private FriendsPage ShowFriendsPage()
     {
         if (_friendsPage == null)
         {
@@ -3246,6 +3254,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         if (!ReferenceEquals(RootFrame.Content, _friendsPage))
             RootNavigation.NavigateExternal(_friendsPage);
+        return _friendsPage;
     }
 
     private void FriendsPage_RequestCountChanged(object? sender, int count) => SetFriendsBadge(count);

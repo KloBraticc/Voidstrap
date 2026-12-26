@@ -2962,12 +2962,12 @@ public partial class SessionDock : Window
 
     private string? ProfileLink =>
         _profileInfo is { UserId: > 0 } info
-            ? "https://www.roblox.com/users/" + info.UserId.ToString(CultureInfo.InvariantCulture) + "/profile"
+            ? RobloxProfileLink.Build(info.UserId)
             : null;
 
     private void OpenProfile_Click(object sender, RoutedEventArgs e)
     {
-        if (ProfileLink is not { } link)
+        if (ProfileLink is not { } link || TaskbarJumpList.TryShowProfileInOpenWindow(_profileInfo?.UserId ?? 0))
             return;
         try
         {

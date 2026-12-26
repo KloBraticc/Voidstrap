@@ -11257,4 +11257,58 @@ RiShade を有効にしますか?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>使用中のためスキップしたファイル: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>フォロー中</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>コミュニティ</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>作品</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>友達を追加</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>リクエスト送信済み</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>現在プレイ中</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>この Roblox ユーザーは見つかりませんでした。</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>このアカウントは Roblox から追放されています。</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>ここに表示するユーザーはいません。</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>友達、バッジ、オンライン状態を見るには、Voidstrap で Roblox にサインインしてください。</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>このプロフィールの一部を読み込めませんでした。</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>メンバー {0} 人</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>訪問数 {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>共通の友達 {0} 人</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>以前のユーザー名</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>表示を減らす</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>販売対象外</value>
+  </data>
 </root>

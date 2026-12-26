@@ -10951,4 +10951,58 @@ Virkja RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Skrár sem eru enn í notkun og var sleppt: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Prófíll</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Fylgist með</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Samfélög</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Sköpunarverk</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Bæta við vini</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Beiðni send</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Er að spila núna</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Þessi Roblox notandi fannst ekki.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Þessi reikningur er bannaður á Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Hér er enginn til að sýna.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Skráðu þig inn á Roblox í Voidstrap til að sjá vini, merki og netstöðu.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Ekki tókst að hlaða suma hluta af þessum prófíl.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} meðlimir</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} heimsóknir</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} sameiginlegir vinir</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Fyrri notendanöfn</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Sýna minna</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Ekki til sölu</value>
+  </data>
 </root>

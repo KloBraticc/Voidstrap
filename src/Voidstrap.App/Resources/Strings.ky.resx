@@ -10953,4 +10953,58 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Дагы эле колдонулуп жаткандыктан өткөрүп жиберилген файлдар: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Жазылгандары</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Коомчулуктар</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Чыгармалар</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Дос кошуу</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Суроо жөнөтүлдү</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Азыр ойноп жатат</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Бул Roblox колдонуучусу табылган жок.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Бул аккаунтка Roblox тыюу салган.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Бул жерде көрсөтө турган эч ким жок.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Досторду, белгилерди жана онлайн абалды көрүү үчүн Voidstrap ичинде Roblox аккаунтуна кириңиз.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Бул профилдин айрым бөлүктөрү жүктөлгөн жок.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} мүчө</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} визит</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} жалпы дос</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Мурунку колдонуучу аттары</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Азыраак көрсөтүү</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Сатыкта эмес</value>
+  </data>
 </root>

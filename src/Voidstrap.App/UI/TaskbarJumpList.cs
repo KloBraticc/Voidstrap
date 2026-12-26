@@ -23,6 +23,8 @@ internal static partial class TaskbarJumpList
 
     public const string HomeView = "home";
 
+    public const int ProfileViewId = 5;
+
     private const string LogIdent = "TaskbarJumpList";
 
     private const string WindowMapName = "Local\\Voidstrap.SettingsWindow";
@@ -373,9 +375,12 @@ internal static partial class TaskbarJumpList
         }
     }
 
-    public static bool TryForwardToOpenWindow(string? view)
+    public static bool TryForwardToOpenWindow(string? view) => TryPostToOpenWindow(ToViewId(view), 0);
+
+    public static bool TryShowProfileInOpenWindow(long userId) => nint.Size == sizeof(long) && userId > 0 && TryPostToOpenWindow(ProfileViewId, (nint)userId);
+
+    private static bool TryPostToOpenWindow(int id, nint argument)
     {
-        int id = ToViewId(view);
         if (!OperatingSystem.IsWindows() || id == 0 || OpenViewMessage == 0)
             return false;
         try
@@ -391,7 +396,7 @@ internal static partial class TaskbarJumpList
             if (IsIconic(window) != 0)
                 ShowWindow(window, SwRestore);
             SetForegroundWindow(window);
-            return PostMessageW(window, OpenViewMessage, id, 0) != 0;
+            return PostMessageW(window, OpenViewMessage, id, argument) != 0;
         }
         catch (FileNotFoundException)
         {

@@ -10950,4 +10950,58 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>အသုံးပြုနေဆဲဖြစ်၍ ကျော်ခဲ့သော ဖိုင်များ - {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>ပရိုဖိုင်</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>စောင့်ကြည့်နေသည်</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>အသိုင်းအဝိုင်းများ</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>ဖန်တီးမှုများ</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>သူငယ်ချင်းထည့်ပါ</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>တောင်းဆိုချက် ပို့ပြီးပါပြီ</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>ယခု ကစားနေသည်</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>ဤ Roblox အသုံးပြုသူကို ရှာမတွေ့ပါ။</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>ဤအကောင့်ကို Roblox မှ ပိတ်ပင်ထားသည်။</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>ဤနေရာတွင် ပြရန် မည်သူမျှ မရှိပါ။</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>သူငယ်ချင်းများ၊ တံဆိပ်များနှင့် အွန်လိုင်းအခြေအနေကို ကြည့်ရန် Voidstrap တွင် Roblox သို့ ဝင်ရောက်ပါ။</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>ဤပရိုဖိုင်၏ အချို့အပိုင်းများကို ဖွင့်၍မရပါ။</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>အဖွဲ့ဝင် {0} ယောက်</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>လည်ပတ်မှု {0} ကြိမ်</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>ဘုံသူငယ်ချင်း {0} ယောက်</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>ယခင် အသုံးပြုသူအမည်များ</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>လျှော့ပြပါ</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>မရောင်းပါ</value>
+  </data>
 </root>

@@ -10951,4 +10951,58 @@ RiShade فعال شي؟</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>هغه فایلونه چې لا کارول کېږي او پرېښودل شول: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>پروفایل</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>تعقیبوي</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>ټولنې</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>جوړونې</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>ملګری اضافه کړئ</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>غوښتنه ولېږل شوه</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>اوس لوبه کوي</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>دا د Roblox کارن ونه موندل شو.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>دا حساب له Roblox څخه بند شوی دی.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>دلته د ښودلو لپاره هیڅوک نشته.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>د ملګرو، نښانونو او آنلاین حالت لیدلو لپاره په Voidstrap کې Roblox ته ننوځئ.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>د دې پروفایل ځینې برخې بار نه شوې.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} غړي</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} لیدنې</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} ګډ ملګري</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>پخواني کارن نومونه</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>لږ وښایئ</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>د پلور لپاره نه دی</value>
+  </data>
 </root>

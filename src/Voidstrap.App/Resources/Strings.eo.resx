@@ -10950,4 +10950,58 @@ Ekzemplo:
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Preterlasitaj dosieroj ankoraŭ uzataj: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profilo</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Sekvataj</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Komunumoj</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Kreaĵoj</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Aldoni amikon</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Peto sendita</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Nun ludas</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Ĉi tiu uzanto de Roblox ne estis trovita.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Ĉi tiu konto estas forbarita de Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Estas neniu por montri ĉi tie.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Ensalutu al Roblox en Voidstrap por vidi amikojn, insignojn kaj konektan staton.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Kelkaj partoj de ĉi tiu profilo ne povis esti ŝargitaj.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} membroj</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} vizitoj</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} komunaj amikoj</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Antaŭaj uzantnomoj</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Montri malpli</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Ne vendata</value>
+  </data>
 </root>

@@ -10951,4 +10951,58 @@ Iespējot RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Izlaistie faili, kas joprojām tiek lietoti: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profils</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Seko</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Kopienas</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Darbi</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Pievienot draugu</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Pieprasījums nosūtīts</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Pašlaik spēlē</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Šo Roblox lietotāju neizdevās atrast.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Šis konts ir bloķēts Roblox platformā.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Šeit nav neviena, ko rādīt.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Pierakstieties Roblox lietotnē Voidstrap, lai redzētu draugus, nozīmītes un tiešsaistes statusu.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Dažas šī profila daļas neizdevās ielādēt.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>Dalībnieki: {0}</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>Apmeklējumi: {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>Kopīgi draugi: {0}</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Iepriekšējie lietotājvārdi</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Rādīt mazāk</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Nav pārdošanā</value>
+  </data>
 </root>

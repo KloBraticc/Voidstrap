@@ -11256,4 +11256,58 @@ Bật RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Tệp vẫn đang được dùng và đã bỏ qua: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Hồ sơ</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Đang theo dõi</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Cộng đồng</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Tác phẩm</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Thêm bạn</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Đã gửi yêu cầu</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Đang chơi</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Không tìm thấy người dùng Roblox này.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Tài khoản này đã bị cấm khỏi Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Không có ai để hiển thị ở đây.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Đăng nhập vào Roblox trong Voidstrap để xem bạn bè, huy hiệu và trạng thái trực tuyến.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Không thể tải một số phần của hồ sơ này.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} thành viên</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} lượt truy cập</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} bạn chung</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Tên người dùng trước đây</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Hiện ít hơn</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Không bán</value>
+  </data>
 </root>

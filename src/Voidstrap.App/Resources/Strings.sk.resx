@@ -10951,4 +10951,58 @@ Zapnúť RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Preskočené súbory, ktoré sa stále používajú: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Sleduje</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Komunity</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Výtvory</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Pridať priateľa</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Žiadosť odoslaná</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Práve hrá</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Tohto používateľa Roblox sa nepodarilo nájsť.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Tento účet má na Robloxe zákaz.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Nie je tu koho zobraziť.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Ak chcete vidieť priateľov, odznaky a online stav, prihláste sa do Roblox v Voidstrap.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Niektoré časti tohto profilu sa nepodarilo načítať.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>Členovia: {0}</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>Návštevy: {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>Spoloční priatelia: {0}</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Predchádzajúce používateľské mená</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Zobraziť menej</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Nie je v predaji</value>
+  </data>
 </root>

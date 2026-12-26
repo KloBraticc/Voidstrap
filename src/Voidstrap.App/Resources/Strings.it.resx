@@ -11257,4 +11257,58 @@ Attivare RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>File ancora in uso e ignorati: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profilo</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Seguiti</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Comunità</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Creazioni</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Aggiungi amico</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Richiesta inviata</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Sta giocando ora</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Impossibile trovare questo utente Roblox.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Questo account è stato bannato da Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Non c'è nessuno da mostrare qui.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Accedi a Roblox in Voidstrap per vedere amici, badge e stato online.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Non è stato possibile caricare alcune parti di questo profilo.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} membri</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} visite</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} amici in comune</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Nomi utente precedenti</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Mostra meno</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Non in vendita</value>
+  </data>
 </root>

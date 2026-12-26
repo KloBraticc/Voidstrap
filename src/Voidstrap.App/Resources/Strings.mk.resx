@@ -10951,4 +10951,58 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Прескокнати датотеки што сѐ уште се користат: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Профил</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Следи</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Заедници</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Креации</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Додај пријател</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Барањето е испратено</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Моментално игра</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Овој корисник на Roblox не е пронајден.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Оваа сметка е забранета на Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Нема кого да се прикаже тука.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Пријавете се на Roblox во Voidstrap за да ги видите пријателите, значките и статусот на интернет.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Некои делови од овој профил не можеа да се вчитаат.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} членови</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} посети</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} заеднички пријатели</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Претходни кориснички имиња</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Прикажи помалку</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Не е на продажба</value>
+  </data>
 </root>

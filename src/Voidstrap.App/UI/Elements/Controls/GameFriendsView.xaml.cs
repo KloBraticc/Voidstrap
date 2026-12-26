@@ -488,7 +488,7 @@ public partial class GameFriendsView : UserControl
     private static void OpenProfile(object sender, MouseButtonEventArgs e)
     {
         if (sender is FrameworkElement { Tag: long userId } && userId > 0)
-            Utilities.OpenWebLink("https://www.roblox.com/users/" + userId.ToString(CultureInfo.InvariantCulture) + "/profile");
+            Utilities.OpenWebLink(RobloxProfileLink.Build(userId));
     }
 
     private Brush? Brush(string key) => TryFindResource(key) as Brush;

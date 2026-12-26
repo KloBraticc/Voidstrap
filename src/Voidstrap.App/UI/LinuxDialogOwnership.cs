@@ -12,6 +12,8 @@ internal static class LinuxDialogOwnership
 {
     private static readonly List<Window> OpenDialogs = [];
 
+    public static Window? TopDialog => OpenDialogs.Count > 0 ? OpenDialogs[^1] : null;
+
     public static void Adopt(Window window)
     {
         if (window.Owner is not null || IsStandalone(window) || RoundedWindowChrome.IsOverlaySurface(window))

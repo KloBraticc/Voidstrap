@@ -53,7 +53,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             OpenProfileCommand = new RelayCommand(() =>
             {
                 if (_selected != null)
-                    Utilities.OpenWebLink("https://www.roblox.com/users/" + _selected.Model.UserId + "/profile");
+                    Utilities.OpenWebLink(RobloxProfileLink.Build(_selected.Model.UserId));
             });
             SignOutCommand = new RelayCommand(() => _ = SignOutAsync());
             CheckAllCommand = new RelayCommand(() => _ = CheckAllAsync());

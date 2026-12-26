@@ -23,6 +23,8 @@ public static class Utilities
             App.Logger?.WriteLine("Utilities::OpenWebLink", "Blocked a link that is not http or https");
             return;
         }
+        if (Voidstrap.UI.Elements.Settings.MainWindow.TryShowProfileLink(url))
+            return;
         ShellExecute(url!);
     }
 

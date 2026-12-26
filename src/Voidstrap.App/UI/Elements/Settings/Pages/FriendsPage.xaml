@@ -11,7 +11,20 @@
         <Setter Property="Margin" Value="2,0,0,0" />
         <Setter Property="Appearance" Value="Transparent" />
       </Style>
+      <Style x:Key="FriendAvatarButton" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ToolTip" Value="{resources:Loc Accounts_OpenProfile}" />
+        <Setter Property="AutomationProperties.Name" Value="{resources:Loc Accounts_OpenProfile}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <ContentPresenter />
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
       <DataTemplate x:Key="FriendAvatar">
+        <Button Style="{StaticResource FriendAvatarButton}" Tag="{Binding}" Click="Person_Click">
         <Grid Width="48" Height="48">
           <Ellipse Fill="{DynamicResource SubtleFillColorSecondaryBrush}" />
           <Image Width="48" Height="48" Stretch="UniformToFill" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarUrl}">
@@ -21,6 +34,7 @@
           </Image>
           <Ellipse Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-1,-1" Fill="{Binding PresenceBrush}" Stroke="{DynamicResource SolidBackgroundFillColorBaseBrush}" StrokeThickness="2.5" />
         </Grid>
+        </Button>
       </DataTemplate>
     </ResourceDictionary>
   </ui:UiPage.Resources>
@@ -108,7 +122,7 @@
                         <ColumnDefinition Width="Auto" />
                       </Grid.ColumnDefinitions>
                       <ContentPresenter VerticalAlignment="Center" Content="{Binding}" ContentTemplate="{StaticResource FriendAvatar}" />
-                      <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+                      <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" Background="Transparent" Cursor="Hand" Tag="{Binding}" MouseLeftButtonUp="Person_Click">
                         <StackPanel Orientation="Horizontal">
                           <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
                           <TextBlock Margin="8,0,0,1" FontSize="12" VerticalAlignment="Bottom" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Handle}" />
@@ -161,7 +175,7 @@
                         <ColumnDefinition Width="Auto" />
                       </Grid.ColumnDefinitions>
                       <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource FriendAvatar}" />
-                      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Background="Transparent" Cursor="Hand" Tag="{Binding}" MouseLeftButtonUp="Person_Click">
                         <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
                         <TextBlock Margin="0,3,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding RequestStatus}" />
                       </StackPanel>

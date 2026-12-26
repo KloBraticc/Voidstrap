@@ -11257,4 +11257,58 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>사용 중이라 건너뛴 파일: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>팔로잉</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>커뮤니티</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>작품</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>친구 추가</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>요청 보냄</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>현재 플레이 중</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>이 Roblox 사용자를 찾을 수 없습니다.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>이 계정은 Roblox에서 차단되었습니다.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>여기에 표시할 사람이 없습니다.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>친구, 배지, 온라인 상태를 보려면 Voidstrap에서 Roblox에 로그인하세요.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>이 프로필의 일부를 불러오지 못했습니다.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>멤버 {0}명</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>방문 {0}회</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>함께 아는 친구 {0}명</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>이전 사용자 이름</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>간략히 보기</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>판매 안 함</value>
+  </data>
 </root>

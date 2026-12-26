@@ -10945,4 +10945,58 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>קבצים שעדיין בשימוש ודולגו: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>פרופיל</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>במעקב</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>קהילות</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>יצירות</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>הוסף חבר</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>הבקשה נשלחה</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>משחק כעת</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>לא ניתן היה למצוא את משתמש Roblox הזה.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>החשבון הזה חסום ב-Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>אין כאן את מי להציג.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>היכנס ל-Roblox ב-Voidstrap כדי לראות חברים, תגים ומצב מקוון.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>לא ניתן היה לטעון חלקים מהפרופיל הזה.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} חברים בקהילה</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} ביקורים</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} חברים משותפים</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>שמות משתמש קודמים</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>הצג פחות</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>לא למכירה</value>
+  </data>
 </root>

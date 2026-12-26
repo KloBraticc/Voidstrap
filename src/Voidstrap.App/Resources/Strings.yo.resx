@@ -10946,4 +10946,58 @@ Apeere:
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Àwọn fáìlì tí a ṣì ń lò tí a fò kọjá: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profaili</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Ń tẹ̀lé</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Àwọn àwùjọ</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Àwọn iṣẹ́ àtinúdá</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Fi ọ̀rẹ́ kún</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>A ti fi ìbéèrè ránṣẹ́</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Ń ṣeré lọ́wọ́</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>A kò rí olùmúlò Roblox yìí.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>A ti fòfin de àkáǹtì yìí lórí Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Kò sí ẹnikẹ́ni láti fi hàn níbí.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Wọlé sí Roblox nínú Voidstrap láti rí àwọn ọ̀rẹ́, báàjì àti ipò orí ayélujára.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>A kò lè gbé àwọn apá kan nínú profaili yìí jáde.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>Ọmọ ẹgbẹ́ {0}</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>Àbẹ̀wò {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>Ọ̀rẹ́ àjọní {0}</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Àwọn orúkọ olùmúlò tẹ́lẹ̀</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Fi díẹ̀ hàn</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Kò sí fún títà</value>
+  </data>
 </root>

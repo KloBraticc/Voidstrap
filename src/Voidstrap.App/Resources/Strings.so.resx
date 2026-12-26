@@ -10947,4 +10947,58 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Faylasha weli la isticmaalayo ee laga booday: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Astaanta</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Wuu raacaa</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Bulshooyinka</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Hal abuurro</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Ku dar saaxiib</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Codsiga waa la diray</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Hadda wuu ciyaarayaa</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Isticmaalahan Roblox lama helin.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Akoonkan waa laga mamnuucay Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Ma jiro qof halkan lagu tuso.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Gal Roblox gudaha Voidstrap si aad u aragto saaxiibbada, calaamadaha iyo xaaladda khadka.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Qaybo ka mid ah astaantan lama soo rari karin.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} xubnood</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} booqasho</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} saaxiib oo la wadaago</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Magacyadii isticmaale ee hore</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Muuji wax yar</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Iib maaha</value>
+  </data>
 </root>

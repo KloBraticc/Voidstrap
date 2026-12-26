@@ -2171,6 +2171,42 @@ namespace Voidstrap.Resources {
         public static string Ui_Home_LearnMore => ResourceManager.GetString("Ui.Home.LearnMore", resourceCulture);
         public static string Ui_Home_LearnMore_Description => ResourceManager.GetString("Ui.Home.LearnMore.Description", resourceCulture);
 
+        public static string Ui_Profile_Title => ResourceManager.GetString("Ui.Profile.Title", resourceCulture);
+
+        public static string Ui_Profile_Following => ResourceManager.GetString("Ui.Profile.Following", resourceCulture);
+
+        public static string Ui_Profile_Communities => ResourceManager.GetString("Ui.Profile.Communities", resourceCulture);
+
+        public static string Ui_Profile_Creations => ResourceManager.GetString("Ui.Profile.Creations", resourceCulture);
+
+        public static string Ui_Profile_AddFriend => ResourceManager.GetString("Ui.Profile.AddFriend", resourceCulture);
+
+        public static string Ui_Profile_Requested => ResourceManager.GetString("Ui.Profile.Requested", resourceCulture);
+
+        public static string Ui_Profile_CurrentlyPlaying => ResourceManager.GetString("Ui.Profile.CurrentlyPlaying", resourceCulture);
+
+        public static string Ui_Profile_NotFound => ResourceManager.GetString("Ui.Profile.NotFound", resourceCulture);
+
+        public static string Ui_Profile_Banned => ResourceManager.GetString("Ui.Profile.Banned", resourceCulture);
+
+        public static string Ui_Profile_NoPeople => ResourceManager.GetString("Ui.Profile.NoPeople", resourceCulture);
+
+        public static string Ui_Profile_SignIn => ResourceManager.GetString("Ui.Profile.SignIn", resourceCulture);
+
+        public static string Ui_Profile_Incomplete => ResourceManager.GetString("Ui.Profile.Incomplete", resourceCulture);
+
+        public static string Ui_Profile_Members => ResourceManager.GetString("Ui.Profile.Members", resourceCulture);
+
+        public static string Ui_Profile_Visits => ResourceManager.GetString("Ui.Profile.Visits", resourceCulture);
+
+        public static string Ui_Profile_MutualFriends => ResourceManager.GetString("Ui.Profile.MutualFriends", resourceCulture);
+
+        public static string Ui_Profile_PreviousNames => ResourceManager.GetString("Ui.Profile.PreviousNames", resourceCulture);
+
+        public static string Ui_Profile_ShowLess => ResourceManager.GetString("Ui.Profile.ShowLess", resourceCulture);
+
+        public static string Ui_Profile_OffSale => ResourceManager.GetString("Ui.Profile.OffSale", resourceCulture);
+
         public static string Ui_Friends_Title => ResourceManager.GetString("Ui.Friends.Title", resourceCulture);
 
         public static string Ui_Friends_Tooltip => ResourceManager.GetString("Ui.Friends.Tooltip", resourceCulture);

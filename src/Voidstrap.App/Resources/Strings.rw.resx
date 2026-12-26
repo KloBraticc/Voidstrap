@@ -10951,4 +10951,58 @@ Gufungura RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Dosiye zigikoreshwa zasimbutswe: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Umwirondoro</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Akurikira</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Imiryango</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Ibyahanzwe</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Ongeraho inshuti</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Icyifuzo cyoherejwe</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Arimo gukina ubu</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Uyu mukoresha wa Roblox ntiyabonetse.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Iyi konti yahagaritswe kuri Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Nta muntu wo kwerekana hano.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Injira kuri Roblox muri Voidstrap kugira ngo ubone inshuti, ibirango n'uko umuntu ari ku murongo.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Bimwe mu bice by'uyu mwirondoro ntibyashoboye gupakirwa.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>Abanyamuryango {0}</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>Gusura {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>Inshuti muhuriyeho {0}</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Amazina ukoresha ya mbere</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Erekana bike</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Ntibigurishwa</value>
+  </data>
 </root>

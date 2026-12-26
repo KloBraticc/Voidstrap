@@ -10951,4 +10951,58 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>अजूनही वापरात असल्याने वगळलेल्या फाइल: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>प्रोफाइल</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>फॉलो करत आहेत</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>समुदाय</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>निर्मिती</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>मित्र जोडा</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>विनंती पाठवली</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>सध्या खेळत आहेत</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>हा Roblox वापरकर्ता सापडला नाही.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>या खात्यावर Roblox ने बंदी घातली आहे.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>येथे दाखवण्यासाठी कोणीही नाही.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>मित्र, बॅज आणि ऑनलाइन स्थिती पाहण्यासाठी Voidstrap मध्ये Roblox मध्ये साइन इन करा.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>या प्रोफाइलचे काही भाग लोड होऊ शकले नाहीत.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} सदस्य</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} भेटी</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} सामाईक मित्र</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>मागील वापरकर्तानावे</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>कमी दाखवा</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>विक्रीसाठी नाही</value>
+  </data>
 </root>

@@ -11258,4 +11258,58 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>仍在使用而略過的檔案：{0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>個人檔案</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>追蹤中</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>社群</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>作品</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>新增好友</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>已傳送請求</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>正在遊玩</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>找不到這位 Roblox 使用者。</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>這個帳號已被 Roblox 停權。</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>這裡沒有可顯示的人。</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>在 Voidstrap 中登入 Roblox，即可查看好友、徽章和上線狀態。</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>無法載入這個個人檔案的部分內容。</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} 位成員</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} 次造訪</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} 位共同好友</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>先前的使用者名稱</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>顯示較少</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>非賣品</value>
+  </data>
 </root>

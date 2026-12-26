@@ -1,0 +1,385 @@
+<ui:UiPage
+    x:Class="Voidstrap.UI.Elements.Settings.Pages.UserProfilePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:resources="clr-namespace:Voidstrap.Resources"
+    xmlns:util="clr-namespace:Voidstrap.Utility"
+    xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls"
+    Title="{resources:Loc Ui_Profile_Title}"
+    Scrollable="False"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="VerifiedMark" TargetType="Path">
+        <Setter Property="Data" Value="F0 M16.17,1.93 A4.6,4.6 0 0 1 22.07,7.83 A4.6,4.6 0 0 1 22.07,16.17 A4.6,4.6 0 0 1 16.17,22.07 A4.6,4.6 0 0 1 7.83,22.07 A4.6,4.6 0 0 1 1.93,16.17 A4.6,4.6 0 0 1 1.93,7.83 A4.6,4.6 0 0 1 7.83,1.93 A4.6,4.6 0 0 1 16.17,1.93 Z M10.6,16.9 L6.2,12.5 L7.8,10.9 L10.6,13.7 L16.3,8 L17.9,9.6 Z" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Fill" Value="#FF3395FF" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="ProfileCard" TargetType="Border">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+      </Style>
+      <Style x:Key="ProfileTileButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="ToolTip" Value="{Binding Hint}" />
+        <Setter Property="Tag" Value="{Binding}" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Card" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="10">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Card" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter TargetName="Card" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="CountButton" TargetType="Button">
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="Padding" Value="13,6" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Pill" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="15">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Pill" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="PeopleTab" TargetType="RadioButton">
+        <Setter Property="GroupName" Value="ProfilePeople" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="0,0,0,4" />
+        <Setter Property="Margin" Value="0,0,20,0" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RadioButton">
+              <Grid Background="Transparent">
+                <ContentPresenter Margin="{TemplateBinding Padding}" />
+                <Border x:Name="Line" Height="2" CornerRadius="1" VerticalAlignment="Bottom" Background="{DynamicResource SystemAccentColorSecondaryBrush}" Visibility="Collapsed" />
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Line" Property="Visibility" Value="Visible" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+          </Trigger>
+          <Trigger Property="IsChecked" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="ProfileShelf" TargetType="HeaderedItemsControl">
+        <Setter Property="Margin" Value="0,0,0,18" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ItemsSource" Value="{Binding Tag.Items, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Visibility" Value="{Binding Tag.Visibility, RelativeSource={RelativeSource Self}, FallbackValue=Collapsed}" />
+        <EventSetter Event="SizeChanged" Handler="Section_SizeChanged" />
+        <Setter Property="ItemsPanel">
+          <Setter.Value>
+            <ItemsPanelTemplate>
+              <UniformGrid VerticalAlignment="Top" Columns="{Binding Columns}" />
+            </ItemsPanelTemplate>
+          </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="HeaderedItemsControl">
+              <StackPanel DataContext="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
+                <DockPanel Margin="0,0,0,6" LastChildFill="False">
+                  <ContentPresenter ContentSource="Header" TextElement.FontSize="18" TextElement.FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <TextBlock Margin="8,3,0,0" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding CountText}" />
+                  <ui:Button DockPanel.Dock="Right" Padding="10,5" FontSize="12" Appearance="Transparent" Content="{Binding MoreText}" Visibility="{Binding MoreVisibility}" Click="ShowMore_Click" />
+                  <ui:Button DockPanel.Dock="Right" Padding="10,5" FontSize="12" Appearance="Transparent" Content="{resources:Loc Ui_Profile_ShowLess}" Visibility="{Binding LessVisibility}" Click="ShowLess_Click" />
+                </DockPanel>
+                <ItemsPresenter Margin="-8,0" />
+              </StackPanel>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <DataTemplate x:Key="WearingTile">
+        <Button Style="{StaticResource ProfileTileButton}" Click="Item_Click">
+          <StackPanel>
+            <Grid Height="112" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+              <Image Margin="6" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+            </Grid>
+            <TextBlock Margin="2,8,2,0" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
+            <StackPanel Margin="2,3,0,0" Orientation="Horizontal" MinHeight="16">
+              <Path Width="10" Height="11" Margin="0,1,4,0" Stretch="Uniform" VerticalAlignment="Center" Fill="{StaticResource RobuxGoldBrush}" Data="{StaticResource RobuxGoldGeometry}" Visibility="{Binding RobuxVisibility}" />
+              <TextBlock FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding PriceText}" />
+            </StackPanel>
+          </StackPanel>
+        </Button>
+      </DataTemplate>
+      <DataTemplate x:Key="GameTile">
+        <Button Style="{StaticResource ProfileTileButton}" Click="Game_Click">
+          <StackPanel>
+            <Grid Height="146" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+              <Image Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+            </Grid>
+            <TextBlock Margin="2,8,2,0" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
+            <TextBlock Margin="2,3,2,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Detail}" />
+          </StackPanel>
+        </Button>
+      </DataTemplate>
+      <DataTemplate x:Key="CommunityTile">
+        <Button Style="{StaticResource ProfileTileButton}" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" Margin="8,2,8,14" Padding="10" Click="Community_Click">
+          <DockPanel>
+            <Grid Width="52" Height="52" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+            </Grid>
+            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+              <DockPanel HorizontalAlignment="Left">
+                <Path DockPanel.Dock="Right" Style="{StaticResource VerifiedMark}" Width="14" Height="14" Margin="6,1,0,0" Visibility="{Binding VerifiedVisibility}" />
+                <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
+              </DockPanel>
+              <TextBlock Margin="0,4,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Detail}" />
+            </StackPanel>
+          </DockPanel>
+        </Button>
+      </DataTemplate>
+      <DataTemplate x:Key="BadgeTile">
+        <Button Style="{StaticResource ProfileTileButton}" Click="Badge_Click">
+          <StackPanel>
+            <Image Width="72" Height="72" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+            <TextBlock Margin="0,8,0,0" FontSize="12" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Name}" />
+          </StackPanel>
+        </Button>
+      </DataTemplate>
+      <DataTemplate x:Key="PersonTile">
+        <Button Style="{StaticResource ProfileTileButton}" ToolTip="{Binding PersonHint}" Click="Person_Click">
+          <StackPanel>
+            <Grid Width="64" Height="64">
+              <Ellipse Fill="{DynamicResource ControlFillColorDefaultBrush}" />
+              <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="26" Symbol="Person24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding PlaceholderVisibility}" />
+              <Image Width="64" Height="64" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
+                <UIElement.Clip>
+                  <EllipseGeometry Center="32,32" RadiusX="32" RadiusY="32" />
+                </UIElement.Clip>
+              </Image>
+              <Ellipse Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="{Binding PresenceBrush}" Stroke="{DynamicResource SolidBackgroundFillColorBaseBrush}" StrokeThickness="2.5" Visibility="{Binding PresenceVisibility}" />
+            </Grid>
+            <TextBlock Margin="0,8,0,0" FontSize="12" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
+          </StackPanel>
+        </Button>
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <ui:DynamicScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="0,4,18,16" MaxWidth="1320">
+        <StackPanel Visibility="{Binding ContentVisibility}">
+          <Border Style="{StaticResource ProfileCard}" Margin="0,0,0,14">
+            <Grid Height="336" util:RoundedClip.Radius="11">
+              <Border Opacity="0.22">
+                <Border.Background>
+                  <RadialGradientBrush Center="0.78,0.55" GradientOrigin="0.78,0.55" RadiusX="0.55" RadiusY="0.95">
+                    <GradientStop Offset="0" Color="{DynamicResource SystemAccentColorSecondary}" />
+                    <GradientStop Offset="1" Color="Transparent" />
+                  </RadialGradientBrush>
+                </Border.Background>
+              </Border>
+              <Image Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding BackgroundUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+              <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" IsHitTestVisible="False" Visibility="{Binding BackgroundVisibility}">
+                <Border.OpacityMask>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0" Color="#F2000000" />
+                    <GradientStop Offset="0.4" Color="#C8000000" />
+                    <GradientStop Offset="0.8" Color="#00000000" />
+                  </LinearGradientBrush>
+                </Border.OpacityMask>
+              </Border>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="1.25*" />
+                  <ColumnDefinition Width="*" MaxWidth="460" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="1" PreviewMouseWheel="Avatar_PreviewMouseWheel">
+                  <controls:AvatarPreviewControl Scene="{Binding Scene}" ImageUrl="{Binding AvatarUrl}" IsLoading="{Binding SceneLoading}">
+                    <FrameworkElement.Resources>
+                      <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="Transparent" />
+                    </FrameworkElement.Resources>
+                  </controls:AvatarPreviewControl>
+                </Grid>
+                <StackPanel Margin="28,24,16,26" VerticalAlignment="Bottom">
+                  <StackPanel Orientation="Horizontal">
+                    <Grid Width="92" Height="92">
+                      <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
+                      <Image Width="92" Height="92" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding HeadshotUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
+                        <UIElement.Clip>
+                          <EllipseGeometry Center="46,46" RadiusX="46" RadiusY="46" />
+                        </UIElement.Clip>
+                      </Image>
+                      <Ellipse Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="{Binding PresenceBrush}" Stroke="{DynamicResource SolidBackgroundFillColorBaseBrush}" StrokeThickness="4" Visibility="{Binding PresenceVisibility}" ToolTip="{Binding PresenceText}" />
+                    </Grid>
+                  </StackPanel>
+                  <DockPanel Margin="0,14,0,0" HorizontalAlignment="Left">
+                    <ui:SymbolIcon DockPanel.Dock="Right" Margin="8,4,0,0" FontSize="20" VerticalAlignment="Center" Symbol="Premium24" Foreground="{DynamicResource TextFillColorPrimaryBrush}" ToolTip="{resources:Loc Accounts_Premium}" Visibility="{Binding PremiumVisibility}" />
+                    <Path DockPanel.Dock="Right" Style="{StaticResource VerifiedMark}" Width="20" Height="20" Margin="9,4,0,0" ToolTip="{resources:Loc Ui_Session_Verified}" Visibility="{Binding VerifiedVisibility}" />
+                    <TextBlock FontSize="28" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding DisplayName}" ToolTip="{Binding DisplayName}" />
+                  </DockPanel>
+                  <WrapPanel Margin="0,2,0,0">
+                    <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Handle}" />
+                    <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" Visibility="{Binding PresenceVisibility}">
+                      <Run Text="  ·  " /><Run Text="{Binding PresenceText, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding MutualVisibility}">
+                      <Run Text="  ·  " /><Run Text="{Binding MutualText, Mode=OneWay}" />
+                    </TextBlock>
+                  </WrapPanel>
+                  <WrapPanel Margin="0,14,0,0">
+                    <Button Style="{StaticResource CountButton}" Tag="Friends" Click="Count_Click">
+                      <TextBlock><Run FontWeight="SemiBold" Text="{Binding FriendsCount, Mode=OneWay}" /> <Run Text="{resources:Loc Accounts_Friends}" /></TextBlock>
+                    </Button>
+                    <Button Style="{StaticResource CountButton}" Tag="Followers" Click="Count_Click">
+                      <TextBlock><Run FontWeight="SemiBold" Text="{Binding FollowersCount, Mode=OneWay}" /> <Run Text="{resources:Loc Accounts_Followers}" /></TextBlock>
+                    </Button>
+                    <Button Style="{StaticResource CountButton}" Tag="Following" Click="Count_Click">
+                      <TextBlock><Run FontWeight="SemiBold" Text="{Binding FollowingCount, Mode=OneWay}" /> <Run Text="{resources:Loc Ui_Profile_Following}" /></TextBlock>
+                    </Button>
+                  </WrapPanel>
+                  <WrapPanel Margin="0,16,0,0" IsEnabled="{Binding CanAct}">
+                    <ui:Button Height="36" Margin="0,0,8,0" Appearance="Primary" Icon="PersonAdd24" Content="{resources:Loc Ui_Profile_AddFriend}" Visibility="{Binding AddVisibility}" Click="AddFriend_Click" />
+                    <ui:Button Height="36" Margin="0,0,8,0" Appearance="Primary" Icon="Checkmark24" Content="{resources:Loc Ui_Friends_Accept}" Visibility="{Binding AcceptVisibility}" Click="Accept_Click" />
+                    <ui:Button Height="36" Margin="0,0,8,0" IsEnabled="False" Icon="Clock24" Content="{resources:Loc Ui_Profile_Requested}" Visibility="{Binding PendingVisibility}" />
+                    <ui:Button Height="36" Margin="0,0,8,0" Appearance="Primary" Icon="Chat24" Content="{resources:Loc Common_Message}" Visibility="{Binding FriendVisibility}" Click="Message_Click" />
+                    <ui:Button x:Name="MoreButton" Width="40" Height="36" Padding="0" Icon="MoreHorizontal24" ToolTip="{resources:Loc Ui_Nav_More}" AutomationProperties.Name="{resources:Loc Ui_Nav_More}" Click="More_Click">
+                      <FrameworkElement.ContextMenu>
+                        <ContextMenu>
+                          <MenuItem Header="{resources:Loc Accounts_CopyUsername}" Click="CopyName_Click" />
+                          <MenuItem Header="{resources:Loc Accounts_CopyId}" Click="CopyId_Click" />
+                          <MenuItem Header="{resources:Loc Ui_Session_CopyProfileLink}" Click="CopyLink_Click" />
+                          <Separator />
+                          <MenuItem Header="{resources:Loc Common_Refresh}" Click="Refresh_Click" />
+                          <MenuItem Header="{resources:Loc Library_ViewOnRoblox}" Click="Browser_Click" />
+                          <MenuItem Header="{resources:Loc Ui_Friends_Unfriend}" Visibility="{Binding FriendVisibility}" Click="Unfriend_Click" />
+                        </ContextMenu>
+                      </FrameworkElement.ContextMenu>
+                    </ui:Button>
+                  </WrapPanel>
+                </StackPanel>
+              </Grid>
+              <ProgressBar Height="3" VerticalAlignment="Top" IsIndeterminate="True" Visibility="{Binding LoadingVisibility}" />
+            </Grid>
+          </Border>
+
+          <Border Style="{StaticResource ProfileCard}" Margin="0,0,0,14" Padding="14,10" Visibility="{Binding NoticeVisibility}">
+            <DockPanel>
+              <ui:Button DockPanel.Dock="Right" Content="{resources:Loc Ui_Session_TryAgain}" Click="Refresh_Click" />
+              <TextBlock Margin="0,0,12,0" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Notice}" />
+            </DockPanel>
+          </Border>
+
+          <Border Style="{StaticResource ProfileCard}" Margin="0,0,0,14" Padding="14,12" Visibility="{Binding PlayingVisibility}">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Margin="12,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:Button Height="36" Icon="Library24" Content="{resources:Loc Ui_Home_ViewGamePage}" Click="ViewGame_Click" />
+                <ui:Button Height="36" Margin="8,0,0,0" Appearance="Primary" Icon="Play24" Content="{resources:Loc Ui_Friends_Join}" Visibility="{Binding JoinVisibility}" Click="Join_Click" />
+              </StackPanel>
+              <Grid Width="116" Height="65" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+                <Image Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding PlayingImage, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+              </Grid>
+              <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Profile_CurrentlyPlaying}" />
+                <TextBlock Margin="0,3,0,0" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding PlayingName}" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+
+          <Border Style="{StaticResource ProfileCard}" Margin="0,0,0,20" Padding="18,16" Visibility="{Binding AboutVisibility}">
+            <StackPanel>
+              <TextBlock FontSize="13" FontWeight="SemiBold" Margin="0,0,0,12" Foreground="{DynamicResource SystemFillColorCriticalBrush}" Text="{resources:Loc Ui_Profile_Banned}" Visibility="{Binding BannedVisibility}" />
+              <TextBlock Margin="0,0,0,16" FontSize="14" LineHeight="21" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Description}" Visibility="{Binding DescriptionVisibility}" />
+              <WrapPanel>
+                <StackPanel Margin="0,0,40,0" ToolTip="{Binding JoinedHint}">
+                  <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Accounts_Joined}" />
+                  <TextBlock Margin="0,3,0,0" FontSize="13" Text="{Binding JoinedText}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,40,0">
+                  <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_UserId}" />
+                  <TextBlock Margin="0,3,0,0" FontSize="13" Text="{Binding UserIdText}" />
+                </StackPanel>
+                <StackPanel MaxWidth="560" Visibility="{Binding PreviousNamesVisibility}">
+                  <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Profile_PreviousNames}" />
+                  <TextBlock Margin="0,3,0,0" FontSize="13" TextWrapping="Wrap" Text="{Binding PreviousNamesText}" />
+                </StackPanel>
+              </WrapPanel>
+            </StackPanel>
+          </Border>
+
+          <HeaderedItemsControl Tag="{Binding Wearing}" Style="{StaticResource ProfileShelf}" Header="{resources:Loc Accounts_Avatar_Wearing}" ItemTemplate="{StaticResource WearingTile}" />
+
+          <StackPanel x:Name="PeoplePanel" Margin="0,0,0,18" Visibility="{Binding PeopleSectionVisibility}">
+            <DockPanel Margin="0,0,0,8" LastChildFill="False">
+              <RadioButton x:Name="FriendsTab" Style="{StaticResource PeopleTab}" Tag="Friends" Content="{resources:Loc Accounts_Friends}" Checked="PeopleTab_Checked" />
+              <RadioButton x:Name="FollowersTab" Style="{StaticResource PeopleTab}" Tag="Followers" Content="{resources:Loc Accounts_Followers}" Checked="PeopleTab_Checked" />
+              <RadioButton x:Name="FollowingTab" Style="{StaticResource PeopleTab}" Tag="Following" Content="{resources:Loc Ui_Profile_Following}" Checked="PeopleTab_Checked" />
+              <ui:Button DataContext="{Binding People}" DockPanel.Dock="Right" Padding="10,5" FontSize="12" Appearance="Transparent" Content="{Binding MoreText}" Visibility="{Binding MoreVisibility}" Click="ShowMore_Click" />
+              <ui:Button DataContext="{Binding People}" DockPanel.Dock="Right" Padding="10,5" FontSize="12" Appearance="Transparent" Content="{resources:Loc Ui_Profile_ShowLess}" Visibility="{Binding LessVisibility}" Click="ShowLess_Click" />
+              <ui:ProgressRing Width="16" Height="16" VerticalAlignment="Center" IsIndeterminate="True" Visibility="{Binding PeopleLoadingVisibility}" />
+            </DockPanel>
+            <TextBlock Margin="0,2,0,8" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding PeopleMessage}" Visibility="{Binding PeopleMessageVisibility}" />
+            <ItemsControl DataContext="{Binding People}" Margin="-8,0" Focusable="False" ItemsSource="{Binding Items}" ItemTemplate="{StaticResource PersonTile}" SizeChanged="Section_SizeChanged">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid VerticalAlignment="Top" Columns="{Binding Columns}" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+          </StackPanel>
+
+          <HeaderedItemsControl Tag="{Binding Favorites}" Style="{StaticResource ProfileShelf}" Header="{resources:Loc ContextMenu_GameBrowser_Favorites}" ItemTemplate="{StaticResource GameTile}" />
+          <HeaderedItemsControl Tag="{Binding Creations}" Style="{StaticResource ProfileShelf}" Header="{resources:Loc Ui_Profile_Creations}" ItemTemplate="{StaticResource GameTile}" />
+          <HeaderedItemsControl Tag="{Binding Communities}" Style="{StaticResource ProfileShelf}" Header="{resources:Loc Ui_Profile_Communities}" ItemTemplate="{StaticResource CommunityTile}" />
+          <HeaderedItemsControl Tag="{Binding Badges}" Style="{StaticResource ProfileShelf}" Header="{resources:Loc Library_Badges_Tab}" ItemTemplate="{StaticResource BadgeTile}" />
+        </StackPanel>
+      </StackPanel>
+    </ui:DynamicScrollViewer>
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420" Visibility="{Binding ProblemVisibility}">
+      <ui:SymbolIcon HorizontalAlignment="Center" FontSize="42" Symbol="Person24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+      <TextBlock Margin="0,14,0,16" FontSize="15" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Problem}" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <ui:Button Appearance="Primary" Margin="0,0,8,0" Content="{resources:Loc Ui_Session_TryAgain}" Visibility="{Binding RetryVisibility}" Click="Refresh_Click" />
+        <ui:Button Content="{resources:Loc Library_ViewOnRoblox}" Click="Browser_Click" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</ui:UiPage>

@@ -311,10 +311,20 @@ public partial class FriendsPage : UiPage
 
     private void Message_Click(object sender, RoutedEventArgs e)
     {
-        if (EntryOf(sender) is not FriendEntry entry)
-            return;
+        if (EntryOf(sender) is FriendEntry entry)
+            OpenChat(entry.UserId);
+    }
+
+    internal void OpenChat(long userId)
+    {
         FriendTabs.SelectedItem = ChatTab;
-        _ = EnsureChat().OpenWithAsync(entry.UserId);
+        _ = EnsureChat().OpenWithAsync(userId);
+    }
+
+    private void Person_Click(object sender, RoutedEventArgs e)
+    {
+        if (EntryOf(sender) is FriendEntry entry && Window.GetWindow(this) is MainWindow window)
+            window.ShowUserProfile(entry.UserId, entry.DisplayName.Length > 0 ? entry.DisplayName : entry.Name);
     }
 
     private void Nickname_Click(object sender, RoutedEventArgs e)

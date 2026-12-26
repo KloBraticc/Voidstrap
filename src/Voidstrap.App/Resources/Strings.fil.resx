@@ -11255,4 +11255,58 @@ I-enable ang RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Mga file na ginagamit pa at nilaktawan: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Sinusundan</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Mga komunidad</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Mga likha</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Magdagdag ng kaibigan</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Naipadala ang request</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Kasalukuyang naglalaro</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Hindi mahanap ang Roblox user na ito.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>Naka-ban ang account na ito sa Roblox.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Walang maipapakita rito.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Mag-sign in sa Roblox sa Voidstrap para makita ang mga kaibigan, badge at online status.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Hindi ma-load ang ilang bahagi ng profile na ito.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} miyembro</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} pagbisita</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} magkaparehong kaibigan</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Mga dating username</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Magpakita ng mas kaunti</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Hindi ibinebenta</value>
+  </data>
 </root>

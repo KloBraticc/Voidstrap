@@ -10951,4 +10951,58 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>ಇನ್ನೂ ಬಳಕೆಯಲ್ಲಿರುವುದರಿಂದ ಬಿಟ್ಟುಬಿಡಲಾದ ಫೈಲ್‌ಗಳು: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>ಪ್ರೊಫೈಲ್</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>ಅನುಸರಿಸುತ್ತಿದ್ದಾರೆ</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>ಸಮುದಾಯಗಳು</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>ರಚನೆಗಳು</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>ಈಗ ಆಡುತ್ತಿದ್ದಾರೆ</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>ಈ Roblox ಬಳಕೆದಾರರು ಕಂಡುಬಂದಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>ಈ ಖಾತೆಯನ್ನು Roblox ನಿಂದ ನಿಷೇಧಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>ಇಲ್ಲಿ ತೋರಿಸಲು ಯಾರೂ ಇಲ್ಲ.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>ಸ್ನೇಹಿತರು, ಬ್ಯಾಡ್ಜ್‌ಗಳು ಮತ್ತು ಆನ್‌ಲೈನ್ ಸ್ಥಿತಿಯನ್ನು ನೋಡಲು Voidstrap ನಲ್ಲಿ Roblox ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>ಈ ಪ್ರೊಫೈಲ್‌ನ ಕೆಲವು ಭಾಗಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} ಸದಸ್ಯರು</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} ಭೇಟಿಗಳು</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} ಪರಸ್ಪರ ಸ್ನೇಹಿತರು</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>ಹಿಂದಿನ ಬಳಕೆದಾರ ಹೆಸರುಗಳು</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>ಕಡಿಮೆ ತೋರಿಸಿ</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>ಮಾರಾಟಕ್ಕಿಲ್ಲ</value>
+  </data>
 </root>

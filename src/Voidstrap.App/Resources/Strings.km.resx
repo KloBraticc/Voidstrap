@@ -10951,4 +10951,58 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>ឯកសារដែលកំពុងប្រើ ហើយត្រូវបានរំលង៖ {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>ប្រវត្តិរូប</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>កំពុងតាមដាន</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>សហគមន៍</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>ស្នាដៃ</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>បន្ថែមមិត្ត</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>បានផ្ញើសំណើ</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>កំពុងលេងឥឡូវនេះ</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>រកមិនឃើញអ្នកប្រើប្រាស់ Roblox នេះទេ។</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>គណនីនេះត្រូវបានហាមឃាត់ពី Roblox។</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>គ្មាននរណាម្នាក់ដែលត្រូវបង្ហាញនៅទីនេះទេ។</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>ចូល Roblox ក្នុង Voidstrap ដើម្បីមើលមិត្តភក្តិ ផ្លាកសញ្ញា និងស្ថានភាពអនឡាញ។</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>ផ្នែកខ្លះនៃប្រវត្តិរូបនេះមិនអាចផ្ទុកបានទេ។</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>សមាជិក {0} នាក់</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>ការចូលមើល {0}</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>មិត្តរួម {0} នាក់</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>ឈ្មោះអ្នកប្រើប្រាស់ពីមុន</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>បង្ហាញតិចជាងមុន</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>មិនដាក់លក់</value>
+  </data>
 </root>

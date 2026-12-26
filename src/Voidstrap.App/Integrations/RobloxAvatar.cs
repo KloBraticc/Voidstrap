@@ -197,6 +197,16 @@ internal static partial class RobloxAvatar
         return state;
     }
 
+    public static async Task<AvatarState?> GetForUserAsync(long userId, CancellationToken token)
+    {
+        RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync(
+            "https://avatar.roblox.com/v2/avatar/users/" + userId.ToString(CultureInfo.InvariantCulture) + "/avatar",
+            null,
+            token
+        );
+        return response.Succeeded && !string.IsNullOrEmpty(response.Body) ? ParseState(response.Body) : null;
+    }
+
     private static AvatarState? ParseState(string body)
     {
         const string LOG_IDENT = "RobloxAvatar::ParseState";
@@ -718,7 +728,7 @@ internal static partial class RobloxAvatar
         return preparing == null ? null : await preparing.WaitAsync(token);
     }
 
-    public static async Task<AvatarScene?> BuildLiveSceneAsync(AvatarState state, string? cookie, CancellationToken token, bool reuse = true)
+    public static async Task<AvatarScene?> BuildLiveSceneAsync(AvatarState state, string? cookie, CancellationToken token, bool reuse = true, bool requireEveryItem = false)
     {
         const string LOG_IDENT = "RobloxAvatar::BuildLiveSceneAsync";
         string signature = Signature(state);
@@ -727,12 +737,18 @@ internal static partial class RobloxAvatar
             if (reuse && await FindSceneAsync(signature, token) is AvatarScene ready)
                 return ready;
             bool complete = true;
+            bool itemMissing = false;
+            HashSet<long> animations = state.Assets.Where(static asset => AnimationTypes.Contains(asset.TypeName)).Select(static asset => asset.Id).ToHashSet();
             async Task<byte[]?> Fetch(long id, CancellationToken inner)
             {
                 byte[]? bytes = await DownloadAssetAsync(id, cookie, inner);
-                if (bytes == null && !RefusedAssets.ContainsKey(id))
+                if (bytes != null)
+                    return bytes;
+                if (!RefusedAssets.ContainsKey(id))
                     complete = false;
-                return bytes;
+                if (!animations.Contains(id))
+                    itemMissing = true;
+                return null;
             }
             string? root = await ClassicTopBar.ClassicTopBarMod.FindRobloxInstallAsync(token);
             if (root == null)
@@ -743,6 +759,11 @@ internal static partial class RobloxAvatar
             Task<AvatarScene?> Build() =>
                 AvatarAssembler.BuildAsync(state, root, Fetch, message => App.Logger?.WriteLine(LOG_IDENT, message), token);
             AvatarScene? scene = await Task.Run(Build, token);
+            if (requireEveryItem && itemMissing)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "Some items could not be downloaded, so the Roblox render is shown");
+                return null;
+            }
             if (scene == null)
                 App.Logger?.WriteLine(LOG_IDENT, "The live preview could not be built, so the Roblox render is shown");
             else if (complete)

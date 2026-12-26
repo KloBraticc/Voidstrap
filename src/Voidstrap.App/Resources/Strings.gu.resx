@@ -10951,4 +10951,58 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>હજી વપરાશમાં હોવાથી છોડી દીધેલી ફાઇલો: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>પ્રોફાઇલ</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>અનુસરે છે</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>સમુદાયો</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>સર્જનો</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>મિત્ર ઉમેરો</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>વિનંતી મોકલી</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>હાલમાં રમી રહ્યા છે</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>આ Roblox વપરાશકર્તા મળી શક્યા નથી.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>આ એકાઉન્ટ પર Roblox દ્વારા પ્રતિબંધ છે.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>અહીં બતાવવા માટે કોઈ નથી.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>મિત્રો, બેજ અને ઑનલાઇન સ્થિતિ જોવા માટે Voidstrap માં Roblox માં સાઇન ઇન કરો.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>આ પ્રોફાઇલના કેટલાક ભાગો લોડ થઈ શક્યા નથી.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} સભ્યો</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} મુલાકાતો</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} પરસ્પર મિત્રો</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>અગાઉના વપરાશકર્તા નામો</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>ઓછું બતાવો</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>વેચાણ માટે નથી</value>
+  </data>
 </root>

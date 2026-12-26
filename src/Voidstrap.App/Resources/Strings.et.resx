@@ -10950,4 +10950,58 @@ Kas lubada RiShade?</value>
   <data name="Ui.CacheClean.InUse" xml:space="preserve">
     <value>Vahele jäetud failid, mis on veel kasutusel: {0}</value>
   </data>
+  <data name="Ui.Profile.Title" xml:space="preserve">
+    <value>Profiil</value>
+  </data>
+  <data name="Ui.Profile.Following" xml:space="preserve">
+    <value>Jälgib</value>
+  </data>
+  <data name="Ui.Profile.Communities" xml:space="preserve">
+    <value>Kogukonnad</value>
+  </data>
+  <data name="Ui.Profile.Creations" xml:space="preserve">
+    <value>Loomingud</value>
+  </data>
+  <data name="Ui.Profile.AddFriend" xml:space="preserve">
+    <value>Lisa sõbraks</value>
+  </data>
+  <data name="Ui.Profile.Requested" xml:space="preserve">
+    <value>Kutse saadetud</value>
+  </data>
+  <data name="Ui.Profile.CurrentlyPlaying" xml:space="preserve">
+    <value>Mängib praegu</value>
+  </data>
+  <data name="Ui.Profile.NotFound" xml:space="preserve">
+    <value>Seda Robloxi kasutajat ei leitud.</value>
+  </data>
+  <data name="Ui.Profile.Banned" xml:space="preserve">
+    <value>See konto on Robloxis keelatud.</value>
+  </data>
+  <data name="Ui.Profile.NoPeople" xml:space="preserve">
+    <value>Siin pole kedagi näidata.</value>
+  </data>
+  <data name="Ui.Profile.SignIn" xml:space="preserve">
+    <value>Sõprade, märkide ja võrguoleku nägemiseks logige Voidstrapis Robloxi sisse.</value>
+  </data>
+  <data name="Ui.Profile.Incomplete" xml:space="preserve">
+    <value>Mõnda selle profiili osa ei õnnestunud laadida.</value>
+  </data>
+  <data name="Ui.Profile.Members" xml:space="preserve">
+    <value>{0} liiget</value>
+  </data>
+  <data name="Ui.Profile.Visits" xml:space="preserve">
+    <value>{0} külastust</value>
+  </data>
+  <data name="Ui.Profile.MutualFriends" xml:space="preserve">
+    <value>{0} ühist sõpra</value>
+  </data>
+  <data name="Ui.Profile.PreviousNames" xml:space="preserve">
+    <value>Varasemad kasutajanimed</value>
+  </data>
+  <data name="Ui.Profile.ShowLess" xml:space="preserve">
+    <value>Näita vähem</value>
+  </data>
+  <data name="Ui.Profile.OffSale" xml:space="preserve">
+    <value>Pole müügil</value>
+  </data>
 </root>
