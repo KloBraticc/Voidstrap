@@ -147,7 +147,12 @@ internal sealed class LinuxHomepageBackgroundOverlay : IDisposable
                 mainWindowGuard = new Window();
                 application.MainWindow = mainWindowGuard;
             }
-            _renderer = new LinuxHomepageBackgroundOverlayRenderer(OnRendererFailure);
+            LinuxHomepageBackgroundOverlayRenderer renderer = new(OnRendererFailure);
+            // Showing its window lets other work run, and joining a game can stop this overlay right then
+            if (IsDisposed)
+                renderer.Dispose();
+            else
+                _renderer = renderer;
         }
         finally
         {

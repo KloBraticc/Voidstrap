@@ -634,6 +634,12 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             if (LinuxHomepageRunning)
             {
+            if (!HomepageBackgroundActive)
+            {
+                // This request also cancelled the stop that came right before it
+                StopLinuxHomepageOnDispatcher(generation);
+                return;
+            }
                 StopLinuxHomepageRetry();
                 return;
             }
