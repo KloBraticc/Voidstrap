@@ -11312,4 +11312,28 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>非賣品</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>加入遊戲時通知</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>加入提醒已開啟</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>每當這位使用者加入任何遊戲時，你都會收到 Voidstrap 通知。此功能僅在 Voidstrap 或 Roblox 開啟時有效，而且這位使用者必須向你公開正在玩的遊戲。</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>加入了 {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>加入了一款遊戲，但 Roblox 未公開是哪一款。</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>加入這位使用者</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} 目前不在你可以加入的遊戲中。</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap 通知已關閉。請在設定中開啟以接收加入提醒。</value>
+  </data>
 </root>

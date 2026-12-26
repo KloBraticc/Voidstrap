@@ -11005,4 +11005,28 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Níl sé ar díol</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Cuir in iúl nuair a théann isteach</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Foláirimh isteach ar siúl</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Faigh fógra Voidstrap aon uair a théann an t-úsáideoir seo isteach i gcluiche ar bith. Oibríonn sé seo fad is atá Voidstrap nó Roblox ar oscailt, agus sa chás amháin go roinneann an t-úsáideoir leat a bhfuil á imirt.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Chuaigh isteach i {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Chuaigh isteach i gcluiche, ach ní insíonn Roblox cé acu.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Téigh isteach leis an úsáideoir seo</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>Níl {0} i gcluiche ar féidir leat dul isteach ann faoi láthair.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Tá fógraí Voidstrap múchta. Cas air iad sna Socruithe chun foláirimh isteach a fháil.</value>
+  </data>
 </root>

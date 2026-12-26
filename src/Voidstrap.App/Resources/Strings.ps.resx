@@ -11005,4 +11005,28 @@ RiShade فعال شي؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>د پلور لپاره نه دی</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>د ګډون پر مهال خبر راکړئ</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>د ګډون خبرتیاوې چالانې دي</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>هر کله چې دا کارن په کومه لوبه کې ګډون وکړي، د Voidstrap خبرتیا ترلاسه کړئ. دا هغه مهال کار کوي چې Voidstrap یا Roblox خلاص وي، او یوازې که کارن له تاسو سره شریک کړي چې څه لوبوي.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>په {0} کې یې ګډون وکړ</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>په یوه لوبه کې یې ګډون وکړ، خو Roblox نه وايي چې کومه یوه.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>له دې کارن سره یوځای شئ</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} اوس په داسې لوبه کې نه دی چې تاسو پکې ګډون وکړای شئ.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>د Voidstrap خبرتیاوې بندې دي. د ګډون خبرتیاوو لپاره یې په ترتیباتو کې چالانې کړئ.</value>
+  </data>
 </root>

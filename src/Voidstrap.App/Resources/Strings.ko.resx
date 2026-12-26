@@ -11311,4 +11311,28 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>판매 안 함</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>참가 시 알림</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>참가 알림 켜짐</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>이 사용자가 어떤 게임에든 참가할 때마다 Voidstrap 알림을 받습니다. Voidstrap 또는 Roblox가 열려 있는 동안에만 작동하며, 사용자가 플레이 중인 게임을 나에게 공개한 경우에만 가능합니다.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0}에 참가했습니다</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>게임에 참가했지만 Roblox가 어떤 게임인지 공개하지 않습니다.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>이 사용자에게 참가</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} 님은 지금 참가할 수 있는 게임에 있지 않습니다.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap 알림이 꺼져 있습니다. 참가 알림을 받으려면 설정에서 켜 주세요.</value>
+  </data>
 </root>

@@ -11006,4 +11006,28 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Дар фурӯш нест</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Ҳангоми ҳамроҳшавӣ хабар деҳ</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Огоҳиҳои ҳамроҳшавӣ фаъоланд</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Ҳар боре ки ин корбар ба ягон бозӣ ҳамроҳ мешавад, огоҳиномаи Voidstrap гиред. Ин ҳангоми кушода будани Voidstrap ё Roblox кор мекунад ва танҳо агар корбар бо шумо мубодила кунад, ки чӣ бозӣ мекунад.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ба {0} ҳамроҳ шуд</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ба бозӣ ҳамроҳ шуд, аммо Roblox намегӯяд, ки кадомаш.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Ба ин корбар ҳамроҳ шавед</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ҳоло дар бозие нест, ки шумо ба он ҳамроҳ шуда тавонед.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Огоҳиномаҳои Voidstrap хомӯшанд. Барои гирифтани огоҳиҳои ҳамроҳшавӣ онҳоро дар Танзимотҳо фаъол кунед.</value>
+  </data>
 </root>

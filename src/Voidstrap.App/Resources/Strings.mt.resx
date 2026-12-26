@@ -11005,4 +11005,28 @@ Tixgħel RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Mhux għall-bejgħ</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Għarrafni meta jidħol</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>L-avviżi tad-dħul mixgħula</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Irċievi notifika ta' Voidstrap kull darba li dan l-utent jidħol fi kwalunkwe logħba. Dan jaħdem waqt li Voidstrap jew Roblox ikun miftuħ, u biss jekk l-utent jaqsam miegħek x'qed jilgħab.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Daħal f'{0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Daħal f'logħba, iżda Roblox ma jgħidx liema.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Ingħaqad ma' dan l-utent</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} bħalissa mhux f'logħba li tista' tidħol fiha.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>In-notifiki ta' Voidstrap huma mitfija. Ixgħelhom fis-Settings biex tirċievi avviżi tad-dħul.</value>
+  </data>
 </root>

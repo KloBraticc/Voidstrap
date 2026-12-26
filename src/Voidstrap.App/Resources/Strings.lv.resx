@@ -11005,4 +11005,28 @@ Iespējot RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nav pārdošanā</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Paziņot par pievienošanos</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Pievienošanās paziņojumi ieslēgti</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Saņemiet Voidstrap paziņojumu ikreiz, kad šis lietotājs pievienojas jebkurai spēlei. Tas darbojas, kamēr ir atvērts Voidstrap vai Roblox, un tikai tad, ja lietotājs kopīgo ar jums, ko spēlē.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Pievienojās spēlei {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Pievienojās spēlei, bet Roblox neatklāj, kurai.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Pievienoties šim lietotājam</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} pašlaik nav spēlē, kurai varat pievienoties.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap paziņojumi ir izslēgti. Ieslēdziet tos iestatījumos, lai saņemtu pievienošanās paziņojumus.</value>
+  </data>
 </root>

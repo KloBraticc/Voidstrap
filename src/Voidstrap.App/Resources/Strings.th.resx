@@ -11310,4 +11310,28 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ไม่ได้วางขาย</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>แจ้งเตือนเมื่อเข้าร่วม</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>เปิดการแจ้งเตือนเข้าร่วมแล้ว</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>รับการแจ้งเตือนจาก Voidstrap ทุกครั้งที่ผู้ใช้คนนี้เข้าร่วมเกมใดก็ตาม ใช้งานได้ขณะที่ Voidstrap หรือ Roblox เปิดอยู่ และเฉพาะเมื่อผู้ใช้แชร์เกมที่กำลังเล่นกับคุณเท่านั้น</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>เข้าร่วม {0} แล้ว</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>เข้าร่วมเกมแล้ว แต่ Roblox ไม่ได้บอกว่าเป็นเกมใด</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>เข้าร่วมกับผู้ใช้นี้</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>ขณะนี้ {0} ไม่ได้อยู่ในเกมที่คุณเข้าร่วมได้</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>การแจ้งเตือนของ Voidstrap ปิดอยู่ เปิดในการตั้งค่าเพื่อรับการแจ้งเตือนเข้าร่วม</value>
+  </data>
 </root>

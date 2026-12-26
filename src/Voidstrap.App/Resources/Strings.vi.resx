@@ -11310,4 +11310,28 @@ Bật RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Không bán</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Báo khi tham gia</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Đã bật báo tham gia</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Nhận thông báo từ Voidstrap mỗi khi người dùng này tham gia bất kỳ trò chơi nào. Tính năng này hoạt động khi Voidstrap hoặc Roblox đang mở, và chỉ khi người dùng chia sẻ với bạn trò họ đang chơi.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Đã tham gia {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Đã tham gia một trò chơi, nhưng Roblox không cho biết trò nào.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Tham gia cùng người dùng này</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} hiện không ở trong trò chơi mà bạn có thể tham gia.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Thông báo của Voidstrap đang tắt. Hãy bật trong Cài đặt để nhận báo tham gia.</value>
+  </data>
 </root>

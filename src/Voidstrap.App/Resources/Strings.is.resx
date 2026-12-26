@@ -11005,4 +11005,28 @@ Virkja RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ekki til sölu</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Láta vita við inngöngu</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Kveikt á inngöngutilkynningum</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Fáðu tilkynningu frá Voidstrap í hvert sinn sem þessi notandi fer inn í einhvern leik. Þetta virkar á meðan Voidstrap eða Roblox er opið og aðeins ef notandinn deilir með þér hvað hann spilar.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Fór inn í {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Fór inn í leik, en Roblox gefur ekki upp hvaða leik.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Fara til þessa notanda</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} er ekki í leik sem þú getur farið inn í núna.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Slökkt er á tilkynningum Voidstrap. Kveiktu á þeim í Stillingum til að fá inngöngutilkynningar.</value>
+  </data>
 </root>

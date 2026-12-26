@@ -11000,4 +11000,28 @@ Apeere:
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Kò sí fún títà</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Sọ fún mi tó bá wọlé</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Ìkìlọ̀ wíwọlé ti tàn</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Gba ìfitónilétí Voidstrap nígbàkígbà tí aṣàmúlò yìí bá wọ eré èyíkéyìí. Èyí ń ṣiṣẹ́ nígbà tí Voidstrap tàbí Roblox bá wà ní ṣíṣí, àti pé bí aṣàmúlò bá pín ohun tí ó ń ṣe pẹ̀lú rẹ nìkan.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ó wọ {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ó wọ eré kan, ṣùgbọ́n Roblox kò sọ èyí tí ó jẹ́.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Darapọ̀ mọ́ aṣàmúlò yìí</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} kò sí nínú eré tí o lè darapọ̀ mọ́ báyìí.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Ìfitónilétí Voidstrap ti wà ní pípa. Tan wọ́n nínú Ètò láti gba ìkìlọ̀ wíwọlé.</value>
+  </data>
 </root>

@@ -11004,4 +11004,28 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Kāore i te hokona</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Whakamōhio mai ina uru</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Kua kā ngā matohi uru</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Whiwhi whakamōhiotanga Voidstrap ia wā ka uru tēnei kaiwhakamahi ki tētahi kēmu. Ka mahi tēnei i te wā e tuwhera ana a Voidstrap, a Roblox rānei, ā, mēnā anake ka tohaina e te kaiwhakamahi tāna e tākaro ana ki a koe.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Kua uru ki {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Kua uru ki tētahi kēmu, engari kāore a Roblox e kī ko tēhea.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Hono atu ki tēnei kaiwhakamahi</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>Kāore a {0} i roto i tētahi kēmu ka taea e koe te uru ināianei.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Kua weto ngā whakamōhiotanga a Voidstrap. Whakakāhia i Tautuhinga kia whiwhi matohi uru.</value>
+  </data>
 </root>

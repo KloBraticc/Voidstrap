@@ -692,7 +692,7 @@ public partial class MenuContainer : WpfUiWindow
                     return;
                 try
                 {
-                    GetNotificationWindow()
+                    NotificationWindow.Shared
                         .ShowNotification(
                             title,
                             message,
@@ -901,13 +901,7 @@ public partial class MenuContainer : WpfUiWindow
 
         try
         {
-            if (Application.Current.Resources["NotificationWindow"] is not NotificationWindow window || !window.IsUsable)
-            {
-                window = new NotificationWindow();
-                Application.Current.Resources["NotificationWindow"] = window;
-            }
-
-            window.Prewarm();
+            NotificationWindow.Shared.Prewarm();
         }
         catch (Exception ex)
         {
@@ -1549,12 +1543,7 @@ public partial class MenuContainer : WpfUiWindow
                     }
                     try
                     {
-                        NotificationWindow? notificationWindow = Application.Current.Resources["NotificationWindow"] as NotificationWindow;
-                        if (notificationWindow == null || !notificationWindow.IsUsable)
-                        {
-                            notificationWindow = new NotificationWindow();
-                            Application.Current.Resources["NotificationWindow"] = notificationWindow;
-                        }
+                        NotificationWindow notificationWindow = NotificationWindow.Shared;
                         App.Logger.WriteLine(
                             "MenuContainer::ShowJoinNotification",
                             "Join notification icon: "
@@ -1632,16 +1621,6 @@ public partial class MenuContainer : WpfUiWindow
         }
     }
 
-    private NotificationWindow GetNotificationWindow()
-    {
-        if (Application.Current.Resources["NotificationWindow"] is not NotificationWindow window || !window.IsUsable)
-        {
-            window = new NotificationWindow();
-            Application.Current.Resources["NotificationWindow"] = window;
-        }
-        return window;
-    }
-
     private static bool OverlayNotificationsOn => App.Settings.Prop.VoidNotify && App.Settings.Prop.NotificationWindowShow;
 
     // From the notification settings: shows a notification with the saved look right now
@@ -1651,8 +1630,8 @@ public partial class MenuContainer : WpfUiWindow
             return;
         try
         {
-            GetNotificationWindow()
-                .ReplaceNotification(
+            NotificationWindow
+                .Shared.ReplaceNotification(
                     "Test notification",
                     "This is how Voidstrap notifications look.",
                     CurrentGameIcon.Source as BitmapSource,
@@ -1750,39 +1729,10 @@ public partial class MenuContainer : WpfUiWindow
     {
         if (_closed || !OverlayNotificationsOn || _activityWatcher?.InGame != true)
             return;
-        BitmapSource? image = null;
-        if (Uri.TryCreate(note.ImageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps)
-        {
-            try
-            {
-                image = await LoadRemoteImageAsync(uri, 96);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("MenuContainer::SessionNote", "The picture could not be loaded: " + ex.Message);
-            }
-        }
+        BitmapSource? image = await NotificationWindow.LoadPictureAsync(note.ImageUrl);
         if (_closed || !OverlayNotificationsOn)
             return;
-        GetNotificationWindow().ShowNotification(note.Title, note.Text, image, 6.0, null, string.Empty, default, note.Kind);
-    }
-
-    private static readonly HttpClient NoteImageClient = new() { Timeout = TimeSpan.FromSeconds(8) };
-
-    private static async Task<BitmapSource?> LoadRemoteImageAsync(Uri uri, int size)
-    {
-        byte[] bytes = await NoteImageClient.GetByteArrayAsync(uri);
-        if (bytes.Length == 0 || bytes.Length > 4 * 1024 * 1024)
-            return null;
-        BitmapImage image = new();
-        using MemoryStream stream = new(bytes);
-        image.BeginInit();
-        image.StreamSource = stream;
-        image.DecodePixelWidth = size;
-        image.CacheOption = BitmapCacheOption.OnLoad;
-        image.EndInit();
-        image.Freeze();
-        return image;
+        NotificationWindow.Shared.ShowNotification(note.Title, note.Text, image, 6.0, null, string.Empty, default, note.Kind);
     }
 
     // Right after joining, Roblox often does not answer the start time lookup yet and the start time from the

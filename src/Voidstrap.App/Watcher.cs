@@ -1011,6 +1011,7 @@ public partial class Watcher : IDisposable
         Task crashMonitor = MonitorModCrashAsync(sessionStartedUtc, _lifetimeCancellation.SafeToken());
         _ = DisableCrashHandlerWhenSettledAsync(sessionStartedUtc, _lifetimeCancellation.SafeToken());
         _ = RobloxPlayerGuard.WatchAsync(_lifetimeCancellation.SafeToken());
+        _ = JoinAlerts.WatchAsync(_lifetimeCancellation.SafeToken());
         using CancellationTokenSource controllerCancellation = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCancellation.SafeToken());
         Task controllerFeedback = _watcherData.ControllerFeedbackSupported
             ? Task.Run(() => DualSenseFeedback.RunAsync(_watcherData.ProcessId, controllerCancellation.Token))

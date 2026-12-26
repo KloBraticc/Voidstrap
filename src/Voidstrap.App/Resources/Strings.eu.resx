@@ -11004,4 +11004,28 @@ RiShade gaitu?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ez dago salgai</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Jakinarazi sartzean</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Sarrera-abisuak aktibatuta</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Jaso Voidstrap jakinarazpen bat erabiltzaile hau edozein jokotan sartzen den bakoitzean. Voidstrap edo Roblox irekita dagoen bitartean dabil, eta erabiltzaileak zertan jokatzen duen zurekin partekatzen badu soilik.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} jokoan sartu da</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Joko batean sartu da, baina Robloxek ez du esaten zeinetan.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Sartu erabiltzaile honekin</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ez dago orain sar zaitezkeen joko batean.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap jakinarazpenak desaktibatuta daude. Aktibatu Ezarpenetan sarrera-abisuak jasotzeko.</value>
+  </data>
 </root>

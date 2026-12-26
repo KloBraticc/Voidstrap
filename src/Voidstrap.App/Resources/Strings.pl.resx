@@ -11311,4 +11311,28 @@ Włączyć RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nie na sprzedaż</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Powiadom o dołączeniu</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Powiadomienia o dołączeniu włączone</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Otrzymuj powiadomienie Voidstrap za każdym razem, gdy ten użytkownik dołączy do dowolnej gry. Działa to, gdy Voidstrap lub Roblox jest otwarty, i tylko jeśli użytkownik udostępnia ci, w co gra.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Dołączył do {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Dołączył do gry, ale Roblox nie podaje do której.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Dołącz do tego użytkownika</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} nie jest teraz w grze, do której możesz dołączyć.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Powiadomienia Voidstrap są wyłączone. Włącz je w Ustawieniach, aby otrzymywać powiadomienia o dołączeniu.</value>
+  </data>
 </root>

@@ -11005,4 +11005,28 @@ Zapnúť RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nie je v predaji</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Upozorniť na pripojenie</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Upozornenia na pripojenie zapnuté</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Dostávajte upozornenie Voidstrap vždy, keď sa tento používateľ pripojí do ľubovoľnej hry. Funguje to, kým je otvorený Voidstrap alebo Roblox, a len ak s vami používateľ zdieľa, čo hrá.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Pripojil sa do {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Pripojil sa do hry, ale Roblox nezdieľa, do ktorej.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Pripojiť sa k používateľovi</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} teraz nie je v hre, ku ktorej sa môžete pripojiť.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Upozornenia Voidstrap sú vypnuté. Zapnite ich v Nastaveniach, aby ste dostávali upozornenia na pripojenie.</value>
+  </data>
 </root>

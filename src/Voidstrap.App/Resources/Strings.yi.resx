@@ -11004,4 +11004,28 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>נישט צו פאַרקויפן</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>לאָז וויסן ווען ער גייט אַריין</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>אַריינגאַנג מעלדונגען אָן</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>באַקומט אַ Voidstrap מעלדונג יעדעס מאָל ווען דער באַניצער גייט אַריין אין אַ שפּיל. דאָס אַרבעט ווען Voidstrap אָדער Roblox איז אָפֿן, און נאָר אויב דער באַניצער טיילט מיט אייך וואָס ער שפּילט.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>אַריין אין {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>אַריין אין אַ שפּיל, אָבער Roblox זאָגט נישט וועלכער.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>פֿאַרבינד זיך מיט דעם באַניצער</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} איז איצט נישט אין אַ שפּיל וואָס איר קענט זיך פֿאַרבינדן.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap מעלדונגען זענען אויסגעלאָשן. צינדט זיי אָן אין סעטטינגס צו באַקומען אַריינגאַנג מעלדונגען.</value>
+  </data>
 </root>

@@ -11007,4 +11007,28 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Сатыкта эмес</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Кошулганда билдирүү</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Кошулуу эскертмелери күйүк</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Бул колдонуучу кайсы гана оюнга кошулбасын, Voidstrap эскертмесин алыңыз. Бул Voidstrap же Roblox ачык турганда жана колдонуучу эмне ойноп жатканын сиз менен бөлүшсө гана иштейт.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} оюнуна кошулду</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Оюнга кошулду, бирок Roblox кайсынысы экенин айтпайт.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Бул колдонуучуга кошулуу</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} азыр сиз кошула ала турган оюнда эмес.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap эскертмелери өчүк. Кошулуу эскертмелерин алуу үчүн аларды Орнотууларда күйгүзүңүз.</value>
+  </data>
 </root>

@@ -11001,4 +11001,28 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Iib maaha</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Ii soo sheeg marka uu ku biiro</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Digniinaha ku biirista waa daaran yihiin</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Hel ogeysiiska Voidstrap mar kasta oo isticmaalahani ku biiro ciyaar kasta. Tani waxay shaqaysaa inta Voidstrap ama Roblox furan yahay, oo keliya haddii isticmaaluhu kula wadaago waxa uu ciyaarayo.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Wuxuu ku biiray {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Wuxuu ku biiray ciyaar, laakiin Roblox ma sheego midda ay tahay.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Ku biir isticmaalahan</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} hadda kuma jiro ciyaar aad ku biiri karto.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Ogeysiisyada Voidstrap waa daminan yihiin. Ka daar Dejinta si aad u hesho digniinaha ku biirista.</value>
+  </data>
 </root>

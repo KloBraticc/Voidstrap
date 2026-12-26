@@ -11309,4 +11309,28 @@ Aktivera RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Inte till salu</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Meddela vid anslutning</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Anslutningsaviseringar på</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Få en avisering från Voidstrap varje gång den här användaren går in i ett spel. Det fungerar medan Voidstrap eller Roblox är öppet, och bara om användaren delar med dig vad den spelar.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Gick in i {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Gick in i ett spel, men Roblox delar inte vilket.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Anslut till den här användaren</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} är inte i ett spel som du kan gå med i just nu.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Aviseringar från Voidstrap är avstängda. Slå på dem i Inställningar för att få anslutningsaviseringar.</value>
+  </data>
 </root>

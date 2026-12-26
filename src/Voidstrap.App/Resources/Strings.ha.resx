@@ -10999,4 +10999,28 @@ A kunna RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ba na siyarwa ba</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Sanar da ni idan ya shiga</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Sanarwar shiga a kunne</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Sami sanarwar Voidstrap duk lokacin da wannan mai amfani ya shiga kowane wasa. Wannan yana aiki yayin da Voidstrap ko Roblox ke buɗe, kuma sai idan mai amfanin yana raba muku abin da yake bugawa.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ya shiga {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ya shiga wani wasa, amma Roblox bai faɗi wanne ba.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Shiga tare da wannan mai amfani</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ba ya cikin wasan da za ku iya shiga yanzu.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>An kashe sanarwar Voidstrap. Kunna su a Saituna don samun sanarwar shiga.</value>
+  </data>
 </root>

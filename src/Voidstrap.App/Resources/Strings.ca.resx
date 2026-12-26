@@ -11004,4 +11004,28 @@ Vols activar RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>No està a la venda</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Avisa'm quan entri</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Avisos d'entrada activats</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Rep una notificació de Voidstrap cada vegada que aquest usuari entri a qualsevol joc. Funciona mentre Voidstrap o Roblox són oberts, i només si l'usuari comparteix amb tu a què juga.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ha entrat a {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ha entrat a un joc, però Roblox no indica quin.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Uneix-te a aquest usuari</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} no és en cap joc al qual et puguis unir ara mateix.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Les notificacions de Voidstrap estan desactivades. Activa-les a Configuració per rebre avisos d'entrada.</value>
+  </data>
 </root>

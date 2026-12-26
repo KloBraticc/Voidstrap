@@ -11005,4 +11005,28 @@ RiShade चालू करें?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>बिक्री पर नहीं</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>शामिल होने पर सूचित करें</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>शामिल होने के अलर्ट चालू</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>जब भी यह उपयोगकर्ता किसी भी गेम में शामिल हो, Voidstrap सूचना पाएं। यह तब काम करता है जब Voidstrap या Roblox खुला हो, और केवल तभी जब उपयोगकर्ता आपके साथ साझा करता हो कि वह क्या खेल रहा है।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} में शामिल हुए</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>एक गेम में शामिल हुए, लेकिन Roblox यह नहीं बताता कि कौन सा।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>इस उपयोगकर्ता से जुड़ें</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} अभी ऐसे किसी गेम में नहीं हैं जिसमें आप शामिल हो सकें।</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap सूचनाएं बंद हैं। शामिल होने के अलर्ट पाने के लिए उन्हें सेटिंग्स में चालू करें।</value>
+  </data>
 </root>

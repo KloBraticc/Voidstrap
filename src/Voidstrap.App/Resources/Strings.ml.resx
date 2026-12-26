@@ -11005,4 +11005,28 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>വിൽപ്പനയ്ക്കില്ല</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>ചേരുമ്പോൾ അറിയിക്കുക</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>ചേരൽ അറിയിപ്പുകൾ ഓണാണ്</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ഈ ഉപയോക്താവ് ഏതെങ്കിലും ഗെയിമിൽ ചേരുമ്പോഴെല്ലാം Voidstrap അറിയിപ്പ് നേടുക. Voidstrap അല്ലെങ്കിൽ Roblox തുറന്നിരിക്കുമ്പോൾ ഇത് പ്രവർത്തിക്കും, ഉപയോക്താവ് എന്താണ് കളിക്കുന്നതെന്ന് നിങ്ങളുമായി പങ്കിടുന്നുവെങ്കിൽ മാത്രം.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} ൽ ചേർന്നു</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ഒരു ഗെയിമിൽ ചേർന്നു, എന്നാൽ ഏതാണെന്ന് Roblox പറയുന്നില്ല.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ഈ ഉപയോക്താവിനൊപ്പം ചേരുക</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ഇപ്പോൾ നിങ്ങൾക്ക് ചേരാവുന്ന ഒരു ഗെയിമിൽ ഇല്ല.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap അറിയിപ്പുകൾ ഓഫാണ്. ചേരൽ അറിയിപ്പുകൾ ലഭിക്കാൻ അവ ക്രമീകരണങ്ങളിൽ ഓണാക്കുക.</value>
+  </data>
 </root>

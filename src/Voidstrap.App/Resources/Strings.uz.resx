@@ -11006,4 +11006,28 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Sotuvda emas</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Qo'shilganda xabar ber</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Qo'shilish bildirishnomalari yoqilgan</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Bu foydalanuvchi istalgan o'yinga qo'shilganda Voidstrap bildirishnomasini oling. Bu Voidstrap yoki Roblox ochiq bo'lganda va faqat foydalanuvchi nima o'ynayotganini siz bilan baham ko'rsa ishlaydi.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} o'yiniga qo'shildi</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>O'yinga qo'shildi, lekin Roblox qaysi biri ekanini aytmaydi.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Bu foydalanuvchiga qo'shilish</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} hozir siz qo'shila oladigan o'yinda emas.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap bildirishnomalari o'chirilgan. Qo'shilish bildirishnomalarini olish uchun ularni Sozlamalarda yoqing.</value>
+  </data>
 </root>

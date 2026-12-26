@@ -11005,4 +11005,28 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Не е на продажба</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Извести ме при влегување</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Известувањата за влез се вклучени</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Добијте известување од Voidstrap секогаш кога овој корисник ќе влезе во која било игра. Ова работи додека е отворен Voidstrap или Roblox, и само ако корисникот споделува со вас што игра.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Влезе во {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Влезе во игра, но Roblox не споделува во која.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Приклучи се кај овој корисник</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} моментално не е во игра на која можете да се приклучите.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Известувањата на Voidstrap се исклучени. Вклучете ги во Поставки за да добивате известувања за влез.</value>
+  </data>
 </root>

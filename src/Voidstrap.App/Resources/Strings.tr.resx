@@ -11310,4 +11310,28 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Satışta değil</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Katılınca bildir</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Katılma bildirimleri açık</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Bu kullanıcı herhangi bir oyuna katıldığında Voidstrap bildirimi alın. Bu, Voidstrap veya Roblox açıkken ve yalnızca kullanıcı ne oynadığını sizinle paylaşıyorsa çalışır.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} oyununa katıldı</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Bir oyuna katıldı ancak Roblox hangisi olduğunu paylaşmıyor.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Bu kullanıcıya katıl</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} şu anda katılabileceğiniz bir oyunda değil.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap bildirimleri kapalı. Katılma bildirimleri almak için Ayarlar'dan açın.</value>
+  </data>
 </root>

@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Media;
 using Voidstrap.Integrations;
+using Wpf.Ui.Common;
 
 namespace Voidstrap.UI.ViewModels.Settings;
 
@@ -61,6 +62,8 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
     private bool _incomplete;
 
     private bool _signedOut;
+
+    private bool _alertsOn;
 
     public UserProfileViewModel(long userId, string? name)
     {
@@ -206,6 +209,13 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
 
     public Visibility FriendVisibility => Show(_friendship == ProfileFriendship.Friends);
 
+    public Visibility AlertsVisibility =>
+        Show(_alertsOn || (_profile is { Banned: false } && !_signedOut && _friendship != ProfileFriendship.Self));
+
+    public string AlertsText => _alertsOn ? Strings.Ui_JoinAlerts_TurnedOn : Strings.Ui_JoinAlerts_TurnOn;
+
+    public SymbolRegular AlertsIcon => _alertsOn ? SymbolRegular.AlertOn24 : SymbolRegular.Alert24;
+
     public bool CanAct => !_busy;
 
     public ProfilePeopleKind PeopleKind => _peopleKind;
@@ -237,9 +247,14 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
 
     public Visibility ContentVisibility => Show(Problem.Length == 0);
 
+    private bool AlertsSilent => _alertsOn && !App.Settings.Prop.VoidNotify;
+
+    public Visibility NoticeRetryVisibility => Show(_failedAction != null || !AlertsSilent);
+
     public string Notice =>
         _failedAction is RobloxChatStatus failed
             ? failed is RobloxChatStatus.NotSignedIn or RobloxChatStatus.SignInExpired ? Strings.Ui_Profile_SignIn : Strings.Ui_Friends_Failed
+            : AlertsSilent ? Strings.Ui_JoinAlerts_NotificationsOff
             : _incomplete && Problem.Length == 0 ? Strings.Ui_Profile_Incomplete
             : string.Empty;
 
@@ -261,8 +276,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         IsLoading = true;
         _incomplete = false;
         _failedAction = null;
-        OnPropertyChanged(nameof(Notice));
-        OnPropertyChanged(nameof(NoticeVisibility));
+        NotifyNotice();
         _ = LoadPreviousNamesAsync(token);
         try
         {
@@ -287,8 +301,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
             if (_cts?.Token == token)
             {
                 IsLoading = false;
-                OnPropertyChanged(nameof(Notice));
-                OnPropertyChanged(nameof(NoticeVisibility));
+                NotifyNotice();
             }
         }
     }
@@ -349,6 +362,42 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
 
     public Task UnfriendAsync() => ActAsync(token => RobloxFriends.UnfriendAsync(UserId, token), ProfileFriendship.None);
 
+    public async Task ToggleAlertsAsync()
+    {
+        if (_busy)
+            return;
+        _busy = true;
+        OnPropertyChanged(nameof(CanAct));
+        bool turnOn = !_alertsOn;
+        FriendPresenceInfo? current = _presenceAt == default ? null : _person.Presence;
+        try
+        {
+            SetAlerts(await Task.Run(() => JoinAlerts.Set(UserId, DisplayName, turnOn, current)));
+            _failedAction = _alertsOn == turnOn ? null : RobloxChatStatus.Unavailable;
+        }
+        finally
+        {
+            _busy = false;
+            OnPropertyChanged(nameof(CanAct));
+            NotifyNotice();
+        }
+    }
+
+    private void SetAlerts(bool on)
+    {
+        _alertsOn = on;
+        foreach (string name in new[] { nameof(AlertsVisibility), nameof(AlertsText), nameof(AlertsIcon) })
+            OnPropertyChanged(name);
+        NotifyNotice();
+    }
+
+    private void NotifyNotice()
+    {
+        OnPropertyChanged(nameof(Notice));
+        OnPropertyChanged(nameof(NoticeVisibility));
+        OnPropertyChanged(nameof(NoticeRetryVisibility));
+    }
+
     private async Task ActAsync(Func<CancellationToken, Task<RobloxChatStatus>> action, ProfileFriendship result)
     {
         const string LOG_IDENT = "UserProfileViewModel::ActAsync";
@@ -372,8 +421,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         {
             _busy = false;
             OnPropertyChanged(nameof(CanAct));
-            OnPropertyChanged(nameof(Notice));
-            OnPropertyChanged(nameof(NoticeVisibility));
+            NotifyNotice();
         }
     }
 
@@ -390,6 +438,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         CancellationToken token = Restart();
         try
         {
+            SetAlerts(await Task.Run(() => JoinAlerts.IsOn(UserId), token));
             Task presence = DateTime.UtcNow - _presenceAt > PresenceLifetime ? LoadPresenceAsync(token) : Task.CompletedTask;
             FillImages(Unfilled(Wearing), "Asset");
             FillImages(Unfilled(Favorites), "GameIcon");
@@ -424,6 +473,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         }
         _profile = profile;
         _friendship = profile.Friendship;
+        _alertsOn = await Task.Run(() => JoinAlerts.IsOn(UserId), token);
         _signedOut = _friendship == ProfileFriendship.Unknown && string.IsNullOrEmpty(await Task.Run(RobloxCookie.Get, token));
         OnPropertyChanged(string.Empty);
         NameChanged?.Invoke(this, EventArgs.Empty);

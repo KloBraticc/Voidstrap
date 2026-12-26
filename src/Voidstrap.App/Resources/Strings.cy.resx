@@ -11004,4 +11004,28 @@ Galluogi RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ddim ar werth</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Hysbysu wrth ymuno</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Rhybuddion ymuno ymlaen</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Cewch hysbysiad Voidstrap pryd bynnag y bydd y defnyddiwr hwn yn ymuno ag unrhyw gêm. Mae hyn yn gweithio tra bod Voidstrap neu Roblox ar agor, a dim ond os yw'r defnyddiwr yn rhannu gyda chi beth mae'n ei chwarae.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Wedi ymuno â {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Wedi ymuno â gêm, ond nid yw Roblox yn rhannu pa un.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Ymuno â'r defnyddiwr hwn</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>Nid yw {0} mewn gêm y gallwch ymuno â hi ar hyn o bryd.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Mae hysbysiadau Voidstrap wedi'u diffodd. Trowch nhw ymlaen yn Gosodiadau i gael rhybuddion ymuno.</value>
+  </data>
 </root>

@@ -11004,4 +11004,28 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Не прадаецца</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Паведамляць пра ўваход</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Апавяшчэнні пра ўваход уключаны</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Атрымлівайце апавяшчэнне Voidstrap кожны раз, калі гэты карыстальнік заходзіць у любую гульню. Гэта працуе, пакуль адкрыты Voidstrap або Roblox, і толькі калі карыстальнік паказвае вам, у што гуляе.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Зайшоў у {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Зайшоў у гульню, але Roblox не паведамляе, у якую.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Далучыцца да карыстальніка</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} зараз не ў гульні, да якой можна далучыцца.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Апавяшчэнні Voidstrap выключаны. Уключыце іх у Наладах, каб атрымліваць апавяшчэнні пра ўваход.</value>
+  </data>
 </root>

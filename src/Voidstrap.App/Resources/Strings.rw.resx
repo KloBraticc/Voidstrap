@@ -11005,4 +11005,28 @@ Gufungura RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ntibigurishwa</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Menyesha igihe yinjiye</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Imenyesha ryo kwinjira rirakora</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Habwa imenyesha rya Voidstrap igihe cyose uyu ukoresha yinjiye mu mukino uwo ari wo wose. Bikora igihe Voidstrap cyangwa Roblox ifunguye, kandi gusa niba ukoresha akugaragariza icyo akina.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Yinjiye muri {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Yinjiye mu mukino, ariko Roblox ntivuga uwo ari wo.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Sanga uyu ukoresha</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ubu ntari mu mukino ushobora kwinjiramo.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Imenyesha rya Voidstrap rirafunze. Rifungure mu Igenamiterere kugira ngo ubone imenyesha ryo kwinjira.</value>
+  </data>
 </root>

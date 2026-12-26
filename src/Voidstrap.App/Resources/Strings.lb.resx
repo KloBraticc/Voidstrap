@@ -11005,4 +11005,28 @@ RiShade aktivéieren?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Net ze verkafen</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Beim Bäitriede mellen</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Bäitrëttsmeldungen un</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Kritt eng Voidstrap-Notifikatioun, all Kéier wann dëse Benotzer engem Spill bäitrëtt. Dat fonctionnéiert, soulaang Voidstrap oder Roblox op ass, an nëmmen wann de Benotzer mat Iech deelt, wat e spillt.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ass {0} bäigetrueden</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ass engem Spill bäigetrueden, mee Roblox seet net wéi engem.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Dësem Benotzer bäitrieden</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ass grad an kengem Spill, deem Dir bäitriede kënnt.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>D'Voidstrap-Notifikatioune sinn ausgeschalt. Schalt se an den Astellungen un, fir Bäitrëttsmeldungen ze kréien.</value>
+  </data>
 </root>

@@ -11004,4 +11004,28 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>అమ్మకానికి లేదు</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>చేరినప్పుడు తెలియజేయి</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>చేరిక హెచ్చరికలు ఆన్</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ఈ వినియోగదారు ఏ గేమ్లో చేరినా Voidstrap నోటిఫికేషన్ పొందండి. Voidstrap లేదా Roblox తెరిచి ఉన్నప్పుడు ఇది పనిచేస్తుంది, వినియోగదారు ఏమి ఆడుతున్నారో మీతో పంచుకుంటేనే.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} లో చేరారు</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ఒక గేమ్లో చేరారు, కానీ ఏదో Roblox చెప్పదు.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ఈ వినియోగదారుతో చేరండి</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ప్రస్తుతం మీరు చేరగల గేమ్లో లేరు.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap నోటిఫికేషన్లు ఆఫ్లో ఉన్నాయి. చేరిక హెచ్చరికలు పొందడానికి వాటిని సెట్టింగ్లలో ఆన్ చేయండి.</value>
+  </data>
 </root>

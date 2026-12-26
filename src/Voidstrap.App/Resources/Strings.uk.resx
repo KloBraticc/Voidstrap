@@ -11310,4 +11310,28 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Не продається</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Сповіщати про вхід у гру</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Сповіщення про вхід увімкнено</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Отримуйте сповіщення Voidstrap щоразу, коли цей користувач заходить у будь-яку гру. Це працює, поки відкрито Voidstrap або Roblox, і лише якщо користувач показує Вам, у що грає.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Зайшов у {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Зайшов у гру, але Roblox не повідомляє, у яку.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Приєднатися до користувача</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} зараз не в грі, до якої можна приєднатися.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Сповіщення Voidstrap вимкнено. Увімкніть їх у Налаштуваннях, щоб отримувати сповіщення про вхід.</value>
+  </data>
 </root>

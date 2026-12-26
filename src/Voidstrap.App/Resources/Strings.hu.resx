@@ -11311,4 +11311,28 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nem eladó</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Értesítés csatlakozáskor</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Csatlakozási értesítések be</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Kapj Voidstrap-értesítést, amikor ez a felhasználó bármelyik játékhoz csatlakozik. Ez addig működik, amíg a Voidstrap vagy a Roblox meg van nyitva, és csak akkor, ha a felhasználó megosztja veled, mivel játszik.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Csatlakozott ehhez: {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Csatlakozott egy játékhoz, de a Roblox nem árulja el, melyikhez.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Csatlakozás ehhez a felhasználóhoz</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} most nincs olyan játékban, amelyhez csatlakozhatsz.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>A Voidstrap értesítései ki vannak kapcsolva. Kapcsold be őket a Beállításokban, hogy csatlakozási értesítéseket kapj.</value>
+  </data>
 </root>

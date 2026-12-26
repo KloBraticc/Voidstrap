@@ -10999,4 +10999,28 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Tsy amidy</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Ampahafantaro rehefa miditra</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Velona ny fampandrenesana fidirana</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Mahazoa fampahafantarana avy amin'ny Voidstrap isaky ny miditra amin'ny lalao na inona na inona ity mpampiasa ity. Miasa izany raha misokatra ny Voidstrap na ny Roblox, ary raha zarain'ny mpampiasa aminao ihany izay lalaoviny.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Niditra tao amin'ny {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Niditra tamin'ny lalao iray, saingy tsy lazain'ny Roblox hoe iza.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Hiaraka amin'ity mpampiasa ity</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>Tsy ao amin'ny lalao azonao idirana i {0} izao.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Maty ny fampahafantarana avy amin'ny Voidstrap. Velomy ao amin'ny Fikirana izy ireo mba hahazoana fampandrenesana fidirana.</value>
+  </data>
 </root>

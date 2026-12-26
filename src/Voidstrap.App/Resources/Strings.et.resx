@@ -11004,4 +11004,28 @@ Kas lubada RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Pole müügil</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Teavita liitumisest</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Liitumisteated sees</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Saa Voidstrapi märguanne iga kord, kui see kasutaja liitub mõne mänguga. See töötab, kui Voidstrap või Roblox on avatud, ja ainult siis, kui kasutaja jagab sinuga, mida ta mängib.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Liitus mänguga {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Liitus mänguga, kuid Roblox ei jaga, millisega.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Liitu selle kasutajaga</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ei ole praegu mängus, millega saad liituda.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrapi märguanded on välja lülitatud. Liitumisteadete saamiseks lülita need seadetes sisse.</value>
+  </data>
 </root>

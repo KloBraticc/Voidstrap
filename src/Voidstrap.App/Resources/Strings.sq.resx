@@ -11005,4 +11005,28 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nuk është në shitje</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Njofto kur bashkohet</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Njoftimet e bashkimit aktive</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Merr një njoftim nga Voidstrap sa herë që ky përdorues hyn në çdo lojë. Kjo funksionon ndërsa Voidstrap ose Roblox është i hapur, dhe vetëm nëse përdoruesi ndan me ty çfarë luan.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Hyri në {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Hyri në një lojë, por Roblox nuk tregon në cilën.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Bashkohu me këtë përdorues</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} nuk është tani në një lojë ku mund të bashkohesh.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Njoftimet e Voidstrap janë të çaktivizuara. Aktivizoji te Cilësimet për të marrë njoftime bashkimi.</value>
+  </data>
 </root>

@@ -11004,4 +11004,28 @@ Aktivér RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ikke til salg</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Giv besked ved deltagelse</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Deltagelsesbeskeder slået til</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Få en meddelelse fra Voidstrap, hver gang denne bruger går ind i et spil. Det virker, mens Voidstrap eller Roblox er åbent, og kun hvis brugeren deler med dig, hvad de spiller.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Gik ind i {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Gik ind i et spil, men Roblox deler ikke hvilket.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Deltag hos denne bruger</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} er ikke i et spil, du kan deltage i lige nu.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Meddelelser fra Voidstrap er slået fra. Slå dem til i Indstillinger for at få besked om deltagelse.</value>
+  </data>
 </root>

@@ -11005,4 +11005,28 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Վաճառքում չէ</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Տեղեկացնել միանալիս</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Միանալու ծանուցումները միացված են</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Ստացեք Voidstrap-ի ծանուցում ամեն անգամ, երբ այս օգտատերը միանում է որևէ խաղի։ Սա աշխատում է, քանի դեռ Voidstrap-ը կամ Roblox-ը բաց է, և միայն եթե օգտատերը ձեզ հետ կիսվում է, թե ինչ է խաղում։</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Միացավ {0} խաղին</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Միացավ խաղի, բայց Roblox-ը չի հայտնում՝ որին։</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Միանալ այս օգտատիրոջը</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} հիմա այնպիսի խաղում չէ, որին կարող եք միանալ։</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap-ի ծանուցումներն անջատված են։ Միացրեք դրանք Կարգավորումներում՝ միանալու ծանուցումներ ստանալու համար։</value>
+  </data>
 </root>

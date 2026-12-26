@@ -281,6 +281,7 @@
                     <ui:Button Height="36" Margin="0,0,8,0" Appearance="Primary" Icon="Checkmark24" Content="{resources:Loc Ui_Friends_Accept}" Visibility="{Binding AcceptVisibility}" Click="Accept_Click" />
                     <ui:Button Height="36" Margin="0,0,8,0" IsEnabled="False" Icon="Clock24" Content="{resources:Loc Ui_Profile_Requested}" Visibility="{Binding PendingVisibility}" />
                     <ui:Button Height="36" Margin="0,0,8,0" Appearance="Primary" Icon="Chat24" Content="{resources:Loc Common_Message}" Visibility="{Binding FriendVisibility}" Click="Message_Click" />
+                    <ui:Button Height="36" Margin="0,0,8,0" Icon="{Binding AlertsIcon}" Content="{Binding AlertsText}" ToolTip="{resources:Loc Ui_JoinAlerts_Hint}" Visibility="{Binding AlertsVisibility}" Click="Alerts_Click" />
                     <ui:Button x:Name="MoreButton" Width="40" Height="36" Padding="0" Icon="MoreHorizontal24" ToolTip="{resources:Loc Ui_Nav_More}" AutomationProperties.Name="{resources:Loc Ui_Nav_More}" Click="More_Click">
                       <FrameworkElement.ContextMenu>
                         <ContextMenu>
@@ -303,7 +304,7 @@
 
           <Border Style="{StaticResource ProfileCard}" Margin="0,0,0,14" Padding="14,10" Visibility="{Binding NoticeVisibility}">
             <DockPanel>
-              <ui:Button DockPanel.Dock="Right" Content="{resources:Loc Ui_Session_TryAgain}" Click="Refresh_Click" />
+              <ui:Button DockPanel.Dock="Right" Content="{resources:Loc Ui_Session_TryAgain}" Visibility="{Binding NoticeRetryVisibility}" Click="Refresh_Click" />
               <TextBlock Margin="0,0,12,0" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Notice}" />
             </DockPanel>
           </Border>

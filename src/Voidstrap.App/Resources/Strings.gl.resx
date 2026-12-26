@@ -11005,4 +11005,28 @@ Activar RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Non está á venda</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Avisar ao entrar</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Avisos de entrada activados</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Recibe unha notificación de Voidstrap cada vez que este usuario entre en calquera xogo. Funciona mentres Voidstrap ou Roblox estean abertos, e só se o usuario comparte contigo a que xoga.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Entrou en {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Entrou nun xogo, pero Roblox non indica cal.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Unirse a este usuario</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} non está agora nun xogo ao que te poidas unir.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>As notificacións de Voidstrap están desactivadas. Actívaas en Configuración para recibir avisos de entrada.</value>
+  </data>
 </root>

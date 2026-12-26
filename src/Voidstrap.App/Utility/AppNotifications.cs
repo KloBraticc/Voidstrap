@@ -25,6 +25,10 @@ public sealed class AppNotification
 
     public string Image { get; set; } = "";
 
+    public long UserId { get; set; }
+
+    public long PlaceId { get; set; }
+
     public int Count { get; set; } = 1;
 
     public long FirstSeen { get; set; }
@@ -167,6 +171,23 @@ public static class AppNotifications
         }
     }
 
+    public static void RecordJoin(long userId, string title, string text, string image, long placeId)
+    {
+        if (userId <= 0 || _busy || !Paths.Initialized)
+            return;
+        _busy = true;
+        try
+        {
+            string key = "info:join:" + userId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            Stage(key, KindInfo, title, text, "", false, image, userId, placeId);
+        }
+        catch { }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
     public static bool Reload()
     {
         if (!Paths.Initialized)
@@ -271,7 +292,7 @@ public static class AppNotifications
         return true;
     }
 
-    private static void Stage(string key, string kind, string title, string text, string source, bool flushNow, string image = "")
+    private static void Stage(string key, string kind, string title, string text, string source, bool flushNow, string image = "", long userId = 0, long placeId = 0)
     {
         if (!IsEnabled(kind, key))
             return;
@@ -279,7 +300,7 @@ public static class AppNotifications
         string logPath = App.Logger.FileLocation ?? "";
         lock (Sync)
         {
-            if (Pending.TryGetValue(key, out AppNotification? pending))
+            if (userId == 0 && Pending.TryGetValue(key, out AppNotification? pending))
             {
                 pending.Count++;
                 pending.LastSeen = now;
@@ -304,6 +325,8 @@ public static class AppNotifications
                     Source = source,
                     LogPath = logPath,
                     Image = image,
+                    UserId = userId,
+                    PlaceId = placeId,
                     FirstSeen = now,
                     LastSeen = now,
                 };
@@ -332,6 +355,11 @@ public static class AppNotifications
         foreach (AppNotification incoming in batch)
         {
             AppNotification? current = items.FirstOrDefault(item => item.Key == incoming.Key);
+            if (current != null && incoming.UserId > 0)
+            {
+                items.Remove(current);
+                current = null;
+            }
             if (current == null)
             {
                 items.Add(incoming);

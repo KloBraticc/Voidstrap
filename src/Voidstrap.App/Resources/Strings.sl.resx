@@ -11005,4 +11005,28 @@ Omogočim RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ni v prodaji</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Obvesti ob pridružitvi</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Obvestila o pridružitvi vklopljena</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Prejmi obvestilo Voidstrap vsakič, ko se ta uporabnik pridruži kateri koli igri. To deluje, dokler je odprt Voidstrap ali Roblox, in samo če uporabnik s tabo deli, kaj igra.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Pridružil se je igri {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Pridružil se je igri, vendar Roblox ne pove kateri.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Pridruži se temu uporabniku</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} trenutno ni v igri, ki bi se ji lahko pridružil.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Obvestila Voidstrap so izklopljena. Vklopi jih v nastavitvah, da boš prejemal obvestila o pridružitvi.</value>
+  </data>
 </root>

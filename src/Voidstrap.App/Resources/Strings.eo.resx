@@ -11004,4 +11004,28 @@ Ekzemplo:
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ne vendata</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Sciigi pri aliĝo</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Aliĝaj sciigoj ŝaltitaj</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Ricevu sciigon de Voidstrap ĉiufoje kiam ĉi tiu uzanto aliĝas al iu ajn ludo. Tio funkcias dum Voidstrap aŭ Roblox estas malfermita, kaj nur se la uzanto kunhavigas kun vi kion ri ludas.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Aliĝis al {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Aliĝis al ludo, sed Roblox ne diras al kiu.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Aliĝi al ĉi tiu uzanto</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} nun ne estas en ludo al kiu vi povas aliĝi.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Sciigoj de Voidstrap estas malŝaltitaj. Ŝaltu ilin en Agordoj por ricevi aliĝajn sciigojn.</value>
+  </data>
 </root>

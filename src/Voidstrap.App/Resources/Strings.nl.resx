@@ -11311,4 +11311,28 @@ RiShade inschakelen?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Niet te koop</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Melden bij deelname</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Deelnamemeldingen aan</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Krijg een Voidstrap-melding telkens wanneer deze gebruiker een game binnengaat. Dit werkt zolang Voidstrap of Roblox open is, en alleen als de gebruiker met je deelt wat diegene speelt.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Is {0} binnengegaan</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Is een game binnengegaan, maar Roblox deelt niet welke.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Meedoen met deze gebruiker</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} zit nu niet in een game waaraan je kunt meedoen.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap-meldingen staan uit. Zet ze aan in Instellingen om deelnamemeldingen te krijgen.</value>
+  </data>
 </root>

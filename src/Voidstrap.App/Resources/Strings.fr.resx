@@ -11309,4 +11309,28 @@ Activer RiShade ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Pas en vente</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>M'avertir à l'entrée en jeu</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Alertes d'entrée activées</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Recevez une notification Voidstrap chaque fois que cet utilisateur rejoint un jeu. Cela fonctionne tant que Voidstrap ou Roblox est ouvert, et seulement si l'utilisateur partage avec vous ce à quoi il joue.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>A rejoint {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>A rejoint un jeu, mais Roblox n'indique pas lequel.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Rejoindre cet utilisateur</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} n'est pas dans un jeu que vous pouvez rejoindre pour le moment.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Les notifications Voidstrap sont désactivées. Activez-les dans les paramètres pour recevoir les alertes d'entrée.</value>
+  </data>
 </root>

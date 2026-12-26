@@ -1963,6 +1963,7 @@ public partial class Bootstrapper
                 || shouldHostHotkeys
                 || shouldManageController
                 || CursorManager.OverrideActive
+                || JoinAlerts.Active
             ) && !(App.LaunchSettings.TestModeFlag?.Active ?? false)
         )
         {

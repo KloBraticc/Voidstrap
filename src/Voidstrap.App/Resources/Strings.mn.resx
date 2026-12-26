@@ -11007,4 +11007,28 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Худалдаанд байхгүй</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Нэгдэхэд мэдэгдэх</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Нэгдэх мэдэгдэл асаалттай</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Энэ хэрэглэгч ямар ч тоглоомд нэгдэх бүрд Voidstrap мэдэгдэл аваарай. Энэ нь Voidstrap эсвэл Roblox нээлттэй үед, зөвхөн хэрэглэгч юу тоглож байгаагаа тантай хуваалцдаг бол ажиллана.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} тоглоомд нэгдлээ</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Тоглоомд нэгдсэн ч Roblox алинд гэдгийг хэлдэггүй.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Энэ хэрэглэгчтэй нэгдэх</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} одоо таны нэгдэж болох тоглоомд алга байна.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap мэдэгдэл унтраалттай байна. Нэгдэх мэдэгдэл авахын тулд Тохиргоо хэсэгт асаана уу.</value>
+  </data>
 </root>

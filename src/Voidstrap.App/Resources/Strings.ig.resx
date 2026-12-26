@@ -10999,4 +10999,28 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Anaghị ere ya</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Gwa m mgbe ọ banyere</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Ọkwa mbanye agbanyela</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Nweta ọkwa Voidstrap mgbe ọ bụla onye ọrụ a banyere n'egwuregwu ọ bụla. Nke a na-arụ ọrụ mgbe Voidstrap ma ọ bụ Roblox mepere emepe, naanị ma ọ bụrụ na onye ọrụ ahụ na-ekekọrịta gị ihe ọ na-egwu.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Banyere na {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Banyere n'egwuregwu, mana Roblox anaghị ekwu nke ọ bụ.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Soro onye ọrụ a</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} anọghị n'egwuregwu ị nwere ike ịbanye ugbu a.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Agbanyụọla ọkwa Voidstrap. Gbanye ha na Ntọala ka ị nweta ọkwa mbanye.</value>
+  </data>
 </root>

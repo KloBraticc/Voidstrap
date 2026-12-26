@@ -11309,4 +11309,28 @@ RiShade aktivieren?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nicht im Verkauf</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Bei Beitritt melden</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Beitrittsmeldungen an</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Erhalte eine Voidstrap-Benachrichtigung, sobald dieser Nutzer einem beliebigen Spiel beitritt. Das funktioniert, solange Voidstrap oder Roblox geöffnet ist, und nur wenn der Nutzer mit dir teilt, was er spielt.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ist {0} beigetreten</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ist einem Spiel beigetreten, aber Roblox verrät nicht welchem.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Diesem Nutzer beitreten</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ist gerade in keinem Spiel, dem du beitreten kannst.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap-Benachrichtigungen sind ausgeschaltet. Schalte sie in den Einstellungen ein, um Beitrittsmeldungen zu erhalten.</value>
+  </data>
 </root>

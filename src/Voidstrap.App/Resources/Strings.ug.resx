@@ -11004,4 +11004,28 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>سېتىلمايدۇ</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>قوشۇلغاندا خەۋەر قىل</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>قوشۇلۇش ئۇقتۇرۇشى ئوچۇق</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>بۇ ئىشلەتكۈچى ھەر قانداق ئويۇنغا قوشۇلغاندا Voidstrap ئۇقتۇرۇشىنى تاپشۇرۇۋېلىڭ. بۇ Voidstrap ياكى Roblox ئوچۇق ۋاقىتتا، پەقەت ئىشلەتكۈچى نېمە ئويناۋاتقانلىقىنى سىز بىلەن ئورتاقلاشقاندىلا ئىشلەيدۇ.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} غا قوشۇلدى</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>بىر ئويۇنغا قوشۇلدى، ئەمما Roblox قايسى ئىكەنلىكىنى ئېيتمايدۇ.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>بۇ ئىشلەتكۈچىگە قوشۇلۇڭ</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ھازىر سىز قوشۇلالايدىغان ئويۇندا ئەمەس.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap ئۇقتۇرۇشلىرى تاقاقلىق. قوشۇلۇش ئۇقتۇرۇشىنى تاپشۇرۇۋېلىش ئۈچۈن تەڭشەكتە ئېچىڭ.</value>
+  </data>
 </root>

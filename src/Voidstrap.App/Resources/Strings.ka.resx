@@ -11005,4 +11005,28 @@ Uptime: {1}
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>არ იყიდება</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>შემატყობინე შესვლისას</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>შესვლის შეტყობინებები ჩართულია</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>მიიღეთ Voidstrap-ის შეტყობინება ყოველ ჯერზე, როცა ეს მომხმარებელი ნებისმიერ თამაშში შევა. ეს მუშაობს, სანამ Voidstrap ან Roblox გახსნილია, და მხოლოდ მაშინ, თუ მომხმარებელი გიზიარებთ, რას თამაშობს.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>შევიდა თამაშში {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>შევიდა თამაშში, მაგრამ Roblox არ ამბობს, რომელში.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ამ მომხმარებელთან შეერთება</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ახლა არ არის თამაშში, რომელსაც შეგიძლიათ შეუერთდეთ.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap-ის შეტყობინებები გამორთულია. ჩართეთ ისინი პარამეტრებში, რომ მიიღოთ შესვლის შეტყობინებები.</value>
+  </data>
 </root>

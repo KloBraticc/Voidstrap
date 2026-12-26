@@ -11310,4 +11310,28 @@ RiShade فعال شود؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>برای فروش نیست</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>هنگام پیوستن خبرم کن</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>هشدار پیوستن روشن است</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>هر بار که این کاربر به هر بازی‌ای بپیوندد، از Voidstrap اعلان دریافت کنید. این قابلیت تا وقتی Voidstrap یا Roblox باز باشد کار می‌کند و فقط اگر کاربر بازی‌هایش را با شما به اشتراک بگذارد.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>به {0} پیوست</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>به یک بازی پیوست، اما Roblox نمی‌گوید کدام بازی.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>پیوستن به این کاربر</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} اکنون در بازی‌ای نیست که بتوانید به آن بپیوندید.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>اعلان‌های Voidstrap خاموش هستند. برای دریافت هشدار پیوستن، آن‌ها را در تنظیمات روشن کنید.</value>
+  </data>
 </root>

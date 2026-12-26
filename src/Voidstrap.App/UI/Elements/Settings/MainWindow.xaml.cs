@@ -174,7 +174,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    private sealed partial class TopBarNotificationItem
+    private sealed partial class TopBarNotificationItem : NotifyPropertyChangedViewModel
     {
         private static readonly Brush CrashBrush = FreezeBrush(Color.FromRgb(255, 77, 79));
 
@@ -195,6 +195,24 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         public string? Image { get; init; }
 
         public string Key { get; init; } = "";
+
+        public long UserId { get; init; }
+
+        public Visibility JoinVisibility { get; init; } = Visibility.Collapsed;
+
+        private string _problem = "";
+
+        public string Problem
+        {
+            get => _problem;
+            set
+            {
+                if (SetProperty(ref _problem, value))
+                    OnPropertyChanged(nameof(ProblemVisibility));
+            }
+        }
+
+        public Visibility ProblemVisibility => _problem.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         public bool IsUnread { get; init; }
 
@@ -217,7 +235,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             {
                 Voidstrap.Utility.AppNotifications.KindCrash => (SymbolRegular.ErrorCircle24, CrashBrush),
                 Voidstrap.Utility.AppNotifications.KindError => (SymbolRegular.Warning24, ErrorBrush),
-                _ => (SymbolRegular.Info24, InfoBrush),
+                _ => (source.UserId > 0 ? SymbolRegular.Person24 : SymbolRegular.Info24, InfoBrush),
             };
             string text = source.Text.Trim();
             if (source.Key.StartsWith("upgrade:", StringComparison.Ordinal))
@@ -240,6 +258,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 LogPath = source.LogPath,
                 Image = GameOfTheMonth.IsRobloxImage(source.Image) ? source.Image : null,
                 Key = source.Key,
+                UserId = source.UserId,
+                JoinVisibility = source.PlaceId > 0 ? Visibility.Visible : Visibility.Collapsed,
                 IsUnread = !source.Read,
                 Icon = icon,
                 IconBrush = brush,
@@ -5962,6 +5982,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 KeepInsideWorkArea();
             SetupNavShortcuts();
             _ = VoidstrapNewsFeed.WatchAsync(_lifetimeCts.SafeToken());
+            _ = JoinAlerts.WatchAsync(_lifetimeCts.SafeToken());
             _ = GameOfTheMonth.WatchAsync(VisualTreeHelper.GetDpi(this).DpiScaleX, _lifetimeCts.SafeToken());
             _ = Dispatcher.BeginInvoke(new Action(ResetNavigationHistory), DispatcherPriority.ApplicationIdle);
             if (Voidstrap.Utility.Platform.IsWindows)
@@ -7116,6 +7137,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             Voidstrap.Utility.AppNotifications.MarkRead(item.Id);
         }
+        if (item.UserId > 0)
+        {
+            ShowUserProfile(item.UserId, item.Title);
+            return;
+        }
         if (VoidstrapNewsFeed.IsNewsNotification(item.Key))
         {
             CloseSimpleModal();
@@ -7134,6 +7160,36 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         LoadTopBarNotifications();
+    }
+
+    private async void NotificationJoin_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: TopBarNotificationItem item } button)
+        {
+            return;
+        }
+        button.IsEnabled = false;
+        item.Problem = "";
+        try
+        {
+            string? problem = await JoinAlerts.JoinAsync(item.UserId, item.Title, _lifetimeCts.SafeToken());
+            if (_isClosed)
+            {
+                return;
+            }
+            if (problem != null)
+            {
+                item.Problem = problem;
+                return;
+            }
+            CloseSimpleModal();
+            Voidstrap.Utility.AppNotifications.MarkRead(item.Id);
+        }
+        catch (OperationCanceledException) { }
+        finally
+        {
+            button.IsEnabled = true;
+        }
     }
 
     private void OnAppNotificationsChanged()

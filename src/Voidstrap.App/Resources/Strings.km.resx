@@ -11005,4 +11005,28 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>មិនដាក់លក់</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>ជូនដំណឹងពេលចូលរួម</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>ការជូនដំណឹងពេលចូលរួមបើក</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ទទួលការជូនដំណឹងពី Voidstrap រាល់ពេលដែលអ្នកប្រើនេះចូលរួមហ្គេមណាមួយ។ វាដំណើរការនៅពេល Voidstrap ឬ Roblox បើក ហើយតែក្នុងករណីដែលអ្នកប្រើចែករំលែកអ្វីដែលគេលេងជាមួយអ្នក។</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>បានចូលរួម {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>បានចូលរួមហ្គេមមួយ ប៉ុន្តែ Roblox មិនប្រាប់ថាហ្គេមណាទេ។</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ចូលរួមជាមួយអ្នកប្រើនេះ</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} មិននៅក្នុងហ្គេមដែលអ្នកអាចចូលរួមបាននៅពេលនេះទេ។</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>ការជូនដំណឹងរបស់ Voidstrap ត្រូវបានបិទ។ បើកវានៅក្នុងការកំណត់ ដើម្បីទទួលការជូនដំណឹងពេលចូលរួម។</value>
+  </data>
 </root>

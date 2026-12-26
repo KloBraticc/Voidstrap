@@ -11310,4 +11310,28 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ei myynnissä</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Ilmoita liittymisestä</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Liittymisilmoitukset päällä</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Saat Voidstrap-ilmoituksen aina, kun tämä käyttäjä liittyy mihin tahansa peliin. Tämä toimii, kun Voidstrap tai Roblox on auki, ja vain jos käyttäjä jakaa kanssasi, mitä hän pelaa.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Liittyi peliin {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Liittyi peliin, mutta Roblox ei kerro mihin.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Liity tämän käyttäjän seuraan</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ei ole nyt pelissä, johon voit liittyä.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrapin ilmoitukset ovat pois päältä. Ota ne käyttöön asetuksissa, jotta saat liittymisilmoitukset.</value>
+  </data>
 </root>

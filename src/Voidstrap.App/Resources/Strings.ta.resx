@@ -11004,4 +11004,28 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>விற்பனைக்கு இல்லை</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>சேரும்போது தெரிவி</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>சேரும் அறிவிப்புகள் இயக்கத்தில்</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>இந்தப் பயனர் எந்த விளையாட்டில் சேர்ந்தாலும் Voidstrap அறிவிப்பைப் பெறுங்கள். Voidstrap அல்லது Roblox திறந்திருக்கும்போது இது செயல்படும், பயனர் என்ன விளையாடுகிறார் என்பதை உங்களுடன் பகிர்ந்தால் மட்டுமே.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} இல் சேர்ந்தார்</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ஒரு விளையாட்டில் சேர்ந்தார், ஆனால் எது என்று Roblox சொல்லவில்லை.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>இந்தப் பயனருடன் சேருங்கள்</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} இப்போது நீங்கள் சேரக்கூடிய விளையாட்டில் இல்லை.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap அறிவிப்புகள் முடக்கப்பட்டுள்ளன. சேரும் அறிவிப்புகளைப் பெற அவற்றை அமைப்புகளில் இயக்குங்கள்.</value>
+  </data>
 </root>

@@ -2207,6 +2207,22 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Profile_OffSale => ResourceManager.GetString("Ui.Profile.OffSale", resourceCulture);
 
+        public static string Ui_JoinAlerts_TurnOn => ResourceManager.GetString("Ui.JoinAlerts.TurnOn", resourceCulture);
+
+        public static string Ui_JoinAlerts_TurnedOn => ResourceManager.GetString("Ui.JoinAlerts.TurnedOn", resourceCulture);
+
+        public static string Ui_JoinAlerts_Hint => ResourceManager.GetString("Ui.JoinAlerts.Hint", resourceCulture);
+
+        public static string Ui_JoinAlerts_Joined => ResourceManager.GetString("Ui.JoinAlerts.Joined", resourceCulture);
+
+        public static string Ui_JoinAlerts_JoinedHidden => ResourceManager.GetString("Ui.JoinAlerts.JoinedHidden", resourceCulture);
+
+        public static string Ui_JoinAlerts_Join => ResourceManager.GetString("Ui.JoinAlerts.Join", resourceCulture);
+
+        public static string Ui_JoinAlerts_NotJoinable => ResourceManager.GetString("Ui.JoinAlerts.NotJoinable", resourceCulture);
+
+        public static string Ui_JoinAlerts_NotificationsOff => ResourceManager.GetString("Ui.JoinAlerts.NotificationsOff", resourceCulture);
+
         public static string Ui_Friends_Title => ResourceManager.GetString("Ui.Friends.Title", resourceCulture);
 
         public static string Ui_Friends_Tooltip => ResourceManager.GetString("Ui.Friends.Tooltip", resourceCulture);

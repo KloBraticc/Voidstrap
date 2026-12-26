@@ -11004,4 +11004,28 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Δεν πωλείται</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Ειδοποίηση όταν μπαίνει</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Ειδοποιήσεις εισόδου ενεργές</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Λάβετε ειδοποίηση του Voidstrap κάθε φορά που αυτός ο χρήστης μπαίνει σε οποιοδήποτε παιχνίδι. Λειτουργεί όσο το Voidstrap ή το Roblox είναι ανοιχτό και μόνο αν ο χρήστης μοιράζεται μαζί σας τι παίζει.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Μπήκε στο {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Μπήκε σε ένα παιχνίδι, αλλά το Roblox δεν λέει σε ποιο.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Συμμετοχή μαζί με τον χρήστη</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>Ο χρήστης {0} δεν βρίσκεται τώρα σε παιχνίδι στο οποίο μπορείτε να μπείτε.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Οι ειδοποιήσεις του Voidstrap είναι απενεργοποιημένες. Ενεργοποιήστε τις στις Ρυθμίσεις για να λαμβάνετε ειδοποιήσεις εισόδου.</value>
+  </data>
 </root>

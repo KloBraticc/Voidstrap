@@ -11004,4 +11004,28 @@ RiShade açylsynmy?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Satuwda däl</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Goşulanda habar ber</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Goşulma duýduryşlary açyk</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Bu ulanyjy islendik oýna goşulanda Voidstrap duýduryşyny alyň. Bu Voidstrap ýa-da Roblox açyk wagty we diňe ulanyjy näme oýnaýandygyny siziň bilen paýlaşsa işleýär.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} oýnuna goşuldy</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Oýna goşuldy, ýöne Roblox haýsydygyny aýtmaýar.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Bu ulanyja goşul</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} häzir siziň goşulyp biljek oýnuňyzda däl.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap duýduryşlary öçük. Goşulma duýduryşlaryny almak üçin olary Sazlamalarda açyň.</value>
+  </data>
 </root>

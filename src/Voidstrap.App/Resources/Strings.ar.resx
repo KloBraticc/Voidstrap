@@ -11310,4 +11310,28 @@
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>غير معروض للبيع</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>أعلمني عند الانضمام</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>تنبيهات الانضمام مفعّلة</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>احصل على إشعار من Voidstrap كلما انضم هذا المستخدم إلى أي لعبة. يعمل ذلك أثناء فتح Voidstrap أو Roblox، وفقط إذا كان المستخدم يشارك معك ما يلعبه.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>انضم إلى {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>انضم إلى لعبة، لكن Roblox لا يشارك اسمها.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>انضم إلى هذا المستخدم</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ليس في لعبة يمكنك الانضمام إليها الآن.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>إشعارات Voidstrap متوقفة. قم بتشغيلها من الإعدادات لتلقي تنبيهات الانضمام.</value>
+  </data>
 </root>

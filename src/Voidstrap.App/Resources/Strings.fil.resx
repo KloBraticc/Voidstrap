@@ -11309,4 +11309,28 @@ I-enable ang RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Hindi ibinebenta</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Abisuhan kapag sumali</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Naka-on ang mga abiso sa pagsali</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Makatanggap ng notification mula sa Voidstrap tuwing sasali ang user na ito sa kahit anong laro. Gumagana ito habang bukas ang Voidstrap o Roblox, at kung ibinabahagi lang ng user sa iyo ang nilalaro niya.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Sumali sa {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Sumali sa isang laro, pero hindi sinasabi ng Roblox kung alin.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Sumali sa user na ito</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>Wala ngayon si {0} sa larong puwede mong salihan.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Naka-off ang mga notification ng Voidstrap. I-on ang mga ito sa Mga setting para makatanggap ng mga abiso sa pagsali.</value>
+  </data>
 </root>

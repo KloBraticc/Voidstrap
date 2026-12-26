@@ -11007,4 +11007,28 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Није на продају</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Обавести ме о уласку</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Обавештења о уласку укључена</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Добијте Voidstrap обавештење сваки пут када овај корисник уђе у било коју игру. Ово ради док је Voidstrap или Roblox отворен и само ако корисник дели са вама шта игра.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ушао је у {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ушао је у игру, али Roblox не открива коју.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Придружи се овом кориснику</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} тренутно није у игри којој можете да се придружите.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap обавештења су искључена. Укључите их у Подешавањима да бисте добијали обавештења о уласку.</value>
+  </data>
 </root>

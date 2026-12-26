@@ -11311,4 +11311,28 @@ Activezi RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nu este de vânzare</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Anunță-mă când intră</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Alertele de intrare sunt activate</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Primești o notificare Voidstrap de fiecare dată când acest utilizator intră în orice joc. Funcționează cât timp Voidstrap sau Roblox este deschis și doar dacă utilizatorul îți arată ce joacă.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>A intrat în {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>A intrat într-un joc, dar Roblox nu spune în care.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Alătură-te acestui utilizator</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} nu este acum într-un joc în care poți intra.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Notificările Voidstrap sunt dezactivate. Activează-le în Setări ca să primești alerte de intrare.</value>
+  </data>
 </root>

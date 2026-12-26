@@ -11006,4 +11006,28 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Satışda deyil</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Qoşulanda xəbər ver</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Qoşulma bildirişləri aktivdir</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Bu istifadəçi istənilən oyuna qoşulanda Voidstrap bildirişi alın. Bu, Voidstrap və ya Roblox açıq olduqda və yalnız istifadəçi nə oynadığını sizinlə paylaşdıqda işləyir.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} oyununa qoşuldu</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Bir oyuna qoşuldu, amma Roblox hansı olduğunu paylaşmır.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Bu istifadəçiyə qoşul</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} hazırda qoşula biləcəyiniz oyunda deyil.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap bildirişləri söndürülüb. Qoşulma bildirişləri almaq üçün onları Parametrlərdə yandırın.</value>
+  </data>
 </root>

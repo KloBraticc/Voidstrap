@@ -11004,4 +11004,28 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>বিক্রির জন্য নয়</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>যোগ দিলে জানান</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>যোগদানের সতর্কতা চালু</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>এই ব্যবহারকারী যেকোনো গেমে যোগ দিলে Voidstrap বিজ্ঞপ্তি পান। এটি Voidstrap বা Roblox খোলা থাকাকালীন কাজ করে এবং শুধুমাত্র যদি ব্যবহারকারী কী খেলছেন তা আপনার সাথে শেয়ার করেন।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} এ যোগ দিয়েছেন</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>একটি গেমে যোগ দিয়েছেন, কিন্তু কোনটি তা Roblox জানায় না।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>এই ব্যবহারকারীর সাথে যোগ দিন</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} এই মুহূর্তে এমন কোনো গেমে নেই যেখানে আপনি যোগ দিতে পারেন।</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap বিজ্ঞপ্তি বন্ধ আছে। যোগদানের সতর্কতা পেতে সেটিংসে চালু করুন।</value>
+  </data>
 </root>

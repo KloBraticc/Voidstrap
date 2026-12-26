@@ -11004,4 +11004,28 @@ RiShade ይንቃ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ለሽያጭ አይደለም</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>ሲቀላቀል አሳውቀኝ</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>የመቀላቀል ማሳወቂያዎች በርተዋል</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ይህ ተጠቃሚ ማንኛውንም ጨዋታ ሲቀላቀል የ Voidstrap ማሳወቂያ ያግኙ። ይህ የሚሠራው Voidstrap ወይም Roblox ክፍት ሲሆን እና ተጠቃሚው የሚጫወተውን ለእርስዎ ሲያጋራ ብቻ ነው።</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} ተቀላቅሏል</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ጨዋታ ተቀላቅሏል፣ ግን Roblox የትኛው እንደሆነ አያጋራም።</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ይህን ተጠቃሚ ተቀላቀል</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} አሁን ሊቀላቀሉት በሚችሉት ጨዋታ ውስጥ አይደለም።</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>የ Voidstrap ማሳወቂያዎች ጠፍተዋል። የመቀላቀል ማሳወቂያዎችን ለማግኘት በቅንብሮች ውስጥ ያብሯቸው።</value>
+  </data>
 </root>

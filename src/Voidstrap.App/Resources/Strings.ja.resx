@@ -11311,4 +11311,28 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>販売対象外</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>参加時に通知</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>参加通知オン</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>このユーザーがいずれかのゲームに参加するたびに、Voidstrap の通知を受け取ります。Voidstrap または Roblox が開いている間だけ動作し、ユーザーがプレイ中のゲームをあなたに公開している場合に限ります。</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} に参加しました</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ゲームに参加しましたが、Roblox はどのゲームかを公開していません。</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>このユーザーに参加</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} さんは現在、参加できるゲームにいません。</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap の通知がオフになっています。参加通知を受け取るには、設定でオンにしてください。</value>
+  </data>
 </root>

@@ -11004,4 +11004,28 @@ Aktiveer RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Nie te koop nie</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Laat weet wanneer aangesluit</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Aansluitwaarskuwings aan</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Kry 'n Voidstrap-kennisgewing wanneer hierdie gebruiker by enige speletjie aansluit. Dit werk terwyl Voidstrap of Roblox oop is, en net as die gebruiker met jou deel wat hulle speel.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Het by {0} aangesluit</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Het by 'n speletjie aangesluit, maar Roblox deel nie watter een nie.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Sluit by hierdie gebruiker aan</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} is nie nou in 'n speletjie waarby jy kan aansluit nie.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap-kennisgewings is afgeskakel. Skakel dit in Instellings aan om aansluitwaarskuwings te kry.</value>
+  </data>
 </root>

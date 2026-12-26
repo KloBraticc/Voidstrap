@@ -178,6 +178,8 @@ public partial class UserProfilePage : UiPage
 
     private void Message_Click(object sender, RoutedEventArgs e) => Host?.ShowFriendChat(UserId);
 
+    private void Alerts_Click(object sender, RoutedEventArgs e) => _ = _viewModel.ToggleAlertsAsync();
+
     private void Join_Click(object sender, RoutedEventArgs e)
     {
         FriendPresenceInfo presence = _viewModel.Presence;

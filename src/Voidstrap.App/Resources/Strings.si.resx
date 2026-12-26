@@ -11005,4 +11005,28 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>විකිණීමට නැත</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>එක් වූ විට දන්වන්න</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>එක්වීමේ දැනුම්දීම් සක්‍රියයි</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>මෙම පරිශීලකයා ඕනෑම ක්‍රීඩාවකට එක් වන සෑම විටම Voidstrap දැනුම්දීමක් ලබා ගන්න. මෙය Voidstrap හෝ Roblox විවෘතව ඇති විට පමණක් ක්‍රියා කරයි, සහ පරිශීලකයා ක්‍රීඩා කරන දේ ඔබ සමඟ බෙදා ගන්නේ නම් පමණි.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} වෙත එක් විය</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ක්‍රීඩාවකට එක් විය, නමුත් එය කුමක්දැයි Roblox නොපවසයි.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>මෙම පරිශීලකයා සමඟ එක් වන්න</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} දැන් ඔබට එක් විය හැකි ක්‍රීඩාවක නැත.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap දැනුම්දීම් අක්‍රියයි. එක්වීමේ දැනුම්දීම් ලබා ගැනීමට ඒවා සැකසීම් තුළ සක්‍රිය කරන්න.</value>
+  </data>
 </root>

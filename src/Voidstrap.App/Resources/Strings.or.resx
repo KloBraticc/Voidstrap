@@ -11005,4 +11005,28 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ବିକ୍ରି ପାଇଁ ନୁହେଁ</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>ଯୋଗ ଦେଲେ ଜଣାନ୍ତୁ</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>ଯୋଗଦାନ ସୂଚନା ଚାଲୁ</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ଏହି ଉପଯୋଗକର୍ତ୍ତା ଯେକୌଣସି ଗେମରେ ଯୋଗ ଦେଲେ Voidstrap ବିଜ୍ଞପ୍ତି ପାଆନ୍ତୁ। Voidstrap କିମ୍ବା Roblox ଖୋଲା ଥିବା ବେଳେ ଏହା କାମ କରେ, ଏବଂ କେବଳ ଯଦି ଉପଯୋଗକର୍ତ୍ତା କଣ ଖେଳୁଛନ୍ତି ତାହା ଆପଣଙ୍କ ସହ ସେୟାର କରନ୍ତି।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} ରେ ଯୋଗ ଦେଲେ</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ଏକ ଗେମରେ ଯୋଗ ଦେଲେ, କିନ୍ତୁ କେଉଁଟି ତାହା Roblox ଜଣାଏ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ଏହି ଉପଯୋଗକର୍ତ୍ତାଙ୍କ ସହ ଯୋଗ ଦିଅନ୍ତୁ</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ବର୍ତ୍ତମାନ ଆପଣ ଯୋଗ ଦେଇପାରିବା ଭଳି ଗେମରେ ନାହାନ୍ତି।</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି। ଯୋଗଦାନ ସୂଚନା ପାଇବାକୁ ସେଗୁଡ଼ିକୁ ସେଟିଂସରେ ଚାଲୁ କରନ୍ତୁ।</value>
+  </data>
 </root>

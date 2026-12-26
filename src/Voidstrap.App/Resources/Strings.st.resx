@@ -11000,4 +11000,28 @@ Bulela RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ha e rekisoe</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Ntsebise ha a kena</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Litemoso tsa ho kena li buletsoe</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Fumana tsebiso ea Voidstrap nako le nako ha mosebelisi enoa a kena papaling efe kapa efe. Sena se sebetsa ha Voidstrap kapa Roblox e butsoe, 'me feela haeba mosebelisi a u bontša seo a se bapalang.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>O kene ho {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>O kene papaling, empa Roblox ha e bolele hore na ke efe.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Kena le mosebelisi enoa</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ha a papaling eo u ka e kenang hona joale.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Litsebiso tsa Voidstrap li tingoe. Li bulele ho Litlhophiso ho fumana litemoso tsa ho kena.</value>
+  </data>
 </root>

@@ -11311,4 +11311,28 @@ Pavyzdys:
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Neparduodama</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Pranešti prisijungus</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Prisijungimo pranešimai įjungti</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Gaukite „Voidstrap“ pranešimą kaskart, kai šis naudotojas prisijungia prie bet kurio žaidimo. Tai veikia, kol atidarytas „Voidstrap“ arba „Roblox“, ir tik jei naudotojas dalijasi su jumis, ką žaidžia.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Prisijungė prie {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Prisijungė prie žaidimo, bet „Roblox“ nenurodo, prie kurio.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Prisijungti prie šio naudotojo</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} dabar nėra žaidime, prie kurio galite prisijungti.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>„Voidstrap“ pranešimai išjungti. Įjunkite juos nustatymuose, kad gautumėte prisijungimo pranešimus.</value>
+  </data>
 </root>

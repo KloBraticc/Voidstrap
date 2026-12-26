@@ -11002,4 +11002,28 @@ Vula i-RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Ayithengiswa</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Ngazise uma engena</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Izexwayiso zokungena zivuliwe</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Thola isaziso se-Voidstrap njalo lapho lo msebenzisi engena kunoma yimuphi umdlalo. Lokhu kusebenza ngenkathi i-Voidstrap noma i-Roblox ivuliwe, futhi kuphela uma umsebenzisi abelana nawe ngalokho akudlalayo.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ungene ku-{0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ungene emdlalweni, kodwa i-Roblox ayisho ukuthi yimuphi.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Joyina lo msebenzisi</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} akekho emdlalweni ongawujoyina njengamanje.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Izaziso ze-Voidstrap zivaliwe. Zivule Kuzilungiselelo ukuze uthole izexwayiso zokungena.</value>
+  </data>
 </root>

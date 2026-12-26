@@ -11005,4 +11005,28 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>बिक्रीमा छैन</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>सामेल हुँदा सूचना दिनुहोस्</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>सामेल हुने सूचना खुला</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>यो प्रयोगकर्ता कुनै पनि गेममा सामेल हुँदा Voidstrap सूचना पाउनुहोस्। यो Voidstrap वा Roblox खुला हुँदा मात्र काम गर्छ, र प्रयोगकर्ताले के खेलिरहेको छ भनेर तपाईंसँग साझा गरेमा मात्र।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} मा सामेल भयो</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>एउटा गेममा सामेल भयो, तर कुन हो भनेर Roblox ले बताउँदैन।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>यो प्रयोगकर्तासँग सामेल हुनुहोस्</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} अहिले तपाईं सामेल हुन सक्ने गेममा छैन।</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap सूचनाहरू बन्द छन्। सामेल हुने सूचना पाउन तिनलाई सेटिङहरूमा खोल्नुहोस्।</value>
+  </data>
 </root>

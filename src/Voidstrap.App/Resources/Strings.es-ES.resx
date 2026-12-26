@@ -11310,4 +11310,28 @@ Ejemplo:
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>No está a la venta</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Avisar al entrar</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Avisos de entrada activados</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Recibe una notificación de Voidstrap cada vez que este usuario entre en cualquier juego. Funciona mientras Voidstrap o Roblox estén abiertos, y solo si el usuario comparte contigo a qué juega.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Ha entrado en {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Ha entrado en un juego, pero Roblox no indica cuál.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Unirse a este usuario</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} no está ahora en un juego al que puedas unirte.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Las notificaciones de Voidstrap están desactivadas. Actívalas en Ajustes para recibir avisos de entrada.</value>
+  </data>
 </root>

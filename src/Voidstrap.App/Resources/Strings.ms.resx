@@ -11311,4 +11311,28 @@ Dayakan RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Tidak dijual</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Maklumkan apabila menyertai</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Makluman sertai dihidupkan</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Dapatkan pemberitahuan Voidstrap setiap kali pengguna ini menyertai mana-mana permainan. Ini berfungsi semasa Voidstrap atau Roblox dibuka, dan hanya jika pengguna berkongsi dengan anda apa yang dimainkannya.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Menyertai {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Menyertai satu permainan, tetapi Roblox tidak berkongsi yang mana.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Sertai pengguna ini</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} tidak berada dalam permainan yang boleh anda sertai sekarang.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Pemberitahuan Voidstrap dimatikan. Hidupkannya dalam Tetapan untuk mendapatkan makluman sertai.</value>
+  </data>
 </root>

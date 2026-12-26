@@ -113,6 +113,7 @@ public sealed class SessionNotifier : IDisposable
                 return;
 
             List<(long UserId, string Text)> changes = new();
+            HashSet<long> watched = JoinAlerts.WatchedIds();
             foreach (FriendPresence presence in current.Values)
             {
                 if (!presence.InGame)
@@ -136,6 +137,8 @@ public sealed class SessionNotifier : IDisposable
                     );
                 if (inYourServer && !wasInYourServer)
                     changes.Add((presence.UserId, "Joined your server"));
+                else if (watched.Contains(presence.UserId))
+                    continue;
                 else if (inYourGame && !wasInYourGame)
                     changes.Add((presence.UserId, "Joined your game"));
                 else if (!wasInGame)

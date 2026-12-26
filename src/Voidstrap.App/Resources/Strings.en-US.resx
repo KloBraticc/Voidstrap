@@ -11316,4 +11316,28 @@ Enable RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Off sale</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Notify on join</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Join alerts on</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Get a Voidstrap notification whenever this user joins any experience. This works while Voidstrap or Roblox is open, and only if the user shares what they play with you.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Joined {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Joined an experience, but Roblox does not share which one.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Join this user</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} is not in an experience you can join right now.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap notifications are turned off. Turn them on in Settings to get join alerts.</value>
+  </data>
 </root>

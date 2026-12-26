@@ -11004,4 +11004,28 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>မရောင်းပါ</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>ဝင်သည့်အခါ အသိပေးပါ</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>ဝင်ရောက်မှု သတိပေးချက် ဖွင့်ထားသည်</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ဤအသုံးပြုသူ မည်သည့်ဂိမ်းသို့မဆို ဝင်သည့်အခါတိုင်း Voidstrap အသိပေးချက် ရယူပါ။ Voidstrap သို့မဟုတ် Roblox ဖွင့်ထားချိန်တွင်သာ အလုပ်လုပ်ပြီး အသုံးပြုသူက သူကစားနေသည်ကို သင့်အား မျှဝေထားမှသာ ရပါမည်။</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} သို့ ဝင်ခဲ့သည်</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ဂိမ်းတစ်ခုသို့ ဝင်ခဲ့သော်လည်း မည်သည့်ဂိမ်းဖြစ်သည်ကို Roblox က မပြောပါ။</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ဤအသုံးပြုသူနှင့် ပူးပေါင်းပါ</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} သည် ယခု သင်ဝင်နိုင်သော ဂိမ်းထဲတွင် မရှိပါ။</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap အသိပေးချက်များ ပိတ်ထားသည်။ ဝင်ရောက်မှု သတိပေးချက်များ ရရန် ဆက်တင်များတွင် ဖွင့်ပါ။</value>
+  </data>
 </root>

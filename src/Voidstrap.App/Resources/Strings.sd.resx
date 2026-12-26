@@ -11005,4 +11005,28 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>وڪري لاءِ ناهي</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>شامل ٿيڻ تي ٻڌايو</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>شامل ٿيڻ جا اطلاع آن</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>جڏهن به هي صارف ڪنهن به راند ۾ شامل ٿئي ته Voidstrap جو نوٽيفڪيشن حاصل ڪريو. هي تڏهن ڪم ڪري ٿو جڏهن Voidstrap يا Roblox کليل هجي، ۽ رڳو جيڪڏهن صارف توهان سان شيئر ڪري ته هو ڇا کيڏي ٿو.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} ۾ شامل ٿيو</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>هڪ راند ۾ شامل ٿيو، پر Roblox نٿو ٻڌائي ته ڪهڙي.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>هن صارف سان شامل ٿيو</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} هن وقت اهڙي راند ۾ ناهي جنهن ۾ توهان شامل ٿي سگهو.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap جا نوٽيفڪيشن بند آهن. شامل ٿيڻ جا اطلاع حاصل ڪرڻ لاءِ انهن کي سيٽنگون ۾ آن ڪريو.</value>
+  </data>
 </root>

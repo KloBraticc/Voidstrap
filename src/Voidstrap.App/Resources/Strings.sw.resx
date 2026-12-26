@@ -11000,4 +11000,28 @@ Washa RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Haiuzwi</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Nijulishe akijiunga</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Arifa za kujiunga zimewashwa</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Pata arifa ya Voidstrap kila mtumiaji huyu anapojiunga na mchezo wowote. Hii hufanya kazi wakati Voidstrap au Roblox imefunguliwa, na tu ikiwa mtumiaji anashiriki nawe anachocheza.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Amejiunga na {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Amejiunga na mchezo, lakini Roblox haisemi ni upi.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Jiunge na mtumiaji huyu</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} hayuko kwenye mchezo unaoweza kujiunga nao sasa hivi.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Arifa za Voidstrap zimezimwa. Ziwashe kwenye Mipangilio ili kupata arifa za kujiunga.</value>
+  </data>
 </root>

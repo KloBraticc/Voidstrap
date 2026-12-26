@@ -11310,4 +11310,28 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Не се продава</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Извести ме при влизане</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Известията за влизане са включени</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Получавайте известие от Voidstrap всеки път, когато този потребител влезе в която и да е игра. Това работи, докато Voidstrap или Roblox е отворен, и само ако потребителят споделя с Вас какво играе.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Влезе в {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Влезе в игра, но Roblox не споделя в коя.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Присъединяване към този потребител</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} в момента не е в игра, към която можете да се присъедините.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Известията на Voidstrap са изключени. Включете ги в Настройки, за да получавате известия за влизане.</value>
+  </data>
 </root>

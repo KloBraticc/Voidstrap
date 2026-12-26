@@ -11311,4 +11311,28 @@ Aktifkan RiShade?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>Tidak dijual</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>Beri tahu saat bergabung</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>Peringatan bergabung aktif</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>Dapatkan notifikasi Voidstrap setiap kali pengguna ini bergabung ke game apa pun. Ini berfungsi selama Voidstrap atau Roblox terbuka, dan hanya jika pengguna membagikan apa yang dimainkannya kepada Anda.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>Bergabung ke {0}</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>Bergabung ke sebuah game, tetapi Roblox tidak membagikan yang mana.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>Bergabung dengan pengguna ini</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} saat ini tidak berada di game yang bisa Anda ikuti.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Notifikasi Voidstrap dimatikan. Aktifkan di Pengaturan untuk mendapatkan peringatan bergabung.</value>
+  </data>
 </root>

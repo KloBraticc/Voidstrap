@@ -11005,4 +11005,28 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ບໍ່ໄດ້ຂາຍ</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>ແຈ້ງເມື່ອເຂົ້າຮ່ວມ</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>ເປີດການແຈ້ງເຕືອນເຂົ້າຮ່ວມແລ້ວ</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ຮັບການແຈ້ງເຕືອນຈາກ Voidstrap ທຸກຄັ້ງທີ່ຜູ້ໃຊ້ນີ້ເຂົ້າຮ່ວມເກມໃດກໍຕາມ. ໃຊ້ໄດ້ໃນຂະນະທີ່ Voidstrap ຫຼື Roblox ເປີດຢູ່ ແລະສະເພາະເມື່ອຜູ້ໃຊ້ແບ່ງປັນສິ່ງທີ່ເຂົາຫຼິ້ນໃຫ້ທ່ານ.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>ເຂົ້າຮ່ວມ {0} ແລ້ວ</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ເຂົ້າຮ່ວມເກມແລ້ວ ແຕ່ Roblox ບໍ່ບອກວ່າແມ່ນເກມໃດ.</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ເຂົ້າຮ່ວມກັບຜູ້ໃຊ້ນີ້</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ບໍ່ໄດ້ຢູ່ໃນເກມທີ່ທ່ານສາມາດເຂົ້າຮ່ວມໄດ້ໃນຕອນນີ້.</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>ການແຈ້ງເຕືອນຂອງ Voidstrap ປິດຢູ່. ເປີດມັນໃນການຕັ້ງຄ່າເພື່ອຮັບການແຈ້ງເຕືອນເຂົ້າຮ່ວມ.</value>
+  </data>
 </root>

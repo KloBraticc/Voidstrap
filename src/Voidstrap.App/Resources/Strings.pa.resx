@@ -11005,4 +11005,28 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Profile.OffSale" xml:space="preserve">
     <value>ਵਿਕਰੀ ਲਈ ਨਹੀਂ</value>
   </data>
+  <data name="Ui.JoinAlerts.TurnOn" xml:space="preserve">
+    <value>ਸ਼ਾਮਲ ਹੋਣ ਤੇ ਦੱਸੋ</value>
+  </data>
+  <data name="Ui.JoinAlerts.TurnedOn" xml:space="preserve">
+    <value>ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਚਾਲੂ</value>
+  </data>
+  <data name="Ui.JoinAlerts.Hint" xml:space="preserve">
+    <value>ਜਦੋਂ ਵੀ ਇਹ ਵਰਤੋਂਕਾਰ ਕਿਸੇ ਵੀ ਗੇਮ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੇ, Voidstrap ਸੂਚਨਾ ਪ੍ਰਾਪਤ ਕਰੋ। ਇਹ Voidstrap ਜਾਂ Roblox ਖੁੱਲ੍ਹਾ ਹੋਣ ਤੇ ਕੰਮ ਕਰਦਾ ਹੈ, ਅਤੇ ਸਿਰਫ਼ ਜੇ ਵਰਤੋਂਕਾਰ ਤੁਹਾਡੇ ਨਾਲ ਸਾਂਝਾ ਕਰਦਾ ਹੈ ਕਿ ਉਹ ਕੀ ਖੇਡ ਰਿਹਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Joined" xml:space="preserve">
+    <value>{0} ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਇਆ</value>
+  </data>
+  <data name="Ui.JoinAlerts.JoinedHidden" xml:space="preserve">
+    <value>ਇੱਕ ਗੇਮ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਇਆ, ਪਰ Roblox ਨਹੀਂ ਦੱਸਦਾ ਕਿ ਕਿਹੜੀ।</value>
+  </data>
+  <data name="Ui.JoinAlerts.Join" xml:space="preserve">
+    <value>ਇਸ ਵਰਤੋਂਕਾਰ ਨਾਲ ਸ਼ਾਮਲ ਹੋਵੋ</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotJoinable" xml:space="preserve">
+    <value>{0} ਇਸ ਵੇਲੇ ਅਜਿਹੀ ਗੇਮ ਵਿੱਚ ਨਹੀਂ ਹੈ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਸ਼ਾਮਲ ਹੋ ਸਕੋ।</value>
+  </data>
+  <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
+    <value>Voidstrap ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ। ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਲਈ ਉਹਨਾਂ ਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</value>
+  </data>
 </root>
