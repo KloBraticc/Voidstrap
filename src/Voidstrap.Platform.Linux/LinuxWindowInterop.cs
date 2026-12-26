@@ -2185,6 +2185,35 @@ public static partial class LinuxWindowInterop
 		}
 	}
 
+	// Another program holding the pointer without a pressed button means it locked the mouse, like a first person camera
+	public static bool IsPointerLocked()
+	{
+		const int GrabModeAsync = 1;
+		const int AlreadyGrabbed = 1;
+		const uint AnyButton = 0x1F00;
+		nint display = Display;
+		if (display == 0)
+			return false;
+		try
+		{
+			lock (Sync)
+			{
+				nint root = XDefaultRootWindow(display);
+				if (XQueryPointer(display, root, out _, out _, out _, out _, out _, out _, out uint mask) == 0 || (mask & AnyButton) != 0)
+					return false;
+				int result = XGrabPointer(display, root, false, 0, GrabModeAsync, GrabModeAsync, 0, 0, 0);
+				if (result == 0)
+					_ = XUngrabPointer(display, 0);
+				_ = XFlush(display);
+				return result == AlreadyGrabbed;
+			}
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
 	public static bool TryGetRootBounds(out int width, out int height)
 	{
 		width = 0;
@@ -4396,6 +4425,9 @@ public static partial class LinuxWindowInterop
 
 	[LibraryImport("libX11.so.6")]
 	private static partial int XUnmapWindow(nint display, nint window);
+
+	[LibraryImport("libX11.so.6")]
+	private static partial int XGrabPointer(nint display, nint window, [MarshalAs(UnmanagedType.Bool)] bool ownerEvents, uint eventMask, int pointerMode, int keyboardMode, nint confineTo, nint cursor, nint time);
 
 	[LibraryImport("libX11.so.6")]
 	private static partial int XWithdrawWindow(nint display, nint window, int screen);

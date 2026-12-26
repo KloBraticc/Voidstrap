@@ -162,6 +162,13 @@ public partial class SessionDock : Window
     private bool _resumePopout;
     private bool _resumeQueued;
     private bool _showingDockWindow;
+    private bool _tookPointer;
+    private bool _resumePointer;
+    private IntPtr _gameWindow;
+
+    // Without a game window the Linux tracker reports the whole screen, which kept the dock on the desktop after Roblox closed
+    private bool GameWindowClosed =>
+        Voidstrap.Utility.Platform.UsesLinuxHost && _gameWindow != IntPtr.Zero && RobloxWindowTracker.Current.Hwnd == IntPtr.Zero;
     private Window? _popout;
     private IntPtr _popoutHandle;
     private Window? _islandWindow;
@@ -1196,11 +1203,39 @@ public partial class SessionDock : Window
                     glyph.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
             }
         }
-        _dimmer?.SetCatchesPointer(_panels.Values.Any(static panel => panel.IsRequested && !panel.IsPinned));
+        _dimmer?.SetCatchesPointer(_tookPointer || _panels.Values.Any(static panel => panel.IsRequested && !panel.IsPinned));
+    }
+
+    // A first person game locks the mouse, so clicks go to the game even while the dock is above it. The game only
+    // lets go when it loses the keyboard, and gets both back when the dock closes or the player clicks the game.
+    private void TakePointerFromGame()
+    {
+        const string LOG_IDENT = "SessionDock::TakePointerFromGame";
+        if (_closed || !_opened || _tookPointer || !Voidstrap.Utility.Platform.UsesLinuxHost || RobloxWindowTracker.Current.Hwnd == IntPtr.Zero)
+            return;
+        if (!Voidstrap.Platform.Linux.LinuxWindowInterop.IsPointerLocked())
+            return;
+        _tookPointer = true;
+        PortableOverlay.Focus(this);
+        _dimmer?.SetCatchesPointer(true);
+        App.Logger.WriteLine(LOG_IDENT, "The game had the mouse locked, the dock took it so it can be clicked");
+    }
+
+    internal static void ReturnFocusFromPanel()
+    {
+        if (ActiveInstance is { _tookPointer: true, IsOpen: true } dock)
+            PortableOverlay.Focus(dock);
+        else
+            PortableOverlay.ReturnFocus();
     }
 
     private void OnDimmerClicked()
     {
+        if (_tookPointer)
+        {
+            CloseDock();
+            return;
+        }
         foreach (SessionPanelWindow panel in _panels.Values.Where(static panel => panel.IsRequested && !panel.IsPinned).ToList())
             panel.HideForSession();
         UpdateActiveButtons();
@@ -1309,6 +1344,8 @@ public partial class SessionDock : Window
         }
         _resumeOnFocus = false;
         _resumePopout = false;
+        _resumePointer = false;
+        _gameWindow = IntPtr.Zero;
         if (_closed || !_opened)
             return;
         if (Voidstrap.Utility.Platform.UsesLinuxHost && RobloxWindowTracker.Current.Hwnd == IntPtr.Zero)
@@ -1326,6 +1363,11 @@ public partial class SessionDock : Window
         _deckJoinDialog?.Close();
         RefreshNowPlaying();
         bool returnFocus = RobloxWindowTracker.IsRobloxForeground();
+        if (_tookPointer)
+        {
+            _tookPointer = false;
+            _dimmer?.SetCatchesPointer(false);
+        }
         _focusLoss?.Stop();
         _popoutOnSettle = false;
         _clock.Stop();
@@ -1359,7 +1401,7 @@ public partial class SessionDock : Window
         _focusLoss?.Stop();
         if (_closed || !_opened)
             return;
-        if (RobloxWindowTracker.Current.Valid && RobloxWindowTracker.IsRobloxForeground())
+        if (RobloxWindowTracker.Current.Valid && RobloxWindowTracker.IsRobloxForeground() && !GameWindowClosed)
             return;
         if (Voidstrap.Utility.Platform.UsesLinuxHost && RobloxWindowTracker.Current.Hwnd == IntPtr.Zero)
             App.Logger.WriteLine(
@@ -1384,9 +1426,11 @@ public partial class SessionDock : Window
             return;
         }
         bool popout = PopoutOpen;
+        bool pointer = _tookPointer;
         HideDock(false, true);
         _resumeOnFocus = true;
         _resumePopout = popout;
+        _resumePointer = pointer;
     }
 
     public bool SuspendForPicker()
@@ -1406,10 +1450,12 @@ public partial class SessionDock : Window
             return false;
         _pickerSuspended = true;
         bool popout = PopoutOpen;
+        bool pointer = _tookPointer;
         HideDock(false, true);
         HideDimmerNow();
         _resumeOnFocus = true;
         _resumePopout = popout;
+        _resumePointer = pointer;
         return true;
     }
 
@@ -1606,6 +1652,8 @@ public partial class SessionDock : Window
         RaiseAboveDimmer();
         _clock.Start();
         _activateOnSettle = activatePanels;
+        if (activatePanels)
+            TakePointerFromGame();
         StartDockTransition(true, true, playSound: activatePanels);
     }
 
@@ -1753,6 +1801,9 @@ public partial class SessionDock : Window
             InvalidateVisual();
             LinuxOverlaySurface.WakePresentation(this);
         }
+        if (_activateOnSettle || _resumePointer)
+            TakePointerFromGame();
+        _resumePointer = false;
         StartHeartbeat();
         if (_refreshTask is not { IsCompleted: false } && DateTime.UtcNow - _lastRefreshUtc >= RefreshInterval)
             StartRefresh();
@@ -2145,7 +2196,9 @@ public partial class SessionDock : Window
         }
         if (bounds.Valid && (DockExtent(bounds) != _availableWidth || DockDepth(bounds) != _availableDepth))
             FitWidth();
-        if (_opened && !bounds.Foreground)
+        if (_opened && bounds.Hwnd != IntPtr.Zero)
+            _gameWindow = bounds.Hwnd;
+        if (_opened && (!bounds.Foreground || GameWindowClosed))
         {
             if (_focusLoss == null)
             {

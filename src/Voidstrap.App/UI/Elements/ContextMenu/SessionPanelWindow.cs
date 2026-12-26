@@ -933,7 +933,7 @@ public sealed partial class SessionPanelWindow : Window
         if (!_closed)
         {
             Close();
-            PortableOverlay.ReturnFocus();
+            SessionDock.ReturnFocusFromPanel();
         }
     }
 
