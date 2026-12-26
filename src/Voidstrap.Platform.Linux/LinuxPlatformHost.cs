@@ -1107,6 +1107,9 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 
 		[FieldOffset(140)]
 		public uint DeviceMinor;
+
+		[FieldOffset(144)]
+		public ulong MountId;
 	}
 
 	[LibraryImport("libc", EntryPoint = "statx", SetLastError = true, StringMarshalling = StringMarshalling.Utf8)]
@@ -1115,6 +1118,8 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 	private const int CurrentDirectoryDescriptor = -100;
 
 	private const uint StatusInodeMask = 0x100;
+
+	private const uint StatusMountMask = 0x1000;
 
 	private static List<int> SoberInstanceLockOwners()
 	{
@@ -1126,13 +1131,14 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 				return owners;
 
 			HashSet<string> keys = new(StringComparer.Ordinal);
+			Dictionary<ulong, (uint Major, uint Minor)> mounts = ReadMountDevices();
 			foreach (string package in Directory.EnumerateFiles(packages, "*.apk", SearchOption.AllDirectories))
 			{
-				if (GetSoberPackageStatus(CurrentDirectoryDescriptor, package, 0, StatusInodeMask, out SoberPackageStatus status) == 0)
+				if (GetSoberPackageStatus(CurrentDirectoryDescriptor, package, 0, StatusInodeMask | StatusMountMask, out SoberPackageStatus status) == 0)
 				{
-					keys.Add(status.DeviceMajor.ToString("x2", CultureInfo.InvariantCulture)
-						+ ":" + status.DeviceMinor.ToString("x2", CultureInfo.InvariantCulture)
-						+ ":" + status.Inode.ToString(CultureInfo.InvariantCulture));
+					keys.Add(FormatLockKey(status.DeviceMajor, status.DeviceMinor, status.Inode));
+					if (mounts.TryGetValue(status.MountId, out (uint Major, uint Minor) device))
+						keys.Add(FormatLockKey(device.Major, device.Minor, status.Inode));
 				}
 			}
 
@@ -1160,6 +1166,34 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 		}
 
 		return owners;
+	}
+
+	private static string FormatLockKey(uint major, uint minor, ulong inode) =>
+		major.ToString("x2", CultureInfo.InvariantCulture)
+			+ ":" + minor.ToString("x2", CultureInfo.InvariantCulture)
+			+ ":" + inode.ToString(CultureInfo.InvariantCulture);
+
+	private static Dictionary<ulong, (uint Major, uint Minor)> ReadMountDevices()
+	{
+		Dictionary<ulong, (uint Major, uint Minor)> devices = [];
+		try
+		{
+			foreach (string line in File.ReadLines("/proc/self/mountinfo"))
+			{
+				string[] parts = line.Split(' ', 4);
+				string[] device = parts.Length > 2 ? parts[2].Split(':') : [];
+				if (device.Length == 2
+					&& ulong.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out ulong mount)
+					&& uint.TryParse(device[0], NumberStyles.None, CultureInfo.InvariantCulture, out uint major)
+					&& uint.TryParse(device[1], NumberStyles.None, CultureInfo.InvariantCulture, out uint minor))
+					devices[mount] = (major, minor);
+			}
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+		}
+
+		return devices;
 	}
 
 	private static bool IsSoberInstanceLocked()
@@ -1214,7 +1248,7 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 		}
 	}
 
-	private static OperationFailure? ReadSoberStartupFailure(DateTime launchedUtc, SoberStartupLogSnapshot? previousLog)
+	private static string? ReadSoberStartupLog(DateTime launchedUtc, SoberStartupLogSnapshot? previousLog)
 	{
 		try
 		{
@@ -1245,7 +1279,24 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 			stream.Seek(offset, SeekOrigin.Begin);
 			byte[] buffer = new byte[(int)Math.Min(stream.Length - offset, 65536)];
 			int count = stream.ReadAtLeast(buffer, buffer.Length, false);
-			foreach (string line in Encoding.UTF8.GetString(buffer, 0, count).Split('\n'))
+			return Encoding.UTF8.GetString(buffer, 0, count);
+		}
+		catch (Exception)
+		{
+			return null;
+		}
+	}
+
+	private static bool HasSoberOpenedGraphics(string? log) =>
+		log is not null && log.Contains("info: vulkan: create swapchain", StringComparison.Ordinal);
+
+	private static OperationFailure? FindSoberStartupFailure(string? log)
+	{
+		if (log is null)
+			return null;
+		try
+		{
+			foreach (string line in log.Split('\n'))
 			{
 				const string marker = "FATAL: Crash:";
 				string text = line.TrimStart();
@@ -1305,18 +1356,20 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 		int runningChecks = 0;
 		int stoppedChecks = 0;
 		DateTime? runningSince = null;
+		DateTime? graphicsSince = null;
 
 		try
 		{
 			while (!timeout.IsCancellationRequested)
 			{
-				OperationFailure? failure = ReadSoberStartupFailure(launchedUtc, previousLog);
+				OperationFailure? failure = FindSoberStartupFailure(ReadSoberStartupLog(launchedUtc, previousLog));
 				cancellationToken.ThrowIfCancellationRequested();
 				if (failure is not null)
 					return OperationResult.Fail(failure.Code, failure.Message, failure.State);
 
 				bool running = await ProbeSoberStartupAsync(timeout.Token).ConfigureAwait(false);
-				failure = ReadSoberStartupFailure(launchedUtc, previousLog);
+				string? startupLog = ReadSoberStartupLog(launchedUtc, previousLog);
+				failure = FindSoberStartupFailure(startupLog);
 				cancellationToken.ThrowIfCancellationRequested();
 				if (failure is not null)
 					return OperationResult.Fail(failure.Code, failure.Message, failure.State);
@@ -1325,7 +1378,11 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 					runningChecks++;
 					runningSince ??= DateTime.UtcNow;
 					stoppedChecks = 0;
-					if (runningChecks >= 2 && DateTime.UtcNow - runningSince.Value >= SoberUnlockedStartGrace && IsSoberInstanceHeldByNewProcess(previousOwners))
+					if (graphicsSince is null && HasSoberOpenedGraphics(startupLog))
+						graphicsSince = DateTime.UtcNow;
+					bool settled = DateTime.UtcNow - runningSince.Value >= SoberUnlockedStartGrace
+						|| (graphicsSince is DateTime opened && DateTime.UtcNow - opened >= SoberGraphicsStartGrace);
+					if (runningChecks >= 2 && settled && IsSoberInstanceHeldByNewProcess(previousOwners))
 					{
 						cancellationToken.ThrowIfCancellationRequested();
 						return OperationResult.Success();
@@ -1340,11 +1397,12 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 				{
 					runningChecks = 0;
 					runningSince = null;
+					graphicsSince = null;
 					if (!IsLauncherProcessAlive(launcherProcessId) && ++stoppedChecks >= 3)
 						return OperationResult.Fail("SoberStartupExited", "Sober stopped during startup before Roblox could finish opening.", CapabilityState.Experimental);
 				}
 
-				await Task.Delay(500, timeout.Token).ConfigureAwait(false);
+				await Task.Delay(runningSince is null ? 500 : 250, timeout.Token).ConfigureAwait(false);
 			}
 		}
 		catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
@@ -1367,6 +1425,7 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 	}
 
 	private static readonly TimeSpan SoberUnlockedStartGrace = TimeSpan.FromSeconds(6);
+	private static readonly TimeSpan SoberGraphicsStartGrace = TimeSpan.FromSeconds(1.5);
 
 	private static string SoberDataDirectory => Path.Combine(
 		Environment.GetEnvironmentVariable("HOME") ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
