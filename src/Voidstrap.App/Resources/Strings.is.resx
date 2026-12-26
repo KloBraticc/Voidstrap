@@ -5796,6 +5796,21 @@ Villa: {0}</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Server &amp; Klukka</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Almennt</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Efni og snið</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Efni</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Hegðun</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Aðgerðir</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Tilkynningar</value>
   </data>

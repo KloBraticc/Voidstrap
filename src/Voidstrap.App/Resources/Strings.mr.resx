@@ -5796,6 +5796,21 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>सर्व्हर आणि घड्याळ</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>आशय आणि स्वरूप</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>आशय</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>वर्तन</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>क्रिया</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>सूचना</value>
   </data>

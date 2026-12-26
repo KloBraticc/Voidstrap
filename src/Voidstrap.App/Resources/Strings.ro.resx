@@ -6000,6 +6000,21 @@ Eroare: {0}</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Server și ceas</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Conținut și format</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Conținut</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Comportament</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Acțiuni</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Notificări</value>
   </data>

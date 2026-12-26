@@ -5790,6 +5790,21 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>שרת ושעון</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>כללי</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>תוכן ותבנית</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>תוכן</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>התנהגות</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>פעולות</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>התראות</value>
   </data>

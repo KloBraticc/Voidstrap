@@ -5796,6 +5796,21 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Gweinydd &amp; Cloc</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Cyffredinol</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Cynnwys a fformat</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Cynnwys</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Ymddygiad</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Gweithredoedd</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Hysbysiadau</value>
   </data>

@@ -5790,6 +5790,21 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Seva le oache</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Kakaretso</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Dikahare le sebopeho</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Dikahare</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Boitshwaro</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Diketso</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Litsebiso</value>
   </data>

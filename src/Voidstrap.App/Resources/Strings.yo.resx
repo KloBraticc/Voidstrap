@@ -5790,6 +5790,21 @@ Voidstrap ko le kọ si folda tabili.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Olupin &amp; Aago</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Gbogbogbò</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Àkóónú àti ọ̀nà ìgbékalẹ̀</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Àkóónú</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Ìhùwàsí</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Àwọn ìṣe</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Awọn iwifunni</value>
   </data>

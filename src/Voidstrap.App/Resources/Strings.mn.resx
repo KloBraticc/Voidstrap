@@ -5796,6 +5796,21 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Сервер ба цаг</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Ерөнхий</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Агуулга ба формат</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Агуулга</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Ажиллах байдал</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Үйлдлүүд</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Мэдэгдэл</value>
   </data>

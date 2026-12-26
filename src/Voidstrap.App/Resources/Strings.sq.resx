@@ -5796,6 +5796,21 @@ Voidstrap nuk mund të shkruante në dosjen e desktopit.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Serveri dhe Ora</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Të përgjithshme</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Përmbajtja dhe formati</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Përmbajtja</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Sjellja</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Veprimet</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Njoftimet</value>
   </data>

@@ -5796,6 +5796,21 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Server u Arloġġ</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Ġenerali</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Kontenut u format</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Kontenut</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Imġiba</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Azzjonijiet</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Notifiki</value>
   </data>

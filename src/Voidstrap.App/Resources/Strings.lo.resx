@@ -5796,6 +5796,21 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>ເຊີບເວີ &amp; ໂມງ</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>ທົ່ວໄປ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>ເນື້ອຫາ ແລະ ຮູບແບບ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>ເນື້ອຫາ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>ພຶດຕິກຳ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>ການກະທຳ</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>ການແຈ້ງເຕືອນ</value>
   </data>

@@ -5796,6 +5796,21 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>सर्वर और घड़ी</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>सामग्री और प्रारूप</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>सामग्री</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>व्यवहार</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>क्रियाएँ</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>सूचनाएं</value>
   </data>

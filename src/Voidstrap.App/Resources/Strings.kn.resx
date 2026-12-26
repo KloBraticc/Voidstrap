@@ -5796,6 +5796,21 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>ಸರ್ವರ್ ಮತ್ತು ಗಡಿಯಾರ</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>ಸಾಮಾನ್ಯ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>ವಿಷಯ ಮತ್ತು ಸ್ವರೂಪ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>ವಿಷಯ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>ವರ್ತನೆ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>ಕ್ರಿಯೆಗಳು</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>ಅಧಿಸೂಚನೆಗಳು</value>
   </data>
