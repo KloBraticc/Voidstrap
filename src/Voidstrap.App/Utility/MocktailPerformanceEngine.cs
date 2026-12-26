@@ -226,6 +226,7 @@ internal static class MocktailPerformanceEngine
                 string trimmed = currentProfile.Trim();
                 if (string.Equals(trimmed, "performance", StringComparison.OrdinalIgnoreCase))
                 {
+                    _savedPowerProfile = ReadPowerProfileRecord();
                     App.Logger?.WriteLine(LogIdent, "System power profile is already set to performance");
                     return;
                 }
@@ -233,6 +234,7 @@ internal static class MocktailPerformanceEngine
                 if (RunHostCommandSucceeded(processes, "powerprofilesctl", ["set", "performance"]))
                 {
                     _savedPowerProfile = trimmed;
+                    WritePowerProfileRecord(trimmed);
                     App.Logger?.WriteLine(
                         LogIdent,
                         "Switched Linux power profile from " + trimmed + " to performance while Mocktail runs"
@@ -258,20 +260,71 @@ internal static class MocktailPerformanceEngine
             _savedPowerProfile = null;
         }
 
-        if (string.IsNullOrWhiteSpace(profileToRestore))
+        RestorePowerProfile(profileToRestore);
+    }
+
+    // A session that crashed never got to put the power profile back.
+    public static void RestoreInterruptedPowerProfile()
+    {
+        if (!Platform.UsesLinuxHost || ReadPowerProfileRecord() is not { } profile || LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
+            return;
+        _ = System.Threading.Tasks.Task.Run(() => RestorePowerProfile(profile));
+    }
+
+    private static void RestorePowerProfile(string? profile)
+    {
+        if (string.IsNullOrWhiteSpace(profile))
             return;
 
         try
         {
             SystemProcessService processes = new();
-            if (RunHostCommandSucceeded(processes, "powerprofilesctl", ["set", profileToRestore]))
+            if (RunHostCommandSucceeded(processes, "powerprofilesctl", ["set", profile]))
             {
-                App.Logger?.WriteLine(LogIdent, "Restored Linux power profile to " + profileToRestore);
+                App.Logger?.WriteLine(LogIdent, "Restored Linux power profile to " + profile);
             }
+            File.Delete(PowerProfileRecord);
         }
         catch (Exception ex)
         {
             App.Logger?.WriteLine(LogIdent, "Could not restore the Linux power profile: " + ex.Message);
+        }
+    }
+
+    private static string PowerProfileRecord
+    {
+        get
+        {
+            string? state = Environment.GetEnvironmentVariable("XDG_STATE_HOME");
+            if (string.IsNullOrEmpty(state))
+                state = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "state");
+            return Path.Combine(state, "voidstrap", "power-profile");
+        }
+    }
+
+    private static string? ReadPowerProfileRecord()
+    {
+        try
+        {
+            string profile = File.Exists(PowerProfileRecord) ? File.ReadAllText(PowerProfileRecord).Trim() : string.Empty;
+            return profile is "power-saver" or "balanced" ? profile : null;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static void WritePowerProfileRecord(string profile)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(PowerProfileRecord)!);
+            File.WriteAllText(PowerProfileRecord, profile);
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LogIdent, "The power profile could not be noted down: " + ex.Message);
         }
     }
 

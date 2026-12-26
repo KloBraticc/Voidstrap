@@ -1192,6 +1192,7 @@ public partial class App : Application
                     )
                 );
             }
+                TryStartup("Linux power profile restore", Voidstrap.Utility.MocktailPerformanceEngine.RestoreInterruptedPowerProfile);
         }
         if (LaunchSettings.WatcherFlag.Active)
         {
