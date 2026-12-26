@@ -11335,4 +11335,70 @@ RiShade inschakelen?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-meldingen staan uit. Zet ze aan in Instellingen om deelnamemeldingen te krijgen.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Nog geen chats. Kies een vriend om te beginnen.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox stond geen chat met {0} toe. Controleer je chatprivacy in Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Nog geen berichten, zeg hallo</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Het bericht kon niet worden verzonden</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Chats zoeken</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Jij: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Bericht verborgen door Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Je aanmelding bij Roblox is verlopen. Meld je opnieuw aan.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Er is geen andere server om aan deel te nemen</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>startplaats</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Resultaten</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Toevoegen aan favorieten</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Verwijderen uit favorieten</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} jaar</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} maanden</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Geen van je vrienden is in deze server</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Mijn muziek op Discord tonen</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Zang</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronisch</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassiek</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Luidheid</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Je muziek wordt nu op Discord getoond als {0}. Je Roblox-activiteit is verborgen zolang dit aan staat.</value>
+  </data>
 </root>

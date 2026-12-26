@@ -11335,4 +11335,70 @@ Dayakan RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Pemberitahuan Voidstrap dimatikan. Hidupkannya dalam Tetapan untuk mendapatkan makluman sertai.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Belum ada sembang. Pilih rakan untuk memulakan.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox tidak membenarkan sembang dengan {0}. Semak tetapan privasi sembang Roblox anda.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Belum ada mesej, ucapkan hai</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Mesej tidak dapat dihantar</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Cari sembang</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Anda: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesej disembunyikan oleh Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Log masuk Roblox anda telah tamat tempoh. Log masuk semula.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Tiada pelayan lain untuk disertai</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>tempat mula</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Hasil</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Tambah pada kegemaran</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Buang daripada kegemaran</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} tahun</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} bulan</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Tiada rakan anda dalam pelayan ini</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Tunjukkan muzik saya di Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronik</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Kelantangan</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Muzik anda kini dipaparkan di Discord sebagai {0}. Aktiviti Roblox anda disembunyikan semasa ini dihidupkan.</value>
+  </data>
 </root>

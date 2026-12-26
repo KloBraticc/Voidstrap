@@ -11029,4 +11029,70 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି। ଯୋଗଦାନ ସୂଚନା ପାଇବାକୁ ସେଗୁଡ଼ିକୁ ସେଟିଂସରେ ଚାଲୁ କରନ୍ତୁ।</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଚାଟ୍ ନାହିଁ। ଆରମ୍ଭ କରିବାକୁ ଜଣେ ସାଙ୍ଗ ବାଛନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} ସହ ଚାଟ୍ ଅନୁମତି ଦେଲା ନାହିଁ। ଆପଣଙ୍କ Roblox ଚାଟ୍ ଗୋପନୀୟତା ସେଟିଂସ୍ ଯାଞ୍ଚ କରନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବାର୍ତ୍ତା ନାହିଁ, ନମସ୍କାର କୁହନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>ବାର୍ତ୍ତା ପଠାଯାଇପାରିଲା ନାହିଁ</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ଚାଟ୍ ଖୋଜନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ଆପଣ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ଦ୍ୱାରା ଲୁଚାଯାଇଥିବା ବାର୍ତ୍ତା</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ଆପଣଙ୍କ Roblox ସାଇନ୍ ଇନ୍ ସମାପ୍ତ ହୋଇଛି। ପୁଣି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>ଯୋଗ ଦେବାକୁ ଅନ୍ୟ ସର୍ଭର ନାହିଁ</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ଆରମ୍ଭ ସ୍ଥାନ</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ଫଳାଫଳ</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>ପସନ୍ଦରେ ଯୋଡନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ପସନ୍ଦରୁ ହଟାନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ବର୍ଷ</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ମାସ</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ଆପଣଙ୍କ କୌଣସି ସାଙ୍ଗ ଏହି ସର୍ଭରରେ ନାହାନ୍ତି</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ମୋ ସଙ୍ଗୀତ Discord ରେ ଦେଖାନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>କଣ୍ଠ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ଇଲେକ୍ଟ୍ରୋନିକ୍</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ଶାସ୍ତ୍ରୀୟ</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ଧ୍ୱନି ତୀବ୍ରତା</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ସଙ୍ଗୀତ ଏବେ Discord ରେ {0} ଭାବେ ଦେଖାଯାଉଛି। ଏହା ଚାଲୁ ଥିବାବେଳେ ଆପଣଙ୍କ Roblox କାର୍ଯ୍ୟକଳାପ ଲୁଚି ରହେ।</value>
+  </data>
 </root>

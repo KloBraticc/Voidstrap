@@ -11023,4 +11023,70 @@ A kunna RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>An kashe sanarwar Voidstrap. Kunna su a Saituna don samun sanarwar shiga.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Babu hira tukuna. Zaɓi aboki don farawa.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox bai yarda da hira da {0} ba. Duba saitunan sirrin hirarka na Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Babu saƙo tukuna, ka ce sannu</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Ba a iya aika saƙon ba</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Nemi hira</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Kai: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ya ɓoye saƙon</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Shigarka ta Roblox ta ƙare. Sake shiga.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Babu wata sabar da za a shiga</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>wurin farawa</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Sakamako</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ƙara zuwa waɗanda aka fi so</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Cire daga waɗanda aka fi so</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Shekaru {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Watanni {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Babu abokinka a wannan sabar</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Nuna kiɗana a Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Murya</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Na lantarki</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Na gargajiya</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ƙarfin sauti</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Kiɗanka yanzu yana nunawa a Discord a matsayin {0}. Ana ɓoye ayyukanka na Roblox yayin da wannan yake kunne.</value>
+  </data>
 </root>

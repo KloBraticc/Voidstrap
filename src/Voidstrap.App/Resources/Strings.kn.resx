@@ -11029,4 +11029,70 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ. ಸೇರ್ಪಡೆ ಸೂಚನೆಗಳನ್ನು ಪಡೆಯಲು ಅವುಗಳನ್ನು ಸೆಟ್ಟಿಂಗ್ಗಳಲ್ಲಿ ಆನ್ ಮಾಡಿ.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>ಇನ್ನೂ ಚಾಟ್‌ಗಳಿಲ್ಲ. ಪ್ರಾರಂಭಿಸಲು ಸ್ನೇಹಿತರನ್ನು ಆರಿಸಿ.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>{0} ಜೊತೆ ಚಾಟ್ ಮಾಡಲು Roblox ಅನುಮತಿಸಲಿಲ್ಲ. ನಿಮ್ಮ Roblox ಚಾಟ್ ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>ಇನ್ನೂ ಸಂದೇಶಗಳಿಲ್ಲ, ಹಾಯ್ ಹೇಳಿ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ಚಾಟ್‌ಗಳನ್ನು ಹುಡುಕಿ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ನೀವು: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ಸಂದೇಶವನ್ನು ಮರೆಮಾಡಿದೆ</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ನಿಮ್ಮ Roblox ಸೈನ್ ಇನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>ಸೇರಲು ಬೇರೆ ಸರ್ವರ್ ಇಲ್ಲ</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ಆರಂಭಿಕ ಸ್ಥಳ</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ಫಲಿತಾಂಶಗಳು</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ವರ್ಷಗಳು</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ತಿಂಗಳುಗಳು</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಯಾವುದೇ ಸ್ನೇಹಿತರು ಈ ಸರ್ವರ್‌ನಲ್ಲಿಲ್ಲ</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ನನ್ನ ಸಂಗೀತವನ್ನು Discord ನಲ್ಲಿ ತೋರಿಸಿ</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ಗಾಯನ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ಎಲೆಕ್ಟ್ರಾನಿಕ್</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ಶಾಸ್ತ್ರೀಯ</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ಧ್ವನಿ ತೀವ್ರತೆ</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಸಂಗೀತ ಈಗ Discord ನಲ್ಲಿ {0} ಆಗಿ ಕಾಣಿಸುತ್ತದೆ. ಇದು ಆನ್ ಇರುವಾಗ ನಿಮ್ಮ Roblox ಚಟುವಟಿಕೆ ಮರೆಯಾಗಿರುತ್ತದೆ.</value>
+  </data>
 </root>

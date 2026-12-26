@@ -11028,4 +11028,70 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ئۇقتۇرۇشلىرى تاقاقلىق. قوشۇلۇش ئۇقتۇرۇشىنى تاپشۇرۇۋېلىش ئۈچۈن تەڭشەكتە ئېچىڭ.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>تېخى پاراڭ يوق. باشلاش ئۈچۈن دوست تاللاڭ.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} بىلەن پاراڭلىشىشقا رۇخسەت قىلمىدى. Roblox پاراڭ مەخپىيەتلىك تەڭشەكلىرىنى تەكشۈرۈڭ.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>تېخى ئۇچۇر يوق، سالام دەڭ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>ئۇچۇرنى ئەۋەتكىلى بولمىدى</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>پاراڭ ئىزدەش</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>سىز: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox يوشۇرغان ئۇچۇر</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox كىرىش ۋاقتىڭىز ئۆتتى. قايتا كىرىڭ.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>قاتنىشىدىغان باشقا مۇلازىمېتىر يوق</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>باشلىنىش ئورنى</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>نەتىجىلەر</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>ياقتۇرغانلارغا قوشۇش</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ياقتۇرغانلاردىن چىقىرىش</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} يىل</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ئاي</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>دوستلىرىڭىزنىڭ ھېچقايسىسى بۇ مۇلازىمېتىردا ئەمەس</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>مۇزىكامنى Discord تا كۆرسەت</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ئاۋاز</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ئېلېكترونلۇق</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>كلاسسىك</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ئاۋاز كۈچلۈكلۈكى</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>مۇزىكىڭىز ھازىر Discord تا {0} سۈپىتىدە كۆرۈنىدۇ. بۇ ئوچۇق ۋاقىتتا Roblox پائالىيىتىڭىز يوشۇرۇلىدۇ.</value>
+  </data>
 </root>

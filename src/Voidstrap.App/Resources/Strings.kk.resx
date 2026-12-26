@@ -11031,4 +11031,70 @@ RiShade қосылсын ба?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap хабарландырулары өшірулі. Қосылу хабарландыруларын алу үшін оларды Параметрлерде қосыңыз.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Әзірге чаттар жоқ. Бастау үшін дос таңдаңыз.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} пайдаланушысымен чатқа рұқсат бермеді. Roblox чат құпиялығы параметрлерін тексеріңіз.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Әзірге хабарлар жоқ, сәлем айтыңыз</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Хабарды жіберу мүмкін болмады</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Чаттарды іздеу</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Сіз: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Хабарды Roblox жасырды</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox жүйесіне кіру мерзімі бітті. Қайта кіріңіз.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Қосылатын басқа сервер жоқ</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>бастапқы орын</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Нәтижелер</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Таңдаулыларға қосу</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Таңдаулылардан жою</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} жыл</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ай</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Достарыңыздың ешқайсысы бұл серверде жоқ</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Музыкамды Discord-та көрсету</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Вокал</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Электронды</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Классикалық</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Дыбыс қаттылығы</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Музыкаңыз енді Discord-та {0} ретінде көрсетіледі. Бұл қосулы кезде Roblox белсенділігіңіз жасырылады.</value>
+  </data>
 </root>

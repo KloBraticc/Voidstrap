@@ -78,13 +78,13 @@
       <Border CornerRadius="8" Padding="3" Background="{DynamicResource ControlFillColorSecondaryBrush}"
               BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
         <StackPanel Orientation="Horizontal">
-          <RadioButton x:Name="SearchTab" GroupName="Tabs" Style="{StaticResource Tab}" IsChecked="True" Checked="Tab_Checked">
+          <RadioButton x:Name="SearchTab" GroupName="GameTabs" Style="{StaticResource Tab}" IsChecked="True" Checked="Tab_Checked">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="&#xE721;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
               <TextBlock Text="{resources:Loc ContextMenu_GameBrowser_Search}" FontSize="14" VerticalAlignment="Center" />
             </StackPanel>
           </RadioButton>
-          <RadioButton x:Name="FavoritesTab" GroupName="Tabs" Style="{StaticResource Tab}" Checked="Tab_Checked">
+          <RadioButton x:Name="FavoritesTab" GroupName="GameTabs" Style="{StaticResource Tab}" Checked="Tab_Checked">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="&#xE734;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
               <TextBlock Text="{resources:Loc ContextMenu_GameBrowser_Favorites}" FontSize="14" VerticalAlignment="Center" />

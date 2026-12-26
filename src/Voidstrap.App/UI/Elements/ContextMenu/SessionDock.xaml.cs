@@ -28,7 +28,8 @@ namespace Voidstrap.UI.Elements.Overlay;
 public partial class SessionDock : Window
 {
     private const double DockHeight = 64;
-    private const double PopoutHeight = 388;
+    private const double ProfilePopoutHeight = 304;
+    private double PopoutHeight => _popoutView == PopoutView.Profile ? ProfilePopoutHeight : 388;
     private const double PopoutGap = 12;
     private static readonly double DimmerOpacity = Voidstrap.Utility.Platform.IsWindows ? 0.45 : 0.22;
     private const int GwlExStyle = -20;
@@ -1202,8 +1203,8 @@ public partial class SessionDock : Window
             {
                 await Dispatcher.InvokeAsync(() =>
                 {
-                    ProfileName.Text = "Not signed in";
-                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? "Sign in again" : string.Empty;
+                    ProfileName.Text = Voidstrap.Resources.Strings.Accounts_NotSignedIn;
+                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? Voidstrap.Resources.Strings.Accounts_SignInAgain : string.Empty;
                     QueueFitWidth();
                 });
                 return;
@@ -2801,7 +2802,7 @@ public partial class SessionDock : Window
             ShowProfileDetails(_profileInfo);
         else
         {
-            ProfileStatus.Text = "Loading your profile";
+            ProfileStatus.Text = Voidstrap.Resources.Strings.Ui_Misc2_Loading;
             ProfileStatus.Visibility = Visibility.Visible;
             if (ProfileAccountText.Parent is UIElement account)
                 account.Visibility = Visibility.Collapsed;
@@ -2823,9 +2824,9 @@ public partial class SessionDock : Window
                     await Dispatcher.InvokeAsync(() =>
                         ProfileStatus.Text = status switch
                         {
-                            RobloxChatStatus.NotSignedIn => "Sign in to Roblox to see your profile.",
-                            RobloxChatStatus.SignInExpired => "Your Roblox sign in expired, sign in again to see your profile.",
-                            _ => "Your profile could not be loaded right now.",
+                            RobloxChatStatus.NotSignedIn => Voidstrap.Resources.Strings.Accounts_SignIn_Title,
+                            RobloxChatStatus.SignInExpired => Voidstrap.Resources.Strings.Ui_Session_SignInExpired,
+                            _ => Voidstrap.Resources.Strings.Ui_Friends_Failed,
                         }
                     );
                 }
@@ -2860,28 +2861,28 @@ public partial class SessionDock : Window
         if (ProfileSocialText.Parent is UIElement social)
             social.Visibility = Visibility.Visible;
         ProfileBannerName.Text = info.DisplayName.Length > 0 ? info.DisplayName : info.Name;
-        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  Premium" : string.Empty);
+        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  " + Voidstrap.Resources.Strings.Accounts_Premium : string.Empty);
         ProfileVerified.Visibility = info.Verified ? Visibility.Visible : Visibility.Collapsed;
         string joined = info.Created is DateTimeOffset created
             ? created.LocalDateTime.ToString("d MMM yyyy", culture) + " (" + AccountAge(created) + ")"
-            : "Unavailable";
+            : Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable;
         ProfileAccountText.Text =
-            "User ID: "
+            Voidstrap.Resources.Strings.Common_UserId + ": "
             + info.UserId.ToString(CultureInfo.InvariantCulture)
-            + "\nJoined: "
+            + "\n" + Voidstrap.Resources.Strings.Accounts_Joined + ": "
             + joined
             + "\nRobux: "
-            + (info.Robux is long robux ? robux.ToString("N0", culture) : "Unavailable")
-            + "\nPremium: "
-            + (info.Premium is bool premium ? (premium ? "Yes" : "No") : "Unavailable");
+            + (info.Robux is long robux ? robux.ToString("N0", culture) : Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable)
+            + "\n" + Voidstrap.Resources.Strings.Accounts_Premium + ": "
+            + (info.Premium is bool premium ? (premium ? Voidstrap.Resources.Strings.Common_Yes : Voidstrap.Resources.Strings.Common_No) : Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable);
         ProfileSocialText.Text =
-            "Friends: "
+            Voidstrap.Resources.Strings.Accounts_Friends + ": "
             + Count(info.Friends)
-            + "\nFollowers: "
+            + "\n" + Voidstrap.Resources.Strings.Accounts_Followers + ": "
             + Count(info.Followers)
-            + "\nFollowing: "
+            + "\n" + Voidstrap.Resources.Strings.Ui_Profile_Following + ": "
             + Count(info.Following)
-            + "\nPlaying: "
+            + "\n" + Voidstrap.Resources.Strings.Ui_Profile_CurrentlyPlaying + ": "
             + (string.IsNullOrWhiteSpace(GameTitle.Text) ? "Roblox" : GameTitle.Text);
         string about = info.Description.Trim();
         ProfileAboutText.Text = about;
@@ -2908,8 +2909,13 @@ public partial class SessionDock : Window
                     return;
                 if (ProfileHeadshotBrush.ImageSource == null)
                     ProfileHeadshotBrush.ImageSource = headshotTask.Result;
-                if (ProfileBannerBrush.ImageSource == null)
+                if (ProfileBannerBrush.ImageSource == null && bannerTask.Result != null)
+                {
                     ProfileBannerBrush.ImageSource = bannerTask.Result;
+                    ProfileBanner.Visibility = Visibility.Visible;
+                    ProfileBannerName.Foreground = Brushes.White;
+                    ProfileBannerHandle.Foreground = Brushes.White;
+                }
             });
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
@@ -2922,7 +2928,7 @@ public partial class SessionDock : Window
     private static string Count(long? value)
     {
         if (value is not long number)
-            return "Unavailable";
+            return Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable;
         CultureInfo culture = CultureInfo.CurrentCulture;
         return number >= 1_000_000 ? (number / 1_000_000d).ToString("0.#", culture) + "M"
             : number >= 10_000 ? (number / 1_000d).ToString("0.#", culture) + "K"
@@ -2933,13 +2939,12 @@ public partial class SessionDock : Window
     {
         double days = (DateTimeOffset.UtcNow - created).TotalDays;
         int years = (int)(days / 365.25);
-        if (years >= 1)
-            return years == 1 ? "1 year" : years + " years";
+        if (years > 1)
+            return string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Session_AgeYears, years);
         int months = (int)(days / 30.44);
-        if (months >= 1)
-            return months == 1 ? "1 month" : months + " months";
-        int whole = Math.Max(0, (int)days);
-        return whole == 1 ? "1 day" : whole + " days";
+        return months > 1
+            ? string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Session_AgeMonths, months)
+            : string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Stats_Ring_DaysAgo, Math.Max(0, (int)days));
     }
 
     private string? ProfileLink =>
@@ -2971,10 +2976,10 @@ public partial class SessionDock : Window
         {
             if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(link))
                 return;
-            CopyProfileButton.Content = "Copied";
+            CopyProfileButton.Content = Voidstrap.Resources.Strings.Accounts_Copied;
             await Task.Delay(1200);
             if (!_closed)
-                CopyProfileButton.Content = "Copy profile link";
+                CopyProfileButton.Content = Voidstrap.Resources.Strings.Ui_Session_CopyProfileLink;
         }
         catch (Exception ex)
         {
@@ -3518,7 +3523,7 @@ public partial class SessionDock : Window
         try
         {
             if (FriendsList.ItemsSource == null)
-                FriendsStatus.Text = "Looking for friends";
+                FriendsStatus.Text = Voidstrap.Resources.Strings.Ui_Session_LookingForFriends;
             FriendsInServerResult result = await RobloxPresence.GetFriendsInServerAsync(data.UserId, data.JobId, _lifetimeToken);
             if (_closed || !ReferenceEquals(_data, data))
                 return;
@@ -3546,16 +3551,16 @@ public partial class SessionDock : Window
                 _friendsJobId = data.JobId ?? string.Empty;
                 _friendsLoadedUtc = DateTime.UtcNow;
                 FriendCountText.Text =
-                    result.FriendCount > 0 ? "Friends: " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
+                    result.FriendCount > 0 ? Voidstrap.Resources.Strings.Accounts_Friends + ": " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
                 List<DockFriend> friends = loadedFriends.ToList();
                 FriendsList.ItemsSource = friends;
-                FriendsHeader.Text = friends.Count > 0 ? $"Friends in this server ({friends.Count})" : "Friends in this server";
+                FriendsHeader.Text = friends.Count > 0 ? $"{Voidstrap.Resources.Strings.Ui_Session_FriendsInThisServer} ({friends.Count})" : Voidstrap.Resources.Strings.Ui_Session_FriendsInThisServer;
                 FriendsStatus.Text = result.Status switch
                 {
-                    FriendsInServerStatus.NotSignedIn => "Sign in to Roblox in Voidstrap to see friends in this server",
-                    FriendsInServerStatus.SignInExpired => "Your Roblox sign in expired, sign in again to see friends",
-                    FriendsInServerStatus.Unavailable => "Friends could not be checked right now",
-                    _ => friends.Count == 0 ? "None of your friends are in this server" : string.Empty,
+                    FriendsInServerStatus.NotSignedIn => Voidstrap.Resources.Strings.Ui_Friends_SignIn,
+                    FriendsInServerStatus.SignInExpired => Voidstrap.Resources.Strings.Ui_Session_SignInExpired,
+                    FriendsInServerStatus.Unavailable => Voidstrap.Resources.Strings.Ui_Friends_Failed,
+                    _ => friends.Count == 0 ? Voidstrap.Resources.Strings.Ui_Session_NoFriendsHere : string.Empty,
                 };
                 FriendsStatus.Visibility = FriendsStatus.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             });

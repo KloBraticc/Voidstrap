@@ -11029,4 +11029,70 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap सूचना बंद आहेत. सामील होण्याच्या सूचना मिळवण्यासाठी त्या सेटिंग्जमध्ये चालू करा.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>अजून चॅट नाहीत. सुरू करण्यासाठी मित्र निवडा.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ने {0} सोबत चॅटला परवानगी दिली नाही. तुमची Roblox चॅट गोपनीयता सेटिंग्ज तपासा.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>अजून संदेश नाहीत, हाय म्हणा</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>संदेश पाठवता आला नाही</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>चॅट शोधा</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>तुम्ही: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ने संदेश लपवला</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>तुमचे Roblox साइन इन कालबाह्य झाले. पुन्हा साइन इन करा.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>सामील होण्यासाठी दुसरा सर्व्हर नाही</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>सुरुवातीचे ठिकाण</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>परिणाम</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>आवडत्यांमध्ये जोडा</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>आवडत्यांमधून काढा</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} वर्षे</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} महिने</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>तुमचा कोणताही मित्र या सर्व्हरमध्ये नाही</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>माझे संगीत Discord वर दाखवा</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>गायन</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>इलेक्ट्रॉनिक</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>शास्त्रीय</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>आवाजाची तीव्रता</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>तुमचे संगीत आता Discord वर {0} म्हणून दिसते. हे चालू असताना तुमची Roblox क्रिया लपवली जाते.</value>
+  </data>
 </root>

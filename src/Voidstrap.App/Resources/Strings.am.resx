@@ -11028,4 +11028,70 @@ RiShade ይንቃ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>የ Voidstrap ማሳወቂያዎች ጠፍተዋል። የመቀላቀል ማሳወቂያዎችን ለማግኘት በቅንብሮች ውስጥ ያብሯቸው።</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>እስካሁን ምንም ውይይት የለም። ለመጀመር ጓደኛ ይምረጡ።</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ከ{0} ጋር ውይይት አልፈቀደም። የRoblox የውይይት ግላዊነት ቅንብሮችዎን ያረጋግጡ።</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>እስካሁን መልዕክት የለም፣ ሰላም ይበሉ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>መልዕክቱን መላክ አልተቻለም</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ውይይቶችን ፈልግ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>እርስዎ፦ {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>መልዕክቱ በRoblox ተደብቋል</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>የRoblox መግቢያዎ ጊዜው አልፎበታል። እንደገና ይግቡ።</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>የሚቀላቀሉት ሌላ አገልጋይ የለም</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>መነሻ ቦታ</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ውጤቶች</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>ወደ ተወዳጆች አክል</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ከተወዳጆች አስወግድ</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ዓመታት</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ወራት</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ከጓደኞችዎ ማንም በዚህ አገልጋይ ውስጥ የለም</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ሙዚቃዬን በDiscord ላይ አሳይ</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ድምፃዊ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ኤሌክትሮኒክ</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ክላሲካል</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>የድምፅ ጉልህነት</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>ሙዚቃዎ አሁን በDiscord ላይ እንደ {0} ይታያል። ይህ ሲበራ የRoblox እንቅስቃሴዎ ይደበቃል።</value>
+  </data>
 </root>

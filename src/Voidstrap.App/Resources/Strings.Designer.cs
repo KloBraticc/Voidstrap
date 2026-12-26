@@ -9043,5 +9043,27 @@ namespace Voidstrap.Resources {
         public static string Ui_GameOfTheMonth_Unavailable => ResourceManager.GetString("Ui.GameOfTheMonth.Unavailable", resourceCulture);
         public static string Ui_GameOfTheMonth_Won => ResourceManager.GetString("Ui.GameOfTheMonth.Won", resourceCulture);
         public static string Ui_GameOfTheMonth_Browser => ResourceManager.GetString("Ui.GameOfTheMonth.Browser", resourceCulture);
+        public static string Ui_Chat_Empty => ResourceManager.GetString("Ui.Chat.Empty", resourceCulture);
+        public static string Ui_Chat_NotAllowed => ResourceManager.GetString("Ui.Chat.NotAllowed", resourceCulture);
+        public static string Ui_Chat_NoMessages => ResourceManager.GetString("Ui.Chat.NoMessages", resourceCulture);
+        public static string Ui_Chat_SendFailed => ResourceManager.GetString("Ui.Chat.SendFailed", resourceCulture);
+        public static string Ui_Chat_Search => ResourceManager.GetString("Ui.Chat.Search", resourceCulture);
+        public static string Ui_Chat_You => ResourceManager.GetString("Ui.Chat.You", resourceCulture);
+        public static string Ui_Chat_Hidden => ResourceManager.GetString("Ui.Chat.Hidden", resourceCulture);
+        public static string Ui_Session_SignInExpired => ResourceManager.GetString("Ui.Session.SignInExpired", resourceCulture);
+        public static string Ui_Session_NoOtherServer => ResourceManager.GetString("Ui.Session.NoOtherServer", resourceCulture);
+        public static string Ui_Session_StartPlace => ResourceManager.GetString("Ui.Session.StartPlace", resourceCulture);
+        public static string Ui_Session_Results => ResourceManager.GetString("Ui.Session.Results", resourceCulture);
+        public static string Ui_Session_AddFavorite => ResourceManager.GetString("Ui.Session.AddFavorite", resourceCulture);
+        public static string Ui_Session_RemoveFavorite => ResourceManager.GetString("Ui.Session.RemoveFavorite", resourceCulture);
+        public static string Ui_Session_AgeYears => ResourceManager.GetString("Ui.Session.AgeYears", resourceCulture);
+        public static string Ui_Session_AgeMonths => ResourceManager.GetString("Ui.Session.AgeMonths", resourceCulture);
+        public static string Ui_Session_NoFriendsHere => ResourceManager.GetString("Ui.Session.NoFriendsHere", resourceCulture);
+        public static string Ui_Music_ShowOnDiscord => ResourceManager.GetString("Ui.Music.ShowOnDiscord", resourceCulture);
+        public static string Ui_Music_Vocal => ResourceManager.GetString("Ui.Music.Vocal", resourceCulture);
+        public static string Ui_Music_Electronic => ResourceManager.GetString("Ui.Music.Electronic", resourceCulture);
+        public static string Ui_Music_Classical => ResourceManager.GetString("Ui.Music.Classical", resourceCulture);
+        public static string Ui_Music_Loudness => ResourceManager.GetString("Ui.Music.Loudness", resourceCulture);
+        public static string Ui_Music_DiscordOn => ResourceManager.GetString("Ui.Music.DiscordOn", resourceCulture);
 }
 }

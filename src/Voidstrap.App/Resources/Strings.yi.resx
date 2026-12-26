@@ -11028,4 +11028,70 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap מעלדונגען זענען אויסגעלאָשן. צינדט זיי אָן אין סעטטינגס צו באַקומען אַריינגאַנג מעלדונגען.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>נאָך נישטאָ קיין שמועסן. קלייַבט אַ פֿרייַנד צו אָנהייבן.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox האָט נישט דערלויבט אַ שמועס מיט {0}. קאָנטראָלירט אייַערע Roblox שמועס פּריוואַטקייט.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>נאָך נישטאָ קיין מעלדונגען, זאָגט שלום</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>מען האָט נישט געקענט שיקן די מעלדונג</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>זוכן שמועסן</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>איר: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>מעלדונג באַהאַלטן דורך Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>אייַער Roblox אַרייַנלאָג איז אויסגעגאַנגען. לאָגט זיך ווידער אַרייַן.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>נישטאָ קיין אַנדער סערווער זיך אָנצושליסן</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>אָנהייב אָרט</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>רעזולטאַטן</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>צולייגן צו באַליבטע</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>אַוועקנעמען פֿון באַליבטע</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} יאָר</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} חדשים</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>קיינער פֿון אייַערע פֿרייַנד איז נישט אויף דעם סערווער</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ווייַזן מייַן מוזיק אויף Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>געזאַנג</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>עלעקטראָניש</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>קלאַסיש</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>הויכקייט</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>אייַער מוזיק ווייַזט זיך איצט אויף Discord ווי {0}. אייַער Roblox טעטיקייט איז באַהאַלטן בשעת דאָס איז אָן.</value>
+  </data>
 </root>

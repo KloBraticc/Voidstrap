@@ -11334,4 +11334,70 @@ RiShade فعال شود؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>اعلان‌های Voidstrap خاموش هستند. برای دریافت هشدار پیوستن، آن‌ها را در تنظیمات روشن کنید.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>هنوز گفتگویی نیست. برای شروع یک دوست انتخاب کنید.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox اجازه گفتگو با {0} را نداد. تنظیمات حریم خصوصی گفتگوی Roblox را بررسی کنید.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>هنوز پیامی نیست، سلام کنید</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>پیام ارسال نشد</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>جستجوی گفتگوها</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>شما: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>پیام توسط Roblox پنهان شد</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ورود شما به Roblox منقضی شده است. دوباره وارد شوید.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>سرور دیگری برای پیوستن وجود ندارد</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>مکان شروع</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>نتایج</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>افزودن به علاقه‌مندی‌ها</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>حذف از علاقه‌مندی‌ها</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} سال</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ماه</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>هیچ‌یک از دوستان شما در این سرور نیستند</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>نمایش موسیقی من در Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>آوازی</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>الکترونیک</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>کلاسیک</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>بلندی صدا</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>موسیقی شما اکنون در Discord با نام {0} نمایش داده می‌شود. تا وقتی این روشن است فعالیت Roblox شما پنهان است.</value>
+  </data>
 </root>

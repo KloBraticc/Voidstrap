@@ -11029,4 +11029,70 @@ Uptime: {1}
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-ის შეტყობინებები გამორთულია. ჩართეთ ისინი პარამეტრებში, რომ მიიღოთ შესვლის შეტყობინებები.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>ჩატები ჯერ არ არის. დასაწყებად აირჩიეთ მეგობარი.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox-მა არ დაუშვა ჩატი მომხმარებელთან {0}. შეამოწმეთ Roblox-ის ჩატის კონფიდენციალურობა.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>შეტყობინებები ჯერ არ არის, მიესალმეთ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>შეტყობინების გაგზავნა ვერ მოხერხდა</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ჩატების ძებნა</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>თქვენ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>შეტყობინება დამალა Roblox-მა</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>თქვენი Roblox-ის სესიას ვადა გაუვიდა. შედით ხელახლა.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>სხვა სერვერი შესაერთებლად არ არის</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>საწყისი ადგილი</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>შედეგები</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>რჩეულებში დამატება</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>რჩეულებიდან წაშლა</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} წელი</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} თვე</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>თქვენი მეგობრებიდან არავინ არის ამ სერვერზე</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ჩემი მუსიკის ჩვენება Discord-ზე</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ვოკალი</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ელექტრონული</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>კლასიკური</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ხმის სიმძლავრე</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>თქვენი მუსიკა ახლა Discord-ზე ჩანს როგორც {0}. სანამ ეს ჩართულია, თქვენი Roblox-ის აქტივობა დამალულია.</value>
+  </data>
 </root>

@@ -70,19 +70,19 @@
       <Border HorizontalAlignment="Left" CornerRadius="8" Padding="3" Background="{DynamicResource ControlFillColorSecondaryBrush}"
               BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
         <StackPanel Orientation="Horizontal">
-          <RadioButton x:Name="PublicTab" GroupName="Tabs" Style="{StaticResource Tab}" IsChecked="True" Checked="Tab_Checked">
+          <RadioButton x:Name="PublicTab" GroupName="ServerTabs" Style="{StaticResource Tab}" IsChecked="True" Checked="Tab_Checked">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="&#xE753;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
               <TextBlock Text="{resources:Loc Ui_Session_Public}" FontSize="14" VerticalAlignment="Center" />
             </StackPanel>
           </RadioButton>
-          <RadioButton x:Name="PrivateTab" GroupName="Tabs" Style="{StaticResource Tab}" Checked="Tab_Checked">
+          <RadioButton x:Name="PrivateTab" GroupName="ServerTabs" Style="{StaticResource Tab}" Checked="Tab_Checked">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="&#xE716;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
               <TextBlock Text="{resources:Loc Ui_Session_Private}" FontSize="14" VerticalAlignment="Center" />
             </StackPanel>
           </RadioButton>
-          <RadioButton x:Name="RecentTab" GroupName="Tabs" Style="{StaticResource Tab}" Checked="Tab_Checked">
+          <RadioButton x:Name="RecentTab" GroupName="ServerTabs" Style="{StaticResource Tab}" Checked="Tab_Checked">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="&#xE81C;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
               <TextBlock Text="{resources:Loc Ui_Session_Recent}" FontSize="14" VerticalAlignment="Center" />
@@ -111,13 +111,17 @@
         <TextBlock Text="{resources:Loc ContextMenu_ServerInformation_Type}" Style="{StaticResource InfoLabel}" />
         <TextBlock x:Name="TypeText" Grid.Column="1" Style="{StaticResource InfoValue}" Margin="0,0,16,0" />
         <TextBlock Grid.Row="1" Text="{resources:Loc ContextMenu_ServerInformation_InstanceId}" Style="{StaticResource InfoLabel}" Margin="0,8,14,0" />
-        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,8,16,0">
-          <TextBlock x:Name="InstanceText" FontFamily="Cascadia Mono, Consolas" FontSize="12" MaxWidth="210" VerticalAlignment="Center"
+        <Grid Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Margin="0,8,16,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock x:Name="InstanceText" FontFamily="Cascadia Mono, Consolas" FontSize="12" VerticalAlignment="Center"
                      TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-          <ui:Button x:Name="CopyButton" Margin="8,0,0,0" Padding="6,3" Appearance="Secondary" Focusable="False" ToolTip="{resources:Loc Ui_Session_CopyTheInstanceID}" Click="CopyButton_Click">
+          <ui:Button x:Name="CopyButton" Grid.Column="1" Margin="8,0,0,0" Padding="6,3" Appearance="Secondary" Focusable="False" ToolTip="{resources:Loc Ui_Session_CopyTheInstanceID}" Click="CopyButton_Click">
             <TextBlock x:Name="CopyGlyph" Text="&#xE8C8;" Style="{StaticResource Glyph}" FontSize="12" />
           </ui:Button>
-        </StackPanel>
+        </Grid>
         <TextBlock Grid.Column="2" Text="{resources:Loc ContextMenu_ServerInformation_Location}" Style="{StaticResource InfoLabel}" />
         <TextBlock x:Name="LocationText" Grid.Column="3" Style="{StaticResource InfoValue}" Margin="0,0,16,0" />
         <TextBlock Grid.Row="1" Grid.Column="2" Text="{resources:Loc Ui_Session_Uptime}" Style="{StaticResource InfoLabel}" Margin="0,8,14,0" />
@@ -150,7 +154,7 @@
         <WrapPanel VerticalAlignment="Center">
           <StackPanel Orientation="Horizontal" Margin="0,2,16,2">
             <TextBlock Text="{resources:Loc Ui_Session_SortBy}" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0" />
-            <ComboBox x:Name="SortBox" Width="150" SelectedIndex="0" SelectionChanged="Filter_Changed">
+            <ComboBox x:Name="SortBox" Width="205" SelectedIndex="0" SelectionChanged="Filter_Changed">
               <ComboBoxItem Content="{resources:Loc Ui_Session_Sort_MostPlayers}" />
               <ComboBoxItem Content="{resources:Loc Ui_Session_Sort_FewestPlayers}" />
               <ComboBoxItem Content="{resources:Loc Ui_Session_Sort_LowestPing}" />
@@ -169,11 +173,8 @@
         </WrapPanel>
         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
           <TextBlock x:Name="CountText" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
-          <ui:Button x:Name="RefreshButton" Appearance="Secondary" Focusable="False" Click="RefreshButton_Click" MinWidth="104">
-            <StackPanel Orientation="Horizontal">
-              <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
-              <TextBlock Text="{resources:Loc ContextMenu_ServerBrowser_Refresh}" FontSize="14" VerticalAlignment="Center" />
-            </StackPanel>
+          <ui:Button x:Name="RefreshButton" Appearance="Secondary" Focusable="False" Click="RefreshButton_Click" Width="36" Height="32" Padding="0" ToolTip="{resources:Loc ContextMenu_ServerBrowser_Refresh}">
+            <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" />
           </ui:Button>
         </StackPanel>
       </Grid>
@@ -215,41 +216,41 @@
                           Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                           BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel>
-                      <ItemsControl ItemsSource="{Binding Avatars}" HorizontalAlignment="Center" Focusable="False" Margin="0,2,0,6">
+                      <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                      <ProgressBar Margin="0,8,0,0" Height="4" Minimum="0" Maximum="1" Value="{Binding Fill, Mode=OneWay}" />
+                      <ItemsControl ItemsSource="{Binding Avatars}" HorizontalAlignment="Left" Focusable="False" Margin="0,10,0,0">
                         <ItemsControl.ItemsPanel>
                           <ItemsPanelTemplate>
-                            <UniformGrid Columns="3" />
+                            <StackPanel Orientation="Horizontal" />
                           </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                           <DataTemplate>
-                            <Grid Width="56" Height="56" Margin="6,4">
+                            <Grid Width="34" Height="34" Margin="0,0,4,0">
                               <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                              <Image Width="56" Height="56" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Image}">
+                              <Image Width="34" Height="34" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Image}">
                                 <Image.Clip>
-                                  <EllipseGeometry Center="28,28" RadiusX="28" RadiusY="28" />
+                                  <EllipseGeometry Center="17,17" RadiusX="17" RadiusY="17" />
                                 </Image.Clip>
                               </Image>
-                              <TextBlock Text="{Binding Text}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              <TextBlock Text="{Binding Text}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
                                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                             </Grid>
                           </DataTemplate>
                         </ItemsControl.ItemTemplate>
                       </ItemsControl>
-                      <TextBlock Text="{Binding Title}" FontSize="16" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                       <ItemsControl ItemsSource="{Binding Lines}" Focusable="False" Margin="0,6,0,0">
                         <ItemsControl.ItemTemplate>
                           <DataTemplate>
                             <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-                              <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="26" VerticalAlignment="Center"
-                                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                              <TextBlock Text="{Binding Text}" FontSize="13.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                              <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Width="22" VerticalAlignment="Center"
+                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                              <TextBlock Text="{Binding Text}" FontSize="12.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                           </DataTemplate>
                         </ItemsControl.ItemTemplate>
                       </ItemsControl>
-                      <ProgressBar Margin="0,10,0,0" Height="4" Minimum="0" Maximum="1" Value="{Binding Fill, Mode=OneWay}" />
                       <ui:Button Margin="0,10,0,0" HorizontalAlignment="Stretch" Appearance="Secondary" Focusable="False"
                                  Content="{Binding JoinText}" IsEnabled="{Binding CanJoin}" Click="JoinButton_Click" />
                     </StackPanel>

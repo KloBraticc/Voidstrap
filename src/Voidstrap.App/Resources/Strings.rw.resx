@@ -11029,4 +11029,70 @@ Gufungura RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Imenyesha rya Voidstrap rirafunze. Rifungure mu Igenamiterere kugira ngo ubone imenyesha ryo kwinjira.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Nta biganiro birahari. Hitamo inshuti utangire.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ntiyemeye ikiganiro na {0}. Reba igenamiterere ry'ubuzima bwite bw'ibiganiro bya Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Nta butumwa burahari, suhuza</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Ubutumwa ntibwashoboye koherezwa</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Shakisha ibiganiro</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Wowe: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Ubutumwa bwahishwe na Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Kwinjira kwawe muri Roblox kwarangiye. Ongera winjire.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Nta yindi seriveri yo kwinjiramo</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ahantu ho gutangirira</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Ibisubizo</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ongera mu byo ukunda</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Kura mu byo ukunda</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Imyaka {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Amezi {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Nta nshuti yawe iri kuri iyi seriveri</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Erekana umuziki wanjye kuri Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Ijwi</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elegitoroniki</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Gakondo</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ubukana bw'ijwi</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Umuziki wawe ubu ugaragara kuri Discord nka {0}. Ibikorwa byawe bya Roblox birahishwa mu gihe ibi bikora.</value>
+  </data>
 </root>

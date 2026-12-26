@@ -11030,4 +11030,70 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap bildirishnomalari o'chirilgan. Qo'shilish bildirishnomalarini olish uchun ularni Sozlamalarda yoqing.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Hali suhbatlar yo'q. Boshlash uchun do'st tanlang.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} bilan suhbatga ruxsat bermadi. Roblox suhbat maxfiyligi sozlamalarini tekshiring.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Hali xabarlar yo'q, salom bering</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Xabarni yuborib bo'lmadi</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Suhbatlarni qidirish</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Siz: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Xabar Roblox tomonidan yashirilgan</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox hisobiga kirish muddati tugadi. Qayta kiring.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Qo'shilish uchun boshqa server yo'q</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>boshlang'ich joy</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Natijalar</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Sevimlilarga qo'shish</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Sevimlilardan olib tashlash</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} yil</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} oy</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Do'stlaringizdan hech kim bu serverda emas</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Musiqamni Discord'da ko'rsatish</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektron</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassik</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ovoz balandligi</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Musiqangiz endi Discord'da {0} sifatida ko'rinadi. Bu yoqilgan paytda Roblox faolligingiz yashiriladi.</value>
+  </data>
 </root>

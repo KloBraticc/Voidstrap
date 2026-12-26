@@ -11029,4 +11029,70 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap දැනුම්දීම් අක්‍රියයි. එක්වීමේ දැනුම්දීම් ලබා ගැනීමට ඒවා සැකසීම් තුළ සක්‍රිය කරන්න.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>තවම කතාබස් නැත. ආරම්භ කිරීමට මිතුරෙකු තෝරන්න.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} සමඟ කතාබස් කිරීමට ඉඩ දුන්නේ නැත. ඔබේ Roblox කතාබස් පෞද්ගලිකත්ව සැකසුම් පරීක්ෂා කරන්න.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>තවම පණිවිඩ නැත, ආයුබෝවන් කියන්න</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>පණිවිඩය යැවිය නොහැකි විය</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>කතාබස් සොයන්න</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ඔබ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox විසින් සැඟවූ පණිවිඩය</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ඔබේ Roblox පිවිසීම කල් ඉකුත් විය. නැවත පිවිසෙන්න.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>සම්බන්ධ වීමට වෙනත් සේවාදායකයක් නැත</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ආරම්භක ස්ථානය</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ප්‍රතිඵල</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>ප්‍රියතමයන්ට එක් කරන්න</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ප්‍රියතමයන්ගෙන් ඉවත් කරන්න</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>වසර {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>මාස {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ඔබේ මිතුරන් කිසිවෙකු මෙම සේවාදායකයේ නැත</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>මගේ සංගීතය Discord හි පෙන්වන්න</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ගායනය</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ඉලෙක්ට්‍රොනික</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>සම්භාව්‍ය</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ශබ්ද තීව්‍රතාව</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>ඔබේ සංගීතය දැන් Discord හි {0} ලෙස පෙන්වයි. මෙය සක්‍රිය විට ඔබේ Roblox ක්‍රියාකාරකම් සැඟවී ඇත.</value>
+  </data>
 </root>

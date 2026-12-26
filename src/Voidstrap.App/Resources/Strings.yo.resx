@@ -11024,4 +11024,70 @@ Apeere:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Ìfitónilétí Voidstrap ti wà ní pípa. Tan wọ́n nínú Ètò láti gba ìkìlọ̀ wíwọlé.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Kò sí ìfọ̀rọ̀wérọ̀ síbẹ̀. Yan ọ̀rẹ́ kan láti bẹ̀rẹ̀.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox kò gba ìfọ̀rọ̀wérọ̀ pẹ̀lú {0}. Ṣàyẹ̀wò ètò ìpamọ́ ìfọ̀rọ̀wérọ̀ Roblox rẹ.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Kò sí ìránṣẹ́ síbẹ̀, kí i</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>A kò lè fi ìránṣẹ́ náà ránṣẹ́</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Wá ìfọ̀rọ̀wérọ̀</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ìwọ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox fi ìránṣẹ́ pamọ́</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Ìwọlé Roblox rẹ ti parí. Wọlé lẹ́ẹ̀kan síi.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Kò sí sáfà mìíràn láti darapọ̀ mọ́</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ibi ìbẹ̀rẹ̀</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Àwọn èsì</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Fi kún àwọn àyànfẹ́</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Yọ kúrò nínú àwọn àyànfẹ́</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Ọdún {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Oṣù {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Kò sí ọ̀rẹ́ rẹ kankan nínú sáfà yìí</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Fi orin mi hàn lórí Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Ohùn</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Ẹ̀lẹ́kítíróníkì</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Kílásíkà</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Agbára ohùn</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Orin rẹ ń hàn lórí Discord báyìí gẹ́gẹ́ bí {0}. A fi ìgbòkègbodò Roblox rẹ pamọ́ nígbà tí èyí bá wà ní títàn.</value>
+  </data>
 </root>

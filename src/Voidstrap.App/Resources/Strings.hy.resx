@@ -11029,4 +11029,70 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-ի ծանուցումներն անջատված են։ Միացրեք դրանք Կարգավորումներում՝ միանալու ծանուցումներ ստանալու համար։</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Դեռ զրույցներ չկան։ Ընտրեք ընկերոջ՝ սկսելու համար։</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox-ը թույլ չտվեց զրույցը {0}-ի հետ։ Ստուգեք Roblox-ի զրույցի գաղտնիության կարգավորումները։</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Դեռ հաղորդագրություններ չկան, բարևեք</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Հաղորդագրությունը չհաջողվեց ուղարկել</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Որոնել զրույցներ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Դուք՝ {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Հաղորդագրությունը թաքցվել է Roblox-ի կողմից</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Ձեր Roblox մուտքի ժամկետը լրացել է։ Մուտք գործեք նորից։</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Միանալու այլ սերվեր չկա</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>մեկնարկային վայր</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Արդյունքներ</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ավելացնել ընտրյալներին</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Հեռացնել ընտրյալներից</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} տարի</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ամիս</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Ձեր ընկերներից ոչ ոք այս սերվերում չէ</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Ցուցադրել իմ երաժշտությունը Discord-ում</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Վոկալ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Էլեկտրոնային</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Դասական</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ձայնի ուժգնություն</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Ձեր երաժշտությունն այժմ ցուցադրվում է Discord-ում որպես {0}։ Քանի դեռ սա միացված է, ձեր Roblox-ի ակտիվությունը թաքցված է։</value>
+  </data>
 </root>

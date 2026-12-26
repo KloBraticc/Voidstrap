@@ -11029,4 +11029,70 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap جا نوٽيفڪيشن بند آهن. شامل ٿيڻ جا اطلاع حاصل ڪرڻ لاءِ انهن کي سيٽنگون ۾ آن ڪريو.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>اڃا ڪا چيٽ ناهي. شروع ڪرڻ لاءِ دوست چونڊيو.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} سان چيٽ جي اجازت نه ڏني. پنهنجي Roblox چيٽ جي رازداري سيٽنگون چيڪ ڪريو.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>اڃا ڪو پيغام ناهي، سلام چئو</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>پيغام موڪلي نه سگهيو</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>چيٽ ڳوليو</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>توهان: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>پيغام Roblox لڪايو</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>توهان جو Roblox سائن ان ختم ٿي ويو. ٻيهر سائن ان ڪريو.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>شامل ٿيڻ لاءِ ٻيو سرور ناهي</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>شروعاتي جڳهه</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>نتيجا</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>پسنديده ۾ شامل ڪريو</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>پسنديده مان هٽايو</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} سال</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} مهينا</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>توهان جو ڪو به دوست هن سرور ۾ ناهي</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>منهنجي موسيقي Discord تي ڏيکاريو</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ڳائڻ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>اليڪٽرانڪ</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ڪلاسيڪل</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>آواز جي شدت</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>توهان جي موسيقي هاڻي Discord تي {0} طور ڏيکاري ٿي. جيستائين هي آن آهي توهان جي Roblox سرگرمي لڪل رهندي.</value>
+  </data>
 </root>

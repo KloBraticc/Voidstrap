@@ -11023,4 +11023,70 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Agbanyụọla ọkwa Voidstrap. Gbanye ha na Ntọala ka ị nweta ọkwa mbanye.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Enweghị mkparịta ụka ugbu a. Họrọ enyi iji bido.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ekweghị ka gị na {0} kparịta ụka. Lelee ntọala nzuzo mkparịta ụka Roblox gị.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Enweghị ozi ugbu a, kelee</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Enweghị ike iziga ozi ahụ</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Chọọ mkparịta ụka</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Gị: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox zoro ozi ahụ</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Nbanye Roblox gị agwụla. Banyekwa ọzọ.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Enweghị sava ọzọ ị ga-abanye</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ebe mmalite</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Nsonaazụ</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Tinye na ọkacha mmasị</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Wepụ na ọkacha mmasị</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Afọ {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Ọnwa {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Ọ nweghị enyi gị nọ na sava a</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Gosi egwu m na Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Olu</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Eletrọnik</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasịkal</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ike ụda</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Egwu gị na-egosi ugbu a na Discord dị ka {0}. A na-ezo ihe ị na-eme na Roblox mgbe nke a na-arụ ọrụ.</value>
+  </data>
 </root>

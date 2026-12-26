@@ -11334,4 +11334,70 @@
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>إشعارات Voidstrap متوقفة. قم بتشغيلها من الإعدادات لتلقي تنبيهات الانضمام.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>لا توجد محادثات بعد. اختر صديقًا لبدء محادثة.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>لم يسمح Roblox بمحادثة مع {0}. تحقق من إعدادات خصوصية الدردشة في Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>لا توجد رسائل بعد، ألقِ التحية</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>تعذر إرسال الرسالة</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>البحث في المحادثات</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>أنت: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>رسالة أخفاها Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>انتهت صلاحية تسجيل دخولك إلى Roblox. سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>لا يوجد خادم آخر للانضمام إليه</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>مكان البداية</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>النتائج</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>إضافة إلى المفضلة</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>إزالة من المفضلة</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} سنوات</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} أشهر</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>لا أحد من أصدقائك في هذا الخادم</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>عرض موسيقاي على Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>غنائي</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>إلكتروني</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>كلاسيكي</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>جهارة الصوت</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>تظهر موسيقاك الآن على Discord باسم {0}. يتم إخفاء نشاطك في Roblox أثناء تشغيل هذا الخيار.</value>
+  </data>
 </root>

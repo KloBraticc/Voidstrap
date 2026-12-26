@@ -11029,4 +11029,70 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ការជូនដំណឹងរបស់ Voidstrap ត្រូវបានបិទ។ បើកវានៅក្នុងការកំណត់ ដើម្បីទទួលការជូនដំណឹងពេលចូលរួម។</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>មិនទាន់មានការជជែកទេ។ ជ្រើសរើសមិត្តម្នាក់ដើម្បីចាប់ផ្តើម។</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox មិនអនុញ្ញាតឱ្យជជែកជាមួយ {0} ទេ។ ពិនិត្យការកំណត់ឯកជនភាពជជែក Roblox របស់អ្នក។</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>មិនទាន់មានសារទេ សូមនិយាយសួស្តី</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>មិនអាចផ្ញើសារបានទេ</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ស្វែងរកការជជែក</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>អ្នក៖ {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>សារត្រូវបានលាក់ដោយ Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ការចូល Roblox របស់អ្នកបានផុតកំណត់។ សូមចូលម្តងទៀត។</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>មិនមានម៉ាស៊ីនមេផ្សេងទៀតសម្រាប់ចូលរួមទេ</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>កន្លែងចាប់ផ្តើម</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>លទ្ធផល</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>បន្ថែមទៅចំណូលចិត្ត</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ដកចេញពីចំណូលចិត្ត</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ឆ្នាំ</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ខែ</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>គ្មានមិត្តភក្តិរបស់អ្នកនៅក្នុងម៉ាស៊ីនមេនេះទេ</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>បង្ហាញតន្ត្រីរបស់ខ្ញុំនៅលើ Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>សំឡេងច្រៀង</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>អេឡិចត្រូនិក</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>បុរាណ</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>កម្រិតសំឡេង</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>តន្ត្រីរបស់អ្នកឥឡូវបង្ហាញនៅលើ Discord ជា {0}។ សកម្មភាព Roblox របស់អ្នកត្រូវបានលាក់ខណៈពេលបើកវា។</value>
+  </data>
 </root>

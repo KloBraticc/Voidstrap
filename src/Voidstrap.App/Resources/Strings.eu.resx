@@ -11028,4 +11028,70 @@ RiShade gaitu?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap jakinarazpenak desaktibatuta daude. Aktibatu Ezarpenetan sarrera-abisuak jasotzeko.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Oraindik ez dago txatik. Aukeratu lagun bat hasteko.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Robloxek ez du {0} erabiltzailearekin txateatzen utzi. Egiaztatu Robloxeko txataren pribatutasuna.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Oraindik ez dago mezurik, esan kaixo</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Ezin izan da mezua bidali</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Bilatu txatak</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Zu: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Robloxek ezkutatutako mezua</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Zure Roblox saioa iraungi da. Hasi saioa berriro.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Ez dago beste zerbitzaririk sartzeko</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>hasierako lekua</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Emaitzak</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Gehitu gogokoetara</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Kendu gogokoetatik</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} urte</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} hilabete</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Zure lagunetako inor ez dago zerbitzari honetan</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Erakutsi nire musika Discorden</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Ahotsa</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronikoa</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasikoa</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ozentasuna</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Zure musika Discorden {0} gisa agertzen da orain. Zure Roblox jarduera ezkutatuta dago hau piztuta dagoen bitartean.</value>
+  </data>
 </root>

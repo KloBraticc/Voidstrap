@@ -11024,4 +11024,70 @@ Bulela RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Litsebiso tsa Voidstrap li tingoe. Li bulele ho Litlhophiso ho fumana litemoso tsa ho kena.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Ha ho lipuisano hajoale. Khetha motsoalle ho qala.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ha e a lumella puisano le {0}. Hlahloba litlhophiso tsa lekunutu tsa puisano tsa Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Ha ho melaetsa hajoale, lumelisa</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Molaetsa ha oa khona ho romeloa</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Batla lipuisano</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Uena: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Molaetsa o patiloe ke Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Ho kena ha hao ho Roblox ho felile. Kena hape.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Ha ho seva e 'ngoe eo u ka e kenang</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>sebaka sa ho qala</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Liphetho</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Eketsa ho tseo u li ratang</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Tlosa ho tseo u li ratang</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Lilemo tse {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Likhoeli tse {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Ha ho motsoalle oa hao seveng ena</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Bontša 'mino oa ka ho Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Lentsoe</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektroniki</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Khale</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Matla a molumo</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>'Mino oa hao joale o hlaha ho Discord e le {0}. Mosebetsi oa hao oa Roblox o patiloe ha sena se buletsoe.</value>
+  </data>
 </root>

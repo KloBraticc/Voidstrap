@@ -11029,4 +11029,70 @@ Virkja RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Slökkt er á tilkynningum Voidstrap. Kveiktu á þeim í Stillingum til að fá inngöngutilkynningar.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Engin spjöll enn. Veldu vin til að byrja.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox leyfði ekki spjall við {0}. Athugaðu persónuverndarstillingar spjalls í Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Engin skilaboð enn, heilsaðu</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Ekki tókst að senda skilaboðin</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Leita í spjalli</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Þú: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox faldi skilaboðin</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox innskráningin þín rann út. Skráðu þig inn aftur.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Enginn annar þjónn til að tengjast</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>upphafsstaður</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Niðurstöður</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Bæta við eftirlæti</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Fjarlægja úr eftirlæti</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ár</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} mánuðir</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Enginn vina þinna er á þessum þjóni</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Sýna tónlistina mína á Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Söngur</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Raftónlist</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassísk</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Hljóðstyrkur</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Tónlistin þín birtist nú á Discord sem {0}. Roblox virkni þín er falin á meðan þetta er á.</value>
+  </data>
 </root>

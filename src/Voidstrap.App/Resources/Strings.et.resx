@@ -11028,4 +11028,70 @@ Kas lubada RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrapi märguanded on välja lülitatud. Liitumisteadete saamiseks lülita need seadetes sisse.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Vestlusi veel pole. Alustamiseks vali sõber.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ei lubanud vestlust kasutajaga {0}. Kontrolli oma Robloxi vestluse privaatsust.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Sõnumeid veel pole, ütle tere</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Sõnumit ei saanud saata</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Otsi vestlusi</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Sina: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox peitis sõnumi</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Sinu Robloxi sisselogimine aegus. Logi uuesti sisse.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Pole teist serverit, millega liituda</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>alguskoht</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Tulemused</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Lisa lemmikutesse</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Eemalda lemmikutest</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} aastat</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} kuud</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Ükski su sõber pole selles serveris</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Näita mu muusikat Discordis</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokaal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektrooniline</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassikaline</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Valjus</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Sinu muusika kuvatakse nüüd Discordis kui {0}. Sinu Robloxi tegevus on peidetud, kuni see on sees.</value>
+  </data>
 </root>

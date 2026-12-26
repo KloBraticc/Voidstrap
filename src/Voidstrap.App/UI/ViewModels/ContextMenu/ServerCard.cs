@@ -206,9 +206,10 @@ public sealed class ServerCard : INotifyPropertyChanged
         {
             new ServerCardLine(
                 "",
-                "Joined "
+                Voidstrap.Resources.Strings.Accounts_Joined
+                    + " "
                     + entry.TimeJoined.ToString("t", CultureInfo.CurrentCulture)
-                    + (entry.TimeLeft is DateTime left ? ", left " + left.ToString("t", CultureInfo.CurrentCulture) : string.Empty)
+                    + (entry.TimeLeft is DateTime left ? " \u2192 " + left.ToString("t", CultureInfo.CurrentCulture) : string.Empty)
             ),
             new ServerCardLine("", entry.JobId.Length > 13 ? entry.JobId[..13] + "…" : entry.JobId),
         };
@@ -216,9 +217,9 @@ public sealed class ServerCard : INotifyPropertyChanged
         {
             PlaceId = entry.PlaceId,
             JobId = entry.JobId,
-            Title = string.IsNullOrWhiteSpace(entry.GameName) ? "Server" : entry.GameName,
+            Title = string.IsNullOrWhiteSpace(entry.GameName) ? Voidstrap.Resources.Strings.Ui_SessionNotify_Server : entry.GameName,
             Lines = lines,
-            JoinText = "Rejoin",
+            JoinText = Voidstrap.Resources.Strings.ContextMenu_GameHistory_Rejoin,
         };
     }
 

@@ -11028,4 +11028,70 @@ RiShade চালু করবেন?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap বিজ্ঞপ্তি বন্ধ আছে। যোগদানের সতর্কতা পেতে সেটিংসে চালু করুন।</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>এখনও কোনো চ্যাট নেই। শুরু করতে একজন বন্ধু বেছে নিন।</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} এর সাথে চ্যাটের অনুমতি দেয়নি। আপনার Roblox চ্যাট গোপনীয়তা সেটিংস দেখুন।</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>এখনও কোনো বার্তা নেই, হাই বলুন</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>বার্তাটি পাঠানো যায়নি</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>চ্যাট খুঁজুন</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>আপনি: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox বার্তাটি লুকিয়েছে</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>আপনার Roblox সাইন ইনের মেয়াদ শেষ হয়েছে। আবার সাইন ইন করুন।</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>যোগ দেওয়ার মতো অন্য কোনো সার্ভার নেই</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>শুরুর স্থান</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ফলাফল</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>পছন্দে যোগ করুন</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>পছন্দ থেকে সরান</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} বছর</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} মাস</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>আপনার কোনো বন্ধু এই সার্ভারে নেই</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Discord এ আমার সঙ্গীত দেখান</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ভোকাল</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ইলেকট্রনিক</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ক্লাসিক্যাল</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>শব্দের তীব্রতা</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>আপনার সঙ্গীত এখন Discord এ {0} হিসেবে দেখাচ্ছে। এটি চালু থাকলে আপনার Roblox কার্যকলাপ লুকানো থাকে।</value>
+  </data>
 </root>

@@ -280,26 +280,19 @@
     <Border x:Name="ProfilePanel" Grid.Row="0" Visibility="Collapsed" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
       <Grid>
         <Grid.RowDefinitions>
-          <RowDefinition Height="150" />
+          <RowDefinition Height="108" />
           <RowDefinition Height="*" />
-          <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <Border Background="Black" ClipToBounds="True">
+        <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" />
+        <Grid x:Name="ProfileBanner" Visibility="Collapsed">
           <Border>
             <Border.Background>
               <ImageBrush x:Name="ProfileBannerBrush" Stretch="UniformToFill" AlignmentY="Center" />
             </Border.Background>
           </Border>
-        </Border>
-        <Border>
-          <Border.Background>
-            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-              <GradientStop Offset="0" Color="#40000000" />
-              <GradientStop Offset="1" Color="#D0000000" />
-            </LinearGradientBrush>
-          </Border.Background>
-        </Border>
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="20,0,20,14">
+          <Border Background="#90000000" />
+        </Grid>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="20,0,20,18">
           <Grid Width="72" Height="72" Margin="0,0,14,0">
             <Ellipse Fill="{DynamicResource ControlStrongStrokeColorDisabledBrush}" />
             <Ellipse Margin="2" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
@@ -313,16 +306,20 @@
               </Image.Clip>
             </Image>
           </Grid>
-          <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,2">
+          <StackPanel VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal">
-              <TextBlock x:Name="ProfileBannerName" Text="Roblox" FontSize="20" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis" MaxWidth="460" />
+              <TextBlock x:Name="ProfileBannerName" Text="Roblox" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" MaxWidth="460" />
               <TextBlock x:Name="ProfileVerified" Text="&#xE930;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" Margin="8,3,0,0"
                          VerticalAlignment="Center" Visibility="Collapsed" Foreground="{DynamicResource AccentFillColorDefaultBrush}" ToolTip="{resources:Loc Ui_Session_Verified}" />
             </StackPanel>
-            <TextBlock x:Name="ProfileBannerHandle" Margin="0,2,0,0" FontSize="12" Foreground="#DDFFFFFF" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="ProfileBannerHandle" Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
           </StackPanel>
         </StackPanel>
-        <Grid Grid.Row="1" Margin="20,14,20,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,14,0">
+          <ui:Button Content="{resources:Loc Ui_Session_OpenProfile}" Click="OpenProfile_Click" Style="{StaticResource DockAction}" />
+          <ui:Button x:Name="CopyProfileButton" Content="{resources:Loc Ui_Session_CopyProfileLink}" Click="CopyProfile_Click" Style="{StaticResource DockAction}" />
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="20,14,20,12">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="24" />
@@ -343,10 +340,6 @@
           <TextBlock x:Name="ProfileStatus" Grid.ColumnSpan="3" FontSize="13" TextWrapping="Wrap" Visibility="Collapsed"
                      Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         </Grid>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12,8,12,12">
-          <ui:Button Content="{resources:Loc Ui_Session_OpenProfile}" Click="OpenProfile_Click" Style="{StaticResource DockAction}" />
-          <ui:Button x:Name="CopyProfileButton" Content="{resources:Loc Ui_Session_CopyProfileLink}" Click="CopyProfile_Click" Style="{StaticResource DockAction}" />
-        </StackPanel>
       </Grid>
     </Border>
     <Border x:Name="RobuxPanel" Grid.Row="0" Visibility="Collapsed" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">

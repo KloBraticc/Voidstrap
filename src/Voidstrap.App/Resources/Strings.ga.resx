@@ -11029,4 +11029,70 @@ Cumasaigh RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Tá fógraí Voidstrap múchta. Cas air iad sna Socruithe chun foláirimh isteach a fháil.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Níl aon chomhrá ann fós. Roghnaigh cara chun ceann a thosú.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Níor cheadaigh Roblox comhrá le {0}. Seiceáil do shocruithe príobháideachais comhrá ar Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Níl aon teachtaireacht ann fós, abair haigh</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Níorbh fhéidir an teachtaireacht a sheoladh</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Cuardaigh comhráite</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Tusa: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Teachtaireacht i bhfolach ag Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Chuaigh do shíniú isteach Roblox in éag. Sínigh isteach arís.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Níl aon fhreastalaí eile le dul isteach ann</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>áit tosaigh</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Torthaí</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Cuir le ceanáin</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Bain de cheanáin</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} bliain</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} mí</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Níl aon duine de do chairde ar an bhfreastalaí seo</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Taispeáin mo cheol ar Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Guth</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Leictreonach</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Clasaiceach</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Treise fuaime</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Tá do cheol le feiceáil ar Discord anois mar {0}. Tá do ghníomhaíocht Roblox i bhfolach fad is atá sé seo ar siúl.</value>
+  </data>
 </root>

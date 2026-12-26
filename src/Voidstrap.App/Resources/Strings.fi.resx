@@ -11334,4 +11334,70 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrapin ilmoitukset ovat pois päältä. Ota ne käyttöön asetuksissa, jotta saat liittymisilmoitukset.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Ei vielä keskusteluja. Aloita valitsemalla kaveri.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ei sallinut keskustelua käyttäjän {0} kanssa. Tarkista Robloxin keskustelun yksityisyysasetukset.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Ei vielä viestejä, sano hei</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Viestiä ei voitu lähettää</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Hae keskusteluja</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Sinä: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox piilotti viestin</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox-kirjautumisesi vanhentui. Kirjaudu uudelleen.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Ei ole muuta palvelinta, johon liittyä</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>aloituspaikka</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Tulokset</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Lisää suosikkeihin</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Poista suosikeista</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} vuotta</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} kuukautta</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Kukaan kavereistasi ei ole tällä palvelimella</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Näytä musiikkini Discordissa</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Laulu</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektroninen</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassinen</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Äänekkyys</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Musiikkisi näkyy nyt Discordissa nimellä {0}. Roblox-toimintasi on piilotettu, kun tämä on päällä.</value>
+  </data>
 </root>

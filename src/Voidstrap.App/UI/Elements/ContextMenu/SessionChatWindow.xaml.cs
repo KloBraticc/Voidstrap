@@ -106,7 +106,7 @@ public partial class SessionChatWindow : Window
         {
             App.Logger.WriteLine("SessionChatWindow", "Chat could not be opened: " + ex.Message);
             if (!_closed)
-                ShowListStatus("Chat could not be opened");
+                ShowListStatus(Voidstrap.Resources.Strings.Ui_Friends_Failed);
         }
     }
 
@@ -168,7 +168,7 @@ public partial class SessionChatWindow : Window
             }
             else if (_conversations.Count == 0 && _active == null)
             {
-                ChatStatus.Text = "No chats yet, pick a friend in the Friends tab to start one";
+                ChatStatus.Text = Voidstrap.Resources.Strings.Ui_Chat_Empty;
             }
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
@@ -176,7 +176,7 @@ public partial class SessionChatWindow : Window
         {
             App.Logger.WriteLine("SessionChatWindow", "Chats could not be loaded: " + ex.Message);
             if (!_closed && _conversations.Count == 0)
-                ShowListStatus("Chats could not be loaded");
+                ShowListStatus(Voidstrap.Resources.Strings.Ui_Friends_Failed);
         }
         finally
         {
@@ -191,7 +191,7 @@ public partial class SessionChatWindow : Window
             RenderList(true);
             return;
         }
-        ShowListStatus("Loading friends");
+        ShowListStatus(Voidstrap.Resources.Strings.Ui_Misc2_Loading);
         ConversationList.ItemsSource = null;
         _listSignature = string.Empty;
         try
@@ -214,7 +214,7 @@ public partial class SessionChatWindow : Window
         {
             App.Logger.WriteLine("SessionChatWindow", "Friends could not be loaded: " + ex.Message);
             if (!_closed)
-                ShowListStatus("Friends could not be loaded");
+                ShowListStatus(Voidstrap.Resources.Strings.Ui_Friends_Failed);
         }
     }
 
@@ -246,9 +246,8 @@ public partial class SessionChatWindow : Window
         FindScrollViewer(ConversationList)?.ScrollToVerticalOffset(offset);
         ShowListStatus(
             items.Count > 0 ? string.Empty
-            : _showFriends ? "No friends found"
-            : filter.Length > 0 ? "No chats match"
-            : "No chats yet, start one from Friends"
+            : _showFriends || filter.Length > 0 ? Voidstrap.Resources.Strings.Ui_Main_NoResults
+            : Voidstrap.Resources.Strings.Ui_Chat_Empty
         );
     }
 
@@ -274,7 +273,7 @@ public partial class SessionChatWindow : Window
                     await OpenConversationAsync(item.Conversation);
                 return;
             }
-            ChatStatus.Text = "Opening chat with " + item.Title;
+            ChatStatus.Text = string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Mcp_Activity_Opening, item.Title);
             RobloxChatResult<RobloxConversation> opened = await RobloxChat.OpenDirectAsync(item.UserId, _lifetimeToken);
             if (_closed)
                 return;
@@ -282,9 +281,7 @@ public partial class SessionChatWindow : Window
             {
                 ChatStatus.Text =
                     opened.Status == RobloxChatStatus.Unavailable
-                        ? "Roblox did not allow a chat with "
-                            + item.Title
-                            + ", check that you are friends and that chat is on in your Roblox privacy settings"
+                        ? string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Chat_NotAllowed, item.Title)
                         : Describe(opened.Status);
                 return;
             }
@@ -297,7 +294,7 @@ public partial class SessionChatWindow : Window
         {
             App.Logger.WriteLine("SessionChatWindow", "The chat could not be opened: " + ex.Message);
             if (!_closed)
-                ChatStatus.Text = "The chat could not be opened";
+                ChatStatus.Text = Voidstrap.Resources.Strings.Ui_Friends_Failed;
         }
     }
 
@@ -309,8 +306,9 @@ public partial class SessionChatWindow : Window
         _messageIds.Clear();
         _olderCursor = null;
         HeaderTitle.Text = TitleOf(conversation);
+        HeaderAvatarBack.Visibility = Visibility.Visible;
         DynamicRenderSystem.SetLazyImageSource(HeaderAvatar, AvatarFor(OtherParticipant(conversation)));
-        ChatStatus.Text = "Loading messages";
+        ChatStatus.Text = Voidstrap.Resources.Strings.Ui_Misc2_Loading;
         InputBox.IsEnabled = true;
         SendButton.IsEnabled = true;
         ClearUnread(conversation.Id);
@@ -323,13 +321,13 @@ public partial class SessionChatWindow : Window
             {
                 ChatStatus.Text =
                     result.Status == RobloxChatStatus.Unavailable
-                        ? "Messages could not be loaded, trying again shortly"
+                        ? Voidstrap.Resources.Strings.Ui_Friends_Failed
                         : Describe(result.Status);
                 return;
             }
             _olderCursor = result.Cursor;
             AppendMessages(result.Value, true);
-            ChatStatus.Text = _messages.Count == 0 ? "No messages yet, say hi" : string.Empty;
+            ChatStatus.Text = _messages.Count == 0 ? Voidstrap.Resources.Strings.Ui_Chat_NoMessages : string.Empty;
             InputBox.Focus();
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
@@ -337,7 +335,7 @@ public partial class SessionChatWindow : Window
         {
             App.Logger.WriteLine("SessionChatWindow", "Messages could not be loaded: " + ex.Message);
             if (!_closed && generation == _messageGeneration)
-                ChatStatus.Text = "Messages could not be loaded, trying again shortly";
+                ChatStatus.Text = Voidstrap.Resources.Strings.Ui_Friends_Failed;
         }
     }
 
@@ -505,7 +503,7 @@ public partial class SessionChatWindow : Window
                     _olderCursor ??= result.Cursor;
                     AppendMessages(result.Value, false);
                     if (_messages.Count == 0)
-                        ChatStatus.Text = "No messages yet, say hi";
+                        ChatStatus.Text = Voidstrap.Resources.Strings.Ui_Chat_NoMessages;
                 }
                 else if (result.Status == RobloxChatStatus.RateLimited)
                 {
@@ -558,7 +556,7 @@ public partial class SessionChatWindow : Window
                 if (InputBox.Text.Length == 0)
                     InputBox.Text = text;
                 ChatStatus.Text =
-                    result.Status == RobloxChatStatus.Unavailable ? "Roblox did not accept that message" : Describe(result.Status);
+                    result.Status == RobloxChatStatus.Unavailable ? Voidstrap.Resources.Strings.Ui_Chat_SendFailed : Describe(result.Status);
                 return;
             }
             if (result.Value is { } sent && _active?.Id == active.Id)
@@ -589,7 +587,7 @@ public partial class SessionChatWindow : Window
                 RemoveEcho(echo);
                 if (InputBox.Text.Length == 0)
                     InputBox.Text = text;
-                ChatStatus.Text = "The message could not be sent";
+                ChatStatus.Text = Voidstrap.Resources.Strings.Ui_Chat_SendFailed;
             }
         }
         finally
@@ -710,7 +708,7 @@ public partial class SessionChatWindow : Window
             return;
         _showFriends = friends;
         FriendsTab.IsChecked = friends;
-        FilterBox.PlaceholderText = friends ? "Search friends" : "Search chats";
+        FilterBox.PlaceholderText = friends ? Voidstrap.Resources.Strings.Ui_Friends_Search : Voidstrap.Resources.Strings.Ui_Chat_Search;
         RenderList(true);
     }
 
@@ -758,15 +756,15 @@ public partial class SessionChatWindow : Window
         if (!string.IsNullOrWhiteSpace(conversation.Name))
             return conversation.Name;
         List<string> names = conversation.ParticipantIds.Where(id => id != _selfId).Select(SenderName).Take(4).ToList();
-        return names.Count == 0 ? "Chat" : string.Join(", ", names);
+        return names.Count == 0 ? Voidstrap.Resources.Strings.Ui_Misc2_Chat : string.Join(", ", names);
     }
 
     private string PreviewOf(RobloxConversation conversation)
     {
         if (conversation.LastMessage is not { } last)
             return string.Empty;
-        string prefix = last.SenderId == _selfId ? "You: " : string.Empty;
-        return prefix + last.Content.ReplaceLineEndings(" ");
+        string content = last.Content.ReplaceLineEndings(" ");
+        return last.SenderId == _selfId ? string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Chat_You, content) : content;
     }
 
     private static string SenderName(long userId) =>
@@ -775,10 +773,10 @@ public partial class SessionChatWindow : Window
     private static string Describe(RobloxChatStatus status) =>
         status switch
         {
-            RobloxChatStatus.NotSignedIn => "Sign in to Roblox in Voidstrap to use chat",
-            RobloxChatStatus.SignInExpired => "Your Roblox sign in expired, sign in again in Voidstrap",
-            RobloxChatStatus.RateLimited => "Roblox is rate limiting chat, try again in a moment",
-            _ => "Roblox chat is unavailable right now",
+            RobloxChatStatus.NotSignedIn => Voidstrap.Resources.Strings.Accounts_SignIn_Title,
+            RobloxChatStatus.SignInExpired => Voidstrap.Resources.Strings.Ui_Session_SignInExpired,
+            RobloxChatStatus.RateLimited => Voidstrap.Resources.Strings.Ui_Mods_StudioPlugins_RateLimited,
+            _ => Voidstrap.Resources.Strings.Ui_Friends_Failed,
         };
 
     private void OnClosed(object? sender, EventArgs e)
@@ -839,7 +837,7 @@ public sealed class ChatMessageItem
     public ChatMessageItem(RobloxChatMessage message, bool mine, string sender)
         : this(
             message.Id.Length > 0 ? message.Id : "anon-" + Guid.NewGuid().ToString("N"),
-            message.Moderated && message.Content.Length == 0 ? "Message hidden by Roblox" : message.Content,
+            message.Moderated && message.Content.Length == 0 ? Voidstrap.Resources.Strings.Ui_Chat_Hidden : message.Content,
             mine,
             message.Moderated,
             message.CreatedUtc,
@@ -859,7 +857,7 @@ public sealed class ChatMessageItem
         Animate = echo || (!mine && DateTimeOffset.UtcNow - created < TimeSpan.FromSeconds(20));
         string time = created.ToLocalTime().ToString("t", CultureInfo.CurrentCulture);
         Header =
-            echo ? "Sending"
+            echo ? "..."
             : mine ? time
             : sender + "  " + time;
     }

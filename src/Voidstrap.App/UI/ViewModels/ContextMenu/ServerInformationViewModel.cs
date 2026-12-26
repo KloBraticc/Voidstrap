@@ -49,7 +49,7 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
 
     private IReadOnlyList<ServerFriend> _friends = [];
 
-    private string _friendsHeader = "Friends in this server";
+    private string _friendsHeader = Strings.Ui_Session_FriendsInThisServer;
 
     private string _friendsStatus = string.Empty;
 
@@ -345,8 +345,8 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
     {
         _lastFriendsFetch = DateTime.MinValue;
         Friends = [];
-        FriendsHeader = "Friends in this server";
-        FriendsStatus = "Checking your friends";
+        FriendsHeader = Strings.Ui_Session_FriendsInThisServer;
+        FriendsStatus = Strings.Ui_Session_LookingForFriends;
         FriendsVisibility = Visibility.Visible;
         PlayerCount = Strings.Common_Loading;
         PlayerCountHint = string.Empty;
@@ -697,8 +697,8 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
             if (data.UserId <= 0)
             {
                 Friends = [];
-                FriendsHeader = "Friends in this server";
-                FriendsStatus = "Waiting for Roblox to report your account";
+                FriendsHeader = Strings.Ui_Session_FriendsInThisServer;
+                FriendsStatus = Strings.Common_Loading;
                 _lastFriendsFetch = DateTime.UtcNow - TimeSpan.FromSeconds(20.0);
                 return;
             }
@@ -713,33 +713,33 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
             {
                 case FriendsInServerStatus.NotSignedIn:
                     Friends = [];
-                    FriendsHeader = "Friends in this server";
-                    FriendsStatus = "Sign in to your Roblox account in Voidstrap to see which friends are here.";
+                    FriendsHeader = Strings.Ui_Session_FriendsInThisServer;
+                    FriendsStatus = Strings.Ui_Friends_SignIn;
                     break;
                 case FriendsInServerStatus.SignInExpired:
                     Friends = [];
-                    FriendsHeader = "Friends in this server";
-                    FriendsStatus = "Your saved Roblox sign in has expired. Sign in again in Voidstrap to see which friends are here.";
+                    FriendsHeader = Strings.Ui_Session_FriendsInThisServer;
+                    FriendsStatus = Strings.Ui_Session_SignInExpired;
                     break;
                 case FriendsInServerStatus.NoFriends:
                     Friends = [];
-                    FriendsHeader = "Friends in this server";
-                    FriendsStatus = "Your Roblox account has no friends to look for yet.";
+                    FriendsHeader = Strings.Ui_Session_FriendsInThisServer;
+                    FriendsStatus = Strings.Ui_Friends_NoFriends;
                     break;
                 case FriendsInServerStatus.Unavailable:
                     if (_friends.Count == 0)
                     {
-                        FriendsHeader = "Friends in this server";
-                        FriendsStatus = "Roblox did not answer, checking again shortly.";
+                        FriendsHeader = Strings.Ui_Session_FriendsInThisServer;
+                        FriendsStatus = Strings.Ui_Friends_Failed;
                     }
                     _lastFriendsFetch = DateTime.UtcNow - TimeSpan.FromSeconds(10.0);
                     break;
                 default:
                     Friends = result.Friends;
                     FriendsHeader =
-                        result.Friends.Count > 0 ? $"Friends in this server ({result.Friends.Count})" : "Friends in this server";
+                        result.Friends.Count > 0 ? $"{Strings.Ui_Session_FriendsInThisServer} ({result.Friends.Count})" : Strings.Ui_Session_FriendsInThisServer;
                     FriendsStatus =
-                        result.Friends.Count > 0 ? string.Empty : $"None of your {result.FriendCount:N0} friends are in this server.";
+                        result.Friends.Count > 0 ? string.Empty : Strings.Ui_Session_NoFriendsHere;
                     break;
             }
         }
@@ -749,7 +749,7 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
             App.Logger.WriteLine("ServerInformationViewModel", "Friends in this server could not be refreshed: " + ex.Message);
             if (_friends.Count == 0)
             {
-                FriendsStatus = "Roblox did not answer, checking again shortly.";
+                FriendsStatus = Strings.Ui_Friends_Failed;
             }
         }
         finally
@@ -769,11 +769,12 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
                 return;
             }
             string? text = await _activityWatcher.Data.QueryServerLocation(cancellationToken);
-            ServerLocation = ((!string.IsNullOrWhiteSpace(text)) ? text : "Location not available");
+            ServerLocation = ((!string.IsNullOrWhiteSpace(text)) ? text : Strings.Common_NotAvailable);
         }
         catch (Exception ex)
         {
-            ServerLocation = "Error fetching location: " + ex.Message;
+            App.Logger.WriteLine("ServerInformationViewModel", "The server location could not be loaded: " + ex.Message);
+            ServerLocation = Strings.Common_NotAvailable;
         }
     }
 
@@ -785,12 +786,7 @@ public class ServerInformationViewModel : NotifyPropertyChangedViewModel, IDispo
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
-                "Error copying instance ID: " + ex.Message,
-                "Clipboard Error",
-                MessageBoxButton.OK,
-                MessageBoxImage.Exclamation
-            );
+            App.Logger.WriteLine("ServerInformationViewModel", "The instance ID could not be copied: " + ex.Message);
         }
     }
 

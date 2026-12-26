@@ -338,7 +338,7 @@ public partial class SessionDock
         };
         caption.Children.Add(captionText);
         BindDeckText(captionText, TextBlock.TextProperty,
-            featured ? nameof(Strings.Ui_Misc2_NowPlaying) : nameof(Strings.ContextMenu_GameBrowser_Continue));
+            featured ? nameof(Strings.Ui_Profile_CurrentlyPlaying) : nameof(Strings.ContextMenu_GameBrowser_Continue));
         labels.Children.Add(caption);
         TextBlock title = new()
         {
