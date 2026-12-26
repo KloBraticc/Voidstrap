@@ -392,37 +392,39 @@ fn get(url: &str, cookie: Option<&str>, timeout: i64) -> Option<String> {
     (r.code == 200).then_some(r.body)
 }
 
-fn geo_from(url: &str, timeout: i64) -> Option<Geo> {
-    let parsed = (|| {
-        let o: Value = serde_json::from_str(&get(url, None, timeout)?).ok().filter(Value::is_object)?;
-        let mut g = Geo::default();
-        if o.get("loc").is_some() {
-            let loc = java::opt_str(&o, "loc", "");
-            let p: Vec<&str> = loc.split(',').collect();
-            if p.len() != 2 {
-                return None;
-            }
-            g.lat = crate::flags::java_double(p[0])?;
-            g.lon = crate::flags::java_double(p[1])?;
-            g.country = java::opt_str(&o, "country", "");
-        } else {
-            if o.get("success").is_some() && !java::opt_bool(&o, "success", false) {
-                return None;
-            }
-            if java::opt_bool(&o, "error", false) {
-                return None;
-            }
-            if o.get("latitude").is_none() || o.get("longitude").is_none() {
-                return None;
-            }
-            g.lat = opt_f64(&o, "latitude", f64::NAN);
-            g.lon = opt_f64(&o, "longitude", f64::NAN);
-            g.country = if o.get("country_code").is_some() { java::opt_str(&o, "country_code", "") } else { java::opt_str(&o, "country", "") };
+fn parse_geo_body(body: &str) -> Option<Geo> {
+    let o: Value = serde_json::from_str(body).ok().filter(Value::is_object)?;
+    let mut g = Geo::default();
+    if o.get("loc").is_some() {
+        let loc = java::opt_str(&o, "loc", "");
+        let p: Vec<&str> = loc.split(',').collect();
+        if p.len() != 2 {
+            return None;
         }
-        g.city = java::opt_str(&o, "city", "");
-        g.region = java::opt_str(&o, "region", "");
-        Some(g)
-    })();
+        g.lat = crate::flags::java_double(p[0])?;
+        g.lon = crate::flags::java_double(p[1])?;
+        g.country = java::opt_str(&o, "country", "");
+    } else {
+        if o.get("success").is_some() && !java::opt_bool(&o, "success", false) {
+            return None;
+        }
+        if java::opt_bool(&o, "error", false) || o.get("error").is_some_and(Value::is_object) {
+            return None;
+        }
+        if o.get("latitude").is_none() || o.get("longitude").is_none() {
+            return None;
+        }
+        g.lat = opt_f64(&o, "latitude", f64::NAN);
+        g.lon = opt_f64(&o, "longitude", f64::NAN);
+        g.country = if o.get("country_code").is_some() { java::opt_str(&o, "country_code", "") } else { java::opt_str(&o, "country", "") };
+    }
+    g.city = if o.get("city_name").is_some() { java::opt_str(&o, "city_name", "") } else { java::opt_str(&o, "city", "") };
+    g.region = if o.get("region_name").is_some() { java::opt_str(&o, "region_name", "") } else { java::opt_str(&o, "region", "") };
+    Some(g)
+}
+
+fn geo_from(url: &str, timeout: i64) -> Option<Geo> {
+    let parsed = get(url, None, timeout).and_then(|body| parse_geo_body(&body));
     if parsed.is_none() {
         net::warn(TAG, &format!("Location provider failed: {url}"));
     }
@@ -430,8 +432,14 @@ fn geo_from(url: &str, timeout: i64) -> Option<Geo> {
 }
 
 fn first_geo() -> Option<Geo> {
+    let providers = [
+        "https://ipinfo.io/json",
+        "https://ipwho.is/",
+        "https://ipapi.co/json/",
+        "https://api.ip2location.io/",
+    ];
     let (tx, rx) = mpsc::channel();
-    for url in ["https://ipinfo.io/json", "https://ipwho.is/", "https://ipapi.co/json/"] {
+    for url in providers {
         let tx = tx.clone();
         std::thread::spawn(move || {
             let _ = tx.send(geo_from(url, 8000));
@@ -439,7 +447,7 @@ fn first_geo() -> Option<Geo> {
     }
     drop(tx);
     let end = java::now_ms() + 9000;
-    for _ in 0..3 {
+    for _ in 0..providers.len() {
         let left = end - java::now_ms();
         if left <= 0 {
             break;
@@ -502,7 +510,7 @@ pub fn lookup(ip: &str, deadline: i64) -> Option<Datacenter> {
     }
     let result = (|| {
         let mut g = None;
-        for url in [format!("https://ipinfo.io/{ip}/json"), format!("https://ipwho.is/{ip}"), format!("https://ipapi.co/{ip}/json/")] {
+        for url in [format!("https://ipinfo.io/{ip}/json"), format!("https://ipwho.is/{ip}"), format!("https://ipapi.co/{ip}/json/"), format!("https://api.ip2location.io/?ip={ip}")] {
             let timeout = IP_LOOKUP_TIMEOUT_MS.min(deadline - java::now_ms());
             if timeout < 500 {
                 break;
@@ -1092,4 +1100,27 @@ pub fn pick(place_id: i64, exclude: &HashSet<String>, s: &Settings) -> Picked {
     report(&format!("Picked {}, about {}ms, {players}", winner.dc.city, winner.estimated_ping));
     out.candidate = Some(winner);
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_ip2location_response() {
+        let body = r#"{"ip":"8.8.8.8","country_code":"US","country_name":"United States of America","region_name":"California","city_name":"Mountain View","latitude":37.38605,"longitude":-122.08385,"zip_code":"94043","time_zone":"-08:00","asn":"15169","as":"Google LLC","is_proxy":false}"#;
+        let geo = parse_geo_body(body).expect("valid ip2location response");
+        assert!((geo.lat - 37.38605).abs() < 1e-6);
+        assert!((geo.lon + 122.08385).abs() < 1e-6);
+        assert_eq!(geo.country, "US");
+        assert_eq!(geo.region, "California");
+        assert_eq!(geo.city, "Mountain View");
+        assert!(valid(geo.lat, geo.lon));
+    }
+
+    #[test]
+    fn rejects_ip2location_error_object() {
+        let body = r#"{"error":{"error_code":10001,"error_message":"Invalid IP address."}}"#;
+        assert!(parse_geo_body(body).is_none());
+    }
 }
