@@ -32,7 +32,7 @@ internal static class LinuxAppearancePortal
 
 	private static readonly ObjectPath PortalPath = new("/org/freedesktop/portal/desktop");
 
-	private static readonly TimeSpan ReadTimeout = TimeSpan.FromSeconds(2);
+	private static readonly TimeSpan ReadTimeout = TimeSpan.FromMilliseconds(600);
 
 	private static readonly object WatchGate = new();
 
@@ -41,6 +41,8 @@ internal static class LinuxAppearancePortal
 	private static IDisposable? _watch;
 
 	private static bool _watching;
+
+	private static volatile Action<Color>? _changed;
 
 	public static Color? ReadAccent()
 	{
@@ -52,7 +54,7 @@ internal static class LinuxAppearancePortal
 			Task<Color?> read = Task.Run(() => ReadAccentAsync(address));
 			if (read.Wait(ReadTimeout))
 				return read.Result;
-			_ = read.ContinueWith(static task => _ = task.Exception, TaskContinuationOptions.OnlyOnFaulted);
+			_ = read.ContinueWith(ApplyLateAnswer, TaskScheduler.Default);
 			App.Logger?.WriteLine(LogIdent, "The desktop portal did not answer the accent request in time");
 		}
 		catch (Exception ex)
@@ -72,8 +74,18 @@ internal static class LinuxAppearancePortal
 			if (_watching)
 				return;
 			_watching = true;
+			_changed = changed;
 		}
 		_ = WatchAsync(address, changed);
+	}
+
+	// The window does not wait for a desktop that is still busy, such as right after signing in
+	private static void ApplyLateAnswer(Task<Color?> read)
+	{
+		if (read.IsCompletedSuccessfully && read.Result is { } color)
+			_changed?.Invoke(color);
+		else
+			_ = read.Exception;
 	}
 
 	public static void StopWatching()
@@ -85,6 +97,7 @@ internal static class LinuxAppearancePortal
 			_watchConnection?.Dispose();
 			_watchConnection = null;
 			_watching = false;
+			_changed = null;
 		}
 	}
 
