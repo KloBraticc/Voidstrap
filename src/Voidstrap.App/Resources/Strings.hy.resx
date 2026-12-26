@@ -10898,7 +10898,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Պատկերը սեղմելիս</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Արձագանքել խաղի ձայներին</value>
+    <value>Spotify-ի ավտոմատ ձայնի ուժգնություն</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Փոխում է Spotify-ի ձայնը, երբ Roblox-ը բարձրանում է, և վերականգնում է այն, երբ խաղը հանդարտվում է։</value>

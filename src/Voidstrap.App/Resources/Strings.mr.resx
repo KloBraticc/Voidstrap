@@ -10898,7 +10898,7 @@ RiShade सुरू करायचे?</value>
     <value>दाबल्यावर प्रतिमा</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>गेमच्या आवाजाला प्रतिसाद द्या</value>
+    <value>स्वयंचलित Spotify आवाज</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox चा आवाज मोठा झाल्यावर Spotify चा आवाज बदलतो आणि गेम शांत झाल्यावर तो पूर्ववत करतो.</value>

@@ -10897,7 +10897,7 @@ RiShade açylsynmy?</value>
     <value>Basylandaky surat</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Oýun seslerine jogap ber</value>
+    <value>Spotify awtomatik ses derejesi</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox sesi güýçlenende Spotify sesini üýtgedýär we oýun ýuwaşanda ony yzyna gaýtarýar.</value>

@@ -10897,7 +10897,7 @@ RiShade ကို ဖွင့်မလား?</value>
     <value>နှိပ်ချိန်ပုံ</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>ဂိမ်းအသံများကို တုံ့ပြန်ရန်</value>
+    <value>အလိုအလျောက် Spotify အသံအတိုးအကျယ်</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox အသံကျယ်လာသောအခါ Spotify အသံအတိုးအကျယ်ကို ပြောင်းပြီး ဂိမ်းငြိမ်သွားသောအခါ ပြန်ထားပေးသည်။</value>

@@ -10898,7 +10898,7 @@ Activar RiShade?</value>
     <value>Imaxe ao premer</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reaccionar aos sons do xogo</value>
+    <value>Volume automático de Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Cambia o volume de Spotify cando Roblox soa forte e restáurao cando o xogo se calma.</value>

@@ -10897,7 +10897,7 @@ Aktiveer RiShade?</value>
     <value>Prent wanneer gedruk</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reageer op speletjieklanke</value>
+    <value>Outomatiese Spotify-volume</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Verander die Spotify-volume wanneer Roblox hard raak en stel dit terug wanneer die speletjie bedaar.</value>

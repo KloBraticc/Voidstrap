@@ -10897,7 +10897,7 @@ RiShade ይንቃ?</value>
     <value>ሲጫን ምስል</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>ለጨዋታ ድምፆች ምላሽ ስጥ</value>
+    <value>ራስ-ሰር የSpotify ድምፅ መጠን</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox ሲጮህ የSpotify ድምፅ መጠንን ይቀይራል፣ ጨዋታው ሲረጋጋ ደግሞ ይመልሰዋል።</value>

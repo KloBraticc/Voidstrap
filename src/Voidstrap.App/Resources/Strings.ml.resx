@@ -10898,7 +10898,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>അമർത്തുമ്പോഴുള്ള ചിത്രം</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>ഗെയിം ശബ്ദങ്ങളോട് പ്രതികരിക്കുക</value>
+    <value>സ്വയമേവയുള്ള Spotify വോളിയം</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox ഉച്ചത്തിലാകുമ്പോൾ Spotify യുടെ ശബ്ദം മാറ്റുകയും ഗെയിം ശാന്തമാകുമ്പോൾ പഴയപടിയാക്കുകയും ചെയ്യുന്നു.</value>

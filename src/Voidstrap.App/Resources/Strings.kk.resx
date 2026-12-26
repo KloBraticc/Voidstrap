@@ -10900,7 +10900,7 @@ RiShade қосылсын ба?</value>
     <value>Басқандағы сурет</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Ойын дыбыстарына жауап беру</value>
+    <value>Spotify автоматты дыбыс деңгейі</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox дыбысы күшейгенде Spotify дыбыс деңгейін өзгертеді, ойын тынышталғанда оны қайтарады.</value>

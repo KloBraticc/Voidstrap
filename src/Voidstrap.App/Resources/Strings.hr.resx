@@ -11204,7 +11204,7 @@ Omogućiti RiShade?</value>
     <value>Slika pri pritisku</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reagiraj na zvukove igre</value>
+    <value>Automatska glasnoća Spotifyja</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Mijenja glasnoću Spotifyja kad Roblox postane glasan i vraća je kad se igra smiri.</value>

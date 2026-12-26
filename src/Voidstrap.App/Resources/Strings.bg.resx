@@ -11203,7 +11203,7 @@ Voidstrap блокира програми, други папки и Вашия �
     <value>Изображение при натискане</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Реагиране на звуците в играта</value>
+    <value>Автоматична сила на звука на Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Променя силата на звука на Spotify, когато Roblox стане шумен, и я връща, когато играта утихне.</value>

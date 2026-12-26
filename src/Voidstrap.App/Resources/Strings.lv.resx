@@ -10898,7 +10898,7 @@ Iespējot RiShade?</value>
     <value>Attēls nospiežot</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reaģēt uz spēles skaņām</value>
+    <value>Automātisks Spotify skaļums</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Maina Spotify skaļumu, kad Roblox kļūst skaļš, un atjauno to, kad spēle norimst.</value>

@@ -11204,7 +11204,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>눌렀을 때 이미지</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>게임 소리에 반응</value>
+    <value>Spotify 자동 음량 조절</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox 소리가 커지면 Spotify 음량을 바꾸고 게임이 잠잠해지면 되돌립니다.</value>

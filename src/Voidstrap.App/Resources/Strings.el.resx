@@ -10897,7 +10897,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Εικόνα στο πάτημα</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Αντίδραση στους ήχους του παιχνιδιού</value>
+    <value>Αυτόματη ένταση Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Αλλάζει την ένταση του Spotify όταν το Roblox δυναμώνει και την επαναφέρει όταν το παιχνίδι ηρεμεί.</value>

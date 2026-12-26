@@ -10898,7 +10898,7 @@ RiShade فعال ڪجي؟</value>
     <value>دٻائڻ تي تصوير</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>راند جي آوازن تي ردعمل ڏيو</value>
+    <value>Spotify جو خودڪار آواز</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>جڏهن Roblox جو آواز وڌي ته Spotify جو آواز تبديل ڪري ٿو ۽ راند سانتي ٿيڻ تي واپس ڪري ٿو.</value>

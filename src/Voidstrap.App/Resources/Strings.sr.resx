@@ -10900,7 +10900,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Слика при притиску</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Реагуј на звукове игре</value>
+    <value>Аутоматска јачина звука за Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Мења јачину звука у Spotify када Roblox постане гласан и враћа је када се игра смири.</value>

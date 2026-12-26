@@ -10898,7 +10898,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਦਬਾਉਣ ਤੇ ਚਿੱਤਰ</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>ਗੇਮ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੇ ਪ੍ਰਤੀਕਿਰਿਆ ਦਿਓ</value>
+    <value>ਆਟੋਮੈਟਿਕ Spotify ਅਵਾਜ਼</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox ਦੀ ਆਵਾਜ਼ ਉੱਚੀ ਹੋਣ ਤੇ Spotify ਦੀ ਆਵਾਜ਼ ਬਦਲਦਾ ਹੈ ਅਤੇ ਗੇਮ ਸ਼ਾਂਤ ਹੋਣ ਤੇ ਵਾਪਸ ਕਰ ਦਿੰਦਾ ਹੈ।</value>

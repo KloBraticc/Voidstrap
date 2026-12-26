@@ -10892,7 +10892,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>תמונה בלחיצה</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>תגובה לצלילי המשחק</value>
+    <value>עוצמת קול אוטומטית של Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>משנה את עוצמת הקול של Spotify כש-Roblox נעשה רועש ומחזיר אותה כשהמשחק נרגע.</value>

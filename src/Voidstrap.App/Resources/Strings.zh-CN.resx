@@ -11203,7 +11203,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>按下时的图片</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>响应游戏声音</value>
+    <value>Spotify 自动音量</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox 声音变大时调整 Spotify 音量，游戏安静下来后再恢复。</value>

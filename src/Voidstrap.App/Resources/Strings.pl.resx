@@ -11204,7 +11204,7 @@ Włączyć RiShade?</value>
     <value>Obraz po naciśnięciu</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reaguj na dźwięki gry</value>
+    <value>Automatyczna głośność Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Zmienia głośność Spotify, gdy Roblox robi się głośny, i przywraca ją, gdy gra się uspokaja.</value>

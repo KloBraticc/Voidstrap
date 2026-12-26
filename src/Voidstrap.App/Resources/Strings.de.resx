@@ -11202,7 +11202,7 @@ RiShade aktivieren?</value>
     <value>Bild beim Drücken</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Auf Spielgeräusche reagieren</value>
+    <value>Automatische Spotify-Lautstärke</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Ändert die Spotify-Lautstärke, wenn Roblox laut wird, und stellt sie wieder her, wenn das Spiel ruhiger wird.</value>

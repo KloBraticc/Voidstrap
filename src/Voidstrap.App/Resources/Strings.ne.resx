@@ -10898,7 +10898,7 @@ RiShade सक्षम गर्ने?</value>
     <value>थिच्दा छवि</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>गेमको आवाजमा प्रतिक्रिया दिनुहोस्</value>
+    <value>स्वचालित Spotify भोल्युम</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox को आवाज चर्को हुँदा Spotify को भोल्युम बदल्छ र गेम शान्त हुँदा फिर्ता गर्छ।</value>

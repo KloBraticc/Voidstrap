@@ -10897,7 +10897,7 @@ RiShade চালু করবেন?</value>
     <value>চাপলে ছবি</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>গেমের শব্দে সাড়া দিন</value>
+    <value>স্বয়ংক্রিয় Spotify ভলিউম</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox জোরে হলে Spotify এর ভলিউম বদলায় এবং গেম শান্ত হলে আবার আগের মতো করে দেয়।</value>

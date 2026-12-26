@@ -10898,7 +10898,7 @@ Virkja RiShade?</value>
     <value>Mynd þegar ýtt er</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Bregðast við leikjahljóðum</value>
+    <value>Sjálfvirkur hljóðstyrkur Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Breytir hljóðstyrk Spotify þegar Roblox verður hávært og setur hann til baka þegar leikurinn róast.</value>

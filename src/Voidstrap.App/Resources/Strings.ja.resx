@@ -11204,7 +11204,7 @@ RiShade を有効にしますか?</value>
     <value>押したときの画像</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>ゲームの音に反応する</value>
+    <value>Spotify の自動音量調整</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox の音が大きくなると Spotify の音量を変え、ゲームが落ち着くと元に戻します。</value>

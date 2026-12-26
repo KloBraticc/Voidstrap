@@ -10898,7 +10898,7 @@ Aktivere RiShade?</value>
     <value>Bilde ved trykk</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reager på spillyder</value>
+    <value>Automatisk Spotify-volum</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Endrer volumet i Spotify når Roblox blir høyt, og setter det tilbake når spillet roer seg.</value>

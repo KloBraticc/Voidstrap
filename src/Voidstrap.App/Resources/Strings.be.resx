@@ -10897,7 +10897,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Малюнак пры націску</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Рэагаваць на гукі гульні</value>
+    <value>Аўтаматычная гучнасць Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Змяняе гучнасць Spotify, калі Roblox становіцца гучным, і вяртае яе, калі гульня сціхае.</value>

@@ -177,26 +177,38 @@
           </controls:OptionControl>
           <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
             <ui:InfoBar Margin="0,8,0,0" Padding="8" Severity="Warning" IsClosable="False" IsOpen="True" Message="{resources:Loc Ui_MusicDucking_LinuxNotice}" Visibility="{Binding MusicDuckingLinuxNotice, Converter={StaticResource BooleanToVisibilityConverter}}" />
-            <controls:OptionControl Header="{resources:Loc Ui_MusicDucking_Title}" Description="{resources:Loc Ui_MusicDucking_Description}">
-              <ui:ToggleSwitch AutomationProperties.Name="{resources:Loc Ui_MusicDucking_Title}" IsChecked="{Binding MusicDucking, Mode=TwoWay}" />
-            </controls:OptionControl>
-            <StackPanel Visibility="{Binding MusicDucking, Converter={StaticResource BooleanToVisibilityConverter}}">
-              <controls:OptionControl Header="{resources:Loc Ui_MusicDucking_Mode}" Description="{resources:Loc Ui_MusicDucking_ModeDescription}">
-                <ComboBox Width="200" AutomationProperties.Name="{resources:Loc Ui_MusicDucking_Mode}" ItemsSource="{Binding MusicDuckingModes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MusicDuckingMode, Mode=TwoWay}" />
-              </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Ui_MusicDucking_Amount}">
-                <StackPanel Orientation="Horizontal">
-                  <Slider Width="160" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_MusicDucking_Amount}" Value="{Binding MusicDuckingAmount, Mode=TwoWay}" />
-                  <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding MusicDuckingAmount, StringFormat={}{0}%}" />
-                </StackPanel>
-              </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc DoubleMovement_Sensitivity_Title}" Description="{resources:Loc Ui_MusicDucking_SensitivityDescription}">
-                <StackPanel Orientation="Horizontal">
-                  <Slider Width="160" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc DoubleMovement_Sensitivity_Title}" Value="{Binding MusicDuckingSensitivity, Mode=TwoWay}" />
-                  <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding MusicDuckingSensitivity, StringFormat={}{0}%}" />
-                </StackPanel>
-              </controls:OptionControl>
-            </StackPanel>
+            <ui:CardExpander Icon="HeadphonesSoundWave24" Margin="0,8,0,0" IsExpanded="{Binding MusicDucking, Mode=OneWay}">
+              <HeaderedContentControl.Header>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock FontSize="14" Text="{resources:Loc Ui_MusicDucking_Title}" />
+                    <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Text="{resources:Loc Ui_MusicDucking_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  </StackPanel>
+                  <ui:ToggleSwitch Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_MusicDucking_Title}" IsChecked="{Binding MusicDucking, Mode=TwoWay}" />
+                </Grid>
+              </HeaderedContentControl.Header>
+              <StackPanel IsEnabled="{Binding MusicDucking}">
+                <controls:OptionControl Margin="0,-8,0,0" Header="{resources:Loc Ui_MusicDucking_Mode}" Description="{resources:Loc Ui_MusicDucking_ModeDescription}">
+                  <ComboBox Width="200" AutomationProperties.Name="{resources:Loc Ui_MusicDucking_Mode}" ItemsSource="{Binding MusicDuckingModes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MusicDuckingMode, Mode=TwoWay}" />
+                </controls:OptionControl>
+                <controls:OptionControl Header="{resources:Loc Ui_MusicDucking_Amount}">
+                  <StackPanel Orientation="Horizontal">
+                    <Slider Width="160" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_MusicDucking_Amount}" Value="{Binding MusicDuckingAmount, Mode=TwoWay}" />
+                    <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding MusicDuckingAmount, StringFormat={}{0}%}" />
+                  </StackPanel>
+                </controls:OptionControl>
+                <controls:OptionControl Header="{resources:Loc DoubleMovement_Sensitivity_Title}" Description="{resources:Loc Ui_MusicDucking_SensitivityDescription}">
+                  <StackPanel Orientation="Horizontal">
+                    <Slider Width="160" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc DoubleMovement_Sensitivity_Title}" Value="{Binding MusicDuckingSensitivity, Mode=TwoWay}" />
+                    <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding MusicDuckingSensitivity, StringFormat={}{0}%}" />
+                  </StackPanel>
+                </controls:OptionControl>
+              </StackPanel>
+            </ui:CardExpander>
           </StackPanel>
           <controls:OptionControl Header="{resources:Loc Ui_Integrations_ViewMusicPlayer}" Description="{resources:Loc Ui_Integrations_ViewAndListenToYourMusic}">
             <Button Content="{resources:Loc Ui_Mods_View}" HorizontalAlignment="Left" VerticalAlignment="Top" Command="{Binding MusicWindowCommand}" />

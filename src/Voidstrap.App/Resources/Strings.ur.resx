@@ -10897,7 +10897,7 @@ RiShade فعال کریں؟</value>
     <value>دبانے پر تصویر</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>گیم کی آوازوں پر ردعمل دیں</value>
+    <value>خودکار Spotify والیوم</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>جب Roblox کی آواز تیز ہو تو Spotify کی آواز بدلتا ہے اور گیم پرسکون ہونے پر واپس کر دیتا ہے۔</value>

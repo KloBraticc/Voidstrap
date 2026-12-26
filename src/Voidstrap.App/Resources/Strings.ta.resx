@@ -10897,7 +10897,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>அழுத்தும்போது படம்</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>கேம் ஒலிகளுக்கு எதிர்வினையாற்று</value>
+    <value>தானியங்கி Spotify ஒலியளவு</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox சத்தமாகும்போது Spotify ஒலியளவை மாற்றி, கேம் அமைதியாகும்போது மீண்டும் பழையபடி வைக்கும்.</value>

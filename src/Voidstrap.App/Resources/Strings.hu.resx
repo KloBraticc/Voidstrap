@@ -11204,7 +11204,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>Kép lenyomáskor</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reagálás a játék hangjaira</value>
+    <value>Automatikus Spotify-hangerő</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Módosítja a Spotify hangerejét, amikor a Roblox hangos lesz, és visszaállítja, amikor a játék elcsendesedik.</value>

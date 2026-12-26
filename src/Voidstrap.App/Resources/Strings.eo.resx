@@ -10897,7 +10897,7 @@ Ekzemplo:
     <value>Bildo dum premo</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reagi al ludsonoj</value>
+    <value>Aŭtomata laŭteco de Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Ŝanĝas la laŭtecon de Spotify kiam Roblox iĝas laŭta kaj restarigas ĝin kiam la ludo kvietiĝas.</value>

@@ -10898,7 +10898,7 @@ RiShade चालू करें?</value>
     <value>दबाने पर छवि</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>गेम की आवाज़ पर प्रतिक्रिया दें</value>
+    <value>स्वचालित Spotify वॉल्यूम</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox की आवाज़ तेज़ होने पर Spotify का वॉल्यूम बदलता है और गेम शांत होने पर उसे वापस कर देता है।</value>

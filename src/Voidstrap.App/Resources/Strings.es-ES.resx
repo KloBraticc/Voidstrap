@@ -11203,7 +11203,7 @@ Ejemplo:
     <value>Imagen al pulsar</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reaccionar a los sonidos del juego</value>
+    <value>Volumen automático de Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Cambia el volumen de Spotify cuando Roblox suena fuerte y lo restaura cuando el juego se calma.</value>

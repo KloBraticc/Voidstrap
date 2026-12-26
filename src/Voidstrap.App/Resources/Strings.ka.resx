@@ -10898,7 +10898,7 @@ Uptime: {1}
     <value>სურათი დაჭერისას</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>რეაგირება თამაშის ხმებზე</value>
+    <value>Spotify-ის ავტომატური ხმა</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>ცვლის Spotify-ის ხმას, როცა Roblox ხმამაღალია, და აბრუნებს მას, როცა თამაში წყნარდება.</value>

@@ -10898,7 +10898,7 @@ Zapnúť RiShade?</value>
     <value>Obrázok pri stlačení</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Reagovať na zvuky hry</value>
+    <value>Automatická hlasitosť Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Zmení hlasitosť Spotify, keď je Roblox hlasný, a vráti ju, keď sa hra upokojí.</value>

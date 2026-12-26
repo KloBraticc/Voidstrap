@@ -10898,7 +10898,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>દબાવતી વખતે છબી</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>ગેમના અવાજ પર પ્રતિક્રિયા આપો</value>
+    <value>આપમેળે Spotify વોલ્યુમ</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Roblox નો અવાજ મોટો થાય ત્યારે Spotify નું વૉલ્યૂમ બદલે છે અને ગેમ શાંત થાય ત્યારે પાછું કરી દે છે.</value>

@@ -11202,7 +11202,7 @@ Activer RiShade ?</value>
     <value>Image à l'appui</value>
   </data>
   <data name="Ui.MusicDucking.Title" xml:space="preserve">
-    <value>Réagir aux sons du jeu</value>
+    <value>Volume automatique de Spotify</value>
   </data>
   <data name="Ui.MusicDucking.Description" xml:space="preserve">
     <value>Modifie le volume de Spotify quand Roblox devient bruyant et le rétablit quand le jeu se calme.</value>
