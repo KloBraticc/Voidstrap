@@ -70,8 +70,8 @@ public static class Program
         if (Utility.Platform.UsesLinuxHost)
         {
             Silk.NET.Windowing.Glfw.GlfwWindowing.Use();
-            Silk.NET.Input.Glfw.GlfwInput.RegisterPlatform();
             Silk.NET.Input.InputWindowExtensions.ShouldLoadFirstPartyPlatforms(false);
+            UI.LinuxInputPlatform.Install();
         }
 #endif
 
