@@ -302,12 +302,17 @@ public partial class MenuContainer : WpfUiWindow
                     SessionDock.TryRunGlobalCatalogKeybinding(command);
                 return;
             }
-            if (command == "Music" && App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame)
+            if (command == "Music")
             {
-                if (_activityWatcher != null)
+                if (_activityWatcher is { InGame: true } activityWatcher)
                 {
-                    SessionDock activeDock = EnsureSessionDock(_activityWatcher);
+                    SessionDock activeDock = EnsureCurrentGameDock(activityWatcher);
+                    activeDock.OpenForCatalogAction();
                     activeDock.RunCatalogKeybinding(command);
+                }
+                else if (_activityWatcher != null && App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame)
+                {
+                    ShowMusicPlayerWindow();
                 }
                 return;
             }
@@ -764,11 +769,16 @@ public partial class MenuContainer : WpfUiWindow
             || !(RobloxWindowTracker.IsProcessForeground(_watcher.RobloxProcessId) || RobloxWindowTracker.IsRobloxWindowActive())
         )
             return;
+        EnsureCurrentGameDock(activityWatcher).ToggleFromHotkey();
+    }
+
+    private SessionDock EnsureCurrentGameDock(ActivityWatcher activityWatcher)
+    {
         SessionDock dock = EnsureSessionDock(activityWatcher);
         ActivityData data = activityWatcher.Data;
         BitmapSource? icon = _currentGameIconPlaceId == data.PlaceId ? CurrentGameIcon.Source as BitmapSource : null;
         dock.SetGame(data, data.GameName, icon);
-        dock.ToggleFromHotkey();
+        return dock;
     }
 
     private SessionDock EnsureSessionDock(ActivityWatcher activityWatcher)
@@ -844,7 +854,7 @@ public partial class MenuContainer : WpfUiWindow
                 _sessionDock?.ShowTool(
                     "notifications",
                     "Settings",
-                    () => new SessionNotificationSettings(CurrentGameIconSource, _activityWatcher?.Data?.GameName, SendTestNotification)
+                    () => new SessionNotificationSettings()
                 );
                 break;
             case "keybindings":
@@ -1103,7 +1113,7 @@ public partial class MenuContainer : WpfUiWindow
         ShowChildWindow(ref _serverInformationWindow, () => new ServerInformation(_watcher));
     }
 
-    private void ShowChildWindow<T>(ref T? window, Func<T> factory)
+    private void ShowChildWindow<T>(ref T? window, Func<T> factory, bool modal = true)
         where T : Window
     {
         if (_closed)
@@ -1117,8 +1127,10 @@ public partial class MenuContainer : WpfUiWindow
             }
             if (window.IsVisible)
                 window.Activate();
-            else
+            else if (modal)
                 window.ShowOwnedDialog();
+            else
+                window.Show();
         }
         catch (Exception ex)
         {
@@ -1127,6 +1139,21 @@ public partial class MenuContainer : WpfUiWindow
                 window.Closed -= ChildWindow_Closed;
             window = null;
         }
+    }
+
+    private void ShowMusicPlayerWindow()
+    {
+        if (_closed)
+            return;
+        if (_musicPlayerWindow == null)
+        {
+            _musicPlayerWindow = Application.Current?.Windows.OfType<MusicPlayer>().FirstOrDefault(window => window.IsVisible);
+            if (_musicPlayerWindow != null)
+                _musicPlayerWindow.Closed += ChildWindow_Closed;
+        }
+        if (_musicPlayerWindow is { IsVisible: true, WindowState: System.Windows.WindowState.Minimized })
+            _musicPlayerWindow.WindowState = System.Windows.WindowState.Normal;
+        ShowChildWindow(ref _musicPlayerWindow, () => new MusicPlayer(), modal: false);
     }
 
     private async Task<ServerInfo?> FetchClosestServerAsync(long placeId, CancellationToken token)
@@ -2438,7 +2465,7 @@ public partial class MenuContainer : WpfUiWindow
     {
         if (_activityWatcher == null)
             return;
-        ShowChildWindow(ref _musicPlayerWindow, () => new MusicPlayer());
+        ShowMusicPlayerWindow();
     }
 
     private void OutputConsoleMenuItem_Click(object sender, RoutedEventArgs e)

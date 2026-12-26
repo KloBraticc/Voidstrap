@@ -499,7 +499,15 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         NotificationAppearance appearance = NotificationStyle.Current;
         card.Width = appearance.SafeCardWidth;
         double scale = appearance.SafeScale;
-        card.LayoutTransform = Math.Abs(scale - 1) < 0.001 ? Transform.Identity : new ScaleTransform(scale, scale);
+        if (Math.Abs(scale - 1) < 0.001)
+        {
+            if (!ReferenceEquals(card.LayoutTransform, Transform.Identity))
+                card.LayoutTransform = Transform.Identity;
+        }
+        else if (card.LayoutTransform is not ScaleTransform cardScale || Math.Abs(cardScale.ScaleX - scale) >= 0.001)
+        {
+            card.LayoutTransform = new ScaleTransform(scale, scale);
+        }
         card.CornerRadius = NotificationStyle.Corners(appearance);
         card.BorderThickness = NotificationStyle.Borders(appearance);
         card.Background = NotificationStyle.Background(resourceContext, appearance);
@@ -511,7 +519,15 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         bodyText.MaxHeight = 64 * textScale;
         header.Visibility = appearance.ShowsHeader(false) ? Visibility.Visible : Visibility.Collapsed;
         host.Padding = NotificationStyle.ShadowMargins(appearance);
-        host.LayoutTransform = Math.Abs(stageScale - 1.0) > 0.005 ? new ScaleTransform(stageScale, stageScale) : Transform.Identity;
+        if (Math.Abs(stageScale - 1.0) > 0.005)
+        {
+            if (host.LayoutTransform is not ScaleTransform hostScale || Math.Abs(hostScale.ScaleX - stageScale) > 0.0005)
+                host.LayoutTransform = new ScaleTransform(stageScale, stageScale);
+        }
+        else if (!ReferenceEquals(host.LayoutTransform, Transform.Identity))
+        {
+            host.LayoutTransform = Transform.Identity;
+        }
     }
 
     internal static Grid BuildExactDockElement(

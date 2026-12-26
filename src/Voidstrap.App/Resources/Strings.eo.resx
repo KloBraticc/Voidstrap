@@ -5796,6 +5796,21 @@ Eraro: {0}</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Servilo &amp; Horloĝo</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Ĝenerala</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Enhavo kaj formato</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Enhavo</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Konduto</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Agoj</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Sciigoj</value>
   </data>

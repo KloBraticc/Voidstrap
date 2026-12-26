@@ -6048,6 +6048,21 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>سرور و ساعت</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>عمومی</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>محتوا و قالب</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>محتوا</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>رفتار</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>کنش‌ها</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>اعلان ها</value>
   </data>

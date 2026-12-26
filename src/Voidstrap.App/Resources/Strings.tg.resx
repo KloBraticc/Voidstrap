@@ -5796,6 +5796,21 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Сервер ва соат</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Умумӣ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Мундариҷа ва формат</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Мундариҷа</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Рафтор</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Амалҳо</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Огоҳиномаҳо</value>
   </data>

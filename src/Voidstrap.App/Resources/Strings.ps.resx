@@ -5796,6 +5796,21 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>سرور او ساعت</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>عمومي</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>منځپانګه او بڼه</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>منځپانګه</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>چلند</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>کړنې</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>خبرتیاوې</value>
   </data>

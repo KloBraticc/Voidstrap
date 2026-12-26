@@ -6009,6 +6009,21 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>เซิร์ฟเวอร์และนาฬิกา</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>ทั่วไป</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>เนื้อหาและรูปแบบ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>เนื้อหา</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>ลักษณะการทำงาน</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>การดำเนินการ</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>การแจ้งเตือน</value>
   </data>

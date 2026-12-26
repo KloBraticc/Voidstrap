@@ -5790,6 +5790,21 @@ Voidstrap wax u qori kari waayay galka miiska.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Adeegaha &amp; Saacadda</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Guud</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Nuxurka iyo qaabka</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Nuxurka</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Dhaqanka</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Ficillada</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Ogeysiisyada</value>
   </data>

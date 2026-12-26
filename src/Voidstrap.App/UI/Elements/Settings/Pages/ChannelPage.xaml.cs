@@ -16,6 +16,7 @@ using System.Windows.Markup;
 using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.Elements.Dialogs;
+using Voidstrap.UI.Elements.Overlay;
 using Voidstrap.UI.ViewModels.Settings;
 using Voidstrap.Utility;
 using Wpf.Ui.Controls;
@@ -66,10 +67,21 @@ public partial class ChannelPage : UiPage
             SettingsTabs.SelectedItem = NotificationsTab;
     }
 
+    private void OpenOverlayStudio_Click(object sender, RoutedEventArgs e)
+    {
+        SessionDock.ActiveInstance?.OpenAction("layout");
+        SessionOverlayLayoutEditor.ShowNotificationsForActive();
+        RefreshOverlayStudioOption();
+    }
+
+    private void RefreshOverlayStudioOption() =>
+        OverlayStudioOption.Visibility = SessionDock.ActiveInstance != null ? Visibility.Visible : Visibility.Collapsed;
+
     private void OnChannelPageLoaded(object sender, RoutedEventArgs e)
     {
         if (PendingNotificationsTab)
             ShowNotificationsTab();
+        RefreshOverlayStudioOption();
         if (base.DataContext is ChannelViewModel viewModel)
         {
             viewModel.Resume();

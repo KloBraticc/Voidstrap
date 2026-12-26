@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -18,6 +19,7 @@ public enum NotificationKind
 internal static class NotificationStyle
 {
     private const int FrameRate = 60;
+    private static readonly Dictionary<(Color Color, double Opacity), SolidColorBrush> BackgroundBrushes = new();
 
     // Room the soft shadow needs around the card
     public const double ShadowSize = 24;
@@ -73,8 +75,14 @@ internal static class NotificationStyle
     public static Brush Background(FrameworkElement owner, NotificationAppearance appearance)
     {
         Color color = owner.TryFindResource("SolidBackgroundFillColorBaseBrush") is SolidColorBrush brush ? brush.Color : Color.FromRgb(0x20, 0x20, 0x20);
-        SolidColorBrush background = new(color) { Opacity = appearance.SafeBackgroundOpacity };
-        background.Freeze();
+        double opacity = appearance.SafeBackgroundOpacity;
+        (Color Color, double Opacity) key = (color, opacity);
+        if (!BackgroundBrushes.TryGetValue(key, out SolidColorBrush? background))
+        {
+            background = new SolidColorBrush(color) { Opacity = opacity };
+            background.Freeze();
+            BackgroundBrushes[key] = background;
+        }
         return background;
     }
 
@@ -176,23 +184,43 @@ internal static class NotificationStyle
     {
         (2, 1, 0x14), (4, 2, 0x10), (6, 3, 0x0D), (9, 4, 0x0A), (12, 6, 0x07), (16, 8, 0x04)
     };
+    private static readonly SolidColorBrush[] RingBrushes = CreateRingBrushes();
+
+    private static SolidColorBrush[] CreateRingBrushes()
+    {
+        SolidColorBrush[] brushes = new SolidColorBrush[Rings.Length];
+        for (int i = 0; i < Rings.Length; i++)
+        {
+            SolidColorBrush fill = new(Color.FromArgb(Rings[i].Alpha, 0, 0, 0));
+            fill.Freeze();
+            brushes[i] = fill;
+        }
+        return brushes;
+    }
 
     public static void FillShadow(System.Windows.Controls.Panel host, CornerRadius corners, NotificationAppearance appearance)
     {
-        host.Children.Clear();
         host.IsHitTestVisible = false;
         host.Opacity = appearance.SafeBackgroundOpacity;
-        foreach ((double spread, double drop, byte alpha) in Rings)
+        if (host.Children.Count != Rings.Length)
         {
-            SolidColorBrush fill = new(Color.FromArgb(alpha, 0, 0, 0));
-            fill.Freeze();
-            host.Children.Add(new System.Windows.Controls.Border
+            host.Children.Clear();
+            for (int i = 0; i < Rings.Length; i++)
             {
-                Margin = new Thickness(-spread, -spread + drop, -spread, -spread - drop),
-                CornerRadius = new CornerRadius(corners.TopLeft + spread, corners.TopRight + spread, corners.BottomRight + spread, corners.BottomLeft + spread),
-                Background = fill,
-                SnapsToDevicePixels = true
-            });
+                host.Children.Add(new System.Windows.Controls.Border { Background = RingBrushes[i], SnapsToDevicePixels = true });
+            }
+        }
+        for (int i = 0; i < Rings.Length; i++)
+        {
+            (double spread, double drop, _) = Rings[i];
+            System.Windows.Controls.Border ring = (System.Windows.Controls.Border)host.Children[i];
+            ring.Margin = new Thickness(-spread, -spread + drop, -spread, -spread - drop);
+            ring.CornerRadius = new CornerRadius(
+                corners.TopLeft + spread,
+                corners.TopRight + spread,
+                corners.BottomRight + spread,
+                corners.BottomLeft + spread
+            );
         }
     }
 

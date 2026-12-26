@@ -5796,6 +5796,21 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Freastalaí &amp; Clog</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Ginearálta</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Ábhar agus formáid</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Ábhar</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Iompar</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Gníomhartha</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Fógraí</value>
   </data>

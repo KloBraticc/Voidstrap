@@ -24,21 +24,12 @@
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
     </Style>
-    <Style x:Key="Value" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="13" />
-      <Setter Property="Width" Value="56" />
-      <Setter Property="TextAlignment" Value="Right" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-    </Style>
-    <!-- A rounded group of settings rows -->
     <Style x:Key="Card" TargetType="Border">
       <Setter Property="CornerRadius" Value="8" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
     </Style>
-    <!-- One row inside a card, with a thin line under it -->
     <Style x:Key="Row" TargetType="Border">
       <Setter Property="MinHeight" Value="48" />
       <Setter Property="Padding" Value="16,8,14,8" />
@@ -48,41 +39,6 @@
     <Style x:Key="LastRow" TargetType="Border" BasedOn="{StaticResource Row}">
       <Setter Property="BorderThickness" Value="0" />
     </Style>
-    <Style x:Key="RowSlider" TargetType="Slider" BasedOn="{StaticResource {x:Type Slider}}">
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="IsSnapToTickEnabled" Value="True" />
-    </Style>
-    <!-- Segmented choice: a tray with the picked option raised -->
-    <Style x:Key="Segment" TargetType="RadioButton">
-      <Setter Property="Cursor" Value="Hand" />
-      <Setter Property="Focusable" Value="False" />
-      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Chip" CornerRadius="5" Padding="14,5" Background="Transparent">
-              <TextBlock Text="{TemplateBinding Content}" FontSize="13" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
-              </Trigger>
-              <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
-    <Style x:Key="SegmentTray" TargetType="Border">
-      <Setter Property="CornerRadius" Value="7" />
-      <Setter Property="Padding" Value="3" />
-      <Setter Property="HorizontalAlignment" Value="Right" />
-      <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
-      <Setter Property="BorderThickness" Value="1" />
-    </Style>
     <Style x:Key="Glyph" TargetType="TextBlock">
       <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
       <Setter Property="FontSize" Value="14" />
@@ -90,365 +46,49 @@
     </Style>
   </Window.Resources>
 
-  <!-- Named so the panel lets it scroll up underneath its frosted title bar -->
   <ScrollViewer x:Name="TitleScrollHost" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel Margin="16,0,16,16">
 
       <TextBlock Text="{resources:Loc Ui_SessionNotify_Overlay}" Style="{StaticResource Section}" Margin="2,10,0,10" />
       <Border Style="{StaticResource Card}">
         <StackPanel>
-        <Border Style="{StaticResource Row}">
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-              <TextBlock Text="{resources:Loc Ui_OverlayStudio_OpenBannerTitle}" Style="{StaticResource Label}" />
-              <TextBlock Text="{resources:Loc Ui_OverlayStudio_OpenBannerHint}" Style="{StaticResource Hint}" />
-            </StackPanel>
-            <ui:Button Grid.Column="1" Appearance="Secondary" Padding="14,7" VerticalAlignment="Center" Focusable="False" Click="OpenOverlayStudio_Click">
-              <StackPanel Orientation="Horizontal">
-                <TextBlock Text="&#xE759;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
-                <TextBlock Text="{resources:Loc Ui_OverlayStudio_OpenStudioButton}" FontSize="13" FontWeight="SemiBold" />
+          <Border Style="{StaticResource Row}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock Text="{resources:Loc Ui_OverlayStudio_OpenBannerTitle}" Style="{StaticResource Label}" />
+                <TextBlock Text="{resources:Loc Ui_OverlayStudio_OpenBannerHint}" Style="{StaticResource Hint}" />
               </StackPanel>
-            </ui:Button>
-          </Grid>
-        </Border>
-        <Border Style="{StaticResource Row}" Visibility="{x:Static platform:PlatformFeatureVisibility.NotMacOS}">
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-              <TextBlock Text="{resources:Loc Ui_Clipper_Title}" Style="{StaticResource Label}" />
-              <TextBlock Text="{resources:Loc Ui_Clipper_NotifyHint}" Style="{StaticResource Hint}" />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-              <ui:Button Appearance="Secondary" Padding="12,7" Margin="0,0,10,0" VerticalAlignment="Center" Focusable="False" Click="OpenVideoClipper_Click">
+              <ui:Button Grid.Column="1" Appearance="Secondary" Padding="14,7" VerticalAlignment="Center" Focusable="False" Click="OpenOverlayStudio_Click">
                 <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="&#xE714;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
-                  <TextBlock Text="{resources:Loc Ui_Clipper_OpenClipper}" FontSize="13" FontWeight="SemiBold" />
+                  <TextBlock Text="&#xE759;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
+                  <TextBlock Text="{resources:Loc Ui_OverlayStudio_OpenStudioButton}" FontSize="13" FontWeight="SemiBold" />
                 </StackPanel>
               </ui:Button>
-              <ui:ToggleSwitch x:Name="ClipperInlineToggle" VerticalAlignment="Center" Click="ClipperInlineToggle_Click" />
-            </StackPanel>
-          </Grid>
-        </Border>
-        <Border Style="{StaticResource LastRow}">
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_OverlayShortcut}" Style="{StaticResource Label}" />
-              <TextBlock x:Name="ShortcutHint" Text="{resources:Loc Ui_SessionNotify_TheKeyCombinationThatOpensThe}" Style="{StaticResource Hint}" />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-              <!-- Click, then press the new combination; Esc cancels -->
-              <Border x:Name="ShortcutBox" MinWidth="170" Height="36" CornerRadius="5" Cursor="Hand" Focusable="True"
-                      BorderThickness="1" Padding="14,0" ToolTip="{resources:Loc Ui_SessionNotify_ClickThenPressANewCombination}"
-                      MouseLeftButtonUp="ShortcutBox_Click" PreviewKeyDown="ShortcutBox_KeyDown" LostKeyboardFocus="ShortcutBox_LostFocus"
-                      Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
-                <TextBlock x:Name="ShortcutText" Text="Ctrl + Alt + L" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              </Border>
-              <ui:Button x:Name="ShortcutClear" Margin="8,0,0,0" Width="38" Height="36" Padding="0" ToolTip="{resources:Loc Ui_SessionNotify_RemoveTheShortcut}"
-                         Appearance="Secondary" Focusable="False" Click="ShortcutClear_Click">
-                <TextBlock Text="&#xE750;" Style="{StaticResource Glyph}" />
-              </ui:Button>
-            </StackPanel>
-          </Grid>
-        </Border>
-        <Border Style="{StaticResource Row}">
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-              <TextBlock Text="{resources:Loc Ui_Keybindings_Title}" Style="{StaticResource Label}" />
-              <TextBlock Text="{resources:Loc Ui_Keybindings_SettingsDescription}" Style="{StaticResource Hint}" />
-            </StackPanel>
-            <ui:Button Grid.Column="1" Appearance="Secondary" Padding="14,7" VerticalAlignment="Center"
-                       Focusable="False" Click="OpenKeybindings_Click">
-              <StackPanel Orientation="Horizontal">
-                <TextBlock Text="&#xE765;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
-                <TextBlock Text="{resources:Loc Ui_Keybindings_Open}" FontSize="13" FontWeight="SemiBold" />
-              </StackPanel>
-            </ui:Button>
-          </Grid>
-        </Border>
-        </StackPanel>
-      </Border>
-
-      <TextBlock Text="{resources:Loc Notifications_Title}" Style="{StaticResource Section}" />
-      <!-- Preview: the game's art behind a half size copy of the real notification, click to play it -->
-      <Border x:Name="PreviewFrame" Height="180" CornerRadius="8" ClipToBounds="True" Cursor="Hand"
-              ToolTip="{resources:Loc Ui_SessionNotify_ClickToPlayTheAnimation}" MouseLeftButtonUp="Preview_Click"
-              Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}">
-        <!-- Clipped to the frame's rounded corners in code, ClipToBounds alone leaves them square -->
-        <Grid x:Name="PreviewClipHost" SizeChanged="PreviewClipHost_SizeChanged">
-          <Border x:Name="PreviewImageHost">
-            <Border.Background>
-              <ImageBrush x:Name="PreviewBackground" Stretch="UniformToFill" />
-            </Border.Background>
+            </Grid>
           </Border>
-          <Border Background="#66000000" />
-          <Canvas x:Name="PreviewStage" ClipToBounds="True" SizeChanged="PreviewStage_SizeChanged">
-            <Border x:Name="MockHost" ClipToBounds="True">
-              <Border.LayoutTransform>
-                <ScaleTransform ScaleX="0.5" ScaleY="0.5" />
-              </Border.LayoutTransform>
-              <!-- The card and its shadow move together, like the real notification's root -->
-              <Grid x:Name="MockLayer" RenderTransformOrigin="0.5,0.5">
-                <Grid.RenderTransform>
-                  <TransformGroup>
-                    <ScaleTransform x:Name="MockScale" />
-                    <TranslateTransform x:Name="MockTranslate" />
-                  </TransformGroup>
-                </Grid.RenderTransform>
-                <Grid x:Name="MockShadow" IsHitTestVisible="False" />
-              <Border x:Name="MockCard" Padding="14,12,16,12" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
-              <!-- Same layout as the real notification, so wrapping and height match it -->
-                <Grid>
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-                  <Image x:Name="MockIcon" Width="44" Height="44" Margin="0,0,12,0" VerticalAlignment="Center"
-                         Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
-                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <StackPanel x:Name="MockHeader" Orientation="Horizontal" Margin="0,0,14,5" Visibility="Collapsed">
-                      <Image Source="pack://application:,,,/Voidstrap.png" Width="14" Height="14" Margin="0,0,6,0" RenderOptions.BitmapScalingMode="HighQuality" />
-                      <TextBlock x:Name="MockHeaderText" Text="{resources:Loc Enums_Theme_Voidstrap}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"
-                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
-                    <TextBlock x:Name="MockTitle" Text="{resources:Loc Ui_SessionNotify_TestNotification}" FontSize="14" FontWeight="SemiBold" Margin="0,0,14,0"
-                               TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                    <TextBlock x:Name="MockText" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="64"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_SessionNotify_ThisIsHowVoidstrapNotificationsLook}" />
+          <Border Style="{StaticResource Row}" Visibility="{x:Static platform:PlatformFeatureVisibility.NotMacOS}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock Text="{resources:Loc Ui_Clipper_Title}" Style="{StaticResource Label}" />
+                <TextBlock Text="{resources:Loc Ui_Clipper_NotifyHint}" Style="{StaticResource Hint}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:Button Appearance="Secondary" Padding="12,7" Margin="0,0,10,0" VerticalAlignment="Center" Focusable="False" Click="OpenVideoClipper_Click">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE714;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
+                    <TextBlock Text="{resources:Loc Ui_Clipper_OpenClipper}" FontSize="13" FontWeight="SemiBold" />
                   </StackPanel>
-                </Grid>
-              </Border>
-              </Grid>
-            </Border>
-          </Canvas>
-        </Grid>
-      </Border>
-      <ui:Button HorizontalAlignment="Right" Margin="0,10,0,0" Appearance="Secondary" Focusable="False" Click="SendTest_Click">
-        <StackPanel Orientation="Horizontal">
-          <TextBlock Text="&#xEA8F;" Style="{StaticResource Glyph}" Margin="0,0,10,0" />
-          <TextBlock Text="{resources:Loc Ui_SessionNotify_SendATestNotification}" FontSize="14" VerticalAlignment="Center" />
-        </StackPanel>
-      </ui:Button>
-
-      <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-        <StackPanel>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <TextBlock Text="{resources:Loc Menu_Appearance_Style_Title}" Style="{StaticResource Label}" />
-              <Border Style="{StaticResource SegmentTray}">
-                <StackPanel Orientation="Horizontal">
-                  <RadioButton x:Name="CornerLayout" Content="{resources:Loc Ui_SessionNotify_Corner}" GroupName="Layout" Style="{StaticResource Segment}" Checked="Layout_Checked" />
-                  <RadioButton x:Name="FloatingLayout" Content="{resources:Loc Ui_SessionNotify_Floating}" GroupName="Layout" Style="{StaticResource Segment}" Checked="Layout_Checked" />
-                </StackPanel>
-              </Border>
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_SpaceFromEdge}" Style="{StaticResource Label}" />
-              <Slider x:Name="SpacingSlider" Grid.Column="1" Minimum="4" Maximum="48" SmallChange="1" LargeChange="4" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="SpacingText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_Position}" Style="{StaticResource Label}" VerticalAlignment="Top" Margin="0,6,0,0" />
-              <!-- Quick spots, they set the sliders below -->
-              <Border Grid.Column="1" Style="{StaticResource SegmentTray}" HorizontalAlignment="Stretch">
-                <UniformGrid x:Name="PositionGrid" Columns="3">
-                  <RadioButton Content="{resources:Loc Ui_SessionNotify_TopLeft}" Tag="0,0" GroupName="Spot" Style="{StaticResource Segment}" Checked="Position_Checked" />
-                  <RadioButton Content="{resources:Loc Ui_SessionNotify_Top}" Tag="50,0" GroupName="Spot" Style="{StaticResource Segment}" Checked="Position_Checked" />
-                  <RadioButton Content="{resources:Loc Ui_SessionNotify_TopRight}" Tag="100,0" GroupName="Spot" Style="{StaticResource Segment}" Checked="Position_Checked" />
-                  <RadioButton Content="{resources:Loc Ui_SessionNotify_BottomLeft}" Tag="0,100" GroupName="Spot" Style="{StaticResource Segment}" Checked="Position_Checked" />
-                  <RadioButton Content="{resources:Loc Ui_SessionNotify_Bottom}" Tag="50,100" GroupName="Spot" Style="{StaticResource Segment}" Checked="Position_Checked" />
-                  <RadioButton Content="{resources:Loc Ui_SessionNotify_BottomRight}" Tag="100,100" GroupName="Spot" Style="{StaticResource Segment}" Checked="Position_Checked" />
-                </UniformGrid>
-              </Border>
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_Horizontal}" Style="{StaticResource Label}" />
-              <Slider x:Name="HorizontalSlider" Grid.Column="1" Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="HorizontalText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_Vertical}" Style="{StaticResource Label}" />
-              <Slider x:Name="VerticalSlider" Grid.Column="1" Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="VerticalText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_CornerRadius}" Style="{StaticResource Label}" />
-              <Slider x:Name="CornerSlider" Grid.Column="1" Minimum="0" Maximum="20" SmallChange="1" LargeChange="2" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="CornerText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_Mods_Size}" Style="{StaticResource Label}" />
-              <Slider x:Name="SizeSlider" Grid.Column="1" Minimum="80" Maximum="130" SmallChange="1" LargeChange="5" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="SizeText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_Width}" Style="{StaticResource Label}" />
-              <Slider x:Name="WidthSlider" Grid.Column="1" Minimum="320" Maximum="480" SmallChange="4" LargeChange="16" TickFrequency="4"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="WidthText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_TextSize}" Style="{StaticResource Label}" />
-              <Slider x:Name="TextSizeSlider" Grid.Column="1" Minimum="80" Maximum="140" SmallChange="1" LargeChange="5" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="TextSizeText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_Appearance_Background}" Style="{StaticResource Label}" />
-              <Slider x:Name="OpacitySlider" Grid.Column="1" Minimum="0" Maximum="100" SmallChange="1" LargeChange="5" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="OpacityText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_ShowFor}" Style="{StaticResource Label}" />
-              <Slider x:Name="SecondsSlider" Grid.Column="1" Minimum="2" Maximum="20" SmallChange="1" LargeChange="2" TickFrequency="1"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="SecondsText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="210" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_Animation}" Style="{StaticResource Label}" />
-              <ComboBox x:Name="MotionBox" Grid.Column="1" SelectionChanged="Motion_Changed" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="210" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_Entrance}" Style="{StaticResource Label}" />
-              <ComboBox x:Name="IntroBox" Grid.Column="1" SelectionChanged="Motion_Changed" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="210" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_Exit}" Style="{StaticResource Label}" />
-              <ComboBox x:Name="OutroBox" Grid.Column="1" SelectionChanged="Motion_Changed" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_EntranceSpeed}" Style="{StaticResource Label}" />
-              <Slider x:Name="IntroSpeed" Grid.Column="1" Minimum="100" Maximum="1000" SmallChange="10" LargeChange="100" TickFrequency="10"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="IntroSpeedText" Grid.Column="2" Style="{StaticResource Value}" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="130" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_ExitSpeed}" Style="{StaticResource Label}" />
-              <Slider x:Name="OutroSpeed" Grid.Column="1" Minimum="100" Maximum="1000" SmallChange="10" LargeChange="100" TickFrequency="10"
-                      Style="{StaticResource RowSlider}" ValueChanged="Slider_Changed" />
-              <TextBlock x:Name="OutroSpeedText" Grid.Column="2" Style="{StaticResource Value}" />
+                </ui:Button>
+                <ui:ToggleSwitch x:Name="ClipperInlineToggle" VerticalAlignment="Center" Click="ClipperInlineToggle_Click" />
+              </StackPanel>
             </Grid>
           </Border>
           <Border Style="{StaticResource Row}">
@@ -458,74 +98,22 @@
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_VoidstrapHeader}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_BadgesAndTheShortcutReminderFollow}" Style="{StaticResource Hint}" />
+                <TextBlock Text="{resources:Loc Ui_SessionNotify_OverlayShortcut}" Style="{StaticResource Label}" />
+                <TextBlock x:Name="ShortcutHint" Text="{resources:Loc Ui_SessionNotify_TheKeyCombinationThatOpensThe}" Style="{StaticResource Hint}" />
               </StackPanel>
-              <Border Grid.Column="1" Style="{StaticResource SegmentTray}">
-                <StackPanel Orientation="Horizontal">
-                  <RadioButton x:Name="HeaderOff" Content="{resources:Loc Menu_Sober_TouchMode_Off}" Tag="Off" GroupName="Header" Style="{StaticResource Segment}" Checked="Header_Checked" />
-                  <RadioButton x:Name="HeaderServer" Content="{resources:Loc Ui_SessionNotify_Server}" Tag="Server" GroupName="Header" Style="{StaticResource Segment}" Checked="Header_Checked" />
-                  <RadioButton x:Name="HeaderFriends" Content="{resources:Loc Ui_SessionNotify_Friends}" Tag="Friends" GroupName="Header" Style="{StaticResource Segment}" Checked="Header_Checked" />
-                  <RadioButton x:Name="HeaderBoth" Content="{resources:Loc Ui_SessionNotify_Both}" Tag="Both" GroupName="Header" Style="{StaticResource Segment}" Checked="Header_Checked" />
-                </StackPanel>
-              </Border>
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_PauseWhileHovered}" Style="{StaticResource Label}" />
-              <ui:ToggleSwitch x:Name="PauseToggle" HorizontalAlignment="Right" Click="Toggle_Click" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource LastRow}">
-            <Grid>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_CloseButtonOnHover}" Style="{StaticResource Label}" />
-              <ui:ToggleSwitch x:Name="CloseToggle" HorizontalAlignment="Right" Click="Toggle_Click" />
-            </Grid>
-          </Border>
-        </StackPanel>
-      </Border>
-
-      <TextBlock Text="{resources:Loc Ui_SessionNotify_NotifyMeAbout}" Style="{StaticResource Section}" />
-      <Border Style="{StaticResource Card}">
-        <StackPanel>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_ServerDetails}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_WhenOffTheseShowAsWindows}" Style="{StaticResource Hint}" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border x:Name="ShortcutBox" MinWidth="170" Height="36" CornerRadius="5" Cursor="Hand" Focusable="True"
+                        BorderThickness="1" Padding="14,0" ToolTip="{resources:Loc Ui_SessionNotify_ClickThenPressANewCombination}"
+                        MouseLeftButtonUp="ShortcutBox_Click" PreviewKeyDown="ShortcutBox_KeyDown" LostKeyboardFocus="ShortcutBox_LostFocus"
+                        Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                  <TextBlock x:Name="ShortcutText" Text="Ctrl + Alt + L" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                </Border>
+                <ui:Button x:Name="ShortcutClear" Margin="8,0,0,0" Width="38" Height="36" Padding="0" ToolTip="{resources:Loc Ui_SessionNotify_RemoveTheShortcut}"
+                           Appearance="Secondary" Focusable="False" Click="ShortcutClear_Click">
+                  <TextBlock Text="&#xE750;" Style="{StaticResource Glyph}" />
+                </ui:Button>
               </StackPanel>
-              <ui:ToggleSwitch x:Name="ServerToggle" Grid.Column="1" Click="Toggle_Click" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_Friends}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_StartingAGameJoiningYourGame}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <ui:ToggleSwitch x:Name="FriendsToggle" Grid.Column="1" Click="Toggle_Click" />
-            </Grid>
-          </Border>
-          <Border Style="{StaticResource Row}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_Badges}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_SessionNotify_WhenYouEarnOne}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <ui:ToggleSwitch x:Name="BadgesToggle" Grid.Column="1" Click="Toggle_Click" />
             </Grid>
           </Border>
           <Border Style="{StaticResource LastRow}">
@@ -534,19 +122,21 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_SessionNotify_TheOverlayShortcutWhenAGame}" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,0,12,0" />
-              <ui:ToggleSwitch x:Name="ShortcutToggle" Grid.Column="1" Click="Toggle_Click" />
+              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock Text="{resources:Loc Ui_Keybindings_Title}" Style="{StaticResource Label}" />
+                <TextBlock Text="{resources:Loc Ui_Keybindings_SettingsDescription}" Style="{StaticResource Hint}" />
+              </StackPanel>
+              <ui:Button Grid.Column="1" Appearance="Secondary" Padding="14,7" VerticalAlignment="Center"
+                         Focusable="False" Click="OpenKeybindings_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="&#xE765;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
+                  <TextBlock Text="{resources:Loc Ui_Keybindings_Open}" FontSize="13" FontWeight="SemiBold" />
+                </StackPanel>
+              </ui:Button>
             </Grid>
           </Border>
         </StackPanel>
       </Border>
-
-      <ui:Button HorizontalAlignment="Left" Margin="0,16,0,0" Appearance="Secondary" Focusable="False" Click="Reset_Click">
-        <StackPanel Orientation="Horizontal">
-          <TextBlock Text="&#xE7A7;" Style="{StaticResource Glyph}" Margin="0,0,10,0" />
-          <TextBlock Text="{resources:Loc Ui_SessionNotify_ResetToDefaults}" FontSize="14" VerticalAlignment="Center" />
-        </StackPanel>
-      </ui:Button>
     </StackPanel>
   </ScrollViewer>
 </Window>

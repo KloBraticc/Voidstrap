@@ -5796,6 +5796,21 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>സെർവറും ക്ലോക്കും</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>പൊതുവായവ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>ഉള്ളടക്കവും ഫോർമാറ്റും</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>ഉള്ളടക്കം</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>പെരുമാറ്റം</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>പ്രവർത്തനങ്ങൾ</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>അറിയിപ്പുകൾ</value>
   </data>

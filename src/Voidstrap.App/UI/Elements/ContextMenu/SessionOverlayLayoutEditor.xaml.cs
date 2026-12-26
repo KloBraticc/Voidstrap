@@ -19,8 +19,9 @@ namespace Voidstrap.UI.Elements.Overlay;
 
 public partial class SessionOverlayLayoutEditor : Window
 {
+    internal static SessionOverlayLayoutEditor? ActiveInstance { get; private set; }
+
     private readonly ImageSource? _gameIcon;
-    private readonly Action? _sendTestNotification;
 
     private readonly Border _stageReadoutWrapper;
     private readonly Border _stageReadoutBorder;
@@ -73,6 +74,7 @@ public partial class SessionOverlayLayoutEditor : Window
     private bool _closed;
     private bool _dockActionRowsLoaded;
     private bool _refreshingPresetPicker;
+    private bool _notificationStageRefreshQueued;
 
     private static readonly (string Id, Func<string> Label)[] BuiltInPresetDefinitions =
     [
@@ -163,9 +165,10 @@ public partial class SessionOverlayLayoutEditor : Window
     public SessionOverlayLayoutEditor(ImageSource? gameIcon = null, Action? sendTestNotification = null)
     {
         _gameIcon = gameIcon;
-        _sendTestNotification = sendTestNotification;
         Resources[SidebarIconPickerDialog.IconFontResourceKey] = SidebarIconPickerDialog.FullIconFont;
         InitializeComponent();
+        NotificationSettings.Initialize(sendTestNotification);
+        NotificationSettings.AppearanceChanged += NotificationSettings_AppearanceChanged;
         Voidstrap.UI.CornerStyle.SetKeep(StageCanvas, true);
         DockActionGrid.Resources[SidebarIconPickerDialog.IconFontResourceKey] = SidebarIconPickerDialog.FullIconFont;
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -241,6 +244,7 @@ public partial class SessionOverlayLayoutEditor : Window
         _ready = true;
         LoadAllControls();
         RefreshPresetPickerState();
+        ActiveInstance = this;
         SelectLayer(OverlayStudioLayer.Readout);
         Loaded += OnEditorLoaded;
         Closed += OnEditorClosed;
@@ -271,7 +275,10 @@ public partial class SessionOverlayLayoutEditor : Window
         if (!visible)
             CloseScreenDragWindow();
         else if (!_panelVisible)
+        {
             RefreshKeystrokesMacInputRow();
+            NotificationSettings.RefreshFromSettings();
+        }
         _panelVisible = visible;
     }
 
@@ -311,10 +318,19 @@ public partial class SessionOverlayLayoutEditor : Window
         Loaded -= OnEditorLoaded;
         Closed -= OnEditorClosed;
         PreviewKeyDown -= OnEditorPreviewKeyDown;
+        NotificationSettings.AppearanceChanged -= NotificationSettings_AppearanceChanged;
         SessionDock.ActiveInstance?.CloseTool(SessionOverlayPresetSaveWindow.ToolKey);
         CloseScreenDragWindow();
         SaveEditorSettingsDeferred();
         GC.SuppressFinalize(this);
+        if (ReferenceEquals(ActiveInstance, this))
+            ActiveInstance = null;
+    }
+
+    internal static void ShowNotificationsForActive()
+    {
+        if (ActiveInstance is { _closed: false } editor)
+            editor.SelectLayer(OverlayStudioLayer.Notifications);
     }
 
     private void CloseScreenDragWindow()
@@ -455,6 +471,7 @@ public partial class SessionOverlayLayoutEditor : Window
             KeystrokesEdgeSlider.Value = Math.Round(layout.SafeKeystrokesEdgeSpacing);
 
             UpdateValueLabels();
+            NotificationSettings.RefreshFromSettings();
         }
         finally
         {
@@ -528,6 +545,9 @@ public partial class SessionOverlayLayoutEditor : Window
 
         if (layer == OverlayStudioLayer.Panels)
             RebuildPanelsList();
+
+        if (layer == OverlayStudioLayer.Notifications)
+            NotificationSettings.RefreshFromSettings();
 
         UpdateStageSelectionVisuals();
         _screenDragWindow?.RefreshFromEditor(layer);
@@ -604,25 +624,7 @@ public partial class SessionOverlayLayoutEditor : Window
         Canvas.SetLeft(_stageReadoutWrapper, rMinX + (rMaxX - rMinX) * (layout.SafeReadoutHorizontal / 100.0));
         Canvas.SetTop(_stageReadoutWrapper, rMinY + (rMaxY - rMinY) * (layout.SafeReadoutVertical / 100.0));
 
-        SessionLiveOverlayCanvasWindow.ApplyExactNotificationConfiguration(
-            this,
-            _stageNotificationHost,
-            _stageNotificationShadow,
-            _stageNotificationCard,
-            _stageNotificationHeader,
-            _stageNotificationHeaderText,
-            _stageNotificationTitle,
-            _stageNotificationText,
-            stageScale
-        );
-        _stageNotificationWrapper.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        double nGap = Math.Max(2, notif.SafeEdgeSpacing * stageScale);
-        double nMinX = nGap;
-        double nMaxX = Math.Max(nMinX, stageW - _stageNotificationWrapper.DesiredSize.Width - nGap);
-        double nMinY = nGap;
-        double nMaxY = Math.Max(nMinY, stageH - _stageNotificationWrapper.DesiredSize.Height - nGap);
-        Canvas.SetLeft(_stageNotificationWrapper, nMinX + (nMaxX - nMinX) * (notif.SafeHorizontal / 100.0));
-        Canvas.SetTop(_stageNotificationWrapper, nMinY + (nMaxY - nMinY) * (notif.SafeVertical / 100.0));
+        LayoutStageNotificationPreview(stageW, stageH, stageScale, notif);
 
         ApplyStageDock(stageScale);
         Size dockSize = _stageDockWrapper.DesiredSize;
@@ -676,6 +678,77 @@ public partial class SessionOverlayLayoutEditor : Window
         UpdateStageSelectionVisuals();
     }
 
+    private void LayoutStageNotificationPreview(
+        double stageW,
+        double stageH,
+        double stageScale,
+        NotificationAppearance notif
+    )
+    {
+        SessionLiveOverlayCanvasWindow.ApplyExactNotificationConfiguration(
+            this,
+            _stageNotificationHost,
+            _stageNotificationShadow,
+            _stageNotificationCard,
+            _stageNotificationHeader,
+            _stageNotificationHeaderText,
+            _stageNotificationTitle,
+            _stageNotificationText,
+            stageScale
+        );
+        _stageNotificationWrapper.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        double nGap = Math.Max(2, notif.SafeEdgeSpacing * stageScale);
+        double nMinX = nGap;
+        double nMaxX = Math.Max(nMinX, stageW - _stageNotificationWrapper.DesiredSize.Width - nGap);
+        double nMinY = nGap;
+        double nMaxY = Math.Max(nMinY, stageH - _stageNotificationWrapper.DesiredSize.Height - nGap);
+        Canvas.SetLeft(_stageNotificationWrapper, nMinX + (nMaxX - nMinX) * (notif.SafeHorizontal / 100.0));
+        Canvas.SetTop(_stageNotificationWrapper, nMinY + (nMaxY - nMinY) * (notif.SafeVertical / 100.0));
+    }
+
+    private void UpdateStageNotificationPreview()
+    {
+        if (!_ready || _closed)
+            return;
+        double stageW = StageCanvas.ActualWidth > 10 ? StageCanvas.ActualWidth : 440;
+        double stageH = StageCanvas.ActualHeight > 10 ? StageCanvas.ActualHeight : 220;
+        double stageScale = Math.Clamp(stageW / 1600.0, 0.25, 0.42);
+        LayoutStageNotificationPreview(stageW, stageH, stageScale, NotificationStyle.Current);
+        UpdateStageCoordBadge();
+    }
+
+    private void NotificationSettings_AppearanceChanged(object? sender, EventArgs e)
+    {
+        if (_closed || _notificationStageRefreshQueued)
+            return;
+        _notificationStageRefreshQueued = true;
+        Dispatcher.BeginInvoke(
+            System.Windows.Threading.DispatcherPriority.Render,
+            new Action(() =>
+            {
+                _notificationStageRefreshQueued = false;
+                if (!_closed)
+                {
+                    UpdateStageNotificationPreview();
+                    UpdatePresetPickerAfterNotificationChange();
+                }
+            })
+        );
+    }
+
+    private void UpdatePresetPickerAfterNotificationChange()
+    {
+        if (!_ready || _closed)
+            return;
+        AppSettings prop = App.Settings.Prop;
+        SessionOverlayPresetData current = SessionOverlayPresetData.Capture(prop);
+        bool matchesActive = prop.SessionOverlayPresetSnapshot?.Matches(current) == true;
+        bool matchesSaved = prop.SessionOverlayPresets?.Any(preset => preset.Settings?.Matches(current) == true) == true;
+        bool showsUnsaved = PresetPicker.SelectedItem is ComboBoxItem { Tag: "unsaved" };
+        if (matchesActive || matchesSaved || !showsUnsaved)
+            RefreshPresetPickerState();
+    }
+
     private void ApplyStageDock(double scale)
     {
         SessionLiveOverlayCanvasWindow.ApplyExactDockConfiguration(
@@ -702,6 +775,11 @@ public partial class SessionOverlayLayoutEditor : Window
         HighlightStageBox(_stageKeystrokesWrapper, _selectedLayer == OverlayStudioLayer.Keystrokes);
         HighlightStageBox(_stageMusicWrapper, _selectedLayer == OverlayStudioLayer.Music);
 
+        UpdateStageCoordBadge();
+    }
+
+    private void UpdateStageCoordBadge()
+    {
         OverlayLayoutSettings layout = App.Settings.Prop.OverlayLayout ?? new OverlayLayoutSettings();
         NotificationAppearance notif = NotificationStyle.Current;
         StageCoordBadge.Text = _selectedLayer switch
@@ -849,6 +927,10 @@ public partial class SessionOverlayLayoutEditor : Window
             Canvas.SetTop(box, Math.Clamp(nextTop, 0, Math.Max(0, stageH - elemH)));
             UpdateStageSelectionVisuals();
         }
+        else if (layer == OverlayStudioLayer.Notifications)
+        {
+            UpdateStageNotificationPreview();
+        }
         else
         {
             LayoutStagePreview();
@@ -859,7 +941,7 @@ public partial class SessionOverlayLayoutEditor : Window
         {
             _lastLiveSyncTicks = now;
             if (layer != OverlayStudioLayer.Music)
-                RefreshAllLiveOverlays();
+                RefreshLiveOverlay(layer);
             _screenDragWindow?.RefreshFromEditor(_selectedLayer);
         }
         e.Handled = true;
@@ -1053,6 +1135,7 @@ public partial class SessionOverlayLayoutEditor : Window
             notif.Horizontal = anchorX;
             notif.Vertical = anchorY;
             App.Settings.Prop.NotificationAppearance = notif.Copy();
+            NotificationWindow.RefreshPresenting();
         }
         else if (_selectedLayer == OverlayStudioLayer.Dock)
         {
@@ -1121,28 +1204,6 @@ public partial class SessionOverlayLayoutEditor : Window
         SaveEditorSettingsDeferred();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
-    }
-
-    private void OpenNotificationSettings_Click(object sender, RoutedEventArgs e)
-    {
-        if (SessionDock.ActiveInstance is SessionDock dock)
-        {
-            dock.ShowTool(
-                "notifications",
-                Strings.Ui_Nav_Settings,
-                () => new SessionNotificationSettings(_gameIcon, null, _sendTestNotification)
-            );
-        }
-        else
-        {
-            var settingsWin = new SessionNotificationSettings(_gameIcon, null, _sendTestNotification);
-            settingsWin.Show();
-        }
-    }
-
-    private void SendTestNotification_Click(object sender, RoutedEventArgs e)
-    {
-        _sendTestNotification?.Invoke();
     }
 
     private void DockEdge_Changed(object sender, RoutedEventArgs e)
@@ -2078,11 +2139,37 @@ public partial class SessionOverlayLayoutEditor : Window
     private static void RefreshAllLiveOverlays()
     {
         OverlayWindow.Reconcile();
+        NotificationWindow.RefreshPresenting();
         Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
         KeystrokeOverlayWindow.Reconcile();
         SessionDock.ActiveInstance?.RefreshLayoutLive();
         SessionDock.ActiveInstance?.RefreshDockActionLayoutLive();
         Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile();
+    }
+
+    private static void RefreshLiveOverlay(OverlayStudioLayer layer)
+    {
+        switch (layer)
+        {
+            case OverlayStudioLayer.Readout:
+                OverlayWindow.Reconcile();
+                break;
+            case OverlayStudioLayer.Notifications:
+                NotificationWindow.RefreshPresenting();
+                break;
+            case OverlayStudioLayer.Dock:
+                SessionDock.ActiveInstance?.RefreshLayoutLive();
+                break;
+            case OverlayStudioLayer.Crosshair:
+                Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
+                break;
+            case OverlayStudioLayer.Keystrokes:
+                KeystrokeOverlayWindow.Reconcile();
+                break;
+            case OverlayStudioLayer.Music:
+                Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile();
+                break;
+        }
     }
 
     private void ResetAllPanels_Click(object sender, RoutedEventArgs e)

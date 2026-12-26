@@ -5790,6 +5790,21 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Server &amp; Agogo</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Gabaɗaya</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Abun ciki da tsari</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Abun ciki</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Ɗabi'a</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Ayyuka</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Sanarwa</value>
   </data>

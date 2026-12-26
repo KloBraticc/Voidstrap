@@ -5796,6 +5796,21 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Сервер &amp; Саат</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Жалпы</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Мазмуну жана форматы</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Мазмуну</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Жүрүм туруму</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Аракеттер</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Эскертмелер</value>
   </data>

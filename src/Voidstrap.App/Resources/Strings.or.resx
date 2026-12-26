@@ -5796,6 +5796,21 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>ସର୍ଭର ଏବଂ ଘଣ୍ଟା |</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>ସାଧାରଣ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>ବିଷୟବସ୍ତୁ ଏବଂ ଫର୍ମାଟ୍</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>ବିଷୟବସ୍ତୁ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>ଆଚରଣ</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>କାର୍ଯ୍ୟ</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>ବିଜ୍ଞପ୍ତିଗୁଡିକ</value>
   </data>

@@ -349,6 +349,9 @@
               <ui:ToggleSwitch IsChecked="{Binding NotifyGameJoins, Mode=TwoWay}" />
             </controls:OptionControl>
           </StackPanel>
+          <controls:OptionControl x:Name="OverlayStudioOption" Visibility="Collapsed" Header="{resources:Loc Ui_OverlayStudio_OpenBannerTitle}" Description="{resources:Loc Ui_OverlayStudio_OpenBannerHint}">
+            <ui:Button Appearance="Secondary" Content="{resources:Loc Ui_OverlayStudio_OpenStudioButton}" Click="OpenOverlayStudio_Click" />
+          </controls:OptionControl>
         </StackPanel>
       </TabItem>
 

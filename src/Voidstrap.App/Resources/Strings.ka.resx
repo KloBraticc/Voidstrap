@@ -5796,6 +5796,21 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>სერვერი და საათი</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>ზოგადი</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>შიგთავსი და ფორმატი</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>შიგთავსი</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>ქცევა</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>მოქმედებები</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>შეტყობინებები</value>
   </data>

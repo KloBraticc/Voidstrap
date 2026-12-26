@@ -5796,6 +5796,21 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.OverlayStudio.LayerReadout" xml:space="preserve">
     <value>Сервер және сағат</value>
   </data>
+  <data name="Ui.OverlayStudio.Section.General" xml:space="preserve">
+    <value>Жалпы</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.ContentAndFormat" xml:space="preserve">
+    <value>Мазмұны мен пішімі</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Content" xml:space="preserve">
+    <value>Мазмұны</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Behaviour" xml:space="preserve">
+    <value>Әрекет ету тәртібі</value>
+  </data>
+  <data name="Ui.OverlayStudio.Section.Actions" xml:space="preserve">
+    <value>Әрекеттер</value>
+  </data>
   <data name="Ui.OverlayStudio.LayerNotifications" xml:space="preserve">
     <value>Хабарландырулар</value>
   </data>
