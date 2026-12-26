@@ -339,7 +339,6 @@
         </HeaderedContentControl.Header>
         <StackPanel>
           <ui:InfoBar Margin="0,0,0,8" Padding="8" IsClosable="False" IsOpen="True" Severity="Informational" Message="{resources:Loc Ui_Mods_Homepage_DarkModeNotice}" />
-          <ui:InfoBar Margin="0,0,0,8" Padding="8" IsClosable="False" IsOpen="True" Severity="Informational" Message="{resources:Loc Menu_SettingsSaved_Message}" Visibility="{x:Static platform:PlatformFeatureVisibility.LinuxIntegration}" />
           <Border Width="320" Height="180" Margin="0,0,0,8" CornerRadius="6" Background="{Binding Preview}">
             <Border.Clip>
               <RectangleGeometry Rect="0,0,320,180" RadiusX="6" RadiusY="6" />
