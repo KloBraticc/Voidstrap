@@ -8,6 +8,10 @@ REVISION=33133da4ec5a0174cb21539ef2d3346f75200411
 WGPU_REVISION=87576b72b37c6b78b41104eb25fc31893af94092
 PATCHES="$(cd "$(dirname "$0")" && pwd)"
 EXPECTED_EXPORTS=250
+# VOIDSTRAP_WGPU_OPENGL=1 builds libwgpu_native_gl.so, which Voidstrap switches to when Vulkan does not work.
+OPENGL="${VOIDSTRAP_WGPU_OPENGL:-0}"
+NAME=libwgpu_native.so
+[ "$OPENGL" = 1 ] && NAME=libwgpu_native_gl.so
 CARGO_ROOT="${CARGO_HOME:-$HOME/.cargo}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT INT TERM
@@ -31,7 +35,7 @@ git -C "$WORK/wgpu" apply "$PATCHES/wgpu-core-device-loss.patch"
 mkdir -p .cargo
 printf 'paths = ["%s/wgpu/wgpu-core"]\n' "$WORK" > .cargo/config.toml
 
-if [[ "$RID" != linux-musl-* ]]; then
+if [[ "$RID" != linux-musl-* && "$OPENGL" != 1 ]]; then
     sed -i.orig '/^# We want the wgpu-core GLES backend on Unix/,/^features = \["gles"\]/d' Cargo.toml
     if grep -q 'cfg(all(unix, not(target_os = "ios"), not(target_os = "macos")))' Cargo.toml; then
         echo "The Unix OpenGL backend could not be removed from Cargo.toml" >&2
@@ -76,7 +80,7 @@ if [[ "$RID" == linux-musl-* ]]; then
 fi
 export BINDGEN_EXTRA_CLANG_ARGS="${BINDGEN_EXTRA_CLANG_ARGS:--I$($COMPILER -print-file-name=include)}"
 cargo build --release --locked "${TARGET_ARGS[@]}"
-if [[ "$RID" != linux-musl-* ]] && strings "$LIBRARY" | grep 'libEGL' > /dev/null; then
+if [[ "$RID" != linux-musl-* && "$OPENGL" != 1 ]] && strings "$LIBRARY" | grep 'libEGL' > /dev/null; then
     echo "The OpenGL backend is still linked into $LIBRARY" >&2
     exit 1
 fi
@@ -97,5 +101,5 @@ if [[ "$RID" == linux-musl-* ]] && readelf --version-info "$LIBRARY" | grep 'GLI
 fi
 
 mkdir -p "$OUTPUT"
-cp "$LIBRARY" "$OUTPUT/libwgpu_native.so"
-echo "Built $OUTPUT/libwgpu_native.so for $RID from wgpu-native $REVISION ($EXPORTS exports)"
+cp "$LIBRARY" "$OUTPUT/$NAME"
+echo "Built $OUTPUT/$NAME for $RID from wgpu-native $REVISION ($EXPORTS exports)"
