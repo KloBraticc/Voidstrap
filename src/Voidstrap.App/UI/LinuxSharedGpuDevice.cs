@@ -267,7 +267,10 @@ public static class LinuxSharedGpuDevice
 		if (OperatingSystem.IsMacOS())
 			InstallCoveredWindowGate();
 		else
+		{
 			LinuxWaylandGate.Install();
+			LinuxSleepWatch.Start();
+		}
 		_shareDevice =
 			Environment.GetEnvironmentVariable("VOIDSTRAP_SHARED_GPU_DEVICE") != "0"
 			&& SharedContextProperty is not null
@@ -860,14 +863,19 @@ public static class LinuxSharedGpuDevice
 			timer.Stop();
 			_lastShortageRetry = System.Diagnostics.Stopwatch.GetTimestamp();
 			Volatile.Write(ref _shortageQueued, 0);
-			foreach (System.Windows.Media.ProGPU.ProGpuWpfWindowHost host in SnapshotTrackedHosts())
-			{
-				if (host.CompositionTarget?.Context is { } context)
-					MarkLostDeviceForContext(context, "Video memory was full");
-			}
-			RecoverLostHostsOnDispatcher();
+			ReplaceDevice("Video memory was full");
 		};
 		timer.Start();
+	}
+
+	internal static void ReplaceDevice(string reason)
+	{
+		foreach (System.Windows.Media.ProGPU.ProGpuWpfWindowHost host in SnapshotTrackedHosts())
+		{
+			if (host.CompositionTarget?.Context is { } context)
+				MarkLostDeviceForContext(context, reason);
+		}
+		RecoverLostHostsOnDispatcher();
 	}
 
 	private static void InvalidateSharedKeeper()
