@@ -518,7 +518,7 @@ internal static partial class AvatarAssembler
         string? textureUri = null;
         if (part.ClassName == "MeshPart")
         {
-            string? meshUri = part.Strings.GetValueOrDefault("MeshId") ?? part.Strings.GetValueOrDefault("MeshID") ?? part.Strings.GetValueOrDefault("MeshContent");
+            string? meshUri = FirstValue(part, MeshKeys);
             meshBytes = await ResolveAsync(meshUri, content, fetchAsset, token);
             if (part.Vectors.TryGetValue("size", out Vector3D size) && part.Vectors.TryGetValue("InitialSize", out Vector3D initial) && initial.X > 1e-6 && initial.Y > 1e-6 && initial.Z > 1e-6)
                 meshScale = new Vector3D(size.X / initial.X, size.Y / initial.Y, size.Z / initial.Z);
@@ -533,7 +533,7 @@ internal static partial class AvatarAssembler
         else
         {
             RbxmInstance? special = part.Children.FirstOrDefault(c => c.ClassName == "SpecialMesh");
-            string? meshUri = special?.Strings.GetValueOrDefault("MeshId");
+            string? meshUri = special == null ? null : FirstValue(special, MeshKeys);
             meshBytes = string.IsNullOrEmpty(meshUri) ? null : await ResolveAsync(meshUri, content, fetchAsset, token);
             textureUri = special == null ? null : FirstValue(special, TextureKeys);
             if (meshBytes != null && special != null && special.Vectors.TryGetValue("Scale", out Vector3D specialScale) && specialScale.X > 0 && specialScale.Y > 0 && specialScale.Z > 0)
