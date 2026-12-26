@@ -163,7 +163,8 @@ public sealed class SystemProcessService : IProcessService
 		try
 		{
 			cancellationToken.ThrowIfCancellationRequested();
-			process = CreateProcess(command.OutputFile is null ? command : WriteOutputToFile(command, command.OutputFile));
+			string? outputFile = command.OutputFile is not null && IsProgram(command.FileName) ? command.OutputFile : null;
+			process = CreateProcess(outputFile is null ? command : WriteOutputToFile(command, outputFile));
 			if (!process.Start())
 			{
 				process.Dispose();
@@ -171,9 +172,9 @@ public sealed class SystemProcessService : IProcessService
 			}
 
 			int processId = process.Id;
-			if (command.OutputFile is not null)
+			if (outputFile is not null)
 			{
-				Task<ProcessExecution> finished = ObserveOutputFileAsync(process, command.OutputFile);
+				Task<ProcessExecution> finished = ObserveOutputFileAsync(process, outputFile);
 				process = null;
 				return Task.FromResult(OperationResult<ProcessStartResult>.Success(new ProcessStartResult(processId, finished)));
 			}
@@ -211,6 +212,29 @@ public sealed class SystemProcessService : IProcessService
 			Arguments = ["-c", "output=$1; shift; exec \"$@\" > \"$output\" 2> \"$output.errors\"", "sh", file, command.FileName, .. command.Arguments],
 			CaptureOutput = false
 		};
+	}
+
+	// A shell runs every file the system refuses as a script, and a broken download must never be read as commands.
+	private static bool IsProgram(string path)
+	{
+		if (!path.Contains('/'))
+			return true;
+		try
+		{
+			using FileStream stream = File.OpenRead(path);
+			Span<byte> start = stackalloc byte[64];
+			int read = stream.ReadAtLeast(start, start.Length, throwOnEndOfStream: false);
+			if (start[..read].StartsWith("#!"u8))
+				return true;
+			if (read < start.Length || !start.StartsWith("\x7FELF"u8))
+				return false;
+			long headers = BitConverter.ToInt64(start[32..]) + (long)BitConverter.ToUInt16(start[54..]) * BitConverter.ToUInt16(start[56..]);
+			return headers > start.Length && headers <= stream.Length;
+		}
+		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+		{
+			return false;
+		}
 	}
 
 	private static async Task<ProcessExecution> ObserveOutputFileAsync(Process process, string file)
