@@ -775,12 +775,29 @@ public partial class Bootstrapper
         }
     }
 
+    private static Task<string?>? _launcherVersion;
+
+    private static bool WantsLauncherUpdateCheck =>
+        App.Settings.Prop.CheckForUpdates
+        && !App.LaunchSettings.UpgradeFlag.Active
+        && DateTime.UtcNow - App.State.Prop.LastLauncherUpdateCheckUtc >= TimeSpan.FromMinutes(2);
+
+    internal static void PrepareLauncherUpdateCheck()
+    {
+        if (WantsLauncherUpdateCheck)
+            _launcherVersion ??= Task.Run(FindLauncherVersionAsync);
+    }
+
+    private static async Task<string?> FindLauncherVersionAsync() =>
+        await Voidstrap.Utility.Connectivity.IsOnlineAsync().ConfigureAwait(false)
+            ? await GithubUpdater.GetLatestVersionTagAsync().ConfigureAwait(false)
+            : null;
+
     internal async Task<bool> TryUpdateLauncherAsync()
     {
         const string LOG_IDENT = "Bootstrapper::TryUpdateLauncher";
 
-        bool updateCheckFresh = DateTime.UtcNow - App.State.Prop.LastLauncherUpdateCheckUtc < TimeSpan.FromMinutes(2);
-        if (!App.Settings.Prop.CheckForUpdates || App.LaunchSettings.UpgradeFlag.Active || InstallOnly || updateCheckFresh)
+        if (!WantsLauncherUpdateCheck || InstallOnly)
             return false;
         try
         {
@@ -796,7 +813,8 @@ public partial class Bootstrapper
 
     private async Task<bool> CheckAndApplyUpdate(string logIdent)
     {
-        string? text = await GithubUpdater.GetLatestVersionTagAsync();
+        Task<string?> version = Interlocked.Exchange(ref _launcherVersion, null) ?? GithubUpdater.GetLatestVersionTagAsync();
+        string? text = await version.WaitAsync(_cancelTokenSource.Token);
         App.State.Prop.LastLauncherUpdateCheckUtc = DateTime.UtcNow;
         App.State.Save();
         if (string.IsNullOrEmpty(text))

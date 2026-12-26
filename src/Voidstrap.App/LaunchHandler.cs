@@ -1591,6 +1591,8 @@ public static class LaunchHandler
                     return;
                 }
             }
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                Bootstrapper.PrepareLauncherUpdateCheck();
             string launchTarget = App.LaunchSettings.RobloxLaunchArgs;
             if (string.IsNullOrWhiteSpace(launchTarget))
             {

@@ -19,6 +19,14 @@ public static class LinuxFontCatalog
 	];
 #endif
 
+#if CROSSPLAT
+    internal static void Warm()
+    {
+        _ = System.Threading.Tasks.Task.Run(static () => ProGPU.Text.FontApi.GetSystemFonts().Count);
+        _ = System.Threading.Tasks.Task.Run(static () => System.Windows.Media.Fonts.SystemFontFamilies.Count);
+    }
+#endif
+
     public static void Install()
     {
 #if CROSSPLAT

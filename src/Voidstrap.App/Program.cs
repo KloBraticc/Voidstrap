@@ -72,6 +72,7 @@ public static class Program
             Silk.NET.Windowing.Glfw.GlfwWindowing.Use();
             Silk.NET.Input.InputWindowExtensions.ShouldLoadFirstPartyPlatforms(false);
             UI.LinuxInputPlatform.Install();
+            UI.LinuxFontCatalog.Warm();
         }
 #endif
 
