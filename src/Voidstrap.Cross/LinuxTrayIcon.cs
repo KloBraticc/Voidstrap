@@ -695,7 +695,8 @@ public static class LinuxTray
                 _registered = false;
                 return;
             }
-            if (_registered)
+            // A new panel can take over from the old one directly, and it does not know this icon yet
+            if (_registered && string.IsNullOrEmpty(change.OldOwner))
                 return;
             connection = _connection;
             busName = _busName;
