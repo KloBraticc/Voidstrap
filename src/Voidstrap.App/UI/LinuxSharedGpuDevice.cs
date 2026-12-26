@@ -19,11 +19,33 @@ public static class LinuxSharedGpuDevice
 
 	private const int MaxHostRecoveries = 4;
 
-	private const int QuickRecoveries = 8;
+	private const int QuickReopens = 8;
 
 	private const int SlowestRecoverySeconds = 4;
 
+	private const int SlowestReopenSeconds = 15;
+
+	private static readonly TimeSpan ReopenPause = TimeSpan.FromMilliseconds(500);
+
+	private static string? _adapterName;
+
+	private static long _lastFailedOpen;
+
+	private static long _lastOpen;
+
+	private static int _reopens;
+
 	private static readonly TimeSpan SettledAfter = TimeSpan.FromSeconds(15);
+
+	private static readonly int[] ShortageRetrySeconds = [2, 5, 10, 20, 30, 30];
+
+	private static readonly TimeSpan ShortageOverAfter = TimeSpan.FromMinutes(1);
+
+	private static int _shortageQueued;
+
+	private static int _shortageRetries;
+
+	private static long _lastShortageRetry;
 
 	private static readonly string[] DeviceFields =
 	[
@@ -74,16 +96,6 @@ public static class LinuxSharedGpuDevice
 
 	private static readonly MethodInfo? HostEnsureTargetMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
 		"EnsureCompositionTargetLoaded",
-		InstanceMembers
-	);
-
-	private static readonly FieldInfo? HostLoopRunningField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
-		"_isNativeLoopRunning",
-		InstanceMembers
-	);
-
-	private static readonly FieldInfo? HostLoadingTargetField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
-		"_isLoadingCompositionTarget",
 		InstanceMembers
 	);
 
@@ -655,7 +667,11 @@ public static class LinuxSharedGpuDevice
 		{
 			ClearStaleSharedContext(host);
 			if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			{
 				RefreshSharedContext(host);
+				if (_lastFailedOpen != 0 && HostGuards.TryGetValue(host, out HostGuard? waiting) && !HasDevice())
+					return !waiting.WaitForDevice();
+			}
 			return true;
 		}
 		if (IsTargetDisposed(target))
@@ -693,7 +709,7 @@ public static class LinuxSharedGpuDevice
 		if (context is not null)
 			MarkLostDeviceForContext(context, "WebGPU device became unavailable");
 		ClearStaleSharedContext(host);
-		DetachTargetQuietly(host);
+		DetachBeforeRecovery(host);
 		if (!HostGuards.TryGetValue(host, out HostGuard? guard))
 			return false;
 		return guard.ScheduleRecovery();
@@ -775,7 +791,15 @@ public static class LinuxSharedGpuDevice
 				&& (message.Contains("device is lost", StringComparison.OrdinalIgnoreCase)
 					|| message.Contains("device lost", StringComparison.OrdinalIgnoreCase)));
 		if (!deviceLost)
+		{
+			if (
+				Voidstrap.Utility.Platform.UsesLinuxHost
+				&& (type == Silk.NET.WebGPU.ErrorType.OutOfMemory
+					|| message?.Contains("Not enough memory left", StringComparison.OrdinalIgnoreCase) == true)
+			)
+				RedrawAfterShortage();
 			return;
+		}
 
 		App.Logger?.WriteLine(
 			"LinuxSharedGpuDevice",
@@ -795,6 +819,55 @@ public static class LinuxSharedGpuDevice
 		}
 		if (!notified)
 			DispatchRecoveryForLostHosts();
+	}
+
+	// Whatever could not be drawn while video memory was full stays missing, even once there is room again. Only a new
+	// device brings all of it back.
+	private static void RedrawAfterShortage()
+	{
+		Dispatcher? dispatcher = Application.Current?.Dispatcher;
+		if (
+			dispatcher is null
+			|| dispatcher.HasShutdownStarted
+			|| dispatcher.HasShutdownFinished
+			|| Interlocked.Exchange(ref _shortageQueued, 1) != 0
+		)
+			return;
+		try
+		{
+			_ = dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(QueueShortageRetry));
+		}
+		catch (Exception)
+		{
+			Volatile.Write(ref _shortageQueued, 0);
+		}
+	}
+
+	private static void QueueShortageRetry()
+	{
+		if (_lastShortageRetry != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(_lastShortageRetry) > ShortageOverAfter)
+			_shortageRetries = 0;
+		if (_shortageRetries >= ShortageRetrySeconds.Length)
+		{
+			Volatile.Write(ref _shortageQueued, 0);
+			return;
+		}
+		int seconds = ShortageRetrySeconds[_shortageRetries++];
+		App.Logger?.WriteLine("LinuxSharedGpuDevice", "Video memory is full, drawing every window again in " + seconds + " s");
+		DispatcherTimer timer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(seconds) };
+		timer.Tick += delegate
+		{
+			timer.Stop();
+			_lastShortageRetry = System.Diagnostics.Stopwatch.GetTimestamp();
+			Volatile.Write(ref _shortageQueued, 0);
+			foreach (System.Windows.Media.ProGPU.ProGpuWpfWindowHost host in SnapshotTrackedHosts())
+			{
+				if (host.CompositionTarget?.Context is { } context)
+					MarkLostDeviceForContext(context, "Video memory was full");
+			}
+			RecoverLostHostsOnDispatcher();
+		};
+		timer.Start();
 	}
 
 	private static void InvalidateSharedKeeper()
@@ -842,7 +915,7 @@ public static class LinuxSharedGpuDevice
 			if (context is null || IsContextHealthy(context, out _))
 				continue;
 			MarkLostDeviceForContext(context, "WebGPU device lost");
-			DetachTargetQuietly(host);
+			DetachBeforeRecovery(host);
 			if (HostGuards.TryGetValue(host, out HostGuard? guard))
 				_ = guard.ScheduleRecovery();
 		}
@@ -1060,6 +1133,14 @@ public static class LinuxSharedGpuDevice
 		}
 	}
 
+	// A window without a target opens a GPU device of its own, and the window whose loop runs the dispatcher stands still
+	// without one. On Linux they keep the lost target until a new device is there to take over.
+	private static void DetachBeforeRecovery(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+			DetachTargetQuietly(host);
+	}
+
 	private static void ValidateHostBeforePresent(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 	{
 		if (HostGuards.TryGetValue(host, out HostGuard? guard))
@@ -1100,9 +1181,10 @@ public static class LinuxSharedGpuDevice
 		private int _recoveries;
 		private bool _recoveryQueued;
 		private long _lastRecovery;
+		private int _slowRetries;
 		private DispatcherTimer? _retry;
 
-		internal bool IsWaiting => _retry is not null;
+		internal bool IsWaiting => _recoveryQueued && Voidstrap.Utility.Platform.UsesLinuxHost;
 
 		internal HostGuard(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 		{
@@ -1170,7 +1252,7 @@ public static class LinuxSharedGpuDevice
 			}
 
 			System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget? target = _host.CompositionTarget;
-			if (target is null)
+			if (target is null || IsWaiting)
 				return;
 			if (IsTargetDisposed(target))
 			{
@@ -1191,7 +1273,7 @@ public static class LinuxSharedGpuDevice
 			if (keeper is not null && keeper.IsDeviceLost)
 				InvalidateSharedKeeper();
 			ClearStaleSharedContext(_host);
-			DetachTargetQuietly(_host);
+			DetachBeforeRecovery(_host);
 			_ = ScheduleRecovery();
 		}
 
@@ -1204,10 +1286,10 @@ public static class LinuxSharedGpuDevice
 				if (_recoveryQueued)
 					return true;
 				if (_lastRecovery != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(_lastRecovery) > SettledAfter)
-					_recoveries = 0;
+					_slowRetries = 0;
 				_lastRecovery = System.Diagnostics.Stopwatch.GetTimestamp();
-				if (_recoveries >= QuickRecoveries && !RunsMainLoop)
-					return RetryLater();
+				if (KeepsLosingDevices())
+					return RetryLater(SlowestRecoverySeconds, "keeps losing the GPU device");
 			}
 			else if (_recoveries >= MaxHostRecoveries)
 			{
@@ -1231,7 +1313,6 @@ public static class LinuxSharedGpuDevice
 					Voidstrap.Utility.Platform.UsesLinuxHost ? DispatcherPriority.Normal : DispatcherPriority.Background,
 					new Action(WakeAfterRecovery)
 				);
-				HoldTarget(true);
 				return true;
 			}
 			catch (Exception)
@@ -1242,45 +1323,50 @@ public static class LinuxSharedGpuDevice
 		}
 
 		// A window that stays without a device would be blank until Voidstrap restarts, so it keeps trying, only slower.
-		private bool RetryLater()
+		private bool RetryLater(int slowestSeconds, string reason)
 		{
 			_recoveryQueued = true;
-			HoldTarget(true);
-			int seconds = Math.Min(1 << Math.Min(_recoveries - QuickRecoveries, 5), SlowestRecoverySeconds);
-			_recoveries++;
-			App.Logger?.WriteLine(
-				"LinuxSharedGpuDevice",
-				"'" + _host.SilkWindow?.Title + "' keeps losing the GPU device, trying again in " + seconds + " s"
-			);
-			_retry = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(seconds) };
-			_retry.Tick += delegate
-			{
-				_retry?.Stop();
-				_retry = null;
-				WakeAfterRecovery();
-			};
+			int seconds = Math.Min(1 << Math.Min(_slowRetries++, 5), slowestSeconds);
+			App.Logger?.WriteLine("LinuxSharedGpuDevice", "'" + _host.SilkWindow?.Title + "' " + reason + ", trying again in " + seconds + " s");
+			_retry ??= new DispatcherTimer(DispatcherPriority.Background);
+			_retry.Interval = TimeSpan.FromSeconds(seconds);
+			_retry.Tick -= OnRetry;
+			_retry.Tick += OnRetry;
 			_retry.Start();
 			return true;
 		}
 
-		// Every window loop rebuilds a missing target on its own, each with a new GPU device. Holding that back until the
-		// window has its turn here lets all of them share one device again.
-		private void HoldTarget(bool hold)
-		{
-			if (Voidstrap.Utility.Platform.UsesLinuxHost && (!hold || (_host.CompositionTarget is null && !RunsMainLoop)))
-				HostLoadingTargetField?.SetValue(_host, hold);
-		}
+		internal bool WaitForDevice() => _recoveryQueued || RetryLater(SlowestReopenSeconds, "has no GPU device yet");
 
-		// The loop of this window also runs the dispatcher, and it stands still while the window has no target.
-		private bool RunsMainLoop => HostLoopRunningField?.GetValue(_host) is true && !LinuxWindowUpdatePump.IsUpdating(_host);
+		private void OnRetry(object? sender, EventArgs e)
+		{
+			_retry?.Stop();
+			_lastRecovery = System.Diagnostics.Stopwatch.GetTimestamp();
+			WakeAfterRecovery();
+		}
 
 		private void WakeAfterRecovery()
 		{
 			_recoveryQueued = false;
-			HoldTarget(false);
 			if (_detached || IsShuttingDown() || IsHostClosedOrDisposed(_host) || !IsNativeWindowLive(_host))
 				return;
 			ClearStaleSharedContext(_host);
+			if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			{
+				if (
+					_host.CompositionTarget is { } current
+					&& !IsTargetDisposed(current)
+					&& current.Context is { } context
+					&& IsContextHealthy(context, out _)
+				)
+					return;
+				if (!HasDevice())
+				{
+					_ = WaitForDevice();
+					return;
+				}
+				DetachTargetQuietly(_host);
+			}
 			if (_host.CompositionTarget is null)
 				RefreshSharedContext(_host);
 			try
@@ -1300,6 +1386,54 @@ public static class LinuxSharedGpuDevice
 	}
 
 	private static ProGPU.Backend.WgpuContext? ResolveOwner()
+	{
+		ProGPU.Backend.WgpuContext? owner = FindOwner();
+		if (owner is null && _adapterName is not null && Voidstrap.Utility.Platform.UsesLinuxHost && OpenDevice())
+			owner = _keeper;
+		return owner;
+	}
+
+	private static bool HasDevice() => (_shareDevice && FindOwner() is not null) || OpenDevice();
+
+	// Opening a device takes a moment, so all windows together only get a few quick attempts in a row.
+	private static bool KeepsLosingDevices()
+	{
+		if (_lastOpen != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(_lastOpen) > SettledAfter)
+			_reopens = 0;
+		return _reopens >= QuickReopens;
+	}
+
+	// A replacement is opened without any window, so nothing is taken apart before there really is a new device.
+	private static bool OpenDevice()
+	{
+		if (_lastFailedOpen != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(_lastFailedOpen) < ReopenPause)
+			return false;
+		if (KeepsLosingDevices() && System.Diagnostics.Stopwatch.GetElapsedTime(_lastOpen) < ReopenPause)
+			return false;
+		_reopens++;
+		_lastOpen = System.Diagnostics.Stopwatch.GetTimestamp();
+		ProGPU.Backend.WgpuContext device = new();
+		try
+		{
+			device.Initialize(null!);
+			if (_shareDevice && !_keeperUnavailable && device.AdapterName == _adapterName)
+				_keeper = TryCreateKeeper(device);
+			_lastFailedOpen = 0;
+			return true;
+		}
+		catch (Exception ex)
+		{
+			_lastFailedOpen = System.Diagnostics.Stopwatch.GetTimestamp();
+			App.Logger.WriteLine("LinuxSharedGpuDevice", "No new GPU device could be opened: " + ex.GetBaseException().Message.ReplaceLineEndings(" "));
+			return false;
+		}
+		finally
+		{
+			device.Dispose();
+		}
+	}
+
+	private static ProGPU.Backend.WgpuContext? FindOwner()
 	{
 		ProGPU.Backend.WgpuContext? keeper = _keeper;
 		if (keeper is { IsDeviceLost: false, IsDisposed: false } && IsNativeDeviceAlive(keeper, out _))
@@ -1322,6 +1456,7 @@ public static class LinuxSharedGpuDevice
 		if (!_keeperUnavailable)
 		{
 			_keeper = TryCreateKeeper(owner);
+			_adapterName = owner.AdapterName;
 			if (_keeper is not null)
 				App.Logger.WriteLine("LinuxSharedGpuDevice", "Keeping the " + owner.AdapterName + " device for every window");
 			else

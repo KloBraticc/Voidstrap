@@ -1,5 +1,5 @@
 diff --git a/wgpu-core/src/device/global.rs b/wgpu-core/src/device/global.rs
-index 334c370..88a7d8a 100644
+index 334c370..963edaf 100644
 --- a/wgpu-core/src/device/global.rs
 +++ b/wgpu-core/src/device/global.rs
 @@ -2095,7 +2095,7 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
@@ -27,7 +27,7 @@ index 334c370..88a7d8a 100644
  
          Ok(queue_empty)
      }
-@@ -2239,11 +2243,18 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+@@ -2239,10 +2243,28 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
              // need to wait for submissions or triage them. We know we were
              // just polled, so `life_tracker.free_resources` is empty.
              debug_assert!(device.lock_life().queue_empty());
@@ -36,7 +36,6 @@ index 334c370..88a7d8a 100644
                  let mut pending_writes = device.pending_writes.lock();
                  let pending_writes = pending_writes.as_mut().unwrap();
                  pending_writes.deactivate();
--            }
 +                // Writes that never got submitted hold on to their resources, and those hold on to the device.
 +                (
 +                    std::mem::take(&mut pending_writes.temp_resources),
@@ -45,11 +44,21 @@ index 334c370..88a7d8a 100644
 +                )
 +            };
 +            drop(unsent);
++
++            // What the user let go of in the meantime was kept back for the next submission, which never came.
++            device.lock_life().post_submit();
++            let closures = device
++                .fence
++                .read()
++                .as_ref()
++                .and_then(|fence| device.maintain(fence, wgt::Maintain::Poll).ok());
++            if let Some((closures, _)) = closures {
++                closures.fire();
+             }
  
              drop(device);
-         }
 diff --git a/wgpu-core/src/device/queue.rs b/wgpu-core/src/device/queue.rs
-index be5c202..11fb1e3 100644
+index be5c202..13cb5ff 100644
 --- a/wgpu-core/src/device/queue.rs
 +++ b/wgpu-core/src/device/queue.rs
 @@ -1098,7 +1098,7 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
@@ -61,7 +70,30 @@ index be5c202..11fb1e3 100644
              let hub = A::hub(self);
  
              let queue = hub
-@@ -1489,11 +1489,14 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+@@ -1449,13 +1449,20 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+                         .flat_map(|pool_execution| pool_execution.cmd_buffers.iter()),
+                 )
+                 .collect::<Vec<_>>();
+-            unsafe {
++            if device.lost.load(Ordering::Acquire) {
++                return Err(DeviceError::Lost.into());
++            }
++            let submitted = unsafe {
+                 queue
+                     .raw
+                     .as_ref()
+                     .unwrap()
+                     .submit(&refs, Some((fence, submit_index)))
+-                    .map_err(DeviceError::from)?;
++            };
++            if let Err(error) = submitted {
++                log::error!("Submission {submit_index} failed: {error}");
++                device.give_up(fence, submit_index - 1);
++                return Err(DeviceError::Lost.into());
+             }
+ 
+             profiling::scope!("cleanup");
+@@ -1489,11 +1496,14 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
              pending_writes.temp_resources = pending_write_resources;
              device.lock_life().post_submit();
  
@@ -78,7 +110,7 @@ index be5c202..11fb1e3 100644
          Ok(WrappedSubmissionIndex {
              queue_id,
 diff --git a/wgpu-core/src/device/resource.rs b/wgpu-core/src/device/resource.rs
-index c179c8d..a6d2dd2 100644
+index c179c8d..9b9effa 100644
 --- a/wgpu-core/src/device/resource.rs
 +++ b/wgpu-core/src/device/resource.rs
 @@ -111,6 +111,9 @@ pub struct Device<A: HalApi> {
@@ -99,7 +131,7 @@ index c179c8d..a6d2dd2 100644
              trackers: Mutex::new(Tracker::new()),
              life_tracker: Mutex::new(life::LifetimeTracker::new()),
              temp_suspected: Mutex::new(Some(life::ResourceMaps::new())),
-@@ -300,6 +304,21 @@ impl<A: HalApi> Device<A> {
+@@ -300,6 +304,28 @@ impl<A: HalApi> Device<A> {
          self.life_tracker.lock()
      }
  
@@ -118,10 +150,28 @@ index c179c8d..a6d2dd2 100644
 +        }
 +    }
 +
++    /// The fence never reaches a submission that failed, so every wait for it would run into the timeout. The device
++    /// counts as lost from here on, once the work that did get through is done.
++    pub(crate) fn give_up(&self, fence: &A::Fence, last_submitted: SubmissionIndex) {
++        let _ = unsafe { self.raw().wait(fence, last_submitted, CLEANUP_WAIT_MS) };
++        self.lost.store(true, Ordering::Release);
++    }
++
      /// Check this device for completed commands.
      ///
      /// The `maintain` argument tells how the maintence function should behave, either
-@@ -328,22 +347,16 @@ impl<A: HalApi> Device<A> {
+@@ -319,7 +345,9 @@ impl<A: HalApi> Device<A> {
+         maintain: wgt::Maintain<queue::WrappedSubmissionIndex>,
+     ) -> Result<(UserClosures, bool), WaitIdleError> {
+         profiling::scope!("Device::maintain");
+-        let last_done_index = if maintain.is_wait() {
++        let last_done_index = if self.lost.load(Ordering::Acquire) {
++            self.active_submission_index.load(Ordering::Relaxed)
++        } else if maintain.is_wait() {
+             let index_to_wait_for = match maintain {
+                 wgt::Maintain::WaitForSubmissionIndex(submission_index) => {
+                     // We don't need to check to see if the queue id matches
+@@ -328,22 +356,16 @@ impl<A: HalApi> Device<A> {
                  }
                  _ => self.active_submission_index.load(Ordering::Relaxed),
              };
@@ -148,3 +198,27 @@ index c179c8d..a6d2dd2 100644
          };
  
          let mut life_tracker = self.lock_life();
+diff --git a/wgpu-core/src/present.rs b/wgpu-core/src/present.rs
+index d7b3449..3b23dfa 100644
+--- a/wgpu-core/src/present.rs
++++ b/wgpu-core/src/present.rs
+@@ -141,7 +141,7 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+         let (device, config) = if let Some(ref present) = *surface.presentation.lock() {
+             match present.device.downcast_clone::<A>() {
+                 Some(device) => {
+-                    if !device.is_valid() {
++                    if !device.is_valid() || device.lost.load(Ordering::Acquire) {
+                         return Err(DeviceError::Lost.into());
+                     }
+                     (device, present.config.clone())
+@@ -337,6 +337,10 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+                         if surface_id != *parent_id {
+                             log::error!("Presented frame is from a different surface");
+                             Err(hal::SurfaceError::Lost)
++                        } else if device.lost.load(Ordering::Acquire) {
++                            // Showing it would wait for work that never got submitted.
++                            unsafe { suf.unwrap().raw.discard_texture(raw.take().unwrap()) };
++                            Err(hal::SurfaceError::Device(hal::DeviceError::Lost))
+                         } else if !has_work.load(Ordering::Relaxed) {
+                             log::error!("No work has been submitted for this frame");
+                             unsafe { suf.unwrap().raw.discard_texture(raw.take().unwrap()) };

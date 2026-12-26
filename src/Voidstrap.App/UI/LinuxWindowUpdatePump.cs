@@ -50,8 +50,6 @@ internal static class LinuxWindowUpdatePump
     }
 
 #if CROSSPLAT
-	internal static bool IsUpdating(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host) => ReferenceEquals(Pump.UpdatingHost, host);
-
 	private static readonly ConditionalWeakTable<Window, Pump> Pumps = new();
 
 	private static readonly object ActiveSync = new();
@@ -120,8 +118,10 @@ internal static class LinuxWindowUpdatePump
 		private readonly EventHandler _ownerTick;
 		private System.Windows.Media.ProGPU.ProGpuWpfWindowHost? _host;
 		private DispatcherTimer? _fallback;
+		private const int MostFailures = 20;
+
+		private int _failures;
 		private static bool _updating;
-		internal static System.Windows.Media.ProGPU.ProGpuWpfWindowHost? UpdatingHost { get; private set; }
 		private static bool _updateQueued;
 		private static readonly HashSet<Pump> Pending = [];
 		private long _lastOwnerTick;
@@ -488,16 +488,19 @@ internal static class LinuxWindowUpdatePump
 					nativeWindow.IsEventDriven = false;
 				NativeLoopRunningField?.SetValue(_host, true);
 				ownsFrame = NativeLoopRunningField is not null;
-				UpdatingHost = _host;
 				_host.DoEvents();
+				_failures = 0;
 			}
 			catch (Exception ex)
 			{
-				Stop("the window update failed, " + ex.Message);
+				// One bad update must not leave the window frozen for good
+				if (++_failures >= MostFailures || !Voidstrap.Utility.Platform.UsesLinuxHost)
+					Stop("the window update failed, " + ex.Message);
+				else
+					App.Logger?.WriteLine("LinuxWindowUpdatePump", "Updating " + _window.GetType().Name + " failed, " + ex.Message);
 			}
 			finally
 			{
-				UpdatingHost = null;
 				try
 				{
 					if (ownsFrame)

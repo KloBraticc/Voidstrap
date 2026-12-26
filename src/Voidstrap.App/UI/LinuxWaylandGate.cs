@@ -32,7 +32,7 @@ internal static class LinuxWaylandGate
     {
         // A window that is never shown must not draw on X11 either. It redrew constantly while Roblox started, and the
         // NVIDIA driver can lose the device every window shares when more than one of them draws.
-        if (BlankHosts.TryGetValue(host, out _))
+        if (BlankHosts.TryGetValue(host, out _) || LinuxSharedGpuDevice.IsWaitingToRecover(host))
         {
             LinuxSharedGpuDevice.HostConsumeRenderMethod?.Invoke(host, null);
             return false;
