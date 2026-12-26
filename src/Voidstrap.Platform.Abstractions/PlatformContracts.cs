@@ -148,7 +148,8 @@ public sealed record ProcessCommand(
 	string? StandardInput = null,
 	string? WorkingDirectory = null,
 	bool CaptureOutput = true,
-	IReadOnlyDictionary<string, string>? Environment = null);
+	IReadOnlyDictionary<string, string>? Environment = null,
+	string? OutputFile = null);
 
 public sealed record ProcessExecution(
 	int ExitCode,

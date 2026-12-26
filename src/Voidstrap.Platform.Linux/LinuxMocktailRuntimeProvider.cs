@@ -590,7 +590,11 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		if (launcher.HostPrefix.Count > 0)
 			chain = [.. launcher.HostPrefix, .. chain];
 
-		return OperationResult<ProcessCommand>.Success(new ProcessCommand(chain[0], chain.GetRange(1, chain.Count - 1), Environment: launchEnvironment));
+		return OperationResult<ProcessCommand>.Success(new ProcessCommand(
+			chain[0],
+			chain.GetRange(1, chain.Count - 1),
+			Environment: launchEnvironment,
+			OutputFile: NativeOutputFile));
 	}
 
 	public static bool IsMocktailRunningNow()
@@ -1005,6 +1009,12 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			Path.Combine(home, ".var", "app", ApplicationId, ".local", "state", "mocktail", "logs"),
 		];
 	}
+
+	private static string NativeOutputFile => Path.Combine(
+		GetXdgHome("XDG_STATE_HOME", Path.Combine(GetHome(), ".local", "state")),
+		"voidstrap",
+		"runtime",
+		"mocktail-output.txt");
 
 	public static string MocktailLogDirectory(bool flatpak)
 	{

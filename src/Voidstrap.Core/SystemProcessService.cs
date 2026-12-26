@@ -13,6 +13,8 @@ namespace Voidstrap.Core;
 public sealed class SystemProcessService : IProcessService
 {
 	private const int MaxCapturedCharacters = 4 * 1024 * 1024;
+
+	private const long MaxOutputFileTail = 64 * 1024;
 	private static bool ContinueOnCapturedContext => !HostSystem.UsesLinuxHost;
 
 	public string? FindExecutable(string name)
@@ -161,7 +163,7 @@ public sealed class SystemProcessService : IProcessService
 		try
 		{
 			cancellationToken.ThrowIfCancellationRequested();
-			process = CreateProcess(command);
+			process = CreateProcess(command.OutputFile is null ? command : WriteOutputToFile(command, command.OutputFile));
 			if (!process.Start())
 			{
 				process.Dispose();
@@ -169,6 +171,12 @@ public sealed class SystemProcessService : IProcessService
 			}
 
 			int processId = process.Id;
+			if (command.OutputFile is not null)
+			{
+				Task<ProcessExecution> finished = ObserveOutputFileAsync(process, command.OutputFile);
+				process = null;
+				return Task.FromResult(OperationResult<ProcessStartResult>.Success(new ProcessStartResult(processId, finished)));
+			}
 			if (!command.CaptureOutput)
 			{
 				process.Dispose();
@@ -190,6 +198,46 @@ public sealed class SystemProcessService : IProcessService
 		finally
 		{
 			process?.Dispose();
+		}
+	}
+
+	// A pipe breaks when Voidstrap ends, and most programs end with it. A file lets them carry on.
+	private static ProcessCommand WriteOutputToFile(ProcessCommand command, string file)
+	{
+		Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+		return command with
+		{
+			FileName = "/bin/sh",
+			Arguments = ["-c", "output=$1; shift; exec \"$@\" > \"$output\" 2>&1", "sh", file, command.FileName, .. command.Arguments],
+			CaptureOutput = false
+		};
+	}
+
+	private static async Task<ProcessExecution> ObserveOutputFileAsync(Process process, string file)
+	{
+		try
+		{
+			await process.WaitForExitAsync().ConfigureAwait(ContinueOnCapturedContext);
+			return new ProcessExecution(process.ExitCode, string.Empty, ReadEnd(file));
+		}
+		finally
+		{
+			process.Dispose();
+		}
+	}
+
+	private static string ReadEnd(string file)
+	{
+		try
+		{
+			using FileStream stream = new(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+			stream.Seek(-Math.Min(stream.Length, MaxOutputFileTail), SeekOrigin.End);
+			using StreamReader reader = new(stream);
+			return reader.ReadToEnd();
+		}
+		catch (Exception)
+		{
+			return string.Empty;
 		}
 	}
 
