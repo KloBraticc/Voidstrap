@@ -1,5 +1,6 @@
 using System;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
 
@@ -35,6 +36,8 @@ internal sealed class PageSidebar
 
     private double _resizeStartWidth;
 
+    private readonly List<FrameworkElement> _held = [];
+
     public static event Action? CollapsedChanged;
 
     public bool IsCollapsed { get; private set; }
@@ -67,6 +70,7 @@ internal sealed class PageSidebar
     public void Toggle()
     {
         StopResizing();
+        ReleaseContent();
         _sidebar.BeginAnimation(FrameworkElement.WidthProperty, null);
         double from = double.IsNaN(_sidebar.Width) ? DefaultWidth : _sidebar.Width;
         double to = IsCollapsed ? Math.Max(IconThreshold, _expandedWidth) : CollapsedWidth;
@@ -84,17 +88,47 @@ internal sealed class PageSidebar
             FillBehavior = FillBehavior.Stop
         };
         slide.Completed += ToggleAnimation_Completed;
+        HoldContent(to - from);
         _sidebar.BeginAnimation(FrameworkElement.WidthProperty, slide);
+    }
+
+    // Laying the page out again on every step leaves the Linux renderer no time to show the slide,
+    // so the page takes its final width once and only moves until the sidebar stops.
+    private void HoldContent(double shift)
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || _sidebar.Parent is not Grid host)
+            return;
+        foreach (FrameworkElement element in host.Children.OfType<FrameworkElement>())
+        {
+            double width = element.ActualWidth - shift;
+            if (Grid.GetColumn(element) <= Grid.GetColumn(_sidebar) || !element.IsVisible || !double.IsNaN(element.Width) || element.HorizontalAlignment != HorizontalAlignment.Stretch || width <= 0.0)
+                continue;
+            element.SetCurrentValue(FrameworkElement.WidthProperty, width);
+            element.SetCurrentValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Left);
+            _held.Add(element);
+        }
+    }
+
+    private void ReleaseContent()
+    {
+        foreach (FrameworkElement element in _held)
+        {
+            element.SetCurrentValue(FrameworkElement.WidthProperty, double.NaN);
+            element.SetCurrentValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Stretch);
+        }
+        _held.Clear();
     }
 
     private void ToggleAnimation_Completed(object? sender, EventArgs e)
     {
+        ReleaseContent();
         Apply(IsCollapsed ? Math.Max(IconThreshold, _expandedWidth) : CollapsedWidth);
         Save();
     }
 
     public void ResizerDown(MouseButtonEventArgs e)
     {
+        ReleaseContent();
         _sidebar.BeginAnimation(FrameworkElement.WidthProperty, null);
         if (e.ClickCount > 1)
         {
