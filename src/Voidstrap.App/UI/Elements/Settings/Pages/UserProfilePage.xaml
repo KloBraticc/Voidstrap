@@ -291,7 +291,7 @@
                           <Separator />
                           <MenuItem Header="{resources:Loc Common_Refresh}" Click="Refresh_Click" />
                           <MenuItem Header="{resources:Loc Library_ViewOnRoblox}" Click="Browser_Click" />
-                          <MenuItem Header="{resources:Loc Ui_Friends_Unfriend}" Visibility="{Binding FriendVisibility}" Click="Unfriend_Click" />
+                          <MenuItem Header="{resources:Loc Ui_Friends_Unfriend}" Foreground="{DynamicResource SystemFillColorCriticalBrush}" Visibility="{Binding FriendVisibility}" Click="Unfriend_Click" />
                         </ContextMenu>
                       </FrameworkElement.ContextMenu>
                     </ui:Button>
