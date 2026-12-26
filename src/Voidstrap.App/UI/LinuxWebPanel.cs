@@ -403,10 +403,31 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
             $"host {_hostXid:X} rect {rect.X:F0},{rect.Y:F0} {rect.Width:F0}x{rect.Height:F0} source {Source}");
         _lastRect = rect;
         string accent = AccentColor ?? "#0078d4";
-        Post(() => Create(accent, rect));
+        Color behind = FindColorBehind();
+        Post(() => Create(accent, rect, behind));
     }
 
-    private void Create(string accent, Rect rect)
+    // The page lives in an X11 window of its own that cannot be see-through, it would turn black where the page is empty
+    private Color FindColorBehind()
+    {
+        for (DependencyObject? element = VisualTreeHelper.GetParent(this); element is not null; element = VisualTreeHelper.GetParent(element))
+        {
+            Brush? brush = element switch
+            {
+                System.Windows.Controls.Border border => border.Background,
+                System.Windows.Controls.Panel panel => panel.Background,
+                System.Windows.Controls.Control control => control.Background,
+                _ => null,
+            };
+            if (brush is SolidColorBrush { Color.A: byte.MaxValue } solid)
+                return solid.Color;
+            if (brush is GradientBrush { GradientStops.Count: > 0 } gradient)
+                return gradient.GradientStops[gradient.GradientStops.Count / 2].Color;
+        }
+        return Colors.Black;
+    }
+
+    private void Create(string accent, Rect rect, Color behind)
     {
         if (_disposed)
             return;
@@ -431,8 +452,8 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         webkit_settings_set_enable_html5_database(settings, false);
         webkit_settings_set_enable_html5_local_storage(settings, false);
 
-        GdkRGBA transparent = new() { Red = 0d, Green = 0d, Blue = 0d, Alpha = 0d };
-        webkit_web_view_set_background_color(_view, ref transparent);
+        GdkRGBA background = new() { Red = behind.R / 255d, Green = behind.G / 255d, Blue = behind.B / 255d, Alpha = 1d };
+        webkit_web_view_set_background_color(_view, ref background);
 
         Connect(_view, "decide-policy", new DecidePolicyHandler(OnDecidePolicy), _handlers);
         Connect(_view, "load-changed", new LoadChangedHandler(OnLoadChanged), _handlers);
