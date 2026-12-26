@@ -268,6 +268,7 @@ public static class LinuxSharedGpuDevice
 			InstallCoveredWindowGate();
 		else
 		{
+			LinuxGameControllers.SkipSearch();
 			LinuxWaylandGate.Install();
 			LinuxSleepWatch.Start();
 		}
