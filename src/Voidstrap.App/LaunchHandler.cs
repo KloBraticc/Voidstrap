@@ -1207,7 +1207,11 @@ public static class LaunchHandler
                             && await WaitForLinuxPlayerExitAsync(mocktail, _residentCancellation.Token);
                         if (!playerExitObserved)
                             await residentTask;
-                        if (processCompletion != null)
+                        // The next launch only closes this game once this session is gone, so waiting for it would hold up both
+                        if (
+                            processCompletion != null
+                            && !(Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxSessionHandoff.IsHandoffRequested())
+                        )
                             await LogRuntimeProcessExitAsync(processCompletion);
                         if (Voidstrap.Utility.Platform.IsMacOS)
                             await Task.WhenAny(Voidstrap.Integrations.ServerMatchmaker.MacHandoffTask, Task.Delay(20000));
