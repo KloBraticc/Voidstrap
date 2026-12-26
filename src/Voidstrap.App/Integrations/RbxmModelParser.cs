@@ -306,7 +306,7 @@ public static partial class RbxmModelParser
         }
     }
 
-    private static byte[] DecodeChunk(byte[] data, int pos, uint compressedLength, uint uncompressedLength, int maxBytes = MaxChunkBytes)
+    internal static byte[] DecodeChunk(byte[] data, int pos, uint compressedLength, uint uncompressedLength, int maxBytes = MaxChunkBytes)
     {
         if (uncompressedLength == 0 || uncompressedLength > maxBytes)
         {

@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Voidstrap.Integrations.Animation;
 
-public static class RobloxAnimationParser
+public static partial class RobloxAnimationParser
 {
     private const string LOG_IDENT = "RobloxAnimationParser";
 
@@ -72,6 +72,8 @@ public static class RobloxAnimationParser
         Dictionary<int, string> nameByRef = [];
         Dictionary<int, RobloxCFrame> cframeByRef = [];
         Dictionary<int, int> parentByRef = [];
+        Dictionary<int, byte[]> curveByRef = [];
+        Dictionary<int, uint> rotationOrderByRef = [];
         while (pos + 16 <= data.Length)
         {
             string text = Encoding.ASCII.GetString(data, pos, 4);
@@ -84,20 +86,7 @@ public static class RobloxAnimationParser
             {
                 break;
             }
-            byte[] array;
-            if (num3 != 0)
-            {
-                if (data[pos] == 40 && data[pos + 1] == 181 && data[pos + 2] == 47 && data[pos + 3] == 253)
-                {
-                    return null;
-                }
-                array = Lz4Block.Decompress(data, pos, (int)num3, (int)num4);
-            }
-            else
-            {
-                array = new byte[num4];
-                Array.Copy(data, pos, array, 0, (int)num4);
-            }
+            byte[] array = RbxmModelParser.DecodeChunk(data, pos, num3, num4);
             pos += num5;
             switch (text)
             {
@@ -105,16 +94,18 @@ public static class RobloxAnimationParser
                     HandleInst(array, classNameByIndex, referentsByClass, classNameByReferent);
                     break;
                 case "PROP":
-                    HandleProp(array, classNameByIndex, referentsByClass, timeByRef, nameByRef, cframeByRef);
+                    HandleProp(array, classNameByIndex, referentsByClass, timeByRef, nameByRef, cframeByRef, curveByRef, rotationOrderByRef);
                     break;
                 case "PRNT":
                     HandlePrnt(array, parentByRef);
                     break;
                 case "END\0":
-                    return Build(classNameByReferent, timeByRef, nameByRef, cframeByRef, parentByRef);
+                    pos = data.Length;
+                    break;
             }
         }
-        return Build(classNameByReferent, timeByRef, nameByRef, cframeByRef, parentByRef);
+        return Build(classNameByReferent, timeByRef, nameByRef, cframeByRef, parentByRef)
+            ?? BuildCurves(classNameByReferent, nameByRef, curveByRef, rotationOrderByRef, parentByRef);
     }
 
     private static void HandleInst(
@@ -152,7 +143,9 @@ public static class RobloxAnimationParser
         Dictionary<int, int[]> referentsByClass,
         Dictionary<int, double> timeByRef,
         Dictionary<int, string> nameByRef,
-        Dictionary<int, RobloxCFrame> cframeByRef
+        Dictionary<int, RobloxCFrame> cframeByRef,
+        Dictionary<int, byte[]> curveByRef,
+        Dictionary<int, uint> rotationOrderByRef
     )
     {
         int pos = 0;
@@ -176,7 +169,7 @@ public static class RobloxAnimationParser
                 timeByRef[value2[i]] = array[i];
             }
         }
-        else if (value == "Pose" && text == "Name" && b == 1)
+        else if (text == "Name" && b == 1)
         {
             for (int j = 0; j < num; j++)
             {
@@ -189,6 +182,23 @@ public static class RobloxAnimationParser
             for (int k = 0; k < num; k++)
             {
                 cframeByRef[value2[k]] = array2[k];
+            }
+        }
+        else if (value is "FloatCurve" or "RotationCurve" && text == "ValuesAndTimes" && b == 1)
+        {
+            foreach (int referent in value2)
+            {
+                int size = (int)ReadU32(p, ref pos);
+                curveByRef[referent] = p.AsSpan(pos, size).ToArray();
+                pos += size;
+            }
+        }
+        else if (value == "EulerRotationCurve" && text == "RotationOrder" && b == 18)
+        {
+            uint[] orders = ReadInterleavedU32(p, ref pos, num);
+            for (int i = 0; i < num; i++)
+            {
+                rotationOrderByRef[value2[i]] = orders[i];
             }
         }
     }
