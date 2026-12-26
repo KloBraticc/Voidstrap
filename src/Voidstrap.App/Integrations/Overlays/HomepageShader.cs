@@ -111,7 +111,7 @@ internal static class HomepageShader
             return slot < 0.5 ? float4(page.rgb, weight) : float4(bright.rgb, weight * smoothstep(0.02, 0.05, bright.a));
         }
 
-        float4 homeFade(float row)
+        float3 homeFadeRow(float row)
         {
             float4 page = HOME_PAGES(0.0);
             float limit = 14.0 * homeScale(page.rgb);
@@ -128,7 +128,19 @@ internal static class HomepageShader
                     last = x;
                 }
             }
-            return float4(smoothstep(0.2, 0.4, fading / HOME_CELLS.x), first, last, 0.0);
+            return float3(smoothstep(0.2, 0.4, fading / HOME_CELLS.x), first, last);
+        }
+
+        float4 homeFade(float row)
+        {
+            float3 fade = homeFadeRow(row);
+            float height = 0.0;
+            for (float n = -4.0; n <= 4.0; n += 1.0)
+            {
+                if (row + n >= 0.0 && row + n < HOME_CELLS.y)
+                    height += homeFadeRow(row + n).x;
+            }
+            return float4(fade.x * smoothstep(2.5, 4.5, height), fade.yz, 0.0);
         }
 
         float2 homeOwner(float4 tile)

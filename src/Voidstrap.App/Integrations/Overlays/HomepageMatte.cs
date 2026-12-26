@@ -10,6 +10,7 @@ internal sealed class HomepageMatte(bool opaque)
     private const int BaseTile = 8;
     private const int MinimumEdge = 8;
     private const int FadeTiles = 12;
+    private const int FadeReach = 4;
     private const int SoftRange = 14;
     private const int EdgeRadius = 2;
     private const int LooseSupport = 3;
@@ -60,6 +61,7 @@ internal sealed class HomepageMatte(bool opaque)
             if (!FindPages())
                 return false;
             Parallel.For(0, _rows, Workers, FindFade);
+            KeepTallFades();
             Parallel.For(0, _rows, Workers, SpreadTrust);
             Parallel.For(0, _rows, Workers, row => CoverTiles(pixels, row));
         }
@@ -232,6 +234,18 @@ internal sealed class HomepageMatte(bool opaque)
             last = column;
         }
         _fades[row] = new Fade(Smooth(0.2f, 0.4f, fading / (float)_columns), first, last);
+    }
+
+    private void KeepTallFades()
+    {
+        float[] weights = Array.ConvertAll(_fades, fade => fade.Weight);
+        for (int row = 0; row < _rows; row++)
+        {
+            float height = 0f;
+            for (int near = Math.Max(0, row - FadeReach); near <= Math.Min(_rows - 1, row + FadeReach); near++)
+                height += weights[near];
+            _fades[row] = _fades[row] with { Weight = weights[row] * Smooth(2.5f, 4.5f, height) };
+        }
     }
 
     private void SpreadTrust(int row)
