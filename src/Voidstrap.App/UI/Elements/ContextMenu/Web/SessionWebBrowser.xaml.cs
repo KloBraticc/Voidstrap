@@ -22,6 +22,10 @@ public partial class SessionWebBrowser : Window
 {
     private const string LogIdent = "SessionWebBrowser";
     private const int MaxRebuildsPerMinute = 3;
+    private const string ScrollScript =
+        "(() => { if (window !== window.top) return; let timer = 0;"
+        + " const send = () => { timer = 0; window.chrome.webview.postMessage(Math.round(window.scrollY)); };"
+        + " send(); window.addEventListener('scroll', () => { timer ||= setTimeout(send, 300); }, { passive: true }); })();";
     private const int MaxTabs = 16;
     private static readonly TimeSpan SleepAfter = TimeSpan.FromMinutes(10);
 
@@ -38,7 +42,6 @@ public partial class SessionWebBrowser : Window
         "--disable-breakpad",
         "--renderer-process-limit=4",
         "--enable-gpu-rasterization",
-        "--enable-zero-copy",
         "--enable-smooth-scrolling",
         "--force-webrtc-ip-handling-policy=default_public_interface_only",
         "--enable-features=FluentOverlayScrollbar,MiddleClickAutoscroll",
@@ -64,7 +67,7 @@ public partial class SessionWebBrowser : Window
     private const string TabWidthKey = "BrowserTabWidth";
 
     private readonly ObservableCollection<BrowserTab> _tabs = new();
-    private readonly Queue<DateTime> _rebuilds = new();
+    private readonly RestartLimit _rebuilds = new(MaxRebuildsPerMinute);
     private readonly Dictionary<string, ImageSource> _icons = new(StringComparer.OrdinalIgnoreCase);
     private readonly DispatcherTimer _saveTimer;
     private readonly DispatcherTimer _sleepTimer;
@@ -76,6 +79,7 @@ public partial class SessionWebBrowser : Window
     private BrowserTab? _splitRight;
     private string? _accentScript;
     private bool _starting;
+    private bool _rebuilding;
     private bool _closed;
     private bool _panelHidden;
 
@@ -176,7 +180,7 @@ public partial class SessionWebBrowser : Window
             _sharedEnvironment = null;
             _environment = null;
             if (!_closed)
-                ShowMessage("The browser could not start", "Something went wrong starting the browser engine.", true);
+                ShowStartFailure();
         }
         finally
         {
@@ -252,18 +256,21 @@ public partial class SessionWebBrowser : Window
         UpdateViews();
         try
         {
-            await view.EnsureCoreWebView2Async(environment);
-            if (_closed || tab.Closed)
+            await WebViewStart.WhenFreeAsync(() => view.EnsureCoreWebView2Async(environment));
+            if (!ReferenceEquals(tab.View, view))
             {
                 DisposeView(tab, view, frame);
                 return null;
             }
             CoreWebView2 core = view.CoreWebView2;
             tab.Core = core;
+            WebViewStart.KeepWindowOpen(view, core);
+            Message.Visibility = Visibility.Collapsed;
             Configure(tab, view, core);
             AddBlocking(tab, core, environment);
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(ScrollScript);
             await AddAccentStyleAsync(core);
-            if (_closed || tab.Closed)
+            if (!ReferenceEquals(tab.Core, core))
                 return null;
             if (tab.IsMuted)
                 core.IsMuted = true;
@@ -277,8 +284,17 @@ public partial class SessionWebBrowser : Window
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LogIdent, "A tab could not be opened: " + ex.Message);
+            bool wanted = ReferenceEquals(tab.View, view);
+            DisposeView(tab, view, frame);
+            if (!wanted)
+                return null;
+            App.Logger?.WriteLine(LogIdent, $"A tab could not be opened: {ex.GetType().Name}, 0x{ex.HResult:X8}, {ex.Message}");
             tab.Title = "Could not open";
+            tab.IsLoading = false;
+            if (_tabs.All(each => each.Core == null))
+                ShowStartFailure();
+            if (ReferenceEquals(tab, _active))
+                RefreshToolbar();
             return null;
         }
     }
@@ -298,7 +314,6 @@ public partial class SessionWebBrowser : Window
         foreach (BrowserTab left in wasShown.Where(each => !each.IsShown))
         {
             left.LastShown = DateTime.UtcNow;
-            _ = CaptureScrollAsync(left);
             // Only what is on screen runs, the tab you left is suspended
             _ = SleepAsync(left);
         }
@@ -380,6 +395,7 @@ public partial class SessionWebBrowser : Window
             NewTabPage.Visibility = Visibility.Collapsed;
         }
         UpdateNewTabClock();
+        RefreshFullscreen();
     }
 
     private void CloseTab(BrowserTab tab, bool remember = true)
@@ -642,11 +658,15 @@ public partial class SessionWebBrowser : Window
                     !IsWebAddress(e.Uri)
                     && !e.Uri.StartsWith("about:", StringComparison.OrdinalIgnoreCase)
                     && !e.Uri.StartsWith("data:", StringComparison.OrdinalIgnoreCase)
+                    && !e.Uri.StartsWith("blob:", StringComparison.OrdinalIgnoreCase)
                 )
                 {
                     e.Cancel = true;
                     return;
                 }
+                if (tab.NavigationId != 0 && !e.IsRedirected)
+                    tab.PendingScroll = 0;
+                tab.NavigationId = e.NavigationId;
                 tab.IsLoading = true;
                 tab.Blocked = 0;
                 if (ReferenceEquals(tab, _active))
@@ -658,6 +678,8 @@ public partial class SessionWebBrowser : Window
         core.NavigationCompleted += (_, e) =>
             Fenced(() =>
             {
+                if (e.NavigationId != tab.NavigationId)
+                    return;
                 tab.IsLoading = false;
                 if (e.IsSuccess)
                     _state.Visit(core.Source, core.DocumentTitle);
@@ -674,11 +696,9 @@ public partial class SessionWebBrowser : Window
             Fenced(() =>
             {
                 string source = core.Source ?? string.Empty;
-                string oldHost = tab.Host;
                 if (IsWebAddress(source))
                     tab.Url = source;
-                if (!string.Equals(oldHost, tab.Host, StringComparison.OrdinalIgnoreCase))
-                    ApplyZoom(tab);
+                ApplyZoom(tab);
                 if (ReferenceEquals(tab, _active))
                     RefreshToolbar();
             });
@@ -696,13 +716,26 @@ public partial class SessionWebBrowser : Window
                 if (ReferenceEquals(tab, _active))
                     RefreshToolbar();
             });
+        core.WebMessageReceived += (_, e) =>
+            Fenced(() =>
+            {
+                if (tab.PendingScroll <= 0 && double.TryParse(e.WebMessageAsJson, NumberStyles.Float, CultureInfo.InvariantCulture, out double scroll))
+                    tab.Scroll = scroll;
+            });
         core.NewWindowRequested += (_, e) =>
             Fenced(() =>
             {
-                CoreWebView2Deferral deferral = e.GetDeferral();
                 e.Handled = true;
-                _ = AdoptNewWindowAsync(tab, e, deferral);
+                if (!e.IsUserInitiated && Settings.BlockAds && !IsAllowedSite(tab.Host))
+                {
+                    tab.Blocked++;
+                    if (ReferenceEquals(tab, _active))
+                        RefreshShield();
+                    return;
+                }
+                _ = AdoptNewWindowAsync(tab, e, e.GetDeferral());
             });
+        core.WindowCloseRequested += (_, _) => Dispatcher.BeginInvoke(new Action(() => CloseTab(tab, false)));
         core.StatusBarTextChanged += (_, _) =>
             Fenced(() =>
             {
@@ -716,9 +749,14 @@ public partial class SessionWebBrowser : Window
                 ApplyProcessPriority();
             });
         core.IsMutedChanged += (_, _) => Fenced(() => tab.IsMuted = core.IsMuted);
-        core.ContainsFullScreenElementChanged += (_, _) => Fenced(() => SetPageFullscreen(tab.IsShown && core.ContainsFullScreenElement));
+        core.ContainsFullScreenElementChanged += (_, _) =>
+            Fenced(() =>
+            {
+                tab.IsFullscreen = core.ContainsFullScreenElement;
+                RefreshFullscreen();
+            });
         core.ContextMenuRequested += (_, e) => Fenced(() => CustomizeContextMenu(tab, e));
-        core.ProcessFailed += (_, e) => Fenced(() => OnProcessFailed(tab, e));
+        core.ProcessFailed += (_, e) => Fenced(() => OnProcessFailed(tab, core, e));
         HookFind(tab, core);
         view.ZoomFactorChanged += (_, _) => Fenced(() => OnZoomChanged(tab));
         view.GotFocus += (_, _) => Fenced(() => OnViewFocused(tab));
@@ -735,7 +773,7 @@ public partial class SessionWebBrowser : Window
             if (_tabs.Count >= MaxTabs || _environment == null)
             {
                 if (IsWebAddress(uri))
-                    Navigate(uri);
+                    opener.Core?.Navigate(uri);
                 return;
             }
             BrowserTab child = AddTab(IsWebAddress(uri) ? uri : "about:blank", null, 0, false, NextIndex(opener));
@@ -852,6 +890,11 @@ public partial class SessionWebBrowser : Window
     {
         try
         {
+            if (string.IsNullOrEmpty(core.FaviconUri))
+            {
+                tab.Icon = null;
+                return;
+            }
             using Stream stream = await core.GetFaviconAsync(CoreWebView2FaviconImageFormat.Png);
             if (tab.Closed || stream == null)
                 return;
@@ -879,22 +922,6 @@ public partial class SessionWebBrowser : Window
     }
 
     // ---- Keeping your spot ----
-
-    private static async Task CaptureScrollAsync(BrowserTab tab)
-    {
-        CoreWebView2? core = tab.Core;
-        if (core == null || tab.Closed)
-            return;
-        try
-        {
-            if (core.IsSuspended)
-                return;
-            string result = await core.ExecuteScriptAsync("window.scrollY");
-            if (double.TryParse(result, NumberStyles.Float, CultureInfo.InvariantCulture, out double scroll))
-                tab.Scroll = scroll;
-        }
-        catch (Exception) { }
-    }
 
     // Pages often grow as they load, so the scroll is put back once and again a moment later
     private static async Task RestoreScrollAsync(BrowserTab tab)
@@ -929,17 +956,14 @@ public partial class SessionWebBrowser : Window
 
     private void OnSleepTick(object? sender, EventArgs e) => SleepIdleTabs();
 
-    private async Task SaveSessionAsync(bool captureScroll = true)
+    private async Task SaveSessionAsync()
     {
         // Taken before anything is awaited, closing the panel clears the tabs right after
         List<BrowserTab> tabs = _tabs.Where(tab => IsWebAddress(tab.Url) || tab.IsNewTab).ToList();
-        BrowserTab? active = _active;
         if (tabs.Count == 0)
             return;
-        if (captureScroll && active != null)
-            await CaptureScrollAsync(active);
         _state.Tabs = tabs.Select(tab => tab.Save()).ToList();
-        _state.Active = active == null ? 0 : Math.Max(0, tabs.IndexOf(active));
+        _state.Active = _active == null ? 0 : Math.Max(0, tabs.IndexOf(_active));
         try
         {
             await BrowserState.SaveAsync(JsonSerializer.Serialize(_state));
@@ -952,23 +976,68 @@ public partial class SessionWebBrowser : Window
 
     // ---- Crash recovery ----
 
-    private void OnProcessFailed(BrowserTab tab, CoreWebView2ProcessFailedEventArgs e)
+    private void OnProcessFailed(BrowserTab tab, CoreWebView2 core, CoreWebView2ProcessFailedEventArgs e)
     {
-        App.Logger?.WriteLine(LogIdent, $"A browser process failed: {e.ProcessFailedKind}, {e.Reason}");
+        if (!ReferenceEquals(tab.Core, core))
+            return;
+        App.Logger?.WriteLine(LogIdent, $"A browser process failed: {e.ProcessFailedKind}, {e.Reason}, exit code {e.ExitCode}");
         switch (e.ProcessFailedKind)
         {
-            case CoreWebView2ProcessFailedKind.BrowserProcessExited:
+            case CoreWebView2ProcessFailedKind.BrowserProcessExited when !_rebuilding:
                 // The engine itself is gone, every tab is rebuilt on a fresh engine
+                _rebuilding = true;
                 Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(Rebuild));
                 break;
             case CoreWebView2ProcessFailedKind.RenderProcessExited:
+                Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => Fenced(() => ReviveTab(tab, core))));
+                break;
             case CoreWebView2ProcessFailedKind.RenderProcessUnresponsive:
-            case CoreWebView2ProcessFailedKind.FrameRenderProcessExited:
-                // Only the page crashed or hung, loading it again brings it back
-                Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => Fenced(() => tab.Core?.Reload())));
+                _ = ReviveHungTabAsync(tab, core);
                 break;
                 // The graphics and helper processes are restarted by the engine itself
         }
+    }
+
+    private void ReviveTab(BrowserTab tab, CoreWebView2 core)
+    {
+        if (!ReferenceEquals(tab.Core, core))
+            return;
+        if (!tab.IsShown)
+        {
+            Hibernate(tab);
+            return;
+        }
+        tab.IsAudible = false;
+        tab.IsFullscreen = false;
+        RefreshFullscreen();
+        if (tab.Reloads.TryUse())
+        {
+            tab.PendingScroll = tab.Scroll;
+            tab.NavigationId = 0;
+            core.Reload();
+            return;
+        }
+        tab.IsLoading = false;
+        if (ReferenceEquals(tab, _active))
+        {
+            FinishProgress();
+            RefreshToolbar();
+        }
+    }
+
+    private async Task ReviveHungTabAsync(BrowserTab tab, CoreWebView2 core)
+    {
+        if (!await WebViewStart.IsHungAsync(core) || !ReferenceEquals(tab.Core, core))
+            return;
+        App.Logger?.WriteLine(LogIdent, "A page stopped answering, its tab is opened again");
+        if (!tab.IsShown)
+        {
+            Hibernate(tab);
+            return;
+        }
+        tab.PendingScroll = tab.Scroll;
+        DisposeView(tab);
+        await CreateViewAsync(tab);
     }
 
     private async void Rebuild()
@@ -977,24 +1046,25 @@ public partial class SessionWebBrowser : Window
         {
             if (_closed || _environment == null)
                 return;
-            DateTime now = DateTime.UtcNow;
-            while (_rebuilds.Count > 0 && now - _rebuilds.Peek() > TimeSpan.FromMinutes(1))
-                _rebuilds.Dequeue();
-            await SaveSessionAsync();
+            Task saving = SaveSessionAsync();
             TearDownAll();
             _sharedEnvironment = null;
-            if (_rebuilds.Count >= MaxRebuildsPerMinute)
+            await saving;
+            if (!_rebuilds.TryUse())
             {
                 // Crashing over and over, stop trying until asked so it never loops in the background
                 ShowMessage("The browser keeps crashing", "It stopped restarting on its own to keep your game smooth.", true);
                 return;
             }
-            _rebuilds.Enqueue(now);
             await StartAsync();
         }
         catch (Exception ex)
         {
             App.Logger?.WriteLine(LogIdent, "The browser could not be rebuilt: " + ex.Message);
+        }
+        finally
+        {
+            _rebuilding = false;
         }
     }
 
@@ -1029,8 +1099,7 @@ public partial class SessionWebBrowser : Window
         }
         else
         {
-            _saveTimer.Stop();
-            _sleepTimer.Stop();
+            ScheduleSave();
             CloseFloatingParts();
             StopChrome();
         }
@@ -1046,7 +1115,7 @@ public partial class SessionWebBrowser : Window
             await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.Background);
             CoreWebView2? core = tab.Core;
             // A tab playing music keeps playing, it is only made lighter
-            if (core == null || tab.Closed || (tab.IsShown && !_panelHidden))
+            if (core == null || tab.Closed || tab.IsShown)
                 return;
             core.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Low;
             if (!tab.IsAudible)
@@ -1090,6 +1159,10 @@ public partial class SessionWebBrowser : Window
             ids.Add((int)core.BrowserProcessId);
             foreach (CoreWebView2ProcessInfo info in core.Environment.GetProcessInfos())
                 ids.Add(info.ProcessId);
+        }
+        catch (InvalidOperationException)
+        {
+            return;
         }
         catch (Exception ex)
         {
@@ -1145,6 +1218,9 @@ public partial class SessionWebBrowser : Window
     }
 
     // ---- Helpers and cleanup ----
+
+    private void ShowStartFailure() =>
+        ShowMessage("The browser could not start", "Something went wrong starting the browser engine.", true);
 
     private void ShowMessage(string title, string text, bool retry)
     {
@@ -1226,6 +1302,8 @@ public partial class SessionWebBrowser : Window
         tab.View = null;
         tab.Frame = null;
         tab.Core = null;
+        tab.NavigationId = 0;
+        tab.IsFullscreen = false;
         DisposeView(tab, view, frame);
     }
 
@@ -1269,7 +1347,7 @@ public partial class SessionWebBrowser : Window
         _sleepTimer.Stop();
         _sleepTimer.Tick -= OnSleepTick;
         // Saved before the views go away, the tab list is copied before anything is awaited
-        _ = SaveSessionAsync(false);
+        _ = SaveSessionAsync();
         _closed = true;
         CloseFloatingParts();
         ReleaseChrome();

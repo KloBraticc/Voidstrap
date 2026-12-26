@@ -45,7 +45,9 @@ public sealed class BrowserTab : INotifyPropertyChanged
     public double Scroll { get; set; }
     public double PendingScroll { get; set; }
     public DateTime LastShown { get; set; }
-    public DateTime LoadStarted { get; set; }
+    public ulong NavigationId { get; set; }
+    public bool IsFullscreen { get; set; }
+    internal RestartLimit Reloads { get; } = new(3);
 
     public bool IsNewTab => _url == NewTabUrl;
 

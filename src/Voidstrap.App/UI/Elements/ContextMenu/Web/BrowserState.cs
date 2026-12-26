@@ -27,6 +27,8 @@ public sealed class BrowserState
     public List<HistoryEntry> History { get; set; } = new();
     public BrowserSettings Settings { get; set; } = new();
 
+    private static readonly SemaphoreSlim SaveGate = new(1, 1);
+
     private static string FilePath => Path.Combine(Paths.Config, "browser.json");
 
     public static BrowserState Load()
@@ -59,13 +61,21 @@ public sealed class BrowserState
     public static async Task SaveAsync(string json)
     {
         string path = FilePath;
-        await Task.Run(() =>
+        await SaveGate.WaitAsync();
+        try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            string temp = path + ".tmp";
-            File.WriteAllText(temp, json);
-            File.Move(temp, path, true);
-        });
+            await Task.Run(() =>
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                string temp = path + ".tmp";
+                File.WriteAllText(temp, json);
+                File.Move(temp, path, true);
+            });
+        }
+        finally
+        {
+            SaveGate.Release();
+        }
     }
 
     public void Visit(string url, string? title)
