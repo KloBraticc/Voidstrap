@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <csignal>
+#include <filesystem>
 #include <sys/resource.h>
 #include <sys/syscall.h>
 #include <system_error>
@@ -46,6 +47,14 @@ namespace vkBasalt
         std::string instanceOption(const Config& config, const std::string& effect, const std::string& name)
         {
             return config.getOption<std::string>(effect + "." + name, config.getOption<std::string>(name));
+        }
+
+        std::vector<std::string> textureFolders(const EffectRequest& request, const ShaderSearchPaths& paths)
+        {
+            std::vector<std::string> folders = paths.textures;
+            if (!request.path.empty())
+                folders.push_back(std::filesystem::path(request.path).parent_path().string());
+            return folders;
         }
     } // namespace
 
@@ -260,7 +269,8 @@ namespace vkBasalt
             {
                 prepare(prepared[i], request, paths);
                 if (prepared[i].compiled && prepared[i].built.error.empty() && prepared[i].request->enabled)
-                    announceStorageTextures(textures, *prepared[i].compiled, prepared[i].key.techniques, paths.textures, prepared[i].key.duplicate);
+                    announceStorageTextures(
+                        textures, *prepared[i].compiled, prepared[i].key.techniques, textureFolders(*prepared[i].request, paths), prepared[i].key.duplicate);
             }
             catch (const std::exception& e)
             {
@@ -366,7 +376,7 @@ namespace vkBasalt
         {
             const EffectBuildContext context = {
                 pLogicalDevice, textures, chain.picture, prepared.built.parameters, prepared.key.duplicate, prepared.built.warnings, stopping};
-            auto effect = prepared.compiled ? buildReshadeEffect(context, *prepared.compiled, prepared.key.techniques, paths.textures)
+            auto effect = prepared.compiled ? buildReshadeEffect(context, *prepared.compiled, prepared.key.techniques, textureFolders(*prepared.request, paths))
                                             : buildBuiltInEffect(context, prepared.key.builtInType, prepared.key.builtInOptions);
             knownEffects[prepared.key] = effect;
             return effect;
