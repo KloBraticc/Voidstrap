@@ -11029,4 +11029,70 @@ RiShade فعال شي؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>د Voidstrap خبرتیاوې بندې دي. د ګډون خبرتیاوو لپاره یې په ترتیباتو کې چالانې کړئ.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>لا هېڅ خبرې نشته. د پیل لپاره یو ملګری وټاکئ.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox له {0} سره د خبرو اجازه ورنکړه. د Roblox د خبرو د محرمیت امستنې وګورئ.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>لا هېڅ پیغام نشته، سلام ووایئ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>پیغام ونه لېږل شو</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>خبرې ولټوئ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>تاسو: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>پیغام د Roblox لخوا پټ شوی</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ستاسو د Roblox ننوتل پای ته رسېدلي. بیا ننوځئ.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>د ګډون لپاره بل سرور نشته</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>د پیل ځای</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>پایلې</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>غوره شویو ته زیات کړئ</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>له غوره شویو لرې کړئ</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} کاله</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} میاشتې</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ستاسو هېڅ ملګری په دې سرور کې نشته</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>زما موسیقي په Discord کې وښایاست</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>غږیز</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>برېښنايي</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>کلاسیک</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>د غږ لوړوالی</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>ستاسو موسیقي اوس په Discord کې د {0} په توګه ښکاري. تر څو چې دا فعال وي ستاسو د Roblox فعالیت پټ وي.</value>
+  </data>
 </root>

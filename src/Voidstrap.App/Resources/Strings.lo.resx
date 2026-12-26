@@ -11029,4 +11029,70 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ການແຈ້ງເຕືອນຂອງ Voidstrap ປິດຢູ່. ເປີດມັນໃນການຕັ້ງຄ່າເພື່ອຮັບການແຈ້ງເຕືອນເຂົ້າຮ່ວມ.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>ຍັງບໍ່ມີການສົນທະນາ. ເລືອກໝູ່ເພື່ອເລີ່ມ.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ບໍ່ອະນຸຍາດໃຫ້ສົນທະນາກັບ {0}. ກວດເບິ່ງການຕັ້ງຄ່າຄວາມເປັນສ່ວນຕົວຂອງການສົນທະນາ Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>ຍັງບໍ່ມີຂໍ້ຄວາມ, ກ່າວທັກທາຍ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດສົ່ງຂໍ້ຄວາມໄດ້</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ຄົ້ນຫາການສົນທະນາ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ເຈົ້າ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>ຂໍ້ຄວາມຖືກເຊື່ອງໂດຍ Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ການເຂົ້າສູ່ລະບົບ Roblox ຂອງເຈົ້າໝົດອາຍຸແລ້ວ. ເຂົ້າສູ່ລະບົບອີກຄັ້ງ.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>ບໍ່ມີເຊີບເວີອື່ນໃຫ້ເຂົ້າຮ່ວມ</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ສະຖານທີ່ເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ຜົນໄດ້ຮັບ</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>ເພີ່ມໃສ່ລາຍການໂປດ</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ລຶບອອກຈາກລາຍການໂປດ</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ປີ</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ເດືອນ</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ບໍ່ມີໝູ່ຂອງເຈົ້າຢູ່ໃນເຊີບເວີນີ້</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ສະແດງເພງຂອງຂ້ອຍໃນ Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ສຽງຮ້ອງ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ອີເລັກໂທຣນິກ</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ຄລາສສິກ</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ຄວາມດັງ</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>ເພງຂອງເຈົ້າສະແດງໃນ Discord ເປັນ {0} ແລ້ວ. ກິດຈະກຳ Roblox ຂອງເຈົ້າຈະຖືກເຊື່ອງໃນຂະນະທີ່ເປີດອັນນີ້.</value>
+  </data>
 </root>

@@ -31,7 +31,7 @@ public partial class SessionServerBrowser : Window
         Recent,
     }
 
-    private const string AllRegions = "All regions";
+    private static string AllRegions => Strings.ContextMenu_ServerBrowser_AllRegions;
     private const double CardMinWidth = 260;
     private static readonly TimeSpan ScanTimeout = TimeSpan.FromSeconds(30);
     private readonly ActivityWatcher _activity;
@@ -118,13 +118,13 @@ public partial class SessionServerBrowser : Window
     private async Task LoadCurrentServerAsync()
     {
         ActivityData data = _gameData;
-        TypeText.Text = data.ServerType.ToTranslatedString() + " server";
+        TypeText.Text = data.ServerType.ToTranslatedString();
         InstanceText.Text = data.JobId;
         InstanceText.ToolTip = data.JobId;
-        LocationText.Text = "Looking up";
+        LocationText.Text = Strings.Ui_Misc2_Loading;
         UptimeText.Text = data.ServerStartedUtc is DateTimeOffset started
             ? ServerInformationViewModel.FormatUptime(DateTimeOffset.UtcNow - started)
-            : "Looking up";
+            : Strings.Ui_Misc2_Loading;
         try
         {
             Task<string?> location = data.QueryServerLocation(_lifetimeToken);
@@ -134,7 +134,7 @@ public partial class SessionServerBrowser : Window
             string? place = await location;
             if (_closed)
                 return;
-            LocationText.Text = string.IsNullOrWhiteSpace(place) ? "Unavailable" : place;
+            LocationText.Text = string.IsNullOrWhiteSpace(place) ? Strings.OverlayDiagnostics_Unavailable : place;
             LocationText.ToolTip = LocationText.Text;
             if (start != null)
             {
@@ -146,16 +146,16 @@ public partial class SessionServerBrowser : Window
             }
             UptimeText.Text = data.ServerStartedUtc is DateTimeOffset known
                 ? ServerInformationViewModel.FormatUptime(DateTimeOffset.UtcNow - known)
-                : "Unavailable";
+                : Strings.OverlayDiagnostics_Unavailable;
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
             App.Logger.WriteLine("SessionServerBrowser", "The current server could not be described: " + ex.Message);
-            if (!_closed && LocationText.Text == "Looking up")
-                LocationText.Text = "Unavailable";
-            if (!_closed && UptimeText.Text == "Looking up")
-                UptimeText.Text = "Unavailable";
+            if (!_closed && LocationText.Text == Strings.Ui_Misc2_Loading)
+                LocationText.Text = Strings.OverlayDiagnostics_Unavailable;
+            if (!_closed && UptimeText.Text == Strings.Ui_Misc2_Loading)
+                UptimeText.Text = Strings.OverlayDiagnostics_Unavailable;
         }
     }
 
@@ -196,7 +196,7 @@ public partial class SessionServerBrowser : Window
         }
         // Still scanning, the best server is joined as soon as the scan settles
         _joinBestWhenReady = true;
-        StatusText.Text = "Finding the closest server";
+        StatusText.Text = Strings.Ui_Session_ClosestServer + "...";
         if (!_busy)
             _ = PortableOverlay.RunAsync(this, ScanServersAsync);
     }
@@ -208,7 +208,7 @@ public partial class SessionServerBrowser : Window
             choices.RemoveAll(card => !card.IsLocated);
         if (choices.Count == 0)
         {
-            StatusText.Text = _busy ? "Still looking for servers, try again in a moment" : "There is no other server to hop to";
+            StatusText.Text = _busy ? Strings.Ui_Misc2_Loading : Strings.Ui_Session_NoOtherServer;
             return;
         }
         _ = PortableOverlay.RunAsync(this, () => JoinAsync(choices[Random.Shared.Next(choices.Count)]));
@@ -236,8 +236,8 @@ public partial class SessionServerBrowser : Window
 
     private void UpdateLoadingBar()
     {
-        bool loading = _joining || (_tab == BrowserTab.Public && _busy) || (_tab == BrowserTab.Private && _privateLoading);
-        LoadingBar.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
+        bool loading = (_tab == BrowserTab.Public && _busy) || (_tab == BrowserTab.Private && _privateLoading);
+        LoadingBar.Visibility = _joining || (loading && !ServerList.HasItems) ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private async Task LoadPrivateServersAsync()
@@ -260,9 +260,9 @@ public partial class SessionServerBrowser : Window
                 Render();
                 StatusText.Text = status switch
                 {
-                    PrivateServersStatus.NotSignedIn => "Sign in to Roblox to see your private servers.",
+                    PrivateServersStatus.NotSignedIn => Strings.Library_Servers_PrivateSignedOut,
                     PrivateServersStatus.Unavailable => Strings.Library_Servers_PrivateUnavailable,
-                    _ => _private.Count == 0 ? "You have no private servers for this game." : string.Empty,
+                    _ => _private.Count == 0 ? Strings.Library_Servers_PrivateEmpty : string.Empty,
                 };
             }
         }
@@ -297,7 +297,7 @@ public partial class SessionServerBrowser : Window
             .GroupBy(entry => entry.JobId, StringComparer.OrdinalIgnoreCase)
             .Select(group => ServerCard.ForRecent(group.First()))
             .ToList();
-        StatusText.Text = _recent.Count == 0 ? "Servers you leave or teleport out of in this game show up here." : string.Empty;
+        StatusText.Text = _recent.Count == 0 ? Strings.Ui_Session_HubEmpty : string.Empty;
     }
 
     // ---- Public servers ----
@@ -366,7 +366,7 @@ public partial class SessionServerBrowser : Window
             if (_tab == BrowserTab.Public)
                 StatusText.Text = DescribeScan(scan);
             if (scan.Listed > 0)
-                ScanSummaryText.Text = $"Found {_all.Count(card => card.IsLocated)} of {scan.Listed} listed servers";
+                ScanSummaryText.Text = $"{Strings.Ui_Session_Servers}: {_all.Count(card => card.IsLocated)} / {scan.Listed}";
             if (_joinBestWhenReady)
             {
                 _joinBestWhenReady = false;
@@ -432,7 +432,7 @@ public partial class SessionServerBrowser : Window
             if (places.Count > 1)
             {
                 List<PlaceOption> options = places
-                    .Select(place => new PlaceOption(place.Id, place.IsRoot ? place.Name + "  (start place)" : place.Name))
+                    .Select(place => new PlaceOption(place.Id, place.IsRoot ? place.Name + "  (" + Strings.Ui_Session_StartPlace + ")" : place.Name))
                     .ToList();
                 PlaceBox.SelectionChanged -= PlaceBox_SelectionChanged;
                 PlaceBox.ItemsSource = options;
@@ -614,12 +614,13 @@ public partial class SessionServerBrowser : Window
                 _ => query.OrderBy(card => card.IsBlocked).ThenByDescending(card => card.Playing),
             };
             cards = query.ToList();
-            CountText.Text = cards.Count == 1 ? "1 server" : cards.Count.ToString(CultureInfo.CurrentCulture) + " servers";
+            CountText.Text = Strings.Ui_Session_Servers + ": " + cards.Count.ToString(CultureInfo.CurrentCulture);
         }
         List<ServerRow> rows = new();
         for (int i = 0; i < cards.Count; i += _columns)
             rows.Add(new ServerRow(cards.Skip(i).Take(_columns).ToList(), _columns));
         ServerList.ItemsSource = rows;
+        UpdateLoadingBar();
     }
 
     private void ServerList_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -783,7 +784,7 @@ public partial class SessionServerBrowser : Window
         _joining = true;
         ServerList.IsEnabled = false;
         UpdateLoadingBar();
-        StatusText.Text = "Joining " + (card.Region.Length > 0 ? card.Region : "the server");
+        StatusText.Text = string.Format(CultureInfo.CurrentCulture, Strings.Bootstrapper_Status_JoiningGame, card.Region.Length > 0 ? card.Region : Strings.Ui_SessionNotify_Server);
         _scanCts?.Cancel();
         try
         {

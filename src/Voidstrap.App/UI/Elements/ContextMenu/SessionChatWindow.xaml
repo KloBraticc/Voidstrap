@@ -13,6 +13,24 @@
       <Setter Property="Padding" Value="8" />
       <Setter Property="Margin" Value="0,0,0,2" />
       <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Row" Padding="{TemplateBinding Padding}" CornerRadius="6" Background="Transparent">
+              <ContentPresenter />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
     <Style x:Key="MessageItem" TargetType="ListBoxItem">
       <Setter Property="Padding" Value="0" />
@@ -98,8 +116,8 @@
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <Ellipse Width="32" Height="32" Fill="{DynamicResource SubtleFillColorSecondaryBrush}" />
-        <Image x:Name="HeaderAvatar" Width="32" Height="32" Stretch="UniformToFill">
+        <Ellipse x:Name="HeaderAvatarBack" Width="32" Height="32" Visibility="Collapsed" Fill="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        <Image x:Name="HeaderAvatar" Height="32" MaxWidth="32" Stretch="UniformToFill">
           <UIElement.Clip>
             <EllipseGeometry Center="16,16" RadiusX="16" RadiusY="16" />
           </UIElement.Clip>

@@ -11029,4 +11029,70 @@ RiShade aktivéieren?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>D'Voidstrap-Notifikatioune sinn ausgeschalt. Schalt se an den Astellungen un, fir Bäitrëttsmeldungen ze kréien.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Nach keng Chats. Wiel e Frënd aus fir een unzefänken.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox huet kee Chat mat {0} erlaabt. Kuck deng Roblox Chat Privatsphär no.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Nach keng Messagen, so Moien</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>De Message konnt net geschéckt ginn</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Chats sichen</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Du: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Message vu Roblox verstoppt</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Deng Roblox Umeldung ass ofgelaf. Mell dech nei un.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Et gëtt keen anere Server fir matzemaachen</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>Startplaz</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Resultater</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Bei d'Favoritten derbäisetzen</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Aus de Favoritten ewechhuelen</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} Joer</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} Méint</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Kee vun denge Frënn ass op dësem Server</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Meng Musek op Discord weisen</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Gesang</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronesch</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassesch</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Lautstäerkt</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Deng Musek gëtt elo op Discord als {0} gewisen. Deng Roblox Aktivitéit ass verstoppt soulaang dëst un ass.</value>
+  </data>
 </root>

@@ -11023,4 +11023,70 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Maty ny fampahafantarana avy amin'ny Voidstrap. Velomy ao amin'ny Fikirana izy ireo mba hahazoana fampandrenesana fidirana.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Mbola tsy misy resaka. Misafidiana namana hanombohana.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Tsy namela resaka tamin'i {0} ny Roblox. Jereo ny fiarovana ny resakao ao amin'ny Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Mbola tsy misy hafatra, miarahabà</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Tsy voalefa ny hafatra</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Hikaroka resaka</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ianao: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Hafatra nafenin'ny Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Lany daty ny fidiranao amin'ny Roblox. Midira indray.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Tsy misy mpizara hafa azo idirana</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>toerana fanombohana</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Vokatra</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ampio amin'ny ankafizina</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Esory amin'ny ankafizina</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} taona</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} volana</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Tsy misy amin'ny namanao ato amin'ity mpizara ity</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Asehoy amin'ny Discord ny mozikako</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Feo</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronika</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasika</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Hamafin'ny feo</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Miseho ao amin'ny Discord amin'ny anarana {0} ny mozikanao izao. Miafina ny ataonao ao amin'ny Roblox mandritra izany.</value>
+  </data>
 </root>

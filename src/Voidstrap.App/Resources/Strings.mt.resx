@@ -11029,4 +11029,70 @@ Tixgħel RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>In-notifiki ta' Voidstrap huma mitfija. Ixgħelhom fis-Settings biex tirċievi avviżi tad-dħul.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Għad m'hemmx chats. Agħżel ħabib biex tibda.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ma ppermettiex chat ma' {0}. Iċċekkja l-privatezza taċ-chat f'Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Għad m'hemmx messaġġi, sellem</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Il-messaġġ ma setax jintbagħat</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Fittex chats</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Int: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Messaġġ moħbi minn Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Id-dħul tiegħek f'Roblox skada. Erġa' idħol.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>M'hemmx server ieħor biex tidħol fih</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>post tal-bidu</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Riżultati</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Żid mal-favoriti</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Neħħi mill-favoriti</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} snin</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} xhur</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Ħadd minn ħbiebek ma jinsab f'dan is-server</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Uri l-mużika tiegħi fuq Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokali</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elettronika</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassika</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Qawwa tal-ħoss</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Il-mużika tiegħek issa tidher fuq Discord bħala {0}. L-attività tiegħek f'Roblox hija moħbija sakemm dan ikun mixgħul.</value>
+  </data>
 </root>

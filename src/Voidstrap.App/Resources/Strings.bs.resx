@@ -11028,4 +11028,70 @@ Omogućiti RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap obavještenja su isključena. Uključite ih u Postavkama da dobijate obavijesti o ulasku.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Još nema razgovora. Odaberite prijatelja da započnete.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox nije dozvolio razgovor sa {0}. Provjerite postavke privatnosti chata na Robloxu.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Još nema poruka, recite zdravo</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Poruka nije mogla biti poslana</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Pretraži razgovore</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Vi: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Poruku je sakrio Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Vaša prijava na Roblox je istekla. Prijavite se ponovo.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Nema drugog servera za pridruživanje</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>početno mjesto</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Rezultati</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Dodaj u favorite</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Ukloni iz favorita</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} god.</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} mj.</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Niko od vaših prijatelja nije na ovom serveru</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Prikaži moju muziku na Discordu</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronska</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasična</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Glasnoća</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Vaša muzika se sada prikazuje na Discordu kao {0}. Vaša Roblox aktivnost je skrivena dok je ovo uključeno.</value>
+  </data>
 </root>

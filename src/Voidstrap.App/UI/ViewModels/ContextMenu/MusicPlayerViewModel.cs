@@ -248,14 +248,11 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                 return;
             _isShuffling = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(ShuffleLabel));
             Status = IsShuffling ? "Shuffle on" : "Shuffle off";
         }
     }
 
-    public string ShuffleLabel => IsShuffling ? "Shuffle On" : "Shuffle Off";
-
-    public string RpcButtonLabel => _rpcClient != null ? "Disconnect RPC" : "Connect RPC";
+    public bool IsRpcConnected => _rpcClient != null;
 
     public TrackItem? SelectedTrack
     {
@@ -281,7 +278,6 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             {
                 _isMuted = false;
                 OnPropertyChanged(nameof(IsMuted));
-                OnPropertyChanged(nameof(MuteLabel));
                 OnPropertyChanged(nameof(MuteIcon));
             }
             OnPropertyChanged();
@@ -317,13 +313,10 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             }
             _isMuted = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(MuteLabel));
             OnPropertyChanged(nameof(MuteIcon));
             ScheduleSave();
         }
     }
-
-    public string MuteLabel => _isMuted ? "Unmute" : "Mute";
 
     public string MuteIcon => _isMuted ? "SpeakerMute24" : "Speaker224";
 
@@ -334,13 +327,12 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
         {
             _isLooping = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(LoopLabel));
         }
     }
 
-    public string LoopLabel => IsLooping ? "Loop On" : "Loop Off";
+    public bool HasTrack => !string.IsNullOrEmpty(NowPlaying?.FilePath);
 
-    public string PlayPauseLabel => _isPlaying ? "Pause" : "Play";
+    public double SeekMaximum => Math.Max(1, _durationSeconds);
 
     public string PlayPauseIcon => _isPlaying ? "Pause24" : "Play24";
 
@@ -422,6 +414,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
         {
             _durationSeconds = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(SeekMaximum));
             OnPropertyChanged(nameof(DurationString));
         }
     }
@@ -871,7 +864,6 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
     {
         if (_isPlaying && Voidstrap.Integrations.SpotifyEngine.Shared.IsPlayingAudio)
             _ = Voidstrap.Integrations.SpotifyEngine.Shared.PauseIfPlayingAsync();
-        OnPropertyChanged(nameof(PlayPauseLabel));
         OnPropertyChanged(nameof(PlayPauseIcon));
         OnPropertyChanged(nameof(PositionString));
         OnPropertyChanged(nameof(DurationString));
@@ -887,6 +879,8 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                 FilePath = "",
             };
         OnPropertyChanged(nameof(NowPlaying));
+        OnPropertyChanged(nameof(HasTrack));
+        OnPropertyChanged(nameof(SeekMaximum));
         OnPropertyChanged(nameof(NowPlayingDurationSeconds));
         OnPropertyChanged(nameof(DurationString));
         OnPropertyChanged(nameof(PositionString));
@@ -947,8 +941,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                 _rpcWanted = false;
                 ScheduleSave();
                 Status = "RPC disconnected.";
-                OnPropertyChanged(nameof(RpcButtonLabel));
-                Frontend.ShowMessageBox("Discord RPC disconnected.");
+                OnPropertyChanged(nameof(IsRpcConnected));
                 return;
             }
             Status = "Connecting to RPC...";
@@ -957,7 +950,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             {
                 string missing = Voidstrap.Integrations.DiscordIpc.MissingPipeMessage;
                 Status = missing;
-                OnPropertyChanged(nameof(RpcButtonLabel));
+                OnPropertyChanged(nameof(IsRpcConnected));
                 if (!isAutoReconnect)
                     Frontend.ShowMessageBox(missing);
                 return;
@@ -968,15 +961,15 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             _rpcClient.OnError += RpcClient_OnError;
             _rpcClient.Initialize();
             _rpcWanted = true;
-            OnPropertyChanged(nameof(RpcButtonLabel));
+            OnPropertyChanged(nameof(IsRpcConnected));
             ScheduleSave();
         }
         catch (Exception ex)
         {
             DisconnectRpcClient();
             Status = "Failed to connect RPC: " + ex.Message;
-            OnPropertyChanged(nameof(RpcButtonLabel));
-            Frontend.ShowMessageBox("Failed to connect to RPC:\n" + ex.Message);
+            OnPropertyChanged(nameof(IsRpcConnected));
+            Frontend.ShowMessageBox("Discord: " + ex.Message);
         }
     }
 
@@ -992,10 +985,10 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                 return;
 
             Status = "RPC connected as " + msg.User.Username;
-            OnPropertyChanged(nameof(RpcButtonLabel));
+            OnPropertyChanged(nameof(IsRpcConnected));
             if (_showRpcConnectedMessage)
                 Frontend.ShowMessageBox(
-                    "Discord RPC connected as " + msg.User.Username + ".\nThis makes Roblox RPC not display on your Profile!"
+                    string.Format(System.Globalization.CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Music_DiscordOn, msg.User.Username)
                 );
             UpdateRpcPresence(true);
         });
@@ -1013,7 +1006,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
 
             _rpcConnected = false;
             Status = "RPC error: " + msg.Message;
-            OnPropertyChanged(nameof(RpcButtonLabel));
+            OnPropertyChanged(nameof(IsRpcConnected));
         });
     }
 
@@ -1316,9 +1309,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                 ConnectRpc(true);
 
             OnPropertyChanged(nameof(IsLooping));
-            OnPropertyChanged(nameof(LoopLabel));
             OnPropertyChanged(nameof(IsShuffling));
-            OnPropertyChanged(nameof(ShuffleLabel));
             OnPropertyChanged(nameof(Volume));
             OnPropertyChanged(nameof(VolumePercent));
             OnPropertyChanged(nameof(HasNoTracks));

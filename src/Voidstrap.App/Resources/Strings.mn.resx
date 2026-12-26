@@ -11031,4 +11031,70 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap мэдэгдэл унтраалттай байна. Нэгдэх мэдэгдэл авахын тулд Тохиргоо хэсэгт асаана уу.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Одоогоор чат алга. Эхлэхийн тулд найзаа сонгоно уу.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} хэрэглэгчтэй чатлахыг зөвшөөрсөнгүй. Roblox чатын нууцлалын тохиргоогоо шалгана уу.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Одоогоор мессеж алга, мэндлээрэй</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Мессежийг илгээж чадсангүй</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Чат хайх</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Та: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox нуусан мессеж</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Таны Roblox нэвтрэлтийн хугацаа дууссан. Дахин нэвтэрнэ үү.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Нэгдэх өөр сервер алга</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>эхлэх газар</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Үр дүн</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Дуртай зүйлд нэмэх</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Дуртай зүйлээс хасах</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} жил</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} сар</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Таны найзуудаас хэн ч энэ серверт алга</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Миний хөгжмийг Discord дээр харуулах</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Дуу хоолой</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Электрон</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Сонгодог</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Дууны чанга</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Таны хөгжим одоо Discord дээр {0} нэрээр харагдаж байна. Үүнийг асаалттай үед таны Roblox үйл ажиллагаа нуугдана.</value>
+  </data>
 </root>

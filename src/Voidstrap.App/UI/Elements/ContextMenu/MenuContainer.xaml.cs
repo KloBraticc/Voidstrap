@@ -836,24 +836,24 @@ public partial class MenuContainer : WpfUiWindow
                 if (_activityWatcher is { } activityWatcher)
                     _sessionDock?.ShowTool(
                         "browser",
-                        "Servers",
+                        Strings.Ui_Session_Servers,
                         () => new SessionServerBrowser(activityWatcher, _watcher.ServerMatchmaker)
                     );
                 break;
             case "games":
                 if (_activityWatcher is { } gameActivityWatcher)
-                    _sessionDock?.ShowTool("games", "Games", () => new SessionGameBrowser(gameActivityWatcher, _watcher.ServerMatchmaker));
+                    _sessionDock?.ShowTool("games", Strings.Ui_Session_Games, () => new SessionGameBrowser(gameActivityWatcher, _watcher.ServerMatchmaker));
                 break;
             case "chat":
-                _sessionDock?.ShowTool("chat", "Messages", () => new SessionChatWindow());
+                _sessionDock?.ShowTool("chat", Strings.Ui_Misc2_Chat, () => new SessionChatWindow());
                 break;
             case "music":
-                _sessionDock?.ShowTool("music", "Music", () => new MusicPlayer(_activityWatcher));
+                _sessionDock?.ShowTool("music", Strings.Ui_Session_Music, () => new MusicPlayer(_activityWatcher));
                 break;
             case "adjustments":
                 _sessionDock?.ShowTool(
                     "notifications",
-                    "Settings",
+                    Strings.Ui_Nav_Settings,
                     () => new SessionNotificationSettings()
                 );
                 break;

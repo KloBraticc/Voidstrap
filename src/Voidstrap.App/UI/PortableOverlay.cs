@@ -121,7 +121,7 @@ internal static class PortableOverlay
         if (window.Height != height)
             window.Height = height;
         if (shown)
-            window.Show();
+            LinuxWindowUpdatePump.Show(window);
         nint handle = Handle(window);
         State state = States.GetOrCreateValue(window);
         var bounds = ((int)Math.Round(left), (int)Math.Round(top), (int)Math.Ceiling(width), (int)Math.Ceiling(height));

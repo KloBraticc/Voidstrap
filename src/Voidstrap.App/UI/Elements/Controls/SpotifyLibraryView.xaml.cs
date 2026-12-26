@@ -131,6 +131,35 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
+    public void UseWideLayout()
+    {
+        TrackColumn.Width = new GridLength(1, GridUnitType.Star);
+        TransportColumn.Width = new GridLength(1.6, GridUnitType.Star);
+        ExtrasColumn.Width = new GridLength(1, GridUnitType.Star);
+        Grid.SetRowSpan(TrackInfo, 2);
+        Extras.Children.Remove(ShuffleButton);
+        Extras.Children.Remove(RepeatButton);
+        Transport.Children.Insert(0, ShuffleButton);
+        Transport.Children.Add(RepeatButton);
+        Grid.SetColumn(SeekRow, 1);
+        Grid.SetColumnSpan(SeekRow, 1);
+        Grid.SetRow(Extras, 0);
+        Grid.SetColumn(Extras, 2);
+        Extras.HorizontalAlignment = HorizontalAlignment.Right;
+        Grid.SetRow(VolumeArea, 1);
+        Grid.SetColumn(VolumeArea, 2);
+        Grid.SetColumnSpan(VolumeArea, 1);
+    }
+
+    private static void Highlight(Wpf.Ui.Controls.Button button, bool active)
+    {
+        if (active)
+            button.SetResourceReference(Wpf.Ui.Controls.Button.IconForegroundProperty, "SystemAccentColorPrimaryBrush");
+        else
+            button.ClearValue(Wpf.Ui.Controls.Button.IconForegroundProperty);
+        button.IconFilled = active;
+    }
+
     public Task PreloadAsync() => PortableOverlay.RunAsync(this, PreloadCoreAsync);
 
     private async Task PreloadCoreAsync()
@@ -163,7 +192,7 @@ public partial class SpotifyLibraryView : UserControl
             MiniToggle.IsChecked = App.Settings.Prop.SpotifyMiniPlayer;
             MiniToggle.Visibility = _showTopBarOption ? Visibility.Visible : Visibility.Collapsed;
             SignInButton.Content = Voidstrap.Resources.Strings.Ui_Mods_View;
-            SignInButton.Visibility = Visibility.Visible;
+            SignInArea.Visibility = Visibility.Visible;
             SearchBox.Visibility = Visibility.Visible;
             ListArea.Visibility = Visibility.Visible;
             PlayerCard.Visibility = Visibility.Visible;
@@ -271,7 +300,7 @@ public partial class SpotifyLibraryView : UserControl
     private void ShowSignIn(bool show)
     {
         SignInButton.Content = Voidstrap.Resources.Strings.Accounts_SignInBrowser.Replace("Roblox", "Spotify");
-        SignInButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        SignInArea.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         SignOutButton.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         SearchBox.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         ListArea.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
@@ -505,10 +534,10 @@ public partial class SpotifyLibraryView : UserControl
             SeekSlider.Value = state.Progress;
         if (!VolumeSlider.IsMouseCaptureWithin)
             VolumeSlider.Value = state.Volume;
-        ShuffleButton.Appearance = state.Shuffle ? Wpf.Ui.Common.ControlAppearance.Primary : Wpf.Ui.Common.ControlAppearance.Transparent;
-        RepeatButton.Appearance = state.Repeat == "false" ? Wpf.Ui.Common.ControlAppearance.Transparent : Wpf.Ui.Common.ControlAppearance.Primary;
+        Highlight(ShuffleButton, state.Shuffle);
+        Highlight(RepeatButton, state.Repeat != "false");
         RepeatButton.Icon = state.Repeat == "mixed" ? SymbolRegular.ArrowRepeat124 : SymbolRegular.ArrowRepeatAll24;
-        LikeButton.Appearance = state.Liked ? Wpf.Ui.Common.ControlAppearance.Primary : Wpf.Ui.Common.ControlAppearance.Transparent;
+        Highlight(LikeButton, state.Liked);
         PlayPause.Icon = state.Playing ? SymbolRegular.Pause24 : SymbolRegular.Play24;
         if (state.Image != _nowImage)
         {
@@ -562,8 +591,8 @@ public partial class SpotifyLibraryView : UserControl
             SeekSlider.Value = track.Duration > TimeSpan.Zero ? Math.Clamp(track.Position.TotalSeconds / track.Duration.TotalSeconds, 0, 1) : 0;
         if (!VolumeSlider.IsMouseCaptureWithin)
             VolumeSlider.Value = Math.Clamp(track.Volume, 0, 1);
-        ShuffleButton.Appearance = track.Shuffle ? Wpf.Ui.Common.ControlAppearance.Primary : Wpf.Ui.Common.ControlAppearance.Transparent;
-        RepeatButton.Appearance = track.LoopStatus == "None" ? Wpf.Ui.Common.ControlAppearance.Transparent : Wpf.Ui.Common.ControlAppearance.Primary;
+        Highlight(ShuffleButton, track.Shuffle);
+        Highlight(RepeatButton, track.LoopStatus != "None");
         RepeatButton.Icon = track.LoopStatus == "Track" ? SymbolRegular.ArrowRepeat124 : SymbolRegular.ArrowRepeatAll24;
         if (track.Cover != null)
         {

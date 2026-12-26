@@ -11028,4 +11028,70 @@ Aktiveer RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-kennisgewings is afgeskakel. Skakel dit in Instellings aan om aansluitwaarskuwings te kry.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Nog geen kletse nie. Kies 'n vriend om een te begin.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox het nie 'n klets met {0} toegelaat nie. Kontroleer jou Roblox-kletsprivaatheid.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Nog geen boodskappe nie, sê hallo</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Die boodskap kon nie gestuur word nie</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Soek kletse</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Jy: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Boodskap deur Roblox versteek</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Jou Roblox-aanmelding het verval. Meld weer aan.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Daar is geen ander bediener om by aan te sluit nie</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>beginplek</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Resultate</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Voeg by gunstelinge</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Verwyder uit gunstelinge</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} jaar</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} maande</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Geen van jou vriende is op hierdie bediener nie</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Wys my musiek op Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Sang</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronies</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassiek</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Luidheid</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Jou musiek wys nou op Discord as {0}. Jou Roblox-aktiwiteit is versteek terwyl dit aan is.</value>
+  </data>
 </root>

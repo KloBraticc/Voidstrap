@@ -11333,4 +11333,70 @@ I-enable ang RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Naka-off ang mga notification ng Voidstrap. I-on ang mga ito sa Mga setting para makatanggap ng mga abiso sa pagsali.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Wala pang chat. Pumili ng kaibigan para magsimula.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Hindi pinayagan ng Roblox ang chat kay {0}. Tingnan ang privacy settings ng chat mo sa Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Wala pang mensahe, bumati ka</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Hindi naipadala ang mensahe</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Maghanap ng chat</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ikaw: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Itinago ng Roblox ang mensahe</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Nag-expire ang pag-sign in mo sa Roblox. Mag-sign in ulit.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Walang ibang server na masasalihan</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>panimulang lugar</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Mga resulta</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Idagdag sa mga paborito</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Alisin sa mga paborito</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} taon</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} buwan</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Wala sa mga kaibigan mo ang nasa server na ito</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Ipakita ang musika ko sa Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Boses</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektroniko</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasikal</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Lakas ng tunog</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Lumalabas na ngayon ang musika mo sa Discord bilang {0}. Nakatago ang aktibidad mo sa Roblox habang naka-on ito.</value>
+  </data>
 </root>

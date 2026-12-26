@@ -11334,4 +11334,70 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>การแจ้งเตือนของ Voidstrap ปิดอยู่ เปิดในการตั้งค่าเพื่อรับการแจ้งเตือนเข้าร่วม</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>ยังไม่มีแชท เลือกเพื่อนเพื่อเริ่มแชท</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ไม่อนุญาตให้แชทกับ {0} ตรวจสอบการตั้งค่าความเป็นส่วนตัวของแชทใน Roblox</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>ยังไม่มีข้อความ ทักทายเลย</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>ส่งข้อความไม่ได้</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ค้นหาแชท</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>คุณ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>ข้อความถูกซ่อนโดย Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>การลงชื่อเข้าใช้ Roblox ของคุณหมดอายุแล้ว ลงชื่อเข้าใช้อีกครั้ง</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>ไม่มีเซิร์ฟเวอร์อื่นให้เข้าร่วม</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>สถานที่เริ่มต้น</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ผลลัพธ์</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>เพิ่มในรายการโปรด</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ลบออกจากรายการโปรด</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ปี</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} เดือน</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ไม่มีเพื่อนของคุณอยู่ในเซิร์ฟเวอร์นี้</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>แสดงเพลงของฉันบน Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>เสียงร้อง</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>อิเล็กทรอนิกส์</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>คลาสสิก</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ความดัง</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>เพลงของคุณแสดงบน Discord ในชื่อ {0} แล้ว กิจกรรม Roblox ของคุณจะถูกซ่อนขณะเปิดใช้งาน</value>
+  </data>
 </root>

@@ -11029,4 +11029,70 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Известувањата на Voidstrap се исклучени. Вклучете ги во Поставки за да добивате известувања за влез.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Сè уште нема разговори. Изберете пријател за да започнете.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox не дозволи разговор со {0}. Проверете ги поставките за приватност на разговорот во Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Сè уште нема пораки, поздравете</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Пораката не можеше да се испрати</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Пребарај разговори</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Вие: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Пораката е скриена од Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Вашата најава на Roblox истече. Најавете се повторно.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Нема друг сервер за приклучување</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>почетно место</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Резултати</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Додај во омилени</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Отстрани од омилени</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} години</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} месеци</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Никој од вашите пријатели не е на овој сервер</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Прикажи ја мојата музика на Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Вокал</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Електронска</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Класична</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Гласност</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Вашата музика сега се прикажува на Discord како {0}. Вашата активност на Roblox е скриена додека ова е вклучено.</value>
+  </data>
 </root>

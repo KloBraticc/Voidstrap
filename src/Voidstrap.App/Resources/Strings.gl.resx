@@ -11029,4 +11029,70 @@ Activar RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>As notificacións de Voidstrap están desactivadas. Actívaas en Configuración para recibir avisos de entrada.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Aínda non hai chats. Escolle un amigo para comezar un.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox non permitiu un chat con {0}. Comproba a privacidade do chat en Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Aínda non hai mensaxes, saúda</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Non se puido enviar a mensaxe</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Buscar chats</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ti: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mensaxe oculta por Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>A túa sesión de Roblox caducou. Inicia sesión de novo.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Non hai outro servidor ao que unirse</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>lugar inicial</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Resultados</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Engadir a favoritos</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Quitar de favoritos</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} anos</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} meses</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Ningún dos teus amigos está neste servidor</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Amosar a miña música en Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vocal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Electrónica</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Clásica</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Sonoridade</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>A túa música amósase agora en Discord como {0}. A túa actividade de Roblox ocúltase mentres isto estea activado.</value>
+  </data>
 </root>

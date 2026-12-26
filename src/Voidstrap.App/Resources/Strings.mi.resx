@@ -11028,4 +11028,70 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Kua weto ngā whakamōhiotanga a Voidstrap. Whakakāhia i Tautuhinga kia whiwhi matohi uru.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Kāore anō he kōrerorero. Kōwhiria he hoa hei tīmata.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Kāore a Roblox i whakaae kia kōrero ki a {0}. Tirohia ō tautuhinga tūmataiti kōrero Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Kāore anō he karere, kī atu kia ora</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Kāore i taea te tuku te karere</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Rapu kōrerorero</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Koe: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>He karere i hunaia e Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Kua pau tō takiuru Roblox. Takiuru anō.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Kāore he tūmau atu anō hei uru</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>wāhi tīmata</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Ngā hua</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Tāpiri ki ngā makau</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Tango i ngā makau</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} tau</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} marama</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Kāore ō hoa i tēnei tūmau</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Whakaatu i taku puoro ki Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Reo</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Hiko</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Inamata</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Kaha o te oro</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>E whakaatuhia ana tō puoro ki Discord hei {0}. E hunaia ana tō mahi Roblox i te wā e kā ana tēnei.</value>
+  </data>
 </root>

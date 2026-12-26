@@ -11333,4 +11333,70 @@ Activer RiShade ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Les notifications Voidstrap sont désactivées. Activez-les dans les paramètres pour recevoir les alertes d'entrée.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Aucune discussion pour le moment. Choisissez un ami pour commencer.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox n'a pas autorisé de discussion avec {0}. Vérifiez la confidentialité du chat dans Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Aucun message pour le moment, dites bonjour</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Le message n'a pas pu être envoyé</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Rechercher des discussions</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Vous : {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Message masqué par Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Votre connexion à Roblox a expiré. Reconnectez-vous.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Il n'y a pas d'autre serveur à rejoindre</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>lieu de départ</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Résultats</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ajouter aux favoris</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Retirer des favoris</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ans</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} mois</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Aucun de vos amis n'est sur ce serveur</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Afficher ma musique sur Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Voix</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Électronique</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Classique</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Intensité</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Votre musique s'affiche maintenant sur Discord en tant que {0}. Votre activité Roblox est masquée tant que cette option est activée.</value>
+  </data>
 </root>

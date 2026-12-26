@@ -11023,4 +11023,70 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ההתראות של Voidstrap כבויות. הפעל אותן בהגדרות כדי לקבל התראות הצטרפות.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>אין עדיין צ'אטים. בחר חבר כדי להתחיל.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox לא אפשר צ'אט עם {0}. בדוק את הגדרות פרטיות הצ'אט שלך ב-Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>אין עדיין הודעות, אמור שלום</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>לא ניתן היה לשלוח את ההודעה</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>חיפוש צ'אטים</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>אתה: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>ההודעה הוסתרה על ידי Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ההתחברות שלך ל-Roblox פגה. התחבר שוב.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>אין שרת אחר להצטרף אליו</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>מקום התחלה</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>תוצאות</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>הוספה למועדפים</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>הסרה מהמועדפים</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} שנים</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} חודשים</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>אף אחד מחבריך לא נמצא בשרת הזה</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>הצג את המוזיקה שלי ב-Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ווקאלי</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>אלקטרוני</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>קלאסי</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>עוצמת קול</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>המוזיקה שלך מוצגת כעת ב-Discord בתור {0}. פעילות ה-Roblox שלך מוסתרת כל עוד זה פועל.</value>
+  </data>
 </root>

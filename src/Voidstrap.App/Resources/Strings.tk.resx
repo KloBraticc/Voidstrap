@@ -11028,4 +11028,70 @@ RiShade açylsynmy?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap duýduryşlary öçük. Goşulma duýduryşlaryny almak üçin olary Sazlamalarda açyň.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Entek söhbet ýok. Başlamak üçin dost saýlaň.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} bilen söhbete rugsat bermedi. Roblox söhbet gizlinlik sazlamalaryňyzy barlaň.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Entek habar ýok, salam beriň</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Habar iberilip bilinmedi</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Söhbetleri gözle</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Siz: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Habary Roblox gizledi</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox girişiňiziň möhleti gutardy. Täzeden giriň.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Goşulmak üçin başga serwer ýok</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>başlangyç ýer</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Netijeler</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Halanlara goş</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Halanlardan aýyr</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ýyl</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} aý</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Dostlaryňyzyň hiçisi bu serwerde ýok</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Aýdymymy Discord-da görkez</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Wokal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektron</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassyky</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ses güýji</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Aýdymyňyz indi Discord-da {0} hökmünde görünýär. Bu açykka Roblox işjeňligiňiz gizlenýär.</value>
+  </data>
 </root>

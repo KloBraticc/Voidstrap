@@ -11334,4 +11334,70 @@ Zapnout RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Oznámení Voidstrap jsou vypnutá. Zapněte je v Nastavení, abyste dostávali upozornění na připojení.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Zatím žádné chaty. Vyberte přítele a začněte.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox nepovolil chat s uživatelem {0}. Zkontrolujte nastavení soukromí chatu v Robloxu.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Zatím žádné zprávy, pozdravte</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Zprávu se nepodařilo odeslat</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Hledat chaty</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Vy: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Zprávu skryl Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Vaše přihlášení k Robloxu vypršelo. Přihlaste se znovu.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Není žádný jiný server k připojení</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>výchozí místo</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Výsledky</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Přidat do oblíbených</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Odebrat z oblíbených</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Roky: {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Měsíce: {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Nikdo z vašich přátel není na tomto serveru</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Zobrazit moji hudbu na Discordu</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokály</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronická</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasická</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Hlasitost</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Vaše hudba se nyní zobrazuje na Discordu jako {0}. Dokud je to zapnuté, vaše aktivita v Robloxu je skrytá.</value>
+  </data>
 </root>

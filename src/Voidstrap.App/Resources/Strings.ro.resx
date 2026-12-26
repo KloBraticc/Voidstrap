@@ -11335,4 +11335,70 @@ Activezi RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Notificările Voidstrap sunt dezactivate. Activează-le în Setări ca să primești alerte de intrare.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Încă nu există conversații. Alege un prieten pentru a începe.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox nu a permis o conversație cu {0}. Verifică setările de confidențialitate ale chatului Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Încă nu există mesaje, salută</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Mesajul nu a putut fi trimis</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Caută conversații</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Tu: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesaj ascuns de Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Conectarea ta la Roblox a expirat. Conectează-te din nou.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Nu există alt server la care să te alături</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>loc de start</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Rezultate</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Adaugă la favorite</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Elimină din favorite</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ani</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} luni</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Niciunul dintre prietenii tăi nu este pe acest server</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Afișează muzica mea pe Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vocal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Electronică</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Clasică</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Intensitate sonoră</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Muzica ta apare acum pe Discord ca {0}. Activitatea ta Roblox este ascunsă cât timp opțiunea este activată.</value>
+  </data>
 </root>

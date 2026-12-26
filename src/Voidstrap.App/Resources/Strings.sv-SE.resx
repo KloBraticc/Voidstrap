@@ -11333,4 +11333,70 @@ Aktivera RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Aviseringar från Voidstrap är avstängda. Slå på dem i Inställningar för att få anslutningsaviseringar.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Inga chattar än. Välj en vän för att starta en.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox tillät inte en chatt med {0}. Kontrollera sekretessinställningarna för chatt i Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Inga meddelanden än, säg hej</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Meddelandet kunde inte skickas</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Sök chattar</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Du: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Meddelande dolt av Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Din Roblox-inloggning har gått ut. Logga in igen.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Det finns ingen annan server att gå med i</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>startplats</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Resultat</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Lägg till i favoriter</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Ta bort från favoriter</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} år</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} månader</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Ingen av dina vänner är på den här servern</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Visa min musik på Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Sång</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronisk</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassisk</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ljudstyrka</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Din musik visas nu på Discord som {0}. Din Roblox-aktivitet är dold medan detta är på.</value>
+  </data>
 </root>

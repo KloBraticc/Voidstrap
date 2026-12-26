@@ -11028,4 +11028,70 @@ Vols activar RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Les notificacions de Voidstrap estan desactivades. Activa-les a Configuració per rebre avisos d'entrada.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Encara no hi ha xats. Tria un amic per començar-ne un.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox no ha permès un xat amb {0}. Comprova la privadesa del xat a Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Encara no hi ha missatges, saluda</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>No s'ha pogut enviar el missatge</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Cerca xats</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Tu: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Missatge ocultat per Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>La sessió de Roblox ha caducat. Torna a iniciar la sessió.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>No hi ha cap altre servidor on unir-se</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>lloc inicial</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Resultats</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Afegeix als preferits</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Elimina dels preferits</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} anys</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} mesos</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Cap dels teus amics és en aquest servidor</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Mostra la meva música a Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vocal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Electrònica</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Clàssica</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Sonoritat</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>La teva música ara es mostra a Discord com a {0}. L'activitat de Roblox s'amaga mentre això està activat.</value>
+  </data>
 </root>

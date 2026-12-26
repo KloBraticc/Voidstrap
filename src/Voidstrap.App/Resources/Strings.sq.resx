@@ -11029,4 +11029,70 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Njoftimet e Voidstrap janë të çaktivizuara. Aktivizoji te Cilësimet për të marrë njoftime bashkimi.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Ende nuk ka biseda. Zgjidh një mik për të filluar.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox nuk lejoi bisedën me {0}. Kontrollo cilësimet e privatësisë së bisedës në Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Ende nuk ka mesazhe, përshëndet</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Mesazhi nuk mund të dërgohej</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Kërko biseda</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ti: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesazh i fshehur nga Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Hyrja jote në Roblox ka skaduar. Hyr përsëri.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Nuk ka server tjetër për t'u bashkuar</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>vendi fillestar</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Rezultatet</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Shto te të preferuarat</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Hiq nga të preferuarat</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} vjet</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} muaj</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Asnjë nga miqtë e tu nuk është në këtë server</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Shfaq muzikën time në Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokale</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronike</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasike</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Fuqia e zërit</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Muzika jote tani shfaqet në Discord si {0}. Aktiviteti yt në Roblox fshihet ndërsa kjo është aktive.</value>
+  </data>
 </root>

@@ -11028,4 +11028,70 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap အသိပေးချက်များ ပိတ်ထားသည်။ ဝင်ရောက်မှု သတိပေးချက်များ ရရန် ဆက်တင်များတွင် ဖွင့်ပါ။</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>စကားပြောခန်း မရှိသေးပါ။ စတင်ရန် သူငယ်ချင်းတစ်ဦး ရွေးပါ။</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox က {0} နှင့် စကားပြောခွင့် မပြုပါ။ သင့် Roblox စကားပြော ကိုယ်ရေးကာကွယ်မှု ဆက်တင်များကို စစ်ဆေးပါ။</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>မက်ဆေ့ချ် မရှိသေးပါ၊ နှုတ်ဆက်လိုက်ပါ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>မက်ဆေ့ချ် ပို့၍မရပါ</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>စကားပြောခန်းများ ရှာရန်</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>သင်: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox က ဝှက်ထားသော မက်ဆေ့ချ်</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>သင့် Roblox ဝင်ရောက်မှု သက်တမ်းကုန်သွားပါပြီ။ ထပ်မံဝင်ရောက်ပါ။</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>ဝင်ရောက်ရန် အခြားဆာဗာ မရှိပါ</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>စတင်သည့်နေရာ</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ရလဒ်များ</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>အကြိုက်ဆုံးများသို့ ထည့်ရန်</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>အကြိုက်ဆုံးများမှ ဖယ်ရှားရန်</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} နှစ်</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} လ</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ဤဆာဗာတွင် သင့်သူငယ်ချင်း တစ်ဦးမျှ မရှိပါ</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ကျွန်ုပ်၏ ဂီတကို Discord တွင် ပြရန်</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>အသံ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>အီလက်ထရွန်းနစ်</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ဂန္ထဝင်</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>အသံကျယ်လောင်မှု</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>သင့်ဂီတကို ယခု Discord တွင် {0} အဖြစ် ပြသနေပါသည်။ ၎င်းကို ဖွင့်ထားစဉ် သင့် Roblox လုပ်ဆောင်ချက်ကို ဝှက်ထားသည်။</value>
+  </data>
 </root>

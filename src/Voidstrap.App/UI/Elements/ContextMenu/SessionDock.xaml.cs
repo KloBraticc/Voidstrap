@@ -27,14 +27,15 @@ namespace Voidstrap.UI.Elements.Overlay;
 
 public partial class SessionDock : Window
 {
-    private const double DockHeight = 62;
-    private const double PopoutHeight = 388;
+    private const double DockHeight = 64;
+    private const double ProfilePopoutHeight = 304;
+    private double PopoutHeight => _popoutView == PopoutView.Profile ? ProfilePopoutHeight : 388;
     private const double PopoutGap = 12;
     private static readonly double DimmerOpacity = Voidstrap.Utility.Platform.IsWindows ? 0.45 : 0.22;
     private const int GwlExStyle = -20;
     private const nint WsExToolWindow = 0x80;
     private const nint WsExNoActivate = 0x08000000;
-    private const double DimmerFadeMs = 190;
+    private const double DimmerFadeMs = 150;
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(30);
     private static readonly IntPtr HwndTopmost = new(-1);
     private readonly ActivityWatcher _activity;
@@ -79,9 +80,10 @@ public partial class SessionDock : Window
     );
     private static readonly AnimationTimeline DotBeat = Frozen(CreateDotBeat());
     private DispatcherTimer? _heartbeat;
+    private readonly List<DockButtonMotion> _dockButtonMotions = new();
 
-    private static readonly TimeSpan EntranceLength = TimeSpan.FromMilliseconds(300);
-    private static readonly TimeSpan ExitLength = TimeSpan.FromMilliseconds(220);
+    private static readonly TimeSpan EntranceLength = TimeSpan.FromMilliseconds(180);
+    private static readonly TimeSpan ExitLength = TimeSpan.FromMilliseconds(130);
 
     private const double MaxDockWidth = 1180;
     private int _availableWidth;
@@ -190,8 +192,7 @@ public partial class SessionDock : Window
             WebButton.Visibility = Visibility.Collapsed;
         ClipsButton.Visibility = ClipperService.Enabled ? Visibility.Visible : Visibility.Collapsed;
         InitializeDockActionLayout();
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            UseImmediateDockFeedback();
+        AttachDockButtonMotion();
         ApplyQuickToggleVisibility();
         ClipperService.StateChanged += OnClipperStateChanged;
         FitWidth();
@@ -422,7 +423,7 @@ public partial class SessionDock : Window
             panel = new SessionPanelWindow(key, title, create());
             panel.Closed += OnPanelClosed;
             panel.DismissRequested += OnPanelDismissed;
-            panel.HiddenByUser += UpdateActiveButtons;
+            panel.HiddenByUser += OnPanelHiddenByUser;
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
         }
@@ -458,13 +459,19 @@ public partial class SessionDock : Window
             return;
         panel.Closed -= OnPanelClosed;
         panel.DismissRequested -= OnPanelDismissed;
-        panel.HiddenByUser -= UpdateActiveButtons;
+        panel.HiddenByUser -= OnPanelHiddenByUser;
         panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
         string? key = _panels.FirstOrDefault(pair => ReferenceEquals(pair.Value, panel)).Key;
         if (key != null)
             _panels.Remove(key);
         if (key == "web" && panel.IsPinned)
             _pinnedRestored = false;
+        UpdateActiveButtons();
+        RefreshDeckVisibility();
+    }
+
+    private void OnPanelHiddenByUser()
+    {
         UpdateActiveButtons();
         RefreshDeckVisibility();
     }
@@ -1141,31 +1148,11 @@ public partial class SessionDock : Window
 
     internal static System.Windows.Media.Imaging.BitmapSource? LoadNowPlayingCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 120);
 
-    private void UseImmediateDockFeedback()
+    private void AttachDockButtonMotion()
     {
-        FrameworkElementFactory face = new(typeof(Border), "Face");
-        face.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
-        face.SetValue(Border.CornerRadiusProperty, new TemplateBindingExtension(Border.CornerRadiusProperty));
-        FrameworkElementFactory content = new(typeof(ContentPresenter));
-        content.SetValue(HorizontalAlignmentProperty, HorizontalAlignment.Center);
-        content.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
-        face.AppendChild(content);
-        ControlTemplate template = new(typeof(Wpf.Ui.Controls.Button)) { VisualTree = face };
-        Trigger hover = new() { Property = IsMouseOverProperty, Value = true };
-        hover.Setters.Add(new Setter(Border.BackgroundProperty, new System.Windows.Data.Binding("MouseOverBackground")
-        {
-            RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent
-        }, "Face"));
-        template.Triggers.Add(hover);
-        Trigger press = new() { Property = ButtonBase.IsPressedProperty, Value = true };
-        press.Setters.Add(new Setter(OpacityProperty, 0.7, "Face"));
-        template.Triggers.Add(press);
-        foreach (Wpf.Ui.Controls.Button button in ActionButtons.Children.OfType<Wpf.Ui.Controls.Button>())
-        {
-            button.Template = template;
-            ToolTipService.SetBetweenShowDelay(button, 0);
-            ToolTipService.SetInitialShowDelay(button, 350);
-        }
+        foreach (Wpf.Ui.Controls.Button button in ActionButtons.Children.OfType<Wpf.Ui.Controls.Button>()
+            .Concat(TrailingButtons.Children.OfType<Wpf.Ui.Controls.Button>()))
+            _dockButtonMotions.Add(new DockButtonMotion(button));
     }
 
     private void UpdateActiveButtons()
@@ -1187,13 +1174,7 @@ public partial class SessionDock : Window
                 button.Appearance = appearance;
             if (button.Content is TextBlock glyph)
             {
-                // Black on a light accent and white on a dark one, a near white accent left white icons unreadable
-                if (open)
-                    glyph.Foreground = Voidstrap.UI.Converters.ContrastForegroundConverter.For(
-                        TryFindResource("AccentFillColorDefaultBrush")
-                    );
-                else
-                    glyph.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
+                glyph.SetResourceReference(TextBlock.ForegroundProperty, open ? "SystemAccentColorPrimaryBrush" : "TextFillColorPrimaryBrush");
             }
         }
         _dimmer?.SetCatchesPointer(_panels.Values.Any(static panel => panel.IsRequested && !panel.IsPinned));
@@ -1222,8 +1203,8 @@ public partial class SessionDock : Window
             {
                 await Dispatcher.InvokeAsync(() =>
                 {
-                    ProfileName.Text = "Not signed in";
-                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? "Sign in again" : string.Empty;
+                    ProfileName.Text = Voidstrap.Resources.Strings.Accounts_NotSignedIn;
+                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? Voidstrap.Resources.Strings.Accounts_SignInAgain : string.Empty;
                     QueueFitWidth();
                 });
                 return;
@@ -1908,7 +1889,7 @@ public partial class SessionDock : Window
         }
 
         double opacity = DockBackdrop.Opacity;
-        Vector edge = DockEdgeDirection * 28;
+        Vector edge = DockEdgeDirection * 16;
         Vector from = opening && opacity <= 0.001 ? edge : new Vector(DockCommandMotion.X, DockCommandMotion.Y);
         Vector to = opening ? default : edge;
         TimeSpan duration = opening ? EntranceLength : ExitLength;
@@ -1978,6 +1959,8 @@ public partial class SessionDock : Window
             Voidstrap.Platform.Linux.LinuxWindowInterop.ReleaseFocusAnchor();
         if (IsVisible)
             Hide();
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            _prewarmIndex = 0;
         StartPrewarm();
     }
 
@@ -2016,7 +1999,7 @@ public partial class SessionDock : Window
         }
         Pill.Width = vertical ? DockHeight : double.NaN;
         Pill.Height = vertical ? double.NaN : DockHeight;
-        Pill.Padding = vertical ? new Thickness(0, 14, 0, 12) : new Thickness(14, 0, 12, 0);
+        Pill.Padding = vertical ? new Thickness(0, 8, 0, 8) : new Thickness(8, 0, 8, 0);
         PillLayout.VerticalAlignment = vertical ? VerticalAlignment.Stretch : VerticalAlignment.Center;
         PillLayout.HorizontalAlignment = vertical ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
         SwapAxis(PillLayout, vertical);
@@ -2026,11 +2009,11 @@ public partial class SessionDock : Window
         DockScroll.HorizontalScrollBarVisibility = vertical ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Hidden;
         DockScroll.VerticalScrollBarVisibility = vertical ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Disabled;
         DockScroll.ScrollToHome();
-        foreach (FrameworkElement divider in new FrameworkElement[] { ProfileDivider, RobuxDivider, GameDivider, ActionsDivider })
+        foreach (FrameworkElement divider in new FrameworkElement[] { ProfileDivider, RobuxDivider, GameDivider })
         {
-            divider.Width = vertical ? 30 : 1;
-            divider.Height = vertical ? 1 : 30;
-            divider.Margin = vertical ? new Thickness(0, 10, 0, 10) : new Thickness(10, 0, 10, 0);
+            divider.Width = vertical ? 28 : 1;
+            divider.Height = vertical ? 1 : 28;
+            divider.Margin = vertical ? new Thickness(0, 8, 0, 8) : new Thickness(8, 0, 8, 0);
             divider.HorizontalAlignment = vertical ? HorizontalAlignment.Center : ReferenceEquals(divider, GameDivider) ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
             divider.VerticalAlignment = vertical && ReferenceEquals(divider, GameDivider) ? VerticalAlignment.Top : VerticalAlignment.Center;
         }
@@ -2048,14 +2031,14 @@ public partial class SessionDock : Window
         RobuxCard.HorizontalAlignment = HorizontalAlignment.Center;
         GameCard.HorizontalAlignment = HorizontalAlignment.Center;
         ActionButtons.Orientation = flow;
-        ActionButtons.Margin = vertical ? new Thickness(0, 6, 0, 6) : new Thickness(6, 0, 6, 0);
+        ActionButtons.Margin = vertical ? new Thickness(0, 0, 0, 4) : new Thickness(0, 0, 4, 0);
         ActionButtons.HorizontalAlignment = HorizontalAlignment.Center;
         foreach (object child in ActionButtons.Children)
             if (child is FrameworkElement button)
-                button.Margin = vertical ? new Thickness(0, 2, 0, 2) : new Thickness(2, 0, 2, 0);
+                button.Margin = vertical ? new Thickness(0, 1, 0, 1) : new Thickness(1, 0, 1, 0);
         TrailingButtons.Orientation = flow;
-        TrailingButtons.HorizontalAlignment = HorizontalAlignment.Center;
-        CloseButton.Margin = vertical ? new Thickness(0, 8, 0, 0) : new Thickness(8, 0, 0, 0);
+        TrailingTray.HorizontalAlignment = HorizontalAlignment.Center;
+        CloseButton.Margin = vertical ? new Thickness(0, 4, 0, 0) : new Thickness(4, 0, 0, 0);
     }
 
     private static void SwapAxis(Grid grid, bool vertical)
@@ -2819,7 +2802,7 @@ public partial class SessionDock : Window
             ShowProfileDetails(_profileInfo);
         else
         {
-            ProfileStatus.Text = "Loading your profile";
+            ProfileStatus.Text = Voidstrap.Resources.Strings.Ui_Misc2_Loading;
             ProfileStatus.Visibility = Visibility.Visible;
             if (ProfileAccountText.Parent is UIElement account)
                 account.Visibility = Visibility.Collapsed;
@@ -2841,9 +2824,9 @@ public partial class SessionDock : Window
                     await Dispatcher.InvokeAsync(() =>
                         ProfileStatus.Text = status switch
                         {
-                            RobloxChatStatus.NotSignedIn => "Sign in to Roblox to see your profile.",
-                            RobloxChatStatus.SignInExpired => "Your Roblox sign in expired, sign in again to see your profile.",
-                            _ => "Your profile could not be loaded right now.",
+                            RobloxChatStatus.NotSignedIn => Voidstrap.Resources.Strings.Accounts_SignIn_Title,
+                            RobloxChatStatus.SignInExpired => Voidstrap.Resources.Strings.Ui_Session_SignInExpired,
+                            _ => Voidstrap.Resources.Strings.Ui_Friends_Failed,
                         }
                     );
                 }
@@ -2878,28 +2861,28 @@ public partial class SessionDock : Window
         if (ProfileSocialText.Parent is UIElement social)
             social.Visibility = Visibility.Visible;
         ProfileBannerName.Text = info.DisplayName.Length > 0 ? info.DisplayName : info.Name;
-        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  Premium" : string.Empty);
+        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  " + Voidstrap.Resources.Strings.Accounts_Premium : string.Empty);
         ProfileVerified.Visibility = info.Verified ? Visibility.Visible : Visibility.Collapsed;
         string joined = info.Created is DateTimeOffset created
             ? created.LocalDateTime.ToString("d MMM yyyy", culture) + " (" + AccountAge(created) + ")"
-            : "Unavailable";
+            : Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable;
         ProfileAccountText.Text =
-            "User ID: "
+            Voidstrap.Resources.Strings.Common_UserId + ": "
             + info.UserId.ToString(CultureInfo.InvariantCulture)
-            + "\nJoined: "
+            + "\n" + Voidstrap.Resources.Strings.Accounts_Joined + ": "
             + joined
             + "\nRobux: "
-            + (info.Robux is long robux ? robux.ToString("N0", culture) : "Unavailable")
-            + "\nPremium: "
-            + (info.Premium is bool premium ? (premium ? "Yes" : "No") : "Unavailable");
+            + (info.Robux is long robux ? robux.ToString("N0", culture) : Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable)
+            + "\n" + Voidstrap.Resources.Strings.Accounts_Premium + ": "
+            + (info.Premium is bool premium ? (premium ? Voidstrap.Resources.Strings.Common_Yes : Voidstrap.Resources.Strings.Common_No) : Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable);
         ProfileSocialText.Text =
-            "Friends: "
+            Voidstrap.Resources.Strings.Accounts_Friends + ": "
             + Count(info.Friends)
-            + "\nFollowers: "
+            + "\n" + Voidstrap.Resources.Strings.Accounts_Followers + ": "
             + Count(info.Followers)
-            + "\nFollowing: "
+            + "\n" + Voidstrap.Resources.Strings.Ui_Profile_Following + ": "
             + Count(info.Following)
-            + "\nPlaying: "
+            + "\n" + Voidstrap.Resources.Strings.Ui_Profile_CurrentlyPlaying + ": "
             + (string.IsNullOrWhiteSpace(GameTitle.Text) ? "Roblox" : GameTitle.Text);
         string about = info.Description.Trim();
         ProfileAboutText.Text = about;
@@ -2926,8 +2909,13 @@ public partial class SessionDock : Window
                     return;
                 if (ProfileHeadshotBrush.ImageSource == null)
                     ProfileHeadshotBrush.ImageSource = headshotTask.Result;
-                if (ProfileBannerBrush.ImageSource == null)
+                if (ProfileBannerBrush.ImageSource == null && bannerTask.Result != null)
+                {
                     ProfileBannerBrush.ImageSource = bannerTask.Result;
+                    ProfileBanner.Visibility = Visibility.Visible;
+                    ProfileBannerName.Foreground = Brushes.White;
+                    ProfileBannerHandle.Foreground = Brushes.White;
+                }
             });
         }
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
@@ -2940,7 +2928,7 @@ public partial class SessionDock : Window
     private static string Count(long? value)
     {
         if (value is not long number)
-            return "Unavailable";
+            return Voidstrap.Resources.Strings.OverlayDiagnostics_Unavailable;
         CultureInfo culture = CultureInfo.CurrentCulture;
         return number >= 1_000_000 ? (number / 1_000_000d).ToString("0.#", culture) + "M"
             : number >= 10_000 ? (number / 1_000d).ToString("0.#", culture) + "K"
@@ -2951,13 +2939,12 @@ public partial class SessionDock : Window
     {
         double days = (DateTimeOffset.UtcNow - created).TotalDays;
         int years = (int)(days / 365.25);
-        if (years >= 1)
-            return years == 1 ? "1 year" : years + " years";
+        if (years > 1)
+            return string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Session_AgeYears, years);
         int months = (int)(days / 30.44);
-        if (months >= 1)
-            return months == 1 ? "1 month" : months + " months";
-        int whole = Math.Max(0, (int)days);
-        return whole == 1 ? "1 day" : whole + " days";
+        return months > 1
+            ? string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_Session_AgeMonths, months)
+            : string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Stats_Ring_DaysAgo, Math.Max(0, (int)days));
     }
 
     private string? ProfileLink =>
@@ -2989,10 +2976,10 @@ public partial class SessionDock : Window
         {
             if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(link))
                 return;
-            CopyProfileButton.Content = "Copied";
+            CopyProfileButton.Content = Voidstrap.Resources.Strings.Accounts_Copied;
             await Task.Delay(1200);
             if (!_closed)
-                CopyProfileButton.Content = "Copy profile link";
+                CopyProfileButton.Content = Voidstrap.Resources.Strings.Ui_Session_CopyProfileLink;
         }
         catch (Exception ex)
         {
@@ -3536,7 +3523,7 @@ public partial class SessionDock : Window
         try
         {
             if (FriendsList.ItemsSource == null)
-                FriendsStatus.Text = "Looking for friends";
+                FriendsStatus.Text = Voidstrap.Resources.Strings.Ui_Session_LookingForFriends;
             FriendsInServerResult result = await RobloxPresence.GetFriendsInServerAsync(data.UserId, data.JobId, _lifetimeToken);
             if (_closed || !ReferenceEquals(_data, data))
                 return;
@@ -3564,16 +3551,16 @@ public partial class SessionDock : Window
                 _friendsJobId = data.JobId ?? string.Empty;
                 _friendsLoadedUtc = DateTime.UtcNow;
                 FriendCountText.Text =
-                    result.FriendCount > 0 ? "Friends: " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
+                    result.FriendCount > 0 ? Voidstrap.Resources.Strings.Accounts_Friends + ": " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
                 List<DockFriend> friends = loadedFriends.ToList();
                 FriendsList.ItemsSource = friends;
-                FriendsHeader.Text = friends.Count > 0 ? $"Friends in this server ({friends.Count})" : "Friends in this server";
+                FriendsHeader.Text = friends.Count > 0 ? $"{Voidstrap.Resources.Strings.Ui_Session_FriendsInThisServer} ({friends.Count})" : Voidstrap.Resources.Strings.Ui_Session_FriendsInThisServer;
                 FriendsStatus.Text = result.Status switch
                 {
-                    FriendsInServerStatus.NotSignedIn => "Sign in to Roblox in Voidstrap to see friends in this server",
-                    FriendsInServerStatus.SignInExpired => "Your Roblox sign in expired, sign in again to see friends",
-                    FriendsInServerStatus.Unavailable => "Friends could not be checked right now",
-                    _ => friends.Count == 0 ? "None of your friends are in this server" : string.Empty,
+                    FriendsInServerStatus.NotSignedIn => Voidstrap.Resources.Strings.Ui_Friends_SignIn,
+                    FriendsInServerStatus.SignInExpired => Voidstrap.Resources.Strings.Ui_Session_SignInExpired,
+                    FriendsInServerStatus.Unavailable => Voidstrap.Resources.Strings.Ui_Friends_Failed,
+                    _ => friends.Count == 0 ? Voidstrap.Resources.Strings.Ui_Session_NoFriendsHere : string.Empty,
                 };
                 FriendsStatus.Visibility = FriendsStatus.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             });
@@ -3680,7 +3667,7 @@ public partial class SessionDock : Window
         {
             panel.Closed -= OnPanelClosed;
             panel.DismissRequested -= OnPanelDismissed;
-            panel.HiddenByUser -= UpdateActiveButtons;
+            panel.HiddenByUser -= OnPanelHiddenByUser;
             panel.IsVisibleChanged -= OnDeckWindowVisibilityChanged;
             panel.Close();
         }
@@ -3709,12 +3696,10 @@ public partial class SessionDock : Window
             _heartbeat.Tick -= OnHeartbeat;
             _heartbeat = null;
         }
-        if (_cardTimer != null)
-        {
-            _cardTimer.Stop();
-            _cardTimer.Tick -= OnCardFrame;
-            _cardTimer = null;
-        }
+        _cardMotion?.Stop();
+        foreach (DockButtonMotion motion in _dockButtonMotions)
+            motion.Dispose();
+        _dockButtonMotions.Clear();
         PreviewKeyDown -= OnDockKey;
         PortableOverlay.Release(this);
         SourceInitialized -= OnSourceInitialized;

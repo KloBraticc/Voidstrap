@@ -3,26 +3,19 @@
     <KeyBinding Key="Escape" Command="{Binding CloseWindowCommand}" />
   </Window.InputBindings>
   <Grid>
-    <Panel.Background>
-      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Offset="0.0" Color="{DynamicResource WindowBackgroundColorPrimary}" />
-        <GradientStop Offset="0.5" Color="{DynamicResource WindowBackgroundColorSecondary}" />
-        <GradientStop Offset="1.0" Color="{DynamicResource WindowBackgroundColorThird}" />
-      </LinearGradientBrush>
-    </Panel.Background>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
     <ui:TitleBar x:Name="RootTitleBar" Grid.Row="0" Padding="8" Title="{resources:Loc ContextMenu_GameHistory_Title}" Icon="pack://application:,,,/Voidstrap.png" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" />
-    <Grid Grid.Row="1" Margin="20,4,20,10">
+    <Grid Grid.Row="1" Margin="16,8,16,10">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
-      <TextBlock Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc ContextMenu_GameHistory_Description}" TextTrimming="CharacterEllipsis" />
+      <TextBlock Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc ContextMenu_GameHistory_Description}" TextWrapping="Wrap" />
       <ComboBox Grid.Column="1" Margin="0,0,8,0" MinWidth="130" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort, Mode=TwoWay}" DisplayMemberPath="Display" />
       <ComboBox Grid.Column="2" MinWidth="130" ItemsSource="{Binding ServerTypeFilters}" SelectedItem="{Binding SelectedServerTypeFilter, Mode=TwoWay}" DisplayMemberPath="Display" />
     </Grid>
@@ -73,13 +66,13 @@
     <ListView Grid.Row="2" Margin="8,0,4,8" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" ItemsSource="{Binding FilteredGameHistory}">
       <ItemsControl.ItemContainerStyle>
         <Style TargetType="{x:Type ListViewItem}">
-          <Setter Property="Margin" Value="0,0,12,0" />
+          <Setter Property="Margin" Value="0,0,10,2" />
           <Setter Property="Focusable" Value="False" />
           <Setter Property="HorizontalContentAlignment" Value="Stretch" />
           <Setter Property="Template">
             <Setter.Value>
               <ControlTemplate TargetType="{x:Type ListViewItem}">
-                <Border x:Name="Row" Padding="14,12" SnapsToDevicePixels="True" Background="Transparent" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                <Border x:Name="Row" Padding="8" CornerRadius="8" SnapsToDevicePixels="True" Background="Transparent">
                   <ContentPresenter />
                 </Border>
                 <ControlTemplate.Triggers>
@@ -96,32 +89,28 @@
         <DataTemplate>
           <Grid>
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="64" />
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Border Width="80" Height="80" VerticalAlignment="Top" CornerRadius="8" ClipToBounds="True" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+            <Border Width="64" Height="64" VerticalAlignment="Center" CornerRadius="8" ClipToBounds="True" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
               <Grid>
                 <Image util:DynamicRenderSystem.LazyImageSource="{Binding UniverseDetails.Thumbnail.ImageUrl}" Stretch="UniformToFill" />
               </Grid>
             </Border>
-            <StackPanel Grid.Column="1" Margin="16,0,12,0" VerticalAlignment="Center">
-              <TextBlock FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding GameName}" ToolTip="{Binding GameName}" />
-              <TextBlock Margin="0,3,0,0" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding GameHistoryDescription}" />
-              <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                <ui:SymbolIcon Margin="0,0,5,0" VerticalAlignment="Center" FontSize="14" Symbol="Globe24" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding ServerStatus}" ToolTip="{Binding ServerStatusCheckedAt}" />
+            <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+              <TextBlock FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding GameName}" ToolTip="{Binding GameName}" />
+              <TextBlock Margin="0,2,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding GameHistoryDescription}" />
+              <StackPanel Margin="0,4,0,0" Orientation="Horizontal">
+                <ui:SymbolIcon Margin="0,0,4,0" VerticalAlignment="Center" FontSize="13" Symbol="Clock16" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding DisplayTimeJoined}" />
+                <ui:SymbolIcon Margin="14,0,4,0" VerticalAlignment="Center" FontSize="13" Symbol="Globe24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding ServerStatus}" ToolTip="{Binding ServerStatusCheckedAt}" />
               </StackPanel>
             </StackPanel>
-            <StackPanel Grid.Column="2" VerticalAlignment="Center">
-              <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <ui:SymbolIcon Margin="0,0,4,0" VerticalAlignment="Center" FontSize="13" Symbol="Clock16" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Text="{Binding DisplayTimeJoined}" />
-              </StackPanel>
-              <StackPanel Margin="0,12,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
-                <ui:Button Height="34" Margin="0,0,6,0" Padding="12,0" Appearance="Secondary" Icon="Link24" Content="{Binding DataContext.CopyLinkText, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.CopyDeeplinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
-                <ui:Button Height="34" Padding="12,0" Appearance="Primary" Icon="Play24" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.LaunchDeeplinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
-              </StackPanel>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal">
+              <ui:Button Width="34" Height="34" Margin="0,0,6,0" Padding="0" Appearance="Transparent" Icon="Link24" ToolTip="{Binding DataContext.CopyLinkText, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.CopyDeeplinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+              <ui:Button Height="34" Padding="12,0" Appearance="Secondary" Icon="Play24" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.LaunchDeeplinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
             </StackPanel>
           </Grid>
         </DataTemplate>

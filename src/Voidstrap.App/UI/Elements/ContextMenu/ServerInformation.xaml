@@ -1,48 +1,36 @@
 <base:WpfUiWindow x:Class="Voidstrap.UI.Elements.ContextMenu.ServerInformation" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Voidstrap.UI.Elements.ContextMenu" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels.ContextMenu" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:appUi="clr-namespace:Voidstrap.UI" xmlns:util="clr-namespace:Voidstrap.Utility" Title="{resources:Loc ContextMenu_ServerInformation_Title}" MinWidth="440" MinHeight="200" Width="460" SizeToContent="Height" ResizeMode="NoResize" ExtendsContentIntoTitleBar="True" WindowStartupLocation="CenterScreen" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
   <Grid>
-    <Panel.Background>
-      <LinearGradientBrush StartPoint="1,1" EndPoint="0,0">
-        <GradientStop Offset="0.00" Color="{DynamicResource WindowBackgroundColorPrimary}" />
-        <GradientStop Offset="0.70" Color="{DynamicResource WindowBackgroundColorSecondary}" />
-        <GradientStop Offset="1.1" Color="{DynamicResource WindowBackgroundColorThird}" />
-      </LinearGradientBrush>
-    </Panel.Background>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
     <ui:TitleBar Name="RootTitleBar" Grid.Row="0" Padding="8" Title="{resources:Loc ContextMenu_ServerInformation_Title}" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" Icon="pack://application:,,,/Voidstrap.png" />
-    <Grid Row="1" Margin="20,8,20,20">
+    <Grid Grid.Row="1" Margin="16,8,16,12">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,4,0,18">
-        <Grid Width="180" Height="158" HorizontalAlignment="Center">
-          <Border CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" />
-          <Border CornerRadius="8">
-            <Border.Background>
-              <ImageBrush Stretch="UniformToFill" ImageSource="{Binding GameIcon}" />
-            </Border.Background>
-          </Border>
-          <Border CornerRadius="8" ClipToBounds="True" Visibility="{x:Static appUi:PlatformFeatureVisibility.PortableImages}">
-            <Image Source="{Binding GameIcon}" Stretch="UniformToFill" />
-          </Border>
-          <Border CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}" />
-        </Grid>
-        <TextBlock FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="380" Margin="0,12,0,0" Text="{Binding GameName}" />
-        <TextBlock FontSize="13" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,4" Text="{Binding Username, Mode=OneWay}" />
-        <Border Margin="0,0,0,0" Padding="14,6" CornerRadius="8" HorizontalAlignment="Center" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
-          <StackPanel Orientation="Horizontal">
-            <ui:SymbolIcon Symbol="People24" FontSize="16" VerticalAlignment="Center" />
-            <TextBlock Text="{resources:Loc Ui_Misc2_Players}" VerticalAlignment="Center" Margin="8,0,5,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding PlayerCount, Mode=OneWay}" />
-          </StackPanel>
+      <Grid Grid.Row="0" Margin="0,4,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Width="72" Height="72" CornerRadius="8" ClipToBounds="True" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+          <Image Source="{Binding GameIcon}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
         </Border>
-        <TextBlock MaxWidth="380" Margin="0,6,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding PlayerCountHint, Mode=OneWay}" Visibility="{Binding PlayerCountHintVisibility, Mode=OneWay}" />
-      </StackPanel>
-      <Border Grid.Row="1" Padding="16,14">
+        <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+          <TextBlock FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding GameName}" ToolTip="{Binding GameName}" />
+          <TextBlock FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Username, Mode=OneWay}" />
+          <StackPanel Margin="0,6,0,0" Orientation="Horizontal" ToolTip="{resources:Loc Ui_Misc2_Players}">
+            <ui:SymbolIcon Symbol="People24" FontSize="14" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Text="{Binding PlayerCount, Mode=OneWay}" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+      <TextBlock Grid.Row="1" Margin="0,0,0,12" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding PlayerCountHint, Mode=OneWay}" Visibility="{Binding PlayerCountHintVisibility, Mode=OneWay}" />
+      <Border Grid.Row="2" Padding="14,12" CornerRadius="8" BorderThickness="1" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -62,7 +50,7 @@
           <TextBlock Grid.Row="2" Grid.Column="0" Text="{resources:Loc Ui_Session_Uptime}" Margin="0,0,16,10" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding UptimeVisibility, Mode=OneWay}" />
           <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,0,0,10" HorizontalAlignment="Right" TextAlignment="Right" TextTrimming="CharacterEllipsis" Typography.NumeralAlignment="Tabular" Text="{Binding Uptime, Mode=OneWay}" Visibility="{Binding UptimeVisibility, Mode=OneWay}" />
           <TextBlock Grid.Row="3" Grid.Column="0" Text="{resources:Loc ContextMenu_ServerInformation_InstanceId}" Margin="0,0,16,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" TextAlignment="Right" TextTrimming="CharacterEllipsis" Text="{Binding InstanceId, Mode=OneWay}" />
+          <TextBlock Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" TextAlignment="Right" TextTrimming="CharacterEllipsis" Text="{Binding InstanceId, Mode=OneWay}" ToolTip="{Binding InstanceId, Mode=OneWay}" />
           <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,0" Visibility="{Binding FriendsVisibility, Mode=OneWay}">
             <TextBlock Margin="0,0,0,6" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FriendsHeader, Mode=OneWay}" />
             <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding FriendsStatus, Mode=OneWay}" Visibility="{Binding FriendsStatusVisibility, Mode=OneWay}" />
@@ -95,10 +83,10 @@
         </Grid>
       </Border>
     </Grid>
-    <Border Grid.Row="2" Padding="15" Background="{DynamicResource PrimaryBackgroundColor}">
+    <Border Grid.Row="2" Padding="16,0,16,16">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button MinWidth="100" Width="148" Content="{resources:Loc ContextMenu_ServerInformation_CopyInstanceId}" ToolTip="{resources:Loc Ui_Misc2_CopyTheInstanceID}" AutomationProperties.Name="Copy Instance ID Button" Command="{Binding CopyInstanceIdCommand, Mode=OneTime}" />
-        <Button MinWidth="100" Margin="12,0,0,0" Content="{resources:Loc Common_Close}" IsCancel="True" Click="CloseButton_Click" ToolTip="{resources:Loc Ui_Misc2_CloseThisWindow}" AutomationProperties.Name="Close Button" />
+        <ui:Button Appearance="Secondary" Icon="Copy24" Content="{resources:Loc ContextMenu_ServerInformation_CopyInstanceId}" ToolTip="{resources:Loc Ui_Misc2_CopyTheInstanceID}" Command="{Binding CopyInstanceIdCommand, Mode=OneTime}" />
+        <ui:Button Margin="8,0,0,0" MinWidth="88" Appearance="Secondary" Content="{resources:Loc Common_Close}" IsCancel="True" Click="CloseButton_Click" ToolTip="{resources:Loc Ui_Misc2_CloseThisWindow}" />
       </StackPanel>
     </Border>
   </Grid>

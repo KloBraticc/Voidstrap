@@ -11334,4 +11334,70 @@ Bật RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Thông báo của Voidstrap đang tắt. Hãy bật trong Cài đặt để nhận báo tham gia.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Chưa có cuộc trò chuyện nào. Chọn một người bạn để bắt đầu.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox không cho phép trò chuyện với {0}. Hãy kiểm tra cài đặt quyền riêng tư trò chuyện của Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Chưa có tin nhắn nào, hãy chào nhau</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Không thể gửi tin nhắn</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Tìm cuộc trò chuyện</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Bạn: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Tin nhắn bị Roblox ẩn</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Phiên đăng nhập Roblox đã hết hạn. Hãy đăng nhập lại.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Không có máy chủ nào khác để tham gia</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>địa điểm bắt đầu</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Kết quả</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Thêm vào mục yêu thích</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Xóa khỏi mục yêu thích</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} năm</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} tháng</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Không có bạn bè nào của bạn trong máy chủ này</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Hiện nhạc của tôi trên Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Giọng hát</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Điện tử</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Cổ điển</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Độ lớn âm thanh</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Nhạc của bạn hiện hiển thị trên Discord với tên {0}. Hoạt động Roblox của bạn được ẩn khi tính năng này bật.</value>
+  </data>
 </root>

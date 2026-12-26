@@ -11335,4 +11335,70 @@ RiShade を有効にしますか?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap の通知がオフになっています。参加通知を受け取るには、設定でオンにしてください。</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>チャットはまだありません。フレンドを選んで始めましょう。</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox が {0} とのチャットを許可しませんでした。Roblox のチャットのプライバシー設定を確認してください。</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>メッセージはまだありません。あいさつしてみましょう</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>メッセージを送信できませんでした</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>チャットを検索</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>あなた: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox により非表示にされたメッセージ</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox のサインインの有効期限が切れました。もう一度サインインしてください。</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>参加できる別のサーバーがありません</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>開始プレース</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>結果</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>お気に入りに追加</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>お気に入りから削除</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} 年</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} か月</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>このサーバーにフレンドはいません</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Discord に音楽を表示</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ボーカル</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>エレクトロニック</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>クラシック</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ラウドネス</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>音楽が Discord に {0} として表示されるようになりました。オンの間は Roblox のアクティビティが非表示になります。</value>
+  </data>
 </root>

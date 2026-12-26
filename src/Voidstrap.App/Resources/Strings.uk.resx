@@ -11334,4 +11334,70 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Сповіщення Voidstrap вимкнено. Увімкніть їх у Налаштуваннях, щоб отримувати сповіщення про вхід.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Чатів ще немає. Виберіть друга, щоб почати.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox не дозволив чат із {0}. Перевірте налаштування приватності чату в Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Повідомлень ще немає, привітайтеся</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Не вдалося надіслати повідомлення</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Пошук чатів</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Ви: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Повідомлення приховано Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Термін входу в Roblox закінчився. Увійдіть знову.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Немає іншого сервера для приєднання</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>початкове місце</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Результати</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Додати до обраного</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Вилучити з обраного</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Років: {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Місяців: {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Нікого з ваших друзів немає на цьому сервері</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Показувати мою музику в Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Вокал</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Електронна</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Класична</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Гучність</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Ваша музика тепер відображається в Discord як {0}. Поки це ввімкнено, ваша активність у Roblox прихована.</value>
+  </data>
 </root>

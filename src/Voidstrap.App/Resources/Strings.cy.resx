@@ -11028,4 +11028,70 @@ Galluogi RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Mae hysbysiadau Voidstrap wedi'u diffodd. Trowch nhw ymlaen yn Gosodiadau i gael rhybuddion ymuno.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Dim sgyrsiau eto. Dewiswch ffrind i ddechrau un.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Ni chaniataodd Roblox sgwrs gyda {0}. Gwiriwch eich gosodiadau preifatrwydd sgwrsio Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Dim negeseuon eto, dywedwch helo</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Doedd dim modd anfon y neges</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Chwilio sgyrsiau</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Chi: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Neges wedi'i chuddio gan Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Mae eich mewngofnodiad Roblox wedi dod i ben. Mewngofnodwch eto.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Does dim gweinydd arall i ymuno ag ef</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>man cychwyn</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Canlyniadau</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ychwanegu at ffefrynnau</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Tynnu o ffefrynnau</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} o flynyddoedd</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} o fisoedd</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Does dim un o'ch ffrindiau ar y gweinydd hwn</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Dangos fy ngherddoriaeth ar Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Lleisiol</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Electronig</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Clasurol</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Cryfder sain</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Mae eich cerddoriaeth nawr yn ymddangos ar Discord fel {0}. Mae eich gweithgaredd Roblox wedi'i guddio tra bod hyn ymlaen.</value>
+  </data>
 </root>

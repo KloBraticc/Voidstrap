@@ -11029,4 +11029,70 @@ Iespējot RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap paziņojumi ir izslēgti. Ieslēdziet tos iestatījumos, lai saņemtu pievienošanās paziņojumus.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Vēl nav neviena čata. Izvēlies draugu, lai sāktu.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox neatļāva čatu ar {0}. Pārbaudi Roblox čata privātuma iestatījumus.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Vēl nav ziņu, pasveicini</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Ziņu neizdevās nosūtīt</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Meklēt čatus</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Tu: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Ziņu paslēpa Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Tava Roblox pierakstīšanās ir beigusies. Pieraksties vēlreiz.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Nav cita servera, kam pievienoties</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>sākuma vieta</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Rezultāti</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Pievienot izlasei</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Noņemt no izlases</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} gadi</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} mēneši</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Neviens no taviem draugiem nav šajā serverī</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Rādīt manu mūziku Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokāls</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektroniskā</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasiskā</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Skaļums</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Tava mūzika tagad tiek rādīta Discord kā {0}. Kamēr tas ir ieslēgts, tava Roblox aktivitāte ir paslēpta.</value>
+  </data>
 </root>

@@ -11029,4 +11029,70 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ। ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਲਈ ਉਹਨਾਂ ਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>ਹਾਲੇ ਕੋਈ ਚੈਟ ਨਹੀਂ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਦੋਸਤ ਚੁਣੋ।</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ਨੇ {0} ਨਾਲ ਚੈਟ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ। ਆਪਣੀਆਂ Roblox ਚੈਟ ਪਰਦੇਦਾਰੀ ਸੈਟਿੰਗਾਂ ਵੇਖੋ।</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>ਹਾਲੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ, ਹੈਲੋ ਕਹੋ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>ਸੁਨੇਹਾ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ਚੈਟ ਖੋਜੋ</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>ਤੁਸੀਂ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox ਨੇ ਸੁਨੇਹਾ ਲੁਕਾਇਆ</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ Roblox ਸਾਈਨ ਇਨ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ। ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਕੋਈ ਹੋਰ ਸਰਵਰ ਨਹੀਂ</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ਸ਼ੁਰੂਆਤੀ ਥਾਂ</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ਨਤੀਜੇ</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੋ</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਓ</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} ਸਾਲ</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ਮਹੀਨੇ</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>ਤੁਹਾਡਾ ਕੋਈ ਦੋਸਤ ਇਸ ਸਰਵਰ ਵਿੱਚ ਨਹੀਂ</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>ਮੇਰਾ ਸੰਗੀਤ Discord ਤੇ ਦਿਖਾਓ</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>ਵੋਕਲ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ਇਲੈਕਟ੍ਰਾਨਿਕ</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ਸ਼ਾਸਤਰੀ</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ਆਵਾਜ਼ ਦੀ ਤੀਬਰਤਾ</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>ਤੁਹਾਡਾ ਸੰਗੀਤ ਹੁਣ Discord ਤੇ {0} ਵਜੋਂ ਦਿਖਦਾ ਹੈ। ਇਹ ਚਾਲੂ ਹੋਣ ਤੇ ਤੁਹਾਡੀ Roblox ਗਤੀਵਿਧੀ ਲੁਕੀ ਰਹਿੰਦੀ ਹੈ।</value>
+  </data>
 </root>

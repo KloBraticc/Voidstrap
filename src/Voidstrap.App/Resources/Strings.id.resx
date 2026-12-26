@@ -11335,4 +11335,70 @@ Aktifkan RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Notifikasi Voidstrap dimatikan. Aktifkan di Pengaturan untuk mendapatkan peringatan bergabung.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Belum ada obrolan. Pilih teman untuk memulai.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox tidak mengizinkan obrolan dengan {0}. Periksa pengaturan privasi obrolan Roblox Anda.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Belum ada pesan, sapa dulu</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Pesan tidak dapat dikirim</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Cari obrolan</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Anda: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Pesan disembunyikan oleh Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Sesi masuk Roblox Anda berakhir. Masuk lagi.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Tidak ada server lain untuk diikuti</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>tempat awal</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Hasil</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Tambahkan ke favorit</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Hapus dari favorit</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} tahun</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} bulan</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Tidak ada teman Anda di server ini</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Tampilkan musik saya di Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronik</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Kenyaringan</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Musik Anda sekarang tampil di Discord sebagai {0}. Aktivitas Roblox Anda disembunyikan selama ini aktif.</value>
+  </data>
 </root>

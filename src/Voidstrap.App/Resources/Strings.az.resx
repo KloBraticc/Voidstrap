@@ -11030,4 +11030,70 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap bildirişləri söndürülüb. Qoşulma bildirişləri almaq üçün onları Parametrlərdə yandırın.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Hələ söhbət yoxdur. Başlamaq üçün dost seçin.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox {0} ilə söhbətə icazə vermədi. Roblox söhbət məxfilik ayarlarınızı yoxlayın.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Hələ mesaj yoxdur, salam deyin</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Mesaj göndərilə bilmədi</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Söhbətləri axtar</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Siz: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesaj Roblox tərəfindən gizlədilib</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Roblox girişinizin vaxtı bitib. Yenidən daxil olun.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Qoşulmaq üçün başqa server yoxdur</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>başlanğıc yeri</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Nəticələr</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Sevimlilərə əlavə et</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Sevimlilərdən sil</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} il</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} ay</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Dostlarınızdan heç kim bu serverdə deyil</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Musiqimi Discord-da göstər</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokal</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektron</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klassik</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Səs ucalığı</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Musiqiniz indi Discord-da {0} kimi görünür. Bu açıq olduqda Roblox fəaliyyətiniz gizlədilir.</value>
+  </data>
 </root>

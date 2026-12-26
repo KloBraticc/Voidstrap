@@ -11026,4 +11026,70 @@ Vula i-RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Izaziso ze-Voidstrap zivaliwe. Zivule Kuzilungiselelo ukuze uthole izexwayiso zokungena.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Azikho izingxoxo okwamanje. Khetha umngane ukuze uqale.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>I-Roblox ayivumelanga ingxoxo no-{0}. Hlola izilungiselelo zobumfihlo bengxoxo ye-Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Ayikho imilayezo okwamanje, bingelela</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Umlayezo awukwazanga ukuthunyelwa</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Sesha izingxoxo</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Wena: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Umlayezo ufihlwe yi-Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Ukungena kwakho ku-Roblox kuphelelwe yisikhathi. Ngena futhi.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Ayikho enye iseva ongayijoyina</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>indawo yokuqala</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Imiphumela</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Engeza kuzintandokazi</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Susa kuzintandokazi</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Iminyaka engu-{0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Izinyanga ezingu-{0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Akekho umngane wakho kule seva</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Bonisa umculo wami ku-Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Izwi</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>I-elekthronikhi</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>I-classical</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Amandla omsindo</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Umculo wakho manje uvela ku-Discord njengo-{0}. Umsebenzi wakho we-Roblox ufihliwe ngenkathi lokhu kuvuliwe.</value>
+  </data>
 </root>

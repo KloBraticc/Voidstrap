@@ -9,7 +9,7 @@ namespace Voidstrap.UI.Elements.Overlay;
 
 public partial class SessionNotificationSettings : Window
 {
-    private const string ShortcutHintText = "The key combination that opens the overlay.";
+    private static string ShortcutHintText => Voidstrap.Resources.Strings.Ui_SessionNotify_TheKeyCombinationThatOpensThe;
     private bool _ready;
     private bool _closed;
     private bool _recording;
@@ -84,14 +84,14 @@ public partial class SessionNotificationSettings : Window
     private void ShowShortcut(string? hint = null)
     {
         OverlayShortcut shortcut = App.Settings.Prop.SessionDockShortcut ??= new OverlayShortcut();
-        ShortcutText.Text = shortcut.IsSet ? shortcut.Describe() : "None";
+        ShortcutText.Text = shortcut.IsSet ? shortcut.Describe() : Voidstrap.Resources.Strings.Ui_Misc_None;
         ShortcutClear.IsEnabled = shortcut.IsSet;
         ShortcutHint.Text =
             hint
             ?? (
                 shortcut.IsSet
                     ? ShortcutHintText
-                    : "No shortcut, so the overlay cannot be opened. Set one here, or use Reset shortcut on the Mods page in Voidstrap settings."
+                    : Voidstrap.Resources.Strings.Ui_SessionNotify_ClickThenPressANewCombination
             );
         ShortcutBox.SetResourceReference(Border.BorderBrushProperty, "ControlStrokeColorDefaultBrush");
     }
@@ -102,8 +102,8 @@ public partial class SessionNotificationSettings : Window
             return;
         _recording = true;
         MenuContainer.SuspendSessionDockHotkey(true);
-        ShortcutText.Text = "Press a combination";
-        ShortcutHint.Text = "Hold Ctrl or Alt and press a key. Esc cancels.";
+        ShortcutText.Text = Voidstrap.Resources.Strings.Ui_Keybindings_RecordHint;
+        ShortcutHint.Text = Voidstrap.Resources.Strings.Ui_Keybindings_ModifierHint;
         ShortcutBox.SetResourceReference(Border.BorderBrushProperty, "AccentFillColorDefaultBrush");
         ShortcutBox.Focus();
         Keyboard.Focus(ShortcutBox);
@@ -144,12 +144,12 @@ public partial class SessionNotificationSettings : Window
         OverlayShortcut candidate = new() { Modifiers = modifiers, Key = virtualKey };
         if (!candidate.IsSet || virtualKey == 0)
         {
-            ShortcutHint.Text = "Use Ctrl or Alt together with a key.";
+            ShortcutHint.Text = Voidstrap.Resources.Strings.Ui_Keybindings_ModifierHint;
             return;
         }
         if (!MenuContainer.TryShortcut(candidate))
         {
-            ShortcutHint.Text = candidate.Describe() + " is already used by another app.";
+            ShortcutHint.Text = string.Format(System.Globalization.CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Ui_RiShade_OverlayKey_InUse, candidate.Describe());
             return;
         }
         App.Settings.Prop.SessionDockShortcut = candidate;
@@ -183,7 +183,7 @@ public partial class SessionNotificationSettings : Window
         _recording = false;
         MenuContainer.SuspendSessionDockHotkey(false);
         if (!_closed)
-            ShowShortcut(saved ? "Saved. " + ShortcutHintText : null);
+            ShowShortcut(saved ? Voidstrap.Resources.Strings.ColorPicker_Saved : null);
     }
 
     private void ShortcutClear_Click(object sender, RoutedEventArgs e)

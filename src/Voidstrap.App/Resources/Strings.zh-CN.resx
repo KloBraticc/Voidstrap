@@ -11334,4 +11334,70 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap 通知已关闭。请在设置中开启以接收加入提醒。</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>还没有聊天。选择一位好友开始聊天。</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox 不允许与 {0} 聊天。请检查你的 Roblox 聊天隐私设置。</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>还没有消息，打个招呼吧</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>无法发送消息</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>搜索聊天</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>你：{0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>消息已被 Roblox 隐藏</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>你的 Roblox 登录已过期。请重新登录。</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>没有其他可加入的服务器</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>起始场景</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>添加到收藏</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>从收藏中移除</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} 年</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} 个月</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>没有好友在此服务器中</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>在 Discord 上显示我的音乐</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>人声</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>电子</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>古典</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>响度</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>你的音乐现在以 {0} 的身份显示在 Discord 上。开启期间会隐藏你的 Roblox 活动。</value>
+  </data>
 </root>

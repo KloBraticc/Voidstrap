@@ -11025,4 +11025,70 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Ogeysiisyada Voidstrap waa daminan yihiin. Ka daar Dejinta si aad u hesho digniinaha ku biirista.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Weli ma jiraan wada sheekaysi. Dooro saaxiib si aad u bilowdo.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ma oggolaan wada sheekaysi lala yeesho {0}. Hubi dejinta asturnaanta sheekada Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Weli fariin ma jirto, salaan</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Fariinta lama diri karin</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Raadi wada sheekaysiyo</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Adiga: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Fariin uu qariyay Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Gelitaankaagii Roblox wuu dhacay. Mar kale gal.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Ma jiro server kale oo lagu biiro</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>goobta bilowga</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Natiijooyin</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ku dar kuwa la jecel yahay</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Ka saar kuwa la jecel yahay</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} sano</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} bilood</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Saaxiibbadaa midna kuma jiro serverkan</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Muusiggayga ku muuji Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Codka</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektaroonik</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klaasik</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Xoogga codka</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Muusiggaagu hadda wuxuu Discord ka muuqdaa sida {0}. Waxqabadkaaga Roblox waa qarsoon yahay inta tani shidan tahay.</value>
+  </data>
 </root>

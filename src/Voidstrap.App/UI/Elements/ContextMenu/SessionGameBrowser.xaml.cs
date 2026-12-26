@@ -132,7 +132,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
     {
         if (_closed)
             return;
-        SectionText.Text = "Continue";
+        SectionText.Text = Voidstrap.Resources.Strings.ContextMenu_GameBrowser_Continue;
         if (_continueLoaded)
         {
             ReplaceGames(_continue);
@@ -215,7 +215,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
     {
         if (_closed)
             return;
-        SectionText.Text = "Favorites";
+        SectionText.Text = Voidstrap.Resources.Strings.ContextMenu_GameBrowser_Favorites;
         if (_favoritesLoaded)
         {
             ReplaceGames(_favorites);
@@ -295,7 +295,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
             _ = PortableOverlay.RunAsync(this, LoadContinueAsync);
             return;
         }
-        SectionText.Text = "Results";
+        SectionText.Text = Voidstrap.Resources.Strings.Ui_Session_Results;
         _searchTimer.Start();
     }
 
@@ -483,7 +483,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
             if (SessionDock.ActiveInstance is { } dock)
             {
                 dock.CloseTool("browser");
-                dock.ShowTool("browser", "Servers", () => new SessionServerBrowser(_activity, _matchmaker, tile.PlaceId, tile.Name));
+                dock.ShowTool("browser", Voidstrap.Resources.Strings.Ui_Session_Servers, () => new SessionServerBrowser(_activity, _matchmaker, tile.PlaceId, tile.Name));
             }
             else
             {
@@ -693,7 +693,7 @@ public sealed class GameBrowserTile : System.ComponentModel.INotifyPropertyChang
 
     public string FavoriteGlyph => _isFavorite ? "\uEB52" : "\uEB51";
 
-    public string FavoriteTip => _isFavorite ? "Remove from favorites" : "Add to favorites";
+    public string FavoriteTip => _isFavorite ? Voidstrap.Resources.Strings.Ui_Session_RemoveFavorite : Voidstrap.Resources.Strings.Ui_Session_AddFavorite;
     private readonly ActivityData _activity;
 
     public long PlaceId => _activity.PlaceId;
@@ -741,7 +741,7 @@ public sealed class GameBrowserTile : System.ComponentModel.INotifyPropertyChang
         }
     }
 
-    public string PlayingText => _activity.UniverseDetails?.Data?.Playing is long playing ? Compact(playing) + " playing" : string.Empty;
+    public string PlayingText => _activity.UniverseDetails?.Data?.Playing is long playing ? string.Format(CultureInfo.CurrentCulture, Voidstrap.Resources.Strings.Library_Store_Playing, Compact(playing)) : string.Empty;
 
     // 52, 1.1K, 23K, 1.2M
     private static string Compact(long value)

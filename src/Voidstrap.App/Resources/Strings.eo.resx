@@ -11028,4 +11028,70 @@ Ekzemplo:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Sciigoj de Voidstrap estas malŝaltitaj. Ŝaltu ilin en Agordoj por ricevi aliĝajn sciigojn.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Ankoraŭ neniuj babiladoj. Elektu amikon por komenci.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox ne permesis babiladon kun {0}. Kontrolu viajn privatecajn agordojn de babilado en Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Ankoraŭ neniuj mesaĝoj, salutu</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>La mesaĝo ne povis esti sendita</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Serĉi babiladojn</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Vi: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Mesaĝo kaŝita de Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Via ensaluto al Roblox eksvalidiĝis. Ensalutu denove.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Ne estas alia servilo por aliĝi</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>komenca loko</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Rezultoj</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Aldoni al favoratoj</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Forigi el favoratoj</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} jaroj</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} monatoj</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Neniu el viaj amikoj estas en ĉi tiu servilo</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Montri mian muzikon en Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Voĉo</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronika</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasika</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Laŭteco</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Via muziko nun montriĝas en Discord kiel {0}. Via Roblox-agado estas kaŝita dum ĉi tio estas ŝaltita.</value>
+  </data>
 </root>

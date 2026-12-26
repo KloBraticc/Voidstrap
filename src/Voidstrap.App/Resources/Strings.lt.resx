@@ -11335,4 +11335,70 @@ Pavyzdys:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>„Voidstrap“ pranešimai išjungti. Įjunkite juos nustatymuose, kad gautumėte prisijungimo pranešimus.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Pokalbių dar nėra. Pasirinkite draugą ir pradėkite.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox neleido pokalbio su {0}. Patikrinkite savo Roblox pokalbių privatumo nustatymus.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Žinučių dar nėra, pasisveikinkite</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Žinutės išsiųsti nepavyko</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Ieškoti pokalbių</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Jūs: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Žinutę paslėpė Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Jūsų Roblox prisijungimas baigėsi. Prisijunkite iš naujo.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Nėra kito serverio, prie kurio galėtumėte prisijungti</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>pradinė vieta</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Rezultatai</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Pridėti prie mėgstamų</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Pašalinti iš mėgstamų</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} m.</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} mėn.</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Nė vieno jūsų draugo nėra šiame serveryje</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Rodyti mano muziką Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Vokalas</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektroninė</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasikinė</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Garsumas</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Jūsų muzika dabar rodoma Discord kaip {0}. Kol tai įjungta, jūsų Roblox veikla paslėpta.</value>
+  </data>
 </root>

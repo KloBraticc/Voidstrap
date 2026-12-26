@@ -11024,4 +11024,70 @@ Washa RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Arifa za Voidstrap zimezimwa. Ziwashe kwenye Mipangilio ili kupata arifa za kujiunga.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Bado hakuna mazungumzo. Chagua rafiki uanze.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>Roblox haikuruhusu mazungumzo na {0}. Angalia mipangilio ya faragha ya mazungumzo ya Roblox.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Bado hakuna ujumbe, salimia</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Ujumbe haukuweza kutumwa</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Tafuta mazungumzo</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Wewe: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Ujumbe umefichwa na Roblox</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>Kuingia kwako Roblox kumeisha muda. Ingia tena.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Hakuna seva nyingine ya kujiunga</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>mahali pa kuanzia</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Matokeo</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Ongeza kwenye vipendwa</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Ondoa kwenye vipendwa</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>Miaka {0}</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>Miezi {0}</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Hakuna rafiki yako kwenye seva hii</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Onyesha muziki wangu kwenye Discord</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Sauti</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Kielektroniki</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasiki</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Ukubwa wa sauti</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>Muziki wako sasa unaonekana kwenye Discord kama {0}. Shughuli yako ya Roblox imefichwa wakati hii imewashwa.</value>
+  </data>
 </root>

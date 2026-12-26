@@ -11335,4 +11335,70 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>A Voidstrap értesítései ki vannak kapcsolva. Kapcsold be őket a Beállításokban, hogy csatlakozási értesítéseket kapj.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>Még nincsenek csevegések. Válassz egy barátot a kezdéshez.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>A Roblox nem engedélyezte a csevegést vele: {0}. Ellenőrizd a Roblox csevegési adatvédelmi beállításait.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>Még nincsenek üzenetek, köszönj</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>Az üzenetet nem sikerült elküldeni</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>Csevegések keresése</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>Te: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>A Roblox elrejtette az üzenetet</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>A Roblox bejelentkezésed lejárt. Jelentkezz be újra.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>Nincs másik szerver, amelyhez csatlakozhatnál</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>kezdőhely</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>Találatok</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>Hozzáadás a kedvencekhez</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>Eltávolítás a kedvencekből</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} év</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} hónap</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>Egyik barátod sincs ezen a szerveren</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>Zeném megjelenítése a Discordon</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>Ének</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>Elektronikus</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>Klasszikus</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>Hangosság</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>A zenéd mostantól {0} néven jelenik meg a Discordon. Amíg ez be van kapcsolva, a Roblox tevékenységed rejtve marad.</value>
+  </data>
 </root>

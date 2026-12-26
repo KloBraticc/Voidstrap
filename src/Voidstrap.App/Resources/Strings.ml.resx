@@ -11029,4 +11029,70 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap അറിയിപ്പുകൾ ഓഫാണ്. ചേരൽ അറിയിപ്പുകൾ ലഭിക്കാൻ അവ ക്രമീകരണങ്ങളിൽ ഓണാക്കുക.</value>
   </data>
+  <data name="Ui.Chat.Empty" xml:space="preserve">
+    <value>ഇതുവരെ ചാറ്റുകളില്ല. തുടങ്ങാൻ ഒരു സുഹൃത്തിനെ തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="Ui.Chat.NotAllowed" xml:space="preserve">
+    <value>{0} എന്നയാളുമായുള്ള ചാറ്റ് Roblox അനുവദിച്ചില്ല. നിങ്ങളുടെ Roblox ചാറ്റ് സ്വകാര്യതാ ക്രമീകരണം പരിശോധിക്കുക.</value>
+  </data>
+  <data name="Ui.Chat.NoMessages" xml:space="preserve">
+    <value>ഇതുവരെ സന്ദേശങ്ങളില്ല, ഹായ് പറയൂ</value>
+  </data>
+  <data name="Ui.Chat.SendFailed" xml:space="preserve">
+    <value>സന്ദേശം അയയ്ക്കാനായില്ല</value>
+  </data>
+  <data name="Ui.Chat.Search" xml:space="preserve">
+    <value>ചാറ്റുകൾ തിരയുക</value>
+  </data>
+  <data name="Ui.Chat.You" xml:space="preserve">
+    <value>നിങ്ങൾ: {0}</value>
+  </data>
+  <data name="Ui.Chat.Hidden" xml:space="preserve">
+    <value>Roblox മറച്ച സന്ദേശം</value>
+  </data>
+  <data name="Ui.Session.SignInExpired" xml:space="preserve">
+    <value>നിങ്ങളുടെ Roblox സൈൻ ഇൻ കാലഹരണപ്പെട്ടു. വീണ്ടും സൈൻ ഇൻ ചെയ്യുക.</value>
+  </data>
+  <data name="Ui.Session.NoOtherServer" xml:space="preserve">
+    <value>ചേരാൻ മറ്റൊരു സെർവറില്ല</value>
+  </data>
+  <data name="Ui.Session.StartPlace" xml:space="preserve">
+    <value>ആരംഭ സ്ഥലം</value>
+  </data>
+  <data name="Ui.Session.Results" xml:space="preserve">
+    <value>ഫലങ്ങൾ</value>
+  </data>
+  <data name="Ui.Session.AddFavorite" xml:space="preserve">
+    <value>പ്രിയപ്പെട്ടവയിൽ ചേർക്കുക</value>
+  </data>
+  <data name="Ui.Session.RemoveFavorite" xml:space="preserve">
+    <value>പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കുക</value>
+  </data>
+  <data name="Ui.Session.AgeYears" xml:space="preserve">
+    <value>{0} വർഷം</value>
+  </data>
+  <data name="Ui.Session.AgeMonths" xml:space="preserve">
+    <value>{0} മാസം</value>
+  </data>
+  <data name="Ui.Session.NoFriendsHere" xml:space="preserve">
+    <value>നിങ്ങളുടെ സുഹൃത്തുക്കളാരും ഈ സെർവറിലില്ല</value>
+  </data>
+  <data name="Ui.Music.ShowOnDiscord" xml:space="preserve">
+    <value>എന്റെ സംഗീതം Discord ൽ കാണിക്കുക</value>
+  </data>
+  <data name="Ui.Music.Vocal" xml:space="preserve">
+    <value>വോക്കൽ</value>
+  </data>
+  <data name="Ui.Music.Electronic" xml:space="preserve">
+    <value>ഇലക്ട്രോണിക്</value>
+  </data>
+  <data name="Ui.Music.Classical" xml:space="preserve">
+    <value>ക്ലാസിക്കൽ</value>
+  </data>
+  <data name="Ui.Music.Loudness" xml:space="preserve">
+    <value>ശബ്ദ തീവ്രത</value>
+  </data>
+  <data name="Ui.Music.DiscordOn" xml:space="preserve">
+    <value>നിങ്ങളുടെ സംഗീതം ഇപ്പോൾ Discord ൽ {0} ആയി കാണിക്കുന്നു. ഇത് ഓണായിരിക്കുമ്പോൾ നിങ്ങളുടെ Roblox പ്രവർത്തനം മറച്ചിരിക്കും.</value>
+  </data>
 </root>
