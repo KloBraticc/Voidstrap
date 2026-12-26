@@ -514,6 +514,8 @@ public static class LinuxSharedGpuDevice
 				)
 					return cached.Image;
 				object? image = targetMethod.Invoke(_inner, args);
+				if (Voidstrap.Utility.Platform.UsesLinuxHost)
+					LinuxWindowImages.Track(context, image);
 				if (frozen is not null && image is not null)
 				{
 					_frozenImages.Remove(frozen);
@@ -712,6 +714,8 @@ public static class LinuxSharedGpuDevice
 		_diagnosticsSubscribed = true;
 		ProGPU.Backend.WgpuContext.OnWebGpuDeviceLost += OnWebGpuDeviceLost;
 		ProGPU.Backend.WgpuContext.OnWebGpuError += OnWebGpuError;
+		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			ProGPU.Backend.WgpuContext.Disposing += LinuxWindowImages.Release;
 	}
 
 	private static void DetachDiagnostics()
@@ -721,6 +725,8 @@ public static class LinuxSharedGpuDevice
 		_diagnosticsSubscribed = false;
 		ProGPU.Backend.WgpuContext.OnWebGpuDeviceLost -= OnWebGpuDeviceLost;
 		ProGPU.Backend.WgpuContext.OnWebGpuError -= OnWebGpuError;
+		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			ProGPU.Backend.WgpuContext.Disposing -= LinuxWindowImages.Release;
 	}
 
 	private static void OnWebGpuDeviceLost(Silk.NET.WebGPU.DeviceLostReason reason, string message)
