@@ -31,9 +31,7 @@ internal static class LinuxWebImageSource
         typeof(Border)
     );
 
-    private static readonly ConditionalWeakTable<Border, object> WatchedBorders = new();
-
-    private static readonly object WatchedMarker = new();
+    private static readonly LinuxWatchedElements<Border> WatchedBorders = new(StopWatching);
 
     public static void AttachWindow(Window window)
     {
@@ -74,10 +72,8 @@ internal static class LinuxWebImageSource
             {
                 if (element is Border border)
                 {
-                    if (BorderBackgroundDescriptor != null && WatchedBorders.Remove(border))
-                        BorderBackgroundDescriptor.RemoveValueChanged(border, OnBorderBackgroundChanged);
-                    if (BrushHosts.TryGetValue(border, out BrushHostState? state))
-                        state.Detach();
+                    WatchedBorders.Remove(border);
+                    StopWatching(border);
                 }
                 for (int index = VisualTreeHelper.GetChildrenCount(element) - 1; index >= 0; index--)
                     pending.Push(VisualTreeHelper.GetChild(element, index));
@@ -282,11 +278,8 @@ internal static class LinuxWebImageSource
     {
         if (sender is not Border border)
             return;
-        if (BorderBackgroundDescriptor != null && !WatchedBorders.TryGetValue(border, out _))
-        {
-            WatchedBorders.Add(border, WatchedMarker);
+        if (BorderBackgroundDescriptor != null && WatchedBorders.Add(border))
             BorderBackgroundDescriptor.AddValueChanged(border, OnBorderBackgroundChanged);
-        }
         if (border.Background is ImageBrush)
             BrushHosts.GetValue(border, CreateBrushHost).Attach();
     }
@@ -307,8 +300,13 @@ internal static class LinuxWebImageSource
     {
         if (sender is not Border border)
             return;
-        if (BorderBackgroundDescriptor != null && WatchedBorders.Remove(border))
-            BorderBackgroundDescriptor.RemoveValueChanged(border, OnBorderBackgroundChanged);
+        WatchedBorders.Remove(border);
+        StopWatching(border);
+    }
+
+    private static void StopWatching(Border border)
+    {
+        BorderBackgroundDescriptor?.RemoveValueChanged(border, OnBorderBackgroundChanged);
         if (BrushHosts.TryGetValue(border, out BrushHostState? state))
             state.Detach();
     }

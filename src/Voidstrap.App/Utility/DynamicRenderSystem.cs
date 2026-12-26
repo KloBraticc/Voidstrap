@@ -570,6 +570,8 @@ namespace Voidstrap.Utility
         );
         private static bool _linuxImageGuardInstalled;
 
+        private static readonly Voidstrap.UI.LinuxWatchedElements<Image> WatchedLinuxImages = new(StopWatchingLinuxImage);
+
         public static void InstallLinuxImageGuard()
         {
             if (!Platform.UsesPortableUi || _linuxImageGuardInstalled)
@@ -586,6 +588,7 @@ namespace Voidstrap.Utility
             LinuxImageState state = LinuxImageStates.GetOrCreateValue(image);
             if (!state.Listening && ImageSourceDescriptor != null)
             {
+                WatchedLinuxImages.Add(image);
                 ImageSourceDescriptor.AddValueChanged(image, OnLinuxImageSourceChanged);
                 state.Listening = true;
             }
@@ -594,7 +597,15 @@ namespace Voidstrap.Utility
 
         private static void OnLinuxImageUnloaded(object sender, RoutedEventArgs e)
         {
-            if (sender is not Image image || !LinuxImageStates.TryGetValue(image, out LinuxImageState? state))
+            if (sender is not Image image)
+                return;
+            WatchedLinuxImages.Remove(image);
+            StopWatchingLinuxImage(image);
+        }
+
+        private static void StopWatchingLinuxImage(Image image)
+        {
+            if (!LinuxImageStates.TryGetValue(image, out LinuxImageState? state))
                 return;
             if (state.Listening && ImageSourceDescriptor != null)
             {

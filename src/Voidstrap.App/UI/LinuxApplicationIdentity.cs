@@ -166,8 +166,15 @@ internal static class LinuxApplicationIdentity
         lock (Sync)
             remaining = Pending.Count;
 
-        if (_retryPasses >= 8 || remaining == 0)
-            StopRetry();
+        if (_retryPasses < 8 && remaining > 0)
+            return;
+
+        StopRetry();
+        lock (Sync)
+            windows = [.. Pending];
+        // What is left never became a window of its own, its content is shown inside another one
+        foreach (Window window in windows)
+            Forget(window);
     }
 
     private static void StopRetry()
