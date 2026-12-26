@@ -2162,6 +2162,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Type pageType = page.GetType();
         Dictionary<string, FrameworkElement> optionHeaders = new Dictionary<string, FrameworkElement>(StringComparer.Ordinal);
         Dictionary<string, FrameworkElement> namedElements = new Dictionary<string, FrameworkElement>(StringComparer.OrdinalIgnoreCase);
+        HashSet<string> catalogTitles = _topSearchEntriesList
+            .Where(entry => entry.PageType == pageType && entry.Id.Contains(".Card.", StringComparison.Ordinal))
+            .Select(entry => entry.NormalizedTargetText)
+            .ToHashSet(StringComparer.Ordinal);
         foreach (FrameworkElement element in EnumerateSearchElements(page))
         {
             if (!string.IsNullOrWhiteSpace(element.Name))
@@ -2179,6 +2183,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             }
             string text = GetSearchableElementText(element);
             if (text.Length < 2 || text.Length > 160 || text.Contains("http", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+            if (catalogTitles.Contains(NormalizeSearchText(text)))
             {
                 continue;
             }
@@ -2807,8 +2815,15 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (_spotifyDesktopPolling || (_spotifyHasTrack && !_spotifyShowingDesktop))
             return;
         _spotifyDesktopPolling = true;
-        Voidstrap.Integrations.SpotifyDesktopTrack? track = await Voidstrap.Integrations.SpotifyDesktopSession.ReadAsync(_spotifyDesktopTitle);
-        _spotifyDesktopPolling = false;
+        Voidstrap.Integrations.SpotifyDesktopTrack? track;
+        try
+        {
+            track = await Voidstrap.Integrations.SpotifyDesktopSession.ReadAsync(_spotifyDesktopTitle);
+        }
+        finally
+        {
+            _spotifyDesktopPolling = false;
+        }
         if (_isClosed || (_spotifyHasTrack && !_spotifyShowingDesktop))
             return;
         _spotifyShowingDesktop = track != null;
@@ -2847,18 +2862,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             _spotifyMiniImageUrl = state.Image;
             string? imageUrl = state.Image;
+            System.Windows.Media.Imaging.BitmapSource? image = null;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                System.Windows.Media.Imaging.BitmapSource? image = string.IsNullOrWhiteSpace(imageUrl)
-                    ? null
-                    : await Voidstrap.Utility.AppImage.LoadAsync(imageUrl, 40);
-                if (_spotifyMiniImageUrl == imageUrl)
-                    SpotifyMiniImage.Source = image;
-            }
-            else
-            {
-                SpotifyMiniImage.Source = Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new System.Windows.Media.Imaging.BitmapImage(uri) : null;
-            }
+                image = string.IsNullOrWhiteSpace(imageUrl) ? null : await Voidstrap.Utility.AppImage.LoadAsync(imageUrl, 40);
+            else if (Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps)
+                image = await DynamicRenderSystem.LoadWebImageAsync(uri.AbsoluteUri, 80);
+            if (_spotifyMiniImageUrl == imageUrl)
+                SpotifyMiniImage.Source = image;
         }
         UpdateSpotifyMini();
     }
@@ -7111,7 +7121,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (!string.IsNullOrEmpty(item.LogPath) && File.Exists(item.LogPath))
         {
             CloseSimpleModal();
-            Utilities.ShellExecute(item.LogPath);
+            _ = Utilities.OpenLogFileAsync(item.LogPath);
             return;
         }
         LoadTopBarNotifications();

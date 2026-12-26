@@ -3500,7 +3500,7 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
     <value>Roblox에 포커스가 없을 때 리소스 줄이기</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>보이드스트랩 매치메이커</value>
+    <value>Voidstrap 서버 매칭</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>사용</value>
@@ -3863,7 +3863,7 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
     <value>Voidstrap의 Discord RPC를 표시합니다.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>보이드스트랩 RPC</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>초기화</value>
@@ -8267,6 +8267,12 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>대기열</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>셔플</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>반복</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit는 Voidstrap의 알파 확장 프로그램이며 아직 개발이 진행 중입니다.</value>
   </data>
@@ -9262,8 +9268,8 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>구매 {0}건</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} 사용</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>총 사용액</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>구매</value>
@@ -10571,7 +10577,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>계정 작업</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>보이드스트랩에서 제거</value>
+    <value>Voidstrap에서 제거</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
     <value>이렇게 하면 Voidstrap에 저장된 로그인이 삭제됩니다. 귀하의 Roblox 계정은 변경되지 않습니다.</value>
@@ -11196,5 +11202,32 @@ RiShade를 사용하시겠습니까?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>눌렀을 때 이미지</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Spotify 자동 음량 조절</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox 소리가 커지면 Spotify 음량을 바꾸고 게임이 잠잠해지면 되돌립니다.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>게임 소리가 커질 때</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>높이기는 조용한 순간에 음악을 더 작게 유지하며 설정한 음량을 절대 넘지 않습니다.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>음악 낮추기</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>음악 높이기</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>음량 변화</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>값이 높을수록 더 작은 게임 소리에도 반응합니다.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>이 기능을 사용하려면 PipeWire 도구인 pw-dump, wpctl, pw-record를 설치하세요.</value>
   </data>
 </root>

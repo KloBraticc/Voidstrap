@@ -7958,6 +7958,12 @@ uyayivumela?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Umgca</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Xuba</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Phinda</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>I-Void Edit sisandiso se-alpha se-Voidstrap kwaye kusasetyenzwa kuso.</value>
   </data>
@@ -8953,8 +8959,8 @@ Faka i-SteamVR ngoku?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Uthengo olu-{0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · kusetyenziswe R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Iyonke echithiweyo</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Uthengo</value>
@@ -10889,5 +10895,32 @@ Vula i-RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Umfanekiso xa licinezelwe</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Ivolyum ezenzekelayo yeSpotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Itshintsha ivolyum yeSpotify xa iRoblox isiba nengxolo ize iyibuyisele xa umdlalo uzola.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Xa umdlalo usiba nengxolo</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ukunyusa kugcina umculo uphantsi ngamaxesha azolileyo kwaye akuze kudlule kwivolyum oyimisileyo.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Thoba umculo</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Nyusa umculo</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Utshintsho lwevolyum</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Amaxabiso aphezulu aphendula nakwizandi zomdlalo ezithambileyo.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Faka izixhobo zePipeWire ezi-pw-dump, wpctl ne-pw-record ukuze usebenzise oku.</value>
   </data>
 </root>

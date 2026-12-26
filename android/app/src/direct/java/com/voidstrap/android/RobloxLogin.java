@@ -38,10 +38,6 @@ final class RobloxLogin {
         return cachedSource;
     }
 
-    static synchronized Source quick(Context c) {
-        return source(c);
-    }
-
     static synchronized String cookie(Context c) {
         if (rejected) return null;
         long now = SystemClock.elapsedRealtime();

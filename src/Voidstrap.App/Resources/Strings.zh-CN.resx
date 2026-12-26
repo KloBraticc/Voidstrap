@@ -3491,7 +3491,7 @@
     <value>Roblox 失去焦点时减少资源</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>虚空带媒婆</value>
+    <value>Voidstrap 服务器匹配</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>启用</value>
@@ -3854,7 +3854,7 @@
     <value>显示 Voidstrap 的 Discord RPC。</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>虚空带 RPC</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>恢复出厂设置</value>
@@ -8266,6 +8266,12 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>队列</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>随机播放</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>循环播放</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit 是 Voidstrap 的 Alpha 版扩展，目前仍在持续开发中。</value>
   </data>
@@ -9261,8 +9267,8 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} 笔购买</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · 已花费 R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>总花费</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>购买</value>
@@ -10570,7 +10576,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>账户操作</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>从虚空束带中移除</value>
+    <value>从 Voidstrap 中移除</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
     <value>这将从 Voidstrap 中删除已保存的登录信息。您的 Roblox 帐户未更改。</value>
@@ -11195,5 +11201,32 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>按下时的图片</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Spotify 自动音量</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox 声音变大时调整 Spotify 音量，游戏安静下来后再恢复。</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>当游戏声音变大时</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>调高模式会在平静时让音乐更轻，并且绝不会超过您设置的音量。</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>降低音乐</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>调高音乐</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>音量变化</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>数值越高，对越轻的游戏声音也会有反应。</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>请安装 PipeWire 工具 pw-dump、wpctl 和 pw-record 以使用此功能。</value>
   </data>
 </root>

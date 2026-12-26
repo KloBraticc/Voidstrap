@@ -129,7 +129,7 @@ public partial class SessionDock : Window
         Robux,
     }
 
-    private sealed record RobuxPurchaseRow(string Name, string Subtitle, string AmountText);
+    private sealed record RobuxPurchaseRow(string Name, string Subtitle, string AmountText, string? ImageUrl);
 
     private PopoutView _popoutView = PopoutView.Server;
     private long _selfUserId;
@@ -542,7 +542,7 @@ public partial class SessionDock : Window
         _nowPlayingPolling = false;
         if (_closed || !_nowPlayingTimer.IsEnabled)
             return;
-        _nowPlaying = track != null && (track.Playing || _islandExpanded) ? track : null;
+        _nowPlaying = track;
         bool trackChanged = false;
         if (_nowPlaying != null)
         {
@@ -3134,7 +3134,8 @@ public partial class SessionDock : Window
         {
             RobuxList.ItemsSource = null;
             RobuxList.Visibility = Visibility.Collapsed;
-            RobuxTotalText.Text = string.Empty;
+            RobuxCountText.Text = string.Empty;
+            RobuxTotal.Visibility = Visibility.Collapsed;
             RobuxStatus.Text = message ?? string.Empty;
             RobuxStatus.Visibility = Visibility.Visible;
         }
@@ -3154,6 +3155,7 @@ public partial class SessionDock : Window
                 return;
             }
 
+            string? gameIcon = _data?.UniverseDetails?.Thumbnail?.ImageUrl;
             List<RobuxPurchaseRow> rows = new(purchases.Count);
             long total = 0;
             foreach (RobloxPurchase purchase in purchases)
@@ -3174,12 +3176,12 @@ public partial class SessionDock : Window
                 {
                 }
                 string subtitle = string.IsNullOrEmpty(typeLabel) ? when : (string.IsNullOrEmpty(when) ? typeLabel : typeLabel + " · " + when);
-                string amountText = SafeFormat(
-                    Voidstrap.Resources.Strings.Ui_Session_Robux_Amount,
-                    "R$ {0}",
-                    purchase.Amount.ToString("N0", CultureInfo.CurrentCulture)
-                );
-                rows.Add(new RobuxPurchaseRow(name, subtitle, amountText));
+                rows.Add(new RobuxPurchaseRow(
+                    name,
+                    subtitle,
+                    purchase.Amount.ToString("N0", CultureInfo.CurrentCulture),
+                    purchase.ImageUrl ?? gameIcon
+                ));
             }
 
             if (rows.Count == 0)
@@ -3191,19 +3193,15 @@ public partial class SessionDock : Window
             RobuxStatus.Visibility = Visibility.Collapsed;
             RobuxList.ItemsSource = rows;
             RobuxList.Visibility = Visibility.Visible;
-            string countText = rows.Count == 1
+            RobuxCountText.Text = rows.Count == 1
                 ? Res(Voidstrap.Resources.Strings.Ui_Session_Robux_OnePurchase, "1 purchase")
                 : SafeFormat(
                     Voidstrap.Resources.Strings.Ui_Session_Robux_PurchaseCount,
                     "{0} purchases",
                     rows.Count.ToString("N0", CultureInfo.CurrentCulture)
                 );
-            RobuxTotalText.Text = SafeFormat(
-                Voidstrap.Resources.Strings.Ui_Session_Robux_Spent,
-                "{0} · R$ {1} spent",
-                countText,
-                total.ToString("N0", CultureInfo.CurrentCulture)
-            );
+            RobuxTotalText.Text = total.ToString("N0", CultureInfo.CurrentCulture);
+            RobuxTotal.Visibility = Visibility.Visible;
         }
         catch (Exception ex)
         {

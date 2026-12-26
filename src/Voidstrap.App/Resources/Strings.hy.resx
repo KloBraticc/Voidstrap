@@ -7961,6 +7961,12 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Հերթ</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Խառը նվագարկում</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Կրկնել</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit-ը Voidstrap-ի ալֆա ընդլայնում է, և դրա վրա դեռ աշխատանք է տարվում։</value>
   </data>
@@ -8956,8 +8962,8 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} գնում</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · ծախսվել է R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Ընդհանուր ծախս</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Գնում</value>
@@ -10890,5 +10896,32 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Պատկերը սեղմելիս</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Spotify-ի ավտոմատ ձայնի ուժգնություն</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Փոխում է Spotify-ի ձայնը, երբ Roblox-ը բարձրանում է, և վերականգնում է այն, երբ խաղը հանդարտվում է։</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Երբ խաղի ձայնը բարձրանում է</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Բարձրացնելը հանգիստ պահերին երաժշտությունն ավելի ցածր է պահում և երբեք չի գերազանցում ձեր սահմանած ձայնը։</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Իջեցնել երաժշտությունը</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Բարձրացնել երաժշտությունը</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ձայնի փոփոխություն</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ավելի բարձր արժեքներն արձագանքում են խաղի ավելի թույլ ձայներին։</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Սա օգտագործելու համար տեղադրեք PipeWire-ի գործիքները՝ pw-dump, wpctl և pw-record։</value>
   </data>
 </root>

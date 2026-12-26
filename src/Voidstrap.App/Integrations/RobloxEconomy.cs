@@ -1,15 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Net;
-using System.Net.Http;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
-
 namespace Voidstrap.Integrations;
 
-public sealed record RobloxPurchase(string Name, string Type, long Amount, DateTime CreatedUtc);
+public sealed record RobloxPurchase(long ItemId, string Name, string Type, long Amount, DateTime CreatedUtc, string? ImageUrl = null);
 
 public static class RobloxEconomy
 {
@@ -17,6 +8,11 @@ public static class RobloxEconomy
     private const int MaxApiResponseBytes = 2 * 1024 * 1024;
     private const int MaxTransactionPages = 5;
     private const int MaxPurchases = 500;
+    private const int MaxProductPages = 3;
+    private const int MaxIconsPerRequest = 100;
+    private const string GamePassIconsUrl = "https://thumbnails.roblox.com/v1/game-passes?gamePassIds=";
+    private const string ProductIconsUrl = "https://thumbnails.roblox.com/v1/developer-products/icons?developerProductIds=";
+    private static readonly TimeSpan ImageTimeout = TimeSpan.FromSeconds(4);
     private static readonly HttpClient Client = CreateClient();
 
     public static async Task<long?> GetRobuxAsync(long userId, CancellationToken token)
@@ -54,6 +50,7 @@ public static class RobloxEconomy
                 return null;
 
             string? cursor = null;
+            long gameUniverseId = universeId;
 
             for (int page = 0; page < MaxTransactionPages && purchases.Count < MaxPurchases; page++)
             {
@@ -63,7 +60,11 @@ public static class RobloxEconomy
 
                 using JsonDocument? doc = await GetJsonAsync(url, cookie, token).ConfigureAwait(false);
                 if (doc == null || doc.RootElement.ValueKind != JsonValueKind.Object)
-                    return page == 0 ? null : purchases;
+                {
+                    if (page == 0)
+                        return null;
+                    break;
+                }
 
                 if (doc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
                 {
@@ -87,6 +88,7 @@ public static class RobloxEconomy
                             bool matches = universeId > 0 ? itemUniverseId == universeId : itemPlaceId == placeId;
                             if (!matches)
                                 continue;
+                            gameUniverseId = itemUniverseId ?? gameUniverseId;
 
                             string createdRaw = ReadString(item, "created");
                             if (!DateTime.TryParse(createdRaw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTime created))
@@ -100,7 +102,7 @@ public static class RobloxEconomy
                             string name = ReadString(details, "name").Trim();
                             string type = ReadString(details, "type");
 
-                            purchases.Add(new RobloxPurchase(name, type, amount, created.ToUniversalTime()));
+                            purchases.Add(new RobloxPurchase(ReadNumber(details, "id") ?? 0, name, type, amount, created.ToUniversalTime()));
                         }
                         catch
                         {
@@ -113,7 +115,7 @@ public static class RobloxEconomy
                     break;
             }
 
-            return purchases;
+            return await AddImagesAsync(purchases, gameUniverseId, token).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
@@ -125,6 +127,96 @@ public static class RobloxEconomy
             return purchases.Count > 0 ? purchases : null;
         }
     }
+
+    private static async Task<IReadOnlyList<RobloxPurchase>> AddImagesAsync(List<RobloxPurchase> purchases, long universeId, CancellationToken token)
+    {
+        using CancellationTokenSource limit = CancellationTokenSource.CreateLinkedTokenSource(token);
+        limit.CancelAfter(ImageTimeout);
+        try
+        {
+            Task<Dictionary<long, string>> passes = GetIconsAsync(GamePassIconsUrl, ItemIds(purchases, "GamePass"), limit.Token);
+            Task<Dictionary<long, string>> products = GetProductIconsAsync(universeId, ItemIds(purchases, "DeveloperProduct"), limit.Token);
+            await Task.WhenAll(passes, products).ConfigureAwait(false);
+
+            return purchases.ConvertAll(purchase => purchase with
+            {
+                ImageUrl = purchase.Type switch
+                {
+                    "GamePass" => passes.Result.GetValueOrDefault(purchase.ItemId),
+                    "DeveloperProduct" => products.Result.GetValueOrDefault(purchase.ItemId),
+                    _ => null,
+                },
+            });
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Purchase images took too long, showing the list without them");
+            return purchases;
+        }
+    }
+
+    private static long[] ItemIds(List<RobloxPurchase> purchases, string type) =>
+        purchases.Where(purchase => purchase.ItemId > 0 && purchase.Type == type).Select(purchase => purchase.ItemId).Distinct().ToArray();
+
+    private static async Task<Dictionary<long, string>> GetProductIconsAsync(long universeId, long[] purchasedIds, CancellationToken token)
+    {
+        Dictionary<long, long> productIds = new();
+        string? cursor = null;
+        for (int page = 0; page < MaxProductPages && universeId > 0 && productIds.Count < purchasedIds.Length; page++)
+        {
+            string url = $"https://apis.roblox.com/developer-products/v2/universes/{universeId}/developerproducts?limit=400";
+            if (!string.IsNullOrEmpty(cursor))
+                url += "&cursor=" + Uri.EscapeDataString(cursor);
+
+            using JsonDocument? doc = await GetJsonAsync(url, null, token).ConfigureAwait(false);
+            foreach (JsonElement product in ReadArray(doc, "developerProducts"))
+            {
+                if (ReadNumber(product, "DeveloperProductId") is not long productId)
+                    continue;
+                foreach (long id in new[] { productId, ReadNumber(product, "ProductId") ?? 0 })
+                {
+                    if (Array.IndexOf(purchasedIds, id) >= 0)
+                        productIds.TryAdd(id, productId);
+                }
+            }
+
+            cursor = ReadString(doc?.RootElement, "nextPageCursor");
+            if (string.IsNullOrEmpty(cursor))
+                break;
+        }
+
+        Dictionary<long, string> icons = await GetIconsAsync(ProductIconsUrl, productIds.Values.Distinct().ToArray(), token).ConfigureAwait(false);
+        return productIds
+            .Where(pair => icons.ContainsKey(pair.Value))
+            .ToDictionary(pair => pair.Key, pair => icons[pair.Value]);
+    }
+
+    private static async Task<Dictionary<long, string>> GetIconsAsync(string baseUrl, long[] ids, CancellationToken token)
+    {
+        Dictionary<long, string> icons = new();
+        foreach (long[] batch in ids.Chunk(MaxIconsPerRequest))
+        {
+            using JsonDocument? doc = await GetJsonAsync(
+                baseUrl + string.Join(',', batch) + "&size=150x150&format=Png&isCircular=false",
+                null,
+                token
+            ).ConfigureAwait(false);
+            foreach (JsonElement icon in ReadArray(doc, "data"))
+            {
+                string imageUrl = ReadString(icon, "imageUrl");
+                if (ReadNumber(icon, "targetId") is long id && imageUrl.Length > 0 && ReadString(icon, "state") == "Completed")
+                    icons[id] = imageUrl;
+            }
+        }
+        return icons;
+    }
+
+    private static IEnumerable<JsonElement> ReadArray(JsonDocument? doc, string name) =>
+        doc?.RootElement is { ValueKind: JsonValueKind.Object } root
+        && root.TryGetProperty(name, out JsonElement value)
+        && value.ValueKind == JsonValueKind.Array
+            ? value.EnumerateArray()
+            : Enumerable.Empty<JsonElement>();
 
     private static string ReadString(JsonElement? element, string name) =>
         element is { ValueKind: JsonValueKind.Object } e

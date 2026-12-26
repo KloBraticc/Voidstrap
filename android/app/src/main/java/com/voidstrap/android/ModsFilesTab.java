@@ -20,7 +20,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -83,9 +82,10 @@ final class ModsFilesTab {
         info = header.findViewById(R.id.files_info);
         list.setAdapter(new androidx.recyclerview.widget.ConcatAdapter(new HeaderAdapter(header), adapter));
         v = header;
-        v.findViewById(R.id.import_files).setOnClickListener(x -> host.pickMany(new String[]{"*/*"}, this::onFiles));
-        v.findViewById(R.id.import_pack).setOnClickListener(x -> host.pick(ModsFragment.ARCHIVE_TYPES, host::importPack));
-        v.findViewById(R.id.new_folder).setOnClickListener(x -> newFolder());
+        com.google.android.material.chip.ChipGroup actions = v.findViewById(R.id.files_actions);
+        Chips.action(actions, R.drawable.ic_arrow_import, R.string.mods_import_files, () -> host.pickMany(new String[]{"*/*"}, this::onFiles));
+        Chips.action(actions, R.drawable.ic_archive, R.string.mods_import_pack, () -> host.pick(ModsFragment.ARCHIVE_TYPES, host::importPack));
+        Chips.action(actions, R.drawable.ic_folder_add, R.string.mods_new_folder, this::newFolder);
         up.setOnClickListener(x -> {
             if (!dir.equals(root) && dir.getParentFile() != null) open(dir.getParentFile());
             else if (!root.equals(workspace)) showWorkspace();
@@ -147,7 +147,7 @@ final class ModsFilesTab {
         String top = rootName == null ? c.getString(R.string.mods_root) : c.getString(R.string.mods_tab_library) + " / " + rootName;
         String rel = root.toURI().relativize(dir.toURI()).getPath();
         breadcrumb.setText(rel.isEmpty() ? top : top + " / " + rel.replaceAll("/$", "").replace("/", " / "));
-        up.setVisibility(dir.equals(workspace) ? View.INVISIBLE : View.VISIBLE);
+        up.setVisibility(dir.equals(workspace) ? View.GONE : View.VISIBLE);
         info.setText(rootName == null ? R.string.mods_info : R.string.mods_info_managed);
         empty.setVisibility(files.isEmpty() ? View.VISIBLE : View.GONE);
         empty.setText(query.isEmpty() ? R.string.mods_empty : R.string.mods_no_match);

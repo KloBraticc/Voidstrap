@@ -830,6 +830,24 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_SessionDock => ResourceManager.GetString("Ui.Mods.SessionDock", resourceCulture);
 
+        public static string Ui_MusicDucking_Title => ResourceManager.GetString("Ui.MusicDucking.Title", resourceCulture);
+
+        public static string Ui_MusicDucking_Description => ResourceManager.GetString("Ui.MusicDucking.Description", resourceCulture);
+
+        public static string Ui_MusicDucking_Mode => ResourceManager.GetString("Ui.MusicDucking.Mode", resourceCulture);
+
+        public static string Ui_MusicDucking_ModeDescription => ResourceManager.GetString("Ui.MusicDucking.ModeDescription", resourceCulture);
+
+        public static string Ui_MusicDucking_Lower => ResourceManager.GetString("Ui.MusicDucking.Lower", resourceCulture);
+
+        public static string Ui_MusicDucking_Raise => ResourceManager.GetString("Ui.MusicDucking.Raise", resourceCulture);
+
+        public static string Ui_MusicDucking_Amount => ResourceManager.GetString("Ui.MusicDucking.Amount", resourceCulture);
+
+        public static string Ui_MusicDucking_SensitivityDescription => ResourceManager.GetString("Ui.MusicDucking.SensitivityDescription", resourceCulture);
+
+        public static string Ui_MusicDucking_LinuxNotice => ResourceManager.GetString("Ui.MusicDucking.LinuxNotice", resourceCulture);
+
         public static string Ui_MusicIsland_Interactive => ResourceManager.GetString("Ui.MusicIsland.Interactive", resourceCulture);
 
         public static string Ui_MusicIsland_InteractiveDescription => ResourceManager.GetString("Ui.MusicIsland.InteractiveDescription", resourceCulture);
@@ -8595,6 +8613,8 @@ namespace Voidstrap.Resources {
         public static string Accounts_Vault_Wrong => ResourceManager.GetString("Accounts.Vault.Wrong", resourceCulture);
         public static string Ui_Spotify_ShowInTopBar => ResourceManager.GetString("Ui.Spotify.ShowInTopBar", resourceCulture);
         public static string Ui_Spotify_Queue => ResourceManager.GetString("Ui.Spotify.Queue", resourceCulture);
+        public static string Ui_Spotify_Shuffle => ResourceManager.GetString("Ui.Spotify.Shuffle", resourceCulture);
+        public static string Ui_Spotify_Repeat => ResourceManager.GetString("Ui.Spotify.Repeat", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Title => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Title", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Description => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Description", resourceCulture);
         public static string Menu_Mods_Managed_ImportZip => ResourceManager.GetString("Menu.Mods.Managed.ImportZip", resourceCulture);
@@ -8674,7 +8694,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Session_Robux_None => ResourceManager.GetString("Ui.Session.Robux.None", resourceCulture);
         public static string Ui_Session_Robux_OnePurchase => ResourceManager.GetString("Ui.Session.Robux.OnePurchase", resourceCulture);
         public static string Ui_Session_Robux_PurchaseCount => ResourceManager.GetString("Ui.Session.Robux.PurchaseCount", resourceCulture);
-        public static string Ui_Session_Robux_Spent => ResourceManager.GetString("Ui.Session.Robux.Spent", resourceCulture);
+        public static string Ui_Session_Robux_TotalSpent => ResourceManager.GetString("Ui.Session.Robux.TotalSpent", resourceCulture);
         public static string Ui_Session_Robux_DefaultName => ResourceManager.GetString("Ui.Session.Robux.DefaultName", resourceCulture);
         public static string Ui_Session_Robux_DeveloperProduct => ResourceManager.GetString("Ui.Session.Robux.DeveloperProduct", resourceCulture);
         public static string Ui_Session_Robux_GamePass => ResourceManager.GetString("Ui.Session.Robux.GamePass", resourceCulture);

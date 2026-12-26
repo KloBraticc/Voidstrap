@@ -4,17 +4,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.PopupMenu;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -23,30 +19,54 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.navigation.NavigationBarView;
+
+import java.util.ArrayDeque;
 
 public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_TAB = "tab";
     public static final String EXTRA_PROBLEM = "problem";
 
-    private static final int[] TABS = {R.id.nav_home, R.id.nav_library, R.id.nav_mods, R.id.nav_flags, R.id.nav_flag_editor, R.id.nav_integrations, R.id.nav_smart, R.id.nav_settings};
+    private static final long TRANSLATE_DELAY_MS = 40;
+    private static final int[] TABS = {R.id.nav_home, R.id.nav_library, R.id.nav_mods, R.id.nav_flags, R.id.nav_settings, R.id.nav_flag_editor, R.id.nav_integrations, R.id.nav_smart, R.id.nav_month, R.id.nav_search, R.id.nav_game};
+    private static final String STATE_TRAIL = "trail";
+    private static final String STATE_GAME = "game";
 
     private Store store;
     private int current = R.id.nav_home;
+    private final ArrayDeque<Integer> trail = new ArrayDeque<>();
+    private LibraryData.Game game;
     private NavigationBarView nav;
-    private LinearLayout sidebarItems;
-    private com.google.android.material.button.MaterialButton titleLibrary;
     private static long lastJoinImport;
-    private com.google.android.material.button.MaterialButton barTarget;
-    private View barSave;
-    private View barSaveLaunch;
+    private TextView topTitle;
+    private View topBack;
+    private View topLogo;
+    private View topSearch;
+    private MaterialButton topTarget;
+    private View applyBar;
+    private TextView applyText;
+    private MaterialButton applyNow;
+    private String waiting = "";
+    private String dismissed = "";
+    private boolean typing;
     private boolean saving;
     private String styled;
     private final Runnable barRefresh = this::updateBar;
+    private final Runnable checkPending = this::checkPending;
+    private final Runnable translate = this::translate;
+    private final android.view.ViewTreeObserver.OnGlobalLayoutListener translateSoon = this::translateSoon;
+    private boolean translateQueued;
     private final androidx.activity.result.ActivityResultLauncher<Intent> launchPage = registerForActivityResult(
             new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), r -> onLaunchPage(r.getResultCode()));
     private final Runnable presenceRefresh = AppPresence::update;
+    private final androidx.activity.OnBackPressedCallback back = new androidx.activity.OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            goBack();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -58,26 +78,33 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         ThemeFade.play(this);
         VoidstrapApp.bars(this);
-        if (saved != null) current = saved.getInt(EXTRA_TAB, R.id.nav_home);
-        nav = findViewById(R.id.nav);
-        sidebarItems = findViewById(R.id.sidebar_items);
-        if (nav != null) {
-            nav.setOnItemSelectedListener(item -> {
-                show(item.getItemId());
-                return true;
-            });
-            nav.setOnItemReselectedListener(item -> {
-                if (current != item.getItemId() && parent(current) == item.getItemId()) show(item.getItemId());
-            });
+        if (saved != null) {
+            current = saved.getInt(EXTRA_TAB, R.id.nav_home);
+            int[] past = saved.getIntArray(STATE_TRAIL);
+            if (past != null) for (int id : past) trail.addLast(id);
+            String opened = saved.getString(STATE_GAME);
+            if (opened != null) game = Crash.call("opened game", () -> LibraryData.Game.from(new org.json.JSONObject(opened)), null);
+            if (current == R.id.nav_game && game == null) current = R.id.nav_library;
         }
-        if (sidebarItems != null) buildSidebar();
-        titleLibrary = findViewById(R.id.title_library);
-        if (titleLibrary != null) titleLibrary.setOnClickListener(v -> show(R.id.nav_library));
-        setupBar();
+        nav = findViewById(R.id.nav);
+        nav.setOnItemSelectedListener(item -> {
+            trail.clear();
+            show(item.getItemId());
+            return true;
+        });
+        nav.setOnItemReselectedListener(item -> {
+            trail.clear();
+            if (current != item.getItemId()) show(item.getItemId());
+            else {
+                Page page = page();
+                if (page != null) page.home();
+            }
+        });
+        setupBars();
         applyInsets();
         AppBackground.apply(this);
-        getOnBackPressedDispatcher().addCallback(this, editorBack);
-        select(current);
+        getOnBackPressedDispatcher().addCallback(this, back);
+        show(current);
         if (saved == null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) handle(getIntent());
         if (saved == null && LaunchMenuActivity.due(getIntent())) {
             if (OnboardingActivity.due(this)) startActivity(new Intent(this, OnboardingActivity.class).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));
@@ -88,10 +115,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onRestoreInstanceState(@NonNull Bundle saved) {
         super.onRestoreInstanceState(saved);
-        if (nav == null) return;
-        MenuItem item = nav.getMenu().findItem(current);
-        if (item == null) item = nav.getMenu().findItem(parent(current));
-        if (item != null) item.setChecked(true);
+        highlight();
     }
 
     @Override
@@ -163,9 +187,6 @@ public class MainActivity extends AppCompatActivity {
             Actions.launch(this, null, getString(Targets.nameRes(Targets.selected(this))));
         } else if (code == LaunchMenuActivity.SETTINGS) {
             select(R.id.nav_settings);
-        } else if (code == LaunchMenuActivity.ABOUT) {
-            SettingsFragment.pendingSection = SettingsFragment.SECTION_ABOUT;
-            select(R.id.nav_settings);
         }
     }
 
@@ -179,69 +200,92 @@ public class MainActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         store.observe(barRefresh);
+        getWindow().getDecorView().getViewTreeObserver().addOnGlobalLayoutListener(translateSoon);
         store.observe(presenceRefresh);
         updateBar();
+        pageChanged();
         AppPresence.shown(this, current);
     }
 
     @Override
     protected void onStop() {
         store.unobserve(barRefresh);
+        store.main.removeCallbacks(checkPending);
+        getWindow().getDecorView().getViewTreeObserver().removeOnGlobalLayoutListener(translateSoon);
+        store.main.removeCallbacks(translate);
+        translateQueued = false;
         store.unobserve(presenceRefresh);
         super.onStop();
         if (!isChangingConfigurations() && !isFinishing()) release();
     }
 
-    private void setupBar() {
-        View bar = findViewById(R.id.action_bar);
-        if (bar != null) bar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> Crash.run("action bar layout", () -> fitBar((ViewGroup) v)));
-        barTarget = findViewById(R.id.bar_target);
-        barSave = findViewById(R.id.bar_save);
-        barSaveLaunch = findViewById(R.id.bar_save_launch);
-        if (barTarget != null) barTarget.setOnClickListener(v -> Actions.targetSheet(this));
-        if (barSave != null) barSave.setOnClickListener(v -> save(false));
-        if (barSaveLaunch != null) barSaveLaunch.setOnClickListener(v -> save(true));
-    }
-
-    private void fitBar(ViewGroup bar) {
-        if (bar == null || barSaveLaunch == null) return;
-        View last = null;
-        for (int i = 0; i < bar.getChildCount(); i++) if (bar.getChildAt(i).getVisibility() == View.VISIBLE) last = bar.getChildAt(i);
-        if (last == null || last.getRight() <= bar.getWidth() - bar.getPaddingEnd()) return;
-        if (!(barSaveLaunch.getLayoutParams() instanceof LinearLayout.LayoutParams)) return;
-        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) barSaveLaunch.getLayoutParams();
-        if (lp.weight > 0) return;
-        lp.width = 0;
-        lp.weight = 1;
-        lp.setMarginStart(Ui.dp(this, 8));
-        barSaveLaunch.setLayoutParams(lp);
-        View space = findViewById(R.id.bar_space);
-        if (space != null) space.setVisibility(View.GONE);
-        barSaveLaunch.post(() -> Crash.run("action bar compact", this::compactSaveLaunch));
-    }
-
-    private void compactSaveLaunch() {
-        if (!(barSaveLaunch instanceof com.google.android.material.button.MaterialButton)) return;
-        com.google.android.material.button.MaterialButton button = (com.google.android.material.button.MaterialButton) barSaveLaunch;
-        CharSequence label = button.getText();
-        if (label == null || label.length() == 0) return;
-        int room = button.getWidth() - button.getPaddingLeft() - button.getPaddingRight();
-        if (room <= 0 || button.getPaint().measureText(label.toString()) <= room) return;
-        button.setText(null);
-        button.setContentDescription(label);
-        androidx.appcompat.widget.TooltipCompat.setTooltipText(button, label);
-        button.setIconResource(R.drawable.ic_play);
-        button.setIconGravity(com.google.android.material.button.MaterialButton.ICON_GRAVITY_TEXT_START);
-        button.setIconPadding(0);
-        button.setPaddingRelative(Ui.dp(this, 12), button.getPaddingTop(), Ui.dp(this, 12), button.getPaddingBottom());
+    private void setupBars() {
+        topTitle = findViewById(R.id.top_title);
+        topBack = findViewById(R.id.top_back);
+        topLogo = findViewById(R.id.top_logo);
+        topSearch = findViewById(R.id.top_search);
+        topTarget = findViewById(R.id.top_target);
+        topBack.setOnClickListener(v -> goBack());
+        topSearch.setOnClickListener(v -> {
+            go(R.id.nav_search);
+            if (page() instanceof SearchFragment) ((SearchFragment) page()).focus();
+        });
+        topTarget.setOnClickListener(v -> Actions.targetSheet(this));
+        MaterialButton launch = findViewById(R.id.top_launch);
+        launch.setOnClickListener(v -> save(true));
+        android.content.res.Configuration cfg = getResources().getConfiguration();
+        if (cfg.screenWidthDp / Math.max(1f, cfg.fontScale) < 340) {
+            launch.setContentDescription(launch.getText());
+            launch.setText(null);
+            launch.setIconPadding(0);
+        }
+        applyBar = findViewById(R.id.apply_bar);
+        applyText = findViewById(R.id.apply_text);
+        applyNow = findViewById(R.id.apply_now);
+        applyNow.setOnClickListener(v -> {
+            if (Pending.reachable(this)) save(false);
+            else FlagSync.setup(this);
+        });
+        findViewById(R.id.apply_later).setOnClickListener(v -> {
+            dismissed = waiting;
+            showApplyBar();
+        });
     }
 
     private void updateBar() {
-        if (barTarget == null) return;
         String pkg = Targets.selected(this);
-        String name = getString(Targets.nameRes(pkg));
-        barTarget.setText(name);
-        barTarget.setContentDescription(getString(R.string.bar_target_description, name, Actions.status(this, Targets.resolve(this, pkg))));
+        topTarget.setContentDescription(getString(R.string.bar_target_description, getString(Targets.nameRes(pkg)), Actions.status(this, Targets.resolve(this, pkg))));
+        store.main.removeCallbacks(checkPending);
+        store.main.postDelayed(checkPending, 300);
+    }
+
+    private void translateSoon() {
+        if (translateQueued || Translator.DEFAULT.equals(Translator.language(store))) return;
+        translateQueued = true;
+        store.main.postDelayed(translate, TRANSLATE_DELAY_MS);
+    }
+
+    private void translate() {
+        translateQueued = false;
+        LiveTranslator.apply(this);
+    }
+
+    private void checkPending() {
+        Pending.check(this, state -> {
+            if (isFinishing() || isDestroyed()) return;
+            waiting = state;
+            showApplyBar();
+        });
+    }
+
+    private void showApplyBar() {
+        boolean shown = !waiting.isEmpty() && !waiting.equals(dismissed) && !typing;
+        if (shown) {
+            boolean reachable = Pending.reachable(this);
+            applyText.setText(reachable ? R.string.apply_pending : R.string.apply_access);
+            applyNow.setText(reachable ? R.string.apply_now : R.string.apply_setup);
+        }
+        applyBar.setVisibility(shown ? View.VISIBLE : View.GONE);
     }
 
     private void save(boolean launch) {
@@ -270,7 +314,10 @@ public class MainActivity extends AppCompatActivity {
         int flagCount = values.length();
         String json = values.toString();
         boolean flagsRemoved = FlagWriter.removedFromRoblox(app);
+        String renderScale = flagsRemoved ? "" : RenderScale.ratio(app, store.flags.active().values);
+        String pendingFlags = Pending.flags(app);
         store.work.execute(() -> {
+            String state = Pending.state(app, pendingFlags);
             boolean wantMods = ModEngine.enabled(app) && ModEngine.hasMods(app);
             Helper.ensureRunning(app);
             boolean syncedFlags = false;
@@ -291,6 +338,7 @@ public class MainActivity extends AppCompatActivity {
                     flagsFailed = true;
                 }
             }
+            if (RenderScale.sync(app, pkg, renderScale, false) != 0) flagsFailed = true;
             ModEngine.Result modResult = null;
             boolean noRootForMods = false;
             if (FlagWriter.rootMode(app) == FlagWriter.Mode.NONE) {
@@ -298,6 +346,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (wantMods || ModEngine.state(app, pkg) == ModEngine.State.PENDING) {
                 modResult = ModEngine.apply(app, pkg, false, null, null);
             }
+            if (!flagsFailed && !noRootForMods && (modResult == null || ModEngine.ok(modResult))) Pending.mark(app, state);
             boolean appliedFlagsFinal = syncedFlags;
             boolean flagsFailedFinal = flagsFailed;
             int flagCountFinal = appliedFlagCount;
@@ -384,6 +433,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt(EXTRA_TAB, current);
+        int[] past = new int[trail.size()];
+        int i = 0;
+        for (int id : trail) past[i++] = id;
+        out.putIntArray(STATE_TRAIL, past);
+        if (game != null) out.putString(STATE_GAME, game.json().toString());
     }
 
     @Override
@@ -432,21 +486,99 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void select(int id) {
-        if (nav != null && nav.getMenu().findItem(id) != null && nav.getSelectedItemId() != id) nav.setSelectedItemId(id);
-        else show(id);
+        if (nav.getMenu().findItem(id) != null && nav.getSelectedItemId() != id) nav.setSelectedItemId(id);
+        else {
+            if (top(id)) trail.clear();
+            show(id);
+        }
     }
 
-    private final androidx.activity.OnBackPressedCallback editorBack = new androidx.activity.OnBackPressedCallback(false) {
-        @Override
-        public void handleOnBackPressed() {
-            show(parent(current));
+    public void go(int id) {
+        if (id == current) return;
+        trail.remove(id);
+        trail.push(current);
+        show(id);
+    }
+
+    public void open(int id, int section, @Nullable String row) {
+        go(id);
+        Page page = page();
+        if (page != null) page.reveal(section, row);
+    }
+
+    void openGame(LibraryData.Game g) {
+        game = g;
+        go(R.id.nav_game);
+        Page page = page();
+        if (page instanceof GameFragment) ((GameFragment) page).show(g);
+    }
+
+    @Nullable
+    LibraryData.Game openedGame() {
+        return game;
+    }
+
+    private void goBack() {
+        Page page = page();
+        if (page != null && page.back()) {
+            pageChanged();
+            return;
         }
-    };
+        if (!trail.isEmpty()) show(trail.pop());
+        else if (!top(current)) show(parent(current));
+        else if (current != R.id.nav_home) select(R.id.nav_home);
+    }
+
+    @Nullable
+    private Page page() {
+        Fragment f = getSupportFragmentManager().findFragmentByTag("tab" + current);
+        return f instanceof Page ? (Page) f : null;
+    }
+
+    public void pageChanged() {
+        Page page = page();
+        CharSequence title = page == null ? null : page.title();
+        boolean home = current == R.id.nav_home;
+        topTitle.setText(title != null ? title : getString(name(current)));
+        topLogo.setVisibility(home ? View.VISIBLE : View.GONE);
+        boolean inner = title != null || !top(current);
+        topBack.setVisibility(inner ? View.VISIBLE : View.GONE);
+        findViewById(R.id.top_launch).setVisibility(inner ? View.GONE : View.VISIBLE);
+        topTarget.setVisibility(inner ? View.GONE : View.VISIBLE);
+        topSearch.setVisibility(current == R.id.nav_search ? View.GONE : View.VISIBLE);
+        back.setEnabled(title != null || !home || !trail.isEmpty());
+        if (topTitle.isAttachedToWindow()) LiveTranslator.translateTree(topTitle);
+    }
+
+    private static boolean top(int id) {
+        return parent(id) == id;
+    }
 
     private static int parent(int id) {
         if (id == R.id.nav_flag_editor) return R.id.nav_flags;
         if (id == R.id.nav_integrations || id == R.id.nav_smart) return R.id.nav_settings;
+        if (id == R.id.nav_month || id == R.id.nav_search) return R.id.nav_home;
+        if (id == R.id.nav_game) return R.id.nav_library;
         return id;
+    }
+
+    private static int name(int id) {
+        if (id == R.id.nav_library) return R.string.nav_library;
+        if (id == R.id.nav_mods) return R.string.nav_mods;
+        if (id == R.id.nav_flags) return R.string.nav_flags;
+        if (id == R.id.nav_settings) return R.string.nav_settings;
+        if (id == R.id.nav_flag_editor) return R.string.flags_title;
+        if (id == R.id.nav_integrations) return R.string.settings_activity;
+        if (id == R.id.nav_smart) return R.string.nav_smart;
+        if (id == R.id.nav_month) return R.string.month_title;
+        if (id == R.id.nav_search) return R.string.top_search;
+        if (id == R.id.nav_game) return R.string.game_page;
+        return R.string.app_name;
+    }
+
+    private void highlight() {
+        MenuItem item = nav.getMenu().findItem(parent(current));
+        if (item != null) item.setChecked(true);
     }
 
     private void show(int id) {
@@ -462,21 +594,16 @@ public class MainActivity extends AppCompatActivity {
                 t.hide(f);
             }
         }
-        Crash.run("tab switch", t::commitNowAllowingStateLoss);
-        if (id != current) {
-            Fragment shown = fm.findFragmentByTag("tab" + id);
-            if (shown != null && shown.getView() != null) enter(shown.getView());
-        }
+        boolean moved = id != current;
         current = id;
+        Crash.run("tab switch", t::commitNowAllowingStateLoss);
+        Page shown = page();
+        if (moved && shown != null && shown.getView() != null) enter(shown.getView());
         View content = findViewById(R.id.content);
-        if (content != null) content.post(() -> Crash.run("translate tab", () -> LiveTranslator.apply(this)));
+        content.post(() -> Crash.run("translate tab", () -> LiveTranslator.apply(this)));
         AppPresence.page(id);
-        editorBack.setEnabled(parent(id) != id && nav != null && nav.getMenu().findItem(id) == null);
-        if (nav != null && nav.getMenu().findItem(id) == null) {
-            MenuItem owner = nav.getMenu().findItem(parent(id));
-            if (owner != null) owner.setChecked(true);
-        }
-        updateSidebar();
+        highlight();
+        pageChanged();
     }
 
     private static final android.view.animation.Interpolator ENTER_EASE = new android.view.animation.DecelerateInterpolator(1.5f);
@@ -484,15 +611,8 @@ public class MainActivity extends AppCompatActivity {
     private void enter(View v) {
         v.animate().cancel();
         v.setAlpha(0f);
-        if (sidebarItems != null) {
-            float offset = Ui.dp(this, 16);
-            v.setTranslationX(v.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? offset : -offset);
-            v.setTranslationY(0f);
-        } else {
-            v.setTranslationX(0f);
-            v.setTranslationY(Ui.dp(this, 18));
-        }
-        v.post(() -> v.animate().alpha(1f).translationX(0f).translationY(0f).setDuration(250).setInterpolator(ENTER_EASE).withLayer().start());
+        v.setTranslationY(Ui.dp(this, 12));
+        v.post(() -> v.animate().alpha(1f).translationY(0f).setDuration(220).setInterpolator(ENTER_EASE).withLayer().start());
     }
 
     private static Fragment create(int id) {
@@ -502,6 +622,9 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.nav_flag_editor) return new FlagsFragment();
         if (id == R.id.nav_settings) return new SettingsFragment();
         if (id == R.id.nav_integrations) return new IntegrationsFragment();
+        if (id == R.id.nav_month) return new MonthFragment();
+        if (id == R.id.nav_search) return new SearchFragment();
+        if (id == R.id.nav_game) return new GameFragment();
         if (id == R.id.nav_smart) {
             Page smart = SmartJoin.page();
             if (smart != null) return smart;
@@ -509,55 +632,23 @@ public class MainActivity extends AppCompatActivity {
         return new HomeFragment();
     }
 
-    private void buildSidebar() {
-        Menu menu = new PopupMenu(this, sidebarItems).getMenu();
-        getMenuInflater().inflate(R.menu.nav_wide, menu);
-        LayoutInflater inf = getLayoutInflater();
-        LinearLayout footer = findViewById(R.id.sidebar_footer);
-        for (int i = 0; i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
-            int id = item.getItemId();
-            LinearLayout parent = id == R.id.nav_settings ? footer : sidebarItems;
-            View row = inf.inflate(R.layout.item_sidebar, parent, false);
-            row.setId(id);
-            ((TextView) row.findViewById(R.id.label)).setText(item.getTitle());
-            ((android.widget.ImageView) row.findViewById(R.id.icon)).setImageDrawable(item.getIcon());
-            row.setOnClickListener(v -> show(id));
-            parent.addView(row);
-        }
-    }
-
-    private void updateSidebar() {
-        if (titleLibrary != null) titleLibrary.setBackgroundTintList(current == R.id.nav_library ? getColorStateList(R.color.vs_tonal) : android.content.res.ColorStateList.valueOf(android.graphics.Color.TRANSPARENT));
-        if (sidebarItems == null) return;
-        for (int tab : TABS) {
-            View row = findViewById(tab);
-            if (row == null) continue;
-            boolean on = tab == current;
-            if (row.isSelected() == on) continue;
-            row.setSelected(on);
-        }
-    }
-
     private void applyInsets() {
         View root = findViewById(R.id.root);
-        View content = findViewById(R.id.column);
-        View bar = findViewById(R.id.action_bar);
-        View divider = findViewById(R.id.bar_divider);
-        boolean wide = sidebarItems != null;
-        if (wide) getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Ui.attr(this, R.attr.vsSidebar)));
+        View column = findViewById(R.id.column);
+        boolean bottom = nav instanceof BottomNavigationView;
+        if (!bottom) getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Ui.attr(this, R.attr.vsSidebar)));
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
-            boolean imeVisible = ime.bottom > bars.bottom;
-            int visibility = imeVisible ? View.GONE : View.VISIBLE;
-            bar.setVisibility(visibility);
-            divider.setVisibility(visibility);
-            if (wide) {
-                root.setPadding(bars.left, bars.top, bars.right, imeVisible ? ime.bottom : bars.bottom);
+            typing = ime.bottom > bars.bottom;
+            showApplyBar();
+            if (bottom) {
+                nav.setVisibility(typing ? View.GONE : View.VISIBLE);
+                column.setPadding(bars.left, bars.top, bars.right, typing ? ime.bottom : 0);
             } else {
-                nav.setVisibility(visibility);
-                content.setPadding(bars.left, bars.top, bars.right, imeVisible ? ime.bottom : 0);
+                root.setPadding(bars.left, 0, 0, 0);
+                nav.setPadding(0, bars.top, 0, bars.bottom);
+                column.setPadding(0, bars.top, bars.right, typing ? ime.bottom : bars.bottom);
             }
             return insets;
         });

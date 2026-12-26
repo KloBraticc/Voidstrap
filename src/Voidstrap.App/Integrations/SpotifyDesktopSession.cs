@@ -46,6 +46,12 @@ public static class SpotifyDesktopSession
 {
     private const string LOG_IDENT = "SpotifyDesktopSession";
 
+    private static readonly string[] SpotifyClients = ["ncspot", "psst", "spot", "spotube", "spotifast", "librespot"];
+
+    internal static bool IsSpotifyClientName(string client) =>
+        client.Contains("spoti", StringComparison.OrdinalIgnoreCase)
+        || SpotifyClients.Contains(client, StringComparer.OrdinalIgnoreCase);
+
     public static string? ToSpotifyUri(string? href)
     {
         if (string.IsNullOrWhiteSpace(href))
@@ -67,8 +73,6 @@ public static class SpotifyDesktopSession
     private const string MprisPrefix = "org.mpris.MediaPlayer2.";
 
     private static readonly ObjectPath MprisPath = new("/org/mpris/MediaPlayer2");
-
-    private static readonly string[] SpotifyClients = ["ncspot", "psst", "spot", "spotube", "spotifast", "librespot"];
 
     private static readonly ConcurrentDictionary<string, byte> InaccessiblePlayers = new(StringComparer.Ordinal);
 
@@ -434,8 +438,7 @@ public static class SpotifyDesktopSession
         int dot = client.IndexOf('.');
         if (dot >= 0)
             client = client[..dot];
-        return client.Contains("spoti", StringComparison.OrdinalIgnoreCase)
-            || SpotifyClients.Contains(client, StringComparer.OrdinalIgnoreCase);
+        return IsSpotifyClientName(client);
     }
 
     private sealed record MprisTrack(

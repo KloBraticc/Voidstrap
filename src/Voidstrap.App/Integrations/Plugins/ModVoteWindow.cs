@@ -1,7 +1,7 @@
 #if !CROSSPLAT
 using System.Windows;
 using Microsoft.Web.WebView2.Core;
-using Microsoft.Web.WebView2.Wpf;
+using Voidstrap.UI.Elements.Controls;
 #endif
 
 namespace Voidstrap.Integrations.Plugins;
@@ -12,6 +12,8 @@ internal static class ModVoteWindow
     private const double WindowWidth = 420;
 
     private const double WindowHeight = 460;
+
+    private const string BrowserArguments = "--disable-sync --disable-extensions --no-first-run --no-default-browser-check";
 
     private static string DataFolder => Path.Combine(Paths.Cache, "ModVoteWeb");
 #endif
@@ -48,9 +50,7 @@ internal static class ModVoteWindow
 
         private readonly Action<IReadOnlyDictionary<string, string>?, int> _done;
 
-        private readonly WebView2 _view = new();
-
-        private CoreWebView2? _core;
+        private readonly WebViewHost _page;
 
         private bool _finished;
 
@@ -58,46 +58,48 @@ internal static class ModVoteWindow
         {
             _start = start;
             _done = done;
-            Content = _view;
+            _page = new WebViewHost(DataFolder, RenderAcceleration.ApplyToBrowserArguments(BrowserArguments), OpenVote, ReleasePage, Fail)
+            {
+                PageBackground = System.Drawing.Color.FromArgb(11, 11, 13),
+            };
+            Content = _page;
             Loaded += OnLoaded;
             Closed += OnClosed;
         }
 
-        private async void OnLoaded(object sender, RoutedEventArgs e)
+        private void OnLoaded(object sender, RoutedEventArgs e) => _ = _page.StartAsync();
+
+        private Task OpenVote(CoreWebView2 core)
         {
-            const string LOG_IDENT = "ModVoteWindow::OnLoaded";
-            try
-            {
-                Directory.CreateDirectory(DataFolder);
-                CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(null, DataFolder, new CoreWebView2EnvironmentOptions("--disable-sync --disable-extensions --no-first-run --no-default-browser-check"));
-                await _view.EnsureCoreWebView2Async(environment);
-                if (_finished)
-                    return;
-                _core = _view.CoreWebView2;
-                CoreWebView2Settings settings = _core.Settings;
-                settings.AreDevToolsEnabled = false;
-                settings.AreHostObjectsAllowed = false;
-                settings.IsWebMessageEnabled = false;
-                settings.IsPasswordAutosaveEnabled = false;
-                settings.IsGeneralAutofillEnabled = false;
-                settings.AreDefaultContextMenusEnabled = false;
-                settings.AreBrowserAcceleratorKeysEnabled = false;
-                settings.IsStatusBarEnabled = false;
-                settings.IsZoomControlEnabled = false;
-                _view.DefaultBackgroundColor = System.Drawing.Color.FromArgb(11, 11, 13);
-                _core.NavigationStarting += OnNavigationStarting;
-                _core.FrameNavigationStarting += OnFrameNavigationStarting;
-                _core.NewWindowRequested += OnNewWindow;
-                _core.DownloadStarting += OnDownload;
-                _core.PermissionRequested += OnPermission;
-                _core.Navigate(_start);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "The vote window could not start: " + ex.Message);
-                Finish(null, 503);
-            }
+            CoreWebView2Settings settings = core.Settings;
+            settings.AreDevToolsEnabled = false;
+            settings.AreHostObjectsAllowed = false;
+            settings.IsWebMessageEnabled = false;
+            settings.IsPasswordAutosaveEnabled = false;
+            settings.IsGeneralAutofillEnabled = false;
+            settings.AreDefaultContextMenusEnabled = false;
+            settings.AreBrowserAcceleratorKeysEnabled = false;
+            settings.IsStatusBarEnabled = false;
+            settings.IsZoomControlEnabled = false;
+            core.NavigationStarting += OnNavigationStarting;
+            core.FrameNavigationStarting += OnFrameNavigationStarting;
+            core.NewWindowRequested += OnNewWindow;
+            core.DownloadStarting += OnDownload;
+            core.PermissionRequested += OnPermission;
+            core.Navigate(_start);
+            return Task.CompletedTask;
         }
+
+        private void ReleasePage(CoreWebView2 core)
+        {
+            core.NavigationStarting -= OnNavigationStarting;
+            core.FrameNavigationStarting -= OnFrameNavigationStarting;
+            core.NewWindowRequested -= OnNewWindow;
+            core.DownloadStarting -= OnDownload;
+            core.PermissionRequested -= OnPermission;
+        }
+
+        private void Fail() => Finish(null, 503);
 
         private void OnNavigationStarting(object? sender, CoreWebView2NavigationStartingEventArgs e)
         {
@@ -136,16 +138,7 @@ internal static class ModVoteWindow
         {
             Loaded -= OnLoaded;
             Closed -= OnClosed;
-            if (_core != null)
-            {
-                _core.NavigationStarting -= OnNavigationStarting;
-                _core.FrameNavigationStarting -= OnFrameNavigationStarting;
-                _core.NewWindowRequested -= OnNewWindow;
-                _core.DownloadStarting -= OnDownload;
-                _core.PermissionRequested -= OnPermission;
-                _core = null;
-            }
-            _view.Dispose();
+            _page.Dispose();
             if (!_finished)
             {
                 _finished = true;

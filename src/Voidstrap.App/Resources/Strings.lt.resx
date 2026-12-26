@@ -3527,7 +3527,7 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
     <value>Mažinti išteklius, kai Roblox neaktyvus</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap piršlys</value>
+    <value>Voidstrap serverių parinkimas</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Įjungti</value>
@@ -8267,6 +8267,12 @@ Leisti?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Eilė</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Maišyti</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Kartoti</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit yra alfa versijos Voidstrap plėtinys, ir jį vis dar tobuliname.</value>
   </data>
@@ -9262,8 +9268,8 @@ Veikimo laikas: {1}
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} pirkimų</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · išleista R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Iš viso išleista</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Pirkimas</value>
@@ -11196,5 +11202,32 @@ Pavyzdys:
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Vaizdas paspaudus</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Automatinis Spotify garsumas</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Keičia Spotify garsumą, kai Roblox tampa garsus, ir grąžina jį, kai žaidimas nurimsta.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kai žaidimas tampa garsus</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Didinimas ramiomis akimirkomis laiko muziką tylesnę ir niekada neviršija jūsų nustatyto garsumo.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Tylinti muziką</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Garsinti muziką</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Garsumo pokytis</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Didesnės reikšmės reaguoja į tylesnius žaidimo garsus.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Norėdami tai naudoti, įdiekite PipeWire įrankius pw-dump, wpctl ir pw-record.</value>
   </data>
 </root>

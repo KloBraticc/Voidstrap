@@ -7960,6 +7960,12 @@ icazə verilir?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Növbə</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Qarışdır</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Təkrarla</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit Voidstrap üçün alfa genişlənməsidir və hələ də üzərində işlənir.</value>
   </data>
@@ -8955,8 +8961,8 @@ SteamVR indi quraşdırılsın?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} alış</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} xərclənib</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Cəmi xərclənib</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Alış</value>
@@ -10891,5 +10897,32 @@ RiShade aktiv edilsin?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Basıldıqda şəkil</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Avtomatik Spotify səs səviyyəsi</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox səsi yüksələndə Spotify səsini dəyişir, oyun sakitləşəndə isə geri qaytarır.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Oyunun səsi yüksələndə</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Qaldırma sakit anlarda musiqini daha alçaq saxlayır və təyin etdiyiniz səs səviyyəsini heç vaxt keçmir.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Musiqini azalt</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Musiqini qaldır</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Səs dəyişikliyi</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Yüksək dəyərlər daha zəif oyun səslərinə reaksiya verir.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Bundan istifadə etmək üçün PipeWire alətlərini pw-dump, wpctl və pw-record quraşdırın.</value>
   </data>
 </root>

@@ -22,10 +22,15 @@ public final class SettingRows {
         t.setText(title);
         androidx.core.view.ViewCompat.setAccessibilityHeading(t, true);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.topMargin = Ui.dp(c, root.getChildCount() == 0 ? 4 : 20);
+        tp.topMargin = Ui.dp(c, root.getChildCount() == 0 ? 8 : 24);
         tp.bottomMargin = Ui.dp(c, 8);
         tp.setMarginStart(Ui.dp(c, 4));
         root.addView(t, tp);
+        return card(root);
+    }
+
+    static LinearLayout card(LinearLayout root) {
+        Context c = root.getContext();
         com.google.android.material.card.MaterialCardView card = new com.google.android.material.card.MaterialCardView(c);
         LinearLayout body = new LinearLayout(c);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -73,17 +78,45 @@ public final class SettingRows {
             if (control != null) {
                 int width = control instanceof com.google.android.material.slider.Slider
                         ? Math.max(control.getMeasuredWidth(), Ui.dp(c, 260))
-                        : ViewGroup.LayoutParams.WRAP_CONTENT;
+                        : control.getLayoutParams() != null ? control.getLayoutParams().width : ViewGroup.LayoutParams.WRAP_CONTENT;
                 LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT);
                 cp.setMarginStart(Ui.dp(c, 12));
                 row.addView(control, cp);
             }
         }
         parent.addView(row);
+        Reveal.mark(row, title);
         return row;
     }
 
-    public static void choice(LinearLayout parent, CharSequence title, CharSequence summary, CharSequence[] labels, int selected, IntChoice change) {
+    static View chevron(Context c) {
+        android.widget.ImageView v = new android.widget.ImageView(c);
+        int size = Ui.dp(c, 20);
+        v.setLayoutParams(new LinearLayout.LayoutParams(size, size));
+        v.setImageResource(R.drawable.ic_chevron_right);
+        v.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.attr(c, R.attr.vsTextTertiary)));
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return v;
+    }
+
+    static void icon(LinearLayout row, int icon) {
+        Context c = row.getContext();
+        android.widget.ImageView tile = new android.widget.ImageView(c);
+        tile.setImageResource(icon);
+        tile.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.attr(c, R.attr.vsTextSecondary)));
+        tile.setBackgroundResource(R.drawable.vs_icon_tile);
+        tile.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+        tile.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        int size = c.getResources().getDimensionPixelSize(R.dimen.vs_icon_tile);
+        int inner = (size - Ui.dp(c, 20)) / 2;
+        tile.setPadding(inner, inner, inner, inner);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
+        lp.setMarginEnd(Ui.dp(c, 12));
+        row.addView(tile, 0, lp);
+        row.setPaddingRelative(Ui.dp(c, 8), row.getPaddingTop(), row.getPaddingEnd(), row.getPaddingBottom());
+    }
+
+    public static LinearLayout choice(LinearLayout parent, CharSequence title, CharSequence summary, CharSequence[] labels, int selected, IntChoice change) {
         Context c = parent.getContext();
         int[] current = {selected};
         LinearLayout row = row(parent, title, value(labels[selected], summary), null);
@@ -104,6 +137,7 @@ public final class SettingRows {
                     .setNegativeButton(R.string.common_cancel, null)
                     .show();
         });
+        return row;
     }
 
     public static void appearance(LinearLayout parent, android.app.Activity a, int tab) {
@@ -120,10 +154,10 @@ public final class SettingRows {
             String[] accents = dynamic
                     ? new String[]{a.getString(R.string.settings_accent_system), a.getString(R.string.settings_accent_brand)}
                     : new String[]{a.getString(R.string.settings_accent_brand)};
-            int accentIndex = dynamic && !"brand".equals(store.setting("accent", "system")) ? 0 : accents.length - 1;
+            int accentIndex = dynamic && !"brand".equals(VoidstrapApp.accent(store)) ? 0 : accents.length - 1;
             choice(parent, a.getString(R.string.settings_accent), dynamic ? null : a.getString(R.string.settings_accent_note), accents, accentIndex, i -> {
                 String value = dynamic && i == 0 ? "system" : "brand";
-                if (value.equals(store.setting("accent", "system"))) return;
+                if (value.equals(VoidstrapApp.accent(store))) return;
                 store.putSetting("accent", value);
                 ThemeFade.restart(a, tab);
             });

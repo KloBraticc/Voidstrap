@@ -48,6 +48,18 @@ internal static partial class LinuxWebKitInterop
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate bool ButtonEventHandler(IntPtr widget, IntPtr evt, IntPtr data);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate bool LoadFailedHandler(IntPtr view, int loadEvent, IntPtr failingUri, IntPtr error, IntPtr data);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void ProcessTerminatedHandler(IntPtr view, int reason, IntPtr data);
+
+    [LibraryImport(WebKit)]
+    internal static partial uint webkit_network_error_quark();
+
+    [LibraryImport(WebKit)]
+    internal static partial uint webkit_policy_error_quark();
+
     [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial IntPtr webkit_website_data_manager_new(string firstKey, string dataPath, string secondKey, string cachePath, IntPtr end);
 
@@ -95,6 +107,13 @@ internal static partial class LinuxWebKitInterop
     [LibraryImport(WebKit)]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static partial bool webkit_web_view_is_playing_audio(IntPtr view);
+
+    [LibraryImport(WebKit)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool webkit_web_view_get_is_web_process_responsive(IntPtr view);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_web_view_terminate_web_process(IntPtr view);
 
     [LibraryImport(WebKit)]
     internal static partial void webkit_web_view_set_is_muted(IntPtr view, [MarshalAs(UnmanagedType.Bool)] bool muted);
@@ -263,14 +282,6 @@ internal static partial class LinuxWebKitInterop
 
     [LibraryImport(WebKit)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
-    internal static partial IntPtr webkit_web_view_new_with_user_content_manager(IntPtr manager);
-
-    [LibraryImport(WebKit)]
-    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
-    internal static partial IntPtr webkit_user_content_manager_new();
-
-    [LibraryImport(WebKit)]
-    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial void webkit_user_content_manager_add_script(IntPtr manager, IntPtr script);
 
     [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
@@ -288,6 +299,9 @@ internal static partial class LinuxWebKitInterop
 
     [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void webkit_web_view_load_uri(IntPtr view, string uri);
+
+    [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void webkit_web_view_load_alternate_html(IntPtr view, string content, string? contentUri, string? baseUri);
 
     [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void webkit_web_view_evaluate_javascript(
@@ -390,15 +404,41 @@ internal static partial class LinuxWebKitInterop
 
     [LibraryImport(Glib)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
-    internal static partial uint g_timeout_add(uint interval, GSourceFunc function, IntPtr data);
-
-    [LibraryImport(Glib)]
-    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial uint g_timeout_add_full(int priority, uint interval, GSourceFunc function, IntPtr data, IntPtr notify);
 
     [LibraryImport(Gtk)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial void gtk_widget_queue_draw(IntPtr widget);
+
+    internal static void Connect(IntPtr target, string signal, Delegate handler, List<Delegate> owned)
+    {
+        owned.Add(handler);
+        g_signal_connect_data(target, signal, Marshal.GetFunctionPointerForDelegate(handler), IntPtr.Zero, IntPtr.Zero, 0);
+    }
+
+    internal static void AddScript(IntPtr manager, string source)
+    {
+        IntPtr script = webkit_user_script_new(source, 0, 0, IntPtr.Zero, IntPtr.Zero);
+        webkit_user_content_manager_add_script(manager, script);
+        webkit_user_script_unref(script);
+    }
+
+    internal static string TakeText(IntPtr text)
+    {
+        string value = Marshal.PtrToStringUTF8(text) ?? string.Empty;
+        g_free(text);
+        return value;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct GError
+    {
+        public uint Domain;
+
+        public int Code;
+
+        public IntPtr Message;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     internal partial struct GdkRGBA

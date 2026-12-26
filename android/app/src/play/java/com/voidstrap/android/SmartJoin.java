@@ -89,8 +89,8 @@ final class SmartJoin {
         return null;
     }
 
-    static String openBody(Context c) {
-        return c.getString(R.string.smart_open_body);
+    static int openBody() {
+        return R.string.smart_open_body;
     }
 
     static Page page() {

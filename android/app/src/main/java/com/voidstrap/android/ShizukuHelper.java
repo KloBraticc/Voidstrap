@@ -1,23 +1,24 @@
 package com.voidstrap.android;
 
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
 import android.net.Uri;
-import android.os.IBinder;
-import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.RemoteException;
 import android.os.SystemClock;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.Lifecycle;
 
-import java.util.concurrent.CountDownLatch;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 
+import moe.shizuku.server.IRemoteProcess;
+import moe.shizuku.server.IShizukuService;
 import rikka.shizuku.Shizuku;
 
 public final class ShizukuHelper {
@@ -193,70 +194,38 @@ public final class ShizukuHelper {
 
     private static synchronized boolean startBlocking(Context app, int expectedUid) {
         if (Helper.uidNow() == expectedUid) return true;
-        Shizuku.UserServiceArgs args = new Shizuku.UserServiceArgs(new ComponentName(app.getPackageName(), ShizukuStarter.class.getName()))
-                .daemon(false)
-                .processNameSuffix("starter")
-                .debuggable(BuildConfig.DEBUG)
-                .version(BuildConfig.VERSION_CODE);
-        AtomicReference<IBinder> binder = new AtomicReference<>();
-        AtomicBoolean bindRequested = new AtomicBoolean();
-        CountDownLatch connected = new CountDownLatch(1);
-        ServiceConnection connection = new ServiceConnection() {
-            @Override
-            public void onServiceConnected(ComponentName name, IBinder service) {
-                binder.set(service);
-                connected.countDown();
-            }
-
-            @Override
-            public void onServiceDisconnected(ComponentName name) {
-                connected.countDown();
-            }
-        };
         try {
-            Store.get(app).main.post(() -> {
-                try {
-                    bindRequested.set(true);
-                    Shizuku.bindUserService(args, connection);
-                } catch (RuntimeException e) {
-                    Crash.report("shizuku bind", e);
-                    connected.countDown();
-                }
-            });
-            if (!connected.await(START_TIMEOUT_MS, TimeUnit.MILLISECONDS) || binder.get() == null) return false;
-            int exit = transact(binder.get(), app);
-            if (exit != 0) return false;
+            String result = runStartCommand(app);
             long deadline = SystemClock.elapsedRealtime() + 8000;
             while (SystemClock.elapsedRealtime() < deadline) {
                 if (Helper.uidNow() == expectedUid) return true;
                 SystemClock.sleep(400);
             }
+            throw new IOException("The helper did not answer. The start command " + result);
+        } catch (RemoteException | IOException | RuntimeException e) {
+            Crash.report("shizuku start", e);
             return false;
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return false;
-        } finally {
-            if (bindRequested.get()) Store.get(app).main.post(() -> Crash.run("shizuku unbind", () -> Shizuku.unbindUserService(args, connection, true)));
         }
     }
 
-    private static int transact(IBinder service, Context app) {
-        Parcel data = Parcel.obtain();
-        Parcel reply = Parcel.obtain();
-        try {
-            data.writeInterfaceToken(ShizukuStarter.DESCRIPTOR);
-            data.writeString(app.getPackageName());
-            data.writeString(String.valueOf(android.os.Process.myUid()));
-            data.writeString(Helper.token(app));
-            service.transact(ShizukuStarter.START, data, reply, 0);
-            reply.readException();
-            return reply.readInt();
-        } catch (android.os.RemoteException | RuntimeException e) {
-            Crash.report("shizuku start", e);
-            return -1;
-        } finally {
-            data.recycle();
-            reply.recycle();
+    private static String runStartCommand(Context app) throws RemoteException, IOException {
+        IRemoteProcess process = IShizukuService.Stub.asInterface(Shizuku.getBinder())
+                .newProcess(new String[] {"sh", "-c", "{ " + Helper.deviceCommand(app) + "; } 2>&1"}, null, null);
+        if (!process.waitForTimeout(START_TIMEOUT_MS, TimeUnit.MILLISECONDS.name())) {
+            process.destroy();
+            throw new IOException("The start command did not finish");
+        }
+        int exit = process.exitValue();
+        String result = "returned " + exit + ": " + output(process);
+        if (exit != 0) throw new IOException("The start command " + result);
+        return result;
+    }
+
+    private static String output(IRemoteProcess process) throws RemoteException, IOException {
+        byte[] text = new byte[1024];
+        try (InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(process.getInputStream())) {
+            int length = in.read(text);
+            return length <= 0 ? "" : new String(text, 0, length, StandardCharsets.UTF_8).trim();
         }
     }
 }

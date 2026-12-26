@@ -171,7 +171,7 @@ public final class AppBackground {
     }
 
     private static View target(Activity a) {
-        return a.findViewById(a.findViewById(R.id.sidebar_items) != null ? R.id.snackbar_anchor : R.id.column);
+        return a.findViewById(R.id.column);
     }
 
     public static void apply(Activity a) {

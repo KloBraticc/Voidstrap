@@ -3275,7 +3275,7 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
     <value>Lleihau adnoddau pan nad yw Roblox yn canolbwyntio</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>MatchmakerVoidstrap</value>
+    <value>Dewis gweinydd Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Galluogi</value>
@@ -7960,6 +7960,12 @@ Caniatáu iddo?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Ciw</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Cymysgu</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ailadrodd</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Mae Void Edit yn estyniad alffa ar gyfer Voidstrap ac mae gwaith yn dal i fynd rhagddo arno.</value>
   </data>
@@ -8955,8 +8961,8 @@ Gosod SteamVR nawr?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} o bryniadau</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} wedi'i wario</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Cyfanswm a wariwyd</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Pryniant</value>
@@ -10889,5 +10895,32 @@ Galluogi RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Delwedd wrth bwyso</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Lefel sain awtomatig Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Mae'n newid lefel sain Spotify pan fydd Roblox yn mynd yn uchel ac yn ei hadfer pan fydd y gêm yn tawelu.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Pan fydd y gêm yn mynd yn uchel</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Mae codi yn cadw'r gerddoriaeth yn dawelach mewn eiliadau tawel a byth yn mynd uwchlaw'r lefel rwyt ti wedi'i gosod.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Gostwng y gerddoriaeth</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Codi'r gerddoriaeth</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Newid lefel sain</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Mae gwerthoedd uwch yn ymateb i synau tawelach yn y gêm.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Gosod offer PipeWire pw-dump, wpctl a pw-record i ddefnyddio hyn.</value>
   </data>
 </root>

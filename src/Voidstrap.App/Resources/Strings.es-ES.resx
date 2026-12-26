@@ -3485,7 +3485,7 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
     <value>Reducir recursos cuando Roblox no está en primer plano</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Casamentero de Trampa del Vacío</value>
+    <value>Buscador de servidores Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Activar</value>
@@ -3848,7 +3848,7 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
     <value>Muestra la RPC de Discord de Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC de correa del vacío</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Restablecer de fábrica</value>
@@ -8266,6 +8266,12 @@ Voidstrap bloquea programas, otras carpetas y tu inicio de sesión de Roblox, pe
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Cola</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Reproducción aleatoria</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Repetir</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit es una extensión alfa para Voidstrap y todavía se está trabajando en ella.</value>
   </data>
@@ -9261,8 +9267,8 @@ Jugadores: {2}</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} compras</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} gastados</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Total gastado</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Compra</value>
@@ -11195,5 +11201,32 @@ Ejemplo:
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Imagen al pulsar</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Volumen automático de Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Cambia el volumen de Spotify cuando Roblox suena fuerte y lo restaura cuando el juego se calma.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Cuando el juego suena fuerte</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Subir mantiene la música más baja en los momentos tranquilos y nunca supera el volumen que has elegido.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Bajar la música</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Subir la música</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Cambio de volumen</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Los valores más altos reaccionan a sonidos del juego más suaves.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instala las herramientas de PipeWire pw-dump, wpctl y pw-record para usar esto.</value>
   </data>
 </root>

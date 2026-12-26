@@ -7960,6 +7960,12 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Vico</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Hazarda ludado</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit estas alfa etendaĵo por Voidstrap, kaj oni ankoraŭ laboras pri ĝi.</value>
   </data>
@@ -8955,8 +8961,8 @@ Ludantoj: {2}</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} aĉetoj</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} elspezitaj</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Entute elspezita</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Aĉeto</value>
@@ -10889,5 +10895,32 @@ Ekzemplo:
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Bildo dum premo</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Aŭtomata laŭteco de Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ŝanĝas la laŭtecon de Spotify kiam Roblox iĝas laŭta kaj restarigas ĝin kiam la ludo kvietiĝas.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Kiam la ludo iĝas laŭta</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Plilaŭtigo tenas la muzikon pli mallaŭta en kvietaj momentoj kaj neniam superas la laŭtecon, kiun vi agordis.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Mallaŭtigi la muzikon</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Plilaŭtigi la muzikon</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ŝanĝo de laŭteco</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Pli altaj valoroj reagas al pli mallaŭtaj ludsonoj.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instalu la ilojn de PipeWire pw-dump, wpctl kaj pw-record por uzi ĉi tion.</value>
   </data>
 </root>

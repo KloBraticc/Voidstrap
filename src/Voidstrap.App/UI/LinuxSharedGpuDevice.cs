@@ -385,6 +385,10 @@ public static class LinuxSharedGpuDevice
 			if (window is System.Windows.Window wpf)
 				LinuxLauncherTile.ApplyLimitsBeforeShow(wpf, host);
 		}
+		else if (OperatingSystem.IsMacOS())
+		{
+			LinuxWindowReveal.PrepareMac(window, host);
+		}
 		return host;
 	}
 

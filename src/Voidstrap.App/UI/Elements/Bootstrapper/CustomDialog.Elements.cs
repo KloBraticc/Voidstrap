@@ -857,11 +857,6 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
         private const long MaxWebPanelPageBytes = 4L * 1024 * 1024;
 
-        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<
-            Microsoft.Web.WebView2.Wpf.WebView2,
-            string
-        > WebPanelHosts = new();
-
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> WebPanelFolders = new(
             StringComparer.OrdinalIgnoreCase
         );
@@ -870,28 +865,6 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             "--disable-background-networking --disable-sync --disable-extensions "
             + "--disable-component-update --no-first-run --no-default-browser-check "
             + "--disable-features=OptimizationHints,Translate,MediaRouter";
-
-        private static Task<Microsoft.Web.WebView2.Core.CoreWebView2Environment>? _webPanelEnvironment;
-        private static readonly object _webPanelEnvironmentLock = new();
-
-        internal static Task<Microsoft.Web.WebView2.Core.CoreWebView2Environment> GetWebPanelEnvironment()
-        {
-            lock (_webPanelEnvironmentLock)
-            {
-                if (_webPanelEnvironment == null || _webPanelEnvironment.IsFaulted || _webPanelEnvironment.IsCanceled)
-                {
-                    _webPanelEnvironment = Microsoft.Web.WebView2.Core.CoreWebView2Environment.CreateAsync(
-                        null,
-                        Paths.WebViewData,
-                        new Microsoft.Web.WebView2.Core.CoreWebView2EnvironmentOptions(
-                            Voidstrap.Utility.RenderAcceleration.ApplyToBrowserArguments(WebPanelBrowserArgs)
-                        )
-                    );
-                }
-
-                return _webPanelEnvironment;
-            }
-        }
 
         private static Border HandleXmlElement_WebPanel(ICustomThemeHost themeHost, XElement xmlElement)
         {
@@ -968,16 +941,18 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                 return host;
             }
 
-            var view = new Microsoft.Web.WebView2.Wpf.WebView2();
-            view.DefaultBackgroundColor = System.Drawing.Color.Transparent;
-            host.Child = view;
-            host.ClipToBounds = true;
-
             if (canDrag)
                 dialog.AllowWebPanelDrag = true;
 
-            InitialiseWebPanel(dialog, view, System.IO.Path.GetDirectoryName(source)!, System.IO.Path.GetFileName(source));
-
+            WebViewHost page = CreateWebPanel(
+                dialog,
+                System.IO.Path.GetDirectoryName(source)!,
+                System.IO.Path.GetFileName(source)
+            );
+            dialog.RegisterWebPanel(page);
+            host.Child = page;
+            host.ClipToBounds = true;
+            _ = page.StartAsync();
             return host;
         }
 
@@ -1071,87 +1046,72 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             return "#0078d4";
         }
 
-        private static async void InitialiseWebPanel(
+        private static WebViewHost CreateWebPanel(CustomDialog dialog, string folder, string file)
+        {
+            const string LOG_IDENT = "CustomDialog::CreateWebPanel";
+            string host = "theme-" + Guid.NewGuid().ToString("N") + WebPanelHostSuffix;
+            return new WebViewHost(
+                Paths.WebViewData,
+                Voidstrap.Utility.RenderAcceleration.ApplyToBrowserArguments(WebPanelBrowserArgs),
+                core => OpenWebPanelAsync(dialog, core, host, folder, file),
+                core => ReleaseWebPanel(dialog, core, host),
+                () => App.Logger.WriteLine(LOG_IDENT, "A web panel stays empty")
+            )
+            {
+                PageBackground = System.Drawing.Color.Transparent,
+            };
+        }
+
+        private static async Task OpenWebPanelAsync(
             CustomDialog dialog,
-            Microsoft.Web.WebView2.Wpf.WebView2 view,
+            Microsoft.Web.WebView2.Core.CoreWebView2 core,
+            string host,
             string folder,
             string file
         )
         {
-            CancellationToken token = dialog.WebPanelLifetimeToken;
-            view.Tag = dialog;
-            view.Unloaded += WebPanel_Unloaded;
+            var settings = core.Settings;
+            settings.AreDefaultContextMenusEnabled = false;
+            settings.AreDevToolsEnabled = false;
+            settings.AreHostObjectsAllowed = false;
+            settings.IsWebMessageEnabled = true;
+            settings.IsStatusBarEnabled = false;
+            settings.IsBuiltInErrorPageEnabled = false;
+            settings.IsZoomControlEnabled = false;
+            settings.AreBrowserAcceleratorKeysEnabled = false;
+            settings.IsPasswordAutosaveEnabled = false;
+            settings.IsGeneralAutofillEnabled = false;
+            settings.IsSwipeNavigationEnabled = false;
 
-            try
-            {
-                var environment = await GetWebPanelEnvironment().ConfigureAwait(true);
-                if (token.IsCancellationRequested || dialog.WebPanelLifetimeEnded)
-                    return;
+            WebPanelFolders[host] = System.IO.Path.GetFullPath(folder);
+            core.SetVirtualHostNameToFolderMapping(host, folder, Microsoft.Web.WebView2.Core.CoreWebView2HostResourceAccessKind.DenyCors);
 
-                await view.EnsureCoreWebView2Async(environment);
-                if (token.IsCancellationRequested || dialog.WebPanelLifetimeEnded)
-                    return;
+            core.NewWindowRequested += WebPanel_NewWindowRequested;
+            core.NavigationStarting += WebPanel_NavigationStarting;
+            core.DownloadStarting += WebPanel_DownloadStarting;
+            core.PermissionRequested += WebPanel_PermissionRequested;
+            core.ContextMenuRequested += WebPanel_ContextMenuRequested;
+            core.AddWebResourceRequestedFilter("*", Microsoft.Web.WebView2.Core.CoreWebView2WebResourceContext.All);
+            core.WebResourceRequested += WebPanel_WebResourceRequested;
+            dialog.ConnectWebPanel(core);
 
-                var core = view.CoreWebView2;
-                if (core == null)
-                {
-                    CleanupWebPanel(view);
-                    return;
-                }
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(
+                "window.__vsAccentColor = " + System.Text.Json.JsonSerializer.Serialize(GetWindowsAccentColorHex()) + ";"
+            );
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(WebPanelApi);
+            core.Navigate("https://" + host + "/" + Uri.EscapeDataString(file));
+        }
 
-                var settings = core.Settings;
-                settings.AreDefaultContextMenusEnabled = false;
-                settings.AreDevToolsEnabled = false;
-                settings.AreHostObjectsAllowed = false;
-                settings.IsWebMessageEnabled = true;
-                settings.IsStatusBarEnabled = false;
-                settings.IsBuiltInErrorPageEnabled = false;
-                settings.IsZoomControlEnabled = false;
-                settings.AreBrowserAcceleratorKeysEnabled = false;
-                settings.IsPasswordAutosaveEnabled = false;
-                settings.IsGeneralAutofillEnabled = false;
-                settings.IsSwipeNavigationEnabled = false;
-
-                string host = "theme-" + Guid.NewGuid().ToString("N") + WebPanelHostSuffix;
-                WebPanelFolders[host] = System.IO.Path.GetFullPath(folder);
-                WebPanelHosts.AddOrUpdate(view, host);
-                core.SetVirtualHostNameToFolderMapping(
-                    host,
-                    folder,
-                    Microsoft.Web.WebView2.Core.CoreWebView2HostResourceAccessKind.DenyCors
-                );
-
-                core.NewWindowRequested += WebPanel_NewWindowRequested;
-                core.NavigationStarting += WebPanel_NavigationStarting;
-                core.DownloadStarting += WebPanel_DownloadStarting;
-                core.PermissionRequested += WebPanel_PermissionRequested;
-                core.ContextMenuRequested += WebPanel_ContextMenuRequested;
-                core.AddWebResourceRequestedFilter("*", Microsoft.Web.WebView2.Core.CoreWebView2WebResourceContext.All);
-                core.WebResourceRequested += WebPanel_WebResourceRequested;
-
-                await core.AddScriptToExecuteOnDocumentCreatedAsync(
-                    "window.__vsAccentColor = " + System.Text.Json.JsonSerializer.Serialize(GetWindowsAccentColorHex()) + ";"
-                );
-
-                await core.AddScriptToExecuteOnDocumentCreatedAsync(WebPanelApi);
-                if (token.IsCancellationRequested || dialog.WebPanelLifetimeEnded)
-                    return;
-
-                dialog.RegisterWebPanel(view);
-                core.Navigate("https://" + host + "/" + Uri.EscapeDataString(file));
-            }
-            catch (Exception ex)
-            {
-                if (!token.IsCancellationRequested)
-                    App.Logger.WriteException("CustomDialog::InitialiseWebPanel", ex);
-
-                CleanupWebPanel(view);
-            }
-            finally
-            {
-                if (token.IsCancellationRequested || dialog.WebPanelLifetimeEnded)
-                    CleanupWebPanel(view);
-            }
+        private static void ReleaseWebPanel(CustomDialog dialog, Microsoft.Web.WebView2.Core.CoreWebView2 core, string host)
+        {
+            WebPanelFolders.TryRemove(host, out _);
+            dialog.DisconnectWebPanel(core);
+            core.NewWindowRequested -= WebPanel_NewWindowRequested;
+            core.NavigationStarting -= WebPanel_NavigationStarting;
+            core.DownloadStarting -= WebPanel_DownloadStarting;
+            core.PermissionRequested -= WebPanel_PermissionRequested;
+            core.ContextMenuRequested -= WebPanel_ContextMenuRequested;
+            core.WebResourceRequested -= WebPanel_WebResourceRequested;
         }
 
         private static bool IsWebPanelUri(string uri)
@@ -1280,43 +1240,6 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                 App.Logger.WriteLine("CustomDialog::TryServeThemePage", ex.Message);
                 return null;
             }
-        }
-
-        private static void WebPanel_Unloaded(object sender, RoutedEventArgs e)
-        {
-            if (sender is not Microsoft.Web.WebView2.Wpf.WebView2 view)
-                return;
-
-            CleanupWebPanel(view);
-        }
-
-        private static void CleanupWebPanel(Microsoft.Web.WebView2.Wpf.WebView2 view)
-        {
-            view.Unloaded -= WebPanel_Unloaded;
-
-            if (view.Tag is not CustomDialog owner)
-                return;
-
-            view.Tag = null;
-            owner.UnregisterWebPanel(view);
-
-            var core = view.CoreWebView2;
-            if (core != null)
-            {
-                if (WebPanelHosts.TryGetValue(view, out string? mappedHost))
-                {
-                    WebPanelFolders.TryRemove(mappedHost, out _);
-                    WebPanelHosts.Remove(view);
-                }
-                core.NewWindowRequested -= WebPanel_NewWindowRequested;
-                core.NavigationStarting -= WebPanel_NavigationStarting;
-                core.DownloadStarting -= WebPanel_DownloadStarting;
-                core.PermissionRequested -= WebPanel_PermissionRequested;
-                core.ContextMenuRequested -= WebPanel_ContextMenuRequested;
-                core.WebResourceRequested -= WebPanel_WebResourceRequested;
-            }
-
-            view.Dispose();
         }
 
         private static Border HandleXmlElement_Border(ICustomThemeHost dialog, XElement xmlElement)

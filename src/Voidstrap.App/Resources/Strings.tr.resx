@@ -3491,7 +3491,7 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
     <value>Roblox odakta değilken kaynakları azalt</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Çöpçatan</value>
+    <value>Voidstrap Sunucu Eşleştirici</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Etkinleştir</value>
@@ -8266,6 +8266,12 @@ Voidstrap programları, diğer klasörleri ve Roblox oturumunuzu engeller, ancak
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Sıra</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Karıştır</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Tekrarla</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit, Voidstrap için bir alfa uzantısıdır ve üzerinde çalışılmaya devam edilmektedir.</value>
   </data>
@@ -9261,8 +9267,8 @@ SteamVR şimdi kurulsun mu?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} satın alma</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} harcandı</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Toplam harcama</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Satın alma</value>
@@ -11195,5 +11201,32 @@ RiShade etkinleştirilsin mi?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Basılınca resim</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Otomatik Spotify ses düzeyi</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox'un sesi yükseldiğinde Spotify ses düzeyini değiştirir ve oyun sakinleştiğinde eski hâline getirir.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Oyunun sesi yükseldiğinde</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Yükseltme, sakin anlarda müziği daha kısık tutar ve ayarladığınız ses düzeyini asla aşmaz.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Müziği kıs</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Müziği yükselt</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ses değişimi</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Yüksek değerler daha hafif oyun seslerine de tepki verir.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Bunu kullanmak için PipeWire araçları pw-dump, wpctl ve pw-record'u yükleyin.</value>
   </data>
 </root>

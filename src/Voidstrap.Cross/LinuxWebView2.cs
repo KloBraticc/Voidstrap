@@ -37,6 +37,29 @@ namespace Microsoft.Web.WebView2.Core
         AllSite,
     }
 
+    public enum CoreWebView2WebErrorStatus
+    {
+        Unknown,
+        OperationCanceled,
+        CannotConnect,
+    }
+
+    public enum CoreWebView2ProcessFailedKind
+    {
+        BrowserProcessExited,
+        RenderProcessExited,
+        RenderProcessUnresponsive,
+    }
+
+    public enum CoreWebView2ProcessFailedReason
+    {
+        Unexpected,
+        Unresponsive,
+        Terminated,
+        Crashed,
+        OutOfMemory,
+    }
+
     public class CoreWebView2Profile
     {
         private const uint WebKitWebsiteDataAll = (1u << 14) - 1;
@@ -69,7 +92,7 @@ namespace Microsoft.Web.WebView2.Core
             {
                 try
                 {
-                    IntPtr context = CoreWebView2Environment.GetOrCreateWebKitContext(_environment.UserDataFolder);
+                    IntPtr context = LinuxWebPanel.GetOrCreateContext(_environment.UserDataFolder);
                     IntPtr manager = webkit_web_context_get_website_data_manager(context);
                     webkit_website_data_manager_clear(manager, WebKitWebsiteDataAll, 0, IntPtr.Zero, ClearReadyCallbackPtr, token);
                 }
@@ -134,6 +157,8 @@ namespace Microsoft.Web.WebView2.Core
 
         public bool IsBuiltInErrorPageEnabled { get; set; }
 
+        public bool IsReputationCheckingRequired { get; set; }
+
         public bool IsZoomControlEnabled { get; set; }
 
         public bool AreBrowserAcceleratorKeysEnabled { get; set; }
@@ -171,16 +196,7 @@ namespace Microsoft.Web.WebView2.Core
 
     public class CoreWebView2Environment
     {
-        private const string LOG_IDENT = "CoreWebView2Environment";
-
-        private static readonly Dictionary<string, IntPtr> SharedContexts = new(StringComparer.Ordinal);
-
         private readonly string _userDataFolder;
-
-        public CoreWebView2Environment()
-            : this(null)
-        {
-        }
 
         private CoreWebView2Environment(string? userDataFolder)
         {
@@ -201,87 +217,44 @@ namespace Microsoft.Web.WebView2.Core
 
         public async Task<CoreWebView2Controller> CreateCoreWebView2ControllerAsync(IntPtr parent)
         {
-            if (!Voidstrap.Utility.Platform.UsesLinuxHost || !LinuxWebPanel.IsSupported)
-                return new CoreWebView2Controller(this);
-
-            if (!await LinuxWebPanel.EnsureWebKitInstalledAsync())
-                return new CoreWebView2Controller(this);
-
-            Dispatcher dispatcher = Dispatcher.CurrentDispatcher;
-            CoreWebView2Controller controller = new(this);
-            TaskCompletionSource<bool> created = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
-            LinuxWebPanel.Post(() =>
-            {
-                try
+            CoreWebView2 core = await CreateViewAsync(
+                (_, view) =>
                 {
                     IntPtr window = gtk_offscreen_window_new();
                     gtk_window_resize(window, 1280, 900);
-                    IntPtr view = CreateWebViewForContext(_userDataFolder);
                     gtk_widget_set_size_request(view, 1280, 900);
                     gtk_container_add(window, view);
                     gtk_widget_realize(window);
                     gtk_widget_show_all(window);
-                    controller.CoreWebView2.Attach(window, view, dispatcher);
-                    created.TrySetResult(true);
+                    return window;
                 }
-                catch (Exception ex)
-                {
-                    Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "The Linux offscreen WebView could not start: " + ex.Message);
-                    created.TrySetResult(false);
-                }
-            });
-
-            await created.Task;
-            return controller;
+            );
+            return new CoreWebView2Controller(core);
         }
 
-        internal Task<bool> AttachToWindowAsync(CoreWebView2 core, IntPtr window, Dispatcher dispatcher)
+        internal async Task<CoreWebView2> CreateViewAsync(Func<CoreWebView2, IntPtr, IntPtr> host)
         {
-            TaskCompletionSource<bool> created = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            if (!Voidstrap.Utility.Platform.UsesLinuxHost || !LinuxWebPanel.IsSupported || !await LinuxWebPanel.EnsureWebKitInstalledAsync())
+                throw new PlatformNotSupportedException("No web engine is available on this system");
 
+            Dispatcher dispatcher = Dispatcher.CurrentDispatcher;
+            CoreWebView2 core = new(this);
+            TaskCompletionSource created = new(TaskCreationOptions.RunContinuationsAsynchronously);
             LinuxWebPanel.Post(() =>
             {
                 try
                 {
-                    IntPtr view = CreateWebViewForContext(_userDataFolder);
-                    core.Attach(window, view, dispatcher);
-                    created.TrySetResult(true);
+                    IntPtr view = webkit_web_view_new_with_context(LinuxWebPanel.GetOrCreateContext(_userDataFolder));
+                    core.Attach(host(core, view), view, dispatcher);
+                    created.TrySetResult();
                 }
                 catch (Exception ex)
                 {
-                    Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "The Linux WebView control could not start: " + ex.Message);
-                    created.TrySetResult(false);
+                    created.TrySetException(ex);
                 }
             });
-
-            return created.Task;
-        }
-
-        internal static IntPtr GetOrCreateWebKitContext(string userDataFolder)
-        {
-            if (SharedContexts.TryGetValue(userDataFolder, out IntPtr existing) && existing != IntPtr.Zero)
-                return existing;
-
-            string dataDir = Path.Combine(userDataFolder, "WebKitData");
-            string cacheDir = Path.Combine(userDataFolder, "WebKitCache");
-            Directory.CreateDirectory(dataDir);
-            Directory.CreateDirectory(cacheDir);
-
-            IntPtr manager = webkit_website_data_manager_new("base-data-directory", dataDir, "base-cache-directory", cacheDir, IntPtr.Zero);
-            IntPtr context = webkit_web_context_new_with_website_data_manager(manager);
-            IntPtr cookies = webkit_web_context_get_cookie_manager(context);
-            if (cookies != IntPtr.Zero)
-                webkit_cookie_manager_set_persistent_storage(cookies, Path.Combine(dataDir, "cookies.sqlite"), 1);
-
-            SharedContexts[userDataFolder] = context;
-            return context;
-        }
-
-        private static IntPtr CreateWebViewForContext(string userDataFolder)
-        {
-            IntPtr context = GetOrCreateWebKitContext(userDataFolder);
-            return webkit_web_view_new_with_context(context);
+            await created.Task;
+            return core;
         }
 
         public CoreWebView2WebResourceResponse CreateWebResourceResponse(
@@ -320,6 +293,23 @@ namespace Microsoft.Web.WebView2.Core
     public class CoreWebView2NavigationCompletedEventArgs
     {
         public bool IsSuccess { get; set; }
+
+        public CoreWebView2WebErrorStatus WebErrorStatus { get; set; }
+    }
+
+    public class CoreWebView2ProcessFailedEventArgs
+    {
+        internal CoreWebView2ProcessFailedEventArgs(CoreWebView2ProcessFailedKind kind, CoreWebView2ProcessFailedReason reason)
+        {
+            ProcessFailedKind = kind;
+            Reason = reason;
+        }
+
+        public CoreWebView2ProcessFailedKind ProcessFailedKind { get; }
+
+        public CoreWebView2ProcessFailedReason Reason { get; }
+
+        public int ExitCode { get; }
     }
 
     public class CoreWebView2Controller
@@ -328,14 +318,9 @@ namespace Microsoft.Web.WebView2.Core
 
         private bool _isVisible;
 
-        internal CoreWebView2Controller()
-            : this(new CoreWebView2Environment())
+        internal CoreWebView2Controller(CoreWebView2 core)
         {
-        }
-
-        internal CoreWebView2Controller(CoreWebView2Environment environment)
-        {
-            CoreWebView2 = new CoreWebView2(environment);
+            CoreWebView2 = core;
         }
 
         public CoreWebView2 CoreWebView2 { get; }
@@ -422,6 +407,12 @@ namespace Microsoft.Web.WebView2.Core
 
         private const int WebKitLoadFinished = 3;
 
+        private const int WebKitNetworkErrorCancelled = 302;
+
+        private const int WebKitPolicyErrorInterrupted = 102;
+
+        private const string ErrorPageStart = "<!doctype html><body style=\"margin:0;height:100vh;display:grid;place-items:center;text-align:center;background:#121212;color:#d0d0d0;font:15px sans-serif\">";
+
         private const string DesktopUserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
         private static readonly ConcurrentDictionary<nint, TaskCompletionSource<string>> PendingEvaluations = new();
@@ -444,20 +435,21 @@ namespace Microsoft.Web.WebView2.Core
 
         private string _source = string.Empty;
 
+        private string _requested = string.Empty;
+
         private bool _isPlayingAudio;
 
         private bool _isMuted;
 
         private bool _loadCommitted;
 
+        private CoreWebView2WebErrorStatus? _loadError;
+
+        private bool _loadingErrorPage;
+
         private CoreWebView2MemoryUsageTargetLevel _memoryUsageTargetLevel;
 
         private bool _closed;
-
-        internal CoreWebView2()
-            : this(new CoreWebView2Environment())
-        {
-        }
 
         internal CoreWebView2(CoreWebView2Environment environment)
         {
@@ -482,8 +474,11 @@ namespace Microsoft.Web.WebView2.Core
             set
             {
                 _isMuted = value;
-                if (!_closed && _view != IntPtr.Zero)
-                    webkit_web_view_set_is_muted(_view, value);
+                LinuxWebPanel.Post(() =>
+                {
+                    if (_view != IntPtr.Zero)
+                        webkit_web_view_set_is_muted(_view, value);
+                });
             }
         }
 
@@ -500,6 +495,8 @@ namespace Microsoft.Web.WebView2.Core
         public event EventHandler<CoreWebView2WebMessageReceivedEventArgs>? WebMessageReceived;
 
         public event EventHandler<CoreWebView2NavigationCompletedEventArgs>? NavigationCompleted;
+
+        public event EventHandler<CoreWebView2ProcessFailedEventArgs>? ProcessFailed;
 
         public event EventHandler<CoreWebView2NewWindowRequestedEventArgs>? NewWindowRequested;
 
@@ -529,7 +526,15 @@ namespace Microsoft.Web.WebView2.Core
             remove { }
         }
 
-        internal void SetWindow(IntPtr window) => _window = window;
+        internal IntPtr View => _view;
+
+        internal IntPtr Window
+        {
+            get => _window;
+            set => _window = value;
+        }
+
+        internal void Connect(IntPtr target, string signal, Delegate handler) => LinuxWebKitInterop.Connect(target, signal, handler, _handlers);
 
         internal void Attach(IntPtr window, IntPtr view, Dispatcher dispatcher)
         {
@@ -556,35 +561,20 @@ namespace Microsoft.Web.WebView2.Core
             if (_manager != IntPtr.Zero)
             {
                 webkit_user_content_manager_register_script_message_handler(_manager, "voidstrap");
-                ScriptMessageHandler messageHandler = OnScriptMessage;
-                _handlers.Add(messageHandler);
-                g_signal_connect_data(_manager, "script-message-received::voidstrap", Marshal.GetFunctionPointerForDelegate(messageHandler), IntPtr.Zero, IntPtr.Zero, 0);
-                AddUserScript(_manager, LinuxWebPanel.WebPanelBridge);
+                Connect(_manager, "script-message-received::voidstrap", new ScriptMessageHandler(OnScriptMessage));
+                AddScript(_manager, LinuxWebPanel.WebPanelBridge);
             }
 
-            LoadChangedHandler loadHandler = OnLoadChanged;
-            _handlers.Add(loadHandler);
-            g_signal_connect_data(view, "load-changed", Marshal.GetFunctionPointerForDelegate(loadHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-            GNotifyHandler uriHandler = OnUriChanged;
-            _handlers.Add(uriHandler);
-            g_signal_connect_data(view, "notify::uri", Marshal.GetFunctionPointerForDelegate(uriHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-            GNotifyHandler audioHandler = OnAudioChanged;
-            _handlers.Add(audioHandler);
-            g_signal_connect_data(view, "notify::is-playing-audio", Marshal.GetFunctionPointerForDelegate(audioHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-            DecidePolicyHandler policyHandler = OnDecidePolicy;
-            _handlers.Add(policyHandler);
-            g_signal_connect_data(view, "decide-policy", Marshal.GetFunctionPointerForDelegate(policyHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-            ContextMenuHandler contextHandler = OnContextMenu;
-            _handlers.Add(contextHandler);
-            g_signal_connect_data(view, "context-menu", Marshal.GetFunctionPointerForDelegate(contextHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-            PermissionHandler permissionHandler = OnPermissionRequest;
-            _handlers.Add(permissionHandler);
-            g_signal_connect_data(view, "permission-request", Marshal.GetFunctionPointerForDelegate(permissionHandler), IntPtr.Zero, IntPtr.Zero, 0);
+            Connect(view, "destroy", new DestroyHandler(OnDestroyed));
+            Connect(view, "load-changed", new LoadChangedHandler(OnLoadChanged));
+            Connect(view, "load-failed", new LoadFailedHandler(OnLoadFailed));
+            Connect(view, "web-process-terminated", new ProcessTerminatedHandler(OnProcessTerminated));
+            Connect(view, "notify::is-web-process-responsive", new GNotifyHandler(OnResponsiveChanged));
+            Connect(view, "notify::uri", new GNotifyHandler(OnUriChanged));
+            Connect(view, "notify::is-playing-audio", new GNotifyHandler(OnAudioChanged));
+            Connect(view, "decide-policy", new DecidePolicyHandler(OnDecidePolicy));
+            Connect(view, "context-menu", new ContextMenuHandler(OnContextMenu));
+            Connect(view, "permission-request", new PermissionHandler(OnPermissionRequest));
         }
 
         internal void ApplyDevToolsSetting(bool enabled)
@@ -625,29 +615,25 @@ namespace Microsoft.Web.WebView2.Core
                 return;
 
             _closed = true;
-            IntPtr view = _view;
-            IntPtr window = _window;
+            LinuxWebPanel.Post(() =>
+            {
+                if (_view != IntPtr.Zero)
+                {
+                    LinuxWebPanel.EndIfHung(_view);
+                    webkit_web_view_stop_loading(_view);
+                    gtk_widget_destroy(_window == IntPtr.Zero ? _view : _window);
+                }
+                GC.KeepAlive(this);
+            });
+        }
+
+        private void OnDestroyed(IntPtr view, IntPtr data)
+        {
             _view = IntPtr.Zero;
             _window = IntPtr.Zero;
             _manager = IntPtr.Zero;
-            _handlers.Clear();
-
-            if (!Voidstrap.Utility.Platform.UsesLinuxHost || !LinuxWebPanel.IsSupported)
-                return;
-
-            if (view != IntPtr.Zero || window != IntPtr.Zero)
-            {
-                LinuxWebPanel.Post(() =>
-                {
-                    if (view != IntPtr.Zero)
-                        webkit_web_view_stop_loading(view);
-
-                    if (window != IntPtr.Zero)
-                        gtk_widget_destroy(window);
-                    else if (view != IntPtr.Zero)
-                        gtk_widget_destroy(view);
-                });
-            }
+            if (!_closed)
+                RaiseProcessFailed(CoreWebView2ProcessFailedKind.BrowserProcessExited, CoreWebView2ProcessFailedReason.Unexpected);
         }
 
         public void SetVirtualHostNameToFolderMapping(string hostName, string folderPath, CoreWebView2HostResourceAccessKind accessKind)
@@ -669,7 +655,7 @@ namespace Microsoft.Web.WebView2.Core
                 try
                 {
                     if (!_closed && _manager != IntPtr.Zero)
-                        AddUserScript(_manager, javaScript);
+                        AddScript(_manager, javaScript);
 
                     done.TrySetResult(string.Empty);
                 }
@@ -767,6 +753,7 @@ namespace Microsoft.Web.WebView2.Core
             if (_closed || _view == IntPtr.Zero || string.IsNullOrWhiteSpace(uri) || !Voidstrap.Utility.Platform.UsesLinuxHost || !LinuxWebPanel.IsSupported)
                 return;
 
+            _requested = uri;
             LinuxWebPanel.Post(() =>
             {
                 if (!_closed && _view != IntPtr.Zero)
@@ -779,21 +766,17 @@ namespace Microsoft.Web.WebView2.Core
             if (_closed || _view == IntPtr.Zero || !Voidstrap.Utility.Platform.UsesLinuxHost || !LinuxWebPanel.IsSupported)
                 return;
 
+            if (_source.Length == 0)
+            {
+                Navigate(_requested);
+                return;
+            }
+
             LinuxWebPanel.Post(() =>
             {
                 if (!_closed && _view != IntPtr.Zero)
                     webkit_web_view_reload(_view);
             });
-        }
-
-        private static void AddUserScript(IntPtr manager, string source)
-        {
-            IntPtr script = webkit_user_script_new(source, 0, 0, IntPtr.Zero, IntPtr.Zero);
-            if (script == IntPtr.Zero)
-                return;
-
-            webkit_user_content_manager_add_script(manager, script);
-            webkit_user_script_unref(script);
         }
 
         private static void OnEvaluationReady(IntPtr sourceObject, IntPtr result, IntPtr userData)
@@ -833,14 +816,7 @@ namespace Microsoft.Web.WebView2.Core
                         return;
                     }
 
-                    try
-                    {
-                        tcs.TrySetResult(Marshal.PtrToStringUTF8(jsonPtr) ?? "null");
-                    }
-                    finally
-                    {
-                        g_free(jsonPtr);
-                    }
+                    tcs.TrySetResult(TakeText(jsonPtr));
                 }
                 finally
                 {
@@ -862,15 +838,68 @@ namespace Microsoft.Web.WebView2.Core
             if (loadEvent < WebKitLoadCommitted)
             {
                 _loadCommitted = false;
+                _loadError = null;
                 return;
             }
 
             _loadCommitted = true;
             SyncSource();
-            if (loadEvent == WebKitLoadFinished)
+            if (loadEvent != WebKitLoadFinished)
+                return;
+
+            CoreWebView2WebErrorStatus? error = _loadError;
+            _loadError = null;
+            if (_loadingErrorPage && error != CoreWebView2WebErrorStatus.CannotConnect)
             {
-                RaiseOnUi(() => NavigationCompleted?.Invoke(this, new CoreWebView2NavigationCompletedEventArgs { IsSuccess = true }));
+                _loadingErrorPage = false;
+                return;
             }
+
+            CoreWebView2NavigationCompletedEventArgs args = new() { IsSuccess = error == null, WebErrorStatus = error ?? CoreWebView2WebErrorStatus.Unknown };
+            RaiseOnUi(() => NavigationCompleted?.Invoke(this, args));
+        }
+
+        private bool OnLoadFailed(IntPtr view, int loadEvent, IntPtr failingUri, IntPtr error, IntPtr data)
+        {
+            GError details = error == IntPtr.Zero ? default : Marshal.PtrToStructure<GError>(error);
+            bool interrupted = (details.Domain == webkit_network_error_quark() && details.Code == WebKitNetworkErrorCancelled)
+                || (details.Domain == webkit_policy_error_quark() && details.Code == WebKitPolicyErrorInterrupted);
+            _loadError = interrupted ? CoreWebView2WebErrorStatus.OperationCanceled : CoreWebView2WebErrorStatus.CannotConnect;
+            if (_closed || interrupted)
+                return true;
+
+            string message = Marshal.PtrToStringUTF8(details.Message) ?? string.Empty;
+            Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "A page could not be loaded: " + message);
+            _loadingErrorPage = true;
+            webkit_web_view_load_alternate_html(view, ErrorPageStart + WebUtility.HtmlEncode(message), Marshal.PtrToStringUTF8(failingUri), null);
+            return true;
+        }
+
+        private void OnProcessTerminated(IntPtr view, int reason, IntPtr data)
+        {
+            if (_closed)
+                return;
+
+            _isPlayingAudio = false;
+            RaiseProcessFailed(CoreWebView2ProcessFailedKind.RenderProcessExited, reason switch
+            {
+                0 => CoreWebView2ProcessFailedReason.Crashed,
+                1 => CoreWebView2ProcessFailedReason.OutOfMemory,
+                2 => CoreWebView2ProcessFailedReason.Terminated,
+                _ => CoreWebView2ProcessFailedReason.Unexpected,
+            });
+        }
+
+        private void OnResponsiveChanged(IntPtr instance, IntPtr pspec, IntPtr data)
+        {
+            if (!_closed && !webkit_web_view_get_is_web_process_responsive(instance))
+                RaiseProcessFailed(CoreWebView2ProcessFailedKind.RenderProcessUnresponsive, CoreWebView2ProcessFailedReason.Unresponsive);
+        }
+
+        private void RaiseProcessFailed(CoreWebView2ProcessFailedKind kind, CoreWebView2ProcessFailedReason reason)
+        {
+            CoreWebView2ProcessFailedEventArgs args = new(kind, reason);
+            RaiseOnUi(() => ProcessFailed?.Invoke(this, args));
         }
 
         private void OnUriChanged(IntPtr instance, IntPtr pspec, IntPtr data)
@@ -903,12 +932,9 @@ namespace Microsoft.Web.WebView2.Core
                 if (value == IntPtr.Zero)
                     return;
 
-                IntPtr textPtr = jsc_value_to_string(value);
-                string text = Marshal.PtrToStringUTF8(textPtr) ?? string.Empty;
+                string text = TakeText(jsc_value_to_string(value));
                 IntPtr jsonPtr = jsc_value_to_json(value, 0);
-                string json = jsonPtr == IntPtr.Zero ? JsonSerializer.Serialize(text) : Marshal.PtrToStringUTF8(jsonPtr) ?? JsonSerializer.Serialize(text);
-                if (jsonPtr != IntPtr.Zero)
-                    g_free(jsonPtr);
+                string json = jsonPtr == IntPtr.Zero ? JsonSerializer.Serialize(text) : TakeText(jsonPtr);
 
                 RaiseOnUi(() => WebMessageReceived?.Invoke(this, new CoreWebView2WebMessageReceivedEventArgs(text, json, _source)));
             }
@@ -1029,19 +1055,9 @@ namespace Microsoft.Web.WebView2.Wpf
     {
         private const string LOG_IDENT = "WebView2";
 
-        private const uint PaintPumpInterval = 33;
-
         private const int MaxReparentRetries = 6;
 
-        private readonly List<Delegate> _handlers = new();
-
         private DispatcherTimer? _reparentTimer;
-
-        private GSourceFunc? _paintPump;
-
-        private IntPtr _gtkWindow;
-
-        private IntPtr _gtkView;
 
         private uint _childXid;
 
@@ -1071,14 +1087,14 @@ namespace Microsoft.Web.WebView2.Wpf
             set
             {
                 _defaultBackgroundColor = value;
-                if (_gtkView != IntPtr.Zero && Voidstrap.Utility.Platform.UsesLinuxHost && LinuxWebPanel.IsSupported)
-                    LinuxWebPanel.Post(ApplyBackgroundColor);
+                if (CoreWebView2 is { } core)
+                    LinuxWebPanel.Post(() => ApplyBackgroundColor(core.View));
             }
         }
 
-        private void ApplyBackgroundColor()
+        private void ApplyBackgroundColor(IntPtr view)
         {
-            if (_disposed || _gtkView == IntPtr.Zero || _defaultBackgroundColor == System.Drawing.Color.Empty)
+            if (view == IntPtr.Zero || _defaultBackgroundColor == System.Drawing.Color.Empty)
                 return;
 
             GdkRGBA rgba = new()
@@ -1088,7 +1104,7 @@ namespace Microsoft.Web.WebView2.Wpf
                 Blue = _defaultBackgroundColor.B / 255d,
                 Alpha = _defaultBackgroundColor.A / 255d,
             };
-            webkit_web_view_set_background_color(_gtkView, ref rgba);
+            webkit_web_view_set_background_color(view, ref rgba);
         }
 
         public async Task EnsureCoreWebView2Async(Core.CoreWebView2Environment? environment = null)
@@ -1097,48 +1113,19 @@ namespace Microsoft.Web.WebView2.Wpf
                 return;
 
             Core.CoreWebView2Environment resolved = environment ?? await Core.CoreWebView2Environment.CreateAsync();
-            Core.CoreWebView2 core = new(resolved);
-
-            if (!Voidstrap.Utility.Platform.UsesLinuxHost || !LinuxWebPanel.IsSupported || !await LinuxWebPanel.EnsureWebKitInstalledAsync())
+            Core.CoreWebView2 core = await resolved.CreateViewAsync(
+                (created, view) =>
+                {
+                    ApplyBackgroundColor(view);
+                    created.Connect(view, "button-press-event", new ButtonEventHandler(OnGtkButtonPress));
+                    return IntPtr.Zero;
+                }
+            );
+            if (_disposed)
             {
-                CoreWebView2 = core;
+                core.Shutdown();
                 return;
             }
-
-            Dispatcher dispatcher = Dispatcher.CurrentDispatcher;
-            TaskCompletionSource<bool> created = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
-            LinuxWebPanel.Post(() =>
-            {
-                try
-                {
-                    if (_disposed)
-                    {
-                        created.TrySetResult(false);
-                        return;
-                    }
-
-                    IntPtr context = Core.CoreWebView2Environment.GetOrCreateWebKitContext(resolved.UserDataFolder);
-                    _gtkView = webkit_web_view_new_with_context(context);
-                    ApplyBackgroundColor();
-
-                    ButtonEventHandler pressHandler = OnGtkButtonPress;
-                    _handlers.Add(pressHandler);
-                    g_signal_connect_data(_gtkView, "button-press-event", Marshal.GetFunctionPointerForDelegate(pressHandler), IntPtr.Zero, IntPtr.Zero, 0);
-
-                    core.Attach(IntPtr.Zero, _gtkView, dispatcher);
-                    created.TrySetResult(true);
-                }
-                catch (Exception ex)
-                {
-                    Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "The WebView2 GTK host could not be created: " + ex.Message);
-                    created.TrySetResult(false);
-                }
-            });
-
-            await created.Task;
-            if (_disposed)
-                return;
 
             CoreWebView2 = core;
             core.NavigationCompleted += OnCoreNavigationCompleted;
@@ -1147,15 +1134,13 @@ namespace Microsoft.Web.WebView2.Wpf
 
         private void OnCoreNavigationCompleted(object? sender, Core.CoreWebView2NavigationCompletedEventArgs e)
         {
-            if (_disposed || _gtkWindow == IntPtr.Zero || _childXid == 0)
-                return;
-
-            LinuxWebPanel.Post(RefreshGtkWindow);
+            if (CoreWebView2 is { } core && _childXid != 0)
+                LinuxWebPanel.Post(() => RefreshGtkWindow(core));
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            if (!_disposed && CoreWebView2 != null && _childXid == 0)
+            if (_childXid == 0)
                 TryEmbedInHostWindow();
         }
 
@@ -1176,7 +1161,7 @@ namespace Microsoft.Web.WebView2.Wpf
 
         private void TryEmbedInHostWindow()
         {
-            if (_disposed || _gtkView == IntPtr.Zero || _gtkWindow != IntPtr.Zero)
+            if (CoreWebView2 is not { } core || core.Window != IntPtr.Zero)
                 return;
 
             Window? host = Window.GetWindow(this);
@@ -1202,20 +1187,20 @@ namespace Microsoft.Web.WebView2.Wpf
 
             LinuxWebPanel.Post(() =>
             {
-                if (_disposed || _gtkView == IntPtr.Zero || _gtkWindow != IntPtr.Zero)
+                if (_disposed || core.View == IntPtr.Zero || core.Window != IntPtr.Zero)
                     return;
 
                 int width = Math.Max(1, (int)rect.Width);
                 int height = Math.Max(1, (int)rect.Height);
-                _gtkWindow = gtk_window_new(GtkWindowPopup);
-                gtk_window_set_decorated(_gtkWindow, false);
-                gtk_window_resize(_gtkWindow, width, height);
-                gtk_container_add(_gtkWindow, _gtkView);
-                CoreWebView2?.SetWindow(_gtkWindow);
-                gtk_widget_realize(_gtkWindow);
-                gtk_widget_show_all(_gtkWindow);
+                IntPtr window = gtk_window_new(GtkWindowPopup);
+                gtk_window_set_decorated(window, false);
+                gtk_window_resize(window, width, height);
+                gtk_container_add(window, core.View);
+                core.Window = window;
+                gtk_widget_realize(window);
+                gtk_widget_show_all(window);
 
-                IntPtr gdkWindow = gtk_widget_get_window(_gtkWindow);
+                IntPtr gdkWindow = gtk_widget_get_window(window);
                 if (gdkWindow == IntPtr.Zero)
                     return;
 
@@ -1229,20 +1214,19 @@ namespace Microsoft.Web.WebView2.Wpf
                 _ = XMapWindow(display, _childXid);
                 _ = XFlush(display);
                 Voidstrap.App.Logger?.WriteLine(LOG_IDENT, $"child {_childXid:X} reparent {reparent} into {_hostXid:X} at {rect.X:F0},{rect.Y:F0} {width}x{height}");
-                RefreshGtkWindow();
-                StartPaintPump();
+                RefreshGtkWindow(core);
+                LinuxWebPanel.KeepPainting(() => core.Window);
             });
         }
 
-        private void RefreshGtkWindow()
+        private void RefreshGtkWindow(Core.CoreWebView2 core)
         {
-            if (_disposed || _gtkWindow == IntPtr.Zero || _childXid == 0)
+            if (core.Window == IntPtr.Zero)
                 return;
 
-            gtk_widget_hide(_gtkWindow);
-            gtk_widget_show_all(_gtkWindow);
-            if (_gtkView != IntPtr.Zero)
-                gtk_widget_queue_draw(_gtkView);
+            gtk_widget_hide(core.Window);
+            gtk_widget_show_all(core.Window);
+            gtk_widget_queue_draw(core.View);
 
             IntPtr display = LinuxWebPanel.Display;
             if (display != IntPtr.Zero)
@@ -1297,27 +1281,45 @@ namespace Microsoft.Web.WebView2.Wpf
 
         private void ShowStandaloneFallbackWindow(string title, Window? host)
         {
+            if (CoreWebView2 is not { } core)
+                return;
+
             int width = host != null && host.ActualWidth > 100 ? (int)host.ActualWidth : 520;
             int height = host != null && host.ActualHeight > 100 ? (int)host.ActualHeight : 680;
 
             LinuxWebPanel.Post(() =>
             {
-                if (_disposed || _gtkView == IntPtr.Zero || _gtkWindow != IntPtr.Zero)
+                if (_disposed || core.View == IntPtr.Zero || core.Window != IntPtr.Zero)
                     return;
 
-                _gtkWindow = gtk_window_new(0);
-                gtk_window_set_title(_gtkWindow, title);
-                gtk_window_resize(_gtkWindow, width, height);
-                gtk_container_add(_gtkWindow, _gtkView);
-                CoreWebView2?.SetWindow(_gtkWindow);
-                gtk_widget_show_all(_gtkWindow);
-                StartPaintPump();
+                IntPtr window = gtk_window_new(0);
+                gtk_window_set_title(window, title);
+                gtk_window_resize(window, width, height);
+                gtk_container_add(window, core.View);
+                core.Window = window;
+                core.Connect(window, "delete-event", new ButtonEventHandler(OnStandaloneClosing));
+                gtk_widget_show_all(window);
+                LinuxWebPanel.KeepPainting(() => core.Window);
             });
+        }
+
+        private bool OnStandaloneClosing(IntPtr window, IntPtr evt, IntPtr data)
+        {
+            Dispatcher.BeginInvoke(
+                new Action(() =>
+                {
+                    if (Window.GetWindow(this) is { } host)
+                        host.Close();
+                    else
+                        Dispose();
+                })
+            );
+            return true;
         }
 
         private void SyncBounds()
         {
-            if (_disposed || _childXid == 0 || _gtkWindow == IntPtr.Zero)
+            if (CoreWebView2 is not { } core || _childXid == 0)
                 return;
 
             Window? host = Window.GetWindow(this);
@@ -1342,18 +1344,18 @@ namespace Microsoft.Web.WebView2.Wpf
             _lastRect = rect;
             LinuxWebPanel.Post(() =>
             {
-                if (_disposed || _gtkWindow == IntPtr.Zero)
+                if (core.Window == IntPtr.Zero)
                     return;
 
                 int width = Math.Max(1, (int)rect.Width);
                 int height = Math.Max(1, (int)rect.Height);
-                gtk_window_resize(_gtkWindow, width, height);
+                gtk_window_resize(core.Window, width, height);
                 IntPtr display = LinuxWebPanel.Display;
                 if (display != IntPtr.Zero && _childXid != 0)
                 {
                     _ = XMoveResizeWindow(display, _childXid, (int)rect.X, (int)rect.Y, (uint)width, (uint)height);
                     _ = XFlush(display);
-                    RefreshGtkWindow();
+                    RefreshGtkWindow(core);
                 }
             });
         }
@@ -1394,33 +1396,8 @@ namespace Microsoft.Web.WebView2.Wpf
                 _ = XFlush(display);
             }
 
-            if (_gtkView != IntPtr.Zero)
-                gtk_widget_grab_focus(_gtkView);
-
+            gtk_widget_grab_focus(widget);
             return false;
-        }
-
-        private void StartPaintPump()
-        {
-            if (_paintPump != null)
-                return;
-
-            _paintPump = _ =>
-            {
-                if (_disposed || _gtkWindow == IntPtr.Zero)
-                    return false;
-
-                IntPtr gdkWindow = gtk_widget_get_window(_gtkWindow);
-                if (gdkWindow != IntPtr.Zero)
-                {
-                    gdk_window_invalidate_rect(gdkWindow, IntPtr.Zero, true);
-                    gdk_window_process_updates(gdkWindow, true);
-                }
-
-                return true;
-            };
-
-            g_timeout_add(PaintPumpInterval, _paintPump, IntPtr.Zero);
         }
 
         public void Dispose()
@@ -1435,10 +1412,6 @@ namespace Microsoft.Web.WebView2.Wpf
             SizeChanged -= OnSizeChanged;
             StopReparentRetryTimer();
 
-            _handlers.Clear();
-            _childXid = 0;
-            _gtkView = IntPtr.Zero;
-            _gtkWindow = IntPtr.Zero;
             if (CoreWebView2 != null)
             {
                 CoreWebView2.NavigationCompleted -= OnCoreNavigationCompleted;

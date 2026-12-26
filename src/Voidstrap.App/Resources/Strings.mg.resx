@@ -3275,7 +3275,7 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
     <value>Ahena ny loharanon-karena rehefa tsy mifantoka ny Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Mpandrindra Voidstrap</value>
+    <value>Fisafidianana mpizara Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Tadiavo</value>
@@ -7955,6 +7955,12 @@ Avelao izany?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Filaharana</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Afangaro</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Avereno</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit dia fanitarana alpha ho an'ny Voidstrap ary mbola miasa amin'izany izahay.</value>
   </data>
@@ -8950,8 +8956,8 @@ Hametraka SteamVR izao?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Fividianana {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} no lany</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Totalin'ny lany</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Fividianana</value>
@@ -10884,5 +10890,32 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Sary rehefa tsindriana</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Hamafin'ny feon'i Spotify mandeha ho azy</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Manova ny feon'ny Spotify rehefa mafy ny feon'i Roblox ary mamerina azy rehefa mitony ny lalao.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Rehefa mafy ny feon'ny lalao</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ny fampiakarana dia mitazona ny mozika ho malemy kokoa amin'ny fotoana mangina ary tsy mihoatra mihitsy ny feo napetrakao.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Ampidino ny mozika</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Ampiakaro ny mozika</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Fiovan'ny feo</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ny sanda ambony kokoa dia mamaly ny feon'ny lalao malemy kokoa.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Apetraho ny fitaovana PipeWire pw-dump, wpctl ary pw-record mba hampiasana ity.</value>
   </data>
 </root>

@@ -8267,6 +8267,12 @@ Toestaan?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Wachtrij</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Willekeurig afspelen</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Herhalen</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit is een alfa-extensie voor Voidstrap en er wordt nog aan gewerkt.</value>
   </data>
@@ -9262,8 +9268,8 @@ SteamVR nu installeren?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} aankopen</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} uitgegeven</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Totaal uitgegeven</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Aankoop</value>
@@ -11196,5 +11202,32 @@ RiShade inschakelen?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Afbeelding bij indrukken</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Automatisch Spotify-volume</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Verandert het volume van Spotify wanneer Roblox luid wordt en zet het terug wanneer het spel rustiger wordt.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Wanneer het spel luid wordt</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Verhogen houdt de muziek zachter in rustige momenten en komt nooit boven het volume dat je hebt ingesteld.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Muziek verlagen</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Muziek verhogen</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Volumeverandering</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Hogere waarden reageren op zachtere spelgeluiden.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Installeer de PipeWire-tools pw-dump, wpctl en pw-record om dit te gebruiken.</value>
   </data>
 </root>

@@ -55,18 +55,22 @@ public static class Utilities
         );
     }
 
+    public static async Task OpenLogFileAsync(string path)
+    {
+        if (!await Task.Run(() => OpenTextFile(path)))
+            Frontend.ShowMessageBox(Strings.Common_OpenLogFile + Environment.NewLine + path, System.Windows.MessageBoxImage.Warning);
+    }
+
     public static bool OpenTextFile(string path)
     {
         if (Voidstrap.Utility.Platform.UsesPortableUi)
-            return Voidstrap.Utility.PlatformShell.TryOpenUrl(path);
+            return Voidstrap.Utility.PlatformShell.TryOpenTextFile(path);
         try
         {
             using Process? opened = Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true });
             return true;
         }
         catch (Win32Exception) { }
-        if (!Voidstrap.Utility.Platform.IsWindows)
-            return false;
         try
         {
             ProcessStartInfo notepad = new()

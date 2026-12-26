@@ -7960,6 +7960,12 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>வரிசை</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>கலைத்து இயக்கு</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>திரும்ப இயக்கு</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit என்பது Voidstrap க்கான ஆல்பா நீட்டிப்பு, இதில் இன்னும் பணி நடந்து வருகிறது.</value>
   </data>
@@ -8955,8 +8961,8 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} கொள்முதல்கள்</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} செலவிடப்பட்டது</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>மொத்தச் செலவு</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>கொள்முதல்</value>
@@ -10889,5 +10895,32 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>அழுத்தும்போது படம்</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>தானியங்கி Spotify ஒலியளவு</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox சத்தமாகும்போது Spotify ஒலியளவை மாற்றி, கேம் அமைதியாகும்போது மீண்டும் பழையபடி வைக்கும்.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>கேம் சத்தமாகும்போது</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>உயர்த்துதல் அமைதியான தருணங்களில் இசையைக் குறைவாக வைக்கும், நீங்கள் அமைத்த ஒலியளவை ஒருபோதும் மீறாது.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>இசையைக் குறை</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>இசையை உயர்த்து</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ஒலியளவு மாற்றம்</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>அதிக மதிப்புகள் கேமின் மென்மையான ஒலிகளுக்கும் எதிர்வினையாற்றும்.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>இதைப் பயன்படுத்த PipeWire கருவிகளான pw-dump, wpctl மற்றும் pw-record ஐ நிறுவவும்.</value>
   </data>
 </root>

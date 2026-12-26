@@ -3488,7 +3488,7 @@
     <value>ลดทรัพยากรเมื่อ Roblox ไม่อยู่ในโฟกัส</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>ผู้จับคู่วอยด์สแตรป</value>
+    <value>ตัวเลือกเซิร์ฟเวอร์ Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>เปิดใช้งาน</value>
@@ -8266,6 +8266,12 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>คิว</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>สุ่มเพลง</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>เล่นซ้ำ</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit เป็นส่วนขยายรุ่นอัลฟาสำหรับ Voidstrap และยังอยู่ระหว่างการพัฒนา</value>
   </data>
@@ -9261,8 +9267,8 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} รายการซื้อ</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · ใช้ไป R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>ใช้ไปทั้งหมด</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>การซื้อ</value>
@@ -11195,5 +11201,32 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>รูปภาพเมื่อกด</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ระดับเสียง Spotify อัตโนมัติ</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>เปลี่ยนระดับเสียง Spotify เมื่อ Roblox เสียงดัง และปรับกลับเมื่อเกมสงบลง</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>เมื่อเกมเสียงดัง</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>การเพิ่มจะทำให้เพลงเบากว่าในช่วงที่สงบ และไม่ดังเกินระดับเสียงที่คุณตั้งไว้</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>ลดเสียงเพลง</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>เพิ่มเสียงเพลง</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>การเปลี่ยนระดับเสียง</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ค่าที่สูงขึ้นจะตอบสนองต่อเสียงเกมที่เบากว่า</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ติดตั้งเครื่องมือ PipeWire ได้แก่ pw-dump, wpctl และ pw-record เพื่อใช้งานฟีเจอร์นี้</value>
   </data>
 </root>

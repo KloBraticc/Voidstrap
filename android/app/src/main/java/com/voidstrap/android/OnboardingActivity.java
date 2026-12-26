@@ -38,7 +38,7 @@ public final class OnboardingActivity extends AppCompatActivity {
     private static final int ROBLOX = 3;
     private static final int ALERTS = 4;
     private static final int DONE = 5;
-    private static final int[] ICONS = {0, R.drawable.ic_options, R.drawable.ic_shield_checkmark, R.drawable.ic_games, R.drawable.ic_alert, R.drawable.ic_checkmark_circle};
+    private static final int[] ICONS = {0, R.drawable.ic_paint_brush, R.drawable.ic_shield_checkmark, R.drawable.ic_games, R.drawable.ic_alert, R.drawable.ic_checkmark_circle};
     private static final int[] TITLES = {R.string.onboarding_welcome, R.string.settings_appearance, R.string.onboarding_root, R.string.onboarding_roblox, R.string.settings_notifications, R.string.onboarding_done};
     private static final int[] BODIES = {R.string.onboarding_welcome_body, R.string.onboarding_appearance_body, R.string.onboarding_root_body, R.string.onboarding_roblox_body, R.string.onboarding_alerts_body, R.string.onboarding_done_body};
 
@@ -56,7 +56,7 @@ public final class OnboardingActivity extends AppCompatActivity {
     private MaterialButton skip;
     private ScrollPane scroll;
     private View target;
-    private TextView helper;
+    private Row helper;
     private TextView allow;
     private boolean launching;
     private ActivityResultLauncher<String> notifyPermission;
@@ -151,6 +151,12 @@ public final class OnboardingActivity extends AppCompatActivity {
         target = null;
         helper = null;
         allow = null;
+        View badge = (View) icon.getParent();
+        badge.setBackgroundResource(ICONS[step] == 0 ? 0 : R.drawable.vs_empty_circle);
+        int size = Ui.dp(this, ICONS[step] == 0 ? 72 : 36);
+        icon.getLayoutParams().width = size;
+        icon.getLayoutParams().height = size;
+        icon.requestLayout();
         if (ICONS[step] == 0) {
             icon.setImageTintList(null);
             icon.setImageResource(R.drawable.vs_logo);
@@ -160,7 +166,8 @@ public final class OnboardingActivity extends AppCompatActivity {
         }
         title.setText(TITLES[step]);
         body.setText(BODIES[step]);
-        if (step == APPEARANCE) SettingRows.appearance(card(0), this, 0);
+        if (step == WELCOME) welcome();
+        else if (step == APPEARANCE) SettingRows.appearance(card(0), this, 0);
         else if (step == ROOT) root();
         else if (step == ROBLOX) roblox();
         else if (step == ALERTS) alerts();
@@ -212,6 +219,14 @@ public final class OnboardingActivity extends AppCompatActivity {
         return inner;
     }
 
+    private void welcome() {
+        LinearLayout card = card(4);
+        info(card, R.drawable.ic_games, R.string.onboarding_games, R.string.onboarding_games_body);
+        info(card, R.drawable.ic_paint_brush, R.string.onboarding_mods, R.string.onboarding_mods_body);
+        info(card, R.drawable.ic_flash, R.string.onboarding_speed, R.string.onboarding_speed_body);
+        info(card, R.drawable.ic_trophy, R.string.month_title, R.string.month_teaser);
+    }
+
     private void root() {
         LinearLayout unlocks = card(4);
         info(unlocks, R.drawable.ic_wrench_screwdriver, R.string.onboarding_root_mods, R.string.onboarding_root_mods_body);
@@ -241,13 +256,8 @@ public final class OnboardingActivity extends AppCompatActivity {
         target = getLayoutInflater().inflate(R.layout.view_target_button, card, false);
         target.setOnClickListener(v -> Actions.targetSheet(this));
         card.addView(target);
-        Row access = Row.inflate(card);
-        access.set(R.drawable.ic_shield_checkmark, getString(R.string.settings_helper), FlagSync.status(this));
-        access.detail.setMaxLines(4);
-        access.chevron.setVisibility(View.VISIBLE);
-        access.view.setOnClickListener(v -> FlagSync.setup(this));
-        helper = access.detail;
-        card.addView(access.view);
+        helper = Row.inflate(card);
+        card.addView(helper.view);
     }
 
     private void alerts() {
@@ -290,7 +300,7 @@ public final class OnboardingActivity extends AppCompatActivity {
 
     private void bind() {
         if (target != null) Actions.bindTarget(target, true);
-        if (helper != null) helper.setText(FlagSync.status(this));
+        if (helper != null) FlagSync.bindAccess(this, helper);
         if (allow != null) allow.setText(NotificationManagerCompat.from(this).areNotificationsEnabled() ? R.string.notify_allowed : R.string.notify_blocked);
     }
 }

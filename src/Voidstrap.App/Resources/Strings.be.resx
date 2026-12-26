@@ -3275,7 +3275,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Паменшыце рэсурсы, калі Roblox не сканцэнтраваны</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Сваты</value>
+    <value>Падбор сервераў Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Уключыць</value>
@@ -7960,6 +7960,12 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Чарга</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Ператасаваць</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Паўтараць</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit — гэта альфа-пашырэнне для Voidstrap, і праца над ім яшчэ працягваецца.</value>
   </data>
@@ -8955,8 +8961,8 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} пакупак</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · выдаткавана R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Усяго выдаткавана</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Пакупка</value>
@@ -10889,5 +10895,32 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Малюнак пры націску</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Аўтаматычная гучнасць Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Змяняе гучнасць Spotify, калі Roblox становіцца гучным, і вяртае яе, калі гульня сціхае.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Калі гульня становіцца гучнай</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Павышэнне трымае музыку цішэйшай у спакойныя моманты і ніколі не перавышае зададзеную вамі гучнасць.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Прыцішаць музыку</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Рабіць музыку гучнейшай</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Змена гучнасці</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Больш высокія значэнні рэагуюць на цішэйшыя гукі гульні.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Каб карыстацца гэтым, усталюйце інструменты PipeWire: pw-dump, wpctl і pw-record.</value>
   </data>
 </root>

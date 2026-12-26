@@ -10,10 +10,6 @@
     <string name="nav_library">Library</string>
     <string name="nav_mods">Mods</string>
     <string name="nav_flags">FastFlags</string>
-    <string name="nav_editor">Editor</string>
-    <string name="flag_settings_title">FastFlag Settings</string>
-    <string name="flag_settings_subtitle">Presets for your %1$s profile.</string>
-    <string name="flag_settings_open_editor">Open FastFlag Editor</string>
     <string name="nav_settings">Settings</string>
 
     <string name="common_cancel">Cancel</string>
@@ -68,8 +64,6 @@
     <string name="unsupported_title">Link not accepted</string>
     <string name="unsupported_body">%1$s did not accept this game link. You can open the app and find the game there instead.</string>
 
-    <string name="bar_save">Save</string>
-    <string name="bar_save_launch">Save and Launch</string>
     <string name="bar_saved">Changes saved</string>
     <string name="bar_saved_no_root">Changes saved. Mods and fonts need root to reach Roblox.</string>
     <string name="bar_saved_mods_applied">Changes saved. Close and reopen Roblox to see your mods.</string>
@@ -83,12 +77,6 @@
     <string name="bar_target_description">Launch target: %1$s, %2$s. Double tap to change.</string>
     <string name="save_failed_title">Settings not saved</string>
     <string name="save_failed_body">Voidstrap could not write your settings to storage. Free up some space and try again.</string>
-    <string name="home_news_title">Latest Roblox News</string>
-    <plurals name="home_news_count">
-        <item quantity="one">(%1$d new)</item>
-        <item quantity="other">(%1$d new)</item>
-    </plurals>
-    <string name="home_news_explore">Explore all news</string>
     <string name="home_news_today">today</string>
     <string name="home_news_yesterday">yesterday</string>
     <string name="home_news_announcement">roblox announcement</string>
@@ -99,53 +87,31 @@
     <string name="home_news_failed">News could not be loaded. Check your connection and try again.</string>
     <string name="home_news_open_forum">Open all announcements</string>
     <string name="home_catalog_title">New on the Catalog</string>
-    <string name="home_catalog_loading">Loading new catalog items…</string>
-    <string name="home_catalog_empty">No new catalog items right now.</string>
-    <string name="home_catalog_failed">Catalog items could not be loaded. Check your connection.</string>
     <string name="home_catalog_description">%1$s by %2$s, %3$s. Double tap to open in Roblox.</string>
     <string name="home_free">Free</string>
     <string name="home_limited">Limited</string>
     <string name="home_continue_title">Continue Playing</string>
-    <string name="home_continue_empty_title">No history yet</string>
-    <string name="home_continue_empty_body">Games you launch from Voidstrap will show up here so you can jump back in.</string>
-    <string name="home_launched">Launched: %1$s</string>
-    <string name="home_game_page">View the %1$s game page</string>
     <string name="home_play">Play %1$s</string>
     <string name="history_clear_title">Clear launch history?</string>
     <string name="history_clear_body">This removes the list of launches started from Voidstrap. Pinned games stay.</string>
     <string name="history_cleared">Launch history cleared</string>
 
-    <string name="library_home">Library Home</string>
-    <string name="library_search_games">Search games</string>
-    <string name="library_refresh">Refresh library</string>
+    <string name="library_search_games">Find a game</string>
     <string name="library_add_hint">Add by PlaceId or link</string>
-    <string name="library_add">Add this game to your library</string>
     <string name="library_add_invalid">Enter a valid PlaceId or Roblox game link.</string>
     <string name="library_add_failed">Could not find a game with that PlaceId.</string>
     <string name="library_added">Added %1$s to your library</string>
-    <string name="library_group_pinned">PINNED</string>
-    <string name="library_group_all">ALL</string>
-    <string name="library_group_count">(%1$d)</string>
-    <string name="library_empty_all">Your library is empty. Play a game through Voidstrap or add one by PlaceId.</string>
+    <string name="library_empty_all">Your library is empty. Games you play through Voidstrap show up here.</string>
     <string name="library_events">Events</string>
-    <string name="library_whats_new">What\'s New</string>
-    <string name="library_recent">Recent Games</string>
-    <string name="library_all_games">All Games (%1$d)</string>
+    <string name="library_whats_new">Updated</string>
+    <string name="library_recent">Recent</string>
     <string name="library_no_match">No games match your search.</string>
-    <string name="library_view_event">View event</string>
     <string name="library_live">Live now</string>
     <string name="library_play">Play</string>
     <string name="library_unpin">Unpin</string>
-    <string name="library_remove">Remove</string>
     <string name="library_remove_menu">Remove from library</string>
     <string name="library_removed">Removed %1$s from your library</string>
-    <string name="library_last_played">LAST PLAYED</string>
-    <string name="library_times_played">TIMES PLAYED</string>
-    <string name="library_playing_now">PLAYING NOW</string>
-    <string name="library_rating">RATING</string>
     <string name="library_about">About</string>
-    <string name="library_store">Store</string>
-    <string name="library_creator">Creator</string>
     <string name="library_genre">Genre</string>
     <string name="library_max_players">Max players</string>
     <string name="library_visits">Visits</string>
@@ -153,8 +119,6 @@
     <string name="library_updated">Updated</string>
     <string name="library_unknown">Unknown</string>
     <string name="library_never">Never</string>
-    <string name="library_today">Today</string>
-    <string name="library_yesterday">Yesterday</string>
     <string name="library_updated_today">Updated today</string>
     <string name="library_updated_yesterday">Updated yesterday</string>
     <plurals name="library_updated_days">
@@ -163,7 +127,6 @@
     </plurals>
     <string name="library_updated_on">Updated %1$s</string>
     <string name="library_by">by %1$s</string>
-    <string name="library_no_passes">This game has no game passes.</string>
     <string name="library_for_sale">For sale</string>
     <string name="library_off_sale">Off sale</string>
     <string name="library_join_server">Join a specific server</string>
@@ -189,8 +152,6 @@
     <string name="shortcut_broken">This shortcut is no longer valid. Create it again from the Library.</string>
     <string name="shortcut_default_label">Roblox game</string>
 
-    <string name="mods_title">Mods</string>
-    <string name="mods_subtitle">Customize Roblox with presets, mod packs and your own files.</string>
     <string name="mods_info">This folder works like the desktop Mods folder. Files under content, ExtraContent and PlatformContent/pc are loaded into Roblox.</string>
     <string name="mods_import_files">Import files</string>
     <string name="mods_import_pack">Import pack</string>
@@ -227,15 +188,12 @@
     <string name="mods_error_read">the file could not be read</string>
 
     <string name="flags_title">FastFlag Editor</string>
-    <string name="flags_subtitle">Add, edit and import FastFlags for this profile.</string>
     <string name="flags_add">Add new</string>
     <string name="flags_delete_selected">Delete selected</string>
     <string name="flags_delete_all">Delete all</string>
     <string name="flags_copy_json">Copy JSON</string>
     <string name="flags_hide_presets">Hide preset flags</string>
     <string name="flags_show_presets">Show preset flags</string>
-    <string name="flags_column_name">Name</string>
-    <string name="flags_column_value">Value</string>
     <string name="flags_json_copied">Flags copied as JSON</string>
     <string name="flags_presets_hidden">Every flag here is set by FastFlag Settings. Turn on Show preset flags to see them.</string>
     <string name="flags_select_hint">Long press a flag to select it first.</string>
@@ -308,7 +266,7 @@
     <string name="settings_accent_system">Device accent color</string>
     <string name="settings_accent_brand">Voidstrap purple</string>
     <string name="settings_accent_note">Device accent colors need Android 12 or newer.</string>
-    <string name="settings_roblox">Roblox</string>
+    <string name="settings_roblox">Access and history</string>
     <string name="settings_clear_history">Clear launch history</string>
     <string name="settings_clear_history_body">Remove the list of recent launches</string>
     <string name="settings_backup">Backup</string>
@@ -405,7 +363,6 @@
     <string name="presets_grass_max">Max</string>
     <string name="presets_whole_number">Enter a whole number</string>
     <string name="presets_render_mode">Rendering mode</string>
-    <string name="presets_apply_profile">Apply</string>
     <string name="presets_profile_applied">%1$s profile applied</string>
     <string name="presets_allowlist">Roblox allowlist</string>
     <string name="presets_allowlist_body">The flags Roblox allows in local configuration on PC. On Android, Voidstrap applies every flag in your profile. Tap one to copy its name.</string>
@@ -439,7 +396,7 @@
         <item>OpenGL</item>
     </string-array>
     <string-array name="presets_profiles">
-        <item>Balanced, recommended</item>
+        <item>Balanced</item>
         <item>Performance</item>
         <item>Quality</item>
     </string-array>
@@ -456,9 +413,9 @@
     </plurals>
     <string name="flags_status_root">Root access is available.</string>
     <string name="flags_status_stopped">The Voidstrap helper is not running, so changes are not applied. The last applied flags stay active. Run the start command again after your device restarts.</string>
-    <string name="flags_status_none">Start the Voidstrap helper once from a computer, or use a rooted device, to apply flags to Roblox.</string>
+    <string name="flags_status_none">Start it so your FastFlags can reach Roblox.</string>
     <string name="presets_performance">Performance</string>
-    <string name="presets_fps_limit">Frame rate limit</string>
+    <string name="presets_fps_limit">FPS limit</string>
     <string name="presets_show_fps">FPS counter</string>
     <string-array name="presets_fps_limit">
         <item>Default</item>
@@ -476,44 +433,44 @@
     <string name="flags_sync_unreadable">The flags were written, but this device blocks apps from reading them, so Roblox cannot load them.</string>
     <string name="flags_status_helper">The Voidstrap helper is running with adb access.</string>
     <string name="flags_status_helper_root">The Voidstrap helper is running with root access.</string>
-    <string name="flags_short_helper">Applies automatically when you launch Roblox</string>
     <string name="settings_helper">Voidstrap helper</string>
     <string name="setup_debugging">Turn on USB debugging</string>
-    <string name="setup_debugging_body">In Developer options, turn on USB debugging and connect this device to a computer that has adb. Tap to open Developer options.</string>
-    <string name="setup_usb">Check the cable connection</string>
-    <string name="setup_usb_debugging_off">Turn on USB debugging above first, then plug this device into your computer. This check updates by itself.</string>
-    <string name="setup_usb_unplugged">Not connected to a computer yet. Plug this device into your computer with a USB cable. This check updates by itself.</string>
-    <string name="setup_usb_charge_only">This device is charging from the computer but gets no data over the cable, which is why adb devices shows nothing. The cable is most likely charge only. Use the cable that came with your phone or another data cable, and plug it straight into the computer instead of a hub or a front panel port.</string>
-    <string name="setup_usb_no_adb">The computer is connected, but USB debugging is not active on this connection. Pull down the notifications, tap the USB notification and pick File transfer, or unplug the cable and plug it back in. Tap to open Developer options.</string>
-    <string name="setup_usb_ready">Connected, and USB debugging is active on this device. If adb devices shows unauthorized or nothing at all, unlock this device and tap Allow on the Allow USB debugging prompt. No prompt? In Developer options, tap Revoke USB debugging authorizations, then unplug and plug in again. On Windows the phone may also need its USB driver. Tap for the driver guide.</string>
-    <string name="setup_wireless">Or connect without a cable</string>
-    <string name="setup_wireless_body">Use WiFi instead of a cable. Turn on Wireless debugging and tap Pair device with pairing code. On the computer, run these with the ports and code from that screen, then run the start command below. Tap to open Developer options.\nadb pair %1$s:PORT CODE\nadb connect %1$s:PORT</string>
-    <string name="setup_wireless_legacy">Use WiFi instead of a cable. This Android version has no Wireless debugging, so plug in the cable once and run adb tcpip 5555, unplug it, then run this and the start command below.\nadb connect %1$s:5555</string>
-    <string name="setup_wireless_no_wifi">Connect this device to WiFi to use adb without a cable. The computer must be on the same network.</string>
+    <string name="setup_debugging_body">Tap to open Developer options, then turn on USB debugging.</string>
+    <string name="setup_usb">Connect the cable</string>
+    <string name="setup_usb_debugging_off">Turn on USB debugging first, then plug in the cable.</string>
+    <string name="setup_usb_unplugged">Plug this device into your computer with a USB cable.</string>
+    <string name="setup_usb_charge_only">The cable is charging only and sends no data. Use the cable that came with your phone and plug it straight into the computer.</string>
+    <string name="setup_usb_no_adb">USB debugging is not active on this cable. Unplug it and plug it back in, or pick File transfer in the USB notification.</string>
+    <string name="setup_usb_ready">Connected. If the computer shows unauthorized or no device, unlock this device and tap Allow. On Windows, tap here for the driver guide.</string>
+    <string name="setup_wireless">Or use WiFi</string>
+    <string name="setup_wireless_body">Tap to open Developer options, turn on Wireless debugging and pick Pair device with pairing code. Then run these on the computer with the ports and code shown there.\nadb pair %1$s:PORT CODE\nadb connect %1$s:PORT</string>
+    <string name="setup_wireless_legacy">Plug in the cable once and run adb tcpip 5555 on the computer. Unplug it, then run this.\nadb connect %1$s:5555</string>
+    <string name="setup_wireless_no_wifi">Connect this device and the computer to the same WiFi first.</string>
     <string name="setup_get_adb">Get adb on your computer</string>
-    <string name="setup_get_adb_body">No adb yet? Tap to open Google\'s SDK Platform Tools page, download it for your computer and unzip it. Open a terminal in the unzipped platform-tools folder and run the start command there. In PowerShell, type .\\adb instead of adb.</string>
+    <string name="setup_get_adb_body">Tap to open the Platform Tools page from Google. Unzip the download and open a terminal in that folder.</string>
+    <string name="setup_computer">Use a computer</string>
+    <string name="setup_computer_body">Start the helper with adb over a cable or WiFi</string>
     <string name="setup_run">Run the start command</string>
-    <string name="setup_run_body">Run this on the computer. Tap to copy it. If it says no devices or unauthorized, the cable check above shows what to fix.\n%1$s</string>
+    <string name="setup_run_body">Tap to copy this command, then run it on the computer. In PowerShell, type .\\adb instead of adb.\n%1$s</string>
     <string name="setup_run_done">The helper is running. FastFlags apply every time Voidstrap launches Roblox.</string>
     <string name="setup_run_unavailable">Shared storage is not available, so the start script could not be created.</string>
     <string name="setup_copied">Start command copied</string>
-    <string name="setup_device">Run on this device</string>
-    <string name="setup_device_body">In aShell, LADB or Termux with rish, run this exactly, without quotes. In Termux with adb, first pair it in Developer options, Wireless debugging (adb pair, then adb connect), then use the computer command above. Start with Shizuku is easier. Tap to copy it.
-%1$s</string>
+    <string name="setup_device">Use another terminal app</string>
+    <string name="setup_device_body">For aShell, or Termux with rish. Tap to copy this command, then run it there.\n%1$s</string>
     <string name="setup_shizuku">Start with Shizuku</string>
     <string name="setup_shizuku_ready">No computer needed. Tap to start the helper through Shizuku.</string>
     <string name="setup_shizuku_permission">No computer needed. Tap, then allow Voidstrap in the Shizuku prompt.</string>
-    <string name="setup_shizuku_not_running">Shizuku is installed but not running. Tap to open Shizuku and start it, then come back and tap again.</string>
-    <string name="setup_shizuku_install">No computer needed with Shizuku. Tap to get Shizuku, start it, then come back and tap again.</string>
+    <string name="setup_shizuku_not_running">Tap to open Shizuku and start it, then come back and tap here again. Android 17 needs Shizuku 13.6 or newer.</string>
+    <string name="setup_shizuku_install">No computer needed. Tap to get Shizuku, start it, then come back and tap here again.</string>
     <string name="shizuku_starting">Starting the helper through Shizuku</string>
     <string name="shizuku_started">The helper started through Shizuku. After a restart, start Shizuku and Voidstrap starts the helper again by itself.</string>
     <string name="shizuku_failed">Shizuku could not start the helper. Open Shizuku, make sure it is running, and try again.</string>
     <string name="shizuku_denied">Shizuku denied Voidstrap. Allow it in the Shizuku app list and tap again. If that list is empty, use LADB Connect instead.</string>
     <string name="shizuku_no_answer">Shizuku did not tell Voidstrap that it was allowed. On Android 17, some Shizuku versions show an empty app list. Update Shizuku, restart it and try again, or use LADB Connect instead.</string>
     <string name="setup_ladb">Start with LADB Connect</string>
-    <string name="setup_ladb_open">No computer needed. Tap to copy the start command and open LADB Connect, then connect it, paste the command into its shell and run it. Do this again after every restart.</string>
-    <string name="setup_ladb_install">No computer needed, and it works without Shizuku. Tap to get LADB Connect from Google Play, connect it with Wireless debugging, then come back and tap again.</string>
-    <string name="shizuku_not_running">Start Shizuku, then come back and tap Start with Shizuku again.</string>
+    <string name="setup_ladb_open">Tap to copy the start command and open LADB Connect. Connect it, then paste and run the command. Repeat this after every restart.</string>
+    <string name="setup_ladb_install">Works without Shizuku. Tap to get LADB Connect from Google Play, connect it with Wireless debugging, then come back and tap here again.</string>
+    <string name="shizuku_not_running">Start Shizuku, then come back and tap Start with Shizuku again. If Shizuku keeps stopping on Android 17, update it to version 13.6 or newer.</string>
     <string name="shizuku_not_installed">Install Shizuku and start it, then come back and tap Start with Shizuku again.</string>
     <string name="shizuku_too_old">This Shizuku version is too old. Update Shizuku and try again.</string>
     <string name="settings_root">Use root</string>
@@ -539,15 +496,10 @@
     <string name="settings_root_ready">Root access is ready. FastFlags apply every time Voidstrap launches Roblox.</string>
     <string name="settings_root_denied">Your root manager did not grant Voidstrap access. Open it, allow Voidstrap, then try again.</string>
     <string name="setup_title">Set up FastFlags</string>
-    <string name="setup_body">Roblox reads FastFlags from a system folder that apps cannot write to by themselves. The Voidstrap helper runs with adb access and writes them for Voidstrap. Start it with Shizuku, LADB Connect or a computer, and your flags apply every time you launch Roblox. With Shizuku, Voidstrap starts it again by itself whenever Shizuku is running.</string>
-    <string name="flags_short_root">Applies automatically with root</string>
-    <string name="flags_short_stopped">Start the Voidstrap helper to apply changes</string>
-    <string name="flags_short_none">Set up the Voidstrap helper to apply flags</string>
+    <string name="setup_body">A small helper applies your FastFlags to Roblox. Pick one way to start it.</string>
     <string name="flags_apply_now">Apply to Roblox now</string>
     <string name="flags_export_json">Export as ClientAppSettings.json</string>
     <string name="presets_section_graphics">Graphics</string>
-    <string name="presets_section_detail">World detail</string>
-    <string name="presets_section_quick">Quick setup</string>
     <string name="presets_texture_short">Sharper textures use more memory</string>
     <string name="presets_msaa_short">Smooths jagged edges</string>
     <string name="presets_render_mode_short">Graphics engine Roblox uses</string>
@@ -567,14 +519,14 @@
     <string name="presets_grass_to">to</string>
     <string name="presets_low">Low</string>
     <string name="presets_high">High</string>
-    <string name="presets_recommended_title">Recommended</string>
-    <string name="presets_recommended_short">Sets textures and anti aliasing</string>
+    <string name="presets_recommended_title">Recommended settings</string>
+    <string name="presets_recommended_short">Sets textures and anti aliasing for you</string>
     <string name="presets_allowlist_short">Flags Roblox allows on PC</string>
     <string name="presets_section_interface">Interface</string>
-    <string name="presets_section_network">Network</string>
-    <string name="presets_section_debug">Debug</string>
     <string name="presets_resolution">Render resolution</string>
-    <string name="presets_resolution_short">Fixed resolution Roblox renders at</string>
+    <string name="presets_resolution_short">Lower is faster. Android stretches the picture to fill the screen.</string>
+    <string name="presets_resolution_automatic">Automatic</string>
+    <string name="presets_resolution_failed">This device did not accept the render resolution.</string>
     <string name="presets_shadows">Disable shadows</string>
     <string name="presets_shadows_short">Turns off Roblox shadows</string>
     <string name="presets_remove_grass">Remove grass</string>
@@ -596,18 +548,6 @@
     <string name="presets_ping">Ping breakdown</string>
     <string name="presets_ping_short">Prints ping details to the Roblox console</string>
     <string name="presets_off">Off</string>
-    <string-array name="presets_resolution">
-        <item>Automatic</item>
-        <item>144p</item>
-        <item>240p</item>
-        <item>360p</item>
-        <item>480p</item>
-        <item>720p</item>
-        <item>1080p</item>
-        <item>1440p</item>
-        <item>2160p</item>
-        <item>4320p</item>
-    </string-array>
     <string-array name="settings_themes">
         <item>@string/settings_theme_system</item>
         <item>@string/settings_theme_dark</item>
@@ -668,7 +608,6 @@
     <string name="mods_section_help">Help and fixes</string>
     <string name="mods_value_none">None</string>
     <string name="mods_value_default">Roblox default</string>
-    <string name="mods_value_custom">Custom</string>
     <string name="mods_value_local_font">Local font</string>
     <string name="mods_font_short">Font</string>
     <plurals name="mods_sets_count">
@@ -706,13 +645,6 @@
     <string name="mods_nogui_off">The CoreGui images are back.</string>
     <string name="mods_preset_on">%1$s is on.</string>
     <string name="mods_preset_off">%1$s is off.</string>
-    <string name="mods_death_choose">Choose sound</string>
-    <string name="mods_death_remove">Remove sound</string>
-    <string name="mods_death_converting">Converting the sound</string>
-    <string name="mods_death_set">Death sound saved.</string>
-    <string name="mods_death_removed">Death sound removed.</string>
-    <string name="mods_death_volume">Death sound volume</string>
-    <string name="mods_death_volume_set">Death sound volume set to %1$s.</string>
     <string name="mods_old_avatar">Old avatar editor background</string>
     <string name="mods_emoji">Emoji style</string>
     <string name="mods_emoji_set">Emoji style set to %1$s.</string>
@@ -745,7 +677,6 @@
     <string name="mods_font_sample">Aa Bb Cc 123   The quick brown fox.</string>
     <string name="mods_font_size">Font size</string>
     <string name="mods_font_size_set">Font size set to %1$s.</string>
-    <string name="mods_library_info">Mods here stay separate, so you can turn each one on or off. Mods higher in the list win when two change the same file.</string>
     <string name="mods_library_add">Add mod</string>
     <string name="mods_library_add_archive">From a zip, rar or 7z file</string>
     <string name="mods_library_add_empty">Empty mod folder</string>
@@ -775,8 +706,6 @@
     <string name="mods_options_installed">Installed file</string>
     <string name="mods_options_none">This mod has no files to choose between.</string>
     <string name="mods_options_save">Save options</string>
-    <string name="mods_packs_gamebanana">GameBanana</string>
-    <string name="mods_packs_marketplace">Kliko Mods</string>
     <string name="mods_packs_search">Search Roblox mods</string>
     <plurals name="mods_state_applied">
         <item quantity="one">%1$d file is loaded into Roblox. Applied %2$s.</item>
@@ -838,14 +767,12 @@
         <item>Up</item>
     </string-array>
     <string name="mods_packs_page">Page</string>
-    <string name="mods_packs_view">View</string>
     <string name="mods_packs_download">Download</string>
     <string name="mods_packs_install">Apply to My Mods</string>
     <string name="mods_packs_description">Description</string>
     <string name="mods_packs_license">License</string>
     <string name="mods_packs_sort">Sort</string>
     <string name="mods_packs_categories">Category</string>
-    <string name="mods_packs_categories_loading">Loading categories</string>
     <string name="mods_packs_all_categories">All categories</string>
     <string name="mods_packs_category">%1$s (%2$d)</string>
     <string name="mods_packs_loading">Loading mods from %1$s</string>
@@ -895,9 +822,6 @@
         <item>Featured</item>
         <item>Name</item>
     </string-array>
-    <string name="nav_integrations">Integrations</string>
-    <string name="integrations_title">Integrations</string>
-    <string name="integrations_subtitle">Configure additional functionality to go alongside Roblox.</string>
     <string name="integrations_open_body">Activity tracking and Discord Rich Presence</string>
     <string name="integrations_activity">Activity tracking</string>
     <string name="integrations_tracking">Enable activity tracking</string>
@@ -1047,14 +971,9 @@
     <string name="onboarding_root_activity_body">Sees which game you join, for your Discord status, join notifications and your library.</string>
     <string name="onboarding_root_note">No root? The Voidstrap helper can be started once from a computer on the next step. It runs FastFlags and activity tracking until the phone restarts, but mods always need root. Voidstrap only uses root for these things and never reads other apps\' data.</string>
     <string name="launch_version">Version %1$s</string>
-    <string name="launch_about">About Voidstrap</string>
     <string name="launch_donate">Donate</string>
     <string name="launch_github" translatable="false">GitHub</string>
-    <string name="launch_github_body">Releases, source and issues.</string>
     <string name="launch_open">Open Voidstrap</string>
-    <string name="launch_settings_body">Theme, notifications, root and more</string>
-    <string name="launch_about_body">Version, licenses and diagnostics</string>
-    <string name="launch_donate_body">Support Voidstrap on GitHub Sponsors</string>
     <string name="settings_font">App font</string>
     <string name="settings_font_body">Changes the font across the whole app.</string>
     <string name="settings_font_invalid">That file is not a font Android can use. Pick a .ttf or .otf file.</string>
@@ -1069,4 +988,120 @@
         <item>Monospace</item>
         <item>Custom font file</item>
     </string-array>
+    <string name="top_back">Back</string>
+    <string name="top_search">Search</string>
+    <string name="top_launch">Launch</string>
+    <string name="apply_later">Later</string>
+    <string name="apply_pending">Changes are ready to apply</string>
+    <string name="apply_access">Voidstrap needs access to apply changes</string>
+    <string name="apply_now">Apply</string>
+    <string name="apply_setup">Set up</string>
+    <string name="flags_popular">Popular</string>
+    <string name="flags_world">World</string>
+    <string name="flags_advanced">Advanced</string>
+    <string name="flags_editor_body">%1$s profile, %2$s</string>
+    <string name="flags_editor_short">Add, search and share your own FastFlags and profiles</string>
+    <string name="game_page">Game</string>
+    <string name="game_passes">Game passes</string>
+    <string name="game_playing">%1$s playing</string>
+    <string name="game_played_today">Played today</string>
+    <string name="game_played_yesterday">Played yesterday</string>
+    <string name="game_played_on">Played %1$s</string>
+    <string name="game_stat_playing">Playing now</string>
+    <string name="game_stat_rating">Rating</string>
+    <string name="game_last_played">Last played</string>
+    <string name="game_times_played">Times played</string>
+    <string name="home_featured">Most played right now</string>
+    <string name="home_details">Details</string>
+    <string name="home_shortcuts">Shortcuts</string>
+    <string name="home_picks">Recommended for you</string>
+    <string name="home_edit">Edit layout</string>
+    <string name="home_edit_body">Choose what shows on Home and in what order.</string>
+    <string name="home_move_up">Move %1$s up</string>
+    <string name="home_move_down">Move %1$s down</string>
+    <string name="home_reset">Reset layout</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_show_more">Show more</string>
+    <string name="library_add_short">Add</string>
+    <string name="library_add_game">Add a game</string>
+    <string name="library_add_body">Paste a Roblox game link, a private server link or a PlaceId.</string>
+    <string name="library_all">All</string>
+    <string name="library_pinned">Pinned</string>
+    <string name="library_no_events">None of your games have an event right now.</string>
+    <string name="library_no_filter">Nothing here yet.</string>
+    <string name="mods_files_short">Browse and edit the files Voidstrap loads into Roblox</string>
+    <string name="mods_library_short">Turn installed mods on or off and change their order</string>
+    <string name="mods_library_browse">Browse mod packs</string>
+    <string name="mods_packs_short">Find skies, cursors, textures and more to install</string>
+    <string name="mods_packs_source">Source</string>
+    <string name="month_title">Game of the Month</string>
+    <string name="month_teaser">Vote for the best Roblox game</string>
+    <string name="month_vote_title">This month</string>
+    <string name="month_rules">Pick a game with over %1$s visits. You get one vote a month and it cannot be changed.</string>
+    <string name="month_closed">Voting is closed. The winner stays here until the next vote starts.</string>
+    <string name="month_unavailable">Voting is not available right now. Try again later.</string>
+    <string name="month_vote">Vote</string>
+    <string name="month_vote_for">Vote for %1$s</string>
+    <string name="month_vote_now">Vote now. %1$s</string>
+    <string name="month_voted">You voted for %1$s</string>
+    <string name="month_your_vote">Your vote</string>
+    <string name="month_counted">Your vote was counted</string>
+    <string name="month_browser">Finish your vote in your browser.</string>
+    <string name="month_board">Most votes</string>
+    <string name="month_empty">No votes yet. Search for a game and be the first.</string>
+    <string name="month_no_match">No match. Games need over %1$s visits.</string>
+    <string name="month_visits">%1$s visits</string>
+    <string name="month_winner">Last winner</string>
+    <string name="month_last_winner">Last winner: %1$s</string>
+    <string name="month_open_game">View game</string>
+    <string name="month_loading">Loading Game of the Month</string>
+    <string name="month_failed">Game of the Month could not be loaded. Check your connection and try again.</string>
+    <string name="search_hint">Search games, mods and settings</string>
+    <string name="search_features">Features</string>
+    <string name="search_games">Games</string>
+    <string name="search_loading">Searching</string>
+    <string name="search_none">Nothing found. Try another word.</string>
+    <string name="search_target_body">Switch between Roblox, Roblox VNG and other versions on this device</string>
+    <string name="search_helper_body">The access Voidstrap uses to apply FastFlags and mods</string>
+    <string name="search_theme_body">Dark, light or the device setting</string>
+    <string name="settings_play">Playing</string>
+    <string name="settings_activity">Activity and Discord</string>
+    <string name="settings_app">App</string>
+    <string name="settings_roblox_body">Root, Voidstrap helper and launch history</string>
+    <string name="settings_appearance_body">Theme, colors, language, font and background</string>
+    <string name="settings_notifications_body">Choose what Voidstrap tells you about</string>
+    <string name="settings_backup_short">Save or restore your games, profiles and settings</string>
+    <string name="settings_about_body">Updates, diagnostics and privacy</string>
+    <string name="settings_updates_title">Updates</string>
+    <string name="settings_releases">All releases</string>
+    <string name="settings_help">Help and legal</string>
+    <string name="common_expanded">Expanded</string>
+    <string name="common_collapsed">Collapsed</string>
+    <string name="common_retry">Try again</string>
+    <plurals name="month_votes">
+        <item quantity="one">%1$s vote</item>
+        <item quantity="other">%1$s votes</item>
+    </plurals>
+    <plurals name="month_closes_days">
+        <item quantity="one">Voting closes in %1$d day</item>
+        <item quantity="other">Voting closes in %1$d days</item>
+    </plurals>
+    <plurals name="month_closes_hours">
+        <item quantity="one">Voting closes in %1$d hour</item>
+        <item quantity="other">Voting closes in %1$d hours</item>
+    </plurals>
+    <plurals name="month_opens_days">
+        <item quantity="one">Next vote starts in %1$d day</item>
+        <item quantity="other">Next vote starts in %1$d days</item>
+    </plurals>
+    <plurals name="month_opens_hours">
+        <item quantity="one">Next vote starts in %1$d hour</item>
+        <item quantity="other">Next vote starts in %1$d hours</item>
+    </plurals>
+    <string name="onboarding_games">Find and launch games</string>
+    <string name="onboarding_games_body">Your library, what is popular right now and one tap to play</string>
+    <string name="onboarding_mods">Make Roblox yours</string>
+    <string name="onboarding_mods_body">Cursors, skies, fonts and mod packs</string>
+    <string name="onboarding_speed">Tune how it runs</string>
+    <string name="onboarding_speed_body">Frame rate, resolution and graphics settings in plain words</string>
 </resources>

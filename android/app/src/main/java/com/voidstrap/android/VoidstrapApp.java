@@ -100,14 +100,18 @@ public final class VoidstrapApp extends Application {
         return AppCompatDelegate.MODE_NIGHT_YES;
     }
 
+    static String accent(Store store) {
+        return store.setting("accent", "brand");
+    }
+
     static String styleKey(Store store) {
-        return store.setting("theme", "system") + "|" + store.setting("accent", "system");
+        return store.setting("theme", "system") + "|" + accent(store);
     }
 
     static void style(androidx.appcompat.app.AppCompatActivity a) {
         Store store = Store.get(a);
         String theme = store.setting("theme", "system");
-        boolean brand = android.os.Build.VERSION.SDK_INT < 31 || "brand".equals(store.setting("accent", "system"));
+        boolean brand = android.os.Build.VERSION.SDK_INT < 31 || "brand".equals(accent(store));
         a.setTheme(brand ? R.style.Theme_Voidstrap_Brand : R.style.Theme_Voidstrap);
         int overlay = overlay(theme);
         if (overlay != 0) a.getTheme().applyStyle(overlay, true);

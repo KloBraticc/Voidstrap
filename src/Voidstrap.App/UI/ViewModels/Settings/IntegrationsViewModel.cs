@@ -204,6 +204,65 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         }
     }
 
+    public bool MusicDucking
+    {
+        get => App.Settings.Prop.MusicDucking;
+        set
+        {
+            if (App.Settings.Prop.MusicDucking == value)
+                return;
+            App.Settings.Prop.MusicDucking = value;
+            SaveAppSetting(nameof(MusicDucking));
+        }
+    }
+
+    public bool MusicDuckingLinuxNotice =>
+        Voidstrap.Utility.Platform.UsesLinuxHost && !Voidstrap.Platform.Linux.LinuxAudioLevelMeter.IsAvailable;
+
+    public IReadOnlyList<ChoiceOption<MusicDuckingMode>> MusicDuckingModes { get; } =
+        [
+            new(MusicDuckingMode.Lower, () => Strings.Ui_MusicDucking_Lower),
+            new(MusicDuckingMode.Raise, () => Strings.Ui_MusicDucking_Raise),
+        ];
+
+    public MusicDuckingMode MusicDuckingMode
+    {
+        get => App.Settings.Prop.MusicDuckingMode;
+        set
+        {
+            if (App.Settings.Prop.MusicDuckingMode == value)
+                return;
+            App.Settings.Prop.MusicDuckingMode = value;
+            SaveAppSetting(nameof(MusicDuckingMode));
+        }
+    }
+
+    public int MusicDuckingAmount
+    {
+        get => App.Settings.Prop.MusicDuckingAmount;
+        set
+        {
+            value = Math.Clamp(value, 10, 100);
+            if (App.Settings.Prop.MusicDuckingAmount == value)
+                return;
+            App.Settings.Prop.MusicDuckingAmount = value;
+            SaveAppSetting(nameof(MusicDuckingAmount));
+        }
+    }
+
+    public int MusicDuckingSensitivity
+    {
+        get => App.Settings.Prop.MusicDuckingSensitivity;
+        set
+        {
+            value = Math.Clamp(value, 0, 100);
+            if (App.Settings.Prop.MusicDuckingSensitivity == value)
+                return;
+            App.Settings.Prop.MusicDuckingSensitivity = value;
+            SaveAppSetting(nameof(MusicDuckingSensitivity));
+        }
+    }
+
     public ObservableCollection<RobloxAudioOutput> AudioOutputs { get; } = new();
 
     public IAsyncRelayCommand RefreshAudioOutputsCommand { get; }
@@ -1050,6 +1109,8 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         OnPropertyChanged(nameof(SnapTapModes));
         OnPropertyChanged(nameof(SnapTapMode));
         OnPropertyChanged(nameof(SnapTapAccessDescription));
+        foreach (ChoiceOption<MusicDuckingMode> option in MusicDuckingModes)
+            option.Refresh();
     }
 
     private void RefreshSnapTapAccess()

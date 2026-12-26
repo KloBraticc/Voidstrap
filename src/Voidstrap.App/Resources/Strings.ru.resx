@@ -3494,7 +3494,7 @@
     <value>Снижать потребление ресурсов, когда Roblox не в фокусе</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Сваха из ремней Бездны</value>
+    <value>Подбор серверов Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Включить</value>
@@ -3857,7 +3857,7 @@
     <value>Показывает Discord RPC от Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC Бездны</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Сброс до заводских настроек</value>
@@ -8267,6 +8267,12 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Очередь</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Случайный порядок</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit — это альфа-расширение для Voidstrap, работа над ним продолжается.</value>
   </data>
@@ -9262,8 +9268,8 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} покупок</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · потрачено R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Всего потрачено</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Покупка</value>
@@ -11196,5 +11202,32 @@ Voidstrap блокирует программы, другие папки и Ва
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Изображение при нажатии</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Автоматическая громкость Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Меняет громкость Spotify, когда Roblox становится громким, и возвращает её, когда игра затихает.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Когда игра становится громкой</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Повышение держит музыку тише в спокойные моменты и никогда не превышает заданную Вами громкость.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Приглушать музыку</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Делать музыку громче</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Изменение громкости</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Более высокие значения реагируют на более тихие звуки игры.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Чтобы использовать эту функцию, установите инструменты PipeWire: pw-dump, wpctl и pw-record.</value>
   </data>
 </root>

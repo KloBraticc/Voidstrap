@@ -41,6 +41,11 @@ public final class Ui {
         };
     }
 
+    static void name(TextView v, CharSequence text) {
+        v.setTag(R.id.vs_no_translate, Boolean.TRUE);
+        v.setText(text);
+    }
+
     public static int attr(Context c, int attr) {
         if (c == null) return 0;
         return Crash.call("theme attribute", () -> com.google.android.material.color.MaterialColors.getColor(c, attr, 0), 0);
@@ -68,24 +73,21 @@ public final class Ui {
         });
     }
 
+    static void showKeyboard(View field) {
+        field.requestFocus();
+        android.view.inputmethod.InputMethodManager keyboard = field.getContext().getSystemService(android.view.inputmethod.InputMethodManager.class);
+        if (keyboard != null) keyboard.showSoftInput(field, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    static void hideKeyboard(View field) {
+        android.view.inputmethod.InputMethodManager keyboard = field.getContext().getSystemService(android.view.inputmethod.InputMethodManager.class);
+        if (keyboard != null) keyboard.hideSoftInputFromWindow(field.getWindowToken(), 0);
+        field.clearFocus();
+    }
+
     public static void focus(android.app.Dialog d, android.widget.EditText input) {
         input.requestFocus();
         if (d.getWindow() != null) d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-    }
-
-    public static void stackWhenCramped(android.widget.LinearLayout row, TextView text, int maxLines) {
-        row.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            if (row.getOrientation() != android.widget.LinearLayout.HORIZONTAL || text.getLayout() == null || text.getLineCount() <= maxLines) return;
-            row.setOrientation(android.widget.LinearLayout.VERTICAL);
-            row.setGravity(android.view.Gravity.START);
-            for (int i = 0; i < row.getChildCount(); i++) {
-                View child = row.getChildAt(i);
-                android.widget.LinearLayout.LayoutParams lp = (android.widget.LinearLayout.LayoutParams) child.getLayoutParams();
-                lp.weight = 0;
-                lp.width = child == text ? ViewGroup.LayoutParams.MATCH_PARENT : ViewGroup.LayoutParams.WRAP_CONTENT;
-                child.setLayoutParams(lp);
-            }
-        });
     }
 
     public static boolean wide(Context c) {

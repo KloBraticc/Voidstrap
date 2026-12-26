@@ -9,6 +9,7 @@ using System.Windows.Threading;
 using Voidstrap;
 using System.Windows;
 using Voidstrap.Extensions;
+using Voidstrap.UI.Elements.Controls;
 
 namespace Voidstrap.UI.Elements.Bootstrapper
 {
@@ -173,7 +174,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
         #endregion
 
         #region Web panels
-        private readonly HashSet<Microsoft.Web.WebView2.Wpf.WebView2> _webPanels = new();
+        private readonly HashSet<WebViewHost> _webPanels = new();
 
         private readonly HashSet<Voidstrap.UI.LinuxWebPanel> _linuxWebPanels = new();
 
@@ -203,36 +204,39 @@ namespace Voidstrap.UI.Elements.Bootstrapper
         private int _webPanelUpdatePending;
         private int _webPanelUpdateRunning;
 
-        internal CancellationToken WebPanelLifetimeToken => _webPanelLifetime.SafeToken();
+        private bool WebPanelLifetimeEnded => _isClosed || _webPanelLifetime.IsCancellationRequested;
 
-        internal bool WebPanelLifetimeEnded => _isClosed || _webPanelLifetime.IsCancellationRequested;
-
-        internal void RegisterWebPanel(Microsoft.Web.WebView2.Wpf.WebView2 view)
+        internal void RegisterWebPanel(WebViewHost panel)
         {
-            var core = view.CoreWebView2;
-            if (core == null || WebPanelLifetimeEnded || !_webPanels.Add(view))
-                return;
+            _webPanels.Add(panel);
+            panel.Unloaded += WebPanel_Unloaded;
+            _viewModel.PropertyChanged -= OnWebPanelStateChanged;
+            _viewModel.PropertyChanged += OnWebPanelStateChanged;
+        }
 
-            if (_webPanels.Count == 1)
-                _viewModel.PropertyChanged += OnWebPanelStateChanged;
-
+        internal void ConnectWebPanel(Microsoft.Web.WebView2.Core.CoreWebView2 core)
+        {
             core.WebMessageReceived += OnWebPanelMessage;
             core.NavigationCompleted += OnWebPanelNavigated;
         }
 
-        internal void UnregisterWebPanel(Microsoft.Web.WebView2.Wpf.WebView2 view)
+        internal void DisconnectWebPanel(Microsoft.Web.WebView2.Core.CoreWebView2 core)
         {
-            var core = view.CoreWebView2;
-            if (core != null)
-            {
-                core.WebMessageReceived -= OnWebPanelMessage;
-                core.NavigationCompleted -= OnWebPanelNavigated;
-            }
+            core.WebMessageReceived -= OnWebPanelMessage;
+            core.NavigationCompleted -= OnWebPanelNavigated;
+        }
 
-            bool removed = _webPanels.Remove(view);
+        private void WebPanel_Unloaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is WebViewHost panel)
+                RemoveWebPanel(panel);
+        }
 
-            if (removed && _webPanels.Count == 0)
-                _viewModel.PropertyChanged -= OnWebPanelStateChanged;
+        private void RemoveWebPanel(WebViewHost panel)
+        {
+            panel.Unloaded -= WebPanel_Unloaded;
+            _webPanels.Remove(panel);
+            panel.Dispose();
         }
 
         private void OnWebPanelMessage(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2WebMessageReceivedEventArgs e)
@@ -370,9 +374,9 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                         panel.Evaluate(script);
 
                     Task<string>[] updates = _webPanels
-                        .Select(view => view.CoreWebView2)
-                        .Where(core => core != null)
-                        .Select(core => core!.ExecuteScriptAsync(script))
+                        .Select(panel => panel.Core)
+                        .OfType<Microsoft.Web.WebView2.Core.CoreWebView2>()
+                        .Select(core => core.ExecuteScriptAsync(script))
                         .ToArray();
 
                     if (updates.Length > 0)
@@ -398,10 +402,8 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
             _viewModel.PropertyChanged -= OnWebPanelStateChanged;
 
-            foreach (Microsoft.Web.WebView2.Wpf.WebView2 view in _webPanels.ToArray())
-                CleanupWebPanel(view);
-
-            _webPanels.Clear();
+            foreach (WebViewHost panel in _webPanels.ToArray())
+                RemoveWebPanel(panel);
 
             foreach (Voidstrap.UI.LinuxWebPanel panel in _linuxWebPanels)
                 panel.Dispose();

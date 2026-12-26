@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
+    android:maxWidth="@dimen/vs_page_max"
     android:paddingStart="@dimen/vs_page_inset"
     android:paddingEnd="@dimen/vs_page_inset"
-    android:paddingBottom="16dp"
+    android:paddingBottom="24dp"
     android:scrollbars="vertical" />

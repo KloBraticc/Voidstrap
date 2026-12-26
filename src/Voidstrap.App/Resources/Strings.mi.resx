@@ -3274,7 +3274,7 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
     <value>Whakaitihia nga rauemi ka kore e aro te Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Kaihanga Kaihanga</value>
+    <value>Kōwhiri tūmau Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Whakahohe</value>
@@ -7960,6 +7960,12 @@ Whakaaetia?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Tūtira</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Purei matapōkere</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Tāruarua</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>He toronga arepa a Void Edit mō Voidstrap, ā, kei te mahia tonutia.</value>
   </data>
@@ -8955,8 +8961,8 @@ Tāuta SteamVR ināianei?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ngā hoko</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} i whakapaua</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Tapeke kua whakapaua</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Hoko</value>
@@ -10889,5 +10895,32 @@ Whakahohe i a RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Whakaahua ina pēhia</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Kahaoro aunoa o Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Ka huri i te kaha oro o Spotify ina hoihoi a Roblox, ā, ka whakahoki ina mārire te kēmu.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Ina hoihoi te kēmu</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Mā te whakapiki ka iti iho te puoro i ngā wā mārire, ā, kāore rawa e neke atu i te kaha oro i tautuhia e koe.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Whakahekea te puoro</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Whakapikia te puoro</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Huringa kaha oro</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ka urupare ngā uara teitei ki ngā oro kēmu ngāwari ake.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Tāutahia ngā taputapu PipeWire pw-dump, wpctl me pw-record hei whakamahi i tēnei.</value>
   </data>
 </root>

@@ -3275,7 +3275,7 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
     <value>Belata akụrụngwa mgbe Roblox na-elekwasịghị anya</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Onye nrụpụta Voidstrap</value>
+    <value>Nhọrọ sava Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Kwado</value>
@@ -7955,6 +7955,12 @@ kwe ya?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Ahịrị</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Gwakọta</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Megharịa</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit bụ ndọtị alfa maka Voidstrap, a ka na-arụkwa ọrụ na ya.</value>
   </data>
@@ -8950,8 +8956,8 @@ Wụnye SteamVR ugbu a?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Ịzụ {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · ejiri R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Ngụkọta ego e mefuru</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Ịzụ ahịa</value>
@@ -10259,10 +10265,10 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>Omume akaụntụ</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>Wepu na Voostrap</value>
+    <value>Wepu na Voidstrap</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>Nke a na-ehichapụ nbanye echekwara na Voostrap. Agbanweghị akaụntụ Roblox gị.</value>
+    <value>Nke a na-ehichapụ nbanye echekwara na Voidstrap. Agbanweghị akaụntụ Roblox gị.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>Azụmahịa</value>
@@ -10884,5 +10890,32 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Onyonyo mgbe apịrị</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Olu ụda Spotify na-akpaghị aka</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Na-agbanwe olu Spotify mgbe Roblox dara ụda ma weghachi ya mgbe egwuregwu dajụrụ.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Mgbe egwuregwu dara ụda</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ibuli na-eme ka egwu dị nwayọọ n'oge udo ma ọ naghị agafe olu ị họọrọ.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Wedata egwu</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Bulie egwu</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Mgbanwe olu</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Ụkpụrụ dị elu na-azaghachi ụda egwuregwu dị nwayọọ karị.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Wụnye ngwaọrụ PipeWire pw-dump, wpctl na pw-record iji jiri nke a.</value>
   </data>
 </root>

@@ -3458,7 +3458,7 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
     <value>Kurangi sumber daya saat Roblox tidak aktif</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Penjodoh Voidstrap</value>
+    <value>Pencari server Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Aktifkan</value>
@@ -3821,7 +3821,7 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
     <value>Menampilkan Discord RPC Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>RPC tali kekosongan</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Reset pabrik</value>
@@ -8267,6 +8267,12 @@ Izinkan?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Antrean</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Acak</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ulangi</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit adalah ekstensi alfa untuk Voidstrap dan masih terus dikembangkan.</value>
   </data>
@@ -9262,8 +9268,8 @@ Instal SteamVR sekarang?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} pembelian</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} dibelanjakan</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Total pengeluaran</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Pembelian</value>
@@ -11196,5 +11202,32 @@ Aktifkan RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Gambar saat ditekan</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Volume Spotify otomatis</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Mengubah volume Spotify saat Roblox menjadi keras dan mengembalikannya saat game mereda.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Saat game menjadi keras</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Naikkan membuat musik lebih pelan di saat tenang dan tidak pernah melebihi volume yang Anda atur.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Kecilkan musik</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Naikkan musik</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Perubahan volume</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Nilai lebih tinggi bereaksi terhadap suara game yang lebih pelan.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instal alat PipeWire pw-dump, wpctl, dan pw-record untuk menggunakan ini.</value>
   </data>
 </root>

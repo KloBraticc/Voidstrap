@@ -7960,6 +7960,12 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>క్యూ</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>షఫుల్</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>పునరావృతం</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit అనేది Voidstrap కోసం ఒక ఆల్ఫా ఎక్స్‌టెన్షన్, దానిపై ఇంకా పని జరుగుతోంది.</value>
   </data>
@@ -8955,8 +8961,8 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} కొనుగోళ్లు</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ఖర్చు చేయబడింది</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>మొత్తం ఖర్చు</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>కొనుగోలు</value>
@@ -10889,5 +10895,32 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>నొక్కినప్పుడు చిత్రం</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>ఆటోమేటిక్ Spotify వాల్యూమ్</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox శబ్దం పెరిగినప్పుడు Spotify వాల్యూమ్‌ను మారుస్తుంది, గేమ్ శాంతించినప్పుడు తిరిగి మునుపటిలా ఉంచుతుంది.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>గేమ్ శబ్దం పెరిగినప్పుడు</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>పెంచడం ప్రశాంత క్షణాల్లో సంగీతాన్ని తక్కువగా ఉంచుతుంది, మీరు సెట్ చేసిన వాల్యూమ్‌ను ఎప్పుడూ దాటదు.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>సంగీతం తగ్గించు</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>సంగీతం పెంచు</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>వాల్యూమ్ మార్పు</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ఎక్కువ విలువలు గేమ్‌లోని మెల్లని శబ్దాలకు కూడా స్పందిస్తాయి.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>దీన్ని ఉపయోగించడానికి PipeWire సాధనాలు pw-dump, wpctl మరియు pw-record ను ఇన్‌స్టాల్ చేయండి.</value>
   </data>
 </root>

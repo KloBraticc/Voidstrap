@@ -152,10 +152,12 @@ fn parse(lang: &str, chunk: &[String], body: &str) -> bool {
     }
     let mut any = false;
     for (i, src) in chunk.iter().enumerate() {
-        if let Some(v) = value(root.get(i)) {
-            put(key(lang, src), unmask(&v, src));
-            any = true;
-        }
+        let Some(v) = value(root.get(i)) else {
+            put(key(lang, src), src.clone());
+            continue;
+        };
+        put(key(lang, src), unmask(&v, src));
+        any = true;
     }
     any
 }
@@ -164,7 +166,6 @@ fn send(lang: &str, chunk: &[String]) -> i64 {
     let form = chunk.iter().map(|t| format!("q={}", crate::http::encode(&mask(t)))).collect::<Vec<_>>().join("&");
     let headers = [("Content-Type", "application/x-www-form-urlencoded; charset=utf-8"), ("User-Agent", USER_AGENT), ("Accept", "*/*")];
     let Some(r) = crate::http::request("POST", &format!("{ENDPOINT}{}", crate::http::encode(lang)), &headers, Some(form.as_bytes()), TIMEOUT_MS, MAX_BODY, true) else {
-        OFFLINE_UNTIL.store(java::now_ms() + OFFLINE_PAUSE_MS, Ordering::SeqCst);
         return -1;
     };
     if r.code == 429 || r.code / 100 == 5 {
@@ -191,10 +192,11 @@ fn request(lang: &str, chunk: &[String]) -> bool {
             return true;
         }
         if wait < 0 {
-            return false;
+            break;
         }
         std::thread::sleep(Duration::from_millis(wait as u64));
     }
+    OFFLINE_UNTIL.store(java::now_ms() + OFFLINE_PAUSE_MS, Ordering::SeqCst);
     false
 }
 

@@ -8266,6 +8266,12 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Опашка</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Разбъркване</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Повторение</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit е алфа разширение за Voidstrap и работата по него продължава.</value>
   </data>
@@ -9261,8 +9267,8 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} покупки</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · изхарчени R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Общо изхарчени</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Покупка</value>
@@ -11195,5 +11201,32 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Изображение при натискане</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Автоматична сила на звука на Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Променя силата на звука на Spotify, когато Roblox стане шумен, и я връща, когато играта утихне.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Когато играта стане шумна</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Усилването държи музиката по-тиха в спокойните моменти и никога не надвишава силата, която сте задали.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Намаляване на музиката</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Усилване на музиката</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Промяна на силата</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>По-високите стойности реагират на по-тихи звуци в играта.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Инсталирайте инструментите на PipeWire pw-dump, wpctl и pw-record, за да използвате това.</value>
   </data>
 </root>

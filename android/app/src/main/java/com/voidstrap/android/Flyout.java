@@ -108,12 +108,12 @@ final class Flyout {
 
         ScrollView surface = new ScrollView(c);
         surface.setMinimumWidth(dp(140));
-        surface.setPadding(0, dp(3), 0, dp(3));
+        surface.setPadding(0, dp(6), 0, dp(6));
         surface.setVerticalScrollBarEnabled(false);
         surface.setOverScrollMode(View.OVER_SCROLL_NEVER);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(Ui.attr(c, R.attr.vsMenu));
-        bg.setCornerRadius(dp(8));
+        bg.setCornerRadius(dp(16));
         surface.setBackground(bg);
         surface.setElevation(dp(6));
         surface.setClipToOutline(true);
@@ -288,7 +288,7 @@ final class Flyout {
 
         GradientDrawable hl = new GradientDrawable();
         hl.setColor(Ui.attr(c, com.google.android.material.R.attr.colorSecondary));
-        hl.setCornerRadius(dp(4));
+        hl.setCornerRadius(dp(10));
         hl.setAlpha(0);
         item.setBackground(hl);
 

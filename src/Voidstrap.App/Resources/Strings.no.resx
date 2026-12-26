@@ -7961,6 +7961,12 @@ Vil du tillate det?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Kø</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Tilfeldig rekkefølge</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Gjenta</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit er en alfautvidelse for Voidstrap, og det jobbes fortsatt med den.</value>
   </data>
@@ -8956,8 +8962,8 @@ Installer SteamVR nå?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} kjøp</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} brukt</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Totalt brukt</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Kjøp</value>
@@ -10890,5 +10896,32 @@ Aktivere RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Bilde ved trykk</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Automatisk Spotify-volum</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Endrer volumet i Spotify når Roblox blir høyt, og setter det tilbake når spillet roer seg.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Når spillet blir høyt</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Hev holder musikken lavere i rolige øyeblikk og går aldri over volumet du har valgt.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Senk musikken</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Hev musikken</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Volumendring</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Høyere verdier reagerer på svakere spillyder.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Installer PipeWire-verktøyene pw-dump, wpctl og pw-record for å bruke dette.</value>
   </data>
 </root>

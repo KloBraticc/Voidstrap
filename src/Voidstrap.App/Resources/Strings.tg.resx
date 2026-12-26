@@ -7960,6 +7960,12 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Навбат</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Омехта</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Такрор</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit васеъкунандаи алфа барои Voidstrap аст ва кор дар он ҳоло идома дорад.</value>
   </data>
@@ -8955,8 +8961,8 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} харид</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} сарф шуд</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Ҳамагӣ сарф шуд</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Харид</value>
@@ -10891,5 +10897,32 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Тасвир ҳангоми пахш</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Баландии худкори садои Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Вақте ки Roblox баланд мешавад, садои Spotify-ро тағйир медиҳад ва ҳангоми ором шудани бозӣ онро бармегардонад.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Вақте ки бозӣ баланд мешавад</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Баланд кардан дар лаҳзаҳои ором мусиқиро пасттар нигоҳ медорад ва ҳеҷ гоҳ аз садои таъинкардаи шумо намегузарад.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Паст кардани мусиқӣ</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Баланд кардани мусиқӣ</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Тағйири садо</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Қиматҳои баландтар ба садоҳои пасттари бозӣ низ вокуниш нишон медиҳанд.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Барои истифодаи ин абзорҳои PipeWire pw-dump, wpctl ва pw-record-ро насб кунед.</value>
   </data>
 </root>

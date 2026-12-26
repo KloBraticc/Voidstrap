@@ -7960,6 +7960,12 @@ Voidstrap لائبریری کے خلاف ہر فائل کو انسٹال کرن�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>قطار</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>شفل</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>دہرائیں</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit، Voidstrap کے لیے ایک الفا ایکسٹینشن ہے اور اس پر ابھی بھی کام جاری ہے۔</value>
   </data>
@@ -8955,8 +8961,8 @@ SteamVR ابھی انسٹال کریں؟</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} خریداریاں</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} خرچ ہوئے</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>کل خرچ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>خریداری</value>
@@ -10889,5 +10895,32 @@ RiShade فعال کریں؟</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>دبانے پر تصویر</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>خودکار Spotify والیوم</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>جب Roblox کی آواز تیز ہو تو Spotify کی آواز بدلتا ہے اور گیم پرسکون ہونے پر واپس کر دیتا ہے۔</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>جب گیم کی آواز تیز ہو</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>بڑھانے سے پرسکون لمحوں میں موسیقی دھیمی رہتی ہے اور آپ کی مقرر کردہ آواز سے کبھی اوپر نہیں جاتی۔</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>موسیقی کم کریں</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>موسیقی بڑھائیں</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>آواز میں تبدیلی</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>زیادہ قدریں گیم کی ہلکی آوازوں پر بھی ردعمل دیتی ہیں۔</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>اسے استعمال کرنے کے لیے PipeWire کے ٹولز pw-dump، wpctl اور pw-record انسٹال کریں۔</value>
   </data>
 </root>

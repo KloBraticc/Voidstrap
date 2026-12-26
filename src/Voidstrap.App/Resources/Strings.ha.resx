@@ -3275,7 +3275,7 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
     <value>Rage albarkatu lokacin da Roblox ba a mai da hankali ba</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Saukewa:Voidstrap</value>
+    <value>Zaɓin sabar Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Kunna</value>
@@ -7955,6 +7955,12 @@ Bada shi?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Jerin gaba</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Gauraya</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Maimaita</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit tsawaitawa ce ta alpha don Voidstrap kuma ana ci gaba da aiki a kanta.</value>
   </data>
@@ -8950,8 +8956,8 @@ Shigar SteamVR yanzu?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>Siyayya {0}</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · an kashe R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Jimillar kashewa</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Siyayya</value>
@@ -10259,10 +10265,10 @@ A kunna RiShade?</value>
     <value>Ayyukan asusu</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>Cire daga Voostrap</value>
+    <value>Cire daga Voidstrap</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>Wannan yana share ajiyar shiga daga Voostrap. Ba a canza asusun ku na Roblox ba.</value>
+    <value>Wannan yana share ajiyar shiga daga Voidstrap. Ba a canza asusun ku na Roblox ba.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>Ma'amaloli</value>
@@ -10884,5 +10890,32 @@ A kunna RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Hoto idan an danna</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Ƙarar Spotify ta atomatik</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Yana canza ƙarar Spotify idan Roblox ya yi ƙara kuma ya mayar da ita idan wasan ya lafa.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Idan wasan ya yi ƙara</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ƙarawa yana sa kiɗa ya yi ƙasa a lokutan natsuwa kuma ba ya taɓa wuce ƙarar da ka saita.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Rage kiɗa</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Ƙara kiɗa</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Canjin ƙara</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Manyan ƙima suna amsa sautunan wasa masu laushi.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Shigar da kayan aikin PipeWire pw-dump, wpctl da pw-record don amfani da wannan.</value>
   </data>
 </root>

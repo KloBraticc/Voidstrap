@@ -8267,6 +8267,12 @@ Allow it?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Queue</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Shuffle</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit is an alpha extension for Voidstrap and is still being worked on.</value>
   </data>
@@ -9265,8 +9271,8 @@ Install SteamVR now?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} purchases</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} spent</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Total spent</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Purchase</value>
@@ -11201,5 +11207,32 @@ Enable RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Pressed image</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Spotify ducking</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Changes the Spotify volume when Roblox gets loud and puts it back when the game calms down.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>When the game gets loud</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Raise keeps the music quieter in calm moments and never goes above the volume you set.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Lower the music</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Raise the music</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Volume change</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Higher values react to softer game sounds.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Install the PipeWire tools pw-dump, wpctl and pw-record to use this.</value>
   </data>
 </root>

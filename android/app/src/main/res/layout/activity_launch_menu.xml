@@ -28,15 +28,15 @@
             android:paddingBottom="16dp">
 
             <ImageView
-                android:layout_width="88dp"
-                android:layout_height="88dp"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/vs_logo" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="20dp"
                 android:accessibilityHeading="true"
                 android:text="@string/app_name"
                 android:textAppearance="@style/TextAppearance.Voidstrap.PageTitle"
@@ -47,18 +47,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textAppearance="@style/TextAppearance.Voidstrap.Tertiary" />
+                android:textAppearance="@style/TextAppearance.Voidstrap.RowSummary" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp">
-
-                <LinearLayout
-                    android:id="@+id/launch_rows"
-                    style="@style/Voidstrap.CardBody"
-                    android:padding="4dp" />
-            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </com.voidstrap.android.ScrollPane>
 
@@ -94,5 +84,13 @@
             android:minHeight="56dp"
             android:text="@string/launch_open"
             android:textSize="16sp" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/launch_links"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            app:chipSpacingHorizontal="8dp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

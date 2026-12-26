@@ -7961,6 +7961,12 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Дараалал</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Холих</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Давтах</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit нь Voidstrap-ын альфа өргөтгөл бөгөөд одоо ч хөгжүүлэлт нь үргэлжилж байна.</value>
   </data>
@@ -8956,8 +8962,8 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} худалдан авалт</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} зарцуулсан</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Нийт зарцуулсан</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Худалдан авалт</value>
@@ -10892,5 +10898,32 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Дарах үеийн зураг</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Spotify-ийн автомат дууны түвшин</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox чанга болоход Spotify-ийн дууг өөрчилж, тоглоом намдахад буцаана.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Тоглоом чанга болоход</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Нэмэх горим нь тайван үед хөгжмийг намуухан байлгаж, таны тохируулсан дуунаас хэзээ ч хэтрэхгүй.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Хөгжмийг багасгах</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Хөгжмийг нэмэх</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Дууны өөрчлөлт</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Өндөр утга нь тоглоомын намуухан дуунд ч хариу үзүүлнэ.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Үүнийг ашиглахын тулд PipeWire-ийн pw-dump, wpctl болон pw-record хэрэгслийг суулгана уу.</value>
   </data>
 </root>

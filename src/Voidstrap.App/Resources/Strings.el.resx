@@ -7960,6 +7960,12 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Ουρά</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Τυχαία αναπαραγωγή</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Επανάληψη</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Το Void Edit είναι μια επέκταση άλφα για το Voidstrap και βρίσκεται ακόμη υπό ανάπτυξη.</value>
   </data>
@@ -8955,8 +8961,8 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} αγορές</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · δαπανήθηκαν R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Σύνολο δαπανών</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Αγορά</value>
@@ -10889,5 +10895,32 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Εικόνα στο πάτημα</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Αυτόματη ένταση Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Αλλάζει την ένταση του Spotify όταν το Roblox δυναμώνει και την επαναφέρει όταν το παιχνίδι ηρεμεί.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Όταν το παιχνίδι δυναμώνει</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Η αύξηση κρατά τη μουσική πιο χαμηλά στις ήρεμες στιγμές και δεν ξεπερνά ποτέ την ένταση που ορίσατε.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Χαμήλωμα μουσικής</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Δυνάμωμα μουσικής</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Αλλαγή έντασης</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Οι υψηλότερες τιμές αντιδρούν σε πιο σιγανούς ήχους του παιχνιδιού.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Εγκαταστήστε τα εργαλεία PipeWire pw-dump, wpctl και pw-record για να το χρησιμοποιήσετε.</value>
   </data>
 </root>

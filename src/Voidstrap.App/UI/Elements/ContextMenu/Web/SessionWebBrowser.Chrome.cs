@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,6 +20,8 @@ using FontFamily = System.Windows.Media.FontFamily;
 // keyboard shortcuts, the loading line, the link status pill, toasts and the new tab page
 public partial class SessionWebBrowser
 {
+    private static readonly IntPtr MessageOnlyParent = new(-3);
+
     private static readonly double[] ZoomSteps = { 0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5 };
 
     private static readonly (string Name, string Url)[] StarterSites =
@@ -182,8 +183,9 @@ public partial class SessionWebBrowser
         ScheduleSave();
     }
 
-    private void SetPageFullscreen(bool fullscreen)
+    private void RefreshFullscreen()
     {
+        bool fullscreen = _tabs.Any(tab => tab.IsShown && tab.IsFullscreen);
         if (_pageFullscreen == fullscreen)
             return;
         _pageFullscreen = fullscreen;
@@ -469,7 +471,7 @@ public partial class SessionWebBrowser
         bool loading = tab?.IsLoading == true;
         ReloadGlyph.Text = loading ? "\uE711" : "\uE72C";
         ReloadButton.ToolTip = loading ? "Stop loading" : "Reload (F5)";
-        ReloadButton.IsEnabled = core != null;
+        ReloadButton.IsEnabled = core != null || tab is { IsNewTab: false, View: null };
         CopyLinkButton.Visibility = tab is { IsNewTab: false } ? Visibility.Visible : Visibility.Collapsed;
         SplitButton.Foreground = IsSplitShown
             ? TryFindResource("SystemAccentColorPrimaryBrush") as Brush
@@ -553,7 +555,9 @@ public partial class SessionWebBrowser
     private void Reload() =>
         Fenced(() =>
         {
-            if (_active?.IsLoading == true)
+            if (_active is { IsNewTab: false, View: null } tab)
+                _ = CreateViewAsync(tab);
+            else if (_active?.IsLoading == true)
                 _active.Core?.Stop();
             else
                 _active?.Core?.Reload();
@@ -588,14 +592,7 @@ public partial class SessionWebBrowser
     {
         if (tab.IsNewTab)
             return;
-        try
-        {
-            Process.Start(new ProcessStartInfo(tab.Core?.Source is { Length: > 0 } source ? source : tab.Url) { UseShellExecute = true });
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine(LogIdent, "The page could not be opened in the browser: " + ex.Message);
-        }
+        Fenced(() => Utilities.OpenWebLink(tab.Core?.Source is { Length: > 0 } source ? source : tab.Url));
     }
 
     private void Navigate(string url)
@@ -638,6 +635,7 @@ public partial class SessionWebBrowser
         if (tab.View == null || tab.Host.Length == 0 || tab.IsNewTab)
             return;
         double zoom = Math.Round(tab.View.ZoomFactor, 2);
+        tab.View.ZoomFactor = zoom;
         if (Math.Abs(zoom - 1) < 0.001)
             Settings.Zoom.Remove(tab.Host);
         else
@@ -657,7 +655,7 @@ public partial class SessionWebBrowser
 
     private void Zoom(int direction)
     {
-        if (_active?.View is not { } view)
+        if (_active is not { View: { } view } tab)
             return;
         double current = view.ZoomFactor;
         double next =
@@ -665,6 +663,7 @@ public partial class SessionWebBrowser
             : direction > 0 ? ZoomSteps.FirstOrDefault(step => step > current + 0.001, ZoomSteps[^1])
             : ZoomSteps.LastOrDefault(step => step < current - 0.001, ZoomSteps[0]);
         view.ZoomFactor = next;
+        OnZoomChanged(tab);
     }
 
     private void ZoomReset_Click(object sender, RoutedEventArgs e) => Zoom(0);
@@ -1005,6 +1004,8 @@ public partial class SessionWebBrowser
             CoreWebView2? core = _tabs.Select(tab => tab.Core).FirstOrDefault(found => found != null);
             if (core != null)
                 await core.Profile.ClearBrowsingDataAsync(kinds);
+            else if (_environment != null)
+                await ClearClosedDataAsync(_environment, kinds);
             ShowToast("\uE74D", done);
             RefreshNewTabPage();
             ScheduleSave();
@@ -1012,6 +1013,19 @@ public partial class SessionWebBrowser
         catch (Exception ex)
         {
             App.Logger?.WriteLine(LogIdent, "Browsing data could not be cleared: " + ex.Message);
+        }
+    }
+
+    private static async Task ClearClosedDataAsync(CoreWebView2Environment environment, CoreWebView2BrowsingDataKinds kinds)
+    {
+        CoreWebView2Controller hidden = await environment.CreateCoreWebView2ControllerAsync(MessageOnlyParent);
+        try
+        {
+            await hidden.CoreWebView2.Profile.ClearBrowsingDataAsync(kinds);
+        }
+        finally
+        {
+            hidden.Close();
         }
     }
 
@@ -1027,6 +1041,8 @@ public partial class SessionWebBrowser
         int index = _active == null ? -1 : _tabs.IndexOf(_active);
         bool inAddress = AddressBox.IsKeyboardFocused || TabSearchBox.IsKeyboardFocused || FindBox.IsKeyboardFocused;
 
+        if (control && alt)
+            return;
         if (key == Key.F11)
             ToggleZen();
         else if (key == Key.F6 || (alt && !control && key == Key.D) || (control && !shift && key == Key.L))
@@ -1070,11 +1086,11 @@ public partial class SessionWebBrowser
             if (wanted >= 0 && wanted < _tabs.Count)
                 SwitchTo(_tabs[wanted]);
         }
-        else if (inAddress && key is Key.OemPlus or Key.Add)
+        else if (key is Key.OemPlus or Key.Add)
             Zoom(1);
-        else if (inAddress && key is Key.OemMinus or Key.Subtract)
+        else if (key is Key.OemMinus or Key.Subtract)
             Zoom(-1);
-        else if (inAddress && key is Key.D0 or Key.NumPad0)
+        else if (key is Key.D0 or Key.NumPad0)
             Zoom(0);
         else
             return;

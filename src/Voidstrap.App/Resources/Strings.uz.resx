@@ -7960,6 +7960,12 @@ Ruxsat berasizmi?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Navbat</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Aralashtirish</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Takrorlash</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit Voidstrap uchun alfa kengaytmasi boʻlib, ustida hali ham ish olib borilmoqda.</value>
   </data>
@@ -8955,8 +8961,8 @@ SteamVR hozir o'rnatilsinmi?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ta xarid</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} sarflandi</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Jami sarflandi</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Xarid</value>
@@ -10891,5 +10897,32 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Bosilgandagi rasm</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Spotify avtomatik tovush balandligi</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox ovozi balandlashganda Spotify ovozini o‘zgartiradi va o‘yin tinchlanganda uni qaytaradi.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>O‘yin ovozi balandlashganda</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Ko‘tarish sokin paytlarda musiqani pastroq ushlaydi va siz belgilagan ovozdan hech qachon oshmaydi.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Musiqani pasaytirish</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Musiqani ko‘tarish</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Ovoz o‘zgarishi</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Yuqori qiymatlar o‘yinning pastroq tovushlariga ham javob beradi.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Bundan foydalanish uchun PipeWire vositalari pw-dump, wpctl va pw-record ni o‘rnating.</value>
   </data>
 </root>

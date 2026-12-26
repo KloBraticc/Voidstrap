@@ -123,6 +123,8 @@ public partial class App : Application
 
     public const string RobloxStudioAppName = "RobloxStudioBeta";
 
+    internal const string SpotifyAppName = "Spotify";
+
     public const string RobloxCrashHandlerAppName = "RobloxCrashHandler";
 
     public const string RobloxPlayerExeName = "RobloxPlayerBeta.exe";
@@ -1139,20 +1141,6 @@ public partial class App : Application
         }
         LogResolvedPaths();
 
-        if (
-            Paths.LegacyLayoutReset
-            && !headlessLaunch
-            && !LaunchSettings.QuietFlag.Active
-            && !LaunchSettings.UninstallFlag.Active
-            && !LaunchSettings.WatcherFlag.Active
-        )
-        {
-            Logger.WriteLine("App::OnStartup", "The previous install was cleared, running first time setup");
-            TryStartup("Telemetry block cleanup", ClearLeftoverTelemetryBlock);
-            LaunchHandler.LaunchInstaller();
-            return;
-        }
-
         Paths.EnsureDirectories();
 
         if (!portableLayout)
@@ -1586,18 +1574,6 @@ public partial class App : Application
             Logger.WriteException("App::EnsureInstalledExecutable", ex);
             LaunchHandler.LaunchInstaller();
             return false;
-        }
-    }
-
-    private static void ClearLeftoverTelemetryBlock()
-    {
-        if (!Voidstrap.Integrations.TelemetryBlockCleanup.IsApplied())
-        {
-            return;
-        }
-        if (Voidstrap.Integrations.TelemetryBlockCleanup.Remove())
-        {
-            Logger.WriteLine("App::OnStartup", "Cleared the hosts telemetry block left over from the previous install");
         }
     }
 
@@ -2506,6 +2482,7 @@ public partial class App : Application
         TryShutdown(Voidstrap.Integrations.RobloxAudioRouting.Shutdown);
         TryShutdown(Voidstrap.Integrations.HeadsetAudio.Shutdown);
         TryShutdown(Voidstrap.Integrations.AudioDucker.Shutdown);
+        TryShutdown(Voidstrap.Integrations.MusicDucking.MusicDucker.Shutdown);
         TryShutdown(Voidstrap.KeyRouting.SnapTapHook.Shutdown);
         TryShutdown(Voidstrap.Integrations.Rojo.RojoManager.Shutdown);
         TryShutdown(Voidstrap.Integrations.Studio.StudioIntegration.Shutdown);

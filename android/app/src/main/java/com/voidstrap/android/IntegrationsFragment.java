@@ -22,7 +22,6 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.checkbox.MaterialCheckBox;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.shape.ShapeAppearanceModel;
@@ -103,7 +102,7 @@ public final class IntegrationsFragment extends Page {
         LinearLayout logsRow = SettingRows.row(activity, getString(R.string.integrations_player_logs), getString(R.string.integrations_player_logs_body), logs);
         logs.setOnCheckedChangeListener((b, on) -> Integrations.setPlayerLogs(store, on));
         clickable(logsRow, logs, tracking);
-        LinearLayout logRow = SettingRows.row(activity, getString(R.string.integrations_log), getString(R.string.integrations_log_body), chevron(c));
+        LinearLayout logRow = SettingRows.row(activity, getString(R.string.integrations_log), getString(R.string.integrations_log_body), SettingRows.chevron(c));
         logRow.setOnClickListener(x -> showLog());
 
         LinearLayout discord = SettingRows.section(root, getString(R.string.integrations_discord));
@@ -176,14 +175,6 @@ public final class IntegrationsFragment extends Page {
         row.setEnabled(enabled);
         row.setClickable(enabled);
         row.setAlpha(enabled ? 1f : 0.5f);
-    }
-
-    private ImageView chevron(Context c) {
-        ImageView v = new ImageView(c);
-        v.setImageResource(R.drawable.ic_chevron_right);
-        v.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.attr(c, android.R.attr.textColorSecondary)));
-        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        return v;
     }
 
     private void text(LinearLayout parent, int title, int summary, String key, boolean enabled, boolean url) {
@@ -266,7 +257,7 @@ public final class IntegrationsFragment extends Page {
         line.addView(art, new LinearLayout.LayoutParams(size + Ui.dp(c, 6), size + Ui.dp(c, 6)));
         LinearLayout texts = new LinearLayout(c);
         texts.setOrientation(LinearLayout.VERTICAL);
-        texts.setPadding(Ui.dp(c, 12), 0, 0, 0);
+        texts.setPaddingRelative(Ui.dp(c, 12), 0, 0, 0);
         TextView app = new TextView(c);
         app.setTextAppearance(R.style.TextAppearance_Voidstrap_CardTitle);
         app.setText(R.string.integrations_preview_app);

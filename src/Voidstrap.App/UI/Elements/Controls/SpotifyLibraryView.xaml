@@ -8,8 +8,11 @@
     </Grid.RowDefinitions>
     <ui:TextBox x:Name="SearchBox" Grid.Row="0" Margin="0,0,0,10" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_AppCode_Search}" KeyDown="SearchBox_KeyDown" TextChanged="SearchBox_TextChanged" />
     <ProgressBar x:Name="Loading" Grid.Row="0" Height="2" VerticalAlignment="Bottom" IsIndeterminate="True" Visibility="Collapsed" />
-    <ui:DynamicScrollViewer x:Name="LibraryScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
-      <StackPanel>
+    <Grid x:Name="ListArea" Grid.Row="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
       <Grid x:Name="OpenHeader" Margin="0,0,6,8" Visibility="Collapsed">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -20,7 +23,19 @@
         <TextBlock x:Name="OpenTitle" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
         <ui:Button x:Name="PlayAllButton" Grid.Column="2" Width="34" Height="34" Padding="0" Appearance="Primary" Icon="Play24" Click="PlayAll_Click" />
       </Grid>
-      <ItemsControl x:Name="ItemsList" Focusable="False">
+      <ItemsControl x:Name="ItemsList" Grid.Row="1" Focusable="False" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Standard" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLengthUnit="Pixel" VirtualizingPanel.CacheLength="260">
+        <ItemsControl.Template>
+          <ControlTemplate TargetType="{x:Type ItemsControl}">
+            <ui:DynamicScrollViewer x:Name="ListScroll" CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <ItemsPresenter />
+            </ui:DynamicScrollViewer>
+          </ControlTemplate>
+        </ItemsControl.Template>
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <VirtualizingStackPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
           <DataTemplate>
             <ui:Button Margin="0,0,6,6" Padding="8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Appearance="Secondary" Tag="{Binding}" Click="Item_Click">
@@ -29,8 +44,118 @@
                   <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Width="44" Height="44" util:RoundedClip.Radius="6" Background="{DynamicResource ControlFillColorDefaultBrush}">
-                  <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                <Border Width="44" Height="44" util:RoundedClip.Radius="6" ClipToBounds="True" Background="{DynamicResource ControlFillColorDefaultBrush}">
+                  <Grid>
+                    <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Image, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                    <Border Background="#99000000" IsHitTestVisible="False">
+                      <Border.Style>
+                        <Style TargetType="Border">
+                          <Setter Property="Visibility" Value="Collapsed" />
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                              <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </Border.Style>
+                      <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <StackPanel Height="18" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                              <Setter Property="Visibility" Value="Collapsed" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                  <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </StackPanel.Style>
+                          <Rectangle x:Name="NowPlayingWaveBar0" Width="3" Height="8" Margin="1,0" VerticalAlignment="Center" RadiusX="1.5" RadiusY="1.5" Fill="White">
+                            <Rectangle.Style>
+                              <Style TargetType="Rectangle">
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                      <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                          <DoubleAnimation Storyboard.TargetProperty="Height" From="6" To="16" Duration="0:0:0.32" AutoReverse="True" Timeline.DesiredFrameRate="20" />
+                                        </Storyboard>
+                                      </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </Rectangle.Style>
+                          </Rectangle>
+                          <Rectangle x:Name="NowPlayingWaveBar1" Width="3" Height="12" Margin="1,0" VerticalAlignment="Center" RadiusX="1.5" RadiusY="1.5" Fill="White">
+                            <Rectangle.Style>
+                              <Style TargetType="Rectangle">
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                      <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                          <DoubleAnimation Storyboard.TargetProperty="Height" From="10" To="17" Duration="0:0:0.43" AutoReverse="True" Timeline.DesiredFrameRate="20" />
+                                        </Storyboard>
+                                      </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </Rectangle.Style>
+                          </Rectangle>
+                          <Rectangle x:Name="NowPlayingWaveBar2" Width="3" Height="10" Margin="1,0" VerticalAlignment="Center" RadiusX="1.5" RadiusY="1.5" Fill="White">
+                            <Rectangle.Style>
+                              <Style TargetType="Rectangle">
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                      <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                          <DoubleAnimation Storyboard.TargetProperty="Height" From="7" To="14" Duration="0:0:0.37" AutoReverse="True" Timeline.DesiredFrameRate="20" />
+                                        </Storyboard>
+                                      </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </Rectangle.Style>
+                          </Rectangle>
+                          <Rectangle x:Name="NowPlayingWaveBar3" Width="3" Height="7" Margin="1,0" VerticalAlignment="Center" RadiusX="1.5" RadiusY="1.5" Fill="White">
+                            <Rectangle.Style>
+                              <Style TargetType="Rectangle">
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                      <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                          <DoubleAnimation Storyboard.TargetProperty="Height" From="4" To="11" Duration="0:0:0.29" AutoReverse="True" Timeline.DesiredFrameRate="20" />
+                                        </Storyboard>
+                                      </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </Rectangle.Style>
+                          </Rectangle>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                              <Setter Property="Visibility" Value="Collapsed" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPlaying}" Value="False">
+                                  <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </StackPanel.Style>
+                          <Rectangle Width="4" Height="16" Margin="0,0,4,0" RadiusX="1.5" RadiusY="1.5" Fill="White" />
+                          <Rectangle Width="4" Height="16" RadiusX="1.5" RadiusY="1.5" Fill="White" />
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </Grid>
                 </Border>
                 <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                   <TextBlock FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
@@ -41,8 +166,8 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      </StackPanel>
-    </ui:DynamicScrollViewer>
+      <TextBlock x:Name="EmptyText" Grid.Row="1" Margin="0,24,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="13" Text="{resources:Loc Ui_Main_NoResults}" Visibility="Collapsed" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Grid>
     <Border x:Name="PlayerCard" Grid.Row="2" Margin="0,10,0,0" Padding="10" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
       <Grid>
         <Grid.ColumnDefinitions>
@@ -72,7 +197,7 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <TextBlock x:Name="PositionText" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          <Slider x:Name="SeekSlider" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="SeekSlider_MouseUp" />
+          <Slider x:Name="SeekSlider" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="SeekSlider_MouseUp" KeyUp="SeekSlider_KeyUp" />
           <TextBlock x:Name="DurationText" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         </Grid>
         <Grid Grid.Row="2" Grid.ColumnSpan="3" Margin="0,4,0,0">
@@ -83,18 +208,18 @@
             <ColumnDefinition Width="110" />
           </Grid.ColumnDefinitions>
           <StackPanel Orientation="Horizontal">
-            <ui:Button x:Name="ShuffleButton" Width="34" Height="30" Padding="0" Margin="0,0,4,0" Appearance="Transparent" Icon="ArrowShuffle24" Click="Shuffle_Click" />
-            <ui:Button x:Name="RepeatButton" Width="34" Height="30" Padding="0" Margin="0,0,4,0" Appearance="Transparent" Icon="ArrowRepeatAll24" Tag="control-button-repeat" Click="Control_Click" />
-            <ui:Button x:Name="LikeButton" Width="34" Height="30" Padding="0" Margin="0,0,4,0" Appearance="Transparent" Icon="Heart24" Click="Like_Click" />
-            <ui:Button Width="34" Height="30" Padding="0" Appearance="Transparent" Icon="TextBulletListLtr24" Click="Queue_Click" />
+            <ui:Button x:Name="ShuffleButton" Width="34" Height="30" Padding="0" Margin="0,0,4,0" Appearance="Transparent" Icon="ArrowShuffle24" ToolTip="{resources:Loc Ui_Spotify_Shuffle}" ToolTipService.ShowOnDisabled="True" Click="Shuffle_Click" />
+            <ui:Button x:Name="RepeatButton" Width="34" Height="30" Padding="0" Margin="0,0,4,0" Appearance="Transparent" Icon="ArrowRepeatAll24" Tag="control-button-repeat" ToolTip="{resources:Loc Ui_Spotify_Repeat}" ToolTipService.ShowOnDisabled="True" Click="Control_Click" />
+            <ui:Button x:Name="LikeButton" Width="34" Height="30" Padding="0" Margin="0,0,4,0" Appearance="Transparent" Icon="Heart24" ToolTip="{resources:Loc Library_Vote_Like}" ToolTipService.ShowOnDisabled="True" Click="Like_Click" />
+            <ui:Button Width="34" Height="30" Padding="0" Appearance="Transparent" Icon="TextBulletListLtr24" ToolTip="{resources:Loc Ui_Spotify_Queue}" ToolTipService.ShowOnDisabled="True" Click="Queue_Click" />
           </StackPanel>
-          <ui:SymbolIcon Grid.Column="2" Margin="0,0,6,0" VerticalAlignment="Center" FontSize="16" Symbol="Speaker224" />
-          <Slider x:Name="VolumeSlider" Grid.Column="3" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="VolumeSlider_MouseUp" />
+          <ui:SymbolIcon Grid.Column="2" Margin="0,0,6,0" VerticalAlignment="Center" FontSize="16" Symbol="Speaker224" ToolTip="{resources:Loc Ui_Mods_Volume}" />
+          <Slider x:Name="VolumeSlider" Grid.Column="3" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="VolumeSlider_MouseUp" KeyUp="VolumeSlider_KeyUp" ToolTip="{resources:Loc Ui_Mods_Volume}" ToolTipService.ShowOnDisabled="True" />
         </Grid>
         <StackPanel Grid.Column="2" Orientation="Horizontal">
-          <ui:Button x:Name="PreviousButton" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Previous24" Tag="control-button-skip-back" Click="Control_Click" />
-          <ui:Button x:Name="PlayPause" Width="38" Height="38" Padding="0" Margin="4,0" Appearance="Primary" Icon="Play24" Tag="control-button-playpause" Click="Control_Click" />
-          <ui:Button x:Name="NextButton" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Next24" Tag="control-button-skip-forward" Click="Control_Click" />
+          <ui:Button x:Name="PreviousButton" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Previous24" Tag="control-button-skip-back" ToolTip="{resources:Loc Ui_Island_Previous}" ToolTipService.ShowOnDisabled="True" Click="Control_Click" />
+          <ui:Button x:Name="PlayPause" Width="38" Height="38" Padding="0" Margin="4,0" Appearance="Primary" Icon="Play24" Tag="control-button-playpause" ToolTip="{resources:Loc Ui_Island_PlayPause}" ToolTipService.ShowOnDisabled="True" Click="Control_Click" />
+          <ui:Button x:Name="NextButton" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Next24" Tag="control-button-skip-forward" ToolTip="{resources:Loc Ui_Island_Next}" ToolTipService.ShowOnDisabled="True" Click="Control_Click" />
         </StackPanel>
       </Grid>
     </Border>

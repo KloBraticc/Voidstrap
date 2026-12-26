@@ -2642,7 +2642,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         CopyManagedModIdCommand = new RelayCommand<ManagedModItem>(CopyManagedModId);
         ViewModPackCommand = new AsyncRelayCommand<ManagedModItem>(ViewModPackAsync);
         ChooseSkyboxImagesCommand = new AsyncRelayCommand(ChooseSkyboxImagesAsync);
-        System.ComponentModel.PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnSkyboxLanguageChanged, string.Empty);
+        System.ComponentModel.PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
         RefreshGoogleFontsCommand = new AsyncRelayCommand(() => LoadGoogleFontsAsync(true));
         ApplyGoogleFontCommand = new AsyncRelayCommand(ApplyGoogleFontAsync);
         ChooseLocalFontCommand = new AsyncRelayCommand(ChooseLocalFontAsync);

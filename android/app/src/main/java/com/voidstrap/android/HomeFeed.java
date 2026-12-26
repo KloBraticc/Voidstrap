@@ -8,13 +8,11 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 
 public final class HomeFeed {
     public static final String NEWS_PAGE = "https://devforum.roblox.com/c/updates/announcements/36";
-    private static final int MAX_GAMES = 9;
 
     private HomeFeed() {
     }
@@ -48,26 +46,23 @@ public final class HomeFeed {
         }
     }
 
-    public static final class GameCard {
-        public long placeId;
-        public long universeId;
-        public String name;
-        public String creator;
-        public String thumbnail;
-        public String likes = "?";
-        public String players = "?";
-        public long launched;
+    static final class Charts {
+        LibraryData.Game featured;
+        final List<LibraryData.Game> games = new ArrayList<>();
     }
 
-    public static List<News> allNews(Context c) throws IOException {
-        return news(c, 0);
+    static Charts charts(Context c, long[] played, int limit) throws IOException {
+        JSONArray skip = new JSONArray();
+        for (long id : played) skip.put(id);
+        JSONObject o = Core.run("feed.charts", Core.feed(c, "played", skip, "limit", limit));
+        Charts charts = new Charts();
+        JSONObject featured = o.optJSONObject("featured");
+        if (featured != null) charts.featured = LibraryData.Game.from(featured);
+        for (JSONObject g : Core.objects(o.opt("games"))) charts.games.add(LibraryData.Game.from(g));
+        return charts;
     }
 
-    public static List<News> latestNews(Context c, int count) throws IOException {
-        return news(c, count);
-    }
-
-    private static List<News> news(Context c, int latest) throws IOException {
+    static List<News> news(Context c, int latest) throws IOException {
         List<News> out = new ArrayList<>();
         for (JSONObject o : Core.objects(Core.value("feed.news", Core.feed(c, "latest", latest)))) {
             News n = new News();
@@ -119,41 +114,6 @@ public final class HomeFeed {
 
     public static String price(Item it) {
         return it.price <= 0 ? null : "R$ " + NumberFormat.getIntegerInstance(Locale.getDefault()).format(it.price);
-    }
-
-    public static List<GameCard> base(List<Store.Launch> history) {
-        LinkedHashMap<Long, GameCard> cards = new LinkedHashMap<>();
-        for (Store.Launch l : history) {
-            if (l.placeId <= 0 || cards.containsKey(l.placeId) || cards.size() >= MAX_GAMES) continue;
-            if (!LibraryData.played(l)) continue;
-            GameCard g = new GameCard();
-            g.placeId = l.placeId;
-            g.name = l.name == null || l.name.isEmpty() ? String.valueOf(l.placeId) : l.name;
-            g.creator = "";
-            g.launched = l.time;
-            cards.put(l.placeId, g);
-        }
-        return new ArrayList<>(cards.values());
-    }
-
-    public static List<GameCard> enrich(Context c, List<GameCard> cards) {
-        JSONArray in = new JSONArray();
-        for (GameCard g : cards) in.put(Core.args("placeId", g.placeId, "universeId", g.universeId, "name", g.name, "creator", g.creator));
-        try {
-            List<JSONObject> out = Core.objects(Core.value("feed.cards", Core.feed(c, "cards", in)));
-            for (int i = 0; i < cards.size() && i < out.size(); i++) {
-                GameCard g = cards.get(i);
-                JSONObject o = out.get(i);
-                g.universeId = o.optLong("universeId");
-                g.name = o.optString("name", g.name);
-                g.creator = o.optString("creator", g.creator);
-                g.players = o.optString("players", g.players);
-                g.likes = o.optString("likes", g.likes);
-                g.thumbnail = o.optString("thumbnail", g.thumbnail);
-            }
-        } catch (IOException ignored) {
-        }
-        return cards;
     }
 
     static String count(long n) {

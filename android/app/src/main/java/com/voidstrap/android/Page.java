@@ -1,8 +1,10 @@
 package com.voidstrap.android;
 
 import android.content.Context;
+import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
@@ -41,6 +43,34 @@ public abstract class Page extends Fragment {
 
     private void refreshIfShown() {
         if (getView() != null && !isHidden()) refresh();
+    }
+
+    @Nullable
+    protected CharSequence title() {
+        return null;
+    }
+
+    protected boolean back() {
+        return false;
+    }
+
+    protected void home() {
+        while (back()) continue;
+        ((MainActivity) host()).pageChanged();
+        View v = getView();
+        if (v == null) return;
+        ScrollPane scroll = ScrollPane.shown(v);
+        if (scroll != null) scroll.smoothScrollTo(0, 0);
+    }
+
+    protected void open(int section) {
+    }
+
+    final void reveal(int section, @Nullable String row) {
+        if (section >= 0) open(section);
+        ((MainActivity) host()).pageChanged();
+        View v = getView();
+        if (row != null && v != null) Reveal.row(v, row);
     }
 
     protected AppCompatActivity host() {

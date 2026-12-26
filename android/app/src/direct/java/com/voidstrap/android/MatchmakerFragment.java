@@ -19,7 +19,6 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.slider.Slider;
 import com.google.android.material.textfield.TextInputLayout;
@@ -44,6 +43,7 @@ public final class MatchmakerFragment extends Page {
     private RobloxLogin.Source login = RobloxLogin.Source.NONE;
     private boolean loading;
     private boolean loaded;
+    private boolean advancedShown;
     private String shape = "";
 
     public MatchmakerFragment() {
@@ -159,23 +159,6 @@ public final class MatchmakerFragment extends Page {
         Context c = requireContext();
         boolean on = Matchmaker.enabled(store);
 
-        LinearLayout account = SettingRows.section(root, getString(R.string.matchmaker_login));
-        MaterialButton action = new MaterialButton(c, null, com.google.android.material.R.attr.materialButtonTonalStyle);
-        boolean signedInHere = login == RobloxLogin.Source.VOIDSTRAP;
-        action.setText(signedInHere ? R.string.matchmaker_sign_out : R.string.matchmaker_sign_in);
-        action.setOnClickListener(x -> {
-            if (signedInHere) {
-                RobloxLogin.signOut();
-                Notify.say(host(), Notify.GENERAL, R.string.matchmaker_signed_out);
-                load();
-            } else {
-                startActivity(new Intent(c, SignInActivity.class));
-            }
-        });
-        int summary = login == RobloxLogin.Source.VOIDSTRAP ? R.string.matchmaker_login_voidstrap : R.string.matchmaker_login_none;
-        SettingRows.row(account, getString(R.string.matchmaker_login), getString(summary), action);
-        caption(account, getString(R.string.matchmaker_login_note));
-
         LinearLayout main = SettingRows.section(root, getString(R.string.matchmaker_section));
         MaterialSwitch enable = new MaterialSwitch(c);
         enable.setChecked(on);
@@ -200,18 +183,40 @@ public final class MatchmakerFragment extends Page {
             }
         }
 
+        LinearLayout account = SettingRows.section(root, getString(R.string.matchmaker_login));
+        MaterialButton action = new MaterialButton(c, null, com.google.android.material.R.attr.materialButtonTonalStyle);
+        boolean signedInHere = login == RobloxLogin.Source.VOIDSTRAP;
+        action.setText(signedInHere ? R.string.matchmaker_sign_out : R.string.matchmaker_sign_in);
+        action.setOnClickListener(x -> {
+            if (signedInHere) {
+                RobloxLogin.signOut();
+                Notify.say(host(), Notify.GENERAL, R.string.matchmaker_signed_out);
+                load();
+            } else {
+                startActivity(new Intent(c, SignInActivity.class));
+            }
+        });
+        int summary = login == RobloxLogin.Source.VOIDSTRAP ? R.string.matchmaker_login_voidstrap : R.string.matchmaker_login_none;
+        SettingRows.row(account, getString(R.string.matchmaker_login), getString(summary), action);
+        caption(account, getString(R.string.matchmaker_login_note));
+
         LinearLayout lists = SettingRows.section(root, getString(R.string.matchmaker_lists));
         int blocked = 0;
         Set<String> blockedKeys = Matchmaker.blocked(store);
         for (Matchmaker.Datacenter dc : datacenters) if (blockedKeys.contains(dc.key())) blocked++;
         String dcSummary = datacenters.isEmpty() ? getString(R.string.matchmaker_datacenters_none) : blocked == 0 ? getResources().getQuantityString(R.plurals.matchmaker_datacenters_all, datacenters.size(), datacenters.size()) : getResources().getQuantityString(R.plurals.matchmaker_datacenters_some, datacenters.size(), datacenters.size(), blocked);
-        SettingRows.row(lists, getString(R.string.matchmaker_datacenters), dcSummary, chevron(c)).setOnClickListener(x -> showDatacenters());
+        SettingRows.row(lists, getString(R.string.matchmaker_datacenters), dcSummary, SettingRows.chevron(c)).setOnClickListener(x -> showDatacenters());
         Set<Long> skipped = Matchmaker.excluded(store);
         String skipSummary = skipped.isEmpty() ? getString(R.string.matchmaker_skipped_none) : skipped.size() == 1 ? getString(R.string.matchmaker_skipped_one) : getResources().getQuantityString(R.plurals.matchmaker_skipped_many, skipped.size(), skipped.size());
-        SettingRows.row(lists, getString(R.string.matchmaker_skipped), skipSummary, chevron(c)).setOnClickListener(x -> showSkipped());
+        SettingRows.row(lists, getString(R.string.matchmaker_skipped), skipSummary, SettingRows.chevron(c)).setOnClickListener(x -> showSkipped());
 
         LinearLayout advanced = SettingRows.section(root, getString(R.string.matchmaker_advanced));
-        caption(advanced, getString(R.string.matchmaker_advanced_body));
+        SettingRows.row(advanced, getString(advancedShown ? R.string.matchmaker_advanced_hide : R.string.matchmaker_advanced_show), getString(R.string.matchmaker_advanced_body), SettingRows.chevron(c)).setOnClickListener(x -> {
+            advancedShown = !advancedShown;
+            build();
+            LiveTranslator.translateTree(root);
+        });
+        if (!advancedShown) return;
         boolean auto = !"0".equals(store.setting(Matchmaker.AUTO, "1"));
         int count = Matchmaker.candidateCount(store);
         int speed = count <= 16 ? R.string.matchmaker_depth_fastest : count <= 32 ? R.string.matchmaker_depth_balanced : R.string.matchmaker_depth_thorough;
@@ -271,14 +276,6 @@ public final class MatchmakerFragment extends Page {
         t.setText(text);
         t.setPadding(Ui.dp(c, 16), Ui.dp(c, 4), Ui.dp(c, 16), Ui.dp(c, 8));
         parent.addView(t);
-    }
-
-    private View chevron(Context c) {
-        android.widget.ImageView v = new android.widget.ImageView(c);
-        v.setImageResource(R.drawable.ic_chevron_right);
-        v.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.attr(c, android.R.attr.textColorSecondary)));
-        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        return v;
     }
 
     private void showDatacenters() {

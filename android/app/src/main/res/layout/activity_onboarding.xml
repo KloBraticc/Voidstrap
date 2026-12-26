@@ -58,43 +58,38 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
-            <LinearLayout
+            <FrameLayout
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/vs_empty_circle">
+
+                <ImageView
+                    android:id="@+id/onboarding_icon"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    app:tint="?attr/colorPrimary" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/onboarding_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/vs_icon_tile">
-
-                    <ImageView
-                        android:id="@+id/onboarding_icon"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_gravity="center"
-                        android:importantForAccessibility="no"
-                        app:tint="?attr/colorPrimary" />
-                </FrameLayout>
-
-                <TextView
-                    android:id="@+id/onboarding_title"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:accessibilityHeading="true"
-                    android:textAppearance="@style/TextAppearance.Voidstrap.PageTitle"
-                    tools:targetApi="p" />
-            </LinearLayout>
+                android:layout_marginTop="16dp"
+                android:accessibilityHeading="true"
+                android:gravity="center_horizontal"
+                android:textAppearance="@style/TextAppearance.Voidstrap.PageTitle"
+                tools:targetApi="p" />
 
             <TextView
                 android:id="@+id/onboarding_body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:textAppearance="@style/TextAppearance.Voidstrap.Body" />
+                android:layout_marginTop="8dp"
+                android:gravity="center_horizontal"
+                android:textAppearance="@style/TextAppearance.Voidstrap.PageSubtitle" />
 
             <LinearLayout
                 android:id="@+id/onboarding_content"

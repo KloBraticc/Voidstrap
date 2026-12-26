@@ -490,6 +490,14 @@ namespace Voidstrap.Models.Persistable
 
         public bool MusicIslandInteractive { get; set; } = false;
 
+        public bool MusicDucking { get; set; } = false;
+
+        public MusicDuckingMode MusicDuckingMode { get; set; } = MusicDuckingMode.Lower;
+
+        public int MusicDuckingAmount { get; set; } = 60;
+
+        public int MusicDuckingSensitivity { get; set; } = 50;
+
         public bool Ps4ButtonsEnabled { get; set; } = false;
 
         public bool ModPacksNoticeShown { get; set; } = false;

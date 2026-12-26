@@ -2424,12 +2424,12 @@ public partial class MenuContainer : WpfUiWindow
         }
     }
 
-    private void LogTracerMenuItem_Click(object sender, RoutedEventArgs e)
+    private async void LogTracerMenuItem_Click(object sender, RoutedEventArgs e)
     {
         string? text = _activityWatcher?.LogLocation;
-        if (text != null)
+        if (!string.IsNullOrEmpty(text))
         {
-            Utilities.ShellExecute(text);
+            await Utilities.OpenLogFileAsync(text);
         }
     }
 

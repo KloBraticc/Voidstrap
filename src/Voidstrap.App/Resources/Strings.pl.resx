@@ -3494,7 +3494,7 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
     <value>Ogranicz zasoby, gdy Roblox jest nieaktywny</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Swatacz Voidstrap</value>
+    <value>Dobieranie serwerów Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Włącz</value>
@@ -8267,6 +8267,12 @@ Zezwolić?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Kolejka</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Losowe odtwarzanie</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Powtarzanie</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit to rozszerzenie Voidstrap w wersji alfa, nad którym wciąż trwają prace.</value>
   </data>
@@ -9262,8 +9268,8 @@ Zainstalować SteamVR teraz?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} zakupów</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · wydano R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Łącznie wydano</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Zakup</value>
@@ -11196,5 +11202,32 @@ Włączyć RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Obraz po naciśnięciu</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Automatyczna głośność Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Zmienia głośność Spotify, gdy Roblox robi się głośny, i przywraca ją, gdy gra się uspokaja.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Gdy gra robi się głośna</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Podgłaśnianie utrzymuje muzykę ciszej w spokojnych chwilach i nigdy nie przekracza głośności, którą ustawisz.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Przyciszaj muzykę</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Podgłaśniaj muzykę</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Zmiana głośności</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Wyższe wartości reagują na cichsze dźwięki gry.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Zainstaluj narzędzia PipeWire pw-dump, wpctl i pw-record, aby z tego korzystać.</value>
   </data>
 </root>

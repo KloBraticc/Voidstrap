@@ -4,29 +4,30 @@
     style="@style/Widget.Voidstrap.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
+    android:layout_marginBottom="10dp"
     android:clickable="true"
     android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp">
+        android:padding="10dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/card_image"
-            android:layout_width="96dp"
+            android:layout_width="112dp"
             android:layout_height="72dp"
             android:background="@drawable/vs_icon_tile"
             android:importantForAccessibility="no"
             android:scaleType="centerCrop"
-            app:shapeAppearance="@style/Shape.Voidstrap.Card" />
+            app:shapeAppearance="@style/Shape.Voidstrap.Tile" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -44,39 +45,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
-                android:maxLines="2"
+                android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.Voidstrap.Caption" />
 
             <TextView
                 android:id="@+id/card_meta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:ellipsize="end"
-                android:maxLines="2"
-                android:textAppearance="@style/TextAppearance.Voidstrap.Tertiary" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginTop="4dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/card_page"
-                    style="@style/Widget.Voidstrap.Button.Subtle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/mods_packs_page" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/card_view"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="@string/mods_packs_view" />
-            </LinearLayout>
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Voidstrap.Caption" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

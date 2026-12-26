@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -35,7 +35,7 @@ final class ModsPacksTab {
     private final ModsFragment host;
     private final Context c;
     private final TextView status;
-    private final LinearLayout filters;
+    private final ChipGroup filters;
     private final Adapter adapter = new Adapter();
     private final List<ModCatalog.Entry> entries = new ArrayList<>();
     private final Set<Long> seen = new HashSet<>();
@@ -65,18 +65,6 @@ final class ModsPacksTab {
         status = v.findViewById(R.id.packs_status);
         filters = v.findViewById(R.id.packs_filters);
         list.setAdapter(new androidx.recyclerview.widget.ConcatAdapter(new HeaderAdapter(v), adapter));
-        MaterialButtonToggleGroup source = v.findViewById(R.id.packs_source);
-        source.check(R.id.packs_gamebanana);
-        source.addOnButtonCheckedListener((g, id, checked) -> {
-            if (!checked) return;
-            boolean m = id == R.id.packs_marketplace;
-            if (m == marketplace) return;
-            marketplace = m;
-            sort = marketplace ? ModCatalog.MARKET_SORTS[0] : ModCatalog.GB_SORTS[0];
-            category = null;
-            buildFilters();
-            load(true);
-        });
         TextInputEditText box = v.findViewById(R.id.packs_search);
         search = () -> {
             String q = box.getText() == null ? "" : box.getText().toString().trim();
@@ -102,12 +90,20 @@ final class ModsPacksTab {
 
     private void buildFilters() {
         filters.removeAllViews();
+        Chips.menu(filters, c.getString(R.string.mods_packs_source), new String[]{ModCatalog.GAMEBANANA, ModCatalog.MARKETPLACE}, marketplace ? 1 : 0, i -> {
+            marketplace = i == 1;
+            sort = marketplace ? ModCatalog.MARKET_SORTS[0] : ModCatalog.GB_SORTS[0];
+            category = null;
+            buildFilters();
+            load(true);
+        });
         String[] sorts = marketplace ? ModCatalog.MARKET_SORTS : ModCatalog.GB_SORTS;
         String[] sortLabels = c.getResources().getStringArray(marketplace ? R.array.mods_packs_market_sorts : R.array.mods_packs_sorts);
         int sel = 0;
         for (int i = 0; i < sorts.length; i++) if (sorts[i].equals(sort)) sel = i;
-        SettingRows.choice(filters, c.getString(R.string.mods_packs_sort), null, sortLabels, sel, i -> {
+        Chips.menu(filters, c.getString(R.string.mods_packs_sort), sortLabels, sel, i -> {
             sort = sorts[i];
+            buildFilters();
             load(true);
         });
         if (marketplace) return;
@@ -119,8 +115,9 @@ final class ModsPacksTab {
             labels.add(c.getString(R.string.mods_packs_category, cat.name, cat.count));
             if (category != null && category.id == cat.id) csel = i + 1;
         }
-        SettingRows.choice(filters, c.getString(R.string.mods_packs_categories), categories == null ? c.getString(R.string.mods_packs_categories_loading) : null, labels.toArray(new String[0]), csel, i -> {
+        Chips.menu(filters, c.getString(R.string.mods_packs_categories), labels.toArray(new String[0]), csel, i -> {
             category = i == 0 || categories == null ? null : categories.get(i - 1);
+            buildFilters();
             load(true);
         });
         if (categories == null) loadCategories();
@@ -340,7 +337,7 @@ final class ModsPacksTab {
             host.runTask(R.string.mods_packs_installing, (app, cancel) -> {
                 ManagedMods.Record r = ModCatalog.install(app, e, f, cancel, null);
                 host.store().main.post(() -> {
-                    if (host.isAdded()) host.selectTab(ModsFragment.TAB_LIBRARY);
+                    if (host.isAdded()) host.selectTab(ModsFragment.LIBRARY);
                 });
                 return app.getString(R.string.mods_library_added, r.name);
             });
@@ -630,10 +627,8 @@ final class ModsPacksTab {
             summary.setVisibility(e.summary.isEmpty() ? View.GONE : View.VISIBLE);
             ((TextView) v.findViewById(R.id.card_meta)).setText(meta(e));
             ShapeableImageView image = v.findViewById(R.id.card_image);
-            if (e.iconUrl.startsWith("https://")) Net.image(image, e.iconUrl, R.drawable.ic_image, Ui.dp(c, 96));
+            if (e.iconUrl.startsWith("https://")) Net.image(image, e.iconUrl, R.drawable.ic_image, Ui.dp(c, 112));
             else image.setImageResource(R.drawable.ic_image);
-            v.findViewById(R.id.card_page).setOnClickListener(x -> Ui.openWeb(c, e.profileUrl));
-            v.findViewById(R.id.card_view).setOnClickListener(x -> open(e));
             v.setOnClickListener(x -> open(e));
         }
 

@@ -166,6 +166,45 @@ internal static class LinuxWindowReveal
 		}
 	}
 
+	internal static void PrepareMac(object window, System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		const string LOG_IDENT = "LinuxWindowReveal::PrepareMac";
+		if (
+			Disabled
+			|| _sessionDisabled
+			|| InitializeHidden is null
+			|| window is not Elements.Base.WpfUiWindow { ShowInTaskbar: true } wpf
+			|| RoundedWindowChrome.IsOverlaySurface(wpf)
+			|| wpf.WindowState == System.Windows.WindowState.Minimized
+		)
+			return;
+
+		nint handle = 0;
+		try
+		{
+			InitializeHidden.Invoke(host, null);
+			handle = host.SilkWindow?.Native?.Cocoa ?? 0;
+			if (handle == 0)
+				return;
+			TrySetOpacity(handle, 0.0);
+			new Pending(wpf, host, handle).Start();
+		}
+		catch (Exception ex)
+		{
+			App.Logger.WriteLine(LOG_IDENT, "Could not prepare the window reveal: " + ex.GetBaseException().Message);
+			DisableForSession("preparing a window failed");
+			TrySetOpacity(handle, 1.0);
+		}
+	}
+
+	private static bool TrySetOpacity(nint handle, double opacity)
+	{
+		if (!OperatingSystem.IsMacOS())
+			return Voidstrap.Integrations.Overlays.LinuxGameOverlay.SetWindowOpacity(handle, opacity);
+		Voidstrap.Platform.MacOS.MacOSOverlayWindow.SetOpacity(handle, opacity);
+		return true;
+	}
+
 	private static uint ResolveBackground()
 	{
 		if (Application.Current?.TryFindResource("WindowBackgroundColorPrimary") is Color color)
@@ -219,6 +258,11 @@ internal static class LinuxWindowReveal
 
 		private void OnDeadline(object? sender, EventArgs e)
 		{
+			if (_host.PresentedFrameCount > 0)
+			{
+				RevealAfterFrame();
+				return;
+			}
 			DisableForSession("a window drew no frame in time");
 			Reveal("the deadline");
 		}
@@ -227,7 +271,8 @@ internal static class LinuxWindowReveal
 		{
 			if (_done)
 				return;
-			LinuxGraphicsWarmup.Prepare(_host);
+			if (!OperatingSystem.IsMacOS())
+				LinuxGraphicsWarmup.Prepare(_host);
 			Reveal("its first frame");
 		}
 
@@ -248,7 +293,7 @@ internal static class LinuxWindowReveal
 			{
 				App.Logger.WriteLine("LinuxWindowReveal", "Could not stop watching the window: " + ex.Message);
 			}
-			if (!Voidstrap.Integrations.Overlays.LinuxGameOverlay.SetWindowOpacity(_handle, 1.0))
+			if (!TrySetOpacity(_handle, 1.0))
 			{
 				DisableForSession("the window could not be made visible");
 				LinuxUiPerformance.FirstPresented(_window, _elapsed.ElapsedMilliseconds);

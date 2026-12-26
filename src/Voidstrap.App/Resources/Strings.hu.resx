@@ -8267,6 +8267,12 @@ Engedélyezed?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Várólista</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Véletlenszerű lejátszás</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ismétlés</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>A Void Edit a Voidstrap alfa állapotú bővítménye, és még folyamatosan dolgozunk rajta.</value>
   </data>
@@ -9262,8 +9268,8 @@ Telepítse most az SteamVR-t?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} vásárlás</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} elköltve</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Összes költés</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Vásárlás</value>
@@ -11196,5 +11202,32 @@ Bekapcsolod a RiShade-et?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Kép lenyomáskor</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Automatikus Spotify-hangerő</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Módosítja a Spotify hangerejét, amikor a Roblox hangos lesz, és visszaállítja, amikor a játék elcsendesedik.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Amikor a játék hangos lesz</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Az erősítés a nyugodt pillanatokban halkabban tartja a zenét, és sosem lépi túl az általad beállított hangerőt.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Zene halkítása</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Zene erősítése</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Hangerő változása</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>A magasabb értékek a halkabb játékhangokra is reagálnak.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>A használatához telepítsd a PipeWire eszközeit: pw-dump, wpctl és pw-record.</value>
   </data>
 </root>

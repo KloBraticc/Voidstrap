@@ -138,7 +138,7 @@
     <value>لم يشغّل Voidstrap {0} لأنه قد يفتح نسخة ثانية من Roblox.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
-    <value>يجب تحميل بلوكس ستراب  قبل حذفه.</value>
+    <value>يجب تحميل Voidstrap  قبل حذفه.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
     <value>لا يحتوي Voidstrap على مساحة كافية على القرص لتنزيل Roblox وتثبيته. الرجاء تحرير بعض مساحة القرص والمحاولة مرة أخرى.</value>
@@ -3521,7 +3521,7 @@
     <value>تقليل الموارد عندما لا يكون Roblox في التركيز</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>صانع الثقاب Voidstrap</value>
+    <value>اختيار الخوادم من Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>تفعيل</value>
@@ -8266,6 +8266,12 @@
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>قائمة الانتظار</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>تشغيل عشوائي</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit هو امتداد تجريبي (ألفا) لـ Voidstrap ولا يزال العمل عليه جاريًا.</value>
   </data>
@@ -9261,8 +9267,8 @@
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} مشتريات</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · تم إنفاق R$ {1}</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>إجمالي الإنفاق</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>شراء</value>
@@ -11195,5 +11201,32 @@
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>الصورة عند الضغط</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>مستوى صوت Spotify التلقائي</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>يغيّر مستوى صوت Spotify عندما يعلو صوت Roblox ويعيده عندما تهدأ اللعبة.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>عندما يعلو صوت اللعبة</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>الرفع يُبقي الموسيقى أهدأ في اللحظات الهادئة ولا يتجاوز أبدًا المستوى الذي حددته.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>خفض الموسيقى</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>رفع الموسيقى</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>تغيّر مستوى الصوت</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>القيم الأعلى تتفاعل مع أصوات اللعبة الأخفض.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>ثبّت أدوات PipeWire وهي pw-dump وwpctl وpw-record لاستخدام هذه الميزة.</value>
   </data>
 </root>

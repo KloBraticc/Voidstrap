@@ -97,7 +97,7 @@ public partial class ModsViewModel
             _ => name,
         };
 
-    private void OnSkyboxLanguageChanged(object? sender, PropertyChangedEventArgs e)
+    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
     {
         foreach (ChoiceOption<string> option in Skyboxes)
             option.Refresh();

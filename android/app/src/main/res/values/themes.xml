@@ -27,6 +27,7 @@
         <item name="colorOnSurface">?attr/vsTextPrimary</item>
         <item name="colorOnSurfaceVariant">?attr/vsTextSecondary</item>
         <item name="colorSurfaceVariant">?attr/vsCard</item>
+        <item name="elevationOverlayEnabled">false</item>
         <item name="colorSurfaceContainerLowest">?attr/vsWindow</item>
         <item name="colorSurfaceContainerLow">?attr/vsCard</item>
         <item name="colorSurfaceContainer">?attr/vsSidebar</item>

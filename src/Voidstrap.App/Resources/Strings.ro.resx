@@ -894,7 +894,7 @@ Selectarea „Nu” va ignora acest avertisment și va continua instalarea.</val
     <value>Nu ieși în aplicația de desktop</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>Permite ca Bootstrap să detecteze ce joc de pe Roblox joci. Anumite funcții pot necesita setarea asta.</value>
+    <value>Permite ca Voidstrap să detecteze ce joc de pe Roblox joci. Anumite funcții pot necesita setarea asta.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>Activează urmărirea activității</value>
@@ -8267,6 +8267,12 @@ Permiți?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Coadă</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Redare aleatorie</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Repetă</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit este o extensie alfa pentru Voidstrap și se lucrează în continuare la ea.</value>
   </data>
@@ -9262,8 +9268,8 @@ Instalați SteamVR acum?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} achiziții</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} cheltuiți</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Total cheltuit</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Achiziție</value>
@@ -11196,5 +11202,32 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Imagine la apăsare</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Volum automat Spotify</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Schimbă volumul Spotify când Roblox devine zgomotos și îl readuce când jocul se liniștește.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Când jocul devine zgomotos</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Creșterea ține muzica mai încet în momentele liniștite și nu depășește niciodată volumul setat de tine.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Dă muzica mai încet</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Dă muzica mai tare</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Modificarea volumului</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Valorile mai mari reacționează la sunete mai slabe din joc.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Instalează instrumentele PipeWire pw-dump, wpctl și pw-record pentru a folosi această opțiune.</value>
   </data>
 </root>

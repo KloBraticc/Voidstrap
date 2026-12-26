@@ -2084,7 +2084,7 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Library.PrivateServersTab" xml:space="preserve"><value>निजी सर्वर</value></data>
   <data name="SettingsProfiles.Title" xml:space="preserve"><value>सेटिंग्स प्रोफ़ाइल</value></data>
   <data name="SettingsProfiles.Name" xml:space="preserve"><value>प्रोफ़ाइल नाम</value></data>
-  <data name="SettingsProfiles.NameHint" xml:space="preserve"><value>उदाहरण: वॉयडस्ट्रैपप्रोफाइल</value></data>
+  <data name="SettingsProfiles.NameHint" xml:space="preserve"><value>उदाहरण: VoidstrapProfile</value></data>
   <data name="SettingsProfiles.Save" xml:space="preserve"><value>प्रोफ़ाइल बचा</value></data>
   <data name="SettingsProfiles.Saved" xml:space="preserve"><value>सहेजे गए प्रोफ़ाइल</value></data>
   <data name="SettingsProfiles.Apply" xml:space="preserve"><value>प्रोफ़ाइल लागू करें</value></data>
@@ -3275,7 +3275,7 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
     <value>Roblox के फोकसहीन होने पर संसाधनों को कम करें</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap दियासलाई बनानेवाला</value>
+    <value>Voidstrap सर्वर मैचमेकर</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>सक्षम</value>
@@ -3635,7 +3635,7 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
     <value>Voidstrapको प्रस्तुत करने के लिए GPU का उपयोग करता है। अनुकूलता या कम वीडियो मेमोरी उपयोग के लिए इसे बंद करें।</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>वॉयडस्ट्रैप्स डिसॉर्डर आरपीसी प्रदर्शित करता है।</value>
+    <value>Voidstrap का Discord RPC दिखाता है।</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
     <value>Voidstrap आरपीसी</value>
@@ -7961,6 +7961,12 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>कतार</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>शफ़ल</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>दोहराएं</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit, Voidstrap के लिए एक अल्फ़ा एक्सटेंशन है और इस पर अभी भी काम चल रहा है।</value>
   </data>
@@ -8956,8 +8962,8 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} खरीदारी</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} खर्च हुए</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>कुल खर्च</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>खरीदारी</value>
@@ -10265,7 +10271,7 @@ RiShade चालू करें?</value>
     <value>खाता क्रियाएँ</value>
   </data>
   <data name="Accounts.RemoveSection.Title" xml:space="preserve">
-    <value>वॉयडस्ट्रैप से निकालें</value>
+    <value>Voidstrap से निकालें</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
     <value>यह Voidstrap से सहेजा गया लॉगिन हटा देता है। आपका Roblox खाता नहीं बदला गया है.</value>
@@ -10890,5 +10896,32 @@ RiShade चालू करें?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>दबाने पर छवि</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>स्वचालित Spotify वॉल्यूम</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox की आवाज़ तेज़ होने पर Spotify का वॉल्यूम बदलता है और गेम शांत होने पर उसे वापस कर देता है।</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>जब गेम की आवाज़ तेज़ हो</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>बढ़ाने पर शांत पलों में संगीत धीमा रहता है और आपके सेट किए वॉल्यूम से ऊपर कभी नहीं जाता।</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>संगीत धीमा करें</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>संगीत तेज़ करें</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>वॉल्यूम में बदलाव</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ज़्यादा मान गेम की धीमी आवाज़ों पर भी प्रतिक्रिया देते हैं।</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>इसका उपयोग करने के लिए PipeWire के टूल pw-dump, wpctl और pw-record इंस्टॉल करें।</value>
   </data>
 </root>

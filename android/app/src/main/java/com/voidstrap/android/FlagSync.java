@@ -53,27 +53,18 @@ public final class FlagSync {
         }
     }
 
-    public static void bindStatus(AppCompatActivity a, android.widget.TextView t) {
+    static void bindAccess(AppCompatActivity a, Row row) {
         FlagWriter.Mode mode = FlagWriter.mode(a);
         boolean ready = mode == FlagWriter.Mode.HELPER || mode == FlagWriter.Mode.ROOT;
         if (mode == FlagWriter.Mode.HELPER && !seen(a)) Store.get(a).putSetting("helperSeen", "1");
-        int text;
-        switch (mode) {
-            case HELPER: text = R.string.flags_short_helper; break;
-            case ROOT: text = R.string.flags_short_root; break;
-            default: text = seen(a) ? R.string.flags_short_stopped : R.string.flags_short_none;
-        }
-        t.setText(text);
-        android.graphics.drawable.Drawable icon = androidx.core.content.ContextCompat.getDrawable(a, ready ? R.drawable.ic_checkmark_circle : R.drawable.ic_warning);
-        if (icon != null) {
-            icon = icon.mutate();
-            int size = Ui.dp(a, 16);
-            icon.setBounds(0, 0, size, size);
-            icon.setTint(a.getColor(ready ? R.color.vs_success : R.color.vs_caution));
-        }
-        t.setCompoundDrawablesRelative(icon, null, null, null);
-        t.setContentDescription(status(a));
-        t.setOnClickListener(v -> setup(a));
+        row.set(ready ? R.drawable.ic_checkmark_circle : R.drawable.ic_warning, a.getString(R.string.settings_helper), status(a));
+        row.icon.setImageTintList(ColorStateList.valueOf(a.getColor(ready ? R.color.vs_success : R.color.vs_caution)));
+        row.detail.setMaxLines(4);
+        row.chevron.setVisibility(ready ? View.VISIBLE : View.GONE);
+        row.action.setVisibility(ready ? View.GONE : View.VISIBLE);
+        row.action.setText(R.string.apply_setup);
+        row.action.setOnClickListener(v -> setup(a));
+        row.view.setOnClickListener(v -> setup(a));
     }
 
     private static boolean debuggingOn(Context c) {
@@ -199,22 +190,25 @@ public final class FlagSync {
         LinearLayout list = new LinearLayout(a);
         list.setOrientation(LinearLayout.VERTICAL);
         String device = Helper.deviceCommand(a);
+        LinearLayout computer = new LinearLayout(a);
+        computer.setOrientation(LinearLayout.VERTICAL);
         Row shizuku = Row.inflate(list);
-        Row debugging = Row.inflate(list);
-        Row usb = Row.inflate(list);
-        Row wireless = Row.inflate(list);
-        Row getAdb = Row.inflate(list);
-        Row start = Row.inflate(list);
         Row ladb = Row.inflate(list);
         Row onDevice = Row.inflate(list);
-        list.addView(shizuku.view);
-        list.addView(ladb.view);
-        list.addView(debugging.view);
-        list.addView(usb.view);
-        list.addView(wireless.view);
-        list.addView(getAdb.view);
-        list.addView(start.view);
-        list.addView(onDevice.view);
+        Row toggle = Row.inflate(list);
+        Row getAdb = Row.inflate(computer);
+        Row debugging = Row.inflate(computer);
+        Row usb = Row.inflate(computer);
+        Row wireless = Row.inflate(computer);
+        Row start = Row.inflate(computer);
+        for (Row row : new Row[]{shizuku, ladb, onDevice, toggle}) list.addView(row.view);
+        for (Row row : new Row[]{getAdb, debugging, usb, wireless, start}) computer.addView(row.view);
+        list.addView(computer);
+        UsbLink plugged = usbLink(a);
+        toggle.set(R.drawable.ic_usb, a.getString(R.string.setup_computer), a.getString(R.string.setup_computer_body));
+        toggle.chevron.setVisibility(View.VISIBLE);
+        toggle.view.setOnClickListener(v -> unfold(toggle, computer, computer.getVisibility() != View.VISIBLE));
+        unfold(toggle, computer, plugged == UsbLink.READY || plugged == UsbLink.NO_ADB);
         boolean[] shizukuBusy = new boolean[1];
         int[] shizukuError = new int[1];
         ShizukuHelper.State[] shizukuErrorState = new ShizukuHelper.State[1];
@@ -308,6 +302,12 @@ public final class FlagSync {
         store.main.postDelayed(poll[0], SETUP_POLL_MS);
     }
 
+    private static void unfold(Row toggle, View content, boolean open) {
+        content.setVisibility(open ? View.VISIBLE : View.GONE);
+        toggle.chevron.setImageResource(open ? R.drawable.ic_chevron_up : R.drawable.ic_chevron_down);
+        androidx.core.view.ViewCompat.setStateDescription(toggle.view, toggle.view.getContext().getString(open ? R.string.common_expanded : R.string.common_collapsed));
+    }
+
     private static int shizukuDetail(ShizukuHelper.State state) {
         switch (state) {
             case READY: return R.string.setup_shizuku_ready;
@@ -386,7 +386,7 @@ public final class FlagSync {
         else Ui.say(a, R.string.flags_sync_failed);
     }
 
-    public static void rootRow(LinearLayout parent, AppCompatActivity a) {
+    public static LinearLayout rootRow(LinearLayout parent, AppCompatActivity a) {
         Context c = a;
         Store store = Store.get(a);
         boolean rooted = FlagWriter.rootAvailable(c);
@@ -434,6 +434,7 @@ public final class FlagSync {
                 });
             });
         });
+        return row;
     }
 
     private static void rootFailed(AppCompatActivity a) {

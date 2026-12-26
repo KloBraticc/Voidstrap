@@ -3635,7 +3635,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>Voidstrapરેન્ડર કરવા માટે GPU નો ઉપયોગ કરે છે. સુસંગતતા અથવા ઓછી વિડિઓ મેમરી વપરાશ માટે આને બંધ કરો.</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>વોઈડસ્ટ્રેપ્સ ડિસકોર્ડ આરપીસી દર્શાવે છે.</value>
+    <value>Voidstrap નું Discord RPC દર્શાવે છે.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
     <value>Voidstrap RPC</value>
@@ -7961,6 +7961,12 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>કતાર</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>શફલ</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>પુનરાવર્તન</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit એ Voidstrap માટેનું આલ્ફા એક્સ્ટેન્શન છે અને તેના પર હજી કામ ચાલી રહ્યું છે.</value>
   </data>
@@ -8956,8 +8962,8 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} ખરીદીઓ</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ખર્ચ્યા</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>કુલ ખર્ચ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>ખરીદી</value>
@@ -10268,7 +10274,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>Voidstrap માંથી દૂર કરો</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>આ વોઇડસ્ટ્રેપમાંથી સાચવેલ લોગિનને કાઢી નાખે છે. તમારું Roblox એકાઉન્ટ બદલાયું નથી.</value>
+    <value>આ Voidstrap માંથી સાચવેલ લોગિનને કાઢી નાખે છે. તમારું Roblox એકાઉન્ટ બદલાયું નથી.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>વ્યવહારો</value>
@@ -10890,5 +10896,32 @@ RiShade ચાલુ કરીએ?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>દબાવતી વખતે છબી</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>આપમેળે Spotify વોલ્યુમ</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox નો અવાજ મોટો થાય ત્યારે Spotify નું વૉલ્યૂમ બદલે છે અને ગેમ શાંત થાય ત્યારે પાછું કરી દે છે.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ગેમનો અવાજ મોટો થાય ત્યારે</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>વધારો પસંદ કરવાથી શાંત ક્ષણોમાં સંગીત ધીમું રહે છે અને તમે સેટ કરેલા વૉલ્યૂમથી ક્યારેય ઉપર જતું નથી.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>સંગીત ધીમું કરો</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>સંગીત વધારો</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>વૉલ્યૂમમાં ફેરફાર</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>ઊંચાં મૂલ્યો ગેમના વધુ ધીમા અવાજ પર પણ પ્રતિક્રિયા આપે છે.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>આનો ઉપયોગ કરવા માટે PipeWire નાં સાધનો pw-dump, wpctl અને pw-record ઇન્સ્ટોલ કરો.</value>
   </data>
 </root>

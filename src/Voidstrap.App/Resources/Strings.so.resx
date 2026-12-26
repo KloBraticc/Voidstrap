@@ -7955,6 +7955,12 @@ Oggolow?</value>
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>Saf</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>Isku qas</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>Ku celi</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit waa kordhin alfa ah oo loogu talagalay Voidstrap, weli waa la shaqaynayaa.</value>
   </data>
@@ -8950,8 +8956,8 @@ Hadda rakib SteamVR?</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0} iibsi</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} ayaa la kharash gareeyay</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>Wadarta la kharash gareeyay</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>Iibsi</value>
@@ -10264,7 +10270,7 @@ Ma la shidaa RiShade?</value>
     <value>Ka saar Voidstrap</value>
   </data>
   <data name="Accounts.RemoveSection.Description" xml:space="preserve">
-    <value>Tani waxay tirtiraysaa galitaanka badbaadsan ee Voostrap. Koontadaada Roblox lama beddelin.</value>
+    <value>Tani waxay tirtiraysaa galitaanka badbaadsan ee Voidstrap. Koontadaada Roblox lama beddelin.</value>
   </data>
   <data name="Accounts.Transactions.Title" xml:space="preserve">
     <value>Wax kala iibsiga</value>
@@ -10886,5 +10892,32 @@ Ma la shidaa RiShade?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>Sawirka marka la riixo</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>Codka Spotify ee tooska ah</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Wuxuu beddelaa codka Spotify marka Roblox codkiisu kor u kaco wuuna soo celiyaa marka ciyaartu degto.</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>Marka ciyaartu cod dheeraato</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>Kor u qaadistu waxay muusigga ka dhigtaa mid hooseeya xilliyada degan marnabana kama gudubto codka aad dejisay.</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>Hoos u dhig muusigga</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>Kor u qaad muusigga</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>Isbeddelka codka</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>Qiimayaasha sare waxay ka falceliyaan codadka ciyaarta ee jilicsan.</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>Ku rakib qalabka PipeWire ee pw-dump, wpctl iyo pw-record si aad tan u isticmaasho.</value>
   </data>
 </root>

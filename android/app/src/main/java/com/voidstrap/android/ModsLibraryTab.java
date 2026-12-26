@@ -13,7 +13,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
@@ -29,7 +28,8 @@ final class ModsLibraryTab {
     private final Context c;
     private final TextView summary;
     private final View header;
-    private final TextView empty;
+    private final View empty;
+    private final View searchBox;
     private final Adapter adapter = new Adapter();
     private List<ManagedMods.Entry> all = new ArrayList<>();
     private final List<ManagedMods.Entry> shown = new ArrayList<>();
@@ -45,6 +45,10 @@ final class ModsLibraryTab {
         header = v;
         summary = v.findViewById(R.id.library_summary);
         empty = v.findViewById(R.id.library_empty);
+        searchBox = v.findViewById(R.id.library_search_layout);
+        com.google.android.material.button.MaterialButton browse = empty.findViewById(R.id.empty_action);
+        browse.setText(R.string.mods_library_browse);
+        browse.setOnClickListener(x -> host.selectTab(ModsFragment.PACKS));
         list.setAdapter(new androidx.recyclerview.widget.ConcatAdapter(new HeaderAdapter(v), adapter));
         v.findViewById(R.id.library_add).setOnClickListener(x -> add());
         v.findViewById(R.id.library_refresh).setOnClickListener(x -> reload());
@@ -81,7 +85,10 @@ final class ModsLibraryTab {
         for (ManagedMods.Entry e : all) if (e.record.enabled) on++;
         summary.setText(all.isEmpty() ? c.getString(R.string.mods_library_none) : c.getResources().getQuantityString(R.plurals.mods_library_summary, all.size(), all.size(), on));
         empty.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
-        empty.setText(all.isEmpty() ? R.string.mods_library_empty : R.string.mods_no_match);
+        searchBox.setVisibility(all.isEmpty() ? View.GONE : View.VISIBLE);
+        ((ImageView) empty.findViewById(R.id.empty_icon)).setImageResource(all.isEmpty() ? R.drawable.ic_archive : R.drawable.ic_search);
+        ((TextView) empty.findViewById(R.id.empty_text)).setText(all.isEmpty() ? R.string.mods_library_empty : R.string.mods_no_match);
+        empty.findViewById(R.id.empty_action).setVisibility(all.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void add() {
@@ -244,10 +251,10 @@ final class ModsLibraryTab {
             };
             showPreview.run();
             String name = s.target.substring(s.target.lastIndexOf('/') + 1);
-            LinearLayout row = SettingRows.row(box, name, s.target, new Dropdown(c, labels, s.selected, i -> {
+            LinearLayout row = SettingRows.choice(box, name, s.target, labels, s.selected, i -> {
                 s.selected = i;
                 showPreview.run();
-            }).view);
+            });
             row.addView(preview, 0, new LinearLayout.LayoutParams(thumb, thumb));
             ((LinearLayout.LayoutParams) row.getChildAt(1).getLayoutParams()).setMarginStart(Ui.dp(c, 12));
         }

@@ -9,6 +9,10 @@ public static partial class ProcessScan
 
     private const uint StillActive = 259;
 
+    private const int ProcessCommandLineInformation = 60;
+
+    private const int CommandLineBufferBytes = 68 * 1024;
+
     [LibraryImport("kernel32.dll", EntryPoint = "OpenProcess", SetLastError = true)]
     private static partial nint OpenProcess(uint access, [MarshalAs(UnmanagedType.Bool)] bool inherit, uint processId);
 
@@ -19,6 +23,32 @@ public static partial class ProcessScan
     [LibraryImport("kernel32.dll", EntryPoint = "CloseHandle")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool CloseHandle(nint handle);
+
+    [LibraryImport("ntdll.dll", EntryPoint = "NtQueryInformationProcess")]
+    private static partial int NtQueryInformationProcess(nint process, int informationClass, nint information, int length, out int written);
+
+    public static string? ReadCommandLine(int processId)
+    {
+        if (!Platform.IsWindows)
+            return null;
+        nint handle = OpenProcess(ProcessQueryLimitedInformation, false, (uint)processId);
+        if (handle == 0)
+            return null;
+        nint buffer = Marshal.AllocHGlobal(CommandLineBufferBytes);
+        try
+        {
+            if (NtQueryInformationProcess(handle, ProcessCommandLineInformation, buffer, CommandLineBufferBytes, out _) != 0)
+                return null;
+            int bytes = (ushort)Marshal.ReadInt16(buffer);
+            nint text = Marshal.ReadIntPtr(buffer, nint.Size);
+            return text == 0 ? null : Marshal.PtrToStringUni(text, bytes / sizeof(char));
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(buffer);
+            CloseHandle(handle);
+        }
+    }
 
     public static int Count(string name)
     {

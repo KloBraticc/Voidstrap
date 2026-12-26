@@ -14,12 +14,9 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.NotificationManagerCompat;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
-import com.google.android.material.tabs.TabLayout;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -27,22 +24,28 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 public final class SettingsFragment extends Page {
-    private static final String STATE_SECTION = "settingsSection";
-    static final int SECTION_ABOUT = 4;
-    static int pendingSection = -1;
+    static final int APPEARANCE = 0;
+    static final int NOTIFICATIONS = 1;
+    static final int ROBLOX = 2;
+    static final int BACKUP = 3;
+    static final int ABOUT = 4;
 
+    private static final int LIST = -1;
+    private static final String STATE_SECTION = "settingsSection";
+    private static final int[] TITLES = {R.string.settings_appearance, R.string.settings_notifications, R.string.settings_roblox, R.string.settings_backup, R.string.settings_about};
+
+    private ScrollPane scroll;
+    private LinearLayout body;
+    private int section = LIST;
+    private int listScroll;
     private View target;
-    private TextView helperDetail;
-    private View[] pages;
-    private TabLayout tabs;
-    private int section;
+    private Row access;
 
     private boolean diagnosing;
     private ActivityResultLauncher<String> exportLauncher;
@@ -81,48 +84,106 @@ public final class SettingsFragment extends Page {
 
     @Override
     public void onViewCreated(@NonNull View v, @Nullable Bundle saved) {
-        pages = new View[]{v.findViewById(R.id.settings_page_appearance), v.findViewById(R.id.settings_page_notifications), v.findViewById(R.id.settings_page_roblox), v.findViewById(R.id.settings_page_backup), v.findViewById(R.id.settings_page_about)};
-        tabs = v.findViewById(R.id.settings_tabs);
-        int[] labels = {R.string.settings_appearance, R.string.settings_notifications, R.string.settings_roblox, R.string.settings_backup, R.string.settings_about};
-        int[] icons = {R.drawable.ic_options, R.drawable.ic_alert, R.drawable.ic_games, R.drawable.ic_folder, R.drawable.ic_info};
-        for (int i = 0; i < labels.length; i++) tabs.addTab(tabs.newTab().setText(labels[i]).setIcon(icons[i]));
-        section = saved == null ? 0 : Math.max(0, Math.min(pages.length - 1, saved.getInt(STATE_SECTION, 0)));
-        TabLayout.Tab initial = tabs.getTabAt(section);
-        if (initial != null) initial.select();
-        showSection(section);
-        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                showSection(tab.getPosition());
-            }
+        scroll = v.findViewById(R.id.settings_scroll);
+        body = v.findViewById(R.id.settings_body);
+        if (saved != null) section = saved.getInt(STATE_SECTION, LIST);
+        build();
+    }
 
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {
-            }
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt(STATE_SECTION, section);
+    }
 
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
-                ScrollPane page = (ScrollPane) pages[tab.getPosition()];
-                page.smoothScrollTo(0, 0);
-            }
-        });
-        target = v.findViewById(R.id.settings_target);
+    @Override
+    protected CharSequence title() {
+        return section == LIST ? null : getString(TITLES[section]);
+    }
+
+    @Override
+    protected boolean back() {
+        if (section == LIST) return false;
+        show(LIST);
+        return true;
+    }
+
+    @Override
+    protected void open(int section) {
+        show(section);
+    }
+
+    private void show(int next) {
+        if (section == LIST) listScroll = scroll.getScrollY();
+        section = next;
+        build();
+        LiveTranslator.translateTree(body);
+        scroll.post(() -> scroll.scrollTo(0, next == LIST ? listScroll : 0));
+        ((MainActivity) host()).pageChanged();
+    }
+
+    private void build() {
+        target = null;
+        access = null;
+        appearance = null;
+        notifyStatus = null;
+        updateRow = null;
+        body.removeAllViews();
+        switch (section) {
+            case APPEARANCE:
+                appearance = SettingRows.card(body);
+                buildAppearance();
+                break;
+            case NOTIFICATIONS:
+                notifications(body);
+                break;
+            case ROBLOX:
+                roblox();
+                break;
+            case BACKUP:
+                backup();
+                break;
+            case ABOUT:
+                about();
+                break;
+            default:
+                list();
+                break;
+        }
+        bind();
+    }
+
+    private void list() {
+        MainActivity main = (MainActivity) host();
+        LinearLayout roblox = SettingRows.card(body);
+        target = getLayoutInflater().inflate(R.layout.view_target_button, roblox, false);
         target.setOnClickListener(x -> Actions.targetSheet(host()));
-        appearance = v.findViewById(R.id.appearance_rows);
-        buildAppearance();
-        notifications(v.findViewById(R.id.notification_sections));
-        LinearLayout roblox = v.findViewById(R.id.roblox_rows);
-        Row helper = Row.inflate(roblox);
-        helper.set(R.drawable.ic_shield_checkmark, getString(R.string.settings_helper), FlagSync.status(requireContext()));
-        helper.detail.setMaxLines(4);
-        helper.chevron.setVisibility(View.VISIBLE);
-        helper.view.setOnClickListener(x -> FlagSync.setup(host()));
-        helperDetail = helper.detail;
-        roblox.addView(helper.view);
-        FlagSync.rootRow(roblox, host());
-        if (!Ui.wide(requireContext())) row(roblox, R.drawable.ic_add, R.string.nav_integrations, R.string.integrations_open_body, () -> ((MainActivity) host()).select(R.id.nav_integrations));
-        if (!Ui.wide(requireContext()) && SmartJoin.available()) row(roblox, R.drawable.ic_globe, SmartJoin.title(requireContext()), SmartJoin.openBody(requireContext()), () -> ((MainActivity) host()).select(R.id.nav_smart));
-        row(roblox, R.drawable.ic_history, R.string.settings_clear_history, R.string.settings_clear_history_body, () ->
+        roblox.addView(target);
+        access = Row.inflate(roblox);
+        roblox.addView(access.view);
+
+        LinearLayout play = SettingRows.section(body, getString(R.string.settings_play));
+        if (SmartJoin.available()) row(play, R.drawable.ic_globe, SmartJoin.title(requireContext()), getString(SmartJoin.openBody()), () -> main.go(R.id.nav_smart));
+        row(play, R.drawable.ic_chat, R.string.settings_activity, R.string.integrations_open_body, () -> main.go(R.id.nav_integrations));
+        section(play, R.drawable.ic_wrench_screwdriver, ROBLOX, R.string.settings_roblox_body);
+
+        LinearLayout app = SettingRows.section(body, getString(R.string.settings_app));
+        section(app, R.drawable.ic_paint_brush, APPEARANCE, R.string.settings_appearance_body);
+        section(app, R.drawable.ic_alert, NOTIFICATIONS, R.string.settings_notifications_body);
+        section(app, R.drawable.ic_archive, BACKUP, R.string.settings_backup_short);
+        section(app, R.drawable.ic_info, ABOUT, R.string.settings_about_body);
+    }
+
+    private void section(LinearLayout parent, int icon, int id, int detail) {
+        row(parent, icon, TITLES[id], detail, () -> show(id));
+    }
+
+    private void roblox() {
+        LinearLayout rows = SettingRows.card(body);
+        access = Row.inflate(rows);
+        rows.addView(access.view);
+        SettingRows.icon(FlagSync.rootRow(rows, host()), R.drawable.ic_wrench_screwdriver);
+        row(rows, R.drawable.ic_history, R.string.settings_clear_history, R.string.settings_clear_history_body, () ->
                 Ui.alert(requireContext())
                         .setTitle(R.string.history_clear_title)
                         .setMessage(R.string.history_clear_body)
@@ -132,31 +193,30 @@ public final class SettingsFragment extends Page {
                         })
                         .setNegativeButton(R.string.common_cancel, null)
                         .show());
-        v.findViewById(R.id.backup_export).setOnClickListener(x -> Ui.launch(host(), exportLauncher, "voidstrap-android-backup.json"));
-        v.findViewById(R.id.backup_import).setOnClickListener(x -> Ui.launch(host(), importLauncher, new String[]{"application/json", "text/plain", "application/octet-stream"}));
-        LinearLayout about = v.findViewById(R.id.about_rows);
-        row(about, R.drawable.ic_bug, R.string.settings_diagnostics, R.string.settings_diagnostics_body, this::showDiagnostics);
-        row(about, R.drawable.ic_document, R.string.settings_licenses, R.string.settings_licenses_body, this::showLicenses);
-        row(about, R.drawable.ic_shield_checkmark, R.string.settings_privacy, R.string.settings_privacy_body, () -> Ui.openWeb(requireContext(), getString(R.string.url_privacy)));
-        row(about, R.drawable.ic_globe, R.string.settings_website, R.string.settings_website_body, () -> Ui.openWeb(requireContext(), getString(R.string.url_website)));
-        buildUpdates(about);
+    }
+
+    private void backup() {
+        LinearLayout rows = SettingRows.card(body);
+        caption(rows, R.string.settings_backup_body);
+        row(rows, R.drawable.ic_share, getString(R.string.settings_backup_export), null, () -> Ui.launch(host(), exportLauncher, "voidstrap-android-backup.json"));
+        row(rows, R.drawable.ic_arrow_import, getString(R.string.settings_backup_import), null, () -> Ui.launch(host(), importLauncher, new String[]{"application/json", "text/plain", "application/octet-stream"}));
+    }
+
+    private void about() {
+        body.addView(getLayoutInflater().inflate(R.layout.view_about, body, false));
+        ((TextView) body.findViewById(R.id.version)).setText(getString(R.string.settings_version, BuildConfig.VERSION_NAME, getString(BuildConfig.DIRECT_UPDATES ? R.string.edition_direct : R.string.edition_play)));
+        LinearLayout updates = SettingRows.section(body, getString(R.string.settings_updates_title));
+        buildUpdates(updates);
         if (BuildConfig.DIRECT_UPDATES) {
-            row(about, R.drawable.ic_arrow_import, R.string.update_local, R.string.update_local_body,
+            row(updates, R.drawable.ic_arrow_import, R.string.update_local, R.string.update_local_body,
                     () -> Ui.launch(host(), updateLauncher, new String[]{"application/vnd.android.package-archive", "application/x-android-package-archive", "application/octet-stream"}));
-            row(about, R.drawable.ic_globe, R.string.settings_updates, R.string.settings_updates_body, () -> Ui.openWeb(requireContext(), getString(R.string.url_releases)));
+            row(updates, R.drawable.ic_globe, R.string.settings_releases, R.string.settings_updates_body, () -> Ui.openWeb(requireContext(), getString(R.string.url_releases)));
         }
-        ((TextView) v.findViewById(R.id.version)).setText(getString(R.string.settings_version, BuildConfig.VERSION_NAME, getString(BuildConfig.DIRECT_UPDATES ? R.string.edition_direct : R.string.edition_play)));
-    }
-
-    @Override
-    public void onSaveInstanceState(@NonNull Bundle out) {
-        super.onSaveInstanceState(out);
-        out.putInt(STATE_SECTION, section);
-    }
-
-    private void showSection(int index) {
-        section = index;
-        for (int i = 0; i < pages.length; i++) pages[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
+        LinearLayout help = SettingRows.section(body, getString(R.string.settings_help));
+        row(help, R.drawable.ic_bug, R.string.settings_diagnostics, R.string.settings_diagnostics_body, this::showDiagnostics);
+        row(help, R.drawable.ic_globe, R.string.settings_website, R.string.settings_website_body, () -> Ui.openWeb(requireContext(), getString(R.string.url_website)));
+        row(help, R.drawable.ic_shield_checkmark, R.string.settings_privacy, R.string.settings_privacy_body, () -> Ui.openWeb(requireContext(), getString(R.string.url_privacy)));
+        row(help, R.drawable.ic_document, R.string.settings_licenses, R.string.settings_licenses_body, this::showLicenses);
     }
 
     private void row(LinearLayout parent, int icon, int title, int detail, Runnable r) {
@@ -166,13 +226,20 @@ public final class SettingsFragment extends Page {
     private void row(LinearLayout parent, int icon, String title, String detail, Runnable r) {
         Row row = Row.inflate(parent);
         row.set(icon, title, detail);
+        row.detail.setMaxLines(3);
         row.chevron.setVisibility(View.VISIBLE);
         row.view.setOnClickListener(x -> r.run());
         parent.addView(row.view);
     }
 
-    private void buildAppearance() {
+    private void rebuildAppearance() {
+        if (getView() == null || appearance == null) return;
         appearance.removeAllViews();
+        buildAppearance();
+        LiveTranslator.translateTree(appearance);
+    }
+
+    private void buildAppearance() {
         SettingRows.appearance(appearance, requireActivity(), R.id.nav_settings);
         String[] names = getResources().getStringArray(R.array.settings_fonts);
         CharSequence[] labels = new CharSequence[names.length];
@@ -209,7 +276,7 @@ public final class SettingsFragment extends Page {
             store.putSetting(AppBackground.SETTING, "");
             AppBackground.remove(requireContext());
             AppBackground.apply(requireActivity());
-            buildAppearance();
+            rebuildAppearance();
         });
         if (!on) return;
         SettingRows.row(appearance, getString(R.string.settings_background_change), getString(R.string.settings_background_change_body), null).setOnClickListener(x -> pickBackground());
@@ -245,7 +312,7 @@ public final class SettingsFragment extends Page {
 
     private void onBackground(Uri uri) {
         if (uri == null) {
-            if (getView() != null) buildAppearance();
+            rebuildAppearance();
             return;
         }
         Context app = requireContext().getApplicationContext();
@@ -256,14 +323,14 @@ public final class SettingsFragment extends Page {
                 if (ok) store.putSetting(AppBackground.SETTING, AppBackground.CUSTOM);
                 else Ui.say(host(), R.string.settings_background_invalid);
                 AppBackground.apply(requireActivity());
-                buildAppearance();
+                rebuildAppearance();
             });
         });
     }
 
     private void onFont(Uri uri) {
         if (uri == null) {
-            if (getView() != null) buildAppearance();
+            rebuildAppearance();
             return;
         }
         Context app = requireContext().getApplicationContext();
@@ -272,7 +339,7 @@ public final class SettingsFragment extends Page {
             store.main.post(() -> {
                 if (!isAdded() || getView() == null) return;
                 if (!ok) {
-                    buildAppearance();
+                    rebuildAppearance();
                     Ui.say(host(), R.string.settings_font_invalid);
                     return;
                 }
@@ -356,13 +423,12 @@ public final class SettingsFragment extends Page {
 
     @Override
     protected void refresh() {
-        if (pendingSection >= 0 && tabs != null) {
-            TabLayout.Tab tab = tabs.getTabAt(pendingSection);
-            pendingSection = -1;
-            if (tab != null) tab.select();
-        }
-        Actions.bindTarget(target, true);
-        if (helperDetail != null) helperDetail.setText(FlagSync.status(requireContext()));
+        bind();
+    }
+
+    private void bind() {
+        if (target != null) Actions.bindTarget(target, true);
+        if (access != null) FlagSync.bindAccess(host(), access);
         bindNotifications();
         bindUpdate();
     }
@@ -375,8 +441,10 @@ public final class SettingsFragment extends Page {
         MaterialSwitch auto = new MaterialSwitch(requireContext());
         auto.setChecked(Updater.autoOn(store));
         auto.setContentDescription(getString(BuildConfig.DIRECT_UPDATES ? R.string.update_auto_direct : R.string.update_auto));
-        SettingRows.row(about, getString(BuildConfig.DIRECT_UPDATES ? R.string.update_auto_direct : R.string.update_auto),
-                getString(BuildConfig.DIRECT_UPDATES ? R.string.update_auto_direct_body : R.string.update_auto_body), auto).setOnClickListener(x -> auto.toggle());
+        LinearLayout autoRow = SettingRows.row(about, getString(BuildConfig.DIRECT_UPDATES ? R.string.update_auto_direct : R.string.update_auto),
+                getString(BuildConfig.DIRECT_UPDATES ? R.string.update_auto_direct_body : R.string.update_auto_body), auto);
+        SettingRows.icon(autoRow, R.drawable.ic_arrow_download);
+        autoRow.setOnClickListener(x -> auto.toggle());
         auto.setOnCheckedChangeListener((b, on) -> {
             if (Updater.autoOn(store) == on) return;
             Updater.setAuto(requireContext(), on);

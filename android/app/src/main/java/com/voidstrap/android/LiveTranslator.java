@@ -85,11 +85,10 @@ final class LiveTranslator {
         List<String> originals = new ArrayList<>();
         for (Item it : items) {
             Slot slot = it.slot;
-            if (slot.applied != null && !same(it.current, slot.applied)) {
+            if (slot.applied == null || !same(it.current, slot.applied)) {
                 slot.original = it.current;
                 slot.applied = null;
             }
-            if (slot.original == null) slot.original = it.current;
             originals.add(slot.original == null ? null : slot.original.toString());
         }
         Object[] hits = Translator.lookup(lang, originals);

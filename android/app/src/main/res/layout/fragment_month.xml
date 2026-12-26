@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.voidstrap.android.ScrollPane xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:maxWidth="@dimen/vs_page_max">
+
+    <LinearLayout style="@style/Voidstrap.Page">
+
+        <LinearLayout
+            android:id="@+id/month_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/month_search_box"
+            style="@style/Widget.Voidstrap.Search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/month_search"
+                style="@style/Widget.Voidstrap.SearchField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/library_search_games" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/month_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</com.voidstrap.android.ScrollPane>

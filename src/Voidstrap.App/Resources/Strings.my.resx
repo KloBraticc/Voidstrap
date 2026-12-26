@@ -3275,7 +3275,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>Roblox ကို အာရုံစိုက်ခြင်းမရှိသည့်အခါ အရင်းအမြစ်များကို လျှော့ချပါ။</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap အောင်သွယ်</value>
+    <value>Voidstrap ဆာဗာ ရွေးချယ်မှု</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>ဖွင့်ပါ။</value>
@@ -7960,6 +7960,12 @@ Voidstrap ဖိုင်တိုင်းကို ၎င်းကိုမထ
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>တန်းစီ</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>ရောမွှေဖွင့်ရန်</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>ထပ်ဖွင့်ရန်</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit သည် Voidstrap အတွက် အယ်လ်ဖာ တိုးချဲ့မှုတစ်ခုဖြစ်ပြီး ဆက်လက်ဖန်တီးနေဆဲဖြစ်သည်။</value>
   </data>
@@ -8955,8 +8961,8 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>ဝယ်ယူမှု {0} ခု</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} သုံးစွဲထားသည်</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>စုစုပေါင်း သုံးစွဲမှု</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>ဝယ်ယူမှု</value>
@@ -10889,5 +10895,32 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>နှိပ်ချိန်ပုံ</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>အလိုအလျောက် Spotify အသံအတိုးအကျယ်</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox အသံကျယ်လာသောအခါ Spotify အသံအတိုးအကျယ်ကို ပြောင်းပြီး ဂိမ်းငြိမ်သွားသောအခါ ပြန်ထားပေးသည်။</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>ဂိမ်းအသံကျယ်လာသောအခါ</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>မြှင့်ခြင်းသည် ငြိမ်သက်သောအချိန်တွင် သီချင်းကို ပိုတိုးစေပြီး သင်သတ်မှတ်ထားသော အသံထက် ဘယ်တော့မှ မကျော်ပါ။</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>သီချင်းကို တိုးရန်</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>သီချင်းကို မြှင့်ရန်</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>အသံပြောင်းလဲမှု</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>တန်ဖိုးမြင့်လေ ပိုတိုးသော ဂိမ်းအသံများကို တုံ့ပြန်လေဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>၎င်းကို အသုံးပြုရန် PipeWire ကိရိယာများဖြစ်သော pw-dump၊ wpctl နှင့် pw-record ကို ထည့်သွင်းပါ။</value>
   </data>
 </root>

@@ -11,6 +11,27 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <style name="Shape.Voidstrap.SplitStart" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeBottomLeft">20dp</item>
+        <item name="cornerSizeTopRight">4dp</item>
+        <item name="cornerSizeBottomRight">4dp</item>
+    </style>
+
+    <style name="Shape.Voidstrap.SplitEnd" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">4dp</item>
+        <item name="cornerSizeBottomLeft">4dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
+        <item name="cornerSizeBottomRight">20dp</item>
+    </style>
+
+    <style name="Shape.Voidstrap.Tile" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
     <style name="Shape.Voidstrap.Card" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">@dimen/vs_radius_card</item>
@@ -74,6 +95,52 @@
         <item name="shapeAppearance">@style/Shape.Voidstrap.Pill</item>
     </style>
 
+    <style name="Widget.Voidstrap.Button.Glass" parent="Widget.Voidstrap.Button">
+        <item name="backgroundTint">@color/vs_glass</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="iconTint">#FFFFFFFF</item>
+        <item name="rippleColor">@color/vs_glass</item>
+    </style>
+
+    <style name="Widget.Voidstrap.Button.Split" parent="Widget.Voidstrap.Button">
+        <item name="android:insetTop">4dp</item>
+        <item name="android:insetBottom">4dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Widget.Voidstrap.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/vs_chip_fill</item>
+        <item name="android:textColor">@color/vs_chip_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.Voidstrap.Chip</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="chipStartPadding">8dp</item>
+        <item name="chipEndPadding">8dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="rippleColor">@color/vs_subtle_pressed</item>
+        <item name="shapeAppearance">@style/Shape.Voidstrap.Pill</item>
+    </style>
+
+    <style name="TextAppearance.Voidstrap.Chip" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.Voidstrap.PlayButton" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="icon">@drawable/ic_play_filled</item>
+        <item name="iconSize">18dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="android:minWidth">@dimen/vs_touch</item>
+        <item name="android:minHeight">@dimen/vs_touch</item>
+        <item name="android:insetTop">5dp</item>
+        <item name="android:insetBottom">5dp</item>
+        <item name="android:insetLeft">5dp</item>
+        <item name="android:insetRight">5dp</item>
+        <item name="shapeAppearance">@style/Shape.Voidstrap.Pill</item>
+    </style>
+
     <style name="Widget.Voidstrap.IconButton" parent="Widget.Material3.Button.IconButton">
         <item name="iconTint">?attr/vsTextSecondary</item>
         <item name="rippleColor">@color/vs_subtle_pressed</item>
@@ -102,6 +169,27 @@
         <item name="startIconTint">?attr/vsTextTertiary</item>
     </style>
 
+    <style name="Widget.Voidstrap.Search" parent="Widget.Voidstrap.TextInput">
+        <item name="shapeAppearance">@style/Shape.Voidstrap.Pill</item>
+        <item name="hintEnabled">false</item>
+        <item name="startIconDrawable">@drawable/ic_search</item>
+        <item name="endIconMode">clear_text</item>
+        <item name="android:theme">@style/ThemeOverlay.Voidstrap.Search</item>
+    </style>
+
+    <style name="ThemeOverlay.Voidstrap.Search" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+        <item name="editTextStyle">@style/Widget.Voidstrap.SearchField</item>
+    </style>
+
+    <style name="Widget.Voidstrap.SearchField" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:minHeight">@dimen/vs_touch</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColorHint">?attr/vsTextTertiary</item>
+    </style>
+
     <style name="Widget.Voidstrap.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
         <item name="android:minHeight">@dimen/vs_touch</item>
         <item name="android:textSize">14sp</item>
@@ -127,6 +215,16 @@
     </style>
 
     <style name="Widget.Voidstrap.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemTextAppearanceActiveBoldEnabled">false</item>
+        <item name="backgroundTint">?attr/vsSidebar</item>
+        <item name="itemIconTint">@color/vs_nav_icon</item>
+        <item name="itemTextColor">@color/vs_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Voidstrap.NavIndicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Voidstrap.NavLabel</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Voidstrap.NavLabel</item>
+    </style>
+
+    <style name="Widget.Voidstrap.NavRail" parent="Widget.Material3.NavigationRailView">
         <item name="backgroundTint">?attr/vsSidebar</item>
         <item name="itemIconTint">@color/vs_nav_icon</item>
         <item name="itemTextColor">@color/vs_nav_item</item>
@@ -142,53 +240,61 @@
 
     <style name="TextAppearance.Voidstrap.NavLabel" parent="TextAppearance.Material3.LabelMedium">
         <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.PageTitle" parent="TextAppearance.Material3.HeadlineSmall">
-        <item name="android:textSize">22sp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">?attr/vsTextPrimary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.PageSubtitle" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textColor">?attr/vsTextSecondary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.Section" parent="TextAppearance.Material3.LabelLarge">
-        <item name="android:textSize">14sp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:letterSpacing">0.01</item>
-        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/vsTextPrimary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.RowTitle" parent="TextAppearance.Material3.BodyLarge">
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textColor">?attr/vsTextPrimary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.RowSummary" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textColor">?attr/vsTextSecondary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.CardTitle" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textColor">?attr/vsTextPrimary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.Body" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textColor">?attr/vsTextPrimary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.Caption" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textColor">?attr/vsTextSecondary</item>
     </style>
 
     <style name="TextAppearance.Voidstrap.Tertiary" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textColor">?attr/vsTextTertiary</item>
     </style>
 
@@ -204,8 +310,8 @@
         <item name="android:orientation">vertical</item>
         <item name="android:paddingStart">@dimen/vs_page_inset</item>
         <item name="android:paddingEnd">@dimen/vs_page_inset</item>
-        <item name="android:paddingTop">@dimen/vs_page_inset</item>
-        <item name="android:paddingBottom">24dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">28dp</item>
     </style>
 
     <style name="Voidstrap.CardBody" parent="">

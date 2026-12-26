@@ -3635,10 +3635,10 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>Voidstrap রেন্ডার করতে GPU ব্যবহার করে। সামঞ্জস্যপূর্ণ বা কম ভিডিও মেমরি ব্যবহারের জন্য এটি বন্ধ করুন।</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
-    <value>ভয়ডস্ট্র্যাপ ডিসকর্ড RPC প্রদর্শন করে।</value>
+    <value>Voidstrap এর Discord RPC দেখায়।</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>ভয়ডস্ট্র্যাপ আরপিসি</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>ফ্যাক্টরি রিসেট</value>
@@ -7960,6 +7960,12 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
   <data name="Ui.Spotify.Queue" xml:space="preserve">
     <value>সারি</value>
   </data>
+  <data name="Ui.Spotify.Shuffle" xml:space="preserve">
+    <value>শাফল</value>
+  </data>
+  <data name="Ui.Spotify.Repeat" xml:space="preserve">
+    <value>পুনরাবৃত্তি</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit হলো Voidstrap-এর একটি আলফা এক্সটেনশন এবং এটি নিয়ে এখনও কাজ চলছে।</value>
   </data>
@@ -8955,8 +8961,8 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
   <data name="Ui.Session.Robux.PurchaseCount" xml:space="preserve">
     <value>{0}টি কেনাকাটা</value>
   </data>
-  <data name="Ui.Session.Robux.Spent" xml:space="preserve">
-    <value>{0} · R$ {1} খরচ হয়েছে</value>
+  <data name="Ui.Session.Robux.TotalSpent" xml:space="preserve">
+    <value>মোট খরচ</value>
   </data>
   <data name="Ui.Session.Robux.DefaultName" xml:space="preserve">
     <value>কেনাকাটা</value>
@@ -10889,5 +10895,32 @@ RiShade চালু করবেন?</value>
   </data>
   <data name="Ui.Keystrokes.Editor.PressedImage" xml:space="preserve">
     <value>চাপলে ছবি</value>
+  </data>
+  <data name="Ui.MusicDucking.Title" xml:space="preserve">
+    <value>স্বয়ংক্রিয় Spotify ভলিউম</value>
+  </data>
+  <data name="Ui.MusicDucking.Description" xml:space="preserve">
+    <value>Roblox জোরে হলে Spotify এর ভলিউম বদলায় এবং গেম শান্ত হলে আবার আগের মতো করে দেয়।</value>
+  </data>
+  <data name="Ui.MusicDucking.Mode" xml:space="preserve">
+    <value>গেমের শব্দ জোরে হলে</value>
+  </data>
+  <data name="Ui.MusicDucking.ModeDescription" xml:space="preserve">
+    <value>বাড়ানো বেছে নিলে শান্ত মুহূর্তে গান আস্তে থাকে এবং আপনার ঠিক করা ভলিউমের উপরে কখনও যায় না।</value>
+  </data>
+  <data name="Ui.MusicDucking.Lower" xml:space="preserve">
+    <value>গান আস্তে করুন</value>
+  </data>
+  <data name="Ui.MusicDucking.Raise" xml:space="preserve">
+    <value>গান জোরে করুন</value>
+  </data>
+  <data name="Ui.MusicDucking.Amount" xml:space="preserve">
+    <value>ভলিউমের পরিবর্তন</value>
+  </data>
+  <data name="Ui.MusicDucking.SensitivityDescription" xml:space="preserve">
+    <value>বেশি মান গেমের আরও মৃদু শব্দেও সাড়া দেয়।</value>
+  </data>
+  <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
+    <value>এটি ব্যবহার করতে PipeWire এর টুল pw-dump, wpctl এবং pw-record ইনস্টল করুন।</value>
   </data>
 </root>
