@@ -784,7 +784,10 @@ internal static partial class LinuxStartup
         }
         else
         {
-            string? blocked = PrepareEglBlock();
+            // Without X11 the NVIDIA driver needs EGL to start, blocking it left Voidstrap on slow software rendering.
+            bool driverNeedsEgl =
+                backend != "Software" && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY")) && HasNvidiaDriver();
+            string? blocked = driverNeedsEgl ? null : PrepareEglBlock();
             if (blocked != null)
             {
                 libraryPath = libraryPath.Length == 0 ? blocked : blocked + ":" + libraryPath;
