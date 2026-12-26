@@ -494,7 +494,7 @@ public static class LinuxSharedGpuDevice
 			using (ProGPU.Backend.WgpuContext.PushCurrent(context))
 			{
 				ImageSource? frozen =
-					OperatingSystem.IsMacOS() && targetMethod.Name == "AdaptImageSource" && args is [ImageSource { IsFrozen: true } source]
+					targetMethod.Name == "AdaptImageSource" && args is [ImageSource { IsFrozen: true } source]
 						? source
 						: null;
 				if (
@@ -524,9 +524,10 @@ public static class LinuxSharedGpuDevice
 		{
 			ProGPU.Scene.CompositorOptions current =
 				CompositorOptionsProperty.GetValue(options) as ProGPU.Scene.CompositorOptions ?? ProGPU.Scene.CompositorOptions.Default;
-			ProGPU.Scene.CompositorOptions tuned = current;
+			// Pointer hits are resolved on the UI thread, and keeping the GPU index makes every clipped picture stall the frame.
+			ProGPU.Scene.CompositorOptions tuned = current with { EnableGpuHitTesting = false };
 			if (!Voidstrap.Utility.Platform.IsLinux)
-				tuned = current with { PathAtlasSize = Math.Max(current.PathAtlasSize, MaxSurfaceSize) };
+				tuned = tuned with { PathAtlasSize = Math.Max(current.PathAtlasSize, MaxSurfaceSize) };
 			if (IsSoftwareRenderer())
 				tuned = tuned with { PrimarySampleCount = 1 };
 			CompositorOptionsProperty.SetValue(options, tuned);

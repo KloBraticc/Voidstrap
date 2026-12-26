@@ -15,6 +15,8 @@ public static class LinuxPointerHitTest
 
 		_installed = true;
 		InputManager.Current.PostProcessInput += OnPostProcessInput;
+		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
 #endif
     }
 
@@ -23,6 +25,12 @@ public static class LinuxPointerHitTest
 	private static readonly object Marker = new();
 	private static readonly HashSet<string> LoggedRootTypes = [];
 	private static bool _installed;
+
+	private static void OnWindowLoaded(object sender, RoutedEventArgs e)
+	{
+		if (PresentationSource.FromVisual((Window)sender) is IPortablePresentationSourceHost source)
+			Release(source, null);
+	}
 
 	private static void OnPostProcessInput(object sender, ProcessInputEventArgs e)
 	{
