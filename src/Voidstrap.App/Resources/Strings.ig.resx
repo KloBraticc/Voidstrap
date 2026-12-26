@@ -1232,6 +1232,9 @@ nwere ike ime yana enwere ike gbanwee ntọala gị. A na-atụ aro itinyeghar�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox etobeghị.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox mechiri na mberede.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Enweghị ike ibunye data n'ihi mperi netwọkụ.</value>
   </data>

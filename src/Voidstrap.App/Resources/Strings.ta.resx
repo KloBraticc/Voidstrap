@@ -1232,6 +1232,9 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox தொடங்குவதில் தோல்வி.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox எதிர்பாராதவிதமாக மூடப்பட்டது.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>நெட்வொர்க் பிழை காரணமாக தரவை ஏற்ற முடியவில்லை.</value>
   </data>

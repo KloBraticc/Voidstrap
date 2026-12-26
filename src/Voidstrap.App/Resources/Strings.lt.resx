@@ -1205,6 +1205,9 @@ Ar tikrai norite tęsti?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Nepavyko paleisti „Roblox“.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>„Roblox“ netikėtai užsidarė.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nepavyko įkelti duomenų dėl tinklo klaidos.</value>
   </data>

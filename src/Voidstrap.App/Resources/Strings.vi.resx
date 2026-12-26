@@ -1178,6 +1178,9 @@ Bạn có muốn tiếp tục không?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Không thể khởi chạy Roblox.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox đã đóng đột ngột.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Không thể tải dữ liệu vì lỗi mạng.</value>
   </data>

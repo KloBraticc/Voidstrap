@@ -1232,6 +1232,9 @@ Dowam etmek isleýändigiňize ynanýarsyňyzmy?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox işe girizip bilmedi.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox garaşylmadyk ýagdaýda ýapyldy.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Tor ýalňyşlygy sebäpli maglumatlary ýükläp bolmady.</value>
   </data>

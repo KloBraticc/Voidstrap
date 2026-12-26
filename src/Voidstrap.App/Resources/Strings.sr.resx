@@ -1232,6 +1232,9 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox није успео да се покрене.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox се неочекивано затворио.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Није могуће учитати податке због мрежне грешке.</value>
   </data>

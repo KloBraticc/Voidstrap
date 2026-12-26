@@ -1232,6 +1232,9 @@ Jeni i sigurt që dëshironi të vazhdoni?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox dështoi të lëshohej.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox u mbyll papritur.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Të dhënat nuk mund të ngarkoheshin për shkak të një gabimi në rrjet.</value>
   </data>

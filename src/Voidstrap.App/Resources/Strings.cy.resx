@@ -1232,6 +1232,9 @@ Ydych chi'n siŵr eich bod am barhau?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>MethoddRoblox â lansio.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Caeodd Roblox yn annisgwyl.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Methu llwytho data oherwydd gwall rhwydwaith.</value>
   </data>

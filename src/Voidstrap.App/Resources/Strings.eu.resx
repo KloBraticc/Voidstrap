@@ -1232,6 +1232,9 @@ Ziur jarraitu nahi duzula?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ezin izan da abiarazi.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ustekabean itxi da.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ezin izan dira datuak kargatu sareko errore bat dela eta.</value>
   </data>

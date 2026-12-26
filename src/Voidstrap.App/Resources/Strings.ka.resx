@@ -1232,6 +1232,9 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox-ის გაშვება ვერ მოხერხდა.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox მოულოდნელად დაიხურა.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>მონაცემთა ჩატვირთვა ვერ მოხერხდა ქსელის შეცდომის გამო.</value>
   </data>

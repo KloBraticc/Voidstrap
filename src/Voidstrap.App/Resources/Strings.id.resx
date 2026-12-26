@@ -1154,6 +1154,9 @@ Apakah Anda yakin untuk melanjutkan?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox gagal diluncurkan.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox tertutup secara tidak terduga.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Tidak dapat memuat data karena suatu masalah koneksi.</value>
   </data>

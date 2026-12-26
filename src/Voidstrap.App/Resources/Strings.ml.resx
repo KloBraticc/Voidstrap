@@ -1232,6 +1232,9 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox സമാരംഭിക്കുന്നതിൽ പരാജയപ്പെട്ടു.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox അപ്രതീക്ഷിതമായി അടഞ്ഞു.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ഒരു നെറ്റ്വർക്ക് പിശക് കാരണം ഡാറ്റ ലോഡുചെയ്യാനായില്ല.</value>
   </data>

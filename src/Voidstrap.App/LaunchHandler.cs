@@ -1168,7 +1168,8 @@ public static class LaunchHandler
         bool isPlayer,
         bool waitForLinuxPlayerExit = false,
         Task<Voidstrap.Platform.ProcessExecution>? processCompletion = null,
-        bool mocktail = false
+        bool mocktail = false,
+        Task<int>? rosemaryExit = null
     )
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost && !isPlayer)
@@ -1264,6 +1265,8 @@ public static class LaunchHandler
                     if (Voidstrap.Utility.Platform.UsesLinuxHost)
                         Voidstrap.Utility.LinuxSessionHandoff.ClearResident();
                     Volatile.Write(ref _residentActive, 0);
+                    if (rosemaryExit != null && !_residentCancellation.IsCancellationRequested)
+                        await ReportRosemaryCrashAsync(rosemaryExit);
                     await Voidstrap.Integrations.VoidEditClipHandoff.PromptAsync();
                     Watcher.ReopenSettingsForTestModeOnce();
                     PortableSessionEnded.TrySetResult(true);
@@ -1287,6 +1290,38 @@ public static class LaunchHandler
             App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "The resident watcher could not start: " + ex.Message);
             return false;
         }
+    }
+
+    private static async Task ReportRosemaryCrashAsync(Task<int> exit)
+    {
+        const string LOG_IDENT = "LaunchHandler::ReportRosemaryCrash";
+        try
+        {
+            int exitCode = await exit.WaitAsync(TimeSpan.FromSeconds(5));
+            if (!Voidstrap.Platform.Linux.LinuxRosemary.IsCrashExitCode(exitCode))
+                return;
+            App.Logger.WriteLine(LOG_IDENT, "Rosemary closed unexpectedly with code " + exitCode);
+            ShowRosemaryFailure(Strings.Dialog_PlayerError_ClosedUnexpectedly);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The Rosemary exit code could not be read: " + ex.Message);
+        }
+    }
+
+    private static async Task<int> WaitForRosemaryExitAsync(Process process)
+    {
+        using (process)
+        {
+            await process.WaitForExitAsync().ConfigureAwait(false);
+            return process.ExitCode;
+        }
+    }
+
+    private static void ShowRosemaryFailure(string message)
+    {
+        string? reason = Voidstrap.Platform.Linux.LinuxRosemary.ReadLaunchError();
+        ShowPortableLaunchFailure(reason == null ? message : message + "\n\n" + reason);
     }
 
     private static async Task LogRuntimeProcessExitAsync(Task<Voidstrap.Platform.ProcessExecution> completion)
@@ -1464,8 +1499,7 @@ public static class LaunchHandler
                 ShowPortableLaunchFailure(Strings.Dialog_PlayerError_FailedLaunch);
                 return false;
             }
-            using Process? process = started;
-            if (process == null)
+            if (started is not { } process)
             {
                 ShowPortableLaunchFailure(Strings.Dialog_PlayerError_FailedLaunch);
                 return false;
@@ -1474,11 +1508,8 @@ public static class LaunchHandler
             int processId = await ObserveRosemaryStartupAsync(process, application, cancellation);
             if (processId == 0)
             {
-                string? reason = Voidstrap.Platform.Linux.LinuxRosemary.ReadLaunchError();
                 App.Logger.WriteLine(LOG_IDENT, "Rosemary exited during startup with code " + process.ExitCode);
-                ShowPortableLaunchFailure(
-                    reason == null ? Strings.Dialog_PlayerError_FailedLaunch : Strings.Dialog_PlayerError_FailedLaunch + "\n\n" + reason
-                );
+                ShowRosemaryFailure(Strings.Dialog_PlayerError_FailedLaunch);
                 return false;
             }
 
@@ -1486,7 +1517,11 @@ public static class LaunchHandler
             ClosePortableLaunchDialog();
             if (overlay != null)
                 Voidstrap.Integrations.Overlays.LinuxGameOverlay.Start();
-            residentStarted = StartResidentWatcher(processId, player);
+            residentStarted = StartResidentWatcher(
+                processId,
+                player,
+                rosemaryExit: processId == process.Id ? WaitForRosemaryExitAsync(process) : null
+            );
             return residentStarted;
         }
         finally

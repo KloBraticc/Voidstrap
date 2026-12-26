@@ -1232,6 +1232,9 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox લોન્ચ કરવામાં નિષ્ફળ.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox અણધારી રીતે બંધ થઈ ગયું.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>નેટવર્ક ભૂલને કારણે ડેટા લોડ કરી શકાયો નથી.</value>
   </data>

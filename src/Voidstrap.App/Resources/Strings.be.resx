@@ -1232,6 +1232,9 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Не атрымалася запусціцьRoblox.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox нечакана закрыўся.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Немагчыма загрузіць даныя з-за памылкі сеткі.</value>
   </data>

@@ -1232,6 +1232,9 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox लॉन्च करने में विफल रहा.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox अप्रत्याशित रूप से बंद हो गया।</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>नेटवर्क त्रुटि के कारण डेटा लोड नहीं किया जा सका.</value>
   </data>

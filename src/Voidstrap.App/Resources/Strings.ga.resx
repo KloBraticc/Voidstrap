@@ -1232,6 +1232,9 @@ An bhfuil tú cinnte gur mhaith leat leanúint ar aghaidh?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Theip arRoblox a sheoladh.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Dúnadh Roblox gan choinne.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Níorbh fhéidir sonraí a lódáil mar gheall ar earráid líonra.</value>
   </data>

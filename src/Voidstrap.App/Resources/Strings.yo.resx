@@ -1232,6 +1232,9 @@ le waye ati pe awọn eto rẹ le yipada. A tun fi sii ni a ṣe iṣeduro.
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox kuna lati ṣe ifilọlẹ.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox tii pa lairotẹlẹ.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ko le gbe data nitori aṣiṣe nẹtiwọki kan.</value>
   </data>

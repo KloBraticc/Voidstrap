@@ -669,7 +669,9 @@ public static partial class LinuxRosemary
 			stream.Seek(-Math.Min(stream.Length, 65536), SeekOrigin.End);
 			using StreamReader reader = new(stream);
 			string[] lines = reader.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-			string? reason = lines.LastOrDefault(static line => line.StartsWith("rosemary: ", StringComparison.Ordinal) && !line.StartsWith("rosemary: webkit: ", StringComparison.Ordinal));
+			string? reason = lines.LastOrDefault(static line => FailurePattern().IsMatch(line))
+				?? lines.LastOrDefault(static line => line.StartsWith("rosemary: fault: ", StringComparison.Ordinal));
+			reason = reason?.Replace(Root + Path.DirectorySeparatorChar, string.Empty, StringComparison.Ordinal);
 			return reason?.Length > MaximumReasonLength ? reason[..MaximumReasonLength] : reason;
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -677,6 +679,8 @@ public static partial class LinuxRosemary
 			return null;
 		}
 	}
+
+	public static bool IsCrashExitCode(int exitCode) => exitCode is not (0 or 128 + 9 or 128 + 15);
 
 	public static async Task WaitForStartupAsync(Process process, CancellationToken cancellationToken = default)
 	{
@@ -1468,6 +1472,9 @@ public static partial class LinuxRosemary
 		client.DefaultRequestHeaders.UserAgent.ParseAdd("Voidstrap");
 		return client;
 	}
+
+	[GeneratedRegex(@"^rosemary: (?!webkit: |  |.*continuing anyway$)(?:/|.*\b(?:could not|couldn't|cannot|unable|failed|failure|error|truncated|not available|not supported|not found)\b)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+	private static partial Regex FailurePattern();
 
 	[GeneratedRegex(@"^[0-9]+(\.[0-9]+)*$")]
 	private static partial Regex VersionPattern();

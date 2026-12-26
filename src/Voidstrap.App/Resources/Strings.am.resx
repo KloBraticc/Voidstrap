@@ -1232,6 +1232,9 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ማስጀመር አልቻለም።</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ሳይታሰብ ተዘግቷል።</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>በአውታረ መረብ ስህተት ምክንያት ውሂብ መጫን አልተቻለም።</value>
   </data>

@@ -1232,6 +1232,9 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox-ը չհաջողվեց գործարկել:</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox-ը անսպասելիորեն փակվեց:</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Չհաջողվեց բեռնել տվյալները ցանցային սխալի պատճառով:</value>
   </data>

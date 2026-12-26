@@ -1085,6 +1085,9 @@ Sigurado kang gusto mo bang ituloy?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Nabigo ang Roblox sa pag-launch.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Hindi inaasahang nagsara ang Roblox.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Hindi makapag load ng data dahil sa network error.</value>
   </data>

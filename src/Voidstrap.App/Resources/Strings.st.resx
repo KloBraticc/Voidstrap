@@ -1232,6 +1232,9 @@ Na u tiile u batla ho tsoela pele?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox e hlotsoe ho qala.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox e koetse ka tshohanyetso.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ha e khone ho bula lintlha ka lebaka la phoso ea marang-rang.</value>
   </data>

@@ -1232,6 +1232,9 @@ Er du sikker på at du vil fortsette?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox kunne ikke starte.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ble uventet lukket.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Kunne ikke laste inn data på grunn av en nettverksfeil.</value>
   </data>

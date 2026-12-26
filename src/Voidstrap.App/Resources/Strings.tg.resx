@@ -1232,6 +1232,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox оғоз карда натавонист.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ногаҳон баста шуд.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Бо сабаби хатогии шабакавӣ маълумот бор карда нашуд.</value>
   </data>

@@ -1232,6 +1232,9 @@ Ma hubtaa inaad doonayso inaad sii waddo?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox wuu ku guul daraystay inuu bilaabo</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox si lama filaan ah ayuu u xirmay.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ma rari karo xogta sababtoo ah cilad shabakadeed</value>
   </data>

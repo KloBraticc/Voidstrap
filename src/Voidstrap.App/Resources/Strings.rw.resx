@@ -1232,6 +1232,9 @@ Uzi neza ko ushaka gukomeza?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox yananiwe gutangiza.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox yafunze mu buryo butunguranye.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ntushobora gupakira amakuru kubera ikosa ryurusobe.</value>
   </data>

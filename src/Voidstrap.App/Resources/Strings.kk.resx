@@ -1232,6 +1232,9 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox іске қосылмады.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox күтпеген жерден жабылды.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Желі қатесіне байланысты деректерді жүктеу мүмкін болмады.</value>
   </data>

@@ -1232,6 +1232,9 @@ Davom etishni xohlaysizmi?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ishga tushmadi.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox kutilmaganda yopildi.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Tarmoq xatosi tufayli maʼlumotlarni yuklab boʻlmadi.</value>
   </data>

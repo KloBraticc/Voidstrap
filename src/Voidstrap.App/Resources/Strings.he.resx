@@ -1232,6 +1232,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>ההפעלה של Roblox נכשלה.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox נסגר באופן בלתי צפוי.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>לא ניתן היה לטעון נתונים בגלל שגיאת רשת.</value>
   </data>

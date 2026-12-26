@@ -1232,6 +1232,9 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ಪ್ರಾರಂಭಿಸಲು ವಿಫಲವಾಗಿದೆ.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ಅನಿರೀಕ್ಷಿತವಾಗಿ ಮುಚ್ಚಿದೆ.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ನೆಟ್ವರ್ಕ್ ದೋಷದಿಂದಾಗಿ ಡೇಟಾವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value>
   </data>

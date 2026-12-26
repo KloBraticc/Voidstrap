@@ -1202,6 +1202,9 @@
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>روبلاکس نتوانستد باز شود.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>روبلاکس به‌طور غیرمنتظره بسته شد.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>داده ها بخاطر یک مشکل در شبکه بارگیری نشدند.</value>
   </data>

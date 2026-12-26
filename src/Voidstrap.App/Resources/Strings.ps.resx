@@ -1232,6 +1232,9 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox په پیل کولو کې پاتې راغلی.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox په ناڅاپي ډول وتړل شو.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>د شبکې د خطا له امله ډاټا نشي پورته کولی.</value>
   </data>

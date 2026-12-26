@@ -1232,6 +1232,9 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ລົ້ມເຫລວໃນການເປີດຕົວ.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ປິດລົງໂດຍບໍ່ຄາດຄິດ.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ບໍ່ສາມາດໂຫຼດຂໍ້ມູນໄດ້ເນື່ອງຈາກເຄືອຂ່າຍຜິດພາດ.</value>
   </data>

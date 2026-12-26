@@ -1232,6 +1232,9 @@ Je, una uhakika unataka kuendelea?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox imeshindwa kuzindua.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox imefungwa bila kutarajiwa.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Haikuweza kupakia data kwa sababu ya hitilafu ya mtandao.</value>
   </data>

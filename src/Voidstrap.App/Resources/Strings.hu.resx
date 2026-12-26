@@ -1178,6 +1178,9 @@ Biztos, hogy folytatni szeretné?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>A Roblox nem tudott elindulni.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>A Roblox váratlanul bezárult.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Hálózati hiba miatt nem sikerült betölteni az adatokat.</value>
   </data>

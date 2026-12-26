@@ -1232,6 +1232,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox දියත් කිරීමට අසමත් විය.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox අනපේක්ෂිත ලෙස වැසී ගියේය.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ජාල දෝෂයක් නිසා දත්ත පූරණය කළ නොහැක.</value>
   </data>

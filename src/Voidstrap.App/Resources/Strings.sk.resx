@@ -1232,6 +1232,9 @@ Naozaj chcete pokračovať?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox sa nepodarilo spustiť.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox sa neočakávane zatvoril.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nepodarilo sa načítať údaje z dôvodu chyby siete.</value>
   </data>

@@ -1232,6 +1232,9 @@ Tena te hanohy ve ianao?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Tsy nahomby ny Roblox.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Nikatona tampoka ny Roblox.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Tsy afaka mampiditra angona noho ny hadisoana tambazotra.</value>
   </data>

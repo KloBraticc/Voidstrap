@@ -1232,6 +1232,9 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox لانچ کرنے میں ناکام۔</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox غیر متوقع طور پر بند ہو گیا۔</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>نیٹ ورک کی خرابی کی وجہ سے ڈیٹا لوڈ نہیں ہو سکا۔</value>
   </data>

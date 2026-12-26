@@ -1232,6 +1232,9 @@ Kas olete kindel, et soovite jätkata?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox käivitamine ebaõnnestus.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox sulgus ootamatult.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Andmeid ei saanud võrguvea tõttu laadida.</value>
   </data>

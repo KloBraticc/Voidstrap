@@ -1232,6 +1232,9 @@ Jeste li sigurni da želite nastaviti?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox nije uspio da se pokrene.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox se neočekivano zatvorio.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nije moguće učitati podatke zbog mrežne greške.</value>
   </data>

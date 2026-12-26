@@ -1232,6 +1232,9 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox চালু করতে ব্যর্থ হয়েছে৷</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox অপ্রত্যাশিতভাবে বন্ধ হয়ে গেছে।</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>নেটওয়ার্ক ত্রুটির কারণে ডেটা লোড করা যায়নি৷</value>
   </data>

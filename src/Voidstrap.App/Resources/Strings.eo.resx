@@ -1232,6 +1232,9 @@ Problemoj povas okazi kaj viaj agordoj povas esti ŝanĝitaj. Reinstalo estas re
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox malsukcesis lanĉi.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox neatendite fermiĝis.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ne eblis ŝargi datumojn pro reta eraro.</value>
   </data>
