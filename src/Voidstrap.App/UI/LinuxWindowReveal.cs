@@ -99,6 +99,22 @@ internal static class LinuxWindowReveal
 		}
 	}
 
+	// The windows on a Wayland desktop are X11 windows too, as long as the desktop offers X11
+	private static bool OpensWaylandWindows() =>
+		!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"))
+		&& (
+			string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY"))
+			|| string.Equals(
+				Environment.GetEnvironmentVariable("PROGPU_WPF_LINUX_WINDOWING"),
+				"wayland",
+				StringComparison.OrdinalIgnoreCase
+			)
+		);
+
+	// App windows are only see-through for their round corners, menus and overlays decide themselves when they appear
+	private static bool IsRoundedAppWindow(Window window) =>
+		window is Elements.Base.WpfUiWindow { ShowInTaskbar: true } && !RoundedWindowChrome.IsOverlaySurface(window);
+
 	internal static void Prepare(object window, System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 	{
 		if (window is Window overlay && PrepareOverlay(overlay, host))
@@ -107,7 +123,7 @@ internal static class LinuxWindowReveal
 		if (window is Window nonTaskbar && !nonTaskbar.ShowInTaskbar)
 			PrepareNonTaskbar(nonTaskbar, host);
 
-		if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
+		if (OpensWaylandWindows())
 			return;
 
 		bool dialog = window is IBootstrapperDialog;
@@ -131,7 +147,7 @@ internal static class LinuxWindowReveal
 			|| Voidstrap.Utility.LinuxStartup.SafeMode
 			|| InitializeHidden is null
 			|| window is not Window wpf
-			|| wpf.AllowsTransparency
+			|| (wpf.AllowsTransparency && !IsRoundedAppWindow(wpf))
 			|| wpf.WindowState == System.Windows.WindowState.Minimized
 		)
 		{
@@ -151,7 +167,8 @@ internal static class LinuxWindowReveal
 			if (dialog)
 				Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetDialogWindowType(handle);
 
-			Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowBackground(handle, ResolveBackground());
+			if (!wpf.AllowsTransparency)
+				Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowBackground(handle, ResolveBackground());
 			if (!Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(handle, 0.0))
 				return;
 
