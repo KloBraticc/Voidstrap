@@ -212,15 +212,6 @@ public static partial class SettingsCatalogImporter
 				string title = GetAttributeValue(element, "Header");
 				string description = GetAttributeValue(element, "Description");
 				string targetName = GetAttributeValue(element, "Name");
-				string[] visibilities = element.AncestorsAndSelf().Select(static node => GetAttributeValue(node, "Visibility")).ToArray();
-				string platformVisibility = visibilities.FirstOrDefault(static value => value.Contains("PlatformFeatureVisibility", StringComparison.Ordinal)) ?? string.Empty;
-				string visibility = visibilities.Any(static value => value is "Collapsed" or "Hidden") ? ("Collapsed " + platformVisibility).TrimEnd() : platformVisibility;
-				string[] containers = element.Ancestors()
-					.Where(static ancestor => string.Equals(ancestor.Name.LocalName, "TabItem", StringComparison.Ordinal) || string.Equals(ancestor.Name.LocalName, "Expander", StringComparison.Ordinal))
-					.Reverse()
-					.Select(GetContainerLabel)
-					.Where(static value => !string.IsNullOrWhiteSpace(value))
-					.ToArray();
 				List<string> aliases = new();
 				foreach (XAttribute attribute in element.DescendantsAndSelf().Attributes())
 				{
@@ -239,8 +230,35 @@ public static partial class SettingsCatalogImporter
 					description,
 					aliases.Where(static alias => !string.IsNullOrWhiteSpace(alias)).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
 					targetName,
-					containers,
-					visibility));
+					GetContainers(element),
+					GetVisibility(element)));
+			}
+
+			int cardIndex = 0;
+			foreach (XElement card in document.Descendants().Where(static element => element.Name.LocalName == "CardExpander"))
+			{
+				XElement? header = card.Elements().FirstOrDefault(static child => child.Name.LocalName.EndsWith(".Header", StringComparison.Ordinal));
+				XElement? toggle = header?.Descendants().FirstOrDefault(static element => element.Name.LocalName == "ToggleSwitch");
+				string[] texts = header?.Descendants()
+					.Where(static element => element.Name.LocalName == "TextBlock")
+					.Select(static element => GetAttributeValue(element, "Text"))
+					.Where(static text => text.Length > 0)
+					.ToArray() ?? [];
+				if (toggle == null || texts.Length == 0 || card.Ancestors().Any(static ancestor => ancestor.Name.LocalName == "DataTemplate"))
+					continue;
+				if (entries.Count >= MaximumCatalogEntries)
+					break;
+
+				cardIndex++;
+				entries.Add(new SettingsCatalogEntry(
+					$"SettingsXaml.{page}.Card.{cardIndex}",
+					page,
+					texts[0],
+					texts.ElementAtOrDefault(1) ?? string.Empty,
+					toggle.Attributes().SelectMany(static attribute => ExtractBindingProperties(attribute.Value)).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
+					GetAttributeValue(card, "Name"),
+					GetContainers(card),
+					GetVisibility(card)));
 			}
 
 			return entries;
@@ -312,6 +330,23 @@ public static partial class SettingsCatalogImporter
 	private static string GetAttributeValue(XElement element, string localName)
 	{
 		return element.Attributes().FirstOrDefault(attribute => string.Equals(attribute.Name.LocalName, localName, StringComparison.Ordinal))?.Value ?? string.Empty;
+	}
+
+	private static string GetVisibility(XElement element)
+	{
+		string[] visibilities = element.AncestorsAndSelf().Select(static node => GetAttributeValue(node, "Visibility")).ToArray();
+		string platformVisibility = visibilities.FirstOrDefault(static value => value.Contains("PlatformFeatureVisibility", StringComparison.Ordinal)) ?? string.Empty;
+		return visibilities.Any(static value => value is "Collapsed" or "Hidden") ? ("Collapsed " + platformVisibility).TrimEnd() : platformVisibility;
+	}
+
+	private static string[] GetContainers(XElement element)
+	{
+		return element.Ancestors()
+			.Where(static ancestor => ancestor.Name.LocalName is "TabItem" or "Expander")
+			.Reverse()
+			.Select(GetContainerLabel)
+			.Where(static value => !string.IsNullOrWhiteSpace(value))
+			.ToArray();
 	}
 
 	private static string GetContainerLabel(XElement element)

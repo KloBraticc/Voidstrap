@@ -2162,6 +2162,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Type pageType = page.GetType();
         Dictionary<string, FrameworkElement> optionHeaders = new Dictionary<string, FrameworkElement>(StringComparer.Ordinal);
         Dictionary<string, FrameworkElement> namedElements = new Dictionary<string, FrameworkElement>(StringComparer.OrdinalIgnoreCase);
+        HashSet<string> catalogTitles = _topSearchEntriesList
+            .Where(entry => entry.PageType == pageType && entry.Id.Contains(".Card.", StringComparison.Ordinal))
+            .Select(entry => entry.NormalizedTargetText)
+            .ToHashSet(StringComparer.Ordinal);
         foreach (FrameworkElement element in EnumerateSearchElements(page))
         {
             if (!string.IsNullOrWhiteSpace(element.Name))
@@ -2179,6 +2183,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             }
             string text = GetSearchableElementText(element);
             if (text.Length < 2 || text.Length > 160 || text.Contains("http", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+            if (catalogTitles.Contains(NormalizeSearchText(text)))
             {
                 continue;
             }
