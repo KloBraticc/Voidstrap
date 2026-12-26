@@ -208,7 +208,7 @@ public sealed class SystemProcessService : IProcessService
 		return command with
 		{
 			FileName = "/bin/sh",
-			Arguments = ["-c", "output=$1; shift; exec \"$@\" > \"$output\" 2>&1", "sh", file, command.FileName, .. command.Arguments],
+			Arguments = ["-c", "output=$1; shift; exec \"$@\" > \"$output\" 2> \"$output.errors\"", "sh", file, command.FileName, .. command.Arguments],
 			CaptureOutput = false
 		};
 	}
@@ -218,7 +218,7 @@ public sealed class SystemProcessService : IProcessService
 		try
 		{
 			await process.WaitForExitAsync().ConfigureAwait(ContinueOnCapturedContext);
-			return new ProcessExecution(process.ExitCode, string.Empty, ReadEnd(file));
+			return new ProcessExecution(process.ExitCode, ReadEnd(file), ReadEnd(file + ".errors"));
 		}
 		finally
 		{
