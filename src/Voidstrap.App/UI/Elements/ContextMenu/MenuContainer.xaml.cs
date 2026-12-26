@@ -447,7 +447,10 @@ public partial class MenuContainer : WpfUiWindow
         else
             _sessionDockHotkeyRegistered = RegisterHotKey(_handle, SessionDockHotkeyId, shortcut.Modifiers | 0x4000, shortcut.Key);
         if (_sessionDockHotkeyRegistered)
+        {
             _registeredShortcut = shortcut.Copy();
+            App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " opens the dock");
+        }
         else
             App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered because the shortcut is unavailable");
     }
@@ -763,12 +766,18 @@ public partial class MenuContainer : WpfUiWindow
             openDock.CloseDock();
             return;
         }
-        if (
-            !App.Settings.Prop.SessionDockEnabled
-            || _activityWatcher is not { InGame: true } activityWatcher
-            || !(RobloxWindowTracker.IsProcessForeground(_watcher.RobloxProcessId) || RobloxWindowTracker.IsRobloxWindowActive())
-        )
+        if (!App.Settings.Prop.SessionDockEnabled)
             return;
+        if (_activityWatcher is not { InGame: true } activityWatcher)
+        {
+            App.Logger.WriteLine("MenuContainer::ToggleSessionDock", "The dock stays closed because no game is running yet");
+            return;
+        }
+        if (!(RobloxWindowTracker.IsProcessForeground(_watcher.RobloxProcessId) || RobloxWindowTracker.IsRobloxWindowActive()))
+        {
+            App.Logger.WriteLine("MenuContainer::ToggleSessionDock", "The dock stays closed because Roblox is not the active window");
+            return;
+        }
         EnsureCurrentGameDock(activityWatcher).ToggleFromHotkey();
     }
 
