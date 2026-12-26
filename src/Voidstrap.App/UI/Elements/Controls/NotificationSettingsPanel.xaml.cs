@@ -1,75 +1,42 @@
-﻿using System;
-using System.Globalization;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
+using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
-using Voidstrap.Models.Persistable;
 
 namespace Voidstrap.UI.Elements.Controls;
 
 public partial class NotificationSettingsPanel : UserControl
 {
-    private const double PreviewScale = 0.5;
     private static readonly string[] MotionNames = { "Slide in from the edge", "Fade in and out", "Pop", "None" };
     private Action? _sendTest;
-    private Func<ImageSource?>? _iconSource;
     private NotificationAppearance _appearance = new();
 
     private bool _ready;
     private bool _loading;
     private bool _closed;
-    private bool _panelVisible;
-    private bool _playedOnOpen;
-    private bool _showPreview = true;
-    private bool _showPositionPresets = true;
     private bool _presentingRefreshQueued;
-    private int _playGeneration;
-    private readonly DispatcherTimer _replay;
-    private ImageSource? _shownIcon;
 
     public event EventHandler? AppearanceChanged;
-    private static event Action<NotificationSettingsPanel>? SettingsChanged;
 
     public NotificationSettingsPanel()
     {
         InitializeComponent();
-        Voidstrap.UI.CornerStyle.SetKeep(MockLayer, true);
         foreach (string name in MotionNames)
         {
             MotionBox.Items.Add(name);
             IntroBox.Items.Add(name);
             OutroBox.Items.Add(name);
         }
-        _replay = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(500) };
-        _replay.Tick += OnReplay;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
-        IsVisibleChanged += OnVisibleChanged;
     }
 
-    public void Initialize(
-        Func<ImageSource?>? iconSource,
-        ImageSource? gameIcon,
-        Action? sendTest = null,
-        bool showPreview = true,
-        bool showPositionPresets = true
-    )
+    public void Initialize(Action? sendTest)
     {
-        _iconSource = iconSource;
         _sendTest = sendTest;
         SendTestButton.IsEnabled = sendTest != null;
-        _showPreview = showPreview;
-        _showPositionPresets = showPositionPresets;
-        PreviewFrame.Visibility = showPreview ? Visibility.Visible : Visibility.Collapsed;
-        PositionPresetsRow.Visibility = showPositionPresets ? Visibility.Visible : Visibility.Collapsed;
-        _appearance = NotificationStyle.Current.Copy();
-        if (showPreview)
-            ApplyGameIcon(gameIcon);
         _ready = true;
-        LoadControls();
+        RefreshFromSettings();
     }
 
     public void RefreshFromSettings()
@@ -80,112 +47,15 @@ public partial class NotificationSettingsPanel : UserControl
         LoadControls();
     }
 
-    private void ApplyGameIcon(ImageSource? icon)
-    {
-        _shownIcon = icon;
-        PreviewBackground.ImageSource = icon;
-        Voidstrap.Utility.DynamicRenderSystem.SetPortableBrushImage(PreviewImageHost, icon);
-        MockIcon.Source = icon;
-        MockIcon.Visibility = icon == null ? Visibility.Collapsed : Visibility.Visible;
-    }
-
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        SettingsChanged -= OnSettingsChanged;
-        SettingsChanged += OnSettingsChanged;
-        if (_closed)
-        {
-            _closed = false;
-            if (_ready)
-            {
-                _appearance = NotificationStyle.Current.Copy();
-                LoadControls();
-            }
-        }
-        if (!_showPreview || !_ready)
+        if (!_closed)
             return;
-        if (_playedOnOpen)
-        {
-            if (IsVisible && !Voidstrap.Utility.Platform.UsesLinuxHost)
-                _ = PortableOverlay.RunAsync(this, PlayAsync);
-            return;
-        }
-        _playedOnOpen = true;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            PlaceMock();
-            RestMock();
-            return;
-        }
-        Dispatcher.BeginInvoke(
-            DispatcherPriority.Loaded,
-            new Action(() =>
-            {
-                PlaceMock();
-                _ = PortableOverlay.RunAsync(this, PlayAsync);
-            })
-        );
+        _closed = false;
+        RefreshFromSettings();
     }
 
-    private void OnUnloaded(object sender, RoutedEventArgs e)
-    {
-        _closed = true;
-        _replay.Stop();
-        _playGeneration++;
-        RestMock();
-        SettingsChanged -= OnSettingsChanged;
-    }
-
-    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-    {
-        if (!_showPreview || _closed || !_ready)
-            return;
-        if (!IsVisible)
-        {
-            _replay.Stop();
-            _playGeneration++;
-            RestMock();
-            return;
-        }
-        if (!_playedOnOpen)
-            return;
-        _appearance = NotificationStyle.Current.Copy();
-        LoadControls();
-        if (_iconSource != null)
-        {
-            ImageSource? icon = _iconSource();
-            if (!ReferenceEquals(icon, _shownIcon))
-                ApplyGameIcon(icon);
-        }
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-            _ = PortableOverlay.RunAsync(this, PlayAsync);
-    }
-
-    internal void SetPanelVisible(bool visible)
-    {
-        if (!_showPreview || _closed || _panelVisible == visible)
-            return;
-        _panelVisible = visible;
-        if (!visible)
-        {
-            _replay.Stop();
-            _playGeneration++;
-            RestMock();
-            return;
-        }
-        if (_ready)
-        {
-            _appearance = NotificationStyle.Current.Copy();
-            LoadControls();
-        }
-    }
-
-    private void OnReplay(object? sender, EventArgs e)
-    {
-        _replay.Stop();
-        if (_showPreview && !_closed && IsVisible)
-            _ = PortableOverlay.RunAsync(this, PlayAsync);
-    }
+    private void OnUnloaded(object sender, RoutedEventArgs e) => _closed = true;
 
     private void LoadControls()
     {
@@ -229,54 +99,8 @@ public partial class NotificationSettingsPanel : UserControl
         FriendsToggle.IsChecked = App.Settings.Prop.NotifyFriends;
         BadgesToggle.IsChecked = App.Settings.Prop.NotifyBadges;
         ShortcutToggle.IsChecked = App.Settings.Prop.NotifyShortcutEveryGame;
-        if (_showPositionPresets)
-            UpdateSpots();
         _loading = false;
         UpdateValueTexts();
-        if (_showPreview)
-            ApplyPreview();
-    }
-
-    private void UpdateSpots()
-    {
-        bool loading = _loading;
-        _loading = true;
-        foreach (object child in PositionGrid.Children)
-        {
-            if (child is RadioButton { Tag: string tag } spot && TryParseSpot(tag, out double horizontal, out double vertical))
-                spot.IsChecked =
-                    Math.Abs(horizontal - _appearance.SafeHorizontal) < 0.5 && Math.Abs(vertical - _appearance.SafeVertical) < 0.5;
-        }
-        _loading = loading;
-    }
-
-    private static bool TryParseSpot(string tag, out double horizontal, out double vertical)
-    {
-        horizontal = vertical = 0;
-        string[] parts = tag.Split(',');
-        return parts.Length == 2
-            && double.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out horizontal)
-            && double.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out vertical);
-    }
-
-    private void Position_Checked(object sender, RoutedEventArgs e)
-    {
-        if (
-            !_ready
-            || _loading
-            || sender is not FrameworkElement { Tag: string tag }
-            || !TryParseSpot(tag, out double horizontal, out double vertical)
-        )
-            return;
-        _appearance.Horizontal = horizontal;
-        _appearance.Vertical = vertical;
-        _loading = true;
-        HorizontalSlider.Value = horizontal;
-        VerticalSlider.Value = vertical;
-        _loading = false;
-        Commit();
-        if (_showPreview)
-            _ = PortableOverlay.RunAsync(this, PlayAsync);
     }
 
     private void Commit(bool updateAllValues = true)
@@ -286,11 +110,8 @@ public partial class NotificationSettingsPanel : UserControl
         _appearance.PositionMigrated = true;
         App.Settings.Prop.NotificationAppearance = _appearance.Copy();
         App.Settings.SaveDeferred();
-        SettingsChanged?.Invoke(this);
         if (updateAllValues)
             UpdateValueTexts();
-        if (_showPreview)
-            ApplyPreview();
         AppearanceChanged?.Invoke(this, EventArgs.Empty);
         QueuePresentingRefresh();
     }
@@ -317,8 +138,6 @@ public partial class NotificationSettingsPanel : UserControl
             return;
         _appearance.Layout = FloatingLayout.IsChecked == true ? NotificationLayout.Floating : NotificationLayout.Corner;
         Commit();
-        if (_showPreview)
-            _ = PortableOverlay.RunAsync(this, PlayAsync);
     }
 
     private void Header_Checked(object sender, RoutedEventArgs e)
@@ -354,8 +173,6 @@ public partial class NotificationSettingsPanel : UserControl
         }
         _loading = false;
         Commit();
-        if (_showPreview)
-            _ = PortableOverlay.RunAsync(this, PlayAsync);
     }
 
     private void Slider_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -388,22 +205,6 @@ public partial class NotificationSettingsPanel : UserControl
             return;
         Commit(false);
         UpdateSliderValueText(sender);
-        if (_showPositionPresets && (ReferenceEquals(sender, HorizontalSlider) || ReferenceEquals(sender, VerticalSlider)))
-            UpdateSpots();
-        if (
-            _showPreview
-            && (
-                ReferenceEquals(sender, HorizontalSlider)
-                || ReferenceEquals(sender, VerticalSlider)
-                || ReferenceEquals(sender, SpacingSlider)
-                || ReferenceEquals(sender, IntroSpeed)
-                || ReferenceEquals(sender, OutroSpeed)
-            )
-        )
-        {
-            _replay.Stop();
-            _replay.Start();
-        }
     }
 
     private void Toggle_Click(object sender, RoutedEventArgs e)
@@ -421,38 +222,38 @@ public partial class NotificationSettingsPanel : UserControl
 
     private void DeliveryToggle_Click(object sender, RoutedEventArgs e)
     {
-        if (!_ready || _loading)
+        if (!_ready || _loading || sender is not ToggleButton toggle)
             return;
-        App.Settings.Prop.VoidNotify = AppNotificationsToggle.IsChecked == true;
-        App.Settings.Prop.NotifyUpdates = UpdatesToggle.IsChecked == true;
-        App.Settings.Prop.NotifyRoblox = RobloxToggle.IsChecked == true;
-        App.Settings.Prop.NotifyRecovery = RecoveryToggle.IsChecked == true;
-        App.Settings.Prop.NotifyErrors = ErrorsToggle.IsChecked == true;
-        App.Settings.Prop.NotifyGameJoins = GameJoinsToggle.IsChecked == true;
-        App.Settings.Prop.ScreenshotNotifications = ScreenshotToggle.IsChecked == true;
-        NotificationCategoriesPanel.IsEnabled = App.Settings.Prop.VoidNotify;
+        bool enabled = toggle.IsChecked == true;
+        if (ReferenceEquals(toggle, AppNotificationsToggle))
+            App.Settings.Prop.VoidNotify = NotificationCategoriesPanel.IsEnabled = enabled;
+        else if (ReferenceEquals(toggle, UpdatesToggle))
+            App.Settings.Prop.NotifyUpdates = enabled;
+        else if (ReferenceEquals(toggle, RobloxToggle))
+            App.Settings.Prop.NotifyRoblox = enabled;
+        else if (ReferenceEquals(toggle, RecoveryToggle))
+            App.Settings.Prop.NotifyRecovery = enabled;
+        else if (ReferenceEquals(toggle, ErrorsToggle))
+            App.Settings.Prop.NotifyErrors = enabled;
+        else if (ReferenceEquals(toggle, GameJoinsToggle))
+            App.Settings.Prop.NotifyGameJoins = enabled;
+        else if (ReferenceEquals(toggle, ScreenshotToggle))
+            App.Settings.Prop.ScreenshotNotifications = enabled;
+        else
+            return;
         App.Settings.SaveDeferred();
-        SettingsChanged?.Invoke(this);
-    }
-
-    private void OnSettingsChanged(NotificationSettingsPanel source)
-    {
-        if (ReferenceEquals(source, this) || _closed || !_ready)
-            return;
-        _appearance = NotificationStyle.Current.Copy();
-        LoadControls();
-        AppearanceChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void SendTest_Click(object sender, RoutedEventArgs e)
     {
+        const string LOG_IDENT = "NotificationSettingsPanel::SendTest";
         try
         {
             _sendTest?.Invoke();
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("NotificationSettingsPanel", "The test notification could not be sent: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "The test notification could not be sent: " + ex.Message);
         }
     }
 
@@ -467,8 +268,6 @@ public partial class NotificationSettingsPanel : UserControl
         App.Settings.Prop.NotifyShortcutEveryGame = false;
         LoadControls();
         Commit(false);
-        if (_showPreview && IsVisible)
-            _ = PortableOverlay.RunAsync(this, PlayAsync);
     }
 
     private void UpdateValueTexts()
@@ -515,148 +314,5 @@ public partial class NotificationSettingsPanel : UserControl
             IntroSpeedText.Text = _appearance.SafeIntroMilliseconds.ToString(culture) + " ms";
         else if (ReferenceEquals(sender, OutroSpeed))
             OutroSpeedText.Text = _appearance.SafeOutroMilliseconds.ToString(culture) + " ms";
-    }
-
-    private void ApplyPreview()
-    {
-        if (_closed)
-            return;
-        MockCard.Width = _appearance.SafeCardWidth;
-        double scale = _appearance.SafeScale;
-        if (Math.Abs(scale - 1) < 0.001)
-        {
-            if (!ReferenceEquals(MockCard.LayoutTransform, Transform.Identity))
-                MockCard.LayoutTransform = Transform.Identity;
-        }
-        else if (MockCard.LayoutTransform is not ScaleTransform mockScale || Math.Abs(mockScale.ScaleX - scale) >= 0.001)
-        {
-            MockCard.LayoutTransform = new ScaleTransform(scale, scale);
-        }
-        MockCard.CornerRadius = NotificationStyle.Corners(_appearance);
-        MockCard.BorderThickness = NotificationStyle.Borders(_appearance);
-        MockCard.Background = NotificationStyle.Background(this, _appearance);
-        NotificationStyle.FillShadow(MockShadow, MockCard.CornerRadius, _appearance);
-        double text = _appearance.SafeTextScale;
-        MockHeaderText.FontSize = 11 * text;
-        MockTitle.FontSize = 14 * text;
-        MockText.FontSize = 12 * text;
-        MockText.MaxHeight = 64 * text;
-        MockHeader.Visibility = _appearance.ShowsHeader(false) ? Visibility.Visible : Visibility.Collapsed;
-        MockHost.Padding = NotificationStyle.ShadowMargins(_appearance);
-        PlaceMock();
-    }
-
-    private void PlaceMock()
-    {
-        double stageWidth = PreviewStage.ActualWidth;
-        double stageHeight = PreviewStage.ActualHeight;
-        if (stageWidth <= 0 || stageHeight <= 0)
-            return;
-        MockCard.InvalidateMeasure();
-        MockLayer.InvalidateMeasure();
-        MockHost.InvalidateMeasure();
-        MockHost.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        Size size = MockHost.DesiredSize;
-        Thickness pad = MockHost.Padding;
-        double cardWidth = size.Width - (pad.Left + pad.Right) * PreviewScale;
-        double cardHeight = size.Height - (pad.Top + pad.Bottom) * PreviewScale;
-        Point spot = NotificationStyle.Place(
-            _appearance,
-            stageWidth,
-            stageHeight,
-            cardWidth,
-            cardHeight,
-            _appearance.SafeEdgeSpacing * PreviewScale
-        );
-        Canvas.SetLeft(MockHost, Math.Round(spot.X - pad.Left * PreviewScale));
-        Canvas.SetTop(MockHost, Math.Round(spot.Y - pad.Top * PreviewScale));
-    }
-
-    private void PreviewClipHost_SizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        RectangleGeometry clip = new(new Rect(e.NewSize), 8, 8);
-        clip.Freeze();
-        PreviewClipHost.Clip = clip;
-    }
-
-    private void PreviewStage_SizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        if (_ready)
-            PlaceMock();
-    }
-
-    private void Preview_Click(object sender, MouseButtonEventArgs e)
-    {
-        _replay.Stop();
-        _ = PortableOverlay.RunAsync(this, PlayAsync);
-    }
-
-    private async Task PlayAsync()
-    {
-        if (!_ready || _closed || !IsVisible)
-            return;
-        int generation = ++_playGeneration;
-        try
-        {
-            Size travel = default;
-            await Dispatcher.InvokeAsync(() =>
-            {
-                if (_closed || generation != _playGeneration)
-                    return;
-                PlaceMock();
-                MockCard.UpdateLayout();
-                travel = MockHost.RenderSize;
-                if (!PortableOverlay.Active)
-                    MockLayer.CacheMode ??= new BitmapCache { SnapsToDevicePixels = true };
-                NotificationStyle.PrepareIntro(MockLayer, MockTranslate, MockScale, _appearance, travel);
-                NotificationStyle.Play(MockLayer, MockTranslate, MockScale, _appearance, travel, true);
-            });
-            await Task.Delay(NotificationStyle.Length(_appearance, true) + 1100);
-            if (_closed || generation != _playGeneration)
-                return;
-            await Dispatcher.InvokeAsync(() =>
-            {
-                if (!_closed && generation == _playGeneration)
-                    NotificationStyle.Play(MockLayer, MockTranslate, MockScale, _appearance, travel, false);
-            });
-            await Task.Delay(NotificationStyle.Length(_appearance, false) + 450);
-            if (_closed || generation != _playGeneration)
-                return;
-            await Dispatcher.InvokeAsync(() =>
-            {
-                if (_closed || generation != _playGeneration)
-                    return;
-                NotificationStyle.PrepareIntro(MockLayer, MockTranslate, MockScale, _appearance, travel);
-                NotificationStyle.Play(MockLayer, MockTranslate, MockScale, _appearance, travel, true);
-            });
-            await Task.Delay(NotificationStyle.Length(_appearance, true) + 50);
-            if (_closed || generation != _playGeneration)
-                return;
-            await Dispatcher.InvokeAsync(() =>
-            {
-                if (!_closed && generation == _playGeneration)
-                    RestMock();
-            });
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("NotificationSettingsPanel", "The preview could not play: " + ex.Message);
-            if (!Dispatcher.HasShutdownStarted && !Dispatcher.HasShutdownFinished)
-                await Dispatcher.InvokeAsync(() =>
-                {
-                    if (!_closed)
-                        RestMock();
-                });
-        }
-    }
-
-    private void RestMock()
-    {
-        NotificationStyle.Stop(MockLayer, MockTranslate, MockScale);
-        MockLayer.Opacity = 1;
-        MockTranslate.X = 0;
-        MockTranslate.Y = 0;
-        MockScale.ScaleX = MockScale.ScaleY = 1;
-        MockLayer.CacheMode = null;
     }
 }

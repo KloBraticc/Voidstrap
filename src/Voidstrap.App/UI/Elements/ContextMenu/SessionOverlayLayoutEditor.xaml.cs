@@ -22,7 +22,6 @@ public partial class SessionOverlayLayoutEditor : Window
     internal static SessionOverlayLayoutEditor? ActiveInstance { get; private set; }
 
     private readonly ImageSource? _gameIcon;
-    private readonly Action? _sendTestNotification;
 
     private readonly Border _stageReadoutWrapper;
     private readonly Border _stageReadoutBorder;
@@ -166,16 +165,9 @@ public partial class SessionOverlayLayoutEditor : Window
     public SessionOverlayLayoutEditor(ImageSource? gameIcon = null, Action? sendTestNotification = null)
     {
         _gameIcon = gameIcon;
-        _sendTestNotification = sendTestNotification;
         Resources[SidebarIconPickerDialog.IconFontResourceKey] = SidebarIconPickerDialog.FullIconFont;
         InitializeComponent();
-        NotificationSettings.Initialize(
-            () => _gameIcon,
-            _gameIcon,
-            _sendTestNotification,
-            showPreview: false,
-            showPositionPresets: false
-        );
+        NotificationSettings.Initialize(sendTestNotification);
         NotificationSettings.AppearanceChanged += NotificationSettings_AppearanceChanged;
         Voidstrap.UI.CornerStyle.SetKeep(StageCanvas, true);
         DockActionGrid.Resources[SidebarIconPickerDialog.IconFontResourceKey] = SidebarIconPickerDialog.FullIconFont;
@@ -283,7 +275,10 @@ public partial class SessionOverlayLayoutEditor : Window
         if (!visible)
             CloseScreenDragWindow();
         else if (!_panelVisible)
+        {
             RefreshKeystrokesMacInputRow();
+            NotificationSettings.RefreshFromSettings();
+        }
         _panelVisible = visible;
     }
 
@@ -551,6 +546,9 @@ public partial class SessionOverlayLayoutEditor : Window
         if (layer == OverlayStudioLayer.Panels)
             RebuildPanelsList();
 
+        if (layer == OverlayStudioLayer.Notifications)
+            NotificationSettings.RefreshFromSettings();
+
         UpdateStageSelectionVisuals();
         _screenDragWindow?.RefreshFromEditor(layer);
     }
@@ -746,20 +744,9 @@ public partial class SessionOverlayLayoutEditor : Window
         SessionOverlayPresetData current = SessionOverlayPresetData.Capture(prop);
         bool matchesActive = prop.SessionOverlayPresetSnapshot?.Matches(current) == true;
         bool matchesSaved = prop.SessionOverlayPresets?.Any(preset => preset.Settings?.Matches(current) == true) == true;
-        if (matchesActive || matchesSaved)
-        {
+        bool showsUnsaved = PresetPicker.SelectedItem is ComboBoxItem { Tag: "unsaved" };
+        if (matchesActive || matchesSaved || !showsUnsaved)
             RefreshPresetPickerState();
-            return;
-        }
-        ComboBoxItem? unsaved = FindPresetItem("unsaved");
-        if (unsaved == null)
-        {
-            unsaved = new ComboBoxItem { Content = Strings.Ui_OverlayStudio_UnsavedPreset, Tag = "unsaved" };
-            PresetPicker.Items.Add(unsaved);
-        }
-        if (!ReferenceEquals(PresetPicker.SelectedItem, unsaved))
-            PresetPicker.SelectedItem = unsaved;
-        RemovePresetButton.IsEnabled = false;
     }
 
     private void ApplyStageDock(double scale)

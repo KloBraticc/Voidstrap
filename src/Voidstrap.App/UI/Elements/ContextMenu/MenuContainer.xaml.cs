@@ -306,10 +306,7 @@ public partial class MenuContainer : WpfUiWindow
             {
                 if (_activityWatcher is { InGame: true } activityWatcher)
                 {
-                    SessionDock activeDock = EnsureSessionDock(activityWatcher);
-                    ActivityData data = activityWatcher.Data;
-                    BitmapSource? icon = _currentGameIconPlaceId == data.PlaceId ? CurrentGameIcon.Source as BitmapSource : null;
-                    activeDock.SetGame(data, data.GameName, icon);
+                    SessionDock activeDock = EnsureCurrentGameDock(activityWatcher);
                     activeDock.OpenForCatalogAction();
                     activeDock.RunCatalogKeybinding(command);
                 }
@@ -772,11 +769,16 @@ public partial class MenuContainer : WpfUiWindow
             || !(RobloxWindowTracker.IsProcessForeground(_watcher.RobloxProcessId) || RobloxWindowTracker.IsRobloxWindowActive())
         )
             return;
+        EnsureCurrentGameDock(activityWatcher).ToggleFromHotkey();
+    }
+
+    private SessionDock EnsureCurrentGameDock(ActivityWatcher activityWatcher)
+    {
         SessionDock dock = EnsureSessionDock(activityWatcher);
         ActivityData data = activityWatcher.Data;
         BitmapSource? icon = _currentGameIconPlaceId == data.PlaceId ? CurrentGameIcon.Source as BitmapSource : null;
         dock.SetGame(data, data.GameName, icon);
-        dock.ToggleFromHotkey();
+        return dock;
     }
 
     private SessionDock EnsureSessionDock(ActivityWatcher activityWatcher)

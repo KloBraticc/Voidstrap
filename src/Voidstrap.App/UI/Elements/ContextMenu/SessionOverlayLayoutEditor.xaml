@@ -965,7 +965,7 @@
         <TextBlock Text="{resources:Loc Ui_OverlayStudio_Section_General}" Style="{StaticResource Section}" Margin="2,0,0,10" />
         <Border Style="{StaticResource Card}">
           <StackPanel>
-            <Border Style="{StaticResource Row}">
+            <Border Style="{StaticResource LastRow}">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
@@ -978,7 +978,7 @@
                 <ui:ToggleSwitch x:Name="KeystrokesEnableToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
             </Border>
-            <Border x:Name="KeystrokesMacInputRow" Style="{StaticResource LastRow}" Visibility="Collapsed">
+            <Border x:Name="KeystrokesMacInputRow" Style="{StaticResource LastRow}" BorderThickness="0,1,0,0" Visibility="Collapsed">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />

@@ -16,6 +16,7 @@ using System.Windows.Markup;
 using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.Elements.Dialogs;
+using Voidstrap.UI.Elements.Overlay;
 using Voidstrap.UI.ViewModels.Settings;
 using Voidstrap.Utility;
 using Wpf.Ui.Controls;
@@ -64,29 +65,23 @@ public partial class ChannelPage : UiPage
         PendingNotificationsTab = false;
         if (NotificationsTab.Visibility == Visibility.Visible)
             SettingsTabs.SelectedItem = NotificationsTab;
-        RefreshOverlayStudioButton();
     }
 
     private void OpenOverlayStudio_Click(object sender, RoutedEventArgs e)
     {
-        if (Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance is not { } dock)
-        {
-            OpenOverlayStudioButton.IsEnabled = false;
-            return;
-        }
-        dock.OpenAction("layout");
-        Voidstrap.UI.Elements.Overlay.SessionOverlayLayoutEditor.ShowNotificationsForActive();
+        SessionDock.ActiveInstance?.OpenAction("layout");
+        SessionOverlayLayoutEditor.ShowNotificationsForActive();
+        RefreshOverlayStudioOption();
     }
 
-    private void RefreshOverlayStudioButton() =>
-        OpenOverlayStudioButton.IsEnabled = Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance != null;
+    private void RefreshOverlayStudioOption() =>
+        OverlayStudioOption.Visibility = SessionDock.ActiveInstance != null ? Visibility.Visible : Visibility.Collapsed;
 
     private void OnChannelPageLoaded(object sender, RoutedEventArgs e)
     {
         if (PendingNotificationsTab)
             ShowNotificationsTab();
-        else
-            RefreshOverlayStudioButton();
+        RefreshOverlayStudioOption();
         if (base.DataContext is ChannelViewModel viewModel)
         {
             viewModel.Resume();
