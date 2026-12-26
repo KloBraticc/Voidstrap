@@ -5953,7 +5953,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 KeepInsideWorkArea();
             SetupNavShortcuts();
             _ = VoidstrapNewsFeed.WatchAsync(_lifetimeCts.SafeToken());
-            _ = GameOfTheMonth.WatchAsync(_lifetimeCts.SafeToken());
+            _ = GameOfTheMonth.WatchAsync(VisualTreeHelper.GetDpi(this).DpiScaleX, _lifetimeCts.SafeToken());
             _ = Dispatcher.BeginInvoke(new Action(ResetNavigationHistory), DispatcherPriority.ApplicationIdle);
             if (Voidstrap.Utility.Platform.IsWindows)
             {

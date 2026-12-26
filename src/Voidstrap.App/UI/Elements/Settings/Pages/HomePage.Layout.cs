@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using Voidstrap.Integrations;
 using Voidstrap.Integrations.Plugins;
 using Wpf.Ui.Common;
 
@@ -237,6 +238,9 @@ public partial class HomePage
         if (Window.GetWindow(this) is MainWindow main)
             main.ShowLearnMore();
     }
+
+    private void GameOfTheMonth_MouseEnter(object sender, MouseEventArgs e) =>
+        GameOfTheMonth.PrefetchIcons(VisualTreeHelper.GetDpi(this).DpiScaleX);
 
     private void GameOfTheMonth_Click(object sender, RoutedEventArgs e)
     {

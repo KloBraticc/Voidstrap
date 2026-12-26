@@ -81,6 +81,8 @@ public sealed class GameOfTheMonthGame : INotifyPropertyChanged
 
     public GameOfTheMonthGame Update(GameOfTheMonthGame latest)
     {
+        if (latest.Visits <= 0)
+            latest.Visits = Visits;
         if (Name == latest.Name && Visits == latest.Visits && Votes == latest.Votes && Icon == latest.Icon)
             return this;
         Name = latest.Name;

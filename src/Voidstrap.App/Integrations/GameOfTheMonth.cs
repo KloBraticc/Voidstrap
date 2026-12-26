@@ -14,6 +14,12 @@ internal static class GameOfTheMonth
 
     private const int MaxNameLength = 120;
 
+    private const int VisibleTiles = 8;
+
+    private const int TileIconSize = 56;
+
+    private const int WinnerIconSize = 112;
+
     private static readonly TimeSpan FirstCheckDelay = TimeSpan.FromSeconds(20);
 
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(6);
@@ -38,8 +44,11 @@ internal static class GameOfTheMonth
 
     private static DateTimeOffset Now => DateTimeOffset.UtcNow + _clockOffset;
 
-    public static bool IsOutdated =>
-        Current is not { } state || Now.ToUnixTimeMilliseconds() >= (state.Locked ? state.ResetsAt : state.ClosesAt);
+    private static string SavedPath => Path.Combine(Paths.Cache, "GameOfTheMonth.json");
+
+    public static bool IsOutdated => Current is not { } state || IsPast(state);
+
+    private static bool IsPast(GameOfTheMonthState state) => Now.ToUnixTimeMilliseconds() >= (state.Locked ? state.ResetsAt : state.ClosesAt);
 
     public static bool CanVote =>
         !VotePending && Current is { Locked: false, Mine: null, SiteKey: not null } state && Now.ToUnixTimeMilliseconds() < state.ClosesAt;
@@ -66,7 +75,11 @@ internal static class GameOfTheMonth
                 App.Logger.WriteLine(LOG_IDENT, "The website is not running the vote yet");
                 return false;
             }
-            Apply(await Http.ReadStringBoundedAsync(response.Content, MaxResponseBytes, token).ConfigureAwait(false));
+            GameOfTheMonthState state = Parse(await Http.ReadStringBoundedAsync(response.Content, MaxResponseBytes, token).ConfigureAwait(false));
+            _clockOffset = DateTimeOffset.FromUnixTimeMilliseconds(state.Now) - DateTimeOffset.UtcNow;
+            Current = state;
+            NotifyWinner(state.Winner);
+            Save(state);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
@@ -85,7 +98,58 @@ internal static class GameOfTheMonth
         return true;
     }
 
-    internal static void Apply(string json)
+    private static async Task RestoreAsync(CancellationToken token)
+    {
+        const string LOG_IDENT = "GameOfTheMonth::RestoreAsync";
+        await RefreshGate.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            if (Current != null || !File.Exists(SavedPath))
+                return;
+            GameOfTheMonthState state = Parse(JsonFile.ReadText(SavedPath, MaxResponseBytes));
+            if (IsPast(state))
+                return;
+            Current = state;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The saved vote could not be read: " + ex.Message);
+            return;
+        }
+        finally
+        {
+            RefreshGate.Release();
+        }
+        Changed?.Invoke();
+    }
+
+    private static void Save(GameOfTheMonthState state)
+    {
+        const string LOG_IDENT = "GameOfTheMonth::Save";
+        try
+        {
+            JsonFile.SerializeAtomic(SavedPath, state, createBackup: false);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The vote could not be saved: " + ex.Message);
+        }
+    }
+
+    public static void PrefetchIcons(double dpi)
+    {
+        if (Current is not { } state)
+            return;
+        if (state.Locked)
+        {
+            DynamicRenderSystem.PrefetchFor(state.Winner?.Icon, WinnerIconSize, WinnerIconSize, dpi);
+            return;
+        }
+        foreach (GameOfTheMonthGame game in state.Games.Take(VisibleTiles))
+            DynamicRenderSystem.PrefetchFor(game.Icon, TileIconSize, TileIconSize, dpi);
+    }
+
+    private static GameOfTheMonthState Parse(string json)
     {
         if (JsonSerializer.Deserialize<GameOfTheMonthState>(json) is not { ResetsAt: > 0, Month.Length: > 0 } state)
             throw new JsonException("The response is incomplete");
@@ -99,9 +163,7 @@ internal static class GameOfTheMonth
             state.Winner = null;
         if (App.State.Prop.GameOfTheMonthVoteMonth == state.Month && App.State.Prop.GameOfTheMonthVoteId > 0)
             state.Mine = App.State.Prop.GameOfTheMonthVoteId;
-        _clockOffset = DateTimeOffset.FromUnixTimeMilliseconds(state.Now) - DateTimeOffset.UtcNow;
-        Current = state;
-        NotifyWinner(state.Winner);
+        return state;
     }
 
     private static bool Clean(GameOfTheMonthGame? game)
@@ -221,16 +283,20 @@ internal static class GameOfTheMonth
         }
     }
 
-    internal static async Task WatchAsync(CancellationToken token)
+    internal static async Task WatchAsync(double dpi, CancellationToken token)
     {
         if (Interlocked.Exchange(ref _watching, 1) != 0)
             return;
         try
         {
-            await Task.Delay(FirstCheckDelay, token).ConfigureAwait(false);
+            await Task.Run(() => RestoreAsync(token), token).ConfigureAwait(false);
+            PrefetchIcons(dpi);
+            if (Current != null)
+                await Task.Delay(FirstCheckDelay, token).ConfigureAwait(false);
             while (!token.IsCancellationRequested)
             {
                 bool loaded = await RefreshAsync(token).ConfigureAwait(false);
+                PrefetchIcons(dpi);
                 await Task.Delay(loaded ? NextCheck() : RetryInterval, token).ConfigureAwait(false);
             }
         }
