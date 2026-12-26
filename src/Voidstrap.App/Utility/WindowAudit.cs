@@ -4850,6 +4850,24 @@ internal static class WindowAudit
             : $"session dock tooltip audit: FAIL, {position} dock, {buttons} buttons, {cards} cards, misplaced: {string.Join("; ", misplaced)}");
     }
 
+    private static bool HasCrosshairPixels(System.Windows.Controls.Canvas? canvas, bool filledCentre)
+    {
+        if (
+            canvas?.Children.Count != 1
+            || canvas.Children[0] is not System.Windows.Controls.Image { Source: System.Windows.Media.Imaging.BitmapSource picture }
+            || picture.Format.BitsPerPixel != 32
+        )
+            return false;
+        int width = picture.PixelWidth;
+        int height = picture.PixelHeight;
+        byte[] pixels = new byte[width * height * 4];
+        picture.CopyPixels(pixels, width * 4, 0);
+        bool visible = false;
+        for (int offset = 3; offset < pixels.Length && !visible; offset += 4)
+            visible = pixels[offset] > 128;
+        return visible && pixels[(height / 2 * width + width / 2) * 4 + 3] > 128 == filledCentre;
+    }
+
     private static void AuditLinuxOverlays()
     {
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -4871,6 +4889,8 @@ internal static class WindowAudit
         );
         bool previousOverlayInGame = overlayInGameField?.GetValue(null) is true;
         string crosshairImagePath = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Voidstrap", "crosshair-overlay-audit.png");
+        const int surface = (int)Voidstrap.UI.Elements.Crosshair.CrosshairWindow.CanvasSize;
+        const int middle = surface / 2;
         try
         {
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(crosshairImagePath)!);
@@ -4893,17 +4913,17 @@ internal static class WindowAudit
             crosshair = Voidstrap.UI.Elements.Crosshair.CrosshairWindow.GetOrCreate();
             Pump(900);
             System.Windows.Controls.Canvas? crosshairCanvas = crosshair.FindName("CrosshairCanvas") as System.Windows.Controls.Canvas;
-            bool crossGeometry = crosshairCanvas?.Children.OfType<System.Windows.Shapes.Line>().Count() == 8;
+            bool crossGeometry = HasCrosshairPixels(crosshairCanvas, filledCentre: false);
             App.Settings.Prop.CrosshairShapeIndex = 1;
             App.Settings.Prop.CrosshairColorHex = "not-a-color";
             App.Settings.Prop.CrosshairOutlineColorHex = "also-not-a-color";
             crosshair.RefreshSettings();
             Pump(80);
-            bool dotGeometry = crosshairCanvas?.Children.OfType<System.Windows.Shapes.Ellipse>().Count() == 2;
+            bool dotGeometry = HasCrosshairPixels(crosshairCanvas, filledCentre: true);
             App.Settings.Prop.CrosshairShapeIndex = 2;
             crosshair.RefreshSettings();
             Pump(80);
-            bool circleGeometry = crosshairCanvas?.Children.OfType<System.Windows.Shapes.Ellipse>().Count() == 2;
+            bool circleGeometry = HasCrosshairPixels(crosshairCanvas, filledCentre: false);
             App.Settings.Prop.CrosshairShapeIndex = 3;
             App.Settings.Prop.CrosshairImagePath = crosshairImagePath;
             App.Settings.Prop.CrosshairSize = 40;
@@ -4953,6 +4973,7 @@ internal static class WindowAudit
             Voidstrap.Integrations.Overlays.RobloxWindowRect auditTarget = new((nint)0x1234, 100, 50, 1600, 900, true, true);
             App.Settings.Prop.CrosshairImagePath = crosshairImagePath;
             crosshair.RefreshSettings();
+            Pump(200);
             applyAnchor?.Invoke(anchor, new object[] { auditTarget });
             bool imageAlphaMask =
                 handleResolved
@@ -4986,10 +5007,10 @@ internal static class WindowAudit
                     out int crossMaskHeight,
                     out long crossMaskArea
                 )
-                && crossMaskLeft >= 250
-                && crossMaskTop >= 250
-                && crossMaskLeft + crossMaskWidth <= 262
-                && crossMaskTop + crossMaskHeight <= 262
+                && crossMaskLeft >= middle - 6
+                && crossMaskTop >= middle - 6
+                && crossMaskLeft + crossMaskWidth <= middle + 6
+                && crossMaskTop + crossMaskHeight <= middle + 6
                 && crossMaskWidth <= 10
                 && crossMaskHeight <= 10
                 && crossMaskArea > 0
@@ -5003,7 +5024,11 @@ internal static class WindowAudit
                 handleResolved
                 && Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(handle, out left, out top, out width, out height);
             bool nativePixelGeometry =
-                geometryRead && width == 512 && height == 512 && Math.Abs(left - 644) <= 2 && Math.Abs(top - 244) <= 2;
+                geometryRead
+                && width == surface
+                && height == surface
+                && Math.Abs(left - (900 - middle)) <= 2
+                && Math.Abs(top - (500 - middle)) <= 2;
 
             bool shaped =
                 handleResolved
@@ -5026,8 +5051,8 @@ internal static class WindowAudit
                         out int fallbackWidth,
                         out int fallbackHeight
                     )
-                    && fallbackWidth == 512
-                    && fallbackHeight == 512
+                    && fallbackWidth == surface
+                    && fallbackHeight == surface
                     && Math.Abs(fallbackLeft - (screenWidth - fallbackWidth) / 2) <= 2
                     && Math.Abs(fallbackTop - (screenHeight - fallbackHeight) / 2) <= 2
                     && Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetBoundingShapeRectangleCount(handle, out int fallbackShapeRects)
@@ -5050,7 +5075,7 @@ internal static class WindowAudit
             bool moveHonoured = false;
             if (handleResolved)
             {
-                Voidstrap.Platform.Linux.LinuxWindowInterop.TryMoveResize(handle, 220, 160, 512, 512);
+                Voidstrap.Platform.Linux.LinuxWindowInterop.TryMoveResize(handle, 220, 160, surface, surface);
                 moveHonoured =
                     Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(
                         handle,

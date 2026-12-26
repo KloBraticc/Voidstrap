@@ -15,7 +15,7 @@ namespace Voidstrap.UI.Elements.Crosshair
 {
     public partial class CrosshairWindow : Window
     {
-        private const double CanvasSize = 128;
+        internal const double CanvasSize = 128;
         private const double CanvasCenter = CanvasSize / 2;
         private const string ResourceKey = "CrosshairWindow";
         private static readonly object InstanceGate = new();
