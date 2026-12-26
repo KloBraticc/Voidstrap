@@ -10942,4 +10942,13 @@ Cumasaigh RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Suiteáil uirlisí PipeWire pw-dump, wpctl agus pw-record chun é seo a úsáid.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Dún Roblox agus Roblox Studio sula nglanann tú an taisce.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Glanadh taisce Roblox agus saoradh {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Comhaid atá fós in úsáid agus nár scriosadh: {0}</value>
+  </data>
 </root>

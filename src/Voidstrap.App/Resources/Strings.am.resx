@@ -10941,4 +10941,13 @@ RiShade ይንቃ?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ይህን ለመጠቀም የPipeWire መሣሪያዎችን pw-dump፣ wpctl እና pw-record ይጫኑ።</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>መሸጎጫውን ከማጽዳትዎ በፊት Roblox እና Roblox Studio ይዝጉ።</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>የ Roblox መሸጎጫ ጸድቷል፣ {0} ቦታ ተለቋል።</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>አሁንም በጥቅም ላይ ስላሉ የተዘለሉ ፋይሎች፦ {0}</value>
+  </data>
 </root>

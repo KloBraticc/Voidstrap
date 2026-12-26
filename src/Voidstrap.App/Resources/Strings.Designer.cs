@@ -1183,6 +1183,12 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Bootstrapper_DeletesAllFilesInRobloxS => ResourceManager.GetString("Ui.Bootstrapper.DeletesAllFilesInRobloxS", resourceCulture);
 
+        public static string Ui_CacheClean_CloseRoblox => ResourceManager.GetString("Ui.CacheClean.CloseRoblox", resourceCulture);
+
+        public static string Ui_CacheClean_Done => ResourceManager.GetString("Ui.CacheClean.Done", resourceCulture);
+
+        public static string Ui_CacheClean_InUse => ResourceManager.GetString("Ui.CacheClean.InUse", resourceCulture);
+
         public static string Ui_Bootstrapper_Clean => ResourceManager.GetString("Ui.Bootstrapper.Clean", resourceCulture);
 
         public static string Ui_Bootstrapper_RobloxCPULimit => ResourceManager.GetString("Ui.Bootstrapper.RobloxCPULimit", resourceCulture);

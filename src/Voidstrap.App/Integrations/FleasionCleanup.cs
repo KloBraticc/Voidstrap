@@ -281,7 +281,7 @@ internal static partial class FleasionCleanup
             if (IsFleasionExecutable(executable) && !TryDelete(executable))
                 problems.Add(executable);
         }
-        if (!Voidstrap.Utility.RobloxAssetCache.ClearStorage())
+        if (RobloxCacheCleaner.Clean().InUse > 0)
             problems.Add("part of the Roblox asset cache (close Roblox and try again)");
 
         App.Logger.WriteLine(

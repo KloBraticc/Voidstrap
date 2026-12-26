@@ -7,6 +7,8 @@ internal static class RobloxLocalReset
 {
     private const string LogIdent = "RobloxLocalReset";
 
+    public const string BackupFolderName = "VoidstrapCacheBackup";
+
     private static readonly string[] CacheEntries =
     [
         "rbx-storage",
@@ -59,7 +61,7 @@ internal static class RobloxLocalReset
     public static string? MoveCacheAside()
     {
         ModAutoFixer.UnlockOtaPatchBackups();
-        string backup = Path.Combine(Root, "VoidstrapCacheBackup", DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+        string backup = Path.Combine(Root, BackupFolderName, DateTime.Now.ToString("yyyyMMdd_HHmmss"));
         int moved = 0;
         foreach (string name in CacheEntries)
         {

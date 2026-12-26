@@ -11248,4 +11248,13 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>A használatához telepítsd a PipeWire eszközeit: pw-dump, wpctl és pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Zárd be a Robloxot és a Roblox Studiót a gyorsítótár törlése előtt.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>A Roblox gyorsítótára törölve, {0} szabadult fel.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Még használatban lévő, kihagyott fájlok: {0}</value>
+  </data>
 </root>

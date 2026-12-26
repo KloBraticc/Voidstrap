@@ -11248,4 +11248,13 @@ Activezi RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Instalează instrumentele PipeWire pw-dump, wpctl și pw-record pentru a folosi această opțiune.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Închide Roblox și Roblox Studio înainte de a goli memoria cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Memoria cache Roblox a fost golită și s-au eliberat {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Fișiere încă în uz care au fost omise: {0}</value>
+  </data>
 </root>

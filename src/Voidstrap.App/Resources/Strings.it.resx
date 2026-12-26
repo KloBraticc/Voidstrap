@@ -11248,4 +11248,13 @@ Attivare RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Installa gli strumenti PipeWire pw-dump, wpctl e pw-record per usare questa funzione.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Chiudi Roblox e Roblox Studio prima di svuotare la cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>La cache di Roblox è stata svuotata e sono stati liberati {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>File ancora in uso e ignorati: {0}</value>
+  </data>
 </root>

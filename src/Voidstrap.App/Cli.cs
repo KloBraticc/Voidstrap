@@ -334,32 +334,16 @@ internal static partial class Cli
             Console.Error.WriteLine("Usage: Voidstrap cli cache clear");
             return 2;
         }
-        if (Voidstrap.Utility.RobloxProcesses.PlayerRunning())
+        if (SavedAccounts.IsRobloxRunning())
         {
             Console.Error.WriteLine("Close Roblox first");
             return 1;
         }
-        if (!Directory.Exists(Paths.RobloxCache))
-        {
+        RobloxCacheCleanResult result = RobloxCacheCleaner.Clean();
+        if (result is { Files: 0, InUse: 0 })
             Console.WriteLine("The Roblox cache is already empty");
-            return 0;
-        }
-        int failed = 0;
-        foreach (string entry in Directory.EnumerateFileSystemEntries(Paths.RobloxCache))
-        {
-            try
-            {
-                if (Directory.Exists(entry))
-                    Directory.Delete(entry, true);
-                else
-                    File.Delete(entry);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                failed++;
-            }
-        }
-        Console.WriteLine(failed == 0 ? "The Roblox cache was cleared" : $"The Roblox cache was cleared, {failed} items were in use");
+        else
+            Console.WriteLine($"Freed {Utilities.FormatBytes(result.Bytes)}, {result.InUse} items were in use");
         return 0;
     }
 

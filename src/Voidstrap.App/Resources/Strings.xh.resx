@@ -10941,4 +10941,13 @@ Vula i-RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Faka izixhobo zePipeWire ezi-pw-dump, wpctl ne-pw-record ukuze usebenzise oku.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Vala i-Roblox ne-Roblox Studio phambi kokucoca i-cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>I-cache ye-Roblox icociwe kwaye kukhululwe i-{0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Iifayile ezisasetyenziswayo nezitsityiweyo: {0}</value>
+  </data>
 </root>

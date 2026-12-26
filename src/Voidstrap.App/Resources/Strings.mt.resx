@@ -10942,4 +10942,13 @@ Tixgħel RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Installa l-għodod ta' PipeWire pw-dump, wpctl u pw-record biex tuża dan.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Agħlaq Roblox u Roblox Studio qabel ma tnaddaf il-cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Il-cache ta' Roblox tnaddfet u nħelsu {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Fajls li għadhom jintużaw u nqabżu: {0}</value>
+  </data>
 </root>

@@ -2404,6 +2404,7 @@ public partial class App : Application
             Installer.CleanupStaleBundleExtractions();
             Installer.CleanupUpdateBackups();
             Installer.CleanupOldHelpers();
+            RobloxCacheCleaner.RemoveLeftovers();
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
         catch (Exception ex)

@@ -11247,4 +11247,13 @@ Zapnout RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Chcete-li tuto funkci používat, nainstalujte nástroje PipeWire pw-dump, wpctl a pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Před vyčištěním mezipaměti zavřete Roblox a Roblox Studio.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Mezipaměť Robloxu byla vyčištěna a uvolnilo se {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Přeskočené soubory, které se stále používají: {0}</value>
+  </data>
 </root>

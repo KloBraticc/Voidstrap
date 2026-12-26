@@ -10942,4 +10942,13 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>මෙය භාවිත කිරීමට PipeWire මෙවලම් වන pw-dump, wpctl සහ pw-record ස්ථාපනය කරන්න.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>හැඹිලිය පිරිසිදු කිරීමට පෙර Roblox සහ Roblox Studio වසන්න.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox හැඹිලිය පිරිසිදු කර {0} ඉඩක් නිදහස් කරන ලදී.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>තවමත් භාවිතයේ ඇති නිසා මඟ හැරුණු ගොනු: {0}</value>
+  </data>
 </root>

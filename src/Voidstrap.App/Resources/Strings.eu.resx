@@ -10941,4 +10941,13 @@ RiShade gaitu?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Instalatu PipeWire tresnak pw-dump, wpctl eta pw-record hau erabiltzeko.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Itxi Roblox eta Roblox Studio cachea garbitu aurretik.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox-en cachea garbitu da eta {0} libratu dira.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Oraindik erabiltzen ari diren eta saltatu diren fitxategiak: {0}</value>
+  </data>
 </root>

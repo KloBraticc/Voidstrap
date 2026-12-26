@@ -10937,4 +10937,13 @@ Bulela RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Kenya disebediswa tsa PipeWire pw-dump, wpctl le pw-record ho sebedisa sena.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Koala Roblox le Roblox Studio pele o hloekisa cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Cache ea Roblox e hloekisitsoe 'me ho lokolotsoe {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Lifaele tse ntseng li sebelisoa tse tlotsoeng: {0}</value>
+  </data>
 </root>

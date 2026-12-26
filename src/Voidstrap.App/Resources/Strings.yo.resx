@@ -10937,4 +10937,13 @@ Apeere:
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Fi àwọn irinṣẹ́ PipeWire pw-dump, wpctl àti pw-record sori ẹ̀rọ láti lo èyí.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Pa Roblox àti Roblox Studio kí o tó nu kaṣe.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>A ti nu kaṣe Roblox, a sì ti dá ààyè {0} sílẹ̀.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Àwọn fáìlì tí a ṣì ń lò tí a fò kọjá: {0}</value>
+  </data>
 </root>

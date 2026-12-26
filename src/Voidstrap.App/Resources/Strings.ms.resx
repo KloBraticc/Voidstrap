@@ -11248,4 +11248,13 @@ Dayakan RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Pasang alat PipeWire pw-dump, wpctl dan pw-record untuk menggunakan ciri ini.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Tutup Roblox dan Roblox Studio sebelum membersihkan cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Cache Roblox telah dibersihkan dan {0} ruang dikosongkan.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Fail yang masih digunakan dan dilangkau: {0}</value>
+  </data>
 </root>

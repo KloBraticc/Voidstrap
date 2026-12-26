@@ -10941,4 +10941,13 @@ Vols activar RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Instal·la les eines de PipeWire pw-dump, wpctl i pw-record per fer servir això.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Tanca Roblox i Roblox Studio abans de netejar la memòria cau.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>S'ha netejat la memòria cau de Roblox i s'han alliberat {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Fitxers encara en ús que s'han omès: {0}</value>
+  </data>
 </root>

@@ -10941,4 +10941,13 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>بۇنى ئىشلىتىش ئۈچۈن PipeWire قوراللىرى pw-dump، wpctl ۋە pw-record نى قاچىلاڭ.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>غەملەكنى تازىلاشتىن بۇرۇن Roblox ۋە Roblox Studio نى تاقاڭ.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox غەملىكى تازىلاندى، {0} بوشلۇق بوشىتىلدى.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>يەنىلا ئىشلىتىلىۋاتقاچقا ئاتلاپ ئۆتۈلگەن ھۆججەتلەر: {0}</value>
+  </data>
 </root>

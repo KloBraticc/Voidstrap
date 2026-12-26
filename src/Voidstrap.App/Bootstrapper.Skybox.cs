@@ -33,19 +33,15 @@ public partial class Bootstrapper
         }
     }
 
-    private static void RestoreStoragePatches()
+    private static void EnsureStoragePatches()
     {
-        const string LOG_IDENT = "Bootstrapper::RestoreStoragePatches";
+        const string LOG_IDENT = "Bootstrapper::EnsureStoragePatches";
 
         try
         {
             foreach (string folder in ManagedModStore.EnabledFoldersByPriority().Reverse())
-            {
-                string backup = Path.Combine(folder, RobloxAssetCache.BackupFolderName);
-                if (RobloxAssetCache.HasBackups(backup))
-                    RobloxAssetCache.Reapply(backup);
-            }
-            SkyboxCachePatch.Reapply();
+                RobloxAssetCache.EnsureApplied(Path.Combine(folder, RobloxAssetCache.BackupFolderName));
+            SkyboxCachePatch.EnsureApplied();
         }
         catch (Exception ex)
         {

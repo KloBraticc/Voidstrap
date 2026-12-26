@@ -10944,4 +10944,13 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Инсталирајте PipeWire алате pw-dump, wpctl и pw-record да бисте ово користили.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Затворите Roblox и Roblox Studio пре чишћења кеша.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox кеш је очишћен и ослобођено је {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Прескочене датотеке које се још користе: {0}</value>
+  </data>
 </root>

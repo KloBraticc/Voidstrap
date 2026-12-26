@@ -10941,4 +10941,13 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Tāutahia ngā taputapu PipeWire pw-dump, wpctl me pw-record hei whakamahi i tēnei.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Katia a Roblox me Roblox Studio i mua i te horoi i te keteroki.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Kua horoia te keteroki Roblox, ā, kua wātea te {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Ngā kōnae e whakamahia tonutia ana, i pekehia: {0}</value>
+  </data>
 </root>

@@ -10941,4 +10941,13 @@ Omogućiti RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Instalirajte PipeWire alate pw-dump, wpctl i pw-record da biste ovo koristili.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Zatvori Roblox i Roblox Studio prije čišćenja keša.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox keš je očišćen i oslobođeno je {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Preskočene datoteke koje se još koriste: {0}</value>
+  </data>
 </root>

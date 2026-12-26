@@ -10942,4 +10942,13 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ഇത് ഉപയോഗിക്കാൻ PipeWire ടൂളുകളായ pw-dump, wpctl, pw-record എന്നിവ ഇൻസ്റ്റാൾ ചെയ്യുക.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>കാഷെ വൃത്തിയാക്കുന്നതിന് മുമ്പ് Roblox, Roblox Studio എന്നിവ അടയ്ക്കുക.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox കാഷെ വൃത്തിയാക്കി, {0} ഇടം ലഭിച്ചു.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>ഇപ്പോഴും ഉപയോഗത്തിലായതിനാൽ ഒഴിവാക്കിയ ഫയലുകൾ: {0}</value>
+  </data>
 </root>

@@ -10941,4 +10941,13 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Εγκαταστήστε τα εργαλεία PipeWire pw-dump, wpctl και pw-record για να το χρησιμοποιήσετε.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Κλείσε το Roblox και το Roblox Studio πριν καθαρίσεις την προσωρινή μνήμη.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Η προσωρινή μνήμη του Roblox καθαρίστηκε και ελευθερώθηκαν {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Αρχεία που χρησιμοποιούνται ακόμη και παραλείφθηκαν: {0}</value>
+  </data>
 </root>

@@ -10942,4 +10942,13 @@ Iespējot RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Lai to izmantotu, instalējiet PipeWire rīkus pw-dump, wpctl un pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Pirms kešatmiņas tīrīšanas aizver Roblox un Roblox Studio.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox kešatmiņa ir iztīrīta, atbrīvoti {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Izlaistie faili, kas joprojām tiek lietoti: {0}</value>
+  </data>
 </root>

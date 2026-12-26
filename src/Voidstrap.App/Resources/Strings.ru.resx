@@ -11248,4 +11248,13 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Чтобы использовать эту функцию, установите инструменты PipeWire: pw-dump, wpctl и pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Закройте Roblox и Roblox Studio перед очисткой кэша.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Кэш Roblox очищен, освобождено {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Пропущено файлов, которые ещё используются: {0}</value>
+  </data>
 </root>

@@ -11247,4 +11247,13 @@
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ثبّت أدوات PipeWire وهي pw-dump وwpctl وpw-record لاستخدام هذه الميزة.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>أغلق Roblox و Roblox Studio قبل تنظيف الذاكرة المؤقتة.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>تم تنظيف ذاكرة Roblox المؤقتة وتحرير {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>الملفات التي لا تزال قيد الاستخدام وتم تخطيها: {0}</value>
+  </data>
 </root>

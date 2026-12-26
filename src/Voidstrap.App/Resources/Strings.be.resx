@@ -10941,4 +10941,13 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Каб карыстацца гэтым, усталюйце інструменты PipeWire: pw-dump, wpctl і pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Зачыніце Roblox і Roblox Studio перад ачысткай кэша.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Кэш Roblox ачышчаны, вызвалена {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Прапушчана файлаў, якія яшчэ выкарыстоўваюцца: {0}</value>
+  </data>
 </root>

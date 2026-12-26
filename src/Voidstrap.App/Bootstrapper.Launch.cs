@@ -107,6 +107,8 @@ public partial class Bootstrapper
             await RobloxOutfits.ApplySavedForLaunchAsync(_launchCommandLine, ct);
             ReapplyFpsUnlocker();
         }
+        if (!_safeMode && ModsAllowedForThisLaunch())
+            await Task.Run(EnsureStoragePatches, ct);
         if (!Voidstrap.Utility.Platform.SupportsWindowsClient)
         {
             if (await TryLaunchNonWindowsClientAsync(_launchCommandLine, _launchMode, ct))
@@ -116,8 +118,6 @@ public partial class Bootstrapper
         }
         try
         {
-            if (!_safeMode && RobloxAssetCache.ConsumeStorageCleared())
-                RestoreStoragePatches();
             if (!_safeMode)
                 await LaunchCustomIntegrations(LOG_IDENT, preLaunch: true, ct);
             if (_launchMode == LaunchMode.Player && !_noConnection)

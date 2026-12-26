@@ -10941,4 +10941,13 @@ Galluogi RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Gosod offer PipeWire pw-dump, wpctl a pw-record i ddefnyddio hyn.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Caewch Roblox a Roblox Studio cyn glanhau'r storfa.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Glanhawyd storfa Roblox a rhyddhawyd {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Ffeiliau sy'n dal i gael eu defnyddio ac a hepgorwyd: {0}</value>
+  </data>
 </root>

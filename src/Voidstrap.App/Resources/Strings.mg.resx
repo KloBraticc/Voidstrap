@@ -10936,4 +10936,13 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Apetraho ny fitaovana PipeWire pw-dump, wpctl ary pw-record mba hampiasana ity.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Akatony ny Roblox sy Roblox Studio alohan'ny hanadiovana ny cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Voadio ny cache Roblox ary nahazoana toerana malalaka {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Rakitra mbola ampiasaina ka nodinganina: {0}</value>
+  </data>
 </root>

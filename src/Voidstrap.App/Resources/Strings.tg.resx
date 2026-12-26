@@ -10943,4 +10943,13 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Барои истифодаи ин абзорҳои PipeWire pw-dump, wpctl ва pw-record-ро насб кунед.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Пеш аз тоза кардани кэш Roblox ва Roblox Studio-ро пӯшед.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Кэши Roblox тоза шуд ва {0} ҷой холӣ гардид.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Файлҳое, ки ҳоло ҳам истифода мешаванд ва гузаронида шуданд: {0}</value>
+  </data>
 </root>

@@ -11247,4 +11247,13 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ติดตั้งเครื่องมือ PipeWire ได้แก่ pw-dump, wpctl และ pw-record เพื่อใช้งานฟีเจอร์นี้</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>โปรดปิด Roblox และ Roblox Studio ก่อนล้างแคช</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>ล้างแคชของ Roblox แล้ว ได้พื้นที่คืน {0}</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>ไฟล์ที่ยังใช้งานอยู่และถูกข้าม: {0}</value>
+  </data>
 </root>

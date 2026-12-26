@@ -11248,4 +11248,13 @@ RiShade を有効にしますか?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>使用するには PipeWire のツール pw-dump、wpctl、pw-record をインストールしてください。</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>キャッシュを消去する前に Roblox と Roblox Studio を閉じてください。</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox のキャッシュを消去し、{0} を空けました。</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>使用中のためスキップしたファイル: {0}</value>
+  </data>
 </root>

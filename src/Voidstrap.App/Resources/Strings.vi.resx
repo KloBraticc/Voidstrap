@@ -11247,4 +11247,13 @@ Bật RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Cài đặt các công cụ PipeWire gồm pw-dump, wpctl và pw-record để dùng tính năng này.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Hãy đóng Roblox và Roblox Studio trước khi dọn bộ nhớ đệm.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Đã dọn bộ nhớ đệm Roblox và giải phóng {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Tệp vẫn đang được dùng và đã bỏ qua: {0}</value>
+  </data>
 </root>

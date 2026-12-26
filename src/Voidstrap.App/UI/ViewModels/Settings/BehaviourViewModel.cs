@@ -458,7 +458,7 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
 
     private List<string> CleanerItems;
 
-    public ICommand CleanRobloxCacheCommand => new AsyncRelayCommand(CleanRobloxCacheAsync);
+    public ICommand CleanRobloxCacheCommand => field ??= new AsyncRelayCommand(CleanRobloxCacheAsync);
 
     public bool VoidstrapMatchmakerEnabled
     {
@@ -1009,8 +1009,6 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
             ? "Lowers Roblox's CPU share while another app is active, then restores it when you return."
             : "Lowers Roblox's Windows scheduling priority while another app is active, then restores it when you return.";
 
-    public Visibility CleanRobloxCacheVisibility => Visibility.Visible;
-
     public bool ReduceMemoryOutOfFocus
     {
         get { return App.Settings.Prop.ReduceMemoryOutOfFocus; }
@@ -1522,159 +1520,26 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
 
     private async Task CleanRobloxCacheAsync()
     {
-        bool linux = Voidstrap.Utility.Platform.UsesLinuxHost;
-        bool rosemary = linux && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary;
-        bool mocktail = linux && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail;
-        List<Process> list = new List<Process>();
-        if (!linux && (Voidstrap.Utility.Platform.IsMacOS || !string.IsNullOrEmpty(App.State.Prop.Player.VersionGuid)))
-        {
-            list.AddRange(Process.GetProcessesByName(Voidstrap.Utility.Platform.RobloxPlayerProcessName));
-        }
-        if (!linux && App.IsStudioVisible)
-        {
-            list.AddRange(Process.GetProcessesByName(Voidstrap.Utility.Platform.RobloxStudioProcessName));
-        }
-        if (
-            list.Count != 0
-            || rosemary && Voidstrap.Platform.Linux.LinuxRosemary.IsPlayerRunning
-            || linux && !rosemary && Voidstrap.Utility.SavedAccounts.IsRobloxRunning()
-        )
-        {
-            Frontend.ShowMessageBox("Close Roblox before cleaning the cache.", MessageBoxImage.Hand);
-            return;
-        }
-        string soberRoot = Path.Combine(
-            Environment.GetEnvironmentVariable("HOME") ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            ".var",
-            "app",
-            "org.vinegarhq.Sober"
-        );
-        string soberAppData = Path.Combine(soberRoot, "data", "sober", "appData");
-        string storageRoot = mocktail && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost
-            ? mocktailHost.MocktailRuntime.RobloxAppDataRoot
-            : rosemary
-                ? Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot
-                : linux ? soberAppData : Voidstrap.Utility.RobloxLocalReset.Root;
-        string path = rosemary ? ""
-            : mocktail && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost cacheHost
-                ? cacheHost.MocktailRuntime.RobloxCacheRoot
-            : linux ? Path.Combine(soberRoot, "cache", "sober")
-            : Path.Combine(Path.GetTempPath(), "Roblox");
-        string path2 = Path.Combine(storageRoot, "rbx-storage");
-        string dbFile = Path.Combine(storageRoot, "rbx-storage.db");
-        List<string> dirs = new List<string>();
+        const string LOG_IDENT = "BehaviourViewModel::CleanRobloxCache";
+
         try
         {
-            if (Directory.Exists(path))
+            RobloxCacheCleanResult? result = await Task.Run(static () => SavedAccounts.IsRobloxRunning() ? (RobloxCacheCleanResult?)null : RobloxCacheCleaner.Clean());
+            if (result is not { } cleaned)
             {
-                dirs.AddRange(Directory.GetDirectories(path));
+                Frontend.ShowMessageBox(Strings.Ui_CacheClean_CloseRoblox, MessageBoxImage.Hand);
+                return;
             }
-            if (Directory.Exists(path2))
-            {
-                dirs.AddRange(Directory.GetDirectories(path2));
-            }
+            string message = string.Format(Strings.Ui_CacheClean_Done, Utilities.FormatBytes(cleaned.Bytes));
+            if (cleaned.InUse > 0)
+                message += "\n" + string.Format(Strings.Ui_CacheClean_InUse, cleaned.InUse);
+            Frontend.ShowMessageBox(message, MessageBoxImage.Asterisk);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("BehaviourViewModel::CleanRobloxCache", ex);
+            App.Logger.WriteException(LOG_IDENT, ex);
+            Frontend.ShowExceptionDialog(ex);
         }
-        bool hasDb = File.Exists(dbFile);
-        if (dirs.Count == 0 && !hasDb)
-        {
-            Frontend.ShowMessageBox("There's nothing to clean.", MessageBoxImage.Asterisk);
-            return;
-        }
-        int num = await Task.Run(
-            delegate
-            {
-                int num2 = 0;
-                if (hasDb && !TryDeleteFile(dbFile))
-                {
-                    num2++;
-                }
-                if (linux && hasDb && !File.Exists(dbFile))
-                {
-                    foreach (string companion in new[] { dbFile + "-wal", dbFile + "-shm" })
-                    {
-                        if (File.Exists(companion) && !TryDeleteFile(companion))
-                        {
-                            num2++;
-                        }
-                    }
-                }
-                foreach (string item in dirs)
-                {
-                    num2 += DeleteDirectoryContents(item);
-                }
-                return num2;
-            }
-        );
-        if (num > 0)
-        {
-            App.Logger.WriteLine("BehaviourViewModel::CleanRobloxCache", $"Cleaned the cache; {num} item(s) were in use and skipped.");
-            Frontend.ShowMessageBox($"Cleaned the Roblox cache.\n{num} file(s) were in use and skipped.", MessageBoxImage.Asterisk);
-        }
-        else
-        {
-            Frontend.ShowMessageBox("Successfully cleaned the Roblox cache.", MessageBoxImage.Asterisk);
-        }
-    }
-
-    private static bool TryDeleteFile(string path)
-    {
-        try
-        {
-            FileAttributes attributes = File.GetAttributes(path);
-            if ((attributes & FileAttributes.ReadOnly) != FileAttributes.None)
-            {
-                File.SetAttributes(path, attributes & ~FileAttributes.ReadOnly);
-            }
-            File.Delete(path);
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    private static int DeleteDirectoryContents(string dir)
-    {
-        int num = 0;
-        List<string> list;
-        try
-        {
-            list = Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).ToList();
-        }
-        catch
-        {
-            return 1;
-        }
-        foreach (string item in list)
-        {
-            if (!TryDeleteFile(item))
-            {
-                num++;
-            }
-        }
-        try
-        {
-            foreach (
-                string item2 in from p in Directory.EnumerateDirectories(dir, "*", SearchOption.AllDirectories)
-                                orderby p.Length descending
-                                select p
-            )
-            {
-                try
-                {
-                    Directory.Delete(item2, recursive: false);
-                }
-                catch { }
-            }
-            Directory.Delete(dir, recursive: false);
-        }
-        catch { }
-        return num;
     }
 
     private async Task LoadUserGeoForPreferredAsync()

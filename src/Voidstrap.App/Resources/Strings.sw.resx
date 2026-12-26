@@ -10937,4 +10937,13 @@ Washa RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Sakinisha zana za PipeWire pw-dump, wpctl na pw-record ili kutumia hii.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Funga Roblox na Roblox Studio kabla ya kusafisha akiba.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Akiba ya Roblox imesafishwa na nafasi ya {0} imepatikana.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Faili ambazo bado zinatumika na zimerukwa: {0}</value>
+  </data>
 </root>

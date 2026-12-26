@@ -10941,4 +10941,13 @@ RiShade açylsynmy?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Muny ulanmak üçin PipeWire gurallaryny pw-dump, wpctl we pw-record guruň.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Keşi arassalamazdan öň Roblox we Roblox Studio programmalaryny ýapyň.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox keşi arassalandy we {0} ýer boşadyldy.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Entek ulanylýandygy üçin geçilen faýllar: {0}</value>
+  </data>
 </root>

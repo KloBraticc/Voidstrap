@@ -11248,4 +11248,13 @@ RiShade inschakelen?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Installeer de PipeWire-tools pw-dump, wpctl en pw-record om dit te gebruiken.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Sluit Roblox en Roblox Studio voordat je de cache leegt.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>De Roblox-cache is geleegd en er is {0} vrijgemaakt.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Overgeslagen bestanden die nog in gebruik zijn: {0}</value>
+  </data>
 </root>

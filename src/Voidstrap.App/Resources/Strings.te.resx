@@ -10941,4 +10941,13 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>దీన్ని ఉపయోగించడానికి PipeWire సాధనాలు pw-dump, wpctl మరియు pw-record ను ఇన్‌స్టాల్ చేయండి.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>కాష్‌ను శుభ్రం చేసే ముందు Roblox మరియు Roblox Studioను మూసివేయండి.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox కాష్ శుభ్రం చేయబడింది, {0} స్థలం ఖాళీ అయింది.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>ఇంకా వాడుకలో ఉన్నందున వదిలేసిన ఫైల్‌లు: {0}</value>
+  </data>
 </root>

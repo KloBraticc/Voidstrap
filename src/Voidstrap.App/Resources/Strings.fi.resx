@@ -11247,4 +11247,13 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Asenna PipeWire-työkalut pw-dump, wpctl ja pw-record käyttääksesi tätä.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Sulje Roblox ja Roblox Studio ennen välimuistin tyhjentämistä.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Robloxin välimuisti tyhjennettiin ja tilaa vapautui {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Ohitetut tiedostot, jotka ovat yhä käytössä: {0}</value>
+  </data>
 </root>

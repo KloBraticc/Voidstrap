@@ -10941,4 +10941,13 @@ Kas lubada RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Selle kasutamiseks paigalda PipeWire'i tööriistad pw-dump, wpctl ja pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Sulge Roblox ja Roblox Studio enne vahemälu puhastamist.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Robloxi vahemälu on puhastatud ja vabanes {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Vahele jäetud failid, mis on veel kasutusel: {0}</value>
+  </data>
 </root>

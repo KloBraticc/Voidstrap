@@ -10942,4 +10942,13 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ដំឡើងឧបករណ៍ PipeWire pw-dump, wpctl និង pw-record ដើម្បីប្រើមុខងារនេះ។</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>សូមបិទ Roblox និង Roblox Studio មុនពេលសម្អាតឃ្លាំងសម្ងាត់។</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>បានសម្អាតឃ្លាំងសម្ងាត់ Roblox និងទំនេរបាន {0}។</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>ឯកសារដែលកំពុងប្រើ ហើយត្រូវបានរំលង៖ {0}</value>
+  </data>
 </root>

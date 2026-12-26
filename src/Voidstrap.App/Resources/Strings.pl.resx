@@ -11248,4 +11248,13 @@ Włączyć RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Zainstaluj narzędzia PipeWire pw-dump, wpctl i pw-record, aby z tego korzystać.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Zamknij Roblox i Roblox Studio przed wyczyszczeniem pamięci podręcznej.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Pamięć podręczna Roblox została wyczyszczona, zwolniono {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Pominięte pliki, które są nadal używane: {0}</value>
+  </data>
 </root>

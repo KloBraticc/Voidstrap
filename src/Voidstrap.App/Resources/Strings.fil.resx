@@ -11246,4 +11246,13 @@ I-enable ang RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>I-install ang mga tool ng PipeWire na pw-dump, wpctl at pw-record para magamit ito.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Isara ang Roblox at Roblox Studio bago linisin ang cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Nalinis ang cache ng Roblox at nabakante ang {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Mga file na ginagamit pa at nilaktawan: {0}</value>
+  </data>
 </root>

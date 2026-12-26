@@ -11248,4 +11248,13 @@ Pavyzdys:
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Norėdami tai naudoti, įdiekite PipeWire įrankius pw-dump, wpctl ir pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Prieš valydami talpyklą uždarykite Roblox ir Roblox Studio.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox talpykla išvalyta, atlaisvinta {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Praleisti dar naudojami failai: {0}</value>
+  </data>
 </root>

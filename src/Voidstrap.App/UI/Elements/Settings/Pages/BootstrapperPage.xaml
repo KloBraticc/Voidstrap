@@ -45,7 +45,7 @@
               <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_VoidstrapLogs}" Description="{resources:Loc Ui_Bootstrapper_VoidstrapLogsWillBeDeleted}">
                 <ui:ToggleSwitch IsChecked="{Binding CleanerVoidstrap, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_CleanRobloxCache}" Description="{resources:Loc Ui_Bootstrapper_DeletesAllFilesInRobloxS}" Visibility="{Binding CleanRobloxCacheVisibility, Mode=OneWay}">
+              <controls:OptionControl Header="{resources:Loc Ui_Bootstrapper_CleanRobloxCache}" Description="{resources:Loc Ui_Bootstrapper_DeletesAllFilesInRobloxS}">
                 <ui:Button Icon="Delete48" Content="{resources:Loc Ui_Bootstrapper_Clean}" Appearance="Danger" Command="{Binding CleanRobloxCacheCommand}" />
               </controls:OptionControl>
             </StackPanel>

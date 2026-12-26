@@ -45,11 +45,7 @@ internal static class SkyboxCachePatch
         }
     }
 
-    public static void Reapply()
-    {
-        if (RobloxAssetCache.HasBackups(BackupFolder))
-            RobloxAssetCache.Reapply(BackupFolder);
-    }
+    public static void EnsureApplied() => RobloxAssetCache.EnsureApplied(BackupFolder);
 
     private static void Install()
     {

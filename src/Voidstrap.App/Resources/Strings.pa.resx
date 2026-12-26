@@ -10942,4 +10942,13 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ਇਸਨੂੰ ਵਰਤਣ ਲਈ PipeWire ਦੇ ਟੂਲ pw-dump, wpctl ਅਤੇ pw-record ਇੰਸਟਾਲ ਕਰੋ।</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>ਕੈਸ਼ ਸਾਫ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ Roblox ਅਤੇ Roblox Studio ਬੰਦ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox ਕੈਸ਼ ਸਾਫ਼ ਹੋ ਗਿਆ ਅਤੇ {0} ਥਾਂ ਖਾਲੀ ਹੋਈ।</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>ਹਾਲੇ ਵੀ ਵਰਤੋਂ ਵਿੱਚ ਹੋਣ ਕਰਕੇ ਛੱਡੀਆਂ ਫ਼ਾਈਲਾਂ: {0}</value>
+  </data>
 </root>

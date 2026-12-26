@@ -10942,4 +10942,13 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Instalo mjetet e PipeWire pw-dump, wpctl dhe pw-record për ta përdorur këtë.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Mbyll Roblox dhe Roblox Studio para se të pastrosh memorien e përkohshme.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Memoria e përkohshme e Roblox u pastrua dhe u liruan {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Skedarë ende në përdorim që u anashkaluan: {0}</value>
+  </data>
 </root>

@@ -10938,4 +10938,13 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Ku rakib qalabka PipeWire ee pw-dump, wpctl iyo pw-record si aad tan u isticmaasho.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Xir Roblox iyo Roblox Studio ka hor intaadan nadiifin kaydka.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Kaydka Roblox waa la nadiifiyay waxaana la banneeyay {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Faylasha weli la isticmaalayo ee laga booday: {0}</value>
+  </data>
 </root>

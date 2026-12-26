@@ -10941,4 +10941,13 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>இதைப் பயன்படுத்த PipeWire கருவிகளான pw-dump, wpctl மற்றும் pw-record ஐ நிறுவவும்.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>தற்காலிக சேமிப்பை அழிக்கும் முன் Roblox மற்றும் Roblox Studio-ஐ மூடவும்.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox தற்காலிக சேமிப்பு அழிக்கப்பட்டது, {0} இடம் விடுவிக்கப்பட்டது.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>இன்னும் பயன்பாட்டில் உள்ளதால் தவிர்க்கப்பட்ட கோப்புகள்: {0}</value>
+  </data>
 </root>

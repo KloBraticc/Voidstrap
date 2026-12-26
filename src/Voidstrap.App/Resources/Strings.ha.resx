@@ -10936,4 +10936,13 @@ A kunna RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Shigar da kayan aikin PipeWire pw-dump, wpctl da pw-record don amfani da wannan.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Rufe Roblox da Roblox Studio kafin ka tsaftace cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>An tsaftace cache na Roblox kuma an samu sarari na {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Fayilolin da ake amfani da su har yanzu da aka tsallake: {0}</value>
+  </data>
 </root>

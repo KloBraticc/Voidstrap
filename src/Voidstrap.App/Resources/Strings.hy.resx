@@ -10942,4 +10942,13 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Սա օգտագործելու համար տեղադրեք PipeWire-ի գործիքները՝ pw-dump, wpctl և pw-record։</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Փակեք Roblox-ը և Roblox Studio-ն նախքան քեշը մաքրելը։</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox-ի քեշը մաքրվեց, ազատվեց {0}։</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Դեռ օգտագործվող և բաց թողնված ֆայլեր՝ {0}</value>
+  </data>
 </root>

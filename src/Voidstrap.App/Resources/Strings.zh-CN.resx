@@ -11247,4 +11247,13 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>请安装 PipeWire 工具 pw-dump、wpctl 和 pw-record 以使用此功能。</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>清理缓存前，请先关闭 Roblox 和 Roblox Studio。</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>已清理 Roblox 缓存，释放了 {0}。</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>仍在使用而跳过的文件：{0}</value>
+  </data>
 </root>

@@ -10941,4 +10941,13 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>אינסטאַלירט די PipeWire מכשירים pw-dump, wpctl און pw-record צו ניצן דאָס.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>פֿאַרמאַך Roblox און Roblox Studio איידער דו רייניקסט דעם קאַש.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>דער Roblox קאַש איז געוואָרן גערייניקט און {0} איז באַפֿרײַט.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>טעקעס וואָס ווערן נאָך גענוצט און זענען איבערגעהיפּט: {0}</value>
+  </data>
 </root>

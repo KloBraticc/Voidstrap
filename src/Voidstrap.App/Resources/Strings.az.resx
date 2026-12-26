@@ -10943,4 +10943,13 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Bundan istifadə etmək üçün PipeWire alətlərini pw-dump, wpctl və pw-record quraşdırın.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Keşi təmizləməzdən əvvəl Roblox və Roblox Studio proqramlarını bağlayın.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox keşi təmizləndi və {0} yer boşaldıldı.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Hələ istifadədə olduğu üçün ötürülən fayllar: {0}</value>
+  </data>
 </root>

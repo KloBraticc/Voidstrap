@@ -10942,4 +10942,13 @@ Virkja RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Settu upp PipeWire-verkfærin pw-dump, wpctl og pw-record til að nota þetta.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Lokaðu Roblox og Roblox Studio áður en þú hreinsar skyndiminnið.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Skyndiminni Roblox var hreinsað og {0} losnuðu.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Skrár sem eru enn í notkun og var sleppt: {0}</value>
+  </data>
 </root>

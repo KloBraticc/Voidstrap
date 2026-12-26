@@ -10944,4 +10944,13 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Муну колдонуу үчүн PipeWire куралдарын pw-dump, wpctl жана pw-record орнотуңуз.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Кэшти тазалоодон мурун Roblox жана Roblox Studio программаларын жабыңыз.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox кэши тазаланып, {0} орун бошотулду.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Дагы эле колдонулуп жаткандыктан өткөрүп жиберилген файлдар: {0}</value>
+  </data>
 </root>

@@ -10942,4 +10942,13 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ຕິດຕັ້ງເຄື່ອງມື PipeWire ຄື pw-dump, wpctl ແລະ pw-record ເພື່ອໃຊ້ສິ່ງນີ້.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>ປິດ Roblox ແລະ Roblox Studio ກ່ອນລ້າງແຄຊ.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>ລ້າງແຄຊ Roblox ແລ້ວ ແລະ ໄດ້ພື້ນທີ່ຄືນ {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>ໄຟລ໌ທີ່ຍັງໃຊ້ຢູ່ ແລະ ຖືກຂ້າມ: {0}</value>
+  </data>
 </root>

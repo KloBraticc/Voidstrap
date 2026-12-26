@@ -10942,4 +10942,13 @@ Gufungura RiShade?</value>
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Shyiramo ibikoresho bya PipeWire pw-dump, wpctl na pw-record kugira ngo ukoreshe ibi.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Funga Roblox na Roblox Studio mbere yo gusukura cache.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Cache ya Roblox yasukuwe kandi {0} zarekuwe.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Dosiye zigikoreshwa zasimbutswe: {0}</value>
+  </data>
 </root>

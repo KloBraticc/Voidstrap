@@ -10936,4 +10936,13 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>כדי להשתמש בזה יש להתקין את כלי PipeWire: pw-dump, wpctl ו-pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>יש לסגור את Roblox ואת Roblox Studio לפני ניקוי המטמון.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>המטמון של Roblox נוקה ופונו {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>קבצים שעדיין בשימוש ודולגו: {0}</value>
+  </data>
 </root>

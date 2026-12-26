@@ -10942,4 +10942,13 @@ Uptime: {1}
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>ამის გამოსაყენებლად დააყენეთ PipeWire-ის ხელსაწყოები pw-dump, wpctl და pw-record.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>ქეშის გასუფთავებამდე დახურეთ Roblox და Roblox Studio.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Roblox-ის ქეში გასუფთავდა და გათავისუფლდა {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>გამოტოვებული ფაილები, რომლებიც ჯერ კიდევ გამოიყენება: {0}</value>
+  </data>
 </root>

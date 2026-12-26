@@ -11247,4 +11247,13 @@ Ejemplo:
   <data name="Ui.MusicDucking.LinuxNotice" xml:space="preserve">
     <value>Instala las herramientas de PipeWire pw-dump, wpctl y pw-record para usar esto.</value>
   </data>
+  <data name="Ui.CacheClean.CloseRoblox" xml:space="preserve">
+    <value>Cierra Roblox y Roblox Studio antes de limpiar la caché.</value>
+  </data>
+  <data name="Ui.CacheClean.Done" xml:space="preserve">
+    <value>Se ha limpiado la caché de Roblox y se han liberado {0}.</value>
+  </data>
+  <data name="Ui.CacheClean.InUse" xml:space="preserve">
+    <value>Archivos aún en uso que se han omitido: {0}</value>
+  </data>
 </root>
