@@ -26,6 +26,8 @@ public static partial class LinuxRosemary
 	private const string DownloadPrefix = "https://github.com/microlift/rosemary/releases/download/";
 	private const string VersionFileName = "version";
 	private const string RetiredPrefix = ".retired-";
+	private const int MaximumReasonLength = 300;
+	private static readonly TimeSpan StartupObservation = TimeSpan.FromSeconds(10);
 
 	private static readonly string[] CdnHosts = ["https://setup.rbxcdn.com", "https://setup-aws.rbxcdn.com", "https://setup-ak.rbxcdn.com"];
 	private static readonly string[] ClientSettingsHosts = ["https://clientsettingscdn.roblox.com", "https://clientsettings.roblox.com"];
@@ -633,6 +635,76 @@ public static partial class LinuxRosemary
 			}
 		}
 		return info;
+	}
+
+	private static string LaunchLogPath => Path.Combine(Root, "launch.log");
+
+	public static void CaptureErrors(ProcessStartInfo info)
+	{
+		try
+		{
+			File.WriteAllText(LaunchLogPath, string.Empty);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return;
+		}
+		string[] command = [info.FileName, .. info.ArgumentList];
+		info.FileName = "/bin/sh";
+		info.ArgumentList.Clear();
+		info.ArgumentList.Add("-c");
+		info.ArgumentList.Add("log=$0; exec \"$@\" 2>\"$log\"");
+		info.ArgumentList.Add(LaunchLogPath);
+		foreach (string argument in command)
+			info.ArgumentList.Add(argument);
+	}
+
+	public static string? ReadLaunchError()
+	{
+		try
+		{
+			using FileStream stream = new(LaunchLogPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+			stream.Seek(-Math.Min(stream.Length, 65536), SeekOrigin.End);
+			using StreamReader reader = new(stream);
+			string[] lines = reader.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+			string? reason = lines.LastOrDefault(static line => line.StartsWith("rosemary: ", StringComparison.Ordinal) && !line.StartsWith("rosemary: webkit: ", StringComparison.Ordinal));
+			return reason?.Length > MaximumReasonLength ? reason[..MaximumReasonLength] : reason;
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return null;
+		}
+	}
+
+	public static async Task WaitForStartupAsync(Process process, CancellationToken cancellationToken = default)
+	{
+		ArgumentNullException.ThrowIfNull(process);
+		HashSet<string> previous = RobloxLogs();
+		using CancellationTokenSource observation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		observation.CancelAfter(StartupObservation);
+		Task exited = process.WaitForExitAsync(observation.Token);
+		while (await Task.WhenAny(exited, Task.Delay(250, observation.Token)).ConfigureAwait(false) != exited
+			&& !observation.IsCancellationRequested
+			&& previous.IsSupersetOf(RobloxLogs()))
+		{
+		}
+		cancellationToken.ThrowIfCancellationRequested();
+	}
+
+	private static HashSet<string> RobloxLogs()
+	{
+		HashSet<string> logs = new(StringComparer.Ordinal);
+		foreach (string directory in LogDirectories())
+		{
+			try
+			{
+				logs.UnionWith(Directory.EnumerateFiles(directory, "*.log"));
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+			}
+		}
+		return logs;
 	}
 
 	public static bool IsPlaceholderLaunch(string url)

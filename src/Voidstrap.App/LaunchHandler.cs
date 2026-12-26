@@ -1452,6 +1452,7 @@ public static class LaunchHandler
                 launchTarget,
                 environment
             );
+            Voidstrap.Platform.Linux.LinuxRosemary.CaptureErrors(startInfo);
             Process? started;
             try
             {
@@ -1473,8 +1474,11 @@ public static class LaunchHandler
             int processId = await ObserveRosemaryStartupAsync(process, application, cancellation);
             if (processId == 0)
             {
+                string? reason = Voidstrap.Platform.Linux.LinuxRosemary.ReadLaunchError();
                 App.Logger.WriteLine(LOG_IDENT, "Rosemary exited during startup with code " + process.ExitCode);
-                ShowPortableLaunchFailure(Strings.Dialog_PlayerError_FailedLaunch);
+                ShowPortableLaunchFailure(
+                    reason == null ? Strings.Dialog_PlayerError_FailedLaunch : Strings.Dialog_PlayerError_FailedLaunch + "\n\n" + reason
+                );
                 return false;
             }
 
@@ -1514,14 +1518,9 @@ public static class LaunchHandler
         CancellationToken cancellation
     )
     {
-        using CancellationTokenSource observation = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-        observation.CancelAfter(TimeSpan.FromMilliseconds(750));
         try
         {
-            await process.WaitForExitAsync(observation.Token);
-        }
-        catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
-        {
+            await Voidstrap.Platform.Linux.LinuxRosemary.WaitForStartupAsync(process, cancellation);
             if (!process.HasExited)
                 return process.Id;
         }
