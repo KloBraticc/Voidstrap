@@ -332,6 +332,8 @@ public static class LinuxSharedGpuDevice
 		object window
 	)
 	{
+		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			NeverWaitForDisplay(options);
 		if (
 			Voidstrap.Utility.Platform.UsesLinuxHost
 			&& Voidstrap.Platform.Linux.LinuxSteamOS.Current.IsGameMode
@@ -354,6 +356,13 @@ public static class LinuxSharedGpuDevice
 			}
 		}
 		return options;
+	}
+
+	// The desktop never asks for frames from a window it does not show, such as one behind a fullscreen game. Waiting
+	// for the display there froze the whole app, so the dock, its shortcut and every notification stopped responding.
+	private static void NeverWaitForDisplay(System.Windows.Media.ProGPU.ProGpuWpfWindowOptions options)
+	{
+		options.VSync = false;
 	}
 
 	private static System.Windows.Media.ProGPU.ProGpuWpfWindowHost CreateTunedHost(object window)
@@ -540,7 +549,11 @@ public static class LinuxSharedGpuDevice
 
 	private static void RaisePopupAtlasLimits(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 	{
-		if (HostOptionsField?.GetValue(host) is not System.Windows.Media.ProGPU.ProGpuWpfWindowOptions options || CompositorOptionsProperty is null)
+		if (HostOptionsField?.GetValue(host) is not System.Windows.Media.ProGPU.ProGpuWpfWindowOptions options)
+			return;
+		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+			NeverWaitForDisplay(options);
+		if (CompositorOptionsProperty is null)
 			return;
 
 		try
@@ -808,6 +821,12 @@ public static class LinuxSharedGpuDevice
 			return true;
 		Dispatcher? dispatcher = Application.Current?.Dispatcher;
 		return dispatcher is not null && (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished);
+	}
+
+	internal static void ResumeDrawing(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (!IsShuttingDown() && !IsHostClosedOrDisposed(host) && IsNativeWindowLive(host))
+			HostRequestRenderMethod?.Invoke(host, null);
 	}
 
 	private static bool IsHostClosedOrDisposed(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host) =>
@@ -1089,6 +1108,8 @@ public static class LinuxSharedGpuDevice
 				Detach();
 				return;
 			}
+			if (Voidstrap.Utility.Platform.UsesLinuxHost)
+				LinuxFrameStall.FinishAttempt();
 			if (_host.HasPresentedFrame && !_host.WpfRenderScheduler.HasPendingRenderRequest)
 				return;
 			ValidateBeforePresent();

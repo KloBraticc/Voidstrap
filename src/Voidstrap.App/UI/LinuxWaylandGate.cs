@@ -31,9 +31,9 @@ internal static class LinuxWaylandGate
     private static bool CanDraw(ProGpuWpfWindowHost host)
     {
         if (host.SilkWindow is not { Native.Wayland: not null } window)
-            return true;
+            return LinuxFrameStall.CanDraw(host);
         if (!BlankHosts.TryGetValue(host, out _))
-            return window.IsVisible;
+            return window.IsVisible && LinuxFrameStall.CanDraw(host);
         LinuxSharedGpuDevice.HostConsumeRenderMethod?.Invoke(host, null);
         return false;
     }
