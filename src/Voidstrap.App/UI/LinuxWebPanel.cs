@@ -464,10 +464,11 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
 
     private void OnLoadChanged(IntPtr view, int loadEvent, IntPtr data)
     {
+        const string LOG_IDENT = "LinuxWebPanel::OnLoadChanged";
         if (loadEvent != WebKitLoadFinished || _disposed)
             return;
 
-        App.Logger?.WriteLine("LinuxWebPanel::OnLoadChanged", $"panel ready in {Elapsed(_requestedAt)}ms");
+        App.Logger?.WriteLine(LOG_IDENT, $"panel ready in {Elapsed(_requestedAt)}ms");
         Refresh();
         Dispatcher.BeginInvoke(new Action(() => Owner?.RequestWebPanelState()));
     }

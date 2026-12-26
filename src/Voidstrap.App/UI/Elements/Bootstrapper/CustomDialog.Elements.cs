@@ -1048,13 +1048,14 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
         private static WebViewHost CreateWebPanel(CustomDialog dialog, string folder, string file)
         {
+            const string LOG_IDENT = "CustomDialog::CreateWebPanel";
             string host = "theme-" + Guid.NewGuid().ToString("N") + WebPanelHostSuffix;
             return new WebViewHost(
                 Paths.WebViewData,
                 Voidstrap.Utility.RenderAcceleration.ApplyToBrowserArguments(WebPanelBrowserArgs),
                 core => OpenWebPanelAsync(dialog, core, host, folder, file),
                 core => ReleaseWebPanel(dialog, core, host),
-                () => App.Logger.WriteLine("CustomDialog::CreateWebPanel", "A web panel stays empty")
+                () => App.Logger.WriteLine(LOG_IDENT, "A web panel stays empty")
             )
             {
                 PageBackground = System.Drawing.Color.Transparent,
