@@ -8,8 +8,11 @@
     </Grid.RowDefinitions>
     <ui:TextBox x:Name="SearchBox" Grid.Row="0" Margin="0,0,0,10" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_AppCode_Search}" KeyDown="SearchBox_KeyDown" TextChanged="SearchBox_TextChanged" />
     <ProgressBar x:Name="Loading" Grid.Row="0" Height="2" VerticalAlignment="Bottom" IsIndeterminate="True" Visibility="Collapsed" />
-    <ui:DynamicScrollViewer x:Name="LibraryScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
-      <StackPanel>
+    <Grid x:Name="ListArea" Grid.Row="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
       <Grid x:Name="OpenHeader" Margin="0,0,6,8" Visibility="Collapsed">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -20,7 +23,19 @@
         <TextBlock x:Name="OpenTitle" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
         <ui:Button x:Name="PlayAllButton" Grid.Column="2" Width="34" Height="34" Padding="0" Appearance="Primary" Icon="Play24" Click="PlayAll_Click" />
       </Grid>
-      <ItemsControl x:Name="ItemsList" Focusable="False">
+      <ItemsControl x:Name="ItemsList" Grid.Row="1" Focusable="False" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Standard" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLengthUnit="Pixel" VirtualizingPanel.CacheLength="260">
+        <ItemsControl.Template>
+          <ControlTemplate TargetType="{x:Type ItemsControl}">
+            <ui:DynamicScrollViewer x:Name="ListScroll" CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <ItemsPresenter />
+            </ui:DynamicScrollViewer>
+          </ControlTemplate>
+        </ItemsControl.Template>
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <VirtualizingStackPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
           <DataTemplate>
             <ui:Button Margin="0,0,6,6" Padding="8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Appearance="Secondary" Tag="{Binding}" Click="Item_Click">
@@ -151,8 +166,8 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      </StackPanel>
-    </ui:DynamicScrollViewer>
+      <TextBlock x:Name="EmptyText" Grid.Row="1" Margin="0,24,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="13" Text="{resources:Loc Ui_Main_NoResults}" Visibility="Collapsed" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Grid>
     <Border x:Name="PlayerCard" Grid.Row="2" Margin="0,10,0,0" Padding="10" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
       <Grid>
         <Grid.ColumnDefinitions>
@@ -182,7 +197,7 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <TextBlock x:Name="PositionText" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          <Slider x:Name="SeekSlider" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="SeekSlider_MouseUp" />
+          <Slider x:Name="SeekSlider" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="SeekSlider_MouseUp" KeyUp="SeekSlider_KeyUp" />
           <TextBlock x:Name="DurationText" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         </Grid>
         <Grid Grid.Row="2" Grid.ColumnSpan="3" Margin="0,4,0,0">
@@ -199,7 +214,7 @@
             <ui:Button Width="34" Height="30" Padding="0" Appearance="Transparent" Icon="TextBulletListLtr24" ToolTip="{resources:Loc Ui_Spotify_Queue}" ToolTipService.ShowOnDisabled="True" Click="Queue_Click" />
           </StackPanel>
           <ui:SymbolIcon Grid.Column="2" Margin="0,0,6,0" VerticalAlignment="Center" FontSize="16" Symbol="Speaker224" ToolTip="{resources:Loc Ui_Mods_Volume}" />
-          <Slider x:Name="VolumeSlider" Grid.Column="3" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="VolumeSlider_MouseUp" ToolTip="{resources:Loc Ui_Mods_Volume}" ToolTipService.ShowOnDisabled="True" />
+          <Slider x:Name="VolumeSlider" Grid.Column="3" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="VolumeSlider_MouseUp" KeyUp="VolumeSlider_KeyUp" ToolTip="{resources:Loc Ui_Mods_Volume}" ToolTipService.ShowOnDisabled="True" />
         </Grid>
         <StackPanel Grid.Column="2" Orientation="Horizontal">
           <ui:Button x:Name="PreviousButton" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Previous24" Tag="control-button-skip-back" ToolTip="{resources:Loc Ui_Island_Previous}" ToolTipService.ShowOnDisabled="True" Click="Control_Click" />

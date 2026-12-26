@@ -2807,8 +2807,15 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (_spotifyDesktopPolling || (_spotifyHasTrack && !_spotifyShowingDesktop))
             return;
         _spotifyDesktopPolling = true;
-        Voidstrap.Integrations.SpotifyDesktopTrack? track = await Voidstrap.Integrations.SpotifyDesktopSession.ReadAsync(_spotifyDesktopTitle);
-        _spotifyDesktopPolling = false;
+        Voidstrap.Integrations.SpotifyDesktopTrack? track;
+        try
+        {
+            track = await Voidstrap.Integrations.SpotifyDesktopSession.ReadAsync(_spotifyDesktopTitle);
+        }
+        finally
+        {
+            _spotifyDesktopPolling = false;
+        }
         if (_isClosed || (_spotifyHasTrack && !_spotifyShowingDesktop))
             return;
         _spotifyShowingDesktop = track != null;
@@ -2847,18 +2854,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             _spotifyMiniImageUrl = state.Image;
             string? imageUrl = state.Image;
+            System.Windows.Media.Imaging.BitmapSource? image = null;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                System.Windows.Media.Imaging.BitmapSource? image = string.IsNullOrWhiteSpace(imageUrl)
-                    ? null
-                    : await Voidstrap.Utility.AppImage.LoadAsync(imageUrl, 40);
-                if (_spotifyMiniImageUrl == imageUrl)
-                    SpotifyMiniImage.Source = image;
-            }
-            else
-            {
-                SpotifyMiniImage.Source = Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new System.Windows.Media.Imaging.BitmapImage(uri) : null;
-            }
+                image = string.IsNullOrWhiteSpace(imageUrl) ? null : await Voidstrap.Utility.AppImage.LoadAsync(imageUrl, 40);
+            else if (Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps)
+                image = await DynamicRenderSystem.LoadWebImageAsync(uri.AbsoluteUri, 80);
+            if (_spotifyMiniImageUrl == imageUrl)
+                SpotifyMiniImage.Source = image;
         }
         UpdateSpotifyMini();
     }
