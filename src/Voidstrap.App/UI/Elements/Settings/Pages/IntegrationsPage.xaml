@@ -177,7 +177,7 @@
           </controls:OptionControl>
           <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
             <ui:InfoBar Margin="0,8,0,0" Padding="8" Severity="Warning" IsClosable="False" IsOpen="True" Message="{resources:Loc Ui_MusicDucking_LinuxNotice}" Visibility="{Binding MusicDuckingLinuxNotice, Converter={StaticResource BooleanToVisibilityConverter}}" />
-            <ui:CardExpander Icon="HeadphonesSoundWave24" Margin="0,8,0,0" IsExpanded="{Binding MusicDucking, Mode=OneWay}">
+            <ui:CardExpander Icon="HeadphonesSoundWave24" Margin="0,8,0,0" IsExpanded="False">
               <HeaderedContentControl.Header>
                 <Grid>
                   <Grid.ColumnDefinitions>
