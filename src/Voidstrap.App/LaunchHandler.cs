@@ -2475,7 +2475,7 @@ public static class LaunchHandler
             if (flatpak)
                 await EnsureEffectLayersInstalledAsync(options, flatpakAppId);
             // The window renderer draws the homepage background in that case
-            if (!forMocktail && options.WantsOverlay && !Voidstrap.Platform.Linux.LinuxEffectLayers.SoberAcceptsOverlay)
+            if (!forMocktail && options.WantsOverlay && !options.ReShade && !Voidstrap.Platform.Linux.LinuxEffectLayers.SoberAcceptsOverlay)
                 options = options with { OverlayLayerDirectory = null, HomepageShader = null };
 
             Voidstrap.Platform.OperationResult written = Voidstrap.Platform.Linux.LinuxEffectLayers.WriteConfiguration(options);
@@ -2660,7 +2660,7 @@ public static class LaunchHandler
         }
 
         bool shaderLayerMissing = options.WantsOverlay
-            ? flatpakAppId is null && !Voidstrap.Platform.Linux.LinuxEffectLayers.SoberAcceptsOverlay
+            ? flatpakAppId is null && !options.ReShade && !Voidstrap.Platform.Linux.LinuxEffectLayers.SoberAcceptsOverlay
             : !Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId, flatpakAppId);
         if (options.WantsShaders && shaderLayerMissing)
         {

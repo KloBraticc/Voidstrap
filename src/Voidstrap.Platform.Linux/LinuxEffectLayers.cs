@@ -60,12 +60,6 @@ public static class LinuxEffectLayers
 
 	private const string OverlayMenuVariable = "VOIDSTRAP_RESHADE_MENU";
 
-	// Sober only loads Vulkan layers from trusted system paths and is killed in
-	// vkCreateInstance when a layer comes from the home directory. The Vulkan
-	// extension directory is a writable tmpfs inside its sandbox, so a launch
-	// script copies the layer there first.
-	public const string OverlaySoberLayerDirectory = "/usr/lib/extensions/vulkan/VoidstrapReShade";
-
 	// Without any Vulkan layer from Flatpak that directory is read-only.
 	public static bool SoberAcceptsOverlay => IsInstalled(ShaderLayerId) || IsInstalled(MangoHudLayerId) || IsInstalled(FrameGenLayerId);
 
@@ -549,7 +543,10 @@ public static class LinuxEffectLayers
 				arguments.Add("--env=VOIDSTRAP_RESHADE_DIR=" + reshadeRoot);
 			if (string.IsNullOrWhiteSpace(flatpakAppId))
 			{
-				arguments.Add("--env=VK_ADD_LAYER_PATH=" + OverlaySoberLayerDirectory);
+				// Sober is killed in vkCreateInstance when a layer comes from the home
+				// directory, so the launch script copies it into the sandbox and sets
+				// VK_ADD_LAYER_PATH. The Vulkan extension directory can be read only there,
+				// so the graphics driver directory is tried first.
 				arguments.Add("--env=VOIDSTRAP_RESHADE_LAYER_SOURCE=" + overlay);
 				arguments.Add("--command=" + Path.Combine(overlay, OverlaySoberWrapperName));
 			}

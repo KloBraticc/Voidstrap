@@ -60,9 +60,18 @@ namespace Voidstrap.Integrations.RiShade
 
         private const string OverlaySoberWrapper = """
             #!/bin/sh
-            target=/usr/lib/extensions/vulkan/VoidstrapReShade
-            if ! { mkdir -p "$target" && cp -f "$VOIDSTRAP_RESHADE_LAYER_SOURCE/libvoidstrap_reshade.so" "$VOIDSTRAP_RESHADE_LAYER_SOURCE/voidstrap_reshade.json" "$target/"; }; then
-                echo "Voidstrap: ReShade could not be copied to $target, starting Sober without it" >&2
+            target=
+            for parent in /usr/lib/*-linux-gnu/GL /usr/lib/extensions/vulkan; do
+                candidate="$parent/VoidstrapReShade"
+                if mkdir -p "$candidate" 2>/dev/null && cp -f "$VOIDSTRAP_RESHADE_LAYER_SOURCE/libvoidstrap_reshade.so" "$VOIDSTRAP_RESHADE_LAYER_SOURCE/voidstrap_reshade.json" "$candidate/"; then
+                    target="$candidate"
+                    break
+                fi
+            done
+            if [ -n "$target" ]; then
+                export VK_ADD_LAYER_PATH="$target"
+            else
+                echo "Voidstrap: ReShade could not be copied into the sandbox, starting Sober without it" >&2
                 unset VK_LOADER_LAYERS_ENABLE
             fi
             if [ "${VOIDSTRAP_MANGOHUD:-0}" = "1" ] && [ -x /usr/lib/extensions/vulkan/MangoHud/bin/mangohud ]; then
