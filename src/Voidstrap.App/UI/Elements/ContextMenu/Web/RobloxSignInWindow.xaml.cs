@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 using Voidstrap.Integrations;
+using Voidstrap.UI.Elements.Controls;
 
 namespace Voidstrap.UI.Elements.Overlay;
 
@@ -20,9 +21,9 @@ public partial class RobloxSignInWindow
 
     private readonly string _dataFolder;
 
-    private readonly string _startUrl;
+    private readonly WebViewHost _page;
 
-    private CoreWebView2? _core;
+    private string _url;
 
     private bool _checking;
 
@@ -33,10 +34,12 @@ public partial class RobloxSignInWindow
     private RobloxSignInWindow(bool signUp)
     {
         InitializeComponent();
-        _startUrl = signUp ? SignUpUrl : LoginUrl;
+        _url = signUp ? SignUpUrl : LoginUrl;
         string root = Path.Combine(Paths.Cache, "AccountSignIn");
         DeleteStaleProfiles(root);
         _dataFolder = Path.Combine(root, Guid.NewGuid().ToString("N"));
+        _page = new WebViewHost(_dataFolder, RenderAcceleration.ApplyToBrowserArguments(string.Empty), OpenPage, ReleasePage, ShowFailure);
+        Host.Content = _page;
         _pollTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1.0) };
         _pollTimer.Tick += OnPollTick;
         Loaded += OnLoaded;
@@ -50,36 +53,48 @@ public partial class RobloxSignInWindow
         return window.Cookie;
     }
 
-    private async void OnLoaded(object sender, RoutedEventArgs e)
+    private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        const string LOG_IDENT = "RobloxSignInWindow::OnLoaded";
         Loaded -= OnLoaded;
-        try
-        {
-            CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(null, _dataFolder);
-            await WebView.EnsureCoreWebView2Async(environment);
-            if (_closed)
-                return;
-            _core = WebView.CoreWebView2;
-            _core.Settings.AreDevToolsEnabled = false;
-            _core.Settings.IsStatusBarEnabled = false;
-            _core.Settings.AreDefaultContextMenusEnabled = true;
-            _core.NavigationStarting += OnNavigationStarting;
-            _core.NavigationCompleted += OnNavigationCompleted;
-            _core.NewWindowRequested += OnNewWindowRequested;
-            _core.Navigate(_startUrl);
-            _pollTimer.Start();
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine(LOG_IDENT, "The sign in browser could not start: " + ex.Message);
-            StatusText.Text = Strings.Accounts_SignIn_BrowserFailed;
-        }
+        _ = _page.StartAsync();
     }
 
-    private void LogIn_Click(object sender, RoutedEventArgs e) => _core?.Navigate(LoginUrl);
+    private Task OpenPage(CoreWebView2 core)
+    {
+        core.Settings.AreDevToolsEnabled = false;
+        core.Settings.IsStatusBarEnabled = false;
+        core.Settings.AreDefaultContextMenusEnabled = true;
+        core.NavigationStarting += OnNavigationStarting;
+        core.NavigationCompleted += OnNavigationCompleted;
+        core.NewWindowRequested += OnNewWindowRequested;
+        core.Navigate(_url);
+        _pollTimer.Start();
+        return Task.CompletedTask;
+    }
 
-    private void SignUp_Click(object sender, RoutedEventArgs e) => _core?.Navigate(SignUpUrl);
+    private void ReleasePage(CoreWebView2 core)
+    {
+        _pollTimer.Stop();
+        _checking = false;
+        core.NavigationStarting -= OnNavigationStarting;
+        core.NavigationCompleted -= OnNavigationCompleted;
+        core.NewWindowRequested -= OnNewWindowRequested;
+    }
+
+    private void ShowFailure() => StatusText.Text = Strings.Accounts_SignIn_BrowserFailed;
+
+    private void LogIn_Click(object sender, RoutedEventArgs e) => Open(LoginUrl);
+
+    private void SignUp_Click(object sender, RoutedEventArgs e) => Open(SignUpUrl);
+
+    private void Open(string url)
+    {
+        _url = url;
+        if (_page.Core is { } core)
+            core.Navigate(url);
+        else
+            _ = _page.StartAsync();
+    }
 
     private void OnNavigationStarting(object? sender, CoreWebView2NavigationStartingEventArgs e)
     {
@@ -94,7 +109,7 @@ public partial class RobloxSignInWindow
     {
         e.Handled = true;
         if (Uri.TryCreate(e.Uri, UriKind.Absolute, out Uri? uri) && RobloxCookie.IsRobloxUrl(uri))
-            _core?.Navigate(e.Uri);
+            _page.Core?.Navigate(e.Uri);
         else
             Utilities.OpenWebLink(e.Uri);
     }
@@ -106,12 +121,12 @@ public partial class RobloxSignInWindow
     private async Task CheckCookieAsync()
     {
         const string LOG_IDENT = "RobloxSignInWindow::CheckCookieAsync";
-        if (_checking || _closed || _core == null)
+        if (_checking || _closed || _page.Core is not { } core)
             return;
         _checking = true;
         try
         {
-            var cookies = await _core.CookieManager.GetCookiesAsync("https://www.roblox.com");
+            var cookies = await core.CookieManager.GetCookiesAsync("https://www.roblox.com");
             string? value = cookies.FirstOrDefault(c => c.Name == ".ROBLOSECURITY")?.Value;
             if (string.IsNullOrEmpty(value) || _closed)
                 return;
@@ -140,21 +155,14 @@ public partial class RobloxSignInWindow
         Closed -= OnClosed;
         _pollTimer.Stop();
         _pollTimer.Tick -= OnPollTick;
-        if (_core != null)
+        try
         {
-            _core.NavigationStarting -= OnNavigationStarting;
-            _core.NavigationCompleted -= OnNavigationCompleted;
-            _core.NewWindowRequested -= OnNewWindowRequested;
-            try
-            {
-                _core.CookieManager.DeleteAllCookies();
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or COMException)
-            {
-            }
-            _core = null;
+            _page.Core?.CookieManager.DeleteAllCookies();
         }
-        WebView.Dispose();
+        catch (Exception ex) when (ex is InvalidOperationException or COMException)
+        {
+        }
+        _page.Dispose();
         _ = DeleteProfileAfterCloseAsync(_dataFolder);
     }
 

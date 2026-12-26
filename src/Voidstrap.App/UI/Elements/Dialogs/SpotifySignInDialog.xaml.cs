@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
-using Microsoft.Web.WebView2.Wpf;
 using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Base;
+using Voidstrap.UI.Elements.Controls;
 
 namespace Voidstrap.UI.Elements.Dialogs;
 
@@ -15,7 +15,7 @@ public partial class SpotifySignInDialog : WpfUiWindow
 
     private readonly DispatcherTimer _verifyTimer;
 
-    private WebView2? _view;
+    private readonly WebViewHost _page;
 
     private bool _checking;
 
@@ -26,41 +26,32 @@ public partial class SpotifySignInDialog : WpfUiWindow
     public SpotifySignInDialog()
     {
         InitializeComponent();
+        _page = new WebViewHost(SpotifyEngine.UserDataFolder, SpotifyEngine.Arguments, OpenLogin, ReleasePage, Close);
+        Host.Content = _page;
         _verifyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         _verifyTimer.Tick += VerifyTimer_Tick;
         Loaded += Dialog_Loaded;
         Closed += Dialog_Closed;
     }
 
-    private async void Dialog_Loaded(object sender, RoutedEventArgs e) =>
-        await PortableOverlay.RunAsync(this, InitializeViewAsync);
+    private void Dialog_Loaded(object sender, RoutedEventArgs e) => _ = _page.StartAsync();
 
-    private async Task InitializeViewAsync()
+    private Task OpenLogin(CoreWebView2 core)
     {
-        try
-        {
-            CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(null, SpotifyEngine.UserDataFolder, new CoreWebView2EnvironmentOptions(SpotifyEngine.Arguments));
-            if (_closed)
-                return;
-            _view = new WebView2
-            {
-                DefaultBackgroundColor = System.Drawing.Color.FromArgb(0xFF, 0x12, 0x12, 0x12),
-            };
-            Host.Content = _view;
-            await _view.EnsureCoreWebView2Async(environment);
-            if (_closed || _view.CoreWebView2 == null)
-                return;
-            _view.CoreWebView2.Settings.AreDevToolsEnabled = false;
-            _view.CoreWebView2.NewWindowRequested += Core_NewWindowRequested;
-            _view.CoreWebView2.SourceChanged += Core_SourceChanged;
-            _view.CoreWebView2.NavigationCompleted += Core_NavigationCompleted;
-            _view.CoreWebView2.Navigate(Voidstrap.Utility.Platform.UsesLinuxHost ? LinuxLoginUrl : LoginUrl);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("SpotifySignInDialog::Dialog_Loaded", "The sign in window could not start: " + ex.GetType().Name);
-            Close();
-        }
+        core.Settings.AreDevToolsEnabled = false;
+        core.NewWindowRequested += Core_NewWindowRequested;
+        core.SourceChanged += Core_SourceChanged;
+        core.NavigationCompleted += Core_NavigationCompleted;
+        core.Navigate(Voidstrap.Utility.Platform.UsesLinuxHost ? LinuxLoginUrl : LoginUrl);
+        return Task.CompletedTask;
+    }
+
+    private void ReleasePage(CoreWebView2 core)
+    {
+        _verifyTimer.Stop();
+        core.NewWindowRequested -= Core_NewWindowRequested;
+        core.SourceChanged -= Core_SourceChanged;
+        core.NavigationCompleted -= Core_NavigationCompleted;
     }
 
     private void Core_NewWindowRequested(object? sender, CoreWebView2NewWindowRequestedEventArgs e)
@@ -118,7 +109,7 @@ public partial class SpotifySignInDialog : WpfUiWindow
     private async Task CheckSignedInAsync()
     {
         const string LOG_IDENT = "SpotifySignInDialog::CheckSignedInAsync";
-        if (_checking || _completed || _closed || _view?.CoreWebView2 is not { } core)
+        if (_checking || _completed || _closed || _page.Core is not { } core)
             return;
         if (!IsSignedInLandingUri(core.Source))
             return;
@@ -164,12 +155,6 @@ public partial class SpotifySignInDialog : WpfUiWindow
         _verifyTimer.Tick -= VerifyTimer_Tick;
         Loaded -= Dialog_Loaded;
         Closed -= Dialog_Closed;
-        if (_view?.CoreWebView2 is { } core)
-        {
-            core.NewWindowRequested -= Core_NewWindowRequested;
-            core.SourceChanged -= Core_SourceChanged;
-            core.NavigationCompleted -= Core_NavigationCompleted;
-        }
-        _view?.Dispose();
+        _page.Dispose();
     }
 }
