@@ -11,10 +11,11 @@ internal static class VoidstrapNewsFeed
     private const int MaxPosts = 500;
     private const int MaxSeenPosts = 600;
     private const int MaxNotificationsPerCheck = 3;
-    private const int FreshDays = 3;
+    private const int FreshDays = 2;
     private const int MaxNotificationText = 300;
     private static readonly TimeSpan FirstCheckDelay = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan CheckInterval = TimeSpan.FromMinutes(20);
+    private static readonly TimeSpan NotificationLifetime = TimeSpan.FromDays(2);
     private static readonly Regex PostId = new("^[a-z0-9][a-z0-9-]{0,99}$", RegexOptions.CultureInvariant);
 
     private static readonly HttpClient Http = CreateClient();
@@ -41,6 +42,7 @@ internal static class VoidstrapNewsFeed
             return;
         try
         {
+            RemoveOldNotifications(await ReadCacheAsync().ConfigureAwait(false) is { } cached ? Parse(cached) : null);
             await Task.Delay(FirstCheckDelay, token).ConfigureAwait(false);
             while (!token.IsCancellationRequested)
             {
@@ -50,7 +52,12 @@ internal static class VoidstrapNewsFeed
                     if (json != null && Parse(json) is { Count: > 0 } posts)
                     {
                         NotifyNewPosts(posts);
+                        RemoveOldNotifications(posts);
                         await WriteCacheAsync(json).ConfigureAwait(false);
+                    }
+                    else
+                    {
+                        RemoveOldNotifications(null);
                     }
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -176,6 +183,14 @@ internal static class VoidstrapNewsFeed
             WriteSeen(seen);
         }
         App.Logger.WriteLine(LOG_IDENT, $"Found {added} unseen news posts, {notified} recent enough to notify");
+    }
+
+    private static void RemoveOldNotifications(IReadOnlyList<NewsPost>? posts)
+    {
+        DateTime today = DateTime.Now.Date;
+        HashSet<string> old = (posts ?? []).Where(post => !IsFresh(post, today)).Select(post => "info:news:" + KeyOf(post)).ToHashSet(StringComparer.Ordinal);
+        long oldest = DateTimeOffset.UtcNow.Subtract(NotificationLifetime).ToUnixTimeMilliseconds();
+        AppNotifications.Remove(item => IsNewsNotification(item.Key) && (item.FirstSeen <= oldest || old.Contains(item.Key)));
     }
 
     private static List<string> ReadSeen()

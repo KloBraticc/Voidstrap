@@ -246,6 +246,11 @@ public static class AppNotifications
         });
     }
 
+    internal static void Remove(Func<AppNotification, bool> match)
+    {
+        Update(items => items.RemoveAll(item => match(item)) > 0);
+    }
+
     public static void Flush()
     {
         List<AppNotification> batch;
