@@ -59,6 +59,13 @@ internal static class LinuxPointerRefresh
 			window.ContentRendered += OnContentRendered;
 			window.StateChanged += OnWindowChanged;
 			window.Closed += OnClosed;
+			if (window is Elements.Overlay.SessionDock)
+				window.MouseEnter += OnMouseEnter;
+		}
+
+		private void OnMouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
+		{
+			Schedule();
 		}
 
 		private void OnContentRendered(object? sender, EventArgs e)
@@ -92,6 +99,7 @@ internal static class LinuxPointerRefresh
 				window.ContentRendered -= OnContentRendered;
 				window.StateChanged -= OnWindowChanged;
 				window.Closed -= OnClosed;
+				window.MouseEnter -= OnMouseEnter;
 			}
 			_timer?.Stop();
 			_timer = null;
@@ -117,9 +125,10 @@ internal static class LinuxPointerRefresh
 
 		private void OnTick(object? sender, EventArgs e)
 		{
-			if (--_remaining <= 0)
+			_window.TryGetTarget(out Window? window);
+			if (--_remaining <= 0 && window is not Elements.Overlay.SessionDock { IsMouseOver: true })
 				_timer?.Stop();
-			if (_window.TryGetTarget(out Window? window))
+			if (window is not null)
 				Refresh(window);
 			else
 				_timer?.Stop();
@@ -139,7 +148,7 @@ internal static class LinuxPointerRefresh
 					return;
 
 				Silk.NET.Maths.Vector2D<int> size = host.SilkWindow?.Size ?? default;
-				if (x < 0 || y < 0 || x >= size.X || y >= size.Y)
+				if ((x < 0 || y < 0 || x >= size.X || y >= size.Y) && window is not Elements.Overlay.SessionDock { IsMouseOver: true })
 					return;
 
 				double scale = PresentationSource.FromVisual(window)?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
