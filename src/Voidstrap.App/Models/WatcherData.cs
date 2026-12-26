@@ -15,4 +15,10 @@ internal sealed class WatcherData
     public bool JoiningPrivateServer { get; set; }
 
     public bool ControllerFeedbackSupported { get; set; }
+
+    public bool Mocktail { get; set; }
+
+    public bool WaitForLinuxRuntime { get; set; }
+
+    public bool HomepageShader { get; set; }
 }

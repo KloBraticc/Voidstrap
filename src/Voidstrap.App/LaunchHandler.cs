@@ -1168,7 +1168,8 @@ public static class LaunchHandler
         bool isPlayer,
         bool waitForLinuxPlayerExit = false,
         Task<Voidstrap.Platform.ProcessExecution>? processCompletion = null,
-        bool mocktail = false
+        bool mocktail = false,
+        bool resumed = false
     )
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost && !isPlayer)
@@ -1181,7 +1182,7 @@ public static class LaunchHandler
             Watcher resident = new(watcherData);
             Voidstrap.Integrations.LinuxAutoFullscreen? autoFullscreen = null;
 
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && isPlayer)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && isPlayer && !resumed)
             {
                 System.Windows.Application? application = System.Windows.Application.Current;
 
@@ -1221,6 +1222,7 @@ public static class LaunchHandler
                     }
 
                     App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "Roblox has exited, shutting down");
+                    Voidstrap.Utility.LinuxSessionGuard.Disarm();
                     if (Voidstrap.Utility.Platform.UsesLinuxHost)
                     {
                         Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession();
@@ -1272,7 +1274,19 @@ public static class LaunchHandler
             );
 
             if (Voidstrap.Utility.Platform.UsesLinuxHost && isPlayer)
+            {
                 Voidstrap.Utility.LinuxSessionHandoff.RegisterResident();
+                Voidstrap.Utility.LinuxSessionGuard.Arm(
+                    new WatcherData
+                    {
+                        ProcessId = processId,
+                        AutoclosePids = [],
+                        Mocktail = mocktail,
+                        WaitForLinuxRuntime = waitForLinuxPlayerExit,
+                        HomepageShader = Voidstrap.Integrations.Overlays.OverlayHub.LinuxHomepageNativeShaderActive,
+                    }
+                );
+            }
             Volatile.Write(ref _residentActive, 1);
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 Voidstrap.UI.LinuxTaskbarPresence.HideWhileSessionRuns();
@@ -2835,6 +2849,33 @@ public static class LaunchHandler
         }
     }
 
+    private static bool ResumeLinuxSession()
+    {
+        const string LOG_IDENT = "LaunchHandler::ResumeLinuxSession";
+        try
+        {
+            string data = App.LaunchSettings.WatcherFlag.Data ?? string.Empty;
+            WatcherData? session = System.Text.Json.JsonSerializer.Deserialize<WatcherData>(Convert.FromBase64String(data));
+            if (session is null || !IsProcessAlive(session.ProcessId))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The game is not running anymore, there is no session to carry on");
+                return false;
+            }
+            App.Logger.WriteLine(LOG_IDENT, "The last session ended while the game was still running, carrying on with it");
+            if (session.Mocktail)
+                Voidstrap.Utility.MocktailPerformanceEngine.BeginPowerBoostSession();
+            Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartedInThisProcess = session.Mocktail;
+            Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartedInThisProcess = session.WaitForLinuxRuntime && !session.Mocktail;
+            Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(session.HomepageShader);
+            return StartResidentWatcher(session.ProcessId, true, session.WaitForLinuxRuntime, mocktail: session.Mocktail, resumed: true);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The session could not be carried on: " + ex.Message);
+            return false;
+        }
+    }
+
     public static async void LaunchWatcher()
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -2842,6 +2883,12 @@ public static class LaunchHandler
             PortableSessionActive = true;
             KeepAliveUntilPortableSessionEnds();
             Voidstrap.UI.LinuxTaskbarPresence.HideWhileSessionRuns();
+            if (!await Task.Run(ResumeLinuxSession))
+            {
+                PortableSessionEnded.TrySetResult(true);
+                App.Terminate();
+            }
+            return;
         }
         Watcher watcher;
         try

@@ -1031,7 +1031,7 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 
 	public static LinuxSoberLauncher LauncherCommand { get; set; } = LinuxSoberLauncher.Empty;
 
-	public static bool StartedInThisProcess { get; private set; }
+	public static bool StartedInThisProcess { get; set; }
 
 	public static IDisposable? TryAcquireLaunchLease()
 	{

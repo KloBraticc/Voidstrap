@@ -655,6 +655,7 @@ public partial class App : Application
             Logger.WriteException("App::FinalizeExceptionHandling", ex);
         }
         Voidstrap.Utility.AppNotifications.RecordCrash("App::FinalizeExceptionHandling", ex);
+        Voidstrap.Utility.LinuxSessionGuard.ReportFailure();
         Logger.Flush();
         if (Interlocked.Exchange(ref _showingExceptionDialog, 1) != 0)
         {
@@ -1191,8 +1192,8 @@ public partial class App : Application
                         message => Logger.WriteLine("LinuxX11Compositor", message)
                     )
                 );
-            }
                 TryStartup("Linux power profile restore", Voidstrap.Utility.MocktailPerformanceEngine.RestoreInterruptedPowerProfile);
+            }
         }
         if (LaunchSettings.WatcherFlag.Active)
         {

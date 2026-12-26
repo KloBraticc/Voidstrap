@@ -134,6 +134,8 @@ namespace Voidstrap.Integrations.Overlays
             && OverlaySettings.HomepageBackgroundEnabled
             && (!Voidstrap.Utility.Platform.UsesLinuxHost || !_linuxHomepageNativeShaderActive && IsLinuxHomepageLifecycleActive());
 
+        internal static bool LinuxHomepageNativeShaderActive => _linuxHomepageNativeShaderActive;
+
         internal static void SetLinuxHomepageNativeShaderActive(bool active)
         {
             if (!Voidstrap.Utility.Platform.UsesLinuxHost || _linuxHomepageNativeShaderActive == active)
@@ -630,16 +632,16 @@ namespace Voidstrap.Integrations.Overlays
 
         private static void StartLinuxHomepageOnDispatcher(int generation)
         {
-            if (generation != Volatile.Read(ref _linuxHomepageGeneration) || _shutdown || !HomepageBackgroundActive)
+            if (generation != Volatile.Read(ref _linuxHomepageGeneration) || _shutdown)
                 return;
-            if (LinuxHomepageRunning)
-            {
             if (!HomepageBackgroundActive)
             {
                 // This request also cancelled the stop that came right before it
                 StopLinuxHomepageOnDispatcher(generation);
                 return;
             }
+            if (LinuxHomepageRunning)
+            {
                 StopLinuxHomepageRetry();
                 return;
             }
