@@ -108,6 +108,9 @@ public static partial class LinuxWindowInterop
 					}
 				}
 			}
+			catch (Exception)
+			{
+			}
 			finally
 			{
 				Marshal.FreeHGlobal(buffer);

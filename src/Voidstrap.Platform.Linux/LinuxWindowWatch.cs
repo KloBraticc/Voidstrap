@@ -62,21 +62,30 @@ public static partial class LinuxWindowInterop
 		private void Run()
 		{
 			nint buffer = Marshal.AllocHGlobal(XEventBufferSize);
-			PollDescriptor descriptor = new() { Descriptor = XConnectionNumber(_display), Events = PollInput };
-			while (true)
+			try
 			{
-				bool changed = false;
-				while (XPending(_display) > 0)
+				PollDescriptor descriptor = new() { Descriptor = XConnectionNumber(_display), Events = PollInput };
+				while (true)
 				{
-					_ = XNextEvent(_display, buffer);
-					changed |= IsChange(buffer);
+					bool changed = false;
+					while (XPending(_display) > 0)
+					{
+						_ = XNextEvent(_display, buffer);
+						changed |= IsChange(buffer);
+					}
+					if (changed)
+						_changed();
+					if (Poll(ref descriptor, 1, -1) < 0 && Marshal.GetLastPInvokeError() != InterruptedCall)
+						break;
 				}
-				if (changed)
-					_changed();
-				if (Poll(ref descriptor, 1, -1) < 0 && Marshal.GetLastPInvokeError() != InterruptedCall)
-					break;
 			}
-			Marshal.FreeHGlobal(buffer);
+			catch (Exception)
+			{
+			}
+			finally
+			{
+				Marshal.FreeHGlobal(buffer);
+			}
 		}
 
 		private bool IsChange(nint xEvent)
