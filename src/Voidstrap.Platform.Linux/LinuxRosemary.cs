@@ -27,6 +27,8 @@ public static partial class LinuxRosemary
 	private const string VersionFileName = "version";
 	private const string RetiredPrefix = ".retired-";
 	private const int MaximumReasonLength = 300;
+	private static readonly TimeSpan VersionTimeout = TimeSpan.FromSeconds(10);
+	private static readonly TimeSpan DownloadStallTimeout = TimeSpan.FromSeconds(30);
 	private static readonly TimeSpan StartupObservation = TimeSpan.FromSeconds(10);
 
 	private static readonly string[] CdnHosts = ["https://setup.rbxcdn.com", "https://setup-aws.rbxcdn.com", "https://setup-ak.rbxcdn.com"];
@@ -546,7 +548,7 @@ public static partial class LinuxRosemary
 				ReplaceApplicationBundle(bundle, target, backup);
 				return OperationResult<string>.Success(target);
 			}
-			catch (OperationCanceledException)
+			catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
 			{
 				throw;
 			}
@@ -1137,14 +1139,20 @@ public static partial class LinuxRosemary
 		{
 			try
 			{
-				using HttpResponseMessage response = await Http.GetAsync(host + path, cancellationToken).ConfigureAwait(false);
+				using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+				deadline.CancelAfter(VersionTimeout);
+				using HttpResponseMessage response = await Http.GetAsync(host + path, deadline.Token).ConfigureAwait(false);
 				response.EnsureSuccessStatusCode();
-				using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false));
+				using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(deadline.Token).ConfigureAwait(false));
 				string version = document.RootElement.GetProperty("version").GetString() ?? "";
 				string upload = document.RootElement.GetProperty("clientVersionUpload").GetString() ?? "";
 				if (!UploadPattern().IsMatch(upload))
 					throw new InvalidDataException("Roblox returned an unexpected version: " + upload);
 				return (version, upload, channel);
+			}
+			catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+			{
+				lastError = new TimeoutException("Roblox version services did not answer in time");
 			}
 			catch (Exception ex) when (ex is not OperationCanceledException)
 			{
@@ -1164,9 +1172,9 @@ public static partial class LinuxRosemary
 				await DownloadFileAsync(host + "/" + relativePath, destination, displayName, status, cancellationToken).ConfigureAwait(false);
 				return;
 			}
-			catch (Exception ex) when (ex is not OperationCanceledException)
+			catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
 			{
-				lastError = ex;
+				lastError = ex is OperationCanceledException ? new TimeoutException("the server stopped answering") : ex;
 				TryDelete(destination);
 			}
 		}
@@ -1234,7 +1242,9 @@ public static partial class LinuxRosemary
 	{
 		using HttpRequestMessage request = new(HttpMethod.Get, url);
 		request.Headers.Range = new RangeHeaderValue(0, 0);
-		using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+		using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		stall.CancelAfter(DownloadStallTimeout);
+		using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 		response.EnsureSuccessStatusCode();
 		Uri location = response.RequestMessage?.RequestUri ?? new Uri(url);
 		if (response.StatusCode == System.Net.HttpStatusCode.PartialContent && response.Content.Headers.ContentRange?.Length is long length && length > 0)
@@ -1251,13 +1261,16 @@ public static partial class LinuxRosemary
 			{
 				using HttpRequestMessage request = new(HttpMethod.Get, location);
 				request.Headers.Range = new RangeHeaderValue(position, end);
-				using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+				using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+				stall.CancelAfter(DownloadStallTimeout);
+				using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 				if (response.StatusCode != System.Net.HttpStatusCode.PartialContent)
 					throw new IOException("the server ignored a range request");
-				await using Stream source = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+				await using Stream source = await response.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false);
 				int read;
-				while (position <= end && (read = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, end - position + 1)), cancellationToken).ConfigureAwait(false)) > 0)
+				while (position <= end && (read = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, end - position + 1)), stall.Token).ConfigureAwait(false)) > 0)
 				{
+					stall.CancelAfter(DownloadStallTimeout);
 					await RandomAccess.WriteAsync(handle, buffer.AsMemory(0, read), position, cancellationToken).ConfigureAwait(false);
 					position += read;
 					progress.Add(read);
@@ -1275,16 +1288,19 @@ public static partial class LinuxRosemary
 
 	private static async Task DownloadSingleAsync(Uri location, string destination, string displayName, Action<string>? status, CancellationToken cancellationToken)
 	{
-		using HttpResponseMessage response = await Http.GetAsync(location, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+		using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		stall.CancelAfter(DownloadStallTimeout);
+		using HttpResponseMessage response = await Http.GetAsync(location, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 		response.EnsureSuccessStatusCode();
 		long? total = response.Content.Headers.ContentLength;
 		DownloadProgress progress = new(displayName, total ?? 0, status);
-		await using Stream source = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+		await using Stream source = await response.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false);
 		await using FileStream target = new(destination, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20, true);
 		byte[] buffer = new byte[1 << 20];
 		int read;
-		while ((read = await source.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
+		while ((read = await source.ReadAsync(buffer, stall.Token).ConfigureAwait(false)) > 0)
 		{
+			stall.CancelAfter(DownloadStallTimeout);
 			await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
 			progress.Add(read);
 		}
