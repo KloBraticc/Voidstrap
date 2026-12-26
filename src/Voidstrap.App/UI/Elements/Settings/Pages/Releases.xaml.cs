@@ -112,18 +112,25 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private void StartCacheWatcher()
         {
-            _cacheWatcher = new FileSystemWatcher
+            try
             {
-                Path = Path.GetDirectoryName(CacheFile)!,
-                Filter = Path.GetFileName(CacheFile),
-                NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName,
-            };
+                _cacheWatcher = new FileSystemWatcher
+                {
+                    Path = Path.GetDirectoryName(CacheFile)!,
+                    Filter = Path.GetFileName(CacheFile),
+                    NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName,
+                };
 
-            _cacheWatcher.Changed += OnCacheFileChanged;
-            _cacheWatcher.Created += OnCacheFileChanged;
-            _cacheWatcher.Error += OnCacheWatcherError;
+                _cacheWatcher.Changed += OnCacheFileChanged;
+                _cacheWatcher.Created += OnCacheFileChanged;
+                _cacheWatcher.Error += OnCacheWatcherError;
 
-            _cacheWatcher.EnableRaisingEvents = true;
+                _cacheWatcher.EnableRaisingEvents = true;
+            }
+            catch (IOException ex) when (Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                App.Logger?.WriteLine("Releases::CacheWatcher", "The release cache could not be watched: " + ex.Message);
+            }
         }
 
         private void OnCacheWatcherError(object sender, ErrorEventArgs e)

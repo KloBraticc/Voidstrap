@@ -2344,11 +2344,22 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
 
         _externalPath = themePath;
 
-        _externalWatcher = new FileSystemWatcher(folder, Path.GetFileName(themePath))
+        try
         {
-            NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size,
-            EnableRaisingEvents = true,
-        };
+            _externalWatcher = new FileSystemWatcher(folder, Path.GetFileName(themePath))
+            {
+                NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size,
+                EnableRaisingEvents = true,
+            };
+        }
+        catch (IOException ex) when (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            App.Logger?.WriteLine(
+                "BootstrapperEditorWindow::StartExternalWatch",
+                "The theme file could not be watched: " + ex.Message
+            );
+            return;
+        }
 
         _externalWatcher.Changed += OnExternalFileChanged;
         _externalWatcher.Created += OnExternalFileChanged;
