@@ -35,121 +35,9 @@ public static class LinuxVectorQuality
     output.strokeThickness = mix(1.08, 1.0, fgLuma);
 """;
 
-    private const string VectorMainSignatureAnchor = "fn vector_fs_main(input: VertexOutput, maskAlpha: f32) -> vec4<f32> {";
-
-    private const string VectorMainSignatureReplacement = "fn vector_fs_main(input: VertexOutput, maskAlpha: f32, applyCoverageGamma: bool) -> vec4<f32> {";
-
     private const string VectorStrokePowAnchor = "        let antialiasedAlpha = pow(linearAntialiasedAlpha, 0.7);";
 
     private const string VectorStrokePowReplacement = "        let antialiasedAlpha = linearAntialiasedAlpha;";
-
-    private const string VectorReturnAnchor = "    return vec4<f32>(finalColor.rgb, finalColor.a * shapeAlpha * maskAlpha);";
-
-    private const string VectorReturnReplacement = """
-    if (applyCoverageGamma && !aliasedEdge && shapeAlpha > 0.0 && shapeAlpha < 1.0 && ((sType == 1u && input.strokeThickness > 0.0) || sType == 3u || sType == 5u || sType == 6u || sType == 12u || sType == 13u || (sType >= 14u && sType <= 17u) || sType == 22u || sType == 23u || (sType == 4u && input.cornerRadius <= 0.0))) {
-        let fgLuma = clamp(dot(finalColor.rgb, vec3<f32>(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
-        shapeAlpha = pow(shapeAlpha, mix(1.06, 0.72, fgLuma));
-    }
-    return vec4<f32>(finalColor.rgb, finalColor.a * shapeAlpha * maskAlpha);
-""";
-
-    private const string VectorEntryPointsAnchor = """
-@fragment
-fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
-    let maskAlpha = sample_mask_alpha(input.position.xy);
-    let color = vector_fs_main(input, maskAlpha);
-    if (maskAlpha <= 0.0) {
-        discard;
-    }
-    return color;
-}
-
-@fragment
-fn fs_main_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
-    return vector_fs_main(input, 1.0);
-}
-
-@fragment
-fn fs_main_premultiplied(input: VertexOutput) -> @location(0) vec4<f32> {
-    let maskAlpha = sample_mask_alpha(input.position.xy);
-    let color = vector_fs_main(input, maskAlpha);
-    if (maskAlpha <= 0.0) {
-        discard;
-    }
-    return vec4<f32>(color.rgb * color.a, color.a);
-}
-
-@fragment
-fn fs_main_premultiplied_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
-    let color = vector_fs_main(input, 1.0);
-    return vec4<f32>(color.rgb * color.a, color.a);
-}
-
-@fragment
-fn fs_mask(input: VertexOutput) -> @location(0) vec4<f32> {
-    let maskAlpha = sample_mask_alpha(input.position.xy);
-    let color = vector_fs_main(input, maskAlpha);
-    if (maskAlpha <= 0.0) {
-        discard;
-    }
-    return vec4<f32>(color.a, 0.0, 0.0, 1.0);
-}
-
-@fragment
-fn fs_mask_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
-    let color = vector_fs_main(input, 1.0);
-    return vec4<f32>(color.a, 0.0, 0.0, 1.0);
-}
-""";
-
-    private const string VectorEntryPointsReplacement = """
-@fragment
-fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
-    let maskAlpha = sample_mask_alpha(input.position.xy);
-    let color = vector_fs_main(input, maskAlpha, true);
-    if (maskAlpha <= 0.0) {
-        discard;
-    }
-    return color;
-}
-
-@fragment
-fn fs_main_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
-    return vector_fs_main(input, 1.0, true);
-}
-
-@fragment
-fn fs_main_premultiplied(input: VertexOutput) -> @location(0) vec4<f32> {
-    let maskAlpha = sample_mask_alpha(input.position.xy);
-    let color = vector_fs_main(input, maskAlpha, true);
-    if (maskAlpha <= 0.0) {
-        discard;
-    }
-    return vec4<f32>(color.rgb * color.a, color.a);
-}
-
-@fragment
-fn fs_main_premultiplied_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
-    let color = vector_fs_main(input, 1.0, true);
-    return vec4<f32>(color.rgb * color.a, color.a);
-}
-
-@fragment
-fn fs_mask(input: VertexOutput) -> @location(0) vec4<f32> {
-    let maskAlpha = sample_mask_alpha(input.position.xy);
-    let color = vector_fs_main(input, maskAlpha, false);
-    if (maskAlpha <= 0.0) {
-        discard;
-    }
-    return vec4<f32>(color.a, 0.0, 0.0, 1.0);
-}
-
-@fragment
-fn fs_mask_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
-    let color = vector_fs_main(input, 1.0, false);
-    return vec4<f32>(color.a, 0.0, 0.0, 1.0);
-}
-""";
 
     private const string PathSampleGridAnchor = "    let sampleGrid = clamp(uniforms.sampleGrid, 1u, 8u);";
 
@@ -192,7 +80,7 @@ fn fs_mask_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
             applied.Add("path");
 
         if (applied.Count == 3)
-            App.Logger.WriteLine(LogIdent, "Applied luminance aware coverage for text, vector, and path shaders");
+            App.Logger.WriteLine(LogIdent, "Applied luminance aware text coverage and linear vector and path coverage");
         else if (applied.Count > 0)
             App.Logger.WriteLine(LogIdent, "Partially applied vector quality tuning for " + string.Join(", ", applied));
         else
@@ -209,25 +97,9 @@ fn fs_mask_unmasked(input: VertexOutput) -> @location(0) vec4<f32> {
 
     private static string? PatchVectorShader(string normalized)
     {
-        string sigAnchor = VectorMainSignatureAnchor;
-        string powAnchor = VectorStrokePowAnchor;
-        string retAnchor = VectorReturnAnchor;
-        string entryAnchor = Normalize(VectorEntryPointsAnchor);
-        if (
-            CountOccurrences(normalized, sigAnchor) != 1
-            || CountOccurrences(normalized, powAnchor) != 1
-            || CountOccurrences(normalized, retAnchor) != 1
-            || CountOccurrences(normalized, entryAnchor) != 1
-        )
-        {
+        if (CountOccurrences(normalized, VectorStrokePowAnchor) != 1)
             return null;
-        }
-
-        return normalized
-            .Replace(sigAnchor, VectorMainSignatureReplacement, StringComparison.Ordinal)
-            .Replace(powAnchor, VectorStrokePowReplacement, StringComparison.Ordinal)
-            .Replace(retAnchor, Normalize(VectorReturnReplacement).TrimEnd('\n'), StringComparison.Ordinal)
-            .Replace(entryAnchor, Normalize(VectorEntryPointsReplacement), StringComparison.Ordinal);
+        return normalized.Replace(VectorStrokePowAnchor, VectorStrokePowReplacement, StringComparison.Ordinal);
     }
 
     private static string? PatchPathRasterizerShader(string normalized)
