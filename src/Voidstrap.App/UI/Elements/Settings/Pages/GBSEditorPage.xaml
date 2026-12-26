@@ -28,7 +28,7 @@
     </controls:OptionControl>
     <controls:OptionControl Header="{resources:Loc Ui_Gbs_LockSettingsFile}" Description="{resources:Loc Ui_Gbs_MarksTheRobloxSettingsFileRead}">
       <controls:OptionControl.HeaderExtra>
-        <ui:SymbolIcon Symbol="Warning24" FontSize="14" Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+        <ui:SymbolIcon Symbol="Warning24" FontSize="20" Foreground="DarkOrange" />
       </controls:OptionControl.HeaderExtra>
       <ui:ToggleSwitch IsChecked="{Binding SettingsFileReadOnly, Mode=TwoWay}" />
     </controls:OptionControl>
