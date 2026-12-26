@@ -30,12 +30,16 @@ internal static class LinuxWaylandGate
 
     private static bool CanDraw(ProGpuWpfWindowHost host)
     {
-        if (host.SilkWindow is not { Native.Wayland: not null } window)
-            return LinuxFrameStall.CanDraw(host);
-        if (!BlankHosts.TryGetValue(host, out _))
-            return window.IsVisible && LinuxFrameStall.CanDraw(host);
-        LinuxSharedGpuDevice.HostConsumeRenderMethod?.Invoke(host, null);
-        return false;
+        // A window that is never shown must not draw on X11 either. It redrew constantly while Roblox started, and the
+        // NVIDIA driver can lose the device every window shares when more than one of them draws.
+        if (BlankHosts.TryGetValue(host, out _))
+        {
+            LinuxSharedGpuDevice.HostConsumeRenderMethod?.Invoke(host, null);
+            return false;
+        }
+        if (host.SilkWindow is { Native.Wayland: not null, IsVisible: false })
+            return false;
+        return LinuxFrameStall.CanDraw(host);
     }
 #endif
 
