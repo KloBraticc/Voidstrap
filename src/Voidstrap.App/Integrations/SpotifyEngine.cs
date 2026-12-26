@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
@@ -436,6 +437,19 @@ public sealed partial class SpotifyEngine
 
     public bool IsRunning => _controller != null;
 
+    public bool IsStarting => _starting != null;
+
+    public bool IsHostForeground
+    {
+        get
+        {
+            if (!Voidstrap.Utility.Platform.IsWindows || _host is not { } host || host.Handle == IntPtr.Zero)
+                return false;
+            nint foreground = GetForegroundWindow();
+            return foreground != IntPtr.Zero && (foreground == host.Handle || GetAncestor(foreground, 2) == host.Handle);
+        }
+    }
+
     public long RunGeneration => Interlocked.Read(ref _runGeneration);
 
     internal string CurrentSource => _controller?.CoreWebView2.Source ?? string.Empty;
@@ -464,7 +478,7 @@ public sealed partial class SpotifyEngine
         SpotifyEngine engine = Shared;
         if (engine._controller != null || engine._starting != null || !App.Settings.Prop.SpotifySignedIn)
             return;
-        App.Logger.WriteLine(LOG_IDENT, "Prewarming the hidden player before the panel is opened");
+        App.Logger.WriteLine(LOG_IDENT, "Preparing the Spotify player while the music panel is open");
         _ = Voidstrap.UI.PortableOverlay.RunAsync(Application.Current, engine.EnsureStartedAsync);
     }
 
@@ -485,7 +499,10 @@ public sealed partial class SpotifyEngine
     private async Task<bool> StartAsync()
     {
         const string LOG_IDENT = "SpotifyEngine::StartAsync";
+        long startTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
         int session = _session;
+        IntPtr gameWindow = Voidstrap.Integrations.Overlays.RobloxWindowTracker.Current.Hwnd;
+        bool restoreGameFocus = gameWindow != IntPtr.Zero && Voidstrap.Integrations.Overlays.RobloxWindowTracker.IsRobloxForeground();
         try
         {
             if (Voidstrap.Utility.Platform.IsWindows)
@@ -539,9 +556,16 @@ public sealed partial class SpotifyEngine
             _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
             _idleTimer.Tick += IdleTimer_Tick;
             _idleTimer.Start();
-            await Task.WhenAny(_ready.Task, Task.Delay(15000));
+            bool ready = await Task.WhenAny(_ready.Task, Task.Delay(15000)) == _ready.Task;
             if (session != _session)
                 return false;
+            TimeSpan startupDuration = System.Diagnostics.Stopwatch.GetElapsedTime(startTimestamp);
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                ready
+                    ? $"The Spotify player became ready in {startupDuration.TotalMilliseconds:0} ms"
+                    : $"The Spotify player has not reported ready after {startupDuration.TotalMilliseconds:0} ms"
+            );
             if (FindResumeOwner() is { } owner)
                 _ = ResumeAfterRestartAsync(owner);
             return true;
@@ -558,6 +582,8 @@ public sealed partial class SpotifyEngine
         {
             if (session == _session)
                 _starting = null;
+            if (restoreGameFocus && IsHostForeground && SetForegroundWindow(gameWindow))
+                App.Logger.WriteLine(LOG_IDENT, "Returned focus to Roblox after player startup");
         }
     }
 
@@ -968,4 +994,14 @@ public sealed partial class SpotifyEngine
         _host?.Dispose();
         _host = null;
     }
+
+    [LibraryImport("user32.dll")]
+    private static partial nint GetForegroundWindow();
+
+    [LibraryImport("user32.dll")]
+    private static partial nint GetAncestor(nint hwnd, uint flags);
+
+    [LibraryImport("user32.dll", EntryPoint = "SetForegroundWindow")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetForegroundWindow(nint hwnd);
 }

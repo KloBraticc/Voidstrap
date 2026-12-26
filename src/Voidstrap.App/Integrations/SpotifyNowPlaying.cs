@@ -485,7 +485,7 @@ public static class SpotifyNowPlaying
                 return (Task.FromResult(_lastTrack), _readVersion, _lastReadGeneration);
             long version = ++_readVersion;
             _lastReadGeneration = appGeneration;
-            reading = ReadFreshAsync(version, appGeneration);
+            reading = Task.Run(() => ReadFreshAsync(version, appGeneration));
             _reading = reading;
             return (reading, version, appGeneration);
         }
@@ -512,7 +512,9 @@ public static class SpotifyNowPlaying
             App.Logger.WriteLine(LOG_IDENT, "The desktop media session could not be read: " + ex.GetType().Name);
         }
         SpotifyDesktopTrack? chosen;
-        if (desktop is { Playing: true })
+        if (app is { IsAdvertisement: true, Playing: true })
+            chosen = app;
+        else if (desktop is { Playing: true })
             chosen = desktop;
         else if (app is { Playing: true })
             chosen = app;
@@ -573,7 +575,28 @@ public static class SpotifyNowPlaying
         SpotifyState? state = dispatcher.CheckAccess()
             ? await engine.GetStateAsync().ConfigureAwait(false)
             : await dispatcher.InvokeAsync(engine.GetStateAsync).Task.Unwrap().ConfigureAwait(false);
-        if (state == null || !state.SignedIn || string.IsNullOrWhiteSpace(state.Title))
+        if (state == null || !state.SignedIn)
+            return null;
+        bool advertisement = string.IsNullOrWhiteSpace(state.Title) && state.Playing;
+        if (advertisement)
+        {
+            MusicPlaybackSnapshot? previous = Current;
+            if (previous is not { FromApp: true } || previous.AppGeneration != engine.RunGeneration)
+                return null;
+            return new SpotifyDesktopTrack(
+                previous.Title,
+                previous.Artist,
+                true,
+                previous.Cover,
+                previous.Position,
+                previous.Duration,
+                previous.Volume
+            )
+            {
+                IsAdvertisement = true,
+            };
+        }
+        if (string.IsNullOrWhiteSpace(state.Title))
             return null;
         TimeSpan position = ParseClock(state.Position);
         TimeSpan duration = ParseClock(state.Duration);

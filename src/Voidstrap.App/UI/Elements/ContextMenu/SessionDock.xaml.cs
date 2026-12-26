@@ -97,28 +97,11 @@ public partial class SessionDock : Window
     private bool _activateOnSettle;
     private bool _popoutOnSettle;
     private bool _pinnedRestored;
-    private bool _prewarming;
-    private bool _prewarmLogged;
-    private int _prewarmIndex;
-    private DispatcherTimer? _prewarmTimer;
-    private static readonly TimeSpan PrewarmStartDelay = TimeSpan.FromSeconds(20);
-    private static readonly TimeSpan PrewarmSpacing = TimeSpan.FromMilliseconds(500);
+    private bool _spotifyTabActive;
 
     private bool _fitAnchorPending;
     public static SessionDock? ActiveInstance { get; private set; }
     private bool _screenDragDimOverride;
-    private static readonly string[] PrewarmActions =
-    {
-        "browser",
-        "games",
-        "chat",
-        "layout",
-        "adjustments",
-        "details",
-        "history",
-        "music",
-        "clips",
-    };
     private bool _profileLoaded;
     private bool _profileLoading;
 
@@ -338,6 +321,14 @@ public partial class SessionDock : Window
 
     public bool IsOpen => _opened && !_closed;
 
+    public void SetSpotifyTabActive(bool active)
+    {
+        if (_spotifyTabActive == active)
+            return;
+        _spotifyTabActive = active;
+        App.Logger.WriteLine("SessionDock", active ? "Keeping the dock open while the Spotify tab is active" : "Spotify tab became inactive");
+    }
+
     public bool IsMusicPanelOpen => _panels.TryGetValue("music", out SessionPanelWindow? panel) && panel.IsRequested && !panel.IsClosed;
 
     // Set as soon as closing starts, showing or hiding a closing window throws
@@ -415,11 +406,6 @@ public partial class SessionDock : Window
             panel.HiddenByUser += UpdateActiveButtons;
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
-        }
-        if (_prewarming)
-        {
-            panel.Prepare();
-            return;
         }
         // Panels brought back because they were pinned must not take the keyboard from the game
         panel.Present(true, !_restoringPinned);
@@ -689,6 +675,11 @@ public partial class SessionDock : Window
             return;
         if (RobloxWindowTracker.Current.Valid && RobloxWindowTracker.IsRobloxForeground())
             return;
+        if (_spotifyTabActive || SpotifyEngine.Shared.IsStarting || SpotifyEngine.Shared.IsHostForeground)
+        {
+            _focusLoss?.Start();
+            return;
+        }
         if (Voidstrap.Utility.Platform.UsesLinuxHost && RobloxWindowTracker.Current.Hwnd == IntPtr.Zero)
             App.Logger.WriteLine(
                 LOG_IDENT,
@@ -700,6 +691,7 @@ public partial class SessionDock : Window
                     RobloxWindowTracker.Current.Valid
                 )
             );
+        App.Logger.WriteLine(LOG_IDENT, "Hiding the dock because Roblox lost focus");
         SuspendDock();
     }
 
@@ -874,7 +866,6 @@ public partial class SessionDock : Window
         _popoutOnSettle = restorePopout;
         if (fresh)
             SetDeckVisibility(false, false);
-        _prewarmTimer?.Stop();
         _deckOpening = true;
         _opened = true;
         UpdateClipperVisibility();
@@ -1115,68 +1106,6 @@ public partial class SessionDock : Window
                 App.Logger.WriteLine("SessionDock", "The dock window could not be built ahead of time: " + ex.Message);
             }
         }
-        StartPrewarm();
-    }
-
-    private void StartPrewarm()
-    {
-        if (_closed || _opened || IsVisible || _prewarmIndex >= PrewarmActions.Length)
-            return;
-        if (_prewarmTimer == null)
-        {
-            _prewarmTimer = new DispatcherTimer(DispatcherPriority.ApplicationIdle) { Interval = PrewarmStartDelay };
-            _prewarmTimer.Tick += OnPrewarmTick;
-        }
-        _prewarmTimer.Start();
-    }
-
-    private void OnPrewarmTick(object? sender, EventArgs e)
-    {
-        if (_closed || _opened || IsVisible)
-        {
-            _prewarmTimer?.Stop();
-            return;
-        }
-        if (_prewarmTimer != null)
-            _prewarmTimer.Interval = PrewarmSpacing;
-        if (NotificationWindow.AnyPresenting)
-            return;
-        while (_prewarmIndex < PrewarmActions.Length)
-        {
-            string action = PrewarmActions[_prewarmIndex++];
-            if (action == "clips" && !ClipperService.Enabled)
-                continue;
-            if (_panels.TryGetValue(PanelKeyFor(action), out SessionPanelWindow? existing) && !existing.IsClosed)
-                continue;
-            _prewarming = true;
-            long started = System.Diagnostics.Stopwatch.GetTimestamp();
-            try
-            {
-                _action(action);
-                App.Logger.WriteLine(
-                    "SessionDock",
-                    $"Built the {action} panel ahead of time in {System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds:0} ms"
-                );
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("SessionDock", $"The {action} panel could not be built ahead of time: " + ex.Message);
-            }
-            finally
-            {
-                _prewarming = false;
-            }
-            return;
-        }
-        _prewarmTimer?.Stop();
-        if (!_prewarmLogged)
-        {
-            _prewarmLogged = true;
-            App.Logger.WriteLine(
-                "SessionDock",
-                _opened ? "Every dock panel is ready" : "Every dock panel is ready before the dock was opened"
-            );
-        }
     }
 
     private void RestorePinnedPanels()
@@ -1303,7 +1232,6 @@ public partial class SessionDock : Window
             Voidstrap.Platform.Linux.LinuxWindowInterop.ReleaseFocusAnchor();
         if (IsVisible)
             Hide();
-        StartPrewarm();
     }
 
     private static OverlayDockSide CurrentSide =>
@@ -2989,12 +2917,6 @@ public partial class SessionDock : Window
         StopHeartbeat();
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
             Voidstrap.Platform.Linux.LinuxWindowShadow.Forget(PortableOverlay.Handle(this));
-        if (_prewarmTimer != null)
-        {
-            _prewarmTimer.Stop();
-            _prewarmTimer.Tick -= OnPrewarmTick;
-            _prewarmTimer = null;
-        }
         if (_focusLoss != null)
         {
             _focusLoss.Stop();

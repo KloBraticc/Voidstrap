@@ -23,13 +23,13 @@ internal sealed class MusicIslandView : UserControl
     private const double PillWidth = 372;
     private const double HoverPillWidth = 384;
     private const double HoverHeight = 48;
-    private const double ButtonSlotWidth = 38;
+    private const double ButtonSlotWidth = 50;
     private const double AssemblyWidth = HoverPillWidth + AssemblyGap + ButtonSlotWidth;
     private const double CompactHeight = 44;
     private const double ExpandedRadius = 26;
     private const double CompactCover = 30;
     private const double ExpandedCover = 42;
-    private const double MusicButtonSize = 34;
+    private const double MusicButtonSize = 44;
     private const double ControlButtonSize = 30;
     private const double FeedbackBarWidth = 56;
 
@@ -45,6 +45,7 @@ internal sealed class MusicIslandView : UserControl
     private readonly Grid _content = new();
     private readonly StackPanel _layout = new();
     private readonly Grid _mainRow = new();
+    private readonly Grid _rightIndicators = new() { HorizontalAlignment = HorizontalAlignment.Right };
     private readonly Grid _feedbackPanel = new();
     private readonly StackPanel _expandedPanel = new();
     private readonly Border _coverFrame = new();
@@ -78,6 +79,7 @@ internal sealed class MusicIslandView : UserControl
     private readonly Button _queueButton = new();
     private readonly TextBlock _queueIcon = new() { Text = "\uE8FD", FontFamily = new System.Windows.Media.FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 12 };
     private readonly Border _queuePanel = new();
+    private readonly TextBlock _queueHeading = new();
     private readonly StackPanel _queueContent = new();
     private readonly Button _volumeButton = new();
     private readonly TextBlock _volumeGlyph = new();
@@ -96,6 +98,7 @@ internal sealed class MusicIslandView : UserControl
     private bool _meterPlaying;
     private bool _updatingProgress;
     private bool _updatingVolume;
+    private long _shellAnimationVersion;
     private bool _seeking;
     private bool _volumeHeld;
     private bool _envelopeTopAligned = true;
@@ -134,6 +137,17 @@ internal sealed class MusicIslandView : UserControl
     public bool IsQueueOpen => _queueOpen;
 
     public bool IsVolumeOpen => _volumeOpen;
+
+    public bool IsNotchStyle => _settings.Style == MusicIslandStyle.Notch;
+
+    public double PillCornerRadius =>
+        GetCornerRadius(_pillFrame.ActualWidth, _pillFrame.ActualHeight) * (_settings.Scale / 100.0 * 0.95);
+
+    public double MinimumLayoutWidth =>
+        (MusicIslandSettings.MinWidth + HoverPillWidth - PillWidth + AssemblyGap + ButtonSlotWidth)
+        * (_settings.Scale / 100.0 * 0.95);
+
+    public double DesiredShellHeight => _pillHost.DesiredSize.Height;
 
     public double DisplayedShellHeight => _pillHost.ActualHeight > 1 ? _pillHost.ActualHeight : (_hovered ? HoverHeight : CompactHeight);
 
@@ -180,11 +194,13 @@ internal sealed class MusicIslandView : UserControl
         _mainRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         _mainRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         _mainRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        _rightIndicators.Children.Add(_meter);
+        _rightIndicators.Children.Add(_queueButton);
         _mainRow.Children.Add(_coverFrame);
         _mainRow.Children.Add(_metadata);
         Grid.SetColumn(_metadata, 1);
-        _mainRow.Children.Add(_meter);
-        Grid.SetColumn(_meter, 2);
+        _mainRow.Children.Add(_rightIndicators);
+        Grid.SetColumn(_rightIndicators, 2);
         _feedbackPanel.Children.Add(_feedback.Root);
         _feedbackPanel.Height = CompactHeight - 10;
         _layout.Children.Add(_feedbackPanel);
@@ -196,9 +212,16 @@ internal sealed class MusicIslandView : UserControl
         _queuePanel.SetResourceReference(Border.BackgroundProperty, "SubtleFillColorSecondaryBrush");
         _queuePanel.Child = _queueContent;
         _queuePanel.Visibility = Visibility.Collapsed;
+        _queueHeading.Text = Resource("Ui.MusicIsland.UpNext", "Up next");
+        _queueHeading.FontSize = 11.5;
+        _queueHeading.FontWeight = FontWeights.SemiBold;
+        _queueHeading.Margin = new Thickness(0, 8, 0, 2);
+        _queueHeading.SetResourceReference(TextBlock.ForegroundProperty, "SystemAccentColorPrimaryBrush");
+        _queueHeading.Visibility = Visibility.Collapsed;
         _expandedPanel.Children.Add(_progressPanel);
-        _expandedPanel.Children.Add(_controlsPanel);
         _expandedPanel.Children.Add(_queuePanel);
+        _expandedPanel.Children.Add(_queueHeading);
+        _expandedPanel.Children.Add(_controlsPanel);
         _expandedPanel.Children.Add(_volumePanel);
         _layout.Children.Add(_expandedPanel);
 
@@ -229,7 +252,7 @@ internal sealed class MusicIslandView : UserControl
         Render();
     }
 
-    public void SetTrack(MusicPlaybackSnapshot? track)
+    public bool SetTrack(MusicPlaybackSnapshot? track)
     {
         MusicPlaybackSnapshot? previous = _track;
         _track = track;
@@ -238,7 +261,7 @@ internal sealed class MusicIslandView : UserControl
             _coverTitle = null;
             _cover.Source = null;
             _meterPlaying = false;
-            return;
+            return false;
         }
         _title.Text = track.Title;
         _artist.Text = track.Artist;
@@ -277,6 +300,7 @@ internal sealed class MusicIslandView : UserControl
         if (semanticChanged)
             Render();
         RefreshClock();
+        return semanticChanged;
     }
 
     public void SetExpanded(bool expanded)
@@ -300,6 +324,16 @@ internal sealed class MusicIslandView : UserControl
         VerticalAlignment alignment = topAligned ? VerticalAlignment.Top : VerticalAlignment.Bottom;
         if (_pillHost.VerticalAlignment != alignment)
             _pillHost.VerticalAlignment = alignment;
+        UpdateMusicButtonAlignment();
+    }
+
+    public void PrepareExpandedLayoutMeasure()
+    {
+        if (!_expanded)
+            return;
+        Interlocked.Increment(ref _shellAnimationVersion);
+        _pillHost.BeginAnimation(HeightProperty, null);
+        _pillHost.Height = double.NaN;
     }
 
     public void SetMusicAvailable(bool available)
@@ -369,7 +403,7 @@ internal sealed class MusicIslandView : UserControl
 
     private void BuildMetadata()
     {
-        _metadata.Margin = new Thickness(10, 0, 8, 0);
+        _metadata.Margin = new Thickness(10, 0, 0, 0);
         _title.FontWeight = FontWeights.SemiBold;
         _title.TextTrimming = TextTrimming.CharacterEllipsis;
         _title.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
@@ -377,7 +411,6 @@ internal sealed class MusicIslandView : UserControl
         _artist.TextTrimming = TextTrimming.CharacterEllipsis;
         _artist.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
         _titleRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        _titleRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         _titleRow.Children.Add(_title);
         _queueButton.Style = _controlButtonStyle;
         _queueButton.Content = _queueIcon;
@@ -386,10 +419,9 @@ internal sealed class MusicIslandView : UserControl
         _queueIcon.IsHitTestVisible = false;
         _queueIcon.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
         _queueButton.Margin = new Thickness(0);
-        _queueButton.VerticalAlignment = VerticalAlignment.Center;
+        _queueButton.HorizontalAlignment = HorizontalAlignment.Right;
+        _queueButton.VerticalAlignment = VerticalAlignment.Top;
         _queueButton.Click += (_, _) => ToggleQueue();
-        Grid.SetColumn(_queueButton, 1);
-        _titleRow.Children.Add(_queueButton);
         _metadata.Children.Add(_titleRow);
         _metadata.Children.Add(_artist);
     }
@@ -614,10 +646,14 @@ internal sealed class MusicIslandView : UserControl
         _content.VerticalAlignment = expanded ? VerticalAlignment.Stretch : VerticalAlignment.Center;
         _content.MinWidth = 0;
         _content.MinHeight = expanded ? 0 : CompactHeight - 10;
-        _meter.Margin = expanded ? new Thickness(8, 0, 0, 3) : new Thickness(7, 0, 0, 0);
+        _mainRow.MinHeight = expanded ? ExpandedCover + 9 : 0;
+        _meter.Margin = expanded ? new Thickness(8, 0, 0, 0) : new Thickness(7, 0, 0, 0);
         _meter.VerticalAlignment = expanded ? VerticalAlignment.Bottom : VerticalAlignment.Center;
         _queueButton.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+        _queueButton.VerticalAlignment = expanded ? VerticalAlignment.Top : VerticalAlignment.Center;
         _queuePanel.Visibility = expanded && _queueOpen ? Visibility.Visible : Visibility.Collapsed;
+        _queueHeading.Visibility = expanded && _queueOpen ? Visibility.Visible : Visibility.Collapsed;
+        _controlsPanel.Margin = new Thickness(0, _queueOpen ? 0 : 9, 0, 0);
         _volumePanel.Visibility = expanded && _volumeOpen && _settings.ShowVolume ? Visibility.Visible : Visibility.Collapsed;
         _volumeButton.Visibility = _settings.ShowVolume ? Visibility.Visible : Visibility.Collapsed;
         _queueIcon.SetResourceReference(TextBlock.ForegroundProperty, _queueOpen ? "SystemAccentColorPrimaryBrush" : "TextFillColorPrimaryBrush");
@@ -639,6 +675,7 @@ internal sealed class MusicIslandView : UserControl
     private void ApplyShellGeometry(bool animate)
     {
         ShellGeometryResetCount++;
+        Interlocked.Increment(ref _shellAnimationVersion);
         _pillHost.BeginAnimation(WidthProperty, null);
         _pillHost.BeginAnimation(HeightProperty, null);
         double targetWidth = _expanded || _hovered ? _hoverWidth : _pillWidth;
@@ -676,6 +713,7 @@ internal sealed class MusicIslandView : UserControl
 
     public void AnimateShellHeight(double from, double target, bool animate)
     {
+        long version = Interlocked.Increment(ref _shellAnimationVersion);
         _pillHost.BeginAnimation(HeightProperty, null);
         _pillHost.Height = target;
         if (!animate || !IsVisible || !SystemParameters.ClientAreaAnimation)
@@ -688,7 +726,14 @@ internal sealed class MusicIslandView : UserControl
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
             FillBehavior = FillBehavior.HoldEnd,
         };
-        animation.Completed += (_, _) => ShellAnimationCompleted?.Invoke();
+        animation.Completed += (_, _) =>
+        {
+            if (version != Interlocked.Read(ref _shellAnimationVersion))
+                return;
+            _pillHost.BeginAnimation(HeightProperty, null);
+            _pillHost.Height = target;
+            ShellAnimationCompleted?.Invoke();
+        };
         _pillHost.BeginAnimation(HeightProperty, animation, HandoffBehavior.SnapshotAndReplace);
     }
 
@@ -819,7 +864,7 @@ internal sealed class MusicIslandView : UserControl
     {
         while (source != null)
         {
-            if (ReferenceEquals(source, _mainRow))
+            if (ReferenceEquals(source, _pillHost))
                 return true;
             source = source is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(source) : LogicalTreeHelper.GetParent(source);
         }
@@ -894,15 +939,6 @@ internal sealed class MusicIslandView : UserControl
         _queueArtworkCancellation = new CancellationTokenSource();
         CancellationToken cancellation = _queueArtworkCancellation.Token;
         int version = ++_queueRenderVersion;
-        TextBlock heading = new()
-        {
-            Text = Resource("Ui.MusicIsland.UpNext", "Up next"),
-            FontSize = 11,
-            FontWeight = FontWeights.SemiBold,
-            Margin = new Thickness(0, 0, 0, 4),
-        };
-        heading.SetResourceReference(TextBlock.ForegroundProperty, "SystemAccentColorPrimaryBrush");
-        _queueContent.Children.Add(heading);
         if (_queueLoading)
         {
             AddQueueMessage(Resource("Ui.MusicIsland.QueueLoading", "Loading up next..."), true);
@@ -924,7 +960,10 @@ internal sealed class MusicIslandView : UserControl
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             Border frame = new() { Width = 28, Height = 28, CornerRadius = new CornerRadius(7), Background = FindBrush("SubtleFillColorSecondaryBrush", Brushes.Transparent), ClipToBounds = true, Margin = new Thickness(0, 0, 9, 0) };
-            Grid artGrid = new();
+            Grid artGrid = new()
+            {
+                Clip = new RectangleGeometry(new Rect(0, 0, 28, 28), 7, 7),
+            };
             TextBlock placeholder = CreateGlyph("\uEC4F", 12);
             placeholder.Width = 28;
             placeholder.Height = 28;
@@ -1016,7 +1055,23 @@ internal sealed class MusicIslandView : UserControl
         _assembly.ColumnDefinitions[2].Width = new GridLength(left ? _hoverWidth : ButtonSlotWidth);
         Grid.SetColumn(_musicButtonHost, left ? 0 : 2);
         Grid.SetColumn(_pillHost, left ? 2 : 0);
+        UpdateMusicButtonAlignment();
         InputBoundsChanged?.Invoke();
+    }
+
+    private void UpdateMusicButtonAlignment()
+    {
+        double offset = Math.Max(0, (_pillHost.ActualHeight - MusicButtonSize) / 2);
+        if (_envelopeTopAligned)
+        {
+            _musicButtonHost.VerticalAlignment = VerticalAlignment.Top;
+            _musicButtonHost.Margin = new Thickness(0, offset, 0, 0);
+        }
+        else
+        {
+            _musicButtonHost.VerticalAlignment = VerticalAlignment.Bottom;
+            _musicButtonHost.Margin = new Thickness(0, 0, 0, offset);
+        }
     }
 
     private void UpdateGeometry()
@@ -1026,9 +1081,7 @@ internal sealed class MusicIslandView : UserControl
         if (width <= 0 || height <= 0)
             return;
         bool notch = _settings.Style == MusicIslandStyle.Notch;
-        double radius = _expanded || notch ? ExpandedRadius : height / 2;
-        if (notch)
-            radius = _expanded ? 12 : 9;
+        double radius = GetCornerRadius(width, height);
         double topLeft = notch ? 0 : radius;
         double topRight = notch ? 0 : radius;
         double bottomRight = radius;
@@ -1038,7 +1091,17 @@ internal sealed class MusicIslandView : UserControl
         CornerRadius pillRadius = new(topLeft, topRight, bottomRight, bottomLeft);
         _pillBackdrop.CornerRadius = pillRadius;
         _pillOutline.CornerRadius = pillRadius;
+        UpdateMusicButtonAlignment();
         InputBoundsChanged?.Invoke();
+    }
+
+    private double GetCornerRadius(double width, double height)
+    {
+        double maximum = Math.Max(0, Math.Min(width, height) / 2);
+        double requested = _settings.Style == MusicIslandStyle.Notch
+            ? (_expanded ? 12 : 9)
+            : (_expanded ? ExpandedRadius : height / 2);
+        return Math.Min(requested, maximum);
     }
 
     private static PathFigure CreateCornerFigure(double width, double height, double topLeft, double topRight, double bottomRight, double bottomLeft)
@@ -1141,11 +1204,11 @@ internal sealed class MusicIslandView : UserControl
         display.Root = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         display.Icon = CreateGlyph("\uE767", 14);
         display.Icon.Width = 18;
-        display.Label.FontSize = 13;
+        display.Label.FontSize = 14;
         display.Label.FontWeight = FontWeights.SemiBold;
         display.Label.VerticalAlignment = VerticalAlignment.Center;
         display.Label.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
-        display.Detail.FontSize = 11.5;
+        display.Detail.FontSize = 12.5;
         display.Detail.Margin = new Thickness(6, 0, 0, 0);
         display.Detail.VerticalAlignment = VerticalAlignment.Center;
         display.Detail.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");

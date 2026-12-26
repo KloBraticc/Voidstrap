@@ -4,6 +4,10 @@ namespace Voidstrap.Models.Persistable;
 
 public sealed class MusicIslandSettings
 {
+    public const int MinWidth = 280;
+
+    public const int MaxWidth = 560;
+
     public static readonly int[] SeekSteps = [5, 10, 15, 30];
 
     public static readonly int[] VolumeSteps = [2, 5, 10];
@@ -67,7 +71,7 @@ public sealed class MusicIslandSettings
     public void Normalize()
     {
         Scale = Math.Clamp(Scale, 80, 150);
-        Width = Math.Clamp(Width, 280, 560);
+        Width = Math.Clamp(Width, MinWidth, MaxWidth);
         Opacity = Math.Clamp(Opacity, 70, 100);
         Horizontal = Math.Clamp(Horizontal, 0, 100);
         Vertical = Math.Clamp(Vertical, 0, 100);

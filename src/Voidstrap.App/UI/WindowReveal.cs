@@ -22,6 +22,8 @@ internal static partial class WindowReveal
 
     private static readonly ConditionalWeakTable<Window, OpeningWindow?> SeenWindows = new();
 
+    private static readonly ConditionalWeakTable<Window, SkipRevealMarker> SkippedWindows = new();
+
     private static readonly Type? RenderContextType = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext");
 
     private static readonly MethodInfo? FindRenderContext = RenderContextType?.GetMethod("From", AnyMethod, [typeof(Dispatcher)]);
@@ -31,6 +33,8 @@ internal static partial class WindowReveal
     private static readonly MethodInfo? CompleteRender = RenderContextType?.GetMethod("CompleteRender", AnyMethod, Type.EmptyTypes);
 
     private static bool _installed;
+
+    private sealed class SkipRevealMarker { }
 
     [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
     private static partial IntPtr SendMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam);
@@ -53,6 +57,8 @@ internal static partial class WindowReveal
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.SizeChangedEvent, new SizeChangedEventHandler(OnWindowSized));
     }
 
+    internal static void Skip(Window window) => SkippedWindows.GetValue(window, _ => new SkipRevealMarker());
+
     private static void OnWindowSized(object sender, SizeChangedEventArgs e)
     {
         if (sender is Window window && !SeenWindows.TryGetValue(window, out _))
@@ -61,6 +67,8 @@ internal static partial class WindowReveal
 
     private static OpeningWindow? Watch(Window window)
     {
+        if (SkippedWindows.TryGetValue(window, out _))
+            return null;
         if (window.IsLoaded || window.AllowsTransparency || window.WindowState == System.Windows.WindowState.Minimized)
             return null;
         if (PresentationSource.FromVisual(window) is not HwndSource source || IsWindowVisible(source.Handle))

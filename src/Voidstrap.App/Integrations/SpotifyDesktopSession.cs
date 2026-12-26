@@ -30,6 +30,8 @@ public sealed record SpotifyDesktopTrack(
 {
     public DateTime SampledAt { get; init; } = DateTime.UtcNow;
 
+    public bool IsAdvertisement { get; init; }
+
     public TimeSpan PositionNow
     {
         get

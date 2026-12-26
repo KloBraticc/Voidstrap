@@ -70,6 +70,7 @@ public sealed partial class SessionPanelWindow : Window
 
     public SessionPanelWindow(string key, string title, Window view)
     {
+        Voidstrap.UI.WindowReveal.Skip(this);
         _key = key;
         _view = view;
         Title = title;
