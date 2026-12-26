@@ -43,6 +43,7 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 	private const int LedCount = 3;
 	private const int OpenReadWrite = 2;
 	private const int OpenReadOnly = 0;
+	private const int ReadAccess = 4;
 	private const int OpenWriteOnly = 1;
 	private static readonly int OpenNonBlocking = Voidstrap.Core.UnixSystem.OpenNonBlocking;
 	private static readonly int OpenCloseOnExec = Voidstrap.Core.UnixSystem.OpenCloseOnExec;
@@ -149,8 +150,11 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 
 			bool anyKeyboard = false;
 			bool anyUnreadable = false;
-			foreach (string path in EnumerateEventNodes())
+			foreach (string path in EnumerateEventNodes().OrderByDescending(IsLikelyKeyboardNode))
 			{
+				// Closing an input device takes the kernel around 15 ms, so only one keyboard is opened and the rest is just asked for
+				if (anyKeyboard && access(path, ReadAccess) == 0)
+					continue;
 				int descriptor = open(path, OpenReadOnly | OpenNonBlocking | OpenCloseOnExec, 0);
 				if (descriptor < 0)
 				{
@@ -953,6 +957,9 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 
 	[LibraryImport("libc", SetLastError = true)]
 	private static partial int close(int descriptor);
+
+	[LibraryImport("libc", SetLastError = true, StringMarshalling = StringMarshalling.Utf8)]
+	private static partial int access(string path, int mode);
 
 	[LibraryImport("libc", EntryPoint = "read", SetLastError = true)]
 	private static partial nint LibcRead(int descriptor, void* buffer, nuint count);
