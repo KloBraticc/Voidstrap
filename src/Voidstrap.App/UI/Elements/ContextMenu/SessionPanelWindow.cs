@@ -1000,6 +1000,8 @@ public sealed partial class SessionPanelWindow : Window
 
     public string PanelKey => _key;
 
+    internal void FollowDockLayout() => ApplyBounds(RobloxWindowTracker.Current);
+
     public void ReloadLayoutLive()
     {
         if (_closed)

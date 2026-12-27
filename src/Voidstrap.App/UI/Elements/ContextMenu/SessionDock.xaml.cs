@@ -1028,11 +1028,8 @@ public partial class SessionDock : Window
         FitWidth();
         if (_opened)
         {
-            _anchor?.Refresh();
             ApplyLinuxDockShape();
-            if (PopoutOpen)
-                PlacePopout();
-            FollowDockWithMusic();
+            PlaceAttachedWindows();
             if (_dimmer != null)
             {
                 double target = _screenDragDimOverride
@@ -1043,10 +1040,19 @@ public partial class SessionDock : Window
             foreach (SessionPanelWindow panel in _panels.Values.ToArray())
             {
                 if (!panel.IsClosed)
-                    panel.ReloadLayoutLive();
+                    panel.FollowDockLayout();
             }
-            RaiseAboveDimmer();
         }
+    }
+
+    private void PlaceAttachedWindows()
+    {
+        if (_closed || !_opened || (!PopoutOpen && !_musicShown))
+            return;
+        UpdateLayout();
+        if (PopoutOpen)
+            PlacePopout();
+        FollowDockWithMusic();
     }
 
     public void OpenAction(string action)
@@ -1413,7 +1419,7 @@ public partial class SessionDock : Window
     {
         bool orientationChanged = ApplyOrientation();
         bool sideways = _appliedSide is OverlayDockSide.Left or OverlayDockSide.Right;
-        bool changed = FitDeckAndCommands(sideways, orientationChanged);
+        bool changed = FitDeckAndCommands(sideways, orientationChanged) || orientationChanged;
         if (!changed && !_fitAnchorPending)
             return;
         if (_anchor != null)
@@ -1474,10 +1480,8 @@ public partial class SessionDock : Window
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(ResumeDock));
         }
         _dimmer?.Place(bounds);
-        if (PopoutOpen)
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(PlacePopout));
-        if (_musicWindow != null && _musicShown)
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(FollowDockWithMusic));
+        if (PopoutOpen || _musicShown)
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(PlaceAttachedWindows));
     }
 
     private bool _dimmerFrameHooked;
@@ -1757,7 +1761,7 @@ public partial class SessionDock : Window
             HideDock();
             return;
         }
-        if (_appliedSide != CurrentSide)
+        if (_appliedSide != CurrentSide || _appliedTopEdge != (App.Settings.Prop.OverlayLayout?.DockTopEdge == true))
             RefreshLayoutLive();
         UpdateReadout();
         if (PopoutOpen && _popoutView == PopoutView.Server && _data is { } data && !_friendsRefreshing && DateTime.UtcNow - _friendsLoadedUtc >= FriendsInterval)
@@ -1854,14 +1858,16 @@ public partial class SessionDock : Window
         if (_closed || _fitWidthQueued)
             return;
         _fitWidthQueued = true;
-        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RunQueuedFitWidth));
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(RunQueuedFitWidth));
     }
 
     private void RunQueuedFitWidth()
     {
         _fitWidthQueued = false;
-        if (!_closed)
-            FitWidth();
+        if (_closed)
+            return;
+        FitWidth();
+        PlaceAttachedWindows();
     }
 
     private static void SetText(TextBlock block, string text)
