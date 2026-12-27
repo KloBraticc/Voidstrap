@@ -7987,6 +7987,72 @@ Ho permets?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Repeteix</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Motor de Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Quan s'ha d'iniciar el motor de Spotify?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Tria quan Voidstrap inicia el reproductor integrat. El botó Inicia Spotify sempre l'inicia.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Només quan premo Inicia</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Quan obro la pestanya de Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Quan obro un reproductor de música</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Quan s'inicia Voidstrap</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Aturar tanca el reproductor integrat i atura tota la música de Spotify que s'està reproduint.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Atura Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Estat: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>S'iniciant</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>En marxa</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Desactivat</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify està aturat</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Inicia el motor per explorar i reproduir música.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>S'està iniciant Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Connectant amb la teva biblioteca.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>No s'ha pogut iniciar Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Comprova la connexió i torna-ho a provar.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Torna-ho a provar</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Inicia Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit és una extensió alfa per a Voidstrap i encara s'hi està treballant.</value>
   </data>

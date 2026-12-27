@@ -7988,6 +7988,72 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>ആവർത്തിക്കുക</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify എഞ്ചിൻ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify എഞ്ചിൻ എപ്പോൾ ആരംഭിക്കണം?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap ഉൾച്ചേർത്ത പ്ലെയർ എപ്പോൾ ആരംഭിക്കണം എന്ന് തിരഞ്ഞെടുക്കുക. Spotify ആരംഭിക്കുക എന്ന ബട്ടൺ ഇത് എപ്പോഴും ആരംഭിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>ഞാൻ Spotify ആരംഭിക്കുക ബട്ടൺ അമർത്തുമ്പോൾ മാത്രം</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>ഞാൻ Spotify ടാബ് തുറക്കുമ്പോൾ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>ഞാൻ ഒരു മ്യൂസിക് പ്ലെയർ തുറക്കുമ്പോൾ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap ആരംഭിക്കുമ്പോൾ</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>നിർത്തുക എന്നത് ഉൾച്ചേർത്ത പ്ലെയർ അടയ്ക്കുകയും അത് പ്ലേ ചെയ്യുന്ന ഏതൊരു Spotify സംഗീതവും നിർത്തുകയും ചെയ്യുന്നു.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify നിർത്തുക</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>സ്റ്റാറ്റസ്: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>ആരംഭിക്കുന്നു</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>പ്രവർത്തിക്കുന്നു</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ഓഫ്</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ഓഫാണ്</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>സംഗീതം ബ്രൗസ് ചെയ്യാനും പ്ലേ ചെയ്യാനും എഞ്ചിൻ ആരംഭിക്കുക.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify ആരംഭിക്കുന്നു</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>നിങ്ങളുടെ ലൈബ്രറിയിലേക്ക് കണക്റ്റ് ചെയ്യുന്നു.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ആരംഭിക്കാനായില്ല</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify ആരംഭിക്കുക</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit, Voidstrap-നുള്ള ഒരു ആൽഫ എക്സ്റ്റൻഷനാണ്, ഇതിന്റെ പണി ഇപ്പോഴും തുടരുന്നു.</value>
   </data>

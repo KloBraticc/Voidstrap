@@ -7987,6 +7987,72 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Ripeti</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Motoro de Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Kiam la motoro de Spotify devus starti?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Elektu kiam Voidstrap startas la enkonstruitan ludilon. La butono Startu ĉiam startas ĝin.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Nur kiam mi premas la butonon Startu</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Kiam mi malfermas la Spotify-langeton</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Kiam mi malfermas muzikan ludilon</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Kiam Voidstrap startas</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Haltigu fermas la enkonstruitan ludilon kaj haltigas ĉian Spotify-muzikon, kiun ĝi ludas.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Haltigu Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Statuso: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Startanta</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Funkcianta</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Malŝaltita</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify estas malŝaltita</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Startu la motoron por foliumi kaj ludi muzikon.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Startante Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Konektante al via biblioteko.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ne povis starti</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Kontrolu vian konekton kaj provu denove.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Provu denove</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Startu Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit estas alfa etendaĵo por Voidstrap, kaj oni ankoraŭ laboras pri ĝi.</value>
   </data>

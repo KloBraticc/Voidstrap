@@ -1952,6 +1952,11 @@ public partial class Bootstrapper
         bool shouldHostHotkeys = _launchMode == LaunchMode.Player && Watcher.NeedsInGameHotkeys;
         bool controllerFeedbackSupported = _launchMode == LaunchMode.Player && Voidstrap.Utility.Platform.IsWindows;
         bool shouldManageController = controllerFeedbackSupported && DualSenseFeedback.ReadPresets(App.Settings?.Prop).Enabled;
+        bool shouldHostSpotify =
+            _launchMode == LaunchMode.Player
+            && Voidstrap.Integrations.SpotifyEngine.IsSupported
+            && (App.Settings?.Prop.SpotifySignedIn ?? false)
+            && (App.Settings?.Prop.SpotifyEngineStartTrigger ?? SpotifyEngineStartTrigger.Manual) == SpotifyEngineStartTrigger.WhenVoidstrapStarts;
         if (
             !(
                 (App.Settings?.Prop.EnableActivityTracking ?? false)
@@ -1962,6 +1967,7 @@ public partial class Bootstrapper
                 || shouldManageFullscreen
                 || shouldHostHotkeys
                 || shouldManageController
+                || shouldHostSpotify
                 || CursorManager.OverrideActive
                 || JoinAlerts.Active
             ) && !(App.LaunchSettings.TestModeFlag?.Active ?? false)

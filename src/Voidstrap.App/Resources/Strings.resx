@@ -8053,6 +8053,9 @@ Allow it?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Repeat</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
   <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
     <value>Spotify engine</value>
   </data>
@@ -8074,29 +8077,23 @@ Allow it?</value>
   <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
     <value>When Voidstrap starts</value>
   </data>
-  <data name="Ui.Spotify.EngineControlsHeader" xml:space="preserve">
-    <value>Spotify engine controls</value>
-  </data>
   <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
     <value>Stop closes the embedded player and stops any Spotify music it is playing.</value>
   </data>
-  <data name="Ui.Spotify.EngineStart" xml:space="preserve">
-    <value>Start Spotify engine</value>
-  </data>
   <data name="Ui.Spotify.EngineStop" xml:space="preserve">
-    <value>Stop Spotify engine</value>
+    <value>Stop Spotify</value>
   </data>
   <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
-    <value>Status: </value>
-  </data>
-  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
-    <value>Off</value>
+    <value>Status: {0}</value>
   </data>
   <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
     <value>Starting</value>
   </data>
   <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
     <value>Running</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Off</value>
   </data>
   <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
     <value>Spotify is off</value>
@@ -8109,9 +8106,6 @@ Allow it?</value>
   </data>
   <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
     <value>Connecting to your library.</value>
-  </data>
-  <data name="Ui.Spotify.EngineStartingAction" xml:space="preserve">
-    <value>Starting Spotify...</value>
   </data>
   <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
     <value>Spotify could not start</value>

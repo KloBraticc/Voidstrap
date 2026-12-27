@@ -7988,6 +7988,72 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>पुनरावृत्ति</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify इन्जिन</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify इन्जिन कहिले सुरु हुनुपर्छ?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap ले इनबेड प्लेयर कहिले सुरु गर्ने छान्नुहोस्। सुरु बटनले सधैं यसलाई सुरु गर्छ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>मैले सुरु थिच्दा मात्र</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>मैले Spotify ट्याब खोल्दा</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>मैले संगीत प्लेयर खोल्दा</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap सुरु हुँदा</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>रोक्नले इनबेड प्लेयर बन्द गर्छ र यसले बजाइरहेको कुनै पनि Spotify संगीत रोक्छ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify रोक्नुहोस्</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>स्थिति: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>सुरु हुँदैछ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>चलिरहेको छ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>बन्द</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify बन्द छ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>संगीत हेर्न र बजाउन इन्जिन सुरु गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify सुरु हुँदैछ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>तपाईंको लाइब्रेरीमा जडान हुँदैछ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify सुरु हुन सकेन</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>आफ्नो जडान जाँच गरी फेरि प्रयास गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>फेरि प्रयास गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify सुरु गर्नुहोस्</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit, Voidstrap का लागि एउटा अल्फा एक्सटेन्सन हो र यसमा अझै काम भइरहेको छ।</value>
   </data>

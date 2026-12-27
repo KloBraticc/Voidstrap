@@ -150,30 +150,6 @@
           </Grid>
         </HeaderedItemsControl.Header>
       </MenuItem>
-      <MenuItem Name="StartSpotifyEngineMenuItem" Visibility="Collapsed" Click="StartSpotifyEngineMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Play24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Spotify_EngineStart}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-      </MenuItem>
-      <MenuItem Name="StopSpotifyEngineMenuItem" Visibility="Collapsed" Click="StopSpotifyEngineMenuItem_Click">
-        <HeaderedItemsControl.Header>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="26" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ui:SymbolIcon Grid.Column="0" Symbol="Stop24" FontSize="18" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Spotify_EngineStop}" />
-          </Grid>
-        </HeaderedItemsControl.Header>
-      </MenuItem>
       <MenuItem Name="OutputConsoleMenuItem" Visibility="Collapsed" Click="OutputConsoleMenuItem_Click">
         <HeaderedItemsControl.Header>
           <Grid>
@@ -213,6 +189,19 @@
         </HeaderedItemsControl.Header>
         <MenuItem Name="FrameGenMenuItem" Header="{resources:Loc Ui_Misc2_FrameGeneration}" IsCheckable="True" Click="FrameGenMenuItem_Click" />
         <MenuItem Name="FrameGenOverlayMenuItem" Header="{resources:Loc Ui_Misc2_GeneratedFramesOverlay}" IsCheckable="True" Click="FrameGenOverlayMenuItem_Click" />
+      </MenuItem>
+      <MenuItem Name="SpotifyParentMenuItem" Visibility="Collapsed">
+        <HeaderedItemsControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="HeadphonesSoundWave24" FontSize="18" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Spotify_Title}" />
+          </Grid>
+        </HeaderedItemsControl.Header>
+        <MenuItem Name="SpotifyEngineMenuItem" Header="{resources:Loc Ui_Spotify_EngineHeading}" IsCheckable="True" Click="SpotifyEngineMenuItem_Click" />
       </MenuItem>
       <MenuItem Name="ColorsTrackerLog" Visibility="Collapsed">
         <HeaderedItemsControl.Header>

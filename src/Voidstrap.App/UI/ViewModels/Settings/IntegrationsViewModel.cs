@@ -10,7 +10,6 @@ using System.Windows;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
-using Voidstrap.Enums;
 using Voidstrap.Extensions;
 using Voidstrap.Integrations;
 using Voidstrap.Models;
@@ -298,13 +297,15 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     public bool CanStopSpotifyEngine => SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
 
     public string SpotifyEngineStatus =>
-        Strings.Ui_Spotify_EngineStatusLabel
-        + SpotifyEngine.Shared.State switch
-        {
-            SpotifyEngineState.Starting => Strings.Ui_Spotify_EngineStatusStarting,
-            SpotifyEngineState.Running => Strings.Ui_Spotify_EngineStatusRunning,
-            _ => Strings.Ui_Spotify_EngineStatusOff,
-        };
+        string.Format(
+            Strings.Ui_Spotify_EngineStatusLabel,
+            SpotifyEngine.Shared.State switch
+            {
+                SpotifyEngineState.Starting => Strings.Ui_Spotify_EngineStatusStarting,
+                SpotifyEngineState.Running => Strings.Ui_Spotify_EngineStatusRunning,
+                _ => Strings.Ui_Spotify_EngineStatusOff,
+            }
+        );
 
     public ObservableCollection<RobloxAudioOutput> AudioOutputs { get; } = new();
 
@@ -1171,7 +1172,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 
     private async Task StartSpotifyEngineAsync()
     {
-        await SpotifyEngine.Shared.StartExplicitAsync();
+        await Voidstrap.UI.PortableOverlay.RunAsync(System.Windows.Application.Current, SpotifyEngine.Shared.StartExplicitAsync);
         OnSpotifyEngineStateChanged(this, EventArgs.Empty);
     }
 
@@ -1341,6 +1342,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             return;
         }
         _disposed = true;
+        PropertyChangedEventManager.RemoveHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
         SpotifyEngine.Shared.EngineStateChanged -= OnSpotifyEngineStateChanged;
         _lifetimeCts.Cancel();
         if (_ownsWatcher)

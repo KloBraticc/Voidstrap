@@ -48,7 +48,6 @@ public partial class MusicPlayer : WpfUiWindow
         base.PreviewKeyDown += MusicPlayer_PreviewKeyDown;
         SpotifyTab.ShowTopBarOption = false;
         SpotifyTab.IsVisibleChanged += SpotifyTab_IsVisibleChanged;
-        SpotifyTab.Failed += SpotifyTab_Failed;
     }
 
     private async void SpotifyTab_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -71,11 +70,6 @@ public partial class MusicPlayer : WpfUiWindow
             SetSessionDockSpotifyTabActive(false);
             App.Logger.WriteException("MusicPlayer::SpotifyTab_IsVisibleChanged", ex);
         }
-    }
-
-    private void SpotifyTab_Failed(object? sender, EventArgs e)
-    {
-        App.Logger.WriteLine("MusicPlayer::SpotifyTab_Failed", "The embedded Spotify player could not be started");
     }
 
     private void MusicPlayer_Loaded(object sender, RoutedEventArgs e)
@@ -128,7 +122,6 @@ public partial class MusicPlayer : WpfUiWindow
         Count(false);
         SetSessionDockSpotifyTabActive(false);
         SpotifyTab.IsVisibleChanged -= SpotifyTab_IsVisibleChanged;
-        SpotifyTab.Failed -= SpotifyTab_Failed;
         SpotifyTab.Detach();
         base.DataContext = null;
     }

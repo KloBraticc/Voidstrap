@@ -8293,6 +8293,72 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>เล่นซ้ำ</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>เครื่องยนต์ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>ควรเริ่มเครื่องยนต์ Spotify เมื่อใด</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>เลือกเวลาที่ Voidstrap จะเริ่มเครื่องเล่นในตัว ปุ่มเริ่มจะเริ่มเครื่องเล่นเสมอ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>เฉพาะเมื่อฉันกดปุ่มเริ่ม</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>เมื่อฉันเปิดแท็บ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>เมื่อฉันเปิดเครื่องเล่นเพลง</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>เมื่อ Voidstrap เริ่มต้น</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>หยุดจะปิดเครื่องเล่นในตัวและหยุดเพลง Spotify ทั้งหมดที่กำลังเล่นอยู่</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>หยุด Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>สถานะ: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>กำลังเริ่ม</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>กำลังทำงาน</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ปิดอยู่</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>เริ่มเครื่องยนต์เพื่อเรียกดูและเล่นเพลง</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>กำลังเริ่ม Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>กำลังเชื่อมต่อกับคลังของคุณ</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>ไม่สามารถเริ่ม Spotify ได้</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>เริ่ม Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit เป็นส่วนขยายรุ่นอัลฟาสำหรับ Voidstrap และยังอยู่ระหว่างการพัฒนา</value>
   </data>

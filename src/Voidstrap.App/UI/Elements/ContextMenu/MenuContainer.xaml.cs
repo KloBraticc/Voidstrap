@@ -214,6 +214,7 @@ public partial class MenuContainer : WpfUiWindow
             RichPresenceMenuItem.Visibility = Visibility.Visible;
         }
         SyncFrameGenItems();
+        SyncSpotifyItems();
         VersionTextBlock.Text = "Voidstrap v" + App.Version;
         if (!string.IsNullOrEmpty(_activityWatcher?.LogLocation))
             LogTracerMenuItem.Visibility = Visibility.Visible;
@@ -973,8 +974,8 @@ public partial class MenuContainer : WpfUiWindow
         GameHistoryMenuItem.Visibility =
             _activityWatcher != null && !App.Settings.Prop.UseDisableAppPatch ? Visibility.Visible : Visibility.Collapsed;
         MusicMenuItem.Visibility = _activityWatcher != null ? Visibility.Visible : Visibility.Collapsed;
-        SyncSpotifyEngineMenu();
         SyncFrameGenItems();
+        SyncSpotifyItems();
         CantSeeOverlaysMenuItem.Visibility = OverlayHelpAvailable() ? Visibility.Visible : Visibility.Collapsed;
         LogTracerMenuItem.Visibility = !string.IsNullOrEmpty(_activityWatcher?.LogLocation) ? Visibility.Visible : Visibility.Collapsed;
         OutputConsoleMenuItem.Visibility = inGame && ActivityWatcher.PlayerLoggingEnabled ? Visibility.Visible : Visibility.Collapsed;
@@ -995,14 +996,12 @@ public partial class MenuContainer : WpfUiWindow
             UpdateSeparators(base.ContextMenu.Items);
     }
 
-    private void SyncSpotifyEngineMenu()
+    private void SyncSpotifyItems()
     {
-        bool supported = SpotifyEngine.IsSupported;
-        StartSpotifyEngineMenuItem.Visibility = supported ? Visibility.Visible : Visibility.Collapsed;
-        StopSpotifyEngineMenuItem.Visibility = supported ? Visibility.Visible : Visibility.Collapsed;
-        SpotifyEngineState state = SpotifyEngine.Shared.State;
-        StartSpotifyEngineMenuItem.IsEnabled = state == SpotifyEngineState.Stopped;
-        StopSpotifyEngineMenuItem.IsEnabled = state != SpotifyEngineState.Stopped;
+        bool active = SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
+        SpotifyParentMenuItem.Visibility =
+            SpotifyEngine.IsSupported && (active || App.Settings.Prop.SpotifySignedIn) ? Visibility.Visible : Visibility.Collapsed;
+        SpotifyEngineMenuItem.IsChecked = active;
     }
 
     private void OnSpotifyEngineStateChanged(object? sender, EventArgs e)
@@ -2454,14 +2453,15 @@ public partial class MenuContainer : WpfUiWindow
         ShowMusicPlayerWindow();
     }
 
-    private async void StartSpotifyEngineMenuItem_Click(object sender, RoutedEventArgs e)
+    private async void SpotifyEngineMenuItem_Click(object sender, RoutedEventArgs e)
     {
-        await SpotifyEngine.Shared.StartExplicitAsync();
-    }
-
-    private void StopSpotifyEngineMenuItem_Click(object sender, RoutedEventArgs e)
-    {
-        SpotifyEngine.Shared.Stop();
+        if (!SpotifyEngineMenuItem.IsChecked)
+        {
+            SpotifyEngine.Shared.Stop();
+            return;
+        }
+        await PortableOverlay.RunAsync(this, SpotifyEngine.Shared.StartExplicitAsync);
+        SyncSpotifyItems();
     }
 
     private void OutputConsoleMenuItem_Click(object sender, RoutedEventArgs e)

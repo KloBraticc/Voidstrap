@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
-using Voidstrap.Enums;
 
 namespace Voidstrap.Integrations;
 
@@ -67,6 +66,8 @@ public sealed partial class SpotifyEngine
     private int _session;
 
     private CoreWebView2Controller? _controller;
+
+    private Voidstrap.Utility.InterProcessLock? _hostLock;
 
     private long _runGeneration;
 
@@ -484,24 +485,24 @@ public sealed partial class SpotifyEngine
 
     public bool LastStartFailed => _lastStartFailed;
 
-    public bool StoppedByUser => _stoppedByUser;
-
     public bool CanStartAutomatically(SpotifyEngineStartTrigger trigger)
     {
-        if (!IsSupported || _stoppedByUser || !App.Settings.Prop.SpotifySignedIn || State != SpotifyEngineState.Stopped)
+        if (_stoppedByUser || !App.Settings.Prop.SpotifySignedIn || State != SpotifyEngineState.Stopped)
             return false;
-        return App.Settings.Prop.SpotifyEngineStartTrigger switch
+        bool wanted = App.Settings.Prop.SpotifyEngineStartTrigger switch
         {
             SpotifyEngineStartTrigger.WhenVoidstrapStarts => trigger != SpotifyEngineStartTrigger.Manual,
             SpotifyEngineStartTrigger.WhenMusicPlayerOpens => trigger is SpotifyEngineStartTrigger.WhenMusicPlayerOpens or SpotifyEngineStartTrigger.WhenSpotifyTabOpens,
             SpotifyEngineStartTrigger.WhenSpotifyTabOpens => trigger == SpotifyEngineStartTrigger.WhenSpotifyTabOpens,
             _ => false,
         };
+        return wanted && IsSupported;
     }
 
     public bool RequestAutomaticStart(SpotifyEngineStartTrigger trigger)
     {
-        if (!CanStartAutomatically(trigger))
+        const string LOG_IDENT = "SpotifyEngine::RequestAutomaticStart";
+        if (!CanStartAutomatically(trigger) || !TryClaimHost(TimeSpan.Zero))
             return false;
         App.Logger.WriteLine(LOG_IDENT, $"Starting the Spotify engine because of {trigger}");
         _ = Voidstrap.UI.PortableOverlay.RunAsync(Application.Current, EnsureStartedAsync);
@@ -517,7 +518,7 @@ public sealed partial class SpotifyEngine
 
     public void OnStartupTriggerChanged()
     {
-        if (!IsSupported || _stoppedByUser || !App.Settings.Prop.SpotifySignedIn || State != SpotifyEngineState.Stopped)
+        if (_stoppedByUser || !App.Settings.Prop.SpotifySignedIn || State != SpotifyEngineState.Stopped)
             return;
         switch (App.Settings.Prop.SpotifyEngineStartTrigger)
         {
@@ -564,17 +565,33 @@ public sealed partial class SpotifyEngine
 
     public Task<bool> EnsureStartedAsync()
     {
-        if (!IsSupported)
+        if (_stoppedByUser || !IsSupported)
             return Task.FromResult(false);
         if (_starting != null)
             return _starting;
         if (_controller != null)
             return Task.FromResult(true);
+        if (!TryClaimHost(TimeSpan.Zero))
+            return Task.FromResult(false);
         Task<bool> starting = StartAsync();
         if (!starting.IsCompleted)
             _starting = starting;
         NotifyEngineStateChanged();
         return starting;
+    }
+
+    private bool TryClaimHost(TimeSpan wait)
+    {
+        if (_hostLock is { IsAcquired: true })
+            return true;
+        Voidstrap.Utility.InterProcessLock claim = new("SpotifyEngineHost", wait);
+        if (!claim.IsAcquired)
+        {
+            claim.Dispose();
+            return false;
+        }
+        _hostLock = claim;
+        return true;
     }
 
     private async Task<bool> StartAsync()
@@ -750,7 +767,6 @@ public sealed partial class SpotifyEngine
 
     public async Task ReloadAsync()
     {
-        _stoppedByUser = false;
         _lastStartFailed = false;
         if (_controller == null)
         {
@@ -792,7 +808,8 @@ public sealed partial class SpotifyEngine
         }
         finally
         {
-            await ReloadAsync();
+            if (!_stoppedByUser)
+                await ReloadAsync();
             _signingOut = false;
         }
     }
@@ -1083,6 +1100,8 @@ public sealed partial class SpotifyEngine
         _environment = null;
         _host?.Dispose();
         _host = null;
+        _hostLock?.Dispose();
+        _hostLock = null;
         if (wasActive)
             NotifyEngineStateChanged();
     }

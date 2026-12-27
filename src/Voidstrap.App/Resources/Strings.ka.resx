@@ -7988,6 +7988,72 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>გამეორება</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify-ის ძრავა</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>როდის უნდა გაეშვას Spotify-ის ძრავა?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>აირჩიეთ, როდის გაუშვას Voidstrap-მა ჩაშენებული პლეერი. ღილაკი „Spotify-ის გაშვება“ ყოველთვის უშვებს მას.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>მხოლოდ გაშვების ღილაკზე დაჭერისას</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Spotify-ის ჩანართის გახსნისას</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>მუსიკის პლეერის გახსნისას</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap-ის გაშვებისას</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>გაჩერება ხურავს ჩაშენებულ პლეერს და აჩერებს იმ მუსიკას, რომელსაც Spotify უკრავს.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify-ის გაჩერება</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>სტატუსი: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>ეშვება</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>მუშაობს</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>გამორთული</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify გამორთულია</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>გაუშვით ძრავა მუსიკის მოსაძებნად და დასაკრავად.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify ეშვება</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>ბიბლიოთეკასთან დაკავშირება.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify-ის გაშვება ვერ მოხერხდა</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>შეამოწმეთ კავშირი და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>ხელახლა ცდა</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify-ის გაშვება</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit არის Voidstrap-ის ალფა გაფართოება და მასზე მუშაობა ჯერ კიდევ მიმდინარეობს.</value>
   </data>

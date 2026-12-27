@@ -1767,10 +1767,14 @@ public partial class App : Application
             TryStartup("Headset audio", Voidstrap.Integrations.HeadsetAudio.ApplyFromSettings);
             TryStartup("Audio routing", Voidstrap.Integrations.RobloxAudioRouting.ApplyFromSettings);
         }
-        TryStartup(
-            "Spotify engine",
-            () => Voidstrap.Integrations.SpotifyEngine.Shared.RequestAutomaticStart(Voidstrap.Enums.SpotifyEngineStartTrigger.WhenVoidstrapStarts)
-        );
+        if (
+            !LaunchSettings.IsHelperInvocation
+            && (
+                !Voidstrap.Utility.Platform.SupportsWindowsClient
+                || LaunchSettings.RobloxLaunchMode is LaunchMode.None or LaunchMode.Studio
+            )
+        )
+            TryStartup("Spotify engine", StartSpotifyEngineFromSettings);
         if (!LaunchSettings.IsHelperInvocation)
             TryStartup("Snap Tap", ApplySnapTapFromSettings);
         if (!LaunchSettings.WatcherFlag.Active)
@@ -1871,7 +1875,39 @@ public partial class App : Application
             TryStartup("Audio routing", Voidstrap.Integrations.RobloxAudioRouting.ApplyFromSettings);
         }
         TryStartup("Snap Tap", ApplySnapTapFromSettings);
+        TryStartup("Spotify engine", StartWatcherSpotifyEngine);
     }
+
+    private static void StartWatcherSpotifyEngine() => _ = WaitForSpotifyHostAsync();
+
+    private static async Task WaitForSpotifyHostAsync()
+    {
+        const string LOG_IDENT = "App::WaitForSpotifyHostAsync";
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            if (
+                Settings.Prop.SpotifyEngineStartTrigger != SpotifyEngineStartTrigger.WhenVoidstrapStarts
+                || !Settings.Prop.SpotifySignedIn
+            )
+                return;
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted)
+                return;
+            bool requested = await dispatcher.InvokeAsync(
+                () =>
+                    Voidstrap.Integrations.SpotifyEngine.Shared.RequestAutomaticStart(
+                        SpotifyEngineStartTrigger.WhenVoidstrapStarts
+                    )
+            );
+            if (requested)
+                return;
+            await Task.Delay(500);
+        }
+        Logger.WriteLine(LOG_IDENT, "Another Voidstrap window keeps the Spotify engine");
+    }
+
+    private static void StartSpotifyEngineFromSettings() =>
+        Voidstrap.Integrations.SpotifyEngine.Shared.RequestAutomaticStart(SpotifyEngineStartTrigger.WhenVoidstrapStarts);
 
     private static void InstallEnabledOverlays()
     {

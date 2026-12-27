@@ -2778,8 +2778,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    private const string SpotifyWebUrl = "https://open.spotify.com/";
-
     private async void TopNavSpotify_Click(object sender, RoutedEventArgs e)
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
@@ -2795,8 +2793,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         SpotifyOverlay.Visibility = Visibility.Visible;
         SpotifyOverlay.IsHitTestVisible = true;
         AnimateSpotifyPanel(true);
-        SpotifyPlayer.Failed -= SpotifyPlayer_Failed;
-        SpotifyPlayer.Failed += SpotifyPlayer_Failed;
         SpotifyPlayer.StateChanged -= SpotifyPlayer_StateChanged;
         SpotifyPlayer.StateChanged += SpotifyPlayer_StateChanged;
         SpotifyPlayer.MiniPlayerToggled -= SpotifyPlayer_MiniPlayerToggled;
@@ -2927,12 +2923,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             await Voidstrap.Integrations.SpotifyNowPlaying.ExecuteAsync(Voidstrap.Integrations.MusicCommand.PlayPause);
         else
             await SpotifyPlayer.TogglePlaybackAsync();
-    }
-
-    private void SpotifyPlayer_Failed(object? sender, EventArgs e)
-    {
-        AnimateSpotifyPanel(false);
-        Utilities.OpenWebLink(SpotifyWebUrl);
     }
 
     private void SpotifyFade_Completed(object? sender, EventArgs e)
@@ -8074,7 +8064,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Voidstrap.Utility.DynamicRenderSystem.ClearCache();
         _spotifyDesktopTimer.Stop();
         _spotifyDesktopTimer.Tick -= SpotifyDesktopTimer_Tick;
-        SpotifyPlayer.Failed -= SpotifyPlayer_Failed;
         SpotifyPlayer.StateChanged -= SpotifyPlayer_StateChanged;
         SpotifyPlayer.MiniPlayerToggled -= SpotifyPlayer_MiniPlayerToggled;
         SpotifyPlayer.Shutdown();

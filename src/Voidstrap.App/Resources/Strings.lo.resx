@@ -7988,6 +7988,72 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>ຫຼິ້ນຊ້ຳ</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>ເຄື່ອງຈັກ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>ຄວນເລີ່ມເຄື່ອງຈັກ Spotify ເມື່ອໃດ?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>ເລືອກເວລາທີ່ Voidstrap ເລີ່ມເຄື່ອງຫຼິ້ນໃນຕົວ. ປຸ່ມເລີ່ມຈະເລີ່ມມັນສະເໝີ.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>ເມື່ອຂ້ອຍກົດເລີ່ມເທົ່ານັ້ນ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>ເມື່ອຂ້ອຍເປີດແຖບ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>ເມື່ອຂ້ອຍເປີດເຄື່ອງຫຼິ້ນເພງ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>ເມື່ອ Voidstrap ເລີ່ມ</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ການຢຸດຈະປິດເຄື່ອງຫຼິ້ນໃນຕົວ ແລະຢຸດເພງ Spotify ໃດໆທີ່ມັນກຳລັງຫຼິ້ນຢູ່.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>ຢຸດ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>ສະຖານະ: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>ກຳລັງເລີ່ມ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>ກຳລັງເຮັດວຽກ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ປິດ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ປິດຢູ່</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>ເລີ່ມເຄື່ອງຈັກເພື່ອຄົ້ນຫາ ແລະຫຼິ້ນເພງ.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>ກຳລັງເລີ່ມ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>ກຳລັງເຊື່ອມຕໍ່ກັບຫ້ອງສະໝຸດຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>ບໍ່ສາມາດເລີ່ມ Spotify ໄດ້</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>ກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລ້ວລອງໃໝ່ອີກຄັ້ງ.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>ລອງໃໝ່</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>ເລີ່ມ Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ເປັນສ່ວນຂະຫຍາຍລຸ້ນອັລຟາສຳລັບ Voidstrap ແລະ ຍັງຢູ່ໃນລະຫວ່າງການພັດທະນາ.</value>
   </data>

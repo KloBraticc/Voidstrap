@@ -7988,6 +7988,72 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>ចាក់ឡើងវិញ</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>ម៉ាស៊ីន Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>តើគួរចាប់ផ្តើមម៉ាស៊ីន Spotify នៅពេលណា?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>ជ្រើសរើសពេលដែល Voidstrap ចាប់ផ្តើមកម្មវិធីចាក់ដែលភ្ជាប់មកជាមួយ។ ប៊ូតុងចាប់ផ្តើម Spotify តែងតែចាប់ផ្តើមវា។</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>តែនៅពេលខ្ញុំចុចចាប់ផ្តើមប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>នៅពេលខ្ញុំបើកផ្ទាំង Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>នៅពេលខ្ញុំបើកកម្មវិធីចាក់តន្ត្រី</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>នៅពេល Voidstrap ចាប់ផ្តើម</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ការឈប់នឹងបិទកម្មវិធីចាក់ដែលភ្ជាប់មកជាមួយ ហើយបញ្ឈប់តន្ត្រី Spotify ដែលកំពុងចាក់។</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>ឈប់ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>ស្ថានភាព៖ {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>កំពុងចាប់ផ្តើម</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>កំពុងដំណើរការ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify បិទ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>ចាប់ផ្តើមម៉ាស៊ីនដើម្បីរកមើល និងចាក់តន្ត្រី។</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>កំពុងចាប់ផ្តើម Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>កំពុងភ្ជាប់ទៅបណ្ណាល័យរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>មិនអាចចាប់ផ្តើម Spotify បានទេ</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>ព្យាយាមម្តងទៀត</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>ចាប់ផ្តើម Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit គឺជាផ្នែកបន្ថែមកំណែអាល់ហ្វាសម្រាប់ Voidstrap ហើយកំពុងត្រូវបានអភិវឌ្ឍនៅឡើយ។</value>
   </data>
