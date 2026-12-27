@@ -174,7 +174,34 @@ namespace Voidstrap.Utility
         }
 
         private static readonly ConditionalWeakTable<ImageBrush, System.Windows.Controls.Border> BrushImageHosts = new();
-        private static readonly object BrushImageMarker = new();
+
+        // A brush never takes part in the layout, so the picture that stands in for it must not either. The clip belongs here
+        // and not on the host, because the renderer draws a clipped element behind everything that comes before it.
+        private sealed class BrushImageLayer : System.Windows.Controls.Decorator
+        {
+            public BrushImageLayer(System.Windows.Controls.Border host, Image view)
+            {
+                Host = host;
+                View = view;
+                Child = view;
+                ClipToBounds = true;
+                IsHitTestVisible = false;
+                SizeChanged += OnBrushLayerSizeChanged;
+            }
+
+            public System.Windows.Controls.Border Host { get; }
+
+            public Image View { get; }
+
+            protected override Size MeasureOverride(Size constraint) => default;
+
+            protected override Size ArrangeOverride(Size arrangeSize)
+            {
+                View.Measure(arrangeSize);
+                View.Arrange(new Rect(arrangeSize));
+                return arrangeSize;
+            }
+        }
 
         internal static void PresentPortableBrushImage(System.Windows.Controls.Border host, ImageBrush brush, ImageSource? image)
         {
@@ -189,53 +216,37 @@ namespace Voidstrap.Utility
             if (!Platform.UsesPortableUi || !BrushImageHosts.TryGetValue(brush, out System.Windows.Controls.Border? host))
                 return;
 
-            Image? view = host.Child switch
-            {
-                Image existing when ReferenceEquals(existing.Tag, BrushImageMarker) => existing,
-                Grid grid when grid.Children.Count > 0 && grid.Children[0] is Image first && ReferenceEquals(first.Tag, BrushImageMarker) =>
-                    first,
-                _ => null,
-            };
-            if (view == null && image == null)
+            BrushImageLayer? layer = FindBrushLayer(host);
+            if (layer == null && image == null)
                 return;
-            if (view == null)
+            if (layer == null)
             {
-                view = new Image
-                {
-                    Tag = BrushImageMarker,
-                    Stretch = brush.Stretch,
-                    RenderTransform = brush.RelativeTransform,
-                    RenderTransformOrigin = new Point(0.5, 0.5),
-                    IsHitTestVisible = false,
-                };
-                RenderOptions.SetBitmapScalingMode(view, RenderOptions.GetBitmapScalingMode(host));
+                layer = new BrushImageLayer(host, new Image { RenderTransformOrigin = new Point(0.5, 0.5) });
+                RenderOptions.SetBitmapScalingMode(layer.View, RenderOptions.GetBitmapScalingMode(host));
                 UIElement? placeholder = host.Child;
                 if (placeholder == null)
                 {
-                    host.Child = view;
+                    host.Child = layer;
                 }
                 else
                 {
                     host.Child = null;
                     Grid layers = new();
-                    layers.Children.Add(view);
+                    layers.Children.Add(layer);
                     layers.Children.Add(placeholder);
                     host.Child = layers;
                 }
-                host.ClipToBounds = true;
             }
-            host.SizeChanged -= OnBrushHostSizeChanged;
             if (image != null)
             {
-                ApplyBrushHostClip(host);
-                host.SizeChanged += OnBrushHostSizeChanged;
+                ApplyBrushLayerClip(layer);
                 Voidstrap.UI.CornerStyle.TrackClip(host, RefreshBrushHostClip);
             }
             else
             {
                 Voidstrap.UI.CornerStyle.UntrackClip(host);
-                host.Clip = null;
             }
+            Image view = layer.View;
             view.Stretch = brush.Stretch;
             view.RenderTransform = brush.RelativeTransform;
             view.HorizontalAlignment = brush.AlignmentX switch
@@ -254,19 +265,22 @@ namespace Voidstrap.Utility
             view.Source = image;
         }
 
-        private static void OnBrushHostSizeChanged(object sender, SizeChangedEventArgs e)
+        private static BrushImageLayer? FindBrushLayer(System.Windows.Controls.Border host) =>
+            host.Child is Grid { Children.Count: > 0 } layers ? layers.Children[0] as BrushImageLayer : host.Child as BrushImageLayer;
+
+        private static void OnBrushLayerSizeChanged(object sender, SizeChangedEventArgs e) => ApplyBrushLayerClip((BrushImageLayer)sender);
+
+        private static void RefreshBrushHostClip(FrameworkElement element)
         {
-            if (sender is System.Windows.Controls.Border host)
-                ApplyBrushHostClip(host);
+            if (FindBrushLayer((System.Windows.Controls.Border)element) is { } layer)
+                ApplyBrushLayerClip(layer);
         }
 
-        private static void RefreshBrushHostClip(FrameworkElement element) => ApplyBrushHostClip((System.Windows.Controls.Border)element);
-
-        private static void ApplyBrushHostClip(System.Windows.Controls.Border host)
+        private static void ApplyBrushLayerClip(BrushImageLayer layer)
         {
-            CornerRadius radius = host.CornerRadius;
-            double width = host.ActualWidth;
-            double height = host.ActualHeight;
+            CornerRadius radius = layer.Host.CornerRadius;
+            double width = layer.ActualWidth;
+            double height = layer.ActualHeight;
             if (width <= 0.0 || height <= 0.0)
                 return;
             double maxRadius = Math.Min(width / 2.0, height / 2.0);
@@ -276,7 +290,7 @@ namespace Voidstrap.Utility
             double bottomLeft = Math.Max(0.0, Math.Min(radius.BottomLeft, maxRadius));
             if (topLeft <= 0.0 && topRight <= 0.0 && bottomRight <= 0.0 && bottomLeft <= 0.0)
             {
-                host.Clip = null;
+                layer.Clip = null;
                 return;
             }
 
@@ -364,7 +378,7 @@ namespace Voidstrap.Utility
                 clip = path;
             }
             clip.Freeze();
-            host.Clip = clip;
+            layer.Clip = clip;
         }
 
         private static void OnBrushHostLoaded(object sender, RoutedEventArgs e)
