@@ -986,6 +986,20 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
+    public bool MusicAnimations
+    {
+        get => App.Settings.Prop.MusicIsland.Animations;
+        set
+        {
+            if (App.Settings.Prop.MusicIsland.Animations == value)
+                return;
+            App.Settings.Prop.MusicIsland.Animations = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(MusicAnimations));
+            Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.ApplyVisualSettings();
+        }
+    }
+
     public bool AllowMusicIslandShortcutsOutsideGame
     {
         get => App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame;

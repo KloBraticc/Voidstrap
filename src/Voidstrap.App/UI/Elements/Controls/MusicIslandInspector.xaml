@@ -267,6 +267,12 @@
         </Border>
         <Border Style="{StaticResource Row}">
           <Grid>
+            <TextBlock Text="{resources:Loc Accounts_Avatar_Animations}" Style="{StaticResource Label}" />
+            <ui:ToggleSwitch x:Name="AnimationsToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Checked="Control_Changed" Unchecked="Control_Changed" />
+          </Grid>
+        </Border>
+        <Border Style="{StaticResource Row}">
+          <Grid>
             <TextBlock Text="{resources:Loc Ui_MusicIsland_ShowWhenPaused}" Style="{StaticResource Label}" />
             <ui:ToggleSwitch x:Name="ShowWhenPausedToggle" HorizontalAlignment="Right" VerticalAlignment="Center" Checked="Control_Changed" Unchecked="Control_Changed" />
           </Grid>
