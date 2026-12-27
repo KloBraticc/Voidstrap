@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Windows;
 using System.Windows.Media.Media3D;
 using Openize.Drako;
@@ -10,6 +11,10 @@ public static partial class MeshParser
 
     private const int SkinningSize = 8;
 
+    private const int ChunkedMajor = 6;
+
+    private const int ChunkHeaderSize = 16;
+
     public static TexturedMesh ParseTextured(byte[] data)
     {
         if (data == null || data.Length < 13 || data.Length > MaxInputBytes)
@@ -21,7 +26,8 @@ public static partial class MeshParser
         int major = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
         int draco = IndexOf(data, DracoMagic, lineLength, 256);
         TexturedMesh mesh =
-            draco >= 0 ? ParseTexturedDraco(data, draco)
+            draco >= 0 ? ParseTexturedDraco(data, draco, lineLength)
+            : major >= ChunkedMajor ? ParseTexturedChunks(data, lineLength)
             : major == 1 ? ParseTexturedText(data, lineLength, versionLine.Contains("1.00", StringComparison.Ordinal))
             : ParseTexturedBinary(data, lineLength, major);
         if (mesh.Positions.Count == 0 || mesh.Indices.Count < 3)
@@ -105,17 +111,61 @@ public static partial class MeshParser
             if (first == 0 && second > 0 && second <= faceCount)
                 usedFaces = (int)second;
         }
+        return ReadTextured(data, (int)vertexStart, vertexSize, vertexCount, (int)faceStart, usedFaces);
+    }
+
+    private static TexturedMesh ParseTexturedChunks(byte[] data, int start)
+    {
+        (int core, int size) = FindChunk(data, start, "COREMESH");
+        if (size < 8)
+            throw new InvalidDataException("Mesh has no geometry");
+        long vertexCount = BitConverter.ToUInt32(data, core);
+        long faceStart = core + 4 + vertexCount * ModernVertexSize;
+        if (vertexCount is 0 or > MaxCount || faceStart + 4 > core + size)
+            throw new InvalidDataException("Mesh header values look invalid");
+        long faceCount = BitConverter.ToUInt32(data, (int)faceStart);
+        if (faceCount is 0 or > MaxCount || faceStart + 4 + faceCount * 12 > core + size)
+            throw new InvalidDataException("Mesh data is truncated");
+        return ReadTextured(data, core + 4, ModernVertexSize, (int)vertexCount, (int)faceStart + 4, FinestFaces(data, start, (int)faceCount));
+    }
+
+    // Files hold several levels of detail one after the other, and all of them drawn together flicker through each other
+    private static int FinestFaces(byte[] data, int start, int faceCount)
+    {
+        (int levels, int size) = FindChunk(data, start, "LODS");
+        if (size < 15 || BitConverter.ToUInt32(data, levels + 3) < 2 || BitConverter.ToUInt32(data, levels + 7) != 0)
+            return faceCount;
+        uint next = BitConverter.ToUInt32(data, levels + 11);
+        return next > 0 && next < faceCount ? (int)next : faceCount;
+    }
+
+    private static (int Offset, int Size) FindChunk(byte[] data, int start, string name)
+    {
+        for (long offset = start; offset + ChunkHeaderSize <= data.Length; )
+        {
+            uint size = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan((int)offset + 12));
+            if (offset + ChunkHeaderSize + size > data.Length)
+                break;
+            if (Encoding.ASCII.GetString(data, (int)offset, 8).TrimEnd('\0') == name)
+                return ((int)offset + ChunkHeaderSize, (int)size);
+            offset += ChunkHeaderSize + size;
+        }
+        return (0, 0);
+    }
+
+    private static TexturedMesh ReadTextured(byte[] data, int vertexStart, int vertexSize, int vertexCount, int faceStart, int faceCount)
+    {
         TexturedMesh mesh = new();
         for (int i = 0; i < vertexCount; i++)
         {
-            int offset = (int)vertexStart + i * vertexSize;
+            int offset = vertexStart + i * vertexSize;
             mesh.Positions.Add(new Point3D(Finite(data, offset), Finite(data, offset + 4), Finite(data, offset + 8)));
             mesh.Normals.Add(new Vector3D(Finite(data, offset + 12), Finite(data, offset + 16), Finite(data, offset + 20)));
             mesh.Coords.Add(new Point(Finite(data, offset + 24), Finite(data, offset + 28)));
         }
-        for (int i = 0; i < usedFaces; i++)
+        for (int i = 0; i < faceCount; i++)
         {
-            int offset = (int)faceStart + i * 12;
+            int offset = faceStart + i * 12;
             uint a = BitConverter.ToUInt32(data, offset);
             uint b = BitConverter.ToUInt32(data, offset + 4);
             uint c = BitConverter.ToUInt32(data, offset + 8);
@@ -135,7 +185,7 @@ public static partial class MeshParser
         return float.IsFinite(value) ? value : 0.0;
     }
 
-    private static TexturedMesh ParseTexturedDraco(byte[] data, int dracoPosition)
+    private static TexturedMesh ParseTexturedDraco(byte[] data, int dracoPosition, int start)
     {
         byte[] payload = dracoPosition == 0 ? data : data[dracoPosition..];
         if (Draco.Decode(payload) is not DracoMesh draco)
@@ -143,12 +193,13 @@ public static partial class MeshParser
         PointAttribute? positions = draco.GetNamedAttribute(AttributeType.Position);
         if (positions == null)
             throw new InvalidDataException("Draco mesh has no position data");
-        PointAttribute? normals = draco.GetNamedAttribute(AttributeType.Normal);
+        PointAttribute? normals = FindNormals(draco);
         PointAttribute? coords = draco.GetNamedAttribute(AttributeType.TexCoord);
         int pointCount = draco.NumPoints;
         int faceCount = draco.NumFaces;
         if (pointCount <= 0 || pointCount > MaxCount || faceCount <= 0 || faceCount > MaxCount)
             throw new InvalidDataException("Draco mesh is too large");
+        faceCount = FinestFaces(data, start, faceCount);
         TexturedMesh mesh = new();
         float[] three = new float[3];
         float[] two = new float[2];
@@ -187,5 +238,17 @@ public static partial class MeshParser
             }
         }
         return mesh;
+    }
+
+    // Roblox saves the normals without naming them, as the first unnamed attribute with three numbers. Without them every
+    // surface looked like it faced the sky, which left faces covered in dark patches.
+    private static PointAttribute? FindNormals(DracoMesh draco)
+    {
+        if (draco.GetNamedAttribute(AttributeType.Normal) is PointAttribute named)
+            return named;
+        for (int i = 0; i < draco.NumAttributes; i++)
+            if (draco.Attribute(i) is { AttributeType: AttributeType.Generic, DataType: DataType.FLOAT32, ComponentsCount: 3 } unnamed)
+                return unnamed;
+        return null;
     }
 }
