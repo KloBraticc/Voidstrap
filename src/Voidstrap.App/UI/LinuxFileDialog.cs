@@ -119,10 +119,14 @@ namespace Voidstrap.UI
             if (request is null)
                 return null;
 
+            // The window has to answer the desktop while the picker is open, GNOME offers to force quit it otherwise
+            bool onWindowThread = System.Windows.Application.Current?.Dispatcher.CheckAccess() == true;
             if (_tool is null)
             {
-                PortableFileDialogResult? chosen = ShowPortal(request, out bool portalReached);
-                if (portalReached)
+                (bool missing, PortableFileDialogResult? chosen) = onWindowThread
+                    ? LinuxModalWindows.RunWhileOpen(() => ShowPortal(request))
+                    : ShowPortal(request);
+                if (!missing)
                     return chosen;
 
                 Frontend.ShowMessageBox(
@@ -132,18 +136,23 @@ namespace Voidstrap.UI
                 return null;
             }
 
+            return onWindowThread ? LinuxModalWindows.RunWhileOpen(() => ShowTool(request, _tool)) : ShowTool(request, _tool);
+        }
+
+        private static PortableFileDialogResult? ShowTool(PortableFileDialogRequest request, string tool)
+        {
             try
             {
                 ProcessStartInfo startInfo = new()
                 {
-                    FileName = _tool,
+                    FileName = tool,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     UseShellExecute = false,
                     CreateNoWindow = true,
                 };
 
-                bool kdialog = string.Equals(Path.GetFileName(_tool), "kdialog", StringComparison.Ordinal);
+                bool kdialog = string.Equals(Path.GetFileName(tool), "kdialog", StringComparison.Ordinal);
                 foreach (string argument in kdialog ? BuildKDialogArguments(request) : BuildArguments(request))
                     startInfo.ArgumentList.Add(argument);
 
@@ -166,11 +175,7 @@ namespace Voidstrap.UI
                 if (picker.ExitCode != 0)
                     return null;
 
-                string[] selected = output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-                if (selected.Length == 0)
-                    return null;
-
-                return request.AllowMultipleSelection ? new PortableFileDialogResult(selected) : new PortableFileDialogResult(selected[0]);
+                return ToResult(request, output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
             }
             catch (Exception ex)
             {
@@ -179,33 +184,40 @@ namespace Voidstrap.UI
             }
         }
 
+        private static PortableFileDialogResult? ToResult(PortableFileDialogRequest request, string[] paths)
+        {
+            if (paths.Length == 0)
+                return null;
+
+            // The dialog fails on its own warning about a file that is not there
+            if (string.Equals(request.Kind, "OpenFile", StringComparison.Ordinal) && !Array.TrueForAll(paths, File.Exists))
+            {
+                App.Logger.WriteLine("LinuxFileDialog::ToResult", "The picker returned a file that does not exist");
+                return null;
+            }
+
+            return request.AllowMultipleSelection ? new PortableFileDialogResult(paths) : new PortableFileDialogResult(paths[0]);
+        }
+
         private const string PortalService = "org.freedesktop.portal.Desktop";
 
         private static readonly ObjectPath PortalPath = new("/org/freedesktop/portal/desktop");
 
-        private static PortableFileDialogResult? ShowPortal(PortableFileDialogRequest request, out bool reached)
+        private static (bool Missing, PortableFileDialogResult? Result) ShowPortal(PortableFileDialogRequest request)
         {
-            reached = false;
             try
             {
                 Task<(bool Reached, string[]? Paths)> pick = Task.Run(() => PickWithPortalAsync(request));
                 if (!pick.Wait(PickerLifetime))
-                {
-                    reached = true;
-                    return null;
-                }
+                    return (false, null);
 
-                (bool portalReached, string[]? paths) = pick.Result;
-                reached = portalReached;
-                if (paths is null || paths.Length == 0)
-                    return null;
-
-                return request.AllowMultipleSelection ? new PortableFileDialogResult(paths) : new PortableFileDialogResult(paths[0]);
+                (bool reached, string[]? paths) = pick.Result;
+                return (!reached, ToResult(request, paths ?? []));
             }
             catch (Exception ex)
             {
                 App.Logger.WriteLine("LinuxFileDialog::ShowPortal", $"The file chooser portal failed: {ex.GetBaseException().Message}");
-                return null;
+                return (true, null);
             }
         }
 
