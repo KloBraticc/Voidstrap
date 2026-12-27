@@ -10168,7 +10168,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>{0} с</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober жана Mocktail'де Vulkan аркылуу чыныгы ReShade шейдерлерин иштетет, тереңдикти Roblox рендер өтүүлөрүнөн алат.</value>
+    <value>Sober, Rosemary жана Mocktail'де Vulkan аркылуу чыныгы ReShade шейдерлерин иштетет, тереңдикти Roblox рендер өтүүлөрүнөн алат.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox'тун Vulkan рендер өтүүлөрүнө туташып, тереңдик буферин swapchain сүрөттөрү менен кошо алат, ошондуктан тереңдик эффекттери Roblox шейдерлерине тийбей иштейт.</value>
@@ -10186,7 +10186,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>Эффекттер</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Белгиленген эффекттер Sober же Mocktail кийинки жолу башталганда тандалган тартипте иштейт.</value>
+    <value>Белгиленген эффекттер Sober, Rosemary же Mocktail кийинки жолу башталганда тандалган тартипте иштейт.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Шейдер папкасын ачуу</value>

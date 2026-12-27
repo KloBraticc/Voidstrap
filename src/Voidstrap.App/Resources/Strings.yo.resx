@@ -10161,7 +10161,7 @@ Apeere:
     <value>{0}w</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ó ń ṣiṣẹ́ àwọn shader ReShade gidi nínú Sober àti Mocktail nípasẹ̀ Vulkan, pẹ̀lú ìjìnlẹ̀ láti àwọn ìpele àwòrán Roblox.</value>
+    <value>Ó ń ṣiṣẹ́ àwọn shader ReShade gidi nínú Sober, Rosemary àti Mocktail nípasẹ̀ Vulkan, pẹ̀lú ìjìnlẹ̀ láti àwọn ìpele àwòrán Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ń so mọ́ àwọn ìpele àwòrán Vulkan ti Roblox, ó sì ń mú buffer ìjìnlẹ̀ pẹ̀lú àwọn àwòrán swapchain, nítorí náà àwọn ipa ìjìnlẹ̀ ń ṣiṣẹ́ láìfọwọ́kan àwọn shader Roblox.</value>
@@ -10179,7 +10179,7 @@ Apeere:
     <value>Àwọn ipa</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Àwọn ipa tí a yàn ń ṣiṣẹ́ ní ìtẹ̀léra tí a yàn wọ́n nígbà tí Sober tàbí Mocktail bá tún bẹ̀rẹ̀.</value>
+    <value>Àwọn ipa tí a yàn ń ṣiṣẹ́ ní ìtẹ̀léra tí a yàn wọ́n nígbà tí Sober, Rosemary tàbí Mocktail bá tún bẹ̀rẹ̀.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Ṣí fódà shader</value>

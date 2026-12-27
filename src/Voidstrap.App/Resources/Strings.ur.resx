@@ -10165,7 +10165,7 @@ RiShade فعال کریں؟</value>
     <value>{0} گ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober اور Mocktail میں Vulkan کے ذریعے اصلی ReShade شیڈرز چلاتا ہے، گہرائی Roblox کے رینڈر پاسز سے لے کر۔</value>
+    <value>Sober، Rosemary اور Mocktail میں Vulkan کے ذریعے اصلی ReShade شیڈرز چلاتا ہے، گہرائی Roblox کے رینڈر پاسز سے لے کر۔</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade، Roblox کے Vulkan رینڈر پاسز سے جڑ کر swapchain تصاویر کے ساتھ ڈیپتھ بفر لیتا ہے، اس لیے Roblox شیڈرز کو چھوئے بغیر گہرائی کے اثرات کام کرتے ہیں۔</value>
@@ -10183,7 +10183,7 @@ RiShade فعال کریں؟</value>
     <value>اثرات</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>منتخب اثرات Sober یا Mocktail کے اگلی بار شروع ہونے پر انتخاب کی ترتیب میں چلتے ہیں۔</value>
+    <value>منتخب اثرات Sober، Rosemary یا Mocktail کے اگلی بار شروع ہونے پر انتخاب کی ترتیب میں چلتے ہیں۔</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>شیڈر فولڈر کھولیں</value>

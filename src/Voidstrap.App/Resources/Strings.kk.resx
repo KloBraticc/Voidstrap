@@ -10168,7 +10168,7 @@ RiShade қосылсын ба?</value>
     <value>{0} сағ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober мен Mocktail-да Vulkan арқылы нағыз ReShade шейдерлерін іске қосады, тереңдікті Roblox рендер өтулерінен алады.</value>
+    <value>Sober, Rosemary мен Mocktail-да Vulkan арқылы нағыз ReShade шейдерлерін іске қосады, тереңдікті Roblox рендер өтулерінен алады.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-тың Vulkan рендер өтулеріне қосылып, тереңдік буферін swapchain суреттерімен бірге алады, сондықтан тереңдік әсерлері Roblox шейдерлеріне тимей жұмыс істейді.</value>
@@ -10186,7 +10186,7 @@ RiShade қосылсын ба?</value>
     <value>Әсерлер</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Белгіленген әсерлер Sober немесе Mocktail келесі іске қосылғанда таңдалған ретпен жұмыс істейді.</value>
+    <value>Белгіленген әсерлер Sober, Rosemary немесе Mocktail келесі іске қосылғанда таңдалған ретпен жұмыс істейді.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Шейдер қалтасын ашу</value>

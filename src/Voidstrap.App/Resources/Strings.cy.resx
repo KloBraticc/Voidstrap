@@ -10165,7 +10165,7 @@ Galluogi RiShade?</value>
     <value>{0}a</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Yn rhedeg arlliwwyr ReShade go iawn yn Sober a Mocktail drwy Vulkan, gyda dyfnder o basiau rendro Roblox.</value>
+    <value>Yn rhedeg arlliwwyr ReShade go iawn yn Sober, Rosemary a Mocktail drwy Vulkan, gyda dyfnder o basiau rendro Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Mae ReShade yn bachu i basiau rendro Vulkan Roblox ac yn cymryd y byffer dyfnder gyda delweddau'r swapchain, felly mae effeithiau dyfnder yn gweithio heb newid arlliwwyr Roblox.</value>
@@ -10183,7 +10183,7 @@ Galluogi RiShade?</value>
     <value>Effeithiau</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mae effeithiau wedi'u ticio yn rhedeg yn y drefn y'u dewiswyd y tro nesaf y bydd Sober neu Mocktail yn cychwyn.</value>
+    <value>Mae effeithiau wedi'u ticio yn rhedeg yn y drefn y'u dewiswyd y tro nesaf y bydd Sober, Rosemary neu Mocktail yn cychwyn.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Agor ffolder arlliwwyr</value>

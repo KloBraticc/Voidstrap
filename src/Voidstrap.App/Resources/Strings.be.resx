@@ -10165,7 +10165,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>{0} г</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Запускае сапраўдныя шэйдары ReShade у Sober і Mocktail праз Vulkan з глыбінёй з праходаў рэндэрынгу Roblox.</value>
+    <value>Запускае сапраўдныя шэйдары ReShade у Sober, Rosemary і Mocktail праз Vulkan з глыбінёй з праходаў рэндэрынгу Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade падключаецца да праходаў рэндэрынгу Vulkan у Roblox і бярэ буфер глыбіні разам з выявамі swapchain, таму эфекты глыбіні працуюць без змены шэйдараў Roblox.</value>
@@ -10183,7 +10183,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Эфекты</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Адзначаныя эфекты працуюць у парадку выбару пры наступным запуску Sober або Mocktail.</value>
+    <value>Адзначаныя эфекты працуюць у парадку выбару пры наступным запуску Sober, Rosemary або Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Адкрыць папку шэйдараў</value>

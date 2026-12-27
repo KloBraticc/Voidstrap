@@ -10160,7 +10160,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>{0} ש׳</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>מריץ שיידרים אמיתיים של ReShade ב-Sober וב-Mocktail דרך Vulkan, עם עומק ממעברי הרינדור של Roblox.</value>
+    <value>מריץ שיידרים אמיתיים של ReShade ב-Sober, ב-Rosemary וב-Mocktail דרך Vulkan, עם עומק ממעברי הרינדור של Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade מתחבר למעברי הרינדור של Vulkan ב-Roblox ולוקח את מאגר העומק יחד עם תמונות ה-swapchain, כך שאפקטי עומק עובדים בלי לגעת בשיידרים של Roblox.</value>
@@ -10178,7 +10178,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>אפקטים</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>אפקטים מסומנים פועלים לפי סדר הבחירה בהפעלה הבאה של Sober או Mocktail.</value>
+    <value>אפקטים מסומנים פועלים לפי סדר הבחירה בהפעלה הבאה של Sober, Rosemary או Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>פתח את תיקיית השיידרים</value>

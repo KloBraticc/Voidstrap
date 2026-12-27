@@ -10168,7 +10168,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>{0} ц</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober болон Mocktail дээр Vulkan-аар жинхэнэ ReShade шэйдер ажиллуулж, гүнийг Roblox-ийн рендер дамжлагаас авна.</value>
+    <value>Sober, Rosemary болон Mocktail дээр Vulkan-аар жинхэнэ ReShade шэйдер ажиллуулж, гүнийг Roblox-ийн рендер дамжлагаас авна.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade нь Roblox-ийн Vulkan рендер дамжлагад холбогдож, swapchain зурагтай хамт гүний буферийг авдаг тул гүний эффектүүд Roblox-ийн шэйдерт хүрэлгүй ажиллана.</value>
@@ -10186,7 +10186,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>Эффектүүд</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Сонгосон эффектүүд Sober эсвэл Mocktail дараа эхлэхэд сонгосон дарааллаар ажиллана.</value>
+    <value>Сонгосон эффектүүд Sober, Rosemary эсвэл Mocktail дараа эхлэхэд сонгосон дарааллаар ажиллана.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Шэйдерийн хавтас нээх</value>

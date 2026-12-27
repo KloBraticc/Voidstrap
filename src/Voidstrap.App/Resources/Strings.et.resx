@@ -10165,7 +10165,7 @@ Kas lubada RiShade?</value>
     <value>{0} t</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Käitab Soberis ja Mocktailis Vulkani kaudu päris ReShade'i varjutajaid, sügavus tuleb Robloxi renderduskäikudest.</value>
+    <value>Käitab Soberis, Rosemarys ja Mocktailis Vulkani kaudu päris ReShade'i varjutajaid, sügavus tuleb Robloxi renderduskäikudest.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade haakub Robloxi Vulkani renderduskäikudega ja võtab sügavuspuhvri koos swapchaini piltidega, nii töötavad sügavusefektid Robloxi varjutajaid muutmata.</value>
@@ -10183,7 +10183,7 @@ Kas lubada RiShade?</value>
     <value>Efektid</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Märgitud efektid töötavad valimise järjekorras Soberi või Mocktaili järgmisel käivitusel.</value>
+    <value>Märgitud efektid töötavad valimise järjekorras Soberi, Rosemary või Mocktaili järgmisel käivitusel.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Ava varjutajate kaust</value>

@@ -10168,7 +10168,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>{0} ч</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Покреће праве ReShade шејдере у Sober-у и Mocktail-у кроз Vulkan, са дубином из Roblox пролаза исцртавања.</value>
+    <value>Покреће праве ReShade шејдере у Sober-у, Rosemary-у и Mocktail-у кроз Vulkan, са дубином из Roblox пролаза исцртавања.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade се качи на Roblox Vulkan пролазе исцртавања и узима бафер дубине заједно са swapchain сликама, па ефекти дубине раде без мењања Roblox шејдера.</value>
@@ -10186,7 +10186,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Ефекти</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Означени ефекти раде редоследом избора при следећем покретању Sober-а или Mocktail-а.</value>
+    <value>Означени ефекти раде редоследом избора при следећем покретању Sober-а, Rosemary-а или Mocktail-а.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Отвори фасциклу шејдера</value>

@@ -10166,7 +10166,7 @@ Omogočim RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Zažene prave senčilnike ReShade v Soberju in Mocktailu prek Vulkana, z globino iz upodabljalnih prehodov Robloxa.</value>
+    <value>Zažene prave senčilnike ReShade v Soberju, Rosemaryju in Mocktailu prek Vulkana, z globino iz upodabljalnih prehodov Robloxa.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se priklopi na upodabljalne prehode Vulkan v Robloxu in vzame medpomnilnik globine skupaj s slikami swapchain, zato učinki globine delujejo brez spreminjanja senčilnikov Robloxa.</value>
@@ -10184,7 +10184,7 @@ Omogočim RiShade?</value>
     <value>Učinki</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Označeni učinki tečejo v izbranem vrstnem redu ob naslednjem zagonu Soberja ali Mocktaila.</value>
+    <value>Označeni učinki tečejo v izbranem vrstnem redu ob naslednjem zagonu Soberja, Rosemaryja ali Mocktaila.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Odpri mapo senčilnikov</value>

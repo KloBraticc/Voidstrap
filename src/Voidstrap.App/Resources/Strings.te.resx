@@ -10165,7 +10165,7 @@ RiShade‌ను ప్రారంభించాలా?</value>
     <value>{0}గం</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox రెండర్ పాస్‌ల నుండి లోతు తీసుకుని Vulkan ద్వారా Sober, Mocktail లో నిజమైన ReShade షేడర్‌లను నడుపుతుంది.</value>
+    <value>Roblox రెండర్ పాస్‌ల నుండి లోతు తీసుకుని Vulkan ద్వారా Sober, Rosemary, Mocktail లో నిజమైన ReShade షేడర్‌లను నడుపుతుంది.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade, Roblox యొక్క Vulkan రెండర్ పాస్‌లకు అనుసంధానమై swapchain చిత్రాలతో పాటు డెప్త్ బఫర్ తీసుకుంటుంది, కాబట్టి Roblox షేడర్‌లను తాకకుండా లోతు ప్రభావాలు పనిచేస్తాయి.</value>
@@ -10183,7 +10183,7 @@ RiShade‌ను ప్రారంభించాలా?</value>
     <value>ప్రభావాలు</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ఎంచుకున్న ప్రభావాలు Sober లేదా Mocktail తర్వాతి సారి మొదలైనప్పుడు ఎంపిక క్రమంలో నడుస్తాయి.</value>
+    <value>ఎంచుకున్న ప్రభావాలు Sober, Rosemary లేదా Mocktail తర్వాతి సారి మొదలైనప్పుడు ఎంపిక క్రమంలో నడుస్తాయి.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>షేడర్ ఫోల్డర్ తెరవండి</value>

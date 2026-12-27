@@ -10166,7 +10166,7 @@ Cumasaigh RiShade?</value>
     <value>{0}u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ritheann sé fíor-scáthóirí ReShade in Sober agus Mocktail trí Vulkan, le doimhneacht ó phasanna rindreála Roblox.</value>
+    <value>Ritheann sé fíor-scáthóirí ReShade in Sober, Rosemary agus Mocktail trí Vulkan, le doimhneacht ó phasanna rindreála Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Ceanglaíonn ReShade le pasanna rindreála Vulkan Roblox agus faigheann sé an maolán doimhneachta in éineacht le híomhánna an swapchain, ionas go n-oibríonn maisíochtaí doimhneachta gan scáthóirí Roblox a athrú.</value>
@@ -10184,7 +10184,7 @@ Cumasaigh RiShade?</value>
     <value>Maisíochtaí</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ritheann maisíochtaí ticeáilte san ord a roghnaíodh iad an chéad uair eile a thosaíonn Sober nó Mocktail.</value>
+    <value>Ritheann maisíochtaí ticeáilte san ord a roghnaíodh iad an chéad uair eile a thosaíonn Sober, Rosemary nó Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Oscail fillteán na scáthóirí</value>

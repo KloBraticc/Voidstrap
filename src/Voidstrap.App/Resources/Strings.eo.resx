@@ -10165,7 +10165,7 @@ Ekzemplo:
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Rulas verajn ReShade-ombrumilojn en Sober kaj Mocktail per Vulkan, kun profundo el la bildigaj paŝoj de Roblox.</value>
+    <value>Rulas verajn ReShade-ombrumilojn en Sober, Rosemary kaj Mocktail per Vulkan, kun profundo el la bildigaj paŝoj de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hokas en la Vulkan-bildigajn paŝojn de Roblox kaj prenas la profundan bufron kun la swapchain-bildoj, do profundaj efikoj funkcias sen tuŝi la ombrumilojn de Roblox.</value>
@@ -10183,7 +10183,7 @@ Ekzemplo:
     <value>Efikoj</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Markitaj efikoj ruliĝas laŭ la elekta ordo je la sekva lanĉo de Sober aŭ Mocktail.</value>
+    <value>Markitaj efikoj ruliĝas laŭ la elekta ordo je la sekva lanĉo de Sober, Rosemary aŭ Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Malfermi ombrumilan dosierujon</value>

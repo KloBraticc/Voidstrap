@@ -10472,7 +10472,7 @@ Aktifkan RiShade?</value>
     <value>{0}j</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Menjalankan shader ReShade asli di Sober dan Mocktail lewat Vulkan, dengan kedalaman dari render pass Roblox.</value>
+    <value>Menjalankan shader ReShade asli di Sober, Rosemary dan Mocktail lewat Vulkan, dengan kedalaman dari render pass Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade terhubung ke render pass Vulkan Roblox dan mengambil depth buffer bersama gambar swapchain, jadi efek kedalaman berjalan tanpa menyentuh shader Roblox.</value>
@@ -10490,7 +10490,7 @@ Aktifkan RiShade?</value>
     <value>Efek</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Efek yang dicentang berjalan sesuai urutan dipilih saat Sober atau Mocktail dimulai berikutnya.</value>
+    <value>Efek yang dicentang berjalan sesuai urutan dipilih saat Sober, Rosemary atau Mocktail dimulai berikutnya.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buka folder shader</value>

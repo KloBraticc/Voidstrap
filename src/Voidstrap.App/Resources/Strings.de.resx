@@ -10470,7 +10470,7 @@ RiShade aktivieren?</value>
     <value>{0} Std</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Führt echte ReShade-Shader in Sober und Mocktail über Vulkan aus, mit Tiefe aus den Renderdurchläufen von Roblox.</value>
+    <value>Führt echte ReShade-Shader in Sober, Rosemary und Mocktail über Vulkan aus, mit Tiefe aus den Renderdurchläufen von Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hängt sich in die Vulkan-Renderdurchläufe von Roblox und greift den Tiefenpuffer zusammen mit den Swapchain-Bildern ab, sodass Tiefeneffekte laufen, ohne die Shader von Roblox zu verändern.</value>
@@ -10488,7 +10488,7 @@ RiShade aktivieren?</value>
     <value>Effekte</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Aktivierte Effekte laufen in der gewählten Reihenfolge beim nächsten Start von Sober oder Mocktail.</value>
+    <value>Aktivierte Effekte laufen in der gewählten Reihenfolge beim nächsten Start von Sober, Rosemary oder Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Shader-Ordner öffnen</value>

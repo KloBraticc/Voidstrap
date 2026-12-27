@@ -10166,7 +10166,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>{0}ម</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ដំណើរការ shader ReShade ពិតនៅក្នុង Sober និង Mocktail តាម Vulkan ដោយយកជម្រៅពី render pass របស់ Roblox។</value>
+    <value>ដំណើរការ shader ReShade ពិតនៅក្នុង Sober, Rosemary និង Mocktail តាម Vulkan ដោយយកជម្រៅពី render pass របស់ Roblox។</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ភ្ជាប់ទៅ render pass Vulkan របស់ Roblox ហើយយក depth buffer ជាមួយរូបភាព swapchain ដូច្នេះប្រសិទ្ធភាពជម្រៅដំណើរការដោយមិនប៉ះ shader របស់ Roblox។</value>
@@ -10184,7 +10184,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ប្រសិទ្ធភាព</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ប្រសិទ្ធភាពដែលបានធីកដំណើរការតាមលំដាប់ជ្រើស នៅពេល Sober ឬ Mocktail ចាប់ផ្ដើមលើកក្រោយ។</value>
+    <value>ប្រសិទ្ធភាពដែលបានធីកដំណើរការតាមលំដាប់ជ្រើស នៅពេល Sober, Rosemary ឬ Mocktail ចាប់ផ្ដើមលើកក្រោយ។</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>បើកថត shader</value>

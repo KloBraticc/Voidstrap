@@ -10165,7 +10165,7 @@ Omogućiti RiShade?</value>
     <value>{0}h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Pokreće prave ReShade šejdere u Soberu i Mocktailu kroz Vulkan, sa dubinom iz Roblox prolaza renderovanja.</value>
+    <value>Pokreće prave ReShade šejdere u Soberu, Rosemaryju i Mocktailu kroz Vulkan, sa dubinom iz Roblox prolaza renderovanja.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se kači na Roblox Vulkan prolaze renderovanja i uzima bafer dubine zajedno sa swapchain slikama, pa efekti dubine rade bez diranja Roblox šejdera.</value>
@@ -10183,7 +10183,7 @@ Omogućiti RiShade?</value>
     <value>Efekti</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Označeni efekti rade redoslijedom odabira pri sljedećem pokretanju Sobera ili Mocktaila.</value>
+    <value>Označeni efekti rade redoslijedom odabira pri sljedećem pokretanju Sobera, Rosemaryja ili Mocktaila.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Otvori folder šejdera</value>

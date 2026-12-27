@@ -10471,7 +10471,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>{0} t</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ajaa oikeita ReShade-varjostimia Soberissa ja Mocktailissa Vulkanin kautta, syvyys Robloxin renderöintivaiheista.</value>
+    <value>Ajaa oikeita ReShade-varjostimia Soberissa, Rosemaryssa ja Mocktailissa Vulkanin kautta, syvyys Robloxin renderöintivaiheista.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade kytkeytyy Robloxin Vulkan-renderöintivaiheisiin ja ottaa syvyyspuskurin swapchain-kuvien rinnalla, joten syvyystehosteet toimivat koskematta Robloxin varjostimiin.</value>
@@ -10489,7 +10489,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>Tehosteet</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valitut tehosteet toimivat valintajärjestyksessä Soberin tai Mocktailin seuraavalla käynnistyksellä.</value>
+    <value>Valitut tehosteet toimivat valintajärjestyksessä Soberin, Rosemaryn tai Mocktailin seuraavalla käynnistyksellä.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Avaa varjostinkansio</value>

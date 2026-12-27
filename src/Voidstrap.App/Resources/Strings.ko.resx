@@ -10472,7 +10472,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>{0}시간</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox 렌더 패스에서 깊이를 가져와 Vulkan으로 Sober와 Mocktail에서 실제 ReShade 셰이더를 실행합니다.</value>
+    <value>Roblox 렌더 패스에서 깊이를 가져와 Vulkan으로 Sober, Rosemary, Mocktail에서 실제 ReShade 셰이더를 실행합니다.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade는 Roblox의 Vulkan 렌더 패스에 연결해 스왑체인 이미지와 함께 깊이 버퍼를 가져오므로, Roblox 셰이더를 건드리지 않고 깊이 효과가 작동합니다.</value>
@@ -10490,7 +10490,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>효과</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>선택한 효과는 다음 Sober 또는 Mocktail 실행 시 선택한 순서대로 실행됩니다.</value>
+    <value>선택한 효과는 다음 Sober, Rosemary 또는 Mocktail 실행 시 선택한 순서대로 실행됩니다.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>셰이더 폴더 열기</value>

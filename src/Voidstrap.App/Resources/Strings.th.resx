@@ -10471,7 +10471,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>{0} ชม.</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>เรียกใช้ shader ReShade จริงใน Sober และ Mocktail ผ่าน Vulkan โดยใช้ความลึกจาก render pass ของ Roblox</value>
+    <value>เรียกใช้ shader ReShade จริงใน Sober, Rosemary และ Mocktail ผ่าน Vulkan โดยใช้ความลึกจาก render pass ของ Roblox</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade เชื่อมเข้ากับ render pass Vulkan ของ Roblox และดึง depth buffer มาพร้อมภาพ swapchain เอฟเฟกต์ความลึกจึงทำงานได้โดยไม่แตะ shader ของ Roblox</value>
@@ -10489,7 +10489,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>เอฟเฟกต์</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>เอฟเฟกต์ที่เลือกจะทำงานตามลำดับที่เลือกเมื่อ Sober หรือ Mocktail เริ่มครั้งถัดไป</value>
+    <value>เอฟเฟกต์ที่เลือกจะทำงานตามลำดับที่เลือกเมื่อ Sober, Rosemary หรือ Mocktail เริ่มครั้งถัดไป</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>เปิดโฟลเดอร์ shader</value>

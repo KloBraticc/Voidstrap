@@ -10163,7 +10163,7 @@ Vula i-RiShade?</value>
     <value>{0}h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Isebenzisa ama-shader angempela e-ReShade ku-Sober naku-Mocktail nge-Vulkan, ngokujula okuthathwa ezigabeni zokudweba ze-Roblox.</value>
+    <value>Isebenzisa ama-shader angempela e-ReShade ku-Sober, ku-Rosemary naku-Mocktail nge-Vulkan, ngokujula okuthathwa ezigabeni zokudweba ze-Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>I-ReShade ixhuma ezigabeni zokudweba ze-Vulkan ze-Roblox futhi ithathe i-buffer yokujula kanye nezithombe ze-swapchain, ngakho imiphumela yokujula isebenza ngaphandle kokuthinta ama-shader e-Roblox.</value>
@@ -10181,7 +10181,7 @@ Vula i-RiShade?</value>
     <value>Imiphumela</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Imiphumela ekhethiwe isebenza ngokulandelana kokukhethwa uma i-Sober noma i-Mocktail iqala futhi.</value>
+    <value>Imiphumela ekhethiwe isebenza ngokulandelana kokukhethwa uma i-Sober, i-Rosemary noma i-Mocktail iqala futhi.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Vula ifolda yama-shader</value>

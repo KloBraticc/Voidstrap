@@ -10166,7 +10166,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>{0}ਘੰ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ਅਤੇ Mocktail ਵਿੱਚ Vulkan ਰਾਹੀਂ ਅਸਲ ReShade ਸ਼ੇਡਰ ਚਲਾਉਂਦਾ ਹੈ, Roblox ਦੇ ਰੈਂਡਰ ਪਾਸਾਂ ਤੋਂ ਡੂੰਘਾਈ ਲੈ ਕੇ।</value>
+    <value>Sober, Rosemary ਅਤੇ Mocktail ਵਿੱਚ Vulkan ਰਾਹੀਂ ਅਸਲ ReShade ਸ਼ੇਡਰ ਚਲਾਉਂਦਾ ਹੈ, Roblox ਦੇ ਰੈਂਡਰ ਪਾਸਾਂ ਤੋਂ ਡੂੰਘਾਈ ਲੈ ਕੇ।</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox ਦੇ Vulkan ਰੈਂਡਰ ਪਾਸਾਂ ਨਾਲ ਜੁੜਦਾ ਹੈ ਅਤੇ swapchain ਤਸਵੀਰਾਂ ਨਾਲ ਡੈਪਥ ਬਫ਼ਰ ਲੈਂਦਾ ਹੈ, ਇਸ ਲਈ Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਕੰਮ ਕਰਦੇ ਹਨ।</value>
@@ -10184,7 +10184,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ਪ੍ਰਭਾਵ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ਚੁਣੇ ਪ੍ਰਭਾਵ Sober ਜਾਂ Mocktail ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਚੁਣਨ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਚੱਲਦੇ ਹਨ।</value>
+    <value>ਚੁਣੇ ਪ੍ਰਭਾਵ Sober, Rosemary ਜਾਂ Mocktail ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਚੁਣਨ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਚੱਲਦੇ ਹਨ।</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ਸ਼ੇਡਰ ਫੋਲਡਰ ਖੋਲ੍ਹੋ</value>

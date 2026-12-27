@@ -10165,7 +10165,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>{0}ம</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox இன் ரெண்டர் பாஸ்களிலிருந்து ஆழத்தை எடுத்து Vulkan வழியாக Sober மற்றும் Mocktail இல் உண்மையான ReShade ஷேடர்களை இயக்குகிறது.</value>
+    <value>Roblox இன் ரெண்டர் பாஸ்களிலிருந்து ஆழத்தை எடுத்து Vulkan வழியாக Sober, Rosemary மற்றும் Mocktail இல் உண்மையான ReShade ஷேடர்களை இயக்குகிறது.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade, Roblox இன் Vulkan ரெண்டர் பாஸ்களுடன் இணைந்து swapchain படங்களுடன் ஆழ இடையகத்தைப் பெறுகிறது, எனவே Roblox ஷேடர்களைத் தொடாமல் ஆழ விளைவுகள் இயங்குகின்றன.</value>
@@ -10183,7 +10183,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>விளைவுகள்</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>தேர்ந்தெடுத்த விளைவுகள் Sober அல்லது Mocktail அடுத்து தொடங்கும்போது தேர்வு வரிசையில் இயங்கும்.</value>
+    <value>தேர்ந்தெடுத்த விளைவுகள் Sober, Rosemary அல்லது Mocktail அடுத்து தொடங்கும்போது தேர்வு வரிசையில் இயங்கும்.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ஷேடர் கோப்புறையைத் திற</value>

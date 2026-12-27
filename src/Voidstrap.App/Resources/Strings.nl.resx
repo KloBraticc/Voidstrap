@@ -10472,7 +10472,7 @@ RiShade inschakelen?</value>
     <value>{0} u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Voert echte ReShade-shaders uit in Sober en Mocktail via Vulkan, met diepte uit de renderpasses van Roblox.</value>
+    <value>Voert echte ReShade-shaders uit in Sober, Rosemary en Mocktail via Vulkan, met diepte uit de renderpasses van Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade haakt in op de Vulkan-renderpasses van Roblox en pakt de dieptebuffer samen met de swapchain-afbeeldingen, zodat diepte-effecten werken zonder de shaders van Roblox aan te raken.</value>
@@ -10490,7 +10490,7 @@ RiShade inschakelen?</value>
     <value>Effecten</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Aangevinkte effecten draaien in de gekozen volgorde bij de volgende start van Sober of Mocktail.</value>
+    <value>Aangevinkte effecten draaien in de gekozen volgorde bij de volgende start van Sober, Rosemary of Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Shadermap openen</value>

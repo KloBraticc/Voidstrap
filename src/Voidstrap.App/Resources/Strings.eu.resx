@@ -10165,7 +10165,7 @@ RiShade gaitu?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ReShade itzalgailu errealak exekutatzen ditu Sober eta Mocktail-en Vulkan bidez, sakonera Roblox-en errendatze-pausoetatik hartuta.</value>
+    <value>ReShade itzalgailu errealak exekutatzen ditu Sober, Rosemary eta Mocktail-en Vulkan bidez, sakonera Roblox-en errendatze-pausoetatik hartuta.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-en Vulkan errendatze-pausoetara lotzen da eta sakonera-bufferra swapchain irudiekin batera hartzen du, beraz sakonera-efektuek Roblox-en itzalgailuak ukitu gabe funtzionatzen dute.</value>
@@ -10183,7 +10183,7 @@ RiShade gaitu?</value>
     <value>Efektuak</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Markatutako efektuak aukeratutako ordenan exekutatzen dira Sober edo Mocktail hurrengoan abiaraztean.</value>
+    <value>Markatutako efektuak aukeratutako ordenan exekutatzen dira Sober, Rosemary edo Mocktail hurrengoan abiaraztean.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Ireki itzalgailuen karpeta</value>

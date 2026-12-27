@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Voidstrap.Integrations.RiShade
 {
-    // ReShade for Sober and Mocktail. Effects run through Voidstrap's ReShade
+    // ReShade for Sober, Rosemary and Mocktail. Effects run through Voidstrap's ReShade
     // Vulkan layer (native/reshade_overlay), which hooks Roblox's render passes,
     // captures the depth buffer next to the swapchain images and draws the
     // in-game ReShade menu, so depth aware effects work without changing any
@@ -120,7 +120,10 @@ namespace Voidstrap.Integrations.RiShade
 
         public static bool RuntimeSupported =>
             Voidstrap.Utility.Platform.UsesLinuxHost
-            && Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime is Voidstrap.Utility.LinuxRuntimeChoice.Sober or Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
+            && (
+                Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime is Voidstrap.Utility.LinuxRuntimeChoice.Sober or Voidstrap.Utility.LinuxRuntimeChoice.Mocktail
+                || (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary && !Voidstrap.Utility.Platform.IsFreeBSD)
+            );
 
         public static bool BlockedByRiShade =>
             App.Settings.Prop.RiShadeEnabled && LinuxRiShadeShaders.RuntimeSupported;

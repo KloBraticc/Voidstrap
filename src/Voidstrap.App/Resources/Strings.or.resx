@@ -10166,7 +10166,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>{0}ଘ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ଓ Mocktail ରେ Vulkan ମାଧ୍ୟମରେ ପ୍ରକୃତ ReShade ଶେଡର ଚଲାଏ, Roblox ର ରେଣ୍ଡର ପାସରୁ ଗଭୀରତା ନେଇ।</value>
+    <value>Sober, Rosemary ଓ Mocktail ରେ Vulkan ମାଧ୍ୟମରେ ପ୍ରକୃତ ReShade ଶେଡର ଚଲାଏ, Roblox ର ରେଣ୍ଡର ପାସରୁ ଗଭୀରତା ନେଇ।</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox ର Vulkan ରେଣ୍ଡର ପାସରେ ଯୋଡ଼ି swapchain ଛବି ସହ ଡେପ୍ଥ ବଫର ନିଏ, ତେଣୁ Roblox ଶେଡରକୁ ନଛୁଇଁ ଗଭୀରତା ପ୍ରଭାବ କାମ କରେ।</value>
@@ -10184,7 +10184,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>ପ୍ରଭାବ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ବଛାଯାଇଥିବା ପ୍ରଭାବ Sober କିମ୍ବା Mocktail ପରବର୍ତ୍ତୀ ଥର ଆରମ୍ଭ ହେଲେ ବଛାଯାଇଥିବା କ୍ରମରେ ଚାଲେ।</value>
+    <value>ବଛାଯାଇଥିବା ପ୍ରଭାବ Sober, Rosemary କିମ୍ବା Mocktail ପରବର୍ତ୍ତୀ ଥର ଆରମ୍ଭ ହେଲେ ବଛାଯାଇଥିବା କ୍ରମରେ ଚାଲେ।</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ଶେଡର ଫୋଲ୍ଡର ଖୋଲନ୍ତୁ</value>

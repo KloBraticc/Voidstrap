@@ -10471,7 +10471,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>{0} sa</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ve Mocktail'de Vulkan üzerinden gerçek ReShade gölgelendiricilerini çalıştırır, derinliği Roblox'un render geçişlerinden alır.</value>
+    <value>Sober, Rosemary ve Mocktail'de Vulkan üzerinden gerçek ReShade gölgelendiricilerini çalıştırır, derinliği Roblox'un render geçişlerinden alır.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade, Roblox'un Vulkan render geçişlerine bağlanır ve derinlik arabelleğini swapchain görüntüleriyle birlikte alır; böylece derinlik efektleri Roblox'un gölgelendiricilerine dokunmadan çalışır.</value>
@@ -10489,7 +10489,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>Efektler</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>İşaretli efektler, Sober veya Mocktail bir sonraki açıldığında seçilme sırasıyla çalışır.</value>
+    <value>İşaretli efektler, Sober, Rosemary veya Mocktail bir sonraki açıldığında seçilme sırasıyla çalışır.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Gölgelendirici klasörünü aç</value>

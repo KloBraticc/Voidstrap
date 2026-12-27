@@ -10161,7 +10161,7 @@ Bulela RiShade?</value>
     <value>{0}h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>E tsamaisa li-shader tsa 'nete tsa ReShade ho Sober le Mocktail ka Vulkan, ka botebo bo tsoang mehatong ea ho taka ea Roblox.</value>
+    <value>E tsamaisa li-shader tsa 'nete tsa ReShade ho Sober, Rosemary le Mocktail ka Vulkan, ka botebo bo tsoang mehatong ea ho taka ea Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade e ikopanya le mehato ea ho taka ea Vulkan ea Roblox 'me e nka buffer ea botebo hammoho le litšoantšo tsa swapchain, kahoo litlamorao tsa botebo li sebetsa ntle le ho ama li-shader tsa Roblox.</value>
@@ -10179,7 +10179,7 @@ Bulela RiShade?</value>
     <value>Litlamorao</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Litlamorao tse khethiloeng li sebetsa ka tatellano eo li khethiloeng ka eona ha Sober kapa Mocktail e qala hape.</value>
+    <value>Litlamorao tse khethiloeng li sebetsa ka tatellano eo li khethiloeng ka eona ha Sober, Rosemary kapa Mocktail e qala hape.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Bula foldara ea li-shader</value>

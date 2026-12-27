@@ -10166,7 +10166,7 @@ RiShade aktivéieren?</value>
     <value>{0} St</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Féiert richteg ReShade-Shader a Sober a Mocktail iwwer Vulkan aus, mat Déift aus de Renderduerchgäng vu Roblox.</value>
+    <value>Féiert richteg ReShade-Shader a Sober, Rosemary a Mocktail iwwer Vulkan aus, mat Déift aus de Renderduerchgäng vu Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hänkt sech an d'Vulkan-Renderduerchgäng vu Roblox a gräift den Déiftebuffer zesumme mat de Swapchain-Biller of, sou datt Déifteffekter funktionéieren ouni d'Roblox-Shader ze beréieren.</value>
@@ -10184,7 +10184,7 @@ RiShade aktivéieren?</value>
     <value>Effekter</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ugekräizt Effekter lafen an der gewielter Reiefolleg um nächste Start vu Sober oder Mocktail.</value>
+    <value>Ugekräizt Effekter lafen an der gewielter Reiefolleg um nächste Start vu Sober, Rosemary oder Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Shader-Dossier opmaachen</value>

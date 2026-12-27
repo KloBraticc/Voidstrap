@@ -10471,7 +10471,7 @@ Bật RiShade?</value>
     <value>{0} giờ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Chạy shader ReShade thật trong Sober và Mocktail qua Vulkan, với độ sâu lấy từ các render pass của Roblox.</value>
+    <value>Chạy shader ReShade thật trong Sober, Rosemary và Mocktail qua Vulkan, với độ sâu lấy từ các render pass của Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade móc vào các render pass Vulkan của Roblox và lấy bộ đệm độ sâu cùng ảnh swapchain, nên hiệu ứng độ sâu hoạt động mà không chạm vào shader của Roblox.</value>
@@ -10489,7 +10489,7 @@ Bật RiShade?</value>
     <value>Hiệu ứng</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Các hiệu ứng được chọn chạy theo thứ tự chọn vào lần khởi động Sober hoặc Mocktail tiếp theo.</value>
+    <value>Các hiệu ứng được chọn chạy theo thứ tự chọn vào lần khởi động Sober, Rosemary hoặc Mocktail tiếp theo.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Mở thư mục shader</value>

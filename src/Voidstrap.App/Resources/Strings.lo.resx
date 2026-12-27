@@ -10166,7 +10166,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>{0}ຊມ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ແລ່ນ shader ReShade ແທ້ໃນ Sober ແລະ Mocktail ຜ່ານ Vulkan ໂດຍເອົາຄວາມເລິກຈາກ render pass ຂອງ Roblox.</value>
+    <value>ແລ່ນ shader ReShade ແທ້ໃນ Sober, Rosemary ແລະ Mocktail ຜ່ານ Vulkan ໂດຍເອົາຄວາມເລິກຈາກ render pass ຂອງ Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ເຊື່ອມເຂົ້າກັບ render pass Vulkan ຂອງ Roblox ແລະເອົາ depth buffer ພ້ອມກັບຮູບ swapchain ເຮັດໃຫ້ເອັບເຟັກຄວາມເລິກເຮັດວຽກໂດຍບໍ່ແຕະ shader ຂອງ Roblox.</value>
@@ -10184,7 +10184,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ເອັບເຟັກ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ເອັບເຟັກທີ່ເລືອກຈະແລ່ນຕາມລຳດັບທີ່ເລືອກເມື່ອ Sober ຫຼື Mocktail ເລີ່ມຄັ້ງຕໍ່ໄປ.</value>
+    <value>ເອັບເຟັກທີ່ເລືອກຈະແລ່ນຕາມລຳດັບທີ່ເລືອກເມື່ອ Sober, Rosemary ຫຼື Mocktail ເລີ່ມຄັ້ງຕໍ່ໄປ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ເປີດໂຟນເດີ shader</value>

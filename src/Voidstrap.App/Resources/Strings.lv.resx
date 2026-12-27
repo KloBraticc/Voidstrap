@@ -10166,7 +10166,7 @@ Iespējot RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Palaiž īstus ReShade ēnotājus Sober un Mocktail ar Vulkan, dziļumu ņemot no Roblox renderēšanas posmiem.</value>
+    <value>Palaiž īstus ReShade ēnotājus Sober, Rosemary un Mocktail ar Vulkan, dziļumu ņemot no Roblox renderēšanas posmiem.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade pieslēdzas Roblox Vulkan renderēšanas posmiem un paņem dziļuma buferi kopā ar swapchain attēliem, tāpēc dziļuma efekti darbojas, nemainot Roblox ēnotājus.</value>
@@ -10184,7 +10184,7 @@ Iespējot RiShade?</value>
     <value>Efekti</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Atzīmētie efekti darbojas izvēles secībā nākamajā Sober vai Mocktail palaišanā.</value>
+    <value>Atzīmētie efekti darbojas izvēles secībā nākamajā Sober, Rosemary vai Mocktail palaišanā.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Atvērt ēnotāju mapi</value>

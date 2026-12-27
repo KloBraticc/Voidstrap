@@ -10161,7 +10161,7 @@ Washa RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Huendesha shader halisi za ReShade katika Sober na Mocktail kupitia Vulkan, kwa kina kutoka kwa hatua za uchoraji za Roblox.</value>
+    <value>Huendesha shader halisi za ReShade katika Sober, Rosemary na Mocktail kupitia Vulkan, kwa kina kutoka kwa hatua za uchoraji za Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hujiunga na hatua za uchoraji za Vulkan za Roblox na huchukua bafa ya kina pamoja na picha za swapchain, hivyo athari za kina hufanya kazi bila kugusa shader za Roblox.</value>
@@ -10179,7 +10179,7 @@ Washa RiShade?</value>
     <value>Athari</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Athari zilizochaguliwa huendeshwa kwa mpangilio zilivyochaguliwa Sober au Mocktail itakapoanza tena.</value>
+    <value>Athari zilizochaguliwa huendeshwa kwa mpangilio zilivyochaguliwa Sober, Rosemary au Mocktail itakapoanza tena.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fungua folda ya shader</value>

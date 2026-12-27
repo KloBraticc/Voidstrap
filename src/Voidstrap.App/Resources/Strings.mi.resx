@@ -10165,7 +10165,7 @@ Whakahohe i a RiShade?</value>
     <value>{0}h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ka whakahaere i ngā atarangi ReShade tūturu i Sober me Mocktail mā Vulkan, me te hōhonu mai i ngā tukanga whakaputa a Roblox.</value>
+    <value>Ka whakahaere i ngā atarangi ReShade tūturu i Sober, Rosemary me Mocktail mā Vulkan, me te hōhonu mai i ngā tukanga whakaputa a Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Ka hono a ReShade ki ngā tukanga whakaputa Vulkan a Roblox, ka tango i te pūrongo hōhonu me ngā atahanga swapchain, nō reira ka mahi ngā pānga hōhonu me te kore e pā ki ngā atarangi a Roblox.</value>
@@ -10183,7 +10183,7 @@ Whakahohe i a RiShade?</value>
     <value>Ngā pānga</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ka rere ngā pānga kua tohua i te raupapa i kōwhiria ai, hei te tīmatanga e whai ake nei o Sober, o Mocktail rānei.</value>
+    <value>Ka rere ngā pānga kua tohua i te raupapa i kōwhiria ai, hei te tīmatanga e whai ake nei o Sober, o Rosemary, o Mocktail rānei.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Whakatuwheratia te kōpaki atarangi</value>

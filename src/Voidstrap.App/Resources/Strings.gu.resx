@@ -10166,7 +10166,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>{0}ક</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober અને Mocktail માં Vulkan દ્વારા સાચા ReShade શેડર્સ ચલાવે છે, Roblox ના રેન્ડર પાસમાંથી ઊંડાઈ લઈને.</value>
+    <value>Sober, Rosemary અને Mocktail માં Vulkan દ્વારા સાચા ReShade શેડર્સ ચલાવે છે, Roblox ના રેન્ડર પાસમાંથી ઊંડાઈ લઈને.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox ના Vulkan રેન્ડર પાસમાં જોડાય છે અને swapchain છબીઓ સાથે ડેપ્થ બફર લે છે, તેથી Roblox ના શેડર્સને સ્પર્શ્યા વિના ઊંડાઈ અસરો કામ કરે છે.</value>
@@ -10184,7 +10184,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>અસરો</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>પસંદ કરેલી અસરો પસંદગીના ક્રમમાં Sober અથવા Mocktail આગલી વાર શરૂ થાય ત્યારે ચાલે છે.</value>
+    <value>પસંદ કરેલી અસરો પસંદગીના ક્રમમાં Sober, Rosemary અથવા Mocktail આગલી વાર શરૂ થાય ત્યારે ચાલે છે.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>શેડર ફોલ્ડર ખોલો</value>

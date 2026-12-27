@@ -10165,7 +10165,7 @@ Aktiveer RiShade?</value>
     <value>{0}u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Voer egte ReShade-skakeerders in Sober en Mocktail deur Vulkan uit, met diepte uit Roblox se weergawegange.</value>
+    <value>Voer egte ReShade-skakeerders in Sober, Rosemary en Mocktail deur Vulkan uit, met diepte uit Roblox se weergawegange.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade haak in Roblox se Vulkan-weergawegange en vang die dieptebuffer saam met die ruilkettingbeelde, sodat diepte-effekte werk sonder om Roblox se skakeerders aan te raak.</value>
@@ -10183,7 +10183,7 @@ Aktiveer RiShade?</value>
     <value>Effekte</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Gemerkte effekte loop in die volgorde waarin hulle gekies is, die volgende keer wat Sober of Mocktail begin.</value>
+    <value>Gemerkte effekte loop in die volgorde waarin hulle gekies is, die volgende keer wat Sober, Rosemary of Mocktail begin.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Maak skakeerdergids oop</value>

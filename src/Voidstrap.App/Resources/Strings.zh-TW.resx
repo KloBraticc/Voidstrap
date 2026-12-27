@@ -10473,7 +10473,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>{0}時</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>透過 Vulkan 在 Sober 與 Mocktail 中執行真正的 ReShade 著色器，並從 Roblox 的算繪階段取得深度。</value>
+    <value>透過 Vulkan 在 Sober、Rosemary 與 Mocktail 中執行真正的 ReShade 著色器，並從 Roblox 的算繪階段取得深度。</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade 掛接 Roblox 的 Vulkan 算繪階段，與交換鏈影像一起取得深度緩衝，因此深度效果無需更動 Roblox 的著色器即可運作。</value>
@@ -10491,7 +10491,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>效果</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>勾選的效果會在 Sober 或 Mocktail 下次啟動時依選擇順序執行。</value>
+    <value>勾選的效果會在 Sober、Rosemary 或 Mocktail 下次啟動時依選擇順序執行。</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>開啟著色器資料夾</value>

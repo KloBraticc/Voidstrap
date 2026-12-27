@@ -10165,7 +10165,7 @@ RiShade ይንቃ?</value>
     <value>{0}ሰ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>እውነተኛ የReShade ሼደሮችን በSober እና Mocktail በVulkan ያሂዳል፣ ጥልቀትን ከRoblox የማሳያ ደረጃዎች ይወስዳል።</value>
+    <value>እውነተኛ የReShade ሼደሮችን በSober፣ በRosemary እና Mocktail በVulkan ያሂዳል፣ ጥልቀትን ከRoblox የማሳያ ደረጃዎች ይወስዳል።</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ወደ Roblox የVulkan ማሳያ ደረጃዎች ይገባና የጥልቀት ቋትን ከswapchain ምስሎች ጋር ይወስዳል፣ ስለዚህ የጥልቀት ውጤቶች የRoblox ሼደሮችን ሳይነኩ ይሰራሉ።</value>
@@ -10183,7 +10183,7 @@ RiShade ይንቃ?</value>
     <value>ውጤቶች</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>የተመረጡ ውጤቶች በተመረጡበት ቅደም ተከተል Sober ወይም Mocktail በሚቀጥለው ሲጀምር ይሰራሉ።</value>
+    <value>የተመረጡ ውጤቶች በተመረጡበት ቅደም ተከተል Sober፣ Rosemary ወይም Mocktail በሚቀጥለው ሲጀምር ይሰራሉ።</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>የሼደር አቃፊን ክፈት</value>

@@ -10166,7 +10166,7 @@ Uptime: {1}
     <value>{0} სთ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>უშვებს ნამდვილ ReShade შეიდერებს Sober-სა და Mocktail-ში Vulkan-ით, სიღრმით Roblox-ის რენდერის გავლებიდან.</value>
+    <value>უშვებს ნამდვილ ReShade შეიდერებს Sober-სა, Rosemary-სა და Mocktail-ში Vulkan-ით, სიღრმით Roblox-ის რენდერის გავლებიდან.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade უერთდება Roblox-ის Vulkan რენდერის გავლებს და იღებს სიღრმის ბუფერს swapchain სურათებთან ერთად, ასე რომ სიღრმის ეფექტები მუშაობს Roblox-ის შეიდერების შეცვლის გარეშე.</value>
@@ -10184,7 +10184,7 @@ Uptime: {1}
     <value>ეფექტები</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>მონიშნული ეფექტები მუშაობს არჩევის თანმიმდევრობით Sober-ის ან Mocktail-ის შემდეგ გაშვებაზე.</value>
+    <value>მონიშნული ეფექტები მუშაობს არჩევის თანმიმდევრობით Sober-ის, Rosemary-ის ან Mocktail-ის შემდეგ გაშვებაზე.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>შეიდერების საქაღალდის გახსნა</value>

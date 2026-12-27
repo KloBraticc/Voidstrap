@@ -10167,7 +10167,7 @@ RiShade фаъол карда шавад?</value>
     <value>{0} с</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Дар Sober ва Mocktail тавассути Vulkan шейдерҳои ҳақиқии ReShade-ро иҷро мекунад ва амиқиро аз гузаришҳои рендери Roblox мегирад.</value>
+    <value>Дар Sober, Rosemary ва Mocktail тавассути Vulkan шейдерҳои ҳақиқии ReShade-ро иҷро мекунад ва амиқиро аз гузаришҳои рендери Roblox мегирад.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ба гузаришҳои рендери Vulkan-и Roblox пайваст шуда, буфери амиқиро бо тасвирҳои swapchain мегирад, бинобар ин эффектҳои амиқӣ бе дахл ба шейдерҳои Roblox кор мекунанд.</value>
@@ -10185,7 +10185,7 @@ RiShade фаъол карда шавад?</value>
     <value>Эффектҳо</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Эффектҳои қайдшуда дар оғози навбатии Sober ё Mocktail бо тартиби интихоб кор мекунанд.</value>
+    <value>Эффектҳои қайдшуда дар оғози навбатии Sober, Rosemary ё Mocktail бо тартиби интихоб кор мекунанд.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Кушодани ҷузвдони шейдерҳо</value>

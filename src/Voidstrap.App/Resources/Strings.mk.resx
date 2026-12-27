@@ -10166,7 +10166,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>{0} ч</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Извршува вистински ReShade шејдери во Sober и Mocktail преку Vulkan, со длабочина од рендер поминувањата на Roblox.</value>
+    <value>Извршува вистински ReShade шејдери во Sober, Rosemary и Mocktail преку Vulkan, со длабочина од рендер поминувањата на Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade се закачува на Vulkan рендер поминувањата на Roblox и го зема баферот за длабочина заедно со swapchain сликите, па ефектите на длабочина работат без менување на шејдерите на Roblox.</value>
@@ -10184,7 +10184,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Ефекти</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Означените ефекти работат по редоследот на избор при следното стартување на Sober или Mocktail.</value>
+    <value>Означените ефекти работат по редоследот на избор при следното стартување на Sober, Rosemary или Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Отвори папка со шејдери</value>

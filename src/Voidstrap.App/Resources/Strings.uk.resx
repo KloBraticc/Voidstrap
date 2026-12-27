@@ -10471,7 +10471,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>{0} год</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Запускає справжні шейдери ReShade у Sober і Mocktail через Vulkan, беручи глибину з проходів рендерингу Roblox.</value>
+    <value>Запускає справжні шейдери ReShade у Sober, Rosemary і Mocktail через Vulkan, беручи глибину з проходів рендерингу Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade підключається до проходів рендерингу Vulkan у Roblox і бере буфер глибини разом із зображеннями swapchain, тож ефекти глибини працюють без змін у шейдерах Roblox.</value>
@@ -10489,7 +10489,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Ефекти</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Позначені ефекти працюють у порядку вибору під час наступного запуску Sober або Mocktail.</value>
+    <value>Позначені ефекти працюють у порядку вибору під час наступного запуску Sober, Rosemary або Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Відкрити теку шейдерів</value>

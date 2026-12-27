@@ -10166,7 +10166,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>{0} ժ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Գործարկում է իրական ReShade շեյդերներ Sober-ում և Mocktail-ում Vulkan-ի միջոցով՝ խորությունը վերցնելով Roblox-ի ռենդերի անցումներից։</value>
+    <value>Գործարկում է իրական ReShade շեյդերներ Sober-ում, Rosemary-ում և Mocktail-ում Vulkan-ի միջոցով՝ խորությունը վերցնելով Roblox-ի ռենդերի անցումներից։</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade-ը միանում է Roblox-ի Vulkan ռենդերի անցումներին և վերցնում խորության բուֆերը swapchain պատկերների հետ, այնպես որ խորության էֆեկտներն աշխատում են առանց Roblox-ի շեյդերները փոխելու։</value>
@@ -10184,7 +10184,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Էֆեկտներ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Նշված էֆեկտներն աշխատում են ընտրության հերթականությամբ Sober-ի կամ Mocktail-ի հաջորդ գործարկման ժամանակ։</value>
+    <value>Նշված էֆեկտներն աշխատում են ընտրության հերթականությամբ Sober-ի, Rosemary-ի կամ Mocktail-ի հաջորդ գործարկման ժամանակ։</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Բացել շեյդերների թղթապանակը</value>

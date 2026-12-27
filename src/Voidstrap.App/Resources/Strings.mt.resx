@@ -10166,7 +10166,7 @@ Tixgħel RiShade?</value>
     <value>{0} s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Iħaddem shaders veri ta' ReShade f'Sober u Mocktail permezz ta' Vulkan, bil-fond mill-passaġġi tar-rendering ta' Roblox.</value>
+    <value>Iħaddem shaders veri ta' ReShade f'Sober, Rosemary u Mocktail permezz ta' Vulkan, bil-fond mill-passaġġi tar-rendering ta' Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade jaqbad mal-passaġġi tar-rendering Vulkan ta' Roblox u jieħu l-buffer tal-fond flimkien mal-immaġni tas-swapchain, għalhekk l-effetti tal-fond jaħdmu mingħajr ma jmissu x-shaders ta' Roblox.</value>
@@ -10184,7 +10184,7 @@ Tixgħel RiShade?</value>
     <value>Effetti</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>L-effetti mmarkati jaħdmu fl-ordni li ntgħażlu d-darba li jmiss li jibda Sober jew Mocktail.</value>
+    <value>L-effetti mmarkati jaħdmu fl-ordni li ntgħażlu d-darba li jmiss li jibda Sober, Rosemary jew Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Iftaħ il-folder tax-shaders</value>

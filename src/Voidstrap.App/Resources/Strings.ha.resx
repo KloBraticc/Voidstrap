@@ -10160,7 +10160,7 @@ A kunna RiShade?</value>
     <value>{0}a</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Yana gudanar da ainihin shaders na ReShade a Sober da Mocktail ta Vulkan, da zurfi daga matakan zana Roblox.</value>
+    <value>Yana gudanar da ainihin shaders na ReShade a Sober, Rosemary da Mocktail ta Vulkan, da zurfi daga matakan zana Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade yana haɗuwa da matakan zana Vulkan na Roblox kuma yana ɗaukar ma'ajiyar zurfi tare da hotunan swapchain, don haka tasirin zurfi yana aiki ba tare da taɓa shaders na Roblox ba.</value>
@@ -10178,7 +10178,7 @@ A kunna RiShade?</value>
     <value>Tasiri</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Tasirin da aka zaɓa suna aiki a tsarin da aka zaɓe su idan Sober ko Mocktail ya sake farawa.</value>
+    <value>Tasirin da aka zaɓa suna aiki a tsarin da aka zaɓe su idan Sober, Rosemary ko Mocktail ya sake farawa.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buɗe babban fayil na shaders</value>

@@ -1498,11 +1498,16 @@ public static class LaunchHandler
         cancellation.ThrowIfCancellationRequested();
         SetPortableLaunchStatus(Strings.Bootstrapper_Status_Starting);
         Dictionary<string, string> environment = new(Voidstrap.Utility.LinuxRuntimeChoice.RosemaryEnvironment(), StringComparer.Ordinal);
+        if (player)
+            await AddRosemaryReShadeAsync(environment, cancellation);
         IReadOnlyDictionary<string, string>? overlay = player ? Voidstrap.Integrations.Overlays.LinuxGameOverlay.PrepareLaunch() : null;
         if (overlay != null)
         {
+            string? effectLayers = environment.GetValueOrDefault("VK_ADD_LAYER_PATH");
             foreach ((string name, string value) in overlay)
                 environment[name] = value;
+            if (!string.IsNullOrEmpty(effectLayers))
+                environment["VK_ADD_LAYER_PATH"] += Path.PathSeparator + effectLayers;
         }
         bool residentStarted = false;
         try
@@ -2413,19 +2418,66 @@ public static class LaunchHandler
         }
     }
 
+    private static async Task EnsureReShadeShadersAsync(CancellationToken cancellation)
+    {
+        if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply
+            || (Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled && Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked))
+            return;
+        if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
+            SetPortableLaunchStatus(Strings.Ui_ReShade_Linux_Downloading);
+        await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync(cancellationToken: cancellation);
+    }
+
+    private static async Task AddRosemaryReShadeAsync(Dictionary<string, string> environment, CancellationToken cancellation)
+    {
+        const string LOG_IDENT = "LaunchHandler::AddRosemaryReShade";
+        if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply)
+            return;
+        try
+        {
+            await EnsureReShadeShadersAsync(cancellation);
+            SetPortableLaunchStatus(Strings.Bootstrapper_Status_Starting);
+            Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
+            if (!options.WantsOverlay)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "ReShade is on but its Vulkan layer is not available, launching without it");
+                return;
+            }
+            Voidstrap.Platform.OperationResult written = Voidstrap.Platform.Linux.LinuxEffectLayers.WriteConfiguration(options);
+            if (!written.Succeeded)
+            {
+                App.Logger.WriteLine(LOG_IDENT, written.Failure?.Message ?? "The effect configuration could not be written");
+                return;
+            }
+            foreach ((string name, string value) in Voidstrap.Platform.Linux.LinuxEffectLayers.BuildNativeLaunchEnvironment(options))
+            {
+                if (name != "SDL_VIDEODRIVER")
+                    environment[name] = value;
+                else if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY")))
+                    environment["SDL_VIDEO_DRIVER"] = value;
+            }
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                "ReShade effects: " + (options.ReShadeEffects?.Count ?? 0) + ", depth capture " + (options.DepthCapture ? "on" : "off")
+            );
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "ReShade could not be prepared: " + ex.Message);
+        }
+    }
+
     private static async Task PrepareLinuxEffectLayersAsync(bool forMocktail = false, bool flatpak = true, CancellationToken cancellation = default)
     {
         string? flatpakAppId = forMocktail && flatpak ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId : null;
         try
         {
             Voidstrap.Platform.Linux.LinuxEffectLayers.RefreshState();
-            if (Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply
-                && (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled || !Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked))
-            {
-                if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
-                    SetPortableLaunchStatus(Strings.Ui_ReShade_Linux_Downloading);
-                await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync(cancellationToken: cancellation);
-            }
+            await EnsureReShadeShadersAsync(cancellation);
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
             if (App.Settings.Prop.LinuxReShadeEnabled)
                 App.Logger.WriteLine(

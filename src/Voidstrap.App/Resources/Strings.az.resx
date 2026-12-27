@@ -10167,7 +10167,7 @@ RiShade aktiv edilsin?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober və Mocktail-də Vulkan vasitəsilə əsl ReShade şeyderlərini işlədir, dərinliyi Roblox-un render keçidlərindən götürür.</value>
+    <value>Sober, Rosemary və Mocktail-də Vulkan vasitəsilə əsl ReShade şeyderlərini işlədir, dərinliyi Roblox-un render keçidlərindən götürür.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-un Vulkan render keçidlərinə qoşulur və dərinlik buferini swapchain şəkilləri ilə birlikdə götürür, beləliklə dərinlik effektləri Roblox şeyderlərinə toxunmadan işləyir.</value>
@@ -10185,7 +10185,7 @@ RiShade aktiv edilsin?</value>
     <value>Effektlər</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Seçilmiş effektlər seçildiyi ardıcıllıqla Sober və ya Mocktail növbəti dəfə başlayanda işləyir.</value>
+    <value>Seçilmiş effektlər seçildiyi ardıcıllıqla Sober, Rosemary və ya Mocktail növbəti dəfə başlayanda işləyir.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Şeyder qovluğunu aç</value>

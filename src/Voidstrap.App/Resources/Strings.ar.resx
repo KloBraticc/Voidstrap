@@ -10471,7 +10471,7 @@
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>يشغّل مظللات ReShade الحقيقية في Sober وMocktail عبر Vulkan، مع التقاط العمق من مراحل عرض Roblox.</value>
+    <value>يشغّل مظللات ReShade الحقيقية في Sober وRosemary وMocktail عبر Vulkan، مع التقاط العمق من مراحل عرض Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>يرتبط ReShade بمراحل عرض Vulkan في Roblox ويلتقط مخزن العمق مع صور سلسلة التبديل، فتعمل تأثيرات العمق دون المساس بمظللات Roblox.</value>
@@ -10489,7 +10489,7 @@
     <value>التأثيرات</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>تعمل التأثيرات المحددة بترتيب اختيارها عند تشغيل Sober أو Mocktail التالي.</value>
+    <value>تعمل التأثيرات المحددة بترتيب اختيارها عند تشغيل Sober أو Rosemary أو Mocktail التالي.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>فتح مجلد المظللات</value>

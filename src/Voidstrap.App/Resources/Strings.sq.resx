@@ -10166,7 +10166,7 @@ Të aktivizohet RiShade?</value>
     <value>{0} o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ekzekuton shadera të vërtetë ReShade në Sober dhe Mocktail përmes Vulkan, me thellësi nga kalimet e renderimit të Roblox.</value>
+    <value>Ekzekuton shadera të vërtetë ReShade në Sober, Rosemary dhe Mocktail përmes Vulkan, me thellësi nga kalimet e renderimit të Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade lidhet me kalimet e renderimit Vulkan të Roblox dhe merr buferin e thellësisë bashkë me imazhet e swapchain, kështu efektet e thellësisë punojnë pa prekur shaderat e Roblox.</value>
@@ -10184,7 +10184,7 @@ Të aktivizohet RiShade?</value>
     <value>Efektet</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Efektet e shënuara ekzekutohen sipas radhës së zgjedhjes në nisjen e ardhshme të Sober ose Mocktail.</value>
+    <value>Efektet e shënuara ekzekutohen sipas radhës së zgjedhjes në nisjen e ardhshme të Sober, Rosemary ose Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Hap dosjen e shaderave</value>

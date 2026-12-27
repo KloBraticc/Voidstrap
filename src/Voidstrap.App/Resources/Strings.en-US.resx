@@ -10477,7 +10477,7 @@ Enable RiShade?</value>
     <value>{0}h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Runs real ReShade shaders in Sober and Mocktail through Vulkan, with depth captured from Roblox's render passes.</value>
+    <value>Runs real ReShade shaders in Sober, Rosemary and Mocktail through Vulkan, with depth captured from Roblox's render passes.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hooks into Roblox's Vulkan render passes and grabs the depth buffer alongside the swapchain images, so depth aware ReShade effects run without touching Roblox's own shaders.</value>
@@ -10495,7 +10495,7 @@ Enable RiShade?</value>
     <value>Effects</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Checked effects run in the order they were picked, the next time Sober or Mocktail starts.</value>
+    <value>Checked effects run in the order they were picked, the next time Sober, Rosemary or Mocktail starts.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Open shaders folder</value>

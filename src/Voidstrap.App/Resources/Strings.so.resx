@@ -10162,7 +10162,7 @@ Ma la shidaa RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Wuxuu ku shaqeeyaa shaders-ka dhabta ah ee ReShade gudaha Sober iyo Mocktail iyadoo loo marayo Vulkan, isagoo qoto-dheerida ka qaadaya marxaladaha sawir-samaynta Roblox.</value>
+    <value>Wuxuu ku shaqeeyaa shaders-ka dhabta ah ee ReShade gudaha Sober, Rosemary iyo Mocktail iyadoo loo marayo Vulkan, isagoo qoto-dheerida ka qaadaya marxaladaha sawir-samaynta Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade wuxuu ku xirmaa marxaladaha sawir-samaynta Vulkan ee Roblox oo wuxuu qaataa kaydka qoto-dheerida iyo sawirada swapchain, sidaas darteed saamaynta qoto-dheerida waxay shaqeysaa iyadoon la taaban shaders-ka Roblox.</value>
@@ -10180,7 +10180,7 @@ Ma la shidaa RiShade?</value>
     <value>Saamaynta</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Saamaynta la calaamadeeyay waxay u shaqeeyaan sida loo doortay marka xigta ee Sober ama Mocktail bilaabmo.</value>
+    <value>Saamaynta la calaamadeeyay waxay u shaqeeyaan sida loo doortay marka xigta ee Sober, Rosemary ama Mocktail bilaabmo.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fur galka shaders-ka</value>

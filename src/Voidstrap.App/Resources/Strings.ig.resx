@@ -10160,7 +10160,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>{0}e</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Na-agba ezigbo ihe nkwụnye ReShade na Sober na Mocktail site na Vulkan, ya na omimi sitere na usoro nsere Roblox.</value>
+    <value>Na-agba ezigbo ihe nkwụnye ReShade na Sober, Rosemary na Mocktail site na Vulkan, ya na omimi sitere na usoro nsere Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade na-ejikọ na usoro nsere Vulkan nke Roblox ma were ebe nchekwa omimi ya na onyonyo swapchain, ka mmetụta omimi rụọ ọrụ na-emetụghị ihe nkwụnye Roblox.</value>
@@ -10178,7 +10178,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>Mmetụta</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mmetụta akara na-agba n'usoro a họọrọ ha mgbe Sober ma ọ bụ Mocktail malitere ọzọ.</value>
+    <value>Mmetụta akara na-agba n'usoro a họọrọ ha mgbe Sober, Rosemary ma ọ bụ Mocktail malitere ọzọ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Mepee nchekwa ihe nkwụnye</value>

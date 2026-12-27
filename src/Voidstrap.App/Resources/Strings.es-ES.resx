@@ -10471,7 +10471,7 @@ Ejemplo:
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ejecuta sombreadores reales de ReShade en Sober y Mocktail mediante Vulkan, con la profundidad de los pases de renderizado de Roblox.</value>
+    <value>Ejecuta sombreadores reales de ReShade en Sober, Rosemary y Mocktail mediante Vulkan, con la profundidad de los pases de renderizado de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se engancha a los pases de renderizado Vulkan de Roblox y toma el búfer de profundidad junto a las imágenes de la swapchain, así los efectos de profundidad funcionan sin tocar los sombreadores de Roblox.</value>
@@ -10489,7 +10489,7 @@ Ejemplo:
     <value>Efectos</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Los efectos marcados se ejecutan en el orden elegido la próxima vez que se inicie Sober o Mocktail.</value>
+    <value>Los efectos marcados se ejecutan en el orden elegido la próxima vez que se inicie Sober, Rosemary o Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Abrir carpeta de sombreadores</value>

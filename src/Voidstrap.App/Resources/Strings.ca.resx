@@ -10165,7 +10165,7 @@ Vols activar RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Executa ombrejadors reals de ReShade a Sober i Mocktail amb Vulkan, amb la profunditat dels passos de renderitzat de Roblox.</value>
+    <value>Executa ombrejadors reals de ReShade a Sober, Rosemary i Mocktail amb Vulkan, amb la profunditat dels passos de renderitzat de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade s'enganxa als passos de renderitzat Vulkan de Roblox i agafa el buffer de profunditat amb les imatges de la swapchain, així els efectes de profunditat funcionen sense tocar els ombrejadors de Roblox.</value>
@@ -10183,7 +10183,7 @@ Vols activar RiShade?</value>
     <value>Efectes</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Els efectes marcats s'executen en l'ordre triat el proper cop que s'iniciï Sober o Mocktail.</value>
+    <value>Els efectes marcats s'executen en l'ordre triat el proper cop que s'iniciï Sober, Rosemary o Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Obre la carpeta d'ombrejadors</value>

@@ -10165,7 +10165,7 @@ RiShade açylsynmy?</value>
     <value>{0} sag</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober we Mocktail-de Vulkan arkaly hakyky ReShade şeýderlerini işledýär, çuňlugy Roblox-yň render geçişlerinden alýar.</value>
+    <value>Sober, Rosemary we Mocktail-de Vulkan arkaly hakyky ReShade şeýderlerini işledýär, çuňlugy Roblox-yň render geçişlerinden alýar.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-yň Vulkan render geçişlerine birigýär we çuňluk buferini swapchain suratlary bilen bile alýar, şonuň üçin çuňluk effektleri Roblox şeýderlerine degmezden işleýär.</value>
@@ -10183,7 +10183,7 @@ RiShade açylsynmy?</value>
     <value>Effektler</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Bellenen effektler Sober ýa-da Mocktail indiki gezek başlananda saýlanan tertipde işleýär.</value>
+    <value>Bellenen effektler Sober, Rosemary ýa-da Mocktail indiki gezek başlananda saýlanan tertipde işleýär.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Şeýder bukjasyny aç</value>

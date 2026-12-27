@@ -10472,7 +10472,7 @@ Pavyzdys:
     <value>{0} val</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Paleidžia tikrus ReShade šešėliuoklius Sober ir Mocktail per Vulkan, gylį imdamas iš Roblox atvaizdavimo etapų.</value>
+    <value>Paleidžia tikrus ReShade šešėliuoklius Sober, Rosemary ir Mocktail per Vulkan, gylį imdamas iš Roblox atvaizdavimo etapų.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade prisijungia prie Roblox Vulkan atvaizdavimo etapų ir paima gylio buferį kartu su swapchain vaizdais, todėl gylio efektai veikia nekeičiant Roblox šešėliuoklių.</value>
@@ -10490,7 +10490,7 @@ Pavyzdys:
     <value>Efektai</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Pažymėti efektai veikia pasirinkimo tvarka kitą kartą paleidus Sober arba Mocktail.</value>
+    <value>Pažymėti efektai veikia pasirinkimo tvarka kitą kartą paleidus Sober, Rosemary arba Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Atidaryti šešėliuoklių aplanką</value>

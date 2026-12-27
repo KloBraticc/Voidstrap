@@ -10160,7 +10160,7 @@ Alefa ve ny RiShade?</value>
     <value>{0}o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Mampandeha shader ReShade tena izy ao amin'ny Sober sy Mocktail amin'ny Vulkan, miaraka amin'ny halalina avy amin'ny dingana fanaovana sary an'ny Roblox.</value>
+    <value>Mampandeha shader ReShade tena izy ao amin'ny Sober, Rosemary sy Mocktail amin'ny Vulkan, miaraka amin'ny halalina avy amin'ny dingana fanaovana sary an'ny Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Mifandray amin'ny dingana fanaovana sary Vulkan an'ny Roblox ny ReShade ary maka ny tahiry halalina miaraka amin'ny sary swapchain, ka mandeha ny vokatry ny halalina tsy mikitika ny shader an'ny Roblox.</value>
@@ -10178,7 +10178,7 @@ Alefa ve ny RiShade?</value>
     <value>Vokatra</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mandeha araka ny filaharana nifidianana azy ny vokatra voamarika amin'ny fanombohana manaraka ny Sober na Mocktail.</value>
+    <value>Mandeha araka ny filaharana nifidianana azy ny vokatra voamarika amin'ny fanombohana manaraka ny Sober, Rosemary na Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Sokafy ny lahatahiry shader</value>

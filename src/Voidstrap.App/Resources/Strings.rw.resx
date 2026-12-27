@@ -10166,7 +10166,7 @@ Gufungura RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ikoresha shaders nyazo za ReShade muri Sober na Mocktail binyuze kuri Vulkan, ubujyakuzimu bukurwa mu ntambwe zo gushushanya za Roblox.</value>
+    <value>Ikoresha shaders nyazo za ReShade muri Sober, Rosemary na Mocktail binyuze kuri Vulkan, ubujyakuzimu bukurwa mu ntambwe zo gushushanya za Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade yifatanya n'intambwe zo gushushanya za Vulkan za Roblox ikafata ububiko bw'ubujyakuzimu hamwe n'amashusho ya swapchain, bityo ingaruka z'ubujyakuzimu zigakora nta gukora ku ma shaders ya Roblox.</value>
@@ -10184,7 +10184,7 @@ Gufungura RiShade?</value>
     <value>Ingaruka</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Ingaruka zatoranyijwe zikora uko zatoranyijwe ubutaha Sober cyangwa Mocktail itangiye.</value>
+    <value>Ingaruka zatoranyijwe zikora uko zatoranyijwe ubutaha Sober, Rosemary cyangwa Mocktail itangiye.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fungura ububiko bwa shaders</value>

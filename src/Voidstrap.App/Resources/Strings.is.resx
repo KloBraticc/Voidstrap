@@ -10166,7 +10166,7 @@ Virkja RiShade?</value>
     <value>{0} klst</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir alvöru ReShade-skyggja í Sober og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
+    <value>Keyrir alvöru ReShade-skyggja í Sober, Rosemary og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade tengist Vulkan-birtingarumferðum Roblox og tekur dýptarbiðminnið ásamt swapchain-myndunum, svo dýptaráhrif virka án þess að snerta skyggja Roblox.</value>
@@ -10184,7 +10184,7 @@ Virkja RiShade?</value>
     <value>Áhrif</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valin áhrif keyra í valröð næst þegar Sober eða Mocktail ræsist.</value>
+    <value>Valin áhrif keyra í valröð næst þegar Sober, Rosemary eða Mocktail ræsist.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Opna skyggjamöppu</value>

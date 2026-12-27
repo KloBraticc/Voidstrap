@@ -10471,7 +10471,7 @@ RiShade فعال شود؟</value>
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>سایه‌زن‌های واقعی ReShade را در Sober و Mocktail از طریق Vulkan اجرا می‌کند، با عمق گرفته‌شده از گذرهای رندر Roblox.</value>
+    <value>سایه‌زن‌های واقعی ReShade را در Sober، Rosemary و Mocktail از طریق Vulkan اجرا می‌کند، با عمق گرفته‌شده از گذرهای رندر Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade به گذرهای رندر Vulkan در Roblox متصل می‌شود و بافر عمق را همراه تصاویر swapchain می‌گیرد، تا جلوه‌های عمق بدون تغییر سایه‌زن‌های Roblox کار کنند.</value>
@@ -10489,7 +10489,7 @@ RiShade فعال شود؟</value>
     <value>جلوه‌ها</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>جلوه‌های انتخاب‌شده به ترتیب انتخاب در اجرای بعدی Sober یا Mocktail اجرا می‌شوند.</value>
+    <value>جلوه‌های انتخاب‌شده به ترتیب انتخاب در اجرای بعدی Sober، Rosemary یا Mocktail اجرا می‌شوند.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>باز کردن پوشه سایه‌زن‌ها</value>

@@ -10165,7 +10165,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ۋە Mocktail دا Vulkan ئارقىلىق ھەقىقىي ReShade سايىلىغۇچلىرىنى ئىجرا قىلىدۇ، چوڭقۇرلۇقنى Roblox نىڭ رەسىم سىزىش باسقۇچلىرىدىن ئالىدۇ.</value>
+    <value>Sober، Rosemary ۋە Mocktail دا Vulkan ئارقىلىق ھەقىقىي ReShade سايىلىغۇچلىرىنى ئىجرا قىلىدۇ، چوڭقۇرلۇقنى Roblox نىڭ رەسىم سىزىش باسقۇچلىرىدىن ئالىدۇ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox نىڭ Vulkan رەسىم سىزىش باسقۇچلىرىغا ئۇلىنىپ swapchain رەسىملىرى بىلەن بىللە چوڭقۇرلۇق بۇففېرىنى ئالىدۇ، شۇڭا چوڭقۇرلۇق ئۈنۈملىرى Roblox سايىلىغۇچلىرىغا تەگمەي ئىشلەيدۇ.</value>
@@ -10183,7 +10183,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>ئۈنۈملەر</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>بەلگىلەنگەن ئۈنۈملەر Sober ياكى Mocktail كېيىنكى قېتىم قوزغالغاندا تاللانغان تەرتىپ بويىچە ئىشلەيدۇ.</value>
+    <value>بەلگىلەنگەن ئۈنۈملەر Sober، Rosemary ياكى Mocktail كېيىنكى قېتىم قوزغالغاندا تاللانغان تەرتىپ بويىچە ئىشلەيدۇ.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>سايىلىغۇچ قىسقۇچىنى ئېچىش</value>

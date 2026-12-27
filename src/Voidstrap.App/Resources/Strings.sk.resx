@@ -10166,7 +10166,7 @@ Zapnúť RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Spúšťa skutočné shadery ReShade v Soberi a Mocktaile cez Vulkan s hĺbkou z vykresľovacích prechodov Robloxu.</value>
+    <value>Spúšťa skutočné shadery ReShade v Soberi, Rosemary a Mocktaile cez Vulkan s hĺbkou z vykresľovacích prechodov Robloxu.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade sa napojí na vykresľovacie prechody Vulkan v Robloxe a berie hĺbkový buffer spolu s obrázkami swapchainu, takže hĺbkové efekty fungujú bez zásahu do shaderov Robloxu.</value>
@@ -10184,7 +10184,7 @@ Zapnúť RiShade?</value>
     <value>Efekty</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Zaškrtnuté efekty bežia v poradí výberu pri ďalšom spustení Soberu alebo Mocktailu.</value>
+    <value>Zaškrtnuté efekty bežia v poradí výberu pri ďalšom spustení Soberu, Rosemary alebo Mocktailu.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Otvoriť priečinok shaderov</value>

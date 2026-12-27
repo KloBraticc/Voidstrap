@@ -10472,7 +10472,7 @@ Dayakan RiShade?</value>
     <value>{0}j</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Menjalankan shader ReShade sebenar dalam Sober dan Mocktail melalui Vulkan, dengan kedalaman daripada laluan render Roblox.</value>
+    <value>Menjalankan shader ReShade sebenar dalam Sober, Rosemary dan Mocktail melalui Vulkan, dengan kedalaman daripada laluan render Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade bersambung ke laluan render Vulkan Roblox dan mengambil penimbal kedalaman bersama imej swapchain, jadi kesan kedalaman berfungsi tanpa menyentuh shader Roblox.</value>
@@ -10490,7 +10490,7 @@ Dayakan RiShade?</value>
     <value>Kesan</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Kesan yang ditanda berjalan mengikut susunan dipilih apabila Sober atau Mocktail dimulakan seterusnya.</value>
+    <value>Kesan yang ditanda berjalan mengikut susunan dipilih apabila Sober, Rosemary atau Mocktail dimulakan seterusnya.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buka folder shader</value>

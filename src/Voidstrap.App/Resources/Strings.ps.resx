@@ -10166,7 +10166,7 @@ RiShade فعال شي؟</value>
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>په Sober او Mocktail کې د Vulkan له لارې اصلي ReShade شېډرونه چلوي، ژوروالی د Roblox د رنډر پړاوونو څخه اخلي.</value>
+    <value>په Sober، Rosemary او Mocktail کې د Vulkan له لارې اصلي ReShade شېډرونه چلوي، ژوروالی د Roblox د رنډر پړاوونو څخه اخلي.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade د Roblox د Vulkan رنډر پړاوونو سره نښلي او د swapchain انځورونو سره د ژوروالي بفر اخلي، نو د ژوروالي اغېزې د Roblox شېډرونو ته له لاس وړلو پرته کار کوي.</value>
@@ -10184,7 +10184,7 @@ RiShade فعال شي؟</value>
     <value>اغېزې</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ټاکل شوې اغېزې د Sober یا Mocktail په راتلونکي پیل کې د غوره کولو په ترتیب چلېږي.</value>
+    <value>ټاکل شوې اغېزې د Sober، Rosemary یا Mocktail په راتلونکي پیل کې د غوره کولو په ترتیب چلېږي.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>د شېډر فولډر پرانیزئ</value>

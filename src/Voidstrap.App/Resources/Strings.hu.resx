@@ -10472,7 +10472,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>{0} ó</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Valódi ReShade shadereket futtat a Soberben és a Mocktailben Vulkanon át, a mélységet a Roblox renderelési lépéseiből veszi.</value>
+    <value>Valódi ReShade shadereket futtat a Soberben, a Rosemaryben és a Mocktailben Vulkanon át, a mélységet a Roblox renderelési lépéseiből veszi.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>A ReShade rákapcsolódik a Roblox Vulkan renderelési lépéseire, és a swapchain képek mellett a mélységpuffert is átveszi, így a mélységeffektusok a Roblox shadereinek módosítása nélkül működnek.</value>
@@ -10490,7 +10490,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>Effektusok</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>A bejelölt effektusok a kiválasztás sorrendjében futnak a Sober vagy a Mocktail következő indításakor.</value>
+    <value>A bejelölt effektusok a kiválasztás sorrendjében futnak a Sober, a Rosemary vagy a Mocktail következő indításakor.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Shadermappa megnyitása</value>

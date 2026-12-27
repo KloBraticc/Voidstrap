@@ -10165,7 +10165,7 @@ Vula i-RiShade?</value>
     <value>{0}y</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Iqhuba ii-shader zokwenene ze-ReShade kwi-Sober nakwi-Mocktail nge-Vulkan, ngobunzulu obuthathwe kumanyathelo okuzoba e-Roblox.</value>
+    <value>Iqhuba ii-shader zokwenene ze-ReShade kwi-Sober, kwi-Rosemary nakwi-Mocktail nge-Vulkan, ngobunzulu obuthathwe kumanyathelo okuzoba e-Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>I-ReShade iqhagamshela kumanyathelo okuzoba e-Vulkan e-Roblox kwaye ithathe i-buffer yobunzulu kunye nemifanekiso ye-swapchain, ngoko iziphumo zobunzulu zisebenza ngaphandle kokuchukumisa ii-shader ze-Roblox.</value>
@@ -10183,7 +10183,7 @@ Vula i-RiShade?</value>
     <value>Iziphumo</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Iziphumo ezikhethiweyo zisebenza ngokolandelelwano lokukhetha xa i-Sober okanye i-Mocktail iqala kwakhona.</value>
+    <value>Iziphumo ezikhethiweyo zisebenza ngokolandelelwano lokukhetha xa i-Sober, i-Rosemary okanye i-Mocktail iqala kwakhona.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Vula isiqulathi se-shader</value>
