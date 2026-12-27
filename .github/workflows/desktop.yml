@@ -20,6 +20,9 @@ on:
 permissions:
   contents: read
 
+env:
+  CARGO_NET_RETRY: 10
+
 concurrency:
   group: desktop-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
