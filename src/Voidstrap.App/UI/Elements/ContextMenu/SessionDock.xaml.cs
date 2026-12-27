@@ -118,6 +118,7 @@ public partial class SessionDock : Window
     private long _selfUserId;
     private DispatcherTimer? _robuxTimer;
     private bool _robuxRefreshing;
+    private DateTime _robuxLoadedUtc = DateTime.MinValue;
     private bool _robuxPurchasesLoading;
     private (long UniverseId, long PlaceId) _robuxPurchasesCacheKey;
     private DateTime _robuxPurchasesUtc = DateTime.MinValue;
@@ -1136,6 +1137,8 @@ public partial class SessionDock : Window
         if (_refreshTask is not { IsCompleted: false } && DateTime.UtcNow - _lastRefreshUtc >= RefreshInterval)
             StartRefresh();
         _ = PortableOverlay.RunAsync(this, LoadProfileAsync);
+        if (_robuxTimer != null && DateTime.UtcNow - _robuxLoadedUtc >= _robuxTimer.Interval)
+            _ = RefreshRobuxAsync();
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
         {
             if (panel.IsRequested)
@@ -2328,7 +2331,7 @@ public partial class SessionDock : Window
     {
         try
         {
-            if (!_closed)
+            if (!_closed && _opened)
                 _ = RefreshRobuxAsync();
         }
         catch (Exception ex)
@@ -2347,6 +2350,7 @@ public partial class SessionDock : Window
             long? robux = await RobloxEconomy.GetRobuxAsync(_selfUserId, _lifetimeToken);
             if (_closed || robux is not long value)
                 return;
+            _robuxLoadedUtc = DateTime.UtcNow;
             await Dispatcher.InvokeAsync(() =>
             {
                 try
