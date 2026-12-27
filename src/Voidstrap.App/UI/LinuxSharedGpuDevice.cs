@@ -424,6 +424,7 @@ public static class LinuxSharedGpuDevice
 		System.Windows.Media.ProGPU.ProGpuWpfWindowHost host = AttachRenderGuard(WithOwnImageContext(new(options)));
 		if (Voidstrap.Utility.Platform.UsesLinuxHost)
 		{
+			LinuxWindowErrors.Contain(host);
 			LinuxWindowReveal.Prepare(window, host);
 			LinuxModalWindows.Prepare(window, host);
 			if (window is System.Windows.Window wpf)
