@@ -82,7 +82,7 @@ public class Cleaner
                     string[] array2 = array;
                     foreach (string text in array2)
                     {
-                        if (IsLiveVoidstrapLog(text, livePids))
+                        if (IsLiveVoidstrapLog(text, livePids) || IsSessionMarker(text))
                         {
                             continue;
                         }
@@ -195,6 +195,12 @@ public class Cleaner
             return false;
         }
         return livePids.Value.Contains(processId);
+    }
+
+    // Every session removes its own marker, what is left of a crashed one is reported and removed at the next start
+    private static bool IsSessionMarker(string file)
+    {
+        return string.Equals(Path.GetExtension(file), Voidstrap.Utility.LogDiagnostics.MarkerExtension, StringComparison.Ordinal);
     }
 
     private static HashSet<int> SnapshotProcessIds()

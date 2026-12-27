@@ -12,7 +12,7 @@ internal static class LogDiagnostics
 {
     private const string LOG_IDENT = "App::Diagnostics";
 
-    private const string MarkerExtension = ".running";
+    internal const string MarkerExtension = ".running";
 
     private static string? _markerPath;
 
