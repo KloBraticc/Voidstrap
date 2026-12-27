@@ -5,6 +5,7 @@
 #include "graphics/vulkan/sky_shaders.h"
 #include "graphics/vulkan/vulkan_host_headers.h"
 
+#include <atomic>
 #include <cstdlib>
 #include <chrono>
 #include <cstdio>
@@ -121,6 +122,7 @@ namespace rishade::vulkan {
 namespace {
 
 std::mutex g_dispatch_mutex;
+std::atomic<PFN_vkSetDeviceLoaderData> g_set_loader_data{nullptr};
 HostDispatch g_host{};
 std::unordered_map<void*, PFN_vkGetInstanceProcAddr> g_gipa_by_instance;
 std::unordered_map<void*, PFN_vkDestroyInstance> g_destroy_instance;
@@ -463,9 +465,16 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerCreateDevice(VkPhysicalDevice physicalDevice
     Trace("vkCreateDevice could not resolve the next layer");
     return VK_ERROR_INITIALIZATION_FAILED;
   }
+  PFN_vkSetDeviceLoaderData set_loader_data = nullptr;
+  for (auto* link = reinterpret_cast<const VkLayerDeviceCreateInfo*>(pCreateInfo->pNext); link;
+       link = reinterpret_cast<const VkLayerDeviceCreateInfo*>(link->pNext)) {
+    if (link->sType == VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO && link->function == VK_LOADER_DATA_CALLBACK)
+      set_loader_data = link->u.pfnSetDeviceLoaderData;
+  }
   VkResult res = create(physicalDevice, pCreateInfo, pAllocator, pDevice);
   Trace(res == VK_SUCCESS ? "downstream vkCreateDevice succeeded" : "downstream vkCreateDevice failed");
   if (res != VK_SUCCESS) return res;
+  g_set_loader_data.store(set_loader_data, std::memory_order_release);
 
 #define LOAD_DEV(field, name) g_host.field = reinterpret_cast<decltype(g_host.field)>(gdpa(*pDevice, name))
   LOAD_DEV(GetDeviceProcAddr, "vkGetDeviceProcAddr");
@@ -565,6 +574,13 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerCreateDevice(VkPhysicalDevice physicalDevice
   return res;
 }
 
+}
+
+// The loader never sees the command buffers RiShade makes, so the layers below it could not tell their device.
+VkResult RegisterWithLoader(VkDevice device, VkCommandBuffer commands) {
+  if (const auto set = g_set_loader_data.load(std::memory_order_acquire)) return set(device, commands);
+  *reinterpret_cast<void**>(commands) = *reinterpret_cast<void**>(device);
+  return VK_SUCCESS;
 }
 
 HostDispatch* GetHostDispatch() {

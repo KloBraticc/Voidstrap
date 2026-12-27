@@ -905,6 +905,8 @@ std::string UploadMapsLocked(VkDevice device, VkQueue queue, std::uint32_t famil
   VkCommandBuffer commands = VK_NULL_HANDLE;
   result = RISHADE_VK_HOST(vkAllocateCommandBuffers)(device, &allocate, &commands);
   if (result != VK_SUCCESS || commands == VK_NULL_HANDLE) return failed("no command buffer", result);
+  result = RegisterWithLoader(device, commands);
+  if (result != VK_SUCCESS) return failed("the command buffer was not registered", result);
   VkCommandBufferBeginInfo begin{};
   begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
   begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;

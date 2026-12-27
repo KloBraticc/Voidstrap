@@ -41,6 +41,8 @@ void RememberSkyDevice(VkDevice device, VkPhysicalDevice physical_device,
                        const VkPhysicalDeviceMemoryProperties& memory);
 void ForgetSkyDevice(VkDevice device);
 void ForgetSkyCommands(VkCommandBuffer commands);
+VkResult RegisterWithLoader(VkDevice device, VkCommandBuffer commands);
+
 void SendSkyMaps(VkQueue queue);
 void RememberSkyBuffer(VkBuffer buffer, VkDeviceMemory memory, VkDeviceSize offset);
 void ForgetSkyBuffer(VkBuffer buffer);
