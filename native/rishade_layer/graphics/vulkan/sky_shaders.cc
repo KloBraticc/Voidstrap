@@ -129,6 +129,12 @@ const ShaderData& Data() {
 
 bool Contains(std::string_view text, std::string_view part) { return text.find(part) != std::string_view::npos; }
 
+// Roblox draws the sky of the view without a depth test too. Without one, only the sky of its reflections is written
+// in linear light.
+bool DrawsReflectedSky(std::string_view fragment_shader, bool depth_test) {
+  return !depth_test && Contains(fragment_shader, "Linear");
+}
+
 bool SameAspectRatio(VkExtent2D a, VkExtent2D b) {
   if (a.width == 0 || a.height == 0 || b.width == 0 || b.height == 0) return false;
   const std::uint64_t left = static_cast<std::uint64_t>(a.width) * b.height;
@@ -422,6 +428,7 @@ struct Shaders {
   std::uint32_t map_size = kSkyMapSize;
   std::shared_future<std::shared_ptr<const SkyMaps>> maps;
   std::map<CodeKey, std::string> names;
+  std::unordered_map<std::uint64_t, std::string> meanings;
   std::unordered_map<std::uint64_t, std::string> modules;
   std::unordered_map<std::uint64_t, SetShape> set_layouts;
   std::unordered_map<std::uint64_t, LayoutInfo> layouts;
@@ -2001,7 +2008,7 @@ std::unique_ptr<Replacement> PlanReplacementLocked(Shaders& state, VkDevice devi
   const bool own_sky = (vertex_name == kClassicVertex && OneOf(fragment_name, kClassicFragments)) ||
                        (vertex_name == kAtmosphereVertex && OneOf(fragment_name, kAtmosphereFragments));
   const auto watched = [&]() -> std::unique_ptr<Replacement> {
-    if (!own_sky || !depth_test || !unblended ||
+    if (!own_sky || DrawsReflectedSky(fragment_name, depth_test) || !unblended ||
         !(state.scene_on || state.fog_known || state.light_match.on || state.look.Joined())) {
       return nullptr;
     }
@@ -2095,7 +2102,7 @@ std::unique_ptr<Replacement> PlanReplacementLocked(Shaders& state, VkDevice devi
   replacement->pictures = pictures;
   replacement->picture_stages = picture_stages;
   replacement->scene_values = plan.globals;
-  replacement->main_view = depth_test;
+  replacement->main_view = !DrawsReflectedSky(fragment_name, depth_test);
   replacement->stages.assign(info.pStages, info.pStages + info.stageCount);
   replacement->values[0] = plan.rgbe ? 1 : 0;
   replacement->values[1] = plan.family == SkyFamily::kClassic ? (plan.vertex_colour ? 1 : 0) : (plan.linear ? 1 : 0);
@@ -2557,7 +2564,7 @@ bool PlanSkyPipeline(std::string_view sky, std::string_view vertex_shader, std::
     plan->family = SkyFamily::kClassic;
     plan->vertex = "classic_vertex";
     plan->globals = !Contains(fragment_shader, "Linear");
-    plan->reflection = !depth_test;
+    plan->reflection = DrawsReflectedSky(fragment_shader, depth_test);
     plan->vertex_colour = plan->globals || Contains(fragment_shader, "VColor");
     kind = plan->globals ? "classic_globals" : "classic_plain";
   } else if (vertex_shader == kAtmosphereVertex && OneOf(fragment_shader, kAtmosphereFragments)) {
@@ -2565,7 +2572,8 @@ bool PlanSkyPipeline(std::string_view sky, std::string_view vertex_shader, std::
     plan->vertex = "adv_vertex";
     plan->globals = true;
     plan->params_in_fragment = true;
-    plan->reflection = !depth_test || Contains(fragment_shader, "Env");
+    plan->reflection =
+        DrawsReflectedSky(fragment_shader, depth_test) || (depth_test && Contains(fragment_shader, "Env"));
     plan->linear = Contains(fragment_shader, "Linear");
     kind = "adv";
   } else {
@@ -2755,6 +2763,7 @@ void ConfigureSkyShaders(const SkyOptions& options) {
   state.bind_orders.clear();
   state.sky.clear();
   state.names.clear();
+  state.meanings.clear();
   state.classic_changed.clear();
   state.atmosphere_changed.clear();
   state.start = std::chrono::steady_clock::now();
@@ -2791,9 +2800,13 @@ void ConfigureSkyShaders(const SkyOptions& options) {
         atmosphere_vertex = atmosphere_vertex || entry.name == kAtmosphereVertex;
         auto [name, inserted] = state.names.emplace(key, entry.name);
         if (!inserted) {
-          if (classic || atmosphere) name->second = entry.name;
+          if (classic || atmosphere) {
+            name->second = entry.name;
+            state.meanings[HashShaderMeaning(bytes.data() + entry.offset, entry.size)] = entry.name;
+          }
           continue;
         }
+        state.meanings.emplace(HashShaderMeaning(bytes.data() + entry.offset, entry.size), entry.name);
         if (!classic && !atmosphere) continue;
         std::vector<std::uint32_t> words(entry.size / 4);
         std::memcpy(words.data(), bytes.data() + entry.offset, words.size() * 4);
@@ -3348,13 +3361,19 @@ RISHADE_SYSV VkResult rishade_vk_intercept_vkCreateShaderModule(VkDevice device,
   }
   const vk::CodeKey key{vk::HashShaderCode(pCreateInfo->pCode, pCreateInfo->codeSize),
                         static_cast<std::uint32_t>(pCreateInfo->codeSize)};
+  const std::uint64_t meaning = vk::HashShaderMeaning(pCreateInfo->pCode, pCreateInfo->codeSize);
   vk::Shaders& state = vk::State();
   std::lock_guard<std::mutex> lock(state.mutex);
-  const auto named = state.names.find(key);
-  if (named != state.names.end()) {
-    state.modules[vk::Key(*pShaderModule)] = named->second;
-    if ((state.look.Any() || state.weather != vk::WeatherKind::kNone) && vk::IsLastPassShader(named->second) &&
-        pCreateInfo->codeSize % 4 == 0) {
+  const std::string* name = nullptr;
+  if (const auto named = state.names.find(key); named != state.names.end()) {
+    name = &named->second;
+  } else if (const auto meant = state.meanings.find(meaning); meant != state.meanings.end()) {
+    name = &meant->second;
+  }
+  if (name != nullptr) {
+    state.modules[vk::Key(*pShaderModule)] = *name;
+    if ((state.look.Any() || state.weather != vk::WeatherKind::kNone || state.live_controls) &&
+        vk::IsLastPassShader(*name) && pCreateInfo->codeSize % 4 == 0) {
       state.last_pass_code[vk::Key(*pShaderModule)].assign(pCreateInfo->pCode,
                                                            pCreateInfo->pCode + pCreateInfo->codeSize / 4);
     }
