@@ -80,7 +80,7 @@ fn matches_reference_with_live_appends() {
     let directory = std::env::temp_dir().join(format!("voidlog-test-{}", std::process::id()));
     std::fs::create_dir_all(&directory).unwrap();
     for seed in 1..=40u64 {
-        let mut random = Random(seed * 0x9E37_79B9_7F4A_7C15);
+        let mut random = Random(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15));
         let data = generate(&mut random, 400);
         let path = directory.join(format!("log-{seed}.log"));
         let mut file = std::fs::File::create(&path).unwrap();
