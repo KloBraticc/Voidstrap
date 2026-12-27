@@ -14,7 +14,7 @@ use crate::error::{Code, Coded, Error, Result};
 use crate::media::{fit, limits, Packet, Track};
 use crate::mp4::describe;
 use crate::session::{Config, Hub};
-use encoder::{Candidate, Encoded, Encoder, Format, SECOND};
+use encoder::{Candidate, Encoded, Encoder, Format, RetiredEncoder, SECOND};
 use screen::Screen;
 use std::sync::Arc;
 use std::thread;
@@ -72,7 +72,8 @@ fn prioritize() {
 }
 
 pub fn capture(hub: &Arc<Hub>, config: &Config) -> Result<()> {
-    let _media = Media::start()?;
+    let media = Media::start()?;
+    let retired = encoder::retired_count();
     prioritize();
     let (game, microphone) = (config.sound != 0, config.microphone != 0);
     let (rate, channels, bitrate) = config.audio();
@@ -102,6 +103,9 @@ pub fn capture(hub: &Arc<Hub>, config: &Config) -> Result<()> {
     if let Some(sound) = sound {
         let _ = sound.join();
     }
+    if encoder::retired_count() != retired {
+        std::mem::forget(media);
+    }
     result
 }
 
@@ -118,7 +122,7 @@ fn game_process(window: i64) -> Option<u32> {
 
 fn session(hub: &Hub, config: &Config, choice: &mut usize, worked: &mut bool) -> Result<()> {
     let mut screen = Screen::open(hub.target().window)?;
-    let mut encoder = open(&screen, config, *choice)?;
+    let mut encoder = RetiredEncoder::new(open(&screen, config, *choice)?);
     let Format { size, fps, software, .. } = encoder.format;
     let (rate, channels, bitrate) = config.audio();
     let format = audio::Format { rate, channels, bitrate };

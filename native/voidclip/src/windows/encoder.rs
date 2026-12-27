@@ -10,6 +10,8 @@ use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_NV12;
 use windows::Win32::Media::MediaFoundation::*;
 use windows::Win32::System::Com::CoTaskMemFree;
 use windows::Win32::System::Variant::VARIANT;
+use std::ops::{Deref, DerefMut};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 pub const SECOND: i64 = 10_000_000;
 const KEY_SECONDS: u32 = 1;
@@ -55,6 +57,47 @@ pub struct Encoder {
     governor: Governor,
     _activate: IMFActivate,
     gpu: Gpu,
+}
+
+pub struct RetiredEncoder(Option<Encoder>);
+
+static RETIRED: AtomicUsize = AtomicUsize::new(0);
+
+pub fn retired_count() -> usize {
+    RETIRED.load(Ordering::Relaxed)
+}
+
+impl RetiredEncoder {
+    pub fn new(encoder: Encoder) -> Self {
+        RetiredEncoder(Some(encoder))
+    }
+}
+
+impl Deref for RetiredEncoder {
+    type Target = Encoder;
+
+    fn deref(&self) -> &Self::Target {
+        self.0.as_ref().unwrap()
+    }
+}
+
+impl DerefMut for RetiredEncoder {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        self.0.as_mut().unwrap()
+    }
+}
+
+impl Drop for RetiredEncoder {
+    fn drop(&mut self) {
+        if let Some(encoder) = self.0.take() {
+            if encoder.format.software {
+                drop(encoder);
+            } else {
+                RETIRED.fetch_add(1, Ordering::Relaxed);
+                std::mem::forget(encoder);
+            }
+        }
+    }
 }
 
 struct Governor {
