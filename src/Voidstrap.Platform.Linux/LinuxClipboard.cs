@@ -31,6 +31,9 @@ public static class LinuxClipboard
 		"xsel",
 		["--clipboard", "--output"]);
 
+	// The tools need no window on these Wayland desktops, and what they copied stays when Voidstrap closes
+	private static readonly string[] ToolDesktops = ["KDE", "sway", "Hyprland", "wlroots", "river", "labwc", "Wayfire", "niri", "LXQt"];
+
 	private static readonly SystemProcessService Processes = new();
 	private static readonly object Gate = new();
 	private static readonly SemaphoreSlim WriteGate = new(1, 1);
@@ -89,8 +92,24 @@ public static class LinuxClipboard
 		return false;
 	}
 
+	// The copied text belongs to this process, so on most desktops it would be gone after closing
+	public static void KeepAfterExit()
+	{
+		if (!HostSystem.UsesLinuxHost || LinuxX11Clipboard.OwnedText is not { Length: > 0 } text || (IsWaylandSession() && IsDesktop("GNOME")))
+			return;
+		foreach (ClipboardBackend backend in GetCandidates())
+		{
+			if (TrySetText(backend, text))
+				return;
+		}
+	}
+
 	private static bool SetTextCore(string value)
 	{
+		bool toolsFirst = PrefersTools();
+		if (!toolsFirst && LinuxX11Clipboard.TrySetText(value))
+			return true;
+
 		if (_activeBackend is not null && TrySetText(_activeBackend, value))
 			return true;
 
@@ -104,13 +123,17 @@ public static class LinuxClipboard
 			}
 		}
 
-		return false;
+		return toolsFirst && LinuxX11Clipboard.TrySetText(value);
 	}
 
 	public static string? GetText()
 	{
 		if (!HostSystem.UsesLinuxHost)
 			return null;
+
+		bool toolsFirst = PrefersTools();
+		if (!toolsFirst && TryGetX11Text(out string? copied))
+			return copied;
 
 		if (_activeBackend is not null && TryGetText(_activeBackend, out string? current))
 		{
@@ -143,11 +166,32 @@ public static class LinuxClipboard
 			}
 		}
 
+		if (toolsFirst && TryGetX11Text(out copied))
+			return copied;
+
 		lock (Gate)
 		{
 			return _hasCachedText ? _cachedText : null;
 		}
 	}
+
+	private static bool TryGetX11Text(out string? text)
+	{
+		LinuxX11Clipboard.Answer answer = LinuxX11Clipboard.TryGetText(out text);
+		if (answer == LinuxX11Clipboard.Answer.Unavailable)
+			return false;
+		// Some Wayland desktops only show their clipboard to X11 while an X11 window is in front
+		if (answer == LinuxX11Clipboard.Answer.NothingCopied && IsWaylandSession() && !IsDesktop("GNOME"))
+			return false;
+		if (text is not null)
+			CacheText(text);
+		return true;
+	}
+
+	private static bool PrefersTools() => IsWaylandSession() && Array.Exists(ToolDesktops, IsDesktop);
+
+	private static bool IsDesktop(string name) =>
+		(Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? string.Empty).Contains(name, StringComparison.OrdinalIgnoreCase);
 
 	private static void RaiseChanged()
 	{

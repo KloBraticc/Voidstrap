@@ -2502,6 +2502,7 @@ public partial class App : Application
         TryShutdown(Voidstrap.Integrations.Fullscreen.RobloxTitleBarGuard.Shutdown);
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
+            TryShutdown(Voidstrap.Platform.Linux.LinuxClipboard.KeepAfterExit);
             TryShutdown(Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession);
             TryShutdown(() =>
                 Voidstrap.Platform.Linux.LinuxX11CompositorController.EndSession(
