@@ -190,6 +190,7 @@ void ReloadLiveLook() {
   std::lock_guard<std::mutex> guard(g_live_config_mutex);
   if (g_live_config_checked.time_since_epoch().count() != 0 && now - g_live_config_checked < std::chrono::milliseconds(150)) return;
   g_live_config_checked = now;
+  SweepSkyLeftovers();
   std::ifstream file(path, std::ios::binary);
   if (!file) return;
   std::string contents((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());

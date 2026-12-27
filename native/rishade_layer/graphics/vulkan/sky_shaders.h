@@ -37,6 +37,7 @@ bool SkyUsesMaps(std::string_view name);
 void ConfigureSkyShaders(const SkyOptions& options);
 void UpdateSkyShaderLook(const ShaderLook& look);
 void UpdateSkyShaderSky(std::string_view sky);
+void SweepSkyLeftovers();
 void RememberSkyDevice(VkDevice device, VkPhysicalDevice physical_device,
                        const VkPhysicalDeviceMemoryProperties& memory);
 void ForgetSkyDevice(VkDevice device);
