@@ -270,6 +270,8 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 
     public Visibility SpotifyEngineVisibility => SpotifyEngine.IsSupported ? Visibility.Visible : Visibility.Collapsed;
 
+    public Visibility SpotifySectionVisibility => SpotifyEngine.IsSupported || !Voidstrap.Utility.Platform.IsMacOS ? Visibility.Visible : Visibility.Collapsed;
+
     public IReadOnlyList<ChoiceOption<SpotifyEngineStartTrigger>> SpotifyStartTriggers { get; } =
         [
             new(SpotifyEngineStartTrigger.Manual, static () => Strings.Ui_Spotify_EngineStartManual),

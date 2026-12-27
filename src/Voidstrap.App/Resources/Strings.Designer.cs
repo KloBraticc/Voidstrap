@@ -8754,7 +8754,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Spotify_Shuffle => ResourceManager.GetString("Ui.Spotify.Shuffle", resourceCulture);
         public static string Ui_Spotify_Repeat => ResourceManager.GetString("Ui.Spotify.Repeat", resourceCulture);
         public static string Ui_Spotify_EngineHeading => ResourceManager.GetString("Ui.Spotify.EngineHeading", resourceCulture);
-        public static string Ui_Spotify_EngineDescription => ResourceManager.GetString("Ui.Spotify.EngineDescription", resourceCulture);
         public static string Ui_Spotify_EngineStartupHeader => ResourceManager.GetString("Ui.Spotify.EngineStartupHeader", resourceCulture);
         public static string Ui_Spotify_EngineStartupDescription => ResourceManager.GetString("Ui.Spotify.EngineStartupDescription", resourceCulture);
         public static string Ui_Spotify_EngineStartManual => ResourceManager.GetString("Ui.Spotify.EngineStartManual", resourceCulture);

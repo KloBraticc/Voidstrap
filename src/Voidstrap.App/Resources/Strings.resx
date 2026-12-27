@@ -8056,9 +8056,6 @@ Allow it?</value>
   <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
     <value>Spotify engine</value>
   </data>
-  <data name="Ui.Spotify.EngineDescription" xml:space="preserve">
-    <value>Control the embedded Spotify player used in the Music panel and Music player.</value>
-  </data>
   <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
     <value>When should the Spotify engine start?</value>
   </data>
