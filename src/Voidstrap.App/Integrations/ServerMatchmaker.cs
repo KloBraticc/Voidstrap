@@ -70,6 +70,10 @@ public sealed class ServerMatchmaker : IDisposable
 
     private long _linuxRejoinPlaceId;
 
+    private readonly SemaphoreSlim _linuxRejoinGate = new(1, 1);
+
+    private CancellationTokenSource? _linuxRejoinCts;
+
     private string? _manualJobId;
 
     private string? _friendJobId;
@@ -805,7 +809,7 @@ public sealed class ServerMatchmaker : IDisposable
 
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            await TriggerLinuxRejoinAsync(placeId, launchUri, targetName, token).ConfigureAwait(false);
+            await TriggerLinuxRejoinAsync(placeId, launchUri, targetName).ConfigureAwait(false);
             return;
         }
 
@@ -942,7 +946,10 @@ public sealed class ServerMatchmaker : IDisposable
         }
     }
 
-    private async Task TriggerLinuxRejoinAsync(long placeId, string launchUri, string? targetName, CancellationToken token)
+    // Roblox joins the new server before its launch counts as finished, and that join ends the search this move came from.
+    // So the launch has its own token, otherwise it would be cancelled and close the Roblox it just started. Only a newer move
+    // stops it, and waits until the older one is gone.
+    private async Task TriggerLinuxRejoinAsync(long placeId, string launchUri, string? targetName)
     {
         Voidstrap.Platform.IPlatformHost? host = Voidstrap.Utility.Platform.RuntimeHost;
         if (host is null || !Uri.TryCreate(launchUri, UriKind.Absolute, out Uri? deeplink))
@@ -952,20 +959,30 @@ public sealed class ServerMatchmaker : IDisposable
         }
 
         string runtimeName = Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail ? "Mocktail" : "Sober";
-        _linuxRejoinPlaceId = placeId;
-        _linuxRejoinTarget = (targetName ?? "").Trim();
-        BeginLinuxRejoinLease();
-        App.Logger.WriteLine(LOG_IDENT, "Closing " + runtimeName + " and joining the selected matchmaker server");
+        using CancellationTokenSource rejoin = new();
+        try
+        {
+            Interlocked.Exchange(ref _linuxRejoinCts, rejoin)?.Cancel();
+        }
+        catch (ObjectDisposedException) { }
+        await _linuxRejoinGate.WaitAsync().ConfigureAwait(false);
         Voidstrap.Platform.OperationResult<Voidstrap.Platform.LaunchSession> result;
         try
         {
+            if (_disposed || rejoin.IsCancellationRequested)
+                return;
+            _linuxRejoinPlaceId = placeId;
+            _linuxRejoinTarget = (targetName ?? "").Trim();
+            BeginLinuxRejoinLease();
+            App.Logger.WriteLine(LOG_IDENT, "Closing " + runtimeName + " and joining the selected matchmaker server");
             result = await host
-                .PlayerRuntime.LaunchAsync(new Voidstrap.Platform.LaunchRequest(Voidstrap.Platform.RuntimeKind.Player, deeplink), token)
+                .PlayerRuntime.LaunchAsync(new Voidstrap.Platform.LaunchRequest(Voidstrap.Platform.RuntimeKind.Player, deeplink), rejoin.Token)
                 .ConfigureAwait(false);
         }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        catch (OperationCanceledException) when (rejoin.IsCancellationRequested)
         {
-            throw;
+            App.Logger.WriteLine(LOG_IDENT, "Another move took over before " + runtimeName + " was ready");
+            return;
         }
         catch (Exception ex)
         {
@@ -973,6 +990,11 @@ public sealed class ServerMatchmaker : IDisposable
             App.Logger.WriteLine(LOG_IDENT, runtimeName + " matchmaker rejoin failed: " + ex.Message);
             ShowAlert(runtimeName + " could not join the selected server: " + ex.Message, 10);
             return;
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref _linuxRejoinCts, null, rejoin);
+            _linuxRejoinGate.Release();
         }
 
         if (result.Succeeded)
