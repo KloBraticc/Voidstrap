@@ -557,10 +557,6 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
 
     public bool ShowPreferredDatacenterPicker => MatchmakerMode == 2;
 
-    public double UserLatitude => _userGeoForPreferred?.lat ?? double.NaN;
-
-    public double UserLongitude => _userGeoForPreferred?.lon ?? double.NaN;
-
     public string UserLocationText
     {
         get
@@ -1557,8 +1553,6 @@ public partial class BehaviourViewModel : NotifyPropertyChangedViewModel
                         ApplyDistances();
                         RefreshPreferredDatacenterOptions();
                         EnsurePreferredDatacenter();
-                        OnPropertyChanged(nameof(UserLatitude));
-                        OnPropertyChanged(nameof(UserLongitude));
                         RefreshMatchmakerSummary();
                     }
                 );
