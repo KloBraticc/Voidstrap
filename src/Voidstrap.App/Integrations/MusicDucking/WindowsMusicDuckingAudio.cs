@@ -85,6 +85,33 @@ internal sealed class WindowsMusicDuckingAudio : IMusicDuckingAudio
         }
     }
 
+    public bool ReadMuted(MusicStream stream)
+    {
+        try
+        {
+            return _sessions.TryGetValue(stream.Id, out AudioSessionControl? session) && session.SimpleAudioVolume.Mute;
+        }
+        catch (COMException)
+        {
+            return false;
+        }
+    }
+
+    public bool WriteMuted(MusicStream stream, bool muted)
+    {
+        if (!_sessions.TryGetValue(stream.Id, out AudioSessionControl? session))
+            return false;
+        try
+        {
+            session.SimpleAudioVolume.Mute = muted;
+            return true;
+        }
+        catch (COMException)
+        {
+            return false;
+        }
+    }
+
     public void Dispose() => ReleaseSessions();
 
     private void CollectSessions(MMDevice device, Dictionary<uint, string?> sources)
