@@ -582,8 +582,8 @@ public partial class SessionDock : Window
             {
                 await Dispatcher.InvokeAsync(() =>
                 {
-                    ProfileName.Text = "Not signed in";
-                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? "Sign in again" : string.Empty;
+                    ProfileName.Text = Strings.Accounts_NotSignedIn;
+                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? Strings.Accounts_SignInAgain : string.Empty;
                     QueueFitWidth();
                 });
                 return;
@@ -2113,7 +2113,7 @@ public partial class SessionDock : Window
             ShowProfileDetails(_profileInfo);
         else
         {
-            ProfileStatus.Text = "Loading your profile";
+            ProfileStatus.Text = Strings.Ui_Misc2_Loading;
             ProfileStatus.Visibility = Visibility.Visible;
             if (ProfileAccountText.Parent is UIElement account)
                 account.Visibility = Visibility.Collapsed;
@@ -2172,26 +2172,26 @@ public partial class SessionDock : Window
         if (ProfileSocialText.Parent is UIElement social)
             social.Visibility = Visibility.Visible;
         ProfileBannerName.Text = info.DisplayName.Length > 0 ? info.DisplayName : info.Name;
-        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  Premium" : string.Empty);
+        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  " + Strings.Accounts_Premium : string.Empty);
         ProfileVerified.Visibility = info.Verified ? Visibility.Visible : Visibility.Collapsed;
         string joined = info.Created is DateTimeOffset created
             ? created.LocalDateTime.ToString("d MMM yyyy", culture) + " (" + AccountAge(created) + ")"
-            : "Unavailable";
+            : Strings.OverlayDiagnostics_Unavailable;
         ProfileAccountText.Text =
             "User ID: "
             + info.UserId.ToString(CultureInfo.InvariantCulture)
-            + "\nJoined: "
+            + "\n" + Strings.Accounts_Joined + ": "
             + joined
-            + "\nRobux: "
-            + (info.Robux is long robux ? robux.ToString("N0", culture) : "Unavailable")
-            + "\nPremium: "
-            + (info.Premium is bool premium ? (premium ? "Yes" : "No") : "Unavailable");
+            + "\n" + Strings.Accounts_Robux + ": "
+            + (info.Robux is long robux ? robux.ToString("N0", culture) : Strings.OverlayDiagnostics_Unavailable)
+            + "\n" + Strings.Accounts_Premium + ": "
+            + (info.Premium is bool premium ? (premium ? Strings.Common_Yes : Strings.Common_No) : Strings.OverlayDiagnostics_Unavailable);
         ProfileSocialText.Text =
-            "Friends: "
+            Strings.Accounts_Friends + ": "
             + Count(info.Friends)
-            + "\nFollowers: "
+            + "\n" + Strings.Accounts_Followers + ": "
             + Count(info.Followers)
-            + "\nFollowing: "
+            + "\n" + Strings.Ui_Profile_Following + ": "
             + Count(info.Following)
             + "\nPlaying: "
             + (string.IsNullOrWhiteSpace(GameTitle.Text) ? "Roblox" : GameTitle.Text);
@@ -2234,7 +2234,7 @@ public partial class SessionDock : Window
     private static string Count(long? value)
     {
         if (value is not long number)
-            return "Unavailable";
+            return Strings.OverlayDiagnostics_Unavailable;
         CultureInfo culture = CultureInfo.CurrentCulture;
         return number >= 1_000_000 ? (number / 1_000_000d).ToString("0.#", culture) + "M"
             : number >= 10_000 ? (number / 1_000d).ToString("0.#", culture) + "K"
@@ -2283,10 +2283,10 @@ public partial class SessionDock : Window
         {
             if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(link))
                 return;
-            CopyProfileButton.Content = "Copied";
+            CopyProfileButton.Content = Strings.Accounts_Copied;
             await Task.Delay(1200);
             if (!_closed)
-                CopyProfileButton.Content = "Copy profile link";
+                CopyProfileButton.Content = Strings.Ui_Session_CopyProfileLink;
         }
         catch (Exception ex)
         {
@@ -2835,7 +2835,7 @@ public partial class SessionDock : Window
         try
         {
             if (FriendsList.ItemsSource == null)
-                FriendsStatus.Text = "Looking for friends";
+                FriendsStatus.Text = Strings.Ui_Session_LookingForFriends;
             FriendsInServerResult result = await RobloxPresence.GetFriendsInServerAsync(data.UserId, data.JobId, _lifetimeToken);
             if (_closed || !ReferenceEquals(_data, data))
                 return;
@@ -2863,10 +2863,10 @@ public partial class SessionDock : Window
                 _friendsJobId = data.JobId ?? string.Empty;
                 _friendsLoadedUtc = DateTime.UtcNow;
                 FriendCountText.Text =
-                    result.FriendCount > 0 ? "Friends: " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
+                    result.FriendCount > 0 ? Strings.Accounts_Friends + ": " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
                 List<DockFriend> friends = loadedFriends.ToList();
                 FriendsList.ItemsSource = friends;
-                FriendsHeader.Text = friends.Count > 0 ? $"Friends in this server ({friends.Count})" : "Friends in this server";
+                FriendsHeader.Text = friends.Count > 0 ? $"{Strings.Ui_Session_FriendsInThisServer} ({friends.Count})" : Strings.Ui_Session_FriendsInThisServer;
                 FriendsStatus.Text = result.Status switch
                 {
                     FriendsInServerStatus.NotSignedIn => "Sign in to Roblox in Voidstrap to see friends in this server",
