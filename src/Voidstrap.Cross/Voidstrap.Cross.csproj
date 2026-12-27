@@ -133,7 +133,7 @@
 	</Target>
 
 	<ItemGroup>
-		<RiShadeLayerSources Include="$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.cc;$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.h;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh" />
+		<RiShadeLayerSources Include="$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.cc;$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.h;$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.inc;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh" />
 	</ItemGroup>
 
 	<Target Name="BuildRiShadeLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(RiShadeLayerLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="@(RiShadeLayerSources)" Outputs="$(RiShadeLayerLibrary)">
