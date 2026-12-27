@@ -1232,6 +1232,9 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ишке киргизилген жок.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox күтүүсүздөн жабылды.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Тармак катасынан улам дайындар жүктөлгөн жок.</value>
   </data>

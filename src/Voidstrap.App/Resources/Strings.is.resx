@@ -1232,6 +1232,9 @@ Ertu viss um að þú viljir halda áfram?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Ekki tókst að ræsaRoblox .</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox lokaðist óvænt.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Gat ekki hlaðið gögnum vegna netvillu.</value>
   </data>

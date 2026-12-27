@@ -1232,6 +1232,9 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ప్రారంభించడంలో విఫలమైంది.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox అనుకోకుండా మూసివేయబడింది.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>నెట్వర్క్ లోపం కారణంగా డేటాను లోడ్ చేయడం సాధ్యపడలేదు.</value>
   </data>

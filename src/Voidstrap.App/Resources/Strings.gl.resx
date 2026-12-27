@@ -1232,6 +1232,9 @@ Estás seguro de que queres continuar?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Non se puido iniciar o Roblox.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox pechouse inesperadamente.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Non se puideron cargar os datos debido a un erro de rede.</value>
   </data>

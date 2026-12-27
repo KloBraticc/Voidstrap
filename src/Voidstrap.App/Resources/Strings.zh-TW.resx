@@ -1172,6 +1172,9 @@
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox 啟動失敗。</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox 意外關閉。</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>由於網絡錯誤，無法載入數據。</value>
   </data>

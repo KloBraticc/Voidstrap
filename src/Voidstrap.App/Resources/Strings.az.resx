@@ -1232,6 +1232,9 @@ Davam etmək istədiyinizə əminsiniz?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox işə salınmadı.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox gözlənilmədən bağlandı.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Şəbəkə xətası səbəbindən datanı yükləmək mümkün olmadı.</value>
   </data>

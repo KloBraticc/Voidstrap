@@ -1232,6 +1232,9 @@ Jistgħu jseħħu kwistjonijiet u s-settings tiegħek jistgħu jinbidlu. Install
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox naqas milli jniedi.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox għalaq bla mistenni.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ma setgħetx tagħbija data minħabba żball tan-netwerk.</value>
   </data>

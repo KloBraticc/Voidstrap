@@ -1232,6 +1232,9 @@ Esteu segur que voleu continuar?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox no s'ha pogut iniciar.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox s'ha tancat inesperadament.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>No s'han pogut carregar les dades a causa d'un error de xarxa.</value>
   </data>

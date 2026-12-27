@@ -1156,6 +1156,9 @@ Problem kan uppstå och dina inställningar kan ändras. En ominstallation rekom
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox misslyckades med att starta.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox stängdes oväntat.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Kunde inte ladda data på grund av ett nätverksfel.</value>
   </data>

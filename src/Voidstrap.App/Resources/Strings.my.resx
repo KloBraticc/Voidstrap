@@ -1232,6 +1232,9 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ကို ဖွင့်၍မရပါ။</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox မမျှော်လင့်ဘဲ ပိတ်သွားသည်။</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ကွန်ရက်အမှားအယွင်းတစ်ခုကြောင့် ဒေတာကို မတင်နိုင်ပါ။</value>
   </data>

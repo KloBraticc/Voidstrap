@@ -5035,6 +5035,15 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Roblox closed unexpectedly..
+        /// </summary>
+        public static string Dialog_PlayerError_ClosedUnexpectedly {
+            get {
+                return ResourceManager.GetString("Dialog.PlayerError.ClosedUnexpectedly", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Roblox failed to launch..
         /// </summary>
         public static string Dialog_PlayerError_FailedLaunch {

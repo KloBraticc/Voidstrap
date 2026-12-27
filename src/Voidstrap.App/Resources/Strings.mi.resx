@@ -1231,6 +1231,9 @@ Me haere tonu?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>I rahua te whakarewatanga a Roblox.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>I kati ohorere a Roblox.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Kāore i taea te uta raraunga nā te hapa whatunga.</value>
   </data>

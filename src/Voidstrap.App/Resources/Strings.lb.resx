@@ -1232,6 +1232,9 @@ Sidd Dir sécher datt Dir weider wëllt?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox konnt net lancéiert ginn.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox gouf onerwaart zougemaach.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Konnt Daten net lueden wéinst engem Netzwierkfehler.</value>
   </data>

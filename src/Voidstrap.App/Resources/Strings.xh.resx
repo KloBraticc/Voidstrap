@@ -1232,6 +1232,9 @@ Uqinisekile ukuba ufuna ukuqhubeka?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ayiphumelelanga ukusungulwa.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>IRoblox ivalwe ngokungalindelekanga.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ayikwazanga ukulayisha idatha ngenxa yempazamo yenethiwekhi.</value>
   </data>

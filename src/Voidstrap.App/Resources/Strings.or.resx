@@ -1232,6 +1232,9 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ଲଞ୍ଚ କରିବାରେ ବିଫଳ ହେଲା |</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ଅପ୍ରତ୍ୟାଶିତ ଭାବରେ ବନ୍ଦ ହୋଇଗଲା।</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ଏକ ନେଟୱର୍କ ତ୍ରୁଟି ହେତୁ ଡାଟା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ |</value>
   </data>

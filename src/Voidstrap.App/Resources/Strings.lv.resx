@@ -1232,6 +1232,9 @@ Vai tiešām vēlaties turpināt?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox neizdevās palaist.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox negaidīti aizvērās.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nevarēja ielādēt datus tīkla kļūdas dēļ.</value>
   </data>

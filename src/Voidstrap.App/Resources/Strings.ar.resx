@@ -1199,6 +1199,9 @@
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>فشل Roblox في التشغيل.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>تم إغلاق Roblox بشكل غير متوقع.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>تعذر تحميل البيانات بسبب خطأ في الشبكة.</value>
   </data>

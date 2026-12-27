@@ -1232,6 +1232,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox បានបរាជ័យក្នុងការបើកដំណើរការ។</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox បានបិទដោយមិនរំពឹងទុក។</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>មិនអាចផ្ទុកទិន្នន័យបានទេ ដោយសារបញ្ហាបណ្តាញ។</value>
   </data>

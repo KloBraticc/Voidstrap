@@ -1232,6 +1232,9 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox قوزغىتالمىدى.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ئويلىمىغان يەردىن تاقالدى.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>تور خاتالىقى سەۋەبىدىن سانلىق مەلۇماتلارنى يۈكلىيەلمىدى.</value>
   </data>

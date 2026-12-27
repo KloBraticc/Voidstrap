@@ -1232,6 +1232,9 @@ Is jy seker jy wil voortgaan?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox kon nie begin nie.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox het onverwags gesluit.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Kon nie data laai nie weens 'n netwerkfout.</value>
   </data>

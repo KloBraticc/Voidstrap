@@ -1172,6 +1172,9 @@ Pueden producirse problemas y su configuración puede verse alterada. Se recomie
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox no se pudo ejecutar.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox se cerró inesperadamente.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>No se pudieron cargar los datos debido a un error de red.</value>
   </data>

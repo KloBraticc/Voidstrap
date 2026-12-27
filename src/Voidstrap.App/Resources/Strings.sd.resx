@@ -1232,6 +1232,9 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox لانچ ڪرڻ ۾ ناڪام ٿيو.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox اوچتو بند ٿي ويو.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>نيٽ ورڪ جي غلطي جي ڪري ڊيٽا لوڊ نه ٿي سگھي.</value>
   </data>

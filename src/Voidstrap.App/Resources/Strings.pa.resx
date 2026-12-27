@@ -1232,6 +1232,9 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ਲਾਂਚ ਕਰਨ ਵਿੱਚ ਅਸਫਲ।</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ।</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ਨੈੱਟਵਰਕ ਗਲਤੀ ਦੇ ਕਾਰਨ ਡਾਟਾ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</value>
   </data>

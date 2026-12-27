@@ -1232,6 +1232,9 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox не успеа да се лансира.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox неочекувано се затвори.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Не може да се вчитаат податоците поради мрежна грешка.</value>
   </data>

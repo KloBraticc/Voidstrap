@@ -1232,6 +1232,9 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox सुरु गर्न असफल भयो।</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox अप्रत्याशित रूपमा बन्द भयो।</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>नेटवर्क त्रुटिको कारणले डाटा लोड गर्न सकिएन।</value>
   </data>

@@ -25,6 +25,11 @@ public static partial class LinuxRosemary
 	private const string LatestReleaseUrl = "https://api.github.com/repos/microlift/rosemary/releases/latest";
 	private const string DownloadPrefix = "https://github.com/microlift/rosemary/releases/download/";
 	private const string VersionFileName = "version";
+	private const string RetiredPrefix = ".retired-";
+	private const int MaximumReasonLength = 300;
+	private static readonly TimeSpan VersionTimeout = TimeSpan.FromSeconds(10);
+	private static readonly TimeSpan DownloadStallTimeout = TimeSpan.FromSeconds(30);
+	private static readonly TimeSpan StartupObservation = TimeSpan.FromSeconds(10);
 
 	private static readonly string[] CdnHosts = ["https://setup.rbxcdn.com", "https://setup-aws.rbxcdn.com", "https://setup-ak.rbxcdn.com"];
 	private static readonly string[] ClientSettingsHosts = ["https://clientsettingscdn.roblox.com", "https://clientsettings.roblox.com"];
@@ -456,11 +461,15 @@ public static partial class LinuxRosemary
 			}
 
 			if (installed != null && string.Equals(installedVersion, latest.Version, StringComparison.Ordinal))
+			{
+				RemoveOlderRuntimes(latest.Version);
 				return OperationResult<string>.Success(installed);
+			}
 
 			try
 			{
 				string path = await InstallRuntimeAsync(latest, report, cancellationToken).ConfigureAwait(false);
+				RemoveOlderRuntimes(latest.Version);
 				return OperationResult<string>.Success(path);
 			}
 			catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
@@ -539,7 +548,7 @@ public static partial class LinuxRosemary
 				ReplaceApplicationBundle(bundle, target, backup);
 				return OperationResult<string>.Success(target);
 			}
-			catch (OperationCanceledException)
+			catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
 			{
 				throw;
 			}
@@ -628,6 +637,80 @@ public static partial class LinuxRosemary
 			}
 		}
 		return info;
+	}
+
+	private static string LaunchLogPath => Path.Combine(Root, "launch.log");
+
+	public static void CaptureErrors(ProcessStartInfo info)
+	{
+		try
+		{
+			File.WriteAllText(LaunchLogPath, string.Empty);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return;
+		}
+		string[] command = [info.FileName, .. info.ArgumentList];
+		info.FileName = "/bin/sh";
+		info.ArgumentList.Clear();
+		info.ArgumentList.Add("-c");
+		info.ArgumentList.Add("log=$0; exec \"$@\" 2>\"$log\"");
+		info.ArgumentList.Add(LaunchLogPath);
+		foreach (string argument in command)
+			info.ArgumentList.Add(argument);
+	}
+
+	public static string? ReadLaunchError()
+	{
+		try
+		{
+			using FileStream stream = new(LaunchLogPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+			stream.Seek(-Math.Min(stream.Length, 65536), SeekOrigin.End);
+			using StreamReader reader = new(stream);
+			string[] lines = reader.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+			string? reason = lines.LastOrDefault(static line => FailurePattern().IsMatch(line))
+				?? lines.LastOrDefault(static line => line.StartsWith("rosemary: fault: ", StringComparison.Ordinal));
+			reason = reason?.Replace(Root + Path.DirectorySeparatorChar, string.Empty, StringComparison.Ordinal);
+			return reason?.Length > MaximumReasonLength ? reason[..MaximumReasonLength] : reason;
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return null;
+		}
+	}
+
+	public static bool IsCrashExitCode(int exitCode) => exitCode is not (0 or 128 + 9 or 128 + 15);
+
+	public static async Task WaitForStartupAsync(Process process, CancellationToken cancellationToken = default)
+	{
+		ArgumentNullException.ThrowIfNull(process);
+		HashSet<string> previous = RobloxLogs();
+		using CancellationTokenSource observation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		observation.CancelAfter(StartupObservation);
+		Task exited = process.WaitForExitAsync(observation.Token);
+		while (await Task.WhenAny(exited, Task.Delay(250, observation.Token)).ConfigureAwait(false) != exited
+			&& !observation.IsCancellationRequested
+			&& previous.IsSupersetOf(RobloxLogs()))
+		{
+		}
+		cancellationToken.ThrowIfCancellationRequested();
+	}
+
+	private static HashSet<string> RobloxLogs()
+	{
+		HashSet<string> logs = new(StringComparer.Ordinal);
+		foreach (string directory in LogDirectories())
+		{
+			try
+			{
+				logs.UnionWith(Directory.EnumerateFiles(directory, "*.log"));
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+			}
+		}
+		return logs;
 	}
 
 	public static bool IsPlaceholderLaunch(string url)
@@ -915,6 +998,48 @@ public static partial class LinuxRosemary
 		}
 	}
 
+	private static void RemoveOlderRuntimes(string currentVersion)
+	{
+		if (!Version.TryParse(currentVersion, out Version? current))
+			return;
+		string root = RuntimeRoot;
+		_ = Task.Run(() =>
+		{
+			try
+			{
+				foreach (string directory in Directory.EnumerateDirectories(root))
+				{
+					string name = Path.GetFileName(directory);
+					if (name.StartsWith(RetiredPrefix, StringComparison.Ordinal))
+					{
+						TryDelete(directory);
+						continue;
+					}
+					if (!VersionPattern().IsMatch(name) || !Version.TryParse(name, out Version? version) || version >= current || IsRuntimeInUse(directory))
+						continue;
+					string retired = Path.Combine(root, RetiredPrefix + Guid.NewGuid().ToString("N"));
+					Directory.Move(directory, retired);
+					TryDelete(retired);
+				}
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+			}
+		});
+	}
+
+	private static bool IsRuntimeInUse(string directory)
+	{
+		string prefix = directory + Path.DirectorySeparatorChar;
+		foreach (int processId in UnixSystem.ProcessIds())
+		{
+			if (UnixSystem.ExecutablePath(processId)?.StartsWith(prefix, StringComparison.Ordinal) == true
+				|| UnixSystem.CommandLine(processId)?.Contains(prefix, StringComparison.Ordinal) == true)
+				return true;
+		}
+		return false;
+	}
+
 	private static void PublishRuntimeVersion(string root, string version)
 	{
 		string marker = Path.Combine(root, VersionFileName);
@@ -1018,14 +1143,20 @@ public static partial class LinuxRosemary
 		{
 			try
 			{
-				using HttpResponseMessage response = await Http.GetAsync(host + path, cancellationToken).ConfigureAwait(false);
+				using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+				deadline.CancelAfter(VersionTimeout);
+				using HttpResponseMessage response = await Http.GetAsync(host + path, deadline.Token).ConfigureAwait(false);
 				response.EnsureSuccessStatusCode();
-				using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false));
+				using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(deadline.Token).ConfigureAwait(false));
 				string version = document.RootElement.GetProperty("version").GetString() ?? "";
 				string upload = document.RootElement.GetProperty("clientVersionUpload").GetString() ?? "";
 				if (!UploadPattern().IsMatch(upload))
 					throw new InvalidDataException("Roblox returned an unexpected version: " + upload);
 				return (version, upload, channel);
+			}
+			catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+			{
+				lastError = new TimeoutException("Roblox version services did not answer in time");
 			}
 			catch (Exception ex) when (ex is not OperationCanceledException)
 			{
@@ -1045,9 +1176,9 @@ public static partial class LinuxRosemary
 				await DownloadFileAsync(host + "/" + relativePath, destination, displayName, status, cancellationToken).ConfigureAwait(false);
 				return;
 			}
-			catch (Exception ex) when (ex is not OperationCanceledException)
+			catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
 			{
-				lastError = ex;
+				lastError = ex is OperationCanceledException ? new TimeoutException("the server stopped answering") : ex;
 				TryDelete(destination);
 			}
 		}
@@ -1115,7 +1246,9 @@ public static partial class LinuxRosemary
 	{
 		using HttpRequestMessage request = new(HttpMethod.Get, url);
 		request.Headers.Range = new RangeHeaderValue(0, 0);
-		using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+		using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		stall.CancelAfter(DownloadStallTimeout);
+		using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 		response.EnsureSuccessStatusCode();
 		Uri location = response.RequestMessage?.RequestUri ?? new Uri(url);
 		if (response.StatusCode == System.Net.HttpStatusCode.PartialContent && response.Content.Headers.ContentRange?.Length is long length && length > 0)
@@ -1132,13 +1265,16 @@ public static partial class LinuxRosemary
 			{
 				using HttpRequestMessage request = new(HttpMethod.Get, location);
 				request.Headers.Range = new RangeHeaderValue(position, end);
-				using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+				using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+				stall.CancelAfter(DownloadStallTimeout);
+				using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 				if (response.StatusCode != System.Net.HttpStatusCode.PartialContent)
 					throw new IOException("the server ignored a range request");
-				await using Stream source = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+				await using Stream source = await response.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false);
 				int read;
-				while (position <= end && (read = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, end - position + 1)), cancellationToken).ConfigureAwait(false)) > 0)
+				while (position <= end && (read = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, end - position + 1)), stall.Token).ConfigureAwait(false)) > 0)
 				{
+					stall.CancelAfter(DownloadStallTimeout);
 					await RandomAccess.WriteAsync(handle, buffer.AsMemory(0, read), position, cancellationToken).ConfigureAwait(false);
 					position += read;
 					progress.Add(read);
@@ -1156,16 +1292,19 @@ public static partial class LinuxRosemary
 
 	private static async Task DownloadSingleAsync(Uri location, string destination, string displayName, Action<string>? status, CancellationToken cancellationToken)
 	{
-		using HttpResponseMessage response = await Http.GetAsync(location, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+		using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		stall.CancelAfter(DownloadStallTimeout);
+		using HttpResponseMessage response = await Http.GetAsync(location, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 		response.EnsureSuccessStatusCode();
 		long? total = response.Content.Headers.ContentLength;
 		DownloadProgress progress = new(displayName, total ?? 0, status);
-		await using Stream source = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+		await using Stream source = await response.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false);
 		await using FileStream target = new(destination, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20, true);
 		byte[] buffer = new byte[1 << 20];
 		int read;
-		while ((read = await source.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
+		while ((read = await source.ReadAsync(buffer, stall.Token).ConfigureAwait(false)) > 0)
 		{
+			stall.CancelAfter(DownloadStallTimeout);
 			await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
 			progress.Add(read);
 		}
@@ -1333,6 +1472,9 @@ public static partial class LinuxRosemary
 		client.DefaultRequestHeaders.UserAgent.ParseAdd("Voidstrap");
 		return client;
 	}
+
+	[GeneratedRegex(@"^rosemary: (?!webkit: |  |.*continuing anyway$)(?:/|.*\b(?:could not|couldn't|cannot|unable|failed|failure|error|truncated|not available|not supported|not found)\b)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+	private static partial Regex FailurePattern();
 
 	[GeneratedRegex(@"^[0-9]+(\.[0-9]+)*$")]
 	private static partial Regex VersionPattern();

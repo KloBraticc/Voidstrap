@@ -1232,6 +1232,9 @@ Ka tabbata kana son ci gaba?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ya kasa ƙaddamarwa.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox ya rufe ba zato ba tsammani.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>An kasa loda bayanai saboda kuskuren hanyar sadarwa.</value>
   </data>

@@ -1232,6 +1232,9 @@ Ste prepričani, da želite nadaljevati?</value>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ni uspel zagnati.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox se je nepričakovano zaprl.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Podatkov ni bilo mogoče naložiti zaradi omrežne napake.</value>
   </data>

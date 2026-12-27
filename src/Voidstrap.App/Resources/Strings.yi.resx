@@ -1232,6 +1232,9 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox קען נישט קאַטער.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Roblox האָט זיך אומגעריכט פֿאַרמאַכט.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>קען נישט לאָדן דאַטן ווייַל פון אַ נעץ טעות.</value>
   </data>

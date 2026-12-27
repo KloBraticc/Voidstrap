@@ -1232,6 +1232,9 @@
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Το Roblox απέτυχε να ξεκινήσει.</value>
   </data>
+  <data name="Dialog.PlayerError.ClosedUnexpectedly" xml:space="preserve">
+    <value>Το Roblox έκλεισε απροσδόκητα.</value>
+  </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Δεν ήταν δυνατή η φόρτωση δεδομένων λόγω σφάλματος δικτύου.</value>
   </data>
