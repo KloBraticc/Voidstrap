@@ -519,9 +519,41 @@ public static class LinuxSharedGpuDevice
 	{
 		private System.Windows.Media.ProGPU.ProGpuWpfWindowHost? _host;
 		private object? _inner;
-		private readonly ConditionalWeakTable<ImageSource, FrozenImage> _frozenImages = new();
+		private readonly ConditionalWeakTable<ImageSource, SteadyImage> _steadyImages = new();
 
-		private sealed record FrozenImage(ProGPU.Backend.WgpuContext Context, object Image);
+		private sealed record SteadyImage(ProGPU.Backend.WgpuContext Context, object Image, int Version);
+
+		private static readonly ConditionalWeakTable<System.Windows.Media.Imaging.WriteableBitmap, PictureVersion> PictureVersions = new();
+
+		private sealed class PictureVersion
+		{
+			internal int Number { get; private set; }
+
+			internal void Advance(object? sender, EventArgs e) => Number++;
+		}
+
+		// The renderer copies and compares every picture that can change for each frame of the window, even while it stays
+		// the same. This tells whether it changed since the last time, a frozen picture never does.
+		private static bool TryGetVersion(ImageSource source, out int version)
+		{
+			version = 0;
+			if (source.IsFrozen)
+				return true;
+			if (source is not System.Windows.Media.Imaging.WriteableBitmap picture || !Voidstrap.Utility.Platform.UsesLinuxHost)
+				return false;
+			version = PictureVersions
+				.GetValue(
+					picture,
+					static created =>
+					{
+						PictureVersion watched = new();
+						created.Changed += watched.Advance;
+						return watched;
+					}
+				)
+				.Number;
+			return true;
+		}
 
 		internal void Attach(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host, object inner)
 		{
@@ -538,25 +570,24 @@ public static class LinuxSharedGpuDevice
 				return targetMethod.Name == "AdaptImageSource" ? null : targetMethod.Invoke(_inner, args);
 			using (ProGPU.Backend.WgpuContext.PushCurrent(context))
 			{
-				ImageSource? frozen =
-					targetMethod.Name == "AdaptImageSource" && args is [ImageSource { IsFrozen: true } source]
+				int version = 0;
+				ImageSource? steady =
+					targetMethod.Name == "AdaptImageSource" && args is [ImageSource source] && TryGetVersion(source, out version)
 						? source
 						: null;
 				if (
-					frozen is not null
-					&& _frozenImages.TryGetValue(frozen, out FrozenImage? cached)
+					steady is not null
+					&& _steadyImages.TryGetValue(steady, out SteadyImage? cached)
 					&& ReferenceEquals(cached.Context, context)
+					&& cached.Version == version
 					&& !context.IsDeviceLost
 				)
 					return cached.Image;
 				object? image = targetMethod.Invoke(_inner, args);
 				if (Voidstrap.Utility.Platform.UsesLinuxHost)
 					LinuxWindowImages.Track(context, image);
-				if (frozen is not null && image is not null)
-				{
-					_frozenImages.Remove(frozen);
-					_frozenImages.Add(frozen, new FrozenImage(context, image));
-				}
+				if (steady is not null && image is not null)
+					_steadyImages.AddOrUpdate(steady, new SteadyImage(context, image, version));
 				return image;
 			}
 		}
