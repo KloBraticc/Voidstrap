@@ -1434,10 +1434,11 @@ public partial class SessionDock : Window
 
     private double PillLength(bool vertical) => vertical ? Pill.DesiredSize.Height : Pill.DesiredSize.Width;
 
+    private double PillScale => Pill.LayoutTransform is ScaleTransform existing ? existing.ScaleX : 1.0;
+
     private void SetPillScale(double scale)
     {
-        double current = Pill.LayoutTransform is ScaleTransform existing ? existing.ScaleX : 1.0;
-        if (Math.Abs(current - scale) < 0.005)
+        if (Math.Abs(PillScale - scale) < 0.005)
             return;
         Pill.LayoutTransform = Math.Abs(scale - 1.0) > 0.005 ? new ScaleTransform(scale, scale) : Transform.Identity;
     }

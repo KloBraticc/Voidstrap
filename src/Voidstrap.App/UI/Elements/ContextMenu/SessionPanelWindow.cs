@@ -300,7 +300,7 @@ public sealed partial class SessionPanelWindow : Window
 
     // The dock's strip along the bottom of the game (its gap from the edge, the pill and a little room above it).
     // Panels stop above it, so they can never be moved or sized over the dock.
-    private const double DockReserve = 104;
+    private static double DockReserve => SessionDock.PanelReserve;
 
     private static OverlayDockSide DockSide =>
         App.Settings.Prop.OverlayLayout is { DockSideways: true } layout ? layout.DockSide : OverlayDockSide.None;
