@@ -216,6 +216,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 App.Settings.Prop.Saturation = num;
                 Voidstrap.Utility.LinuxEffectMapper.RefreshConfiguration();
+                Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
                 OnPropertyChanged(nameof(Saturation));
                 OnPropertyChanged(nameof(SaturationDisplay));
             }
@@ -244,6 +245,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 App.Settings.Prop.Contrast = num;
                 Voidstrap.Utility.LinuxEffectMapper.RefreshConfiguration();
+                Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
                 OnPropertyChanged(nameof(Contrast));
                 OnPropertyChanged(nameof(ContrastDisplay));
             }
@@ -271,6 +273,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             if (App.Settings.Prop.ColorTemperature != num)
             {
                 App.Settings.Prop.ColorTemperature = num;
+                Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
                 OnPropertyChanged(nameof(ColorTemperature));
                 OnPropertyChanged(nameof(ColorTemperatureDisplay));
             }
@@ -540,6 +543,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             if (App.Settings.Prop.ColorBlindnessEnabled != value)
             {
                 App.Settings.Prop.ColorBlindnessEnabled = value;
+                Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
                 OnPropertyChanged(nameof(ColorBlindnessEnabled));
             }
         }
@@ -554,6 +558,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             if (App.Settings.Prop.ColorBlindnessType != clamped)
             {
                 App.Settings.Prop.ColorBlindnessType = clamped;
+                Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
                 OnPropertyChanged(nameof(ColorBlindnessType));
             }
         }
@@ -568,6 +573,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             if (App.Settings.Prop.ColorBlindnessSeverity != clamped)
             {
                 App.Settings.Prop.ColorBlindnessSeverity = clamped;
+                Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
                 OnPropertyChanged(nameof(ColorBlindnessSeverity));
                 OnPropertyChanged(nameof(ColorBlindnessSeverityDisplay));
             }
@@ -599,6 +605,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             if (App.Settings.Prop.ColorBlindnessSimulate != value)
             {
                 App.Settings.Prop.ColorBlindnessSimulate = value;
+                Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
                 OnPropertyChanged(nameof(ColorBlindnessSimulate));
             }
         }

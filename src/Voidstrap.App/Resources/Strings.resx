@@ -5140,6 +5140,21 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.Misc2.MemoryDetails" xml:space="preserve">
     <value>Memory Details</value>
   </data>
+  <data name="Ui.Misc2.Game" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Ui.Misc2.Diagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="Ui.Misc2.PlayTimeLabel" xml:space="preserve">
+    <value>Play time</value>
+  </data>
+  <data name="Ui.Misc2.RobloxMemory" xml:space="preserve">
+    <value>Roblox memory</value>
+  </data>
+  <data name="Ui.Misc2.NotRunning" xml:space="preserve">
+    <value>Not running</value>
+  </data>
   <data name="Ui.Misc2.JoinClosestServer" xml:space="preserve">
     <value>Join Closest Server</value>
   </data>

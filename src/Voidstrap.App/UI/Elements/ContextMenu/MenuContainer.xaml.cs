@@ -106,25 +106,17 @@ public partial class MenuContainer : WpfUiWindow
 
     private NotificationWindow? _screenshotNotification;
 
-    private static string TrimWithThreeDots(string text, int maxChars = 18)
+    private static string LocalizedTrayText(string key, params object?[] arguments)
     {
-        if (string.IsNullOrEmpty(text) || text.Length <= maxChars)
-        {
-            return text;
-        }
-        int num = maxChars - "...".Length;
-        if (num <= 0)
-        {
-            return "...";
-        }
-        return string.Concat(text.AsSpan(0, num), "...");
+        string value = LocalizedStrings.Find(key) ?? key;
+        return arguments.Length == 0 ? value : string.Format(Voidstrap.Locale.CurrentCulture, value, arguments);
     }
 
     private DateTime _flagsWriteTimeUtc = DateTime.MinValue;
 
     private long _currentGameIconPlaceId;
 
-    private System.Windows.Media.ImageSource? CurrentGameIconSource() => CurrentGameIcon.Source;
+    private BitmapSource? _currentGameIcon;
 
     private void LoadFlags()
     {
@@ -134,7 +126,7 @@ public partial class MenuContainer : WpfUiWindow
             if (!File.Exists(path))
             {
                 _flagsWriteTimeUtc = DateTime.MinValue;
-                FlagsTextBlock.Text = "Flags: 0";
+                FlagsTextBlock.Text = "0";
                 return;
             }
             DateTime writeTime = File.GetLastWriteTimeUtc(path);
@@ -144,12 +136,12 @@ public partial class MenuContainer : WpfUiWindow
             int totalFlags = Voidstrap
                 .Utility.JsonFile.Deserialize<Dictionary<string, JsonElement>>(path, JsonOptions.Tolerant, 16777216)
                 .Count;
-            FlagsTextBlock.Text = $"Flags: {totalFlags}";
+            FlagsTextBlock.Text = totalFlags.ToString("N0", Voidstrap.Locale.CurrentCulture);
         }
         catch
         {
             _flagsWriteTimeUtc = DateTime.MinValue;
-            FlagsTextBlock.Text = "Flags: Error";
+            FlagsTextBlock.Text = Strings.OverlayDiagnostics_Unavailable;
         }
     }
 
@@ -701,7 +693,7 @@ public partial class MenuContainer : WpfUiWindow
                         .ShowNotification(
                             title,
                             message,
-                            CurrentGameIcon.Source as BitmapSource,
+                            _currentGameIcon,
                             4.5,
                             null,
                             status,
@@ -787,7 +779,7 @@ public partial class MenuContainer : WpfUiWindow
     {
         SessionDock dock = EnsureSessionDock(activityWatcher);
         ActivityData data = activityWatcher.Data;
-        BitmapSource? icon = _currentGameIconPlaceId == data.PlaceId ? CurrentGameIcon.Source as BitmapSource : null;
+        BitmapSource? icon = _currentGameIconPlaceId == data.PlaceId ? _currentGameIcon : null;
         dock.SetGame(data, data.GameName, icon);
         return dock;
     }
@@ -879,7 +871,7 @@ public partial class MenuContainer : WpfUiWindow
                 _sessionDock?.ShowTool(
                     "layout",
                     Strings.Ui_OverlayStudio_Title,
-                    () => new SessionOverlayLayoutEditor(CurrentGameIcon.Source, SendTestNotification)
+                    () => new SessionOverlayLayoutEditor(_currentGameIcon, SendTestNotification)
                 );
                 break;
             case SessionDock.HubKey:
@@ -920,22 +912,6 @@ public partial class MenuContainer : WpfUiWindow
         }
     }
 
-    private void UpdateCurrentGameInfo(string gameName, BitmapSource? gameIcon)
-    {
-        if (string.IsNullOrEmpty(gameName))
-        {
-            CurrentGameMenuItem.Visibility = Visibility.Collapsed;
-            CurrentGameIcon.Source = null;
-            CurrentGameNameTextBlock.Text = "";
-            RequestTrayRefresh();
-            return;
-        }
-        CurrentGameMenuItem.Visibility = Visibility.Visible;
-        CurrentGameIcon.Source = gameIcon;
-        CurrentGameNameTextBlock.Text = TrimWithThreeDots(gameName);
-        RequestTrayRefresh();
-    }
-
     private void RequestTrayRefresh()
     {
 #if CROSSPLAT
@@ -944,19 +920,17 @@ public partial class MenuContainer : WpfUiWindow
 #endif
     }
 
-    private static bool OverlayHelpAvailable()
+    private static bool OverlayHelpSupported()
     {
-        if (!PlatformFeatureVisibility.IsSupported(Voidstrap.Platform.FeatureId.Overlay))
-            return false;
-        var prop = App.Settings.Prop;
-        return OverlayWindow.SurfaceRequired || prop.Crosshair || Voidstrap.Integrations.Overlays.OverlaySettings.AnyEnabled;
+        return PlatformFeatureVisibility.IsSupported(Voidstrap.Platform.FeatureId.Overlay);
     }
 
     private void SyncFrameGenItems()
     {
         bool enabled = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled;
         _frameGenUsed |= enabled && PlatformFeatureVisibility.IsSupported(Voidstrap.Platform.FeatureId.FrameGeneration);
-        FrameGenParentMenuItem.Visibility = _frameGenUsed ? Visibility.Visible : Visibility.Collapsed;
+        FrameGenMenuItem.Visibility = _frameGenUsed ? Visibility.Visible : Visibility.Collapsed;
+        FrameGenOverlayMenuItem.Visibility = _frameGenUsed ? Visibility.Visible : Visibility.Collapsed;
         FrameGenMenuItem.IsChecked = enabled;
         FrameGenOverlayMenuItem.IsChecked = App.Settings.Prop.FrameGenOverlayShow;
     }
@@ -976,7 +950,7 @@ public partial class MenuContainer : WpfUiWindow
         MusicMenuItem.Visibility = _activityWatcher != null ? Visibility.Visible : Visibility.Collapsed;
         SyncFrameGenItems();
         SyncSpotifyItems();
-        CantSeeOverlaysMenuItem.Visibility = OverlayHelpAvailable() ? Visibility.Visible : Visibility.Collapsed;
+        CantSeeOverlaysMenuItem.Visibility = OverlayHelpSupported() ? Visibility.Visible : Visibility.Collapsed;
         LogTracerMenuItem.Visibility = !string.IsNullOrEmpty(_activityWatcher?.LogLocation) ? Visibility.Visible : Visibility.Collapsed;
         OutputConsoleMenuItem.Visibility = inGame && ActivityWatcher.PlayerLoggingEnabled ? Visibility.Visible : Visibility.Collapsed;
         if (inGame)
@@ -990,18 +964,18 @@ public partial class MenuContainer : WpfUiWindow
             GamePassDetailsMenuItem.Visibility = Visibility.Collapsed;
             JoinClosestServerMenuItem.Visibility = Visibility.Collapsed;
             ColorsTrackerLog.Visibility = Visibility.Collapsed;
-            CurrentGameMenuItem.Visibility = Visibility.Collapsed;
         }
+        CloseRobloxMenuItem.Visibility = inGame ? Visibility.Visible : Visibility.Collapsed;
         if (base.ContextMenu != null)
-            UpdateSeparators(base.ContextMenu.Items);
+            UpdateTrayMenuLayout(base.ContextMenu.Items);
     }
 
     private void SyncSpotifyItems()
     {
         bool active = SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
-        SpotifyParentMenuItem.Visibility =
-            SpotifyEngine.IsSupported && (active || App.Settings.Prop.SpotifySignedIn) ? Visibility.Visible : Visibility.Collapsed;
-        SpotifyEngineMenuItem.IsChecked = active;
+        bool available = SpotifyEngine.IsSupported && (active || App.Settings.Prop.SpotifySignedIn);
+        StartSpotifyMenuItem.Visibility = available && !active ? Visibility.Visible : Visibility.Collapsed;
+        StopSpotifyMenuItem.Visibility = available && active ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnSpotifyEngineStateChanged(object? sender, EventArgs e)
@@ -1018,29 +992,36 @@ public partial class MenuContainer : WpfUiWindow
         RequestTrayRefresh();
     }
 
-    private static void UpdateSeparators(ItemCollection items)
+    private static bool UpdateTrayMenuLayout(ItemCollection items)
     {
-        Separator? pending = null;
+        Separator? pendingSeparator = null;
         bool anyVisible = false;
         foreach (object? entry in items)
         {
             if (entry is Separator separator)
             {
                 separator.Visibility = Visibility.Collapsed;
-                if (anyVisible && pending == null)
-                    pending = separator;
+                if (anyVisible && pendingSeparator == null)
+                    pendingSeparator = separator;
                 continue;
             }
-            if (entry is UIElement element && element.Visibility == Visibility.Visible)
+            if (entry is not UIElement element)
+                continue;
+            if (element is MenuItem menuItem && menuItem.Items.Count > 0)
             {
-                if (pending != null)
-                {
-                    pending.Visibility = Visibility.Visible;
-                    pending = null;
-                }
-                anyVisible = true;
+                bool hasVisibleChildren = UpdateTrayMenuLayout(menuItem.Items);
+                menuItem.Visibility = hasVisibleChildren ? Visibility.Visible : Visibility.Collapsed;
             }
+            if (element.Visibility != Visibility.Visible)
+                continue;
+            if (pendingSeparator != null)
+            {
+                pendingSeparator.Visibility = Visibility.Visible;
+                pendingSeparator = null;
+            }
+            anyVisible = true;
         }
+        return anyVisible;
     }
 
     private CancellationToken StartSession()
@@ -1124,7 +1105,7 @@ public partial class MenuContainer : WpfUiWindow
                     if (!IsCurrentSession(data, token))
                         return;
                     _currentGameIconPlaceId = data.PlaceId;
-                    UpdateCurrentGameInfo(name, icon);
+                    _currentGameIcon = icon;
                     _sessionDock?.SetGame(data, name, icon);
                     PreloadSessionDock(data, name, icon);
                 },
@@ -1242,9 +1223,11 @@ public partial class MenuContainer : WpfUiWindow
             long? robloxMemory = Voidstrap.Utility.Platform.UsesLinuxHost
                 ? await Voidstrap.Platform.Linux.LinuxSoberMemory.ReadAsync(new Voidstrap.Core.SystemProcessService(), _lifetime)
                 : await Task.Run(ReadRobloxMemory, _lifetime);
-            if (!_closed && (Voidstrap.Utility.Platform.UsesLinuxHost || _activityWatcher?.InGame == true))
+            if (!_closed && _activityWatcher?.InGame == true)
             {
-                string text = "Roblox: " + (robloxMemory.HasValue ? FormatBytes(robloxMemory.Value) : "N/A");
+                string text = robloxMemory.HasValue
+                    ? FormatBytes(robloxMemory.Value)
+                    : Strings.OverlayDiagnostics_Unavailable;
                 if (MemoryTextBlock.Text != text)
                     MemoryTextBlock.Text = text;
             }
@@ -1253,6 +1236,8 @@ public partial class MenuContainer : WpfUiWindow
         catch (Exception ex)
         {
             App.Logger.WriteLine("MenuContainer::RefreshTrayInfo", "Roblox memory could not be read: " + ex.Message);
+            if (!_closed && _activityWatcher?.InGame == true)
+                MemoryTextBlock.Text = Strings.OverlayDiagnostics_Unavailable;
         }
         finally
         {
@@ -1668,7 +1653,7 @@ public partial class MenuContainer : WpfUiWindow
                 .Shared.ReplaceNotification(
                     "Test notification",
                     "This is how Voidstrap notifications look.",
-                    CurrentGameIcon.Source as BitmapSource,
+                    _currentGameIcon,
                     Voidstrap.UI.NotificationKind.Server
                 );
         }
@@ -1738,7 +1723,7 @@ public partial class MenuContainer : WpfUiWindow
             _screenshotNotification.ShowNotification(
                 Strings.Ui_SessionNotify_ScreenshotTaken,
                 Strings.Ui_SessionNotify_ScreenshotTakenText,
-                CurrentGameIcon.Source as BitmapSource,
+                _currentGameIcon,
                 4.0,
                 null,
                 string.Empty,
@@ -1819,12 +1804,13 @@ public partial class MenuContainer : WpfUiWindow
             ServerDetailsMenuItem.Visibility = Visibility.Visible;
             GamePassDetailsMenuItem.Visibility = Visibility.Visible;
             JoinClosestServerMenuItem.Visibility = data.ServerType == ServerType.Public ? Visibility.Visible : Visibility.Collapsed;
-            JoinClosestServerTextBlock.Text = "Join Closest Server";
             if (!IsCurrentSession(data, token))
                 return Task.CompletedTask;
             bool trace = ActivityWatcher.PlayerLoggingEnabled;
             OutputConsoleMenuItem.Visibility = trace ? Visibility.Visible : Visibility.Collapsed;
             ColorsTrackerLog.Visibility = Voidstrap.Utility.Platform.IsWindows ? Visibility.Visible : Visibility.Collapsed;
+            if (base.ContextMenu != null)
+                UpdateTrayMenuLayout(base.ContextMenu.Items);
             RequestTrayRefresh();
         }
         catch (OperationCanceledException) { }
@@ -1850,10 +1836,11 @@ public partial class MenuContainer : WpfUiWindow
         ColorsTrackerLog.Visibility = Visibility.Collapsed;
         _outputConsole?.Close();
         _serverInformationWindow?.Close();
-        UpdateCurrentGameInfo(string.Empty, null);
+        _currentGameIcon = null;
         UpdatePlayTime(TimeSpan.Zero);
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-            MemoryTextBlock.Text = "Roblox: 0 MB";
+        MemoryTextBlock.Text = LocalizedTrayText("Ui_Misc2_NotRunning");
+        if (base.ContextMenu != null)
+            UpdateTrayMenuLayout(base.ContextMenu.Items);
         RequestTrayRefresh();
     }
 
@@ -1917,7 +1904,10 @@ public partial class MenuContainer : WpfUiWindow
 
     private void UpdatePlayTime(TimeSpan value)
     {
-        PlayTimeTextBlock.Text = $"PlayTime: {(long)value.TotalHours:00}:{value.Minutes:00}:{value.Seconds:00}";
+        PlayTimeTextBlock.Text =
+            _activityWatcher?.InGame == true
+                ? $"{(long)value.TotalHours:00}:{value.Minutes:00}:{value.Seconds:00}"
+                : LocalizedTrayText("Ui_Misc2_NotRunning");
     }
 
     private void Window_Loaded(object? sender, RoutedEventArgs e)
@@ -1990,22 +1980,6 @@ public partial class MenuContainer : WpfUiWindow
             return items;
         SyncMenuState();
         AppendTrayItems(base.ContextMenu.Items, items);
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            for (int index = 0; index < items.Count; index++)
-            {
-                List<Voidstrap.UI.Tray.LinuxTrayMenuItem> children = items[index].Children;
-                for (int childIndex = 0; childIndex < children.Count; childIndex++)
-                {
-                    Voidstrap.UI.Tray.LinuxTrayMenuItem child = children[childIndex];
-                    if (child.Label != PlayTimeTextBlock.Text)
-                        continue;
-                    children.RemoveAt(childIndex);
-                    items.Insert(index + 1, child);
-                    return items;
-                }
-            }
-        }
         return items;
     }
 
@@ -2019,11 +1993,8 @@ public partial class MenuContainer : WpfUiWindow
         if (_activityWatcher?.InGame != true)
         {
             UpdatePlayTime(TimeSpan.Zero);
-            if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                MemoryTextBlock.Text = "Roblox: 0 MB";
-                return;
-            }
+            MemoryTextBlock.Text = LocalizedTrayText("Ui_Misc2_NotRunning");
+            return;
         }
         else
         {
@@ -2132,37 +2103,27 @@ public partial class MenuContainer : WpfUiWindow
             return header;
         }
 
-        string extracted = ExtractText(menuItem.Header);
+        List<string> parts = [];
+        if (menuItem.Header is DependencyObject content)
+            CollectText(content, parts);
+        string extracted = string.Join(" · ", parts);
         return string.IsNullOrWhiteSpace(extracted) ? menuItem.Name ?? string.Empty : extracted;
     }
 
-    private static string ExtractText(object? content)
+    private static void CollectText(DependencyObject content, List<string> parts)
     {
-        switch (content)
+        if (content is UIElement element && element.Visibility != Visibility.Visible)
+            return;
+        if (content is TextBlock textBlock)
         {
-            case null:
-                return string.Empty;
-            case string text:
-                return text;
-            case TextBlock textBlock:
-                return textBlock.Text;
-            case ContentControl contentControl:
-                return ExtractText(contentControl.Content);
-            case Panel panel:
-                {
-                    foreach (UIElement child in panel.Children)
-                    {
-                        string value = ExtractText(child);
-                        if (!string.IsNullOrWhiteSpace(value))
-                            return value;
-                    }
-
-                    return string.Empty;
-                }
-            case Decorator decorator:
-                return ExtractText(decorator.Child);
-            default:
-                return string.Empty;
+            if (!string.IsNullOrWhiteSpace(textBlock.Text))
+                parts.Add(textBlock.Text.Trim());
+            return;
+        }
+        foreach (object child in LogicalTreeHelper.GetChildren(content))
+        {
+            if (child is DependencyObject dependencyObject)
+                CollectText(dependencyObject, parts);
         }
     }
 
@@ -2203,6 +2164,7 @@ public partial class MenuContainer : WpfUiWindow
     private void ContextMenu_Opened(object sender, RoutedEventArgs e)
     {
         SyncMenuState();
+        Voidstrap.Utility.ScreenColorEffect.ApplyConfigured();
         if (_activityWatcher?.InGame == true)
         {
             _memoryTimer.Start();
@@ -2289,7 +2251,7 @@ public partial class MenuContainer : WpfUiWindow
             catch { }
             Application.Current.Resources.Remove("NotificationWindow");
         }
-        CurrentGameIcon.Source = null;
+        _currentGameIcon = null;
         base.DataContext = null;
         if (base.ContextMenu != null)
         {
@@ -2453,16 +2415,24 @@ public partial class MenuContainer : WpfUiWindow
         ShowMusicPlayerWindow();
     }
 
-    private async void SpotifyEngineMenuItem_Click(object sender, RoutedEventArgs e)
+    private async void StartSpotifyMenuItem_Click(object sender, RoutedEventArgs e)
     {
-        if (!SpotifyEngineMenuItem.IsChecked)
-        {
-            SpotifyEngine.Shared.Stop();
+        if (SpotifyEngine.Shared.State != SpotifyEngineState.Stopped)
             return;
-        }
         await PortableOverlay.RunAsync(this, SpotifyEngine.Shared.StartExplicitAsync);
         SyncSpotifyItems();
+        if (base.ContextMenu != null)
+            UpdateTrayMenuLayout(base.ContextMenu.Items);
     }
+
+    private void StopSpotifyMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        SpotifyEngine.Shared.Stop();
+        SyncSpotifyItems();
+        if (base.ContextMenu != null)
+            UpdateTrayMenuLayout(base.ContextMenu.Items);
+    }
+
 
     private void OutputConsoleMenuItem_Click(object sender, RoutedEventArgs e)
     {
