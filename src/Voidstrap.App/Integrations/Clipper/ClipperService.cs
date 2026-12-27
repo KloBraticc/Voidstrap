@@ -317,8 +317,11 @@ internal static class ClipperService
         bool writing = _recording != null && status is { Recording: not 0, RecordedBytes: not 0 };
         if (!writing && (_applied != wanted || activeChanged || status.Phase == ClipperPhase.Failed))
         {
+            bool restarting = _applied != null;
             FinishRecording();
             StopCapture();
+            if (restarting && Utility.Platform.IsWindows)
+                await Task.Delay(500, token).ConfigureAwait(false);
             if (waitForGame && !RobloxWindowTracker.Current.Valid)
                 return ClipperError.None;
             ClipperError error = await StartCaptureAsync(wanted, token).ConfigureAwait(false);
