@@ -98,6 +98,20 @@ namespace Voidstrap.Integrations.RiShade
 
             """;
 
+        private sealed record ShaderRepair(string Folder, string File, string Problem, params (string Original, string Repaired)[] Changes);
+
+        private static readonly ShaderRepair[] ShaderRepairs =
+        [
+            new("qUINT", "qUINT_ssr.fx", "grain on grass and leaves",
+                (ReflectionPass, FlatnessFunction + ReflectionPass),
+                (ReflectionStrength, ReflectionStrength.TrimEnd(';') + " * VoidstrapFlatness(i.uv);")),
+            new("Insane-Shaders", "ReVeil.fx", "never finished loading in a square window",
+                ("int((b) > (a)) * (b)", "int((b) >= (a)) * (b)")),
+            new("Insane-Shaders", "BilateralComic.fx", "grey blocks in dark areas",
+                ("return (normalize(min(cross(-vDeriv, hDeriv), 0.00001)) * 0.5 + 0.5);",
+                 "float3 direction = min(cross(-vDeriv, hDeriv), 0.00001); return (dot(direction, direction) > 0.0 ? normalize(direction) : float3(0.0, 0.0, 0.0)) * 0.5 + 0.5;")),
+        ];
+
         public static event EventHandler? Changed;
 
         public static string Root => Path.Combine(Voidstrap.Platform.Linux.LinuxEffectLayers.ConfigDirectory, "reshade");
@@ -389,34 +403,39 @@ namespace Voidstrap.Integrations.RiShade
             }
         }
 
-        public static void RemoveReflectionGrain() => RemoveReflectionGrain(ShaderDirectory);
+        public static void RepairShaders() => RepairShaders(ShaderDirectory);
 
-        private static void RemoveReflectionGrain(string shaderDirectory)
+        private static void RepairShaders(string shaderDirectory)
         {
-            string path = Path.Combine(shaderDirectory, "qUINT", "qUINT_ssr.fx");
+            foreach (ShaderRepair repair in ShaderRepairs)
+                RepairShader(shaderDirectory, repair);
+        }
+
+        private static void RepairShader(string shaderDirectory, ShaderRepair repair)
+        {
+            string path = Path.Combine(shaderDirectory, repair.Folder, repair.File);
             try
             {
                 if (!File.Exists(path))
                     return;
                 string source = File.ReadAllText(path);
-                if (source.Contains("VoidstrapFlatness", StringComparison.Ordinal))
+                if (repair.Changes.All(change => source.Contains(change.Repaired, StringComparison.Ordinal)))
                     return;
-                if (source.Split(ReflectionPass).Length != 2 || source.Split(ReflectionStrength).Length != 2)
+                if (repair.Changes.Any(change => source.Split(change.Original).Length != 2))
                 {
-                    App.Logger.WriteLine(LogIdent, "qUINT_ssr.fx has changed, leaving it as it was downloaded");
+                    App.Logger.WriteLine(LogIdent, $"{repair.File} has changed, leaving it as it was downloaded");
                     return;
                 }
-                string smoothed = source
-                    .Replace(ReflectionPass, FlatnessFunction + ReflectionPass, StringComparison.Ordinal)
-                    .Replace(ReflectionStrength, ReflectionStrength.TrimEnd(';') + " * VoidstrapFlatness(i.uv);", StringComparison.Ordinal);
+                foreach ((string original, string repaired) in repair.Changes)
+                    source = source.Replace(original, repaired, StringComparison.Ordinal);
                 string temporary = path + ".tmp";
-                File.WriteAllText(temporary, smoothed, new UTF8Encoding(false));
+                File.WriteAllText(temporary, source, new UTF8Encoding(false));
                 File.Move(temporary, path, true);
-                App.Logger.WriteLine(LogIdent, "Removed the grain qUINT_ssr.fx leaves on grass and leaves");
+                App.Logger.WriteLine(LogIdent, $"Repaired {repair.File}: {repair.Problem}");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                App.Logger.WriteLine(LogIdent, "qUINT_ssr.fx could not be changed: " + ex.Message);
+                App.Logger.WriteLine(LogIdent, $"{repair.File} could not be changed: {ex.Message}");
             }
         }
 
@@ -517,7 +536,7 @@ namespace Voidstrap.Integrations.RiShade
                 }
                 if (!File.Exists(Path.Combine(staging, "Shaders", "ReShade.fxh")))
                     throw new InvalidDataException("The standard ReShade effects could not be downloaded");
-                RemoveReflectionGrain(Path.Combine(staging, "Shaders"));
+                RepairShaders(Path.Combine(staging, "Shaders"));
                 File.WriteAllText(Path.Combine(staging, PackMarkerName), PackVersion);
                 KeepAddedFiles(Root, staging);
                 ReplaceDirectory(staging, Root, PreviousRoot);

@@ -2422,7 +2422,7 @@ public static class LaunchHandler
     {
         if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply)
             return;
-        Voidstrap.Integrations.RiShade.LinuxReShade.RemoveReflectionGrain();
+        Voidstrap.Integrations.RiShade.LinuxReShade.RepairShaders();
         if (Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled && Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked)
             return;
         if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
