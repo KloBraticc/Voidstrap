@@ -81,6 +81,23 @@ namespace Voidstrap.Integrations.RiShade
 
             """;
 
+        private const string ReflectionPass = "void PS_FilterV(";
+        private const string ReflectionStrength = "float alpha = reflection.w;";
+        private const string FlatnessFunction = """
+            float VoidstrapFlatness(float2 uv)
+            {
+                float3 sum = 0.0;
+                for (int x = -2; x <= 2; x++)
+                {
+                    for (int y = -2; y <= 2; y++)
+                        sum += tex2Dlod(sCommonTex1, float4(uv + (float2(x, y) * 2.0 + 0.5) * qUINT::PIXEL_SIZE, 0, 0)).xyz * 2.0 - 1.0;
+                }
+                return smoothstep(0.92, 0.99, length(sum) / 25.0);
+            }
+
+
+            """;
+
         public static event EventHandler? Changed;
 
         public static string Root => Path.Combine(Voidstrap.Platform.Linux.LinuxEffectLayers.ConfigDirectory, "reshade");
@@ -372,6 +389,37 @@ namespace Voidstrap.Integrations.RiShade
             }
         }
 
+        public static void RemoveReflectionGrain() => RemoveReflectionGrain(ShaderDirectory);
+
+        private static void RemoveReflectionGrain(string shaderDirectory)
+        {
+            string path = Path.Combine(shaderDirectory, "qUINT", "qUINT_ssr.fx");
+            try
+            {
+                if (!File.Exists(path))
+                    return;
+                string source = File.ReadAllText(path);
+                if (source.Contains("VoidstrapFlatness", StringComparison.Ordinal))
+                    return;
+                if (source.Split(ReflectionPass).Length != 2 || source.Split(ReflectionStrength).Length != 2)
+                {
+                    App.Logger.WriteLine(LogIdent, "qUINT_ssr.fx has changed, leaving it as it was downloaded");
+                    return;
+                }
+                string smoothed = source
+                    .Replace(ReflectionPass, FlatnessFunction + ReflectionPass, StringComparison.Ordinal)
+                    .Replace(ReflectionStrength, ReflectionStrength.TrimEnd(';') + " * VoidstrapFlatness(i.uv);", StringComparison.Ordinal);
+                string temporary = path + ".tmp";
+                File.WriteAllText(temporary, smoothed, new UTF8Encoding(false));
+                File.Move(temporary, path, true);
+                App.Logger.WriteLine(LogIdent, "Removed the grain qUINT_ssr.fx leaves on grass and leaves");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteLine(LogIdent, "qUINT_ssr.fx could not be changed: " + ex.Message);
+            }
+        }
+
         private static void WriteIfChanged(string path, string text)
         {
             if (!File.Exists(path) || File.ReadAllText(path) != text)
@@ -469,6 +517,7 @@ namespace Voidstrap.Integrations.RiShade
                 }
                 if (!File.Exists(Path.Combine(staging, "Shaders", "ReShade.fxh")))
                     throw new InvalidDataException("The standard ReShade effects could not be downloaded");
+                RemoveReflectionGrain(Path.Combine(staging, "Shaders"));
                 File.WriteAllText(Path.Combine(staging, PackMarkerName), PackVersion);
                 KeepAddedFiles(Root, staging);
                 ReplaceDirectory(staging, Root, PreviousRoot);

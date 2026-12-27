@@ -2420,8 +2420,10 @@ public static class LaunchHandler
 
     private static async Task EnsureReShadeShadersAsync(CancellationToken cancellation)
     {
-        if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply
-            || (Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled && Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked))
+        if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply)
+            return;
+        Voidstrap.Integrations.RiShade.LinuxReShade.RemoveReflectionGrain();
+        if (Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled && Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked)
             return;
         if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
             SetPortableLaunchStatus(Strings.Ui_ReShade_Linux_Downloading);
