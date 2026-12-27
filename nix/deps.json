@@ -1,8 +1,8 @@
 [
   {
     "pname": "Acornima",
-    "version": "1.9.1",
-    "hash": "sha256-FzDP2A8s8ICuCOZgz0FsNEI3AxpA0QhPiuz1yJo4lVs="
+    "version": "1.9.3",
+    "hash": "sha256-kFBX2ExuMMXVLEYeVWPBfiuc4wM5BoYCBzCJGvoQjDY="
   },
   {
     "pname": "AvalonEdit",
@@ -31,8 +31,8 @@
   },
   {
     "pname": "Jint",
-    "version": "4.18.2",
-    "hash": "sha256-GtaJDvLTJSdwBvvJDeBEjGqxP4Yy8g2t33DletXZdZo="
+    "version": "4.19.0",
+    "hash": "sha256-45605EIAtfgNC191j8yjDuZSrTpmUbN68lXDoGFkqnA="
   },
   {
     "pname": "Konscious.Security.Cryptography.Argon2",
@@ -66,8 +66,8 @@
   },
   {
     "pname": "Markdig",
-    "version": "1.6.0",
-    "hash": "sha256-WkFmiIGyhqpTGtN7XJ1MiL9o2l3xzsnxKPT84I5RC7I="
+    "version": "1.8.0",
+    "hash": "sha256-ZT8gR4mNn5VyUh5EY9orgiippdJy3ze1/mleYf1Kw4g="
   },
   {
     "pname": "Microsoft.AspNetCore.App.Ref",
@@ -166,13 +166,18 @@
   },
   {
     "pname": "Microsoft.Win32.SystemEvents",
+    "version": "10.0.12",
+    "hash": "sha256-bQYUMa+kocicO7+FNtGRcYGrbJrOLFxmenfYFDS7N2k="
+  },
+  {
+    "pname": "Microsoft.Win32.SystemEvents",
     "version": "11.0.1",
     "hash": "sha256-Z8q2CrIWxOIVwbiqgK/W6FFCVD0g3KfZQWZH/7dUiaM="
   },
   {
     "pname": "Microsoft.Windows.CsWin32",
-    "version": "0.3.371",
-    "hash": "sha256-K0B8TUm3eawnCs1wKQpO2VzIOGm98K5HSU+1OtJ5HCk="
+    "version": "0.3.382",
+    "hash": "sha256-DzgHDVlBba5KIt2/2c28rwwVESi8Ig9ZLU/1+C9sROo="
   },
   {
     "pname": "Microsoft.Windows.SDK.Win32Docs",
@@ -196,28 +201,28 @@
   },
   {
     "pname": "NAudio",
-    "version": "3.3.0",
-    "hash": "sha256-+iCI4FTUInMZ8f9tk1ZdQBiZDpUqdmWRYzX/OLcqkyo="
+    "version": "3.4.0",
+    "hash": "sha256-8gQElbUq3SOVECQUVwGpkwKyHapiUh2EapAThaFeks4="
   },
   {
     "pname": "NAudio.Core",
-    "version": "3.3.0",
-    "hash": "sha256-P705gUCONYZ060qsA3EVG80wFtrOgp+OzT7uncAQESY="
+    "version": "3.4.0",
+    "hash": "sha256-lwqxeT14tySL2cGbEuIc24mMY+ZkWVxX0xvot380IaQ="
   },
   {
     "pname": "NAudio.Midi",
-    "version": "3.3.0",
-    "hash": "sha256-LkdjHH9toRLAdJACogvZs+AVQoyN5qzcxpPXWa8DCH8="
+    "version": "3.4.0",
+    "hash": "sha256-8SBSOV/HrHQgLXy62CpiEQOLHkZuoe13/BQcYWPgiw8="
   },
   {
     "pname": "NAudio.Wasapi",
-    "version": "3.3.0",
-    "hash": "sha256-4HQItlUdxkBt0fNwQfuOSRi8xCGkvQdQ/T9Lw7S0iw4="
+    "version": "3.4.0",
+    "hash": "sha256-dOpiMQpCsudjbZlOkaOhQHRA2II+i3Qn5RG/RidAtiM="
   },
   {
     "pname": "NAudio.WinMM",
-    "version": "3.3.0",
-    "hash": "sha256-0TFBgH89/pxcJyUF7uuwRjIAJWg6R6jFgAAYlAEvmoQ="
+    "version": "3.4.0",
+    "hash": "sha256-nVkC/E2Kkz1a2sc4QpSz6J8OLC0oVVOnI97YzzNOLX8="
   },
   {
     "pname": "Nefarius.ViGEm.Client",
@@ -476,8 +481,8 @@
   },
   {
     "pname": "Tomlyn",
-    "version": "2.11.2",
-    "hash": "sha256-PFHWDxBMcfJ4Uy8DvwTRmtZdBdbb1cPV87oFvvVUUkE="
+    "version": "2.11.6",
+    "hash": "sha256-CZziW0VlsL8xDELlqTBtnjOcnHe9CumTnwqQHeeqKG8="
   },
   {
     "pname": "Ultz.Native.GLFW",
@@ -486,33 +491,33 @@
   },
   {
     "pname": "Vortice.D3DCompiler",
-    "version": "3.8.3",
-    "hash": "sha256-2uHMfiTQa33NRKg8okyV8R2ztg7AIdATTzhkMHrqslk="
+    "version": "3.9.0",
+    "hash": "sha256-EtywiaIQkO8C2yEBSe7nLS4SHR6wVDxNWCsfhL+Shtg="
   },
   {
     "pname": "Vortice.Direct2D1",
-    "version": "3.8.3",
-    "hash": "sha256-wmhHVqluOUjBTI+WSiPITF+JtnNSpYpD0kKnXeyy+zI="
+    "version": "3.9.0",
+    "hash": "sha256-gWvenqjG+BR0/DBGjoWhytRCsCth03GQFhWJz4RSMiM="
   },
   {
     "pname": "Vortice.Direct3D11",
-    "version": "3.8.3",
-    "hash": "sha256-HfBGvc9zm5/TaPAEb4JkW3d+vF5u9nufR+tmHLAAEGQ="
+    "version": "3.9.0",
+    "hash": "sha256-sjjxZkhvWVPOvbnOAJE8MKM06Qhc+dTvFPQ8/o7RbTg="
   },
   {
     "pname": "Vortice.DirectComposition",
-    "version": "3.8.3",
-    "hash": "sha256-Xnbd5UIpdAf0RB79mNMjgKsnKNpmaZ4A38KRnV2F9pE="
+    "version": "3.9.0",
+    "hash": "sha256-o8zrASTtT3YSrgenCrroPH5zt9tBToP6aHMVVmY+j7M="
   },
   {
     "pname": "Vortice.DirectX",
-    "version": "3.8.3",
-    "hash": "sha256-2dZ9O+YiZBH7op992Huv/oJNvwSPOcGHiHntHOqefBM="
+    "version": "3.9.0",
+    "hash": "sha256-7IUiVBZ0mcq4WGNAmWKwyKrACp9sLdfDmO26xw0U6g4="
   },
   {
     "pname": "Vortice.DXGI",
-    "version": "3.8.3",
-    "hash": "sha256-M0s+rhybLfr2CdWMKTjUEkBlgEThTPX8Aw/18ZDzkDw="
+    "version": "3.9.0",
+    "hash": "sha256-oBQ6NZzT8q1AgsQk5ENF/qTolSVX/MDXdzFSRyK6VdU="
   },
   {
     "pname": "Vortice.Mathematics",
@@ -521,8 +526,8 @@
   },
   {
     "pname": "Vortice.MediaFoundation",
-    "version": "3.8.3",
-    "hash": "sha256-iqJhqvFeG49JAFJK02/i69qlbF9VPiSSTa7lTKlS4cA="
+    "version": "3.9.0",
+    "hash": "sha256-dBdKyk3RkNoY1GS54AIKubrnEkpumSBeG/4yOIeUgec="
   },
   {
     "pname": "WpfAnimatedGif",
