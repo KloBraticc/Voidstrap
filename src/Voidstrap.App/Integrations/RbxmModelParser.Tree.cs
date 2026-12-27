@@ -7,6 +7,8 @@ public static partial class RbxmModelParser
 {
     private const byte StringType = 1;
 
+    private const byte BoolType = 2;
+
     private const byte Int32Type = 3;
 
     private const byte FloatType = 4;
@@ -149,6 +151,13 @@ public static partial class RbxmModelParser
                         instance.Strings[name] = uri;
                     next++;
                 }
+                break;
+            case BoolType:
+                if (count > p.Length - pos)
+                    return;
+                for (int i = 0; i < count; i++)
+                    if (instances.TryGetValue(referents[i], out RbxmInstance? instance))
+                        instance.Numbers[name] = p[pos + i];
                 break;
             case Int32Type:
                 if ((long)count * 4 > p.Length - pos)

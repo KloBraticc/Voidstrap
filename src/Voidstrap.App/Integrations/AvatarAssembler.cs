@@ -14,6 +14,10 @@ internal static partial class AvatarAssembler
 
     private const string HeadPart = "Head";
 
+    private const string DefaultFace = "rbxasset://textures/face.png";
+
+    private const string OnlineDefaultFace = "rbxassetid://144080495";
+
     private const int MinimumParts = 8;
 
     private const long DefaultIdleAnimation = 507766388;
@@ -138,6 +142,8 @@ internal static partial class AvatarAssembler
         }
         if (!parts.ContainsKey(RootPart))
             return null;
+        if (parts.TryGetValue(HeadPart, out RbxmInstance? head))
+            parts[HeadPart] = await WearFaceAsync(state, head, fetchAsset, token);
         Dictionary<string, AvatarTexture?> painted = await PaintLimbsAsync(state, parts, content, fetchAsset, log, token);
         Vector3D bodyScale = new(Scale(state, "width"), Scale(state, "height"), Scale(state, "depth"));
         double headScale = Scale(state, "head");
@@ -333,7 +339,7 @@ internal static partial class AvatarAssembler
             skin.SecondNormals[i] = ToVector(inverse[second].Transform(normals[i]));
         }
         (AvatarTexture? texture, Vector3 tint) = Surface(handle, textureBytes);
-        pieces.Add(new AvatarPiece(mesh, texture, tint, "", Matrix3D.Identity) { Skin = skin });
+        pieces.Add(new AvatarPiece(mesh, texture, tint, "", Matrix3D.Identity) { Skin = skin, DoubleSided = IsDoubleSided(handle) });
         byte[]? outerBytes = await ResolveAsync(FirstValue(layer, CageKeys), content, fetchAsset, token);
         if (outerBytes != null)
             AvatarLayering.Grow(cage, reference, referenceOrigin, ReadMesh(outerBytes), layer.CFrames.TryGetValue("CageOrigin", out RobloxCFrame cageOrigin) ? cageOrigin : RobloxCFrame.Identity);
@@ -489,6 +495,31 @@ internal static partial class AvatarAssembler
         );
     }
 
+    private static bool IsDoubleSided(RbxmInstance part) => part.Numbers.GetValueOrDefault("DoubleSided") != 0;
+
+    private static string? DecalUri(RbxmInstance part) => part.Children.FirstOrDefault(c => c.ClassName == "Decal")?.Strings.GetValueOrDefault("Texture");
+
+    // Classic heads wear their face as a separate picture, dynamic heads bring their own
+    private static async Task<RbxmInstance> WearFaceAsync(AvatarState state, RbxmInstance head, Func<long, CancellationToken, Task<byte[]?>> fetchAsset, CancellationToken token)
+    {
+        AvatarAsset? worn = state.Assets.FirstOrDefault(asset => asset.TypeName == "Face");
+        bool ownHead = state.Assets.Any(asset => asset.TypeName == "Head");
+        if (worn == null && !ownHead || state.Assets.Any(asset => asset.TypeName == "DynamicHead"))
+            return head;
+        string? face = null;
+        if (worn != null && await fetchAsset(worn.Id, token) is byte[] bytes)
+        {
+            List<RbxmInstance> roots = RbxmModelParser.ReadTree(bytes);
+            face = roots.Concat(roots.SelectMany(r => r.Descendants())).FirstOrDefault(i => i.ClassName == "Decal")?.Strings.GetValueOrDefault("Texture");
+        }
+        RbxmInstance dressed = ownHead ? head : MergeHead(head, new RbxmInstance { ClassName = "SpecialMesh" });
+        dressed.Children.RemoveAll(c => c.ClassName == "Decal");
+        RbxmInstance decal = new() { ClassName = "Decal", Name = "face", Parent = dressed };
+        decal.Strings["Texture"] = face ?? DefaultFace;
+        dressed.Children.Add(decal);
+        return dressed;
+    }
+
     private static double Scale(AvatarState state, string key) => state.Scales.TryGetValue(key, out double value) && value is > 0.1 and < 10 ? value : 1.0;
 
     private static Vector3D Uniform(double value) => new(value, value, value);
@@ -522,12 +553,12 @@ internal static partial class AvatarAssembler
             meshBytes = await ResolveAsync(meshUri, content, fetchAsset, token);
             if (part.Vectors.TryGetValue("size", out Vector3D size) && part.Vectors.TryGetValue("InitialSize", out Vector3D initial) && initial.X > 1e-6 && initial.Y > 1e-6 && initial.Z > 1e-6)
                 meshScale = new Vector3D(size.X / initial.X, size.Y / initial.Y, size.Z / initial.Z);
-            textureUri = TextureUri(part);
+            textureUri = TextureUri(part) ?? (defaultHead ? DecalUri(part) : null);
             if (meshBytes == null && defaultHead)
             {
                 meshBytes = await ReadFileAsync(Path.Combine(content, "avatar", "heads", "head.mesh"), token);
                 meshScale = new Vector3D(1, 1, 1);
-                textureUri = "rbxasset://textures/face.png";
+                textureUri = DecalUri(part) ?? DefaultFace;
             }
         }
         else
@@ -535,18 +566,21 @@ internal static partial class AvatarAssembler
             RbxmInstance? special = part.Children.FirstOrDefault(c => c.ClassName == "SpecialMesh");
             string? meshUri = special == null ? null : FirstValue(special, MeshKeys);
             meshBytes = string.IsNullOrEmpty(meshUri) ? null : await ResolveAsync(meshUri, content, fetchAsset, token);
-            textureUri = special == null ? null : FirstValue(special, TextureKeys);
+            textureUri = (special == null ? null : FirstValue(special, TextureKeys)) ?? (defaultHead ? DecalUri(part) : null);
             if (meshBytes != null && special != null && special.Vectors.TryGetValue("Scale", out Vector3D specialScale) && specialScale.X > 0 && specialScale.Y > 0 && specialScale.Z > 0)
                 meshScale = specialScale;
             if (meshBytes == null && defaultHead)
             {
                 meshBytes = await ReadFileAsync(Path.Combine(content, "avatar", "heads", "head.mesh"), token);
-                textureUri = part.Children.FirstOrDefault(c => c.ClassName == "Decal")?.Strings.GetValueOrDefault("Texture") ?? "rbxasset://textures/face.png";
+                textureUri = DecalUri(part) ?? DefaultFace;
             }
         }
         if (meshBytes == null)
             return false;
         byte[]? textureBytes = painted != null || string.IsNullOrEmpty(textureUri) ? null : await ResolveAsync(textureUri, content, fetchAsset, token);
+        // The Roblox files used on Linux come from Android, which has no picture of the default face
+        if (textureBytes == null && painted == null && textureUri == DefaultFace)
+            textureBytes = await ResolveAsync(OnlineDefaultFace, content, fetchAsset, token);
         TexturedMesh source = ReadMesh(meshBytes);
         Matrix3D matrix = frame.ToMatrix3D();
         Vector3D scale = new(meshScale.X * bodyScale.X, meshScale.Y * bodyScale.Y, meshScale.Z * bodyScale.Z);
@@ -571,7 +605,7 @@ internal static partial class AvatarAssembler
             (texture, tint) = Surface(part, textureBytes);
         }
         AvatarMesh mesh = new(positions, normals, source.Coords.Select(ToVector).ToArray(), source.Indices.ToArray());
-        pieces.Add(new AvatarPiece(mesh, texture, tint, owner, (ownerFrame.Inverse() * frame).ToMatrix3D()));
+        pieces.Add(new AvatarPiece(mesh, texture, tint, owner, (ownerFrame.Inverse() * frame).ToMatrix3D()) { DoubleSided = IsDoubleSided(part) });
         return true;
     }
 

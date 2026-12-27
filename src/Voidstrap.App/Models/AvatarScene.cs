@@ -11,6 +11,8 @@ public sealed record AvatarMesh(Vector3[] Positions, Vector3[] Normals, Vector2[
 public sealed record AvatarPiece(AvatarMesh Mesh, AvatarTexture? Texture, Vector3 Tint, string Part, Matrix3D Offset)
 {
     public AvatarSkin? Skin { get; init; }
+
+    public bool DoubleSided { get; init; }
 }
 
 public sealed record AvatarEffect(string Kind, string Part, Matrix3D Offset, Vector3 Color);
@@ -26,4 +28,7 @@ public sealed record AvatarScene(IReadOnlyList<AvatarPiece> Pieces, Rect3D Bound
     public AvatarRig? Rig { get; init; }
 
     public IReadOnlyList<AvatarEffect> Effects { get; init; } = [];
+
+    // False while an item is missing that could not be downloaded yet
+    public bool Complete { get; init; } = true;
 }

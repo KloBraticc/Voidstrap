@@ -108,6 +108,13 @@ internal static partial class RobloxAvatar
 
     private static readonly int[] RetryDelaysMs = [1200, 2000, 3000, 4500, 6000];
 
+    // Roblox's file servers refuse a file for a moment every now and then, which left avatars without that item
+    private static readonly int[] AssetRetryDelaysMs = [150, 400, 1000, 2500];
+
+    private static readonly TimeSpan AssetTimeout = TimeSpan.FromSeconds(10);
+
+    private static readonly TimeSpan LongestAssetPause = TimeSpan.FromSeconds(5);
+
     private const int AssetCacheLimit = 256;
 
     private static readonly TimeSpan AssetCacheLifetime = TimeSpan.FromDays(7);
@@ -128,6 +135,8 @@ internal static partial class RobloxAvatar
 
     private static readonly HttpClient CdnClient = new(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All })
     {
+        DefaultRequestVersion = HttpVersion.Version20,
+        DefaultVersionPolicy = HttpVersionPolicy.RequestVersionOrLower,
         Timeout = TimeSpan.FromSeconds(30),
         MaxResponseContentBufferSize = MaxSceneBytes,
     };
@@ -605,6 +614,22 @@ internal static partial class RobloxAvatar
     private static async Task<byte[]?> FetchAssetAsync(long id, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxAvatar::FetchAssetAsync";
+        for (int attempt = 0; ; attempt++)
+        {
+            (byte[]? bytes, string? problem) = await TryFetchAssetAsync(id, cookie, token);
+            if (bytes != null)
+                return bytes;
+            if (RefusedAssets.ContainsKey(id) || attempt == AssetRetryDelaysMs.Length)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "Asset " + id.ToString(CultureInfo.InvariantCulture) + " could not be downloaded: " + problem);
+                return null;
+            }
+            await Task.Delay(AssetRetryDelaysMs[attempt], token);
+        }
+    }
+
+    private static async Task<(byte[]? Bytes, string? Problem)> TryFetchAssetAsync(long id, string? cookie, CancellationToken token)
+    {
         string number = id.ToString(CultureInfo.InvariantCulture);
         List<(string Version, string? Login)> attempts = [("v2", cookie), ("v1", cookie)];
         if (!string.IsNullOrEmpty(cookie))
@@ -622,22 +647,22 @@ internal static partial class RobloxAvatar
         {
             if (refused)
                 RefusedAssets[id] = true;
-            App.Logger?.WriteLine(LOG_IDENT, "Asset " + number + " has no download location");
-            return null;
+            return (null, "it has no download location");
         }
+        using CancellationTokenSource limit = CancellationTokenSource.CreateLinkedTokenSource(token);
+        limit.CancelAfter(AssetTimeout);
         try
         {
-            byte[] bytes = await CdnClient.GetByteArrayAsync(location, token);
+            byte[] bytes = await CdnClient.GetByteArrayAsync(location, limit.Token);
             if (AssetCache.Count >= AssetCacheLimit)
                 AssetCache.Clear();
             AssetCache[id] = bytes;
             await SaveCacheAsync(AssetPath(number), bytes);
-            return bytes;
+            return (bytes, null);
         }
-        catch (Exception ex) when (ex is HttpRequestException or IOException)
+        catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException && !token.IsCancellationRequested)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Asset " + number + " could not be downloaded: " + ex.Message);
-            return null;
+            return (null, ex.Message);
         }
     }
 
@@ -651,6 +676,8 @@ internal static partial class RobloxAvatar
     {
         const string LOG_IDENT = "RobloxAvatar::FindAssetLocationAsync";
         RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token);
+        if (response.StatusCode == 429)
+            await Task.Delay(response.RetryAfter is { } pause && pause > TimeSpan.Zero && pause < LongestAssetPause ? pause : LongestAssetPause, token);
         if (response.StatusCode != 200 || string.IsNullOrEmpty(response.Body))
             return (null, response.StatusCode is 400 or 403 or 404);
         try
@@ -768,6 +795,8 @@ internal static partial class RobloxAvatar
                 App.Logger?.WriteLine(LOG_IDENT, "The live preview could not be built, so the Roblox render is shown");
             else if (complete)
                 KeepScene(signature, scene);
+            else
+                scene = scene with { Complete = false };
             return scene;
         }
         catch (OperationCanceledException)
@@ -894,7 +923,7 @@ internal static partial class RobloxAvatar
                 mesh.Indices.ToArray()
             );
             Vector3 tint = texture != null ? Vector3.One : AvatarRenderer.ToLinear(materials.ContainsKey(name) ? material.Color : Colors.LightGray);
-            pieces.Add(new AvatarPiece(shape, texture, tint, "", Matrix3D.Identity));
+            pieces.Add(new AvatarPiece(shape, texture, tint, "", Matrix3D.Identity) { DoubleSided = true });
         }
         if (pieces.Count == 0)
             return null;

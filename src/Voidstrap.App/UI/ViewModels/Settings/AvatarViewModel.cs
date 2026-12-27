@@ -76,6 +76,9 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private static readonly TimeSpan AdjustSaveDelay = TimeSpan.FromMilliseconds(600);
 
+        // An avatar that is still missing an item is built again after these waits
+        private static readonly int[] SceneRepairDelaysMs = [0, 4000, 12000, 30000];
+
         private readonly SemaphoreSlim _adjustSaveGate = new(1, 1);
 
         private CancellationTokenSource? _adjustSaveCts;
@@ -624,9 +627,17 @@ namespace Voidstrap.UI.ViewModels.Settings
             try
             {
                 PreviewLoading = true;
-                AvatarScene? scene = await RobloxAvatar.BuildLiveSceneAsync(state, cookie, token) ?? await RobloxAvatar.LoadSceneAsync(_account.UserId, cookie, token);
-                if (version == _sceneVersion)
+                foreach (int delay in SceneRepairDelaysMs)
+                {
+                    await Task.Delay(delay, token);
+                    AvatarScene? scene = await RobloxAvatar.BuildLiveSceneAsync(state, cookie, token) ?? await RobloxAvatar.LoadSceneAsync(_account.UserId, cookie, token);
+                    if (version != _sceneVersion)
+                        return;
                     Scene = scene;
+                    PreviewLoading = false;
+                    if (scene is not { Complete: false })
+                        return;
+                }
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)

@@ -96,6 +96,9 @@ public static partial class RbxmModelParser
                             XmlNumber(property, "R22", 1)
                         );
                         break;
+                    case "bool":
+                        instance.Numbers[name] = property.Value.Trim() == "true" ? 1 : 0;
+                        break;
                     case "float":
                     case "double":
                     case "int":

@@ -73,6 +73,7 @@ internal static partial class AvatarAssembler
                     meshes[R6BodyParts[bodyPart]] = "rbxassetid://" + meshId.ToString(CultureInfo.InvariantCulture);
             }
         }
+        parts[HeadPart] = await WearFaceAsync(state, parts[HeadPart], fetchAsset, token);
         RigDefinition rig = RobloxRig.R6();
         Dictionary<string, RobloxCFrame> world = new(StringComparer.Ordinal) { [R6Root] = RobloxCFrame.Identity };
         List<AvatarJoint> joints = new();
