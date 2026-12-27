@@ -1543,9 +1543,8 @@ namespace Voidstrap.Integrations.Overlays
                 _settingsFileTimeUtc = stamp;
                 if (!changed)
                     return;
-                App.Settings.Load();
+                App.Settings.RefreshFromDisk();
                 _homepageRepaintDue = true;
-                App.Logger.WriteLine(LOG_IDENT, "Settings changed on disk, reloaded so overlay toggles apply live");
             }
             catch (Exception ex)
             {
