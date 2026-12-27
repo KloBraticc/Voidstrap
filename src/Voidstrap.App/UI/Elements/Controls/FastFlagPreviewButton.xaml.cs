@@ -135,6 +135,8 @@ namespace Voidstrap.UI.Elements.Controls
             };
             window.KeyDown += OnFullscreenKeyDown;
             window.MouseLeftButtonUp += OnFullscreenMouseUp;
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                OpenLinuxFullscreen(window);
             window.Loaded += async (_, _) =>
             {
                 try
@@ -156,6 +158,18 @@ namespace Voidstrap.UI.Elements.Controls
             window.ShowOwnedDialog();
             window.KeyDown -= OnFullscreenKeyDown;
             window.MouseLeftButtonUp -= OnFullscreenMouseUp;
+        }
+
+        // On Linux a window that starts out maximized draws nothing, one that can't be resized never gets fullscreen, and one
+        // with a size of its own goes back to it. LinuxWindowMode keeps it from being resized once it is fullscreen.
+        private static void OpenLinuxFullscreen(Window window)
+        {
+            window.WindowState = System.Windows.WindowState.Normal;
+            window.ResizeMode = ResizeMode.CanResize;
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            window.PreviewKeyDown += OnFullscreenKeyDown;
+            LinuxWindowMode.Attach(window);
+            window.Loaded += (_, _) => LinuxWindowMode.ToggleFullscreen(window);
         }
 
         private static ImageSource? SourceFor(FastFlagPreviewFrame frame, Image fallback) =>
@@ -181,8 +195,10 @@ namespace Voidstrap.UI.Elements.Controls
 
         private static void OnFullscreenKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.Escape && sender is Window window)
-                window.Close();
+            if (e.Key != Key.Escape || sender is not Window window)
+                return;
+            e.Handled = true;
+            window.Close();
         }
 
         private static void OnFullscreenMouseUp(object sender, MouseButtonEventArgs e)
