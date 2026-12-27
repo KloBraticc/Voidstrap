@@ -135,6 +135,11 @@ bool DrawsReflectedSky(std::string_view fragment_shader, bool depth_test) {
   return !depth_test && Contains(fragment_shader, "Linear");
 }
 
+// StarsFS and SkyFS are the same code in Roblox's shader pack, so the stars are found under the name of the sky.
+bool DrawsClassicStars(std::string_view vertex_shader, std::string_view fragment_shader) {
+  return vertex_shader == "StarsVS" && (fragment_shader == "StarsFS" || fragment_shader == "SkyFS");
+}
+
 bool SameAspectRatio(VkExtent2D a, VkExtent2D b) {
   if (a.width == 0 || a.height == 0 || b.width == 0 || b.height == 0) return false;
   const std::uint64_t left = static_cast<std::uint64_t>(a.width) * b.height;
@@ -1890,7 +1895,7 @@ bool ChangesLiveLocked(const Shaders& state, const VkGraphicsPipelineCreateInfo&
   if (vertex == nullptr || fragment == nullptr) return false;
   return IsLastPassShader(*fragment) || (*vertex == kClassicVertex && OneOf(*fragment, kClassicFragments)) ||
          (*vertex == kAtmosphereVertex && OneOf(*fragment, kAtmosphereFragments)) ||
-         (*vertex == "StarsVS" && *fragment == "StarsFS") || (*vertex == "AdvSunVS" && *fragment == "AdvSunFS") ||
+         DrawsClassicStars(*vertex, *fragment) || (*vertex == "AdvSunVS" && *fragment == "AdvSunFS") ||
          (*vertex == "AdvStarsVS" && *fragment == "AdvStarsFS");
 }
 
@@ -2081,7 +2086,7 @@ std::unique_ptr<Replacement> PlanReplacementLocked(Shaders& state, VkDevice devi
     return replacement;
   }
 
-  const bool classic_bodies = vertex_name == "StarsVS" && fragment_name == "StarsFS";
+  const bool classic_bodies = DrawsClassicStars(vertex_name, fragment_name);
   const bool atmosphere_bodies = (vertex_name == "AdvSunVS" && fragment_name == "AdvSunFS") ||
                                  (vertex_name == "AdvStarsVS" && fragment_name == "AdvStarsFS");
   if (classic_bodies || atmosphere_bodies) {
