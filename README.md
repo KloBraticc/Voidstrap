@@ -555,6 +555,9 @@ Components included in this repository keep their own licenses:
 | Voidstrap Emoji font, adapted from [Twemoji Mozilla](https://github.com/mozilla/twemoji-colr/tree/v0.7.0) 0.7.0 using `build/Packaging/Linux/build-emoji-font.py`, art by [Twemoji](https://github.com/twitter/twemoji) | Linux app | CC BY 4.0 artwork, Apache 2.0 upstream tooling | [License](src/Voidstrap.App/Resources/Fonts/LICENSE-TwemojiMozilla.txt) |
 | [Bibata Modern Ice cursors](https://github.com/ful1e5/Bibata_Cursor/tree/v2.0.7) | Desktop and Android apps | GPL version 3 | [Desktop license](src/Voidstrap.App/Resources/Mods/Cursor/BibataModernIce/LICENSE.txt), [Android license](android/app/src/main/assets/mods/Cursor/BibataModernIce/LICENSE.txt) |
 | ppmd-rust | Android app | CC0 1.0 or MIT No Attribution | [CC0](android/rust/vendor/ppmd-rust/LICENSE-CC0.md), [MIT-0](android/rust/vendor/ppmd-rust/LICENSE-MIT-0.md) |
+| [Sucrase](https://github.com/alangpierce/sucrase) and [lines-and-columns](https://github.com/eventualbuddha/lines-and-columns) | Mod scripts | MIT | [Notices](THIRD-PARTY-NOTICES.txt) |
+| [ts-interface-checker](https://github.com/gristlabs/ts-interface-checker) | Mod scripts | Apache 2.0 | [Notices](THIRD-PARTY-NOTICES.txt) |
+| [Zstandard](https://github.com/facebook/zstd) decoder | VoidRender | BSD 3-Clause | [License](external/VoidRender/third_party/zstd/LICENSE) |
 | GLFW | Linux runtime | zlib/libpng license | [License](external/LibreWPF/GLFW-LICENSE.txt) |
 | [Devicon](https://github.com/devicons/devicon) platform icons, copyright 2015 konpa | README | MIT | [License](assets/readme/LICENSE-Devicon.txt) |
 | [Mocktail](https://github.com/komaruworld/mocktail) icon and configuration example | Linux integration settings | Apache 2.0 | [Mocktail license](https://github.com/komaruworld/mocktail/blob/main/LICENSE) |

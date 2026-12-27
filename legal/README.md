@@ -12,6 +12,8 @@ ImageSharp 3.1.12 grants Apache 2.0 terms to this open source project under the 
 
 ## Verification limits
 
+The Linux AppImage carries X11, font, Vulkan and D-Bus libraries from Debian bullseye. Their entries use the `debian` ecosystem and the copyright files from those packages.
+
 The Windows SDK reference and documentation packages used by the compiler are not inventoried as shipped runtime libraries. Keep their SDK terms when distributing those tools themselves.
 
 The Android desugaring library `com.android.tools:desugar_jdk_libs_nio:2.1.5` is GPLv2 with the Classpath Exception. Its corresponding source is included in `sources/desugar_jdk_libs_nio-2.1.5.tar.xz` and bundled in Android's `assets/licenses` directory alongside these notices. The archive contains the complete upstream source tree, original licenses, Bazel build files, version files and dependency definitions at commit `73170c345e6a762fc6a1f0301bb15218850023ef`, plus the publisher's dependency provenance.
