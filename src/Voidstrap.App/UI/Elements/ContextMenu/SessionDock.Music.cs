@@ -29,6 +29,7 @@ public sealed partial class SessionDock
     private MusicIslandView? _musicView;
     private Border? _musicStage;
     private Popup? _musicPopup;
+    private Thickness _musicBalance;
     private Window? _musicWindow;
     private MusicPlaybackSnapshot? _musicTrack;
     private bool _musicReady;
@@ -204,7 +205,7 @@ public sealed partial class SessionDock
         MusicIslandView view = EnsureMusicView();
         ConfigureMusicView();
         view.SetTrack(track);
-        view.Visibility = Visibility.Visible;
+        view.Appear();
         PlaceMusicPlayer();
         if (_musicPopup != null)
         {
@@ -212,7 +213,6 @@ public sealed partial class SessionDock
             RaiseMusicPlayer();
         }
         ResizeMusicShell(animate: false);
-        FadeMusicStage();
         QueueMusicShape();
     }
 
@@ -225,7 +225,7 @@ public sealed partial class SessionDock
         if (_musicView != null)
         {
             _musicView.SetExpanded(false);
-            _musicView.Visibility = Visibility.Collapsed;
+            _musicView.Leave(animate: false);
         }
         if (_musicPopup != null)
             _musicPopup.IsOpen = false;
@@ -244,6 +244,8 @@ public sealed partial class SessionDock
         view.QueueRequested += OnMusicQueueRequested;
         view.ShellAnimationCompleted += QueueMusicShape;
         view.InputBoundsChanged += QueueMusicShape;
+        view.MovingChanged += QueueMusicShape;
+        view.PillClicked += OnMusicPillClicked;
         view.PointerOverChanged += OnMusicPointerOverChanged;
         view.PreviewMouseLeftButtonDown += OnMusicMouseDown;
         _musicHover.Tick += OnMusicHoverTick;
@@ -294,16 +296,16 @@ public sealed partial class SessionDock
         _musicView.ApplySettings(settings, interactive: true, musicAvailable: true);
         _musicView.SetEnvelopeTopAligned(VisualSide != OverlayDockSide.None || _appliedTopEdge);
         double balance = VisualSide == OverlayDockSide.None ? MusicIslandView.ButtonSpace * MusicScale : 0;
-        _musicStage.Padding = settings.ButtonSide == MusicIslandButtonSide.Right ? new Thickness(balance, 0, 0, 0) : new Thickness(0, 0, balance, 0);
+        _musicBalance = settings.ButtonSide == MusicIslandButtonSide.Right ? new Thickness(balance, 0, 0, 0) : new Thickness(0, 0, balance, 0);
     }
 
     private static double MusicScale => MusicIslandView.ResolveScale(App.Settings.Prop.MusicIsland);
 
-    private Rect MeasureMusicStage()
+    private Rect MeasureMusicBody()
     {
         MusicIslandView view = _musicView!;
         double scale = MusicScale;
-        double width = Math.Ceiling(view.AssemblyLayoutWidth * scale) + _musicStage!.Padding.Left + _musicStage.Padding.Right;
+        double width = Math.Ceiling(view.AssemblyLayoutWidth * scale) + _musicBalance.Left + _musicBalance.Right;
         Rect deck = DeckHost.TransformToAncestor(DockSurface).TransformBounds(new Rect(DeckHost.RenderSize));
         DpiScale dpi = PortableOverlay.Scale(this);
         RobloxWindowRect game = RobloxWindowTracker.Current;
@@ -326,11 +328,23 @@ public sealed partial class SessionDock
         return new Rect(stageLeft, _appliedTopEdge ? deck.Bottom + MusicGap - shift : deck.Top - MusicGap + shift - stageHeight, width, stageHeight);
     }
 
+    private Thickness MeasurePullRoom(Rect body)
+    {
+        const double room = MusicIslandView.PullRoom;
+        RobloxWindowRect game = RobloxWindowTracker.Current;
+        double gameHeight = game.Valid ? game.Height / PortableOverlay.Scale(this).DpiScaleY : Math.Max(ActualHeight, 600);
+        double gameTop = VisualSide == OverlayDockSide.None && !_appliedTopEdge ? ActualHeight - gameHeight : 0;
+        return new Thickness(room, Math.Clamp(body.Top - gameTop, 0, room), room, Math.Clamp(gameTop + gameHeight - body.Bottom, 0, room));
+    }
+
     private void PlaceMusicPlayer()
     {
         if (_musicStage == null || !IsVisible)
             return;
-        Rect stage = MeasureMusicStage();
+        Rect stage = MeasureMusicBody();
+        Thickness room = MeasurePullRoom(stage);
+        stage = new Rect(stage.X - room.Left, stage.Y - room.Top, stage.Width + room.Left + room.Right, stage.Height + room.Top + room.Bottom);
+        _musicStage.Padding = new Thickness(room.Left + _musicBalance.Left, room.Top, room.Right + _musicBalance.Right, room.Bottom);
         _musicStage.Width = stage.Width;
         _musicStage.Height = stage.Height;
         if (_musicPopup != null)
@@ -360,16 +374,6 @@ public sealed partial class SessionDock
         RaiseDockWindow(_musicWindow);
         if (_musicPopup is { IsOpen: true } && PresentationSource.FromVisual(_musicStage!) is HwndSource source)
             SetWindowPos(source.Handle, HwndTopmost, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010);
-    }
-
-    private void FadeMusicStage()
-    {
-        if (_musicStage == null)
-            return;
-        _musicStage.BeginAnimation(OpacityProperty, null);
-        if (DockReducedMotion || Voidstrap.Utility.Platform.UsesLinuxHost)
-            return;
-        _musicStage.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)) { FillBehavior = FillBehavior.Stop });
     }
 
     private void OnMusicDockMoved(object? sender, EventArgs e) => FollowDockWithMusic();
@@ -407,7 +411,7 @@ public sealed partial class SessionDock
         double target = view.TargetCompactShellHeight;
         if (_musicExpanded)
         {
-            double available = _musicStage.Height / MusicScale;
+            double available = (_musicStage.Height - _musicStage.Padding.Top - _musicStage.Padding.Bottom) / MusicScale;
             view.PrepareExpandedLayoutMeasure();
             view.SetConstrained(false);
             _musicStage.UpdateLayout();
@@ -418,7 +422,7 @@ public sealed partial class SessionDock
             }
             target = Math.Min(Math.Max(target, view.DesiredShellHeight), available);
         }
-        view.AnimateShellHeight(start, target, animate && !DockReducedMotion);
+        view.AnimateShellHeight(start, target, animate);
         QueueMusicShape();
     }
 
@@ -445,11 +449,14 @@ public sealed partial class SessionDock
             return;
         if (view.IsVolumeOpen && !view.IsVolumeTarget(source))
             view.CloseVolume();
-        if (_musicExpanded || !view.IsPillSurfaceTarget(source))
+    }
+
+    private void OnMusicPillClicked()
+    {
+        if (_musicExpanded)
             return;
         _musicHover.Stop();
         SetMusicExpanded(true);
-        e.Handled = true;
     }
 
     private void OnMusicLayoutRequested()
@@ -547,6 +554,8 @@ public sealed partial class SessionDock
         view.QueueRequested -= OnMusicQueueRequested;
         view.ShellAnimationCompleted -= QueueMusicShape;
         view.InputBoundsChanged -= QueueMusicShape;
+        view.MovingChanged -= QueueMusicShape;
+        view.PillClicked -= OnMusicPillClicked;
         view.PointerOverChanged -= OnMusicPointerOverChanged;
         view.PreviewMouseLeftButtonDown -= OnMusicMouseDown;
         view.Release();

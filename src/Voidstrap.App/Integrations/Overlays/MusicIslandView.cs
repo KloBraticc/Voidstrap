@@ -15,10 +15,11 @@ using Voidstrap.Integrations;
 using Voidstrap.Models.Persistable;
 using Voidstrap.Platform.Linux;
 using Voidstrap.Resources;
+using Voidstrap.UI;
 
 namespace Voidstrap.Integrations.Overlays;
 
-internal sealed class MusicIslandView : UserControl
+internal sealed partial class MusicIslandView : UserControl
 {
     private const double AssemblyGap = 9;
     private const double PillWidth = 372;
@@ -255,6 +256,7 @@ internal sealed class MusicIslandView : UserControl
         IsVisibleChanged += OnVisibleChanged;
         MouseEnter += OnPointerMoved;
         MouseLeave += OnPointerMoved;
+        AttachMotion();
         Render();
     }
 
@@ -263,6 +265,7 @@ internal sealed class MusicIslandView : UserControl
         IsVisibleChanged -= OnVisibleChanged;
         MouseEnter -= OnPointerMoved;
         MouseLeave -= OnPointerMoved;
+        DetachMotion();
         _volumeDebounce.Stop();
         _volumeDebounce.Tick -= OnVolumeDebounceTick;
         CancelQueueArtwork();
@@ -272,15 +275,17 @@ internal sealed class MusicIslandView : UserControl
     private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         SetMeterPlaying(_track?.Playing == true);
-        if (!IsVisible)
-            IsPointerOver = false;
+        if (IsVisible)
+            return;
+        EndPress();
+        IsPointerOver = false;
     }
 
     private void OnPointerMoved(object sender, MouseEventArgs e) => TrackPointer();
 
     private void TrackPointer()
     {
-        bool over = IsVisible && (Voidstrap.Utility.Platform.UsesLinuxHost ? IsLinuxPointerOver() : IsMouseOver);
+        bool over = _pressAt != null || IsVisible && (Voidstrap.Utility.Platform.UsesLinuxHost ? IsLinuxPointerOver() : IsMouseOver);
         if (over == IsPointerOver)
             return;
         IsPointerOver = over;
@@ -316,6 +321,8 @@ internal sealed class MusicIslandView : UserControl
         _musicButtonBackdrop.BorderThickness = new Thickness(_settings.Border ? 1 : 0);
         UpdateStepLabels();
         Render();
+        if (!MotionEnabled && !IsLeaving)
+            ResetMotion();
     }
 
     public bool SetTrack(MusicPlaybackSnapshot? track)
@@ -383,6 +390,8 @@ internal sealed class MusicIslandView : UserControl
     {
         if (_expanded == expanded)
             return;
+        double previousWidth = _pillHost.ActualWidth;
+        double previousCover = _coverFrame.Width;
         _expanded = expanded;
         if (!expanded)
         {
@@ -391,6 +400,7 @@ internal sealed class MusicIslandView : UserControl
             CancelQueueArtwork();
         }
         Render();
+        AnimateContentChange(previousWidth, previousCover);
         RefreshClock();
     }
 
@@ -800,18 +810,11 @@ internal sealed class MusicIslandView : UserControl
         double targetHeight = _hovered ? HoverHeight : CompactHeight;
         _pillHost.Width = targetWidth;
         _pillHost.Height = targetHeight;
-        if (!animate || !IsVisible || !SystemParameters.ClientAreaAnimation)
+        if (!animate || !IsVisible || !MotionEnabled)
             return;
-        DoubleAnimation width = new(_pillHost.ActualWidth, targetWidth, TimeSpan.FromMilliseconds(190))
-        {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-        };
-        DoubleAnimation height = new(_pillHost.ActualHeight, targetHeight, TimeSpan.FromMilliseconds(190))
-        {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-        };
-        _pillHost.BeginAnimation(WidthProperty, width, HandoffBehavior.SnapshotAndReplace);
-        _pillHost.BeginAnimation(HeightProperty, height, HandoffBehavior.SnapshotAndReplace);
+        Spring(_pillHost, WidthProperty, targetWidth, MorphTime, _pillHost.ActualWidth);
+        Spring(_pillHost, HeightProperty, targetHeight, MorphTime, _pillHost.ActualHeight);
+        BeginMotion(MorphTime);
     }
 
     public void SetHovered(bool hovered)
@@ -828,14 +831,14 @@ internal sealed class MusicIslandView : UserControl
         long version = Interlocked.Increment(ref _shellAnimationVersion);
         _pillHost.BeginAnimation(HeightProperty, null);
         _pillHost.Height = target;
-        if (!animate || !IsVisible || !SystemParameters.ClientAreaAnimation)
+        if (!animate || !IsVisible || !MotionEnabled)
         {
             ShellAnimationCompleted?.Invoke();
             return;
         }
-        DoubleAnimation animation = new(from, target, TimeSpan.FromMilliseconds(220))
+        DoubleAnimation animation = new(from, target, MorphTime)
         {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            EasingFunction = new SpringEase(),
             FillBehavior = FillBehavior.HoldEnd,
         };
         animation.Completed += (_, _) =>
@@ -847,6 +850,7 @@ internal sealed class MusicIslandView : UserControl
             ShellAnimationCompleted?.Invoke();
         };
         _pillHost.BeginAnimation(HeightProperty, animation, HandoffBehavior.SnapshotAndReplace);
+        BeginMotion(MorphTime);
     }
 
     private void RenderTrackVisibility()
@@ -1225,6 +1229,7 @@ internal sealed class MusicIslandView : UserControl
         _pillBackdrop.CornerRadius = pillRadius;
         _pillOutline.CornerRadius = pillRadius;
         UpdateMusicButtonAlignment();
+        UpdateMotionOrigin();
         InputBoundsChanged?.Invoke();
     }
 
