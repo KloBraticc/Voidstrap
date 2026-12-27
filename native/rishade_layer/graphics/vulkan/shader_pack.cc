@@ -48,8 +48,6 @@ std::uint64_t HashShaderCode(const void* code, std::size_t size) {
   return hash ^ (hash >> 32);
 }
 
-// Roblox's shaders reach the driver with every FMix written out as x * (1 - a) + y * a and marked
-// NoContraction, so their bytes differ from the pack's. Both spellings give the same hash here.
 std::uint64_t HashShaderMeaning(const void* code, std::size_t size) {
   constexpr std::size_t kHeaderWords = 5;
   constexpr std::uint32_t kOpExtInst = 12;

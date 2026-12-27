@@ -159,7 +159,5 @@ internal sealed class RiShadeQuickPanel : Window
         parent.Children.Add(toggle);
     }
 
-    // The windowing library still reads the window after a key press is handled,
-    // so closing it right there crashes Voidstrap.
     private void CloseAfterInput() => Dispatcher.BeginInvoke(new Action(Close));
 }

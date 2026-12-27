@@ -50,8 +50,6 @@ for src in "${CPP_FILES[@]}"; do
   OBJS+=("$OBJDIR/$base.o")
 done
 
-# nodelete: Mocktail drops its Vulkan instance between the app and a game, and the
-# layer must stay loaded while its threads still draw the sky pictures.
 "$CXX_COMPILER" -shared -fPIC -static-libstdc++ -static-libgcc -Wl,--build-id=none -Wl,-z,nodelete -o "$OUTPUT.tmp" "${OBJS[@]}" -lpthread -lz || { echo "rishade_layer: link failed"; rm -f "$OUTPUT.tmp"; exit 0; }
 mv -f "$OUTPUT.tmp" "$OUTPUT"
 echo "rishade_layer: built $(basename "$OUTPUT") for $RID"

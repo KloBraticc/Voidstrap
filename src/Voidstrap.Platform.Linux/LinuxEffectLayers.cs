@@ -543,10 +543,6 @@ public static class LinuxEffectLayers
 				arguments.Add("--env=VOIDSTRAP_RESHADE_DIR=" + reshadeRoot);
 			if (string.IsNullOrWhiteSpace(flatpakAppId))
 			{
-				// Sober is killed in vkCreateInstance when a layer comes from the home
-				// directory, so the launch script copies it into the sandbox and sets
-				// VK_ADD_LAYER_PATH. The Vulkan extension directory can be read only there,
-				// so the graphics driver directory is tried first.
 				arguments.Add("--env=VOIDSTRAP_RESHADE_LAYER_SOURCE=" + overlay);
 				arguments.Add("--command=" + Path.Combine(overlay, OverlaySoberWrapperName));
 			}

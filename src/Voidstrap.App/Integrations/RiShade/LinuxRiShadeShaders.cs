@@ -19,8 +19,6 @@ namespace Voidstrap.Integrations.RiShade
         private const string SoberWrapperName = "rishade-sober-launch.sh";
         private const string ShaderPackName = "shaders_vulkan_mobile.pack";
 
-        // Sober is killed when a Vulkan layer comes from the home directory, so the
-        // launch script copies it into the sandbox first.
         private const string SoberWrapper = """
             #!/bin/sh
             target=
@@ -290,7 +288,6 @@ namespace Voidstrap.Integrations.RiShade
             return null;
         }
 
-        // Sober keeps Roblox's shaders inside the package, so they are copied out once per Roblox version.
         private static string? ExtractSoberShaderPack()
         {
             try

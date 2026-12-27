@@ -129,13 +129,10 @@ const ShaderData& Data() {
 
 bool Contains(std::string_view text, std::string_view part) { return text.find(part) != std::string_view::npos; }
 
-// Roblox draws the sky of the view without a depth test too. Without one, only the sky of its reflections is written
-// in linear light.
 bool DrawsReflectedSky(std::string_view fragment_shader, bool depth_test) {
   return !depth_test && Contains(fragment_shader, "Linear");
 }
 
-// StarsFS and SkyFS are the same code in Roblox's shader pack, so the stars are found under the name of the sky.
 bool DrawsClassicStars(std::string_view vertex_shader, std::string_view fragment_shader) {
   return vertex_shader == "StarsVS" && (fragment_shader == "StarsFS" || fragment_shader == "SkyFS");
 }
@@ -427,7 +424,6 @@ struct KeptStage {
   std::vector<unsigned char> data;
 };
 
-// What one of Roblox's pipelines was made from, so that it can be made again with other effects while the game runs.
 struct KeptPipeline {
   VkDevice device = VK_NULL_HANDLE;
   VkGraphicsPipelineCreateInfo info{};
@@ -1867,7 +1863,6 @@ bool PlanTwinLocked(Shaders& state, VkDevice device, const VkGraphicsPipelineCre
   return true;
 }
 
-// Pipelines of these shaders are kept as Roblox made them; what RiShade draws instead is made beside them.
 bool ChangesLiveLocked(const Shaders& state, const VkGraphicsPipelineCreateInfo& info) {
   if (!state.live_controls || info.pStages == nullptr || info.pNext != nullptr || info.renderPass == VK_NULL_HANDLE) {
     return false;
@@ -2369,7 +2364,6 @@ bool ReleaseLocked(std::unordered_map<std::uint64_t, Held>* held, std::uint64_t 
   return let_go;
 }
 
-// Roblox may destroy what a pipeline was made from before the pipeline itself. That waits until the pipeline goes too.
 bool KeepForLater(std::unordered_map<std::uint64_t, Held> Shaders::*held, std::uint64_t key) {
   if (!g_live.load(std::memory_order_acquire)) return false;
   Shaders& state = State();
@@ -2411,8 +2405,6 @@ bool PostFitsLocked(const Shaders& state, const PostDevice& post) {
          post.shared.bloom == (state.look.bloom > 0.0f || state.look.Glow()) && post.shared.weather == state.scene_on;
 }
 
-// Every changed pipeline is made again the next time Roblox binds it. The graphics card may still be drawing with the
-// old ones, so they are destroyed later.
 void TurnLookLocked(Shaders& state) {
   ++state.look_number;
   std::map<VkDevice, Retired> gone;
@@ -2604,7 +2596,6 @@ void ForgetKeptDeviceLocked(Shaders& state, VkDevice device) {
   DestroyHeldLocked<VkRenderPass>(&state.held_passes, device, RISHADE_VK_HOST(vkDestroyRenderPass));
 }
 
-// What is watched from the start cannot be watched later: Roblox makes most of it once.
 void SetWatchesLocked(Shaders& state) {
   const bool live = state.live_controls;
   const bool values = state.scene_on || state.fog_known || state.light_match.on;
@@ -3396,7 +3387,6 @@ void UpdateSkyShaderLook(const ShaderLook& look) {
   state.look = look;
   FindSceneNeedsLocked(state);
   SetWatchesLocked(state);
-  // The other strengths are handed to the shaders each frame.
   const bool same = before.sharpen == look.sharpen && before.vibrance == look.vibrance &&
                     before.contrast == look.contrast && before.warmth == look.warmth &&
                     before.vignette == look.vignette && before.bloom == look.bloom &&

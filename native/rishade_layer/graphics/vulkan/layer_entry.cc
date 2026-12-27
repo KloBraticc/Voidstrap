@@ -580,7 +580,6 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerCreateDevice(VkPhysicalDevice physicalDevice
 
 }
 
-// The loader never sees the command buffers RiShade makes, so the layers below it could not tell their device.
 VkResult RegisterWithLoader(VkDevice device, VkCommandBuffer commands) {
   if (const auto set = g_set_loader_data.load(std::memory_order_acquire)) return set(device, commands);
   *reinterpret_cast<void**>(commands) = *reinterpret_cast<void**>(device);
