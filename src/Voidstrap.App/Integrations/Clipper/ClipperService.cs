@@ -33,8 +33,6 @@ internal static class ClipperService
 
     private static bool _announced;
 
-    private static bool _deferBufferRestart;
-
     private static volatile bool _wantsRecording;
 
     private static volatile bool _preparing;
@@ -92,9 +90,6 @@ internal static class ClipperService
     public static bool Recording => _wantsRecording;
 
     public static bool Preparing => _preparing;
-
-    public static bool HasPendingSettings =>
-        _session != null && Enabled && _activePreferences != null && ClipperPreferences.NeedsNewCapture(_activePreferences, Preferences);
 
     public static string? LastError => _lastError == ClipperError.None ? null : Describe(_lastError);
 
@@ -178,29 +173,10 @@ internal static class ClipperService
             true
         );
 
-    public static void ApplySettings()
-    {
-        _deferBufferRestart = false;
-        _ = RunAsync(token => ApplySettingsAsync(token), true);
-    }
+    public static void ApplySettings() => _ = RunAsync(ApplySettingsAsync, true);
 
-    public static void ApplySavedSettings()
-    {
-        if (_applied != null)
-            _deferBufferRestart = true;
-        _ = RunAsync(token => ApplySettingsAsync(token, allowBufferRestart: false), true);
-    }
-
-    public static Task<ClipperResult> ToggleRecordingAsync()
-    {
-        if (_wantsRecording && _session != null)
-        {
-            _wantsRecording = false;
-            StateChanged?.Invoke();
-            return RunAsync(StopRecordingAsync);
-        }
-        return RunAsync(StartRecordingAsync);
-    }
+    public static Task<ClipperResult> ToggleRecordingAsync() =>
+        RunAsync(static token => _wantsRecording ? StopRecordingAsync(token) : StartRecordingAsync(token));
 
     public static Task<ClipperResult> SaveClipAsync() => RunAsync(SaveClipAsync);
 
@@ -267,15 +243,12 @@ internal static class ClipperService
         return result;
     }
 
-    private static async Task<ClipperResult> ApplySettingsAsync(CancellationToken token, bool allowBufferRestart = true)
+    private static async Task<ClipperResult> ApplySettingsAsync(CancellationToken token)
     {
         if (Enabled)
         {
             Watch(true);
             ClipperConfig wanted = WantedConfig();
-            bool changed = _applied != wanted || (_activePreferences != null && ClipperPreferences.NeedsNewCapture(_activePreferences, Preferences));
-            if (!allowBufferRestart && _applied != null && (_applied != wanted || changed))
-                return default;
             return _rejected == wanted ? default : Report(await ApplyAsync(true, token).ConfigureAwait(false));
         }
         ClipperResult result = FinishRecording();
@@ -289,11 +262,6 @@ internal static class ClipperService
         _wantsRecording = true;
         StateChanged?.Invoke();
         ClipperError error = await ApplyAsync(false, token).ConfigureAwait(false);
-        if (error == ClipperError.None && (!_wantsRecording || _recording == null))
-        {
-            StateChanged?.Invoke();
-            return default;
-        }
         if (error == ClipperError.None)
             error = await WaitForCaptureAsync(token).ConfigureAwait(false);
         if (error == ClipperError.None)
@@ -346,15 +314,11 @@ internal static class ClipperService
         ClipperConfig wanted = WantedConfig();
         ClipperStatus status = Status;
         bool activeChanged = _activePreferences != null && ClipperPreferences.NeedsNewCapture(_activePreferences, Preferences);
-        bool writing = _recording != null;
-        bool deferRestart = _deferBufferRestart && _applied != null && status.Phase != ClipperPhase.Failed;
-        if (!writing && !deferRestart && (_applied != wanted || activeChanged || status.Phase == ClipperPhase.Failed))
+        bool writing = _recording != null && status is { Recording: not 0, RecordedBytes: not 0 };
+        if (!writing && (_applied != wanted || activeChanged || status.Phase == ClipperPhase.Failed))
         {
-            bool restarting = _applied != null;
             FinishRecording();
             StopCapture();
-            if (restarting && Utility.Platform.IsWindows)
-                await Task.Delay(500, token).ConfigureAwait(false);
             if (waitForGame && !RobloxWindowTracker.Current.Valid)
                 return ClipperError.None;
             ClipperError error = await StartCaptureAsync(wanted, token).ConfigureAwait(false);
@@ -419,8 +383,6 @@ internal static class ClipperService
         bool idle = Utility.Platform.UsesLinuxHost && !RobloxWindowTracker.Current.Valid;
         for (int step = 0; !idle && step < 200; step++)
         {
-            if (!_wantsRecording)
-                return ClipperError.None;
             ClipperStatus status = Status;
             if (status.Phase == ClipperPhase.Running)
                 return ClipperError.None;
@@ -514,7 +476,6 @@ internal static class ClipperService
         NativeClipper.Stop();
         _applied = null;
         _activePreferences = null;
-        _deferBufferRestart = false;
         _announced = false;
         KeepGameComplete(default);
     }

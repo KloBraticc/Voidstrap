@@ -28,7 +28,6 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
             _microphoneDevices = DeviceOptions(DataFlow.Capture, _draft.MicrophoneDevice);
         }
         PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
-        ClipperService.StateChanged += OnCaptureStateChanged;
     }
 
     public IReadOnlyList<ChoiceOption<string>> Modes { get; } =
@@ -322,26 +321,6 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 
     public string Summary => Describe(_draft, includeAdvanced: true);
 
-    public bool HasPendingSettings => ClipperService.HasPendingSettings;
-
-    public bool CanRestartCapture => HasPendingSettings && !ClipperService.Recording && ClipperService.Status.Recording == 0;
-
-    public string PendingMessage => ClipperService.Recording || ClipperService.Status.Recording != 0
-        ? Strings.Ui_Clipper_PendingRecordingMessage
-        : Strings.Ui_Clipper_PendingBannerMessage;
-
-    public void RestartCapture()
-    {
-        if (!HasPendingSettings || ClipperService.Recording || ClipperService.Status.Recording != 0)
-            return;
-        System.Windows.Window? owner = System.Windows.Application.Current?.MainWindow;
-        System.Windows.MessageBoxResult result = owner == null
-            ? System.Windows.MessageBox.Show(Strings.Ui_Clipper_RestartReplayPrompt, Strings.Ui_Clipper_Title, System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question)
-            : System.Windows.MessageBox.Show(owner, Strings.Ui_Clipper_RestartReplayPrompt, Strings.Ui_Clipper_Title, System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
-        if (result == System.Windows.MessageBoxResult.Yes)
-            ClipperService.ApplySettings();
-    }
-
     public static string Describe(ClipperPreferences preferences, bool includeAdvanced = false)
     {
         List<string> parts =
@@ -378,7 +357,7 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
     {
         _draft.CopyTo(App.Settings.Prop);
         App.Settings.SaveDeferred();
-        ClipperService.ApplySavedSettings();
+        ClipperService.ApplySettings();
         MenuContainer.SyncClipperHotkey();
     }
 
@@ -414,21 +393,4 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e) => OnPropertyChanged(string.Empty);
 
-    private void OnCaptureStateChanged()
-    {
-        System.Windows.Threading.Dispatcher? dispatcher = System.Windows.Application.Current?.Dispatcher;
-        if (dispatcher != null && !dispatcher.CheckAccess())
-        {
-            dispatcher.BeginInvoke(new Action(NotifyCaptureState));
-            return;
-        }
-        NotifyCaptureState();
-    }
-
-    private void NotifyCaptureState()
-    {
-        OnPropertyChanged(nameof(HasPendingSettings));
-        OnPropertyChanged(nameof(CanRestartCapture));
-        OnPropertyChanged(nameof(PendingMessage));
-    }
 }

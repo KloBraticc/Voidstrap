@@ -9125,12 +9125,8 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_AudioVoidstrap => ResourceManager.GetString("Ui.Clipper.AudioVoidstrap", resourceCulture);
         public static string Ui_Clipper_SaveReplayShortcut => ResourceManager.GetString("Ui.Clipper.SaveReplayShortcut", resourceCulture);
         public static string Ui_Clipper_ToggleRecordingShortcut => ResourceManager.GetString("Ui.Clipper.ToggleRecordingShortcut", resourceCulture);
-        public static string Ui_Clipper_RestartReplayPrompt => ResourceManager.GetString("Ui.Clipper.RestartReplayPrompt", resourceCulture);
         public static string Ui_Clipper_SummaryReplay => ResourceManager.GetString("Ui.Clipper.SummaryReplay", resourceCulture);
         public static string Ui_Clipper_SummaryRecord => ResourceManager.GetString("Ui.Clipper.SummaryRecord", resourceCulture);
-        public static string Ui_Clipper_PendingBannerTitle => ResourceManager.GetString("Ui.Clipper.PendingBannerTitle", resourceCulture);
-        public static string Ui_Clipper_PendingBannerMessage => ResourceManager.GetString("Ui.Clipper.PendingBannerMessage", resourceCulture);
-        public static string Ui_Clipper_PendingRecordingMessage => ResourceManager.GetString("Ui.Clipper.PendingRecordingMessage", resourceCulture);
         public static string Ui_Clipper_AudioEncoding => ResourceManager.GetString("Ui.Clipper.AudioEncoding", resourceCulture);
         public static string Ui_Clipper_AudioMono => ResourceManager.GetString("Ui.Clipper.AudioMono", resourceCulture);
         public static string Ui_Clipper_AudioStereo => ResourceManager.GetString("Ui.Clipper.AudioStereo", resourceCulture);
@@ -9161,7 +9157,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_PresetHigh => ResourceManager.GetString("Ui.Clipper.PresetHigh", resourceCulture);
         public static string Ui_Clipper_PresetMaximum => ResourceManager.GetString("Ui.Clipper.PresetMaximum", resourceCulture);
         public static string Ui_Clipper_PresetCustom => ResourceManager.GetString("Ui.Clipper.PresetCustom", resourceCulture);
-        public static string Ui_Clipper_RestartCapture => ResourceManager.GetString("Ui.Clipper.RestartCapture", resourceCulture);
         public static string Ui_Clipper_BrowseFolder => ResourceManager.GetString("Ui.Clipper.BrowseFolder", resourceCulture);
         public static string Ui_Clipper_KeybindingsDescription => ResourceManager.GetString("Ui.Clipper.KeybindingsDescription", resourceCulture);
 }

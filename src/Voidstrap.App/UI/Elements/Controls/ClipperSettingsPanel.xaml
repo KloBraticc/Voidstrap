@@ -13,24 +13,6 @@
     </Style>
   </UserControl.Resources>
   <StackPanel>
-    <Border Margin="0,0,0,10" Padding="12,10" CornerRadius="6" BorderThickness="1"
-            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-            BorderBrush="{DynamicResource SystemFillColorCautionBrush}"
-            Visibility="{Binding HasPendingSettings, Converter={StaticResource VisibleWhenTrue}}">
-      <Grid>
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-          <TextBlock Text="{resources:Loc Ui_Clipper_PendingBannerTitle}" FontWeight="SemiBold"
-                     Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-          <TextBlock Text="{Binding PendingMessage}" Style="{StaticResource Hint}" Margin="0,2,0,0" />
-        </StackPanel>
-        <Button Grid.Column="1" Content="{resources:Loc Ui_Clipper_RestartCapture}" Click="RestartCapture_Click"
-                IsEnabled="{Binding CanRestartCapture}" VerticalAlignment="Center" Padding="14,7" />
-      </Grid>
-    </Border>
     <controls:OptionControl Margin="0,0,0,10" Header="{resources:Loc Ui_Keybindings_Title}" Description="{resources:Loc Ui_Clipper_KeybindingsDescription}">
       <Button Padding="14,7" VerticalAlignment="Center" Click="KeybindButton_Click" Content="{resources:Loc Ui_Keybindings_Open}" />
     </controls:OptionControl>

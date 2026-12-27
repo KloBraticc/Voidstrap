@@ -124,7 +124,7 @@ public partial class SessionClipperPanel : Window
         BufferMeter.Maximum = length;
         BufferMeter.Value = status.BufferedMs / 1000.0;
         BufferReadout.Text = Join($"{Math.Min(status.BufferedMs / 1000, length)}s / {length}s", SavedClipInfo.FormatSize(status.BufferedBytes));
-        RecordButton.IsEnabled = !ClipperService.Preparing && (!_busy || ClipperService.Recording);
+        RecordButton.IsEnabled = !_busy && !ClipperService.Preparing;
         RecordButtonText.Text = ClipperService.Recording ? Strings.Ui_Clipper_StopRecording : Strings.Ui_Clipper_StartRecording;
         SaveButton.IsEnabled = !_busy && status.BufferedMs >= ClipItemViewModel.ShortestClipMs;
         SaveButtonText.Text = _saving ? Strings.Ui_Clipper_Saving : Strings.Ui_Clipper_SaveClip;

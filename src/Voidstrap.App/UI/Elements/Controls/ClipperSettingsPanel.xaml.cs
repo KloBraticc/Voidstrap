@@ -22,12 +22,6 @@ public partial class ClipperSettingsPanel : UserControl
 
     private void KeybindButton_Click(object sender, RoutedEventArgs e) => KeybindRequested?.Invoke(this, EventArgs.Empty);
 
-    private void RestartCapture_Click(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is ClipperSettingsViewModel settings)
-            settings.RestartCapture();
-    }
-
     private void OnPreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
         DependencyObject? current = e.OriginalSource as DependencyObject;

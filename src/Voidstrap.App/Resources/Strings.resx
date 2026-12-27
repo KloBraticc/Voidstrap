@@ -11288,9 +11288,6 @@ Enable RiShade?</value>
   <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
     <value>Toggle recording</value>
   </data>
-  <data name="Ui.Clipper.RestartReplayPrompt" xml:space="preserve">
-    <value>Saving these settings needs a new capture. Restart now and discard the current replay buffer? Choose No to keep the buffer and apply the settings later.</value>
-  </data>
   <data name="Ui.Clipper.SummaryReplay" xml:space="preserve">
     <value>Replay {0}s</value>
   </data>
@@ -11384,22 +11381,10 @@ Enable RiShade?</value>
   <data name="Ui.Clipper.PresetCustom" xml:space="preserve">
     <value>Custom</value>
   </data>
-  <data name="Ui.Clipper.RestartCapture" xml:space="preserve">
-    <value>Restart capture</value>
-  </data>
   <data name="Ui.Clipper.BrowseFolder" xml:space="preserve">
     <value>Choose folder</value>
   </data>
   <data name="Ui.Clipper.KeybindingsDescription" xml:space="preserve">
     <value>Set shortcuts for clipping, recording and replay.</value>
-  </data>
-  <data name="Ui.Clipper.PendingBannerTitle" xml:space="preserve">
-    <value>Capture changes pending</value>
-  </data>
-  <data name="Ui.Clipper.PendingBannerMessage" xml:space="preserve">
-    <value>Saved. Restart capture to use them. The current replay buffer will be cleared.</value>
-  </data>
-  <data name="Ui.Clipper.PendingRecordingMessage" xml:space="preserve">
-    <value>Saved. Stop the recording before restarting capture.</value>
   </data>
 </root>
