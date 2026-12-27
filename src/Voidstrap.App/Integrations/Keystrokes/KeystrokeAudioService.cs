@@ -138,7 +138,11 @@ internal static class KeystrokeAudioService
             ProcessStartInfo start = new() { FileName = player, UseShellExecute = false, CreateNoWindow = true };
             start.ArgumentList.Add(GetExternalFile(key, samples, volume));
             using Process? process = Process.Start(start);
-            process?.WaitForExit();
+            // Without a sound output the players on Linux wait for one forever and no other sound gets its turn.
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && process?.WaitForExit(TimeSpan.FromSeconds(MaxCustomSeconds * 2)) == false)
+                process.Kill();
+            else
+                process?.WaitForExit();
         }
         catch (Exception ex)
         {
