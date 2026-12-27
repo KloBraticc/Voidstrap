@@ -972,6 +972,20 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     public CursorSettingsViewModel CursorSettings { get; } = new CursorSettingsViewModel();
 
+    public bool SessionDockSpotify
+    {
+        get => App.Settings.Prop.SessionDockSpotify;
+        set
+        {
+            if (App.Settings.Prop.SessionDockSpotify == value)
+                return;
+            App.Settings.Prop.SessionDockSpotify = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(SessionDockSpotify));
+            Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance?.RefreshMusicPlayer();
+        }
+    }
+
     public bool AllowMusicIslandShortcutsOutsideGame
     {
         get => App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame;

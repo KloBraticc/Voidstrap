@@ -41,6 +41,9 @@
           <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockSounds}" IsEnabled="{Binding SessionDockEnabled}">
             <ui:ToggleSwitch AutomationProperties.Name="{resources:Loc Ui_Mods_SessionDockSounds}" IsChecked="{Binding SoundsEnabled, Source={x:Static settings:SessionDockSettingsViewModel.Instance}, Mode=TwoWay}" />
           </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockSpotify_Title}" Description="{resources:Loc Ui_Mods_SessionDockSpotify_Description}" IsEnabled="{Binding SessionDockEnabled}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
+            <ui:ToggleSwitch AutomationProperties.Name="{resources:Loc Ui_Mods_SessionDockSpotify_Title}" IsChecked="{Binding SessionDockSpotify, Mode=TwoWay}" />
+          </controls:OptionControl>
           <StackPanel IsEnabled="{Binding DataContext.SessionDockEnabled, RelativeSource={RelativeSource AncestorType={x:Type pages:OverlaysPage}}}"
                       DataContext="{x:Static settings:SessionDockSettingsViewModel.Instance}">
             <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockGameCards}">

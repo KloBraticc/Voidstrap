@@ -13,6 +13,7 @@ using System.Windows.Threading;
 using Voidstrap.Enums;
 using Voidstrap.Integrations;
 using Voidstrap.Models.Persistable;
+using Voidstrap.Platform.Linux;
 using Voidstrap.Resources;
 
 namespace Voidstrap.Integrations.Overlays;
@@ -33,6 +34,11 @@ internal sealed class MusicIslandView : UserControl
     private const double MusicButtonSize = 44;
     private const double ControlButtonSize = 30;
     private const double FeedbackBarWidth = 56;
+    private const double CompactTextInset = 92;
+    private const double ExpandedTextInset = 110;
+    private const double SilentVolume = 0.001;
+
+    private static readonly TimeSpan CommandHold = TimeSpan.FromMilliseconds(1500);
 
     private static readonly double[] MeterEnvelope = [0.5, 1, 0.7, 0.4, 0.6, 0.35];
 
@@ -70,6 +76,9 @@ internal sealed class MusicIslandView : UserControl
     private readonly StackPanel _volumePanel = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
     private readonly Button _muteButton = new();
     private readonly Slider _volumeSlider = new();
+    private readonly Button _shuffleButton = new();
+    private readonly Button _repeatButton = new();
+    private readonly Button _likeButton = new();
     private readonly TextBlock _toggleGlyph = new() { Text = "\uE768" };
     private readonly TextBlock _muteGlyph = new();
     private readonly Grid _musicButtonHost = new();
@@ -102,8 +111,12 @@ internal sealed class MusicIslandView : UserControl
     private long _shellAnimationVersion;
     private bool _seeking;
     private bool _volumeHeld;
+    private DateTime _seekHoldUntil;
+    private DateTime _volumeHoldUntil;
+    private TimeSpan _seekTarget;
+    private double _sentVolume = -1;
     private bool _envelopeTopAligned = true;
-    private string? _coverTitle;
+    private string? _coverTrack;
     private bool _constrained;
     private bool _hovered;
     private double _pillWidth = PillWidth;
@@ -123,6 +136,8 @@ internal sealed class MusicIslandView : UserControl
 
     public event Action? OpenMusicRequested;
 
+    public event Action? PointerOverChanged;
+
     public event Action? LayoutRequested;
 
     public event Action? QueueRequested;
@@ -139,6 +154,12 @@ internal sealed class MusicIslandView : UserControl
 
     public bool IsVolumeOpen => _volumeOpen;
 
+    public bool IsPointerOver { get; private set; }
+
+    private bool HasQueue => _track?.FromApp == true;
+
+    private double ShownVolume => _volumeHeld || DateTime.UtcNow < _volumeHoldUntil ? _volumeSlider.Value : _track?.Volume ?? 0;
+
     public bool IsNotchStyle => _settings.Style == MusicIslandStyle.Notch;
 
     public double PillCornerRadius =>
@@ -147,6 +168,10 @@ internal sealed class MusicIslandView : UserControl
     public double MinimumLayoutWidth =>
         (MusicIslandSettings.MinWidth + HoverPillWidth - PillWidth + AssemblyGap + ButtonSlotWidth)
         * (_settings.Scale / 100.0 * 0.95);
+
+    public double AssemblyLayoutWidth => _assembly.Width;
+
+    public static double ResolveScale(MusicIslandSettings settings) => Math.Clamp(settings.Scale, 80, 150) / 100.0 * 0.95;
 
     public double DesiredShellHeight => _pillHost.DesiredSize.Height;
 
@@ -227,7 +252,48 @@ internal sealed class MusicIslandView : UserControl
         _layout.Children.Add(_expandedPanel);
 
         _volumeDebounce.Tick += OnVolumeDebounceTick;
+        IsVisibleChanged += OnVisibleChanged;
+        MouseEnter += OnPointerMoved;
+        MouseLeave += OnPointerMoved;
         Render();
+    }
+
+    public void Release()
+    {
+        IsVisibleChanged -= OnVisibleChanged;
+        MouseEnter -= OnPointerMoved;
+        MouseLeave -= OnPointerMoved;
+        _volumeDebounce.Stop();
+        _volumeDebounce.Tick -= OnVolumeDebounceTick;
+        CancelQueueArtwork();
+        SetMeterPlaying(false);
+    }
+
+    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        SetMeterPlaying(_track?.Playing == true);
+        if (!IsVisible)
+            IsPointerOver = false;
+    }
+
+    private void OnPointerMoved(object sender, MouseEventArgs e) => TrackPointer();
+
+    private void TrackPointer()
+    {
+        bool over = IsVisible && (Voidstrap.Utility.Platform.UsesLinuxHost ? IsLinuxPointerOver() : IsMouseOver);
+        if (over == IsPointerOver)
+            return;
+        IsPointerOver = over;
+        PointerOverChanged?.Invoke();
+    }
+
+    private bool IsLinuxPointerOver()
+    {
+        if (Window.GetWindow(this) is not { } window
+            || !LinuxWindowInterop.TryGetPointerInWindow(Voidstrap.UI.PortableOverlay.Handle(window), out int x, out int y, out _))
+            return false;
+        Point pointer = window.TranslatePoint(new Point(x, y), this);
+        return GetVisibleInputBounds().Any(bounds => bounds.Contains(pointer));
     }
 
     public void ApplySettings(MusicIslandSettings settings, bool interactive, bool musicAvailable)
@@ -248,7 +314,6 @@ internal sealed class MusicIslandView : UserControl
         _musicButtonBackdrop.Opacity = _settings.Opacity / 100.0;
         _pillOutline.Visibility = _settings.Border ? Visibility.Visible : Visibility.Collapsed;
         _musicButtonBackdrop.BorderThickness = new Thickness(_settings.Border ? 1 : 0);
-        _musicButtonBackdrop.BorderBrush = _settings.Border ? FindBrush("SurfaceStrokeColorDefaultBrush", Brushes.Transparent) : Brushes.Transparent;
         UpdateStepLabels();
         Render();
     }
@@ -259,17 +324,21 @@ internal sealed class MusicIslandView : UserControl
         _track = track;
         if (track == null)
         {
-            _coverTitle = null;
+            _coverTrack = null;
             _cover.Source = null;
-            _meterPlaying = false;
+            _seekHoldUntil = default;
+            _volumeHoldUntil = default;
+            SetMeterPlaying(false);
             return false;
         }
         _title.Text = track.Title;
         _artist.Text = track.Artist;
-        if (_coverTitle != track.Title)
+        string coverTrack = track.Title + "\n" + track.Artist;
+        if (_coverTrack != coverTrack)
         {
-            _coverTitle = track.Title;
+            _coverTrack = coverTrack;
             _cover.Source = null;
+            _seekHoldUntil = default;
         }
         if (track.Cover != null && _cover.Source == null)
         {
@@ -297,7 +366,13 @@ internal sealed class MusicIslandView : UserControl
             || previous.CanGoNext != track.CanGoNext
             || previous.CanGoPrevious != track.CanGoPrevious
             || previous.CanSetVolume != track.CanSetVolume
-            || previous.CanToggleMute != track.CanToggleMute;
+            || previous.CanToggleMute != track.CanToggleMute
+            || previous.Shuffle != track.Shuffle
+            || previous.Repeat != track.Repeat
+            || previous.Liked != track.Liked
+            || previous.CanShuffle != track.CanShuffle
+            || previous.CanRepeat != track.CanRepeat
+            || previous.CanLike != track.CanLike;
         if (semanticChanged)
             Render();
         RefreshClock();
@@ -313,7 +388,7 @@ internal sealed class MusicIslandView : UserControl
         {
             _queueOpen = false;
             _volumeOpen = false;
-            _queueArtworkCancellation?.Cancel();
+            CancelQueueArtwork();
         }
         Render();
         RefreshClock();
@@ -368,7 +443,19 @@ internal sealed class MusicIslandView : UserControl
         if (_track == null)
             return;
         TimeSpan duration = _track.Duration;
+        if (_seeking && Mouse.LeftButton == MouseButtonState.Released)
+        {
+            _seeking = false;
+            SendSeek();
+        }
         TimeSpan position = _track.PositionNow;
+        if (DateTime.UtcNow < _seekHoldUntil)
+        {
+            if (Math.Abs((position - _seekTarget).TotalSeconds) <= 2)
+                _seekHoldUntil = default;
+            else
+                position = _seekTarget;
+        }
         _elapsed.Text = FormatTime(position);
         TimeSpan remaining = duration > TimeSpan.Zero ? duration - position : TimeSpan.Zero;
         _remaining.Text = duration > TimeSpan.Zero ? "-" + FormatTime(remaining > TimeSpan.Zero ? remaining : TimeSpan.Zero) : string.Empty;
@@ -383,7 +470,11 @@ internal sealed class MusicIslandView : UserControl
         }
     }
 
-    public void RefreshFromState() => RefreshClock();
+    public void RefreshFromState()
+    {
+        TrackPointer();
+        RefreshClock();
+    }
 
     private void BuildCover()
     {
@@ -474,8 +565,9 @@ internal sealed class MusicIslandView : UserControl
         _progressSlider.Margin = new Thickness(8, 0, 8, 0);
         _progressSlider.VerticalAlignment = VerticalAlignment.Center;
         _progressSlider.Focusable = false;
-        _progressSlider.PreviewMouseLeftButtonDown += OnProgressMouseDown;
-        _progressSlider.PreviewMouseLeftButtonUp += OnProgressMouseUp;
+        _progressSlider.IsMoveToPointEnabled = true;
+        _progressSlider.AddHandler(PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler(OnProgressMouseDown), true);
+        _progressSlider.AddHandler(PreviewMouseLeftButtonUpEvent, new MouseButtonEventHandler(OnProgressMouseUp), true);
         _progressSlider.ValueChanged += OnProgressValueChanged;
         _progressSlider.AddHandler(Thumb.DragCompletedEvent, new DragCompletedEventHandler(OnProgressDragCompleted));
         _progressPanel.Children.Add(_elapsed);
@@ -493,6 +585,11 @@ internal sealed class MusicIslandView : UserControl
         _controlsPanel.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         ConfigureButton(_previousButton, "\uE892", MusicCommand.Previous, 14);
         ConfigureButton(_nextButton, "\uE893", MusicCommand.Next, 14);
+        ConfigureButton(_shuffleButton, "\uE8B1", MusicCommand.Shuffle, 13);
+        ConfigureButton(_repeatButton, "\uE8EE", MusicCommand.Repeat, 13);
+        ConfigureButton(_likeButton, "\uEB51", MusicCommand.Like, 14);
+        _likeButton.HorizontalAlignment = HorizontalAlignment.Left;
+        _controlsPanel.Children.Add(_likeButton);
         _toggleButton.Style = _controlButtonStyle;
         _toggleButton.Click += OnCommandClick;
         _toggleButton.Tag = MusicCommand.PlayPause;
@@ -515,9 +612,11 @@ internal sealed class MusicIslandView : UserControl
         _muteGlyph.IsHitTestVisible = false;
         _muteGlyph.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
 
+        _transportPanel.Children.Add(_shuffleButton);
         _transportPanel.Children.Add(_previousButton);
         _transportPanel.Children.Add(_toggleButton);
         _transportPanel.Children.Add(_nextButton);
+        _transportPanel.Children.Add(_repeatButton);
         _controlsPanel.Children.Add(_transportPanel);
         Grid.SetColumn(_transportPanel, 1);
         _volumeButton.Style = _controlButtonStyle;
@@ -546,8 +645,11 @@ internal sealed class MusicIslandView : UserControl
         _volumeSlider.VerticalAlignment = VerticalAlignment.Center;
         _volumeSlider.Focusable = false;
         _volumeSlider.ValueChanged += OnVolumeValueChanged;
-        _volumeSlider.PreviewMouseLeftButtonDown += OnVolumeMouseDown;
-        _volumeSlider.PreviewMouseLeftButtonUp += OnVolumeMouseUp;
+        _volumeSlider.IsMoveToPointEnabled = true;
+        _volumeSlider.AddHandler(PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler(OnVolumeMouseDown), true);
+        _volumeSlider.AddHandler(PreviewMouseLeftButtonUpEvent, new MouseButtonEventHandler(OnVolumeMouseUp), true);
+        _volumePanel.Background = Brushes.Transparent;
+        _volumePanel.PreviewMouseWheel += OnVolumeButtonWheel;
         _volumeSlider.AddHandler(Thumb.DragCompletedEvent, new DragCompletedEventHandler(OnVolumeDragCompleted));
         _volumePanel.Children.Add(_muteButton);
         _volumePanel.Children.Add(_volumeSlider);
@@ -570,6 +672,7 @@ internal sealed class MusicIslandView : UserControl
         _musicButtonHost.Margin = new Thickness(0);
         _musicButtonBackdrop.CornerRadius = new CornerRadius(MusicButtonSize / 2);
         _musicButtonBackdrop.SetResourceReference(Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
+        _musicButtonBackdrop.SetResourceReference(Border.BorderBrushProperty, "SurfaceStrokeColorDefaultBrush");
         _musicButton.Style = _musicButtonStyle;
         _musicButton.Click += (_, _) => OpenMusicRequested?.Invoke();
         _musicButton.Content = _musicGlyph;
@@ -603,6 +706,9 @@ internal sealed class MusicIslandView : UserControl
         AutomationProperties.SetName(_musicButton, Resource("Ui.MusicIsland.OpenMusic", "Open music"));
         AutomationProperties.SetName(_volumeButton, Resource("Ui.MusicIsland.Volume", "Volume"));
         AutomationProperties.SetName(_queueButton, Resource("Ui.MusicIsland.UpNext", "Up next"));
+        AutomationProperties.SetName(_shuffleButton, Resource("Ui.Spotify.Shuffle", "Shuffle"));
+        AutomationProperties.SetName(_repeatButton, Resource("Ui.Spotify.Repeat", "Repeat"));
+        AutomationProperties.SetName(_likeButton, Resource("Library.Vote.Like", "Like"));
         ToolTipService.SetShowOnDisabled(_previousButton, true);
         ToolTipService.SetShowOnDisabled(_nextButton, true);
         ToolTipService.SetShowOnDisabled(_toggleButton, true);
@@ -629,8 +735,9 @@ internal sealed class MusicIslandView : UserControl
         _artist.HorizontalAlignment = expanded ? HorizontalAlignment.Left : HorizontalAlignment.Center;
         _title.FontSize = expanded ? 15.5 : 13;
         _artist.FontSize = expanded ? 12.5 : 11.5;
-        _title.MaxWidth = expanded ? 190 : 190;
-        _artist.MaxWidth = expanded ? 220 : 190;
+        double textWidth = Math.Max(90, _pillWidth - (expanded ? ExpandedTextInset : CompactTextInset));
+        _title.MaxWidth = textWidth;
+        _artist.MaxWidth = textWidth;
         _metadata.Margin = expanded ? new Thickness(11, 0, 8, 0) : new Thickness(9, 0, 6, 0);
         _title.Margin = new Thickness(0);
         _artist.Margin = new Thickness(0, 1, 0, 0);
@@ -649,7 +756,12 @@ internal sealed class MusicIslandView : UserControl
         _mainRow.MinHeight = expanded ? ExpandedCover + 9 : 0;
         _meter.Margin = expanded ? new Thickness(8, 0, 0, 0) : new Thickness(7, 0, 0, 0);
         _meter.VerticalAlignment = expanded ? VerticalAlignment.Bottom : VerticalAlignment.Center;
-        _queueButton.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+        if (_queueOpen && !HasQueue)
+        {
+            _queueOpen = false;
+            CancelQueueArtwork();
+        }
+        _queueButton.Visibility = expanded && HasQueue ? Visibility.Visible : Visibility.Collapsed;
         _queueButton.VerticalAlignment = expanded ? VerticalAlignment.Top : VerticalAlignment.Center;
         _queuePanel.Visibility = expanded && _queueOpen ? Visibility.Visible : Visibility.Collapsed;
         _queueHeading.Visibility = expanded && _queueOpen ? Visibility.Visible : Visibility.Collapsed;
@@ -755,7 +867,8 @@ internal sealed class MusicIslandView : UserControl
         bool canVolume = track?.CanSetVolume == true;
         bool canMute = track?.CanToggleMute == true;
         bool interactive = _interactive && _expanded;
-        int percent = (int)Math.Round((track?.Volume ?? 0) * 100);
+        int percent = (int)Math.Round(ShownVolume * 100);
+        bool silent = track?.Muted == true || ShownVolume <= SilentVolume;
 
         ApplyButtonState(_previousButton, interactive && canPrevious, Resource("SessionKeybindings.PreviousTrack", "Previous track"), canPrevious);
         ApplyButtonState(_nextButton, interactive && canNext, Resource("SessionKeybindings.NextTrack", "Next track"), canNext);
@@ -765,8 +878,11 @@ internal sealed class MusicIslandView : UserControl
             : Resource("Ui.MusicIsland.Mute", "Mute") + " " + percent.ToString(CultureInfo.CurrentUICulture) + "%";
         ApplyButtonState(_muteButton, interactive && canMute, muteText, canMute);
         _toggleGlyph.Text = track?.Playing == true ? "\uE769" : "\uE768";
-        _muteGlyph.Text = track?.Muted == true ? "\uE74F" : "\uE767";
-        _volumeGlyph.Text = track?.Muted == true ? "\uE74F" : "\uE767";
+        _muteGlyph.Text = silent ? "\uE74F" : "\uE767";
+        _volumeGlyph.Text = silent ? "\uE74F" : "\uE767";
+        ApplyModeButton(_shuffleButton, interactive, track?.CanShuffle == true, track?.Shuffle == true, "\uE8B1", Resource("Ui.Spotify.Shuffle", "Shuffle"));
+        ApplyModeButton(_repeatButton, interactive, track?.CanRepeat == true, track?.Repeat is MusicRepeat.All or MusicRepeat.One, track?.Repeat == MusicRepeat.One ? "\uE8ED" : "\uE8EE", Resource("Ui.Spotify.Repeat", "Repeat"));
+        ApplyModeButton(_likeButton, interactive, track?.CanLike == true, track?.Liked == true, track?.Liked == true ? "\uEB52" : "\uEB51", Resource("Library.Vote.Like", "Like"));
         _volumePercent.Text = percent.ToString(CultureInfo.CurrentUICulture) + "%";
         string volumeText = Resource("Ui.MusicIsland.Volume", "Volume") + " " + percent.ToString(CultureInfo.CurrentUICulture) + "%" + (track?.Muted == true ? " (" + Resource("Ui.MusicIsland.Muted", "Muted") + ")" : string.Empty);
         ApplyButtonState(_volumeButton, interactive && canVolume, volumeText, canVolume);
@@ -784,6 +900,17 @@ internal sealed class MusicIslandView : UserControl
     {
         button.IsEnabled = enabled;
         button.ToolTip = !capable ? UnavailableText() : tip;
+    }
+
+    private static void ApplyModeButton(Button button, bool interactive, bool capable, bool active, string glyph, string tip)
+    {
+        button.Visibility = capable ? Visibility.Visible : Visibility.Collapsed;
+        button.IsEnabled = interactive;
+        button.ToolTip = tip;
+        if (button.Content is not TextBlock text)
+            return;
+        text.Text = glyph;
+        text.SetResourceReference(TextBlock.ForegroundProperty, active ? "SystemAccentColorPrimaryBrush" : "TextFillColorPrimaryBrush");
     }
 
     private void RenderTimeLayout()
@@ -919,7 +1046,7 @@ internal sealed class MusicIslandView : UserControl
 
     private void OnVolumeButtonWheel(object sender, MouseWheelEventArgs e)
     {
-        if (!_interactive || !_expanded || !_settings.ShowVolume || _track?.CanSetVolume != true)
+        if (e.Delta == 0 || !_interactive || !_expanded || !_settings.ShowVolume || _track?.CanSetVolume != true)
             return;
         e.Handled = true;
         if (!_volumeOpen)
@@ -927,13 +1054,18 @@ internal sealed class MusicIslandView : UserControl
         CommandRequested?.Invoke(e.Delta > 0 ? MusicCommand.VolumeUp : MusicCommand.VolumeDown, null);
     }
 
+    private void CancelQueueArtwork()
+    {
+        _queueArtworkCancellation?.Cancel();
+        _queueArtworkCancellation?.Dispose();
+        _queueArtworkCancellation = null;
+    }
+
     private void RenderQueue()
     {
         QueueRenderCount++;
         _queueContent.Children.Clear();
-        _queueArtworkCancellation?.Cancel();
-        _queueArtworkCancellation?.Dispose();
-        _queueArtworkCancellation = null;
+        CancelQueueArtwork();
         if (!_queueOpen)
             return;
         _queueArtworkCancellation = new CancellationTokenSource();
@@ -959,7 +1091,8 @@ internal sealed class MusicIslandView : UserControl
             Grid row = new() { Margin = new Thickness(0, 3, 0, 3) };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            Border frame = new() { Width = 28, Height = 28, CornerRadius = new CornerRadius(7), Background = FindBrush("SubtleFillColorSecondaryBrush", Brushes.Transparent), ClipToBounds = true, Margin = new Thickness(0, 0, 9, 0) };
+            Border frame = new() { Width = 28, Height = 28, CornerRadius = new CornerRadius(7), ClipToBounds = true, Margin = new Thickness(0, 0, 9, 0) };
+            frame.SetResourceReference(Border.BackgroundProperty, "SubtleFillColorSecondaryBrush");
             Grid artGrid = new()
             {
                 Clip = new RectangleGeometry(new Rect(0, 0, 28, 28), 7, 7),
@@ -1139,7 +1272,7 @@ internal sealed class MusicIslandView : UserControl
                     break;
                 case MusicCommand.PlayPause:
                     bool playing = track?.Playing == true;
-                    icon = playing ? "\uE769" : "\uE768";
+                    icon = playing ? "\uE768" : "\uE769";
                     label = playing ? Resource("Ui.MusicIsland.FeedbackPlay", "Playing") : Resource("Ui.MusicIsland.FeedbackPause", "Paused");
                     break;
                 case MusicCommand.SeekBackward:
@@ -1222,44 +1355,8 @@ internal sealed class MusicIslandView : UserControl
         return text;
     }
 
-    private static Style CreateTextButtonStyle()
-    {
-        Brush primary = FindBrush("TextFillColorPrimaryBrush", SystemColors.ControlTextBrush);
-        Brush hoverBrush = FindBrush("SubtleFillColorSecondaryBrush", new SolidColorBrush(Color.FromArgb(24, 255, 255, 255)));
-        Style style = new(typeof(Button));
-        style.Setters.Add(new Setter(FrameworkElement.HeightProperty, 22d));
-        style.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(8, 0, 8, 0)));
-        style.Setters.Add(new Setter(Control.BackgroundProperty, Brushes.Transparent));
-        style.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0)));
-        style.Setters.Add(new Setter(Control.ForegroundProperty, primary));
-        style.Setters.Add(new Setter(Control.FontSizeProperty, 11d));
-        style.Setters.Add(new Setter(Control.CursorProperty, Cursors.Hand));
-        style.Setters.Add(new Setter(Control.FocusVisualStyleProperty, null));
-        ControlTemplate template = new(typeof(Button));
-        FrameworkElementFactory border = new(typeof(Border), "Chrome");
-        border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
-        border.SetValue(Border.CornerRadiusProperty, new CornerRadius(11));
-        border.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
-        FrameworkElementFactory presenter = new(typeof(ContentPresenter));
-        presenter.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
-        presenter.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
-        border.AppendChild(presenter);
-        template.VisualTree = border;
-        style.Setters.Add(new Setter(Control.TemplateProperty, template));
-        Trigger hover = new() { Property = UIElement.IsMouseOverProperty, Value = true };
-        hover.Setters.Add(new Setter(Control.BackgroundProperty, hoverBrush));
-        style.Triggers.Add(hover);
-        Trigger disabled = new() { Property = UIElement.IsEnabledProperty, Value = false };
-        disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.4));
-        style.Triggers.Add(disabled);
-        return style;
-    }
-
     private static Style CreateButtonStyle(double size, double radius)
     {
-        Brush primary = FindBrush("TextFillColorPrimaryBrush", SystemColors.ControlTextBrush);
-        Brush hoverBrush = FindBrush("SubtleFillColorSecondaryBrush", new SolidColorBrush(Color.FromArgb(24, 255, 255, 255)));
-        Brush pressedBrush = FindBrush("SubtleFillColorTertiaryBrush", new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)));
         Style style = new(typeof(Button));
         style.Setters.Add(new Setter(UIElement.FocusableProperty, false));
         style.Setters.Add(new Setter(FrameworkElement.WidthProperty, size));
@@ -1269,7 +1366,7 @@ internal sealed class MusicIslandView : UserControl
         style.Setters.Add(new Setter(Control.BorderBrushProperty, Brushes.Transparent));
         style.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(1)));
         style.Setters.Add(new Setter(Control.CursorProperty, Cursors.Hand));
-        style.Setters.Add(new Setter(Control.ForegroundProperty, primary));
+        style.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("TextFillColorPrimaryBrush")));
         style.Setters.Add(new Setter(Control.FocusVisualStyleProperty, null));
         ControlTemplate template = new(typeof(Button));
         FrameworkElementFactory border = new(typeof(Border), "Chrome");
@@ -1284,10 +1381,10 @@ internal sealed class MusicIslandView : UserControl
         template.VisualTree = border;
         style.Setters.Add(new Setter(Control.TemplateProperty, template));
         Trigger hover = new() { Property = UIElement.IsMouseOverProperty, Value = true };
-        hover.Setters.Add(new Setter(Control.BackgroundProperty, hoverBrush));
+        hover.Setters.Add(new Setter(Control.BackgroundProperty, new DynamicResourceExtension("SubtleFillColorSecondaryBrush")));
         style.Triggers.Add(hover);
         Trigger pressed = new() { Property = ButtonBase.IsPressedProperty, Value = true };
-        pressed.Setters.Add(new Setter(Control.BackgroundProperty, pressedBrush));
+        pressed.Setters.Add(new Setter(Control.BackgroundProperty, new DynamicResourceExtension("SubtleFillColorTertiaryBrush")));
         style.Triggers.Add(pressed);
         Trigger disabled = new() { Property = UIElement.IsEnabledProperty, Value = false };
         disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.34));
@@ -1330,6 +1427,8 @@ internal sealed class MusicIslandView : UserControl
         if (_track == null || _track.Duration <= TimeSpan.Zero || !_progressSlider.IsEnabled)
             return;
         double seconds = Math.Clamp(_progressSlider.Value, 0, 1) * _track.Duration.TotalSeconds;
+        _seekTarget = TimeSpan.FromSeconds(seconds);
+        _seekHoldUntil = DateTime.UtcNow + CommandHold;
         CommandRequested?.Invoke(MusicCommand.SeekTo, seconds);
     }
 
@@ -1345,28 +1444,37 @@ internal sealed class MusicIslandView : UserControl
     {
         if (_updatingVolume || !_volumeSlider.IsEnabled)
             return;
-        _volumeDebounce.Stop();
-        _volumeDebounce.Start();
+        HoldVolume();
+        if (!_volumeDebounce.IsEnabled)
+            _volumeDebounce.Start();
+    }
+
+    private void HoldVolume()
+    {
+        _volumeHoldUntil = DateTime.UtcNow + CommandHold;
+        _volumePercent.Text = FormatPercent(_volumeSlider.Value);
     }
 
     private void OnVolumeDebounceTick(object? sender, EventArgs e)
     {
         _volumeDebounce.Stop();
-        if (!_interactive || _track?.CanSetVolume != true || _volumeHeld)
+        if (!_interactive || _track?.CanSetVolume != true)
             return;
-        CommandRequested?.Invoke(MusicCommand.SetVolume, Math.Clamp(_volumeSlider.Value, 0, 1));
+        double volume = Math.Clamp(_volumeSlider.Value, 0, 1);
+        if (Math.Abs(volume - _sentVolume) < 0.0005)
+            return;
+        _sentVolume = volume;
+        HoldVolume();
+        CommandRequested?.Invoke(MusicCommand.SetVolume, volume);
     }
 
     private void OnVolumeMouseDown(object sender, MouseButtonEventArgs e) => _volumeHeld = true;
 
-    private void OnVolumeMouseUp(object sender, MouseButtonEventArgs e)
-    {
-        _volumeHeld = false;
-        _volumeDebounce.Stop();
-        _volumeDebounce.Start();
-    }
+    private void OnVolumeMouseUp(object sender, MouseButtonEventArgs e) => EndVolumeHold();
 
-    private void OnVolumeDragCompleted(object sender, DragCompletedEventArgs e)
+    private void OnVolumeDragCompleted(object sender, DragCompletedEventArgs e) => EndVolumeHold();
+
+    private void EndVolumeHold()
     {
         _volumeHeld = false;
         _volumeDebounce.Stop();
@@ -1375,15 +1483,23 @@ internal sealed class MusicIslandView : UserControl
 
     private void UpdateVolumeControl(MusicPlaybackSnapshot track)
     {
+        if (_volumeHeld && Mouse.LeftButton == MouseButtonState.Released)
+            EndVolumeHold();
         if (_volumeHeld || _volumeDebounce.IsEnabled)
             return;
+        if (DateTime.UtcNow < _volumeHoldUntil && Math.Abs(track.Volume - _volumeSlider.Value) > 0.02)
+            return;
+        _volumeHoldUntil = default;
+        _sentVolume = -1;
         _updatingVolume = true;
         _volumeSlider.Value = Math.Clamp(track.Volume, 0, 1);
         _updatingVolume = false;
+        _volumePercent.Text = FormatPercent(track.Volume);
     }
 
     private void SetMeterPlaying(bool playing)
     {
+        playing &= IsVisible;
         if (_meterPlaying == playing)
             return;
         _meterPlaying = playing;
@@ -1416,11 +1532,11 @@ internal sealed class MusicIslandView : UserControl
             : ((int)time.TotalMinutes).ToString(CultureInfo.InvariantCulture) + ":" + time.Seconds.ToString("00", CultureInfo.InvariantCulture);
     }
 
+    private static string FormatPercent(double value) => ((int)Math.Round(value * 100)).ToString(CultureInfo.CurrentUICulture) + "%";
+
     private static string UnavailableText() => Resource("Ui.MusicIsland.FeedbackUnavailable", "This player cannot do that");
 
     private static string Resource(string key, string fallback) => Strings.ResourceManager.GetString(key, CultureInfo.CurrentUICulture) ?? fallback;
-
-    private static Brush FindBrush(string key, Brush fallback) => Application.Current?.TryFindResource(key) as Brush ?? fallback;
 
     private sealed class FeedbackDisplay
     {
