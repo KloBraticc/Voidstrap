@@ -116,6 +116,7 @@ namespace Voidstrap.Integrations.RiShade
                     $"tonemapping={s.RiShadeTonemapping}", $"godrays={s.RiShadeGodrays}",
                     $"contactshadows={s.RiShadeContactShadows}", $"depthoffield={s.RiShadeDepthOfField}",
                     $"lensflare={s.RiShadeLensFlare}", $"fog={s.RiShadeFog}",
+                    $"reflecteverything={(s.RiShadeReflectEverything ? 1 : 0)}",
                 }) + "\n";
                 string temp = LiveConfigPath + ".tmp";
                 File.WriteAllText(temp, content);

@@ -200,6 +200,7 @@ void ReloadLiveLook() {
   std::string line;
   std::string spec;
   std::string sky;
+  bool reflect_everything = false;
   while (std::getline(lines, line)) {
     const std::size_t equal = line.find('=');
     if (equal == std::string::npos) continue;
@@ -209,18 +210,20 @@ void ReloadLiveLook() {
       sky = value;
       continue;
     }
+    if (key == "reflecteverything") {
+      reflect_everything = value == "1";
+      continue;
+    }
     if (value == "0") continue;
     if (!spec.empty()) spec += ',';
     spec += key + '=' + value;
   }
   UpdateSkyShaderSky(sky);
   ShaderStrengths strengths{};
-  if (spec.empty()) {
-    UpdateSkyShaderLook(ShaderLookFrom(strengths));
-    return;
-  }
-  if (!ParseShaderSpec(spec.c_str(), &strengths)) return;
-  UpdateSkyShaderLook(ShaderLookFrom(strengths));
+  if (!spec.empty() && !ParseShaderSpec(spec.c_str(), &strengths)) return;
+  ShaderLook look = ShaderLookFrom(strengths);
+  look.reflect_everything = reflect_everything;
+  UpdateSkyShaderLook(look);
 }
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerCreateImage(VkDevice device, const VkImageCreateInfo* pCreateInfo,

@@ -81,7 +81,11 @@ internal sealed class RiShadeQuickPanel : Window
         };
         StackPanel controls = new();
         foreach ((string label, string setting) in LinuxRiShadeShaders.ShaderSliders)
-            AddSlider(controls, label, setting);
+        {
+            Slider? slider = AddSlider(controls, label, setting);
+            if (slider != null && setting == nameof(Voidstrap.Models.Persistable.AppSettings.RiShadeReflections))
+                AddReflectEverything(controls, slider);
+        }
         scroll.Content = controls;
         Grid.SetRow(scroll, 2);
         root.Children.Add(scroll);
@@ -107,11 +111,11 @@ internal sealed class RiShadeQuickPanel : Window
         };
     }
 
-    private void AddSlider(Panel parent, string label, string settingName)
+    private static Slider? AddSlider(Panel parent, string label, string settingName)
     {
         System.Reflection.PropertyInfo? property = typeof(Voidstrap.Models.Persistable.AppSettings).GetProperty(settingName);
         if (property == null)
-            return;
+            return null;
         int value = (int)(property.GetValue(App.Settings.Prop) ?? 0);
         DockPanel row = new() { Margin = new Thickness(0, 4, 0, 6) };
         TextBlock name = new() { Text = label, Width = 145, VerticalAlignment = VerticalAlignment.Center };
@@ -131,6 +135,28 @@ internal sealed class RiShadeQuickPanel : Window
         row.Children.Add(name);
         row.Children.Add(slider);
         parent.Children.Add(row);
+        return slider;
+    }
+
+    private static void AddReflectEverything(Panel parent, Slider reflections)
+    {
+        CheckBox toggle = new()
+        {
+            Content = new TextBlock { Text = Voidstrap.Resources.Strings.Ui_RiShade_Linux_ReflectEverything, FontSize = 12, TextWrapping = TextWrapping.Wrap },
+            Foreground = Brushes.White,
+            IsChecked = App.Settings.Prop.RiShadeReflectEverything,
+            Margin = new Thickness(0, 0, 0, 6),
+        };
+        toggle.Click += (_, _) =>
+        {
+            bool enabled = toggle.IsChecked == true;
+            App.Settings.Prop.RiShadeReflectEverything = enabled;
+            if (enabled && reflections.Value <= 0)
+                reflections.Value = 50;
+            App.Settings.SaveDeferred();
+            LinuxRiShadeShaders.WriteLiveSettings();
+        };
+        parent.Children.Add(toggle);
     }
 
     // The windowing library still reads the window after a key press is handled,
