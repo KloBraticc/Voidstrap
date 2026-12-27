@@ -217,7 +217,7 @@ public static partial class McpTools
                             shaders[pair.Key].SetValue(settings, pair.Value!.GetValue<int>());
                         Apply();
                     });
-                    return new McpToolResult("Updated RiShade. A running Mocktail game picks it up live." + Environment.NewLine + Snapshot().ToJsonString(IndentedJson));
+                    return new McpToolResult("Updated RiShade. A running game picks it up live." + Environment.NewLine + Snapshot().ToJsonString(IndentedJson));
                 }
             case "reset":
                 {
