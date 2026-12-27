@@ -25,6 +25,23 @@ internal enum ClipperError
     Busy,
 }
 
+[Flags]
+internal enum ClipperCapabilities : uint
+{
+    None = 0,
+    Mp4 = 1,
+    Mov = 2,
+    M4v = 4,
+    AudioOff = 1 << 4,
+    AudioDesktop = 1 << 5,
+    AudioGame = 1 << 6,
+    EncoderAuto = 1 << 7,
+    EncoderHardware = 1 << 8,
+    EncoderSoftware = 1 << 9,
+    H264 = 1 << 10,
+    Hevc = 1 << 11,
+}
+
 [StructLayout(LayoutKind.Sequential)]
 internal readonly record struct ClipperTarget(long Window, int Left, int Top, int Right, int Bottom);
 
@@ -50,6 +67,24 @@ internal readonly record struct ClipperConfig
     public int Portal { get; init; }
 
     public uint Node { get; init; }
+
+    public uint SampleRate { get; init; }
+
+    public uint Channels { get; init; }
+
+    public uint AudioBitrate { get; init; }
+
+    public uint EncoderPreference { get; init; }
+
+    public uint AudioSource { get; init; }
+
+    public uint OutputVolume { get; init; }
+
+    public uint MicrophoneVolume { get; init; }
+
+    public uint OutputMuted { get; init; }
+
+    public uint MicrophoneMuted { get; init; }
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -99,6 +134,8 @@ internal static partial class NativeClipper
         }
     }
 
+    public static ClipperCapabilities Capabilities => Loaded.Value ? (ClipperCapabilities)vc_capabilities() : ClipperCapabilities.None;
+
     public static string Detail
     {
         get
@@ -133,6 +170,12 @@ internal static partial class NativeClipper
     }
 
     public static ClipperError Start(in ClipperConfig config) => Loaded.Value ? vc_start(config) : ClipperError.MissingMedia;
+
+    public static void SetAudioEndpoints(string output, string microphone)
+    {
+        if (Active)
+            _ = vc_audio_endpoints(output, microphone);
+    }
 
     public static void Stop()
     {
@@ -191,11 +234,17 @@ internal static partial class NativeClipper
     [LibraryImport(Library)]
     private static partial ClipperError vc_stop();
 
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    private static partial int vc_audio_endpoints(string output, string microphone);
+
     [LibraryImport(Library)]
     private static partial void vc_aim(ClipperTarget target);
 
     [LibraryImport(Library)]
     private static partial void vc_status(out ClipperStatus status);
+
+    [LibraryImport(Library)]
+    private static partial uint vc_capabilities();
 
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
     private static partial ClipperError vc_save(string path, uint seconds);

@@ -6103,7 +6103,7 @@ Error: {0}</value>
     <value>Capture game audio</value>
   </data>
   <data name="Ui.Clipper.GameAudioHint" xml:space="preserve">
-    <value>Record desktop and game audio in saved videos.</value>
+    <value>Game audio only follows the Roblox process for the captured window, not notifications or other apps. It does not capture Voidstrap UI sounds.</value>
   </data>
   <data name="Ui.Clipper.GameAudioShort" xml:space="preserve">
     <value>Game Audio</value>
@@ -11263,5 +11263,143 @@ Enable RiShade?</value>
   </data>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap notifications are turned off. Turn them on in Settings to get join alerts.</value>
+  </data>
+  <data name="Ui.Clipper.SystemAudio" xml:space="preserve">
+    <value>System audio</value>
+  </data>
+  <data name="Ui.Clipper.SystemAudioHint" xml:space="preserve">
+    <value>Captures the sound sent to your speakers. The microphone is separate.</value>
+  </data>
+  <data name="Ui.Clipper.AudioOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Entire desktop</value>
+  </data>
+  <data name="Ui.Clipper.AudioVoidstrap" xml:space="preserve">
+    <value>Game audio only</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>File type</value>
+  </data>
+  <data name="Ui.Clipper.SaveReplayShortcut" xml:space="preserve">
+    <value>Save replay</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Toggle recording</value>
+  </data>
+  <data name="Ui.Clipper.RestartReplayPrompt" xml:space="preserve">
+    <value>Saving these settings needs a new capture. Restart now and discard the current replay buffer? Choose No to keep the buffer and apply the settings later.</value>
+  </data>
+  <data name="Ui.Clipper.SummaryReplay" xml:space="preserve">
+    <value>Replay {0}s</value>
+  </data>
+  <data name="Ui.Clipper.SummaryRecord" xml:space="preserve">
+    <value>Recording</value>
+  </data>
+  <data name="Ui.Clipper.AudioEncoding" xml:space="preserve">
+    <value>Audio format</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Turning VoidClip off stops the current {0} and discards anything not saved. Continue?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Encoder</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Auto tries available implementations of the chosen codec. Hardware and software choices do not fall back to the other codec.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Hardware only</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Software only</value>
+  </data>
+  <data name="Ui.Clipper.OutputDevice" xml:space="preserve">
+    <value>Output device</value>
+  </data>
+  <data name="Ui.Clipper.OutputDeviceHint" xml:space="preserve">
+    <value>Used by Entire desktop audio. Game audio only follows the game's own output.</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneDevice" xml:space="preserve">
+    <value>Microphone device</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneDeviceHint" xml:space="preserve">
+    <value>System default follows the input selected when capture starts. An explicit device never switches to another one.</value>
+  </data>
+  <data name="Ui.Clipper.DefaultAudioDevice" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="Ui.Clipper.UnavailableAudioDevice" xml:space="preserve">
+    <value>Previously selected device (unavailable)</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Desktop and game volume</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Microphone volume</value>
+  </data>
+  <data name="Ui.Clipper.VolumeHint" xml:space="preserve">
+    <value>Gain is applied before mixing and encoding.</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Mute</value>
+  </data>
+  <data name="Ui.Clipper.GroupCapture" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="Ui.Clipper.GroupVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Ui.Clipper.GroupAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Ui.Clipper.GroupOutput" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Ui.Clipper.GroupOnScreen" xml:space="preserve">
+    <value>On screen</value>
+  </data>
+  <data name="Ui.Clipper.QualityPreset" xml:space="preserve">
+    <value>Quality preset</value>
+  </data>
+  <data name="Ui.Clipper.PresetStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Ui.Clipper.PresetHigh" xml:space="preserve">
+    <value>High quality</value>
+  </data>
+  <data name="Ui.Clipper.PresetMaximum" xml:space="preserve">
+    <value>Maximum quality</value>
+  </data>
+  <data name="Ui.Clipper.PresetCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Ui.Clipper.RestartCapture" xml:space="preserve">
+    <value>Restart capture</value>
+  </data>
+  <data name="Ui.Clipper.BrowseFolder" xml:space="preserve">
+    <value>Choose folder</value>
+  </data>
+  <data name="Ui.Clipper.KeybindingsDescription" xml:space="preserve">
+    <value>Set shortcuts for clipping, recording and replay.</value>
+  </data>
+  <data name="Ui.Clipper.PendingBannerTitle" xml:space="preserve">
+    <value>Capture changes pending</value>
+  </data>
+  <data name="Ui.Clipper.PendingBannerMessage" xml:space="preserve">
+    <value>Saved. Restart capture to use them. The current replay buffer will be cleared.</value>
+  </data>
+  <data name="Ui.Clipper.PendingRecordingMessage" xml:space="preserve">
+    <value>Saved. Stop the recording before restarting capture.</value>
   </data>
 </root>

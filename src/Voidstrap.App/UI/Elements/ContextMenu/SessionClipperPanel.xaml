@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls"
         Title="{resources:Loc Ui_Clipper_Title}" Width="680" Height="650" MinWidth="540" MinHeight="440"
         WindowStyle="None" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True"
@@ -131,54 +132,7 @@
         </StackPanel>
       </Border>
 
-      <TextBlock Text="{resources:Loc Ui_Clipper_CaptureSettings}" Style="{StaticResource Title}" Margin="2,14,0,8" />
-      <Border Style="{StaticResource Card}" Padding="0">
-        <StackPanel>
-          <HeaderedContentControl Style="{StaticResource Row}" HorizontalContentAlignment="Stretch" Header="{resources:Loc Ui_Clipper_RecordingMode}" Tag="{resources:Loc Ui_Clipper_RecordingModeHint}">
-            <DockPanel>
-              <ComboBox DockPanel.Dock="Right" MinWidth="110" Margin="6,0,0,0" Padding="10,5" ItemsSource="{Binding ClipperBuffers}" DisplayMemberPath="Label"
-                        SelectedValuePath="Value" SelectedValue="{Binding ClipperBufferSeconds, Mode=TwoWay}"
-                        Visibility="{Binding ClipperIsClipMode, Converter={StaticResource VisibleWhenTrue}}" />
-              <ComboBox Padding="10,5" ItemsSource="{Binding ClipperModes}" DisplayMemberPath="Label"
-                        SelectedValuePath="Value" SelectedValue="{Binding ClipperMode, Mode=TwoWay}" />
-            </DockPanel>
-          </HeaderedContentControl>
-          <HeaderedContentControl Style="{StaticResource Row}" HorizontalContentAlignment="Stretch" Header="{resources:Loc Ui_Clipper_QualitySection}" Tag="{resources:Loc Ui_Clipper_VideoQualityHint}">
-            <UniformGrid Rows="1" Margin="0,0,-6,0">
-              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperQualities}" DisplayMemberPath="Label"
-                        SelectedValuePath="Value" SelectedValue="{Binding ClipperQuality, Mode=TwoWay}" />
-              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperResolutions}" DisplayMemberPath="Label"
-                        SelectedValuePath="Value" SelectedValue="{Binding ClipperResolutionHeight, Mode=TwoWay}" />
-              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperFrameRates}" DisplayMemberPath="Label"
-                        SelectedValuePath="Value" SelectedValue="{Binding ClipperFps, Mode=TwoWay}" />
-              <ComboBox Margin="0,0,6,0" Padding="10,5" ItemsSource="{Binding ClipperCodecs}" DisplayMemberPath="Label"
-                        SelectedValuePath="Value" SelectedValue="{Binding ClipperCodec, Mode=TwoWay}" />
-            </UniformGrid>
-          </HeaderedContentControl>
-          <HeaderedContentControl Style="{StaticResource Row}" HorizontalContentAlignment="Stretch" Header="{resources:Loc Ui_Clipper_IndicatorsAndAudio}" Tag="{resources:Loc Ui_Clipper_IndicatorsAndAudioHint}">
-            <WrapPanel>
-              <CheckBox Content="{resources:Loc Ui_Clipper_RedBorderShort}" Margin="0,0,18,0" IsChecked="{Binding ClipperRedBorder, Mode=TwoWay}" />
-              <CheckBox Content="{resources:Loc Ui_Clipper_HudBadge}" Margin="0,0,18,0" IsChecked="{Binding ClipperShowIndicator, Mode=TwoWay}" />
-              <CheckBox Content="{resources:Loc Ui_Clipper_GameAudioShort}" Margin="0,0,18,0" IsChecked="{Binding ClipperGameAudio, Mode=TwoWay}" />
-              <CheckBox Content="{resources:Loc Ui_Clipper_MicShort}" IsChecked="{Binding ClipperMicrophone, Mode=TwoWay}" />
-            </WrapPanel>
-          </HeaderedContentControl>
-          <HeaderedContentControl Style="{StaticResource Row}" Header="{resources:Loc Ui_Clipper_RecordOnGameStart}" Tag="{resources:Loc Ui_Clipper_RecordOnGameStartHint}">
-            <ui:ToggleSwitch IsChecked="{Binding ClipperRecordOnGameStart, Mode=TwoWay}" />
-          </HeaderedContentControl>
-          <HeaderedContentControl x:Name="ShortcutRow" Style="{StaticResource Row}" BorderThickness="0" Header="{resources:Loc Ui_Clipper_ShortcutLabel}">
-            <StackPanel Orientation="Horizontal">
-              <Border x:Name="ShortcutBox" MinWidth="136" Height="34" CornerRadius="5" Cursor="Hand" Focusable="True" BorderThickness="1" Padding="12,0"
-                      Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                      MouseLeftButtonUp="ShortcutBox_Click" PreviewKeyDown="ShortcutBox_KeyDown" LostKeyboardFocus="ShortcutBox_LostFocus">
-                <TextBlock x:Name="ShortcutText" Style="{StaticResource Primary}" HorizontalAlignment="Center" />
-              </Border>
-              <ui:Button Style="{StaticResource Command}" Margin="6,0,0,0" Content="{resources:Loc Ui_Clipper_Reset}" ToolTip="{resources:Loc Ui_Mods_ResetShortcut}"
-                         Command="{Binding ResetClipperShortcutCommand}" IsEnabled="{Binding CanResetClipperShortcut}" />
-            </StackPanel>
-          </HeaderedContentControl>
-        </StackPanel>
-      </Border>
+      <controls:ClipperSettingsPanel x:Name="InlineSettings" Margin="0,14,0,0" />
 
       <Border x:Name="CutCard" Style="{StaticResource Card}" Margin="0,14,0,0" Visibility="Collapsed">
         <StackPanel>

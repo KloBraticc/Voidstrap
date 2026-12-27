@@ -43,8 +43,10 @@ internal static class ClipLibrary
 
     private static string RewindFolder => Path.Combine(Folder, ".rewind");
 
+    private static readonly string[] Extensions = [".mp4", ".mov", ".m4v"];
+
     public static string NewPath(string? title, bool recording, DateTime time) =>
-        FreePath(Folder, CleanTitle(title) + (recording ? "_Rec_" : "_") + time.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture));
+        FreePath(Folder, CleanTitle(title) + (recording ? "_Rec_" : "_") + time.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture), ClipperPreferences.Extension(ClipperService.ActiveFormat));
 
     public static SavedClipInfo Describe(string path)
     {
@@ -67,7 +69,9 @@ internal static class ClipLibrary
             List<SavedClipInfo> clips = [];
             try
             {
-                FileInfo[] files = new DirectoryInfo(Folder).GetFiles("*.mp4");
+                FileInfo[] files = new DirectoryInfo(Folder).EnumerateFiles()
+                    .Where(static file => Extensions.Contains(file.Extension, StringComparer.OrdinalIgnoreCase))
+                    .ToArray();
                 foreach (FileInfo file in files.OrderByDescending(static file => file.CreationTimeUtc))
                 {
                     if (clips.Count == MaximumClips)
@@ -111,7 +115,7 @@ internal static class ClipLibrary
             if (!replace)
             {
                 string time = DateTime.Now.ToString("HHmmss", CultureInfo.InvariantCulture);
-                target = FreePath(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path) + "_trimmed_" + time);
+                target = FreePath(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path) + "_trimmed_" + time, Path.GetExtension(path));
             }
             ClipperError error = NativeClipper.Trim(path, target, startMs, endMs);
             if (error == ClipperError.None && File.Exists(target))
@@ -157,11 +161,11 @@ internal static class ClipLibrary
         }
     }
 
-    private static string FreePath(string folder, string name)
+    private static string FreePath(string folder, string name, string extension = ".mp4")
     {
-        string path = Path.Combine(folder, name + ".mp4");
+        string path = Path.Combine(folder, name + extension);
         for (int copy = 2; File.Exists(path); copy++)
-            path = Path.Combine(folder, $"{name}_{copy}.mp4");
+            path = Path.Combine(folder, $"{name}_{copy}{extension}");
         return path;
     }
 

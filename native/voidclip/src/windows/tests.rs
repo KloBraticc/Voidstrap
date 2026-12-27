@@ -1,5 +1,6 @@
 use super::convert::Converter;
 use super::screen::{surface, Gpu, Picture};
+use super::{audio, Media};
 use windows::Win32::Graphics::Direct3D11::*;
 use windows::Win32::Graphics::Dxgi::Common::*;
 
@@ -8,6 +9,13 @@ const GREEN: [u8; 3] = [173, 42, 26];
 const BLUE: [u8; 3] = [32, 240, 118];
 const WHITE: [u8; 3] = [235, 128, 128];
 const BLACK: [u8; 3] = [16, 128, 128];
+
+#[test]
+fn process_loopback_opens_for_the_captured_process() {
+    let _media = Media::start().unwrap();
+    assert!(audio::process_loopback_opens(std::process::id(), 48_000));
+    assert!(audio::process_loopback_opens(std::process::id(), 44_100));
+}
 
 fn convert(gpu: &Gpu, rotation: DXGI_MODE_ROTATION, wide: bool, target: (u32, u32), points: &[(u32, u32)]) -> Vec<[u8; 3]> {
     let quadrants = [[1.0, 0.0, 0.0f32], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 1.0, 1.0]];

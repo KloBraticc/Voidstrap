@@ -45,8 +45,6 @@ enum Input {
 pub struct Encoder {
     pub name: String,
     pub format: Format,
-    gpu: Gpu,
-    activate: IMFActivate,
     transform: IMFTransform,
     codec: ICodecAPI,
     events: Option<IMFMediaEventGenerator>,
@@ -55,6 +53,8 @@ pub struct Encoder {
     output: MFT_OUTPUT_STREAM_INFO,
     wanted: u32,
     governor: Governor,
+    _activate: IMFActivate,
+    gpu: Gpu,
 }
 
 struct Governor {
@@ -89,10 +89,19 @@ pub fn candidates(gpu: &Gpu, hevc: bool) -> Vec<Candidate> {
         let codec = if hevc { MFVideoFormat_HEVC } else { MFVideoFormat_H264 };
         list(codec, MFT_ENUM_FLAG_HARDWARE).into_iter().filter(ours).map(move |activate| Candidate { activate, hevc, software: false })
     };
-    let mut found: Vec<Candidate> = hevc.then(|| hardware(true)).into_iter().flatten().chain(hardware(false)).collect();
-    let software = list(MFVideoFormat_H264, MFT_ENUM_FLAG_SYNCMFT);
-    found.extend(software.into_iter().map(|activate| Candidate { activate, hevc: false, software: true }));
+    let mut found: Vec<Candidate> = hardware(hevc).collect();
+    if !hevc {
+        let software = list(MFVideoFormat_H264, MFT_ENUM_FLAG_SYNCMFT);
+        found.extend(software.into_iter().map(|activate| Candidate { activate, hevc: false, software: true }));
+    }
     found
+}
+
+pub fn availability() -> (bool, bool, bool, bool) {
+    let hardware_h264 = !list(MFVideoFormat_H264, MFT_ENUM_FLAG_HARDWARE).is_empty();
+    let hardware_hevc = !list(MFVideoFormat_HEVC, MFT_ENUM_FLAG_HARDWARE).is_empty();
+    let software_h264 = !list(MFVideoFormat_H264, MFT_ENUM_FLAG_SYNCMFT).is_empty();
+    (hardware_h264, software_h264, hardware_hevc, false)
 }
 
 fn list(codec: GUID, kind: MFT_ENUM_FLAG) -> Vec<IMFActivate> {
@@ -195,7 +204,7 @@ impl Encoder {
             name: text(activate, &MFT_FRIENDLY_NAME_Attribute).unwrap_or_default(),
             format,
             gpu: gpu.clone(),
-            activate: activate.clone(),
+            _activate: activate.clone(),
             transform,
             codec,
             wanted: events.is_none() as u32,
@@ -339,16 +348,6 @@ impl Encoder {
                 Ok(blob)
             };
             blob().unwrap_or_default()
-        }
-    }
-}
-
-impl Drop for Encoder {
-    fn drop(&mut self) {
-        unsafe {
-            let _ = self.transform.ProcessMessage(MFT_MESSAGE_COMMAND_FLUSH, 0);
-            let _ = self.transform.ProcessMessage(MFT_MESSAGE_SET_D3D_MANAGER, 0);
-            let _ = self.activate.ShutdownObject();
         }
     }
 }

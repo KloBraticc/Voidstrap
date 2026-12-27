@@ -1,5 +1,5 @@
 use crate::error::{Code, Coded, Error, Result};
-use crate::media::{fit, largest_rate, limits, Size, QUALITY, SOUND_BITRATE, SOUND_RATE};
+use crate::media::{fit, largest_rate, limits, Size, QUALITY};
 use crate::session::{Config, Target};
 use std::fs;
 use std::io::{pipe, PipeReader, PipeWriter};
@@ -41,20 +41,31 @@ pub struct Encoder {
 }
 
 impl Encoder {
+    pub fn availability() -> (bool, bool, bool, bool) {
+        let cards = fs::read_dir("/dev/dri").into_iter().flatten().flatten().any(|entry| entry.path().to_string_lossy().contains("renderD"));
+        let nvidia = Path::new("/dev/nvidia0").exists();
+        let hardware = cards || nvidia;
+        (hardware, true, hardware, false)
+    }
+
     pub fn all(hevc: bool, direct: bool) -> Vec<Encoder> {
         let mut cards: Vec<PathBuf> = fs::read_dir("/dev/dri").into_iter().flatten().flatten().map(|entry| entry.path()).collect();
         cards.retain(|path| path.to_string_lossy().contains("renderD"));
         cards.sort();
         let engines: Vec<Engine> = cards.into_iter().map(Engine::Vaapi).chain([Engine::Nvenc]).collect();
         let mut all = Vec::new();
-        for hevc in [true, false].into_iter().filter(|codec| hevc || !codec) {
-            for engine in &engines {
-                let ways = [true, false].into_iter().filter(|way| direct || !way);
-                all.extend(ways.map(|direct| Encoder { engine: engine.clone(), hevc, direct }));
-            }
+        for engine in &engines {
+            let ways = [true, false].into_iter().filter(|way| direct || !way);
+            all.extend(ways.map(|direct| Encoder { engine: engine.clone(), hevc, direct }));
         }
-        all.push(Encoder { engine: Engine::Software, hevc: false, direct: false });
+        if !hevc {
+            all.push(Encoder { engine: Engine::Software, hevc: false, direct: false });
+        }
         all
+    }
+
+    pub fn software(&self) -> bool {
+        matches!(self.engine, Engine::Software)
     }
 
     pub fn name(&self) -> &'static str {
@@ -146,7 +157,7 @@ pub struct Recorder {
     pub errors: PipeReader,
 }
 
-pub fn record(config: &Config, target: &Target, encoder: &Encoder, sounds: &[&str], kept: Option<Size>, rehearsal: bool) -> Result<Recorder> {
+pub fn record(config: &Config, target: &Target, encoder: &Encoder, sounds: &[(&str, f32)], kept: Option<Size>, rehearsal: bool) -> Result<Recorder> {
     let software = matches!(encoder.engine, Engine::Software);
     let (limit, fps) = limits(config.height, config.fps, software);
     let quality = config.quality.min(3) as usize;
@@ -176,23 +187,24 @@ pub fn record(config: &Config, target: &Target, encoder: &Encoder, sounds: &[&st
         input = processes.start(screen, Stdio::null(), log.try_clone()?)?.into();
         command.args(["-use_wallclock_as_timestamps", "1", "-f", "yuv4mpegpipe", "-i", "pipe:0"]);
     }
-    for sound in sounds {
+    for (sound, _) in sounds {
         command.args(["-thread_queue_size", "512", "-itsoffset", &offset, "-f", "pulse", "-fragment_size", "3840", "-i", sound]);
     }
-    let steady = format!("aresample={SOUND_RATE}:async=1000:first_pts=0");
+    let (sample_rate, channels, audio_bitrate) = config.audio();
+    let steady = format!("aresample={sample_rate}:async=1000:first_pts=0");
     match sounds.len() {
         0 => {}
         1 => {
-            command.args(["-filter_complex", &format!("[1:a]{steady}[sound]")]);
+            command.args(["-filter_complex", &format!("[1:a]{steady},volume={:.3}[sound]", sounds[0].1)]);
         }
         _ => {
-            command.args(["-filter_complex", &format!("[1:a]{steady}[a];[2:a]{steady}[b];[a][b]amix=inputs=2:duration=longest:normalize=0[sound]")]);
+            command.args(["-filter_complex", &format!("[1:a]{steady},volume={:.3}[a];[2:a]{steady},volume={:.3}[b];[a][b]amix=inputs=2:duration=longest:normalize=0[sound]", sounds[0].1, sounds[1].1)]);
         }
     }
     command.args(["-map", "0:v", "-vf", &encoder.filter(limit, kept), "-r", &rate_text, "-g", &rate_text, "-c:v", encoder.name()]);
     command.args(encoder.options(quality, rate));
     if !sounds.is_empty() {
-        command.args(["-map", "[sound]", "-c:a", "aac", "-ac", "2", "-b:a", &SOUND_BITRATE.to_string()]);
+        command.args(["-map", "[sound]", "-c:a", "aac", "-ar", &sample_rate.to_string(), "-ac", &channels.to_string(), "-b:a", &audio_bitrate.to_string()]);
     }
     command.args(["-video_track_timescale", &(fps * TICKS).to_string(), "-max_interleave_delta", "500000", "-flush_packets", "1"]);
     command.args(["-f", "mp4", "-frag_duration", "1", "-movflags", "empty_moov+delay_moov+default_base_moof", "pipe:1"]);

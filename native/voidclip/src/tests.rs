@@ -6,6 +6,20 @@ use std::path::PathBuf;
 
 const FPS: i64 = 60;
 
+#[test]
+fn capabilities_describe_the_compiled_options() {
+    let capabilities = crate::vc_capabilities();
+    assert_eq!(capabilities & 0b111, 0b111);
+    assert_ne!(capabilities & (1 << 4), 0);
+    assert_ne!(capabilities & (1 << 5), 0);
+    assert_ne!(capabilities & (1 << 7), 0);
+    assert_ne!(capabilities & (1 << 10), 0);
+    #[cfg(windows)]
+    assert_ne!(capabilities & (1 << 6), 0);
+    #[cfg(not(windows))]
+    assert_eq!(capabilities & (1 << 6), 0);
+}
+
 fn folder(name: &str) -> PathBuf {
     let folder = std::env::temp_dir().join(format!("voidclip-{}-{name}", std::process::id()));
     fs::create_dir_all(&folder).unwrap();
@@ -121,5 +135,24 @@ fn finished_recordings_are_complete() {
     assert!(!folder.join("empty.mp4").exists());
     fs::write(&path, b"\0\0\0\x18ftypisom\0\0\0\0garbage and nothing else").unwrap();
     assert!(read(&path).is_err());
+    fs::remove_dir_all(folder).unwrap();
+}
+
+#[test]
+fn quicktime_and_m4v_clips_reopen_and_trim() {
+    let folder = folder("variants");
+    for extension in ["mov", "m4v"] {
+        let mut ring = Ring::new(5);
+        ring.begin(&tracks());
+        packets(3, false).into_iter().for_each(|packet| ring.push(packet));
+        let path = folder.join(format!("clip.{extension}"));
+        ring.snapshot().save(&path, i64::MAX, 2).unwrap();
+        assert_eq!(&fs::read(&path).unwrap()[8..12], if extension == "mov" { b"qt  " } else { b"M4V " });
+        let movie = read(&path).unwrap();
+        assert_eq!(movie.window, 0..2_000_000);
+        let cut = folder.join(format!("cut.{extension}"));
+        movie.cut(&cut, 500_000..1_500_000).unwrap();
+        assert_eq!(read(&cut).unwrap().window, 0..1_000_000);
+    }
     fs::remove_dir_all(folder).unwrap();
 }

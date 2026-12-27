@@ -381,7 +381,7 @@ public partial class Watcher : IDisposable
         Voidstrap.Integrations.Overlays.OverlayHub.Refresh();
         RunOnApplicationDispatcher(ReconcileRuntimeSessionWindows);
         MenuContainer.SyncClipperHotkey();
-        ClipperService.ApplySettings();
+        ClipperService.ApplySavedSettings();
     }
 
     private void ReconcileTrayIcon()

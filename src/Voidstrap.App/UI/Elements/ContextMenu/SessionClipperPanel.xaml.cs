@@ -5,6 +5,7 @@ using System.Windows.Threading;
 using Voidstrap.Integrations.Clipper;
 using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Controls;
+using Voidstrap.UI.Elements.Settings;
 using Voidstrap.UI.ViewModels.ContextMenu;
 using Voidstrap.UI.ViewModels.Settings;
 
@@ -18,18 +19,16 @@ public partial class SessionClipperPanel : Window
 
     private readonly DispatcherTimer _timer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) };
 
-    private string? _shortcutProblem;
-
     private bool _busy;
 
     private bool _saving;
-
-    internal bool IsRecordingShortcut { get; private set; }
 
     public SessionClipperPanel()
     {
         DataContext = _settings;
         InitializeComponent();
+        InlineSettings.DataContext = ClipperSettingsViewModel.Instance;
+        InlineSettings.KeybindRequested += KeybindButton_Click;
         _timer.Tick += OnTick;
         ClipperService.StateChanged += OnStateChanged;
         ClipperService.ClipSaved += OnClipSaved;
@@ -40,6 +39,7 @@ public partial class SessionClipperPanel : Window
     private void OnPanelClosed(object? sender, EventArgs e)
     {
         Closed -= OnPanelClosed;
+        InlineSettings.KeybindRequested -= KeybindButton_Click;
         ClipperService.StateChanged -= OnStateChanged;
         ClipperService.ClipSaved -= OnClipSaved;
         _timer.Stop();
@@ -47,7 +47,6 @@ public partial class SessionClipperPanel : Window
         _closing.Cancel();
         _closing.Dispose();
         CloseCutter();
-        StopShortcut();
     }
 
     private void OnTick(object? sender, EventArgs e) => UpdateStatus();
@@ -97,7 +96,8 @@ public partial class SessionClipperPanel : Window
         bool replays = enabled && ClipperService.ClipMode;
         bool running = status.Phase == ClipperPhase.Running;
         int length = ClipperService.BufferSeconds;
-        string? shortcut = _settings.ClipperShortcut is { IsSet: true } chosen ? chosen.Describe() : null;
+        OverlayShortcut chosen = ClipperService.ClipMode ? ClipperService.SaveShortcut : ClipperService.RecordShortcut;
+        string? shortcut = chosen is { IsSet: true } active ? active.Describe() : null;
         string picture = $"{status.Width}x{status.Height} @ {status.Fps} FPS";
 
         (Brush color, string headline, string details) =
@@ -124,18 +124,15 @@ public partial class SessionClipperPanel : Window
         BufferMeter.Maximum = length;
         BufferMeter.Value = status.BufferedMs / 1000.0;
         BufferReadout.Text = Join($"{Math.Min(status.BufferedMs / 1000, length)}s / {length}s", SavedClipInfo.FormatSize(status.BufferedBytes));
-        RecordButton.IsEnabled = !_busy && !ClipperService.Preparing;
+        RecordButton.IsEnabled = !ClipperService.Preparing && (!_busy || ClipperService.Recording);
         RecordButtonText.Text = ClipperService.Recording ? Strings.Ui_Clipper_StopRecording : Strings.Ui_Clipper_StartRecording;
         SaveButton.IsEnabled = !_busy && status.BufferedMs >= ClipItemViewModel.ShortestClipMs;
         SaveButtonText.Text = _saving ? Strings.Ui_Clipper_Saving : Strings.Ui_Clipper_SaveClip;
         RewindButton.IsEnabled = SaveButton.IsEnabled;
-        ShortcutText.Text = IsRecordingShortcut ? Strings.Ui_Clipper_PressKeys : _settings.ClipperShortcut.Describe();
-        ShortcutRow.Tag = _shortcutProblem ?? Strings.Ui_Clipper_ShortcutHint;
     }
 
     private async void RecordButton_Click(object sender, RoutedEventArgs e)
     {
-        _settings.ClipperEnabled = true;
         await RunAsync(ClipperService.ToggleRecordingAsync);
     }
 
@@ -167,50 +164,9 @@ public partial class SessionClipperPanel : Window
         return result.Clip;
     }
 
-    private void ShortcutBox_Click(object sender, MouseButtonEventArgs e)
+    private void KeybindButton_Click(object? sender, EventArgs e)
     {
-        e.Handled = true;
-        _shortcutProblem = null;
-        IsRecordingShortcut = true;
-        MenuContainer.SuspendClipperHotkey(true);
-        Keyboard.Focus(ShortcutBox);
-        UpdateStatus();
-    }
-
-    private void ShortcutBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (!IsRecordingShortcut)
-            return;
-        e.Handled = true;
-        Key key = ShortcutInput.KeyOf(e);
-        if (ShortcutInput.IsModifier(key))
-            return;
-        if (key != Key.Escape)
-        {
-            OverlayShortcut shortcut = ShortcutInput.Combine(key);
-            _shortcutProblem = ShortcutInput.Problem(shortcut);
-            if (_shortcutProblem == null && !MenuContainer.TryShortcut(shortcut))
-                _shortcutProblem = string.Format(Strings.Ui_Keybindings_UnavailableHint, shortcut.Describe());
-            if (_shortcutProblem != null)
-            {
-                UpdateStatus();
-                return;
-            }
-            _settings.ClipperShortcut = shortcut;
-        }
-        StopShortcut();
-    }
-
-    private void ShortcutBox_LostFocus(object sender, KeyboardFocusChangedEventArgs e) => StopShortcut();
-
-    private void StopShortcut()
-    {
-        if (!IsRecordingShortcut)
-            return;
-        IsRecordingShortcut = false;
-        _shortcutProblem = null;
-        MenuContainer.SuspendClipperHotkey(false);
-        UpdateStatus();
+        SessionDock.ActiveInstance?.OpenAction("keybindings");
     }
 
     private void ShowFeedback(string? message)

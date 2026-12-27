@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -953,7 +953,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void OnKey(object sender, KeyEventArgs e)
     {
-        if (_view is SessionNotificationSettings { IsRecordingShortcut: true } or SessionClipperPanel { IsRecordingShortcut: true })
+        if (_view is SessionNotificationSettings { IsRecordingShortcut: true })
             return;
         if (_view is SessionKeybindingsWindow keybindings && keybindings.HandleHostedPreviewKeyDown(e))
             return;

@@ -1,0 +1,140 @@
+<UserControl x:Class="Voidstrap.UI.Elements.Controls.ClipperSettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls"
+             xmlns:resources="clr-namespace:Voidstrap.Resources">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+    <Style x:Key="Hint" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+  </UserControl.Resources>
+  <StackPanel>
+    <Border Margin="0,0,0,10" Padding="12,10" CornerRadius="6" BorderThickness="1"
+            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource SystemFillColorCautionBrush}"
+            Visibility="{Binding HasPendingSettings, Converter={StaticResource VisibleWhenTrue}}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+          <TextBlock Text="{resources:Loc Ui_Clipper_PendingBannerTitle}" FontWeight="SemiBold"
+                     Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+          <TextBlock Text="{Binding PendingMessage}" Style="{StaticResource Hint}" Margin="0,2,0,0" />
+        </StackPanel>
+        <Button Grid.Column="1" Content="{resources:Loc Ui_Clipper_RestartCapture}" Click="RestartCapture_Click"
+                IsEnabled="{Binding CanRestartCapture}" VerticalAlignment="Center" Padding="14,7" />
+      </Grid>
+    </Border>
+    <controls:OptionControl Margin="0,0,0,10" Header="{resources:Loc Ui_Keybindings_Title}" Description="{resources:Loc Ui_Clipper_KeybindingsDescription}">
+      <Button Padding="14,7" VerticalAlignment="Center" Click="KeybindButton_Click" Content="{resources:Loc Ui_Keybindings_Open}" />
+    </controls:OptionControl>
+    <ui:CardExpander Header="{resources:Loc Ui_Clipper_GroupCapture}" Icon="VideoClip24" IsExpanded="True" Margin="0,0,0,8">
+      <StackPanel>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_RecordingMode}" Description="{resources:Loc Ui_Clipper_RecordingModeHint}">
+          <ComboBox MinWidth="190" Padding="10,5" ItemsSource="{Binding Modes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Mode, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_QualityPreset}">
+          <ComboBox MinWidth="190" Padding="10,5" ItemsSource="{Binding QualityPresets}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding QualityPreset, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_BufferLength}" Description="{resources:Loc Ui_Clipper_BufferLengthHint}"
+                                Visibility="{Binding IsReplay, Converter={StaticResource VisibleWhenTrue}}">
+          <ComboBox MinWidth="190" Padding="10,5" ItemsSource="{Binding Buffers}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding BufferSeconds, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_RecordOnGameStart}" Description="{resources:Loc Ui_Clipper_RecordOnGameStartHint}">
+          <ui:ToggleSwitch IsChecked="{Binding RecordOnGameStart, Mode=TwoWay}" />
+        </controls:OptionControl>
+      </StackPanel>
+    </ui:CardExpander>
+
+    <ui:CardExpander Header="{resources:Loc Ui_Clipper_GroupVideo}" Icon="Video24" IsExpanded="False" Margin="0,0,0,8">
+      <StackPanel>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_VideoQuality}" Description="{resources:Loc Ui_Clipper_VideoQualityHint}">
+          <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding Qualities}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Quality, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_Resolution}" Description="{resources:Loc Ui_Clipper_ResolutionHint}">
+          <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding Resolutions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding ResolutionHeight, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_FrameRate}" Description="{resources:Loc Ui_Clipper_FrameRateHint}">
+          <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding FrameRates}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding FrameRate, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_Codec}" Description="{resources:Loc Ui_Clipper_CodecHint}">
+          <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding Codecs}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Codec, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_Encoder}" Description="{resources:Loc Ui_Clipper_EncoderHint}">
+          <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding EncoderPreferences}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding EncoderPreference, Mode=TwoWay}" />
+        </controls:OptionControl>
+      </StackPanel>
+    </ui:CardExpander>
+
+    <ui:CardExpander Header="{resources:Loc Ui_Clipper_GroupAudio}" Icon="Desktop24" IsExpanded="False" Margin="0,0,0,8">
+      <StackPanel>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_SystemAudio}" Description="{resources:Loc Ui_Clipper_SystemAudioHint}">
+          <ComboBox MinWidth="190" Padding="10,5" ItemsSource="{Binding AudioSources}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AudioSource, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_OutputDevice}" Description="{resources:Loc Ui_Clipper_OutputDeviceHint}" IsEnabled="{Binding UsesDesktopAudio}"
+                                Visibility="{Binding SupportsAudioDeviceSelection, Converter={StaticResource VisibleWhenTrue}}">
+          <ComboBox MinWidth="220" Padding="10,5" ItemsSource="{Binding OutputDevices}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding OutputDevice, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_OutputVolume}" Description="{resources:Loc Ui_Clipper_VolumeHint}" IsEnabled="{Binding UsesSystemAudio}">
+          <StackPanel Orientation="Horizontal">
+            <Slider Width="150" Minimum="5" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding OutputVolume, Mode=TwoWay}" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding OutputVolume, StringFormat={}{0}%}" Width="46" VerticalAlignment="Center" TextAlignment="Right" />
+            <CheckBox Content="{resources:Loc Ui_Clipper_Mute}" Margin="14,0,0,0" VerticalAlignment="Center" IsChecked="{Binding OutputMuted, Mode=TwoWay}" />
+          </StackPanel>
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_Microphone}" Description="{resources:Loc Ui_Clipper_MicrophoneHint}">
+          <ui:ToggleSwitch IsChecked="{Binding Microphone, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_MicrophoneDevice}" Description="{resources:Loc Ui_Clipper_MicrophoneDeviceHint}" IsEnabled="{Binding Microphone}"
+                                Visibility="{Binding SupportsAudioDeviceSelection, Converter={StaticResource VisibleWhenTrue}}">
+          <ComboBox MinWidth="220" Padding="10,5" ItemsSource="{Binding MicrophoneDevices}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MicrophoneDevice, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_MicrophoneVolume}" Description="{resources:Loc Ui_Clipper_VolumeHint}" IsEnabled="{Binding Microphone}">
+          <StackPanel Orientation="Horizontal">
+            <Slider Width="150" Minimum="5" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding MicrophoneVolume, Mode=TwoWay}" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding MicrophoneVolume, StringFormat={}{0}%}" Width="46" VerticalAlignment="Center" TextAlignment="Right" />
+            <CheckBox Content="{resources:Loc Ui_Clipper_Mute}" Margin="14,0,0,0" VerticalAlignment="Center" IsChecked="{Binding MicrophoneMuted, Mode=TwoWay}" />
+          </StackPanel>
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_AudioEncoding}">
+          <StackPanel Orientation="Horizontal">
+            <ComboBox MinWidth="105" Padding="10,5" ItemsSource="{Binding SampleRates}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AudioSampleRate, Mode=TwoWay}" />
+            <ComboBox MinWidth="96" Margin="6,0,0,0" Padding="10,5" ItemsSource="{Binding AudioChannelOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AudioChannels, Mode=TwoWay}" />
+            <ComboBox MinWidth="112" Margin="6,0,0,0" Padding="10,5" ItemsSource="{Binding AudioBitrateOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AudioBitrate, Mode=TwoWay}" />
+          </StackPanel>
+        </controls:OptionControl>
+      </StackPanel>
+    </ui:CardExpander>
+
+    <ui:CardExpander Header="{resources:Loc Ui_Clipper_GroupOutput}" Icon="Folder24" IsExpanded="False" Margin="0,0,0,8">
+      <StackPanel>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_FileType}">
+          <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding Formats}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Format, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <TextBlock Text="{resources:Loc Ui_Clipper_ClipsFolder}" FontWeight="SemiBold" Margin="0,8,0,6" />
+        <TextBox Text="{Binding OutputFolder, UpdateSourceTrigger=LostFocus}" Padding="8,6" />
+        <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+          <Button Content="{resources:Loc Ui_Clipper_BrowseFolder}" Click="BrowseFolder_Click" Margin="0,0,8,0" />
+          <Button Content="{resources:Loc Ui_Clipper_OpenFolder}" Click="OpenCaptureFolder_Click" />
+        </StackPanel>
+      </StackPanel>
+    </ui:CardExpander>
+
+    <ui:CardExpander Header="{resources:Loc Ui_Clipper_GroupOnScreen}" Icon="Eye24" IsExpanded="False">
+      <StackPanel>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_RedBorder}" Description="{resources:Loc Ui_Clipper_RedBorderHint}">
+          <ui:ToggleSwitch IsChecked="{Binding RedBorder, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_StatusIndicator}" Description="{resources:Loc Ui_Clipper_StatusIndicatorHint}">
+          <ui:ToggleSwitch IsChecked="{Binding ShowIndicator, Mode=TwoWay}" />
+        </controls:OptionControl>
+      </StackPanel>
+    </ui:CardExpander>
+  </StackPanel>
+</UserControl>

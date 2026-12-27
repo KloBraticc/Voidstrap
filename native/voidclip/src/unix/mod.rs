@@ -3,7 +3,7 @@ mod ffmpeg;
 pub use ffmpeg::{setup, still};
 
 use crate::error::{Code, Error, Result};
-use crate::media::{Track, SOUND_RATE};
+use crate::media::Track;
 use crate::mp4::describe;
 use crate::mp4::stream::{Demuxer, Event};
 use crate::session::{Config, Hub, Target};
@@ -23,18 +23,25 @@ const LARGEST_LOG: usize = 8192;
 
 static CHOICE: [AtomicUsize; 4] = [const { AtomicUsize::new(0) }; 4];
 
+pub fn video_availability() -> (bool, bool, bool, bool) {
+    Encoder::availability()
+}
+
 struct Capture<'a> {
     hub: &'a Hub,
     config: &'a Config,
-    sounds: Vec<&'static str>,
+    sounds: Vec<(&'static str, f32)>,
     seen: i64,
     rehearsed: bool,
     failure: String,
 }
 
 pub fn capture(hub: &Arc<Hub>, config: &Config) -> Result<()> {
-    let sounds = [(config.sound, "@DEFAULT_MONITOR@"), (config.microphone, "@DEFAULT_SOURCE@")];
-    let sounds = sounds.into_iter().filter(|sound| sound.0 != 0).map(|sound| sound.1).collect();
+    let sounds = [
+        (config.sound != 0, "@DEFAULT_MONITOR@", config.output_gain()),
+        (config.microphone != 0, "@DEFAULT_SOURCE@", config.microphone_gain()),
+    ];
+    let sounds = sounds.into_iter().filter(|sound| sound.0).map(|sound| (sound.1, sound.2)).collect();
     let mut capture = Capture { hub, config, sounds, seen: 0, rehearsed: false, failure: String::new() };
     hub.supervise(|worked| capture.run(worked))
 }
@@ -53,7 +60,14 @@ impl Capture<'_> {
         }
         let (hevc, portal) = (self.config.hevc != 0, target.window == 0);
         let choice = &CHOICE[hevc as usize + 2 * portal as usize];
-        let encoders = Encoder::all(hevc, !portal);
+        let encoders: Vec<Encoder> = Encoder::all(hevc, !portal)
+            .into_iter()
+            .filter(|encoder| match self.config.encoder_preference {
+                1 => !encoder.software(),
+                2 => encoder.software(),
+                _ => true,
+            })
+            .collect();
         let Some(encoder) = encoders.get(choice.load(Ordering::Relaxed)) else {
             choice.store(0, Ordering::Relaxed);
             return Err(Error::new(Code::NoEncoder, &self.failure));
@@ -99,7 +113,7 @@ impl Capture<'_> {
             return Err(Error::new(Code::NoCapture, detail));
         }
         let sounds = self.sounds.len();
-        self.sounds.retain(|sound| !log.contains(sound) && !log.contains("'pulse'"));
+        self.sounds.retain(|sound| !log.contains(sound.0) && !log.contains("'pulse'"));
         if self.sounds.len() != sounds {
             return Ok(());
         }
@@ -126,7 +140,7 @@ impl Capture<'_> {
         while let Some(event) = stream.next()? {
             match event {
                 Event::Tracks(found) => {
-                    tracks = found.into_iter().map(|track| steady(track, encoder)).collect::<Result<_>>()?;
+                    tracks = found.into_iter().map(|track| steady(track, encoder, self.config)).collect::<Result<_>>()?;
                     let size = tracks.iter().find(|track| track.video).map_or((0, 0), |track| (track.width, track.height));
                     if !rehearsal {
                         hub.begin(tracks.clone(), fps, format!("{}, {}x{} at {fps} fps", encoder.name(), size.0, size.1));
@@ -158,14 +172,15 @@ impl Capture<'_> {
     }
 }
 
-fn steady(mut track: Track, encoder: &Encoder) -> Result<Track> {
+fn steady(mut track: Track, encoder: &Encoder, config: &Config) -> Result<Track> {
     if track.video {
         let setup = describe::setup(&track.description).ok_or_else(|| Error::new(Code::NoEncoder, "the encoder sent no stream header"))?;
         track.description = describe::video(encoder.hevc, track.width, track.height, encoder.matrix(), setup).into();
         track.step = TICKS;
     } else {
-        track.description = describe::sound().into();
-        track.step = track.timescale * 1024 / SOUND_RATE;
+        let (sample_rate, channels, bitrate) = config.audio();
+        track.description = describe::sound(sample_rate, channels, bitrate).into();
+        track.step = track.timescale * 1024 / sample_rate;
     }
     Ok(track)
 }

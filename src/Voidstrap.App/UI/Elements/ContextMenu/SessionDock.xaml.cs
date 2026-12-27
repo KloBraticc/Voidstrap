@@ -868,9 +868,10 @@ public partial class SessionDock : Window
                     shortcut = catalogShortcut.Describe();
             }
 
-            if (action == "clips" && ClipperService.Enabled && ClipperService.Shortcut.IsSet)
+            OverlayShortcut clipAction = ClipperService.ClipMode ? ClipperService.SaveShortcut : ClipperService.RecordShortcut;
+            if (action == "clips" && ClipperService.Enabled && clipAction.IsSet)
             {
-                shortcut = ClipperService.Shortcut.Describe();
+                shortcut = clipAction.Describe();
             }
             else if (action == "quick:crosshair" && App.Settings.Prop.CrosshairShortcutEnabled)
             {

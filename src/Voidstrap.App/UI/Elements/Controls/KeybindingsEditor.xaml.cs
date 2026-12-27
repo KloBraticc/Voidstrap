@@ -9,7 +9,8 @@ namespace Voidstrap.UI.Elements.Controls;
 public partial class KeybindingsEditor : UserControl
 {
     private const string DockId = "Toggle Session Dock";
-    private const string ClipperId = "Clipper";
+    private const string ClipperSaveId = "Clipper Save Replay";
+    private const string ClipperRecordId = "Clipper Toggle Recording";
     private const string CrosshairId = "Crosshair";
 
     private static readonly OverlayShortcut DockDefault = new();
@@ -58,7 +59,8 @@ public partial class KeybindingsEditor : UserControl
                 new(CrosshairId, "SessionKeybindings.ToggleCrosshair", CrosshairDefault, App.Settings.Prop.CrosshairShortcut ?? CrosshairDefault),
                 Catalog("Keystrokes", "SessionKeybindings.ToggleKeystrokes"),
                 Catalog("Music island", "SessionKeybindings.ToggleMusicIsland"),
-                new(ClipperId, "SessionKeybindings.ToggleClipper", ClipperService.DefaultShortcut, ClipperService.Shortcut),
+                new(ClipperSaveId, "Ui.Clipper.SaveReplayShortcut", null, ClipperService.SaveShortcut),
+                new(ClipperRecordId, "Ui.Clipper.ToggleRecordingShortcut", null, ClipperService.RecordShortcut),
             ]),
             new("Ui.OverlayStudio.LayerMusic",
             [
@@ -203,14 +205,15 @@ public partial class KeybindingsEditor : UserControl
         StatusText.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    private static bool IsRegisteredGlobal(string id) => id is DockId or ClipperId or CrosshairId;
+    private static bool IsRegisteredGlobal(string id) => id is DockId or ClipperSaveId or ClipperRecordId or CrosshairId;
 
     private static void Suspend(KeybindingEntry entry, bool suspend)
     {
         switch (entry.Id)
         {
             case DockId: MenuContainer.SuspendSessionDockHotkey(suspend); break;
-            case ClipperId: MenuContainer.SuspendClipperHotkey(suspend); break;
+            case ClipperSaveId:
+            case ClipperRecordId: MenuContainer.SuspendClipperHotkey(suspend); break;
             case CrosshairId: MenuContainer.SuspendCrosshairHotkey(suspend); break;
         }
     }
@@ -224,8 +227,12 @@ public partial class KeybindingsEditor : UserControl
                 App.Settings.Prop.SessionDockShortcut = binding;
                 MenuContainer.SyncSessionDockHotkey();
                 break;
-            case ClipperId:
-                App.Settings.Prop.ClipperShortcut = binding;
+            case ClipperSaveId:
+                (ClipperPreferences.FromSettings(App.Settings.Prop) with { SaveShortcut = binding.Copy() }).CopyTo(App.Settings.Prop);
+                MenuContainer.SyncClipperHotkey();
+                break;
+            case ClipperRecordId:
+                (ClipperPreferences.FromSettings(App.Settings.Prop) with { RecordShortcut = binding.Copy() }).CopyTo(App.Settings.Prop);
                 MenuContainer.SyncClipperHotkey();
                 break;
             case CrosshairId:

@@ -53,7 +53,7 @@ public sealed class KeybindingEntry : INotifyPropertyChanged
 
     public bool IsSet => Binding?.IsSet == true;
 
-    public bool CanReset => Binding?.IsSet == true ? Binding.SameAs(Default) != true : Default?.IsSet == true;
+    public bool CanReset => Default?.IsSet == true && (Binding?.IsSet != true || !Binding.SameAs(Default));
 
     public Visibility KeysVisibility => IsSet && !IsRecording ? Visibility.Visible : Visibility.Collapsed;
 
