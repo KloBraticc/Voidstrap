@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Voidstrap.Platform.Linux;
@@ -13,6 +14,7 @@ public sealed class LinuxMocktailInstaller
 	private const string ContinuousReleaseApiUrl = "https://api.github.com/repos/komaruworld/mocktail/releases/tags/continuous";
 	private const string ManagedFileName = "mocktail.AppImage";
 	private const string VersionStampFileName = "version";
+	private const string DigestPrefix = "sha256:";
 	private static readonly TimeSpan UpdateCheckTimeout = TimeSpan.FromSeconds(15);
 	private static readonly TimeSpan InstallTimeout = TimeSpan.FromMinutes(60);
 	private static readonly TimeSpan DownloadStallTimeout = TimeSpan.FromSeconds(30);
@@ -312,6 +314,7 @@ public sealed class LinuxMocktailInstaller
 			using JsonDocument document = await JsonDocument.ParseAsync(jsonStream, cancellationToken: checkTimeout.Token).ConfigureAwait(false);
 			string? downloadUrl = null;
 			string? stamp = null;
+			string? digest = null;
 			if (document.RootElement.TryGetProperty("assets", out JsonElement assets) && assets.ValueKind == JsonValueKind.Array)
 			{
 				foreach (JsonElement asset in assets.EnumerateArray())
@@ -323,6 +326,7 @@ public sealed class LinuxMocktailInstaller
 					string updated = asset.TryGetProperty("updated_at", out JsonElement updatedElement) ? updatedElement.GetString() ?? string.Empty : string.Empty;
 					string id = asset.TryGetProperty("id", out JsonElement idElement) ? idElement.ToString() : string.Empty;
 					stamp = updated + "|" + id;
+					digest = asset.TryGetProperty("digest", out JsonElement digestElement) ? digestElement.GetString() : null;
 					break;
 				}
 			}
@@ -341,6 +345,13 @@ public sealed class LinuxMocktailInstaller
 			if (hasFile && !forceReinstall && !string.IsNullOrWhiteSpace(stamp) && string.Equals(installedStamp, stamp, StringComparison.Ordinal))
 				return OperationResult<string>.Success("Mocktail AppImage is up to date");
 
+			if (digest?.StartsWith(DigestPrefix, StringComparison.OrdinalIgnoreCase) != true)
+			{
+				return hasFile || alreadyAvailable
+					? OperationResult<string>.Success("The Mocktail update has no checksum to verify, continuing with the installed build")
+					: OperationResult<string>.Fail("MocktailChecksumMissing", "The Mocktail download has no checksum to verify");
+			}
+
 			report?.Invoke(hasFile ? "Updating Mocktail" : "Downloading Mocktail");
 			Directory.CreateDirectory(ManagedRoot);
 			string tempPath = ManagedExecutablePath + ".part";
@@ -350,6 +361,7 @@ public sealed class LinuxMocktailInstaller
 				stall.CancelAfter(DownloadStallTimeout);
 				using HttpResponseMessage download = await Http.GetAsync(parsedUri, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
 				download.EnsureSuccessStatusCode();
+				using IncrementalHash hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
 				await using (Stream source = await download.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false))
 				await using (FileStream destination = new(tempPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true))
 				{
@@ -358,9 +370,13 @@ public sealed class LinuxMocktailInstaller
 					while ((count = await source.ReadAsync(buffer, stall.Token).ConfigureAwait(false)) > 0)
 					{
 						stall.CancelAfter(DownloadStallTimeout);
+						hash.AppendData(buffer, 0, count);
 						await destination.WriteAsync(buffer.AsMemory(0, count), cancellationToken).ConfigureAwait(false);
 					}
 				}
+
+				if (!string.Equals(Convert.ToHexString(hash.GetHashAndReset()), digest[DigestPrefix.Length..], StringComparison.OrdinalIgnoreCase))
+					throw new InvalidDataException("the download did not match its published checksum");
 
 				if (OperatingSystem.IsLinux())
 				{
