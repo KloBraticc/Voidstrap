@@ -11093,4 +11093,40 @@ Bulela RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Litsebiso tsa Voidstrap li tingoe. Li bulele ho Litlhophiso ho fumana litemoso tsa ho kena.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ha e a kengoa. {1} e ka bula Roblox lekhetlong lena, mme {0} e sala e le ya hao ya kamehla.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Sebedisa {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ha e a qeta ho qala ka nako.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Mohato wa ho qetela o phethilweng: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Lera la Vulkan la {0} ha le a kengoa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox e tla qala ntle le ditlamorao tseo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Khopi ya faele ya pele e bolokilwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ha se karolo ya Roblox e kentsweng</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ha e laele difaele tsa {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} e kentswe bakeng sa mosebedisi enwa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} e kentswe bakeng sa sistimi yohle</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Khopi e nngwe ya Sober e kentswe mme ha e sebediswe.</value>
+  </data>
 </root>

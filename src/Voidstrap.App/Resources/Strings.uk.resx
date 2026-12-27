@@ -11403,4 +11403,40 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Сповіщення Voidstrap вимкнено. Увімкніть їх у Налаштуваннях, щоб отримувати сповіщення про вхід.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не встановлено. Цього разу Roblox може відкрити {1}, а {0} залишиться типовим.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Використати {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не встиг запуститися вчасно.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Останній завершений крок: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Шар Vulkan {0} не встановлено.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox запуститься без цих ефектів.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Копія початкового файлу зберігається.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не входить до встановленого Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не завантажує файли {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} встановлено для цього користувача</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} встановлено для всієї системи</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Встановлено ще одну копію Sober, вона не використовується.</value>
+  </data>
 </root>

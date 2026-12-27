@@ -11097,4 +11097,40 @@ Aktiveer RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-kennisgewings is afgeskakel. Skakel dit in Instellings aan om aansluitwaarskuwings te kry.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} is nie geïnstalleer nie. {1} kan Roblox hierdie keer oopmaak, en {0} bly jou verstek.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Gebruik {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail het nie betyds klaar begin nie.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Laaste voltooide stap: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Die Vulkan-laag {0} is nie geïnstalleer nie.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox sal sonder daardie effekte begin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>'n Kopie van die oorspronklike lêer word behou.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nie deel van die geïnstalleerde Roblox nie</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox laai nie {0}-lêers nie</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} is vir hierdie gebruiker geïnstalleer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} is vir die hele stelsel geïnstalleer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Nog 'n kopie van Sober is geïnstalleer en word nie gebruik nie.</value>
+  </data>
 </root>

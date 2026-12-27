@@ -134,9 +134,15 @@ public sealed record LinuxRuntimeConfigurationPaths(
 	}
 }
 
-public sealed record LinuxSkippedAsset(string RelativePath, string Reason)
+public sealed record LinuxSkippedAsset(string RelativePath, string? UnsupportedExtension)
 {
-	public override string ToString() => RelativePath + " (" + Reason + ")";
+	public override string ToString() =>
+		RelativePath
+		+ " ("
+		+ (UnsupportedExtension is null
+			? "missing from the installed Roblox package and outside its asset folders"
+			: "Roblox does not load " + UnsupportedExtension + " files")
+		+ ")";
 }
 
 public sealed partial class LinuxRuntimeConfiguration
@@ -1762,13 +1768,8 @@ public sealed partial class LinuxRuntimeConfiguration
 		return false;
 	}
 
-	private static string DescribeSkippedAsset(string relativePath)
-	{
-		string? extension = NonAssetExtensions.FirstOrDefault(candidate => relativePath.EndsWith(candidate, StringComparison.OrdinalIgnoreCase));
-		return extension is null
-			? "missing from the installed Roblox package and outside its asset folders"
-			: "Roblox does not load " + extension + " files";
-	}
+	private static string? FindUnsupportedExtension(string relativePath) =>
+		NonAssetExtensions.FirstOrDefault(candidate => relativePath.EndsWith(candidate, StringComparison.OrdinalIgnoreCase));
 
 	internal static bool IsAdditiveAsset(string relativePath)
 	{
@@ -1810,7 +1811,7 @@ public sealed partial class LinuxRuntimeConfiguration
 					return OperationResult<List<SourceAsset>>.Fail(resolved.Failure!.Code, resolved.Failure.Message, resolved.Failure.State);
 				if (!IsAdditiveAsset(asset.RelativePath))
 				{
-					skipped?.Add(new LinuxSkippedAsset(asset.RelativePath, DescribeSkippedAsset(asset.RelativePath)));
+					skipped?.Add(new LinuxSkippedAsset(asset.RelativePath, FindUnsupportedExtension(asset.RelativePath)));
 					continue;
 				}
 

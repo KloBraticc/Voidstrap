@@ -11098,4 +11098,40 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Известувањата на Voidstrap се исклучени. Вклучете ги во Поставки за да добивате известувања за влез.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не е инсталиран. Овојпат {1} може да го отвори Roblox, а {0} останува стандарден.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Користи {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не се стартуваше навреме.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Последен завршен чекор: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Слојот Vulkan {0} не е инсталиран.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ќе се стартува без тие ефекти.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Се чува копија од оригиналната датотека.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не е дел од инсталираниот Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не вчитува датотеки {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} е инсталиран за овој корисник</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} е инсталиран за целиот систем</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Инсталирана е уште една копија од Sober и не се користи.</value>
+  </data>
 </root>

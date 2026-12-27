@@ -11403,4 +11403,40 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrapin ilmoitukset ovat pois päältä. Ota ne käyttöön asetuksissa, jotta saat liittymisilmoitukset.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ei ole asennettuna. {1} voi avata Robloxin tällä kertaa, ja {0} pysyy oletuksena.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Käytä: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ei käynnistynyt ajoissa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Viimeisin valmis vaihe: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-kerrosta {0} ei ole asennettu.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox käynnistyy ilman näitä tehosteita.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Alkuperäisen tiedoston kopio säilytetään.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ei kuulu asennettuun Robloxiin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ei lataa {0}-tiedostoja</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} on asennettu tälle käyttäjälle</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} on asennettu koko järjestelmään</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Toinen Sober-kopio on asennettuna, eikä sitä käytetä.</value>
+  </data>
 </root>

@@ -11404,4 +11404,40 @@ Pavyzdys:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>„Voidstrap“ pranešimai išjungti. Įjunkite juos nustatymuose, kad gautumėte prisijungimo pranešimus.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} neįdiegta. Šį kartą Roblox gali atverti {1}, o {0} lieka numatytoji parinktis.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Naudoti {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nespėjo pasileisti laiku.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Paskutinis baigtas žingsnis: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan sluoksnis {0} neįdiegtas.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox pasileis be šių efektų.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Išsaugoma pradinio failo kopija.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nėra įdiegto Roblox dalis</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox neįkelia {0} failų</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} įdiegta šiam naudotojui</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} įdiegta visai sistemai</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Įdiegta dar viena Sober kopija, kuri nenaudojama.</value>
+  </data>
 </root>

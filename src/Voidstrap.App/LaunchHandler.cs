@@ -2012,7 +2012,7 @@ public static class LaunchHandler
                 if (
                     configuration.DamagedConfigurationFile is { } damagedFile
                     && Frontend.ShowMessageBox(
-                        prepared.Failure?.Message + "\n\n" + damagedFile + "\n\nA copy of the original file is kept.",
+                        prepared.Failure?.Message + "\n\n" + damagedFile + "\n\n" + Strings.Ui_LinuxLaunch_OriginalKept,
                         MessageBoxImage.Warning,
                         Strings.Common_Reset,
                         "",
@@ -2521,7 +2521,7 @@ public static class LaunchHandler
                 if (!await EnsureEffectLayersInstalledAsync(options, flatpakAppId))
                     return false;
             }
-            else if (FindMissingHostLayer(options) is { } missingLayer && !ConfirmLaunchWithoutEffects("The " + missingLayer + " Vulkan layer is not installed."))
+            else if (FindMissingHostLayer(options) is { } missingLayer && !ConfirmLaunchWithoutEffects(string.Format(Strings.Ui_LinuxLaunch_LayerMissing, missingLayer)))
             {
                 return false;
             }
@@ -2761,7 +2761,7 @@ public static class LaunchHandler
         if (App.LaunchSettings.QuietFlag.Active)
             return true;
         return Frontend.ShowMessageBox(
-                reason + "\n\nRoblox will start without those effects.",
+                reason + "\n\n" + Strings.Ui_LinuxLaunch_WithoutEffects,
                 MessageBoxImage.Warning,
                 Strings.LaunchMenu_LaunchRoblox,
                 "",
@@ -2915,10 +2915,10 @@ public static class LaunchHandler
         string selected = Voidstrap.Utility.LinuxRuntimeChoice.Label(Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime);
         string alternative = Voidstrap.Utility.LinuxRuntimeChoice.Label(runtime);
         MessageBoxResult answer = Frontend.ShowMessageBox(
-            selected + " is not installed. " + alternative + " can open Roblox this time, and " + selected + " stays your default.",
+            string.Format(Strings.Ui_LinuxLaunch_RuntimeMissing, selected, alternative),
             MessageBoxImage.Question,
-            "Use " + alternative,
-            "Install " + selected,
+            string.Format(Strings.Ui_LinuxLaunch_UseRuntime, alternative),
+            string.Format(Strings.Menu_InstallRuntime, selected),
             Strings.Common_Close
         );
         if (answer == MessageBoxResult.Yes)
@@ -2928,9 +2928,9 @@ public static class LaunchHandler
 
     private static bool OfferMocktailRetry(string? lastStep)
     {
-        string message = "Mocktail did not finish starting in time.";
+        string message = Strings.Ui_LinuxLaunch_MocktailTimeout;
         if (!string.IsNullOrWhiteSpace(lastStep))
-            message += "\n\nLast completed step: " + lastStep;
+            message += "\n\n" + string.Format(Strings.Ui_LinuxLaunch_LastStep, lastStep);
         return Frontend.ShowMessageBox(message, MessageBoxImage.Warning, Strings.Ui_Session_TryAgain, "", Strings.Common_Close) == MessageBoxResult.Yes;
     }
 
@@ -2940,7 +2940,19 @@ public static class LaunchHandler
             return;
         foreach (Voidstrap.Platform.Linux.LinuxSkippedAsset skipped in configuration.SkippedAssets.Take(50))
             App.Logger.WriteLine("LaunchHandler::SkippedAssets", "Not applied: " + skipped);
-        string names = string.Join("\n", configuration.SkippedAssets.Take(5));
+        string names = string.Join(
+            "\n",
+            configuration.SkippedAssets.Take(5).Select(skipped =>
+                skipped.RelativePath
+                + " ("
+                + (
+                    skipped.UnsupportedExtension is { } extension
+                        ? string.Format(Strings.Ui_LinuxLaunch_ModFileUnsupported, extension)
+                        : Strings.Ui_LinuxLaunch_ModFileNotInRoblox
+                )
+                + ")"
+            )
+        );
         if (configuration.SkippedAssets.Count > 5)
             names += "\n+" + (configuration.SkippedAssets.Count - 5);
         Voidstrap.Utility.AppNotifications.RecordInfo("mods:skipped", Strings.Menu_Mods_Title, names);

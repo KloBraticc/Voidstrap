@@ -11097,4 +11097,40 @@ Ekzemplo:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Sciigoj de Voidstrap estas malŝaltitaj. Ŝaltu ilin en Agordoj por ricevi aliĝajn sciigojn.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ne estas instalita. {1} povas malfermi Roblox ĉi-foje, kaj {0} restas via defaŭlto.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Uzi {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ne finis la lanĉon ĝustatempe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Lasta finita paŝo: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>La Vulkan-tavolo {0} ne estas instalita.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox lanĉiĝos sen tiuj efektoj.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopio de la originala dosiero estas konservita.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ne estas parto de la instalita Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ne ŝargas dosierojn {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} estas instalita por ĉi tiu uzanto</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} estas instalita por la tuta sistemo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Alia kopio de Sober estas instalita kaj ne estas uzata.</value>
+  </data>
 </root>

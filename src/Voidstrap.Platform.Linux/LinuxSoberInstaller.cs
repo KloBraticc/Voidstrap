@@ -12,7 +12,12 @@ public enum SoberInstallationStatus
 	Installed
 }
 
-public sealed record SoberInstallationState(SoberInstallationStatus Status, string? Version, string Message);
+public sealed record SoberInstallationState(
+	SoberInstallationStatus Status,
+	string? Version,
+	string Message,
+	string? Scope = null,
+	bool HasSecondCopy = false);
 
 public sealed partial class LinuxSoberInstaller
 {
@@ -63,25 +68,22 @@ public sealed partial class LinuxSoberInstaller
 		OperationResult<LinuxSoberRuntimeProvider.SoberFlatpakSelection> selection = await LinuxSoberRuntimeProvider
 			.FindSoberInstallationAsync(_processes, cancellationToken)
 			.ConfigureAwait(false);
-		string message = string.IsNullOrWhiteSpace(version) ? "Sober is installed" : "Sober " + version + " is installed";
-		if (selection.Value is { } launched)
-			message += await DescribeScopeAsync(launched.Scope, cancellationToken).ConfigureAwait(false);
+		string? scope = selection.Value?.Scope;
 		return new SoberInstallationState(
 			SoberInstallationStatus.Installed,
 			string.IsNullOrWhiteSpace(version) ? null : version,
-			message);
+			string.IsNullOrWhiteSpace(version) ? "Sober is installed" : "Sober " + version + " is installed",
+			scope,
+			scope is not null && await HasSecondCopyAsync(scope, cancellationToken).ConfigureAwait(false));
 	}
 
-	private async Task<string> DescribeScopeAsync(string launchedScope, CancellationToken cancellationToken)
+	private async Task<bool> HasSecondCopyAsync(string launchedScope, CancellationToken cancellationToken)
 	{
-		string launched = launchedScope == "--user" ? "for this user" : "for the whole system";
 		string otherScope = launchedScope == "--user" ? "--system" : "--user";
 		if (!LinuxFlatpakHost.TryCreateCommand(_processes, ["info", otherScope, SoberApplicationId], out ProcessCommand command))
-			return " " + launched;
+			return false;
 		OperationResult<ProcessExecution> other = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
-		return other.Value is { ExitCode: 0 }
-			? " both for this user and for the whole system, the one " + launched + " will launch"
-			: " " + launched;
+		return other.Value is { ExitCode: 0 };
 	}
 
 	public Task<OperationResult> InstallAsync(CancellationToken cancellationToken = default, Action<string>? report = null)

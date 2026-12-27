@@ -11098,4 +11098,40 @@ RiShade فعال شي؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>د Voidstrap خبرتیاوې بندې دي. د ګډون خبرتیاوو لپاره یې په ترتیباتو کې چالانې کړئ.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} نه دی لګول شوی. {1} دا ځل Roblox پرانیستلی شي، او {0} ستاسو تلواله پاتې کېږي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} وکاروئ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail پر خپل وخت پیل نه شو.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>وروستی بشپړ شوی ګام: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>د {0} Vulkan پرت نه دی لګول شوی.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox به پرته له دغو اغېزو پیل شي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>د اصلي فایل یوه کاپي ساتل کېږي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>د لګول شوي Roblox برخه نه ده</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox د {0} فایلونه نه پورته کوي</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} د دې کارونکي لپاره لګول شوی دی</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} د ټول سیسټم لپاره لګول شوی دی</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>د Sober بله کاپي لګول شوې ده او نه کارول کېږي.</value>
+  </data>
 </root>

@@ -11099,4 +11099,40 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap bildirishnomalari o'chirilgan. Qo'shilish bildirishnomalarini olish uchun ularni Sozlamalarda yoqing.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} oʻrnatilmagan. Bu safar Roblox-ni {1} ochishi mumkin, {0} esa standart boʻlib qoladi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} dan foydalanish</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail oʻz vaqtida ishga tushmadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Oxirgi tugallangan qadam: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan qatlami oʻrnatilmagan.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox bu effektlarsiz ishga tushadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Asl faylning nusxasi saqlanadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>oʻrnatilgan Roblox tarkibiga kirmaydi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} fayllarini yuklamaydi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} shu foydalanuvchi uchun oʻrnatilgan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} butun tizim uchun oʻrnatilgan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-ning yana bir nusxasi oʻrnatilgan va u ishlatilmaydi.</value>
+  </data>
 </root>

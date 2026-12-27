@@ -11098,4 +11098,40 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap දැනුම්දීම් අක්‍රියයි. එක්වීමේ දැනුම්දීම් ලබා ගැනීමට ඒවා සැකසීම් තුළ සක්‍රිය කරන්න.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ස්ථාපනය කර නැත. මෙවර {1} හට Roblox විවෘත කළ හැකි අතර {0} ඔබේ පෙරනිමිය ලෙස පවතී.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} භාවිතා කරන්න</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail නියමිත වේලාවට ආරම්භ වී අවසන් වූයේ නැත.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>අවසන් වරට සම්පූර්ණ වූ පියවර: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan ස්තරය ස්ථාපනය කර නැත.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox එම ප්‍රයෝග නොමැතිව ආරම්භ වේ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>මුල් ගොනුවේ පිටපතක් තබා ගනී.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ස්ථාපිත Roblox හි කොටසක් නොවේ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ගොනු පූරණය නොකරයි</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} මෙම පරිශීලකයා සඳහා ස්ථාපනය කර ඇත</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} සම්පූර්ණ පද්ධතිය සඳහා ස්ථාපනය කර ඇත</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober හි තවත් පිටපතක් ස්ථාපනය කර ඇති අතර එය භාවිතා නොවේ.</value>
+  </data>
 </root>

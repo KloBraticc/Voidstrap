@@ -11404,4 +11404,40 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>A Voidstrap értesítései ki vannak kapcsolva. Kapcsold be őket a Beállításokban, hogy csatlakozási értesítéseket kapj.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>A(z) {0} nincs telepítve. Ezúttal a(z) {1} is megnyithatja a Robloxot, és a(z) {0} marad az alapértelmezett.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} használata</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>A Mocktail nem indult el időben.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Utolsó befejezett lépés: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>A(z) {0} Vulkan réteg nincs telepítve.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>A Roblox ezek nélkül az effektek nélkül indul el.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Az eredeti fájlról másolat készült.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nem része a telepített Robloxnak</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>A Roblox nem tölt be {0} fájlokat</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>A(z) {0} telepítve van ennek a felhasználónak</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>A(z) {0} telepítve van az egész rendszerre</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>A Sober egy másik példánya is telepítve van, de nincs használatban.</value>
+  </data>
 </root>

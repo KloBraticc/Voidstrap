@@ -11098,4 +11098,40 @@ Cumasaigh RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Tá fógraí Voidstrap múchta. Cas air iad sna Socruithe chun foláirimh isteach a fháil.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Níl {0} suiteáilte. Is féidir le {1} Roblox a oscailt an uair seo, agus fanann {0} mar réamhshocrú agat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Úsáid {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Níor chríochnaigh Mocktail an tosú in am.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>An chéim dheireanach a críochnaíodh: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Níl an tsraith Vulkan {0} suiteáilte.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Tosóidh Roblox gan na héifeachtaí sin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Coinnítear cóip den chomhad bunaidh.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ní cuid den Roblox suiteáilte é</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Ní lódálann Roblox comhaid {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Tá {0} suiteáilte don úsáideoir seo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Tá {0} suiteáilte don chóras iomlán</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Tá cóip eile de Sober suiteáilte agus níl sí in úsáid.</value>
+  </data>
 </root>

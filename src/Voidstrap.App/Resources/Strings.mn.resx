@@ -11100,4 +11100,40 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap мэдэгдэл унтраалттай байна. Нэгдэх мэдэгдэл авахын тулд Тохиргоо хэсэгт асаана уу.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} суулгаагүй байна. Энэ удаад {1} Roblox-ыг нээж чадна, {0} таны үндсэн сонголт хэвээр үлдэнэ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ашиглах</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail хугацаандаа эхэлж дууссангүй.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Сүүлд дууссан алхам: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan давхарга суулгаагүй байна.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox эдгээр эффектгүйгээр эхэлнэ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Эх файлын хуулбарыг хадгалсан.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>суулгасан Roblox-ын хэсэг биш</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} файлуудыг ачаалдаггүй</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} энэ хэрэглэгчид суулгагдсан</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} бүх системд суулгагдсан</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-ийн өөр хуулбар суулгагдсан бөгөөд ашиглагдахгүй.</value>
+  </data>
 </root>

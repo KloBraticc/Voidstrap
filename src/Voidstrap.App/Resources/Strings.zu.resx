@@ -11095,4 +11095,40 @@ Vula i-RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Izaziso ze-Voidstrap zivaliwe. Zivule Kuzilungiselelo ukuze uthole izexwayiso zokungena.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ayifakiwe. {1} ingavula i-Roblox kulokhu, futhi {0} ihlala iwukhetho lwakho oluzenzakalelayo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Sebenzisa {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>I-Mocktail ayiqedanga ukuqala ngesikhathi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Isinyathelo sokugcina esiqediwe: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Isendlalelo se-Vulkan se-{0} asifakiwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>I-Roblox izoqala ngaphandle kwaleyo miphumela.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Ikhophi yefayela lokuqala igciniwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>akuyona ingxenye ye-Roblox efakiwe</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>I-Roblox ayilayishi amafayela e-{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ifakelwe lo msebenzisi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ifakelwe isistimu yonke</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Enye ikhophi ye-Sober ifakiwe futhi ayisetshenziswa.</value>
+  </data>
 </root>

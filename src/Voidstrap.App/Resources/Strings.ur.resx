@@ -11097,4 +11097,40 @@ RiShade فعال کریں؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap کی اطلاعات بند ہیں۔ شمولیت کے الرٹس حاصل کرنے کے لیے انہیں ترتیبات میں آن کریں۔</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} انسٹال نہیں ہے۔ اس بار {1} Roblox کھول سکتا ہے، اور {0} آپ کا ڈیفالٹ رہے گا۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} استعمال کریں</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail وقت پر شروع نہیں ہو سکا۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>آخری مکمل مرحلہ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan لیئر انسٹال نہیں ہے۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ان اثرات کے بغیر شروع ہوگا۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>اصل فائل کی ایک نقل رکھی جاتی ہے۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>انسٹال شدہ Roblox کا حصہ نہیں</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} فائلیں لوڈ نہیں کرتا</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} اس صارف کے لیے انسٹال ہے</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} پورے سسٹم کے لیے انسٹال ہے</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober کی ایک اور نقل انسٹال ہے اور استعمال نہیں ہوتی۔</value>
+  </data>
 </root>

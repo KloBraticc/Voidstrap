@@ -11092,4 +11092,40 @@ A kunna RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>An kashe sanarwar Voidstrap. Kunna su a Saituna don samun sanarwar shiga.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Ba a shigar da {0} ba. {1} zai iya buɗe Roblox a wannan karon, kuma {0} zai ci gaba da zama na asali.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Yi amfani da {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail bai gama farawa a kan lokaci ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Mataki na ƙarshe da aka kammala: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Ba a shigar da layin Vulkan na {0} ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox zai fara ba tare da waɗannan tasirin ba.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>An adana kwafin ainihin fayil ɗin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ba ya cikin Roblox da aka shigar</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ba ya loda fayilolin {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>An shigar da {0} don wannan mai amfani</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>An shigar da {0} don dukan tsarin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>An shigar da wani kwafin Sober kuma ba a amfani da shi.</value>
+  </data>
 </root>

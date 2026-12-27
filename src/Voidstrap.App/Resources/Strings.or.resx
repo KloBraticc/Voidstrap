@@ -11098,4 +11098,40 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି। ଯୋଗଦାନ ସୂଚନା ପାଇବାକୁ ସେଗୁଡ଼ିକୁ ସେଟିଂସରେ ଚାଲୁ କରନ୍ତୁ।</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ଇନଷ୍ଟଲ୍ ହୋଇନାହିଁ। ଏଥର {1} Roblox ଖୋଲିପାରିବ, ଏବଂ {0} ଆପଣଙ୍କ ଡିଫଲ୍ଟ ରହିବ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ବ୍ୟବହାର କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ସମୟରେ ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ଶେଷ ସମ୍ପୂର୍ଣ୍ଣ ପଦକ୍ଷେପ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan ଲେୟାର ଇନଷ୍ଟଲ୍ ହୋଇନାହିଁ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ସେହି ପ୍ରଭାବଗୁଡ଼ିକ ବିନା ଆରମ୍ଭ ହେବ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ମୂଳ ଫାଇଲର ଏକ ନକଲ ରଖାଯାଇଛି।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ଇନଷ୍ଟଲ୍ ହୋଇଥିବା Roblox ର ଅଂଶ ନୁହେଁ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ଫାଇଲ୍ ଲୋଡ୍ କରେ ନାହିଁ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ଏହି ଉପଯୋଗକର୍ତ୍ତାଙ୍କ ପାଇଁ ଇନଷ୍ଟଲ୍ ହୋଇଛି</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ସମଗ୍ର ସିଷ୍ଟମ୍ ପାଇଁ ଇନଷ୍ଟଲ୍ ହୋଇଛି</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober ର ଆଉ ଏକ ନକଲ ଇନଷ୍ଟଲ୍ ହୋଇଛି ଏବଂ ବ୍ୟବହୃତ ହେଉନାହିଁ।</value>
+  </data>
 </root>

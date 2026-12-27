@@ -11092,4 +11092,40 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Agbanyụọla ọkwa Voidstrap. Gbanye ha na Ntọala ka ị nweta ọkwa mbanye.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Etinyeghị {0}. {1} nwere ike imepe Roblox oge a, {0} ka ga-abụ nke ndabara gị.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Jiri {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail amalitechaghị n'oge.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Usoro ikpeazụ emechara: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Etinyeghị oyi akwa Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ga-amalite na-enweghị mmetụta ndị ahụ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Edebere otu nnomi nke faịlụ mbụ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>esoghị na Roblox etinyere</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox anaghị ebu faịlụ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Etinyere {0} maka onye ọrụ a</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Etinyere {0} maka sistemụ dum</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Etinyere nnomi Sober ọzọ, a naghị eji ya.</value>
+  </data>
 </root>

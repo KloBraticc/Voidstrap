@@ -9141,5 +9141,17 @@ namespace Voidstrap.Resources {
         public static string Ui_GameOfTheMonth_Unavailable => ResourceManager.GetString("Ui.GameOfTheMonth.Unavailable", resourceCulture);
         public static string Ui_GameOfTheMonth_Won => ResourceManager.GetString("Ui.GameOfTheMonth.Won", resourceCulture);
         public static string Ui_GameOfTheMonth_Browser => ResourceManager.GetString("Ui.GameOfTheMonth.Browser", resourceCulture);
+        public static string Ui_LinuxLaunch_RuntimeMissing => ResourceManager.GetString("Ui.LinuxLaunch.RuntimeMissing", resourceCulture);
+        public static string Ui_LinuxLaunch_UseRuntime => ResourceManager.GetString("Ui.LinuxLaunch.UseRuntime", resourceCulture);
+        public static string Ui_LinuxLaunch_MocktailTimeout => ResourceManager.GetString("Ui.LinuxLaunch.MocktailTimeout", resourceCulture);
+        public static string Ui_LinuxLaunch_LastStep => ResourceManager.GetString("Ui.LinuxLaunch.LastStep", resourceCulture);
+        public static string Ui_LinuxLaunch_LayerMissing => ResourceManager.GetString("Ui.LinuxLaunch.LayerMissing", resourceCulture);
+        public static string Ui_LinuxLaunch_WithoutEffects => ResourceManager.GetString("Ui.LinuxLaunch.WithoutEffects", resourceCulture);
+        public static string Ui_LinuxLaunch_OriginalKept => ResourceManager.GetString("Ui.LinuxLaunch.OriginalKept", resourceCulture);
+        public static string Ui_LinuxLaunch_ModFileNotInRoblox => ResourceManager.GetString("Ui.LinuxLaunch.ModFileNotInRoblox", resourceCulture);
+        public static string Ui_LinuxLaunch_ModFileUnsupported => ResourceManager.GetString("Ui.LinuxLaunch.ModFileUnsupported", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberForUser => ResourceManager.GetString("Ui.LinuxLaunch.SoberForUser", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberForSystem => ResourceManager.GetString("Ui.LinuxLaunch.SoberForSystem", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberSecondCopy => ResourceManager.GetString("Ui.LinuxLaunch.SoberSecondCopy", resourceCulture);
 }
 }

@@ -11403,4 +11403,40 @@
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>إشعارات Voidstrap متوقفة. قم بتشغيلها من الإعدادات لتلقي تنبيهات الانضمام.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} غير مثبت. يمكن لـ {1} فتح Roblox هذه المرة، ويبقى {0} خيارك الافتراضي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>استخدام {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>لم يكتمل بدء Mocktail في الوقت المحدد.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>آخر خطوة مكتملة: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>طبقة Vulkan ‏{0} غير مثبتة.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>سيبدأ Roblox بدون هذه التأثيرات.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>تم الاحتفاظ بنسخة من الملف الأصلي.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ليس جزءًا من Roblox المثبت</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>لا يحمّل Roblox ملفات {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} مثبت لهذا المستخدم</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} مثبت للنظام بأكمله</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>توجد نسخة أخرى مثبتة من Sober وهي غير مستخدمة.</value>
+  </data>
 </root>

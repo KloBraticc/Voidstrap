@@ -11098,4 +11098,40 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-ի ծանուցումներն անջատված են։ Միացրեք դրանք Կարգավորումներում՝ միանալու ծանուցումներ ստանալու համար։</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0}-ը տեղադրված չէ։ Այս անգամ {1}-ը կարող է բացել Roblox-ը, իսկ {0}-ը կմնա լռելյայն։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Օգտագործել {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail-ը ժամանակին չգործարկվեց։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Վերջին ավարտված քայլը՝ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan շերտը տեղադրված չէ։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox-ը կգործարկվի առանց այդ էֆեկտների։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Սկզբնական ֆայլի պատճենը պահպանված է։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>տեղադրված Roblox-ի մաս չէ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox-ը չի բեռնում {0} ֆայլեր</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0}-ը տեղադրված է այս օգտատիրոջ համար</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0}-ը տեղադրված է ամբողջ համակարգի համար</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Տեղադրված է Sober-ի մեկ այլ պատճեն, որը չի օգտագործվում։</value>
+  </data>
 </root>

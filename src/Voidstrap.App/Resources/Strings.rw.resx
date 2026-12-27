@@ -11098,4 +11098,40 @@ Gufungura RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Imenyesha rya Voidstrap rirafunze. Rifungure mu Igenamiterere kugira ngo ubone imenyesha ryo kwinjira.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ntiyashyizwemo. {1} ishobora gufungura Roblox kuri iyi nshuro, kandi {0} iguma ari yo isanzwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Koresha {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ntiyarangije gutangira ku gihe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Intambwe ya nyuma yarangiye: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Urwego rwa Vulkan {0} ntirwashyizwemo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox iratangira idafite izo ngaruka.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopi ya dosiye y'umwimerere irabikwa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>si igice cya Roblox yashyizwemo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ntifungura dosiye za {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} yashyiriwemo uyu ukoresha</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} yashyizwe muri sisitemu yose</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Indi kopi ya Sober yashyizwemo kandi ntikoreshwa.</value>
+  </data>
 </root>

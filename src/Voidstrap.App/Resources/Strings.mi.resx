@@ -11097,4 +11097,40 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Kua weto ngā whakamōhiotanga a Voidstrap. Whakakāhia i Tautuhinga kia whiwhi matohi uru.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Kāore anō a {0} kia tāutahia. Ka taea e {1} te huaki i a Roblox i tēnei wā, ā, ko {0} tonu tō taunoa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Whakamahia a {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Kāore i oti i a Mocktail te tīmata i te wā tika.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Te mahi whakamutunga i oti: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Kāore anō te paparanga Vulkan {0} kia tāutahia.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Ka tīmata a Roblox me te kore o ērā pānga.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Ka puritia he tārua o te kōnae taketake.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ehara i te wāhanga o te Roblox kua tāutahia</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Kāore a Roblox e uta i ngā kōnae {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Kua tāutahia a {0} mō tēnei kaiwhakamahi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Kua tāutahia a {0} mō te pūnaha katoa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Kua tāutahia tētahi atu tārua o Sober, kāore i te whakamahia.</value>
+  </data>
 </root>

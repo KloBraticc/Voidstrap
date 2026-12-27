@@ -11098,4 +11098,40 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ការជូនដំណឹងរបស់ Voidstrap ត្រូវបានបិទ។ បើកវានៅក្នុងការកំណត់ ដើម្បីទទួលការជូនដំណឹងពេលចូលរួម។</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>មិនបានដំឡើង {0} ទេ។ លើកនេះ {1} អាចបើក Roblox បាន ហើយ {0} នៅតែជាលំនាំដើមរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ប្រើ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail មិនបានចាប់ផ្ដើមចប់ទាន់ពេលទេ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ជំហានចុងក្រោយដែលបានបញ្ចប់៖ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>មិនបានដំឡើងស្រទាប់ Vulkan {0} ទេ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox នឹងចាប់ផ្ដើមដោយគ្មានបែបផែនទាំងនោះ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ច្បាប់ចម្លងនៃឯកសារដើមត្រូវបានរក្សាទុក។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>មិនមែនជាផ្នែកនៃ Roblox ដែលបានដំឡើងទេ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox មិនផ្ទុកឯកសារ {0} ទេ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ត្រូវបានដំឡើងសម្រាប់អ្នកប្រើនេះ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ត្រូវបានដំឡើងសម្រាប់ប្រព័ន្ធទាំងមូល</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>មានច្បាប់ចម្លង Sober មួយទៀតត្រូវបានដំឡើង ហើយមិនត្រូវបានប្រើទេ។</value>
+  </data>
 </root>

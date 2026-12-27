@@ -11092,4 +11092,40 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Maty ny fampahafantarana avy amin'ny Voidstrap. Velomy ao amin'ny Fikirana izy ireo mba hahazoana fampandrenesana fidirana.</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Tsy voapetraka ny {0}. Afaka manokatra Roblox amin'ity indray mitoraka ity ny {1}, ary mijanona ho safidinao mahazatra ny {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Ampiasao ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Tsy vita ara-potoana ny fanombohan'ny Mocktail.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Dingana vita farany: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Tsy voapetraka ny sosona Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Hanomboka tsy misy ireo vokatra ireo ny Roblox.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Voatahiry ny dika mitovy amin'ny rakitra tany am-boalohany.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>tsy anisan'ny Roblox voapetraka</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Tsy mamaky rakitra {0} ny Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Voapetraka ho an'ity mpampiasa ity ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Voapetraka ho an'ny rafitra manontolo ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Misy dika hafa amin'ny Sober voapetraka nefa tsy ampiasaina.</value>
+  </data>
 </root>

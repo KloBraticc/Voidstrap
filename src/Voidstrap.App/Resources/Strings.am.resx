@@ -11097,4 +11097,40 @@ RiShade ይንቃ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>የ Voidstrap ማሳወቂያዎች ጠፍተዋል። የመቀላቀል ማሳወቂያዎችን ለማግኘት በቅንብሮች ውስጥ ያብሯቸው።</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} አልተጫነም። {1} በዚህ ጊዜ Robloxን ሊከፍት ይችላል፣ {0} ነባሪዎ ሆኖ ይቆያል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0}ን ተጠቀም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail በጊዜው መጀመሩን አልጨረሰም።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>የመጨረሻው የተጠናቀቀ ደረጃ፦ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>የ{0} Vulkan ንብርብር አልተጫነም።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ያለ እነዚያ ተጽዕኖዎች ይጀምራል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>የዋናው ፋይል ቅጂ ተቀምጧል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>የተጫነው Roblox አካል አይደለም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox የ{0} ፋይሎችን አይጭንም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ለዚህ ተጠቃሚ ተጭኗል</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ለመላው ስርዓት ተጭኗል</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>ሌላ የSober ቅጂ ተጭኗል፣ ግን ጥቅም ላይ አይውልም።</value>
+  </data>
 </root>
