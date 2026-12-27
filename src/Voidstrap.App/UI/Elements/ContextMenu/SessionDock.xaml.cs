@@ -173,6 +173,8 @@ public partial class SessionDock : Window
         _gameMatchmaker = matchmaker;
         Voidstrap.UI.CornerStyle.SetKeep(this, true);
         InitializeComponent();
+        if (UsesGlassSurface)
+            AllowsTransparency = false;
         PortableOverlay.Prepare(this);
         PreviewKeyDown += OnDockKey;
         // The browser is built on Edge WebView2, which only exists on Windows
@@ -416,6 +418,11 @@ public partial class SessionDock : Window
             panel.HiddenByUser += UpdateActiveButtons;
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
+        }
+        if (_prewarming)
+        {
+            panel.Prepare();
+            return;
         }
         // Panels brought back because they were pinned must not take the keyboard from the game
         panel.Present(true, !_restoringPinned);
@@ -916,11 +923,13 @@ public partial class SessionDock : Window
         _popoutOnSettle = restorePopout;
         if (fresh)
             SetDeckVisibility(false, false);
+        _prewarmTimer?.Stop();
         _deckOpening = true;
         _opened = true;
         RefreshMusicPlayer();
         UpdateClipperVisibility();
         UpdateReadout();
+        FitWidth();
         _showingDockWindow = true;
         try
         {
@@ -998,6 +1007,7 @@ public partial class SessionDock : Window
     {
         _screenDragDimOverride = active;
         DockSurface.Visibility = active ? Visibility.Hidden : Visibility.Visible;
+        CloakGlassSurface(active);
         RefreshDeckVisibility();
         if (_opened && _dimmer != null)
             FadeDimmer(active ? Math.Min(0.10, ResolveConfiguredDimmerOpacity()) : ResolveConfiguredDimmerOpacity());
@@ -1155,24 +1165,6 @@ public partial class SessionDock : Window
         RaiseAboveDimmer();
     }
 
-    public void Preload()
-    {
-        if (_closed)
-            return;
-        KeystrokeAudioService.PrepareDockSounds();
-        if (Voidstrap.Utility.Platform.IsWindows)
-        {
-            try
-            {
-                new WindowInteropHelper(this).EnsureHandle();
-            }
-            catch (InvalidOperationException ex)
-            {
-                App.Logger.WriteLine("SessionDock", "The dock window could not be built ahead of time: " + ex.Message);
-            }
-        }
-    }
-
     private void RestorePinnedPanels()
     {
         if (_pinnedRestored)
@@ -1182,7 +1174,7 @@ public partial class SessionDock : Window
         if (saved == null || saved.Count == 0)
             return;
         string[] pinned = saved
-            .Where(pair => pair.Value is { Pinned: true } && !_panels.ContainsKey(pair.Key))
+            .Where(pair => pair.Value is { Pinned: true } && !(_panels.TryGetValue(pair.Key, out SessionPanelWindow? panel) && panel.IsRequested))
             .Select(pair => pair.Key)
             .ToArray();
         if (pinned.Length == 0)
@@ -1297,6 +1289,7 @@ public partial class SessionDock : Window
             Voidstrap.Platform.Linux.LinuxWindowInterop.ReleaseFocusAnchor();
         if (IsVisible)
             Hide();
+        StartPrewarm(RebuildDelay);
     }
 
     private static OverlayDockSide CurrentSide =>
@@ -2972,6 +2965,7 @@ public partial class SessionDock : Window
         _clock.Tick -= OnClock;
         DetachDockTransition();
         StopHeartbeat();
+        StopPrewarm();
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
             Voidstrap.Platform.Linux.LinuxWindowShadow.Forget(PortableOverlay.Handle(this));
         if (_focusLoss != null)
@@ -3074,6 +3068,8 @@ public partial class SessionDock : Window
         // Its own slide is the only animation, Windows' fade when a window appears would fight it
         int disabled = 1;
         _ = DwmSetWindowAttribute(handle, 3, ref disabled, sizeof(int));
+        if (UsesGlassSurface)
+            ApplyGlassSurface(handle);
     }
 
     private void OnDockLoaded(object sender, RoutedEventArgs e)
