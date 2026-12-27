@@ -1095,36 +1095,7 @@
         </Border>
       </StackPanel>
       <StackPanel x:Name="MusicInspector" Margin="0,12,0,0" Visibility="Collapsed">
-        <TextBlock Text="{resources:Loc Ui_OverlayStudio_Section_General}" Style="{StaticResource Section}" Margin="2,0,0,10" />
-        <Border Style="{StaticResource Card}">
-          <Border Style="{StaticResource LastRow}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                <TextBlock Text="{resources:Loc Ui_MusicIsland_Title}" Style="{StaticResource Label}" />
-                <TextBlock Text="{resources:Loc Ui_MusicIsland_Description}" Style="{StaticResource Hint}" />
-              </StackPanel>
-              <ui:ToggleSwitch x:Name="MusicEnableToggle" Grid.Column="1" VerticalAlignment="Center" Checked="MusicControl_Changed" Unchecked="MusicControl_Changed" />
-            </Grid>
-          </Border>
-        </Border>
-
-        <TextBlock Text="{resources:Loc Ui_SessionNotify_Position}" Style="{StaticResource Section}" />
-        <Border Style="{StaticResource Card}">
-          <Border Style="{StaticResource LastRow}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Text="{resources:Loc Ui_MusicIsland_Position}" Style="{StaticResource Label}" VerticalAlignment="Center" />
-              <ComboBox x:Name="MusicPositionCombo" Grid.Column="1" Width="180" SelectionChanged="MusicPositionCombo_SelectionChanged" />
-            </Grid>
-          </Border>
-        </Border>
+        <controls:MusicIslandInspector x:Name="MusicSettings" />
       </StackPanel>
       <StackPanel x:Name="PanelsInspector" Margin="0,12,0,0" Visibility="Collapsed">
         <TextBlock Text="{resources:Loc Ui_OverlayStudio_LayerPanels}" Style="{StaticResource Section}" Margin="2,0,0,10" />

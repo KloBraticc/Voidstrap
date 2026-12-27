@@ -45,21 +45,33 @@ public partial class MusicPlayer : WpfUiWindow
         SpotifyTab.ShowTopBarOption = false;
         SpotifyTab.IsVisibleChanged += SpotifyTab_IsVisibleChanged;
         SpotifyTab.Failed += SpotifyTab_Failed;
-        if (SpotifyEngine.IsSupported)
-            SpotifyEngine.Prewarm();
     }
 
     private async void SpotifyTab_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
-        if (e.NewValue is true)
-            await SpotifyTab.ShowAsync();
-        else
-            SpotifyTab.Hide();
+        try
+        {
+            if (e.NewValue is true)
+            {
+                SetSessionDockSpotifyTabActive(true);
+                await SpotifyTab.ShowAsync();
+            }
+            else
+            {
+                SetSessionDockSpotifyTabActive(false);
+                SpotifyTab.Hide();
+            }
+        }
+        catch (Exception ex)
+        {
+            SetSessionDockSpotifyTabActive(false);
+            App.Logger.WriteException("MusicPlayer::SpotifyTab_IsVisibleChanged", ex);
+        }
     }
 
     private void SpotifyTab_Failed(object? sender, EventArgs e)
     {
-        Utilities.OpenWebLink("https://open.spotify.com/");
+        App.Logger.WriteLine("MusicPlayer::SpotifyTab_Failed", "The embedded Spotify player could not be started");
     }
 
     private void MusicPlayer_Loaded(object sender, RoutedEventArgs e)
@@ -67,7 +79,22 @@ public partial class MusicPlayer : WpfUiWindow
         _viewModel.UpdateFilteredLibrary();
     }
 
-    private void Root_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => Count(e.NewValue is true);
+    private void Root_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        bool visible = e.NewValue is true;
+        Count(visible);
+        if (visible)
+            SpotifyEngine.Prewarm();
+        else
+            SetSessionDockSpotifyTabActive(false);
+    }
+
+    private static void SetSessionDockSpotifyTabActive(bool active)
+    {
+#if !CROSSPLAT
+        Voidstrap.UI.Elements.Overlay.SessionDock.ActiveInstance?.SetSpotifyTabActive(active);
+#endif
+    }
 
     private void Count(bool visible)
     {
@@ -86,6 +113,7 @@ public partial class MusicPlayer : WpfUiWindow
         if (_root != null)
             _root.IsVisibleChanged -= Root_IsVisibleChanged;
         Count(false);
+        SetSessionDockSpotifyTabActive(false);
         SpotifyTab.IsVisibleChanged -= SpotifyTab_IsVisibleChanged;
         SpotifyTab.Failed -= SpotifyTab_Failed;
         SpotifyTab.Detach();

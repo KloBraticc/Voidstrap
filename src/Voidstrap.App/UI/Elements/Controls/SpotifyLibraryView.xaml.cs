@@ -93,7 +93,7 @@ public partial class SpotifyLibraryView : UserControl
     {
         if (DesktopMode || _usingDesktopPlayer)
         {
-            await SpotifyDesktopSession.ToggleAsync();
+            await SpotifyNowPlaying.ExecuteAsync(MusicCommand.PlayPause);
             await Task.Delay(250);
             await RefreshStateAsync();
             return;
@@ -806,9 +806,9 @@ public partial class SpotifyLibraryView : UserControl
         await Dispatcher.Yield(DispatcherPriority.Input);
         if (DesktopMode || _usingDesktopPlayer)
         {
-            SpotifyDesktopTrack? track = await SpotifyDesktopSession.ReadAsync(_lastTitle);
-            if (track != null)
-                await SpotifyDesktopSession.SeekAsync(SeekSlider.Value, track.Duration);
+            MusicPlaybackSnapshot? snapshot = await SpotifyNowPlaying.RefreshAsync(_lastTitle);
+            if (snapshot is { CanSeek: true, Duration.Ticks: > 0 })
+                await SpotifyNowPlaying.ExecuteAsync(MusicCommand.SeekTo, target: snapshot.Duration * Math.Clamp(SeekSlider.Value, 0, 1));
             return;
         }
         await _engine.SeekAsync(SeekSlider.Value);
@@ -837,7 +837,7 @@ public partial class SpotifyLibraryView : UserControl
         await Dispatcher.Yield(DispatcherPriority.Input);
         if (DesktopMode || _usingDesktopPlayer)
         {
-            await SpotifyDesktopSession.SetVolumeAsync(VolumeSlider.Value);
+            await SpotifyNowPlaying.ExecuteAsync(MusicCommand.SetVolume, Math.Clamp(VolumeSlider.Value, 0, 1));
             return;
         }
         await _engine.SetVolumeAsync(VolumeSlider.Value);
@@ -884,13 +884,13 @@ public partial class SpotifyLibraryView : UserControl
                 switch (control)
                 {
                     case "control-button-playpause":
-                        await SpotifyDesktopSession.ToggleAsync();
+                        await SpotifyNowPlaying.ExecuteAsync(MusicCommand.PlayPause);
                         break;
                     case "control-button-skip-back":
-                        await SpotifyDesktopSession.SkipAsync(false);
+                        await SpotifyNowPlaying.ExecuteAsync(MusicCommand.Previous);
                         break;
                     case "control-button-skip-forward":
-                        await SpotifyDesktopSession.SkipAsync(true);
+                        await SpotifyNowPlaying.ExecuteAsync(MusicCommand.Next);
                         break;
                     case "control-button-repeat":
                         await SpotifyDesktopSession.ToggleRepeatAsync();

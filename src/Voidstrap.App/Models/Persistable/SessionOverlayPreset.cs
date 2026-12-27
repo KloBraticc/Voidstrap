@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json;
+using Voidstrap.Enums;
 
 namespace Voidstrap.Models.Persistable;
 
@@ -40,7 +41,23 @@ public sealed class SessionOverlayPresetData
     public bool KeystrokesShowCps { get; set; }
 
     public bool MusicIslandOverlay { get; set; }
-    public MusicIslandPosition MusicIslandPosition { get; set; }
+
+    public bool MusicIslandBorder { get; set; } = true;
+    public int MusicIslandScale { get; set; } = 100;
+    public int MusicIslandWidth { get; set; } = 372;
+    public MusicIslandStyle MusicIslandStyle { get; set; } = MusicIslandStyle.Capsule;
+    public int MusicIslandOpacity { get; set; } = 100;
+    public int MusicIslandHorizontal { get; set; } = 50;
+    public int MusicIslandVertical { get; set; }
+    public int MusicIslandEdgeSpacing { get; set; } = 8;
+    public bool MusicIslandShowArtwork { get; set; } = true;
+    public bool MusicIslandShowArtist { get; set; } = true;
+    public bool MusicIslandShowMeter { get; set; } = true;
+    public MusicIslandTimeDisplay MusicIslandTimeDisplay { get; set; } = MusicIslandTimeDisplay.Both;
+    public bool MusicIslandShowProgress { get; set; } = true;
+    public bool MusicIslandShowVolume { get; set; } = true;
+    public bool MusicIslandShowMusicButton { get; set; } = true;
+    public MusicIslandButtonSide MusicIslandButtonSide { get; set; } = MusicIslandButtonSide.Right;
 
     public static SessionOverlayPresetData Capture(AppSettings settings) => new()
     {
@@ -65,7 +82,22 @@ public sealed class SessionOverlayPresetData
         KeystrokesShowSpaceAndShift = settings.KeystrokesShowSpaceAndShift,
         KeystrokesShowCps = settings.KeystrokesShowCps,
         MusicIslandOverlay = settings.MusicIslandOverlay,
-        MusicIslandPosition = settings.MusicIslandPosition,
+        MusicIslandBorder = settings.MusicIsland.Border,
+        MusicIslandScale = settings.MusicIsland.Scale,
+        MusicIslandWidth = settings.MusicIsland.Width,
+        MusicIslandStyle = settings.MusicIsland.Style,
+        MusicIslandOpacity = settings.MusicIsland.Opacity,
+        MusicIslandHorizontal = settings.MusicIsland.Horizontal,
+        MusicIslandVertical = settings.MusicIsland.Vertical,
+        MusicIslandEdgeSpacing = settings.MusicIsland.EdgeSpacing,
+        MusicIslandShowArtwork = settings.MusicIsland.ShowArtwork,
+        MusicIslandShowArtist = settings.MusicIsland.ShowArtist,
+        MusicIslandShowMeter = settings.MusicIsland.ShowMeter,
+        MusicIslandTimeDisplay = settings.MusicIsland.TimeDisplay,
+        MusicIslandShowProgress = settings.MusicIsland.ShowProgress,
+        MusicIslandShowVolume = settings.MusicIsland.ShowVolume,
+        MusicIslandShowMusicButton = settings.MusicIsland.ShowMusicButton,
+        MusicIslandButtonSide = settings.MusicIsland.ButtonSide,
     };
 
     public SessionOverlayPresetData Copy() => JsonSerializer.Deserialize<SessionOverlayPresetData>(JsonSerializer.Serialize(this)) ?? new();
@@ -96,6 +128,24 @@ public sealed class SessionOverlayPresetData
         settings.KeystrokesShowSpaceAndShift = KeystrokesShowSpaceAndShift;
         settings.KeystrokesShowCps = KeystrokesShowCps;
         settings.MusicIslandOverlay = MusicIslandOverlay;
-        settings.MusicIslandPosition = MusicIslandPosition;
+        MusicIslandSettings musicIsland = settings.MusicIsland;
+        musicIsland.Border = MusicIslandBorder;
+        musicIsland.Scale = MusicIslandScale;
+        musicIsland.Width = MusicIslandWidth;
+        musicIsland.Style = MusicIslandStyle;
+        musicIsland.Opacity = MusicIslandOpacity;
+        musicIsland.Horizontal = MusicIslandHorizontal;
+        musicIsland.Vertical = MusicIslandVertical;
+        musicIsland.EdgeSpacing = MusicIslandEdgeSpacing;
+        musicIsland.ShowArtwork = MusicIslandShowArtwork;
+        musicIsland.ShowArtist = MusicIslandShowArtist;
+        musicIsland.ShowMeter = MusicIslandShowMeter;
+        musicIsland.TimeDisplay = MusicIslandTimeDisplay;
+        musicIsland.ShowProgress = MusicIslandShowProgress;
+        musicIsland.ShowVolume = MusicIslandShowVolume;
+        musicIsland.ShowMusicButton = MusicIslandShowMusicButton;
+        musicIsland.ButtonSide = MusicIslandButtonSide;
+        musicIsland.Normalize();
+        Voidstrap.Integrations.Overlays.MusicIslandOverlayWindow.Reconcile();
     }
 }
