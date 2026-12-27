@@ -62,7 +62,9 @@ internal static class LinuxSnapTap
             _interceptor = null;
             _router = null;
         }
-        interceptor?.Dispose();
+        // Closing every keyboard takes the kernel up to half a second, the window does not wait for it
+        if (interceptor is not null)
+            _ = Task.Run(interceptor.Dispose);
     }
 
     public static string DescribeAccess(LinuxInputAccessState access)

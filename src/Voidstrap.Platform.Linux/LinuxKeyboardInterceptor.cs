@@ -58,6 +58,8 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 	private const int EngagePollMs = 50;
 	private const int IdlePollMs = 250;
 	private const long OwnershipRetryMs = 2000;
+	private const long HandoverRetryMs = 50;
+	private const int HandoverRetries = 40;
 
 	private static readonly nuint EviocGrab = HostSystem.IsFreeBSD ? 0x20044590U : 0x40044590U;
 	private static readonly nuint EviocGetKeyState = HostSystem.IsFreeBSD ? 0x40604518U : 0x80604518U;
@@ -273,10 +275,16 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 			Log("Snap Tap could not open its lock file, continuing without it");
 			return true;
 		}
-		while (!_stopping)
+		for (int attempt = 0; !_stopping; attempt++)
 		{
 			if (flock(_lockFile, LockExclusive | LockNonBlocking) == 0)
 				return true;
+			// The one that was just switched off in this process still closes its devices
+			if (attempt < HandoverRetries)
+			{
+				WaitForWake(HandoverRetryMs);
+				continue;
+			}
 			if (!_ownershipReported)
 			{
 				_ownershipReported = true;

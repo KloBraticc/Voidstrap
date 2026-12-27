@@ -10,6 +10,7 @@ internal static partial class KeystrokeInputService
     private const int LinuxPollMilliseconds = 500;
     private const int LinuxRescanMilliseconds = 2000;
     private const int LinuxDeviceLost = 0x38;
+    private const int LinuxReadAccess = 4;
     private const int LinuxKeyW = 17;
     private const int LinuxLeftButton = 272;
     private const int XRawKeyPress = 13;
@@ -50,6 +51,9 @@ internal static partial class KeystrokeInputService
 
     [LibraryImport("libc", EntryPoint = "close", SetLastError = true)]
     private static partial int CloseLinux(int fd);
+
+    [LibraryImport("libc", EntryPoint = "access", StringMarshalling = StringMarshalling.Utf8)]
+    private static partial int AccessLinux(string path, int mode);
 
     [LibraryImport("libc", EntryPoint = "read", SetLastError = true)]
     private static unsafe partial nint ReadLinux(int fd, void* buffer, nint count);
@@ -98,18 +102,9 @@ internal static partial class KeystrokeInputService
         && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"))
         && !CanReadLinuxKeyboard();
 
-    private static bool CanReadLinuxKeyboard()
-    {
-        Dictionary<string, int> devices = new(StringComparer.Ordinal);
-        try
-        {
-            return OpenLinuxDevices(devices);
-        }
-        finally
-        {
-            CloseLinuxDevices(devices);
-        }
-    }
+    // Only asks for permission, closing a device takes the kernel around 15 ms and the settings page would wait for all of them
+    private static bool CanReadLinuxKeyboard() =>
+        ListLinuxDevices().Any(node => DescribeLinuxDevice(node).Keyboard && AccessLinux(node, LinuxReadAccess) == 0);
 
     private static void RunLinuxInput(CancellationToken session)
     {
@@ -200,23 +195,25 @@ internal static partial class KeystrokeInputService
         }
     }
 
-    private static bool OpenLinuxDevices(Dictionary<string, int> devices)
+    private static string[] ListLinuxDevices()
     {
-        const string LOG_IDENT = "KeystrokeInputService::OpenLinuxDevices";
+        const string LOG_IDENT = "KeystrokeInputService::ListLinuxDevices";
 
-        string[] nodes;
         try
         {
-            nodes = Directory.Exists(LinuxInputFolder) ? Directory.GetFiles(LinuxInputFolder, "event*") : [];
+            return Directory.Exists(LinuxInputFolder) ? Directory.GetFiles(LinuxInputFolder, "event*") : [];
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             App.Logger.WriteLine(LOG_IDENT, "The input devices could not be listed: " + ex.Message);
-            return false;
+            return [];
         }
+    }
 
+    private static bool OpenLinuxDevices(Dictionary<string, int> devices)
+    {
         bool keyboard = false;
-        foreach (string node in nodes)
+        foreach (string node in ListLinuxDevices())
         {
             (bool isKeyboard, bool isMouse) = DescribeLinuxDevice(node);
             if (!isKeyboard && !isMouse)
