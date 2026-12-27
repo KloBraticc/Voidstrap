@@ -1,8 +1,61 @@
+diff --git a/wgpu-core/src/binding_model.rs b/wgpu-core/src/binding_model.rs
+index bf74207..e1a5a68 100644
+--- a/wgpu-core/src/binding_model.rs
++++ b/wgpu-core/src/binding_model.rs
+@@ -631,6 +631,8 @@ pub struct PipelineLayout<A: HalApi> {
+     pub(crate) info: ResourceInfo<PipelineLayoutId>,
+     pub(crate) bind_group_layouts: ArrayVec<Arc<BindGroupLayout<A>>, { hal::MAX_BIND_GROUPS }>,
+     pub(crate) push_constant_ranges: ArrayVec<wgt::PushConstantRange, { SHADER_STAGE_COUNT }>,
++    /// Made up for one pipeline that was created without a layout.
++    pub(crate) derived: bool,
+ }
+ 
+ impl<A: HalApi> Drop for PipelineLayout<A> {
 diff --git a/wgpu-core/src/device/global.rs b/wgpu-core/src/device/global.rs
-index 334c370..963edaf 100644
+index 334c370..1eaff8f 100644
 --- a/wgpu-core/src/device/global.rs
 +++ b/wgpu-core/src/device/global.rs
-@@ -2095,7 +2095,7 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+@@ -35,6 +35,21 @@ use std::{
+ 
+ use super::{ImplicitPipelineIds, InvalidDevice, UserClosures};
+ 
++/// A layout that was derived for a pipeline has no owner who would let go of it. It stayed registered after its pipeline
++/// was gone, and kept the device and all of its memory around with it.
++fn unregister_derived_layout<A: HalApi>(
++    hub: &crate::hub::Hub<A>,
++    layout: &crate::binding_model::PipelineLayout<A>,
++) {
++    if !layout.derived {
++        return;
++    }
++    hub.pipeline_layouts.unregister(layout.as_info().id());
++    for group in &layout.bind_group_layouts {
++        hub.bind_group_layouts.unregister(group.as_info().id());
++    }
++}
++
+ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+     pub fn adapter_is_surface_supported<A: HalApi>(
+         &self,
+@@ -1664,6 +1679,8 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+                 .suspected_resources
+                 .pipeline_layouts
+                 .insert(layout_id, pipeline.layout.clone());
++            drop(life_lock);
++            unregister_derived_layout(hub, &pipeline.layout);
+         }
+     }
+ 
+@@ -1798,6 +1815,8 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+                 .suspected_resources
+                 .pipeline_layouts
+                 .insert(layout_id, pipeline.layout.clone());
++            drop(life_lock);
++            unregister_derived_layout(hub, &pipeline.layout);
+         }
+     }
+ 
+@@ -2095,7 +2114,7 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
      ) -> Result<bool, WaitIdleError> {
          api_log!("Device::poll");
  
@@ -11,7 +64,7 @@ index 334c370..963edaf 100644
              if let wgt::Maintain::WaitForSubmissionIndex(submission_index) = maintain {
                  if submission_index.queue_id != device_id {
                      return Err(WaitIdleError::WrongSubmissionIndex(
-@@ -2112,10 +2112,14 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+@@ -2112,10 +2131,14 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
                  .map_err(|_| DeviceError::Invalid)?;
              let fence = device.fence.read();
              let fence = fence.as_ref().unwrap();
@@ -27,7 +80,7 @@ index 334c370..963edaf 100644
  
          Ok(queue_empty)
      }
-@@ -2239,10 +2243,28 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
+@@ -2239,10 +2262,28 @@ impl<G: GlobalIdentityHandlerFactory> Global<G> {
              // need to wait for submissions or triage them. We know we were
              // just polled, so `life_tracker.free_resources` is empty.
              debug_assert!(device.lock_life().queue_empty());
@@ -110,7 +163,7 @@ index be5c202..13cb5ff 100644
          Ok(WrappedSubmissionIndex {
              queue_id,
 diff --git a/wgpu-core/src/device/resource.rs b/wgpu-core/src/device/resource.rs
-index c179c8d..9b9effa 100644
+index c179c8d..0db3bc0 100644
 --- a/wgpu-core/src/device/resource.rs
 +++ b/wgpu-core/src/device/resource.rs
 @@ -111,6 +111,9 @@ pub struct Device<A: HalApi> {
@@ -198,6 +251,24 @@ index c179c8d..9b9effa 100644
          };
  
          let mut life_tracker = self.lock_life();
+@@ -2460,6 +2482,7 @@ impl<A: HalApi> Device<A> {
+             info: ResourceInfo::new(desc.label.borrow_or_default()),
+             bind_group_layouts,
+             push_constant_ranges: desc.push_constant_ranges.iter().cloned().collect(),
++            derived: false,
+         })
+     }
+ 
+@@ -2499,7 +2522,8 @@ impl<A: HalApi> Device<A> {
+             bind_group_layouts: Cow::Borrowed(&ids.group_ids[..group_count]),
+             push_constant_ranges: Cow::Borrowed(&[]), //TODO?
+         };
+-        let layout = self.create_pipeline_layout(&layout_desc, bgl_registry)?;
++        let mut layout = self.create_pipeline_layout(&layout_desc, bgl_registry)?;
++        layout.derived = true;
+         pipeline_layout_registry.force_replace(ids.root_id, layout);
+         Ok(pipeline_layout_registry.get(ids.root_id).unwrap())
+     }
 diff --git a/wgpu-core/src/present.rs b/wgpu-core/src/present.rs
 index d7b3449..3b23dfa 100644
 --- a/wgpu-core/src/present.rs
