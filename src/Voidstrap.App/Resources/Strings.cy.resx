@@ -3142,11 +3142,11 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Y crychdonnau ar ddŵr tir</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Rhagolwg dwr</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Dechreuwch Roblox unwaith i weld rhagolwg yma</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Dyma'r union ripple gwead llwythi Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Dewiswch GIF neu hyd at 25 delwedd. Mae mannau llachar yn troi'n gopaon crychdonnau</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Delweddau animeiddio dŵr</value>
@@ -9996,8 +9996,8 @@ Galluogi RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Dewiswch ffolder prosiect Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Dewiswch luniau animeiddiad dŵr</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Mae Roblox yn cadw ei weadau ei hun am y tro, oherwydd bod Fast Flags wedi'u diffodd neu'n berthnasol i Roblox Studio yn unig.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Yn cychwyn Voidstrap</value>

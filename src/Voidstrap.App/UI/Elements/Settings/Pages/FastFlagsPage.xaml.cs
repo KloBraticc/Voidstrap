@@ -27,8 +27,6 @@ public partial class FastFlagsPage : UiPage
     private FastFlagsViewModel _viewModel = null!;
     private bool _loadingFlags;
 
-    private DispatcherTimer? _waterPreviewTimer;
-
     [GeneratedRegex("^[0-9]+$")]
     private static partial Regex _intRegex { get; }
 
@@ -47,13 +45,24 @@ public partial class FastFlagsPage : UiPage
         InitializeComponent();
         base.Loaded += LoadFlagsOnLoaded;
         base.Loaded += WarmPreviewFrames;
-        base.Loaded += StartWaterPreview;
+        base.Loaded += OpenPendingSubPage;
         base.Loaded += RestartNvidiaWarning;
         base.Unloaded += FastFlagsPage_Unloaded;
         Wpf.Ui.Controls.Breadcrumb.AddBackRequestedHandler(this, OnBreadcrumbBack);
     }
 
-    internal bool IsAdvancedTabSelected => ReferenceEquals(FlagTabs.SelectedItem, AdvancedFlagsTab);
+    internal void OpenSubPage(Type pageType)
+    {
+        SettingsSubPages.Pending = null;
+        if (pageType == typeof(AdvancedFastFlagsPage))
+            NavigationService?.Navigate(new AdvancedFastFlagsPage());
+    }
+
+    private void OpenPendingSubPage(object sender, RoutedEventArgs e)
+    {
+        if (SettingsSubPages.Pending is Type pendingSubPage && SettingsSubPages.HostOf(pendingSubPage) == typeof(FastFlagsPage))
+            OpenSubPage(pendingSubPage);
+    }
 
     private void OnBreadcrumbBack(object sender, RoutedEventArgs e)
     {
@@ -64,12 +73,7 @@ public partial class FastFlagsPage : UiPage
                 NvidiaFrame.NavigationService.GoBack();
             else
                 NvidiaFrame.Navigate(new NvidiaFastFlagsPage());
-
-            return;
         }
-
-        if (ReferenceEquals(FlagTabs.SelectedItem, AdvancedFlagsTab))
-            FlagTabs.SelectedIndex = 0;
     }
 
     private void NvidiaFrame_Navigated(object sender, NavigationEventArgs e)
@@ -92,13 +96,7 @@ public partial class FastFlagsPage : UiPage
         else
         {
             Wpf.Ui.Controls.Breadcrumb.SetRootTitle(this, null);
-
-            if (ReferenceEquals(FlagTabs.SelectedItem, AdvancedFlagsTab))
-                Voidstrap.UI.BreadcrumbHeader.SetLocalized(
-                    this,
-                    nameof(Voidstrap.Resources.Strings.Ui_FastFlags_AdvancedFFlags));
-            else
-                Voidstrap.UI.BreadcrumbHeader.Clear(this);
+            Voidstrap.UI.BreadcrumbHeader.Clear(this);
         }
 
     }
@@ -112,7 +110,6 @@ public partial class FastFlagsPage : UiPage
     private void FastFlagsPage_Unloaded(object sender, RoutedEventArgs e)
     {
         _loadingFlags = false;
-        StopWaterPreview();
         StopNvidiaWarning();
     }
 
@@ -214,30 +211,6 @@ public partial class FastFlagsPage : UiPage
         Voidstrap.Integrations.FastFlagPreview.PreviewWarmup.WarmFramesForPage();
     }
 
-    private void StartWaterPreview(object sender, RoutedEventArgs e)
-    {
-        StopWaterPreview();
-        _viewModel.RefreshWaterPreview();
-        _waterPreviewTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(80) };
-        _waterPreviewTimer.Tick += WaterPreviewTimer_Tick;
-        _waterPreviewTimer.Start();
-    }
-
-    private void StopWaterPreview()
-    {
-        if (_waterPreviewTimer is null)
-            return;
-        _waterPreviewTimer.Stop();
-        _waterPreviewTimer.Tick -= WaterPreviewTimer_Tick;
-        _waterPreviewTimer = null;
-    }
-
-    private void WaterPreviewTimer_Tick(object? sender, EventArgs e)
-    {
-        if (WaterPreviewImage.IsVisible)
-            _viewModel.AdvanceWaterPreview();
-    }
-
     private async void LoadFlagsOnLoaded(object sender, RoutedEventArgs e)
     {
         if (_loadingFlags || FFlags.Count > 0)
@@ -330,8 +303,6 @@ public partial class FastFlagsPage : UiPage
         _viewModel.OpenFlagEditorEvent += OpenFlagEditor;
         _viewModel.RequestPageReloadEvent += RequestPageReload;
         base.DataContext = _viewModel;
-        if (IsLoaded)
-            _viewModel.RefreshWaterPreview();
     }
 
     private void RequestPageReload(object? sender, EventArgs e)
@@ -426,6 +397,6 @@ public partial class FastFlagsPage : UiPage
 
     private void OpenAdvancedFlags_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        FlagTabs.SelectedItem = AdvancedFlagsTab;
+        OpenSubPage(typeof(AdvancedFastFlagsPage));
     }
 }

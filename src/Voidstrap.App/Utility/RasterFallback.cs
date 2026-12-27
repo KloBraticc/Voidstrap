@@ -74,7 +74,11 @@ internal static class RasterFallback
                 throw new InvalidDataException("The image is too large");
             return new Raster(width, height, pixels);
         }
-        throw new InvalidDataException("The native image library is unavailable, so this image cannot be read");
+        throw new InvalidDataException(
+            NativeImaging.IsAvailable
+                ? "The image is damaged and cannot be read"
+                : "The native image library is unavailable, so this image cannot be read"
+        );
     }
 
     public static byte[] Resize(byte[] pixels, int width, int height, int newWidth, int newHeight, RasterFilter filter)

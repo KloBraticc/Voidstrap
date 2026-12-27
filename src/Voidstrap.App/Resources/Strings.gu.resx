@@ -3142,11 +3142,11 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>ભૂપ્રદેશના પાણી પર લહેર</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>પાણી પૂર્વાવલોકન</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>અહીં પૂર્વાવલોકન જોવા માટે Roblox એક વાર શરૂ કરો</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>આ ચોક્કસ રિપલ ટેક્સચર Roblox લોડ્સ છે</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>એક GIF અથવા 25 સુધીની છબીઓ પસંદ કરો. તેજસ્વી ભાગો લહેરોની ટોચ બને છે</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>પાણી એનિમેશન છબીઓ</value>
@@ -9997,8 +9997,8 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo પ્રોજેક્ટ ફોલ્ડર પસંદ કરો</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>પાણી એનિમેશન ચિત્રો પસંદ કરો</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags બંધ છે અથવા ફક્ત Roblox Studio પર લાગુ થાય છે, તેથી Roblox હાલ માટે પોતાના ટેક્સચર રાખે છે.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap શરૂ થઈ રહ્યું છે</value>

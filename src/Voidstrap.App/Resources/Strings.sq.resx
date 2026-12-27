@@ -3142,11 +3142,11 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Grumbullimet në ujin e terrenit</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Pamja paraprake e ujit</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Nisni Roblox një herë për të parë një pamje paraprake këtu</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Kjo është cilësia e saktë e valëzimit që ngarkon Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Zgjidhni një GIF ose deri në 25 imazhe. Zonat e ndritshme bëhen majat e valëzimeve</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Imazhe me animacion uji</value>
@@ -9997,8 +9997,8 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Zgjidh një dosje projekti Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Zgjidh imazhet e animacionit të ujit</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox i mban teksturat e veta tani për tani, sepse Fast Flags janë të çaktivizuara ose vlejnë vetëm për Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Po nis Voidstrap</value>

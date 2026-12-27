@@ -3340,11 +3340,11 @@ Digita esattamente la frase mostrata qui sotto per accettare queste restrizioni 
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Le increspature dell'acqua del terreno</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Anteprima dell'acqua</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Avvia Roblox una volta per vedere qui un'anteprima</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Questa è esattamente la texture delle increspature caricata da Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Scegli una GIF o fino a 25 immagini. Le zone chiare diventano le creste delle increspature</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Immagini dell'animazione dell'acqua</value>
@@ -10303,8 +10303,8 @@ Attivare RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Scegli una cartella di progetto Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Scegli le immagini di animazione dell'acqua</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Per ora Roblox mantiene le proprie texture, perché le Fast Flags sono disattivate o si applicano solo a Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Avvio di Voidstrap</value>

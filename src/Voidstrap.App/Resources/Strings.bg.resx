@@ -3358,11 +3358,11 @@
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Вълничките по водата на терена</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Преглед на водата</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Стартирайте Roblox веднъж, за да видите преглед тук</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Това е точно текстурата на вълничките, която Roblox зарежда</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Изберете GIF или до 25 изображения. Светлите области стават върхове на вълничките</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Изображения за анимацията на водата</value>
@@ -10302,8 +10302,8 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Изберете папка на проект Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Изберете изображения за анимация на вода</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox засега запазва собствените си текстури, защото Fast Flags са изключени или важат само за Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Стартиране на Voidstrap</value>

@@ -3142,11 +3142,11 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>भूभागको पानीमा लहरहरू</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>पानी पूर्वावलोकन</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>यहाँ पूर्वावलोकन हेर्न Roblox एक पटक सुरु गर्नुहोस्</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>यो सटीक लहर बनावट Roblox लोड हो</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>एउटा GIF वा बढीमा 25 छविहरू छान्नुहोस्। उज्यालो भागहरू लहरका टुप्पा बन्छन्</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>पानी एनिमेसन छविहरू</value>
@@ -9997,8 +9997,8 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo परियोजना फोल्डर चयन गर्नुहोस्</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>पानी एनिमेसन छविहरू चयन गर्नुहोस्</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags बन्द भएकाले वा Roblox Studio मा मात्र लागू हुने भएकाले Roblox ले अहिलेलाई आफ्नै बनावटहरू राख्छ।</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap सुरु हुँदै</value>

@@ -3142,11 +3142,11 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>زمين جي پاڻيءَ تي لڙڪيل لڙڪ</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>پاڻي جو ڏيک</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>هتي ڏيک ڏسڻ لاءِ Roblox هڪ ڀيرو شروع ڪريو</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>هي آهي صحيح ريپل بناوت Roblox لوڊ</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>هڪ GIF يا 25 تائين تصويرون چونڊيو. روشن حصا لهرن جون چوٽيون بڻجن ٿا</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>واٽر اينيميشن تصويرون</value>
@@ -9997,8 +9997,8 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo پروجيڪٽ فولڊر چونڊيو</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>پاڻيءَ جي اينيميشن تصويرون چونڊيو</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox في الحال پنهنجون بناوتون رکي ٿو، ڇاڪاڻ ته Fast Flags بند آهن يا صرف Roblox Studio تي لاڳو ٿين ٿا.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap شروع ٿي رهيو آهي</value>

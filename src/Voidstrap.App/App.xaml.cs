@@ -1640,6 +1640,7 @@ public partial class App : Application
         ResetServerInfoInTitleOnce();
         ResetClockOverlayOnce();
         LegacyInstallArchives.RestoreAll();
+        Voidstrap.Integrations.TextureSwaps.LegacyTextureMods.CleanUp();
     }
 
     private static void FoldKeystrokesScalePreset()

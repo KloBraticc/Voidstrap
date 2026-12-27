@@ -3361,11 +3361,11 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Fale na wodzie terenu</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Podgląd wody</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Uruchom raz Roblox, aby zobaczyć tutaj podgląd</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>To dokładnie ta tekstura fal, którą wczytuje Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Wybierz GIF lub maksymalnie 25 obrazów. Jasne obszary staną się szczytami fal</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Obrazy animacji wody</value>
@@ -10303,8 +10303,8 @@ Włączyć RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Wybierz folder projektu Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Wybierz obrazy animacji wody</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox na razie używa własnych tekstur, ponieważ Fast Flagi są wyłączone lub dotyczą tylko Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Uruchamianie Voidstrap</value>

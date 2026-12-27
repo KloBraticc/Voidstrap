@@ -3142,11 +3142,11 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>በመሬት ላይ ውሃ ላይ ያሉ ሞገዶች</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>የውሃ ቅድመ እይታ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ቅድመ እይታውን እዚህ ለማየት Robloxን አንዴ ያስጀምሩ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ይህ ትክክለኛው የሞገድ ሸካራነት Roblox ጭነቶች ነው።</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF ወይም እስከ 25 ምስሎች ይምረጡ። ብሩህ ቦታዎች የሞገድ ጫፎች ይሆናሉ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>የውሃ አኒሜሽን ምስሎች</value>
@@ -9996,8 +9996,8 @@ RiShade ይንቃ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>የRojo ፕሮጀክት አቃፊ ይምረጡ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>የውሃ እንቅስቃሴ ምስሎችን ይምረጡ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ስለጠፉ ወይም ለRoblox Studio ብቻ ስለሚተገበሩ Roblox ለአሁን የራሱን ሸካራማነቶች ይጠቀማል።</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap በመጀመር ላይ</value>

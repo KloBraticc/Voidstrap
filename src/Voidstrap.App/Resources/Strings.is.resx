@@ -3142,11 +3142,11 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Gárurnar á landslagsvatni</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Forskoðun á vatni</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Ræstu Roblox einu sinni til að sjá forskoðun hér</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Þetta er nákvæmlega gára áferðin sem Roblox hleður</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Veldu GIF eða allt að 25 myndir. Björt svæði verða að toppum gáranna</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Vatnsteiknimyndir</value>
@@ -9997,8 +9997,8 @@ Virkja RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Veldu Rojo verkefnamöppu</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Veldu hreyfimyndir fyrir vatn</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox heldur sinni eigin áferð í bili, því slökkt er á Fast Flags eða þau eiga aðeins við Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ræsi Voidstrap</value>

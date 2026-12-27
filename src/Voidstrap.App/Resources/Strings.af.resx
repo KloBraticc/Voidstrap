@@ -3142,11 +3142,11 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Die rimpelings op terreinwater</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Watervoorskou</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Begin Roblox een keer om 'n voorskou hier te sien</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Dit is die presiese rimpeltekstuur wat Roblox laai</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Kies 'n GIF of tot 25 beelde. Helder dele word die kruine van die rimpels</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Water animasie beelde</value>
@@ -9996,8 +9996,8 @@ Aktiveer RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Kies n Rojo projekgids</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Kies wateranimasiebeelde</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox hou vir eers sy eie teksture, want Fast Flags is afgeskakel of geld net vir Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Begin Voidstrap</value>

@@ -12,6 +12,7 @@ internal static class SettingsSubPages
         typeof(AdvancedGeneralPage),
         typeof(AdvancedMatchmakerPage),
         typeof(DeploymentControllerPage),
+        typeof(AdvancedFastFlagsPage),
     ];
 
     internal static Type? Pending;
@@ -26,6 +27,8 @@ internal static class SettingsSubPages
             || pageType == typeof(DeploymentControllerPage)
         )
             return typeof(BehaviourPage);
+        if (pageType == typeof(AdvancedFastFlagsPage))
+            return typeof(FastFlagsPage);
         return null;
     }
 
@@ -50,6 +53,8 @@ internal static class SettingsSubPages
             return Strings.Ui_Bootstrapper_AdvancedGeneral;
         if (pageType == typeof(AdvancedMatchmakerPage))
             return Strings.Ui_Bootstrapper_AdvancedMatchmakerOptions;
+        if (pageType == typeof(AdvancedFastFlagsPage))
+            return Strings.Ui_FastFlags_AdvancedFFlags;
         return Strings.Ui_Controller_Tab;
     }
 }

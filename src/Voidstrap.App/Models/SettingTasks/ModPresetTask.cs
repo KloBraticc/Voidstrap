@@ -71,14 +71,14 @@ public class ModPresetTask : BoolBaseTask
         {
             return;
         }
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             ExecuteCore();
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 

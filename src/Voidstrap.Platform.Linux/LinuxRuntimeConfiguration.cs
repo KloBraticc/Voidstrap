@@ -29,6 +29,8 @@ public sealed record LinuxRuntimeConfigurationPaths(
 	string NativeVinegarVersionsDirectory,
 	string FlatpakVinegarVersionsDirectory)
 {
+	public IReadOnlyList<string> VinegarVersionsDirectories => [NativeVinegarVersionsDirectory, FlatpakVinegarVersionsDirectory];
+
 	public string SoberFlagManifestFile => GetFlagManifestFile(SoberAssetManifestFile);
 
 	public string NativeVinegarFlagManifestFile => GetFlagManifestFile(NativeVinegarAssetManifestFile);
@@ -313,7 +315,8 @@ public sealed partial class LinuxRuntimeConfiguration
 				assetIndex: assetIndex,
 				includeSourceDirectory: options.ApplyModifications,
 				additionalSources: options.ApplyModifications ? options.AdditionalModSources : null,
-				recoverableAssetHashes: options.RecoverableAssetHashes).ConfigureAwait(false);
+				recoverableAssetHashes: options.RecoverableAssetHashes,
+				baseSources: await FindBaseSourcesAsync(options.FindBaseSources, cancellationToken).ConfigureAwait(false)).ConfigureAwait(false);
 		}
 		finally
 		{
@@ -365,7 +368,8 @@ public sealed partial class LinuxRuntimeConfiguration
 			if (!sourceResult.Succeeded || sourceResult.Value is null)
 				return OperationResult.Fail(sourceResult.Failure!.Code, sourceResult.Failure.Message, sourceResult.Failure.State);
 
-			OperationResult<List<SourceAsset>> mergedResult = MergeAdditionalSources(
+			OperationResult<List<SourceAsset>> mergedResult = MergeSources(
+				await FindBaseSourcesAsync(options.FindBaseSources, cancellationToken).ConfigureAwait(false),
 				sourceResult.Value,
 				options.ApplyModifications ? options.AdditionalModSources : null,
 				exclude);
@@ -665,7 +669,8 @@ public sealed partial class LinuxRuntimeConfiguration
 				cancellationToken,
 				versionsDirectory,
 				includeSourceDirectory: options.ApplyModifications,
-				additionalSources: options.ApplyModifications ? options.AdditionalModSources : null).ConfigureAwait(false);
+				additionalSources: options.ApplyModifications ? options.AdditionalModSources : null,
+				baseSources: await FindBaseSourcesAsync(options.FindBaseSources, cancellationToken).ConfigureAwait(false)).ConfigureAwait(false);
 		}
 		finally
 		{
@@ -1351,7 +1356,8 @@ public sealed partial class LinuxRuntimeConfiguration
 		SoberApkAssetIndex? assetIndex = null,
 		bool includeSourceDirectory = true,
 		IReadOnlyList<LinuxModSource>? additionalSources = null,
-		IReadOnlyDictionary<string, IReadOnlyList<string>>? recoverableAssetHashes = null)
+		IReadOnlyDictionary<string, IReadOnlyList<string>>? recoverableAssetHashes = null,
+		IReadOnlyList<LinuxModSource>? baseSources = null)
 	{
 		List<StagedAsset> staged = [];
 		SkippedAssets = [];
@@ -1415,7 +1421,7 @@ public sealed partial class LinuxRuntimeConfiguration
 				: OperationResult<List<SourceAsset>>.Success([]);
 			if (!sourceResult.Succeeded || sourceResult.Value is null)
 				return OperationResult.Fail(sourceResult.Failure!.Code, sourceResult.Failure.Message, sourceResult.Failure.State);
-			OperationResult<List<SourceAsset>> mergedResult = MergeAdditionalSources(sourceResult.Value, additionalSources, exclude);
+			OperationResult<List<SourceAsset>> mergedResult = MergeSources(baseSources, sourceResult.Value, additionalSources, exclude);
 			if (!mergedResult.Succeeded || mergedResult.Value is null)
 				return OperationResult.Fail(mergedResult.Failure!.Code, mergedResult.Failure.Message, mergedResult.Failure.State);
 			List<SourceAsset> sourceAssets = mergedResult.Value;
@@ -1566,7 +1572,7 @@ public sealed partial class LinuxRuntimeConfiguration
 	}
 
 
-	private const string VinegarBackupSuffix = ".voidstrap-original";
+	public const string VinegarBackupSuffix = ".voidstrap-original";
 
 	private static async Task<OperationResult> SynchronizeVinegarDeploymentsAsync(
 		string versionsDirectory,
@@ -1848,6 +1854,27 @@ public sealed partial class LinuxRuntimeConfiguration
 		List<SourceAsset> result = [.. newest.Values];
 		result.Sort(static (left, right) => StringComparer.Ordinal.Compare(left.RelativePath, right.RelativePath));
 		return result;
+	}
+
+	private static async Task<IReadOnlyList<LinuxModSource>> FindBaseSourcesAsync(
+		Func<CancellationToken, Task<IReadOnlyList<LinuxModSource>>>? find,
+		CancellationToken cancellationToken) =>
+		find is null ? [] : await find(cancellationToken).ConfigureAwait(false);
+
+	// The mods folder wins over the base sources, and the additional sources win over both
+	private static OperationResult<List<SourceAsset>> MergeSources(
+		IReadOnlyList<LinuxModSource>? baseSources,
+		List<SourceAsset> assets,
+		IReadOnlyList<LinuxModSource>? additionalSources,
+		Func<string, bool> exclude)
+	{
+		OperationResult<List<SourceAsset>> baseResult = MergeAdditionalSources([], baseSources, exclude);
+		if (!baseResult.Succeeded || baseResult.Value is null)
+			return baseResult;
+
+		HashSet<string> taken = new(assets.Select(static asset => asset.RelativePath), StringComparer.OrdinalIgnoreCase);
+		List<SourceAsset> merged = [.. assets, .. baseResult.Value.Where(asset => taken.Add(asset.RelativePath))];
+		return MergeAdditionalSources(merged, additionalSources, exclude);
 	}
 
 	private static OperationResult<List<SourceAsset>> MergeAdditionalSources(

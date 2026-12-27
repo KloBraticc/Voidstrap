@@ -3142,11 +3142,11 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>நிலப்பரப்பு நீரில் அலைகள்</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>நீர் முன்னோட்டம்</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>இங்கே முன்னோட்டத்தைப் பார்க்க Roblox-ஐ ஒருமுறை தொடங்கவும்</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>இது துல்லியமான சிற்றலை அமைப்பு Roblox ஏற்றங்கள்</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ஒரு GIF அல்லது 25 படங்கள் வரை தேர்ந்தெடுக்கவும். பிரகாசமான பகுதிகள் சிற்றலைகளின் உச்சிகளாக மாறும்</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>நீர் அனிமேஷன் படங்கள்</value>
@@ -9996,8 +9996,8 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo திட்டக் கோப்பகத்தைத் தேர்ந்தெடுக்கவும்</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>நீர் அனிமேஷன் படங்களைத் தேர்ந்தெடுக்கவும்</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags அணைக்கப்பட்டுள்ளதால் அல்லது Roblox Studio-க்கு மட்டும் பொருந்துவதால், Roblox இப்போதைக்கு அதன் சொந்த அமைப்புகளை வைத்திருக்கிறது.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ஐத் தொடங்குகிறது</value>

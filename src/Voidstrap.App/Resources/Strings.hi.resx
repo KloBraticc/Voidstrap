@@ -3142,11 +3142,11 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>इलाके के पानी पर लहरें</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>जल पूर्वावलोकन</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>यहाँ पूर्वावलोकन देखने के लिए Roblox एक बार शुरू करें</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>यह सटीक तरंग बनावट Roblox लोड है</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>एक GIF या अधिकतम 25 छवियाँ चुनें। चमकीले हिस्से तरंगों के शिखर बन जाते हैं</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>जल एनीमेशन छवियाँ</value>
@@ -9997,8 +9997,8 @@ RiShade चालू करें?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo प्रोजेक्ट फ़ोल्डर चुनें</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>पानी एनिमेशन छवियाँ चुनें</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags बंद हैं या केवल Roblox Studio पर लागू होते हैं, इसलिए Roblox फ़िलहाल अपने ही टेक्सचर रखता है।</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap शुरू हो रहा है</value>

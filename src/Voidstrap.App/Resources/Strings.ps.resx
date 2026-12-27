@@ -3142,11 +3142,11 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>د ځمکې په اوبو کې څپې</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>د اوبو مخکتنه</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>دلته د مخکتنې لیدلو لپاره Roblox یو ځل پیل کړئ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>دا دقیق ریپل جوړښت Roblox بار دی</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>یو GIF یا تر ۲۵ پورې انځورونه وټاکئ. روښانه برخې د څپو څوکې کیږي</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>د اوبو انیمیشن انځورونه</value>
@@ -9997,8 +9997,8 @@ RiShade فعال شي؟</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>د Rojo پروژې پوښۍ وټاکئ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>د اوبو انیمیشن انځورونه وټاکئ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox اوس مهال خپل جوړښتونه ساتي، ځکه چې Fast Flags بند دي یا یوازې په Roblox Studio پلي کیږي.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap پیل کیږي</value>

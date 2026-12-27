@@ -3352,11 +3352,11 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Maastoveden väreily</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Veden esikatselu</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Käynnistä Roblox kerran, niin näet esikatselun tässä</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Tämä on täsmälleen Robloxin lataama väreilytekstuuri</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Valitse GIF tai enintään 25 kuvaa. Vaaleista alueista tulee väreilyn harjoja</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Vesianimaation kuvat</value>
@@ -10302,8 +10302,8 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Valitse Rojo-projektin kansio</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Valitse veden animaatiokuvat</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox käyttää toistaiseksi omia tekstuurejaan, koska Fast Flagit ovat pois päältä tai koskevat vain Roblox Studiota.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Käynnistetään Voidstrap</value>

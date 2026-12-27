@@ -3142,11 +3142,11 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Lurraren ur gaineko uhinak</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Uraren aurrebista</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Abiarazi Roblox behin hemen aurrebista ikusteko</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Hau da Roblox-ren karga zehatza</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Aukeratu GIF bat edo 25 irudi gehienez. Eremu argiak uhinen gailur bihurtzen dira</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Uraren animazio irudiak</value>
@@ -9996,8 +9996,8 @@ RiShade gaitu?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Aukeratu Rojo proiektuaren karpeta</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Aukeratu ur animazioko irudiak</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Robloxek bere ehundurak mantentzen ditu oraingoz, Fast Flags desaktibatuta daudelako edo Roblox Studiori bakarrik aplikatzen zaizkiolako.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap abiarazten</value>

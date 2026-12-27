@@ -1,0 +1,15 @@
+<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.AdvancedFastFlagsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Title="AdvancedFastFlagsPage" ui:Breadcrumb.Header="{resources:Loc Ui_FastFlags_AdvancedFFlags}" Scrollable="True">
+  <StackPanel Margin="0,0,14,14">
+    <ui:InfoBar Padding="8" IsClosable="False" IsOpen="True" Severity="Informational" Message="{resources:Loc Ui_FastFlags_TheseOptionsOnlySwapSomeOf}" />
+    <ui:InfoBar x:Name="PausedNotice" Margin="0,8,0,0" Padding="8" IsClosable="False" IsOpen="True" Severity="Warning" Message="{resources:Loc Ui_FastFlags_TexturesPaused}" />
+    <StackPanel x:Name="Cards" />
+    <Grid Margin="0,16,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock VerticalAlignment="Center" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Menu_SettingsSaved_Message}" />
+      <ui:Button Grid.Column="1" Margin="16,0,0,0" Icon="ArrowReset24" Content="{resources:Loc Ui_Keybindings_ResetAll}" Click="ResetAll_Click" />
+    </Grid>
+  </StackPanel>
+</ui:UiPage>

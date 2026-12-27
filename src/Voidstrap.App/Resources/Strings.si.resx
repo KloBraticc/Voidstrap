@@ -3142,11 +3142,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>භූමි ජලය මත රැළි</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ජල පෙරදසුන</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>මෙහි පෙරදසුනක් බැලීමට Roblox එක් වරක් ආරම්භ කරන්න</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>මෙය Roblox හි නිශ්චිත රැළි වයනයයි</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF එකක් හෝ පින්තූර 25ක් දක්වා තෝරන්න. දීප්තිමත් ප්‍රදේශ රැළිවල මුදුන් බවට පත් වේ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>ජල සජීවිකරණ පින්තූර</value>
@@ -9997,8 +9997,8 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo ව්‍යාපෘති ෆෝල්ඩරයක් තෝරන්න</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ජල සජීවීකරණ රූප තෝරන්න</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags අක්‍රිය කර ඇති නිසා හෝ Roblox Studio සඳහා පමණක් අදාළ වන නිසා Roblox දැනට එහිම වයනය තබා ගනී.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ආරම්භ වෙමින්</value>

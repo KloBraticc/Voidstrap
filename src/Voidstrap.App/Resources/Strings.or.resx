@@ -3142,11 +3142,11 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>ଭୂତଳ ଜଳ ଉପରେ ଦୋହଲିଯାଏ |</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ଜଳ ପୂର୍ବାବଲୋକନ |</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ଏଠାରେ ପୂର୍ବାବଲୋକନ ଦେଖିବା ପାଇଁ Roblox ଥରେ ଆରମ୍ଭ କରନ୍ତୁ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ଏହା ହେଉଛି ପ୍ରକୃତ ରିପଲ୍ ଟେକ୍ସଚର୍ Roblox ଲୋଡ୍ |</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ଗୋଟିଏ GIF କିମ୍ବା ସର୍ବାଧିକ 25ଟି ଛବି ବାଛନ୍ତୁ। ଉଜ୍ଜ୍ୱଳ ଅଂଶଗୁଡ଼ିକ ଢେଉର ଶିଖର ହୋଇଯାଏ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>ଜଳ ଆନିମେସନ୍ ପ୍ରତିଛବି |</value>
@@ -9997,8 +9997,8 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>ଏକ Rojo ପ୍ରୋଜେକ୍ଟ ଫୋଲଡର ବାଛନ୍ତୁ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ୱାଟର ଆନିମେସନ ଚିତ୍ର ବାଛନ୍ତୁ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ବନ୍ଦ ଅଛି କିମ୍ବା କେବଳ Roblox Studio ପାଇଁ ଲାଗୁ ହୁଏ, ତେଣୁ Roblox ବର୍ତ୍ତମାନ ପାଇଁ ନିଜର ଟେକ୍ସଚର୍ ରଖୁଛି।</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ଆରମ୍ଭ ହେଉଛି</value>

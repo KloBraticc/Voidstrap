@@ -3334,11 +3334,11 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Riak pada air rupa bumi</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Pratonton air</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Mulakan Roblox sekali untuk melihat pratonton di sini</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ini ialah tekstur riak yang sama dimuatkan oleh Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Pilih GIF atau sehingga 25 imej. Kawasan cerah menjadi puncak riak</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Imej animasi air</value>
@@ -10303,8 +10303,8 @@ Dayakan RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Pilih folder projek Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Pilih imej animasi air</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox mengekalkan teksturnya sendiri buat masa ini, kerana Fast Flags dimatikan atau hanya digunakan untuk Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Memulakan Voidstrap</value>

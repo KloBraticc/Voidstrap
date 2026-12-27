@@ -1976,8 +1976,8 @@ public static class LaunchHandler
                     Voidstrap.Platform.Linux.LinuxRuntimeConfiguration.CreateDefault(Paths.Mods, host.Processes);
                 Voidstrap.Platform.OperationResult prepared = await configuration.PrepareAsync(
                     installation,
-                    Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, bootstrapper.PreparedLinuxControllerTextures),
-                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop),
+                    Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, bootstrapper.PreparedLinuxControllerTextures, bootstrapper.FindLinuxTextureSwapsAsync),
+                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop, bootstrapper.FindLinuxTextureSwapsAsync),
                     cancellation
                 );
                 if (!prepared.Succeeded)

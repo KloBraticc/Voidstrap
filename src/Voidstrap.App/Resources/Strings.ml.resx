@@ -3142,11 +3142,11 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>ഭൂപ്രദേശത്തെ വെള്ളത്തിൽ അലകൾ</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ജല പ്രിവ്യൂ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ഇവിടെ പ്രിവ്യൂ കാണാൻ Roblox ഒരു തവണ ആരംഭിക്കുക</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ഇതാണ് കൃത്യമായ റിപ്പിൾ ടെക്സ്ചർ Roblox ലോഡുകൾ</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ഒരു GIF അല്ലെങ്കിൽ 25 ചിത്രങ്ങൾ വരെ തിരഞ്ഞെടുക്കുക. തെളിച്ചമുള്ള ഭാഗങ്ങൾ അലകളുടെ മുകൾഭാഗങ്ങളാകുന്നു</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>വാട്ടർ ആനിമേഷൻ ചിത്രങ്ങൾ</value>
@@ -9997,8 +9997,8 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo പ്രോജക്റ്റ് ഫോൾഡർ തിരഞ്ഞെടുക്കുക</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>വാട്ടർ ആനിമേഷൻ ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ഓഫാക്കിയതിനാലോ Roblox Studio-യ്ക്ക് മാത്രം ബാധകമായതിനാലോ Roblox തൽക്കാലം സ്വന്തം ടെക്സ്ചറുകൾ നിലനിർത്തുന്നു.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ആരംഭിക്കുന്നു</value>

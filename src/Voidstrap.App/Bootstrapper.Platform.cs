@@ -26,6 +26,7 @@ using Voidstrap.AppData;
 using Voidstrap.Core;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.AssetProxy;
+using Voidstrap.Integrations.TextureSwaps;
 using Voidstrap.Platform;
 
 namespace Voidstrap;
@@ -147,7 +148,6 @@ public partial class Bootstrapper
             App.Logger.WriteLine(logIdent, "The Sober Roblox files could not be unpacked for mods: " + ex.Message);
         }
 
-        FileModManager.ApplyFromSettings(client?.ClientDirectory, client?.VersionGuid);
         if (!IsStudioLaunch)
             SkyboxCachePatch.Update(SkyboxMod.IsSkyReplaced());
         if (client is not { } tree)
@@ -183,14 +183,6 @@ public partial class Bootstrapper
         }
     }
 
-    internal static string? MacVersionGuid(string robloxVersion)
-    {
-        if (string.IsNullOrWhiteSpace(robloxVersion))
-            return null;
-        byte[] hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes("macos:" + robloxVersion.Trim()));
-        return "version-" + Convert.ToHexStringLower(hash, 0, 8);
-    }
-
     internal async Task PrepareMacLaunchAsync(string bundlePath, string robloxVersion, CancellationToken cancellationToken)
     {
         const string logIdent = "Bootstrapper::PrepareMacLaunch";
@@ -209,9 +201,14 @@ public partial class Bootstrapper
             App.Logger.WriteLine(logIdent, "Custom font failed: " + ex.Message);
         }
 
+        IReadOnlyDictionary<string, string> textureSwaps = await PrepareTextureSwapsAsync(
+            () => Task.FromResult<RobloxFiles?>(RobloxFiles.FromMacBundle(bundlePath)),
+            cancellationToken
+        );
+
         if (!ModsAllowedForThisLaunch())
         {
-            MacModSync.Apply(resources, new Dictionary<string, string>());
+            MacModSync.Apply(resources, textureSwaps);
             SkyboxCachePatch.Update(false);
             App.Logger.WriteLine(
                 logIdent,
@@ -231,7 +228,6 @@ public partial class Bootstrapper
             App.Logger.WriteLine(logIdent, "Cursors could not be applied: " + ex.Message);
         }
 
-        FileModManager.ApplyFromSettings(resources, MacVersionGuid(robloxVersion));
         if (!IsStudioLaunch)
             SkyboxCachePatch.Update(SkyboxMod.IsSkyReplaced());
         try
@@ -261,7 +257,7 @@ public partial class Bootstrapper
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        MacModSync.Apply(resources, MacModSync.Collect(!IsStudioLaunch, preparedTextures));
+        MacModSync.Apply(resources, MacModSync.Collect(!IsStudioLaunch, preparedTextures, textureSwaps));
     }
 
     private static readonly string[] CanonicalModRoots = ["content", "ExtraContent", "PlatformContent"];
@@ -273,14 +269,14 @@ public partial class Bootstrapper
             return;
         }
 
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             RepairModRootCaseCore();
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 
@@ -343,14 +339,14 @@ public partial class Bootstrapper
             return;
         }
 
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             RepairFlattenedModNamesCore();
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 
@@ -392,7 +388,7 @@ public partial class Bootstrapper
             ? Path.Combine(Paths.Cache, "MocktailClient")
             : Path.Combine(Paths.Cache, "SoberClient");
 
-    private static SoberApkAssetIndexProvider CreateLinuxAssetIndexProvider()
+    internal static SoberApkAssetIndexProvider CreateLinuxAssetIndexProvider()
     {
         if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
         {

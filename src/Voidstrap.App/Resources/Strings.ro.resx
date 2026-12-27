@@ -3346,11 +3346,11 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Valurile de pe apa terenului</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Previzualizare apă</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Porniți Roblox o dată pentru a vedea aici o previzualizare</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Aceasta este exact textura de valuri pe care o încarcă Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Alegeți un GIF sau până la 25 de imagini. Zonele luminoase devin vârfurile valurilor</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Imagini pentru animația apei</value>
@@ -10303,8 +10303,8 @@ Activezi RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Alege un folder de proiect Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Alege imaginile pentru animația apei</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox își păstrează deocamdată propriile texturi, deoarece Fast Flag-urile sunt dezactivate sau se aplică doar pentru Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Se pornește Voidstrap</value>

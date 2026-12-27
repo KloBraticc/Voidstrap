@@ -121,6 +121,44 @@ public sealed class SoberApkAssetIndex
 			: OperationResult<string>.Success(remapped);
 	}
 
+	// The files directly inside a folder. They keep the name of the folder that was asked for, also where the package has another one
+	public IReadOnlyList<string> List(string logicalDirectory)
+	{
+		string prefix = CanonicalizeAdditivePath(logicalDirectory + "/_")[..^1];
+		return
+		[
+			.. _canonicalPaths.Values
+				.Where(path => path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && path.IndexOf('/', prefix.Length) < 0)
+				.Order(StringComparer.Ordinal)
+				.Select(path => logicalDirectory + "/" + path[prefix.Length..])
+		];
+	}
+
+	// Reads files straight out of the package, those it doesn't have are left out
+	public async Task<Dictionary<string, byte[]>> ReadAsync(IReadOnlyCollection<string> logicalPaths, CancellationToken cancellationToken = default)
+	{
+		Dictionary<string, byte[]> files = new(StringComparer.Ordinal);
+		using ZipArchive? archive = File.Exists(PackageFile) ? ZipFile.OpenRead(PackageFile) : null;
+		foreach (string logicalPath in logicalPaths)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			if (!_canonicalPaths.TryGetValue(CanonicalizeAdditivePath(logicalPath), out string? path))
+				continue;
+			if (archive is null)
+			{
+				files[logicalPath] = await File.ReadAllBytesAsync(Path.Combine(PackageFile, path), cancellationToken).ConfigureAwait(false);
+				continue;
+			}
+			if (archive.GetEntry("assets/" + path) is not { } entry)
+				continue;
+			await using Stream input = entry.Open();
+			using MemoryStream content = new(checked((int)entry.Length));
+			await input.CopyToAsync(content, cancellationToken).ConfigureAwait(false);
+			files[logicalPath] = content.ToArray();
+		}
+		return files;
+	}
+
 	public string CanonicalizeAdditivePath(string logicalPath)
 	{
 		OperationResult<string> normalized = Normalize(logicalPath);
@@ -484,11 +522,19 @@ public sealed class SoberApkAssetIndexProvider
 		}
 	}
 
+	private static (string Path, long Length, DateTime Written, string Digest)? _lastDigest;
+
+	// The package has more than 100 MB and is asked for several times in one launch, so its digest is kept until the file changes
 	private static async Task<string> ComputeFileDigestAsync(string filePath, CancellationToken cancellationToken)
 	{
+		FileInfo file = new(filePath);
+		if (_lastDigest is { } last && last.Path == file.FullName && last.Length == file.Length && last.Written == file.LastWriteTimeUtc)
+			return last.Digest;
+
 		await using FileStream stream = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read, 131072, FileOptions.Asynchronous | FileOptions.SequentialScan);
-		byte[] digest = await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false);
-		return Convert.ToHexString(digest);
+		string digest = Convert.ToHexString(await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false));
+		_lastDigest = (file.FullName, file.Length, file.LastWriteTimeUtc, digest);
+		return digest;
 	}
 
 	private static string ComputeDirectoryDigest(string directoryPath)

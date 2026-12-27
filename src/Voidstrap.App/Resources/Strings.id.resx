@@ -3325,11 +3325,11 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Riak pada air medan</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Pratinjau air</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Jalankan Roblox sekali untuk melihat pratinjau di sini</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ini persis tekstur riak yang dimuat Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Pilih GIF atau hingga 25 gambar. Area terang menjadi puncak riak</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Gambar animasi air</value>
@@ -10303,8 +10303,8 @@ Aktifkan RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Pilih folder proyek Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Pilih gambar animasi air</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox memakai teksturnya sendiri untuk saat ini, karena Fast Flags dimatikan atau hanya berlaku untuk Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Memulai Voidstrap</value>

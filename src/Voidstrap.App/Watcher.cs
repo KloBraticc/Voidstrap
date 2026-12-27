@@ -994,7 +994,7 @@ public partial class Watcher : IDisposable
         MessageBoxResult answer = Frontend.ShowMessageBox(
             "Roblox crashed while loading your mods, so Voidstrap turned these off:\n\n"
                 + list
-                + "\n\nYou can turn them back on in My Mods. Launch Roblox again now?",
+                + "\n\nYou can turn them back on in the settings. Launch Roblox again now?",
             MessageBoxImage.Warning,
             MessageBoxButton.YesNo,
             MessageBoxResult.Yes

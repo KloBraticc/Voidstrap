@@ -3358,11 +3358,11 @@
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>地形水面的漣漪</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>水預覽</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>啟動一次 Roblox 後即可在此查看預覽</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>這正是 Roblox 載入的漣漪材質</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>選擇一個 GIF 或最多 25 張圖片。明亮的區域會成為漣漪的波峰</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>水動畫圖片</value>
@@ -10304,8 +10304,8 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>選擇 Rojo 專案資料夾</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>選擇水面動畫圖片</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>由於 Fast Flags 已關閉或僅套用於 Roblox Studio，Roblox 目前使用自己的材質。</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>正在啟動 Voidstrap</value>

@@ -3142,11 +3142,11 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>భూభాగం నీటిపై అలలు</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>నీటి ప్రివ్యూ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ఇక్కడ ప్రివ్యూ చూడటానికి Roblox ను ఒకసారి ప్రారంభించండి</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ఇది ఖచ్చితమైన అలల ఆకృతి Roblox లోడ్లు</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ఒక GIF లేదా 25 చిత్రాల వరకు ఎంచుకోండి. ప్రకాశవంతమైన భాగాలు అలల శిఖరాలుగా మారతాయి</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>నీటి యానిమేషన్ చిత్రాలు</value>
@@ -9996,8 +9996,8 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo ప్రాజెక్ట్ ఫోల్డర్‌ను ఎంచుకోండి</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>నీటి యానిమేషన్ చిత్రాలను ఎంచుకోండి</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ఆఫ్ చేయబడినందున లేదా Roblox Studio కు మాత్రమే వర్తిస్తున్నందున Roblox ప్రస్తుతానికి దాని సొంత అల్లికలను ఉంచుతుంది.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ను ప్రారంభిస్తోంది</value>

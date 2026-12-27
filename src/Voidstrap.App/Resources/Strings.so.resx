@@ -3142,11 +3142,11 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Dooxooyinka biyaha dhulka</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Muuqaalka biyaha</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Hal mar bilow Roblox si aad halkan ugu aragto horudhac</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Tani waa culeyska texture Roblox ee saxda ah</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Dooro GIF ama ilaa 25 sawir. Meelaha iftiimaya waxay noqdaan figta hirarka</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Sawirada animation biyaha</value>
@@ -9993,8 +9993,8 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Dooro galka mashruuca Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Dooro sawirada animation-ka biyaha</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox hadda waxay haysanaysaa textures-keeda, sababtoo ah Fast Flags way dansan yihiin ama waxay khuseeyaan Roblox Studio oo keliya.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ayaa bilaabanayaa</value>

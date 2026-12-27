@@ -3142,11 +3142,11 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Lained maastikuveel</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Vee eelvaade</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Käivitage Roblox üks kord, et näha siin eelvaadet</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>See on täpselt Roblox-i laineline tekstuur</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Valige GIF või kuni 25 pilti. Heledatest aladest saavad lainetuse harjad</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Veeanimatsiooni pildid</value>
@@ -9996,8 +9996,8 @@ Kas lubada RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Vali Rojo projekti kaust</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Vali veeanimatsiooni pildid</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox kasutab praegu oma tekstuure, sest Fast Flags on välja lülitatud või kehtib ainult Roblox Studio kohta.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrapi käivitamine</value>

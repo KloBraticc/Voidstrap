@@ -3142,11 +3142,11 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>រលកនៅលើផ្ទៃទឹក</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ការមើលជាមុនទឹក។</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ចាប់ផ្ដើម Roblox ម្ដង ដើម្បីមើលការមើលជាមុននៅទីនេះ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>នេះគឺជាបន្ទុកវាយនភាព Roblox ពិតប្រាកដ</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ជ្រើសរើស GIF មួយ ឬរូបភាពរហូតដល់ 25។ តំបន់ភ្លឺក្លាយជាកំពូលរលក</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>រូបភាពចលនាទឹក។</value>
@@ -9997,8 +9997,8 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>ជ្រើសរើសថតគម្រោង Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ជ្រើសរើសរូបភាពចលនាទឹក</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>ឥឡូវនេះ Roblox រក្សាវាយនភាពរបស់ខ្លួន ព្រោះ Fast Flags ត្រូវបានបិទ ឬអនុវត្តតែលើ Roblox Studio ប៉ុណ្ណោះ។</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>កំពុងចាប់ផ្ដើម Voidstrap</value>

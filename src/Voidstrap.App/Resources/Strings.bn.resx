@@ -3142,11 +3142,11 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>ভূখণ্ডের জলে ঢেউ</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>জল পূর্বরূপ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>এখানে পূর্বরূপ দেখতে একবার Roblox চালু করুন</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>এটি সঠিক রিপল টেক্সচার Roblox লোড</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>একটি GIF বা সর্বোচ্চ ২৫টি ছবি বেছে নিন। উজ্জ্বল অংশগুলো ঢেউয়ের চূড়া হয়ে যায়</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>জল অ্যানিমেশন ইমেজ</value>
@@ -9996,8 +9996,8 @@ RiShade চালু করবেন?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo প্রকল্প ফোল্ডার বেছে নিন</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>জলের অ্যানিমেশন ছবি বেছে নিন</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags বন্ধ আছে বা শুধু Roblox Studio-তে প্রযোজ্য, তাই Roblox আপাতত নিজের টেক্সচার ব্যবহার করছে।</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap চালু হচ্ছে</value>

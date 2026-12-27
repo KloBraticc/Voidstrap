@@ -3142,11 +3142,11 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ny rivotry ny rano amin'ny tany</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Fijerena rano</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Alefaso indray mandeha ny Roblox mba hahitana topi-maso eto</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Izany no tena marina ripple textures Roblox entana</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Misafidiana GIF na sary hatramin'ny 25. Lasa tampon'ny onjan-drano ny faritra mazava</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Sary animation rano</value>
@@ -9991,8 +9991,8 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Safidio ny lahatahiry tetikasa Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Safidio ny sarim pihetseham bototra</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Mitazona ny endriny manokana aloha i Roblox, satria maty ny Fast Flags na mihatra amin'ny Roblox Studio ihany.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Manomboka Voidstrap</value>

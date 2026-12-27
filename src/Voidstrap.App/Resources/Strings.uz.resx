@@ -3142,11 +3142,11 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Er yuzidagi suv to'lqinlari</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Suvni oldindan ko'rish</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Bu yerda oldindan ko'rish uchun Roblox-ni bir marta ishga tushiring</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Bu aynan Roblox to'lqinli to'qimalarni yuklaydi</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF yoki 25 tagacha rasm tanlang. Yorug' joylar to'lqinlarning cho'qqisiga aylanadi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Suv animatsiya rasmlar</value>
@@ -9998,8 +9998,8 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo loyiha jildini tanlang</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Suv animatsiyasi rasmlarini tanlang</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags o'chirilgani yoki faqat Roblox Studio uchun qo'llanilgani sababli Roblox hozircha o'z teksturalarini saqlaydi.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ishga tushirilmoqda</value>

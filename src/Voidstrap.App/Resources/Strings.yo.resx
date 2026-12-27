@@ -3142,11 +3142,11 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Awọn ripples lori ilẹ omi</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Awotẹlẹ omi</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Bẹrẹ Roblox lẹ́ẹ̀kan láti rí àwòtẹ́lẹ̀ níbí</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Eleyi jẹ gangan ripple sojurigindin Roblox èyà</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Yan GIF tàbí àwòrán tó tó 25. Àwọn ibi tó mọ́lẹ̀ máa ń di òkè ìgbì omi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Omi iwara images</value>
@@ -9992,8 +9992,8 @@ Apeere:
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Yan fáìlì iṣẹ́ Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Yan àwọn àwòrán ìṣe omi</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox ń lo awoara tirẹ̀ fún ìsinsìnyí, nítorí pé a ti pa Fast Flags tàbí pé wọ́n kan Roblox Studio nìkan.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ń bẹ̀rẹ̀ Voidstrap</value>

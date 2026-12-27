@@ -3142,11 +3142,11 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Krusningerne på terrænvand</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Vand forhåndsvisning</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Start Roblox én gang for at se en forhåndsvisning her</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Dette er den nøjagtige krusningstekstur, som Roblox indlæser</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Vælg en GIF eller op til 25 billeder. Lyse områder bliver til toppene af krusningerne</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Vand animationsbilleder</value>
@@ -9996,8 +9996,8 @@ Aktivér RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Vælg en Rojo projektmappe</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Vælg billeder til vandanimation</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox beholder sine egne teksturer indtil videre, fordi Fast Flags er slået fra eller kun gælder for Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Starter Voidstrap</value>
