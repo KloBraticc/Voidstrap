@@ -1090,6 +1090,11 @@ internal static class LinuxDesktopEntry
             Directory.CreateDirectory(ResolveXdgDirectory("XDG_CONFIG_HOME", ".config"));
         }
         catch { }
+        if (Environment.GetEnvironmentVariable("VOIDSTRAP_KEEP_LINK_HANDLERS") == "1")
+        {
+            App.Logger?.WriteLine("LinuxDesktopEntry::Refresh", "The current Roblox link handler is kept because VOIDSTRAP_KEEP_LINK_HANDLERS is set");
+            return;
+        }
         foreach (string scheme in SchemeHandlers)
             RunQuiet("xdg-mime", "default", EntryFileName, scheme);
     }

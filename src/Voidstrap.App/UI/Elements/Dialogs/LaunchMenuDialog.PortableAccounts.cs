@@ -132,6 +132,11 @@ public partial class LaunchMenuDialog
             ClosePortableAccountMenu(restoreFocus: true);
             e.Handled = true;
         }
+        else if (_portableLaunchTargetMenu is not null && e.Key == Key.Escape)
+        {
+            ClosePortableLaunchTargetMenu(restoreFocus: true);
+            e.Handled = true;
+        }
         base.OnPreviewKeyDown(e);
     }
 }

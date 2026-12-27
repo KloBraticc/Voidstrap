@@ -146,7 +146,11 @@ internal static partial class SystemAccent
         }
         else if (Platform.UsesLinuxHost)
         {
-            LinuxAppearancePortal.WatchAccent(OnLinuxAccentChanged);
+            LinuxAppearancePortal.Watch(
+                OnLinuxAccentChanged,
+                () => Application.Current?.Dispatcher.BeginInvoke(new Action(Voidstrap.UI.ThemeTransition.FollowSystemTheme))
+            );
+            Voidstrap.UI.ThemeTransition.RememberSystemTheme();
             _subscribed = true;
         }
         else if (OperatingSystem.IsMacOS())

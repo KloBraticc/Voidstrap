@@ -108,6 +108,13 @@ public partial class KeybindingsEditor : UserControl
         _recording = entry;
         entry.IsRecording = true;
         Suspend(entry, true);
+        if (Window.GetWindow(this) is { } window)
+        {
+            window.Deactivated -= OnWindowDeactivated;
+            window.Deactivated += OnWindowDeactivated;
+        }
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            Voidstrap.Platform.Linux.LinuxGlobalHotkey.PausePlasmaShortcuts(true);
         ShowStatus(null);
         Focusable = true;
         Focus();
@@ -170,6 +177,14 @@ public partial class KeybindingsEditor : UserControl
             ShowStatus(string.Format(Strings.Ui_Keybindings_AssignedHint, candidate.Describe(), owner.Command));
             return true;
         }
+        if (
+            Voidstrap.Utility.Platform.UsesLinuxHost
+            && Voidstrap.Platform.Linux.LinuxGlobalHotkey.FindPlasmaOwner(candidate.Modifiers, candidate.Key) is { } plasmaOwner
+        )
+        {
+            ShowStatus(string.Format(Strings.Ui_Keybindings_AssignedHint, candidate.Describe(), plasmaOwner));
+            return true;
+        }
         if (IsRegisteredGlobal(entry.Id) && !candidate.SameAs(entry.Binding) && !MenuContainer.TryShortcut(candidate))
         {
             ShowStatus(string.Format(Strings.Ui_Keybindings_UnavailableHint, candidate.Describe()));
@@ -193,9 +208,13 @@ public partial class KeybindingsEditor : UserControl
         if (_recording == null)
             return;
         Suspend(_recording, false);
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            Voidstrap.Platform.Linux.LinuxGlobalHotkey.PausePlasmaShortcuts(false);
         _recording.IsRecording = false;
         _recording = null;
     }
+
+    private void OnWindowDeactivated(object? sender, EventArgs e) => StopRecording();
 
     private void ShowStatus(string? text)
     {

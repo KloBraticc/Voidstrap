@@ -60,10 +60,28 @@ public sealed partial class LinuxSoberInstaller
 		}
 
 		string? version = FlatpakApplicationInfo.ParseVersion(result.Value.StandardOutput);
+		OperationResult<LinuxSoberRuntimeProvider.SoberFlatpakSelection> selection = await LinuxSoberRuntimeProvider
+			.FindSoberInstallationAsync(_processes, cancellationToken)
+			.ConfigureAwait(false);
+		string message = string.IsNullOrWhiteSpace(version) ? "Sober is installed" : "Sober " + version + " is installed";
+		if (selection.Value is { } launched)
+			message += await DescribeScopeAsync(launched.Scope, cancellationToken).ConfigureAwait(false);
 		return new SoberInstallationState(
 			SoberInstallationStatus.Installed,
 			string.IsNullOrWhiteSpace(version) ? null : version,
-			string.IsNullOrWhiteSpace(version) ? "Sober is installed" : "Sober " + version + " is installed");
+			message);
+	}
+
+	private async Task<string> DescribeScopeAsync(string launchedScope, CancellationToken cancellationToken)
+	{
+		string launched = launchedScope == "--user" ? "for this user" : "for the whole system";
+		string otherScope = launchedScope == "--user" ? "--system" : "--user";
+		if (!LinuxFlatpakHost.TryCreateCommand(_processes, ["info", otherScope, SoberApplicationId], out ProcessCommand command))
+			return " " + launched;
+		OperationResult<ProcessExecution> other = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
+		return other.Value is { ExitCode: 0 }
+			? " both for this user and for the whole system, the one " + launched + " will launch"
+			: " " + launched;
 	}
 
 	public Task<OperationResult> InstallAsync(CancellationToken cancellationToken = default, Action<string>? report = null)

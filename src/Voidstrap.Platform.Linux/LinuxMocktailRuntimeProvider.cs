@@ -60,6 +60,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 
 	public static Action? UpdateStarted { get; set; }
 
+	public static Func<string?, bool>? RetryAfterTimeout { get; set; }
+
 	public static event Action? EffectLayersDisabled;
 
 	public static FileStream? TryAcquireLaunchLease()
@@ -401,7 +403,14 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 					token => RefreshModAssetsAsync(flatpak, token),
 					UpdateStarted,
 					cancellationToken).ConfigureAwait(false);
-				if (startup.State is MocktailStartupState.Started or MocktailStartupState.Ended)
+				bool retry = false;
+				if (startup.State == MocktailStartupState.TimedOut)
+				{
+					StartupLog?.Invoke("Mocktail did not finish starting in time, last completed step: " + (startup.Reason ?? "none"));
+					retry = RetryAfterTimeout?.Invoke(startup.Reason) == true;
+				}
+				if (startup.State is MocktailStartupState.Started or MocktailStartupState.Ended
+					|| (startup.State == MocktailStartupState.TimedOut && !retry))
 				{
 					return OperationResult<LaunchSession>.Success(new LaunchSession(
 						RuntimeKind.Player,
@@ -419,6 +428,12 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 				if (startup.State == MocktailStartupState.RestartRequired)
 				{
 					StartupLog?.Invoke("Mocktail switched to another Roblox version, restarting it with matching mod files");
+					continue;
+				}
+
+				if (retry)
+				{
+					StartupLog?.Invoke("Starting Mocktail again after the timeout");
 					continue;
 				}
 

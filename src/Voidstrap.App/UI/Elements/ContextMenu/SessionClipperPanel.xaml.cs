@@ -173,6 +173,8 @@ public partial class SessionClipperPanel : Window
         _shortcutProblem = null;
         IsRecordingShortcut = true;
         MenuContainer.SuspendClipperHotkey(true);
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            Voidstrap.Platform.Linux.LinuxGlobalHotkey.PausePlasmaShortcuts(true);
         Keyboard.Focus(ShortcutBox);
         UpdateStatus();
     }
@@ -189,6 +191,12 @@ public partial class SessionClipperPanel : Window
         {
             OverlayShortcut shortcut = ShortcutInput.Combine(key);
             _shortcutProblem = ShortcutInput.Problem(shortcut);
+            if (
+                _shortcutProblem == null
+                && Voidstrap.Utility.Platform.UsesLinuxHost
+                && Voidstrap.Platform.Linux.LinuxGlobalHotkey.FindPlasmaOwner(shortcut.Modifiers, shortcut.Key) is { } plasmaOwner
+            )
+                _shortcutProblem = string.Format(Strings.Ui_Keybindings_AssignedHint, shortcut.Describe(), plasmaOwner);
             if (_shortcutProblem == null && !MenuContainer.TryShortcut(shortcut))
                 _shortcutProblem = string.Format(Strings.Ui_Keybindings_UnavailableHint, shortcut.Describe());
             if (_shortcutProblem != null)
@@ -210,6 +218,8 @@ public partial class SessionClipperPanel : Window
         IsRecordingShortcut = false;
         _shortcutProblem = null;
         MenuContainer.SuspendClipperHotkey(false);
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            Voidstrap.Platform.Linux.LinuxGlobalHotkey.PausePlasmaShortcuts(false);
         UpdateStatus();
     }
 

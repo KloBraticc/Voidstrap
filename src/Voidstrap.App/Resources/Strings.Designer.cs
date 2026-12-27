@@ -7308,6 +7308,7 @@ namespace Voidstrap.Resources {
             }
         }
 
+        public static string FlagSearch_NotFound => ResourceManager.GetString("FlagSearch.NotFound", resourceCulture);
         public static string FlagSearch_Label1 => ResourceManager.GetString("FlagSearch.Label1", resourceCulture);
         public static string FlagSearch_Label2 => ResourceManager.GetString("FlagSearch.Label2", resourceCulture);
         public static string FlagSearch_Label3 => ResourceManager.GetString("FlagSearch.Label3", resourceCulture);

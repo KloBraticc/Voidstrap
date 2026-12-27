@@ -130,7 +130,10 @@ internal sealed class PortableMenuWindow : Window
         {
             Show();
             if (_x11Popup != 0)
+            {
                 LinuxWindowInterop.TryFocusWindow(_x11Popup);
+                (Content as FrameworkElement)?.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+            }
             else if (OperatingSystem.IsMacOS() && !_dismissing && IsVisible && !IsActive)
                 Activate();
         }
@@ -161,7 +164,17 @@ internal sealed class PortableMenuWindow : Window
 
     internal void Dismiss(bool restoreFocus)
     {
+        if (_dismissing)
+            return;
         _dismissing = true;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => CloseMenu(restoreFocus)));
+        else
+            CloseMenu(restoreFocus);
+    }
+
+    private void CloseMenu(bool restoreFocus)
+    {
         Window owner = Owner;
         Close();
         if (restoreFocus)

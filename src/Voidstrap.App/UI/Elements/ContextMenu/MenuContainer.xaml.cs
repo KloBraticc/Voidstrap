@@ -216,6 +216,8 @@ public partial class MenuContainer : WpfUiWindow
         SyncFrameGenItems();
         SyncSpotifyItems();
         VersionTextBlock.Text = "Voidstrap v" + App.Version;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            SettingsMenuItem.Visibility = Visibility.Visible;
         if (!string.IsNullOrEmpty(_activityWatcher?.LogLocation))
             LogTracerMenuItem.Visibility = Visibility.Visible;
         if (_activityWatcher?.InGame == true)
@@ -2410,6 +2412,8 @@ public partial class MenuContainer : WpfUiWindow
             Frontend.ShowMessageBox("Could not build the overlay diagnostics: " + ex.Message, MessageBoxImage.Error);
         }
     }
+
+    private void SettingsMenuItem_Click(object sender, RoutedEventArgs e) => App.StartApplication(["-settings"]);
 
     private async void LogTracerMenuItem_Click(object sender, RoutedEventArgs e)
     {

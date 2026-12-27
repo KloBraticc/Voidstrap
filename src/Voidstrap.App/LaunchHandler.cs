@@ -193,6 +193,14 @@ public static class LaunchHandler
             App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "Opening watcher");
             LaunchWatcher();
         }
+        else if (App.LaunchSettings.RejectedLink)
+        {
+            Frontend.ShowMessageBox(Strings.Dialog_PlayerError_FailedLaunch + "\n\n" + Strings.Library_InvalidPlace, MessageBoxImage.Warning);
+            if (App.LaunchSettings.QuietFlag.Active)
+                App.Terminate(ErrorCode.ERROR_INVALID_FUNCTION);
+            else
+                LaunchMenu();
+        }
         else if (App.LaunchSettings.RobloxLaunchMode != LaunchMode.None)
         {
             App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", $"Opening bootstrapper ({App.LaunchSettings.RobloxLaunchMode})");
@@ -446,19 +454,20 @@ public static class LaunchHandler
     private static InterProcessLock AcquireSettingsLock()
     {
         const string LOG_IDENT = "LaunchHandler::AcquireSettingsLock";
-        InterProcessLock settingsLock = new InterProcessLock("Settings");
-        if (settingsLock.IsAcquired || !OperatingSystem.IsWindows())
+        bool linux = Voidstrap.Utility.Platform.UsesLinuxHost;
+        InterProcessLock settingsLock = new InterProcessLock("Settings", TimeSpan.Zero, linux);
+        if (settingsLock.IsAcquired || !(OperatingSystem.IsWindows() || linux))
             return settingsLock;
         Stopwatch waited = Stopwatch.StartNew();
         while (waited.Elapsed < TimeSpan.FromSeconds(20))
         {
-            if (FindVisibleSettingsWindow())
+            if (linux ? Voidstrap.Platform.Linux.LinuxWindowInterop.TryRaiseVoidstrapWindow(Strings.Menu_Title) : FindVisibleSettingsWindow())
             {
                 App.Logger.WriteLine(LOG_IDENT, "Another Voidstrap holds the settings window");
                 return settingsLock;
             }
             settingsLock.Dispose();
-            settingsLock = new InterProcessLock("Settings", TimeSpan.FromMilliseconds(500));
+            settingsLock = new InterProcessLock("Settings", TimeSpan.FromMilliseconds(500), linux);
             if (settingsLock.IsAcquired)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Took over the settings lock after {waited.ElapsedMilliseconds} ms from a closing instance");
@@ -1325,9 +1334,12 @@ public static class LaunchHandler
         {
             int exitCode = await exit.WaitAsync(TimeSpan.FromSeconds(5));
             if (!Voidstrap.Platform.Linux.LinuxRosemary.IsCrashExitCode(exitCode))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Rosemary closed normally with code " + exitCode);
                 return;
+            }
             App.Logger.WriteLine(LOG_IDENT, "Rosemary closed unexpectedly with code " + exitCode);
-            ShowRosemaryFailure(Strings.Dialog_PlayerError_ClosedUnexpectedly);
+            ShowRosemaryFailure(Strings.Dialog_PlayerError_ClosedUnexpectedly, canRetry: false);
         }
         catch (Exception ex)
         {
@@ -1344,10 +1356,10 @@ public static class LaunchHandler
         }
     }
 
-    private static void ShowRosemaryFailure(string message)
+    private static void ShowRosemaryFailure(string message, bool canRetry = true)
     {
         string? reason = Voidstrap.Platform.Linux.LinuxRosemary.ReadLaunchError();
-        ShowPortableLaunchFailure(reason == null ? message : message + "\n\n" + reason);
+        ShowPortableLaunchFailure(reason == null ? message : message + "\n\n" + reason, canRetry);
     }
 
     private static async Task LogRuntimeProcessExitAsync(Task<Voidstrap.Platform.ProcessExecution> completion)
@@ -1605,7 +1617,7 @@ public static class LaunchHandler
     {
         if (Interlocked.CompareExchange(ref _portableLaunchActive, 1, 0) != 0)
         {
-            ShowPortableLaunchFailure("A Roblox launch is already in progress.");
+            ShowPortableLaunchFailure("A Roblox launch is already in progress.", canRetry: false);
             return;
         }
 
@@ -1626,8 +1638,22 @@ public static class LaunchHandler
                 return;
             }
 
+            Bootstrapper? linuxBootstrapper = null;
+            if (Voidstrap.Utility.Platform.UsesLinuxHost || OperatingSystem.IsMacOS())
+            {
+                linuxBootstrapper = new(launchMode) { CancellationHandledByCaller = true };
+                cancellation = linuxBootstrapper.CancellationToken;
+                cancelRequested = cancellation.Register(OnPortableLaunchCancelRequested);
+                ShowPortableLaunchDialog(linuxBootstrapper);
+            }
+
             if (host is Voidstrap.Platform.Linux.LinuxPlatformHost linuxHost)
             {
+                if (launchMode == LaunchMode.Player && !await OfferInstalledRuntimeAsync(linuxHost, cancellation))
+                {
+                    ClosePortableLaunchDialog();
+                    return;
+                }
                 linuxHost.SelectPlayerRuntime(
                     Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime,
                     App.Settings.Prop.MocktailExecutablePath
@@ -1656,14 +1682,6 @@ public static class LaunchHandler
             {
                 launchTarget =
                     runtimeKind == Voidstrap.Platform.RuntimeKind.Player ? "roblox://experiences/start" : "roblox-studio://launch";
-            }
-            Bootstrapper? linuxBootstrapper = null;
-            if (Voidstrap.Utility.Platform.UsesLinuxHost || OperatingSystem.IsMacOS())
-            {
-                linuxBootstrapper = new(launchMode) { CancellationHandledByCaller = true };
-                cancellation = linuxBootstrapper.CancellationToken;
-                cancelRequested = cancellation.Register(OnPortableLaunchCancelRequested);
-                ShowPortableLaunchDialog(linuxBootstrapper);
             }
             string rewrittenTarget = await Bootstrapper.RewriteVoidstrapMatchmakerBeforeDispatchAsync(
                 launchTarget,
@@ -1731,7 +1749,8 @@ public static class LaunchHandler
                     );
                     Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.LauncherCommand =
                         await Voidstrap.Utility.SoberLauncherCommand.ResolveAsync(App.Settings.Prop.SoberLauncher, cancellation);
-                    await PrepareLinuxEffectLayersAsync(cancellation: cancellation);
+                    if (!await PrepareLinuxEffectLayersAsync(cancellation: cancellation))
+                        return;
                     Voidstrap.Utility.LinuxNvidiaSettings.Choices nvidiaChoices = await PrepareLinuxNvidiaSettingsAsync();
                     cancellation.ThrowIfCancellationRequested();
                     SetPortableLaunchStatus("Closing the current Roblox session");
@@ -1858,7 +1877,8 @@ public static class LaunchHandler
                             mocktailFlatpak ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId : null,
                             cancellation
                         );
-                    await PrepareLinuxEffectLayersAsync(forMocktail: true, flatpak: mocktailFlatpak, cancellation: cancellation);
+                    if (!await PrepareLinuxEffectLayersAsync(forMocktail: true, flatpak: mocktailFlatpak, cancellation: cancellation))
+                        return;
                     cancellation.ThrowIfCancellationRequested();
                     Voidstrap.Utility.LinuxNvidiaSettings.Choices mocktailNvidiaChoices = await PrepareLinuxNvidiaSettingsAsync(
                         forMocktail: true,
@@ -1982,12 +2002,33 @@ public static class LaunchHandler
                 SetPortableLaunchStatus(Strings.Bootstrapper_Status_Configuring);
                 Voidstrap.Platform.Linux.LinuxRuntimeConfiguration configuration =
                     Voidstrap.Platform.Linux.LinuxRuntimeConfiguration.CreateDefault(Paths.Mods, host.Processes);
-                Voidstrap.Platform.OperationResult prepared = await configuration.PrepareAsync(
+                Task<Voidstrap.Platform.OperationResult> prepareConfiguration() => configuration.PrepareAsync(
                     installation,
                     Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, bootstrapper.PreparedLinuxControllerTextures, bootstrapper.FindLinuxTextureSwapsAsync),
                     Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop, bootstrapper.FindLinuxTextureSwapsAsync),
                     cancellation
                 );
+                Voidstrap.Platform.OperationResult prepared = await prepareConfiguration();
+                if (
+                    configuration.DamagedConfigurationFile is { } damagedFile
+                    && Frontend.ShowMessageBox(
+                        prepared.Failure?.Message + "\n\n" + damagedFile + "\n\nA copy of the original file is kept.",
+                        MessageBoxImage.Warning,
+                        Strings.Common_Reset,
+                        "",
+                        Strings.Common_Cancel
+                    ) == MessageBoxResult.Yes
+                )
+                {
+                    prepared = configuration.ResetDamagedConfiguration();
+                    if (prepared.Succeeded)
+                        prepared = await prepareConfiguration();
+                }
+                if (configuration.RetainedConfigurationFile is { } retainedFile)
+                {
+                    App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", "The damaged runtime configuration was replaced, the original is kept as " + retainedFile);
+                    Voidstrap.Utility.AppNotifications.RecordInfo("runtime:recovery", Strings.Notifications_Recovery, retainedFile);
+                }
                 if (!prepared.Succeeded)
                 {
                     ShowPortableLaunchFailure(prepared.Failure?.Message ?? "Linux runtime preparation failed.");
@@ -2006,15 +2047,7 @@ public static class LaunchHandler
                     );
                 }
 
-                if (configuration.SkippedAssets.Count > 0)
-                {
-                    App.Logger.WriteLine(
-                        "LaunchHandler::LaunchPortableRuntime",
-                        configuration.SkippedAssets.Count
-                            + " mod files have no matching asset in the installed Roblox package and were not applied: "
-                            + string.Join(", ", configuration.SkippedAssets.Take(20))
-                    );
-                }
+                ReportSkippedAssets(configuration);
                 if (configuration.ConflictingAssets.Count > 0)
                 {
                     App.Logger.WriteLine(
@@ -2133,6 +2166,7 @@ public static class LaunchHandler
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartupLog = message =>
                     App.Logger.WriteLine("LaunchHandler::MocktailStartup", message);
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.UpdateStarted = ClosePortableLaunchDialog;
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.RetryAfterTimeout = OfferMocktailRetry;
                 mocktailStartupStatusInstalled = true;
                 Voidstrap.Utility.MocktailPerformanceEngine.BeginPowerBoostSession();
             }
@@ -2234,6 +2268,7 @@ public static class LaunchHandler
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartupStatus = null;
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartupLog = null;
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.UpdateStarted = null;
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.RetryAfterTimeout = null;
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.RebuildModAssets = null;
             }
             Voidstrap.Utility.MacVirtualDisplaySession.TakePrestarted()?.Dispose();
@@ -2249,8 +2284,11 @@ public static class LaunchHandler
                         message => App.Logger.WriteLine("LinuxX11Compositor", message)
                     );
                 }
-                PortableSessionEnded.TrySetResult(true);
-                App.SoftTerminate();
+                if (!TryRestartPortableLaunch(launchMode))
+                {
+                    PortableSessionEnded.TrySetResult(true);
+                    App.SoftTerminate();
+                }
             }
         }
     }
@@ -2413,7 +2451,7 @@ public static class LaunchHandler
         }
     }
 
-    private static async Task PrepareLinuxEffectLayersAsync(bool forMocktail = false, bool flatpak = true, CancellationToken cancellation = default)
+    private static async Task<bool> PrepareLinuxEffectLayersAsync(bool forMocktail = false, bool flatpak = true, CancellationToken cancellation = default)
     {
         string? flatpakAppId = forMocktail && flatpak ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId : null;
         try
@@ -2427,6 +2465,12 @@ public static class LaunchHandler
                 await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync(cancellationToken: cancellation);
             }
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
+            if (Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply && Voidstrap.Integrations.RiShade.LinuxReShade.MissingEffects() is { Count: > 0 } missingEffects)
+            {
+                string missingText = Strings.FlagSearch_NotFound + ": " + string.Join(", ", missingEffects);
+                App.Logger.WriteLine("LaunchHandler::PrepareLinuxEffectLayers", "ReShade effects missing: " + string.Join(", ", missingEffects));
+                Voidstrap.Utility.AppNotifications.RecordInfo("reshade:missing", "ReShade", missingText);
+            }
             if (App.Settings.Prop.LinuxReShadeEnabled)
                 App.Logger.WriteLine(
                     "LaunchHandler::PrepareLinuxEffectLayers",
@@ -2469,11 +2513,18 @@ public static class LaunchHandler
                             : Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildFlatpakArguments(elixirEnv);
                 }
                 Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(false);
-                return;
+                return true;
             }
 
             if (flatpak)
-                await EnsureEffectLayersInstalledAsync(options, flatpakAppId);
+            {
+                if (!await EnsureEffectLayersInstalledAsync(options, flatpakAppId))
+                    return false;
+            }
+            else if (FindMissingHostLayer(options) is { } missingLayer && !ConfirmLaunchWithoutEffects("The " + missingLayer + " Vulkan layer is not installed."))
+            {
+                return false;
+            }
             // The window renderer draws the homepage background in that case
             if (!forMocktail && options.WantsOverlay && !Voidstrap.Platform.Linux.LinuxEffectLayers.SoberAcceptsOverlay)
                 options = options with { OverlayLayerDirectory = null, HomepageShader = null };
@@ -2494,7 +2545,7 @@ public static class LaunchHandler
                 {
                     Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.EffectLayerArguments = [];
                 }
-                return;
+                return true;
             }
 
             if (forMocktail && !flatpak)
@@ -2520,7 +2571,7 @@ public static class LaunchHandler
                         ? "Effects are enabled but the host Vulkan layers are not installed, launching without them"
                         : "Applying " + nativeEnv.Count + " host Vulkan layer variables for the enabled effects"
                 );
-                return;
+                return true;
             }
 
             List<string> arguments = [.. Voidstrap.Platform.Linux.LinuxEffectLayers.BuildLaunchArguments(options, flatpakAppId)];
@@ -2565,6 +2616,7 @@ public static class LaunchHandler
             }
             Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(false);
         }
+        return true;
     }
 
     private static async Task<Voidstrap.Utility.LinuxNvidiaSettings.Choices> PrepareLinuxNvidiaSettingsAsync(
@@ -2648,7 +2700,7 @@ public static class LaunchHandler
         }
     }
 
-    private static async Task EnsureEffectLayersInstalledAsync(
+    private static async Task<bool> EnsureEffectLayersInstalledAsync(
         Voidstrap.Platform.Linux.LinuxEffectOptions options,
         string? flatpakAppId = null
     )
@@ -2656,7 +2708,7 @@ public static class LaunchHandler
         Voidstrap.Platform.IPlatformHost? host = Voidstrap.Utility.Platform.RuntimeHost;
         if (host is null || App.LaunchSettings.QuietFlag.Active)
         {
-            return;
+            return true;
         }
 
         bool shaderLayerMissing = options.WantsOverlay
@@ -2664,12 +2716,14 @@ public static class LaunchHandler
             : !Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId, flatpakAppId);
         if (options.WantsShaders && shaderLayerMissing)
         {
-            await PromptInstallEffectLayerAsync(
+            bool proceed = await PromptInstallEffectLayerAsync(
                 host,
                 Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId,
                 "Shader effects and anti aliasing need the vkBasalt Vulkan layer. Install it now?",
                 flatpakAppId
             );
+            if (!proceed)
+                return false;
         }
 
         if (
@@ -2677,16 +2731,45 @@ public static class LaunchHandler
             && !Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.FrameGenLayerId, flatpakAppId)
         )
         {
-            await PromptInstallEffectLayerAsync(
+            return await PromptInstallEffectLayerAsync(
                 host,
                 Voidstrap.Platform.Linux.LinuxEffectLayers.FrameGenLayerId,
                 "Frame generation needs the LSFG Vulkan layer. Install it now?",
                 flatpakAppId
             );
         }
+        return true;
     }
 
-    private static async Task PromptInstallEffectLayerAsync(
+    private static string? FindMissingHostLayer(Voidstrap.Platform.Linux.LinuxEffectOptions options)
+    {
+        if (
+            (options with { HomepageShader = null }).WantsShaders
+            && !options.WantsOverlay
+            && !Voidstrap.Platform.Linux.LinuxEffectLayers.IsHostVulkanLayerInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId)
+        )
+            return "vkBasalt";
+        return
+            options.FrameGenMultiplier > 1
+            && !Voidstrap.Platform.Linux.LinuxEffectLayers.IsHostVulkanLayerInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.FrameGenLayerId)
+            ? "LSFG"
+            : null;
+    }
+
+    private static bool ConfirmLaunchWithoutEffects(string reason)
+    {
+        if (App.LaunchSettings.QuietFlag.Active)
+            return true;
+        return Frontend.ShowMessageBox(
+                reason + "\n\nRoblox will start without those effects.",
+                MessageBoxImage.Warning,
+                Strings.LaunchMenu_LaunchRoblox,
+                "",
+                Strings.Common_Cancel
+            ) == MessageBoxResult.Yes;
+    }
+
+    private static async Task<bool> PromptInstallEffectLayerAsync(
         Voidstrap.Platform.IPlatformHost host,
         string layerId,
         string question,
@@ -2697,7 +2780,7 @@ public static class LaunchHandler
         if (answer != MessageBoxResult.Yes)
         {
             App.Logger.WriteLine("LaunchHandler::EffectLayers", "The user declined installing " + layerId);
-            return;
+            return true;
         }
 
         SetPortableLaunchStatus("Installing the effect layer, this can take a while");
@@ -2711,8 +2794,8 @@ public static class LaunchHandler
             "LaunchHandler::EffectLayers",
             result.Succeeded ? layerId + " installed" : (result.Failure?.Message ?? "The effect layer could not be installed")
         );
-        if (!result.Succeeded)
-            Frontend.ShowMessageBox(
+        return result.Succeeded
+            || ConfirmLaunchWithoutEffects(
                 "The "
                     + (
                         layerId == Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId ? "vkBasalt"
@@ -2721,8 +2804,6 @@ public static class LaunchHandler
                     )
                     + " effect layer could not be prepared.\n\n"
                     + (result.Failure?.Message ?? "The installation did not complete")
-                    + "\n\nRoblox will start without those effects.",
-                MessageBoxImage.Warning
             );
     }
 
@@ -2813,7 +2894,59 @@ public static class LaunchHandler
         }
     }
 
-    private static void ShowPortableLaunchFailure(string message)
+    private static bool _portableRetryRequested;
+
+    private static bool TryRestartPortableLaunch(LaunchMode launchMode)
+    {
+        if (!_portableRetryRequested)
+            return false;
+        _portableRetryRequested = false;
+        List<string> arguments = [launchMode == LaunchMode.Player ? "-player" : "-studio"];
+        if (!string.IsNullOrWhiteSpace(App.LaunchSettings.RobloxLaunchArgs))
+            arguments.Add(App.LaunchSettings.RobloxLaunchArgs);
+        App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", "Trying the launch again");
+        return App.RestartApplication(arguments, closeRuntime: false);
+    }
+
+    private static async Task<bool> OfferInstalledRuntimeAsync(Voidstrap.Platform.Linux.LinuxPlatformHost host, CancellationToken cancellation)
+    {
+        if (await Voidstrap.Utility.LinuxRuntimeChoice.FindInstalledAlternativeAsync(host, cancellation) is not { } runtime)
+            return true;
+        string selected = Voidstrap.Utility.LinuxRuntimeChoice.Label(Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime);
+        string alternative = Voidstrap.Utility.LinuxRuntimeChoice.Label(runtime);
+        MessageBoxResult answer = Frontend.ShowMessageBox(
+            selected + " is not installed. " + alternative + " can open Roblox this time, and " + selected + " stays your default.",
+            MessageBoxImage.Question,
+            "Use " + alternative,
+            "Install " + selected,
+            Strings.Common_Close
+        );
+        if (answer == MessageBoxResult.Yes)
+            Voidstrap.Utility.LinuxRuntimeChoice.UseForThisLaunch(runtime);
+        return answer is MessageBoxResult.Yes or MessageBoxResult.No;
+    }
+
+    private static bool OfferMocktailRetry(string? lastStep)
+    {
+        string message = "Mocktail did not finish starting in time.";
+        if (!string.IsNullOrWhiteSpace(lastStep))
+            message += "\n\nLast completed step: " + lastStep;
+        return Frontend.ShowMessageBox(message, MessageBoxImage.Warning, Strings.Ui_Session_TryAgain, "", Strings.Common_Close) == MessageBoxResult.Yes;
+    }
+
+    private static void ReportSkippedAssets(Voidstrap.Platform.Linux.LinuxRuntimeConfiguration configuration)
+    {
+        if (configuration.SkippedAssets.Count == 0)
+            return;
+        foreach (Voidstrap.Platform.Linux.LinuxSkippedAsset skipped in configuration.SkippedAssets.Take(50))
+            App.Logger.WriteLine("LaunchHandler::SkippedAssets", "Not applied: " + skipped);
+        string names = string.Join("\n", configuration.SkippedAssets.Take(5));
+        if (configuration.SkippedAssets.Count > 5)
+            names += "\n+" + (configuration.SkippedAssets.Count - 5);
+        Voidstrap.Utility.AppNotifications.RecordInfo("mods:skipped", Strings.Menu_Mods_Title, names);
+    }
+
+    private static void ShowPortableLaunchFailure(string message, bool canRetry = true)
     {
         bool keepDialogOpen = Voidstrap.Utility.Platform.UsesLinuxHost;
         if (!keepDialogOpen)
@@ -2831,7 +2964,12 @@ public static class LaunchHandler
                     failedDialog.TaskbarProgressState = System.Windows.Shell.TaskbarItemProgressState.Error;
                     failedDialog.CancelEnabled = false;
                 }
-                Frontend.ShowMessageBox(message, MessageBoxImage.Hand);
+                if (keepDialogOpen && canRetry)
+                    _portableRetryRequested =
+                        Frontend.ShowMessageBox(message, MessageBoxImage.Hand, Strings.Ui_Session_TryAgain, "", Strings.Common_Close)
+                        == MessageBoxResult.Yes;
+                else
+                    Frontend.ShowMessageBox(message, MessageBoxImage.Hand);
             }
             finally
             {

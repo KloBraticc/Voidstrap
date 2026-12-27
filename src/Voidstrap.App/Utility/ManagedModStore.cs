@@ -457,6 +457,8 @@ internal static class ManagedModStore
         }
     }
 
+    private const int MaximumConflictPaths = 10;
+
     public static IReadOnlyList<string> DescribeConflicts(string id)
     {
         List<string> lines = [];
@@ -468,9 +470,23 @@ internal static class ManagedModStore
             );
             if (target == null)
                 return lines;
+            List<string> files = [];
+            Dictionary<string, ManagedModLibraryEntry> winners = new(StringComparer.OrdinalIgnoreCase);
+            foreach (
+                ManagedModLibraryEntry entry in library
+                    .Where(entry => (entry.Record.Enabled || ReferenceEquals(entry, target)) && entry.Record.AppliesTo(target.Record.Targets))
+                    .OrderByDescending(entry => entry.AppliedOnTop)
+            )
+            {
+                foreach (string path in entry.RelativePaths.Where(target.RelativePaths.Contains))
+                {
+                    if (!winners.TryAdd(path, entry) && !files.Contains(path, StringComparer.OrdinalIgnoreCase))
+                        files.Add(path);
+                }
+            }
             foreach (ManagedModLibraryEntry other in library)
             {
-                if (ReferenceEquals(other, target) || !other.Record.Enabled)
+                if (ReferenceEquals(other, target) || !other.Record.Enabled || !other.Record.AppliesTo(target.Record.Targets))
                     continue;
                 int shared = target.RelativePaths.Count(other.RelativePaths.Contains);
                 if (shared > 0)
@@ -483,6 +499,10 @@ internal static class ManagedModStore
                             + (other.AppliedOnTop ? " and is applied on top of it" : "")
                     );
             }
+            files.Sort(StringComparer.OrdinalIgnoreCase);
+            lines.AddRange(files.Take(MaximumConflictPaths).Select(path => path.Replace('\\', '/') + " → " + winners[path].Record.Name));
+            if (files.Count > MaximumConflictPaths)
+                lines.Add("+" + (files.Count - MaximumConflictPaths));
         }
         catch (Exception ex)
         {
