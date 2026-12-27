@@ -24,6 +24,8 @@ public partial class Watcher : IDisposable
 {
     private const int MaximumSettingsBytes = 4 * 1024 * 1024;
 
+    private const int SettingsPollMilliseconds = 2000;
+
     private readonly InterProcessLock _lock = new InterProcessLock(
         "Watcher",
         App.LaunchSettings.MatchmakerRejoinFlag.Active ? TimeSpan.FromSeconds(90) : TimeSpan.FromSeconds(5)
@@ -65,6 +67,10 @@ public partial class Watcher : IDisposable
     private FileSystemWatcher? _settingsWatcher;
 
     private Timer? _settingsReloadTimer;
+
+    private Timer? _settingsPollTimer;
+
+    private DateTime _settingsWrittenAt;
 
     private bool _activityTrackingEnabled;
     private bool _overlayGameStateEnabled;
@@ -182,7 +188,33 @@ public partial class Watcher : IDisposable
         catch (Exception ex)
         {
             App.Logger.WriteLine("Watcher", "Settings watcher failed: " + ex.Message);
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                PollSettings();
         }
+    }
+
+    // Linux usually allows 128 of these watchers for all programs of a user together, so there may be none left
+    private void PollSettings()
+    {
+        string path = App.Settings.FileLocation;
+        _settingsWrittenAt = File.GetLastWriteTimeUtc(path);
+        _settingsPollTimer = new Timer(
+            _ =>
+            {
+                try
+                {
+                    DateTime writtenAt = File.GetLastWriteTimeUtc(path);
+                    if (writtenAt == _settingsWrittenAt)
+                        return;
+                    _settingsWrittenAt = writtenAt;
+                    ScheduleSettingsReload();
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            },
+            null,
+            SettingsPollMilliseconds,
+            SettingsPollMilliseconds
+        );
     }
 
     private void MonitorRobloxClientProcess()
@@ -1443,6 +1475,8 @@ public partial class Watcher : IDisposable
                 _settingsWatcher.Dispose();
                 _settingsWatcher = null;
             }
+            _settingsPollTimer?.Dispose();
+            _settingsPollTimer = null;
             if (_settingsReloadTimer != null)
             {
                 _settingsReloadTimer.DisposeAsync().AsTask().ConfigureAwait(continueOnCapturedContext: false).GetAwaiter().GetResult();
