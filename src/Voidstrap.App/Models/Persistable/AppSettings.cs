@@ -486,11 +486,32 @@ namespace Voidstrap.Models.Persistable
 
         public bool MusicIslandOverlay { get; set; } = false;
 
-        public MusicIslandPosition MusicIslandPosition { get; set; } = MusicIslandPosition.BottomRight;
+        private MusicIslandPosition _musicIslandPosition = MusicIslandPosition.BottomRight;
+
+        // Settings from before the island could be placed freely only know a corner, so a chosen one is carried over
+        public MusicIslandPosition MusicIslandPosition
+        {
+            get => _musicIslandPosition;
+            set
+            {
+                _musicIslandPosition = value;
+                if (_musicIslandLoaded || value == MusicIslandPosition.BottomRight)
+                    return;
+                _musicIsland.Horizontal = value switch
+                {
+                    MusicIslandPosition.BottomLeft or MusicIslandPosition.TopLeft => 0,
+                    MusicIslandPosition.TopRight => 100,
+                    _ => 50,
+                };
+                _musicIsland.Vertical = value is MusicIslandPosition.BottomLeft or MusicIslandPosition.BottomCenter ? 100 : 0;
+            }
+        }
 
         public bool MusicIslandInteractive { get; set; } = false;
 
         private MusicIslandSettings _musicIsland = new();
+
+        private bool _musicIslandLoaded;
 
         public MusicIslandSettings MusicIsland
         {
@@ -503,6 +524,7 @@ namespace Voidstrap.Models.Persistable
             set
             {
                 _musicIsland = value ?? new MusicIslandSettings();
+                _musicIslandLoaded = true;
                 _musicIsland.Normalize();
             }
         }

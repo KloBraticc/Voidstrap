@@ -363,9 +363,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         MusicIslandSettings settings = Settings;
         bool pageOpen = IsMusicPanelOpen();
         bool enabled = App.Settings.Prop.MusicIslandOverlay && !Voidstrap.Utility.Platform.IsMacOS;
-        bool live = _track is { FromApp: true }
-            && SpotifyEngine.Shared.IsRunning
-            && SpotifyNowPlaying.IsLive(_track);
+        bool live = SpotifyNowPlaying.IsLive(_track);
         if (!live && _track != null)
         {
             _track = null;
@@ -424,9 +422,9 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _musicPanelOpen = open;
         if (open)
         {
+            UpdateVisibility();
             ClearFeedback();
             SetExpanded(false);
-            UpdateVisibility();
             return;
         }
         if (!App.Settings.Prop.MusicIslandOverlay)
@@ -504,14 +502,20 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             return;
         if (expanded)
             _collapseTimer.Stop();
-        if (expanded && _feedback != null)
-            ClearFeedback();
+        bool endsFeedback = expanded && _feedback != null;
+        if (endsFeedback)
+        {
+            _feedbackTimer.Stop();
+            _feedback = null;
+        }
         if (!expanded)
             _queueRequestVersion++;
         double from = _view.DisplayedShellHeight;
         double previousTop = Top;
         _expanded = expanded;
         _view.SetExpanded(expanded);
+        if (endsFeedback)
+            _view.SetFeedback(null);
         if (expanded)
         {
             double target = ResizeToContent();
@@ -691,17 +695,19 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     {
         MusicIslandSettings settings = Settings;
         double horizontal = Math.Clamp(settings.Horizontal, 0, 100) / 100.0;
-        int travelX = Math.Max(0, rect.Width - width);
+        double effectiveScale = Math.Clamp(settings.Scale, 80, 150) / 100.0 * 0.95;
+        int buttonSpace = Math.Clamp((int)Math.Round(MusicIslandView.ButtonSpace * effectiveScale * scaleX), 0, width);
+        int islandOffset = settings.ButtonSide == MusicIslandButtonSide.Left ? buttonSpace : 0;
+        int islandWidth = width - buttonSpace;
+        bool keepButtonInside = WantsInteractive && settings.ShowMusicButton;
         if (settings.Style == MusicIslandStyle.Notch)
-            return (rect.Left + (int)Math.Round(travelX * horizontal), rect.Top);
+            return (PlaceHorizontally(rect, width, islandWidth, islandOffset, 0, horizontal, keepButtonInside), rect.Top);
         int edgeX = (int)Math.Round(Math.Clamp(settings.EdgeSpacing, 0, 64) * scaleX);
         int edgeY = (int)Math.Round(Math.Clamp(settings.EdgeSpacing, 0, 64) * scaleY);
-        double effectiveScale = Math.Clamp(settings.Scale, 80, 150) / 100.0 * 0.95;
         int compactHeight = Math.Max(1, (int)Math.Ceiling(CompactShellHeight * effectiveScale * scaleY));
-        int availableWidth = Math.Max(0, rect.Width - width - edgeX * 2);
         int availableHeight = Math.Max(0, rect.Height - compactHeight - edgeY * 2);
         double vertical = Math.Clamp(settings.Vertical, 0, 100) / 100.0;
-        int left = rect.Left + edgeX + (int)Math.Round(availableWidth * horizontal);
+        int left = PlaceHorizontally(rect, width, islandWidth, islandOffset, edgeX, horizontal, keepButtonInside);
         int compactTop = rect.Top + edgeY + (int)Math.Round(availableHeight * vertical);
         int envelopeTop;
         if (expanded)
@@ -717,6 +723,13 @@ internal sealed partial class MusicIslandOverlayWindow : Window
                 : compactTop - Math.Max(0, height - compactHeight);
         }
         return (left, envelopeTop);
+    }
+
+    private static int PlaceHorizontally(RobloxWindowRect rect, int width, int islandWidth, int islandOffset, int edge, double horizontal, bool keepButtonInside)
+    {
+        int travel = Math.Max(0, rect.Width - islandWidth - edge * 2);
+        int left = rect.Left + edge + (int)Math.Round(travel * horizontal) - islandOffset;
+        return keepButtonInside ? Math.Clamp(left, rect.Left, rect.Left + Math.Max(0, rect.Width - width)) : left;
     }
 
     private double ResizeToContent(bool animate = false)
@@ -746,9 +759,10 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         double effectiveScale = Math.Clamp(Settings.Scale, 80, 150) / 100.0 * 0.95;
         double envelopeHeight = Math.Min(Math.Ceiling(EnvelopeHeight * effectiveScale), availableHeight);
         _view.SetEnvelopeTopAligned(_expanded || Settings.Style == MusicIslandStyle.Notch || Settings.Vertical <= 50);
-        if (Math.Abs(Width - width) > 0.25)
+        // Not a number until it is set the first time, which no comparison is ever true for
+        if (!(Math.Abs(Width - width) <= 0.25))
             Width = width;
-        if (Math.Abs(Height - envelopeHeight) > 0.25)
+        if (!(Math.Abs(Height - envelopeHeight) <= 0.25))
             Height = envelopeHeight;
         _targetHeight = Height;
         _view.Measure(new Size(width, envelopeHeight));

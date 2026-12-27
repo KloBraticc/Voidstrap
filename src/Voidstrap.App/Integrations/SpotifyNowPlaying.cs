@@ -41,7 +41,7 @@ public static class SpotifyNowPlaying
         if (snapshot is not { IsLive: true })
             return false;
         MusicPlaybackSnapshot? current = Volatile.Read(ref _current);
-        if (current == null || current.Revision != snapshot.Revision || current.FromApp != snapshot.FromApp)
+        if (current == null || current.FromApp != snapshot.FromApp || current.AppGeneration != snapshot.AppGeneration)
             return false;
         return !snapshot.FromApp
             || SpotifyEngine.Shared.IsRunning
@@ -66,7 +66,7 @@ public static class SpotifyNowPlaying
         try
         {
             MusicPlaybackSnapshot? confirmed = Volatile.Read(ref _current);
-            if (confirmed == null || !IsLive(confirmed) || confirmed.Revision != snapshot.Revision || confirmed.AppGeneration != generation)
+            if (confirmed == null || !IsLive(confirmed) || confirmed.AppGeneration != generation)
                 return null;
             if (engine.RunGeneration != generation)
                 return null;
@@ -84,7 +84,7 @@ public static class SpotifyNowPlaying
             }
             confirmed = Volatile.Read(ref _current);
             if (!engine.IsRunning || engine.RunGeneration != generation
-                || confirmed == null || confirmed.Revision != snapshot.Revision
+                || confirmed == null
                 || confirmed.AppGeneration != generation || !IsLive(confirmed))
                 return null;
             return ReadUpNext(queue, limit);

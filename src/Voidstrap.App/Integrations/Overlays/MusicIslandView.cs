@@ -24,6 +24,7 @@ internal sealed class MusicIslandView : UserControl
     private const double HoverPillWidth = 384;
     private const double HoverHeight = 48;
     private const double ButtonSlotWidth = 50;
+    internal const double ButtonSpace = AssemblyGap + ButtonSlotWidth;
     private const double AssemblyWidth = HoverPillWidth + AssemblyGap + ButtonSlotWidth;
     private const double CompactHeight = 44;
     private const double ExpandedRadius = 26;
@@ -39,7 +40,7 @@ internal sealed class MusicIslandView : UserControl
     private readonly Grid _assembly = new();
     private readonly Grid _pillHost = new();
     private readonly Grid _pillFrame = new();
-    private readonly PathGeometry _pillClip = new();
+    private readonly RectangleGeometry _pillClip = new();
     private readonly Border _pillBackdrop = new();
     private readonly Border _pillOutline = new();
     private readonly Grid _content = new();
@@ -472,7 +473,7 @@ internal sealed class MusicIslandView : UserControl
         _progressSlider.LargeChange = 0.1;
         _progressSlider.Margin = new Thickness(8, 0, 8, 0);
         _progressSlider.VerticalAlignment = VerticalAlignment.Center;
-        _progressSlider.Focusable = true;
+        _progressSlider.Focusable = false;
         _progressSlider.PreviewMouseLeftButtonDown += OnProgressMouseDown;
         _progressSlider.PreviewMouseLeftButtonUp += OnProgressMouseUp;
         _progressSlider.ValueChanged += OnProgressValueChanged;
@@ -543,7 +544,7 @@ internal sealed class MusicIslandView : UserControl
         _volumeSlider.LargeChange = 0.1;
         _volumeSlider.Margin = new Thickness(4, 0, 0, 0);
         _volumeSlider.VerticalAlignment = VerticalAlignment.Center;
-        _volumeSlider.Focusable = true;
+        _volumeSlider.Focusable = false;
         _volumeSlider.ValueChanged += OnVolumeValueChanged;
         _volumeSlider.PreviewMouseLeftButtonDown += OnVolumeMouseDown;
         _volumeSlider.PreviewMouseLeftButtonUp += OnVolumeMouseUp;
@@ -630,7 +631,6 @@ internal sealed class MusicIslandView : UserControl
         _artist.FontSize = expanded ? 12.5 : 11.5;
         _title.MaxWidth = expanded ? 190 : 190;
         _artist.MaxWidth = expanded ? 220 : 190;
-        _titleRow.Visibility = showFeedback ? Visibility.Collapsed : Visibility.Visible;
         _metadata.Margin = expanded ? new Thickness(11, 0, 8, 0) : new Thickness(9, 0, 6, 0);
         _title.Margin = new Thickness(0);
         _artist.Margin = new Thickness(0, 1, 0, 0);
@@ -811,7 +811,7 @@ internal sealed class MusicIslandView : UserControl
         bool showFeedback = _feedbackState != null && !_expanded;
         _mainRow.Visibility = showFeedback ? Visibility.Collapsed : Visibility.Visible;
         _feedbackPanel.Visibility = showFeedback ? Visibility.Visible : Visibility.Collapsed;
-        _meter.Visibility = _settings.ShowMeter && !_expanded && !_constrained && _feedbackState == null ? Visibility.Visible : Visibility.Collapsed;
+        RenderTrackVisibility();
     }
 
     public void ReloadQueue()
@@ -1082,13 +1082,13 @@ internal sealed class MusicIslandView : UserControl
             return;
         bool notch = _settings.Style == MusicIslandStyle.Notch;
         double radius = GetCornerRadius(width, height);
-        double topLeft = notch ? 0 : radius;
-        double topRight = notch ? 0 : radius;
-        double bottomRight = radius;
-        double bottomLeft = notch ? radius : radius;
-        _pillClip.Figures.Clear();
-        _pillClip.Figures.Add(CreateCornerFigure(width, height, topLeft, topRight, bottomRight, bottomLeft));
-        CornerRadius pillRadius = new(topLeft, topRight, bottomRight, bottomLeft);
+        double top = notch ? 0 : radius;
+        // The rounded top of a notch lies outside, which leaves its upper corners square
+        double hidden = radius - top;
+        _pillClip.Rect = new Rect(0, -hidden, width, height + hidden);
+        _pillClip.RadiusX = radius;
+        _pillClip.RadiusY = radius;
+        CornerRadius pillRadius = new(top, top, radius, radius);
         _pillBackdrop.CornerRadius = pillRadius;
         _pillOutline.CornerRadius = pillRadius;
         UpdateMusicButtonAlignment();
@@ -1102,24 +1102,6 @@ internal sealed class MusicIslandView : UserControl
             ? (_expanded ? 12 : 9)
             : (_expanded ? ExpandedRadius : height / 2);
         return Math.Min(requested, maximum);
-    }
-
-    private static PathFigure CreateCornerFigure(double width, double height, double topLeft, double topRight, double bottomRight, double bottomLeft)
-    {
-        PathFigure figure = new() { StartPoint = new Point(topLeft, 0), IsClosed = true, IsFilled = true };
-        figure.Segments.Add(new LineSegment(new Point(width - topRight, 0), true));
-        if (topRight > 0)
-            figure.Segments.Add(new ArcSegment(new Point(width, topRight), new Size(topRight, topRight), 0, false, SweepDirection.Clockwise, true));
-        figure.Segments.Add(new LineSegment(new Point(width, height - bottomRight), true));
-        if (bottomRight > 0)
-            figure.Segments.Add(new ArcSegment(new Point(width - bottomRight, height), new Size(bottomRight, bottomRight), 0, false, SweepDirection.Clockwise, true));
-        figure.Segments.Add(new LineSegment(new Point(bottomLeft, height), true));
-        if (bottomLeft > 0)
-            figure.Segments.Add(new ArcSegment(new Point(0, height - bottomLeft), new Size(bottomLeft, bottomLeft), 0, false, SweepDirection.Clockwise, true));
-        figure.Segments.Add(new LineSegment(new Point(0, topLeft), true));
-        if (topLeft > 0)
-            figure.Segments.Add(new ArcSegment(new Point(topLeft, 0), new Size(topLeft, topLeft), 0, false, SweepDirection.Clockwise, true));
-        return figure;
     }
 
     private void ApplyFeedback(MusicFeedback feedback, MusicPlaybackSnapshot? track)
@@ -1278,8 +1260,8 @@ internal sealed class MusicIslandView : UserControl
         Brush primary = FindBrush("TextFillColorPrimaryBrush", SystemColors.ControlTextBrush);
         Brush hoverBrush = FindBrush("SubtleFillColorSecondaryBrush", new SolidColorBrush(Color.FromArgb(24, 255, 255, 255)));
         Brush pressedBrush = FindBrush("SubtleFillColorTertiaryBrush", new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)));
-        Brush accentBrush = FindBrush("SystemAccentColorPrimaryBrush", SystemColors.HighlightBrush);
         Style style = new(typeof(Button));
+        style.Setters.Add(new Setter(UIElement.FocusableProperty, false));
         style.Setters.Add(new Setter(FrameworkElement.WidthProperty, size));
         style.Setters.Add(new Setter(FrameworkElement.HeightProperty, size));
         style.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(0)));
@@ -1307,9 +1289,6 @@ internal sealed class MusicIslandView : UserControl
         Trigger pressed = new() { Property = ButtonBase.IsPressedProperty, Value = true };
         pressed.Setters.Add(new Setter(Control.BackgroundProperty, pressedBrush));
         style.Triggers.Add(pressed);
-        Trigger focus = new() { Property = UIElement.IsKeyboardFocusedProperty, Value = true };
-        focus.Setters.Add(new Setter(Control.BorderBrushProperty, accentBrush));
-        style.Triggers.Add(focus);
         Trigger disabled = new() { Property = UIElement.IsEnabledProperty, Value = false };
         disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.34));
         disabled.Setters.Add(new Setter(Control.CursorProperty, Cursors.Arrow));
