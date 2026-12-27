@@ -389,6 +389,7 @@ jobs:
           {
               internal static class Platform
               {
+                  internal static bool UsesLinuxHost => false;
                   internal static bool IsWindows => false;
                   internal static bool IsLinux => OperatingSystem.IsLinux();
                   internal static bool IsMacOS => OperatingSystem.IsMacOS();
@@ -433,6 +434,7 @@ jobs:
               <Compile Include="$root/src/Voidstrap.App/Utility/AppImage.cs" />
               <Compile Include="$root/src/Voidstrap.App/Utility/DynamicRenderSystem.cs" />
               <Compile Include="$root/src/Voidstrap.App/UI/LinuxWebImageSource.cs" />
+              <Compile Include="$root/src/Voidstrap.App/UI/LinuxWatchedElements.cs" />
               <Compile Include="$root/src/Voidstrap.Platform.MacOS/MacOSImageDecoder.cs" />
               <Reference Include="PresentationCore"><HintPath>$root/external/LibreWPF/PresentationCore.dll</HintPath></Reference>
               <Reference Include="PresentationFramework"><HintPath>$root/external/LibreWPF/PresentationFramework.dll</HintPath></Reference>
