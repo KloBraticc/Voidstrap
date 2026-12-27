@@ -406,8 +406,8 @@
   },
   {
     "pname": "System.Drawing.Common",
-    "version": "11.0.1",
-    "hash": "sha256-Dk+MHRAMjcDhejvOWCB0ohUPJnJR9uMVj6XfMqMFI/c="
+    "version": "10.0.12",
+    "hash": "sha256-kuTRMA/YSNqA0tlpOdOtKH5bp1dyqeZ3H1M1LfvbCz8="
   },
   {
     "pname": "System.Formats.Nrbf",
