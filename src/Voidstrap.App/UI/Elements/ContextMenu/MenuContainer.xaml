@@ -150,6 +150,30 @@
           </Grid>
         </HeaderedItemsControl.Header>
       </MenuItem>
+      <MenuItem Name="StartSpotifyEngineMenuItem" Visibility="Collapsed" Click="StartSpotifyEngineMenuItem_Click">
+        <HeaderedItemsControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="Play24" FontSize="18" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Spotify_EngineStart}" />
+          </Grid>
+        </HeaderedItemsControl.Header>
+      </MenuItem>
+      <MenuItem Name="StopSpotifyEngineMenuItem" Visibility="Collapsed" Click="StopSpotifyEngineMenuItem_Click">
+        <HeaderedItemsControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="Stop24" FontSize="18" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Spotify_EngineStop}" />
+          </Grid>
+        </HeaderedItemsControl.Header>
+      </MenuItem>
       <MenuItem Name="OutputConsoleMenuItem" Visibility="Collapsed" Click="OutputConsoleMenuItem_Click">
         <HeaderedItemsControl.Header>
           <Grid>

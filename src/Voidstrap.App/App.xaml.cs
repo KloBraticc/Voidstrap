@@ -1766,6 +1766,10 @@ public partial class App : Application
             TryStartup("Headset audio", Voidstrap.Integrations.HeadsetAudio.ApplyFromSettings);
             TryStartup("Audio routing", Voidstrap.Integrations.RobloxAudioRouting.ApplyFromSettings);
         }
+        TryStartup(
+            "Spotify engine",
+            () => Voidstrap.Integrations.SpotifyEngine.Shared.RequestAutomaticStart(Voidstrap.Enums.SpotifyEngineStartTrigger.WhenVoidstrapStarts)
+        );
         if (!LaunchSettings.IsHelperInvocation)
             TryStartup("Snap Tap", ApplySnapTapFromSettings);
         if (!LaunchSettings.WatcherFlag.Active)

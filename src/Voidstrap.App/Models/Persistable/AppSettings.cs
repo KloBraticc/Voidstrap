@@ -107,6 +107,8 @@ namespace Voidstrap.Models.Persistable
 
         public bool SpotifyMiniPlayer { get; set; }
 
+        public SpotifyEngineStartTrigger SpotifyEngineStartTrigger { get; set; } = SpotifyEngineStartTrigger.WhenMusicPlayerOpens;
+
         public string RobloxTheme { get; set; } = "";
 
         public bool RobloxMinimizeToTray { get; set; }

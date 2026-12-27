@@ -10,6 +10,7 @@ using System.Windows;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
+using Voidstrap.Enums;
 using Voidstrap.Extensions;
 using Voidstrap.Integrations;
 using Voidstrap.Models;
@@ -51,6 +52,10 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     public ICommand OpenHistoryWindowCommand { get; }
 
     public ICommand MusicWindowCommand { get; }
+
+    public IAsyncRelayCommand StartSpotifyEngineCommand { get; }
+
+    public ICommand StopSpotifyEngineCommand { get; }
 
     public ICommand GrantSnapTapAccessCommand { get; }
 
@@ -262,6 +267,42 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             SaveAppSetting(nameof(MusicDuckingSensitivity));
         }
     }
+
+    public Visibility SpotifyEngineVisibility => SpotifyEngine.IsSupported ? Visibility.Visible : Visibility.Collapsed;
+
+    public IReadOnlyList<ChoiceOption<SpotifyEngineStartTrigger>> SpotifyStartTriggers { get; } =
+        [
+            new(SpotifyEngineStartTrigger.Manual, static () => Strings.Ui_Spotify_EngineStartManual),
+            new(SpotifyEngineStartTrigger.WhenSpotifyTabOpens, static () => Strings.Ui_Spotify_EngineStartTab),
+            new(SpotifyEngineStartTrigger.WhenMusicPlayerOpens, static () => Strings.Ui_Spotify_EngineStartPlayer),
+            new(SpotifyEngineStartTrigger.WhenVoidstrapStarts, static () => Strings.Ui_Spotify_EngineStartApp),
+        ];
+
+    public SpotifyEngineStartTrigger SpotifyStartTrigger
+    {
+        get => App.Settings.Prop.SpotifyEngineStartTrigger;
+        set
+        {
+            if (App.Settings.Prop.SpotifyEngineStartTrigger == value)
+                return;
+            App.Settings.Prop.SpotifyEngineStartTrigger = value;
+            SaveAppSetting(nameof(SpotifyStartTrigger));
+            SpotifyEngine.Shared.OnStartupTriggerChanged();
+        }
+    }
+
+    public bool CanStartSpotifyEngine => SpotifyEngine.Shared.State == SpotifyEngineState.Stopped;
+
+    public bool CanStopSpotifyEngine => SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
+
+    public string SpotifyEngineStatus =>
+        Strings.Ui_Spotify_EngineStatusLabel
+        + SpotifyEngine.Shared.State switch
+        {
+            SpotifyEngineState.Starting => Strings.Ui_Spotify_EngineStatusStarting,
+            SpotifyEngineState.Running => Strings.Ui_Spotify_EngineStatusRunning,
+            _ => Strings.Ui_Spotify_EngineStatusOff,
+        };
 
     public ObservableCollection<RobloxAudioOutput> AudioOutputs { get; } = new();
 
@@ -1089,6 +1130,9 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         _ownsWatcher = ownsWatcher;
         OpenHistoryWindowCommand = new RelayCommand(OpenHistoryWindow);
         MusicWindowCommand = new RelayCommand(MusicPlayerWindow);
+        StartSpotifyEngineCommand = new AsyncRelayCommand(StartSpotifyEngineAsync);
+        StopSpotifyEngineCommand = new RelayCommand(StopSpotifyEngine);
+        SpotifyEngine.Shared.EngineStateChanged += OnSpotifyEngineStateChanged;
         GrantSnapTapAccessCommand = new AsyncRelayCommand(GrantSnapTapAccessAsync);
         AddToSteamCommand = new AsyncRelayCommand(AddToSteamAsync);
         RefreshAudioOutputsCommand = new AsyncRelayCommand(RefreshAudioOutputsAsync);
@@ -1111,6 +1155,28 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         OnPropertyChanged(nameof(SnapTapAccessDescription));
         foreach (ChoiceOption<MusicDuckingMode> option in MusicDuckingModes)
             option.Refresh();
+        foreach (ChoiceOption<SpotifyEngineStartTrigger> option in SpotifyStartTriggers)
+            option.Refresh();
+        OnPropertyChanged(nameof(SpotifyEngineStatus));
+    }
+
+    private void OnSpotifyEngineStateChanged(object? sender, EventArgs e)
+    {
+        OnPropertyChanged(nameof(CanStartSpotifyEngine));
+        OnPropertyChanged(nameof(CanStopSpotifyEngine));
+        OnPropertyChanged(nameof(SpotifyEngineStatus));
+    }
+
+    private async Task StartSpotifyEngineAsync()
+    {
+        await SpotifyEngine.Shared.StartExplicitAsync();
+        OnSpotifyEngineStateChanged(this, EventArgs.Empty);
+    }
+
+    private void StopSpotifyEngine()
+    {
+        SpotifyEngine.Shared.Stop();
+        OnSpotifyEngineStateChanged(this, EventArgs.Empty);
     }
 
     private void RefreshSnapTapAccess()
@@ -1273,6 +1339,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             return;
         }
         _disposed = true;
+        SpotifyEngine.Shared.EngineStateChanged -= OnSpotifyEngineStateChanged;
         _lifetimeCts.Cancel();
         if (_ownsWatcher)
         {

@@ -213,6 +213,20 @@
           <controls:OptionControl Header="{resources:Loc Ui_Integrations_ViewMusicPlayer}" Description="{resources:Loc Ui_Integrations_ViewAndListenToYourMusic}">
             <Button Content="{resources:Loc Ui_Mods_View}" HorizontalAlignment="Left" VerticalAlignment="Top" Command="{Binding MusicWindowCommand}" />
           </controls:OptionControl>
+          <StackPanel Margin="0,16,0,0" Visibility="{Binding SpotifyEngineVisibility}">
+            <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Ui_Spotify_EngineHeading}" />
+            <TextBlock Margin="0,2,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Spotify_EngineDescription}" />
+            <controls:OptionControl Header="{resources:Loc Ui_Spotify_EngineStartupHeader}" Description="{resources:Loc Ui_Spotify_EngineStartupDescription}">
+              <ComboBox Width="240" AutomationProperties.Name="{resources:Loc Ui_Spotify_EngineStartupHeader}" ItemsSource="{Binding SpotifyStartTriggers}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding SpotifyStartTrigger, Mode=TwoWay}" />
+            </controls:OptionControl>
+            <controls:OptionControl Header="{resources:Loc Ui_Spotify_EngineControlsHeader}" Description="{resources:Loc Ui_Spotify_EngineControlsDescription}">
+              <StackPanel Orientation="Horizontal">
+                <ui:Button Margin="0,0,8,0" Content="{resources:Loc Ui_Spotify_EngineStart}" Command="{Binding StartSpotifyEngineCommand}" IsEnabled="{Binding CanStartSpotifyEngine}" />
+                <ui:Button Margin="0,0,12,0" Appearance="Secondary" Content="{resources:Loc Ui_Spotify_EngineStop}" Command="{Binding StopSpotifyEngineCommand}" IsEnabled="{Binding CanStopSpotifyEngine}" />
+                <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SpotifyEngineStatus}" />
+              </StackPanel>
+            </controls:OptionControl>
+          </StackPanel>
         </StackPanel>
       </TabItem>
 
