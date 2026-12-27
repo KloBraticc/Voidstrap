@@ -29,7 +29,7 @@ internal sealed class RiShadeQuickPanel : Window
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         DockPanel header = new() { Margin = new Thickness(0, 0, 0, 4), LastChildFill = true };
         Button closeTop = new() { Content = "×", Width = 32, Height = 30, FontSize = 18, Margin = new Thickness(8, 0, 0, 0) };
-        closeTop.Click += (_, _) => Close();
+        closeTop.Click += (_, _) => CloseAfterInput();
         DockPanel.SetDock(closeTop, Dock.Right);
         header.Children.Add(closeTop);
         TextBlock title = new()
@@ -93,7 +93,7 @@ internal sealed class RiShadeQuickPanel : Window
             Padding = new Thickness(12, 8, 12, 8),
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
-        close.Click += (_, _) => Close();
+        close.Click += (_, _) => CloseAfterInput();
         Grid.SetRow(close, 3);
         root.Children.Add(close);
         Content = root;
@@ -101,7 +101,7 @@ internal sealed class RiShadeQuickPanel : Window
         {
             if (e.Key == System.Windows.Input.Key.Escape)
             {
-                Close();
+                CloseAfterInput();
                 e.Handled = true;
             }
         };
@@ -133,4 +133,7 @@ internal sealed class RiShadeQuickPanel : Window
         parent.Children.Add(row);
     }
 
+    // The windowing library still reads the window after a key press is handled,
+    // so closing it right there crashes Voidstrap.
+    private void CloseAfterInput() => Dispatcher.BeginInvoke(new Action(Close));
 }
