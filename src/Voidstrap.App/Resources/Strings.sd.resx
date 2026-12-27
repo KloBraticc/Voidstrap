@@ -9759,16 +9759,16 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>کيڏڻ دوران ڪمپوزٽر کي بند ڪريو</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox شيڊرن کي ڇهڻ کان سواءِ Mocktail تي RiShade Vulkan پوسٽ پروسيسنگ شيڊر، گهرائي جا اثر ۽ آسمان/موسم جا اڳواٽ سيٽنگ هلائي ٿو.</value>
+    <value>Roblox شيڊرن کي ڇهڻ کان سواءِ Sober / Mocktail تي RiShade Vulkan پوسٽ پروسيسنگ شيڊر، گهرائي جا اثر ۽ آسمان/موسم جا اڳواٽ سيٽنگ هلائي ٿو.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade شيڊر (Mocktail)</value>
+    <value>RiShade شيڊر</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail لاءِ Vulkan پوسٽ پروسيسنگ، گهرائي جا اثر ۽ آسمان/موسم جا اڳواٽ سيٽنگ.</value>
+    <value>Sober / Mocktail لاءِ Vulkan پوسٽ پروسيسنگ، گهرائي جا اثر ۽ آسمان/موسم جا اڳواٽ سيٽنگ.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade ايڪسٽينشن Sober کي سپورٽ نٿو ڪري. RiShade شيڊر استعمال ڪرڻ لاءِ پليئر رن ٽائم کي Mocktail ۾ تبديل ڪريو.</value>
+    <value>RiShade شيڊر استعمال ڪرڻ لاءِ پليئر رن ٽائم کي Sober / Mocktail ۾ تبديل ڪريو.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>آسمان ۽ موسم</value>
@@ -9849,7 +9849,7 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>قطبي روشني</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade، Roblox شيڊرن کي ڇهڻ کان سواءِ Mocktail تي پنهنجي Vulkan شيڊر پائپ لائن استعمال ڪري ٿو. Sober سپورٽ ٿيل ناهي.
+    <value>RiShade، Roblox شيڊرن کي ڇهڻ کان سواءِ Sober / Mocktail تي پنهنجي Vulkan شيڊر پائپ لائن استعمال ڪري ٿو.
 
 RiShade فعال ڪجي؟</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade فعال ڪجي؟</value>
     <value>ReShade Sober ۽ Mocktail ۾ هلي ٿو. پليئر رن ٽائم انهن مان ڪنهن هڪ تي بدلايو.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade آن آهي، ۽ RiShade ۽ ReShade Mocktail ۾ گڏ نٿا هلي سگهن، تنهنڪري ReShade ڇڏيو ويو. RiShade بند ڪريو يا Sober استعمال ڪريو.</value>
+    <value>RiShade آن آهي، ۽ RiShade ۽ ReShade Sober / Mocktail ۾ گڏ نٿا هلي سگهن، تنهنڪري ReShade ڇڏيو ويو. RiShade بند ڪريو.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>وحي ۽ ڪريڊٽ</value>

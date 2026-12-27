@@ -123,8 +123,7 @@ namespace Voidstrap.Integrations.RiShade
             && Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime is Voidstrap.Utility.LinuxRuntimeChoice.Sober or Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
 
         public static bool BlockedByRiShade =>
-            App.Settings.Prop.RiShadeEnabled
-            && Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
+            App.Settings.Prop.RiShadeEnabled && LinuxRiShadeShaders.RuntimeSupported;
 
         public static bool IsChecking { get; private set; }
 

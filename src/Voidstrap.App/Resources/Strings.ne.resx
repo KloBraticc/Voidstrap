@@ -9759,16 +9759,16 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
     <value>प्ले गर्दा कम्पोजिटर असक्षम पार्नुहोस्</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox शेडरहरू नछोई Mocktail मा RiShade Vulkan पोस्ट प्रोसेसिङ शेडर, गहिराइ प्रभाव र आकाश/मौसम प्रिसेटहरू चलाउँछ।</value>
+    <value>Roblox शेडरहरू नछोई Sober / Mocktail मा RiShade Vulkan पोस्ट प्रोसेसिङ शेडर, गहिराइ प्रभाव र आकाश/मौसम प्रिसेटहरू चलाउँछ।</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade शेडरहरू (Mocktail)</value>
+    <value>RiShade शेडरहरू</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail का लागि Vulkan पोस्ट प्रोसेसिङ, गहिराइ प्रभाव र आकाश/मौसम प्रिसेटहरू।</value>
+    <value>Sober / Mocktail का लागि Vulkan पोस्ट प्रोसेसिङ, गहिराइ प्रभाव र आकाश/मौसम प्रिसेटहरू।</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade विस्तारले Sober लाई समर्थन गर्दैन। RiShade शेडरहरू प्रयोग गर्न प्लेयर रनटाइमलाई Mocktail मा बदल्नुहोस्।</value>
+    <value>RiShade शेडरहरू प्रयोग गर्न प्लेयर रनटाइमलाई Sober / Mocktail मा बदल्नुहोस्।</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>आकाश र मौसम</value>
@@ -9849,7 +9849,7 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
     <value>ध्रुवीय ज्योति</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ले Roblox शेडरहरू नछोई Mocktail मा आफ्नो Vulkan शेडर पाइपलाइन प्रयोग गर्छ। Sober समर्थित छैन।
+    <value>RiShade ले Roblox शेडरहरू नछोई Sober / Mocktail मा आफ्नो Vulkan शेडर पाइपलाइन प्रयोग गर्छ।
 
 RiShade सक्षम गर्ने?</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade सक्षम गर्ने?</value>
     <value>ReShade Sober र Mocktail मा चल्छ। प्लेयर रनटाइम ती मध्ये एकमा बदल्नुहोस्।</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade सक्रिय छ, र RiShade र ReShade Mocktail मा सँगै चल्न सक्दैनन्, त्यसैले ReShade छोडियो। RiShade बन्द गर्नुहोस् वा Sober प्रयोग गर्नुहोस्।</value>
+    <value>RiShade सक्रिय छ, र RiShade र ReShade Sober / Mocktail मा सँगै चल्न सक्दैनन्, त्यसैले ReShade छोडियो। RiShade बन्द गर्नुहोस्।</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>प्रेरणा र क्रेडिट</value>

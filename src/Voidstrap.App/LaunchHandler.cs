@@ -2431,7 +2431,7 @@ public static class LaunchHandler
                 App.Logger.WriteLine(
                     "LaunchHandler::PrepareLinuxEffectLayers",
                     Voidstrap.Integrations.RiShade.LinuxReShade.BlockedByRiShade
-                        ? "ReShade is skipped because RiShade is on, they cannot share Mocktail"
+                        ? "ReShade is skipped because RiShade is on, they cannot run together"
                         : "ReShade effects: " + (options.ReShadeEffects?.Count ?? 0) + ", depth capture " + (App.Settings.Prop.LinuxReShadeDepth ? "on" : "off")
                             + ", in-game menu " + (string.IsNullOrWhiteSpace(options.OverlayLayerDirectory) ? "unavailable" : "on Home")
                 );

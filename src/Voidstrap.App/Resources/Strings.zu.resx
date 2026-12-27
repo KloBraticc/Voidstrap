@@ -9756,16 +9756,16 @@ Isibonelo:
     <value>Khubaza isihlanganisi ngenkathi udlala</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Isebenzisa ama-shader okucubungula ngemuva e-RiShade Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ku-Mocktail ngaphandle kokuthinta ama-shader e-Roblox.</value>
+    <value>Isebenzisa ama-shader okucubungula ngemuva e-RiShade Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ku-Sober / Mocktail ngaphandle kokuthinta ama-shader e-Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ama-shader e-RiShade (Mocktail)</value>
+    <value>Ama-shader e-RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ukucubungula ngemuva kwe-Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ze-Mocktail.</value>
+    <value>Ukucubungula ngemuva kwe-Vulkan, imiphumela yokujula kanye nezilungiselelo zesibhakabhaka/zesimo sezulu ze-Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>I-Sober ayisekelwa yisandiso se-RiShade. Shintshela indawo yokusebenza yomdlali ku-Mocktail ukuze usebenzise ama-shader e-RiShade.</value>
+    <value>Shintshela indawo yokusebenza yomdlali ku-Sober / Mocktail ukuze usebenzise ama-shader e-RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Isibhakabhaka nesimo sezulu</value>
@@ -9846,7 +9846,7 @@ Isibonelo:
     <value>I-Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>I-RiShade isebenzisa ipayipi layo le-shader ye-Vulkan ku-Mocktail ngaphandle kokuthinta ama-shader e-Roblox. I-Sober ayisekelwa.
+    <value>I-RiShade isebenzisa ipayipi layo le-shader ye-Vulkan ku-Sober / Mocktail ngaphandle kokuthinta ama-shader e-Roblox.
 
 Vula i-RiShade?</value>
   </data>
@@ -10202,7 +10202,7 @@ Vula i-RiShade?</value>
     <value>I-ReShade isebenza ku-Sober naku-Mocktail. Shintshela indawo yokusebenza yomdlali kwenye yazo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>I-RiShade ivuliwe, futhi i-RiShade ne-ReShade azikwazi ukusebenza ndawonye ku-Mocktail, ngakho i-ReShade yeqiwa. Vala i-RiShade noma usebenzise i-Sober.</value>
+    <value>I-RiShade ivuliwe, futhi i-RiShade ne-ReShade azikwazi ukusebenza ndawonye ku-Sober / Mocktail, ngakho i-ReShade yeqiwa. Vala i-RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ugqozi namakhredithi</value>

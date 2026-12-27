@@ -9759,16 +9759,16 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>ක්‍රීඩා කරන අතරතුර සංයුතිය අක්‍රිය කරන්න</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox shader ස්පර්ශ නොකර Mocktail මත RiShade Vulkan පසු සැකසුම් shader, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම් ධාවනය කරයි.</value>
+    <value>Roblox shader ස්පර්ශ නොකර Sober / Mocktail මත RiShade Vulkan පසු සැකසුම් shader, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම් ධාවනය කරයි.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade Shader (Mocktail)</value>
+    <value>RiShade Shader</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail සඳහා Vulkan පසු සැකසුම්, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම්.</value>
+    <value>Sober / Mocktail සඳහා Vulkan පසු සැකසුම්, ගැඹුරු බලපෑම් සහ අහස/කාලගුණ පෙරසැකසුම්.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade දිගුව Sober සඳහා සහාය නොදක්වයි. RiShade shader භාවිත කිරීමට ක්‍රීඩක ධාවන පරිසරය Mocktail වෙත මාරු කරන්න.</value>
+    <value>RiShade shader භාවිත කිරීමට ක්‍රීඩක ධාවන පරිසරය Sober / Mocktail වෙත මාරු කරන්න.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>අහස සහ කාලගුණය</value>
@@ -9849,7 +9849,7 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>ධ්‍රැවීය ආලෝකය</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox shader ස්පර්ශ නොකර Mocktail මත තම Vulkan shader නල මාර්ගය භාවිත කරයි. Sober සඳහා සහාය නැත.
+    <value>RiShade, Roblox shader ස්පර්ශ නොකර Sober / Mocktail මත තම Vulkan shader නල මාර්ගය භාවිත කරයි.
 
 RiShade සබල කරන්නද?</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade සබල කරන්නද?</value>
     <value>ReShade, Sober සහ Mocktail හි ධාවනය වේ. ක්‍රීඩක ධාවන පරිසරය ඒවායින් එකකට මාරු කරන්න.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade සක්‍රියයි, RiShade සහ ReShade Mocktail හි එකට ධාවනය කළ නොහැකි නිසා ReShade මඟ හරිනු ලැබේ. RiShade අක්‍රිය කරන්න හෝ Sober භාවිත කරන්න.</value>
+    <value>RiShade සක්‍රියයි, RiShade සහ ReShade Sober / Mocktail හි එකට ධාවනය කළ නොහැකි නිසා ReShade මඟ හරිනු ලැබේ. RiShade අක්‍රිය කරන්න.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ආශ්වාදය සහ ණය</value>

@@ -9759,16 +9759,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ປິດການໃຊ້ງານຕົວປະກອບໃນຂະນະທີ່ກຳລັງຫຼິ້ນ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>ແລ່ນ shader ປະມວນຜົນຫຼັງ RiShade Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.</value>
+    <value>ແລ່ນ shader ປະມວນຜົນຫຼັງ RiShade Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດໃນ Sober / Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>ການປະມວນຜົນຫຼັງ Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດສຳລັບ Mocktail.</value>
+    <value>ການປະມວນຜົນຫຼັງ Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດສຳລັບ Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>ສ່ວນຂະຫຍາຍ RiShade ບໍ່ຮອງຮັບ Sober. ປ່ຽນສະພາບແວດລ້ອມການແລ່ນຂອງຜູ້ຫຼິ້ນເປັນ Mocktail ເພື່ອໃຊ້ shader RiShade.</value>
+    <value>ປ່ຽນສະພາບແວດລ້ອມການແລ່ນຂອງຜູ້ຫຼິ້ນເປັນ Sober / Mocktail ເພື່ອໃຊ້ shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ທ້ອງຟ້າ ແລະ ສະພາບອາກາດ</value>
@@ -9849,7 +9849,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ແສງເໜືອ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ໃຊ້ທໍ່ shader Vulkan ຂອງຕົນໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox. ບໍ່ຮອງຮັບ Sober.
+    <value>RiShade ໃຊ້ທໍ່ shader Vulkan ຂອງຕົນໃນ Sober / Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.
 
 ເປີດໃຊ້ RiShade ບໍ?</value>
   </data>
@@ -10205,7 +10205,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ReShade ແລ່ນໃນ Sober ແລະ Mocktail. ປ່ຽນສະພາບແວດລ້ອມຜູ້ຫຼິ້ນເປັນອັນໃດອັນໜຶ່ງ.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ເປີດຢູ່ ແລະ RiShade ກັບ ReShade ບໍ່ສາມາດແລ່ນນຳກັນໃນ Mocktail ຈຶ່ງຂ້າມ ReShade. ປິດ RiShade ຫຼືໃຊ້ Sober.</value>
+    <value>RiShade ເປີດຢູ່ ແລະ RiShade ກັບ ReShade ບໍ່ສາມາດແລ່ນນຳກັນໃນ Sober / Mocktail ຈຶ່ງຂ້າມ ReShade. ປິດ RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ແຮງບັນດານໃຈ ແລະສິນເຊື່ອ</value>

@@ -10064,16 +10064,16 @@ Ví dụ:
     <value>Vô hiệu hóa bộ tổng hợp trong khi chơi</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Chạy shader hậu xử lý Vulkan của RiShade, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết trên Mocktail mà không chạm vào shader của Roblox.</value>
+    <value>Chạy shader hậu xử lý Vulkan của RiShade, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết trên Sober / Mocktail mà không chạm vào shader của Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Hậu xử lý Vulkan, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết cho Mocktail.</value>
+    <value>Hậu xử lý Vulkan, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết cho Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Tiện ích RiShade không hỗ trợ Sober. Hãy chuyển môi trường chạy của người chơi sang Mocktail để dùng shader RiShade.</value>
+    <value>Hãy chuyển môi trường chạy của người chơi sang Sober / Mocktail để dùng shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Bầu trời &amp; Thời tiết</value>
@@ -10154,7 +10154,7 @@ Ví dụ:
     <value>Cực quang</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade dùng đường ống shader Vulkan của mình trên Mocktail mà không chạm vào shader của Roblox. Không hỗ trợ Sober.
+    <value>RiShade dùng đường ống shader Vulkan của mình trên Sober / Mocktail mà không chạm vào shader của Roblox.
 
 Bật RiShade?</value>
   </data>
@@ -10510,7 +10510,7 @@ Bật RiShade?</value>
     <value>ReShade chạy trong Sober và Mocktail. Hãy chuyển môi trường chạy của người chơi sang một trong hai.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade đang bật, và RiShade với ReShade không thể chạy cùng nhau trong Mocktail, nên ReShade bị bỏ qua. Tắt RiShade hoặc dùng Sober.</value>
+    <value>RiShade đang bật, và RiShade với ReShade không thể chạy cùng nhau trong Sober / Mocktail, nên ReShade bị bỏ qua. Tắt RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Cảm hứng và tín dụng</value>

@@ -10063,16 +10063,16 @@ Exempel:
     <value>Inaktivera kompositör medan du spelar</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Kör RiShades Vulkan-efterbehandlingsshaders, djupeffekter och förinställningar för himmel/väder i Mocktail utan att röra Roblox shaders.</value>
+    <value>Kör RiShades Vulkan-efterbehandlingsshaders, djupeffekter och förinställningar för himmel/väder i Sober / Mocktail utan att röra Roblox shaders.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-shaders (Mocktail)</value>
+    <value>RiShade-shaders</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-efterbehandling, djupeffekter och förinställningar för himmel/väder för Mocktail.</value>
+    <value>Vulkan-efterbehandling, djupeffekter och förinställningar för himmel/väder för Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober stöds inte av RiShade-tillägget. Byt spelarens körmiljö till Mocktail för att använda RiShade-shaders.</value>
+    <value>Byt spelarens körmiljö till Sober / Mocktail för att använda RiShade-shaders.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himmel och väder</value>
@@ -10153,7 +10153,7 @@ Exempel:
     <value>Norrsken</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade använder sin Vulkan-shaderpipeline i Mocktail utan att röra Roblox shaders. Sober stöds inte.
+    <value>RiShade använder sin Vulkan-shaderpipeline i Sober / Mocktail utan att röra Roblox shaders.
 
 Aktivera RiShade?</value>
   </data>
@@ -10509,7 +10509,7 @@ Aktivera RiShade?</value>
     <value>ReShade körs i Sober och Mocktail. Byt spelarens körmiljö till en av dem.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade är på, och RiShade och ReShade kan inte köras tillsammans i Mocktail, så ReShade hoppas över. Stäng av RiShade eller använd Sober.</value>
+    <value>RiShade är på, och RiShade och ReShade kan inte köras tillsammans i Sober / Mocktail, så ReShade hoppas över. Stäng av RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration och krediter</value>

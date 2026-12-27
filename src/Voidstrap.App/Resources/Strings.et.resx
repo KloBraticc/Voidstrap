@@ -9758,16 +9758,16 @@ Näide:
     <value>Keelake kompositor mängimise ajal</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Käitab Mocktailis RiShade Vulkani järeltöötluse varjutajaid, sügavusefekte ning taeva/ilma eelseadeid ilma Robloxi varjutajaid muutmata.</value>
+    <value>Käitab Sober / Mocktailis RiShade Vulkani järeltöötluse varjutajaid, sügavusefekte ning taeva/ilma eelseadeid ilma Robloxi varjutajaid muutmata.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade'i varjutajad (Mocktail)</value>
+    <value>RiShade'i varjutajad</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkani järeltöötlus, sügavusefektid ning taeva/ilma eelseaded Mocktaili jaoks.</value>
+    <value>Vulkani järeltöötlus, sügavusefektid ning taeva/ilma eelseaded Sober / Mocktaili jaoks.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade'i laiendus ei toeta Soberit. RiShade'i varjutajate kasutamiseks lülita mängija käituskeskkond Mocktailile.</value>
+    <value>RiShade'i varjutajate kasutamiseks lülita mängija käituskeskkond Sober / Mocktailile.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Taevas ja ilm</value>
@@ -9848,7 +9848,7 @@ Näide:
     <value>Virmalised</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade kasutab Mocktailis oma Vulkani varjutajate konveierit, muutmata Robloxi varjutajaid. Soberit ei toetata.
+    <value>RiShade kasutab Sober / Mocktailis oma Vulkani varjutajate konveierit, muutmata Robloxi varjutajaid.
 
 Kas lubada RiShade?</value>
   </data>
@@ -10204,7 +10204,7 @@ Kas lubada RiShade?</value>
     <value>ReShade töötab Soberis ja Mocktailis. Lülita mängija käituskeskkond ühele neist.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade on sees ning RiShade ja ReShade ei saa Mocktailis koos töötada, seega jäetakse ReShade vahele. Lülita RiShade välja või kasuta Soberit.</value>
+    <value>RiShade on sees ning RiShade ja ReShade ei saa Sober / Mocktailis koos töötada, seega jäetakse ReShade vahele. Lülita RiShade välja.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiratsioon ja krediit</value>

@@ -10065,16 +10065,16 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>再生中にコンポジターを無効にする</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox のシェーダーに手を加えずに、Mocktail で RiShade の Vulkan ポストプロセスシェーダー、深度エフェクト、空/天気プリセットを実行します。</value>
+    <value>Roblox のシェーダーに手を加えずに、Sober / Mocktail で RiShade の Vulkan ポストプロセスシェーダー、深度エフェクト、空/天気プリセットを実行します。</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade シェーダー (Mocktail)</value>
+    <value>RiShade シェーダー</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail 向けの Vulkan ポストプロセス、深度エフェクト、空/天気プリセット。</value>
+    <value>Sober / Mocktail 向けの Vulkan ポストプロセス、深度エフェクト、空/天気プリセット。</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober は RiShade 拡張機能に対応していません。RiShade シェーダーを使うには、プレイヤーのランタイムを Mocktail に切り替えてください。</value>
+    <value>RiShade シェーダーを使うには、プレイヤーのランタイムを Sober / Mocktail に切り替えてください。</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>空と天気</value>
@@ -10155,7 +10155,7 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>オーロラ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade は Roblox のシェーダーに手を加えずに、Mocktail で独自の Vulkan シェーダーパイプラインを使用します。Sober には対応していません。
+    <value>RiShade は Roblox のシェーダーに手を加えずに、Sober / Mocktail で独自の Vulkan シェーダーパイプラインを使用します。
 
 RiShade を有効にしますか?</value>
   </data>
@@ -10511,7 +10511,7 @@ RiShade を有効にしますか?</value>
     <value>ReShade は Sober と Mocktail で動作します。プレイヤーのランタイムをどちらかに切り替えてください。</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade が有効で、Mocktail では RiShade と ReShade を同時に使えないため、ReShade はスキップされます。RiShade をオフにするか Sober を使ってください。</value>
+    <value>RiShade が有効で、Sober / Mocktail では RiShade と ReShade を同時に使えないため、ReShade はスキップされます。RiShade をオフにしてください。</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>インスピレーションと功績</value>

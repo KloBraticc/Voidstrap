@@ -10064,16 +10064,16 @@
     <value>تعطيل الملحن أثناء اللعب</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>يشغّل مظللات RiShade للمعالجة اللاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة على Mocktail دون المساس بمظللات Roblox.</value>
+    <value>يشغّل مظللات RiShade للمعالجة اللاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة على Sober / Mocktail دون المساس بمظللات Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>مظللات RiShade (Mocktail)</value>
+    <value>مظللات RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>معالجة لاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة لـ Mocktail.</value>
+    <value>معالجة لاحقة عبر Vulkan وتأثيرات العمق وإعدادات السماء/الطقس المسبقة لـ Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>إضافة RiShade لا تدعم Sober. بدّل بيئة تشغيل اللاعب إلى Mocktail لاستخدام مظللات RiShade.</value>
+    <value>بدّل بيئة تشغيل اللاعب إلى Sober / Mocktail لاستخدام مظللات RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>السماء والطقس</value>
@@ -10154,7 +10154,7 @@
     <value>الشفق القطبي</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>يستخدم RiShade مسار مظللات Vulkan الخاص به على Mocktail دون المساس بمظللات Roblox. لا يدعم Sober.
+    <value>يستخدم RiShade مسار مظللات Vulkan الخاص به على Sober / Mocktail دون المساس بمظللات Roblox.
 
 هل تريد تفعيل RiShade؟</value>
   </data>
@@ -10510,7 +10510,7 @@
     <value>يعمل ReShade في Sober وMocktail. بدّل بيئة تشغيل اللاعب إلى أحدهما لاستخدامه.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Mocktail، لذا تم تخطي ReShade. أوقف RiShade أو استخدم Sober.</value>
+    <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Sober / Mocktail، لذا تم تخطي ReShade. أوقف RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>الإلهام والاعتمادات</value>

@@ -9758,16 +9758,16 @@ Exemple:
     <value>Desactiva el compositor mentre es reprodueix</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Executa els ombrejadors de postprocessament Vulkan de RiShade, efectes de profunditat i preajustos de cel/temps a Mocktail sense tocar els ombrejadors de Roblox.</value>
+    <value>Executa els ombrejadors de postprocessament Vulkan de RiShade, efectes de profunditat i preajustos de cel/temps a Sober / Mocktail sense tocar els ombrejadors de Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ombrejadors RiShade (Mocktail)</value>
+    <value>Ombrejadors RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Postprocessament Vulkan, efectes de profunditat i preajustos de cel/temps per a Mocktail.</value>
+    <value>Postprocessament Vulkan, efectes de profunditat i preajustos de cel/temps per a Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>L'extensió RiShade no és compatible amb Sober. Canvia l'entorn d'execució del jugador a Mocktail per utilitzar els ombrejadors de RiShade.</value>
+    <value>Canvia l'entorn d'execució del jugador a Sober / Mocktail per utilitzar els ombrejadors de RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cel i temps</value>
@@ -9848,7 +9848,7 @@ Exemple:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade utilitza el seu flux d'ombrejadors Vulkan a Mocktail sense tocar els ombrejadors de Roblox. Sober no és compatible.
+    <value>RiShade utilitza el seu flux d'ombrejadors Vulkan a Sober / Mocktail sense tocar els ombrejadors de Roblox.
 
 Vols activar RiShade?</value>
   </data>
@@ -10204,7 +10204,7 @@ Vols activar RiShade?</value>
     <value>ReShade funciona a Sober i Mocktail. Canvia l'entorn del jugador a un d'ells per fer-lo servir.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade està activat, i RiShade i ReShade no poden funcionar junts a Mocktail, així que ReShade s'omet. Desactiva RiShade o fes servir Sober.</value>
+    <value>RiShade està activat, i RiShade i ReShade no poden funcionar junts a Sober / Mocktail, així que ReShade s'omet. Desactiva RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiració i crèdits</value>

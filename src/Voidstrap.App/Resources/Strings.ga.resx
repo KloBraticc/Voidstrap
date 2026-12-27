@@ -9759,16 +9759,16 @@ Sampla:
     <value>Díchumasaigh an cumadóir agus tú ag imirt</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ritheann sé scáthóirí iarphróiseála Vulkan RiShade, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire ar Mocktail gan scáthóirí Roblox a athrú.</value>
+    <value>Ritheann sé scáthóirí iarphróiseála Vulkan RiShade, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire ar Sober / Mocktail gan scáthóirí Roblox a athrú.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Scáthóirí RiShade (Mocktail)</value>
+    <value>Scáthóirí RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Iarphróiseáil Vulkan, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire do Mocktail.</value>
+    <value>Iarphróiseáil Vulkan, maisíochtaí doimhneachta agus réamhshocruithe spéire/aimsire do Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ní thacaíonn an síneadh RiShade le Sober. Athraigh timpeallacht rite an imreora go Mocktail chun scáthóirí RiShade a úsáid.</value>
+    <value>Athraigh timpeallacht rite an imreora go Sober / Mocktail chun scáthóirí RiShade a úsáid.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Spéir agus aimsir</value>
@@ -9849,7 +9849,7 @@ Sampla:
     <value>Fáinne geal</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Úsáideann RiShade a phíblíne scáthóirí Vulkan ar Mocktail gan scáthóirí Roblox a athrú. Ní thacaítear le Sober.
+    <value>Úsáideann RiShade a phíblíne scáthóirí Vulkan ar Sober / Mocktail gan scáthóirí Roblox a athrú.
 
 Cumasaigh RiShade?</value>
   </data>
@@ -10205,7 +10205,7 @@ Cumasaigh RiShade?</value>
     <value>Ritheann ReShade in Sober agus Mocktail. Athraigh timpeallacht rite an imreora go ceann acu.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Tá RiShade air, agus ní féidir le RiShade agus ReShade rith le chéile in Mocktail, mar sin scipeáiltear ReShade. Múch RiShade nó úsáid Sober.</value>
+    <value>Tá RiShade air, agus ní féidir le RiShade agus ReShade rith le chéile in Sober / Mocktail, mar sin scipeáiltear ReShade. Múch RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspioráid agus creidmheasanna</value>

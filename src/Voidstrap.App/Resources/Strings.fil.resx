@@ -10063,16 +10063,16 @@ Halimbawa:
     <value>Huwag paganahin ang kompositor habang naglalaro</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Pinapatakbo ang mga RiShade Vulkan post processing shader, depth effect, at sky/weather preset sa Mocktail nang hindi ginagalaw ang mga shader ng Roblox.</value>
+    <value>Pinapatakbo ang mga RiShade Vulkan post processing shader, depth effect, at sky/weather preset sa Sober / Mocktail nang hindi ginagalaw ang mga shader ng Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Mga RiShade Shader (Mocktail)</value>
+    <value>Mga RiShade Shader</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan post processing, depth effect, at sky/weather preset para sa Mocktail.</value>
+    <value>Vulkan post processing, depth effect, at sky/weather preset para sa Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Hindi sinusuportahan ng RiShade extension ang Sober. Ilipat ang player runtime sa Mocktail para magamit ang mga RiShade shader.</value>
+    <value>Ilipat ang player runtime sa Sober / Mocktail para magamit ang mga RiShade shader.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Langit at Panahon</value>
@@ -10153,7 +10153,7 @@ Halimbawa:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Ginagamit ng RiShade ang Vulkan shader pipeline nito sa Mocktail nang hindi ginagalaw ang mga shader ng Roblox. Hindi suportado ang Sober.
+    <value>Ginagamit ng RiShade ang Vulkan shader pipeline nito sa Sober / Mocktail nang hindi ginagalaw ang mga shader ng Roblox.
 
 I-enable ang RiShade?</value>
   </data>
@@ -10509,7 +10509,7 @@ I-enable ang RiShade?</value>
     <value>Gumagana ang ReShade sa Sober at Mocktail. Ilipat ang player runtime sa isa sa mga ito.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade o gamitin ang Sober.</value>
+    <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Sober / Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasyon at mga kredito</value>

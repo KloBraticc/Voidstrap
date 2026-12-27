@@ -9754,16 +9754,16 @@ Apeere:
     <value>Pa olupilẹṣẹ ṣiṣẹ nigba ti ndun</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ó ń ṣiṣẹ́ àwọn shader ìṣàtúnṣe-lẹ́yìn RiShade Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ lórí Mocktail láìfọwọ́kan àwọn shader Roblox.</value>
+    <value>Ó ń ṣiṣẹ́ àwọn shader ìṣàtúnṣe-lẹ́yìn RiShade Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ lórí Sober / Mocktail láìfọwọ́kan àwọn shader Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Àwọn shader RiShade (Mocktail)</value>
+    <value>Àwọn shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ìṣàtúnṣe-lẹ́yìn Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ fún Mocktail.</value>
+    <value>Ìṣàtúnṣe-lẹ́yìn Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ fún Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ìfàgùn RiShade kò ṣe àtìlẹyìn fún Sober. Yí àyíká ìṣiṣẹ́ olùṣeré padà sí Mocktail láti lo àwọn shader RiShade.</value>
+    <value>Yí àyíká ìṣiṣẹ́ olùṣeré padà sí Sober / Mocktail láti lo àwọn shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ojú ọ̀run àti ojú ọjọ́</value>
@@ -9844,7 +9844,7 @@ Apeere:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ń lo ọ̀nà shader Vulkan rẹ̀ lórí Mocktail láìfọwọ́kan àwọn shader Roblox. A kò ṣe àtìlẹyìn fún Sober.
+    <value>RiShade ń lo ọ̀nà shader Vulkan rẹ̀ lórí Sober / Mocktail láìfọwọ́kan àwọn shader Roblox.
 
 Ṣé kí a mú RiShade ṣiṣẹ́?</value>
   </data>
@@ -10200,7 +10200,7 @@ Apeere:
     <value>ReShade ń ṣiṣẹ́ nínú Sober àti Mocktail. Yí àyíká olùṣeré padà sí ọ̀kan nínú wọn.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade wà ní títàn, RiShade àti ReShade kò lè ṣiṣẹ́ papọ̀ nínú Mocktail, nítorí náà a fo ReShade. Pa RiShade tàbí lo Sober.</value>
+    <value>RiShade wà ní títàn, RiShade àti ReShade kò lè ṣiṣẹ́ papọ̀ nínú Sober / Mocktail, nítorí náà a fo ReShade. Pa RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Awokose ati kirediti</value>

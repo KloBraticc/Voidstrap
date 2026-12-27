@@ -9759,16 +9759,16 @@ Piemērs:
     <value>Atspējot kompozīciju atskaņošanas laikā</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Palaiž RiShade Vulkan pēcapstrādes ēnotājus, dziļuma efektus un debesu/laikapstākļu sākotnējos iestatījumus Mocktail, nemainot Roblox ēnotājus.</value>
+    <value>Palaiž RiShade Vulkan pēcapstrādes ēnotājus, dziļuma efektus un debesu/laikapstākļu sākotnējos iestatījumus Sober / Mocktail, nemainot Roblox ēnotājus.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ēnotāji (Mocktail)</value>
+    <value>RiShade ēnotāji</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan pēcapstrāde, dziļuma efekti un debesu/laikapstākļu sākotnējie iestatījumi Mocktail.</value>
+    <value>Vulkan pēcapstrāde, dziļuma efekti un debesu/laikapstākļu sākotnējie iestatījumi Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade paplašinājums neatbalsta Sober. Lai izmantotu RiShade ēnotājus, pārslēdziet spēlētāja izpildlaiku uz Mocktail.</value>
+    <value>Lai izmantotu RiShade ēnotājus, pārslēdziet spēlētāja izpildlaiku uz Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Debesis un laikapstākļi</value>
@@ -9849,7 +9849,7 @@ Piemērs:
     <value>Ziemeļblāzma</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade izmanto savu Vulkan ēnotāju konveijeru Mocktail, nemainot Roblox ēnotājus. Sober netiek atbalstīts.
+    <value>RiShade izmanto savu Vulkan ēnotāju konveijeru Sober / Mocktail, nemainot Roblox ēnotājus.
 
 Iespējot RiShade?</value>
   </data>
@@ -10205,7 +10205,7 @@ Iespējot RiShade?</value>
     <value>ReShade darbojas Sober un Mocktail. Pārslēdziet spēlētāja izpildlaiku uz vienu no tiem.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade vai izmantojiet Sober.</value>
+    <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Sober / Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Iedvesma un kredīti</value>

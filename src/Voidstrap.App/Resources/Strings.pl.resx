@@ -10065,16 +10065,16 @@ Przykład:
     <value>Wyłącz kompozytora podczas gry</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Uruchamia shadery postprocessingu Vulkan od RiShade, efekty głębi oraz ustawienia nieba/pogody w Mocktail bez ingerencji w shadery Roblox.</value>
+    <value>Uruchamia shadery postprocessingu Vulkan od RiShade, efekty głębi oraz ustawienia nieba/pogody w Sober / Mocktail bez ingerencji w shadery Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadery RiShade (Mocktail)</value>
+    <value>Shadery RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Postprocessing Vulkan, efekty głębi oraz ustawienia nieba/pogody dla Mocktail.</value>
+    <value>Postprocessing Vulkan, efekty głębi oraz ustawienia nieba/pogody dla Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Rozszerzenie RiShade nie obsługuje Sober. Przełącz środowisko uruchomieniowe gracza na Mocktail, aby używać shaderów RiShade.</value>
+    <value>Przełącz środowisko uruchomieniowe gracza na Sober / Mocktail, aby używać shaderów RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Niebo i pogoda</value>
@@ -10155,7 +10155,7 @@ Przykład:
     <value>Zorza polarna</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade używa własnego potoku shaderów Vulkan w Mocktail bez ingerencji w shadery Roblox. Sober nie jest obsługiwany.
+    <value>RiShade używa własnego potoku shaderów Vulkan w Sober / Mocktail bez ingerencji w shadery Roblox.
 
 Włączyć RiShade?</value>
   </data>
@@ -10511,7 +10511,7 @@ Włączyć RiShade?</value>
     <value>ReShade działa w Sober i Mocktail. Przełącz środowisko gracza na jedno z nich.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade jest włączony, a RiShade i ReShade nie mogą działać razem w Mocktail, więc ReShade jest pomijany. Wyłącz RiShade lub użyj Sober.</value>
+    <value>RiShade jest włączony, a RiShade i ReShade nie mogą działać razem w Sober / Mocktail, więc ReShade jest pomijany. Wyłącz RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiracje i zasługi</value>

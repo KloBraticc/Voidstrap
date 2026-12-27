@@ -9758,16 +9758,16 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
     <value>ကစားနေစဉ် တေးစုကို ပိတ်ပါ။</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox shader များကို မထိဘဲ Mocktail တွင် RiShade Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက် shader များ၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များကို လုပ်ဆောင်သည်။</value>
+    <value>Roblox shader များကို မထိဘဲ Sober / Mocktail တွင် RiShade Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက် shader များ၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များကို လုပ်ဆောင်သည်။</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade Shader များ (Mocktail)</value>
+    <value>RiShade Shader များ</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail အတွက် Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက်၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များ။</value>
+    <value>Sober / Mocktail အတွက် Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက်၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များ။</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade extension သည် Sober ကို မပံ့ပိုးပါ။ RiShade shader များကို အသုံးပြုရန် ကစားသူ runtime ကို Mocktail သို့ ပြောင်းပါ။</value>
+    <value>RiShade shader များကို အသုံးပြုရန် ကစားသူ runtime ကို Sober / Mocktail သို့ ပြောင်းပါ။</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ကောင်းကင်နှင့် ရာသီဥတု</value>
@@ -9848,7 +9848,7 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
     <value>ဝင်ရိုးစွန်းအလင်း</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade သည် Roblox shader များကို မထိဘဲ Mocktail တွင် ၎င်း၏ Vulkan shader pipeline ကို အသုံးပြုသည်။ Sober ကို မပံ့ပိုးပါ။
+    <value>RiShade သည် Roblox shader များကို မထိဘဲ Sober / Mocktail တွင် ၎င်း၏ Vulkan shader pipeline ကို အသုံးပြုသည်။
 
 RiShade ကို ဖွင့်မလား?</value>
   </data>
@@ -10204,7 +10204,7 @@ RiShade ကို ဖွင့်မလား?</value>
     <value>ReShade သည် Sober နှင့် Mocktail တွင် အလုပ်လုပ်သည်။ ကစားသူ runtime ကို ၎င်းတို့ထဲမှ တစ်ခုသို့ ပြောင်းပါ။</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ဖွင့်ထားပြီး RiShade နှင့် ReShade သည် Mocktail တွင် အတူမလုပ်ဆောင်နိုင်သဖြင့် ReShade ကိုကျော်လိုက်သည်။ RiShade ကိုပိတ်ပါ သို့မဟုတ် Sober ကိုသုံးပါ။</value>
+    <value>RiShade ဖွင့်ထားပြီး RiShade နှင့် ReShade သည် Sober / Mocktail တွင် အတူမလုပ်ဆောင်နိုင်သဖြင့် ReShade ကိုကျော်လိုက်သည်။ RiShade ကိုပိတ်ပါ။</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration နှင့် credits များ</value>

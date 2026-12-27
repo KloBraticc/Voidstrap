@@ -10064,16 +10064,16 @@ Příklad:
     <value>Během hraní deaktivujte sazbu</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Spouští shadery pro následné zpracování RiShade Vulkan, efekty hloubky a předvolby oblohy/počasí v Mocktailu, aniž by měnil shadery Robloxu.</value>
+    <value>Spouští shadery pro následné zpracování RiShade Vulkan, efekty hloubky a předvolby oblohy/počasí v Sober / Mocktailu, aniž by měnil shadery Robloxu.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadery RiShade (Mocktail)</value>
+    <value>Shadery RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Následné zpracování Vulkan, efekty hloubky a předvolby oblohy/počasí pro Mocktail.</value>
+    <value>Následné zpracování Vulkan, efekty hloubky a předvolby oblohy/počasí pro Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Rozšíření RiShade nepodporuje Sober. Chcete-li používat shadery RiShade, přepněte běhové prostředí hráče na Mocktail.</value>
+    <value>Chcete-li používat shadery RiShade, přepněte běhové prostředí hráče na Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Obloha a počasí</value>
@@ -10154,7 +10154,7 @@ Příklad:
     <value>Polární záře</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade používá svůj Vulkan shaderový řetězec v Mocktailu, aniž by měnil shadery Robloxu. Sober není podporován.
+    <value>RiShade používá svůj Vulkan shaderový řetězec v Sober / Mocktailu, aniž by měnil shadery Robloxu.
 
 Zapnout RiShade?</value>
   </data>
@@ -10510,7 +10510,7 @@ Zapnout RiShade?</value>
     <value>ReShade běží v Soberu a Mocktailu. Přepněte běhové prostředí hráče na jedno z nich.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade je zapnutý a RiShade s ReShade nemohou v Mocktailu běžet společně, proto je ReShade vynechán. Vypněte RiShade nebo použijte Sober.</value>
+    <value>RiShade je zapnutý a RiShade s ReShade nemohou v Sober / Mocktailu běžet společně, proto je ReShade vynechán. Vypněte RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirace a kredity</value>

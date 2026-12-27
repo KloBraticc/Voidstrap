@@ -9759,16 +9759,16 @@ Beispill:
     <value>Desaktivéiere Compositor beim Spillen</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Féiert RiShade Vulkan-Nobeaarbechtungsshader, Déifteffekter a Himmel-/Wiedervirastellungen op Mocktail aus, ouni d'Roblox-Shader ze beréieren.</value>
+    <value>Féiert RiShade Vulkan-Nobeaarbechtungsshader, Déifteffekter a Himmel-/Wiedervirastellungen op Sober / Mocktail aus, ouni d'Roblox-Shader ze beréieren.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-Shader (Mocktail)</value>
+    <value>RiShade-Shader</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-Nobeaarbechtung, Déifteffekter a Himmel-/Wiedervirastellungen fir Mocktail.</value>
+    <value>Vulkan-Nobeaarbechtung, Déifteffekter a Himmel-/Wiedervirastellungen fir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober gëtt vun der RiShade-Erweiderung net ënnerstëtzt. Wiesselt d'Spiller-Laafzäitëmfeld op Mocktail, fir RiShade-Shader ze benotzen.</value>
+    <value>Wiesselt d'Spiller-Laafzäitëmfeld op Sober / Mocktail, fir RiShade-Shader ze benotzen.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himmel a Wieder</value>
@@ -9849,7 +9849,7 @@ Beispill:
     <value>Polarliicht</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade benotzt seng Vulkan-Shader-Pipeline op Mocktail, ouni d'Roblox-Shader ze beréieren. Sober gëtt net ënnerstëtzt.
+    <value>RiShade benotzt seng Vulkan-Shader-Pipeline op Sober / Mocktail, ouni d'Roblox-Shader ze beréieren.
 
 RiShade aktivéieren?</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade aktivéieren?</value>
     <value>ReShade leeft a Sober a Mocktail. Wiesselt d'Spiller-Laafzäitëmfeld op ee vun hinnen.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ass un, a RiShade an ReShade kënnen net zesummen a Mocktail lafen, dofir gëtt ReShade iwwersprongen. Schalt RiShade aus oder benotzt Sober.</value>
+    <value>RiShade ass un, a RiShade an ReShade kënnen net zesummen a Sober / Mocktail lafen, dofir gëtt ReShade iwwersprongen. Schalt RiShade aus.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiratioun a Kreditter</value>

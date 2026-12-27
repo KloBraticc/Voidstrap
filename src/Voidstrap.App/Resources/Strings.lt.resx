@@ -10065,16 +10065,16 @@ Pavyzdys:
     <value>Žaidžiant išjungti kompozitorių</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Paleidžia RiShade Vulkan papildomo apdorojimo šešėliuoklius, gylio efektus ir dangaus/orų išankstines nuostatas Mocktail, nekeičiant Roblox šešėliuoklių.</value>
+    <value>Paleidžia RiShade Vulkan papildomo apdorojimo šešėliuoklius, gylio efektus ir dangaus/orų išankstines nuostatas Sober / Mocktail, nekeičiant Roblox šešėliuoklių.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade šešėliuokliai (Mocktail)</value>
+    <value>RiShade šešėliuokliai</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan papildomas apdorojimas, gylio efektai ir dangaus/orų išankstinės nuostatos Mocktail.</value>
+    <value>Vulkan papildomas apdorojimas, gylio efektai ir dangaus/orų išankstinės nuostatos Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade plėtinys nepalaiko Sober. Norėdami naudoti RiShade šešėliuoklius, perjunkite žaidėjo vykdymo aplinką į Mocktail.</value>
+    <value>Norėdami naudoti RiShade šešėliuoklius, perjunkite žaidėjo vykdymo aplinką į Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Dangus ir orai</value>
@@ -10155,7 +10155,7 @@ Pavyzdys:
     <value>Pašvaistė</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade naudoja savo Vulkan šešėliuoklių konvejerį Mocktail, nekeisdamas Roblox šešėliuoklių. Sober nepalaikomas.
+    <value>RiShade naudoja savo Vulkan šešėliuoklių konvejerį Sober / Mocktail, nekeisdamas Roblox šešėliuoklių.
 
 Įjungti RiShade?</value>
   </data>
@@ -10511,7 +10511,7 @@ Pavyzdys:
     <value>ReShade veikia Sober ir Mocktail. Perjunkite žaidėjo vykdymo aplinką į vieną iš jų.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade įjungtas, o RiShade ir ReShade negali veikti kartu Mocktail, todėl ReShade praleidžiamas. Išjunkite RiShade arba naudokite Sober.</value>
+    <value>RiShade įjungtas, o RiShade ir ReShade negali veikti kartu Sober / Mocktail, todėl ReShade praleidžiamas. Išjunkite RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Įkvėpimas ir kreditai</value>

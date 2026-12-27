@@ -9759,16 +9759,16 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>പ്ലേ ചെയ്യുമ്പോൾ കമ്പോസിറ്റർ പ്രവർത്തനരഹിതമാക്കുക</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Mocktail-ൽ RiShade Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ് ഷേഡറുകൾ, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ എന്നിവ പ്രവർത്തിപ്പിക്കുന്നു.</value>
+    <value>Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Sober / Mocktail-ൽ RiShade Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ് ഷേഡറുകൾ, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ എന്നിവ പ്രവർത്തിപ്പിക്കുന്നു.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ഷേഡറുകൾ (Mocktail)</value>
+    <value>RiShade ഷേഡറുകൾ</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail-നായുള്ള Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ്, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ.</value>
+    <value>Sober / Mocktail-നായുള്ള Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ്, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade എക്സ്റ്റൻഷൻ Sober പിന്തുണയ്ക്കുന്നില്ല. RiShade ഷേഡറുകൾ ഉപയോഗിക്കാൻ പ്ലേയർ റൺടൈം Mocktail ആയി മാറ്റുക.</value>
+    <value>RiShade ഷേഡറുകൾ ഉപയോഗിക്കാൻ പ്ലേയർ റൺടൈം Sober / Mocktail ആയി മാറ്റുക.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ആകാശവും കാലാവസ്ഥയും</value>
@@ -9849,7 +9849,7 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>ധ്രുവദീപ്തി</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Mocktail-ൽ അതിന്റെ Vulkan ഷേഡർ പൈപ്പ്‌ലൈൻ ഉപയോഗിക്കുന്നു. Sober പിന്തുണയ്ക്കുന്നില്ല.
+    <value>RiShade, Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Sober / Mocktail-ൽ അതിന്റെ Vulkan ഷേഡർ പൈപ്പ്‌ലൈൻ ഉപയോഗിക്കുന്നു.
 
 RiShade ഓണാക്കണോ?</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>ReShade Sober-ലും Mocktail-ലും പ്രവർത്തിക്കുന്നു. പ്ലേയർ റൺടൈം അവയിലൊന്നിലേക്ക് മാറ്റുക.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ഓണാണ്, RiShade-ഉം ReShade-ഉം Mocktail-ൽ ഒരുമിച്ച് പ്രവർത്തിക്കില്ല, അതിനാൽ ReShade ഒഴിവാക്കി. RiShade ഓഫാക്കുക അല്ലെങ്കിൽ Sober ഉപയോഗിക്കുക.</value>
+    <value>RiShade ഓണാണ്, RiShade-ഉം ReShade-ഉം Sober / Mocktail-ൽ ഒരുമിച്ച് പ്രവർത്തിക്കില്ല, അതിനാൽ ReShade ഒഴിവാക്കി. RiShade ഓഫാക്കുക.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>പ്രചോദനവും ക്രെഡിറ്റുകളും</value>

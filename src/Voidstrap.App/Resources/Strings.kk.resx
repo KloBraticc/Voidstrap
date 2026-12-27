@@ -9761,16 +9761,16 @@ SteamVR қазір орнатыңыз ба?</value>
     <value>Ойнату кезінде композиторды өшіріңіз</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox шейдерлеріне тимей, Mocktail-да RiShade Vulkan кейінгі өңдеу шейдерлерін, тереңдік әсерлерін және аспан/ауа райы алдын ала баптауларын іске қосады.</value>
+    <value>Roblox шейдерлеріне тимей, Sober / Mocktail-да RiShade Vulkan кейінгі өңдеу шейдерлерін, тереңдік әсерлерін және аспан/ауа райы алдын ала баптауларын іске қосады.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade шейдерлері (Mocktail)</value>
+    <value>RiShade шейдерлері</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail үшін Vulkan кейінгі өңдеу, тереңдік әсерлері және аспан/ауа райы алдын ала баптаулары.</value>
+    <value>Sober / Mocktail үшін Vulkan кейінгі өңдеу, тереңдік әсерлері және аспан/ауа райы алдын ала баптаулары.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade кеңейтімі Sober-ді қолдамайды. RiShade шейдерлерін пайдалану үшін ойыншының орындау ортасын Mocktail-ға ауыстырыңыз.</value>
+    <value>RiShade шейдерлерін пайдалану үшін ойыншының орындау ортасын Sober / Mocktail-ға ауыстырыңыз.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Аспан және ауа райы</value>
@@ -9851,7 +9851,7 @@ SteamVR қазір орнатыңыз ба?</value>
     <value>Солтүстік шұғыла</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox шейдерлеріне тимей, Mocktail-да өзінің Vulkan шейдер конвейерін пайдаланады. Sober қолдау көрсетілмейді.
+    <value>RiShade Roblox шейдерлеріне тимей, Sober / Mocktail-да өзінің Vulkan шейдер конвейерін пайдаланады.
 
 RiShade қосылсын ба?</value>
   </data>
@@ -10207,7 +10207,7 @@ RiShade қосылсын ба?</value>
     <value>ReShade Sober мен Mocktail-да жұмыс істейді. Ойыншының орындау ортасын солардың біріне ауыстырыңыз.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade қосулы, ал RiShade мен ReShade Mocktail-да бірге жұмыс істей алмайды, сондықтан ReShade өткізіледі. RiShade-ті өшіріңіз немесе Sober пайдаланыңыз.</value>
+    <value>RiShade қосулы, ал RiShade мен ReShade Sober / Mocktail-да бірге жұмыс істей алмайды, сондықтан ReShade өткізіледі. RiShade-ті өшіріңіз.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Шабыт және несиелер</value>

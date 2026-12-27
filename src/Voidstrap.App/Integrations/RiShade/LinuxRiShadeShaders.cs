@@ -14,7 +14,35 @@ namespace Voidstrap.Integrations.RiShade
         private const string LayerLibraryResource = "Voidstrap.Resources.Linux.libvoidstrap_rishade.so";
         private const string LayerLibraryName = "libvoidstrap_rishade.so";
         private const string LayerManifestName = "VkLayer_VOIDSTRAP_rishade.json";
-        public const string SoberUnsupportedMessage = "Sober is not supported by the RiShade extension. Switch the player runtime to Mocktail to use RiShade shaders.";
+        public const string UnsupportedRuntimeMessage = "RiShade only runs in Sober and Mocktail. Switch the player runtime to one of them to use RiShade shaders.";
+        private const string SoberLayerSourceVariable = "VOIDSTRAP_RISHADE_LAYER_SOURCE";
+        private const string SoberWrapperName = "rishade-sober-launch.sh";
+        private const string ShaderPackName = "shaders_vulkan_mobile.pack";
+
+        // Sober is killed when a Vulkan layer comes from the home directory, so the
+        // launch script copies it into the sandbox first.
+        private const string SoberWrapper = """
+            #!/bin/sh
+            target=
+            for parent in /usr/lib/*-linux-gnu/GL /usr/lib/extensions/vulkan; do
+                candidate="$parent/VoidstrapRiShade"
+                if mkdir -p "$candidate" 2>/dev/null && cp -f "$VOIDSTRAP_RISHADE_LAYER_SOURCE/libvoidstrap_rishade.so" "$VOIDSTRAP_RISHADE_LAYER_SOURCE/VkLayer_VOIDSTRAP_rishade.json" "$candidate/"; then
+                    target="$candidate"
+                    break
+                fi
+            done
+            if [ -n "$target" ]; then
+                export VK_ADD_LAYER_PATH="$target"
+            else
+                echo "Voidstrap: RiShade could not be copied into the sandbox, starting Sober without it" >&2
+                unset VK_INSTANCE_LAYERS
+            fi
+            if [ "${VOIDSTRAP_MANGOHUD:-0}" = "1" ] && [ -x /usr/lib/extensions/vulkan/MangoHud/bin/mangohud ]; then
+                exec /usr/lib/extensions/vulkan/MangoHud/bin/mangohud /app/bin/sober "$@"
+            fi
+            exec /app/bin/sober "$@"
+
+            """;
 
         private const string LayerManifest = """
             {
@@ -132,10 +160,10 @@ namespace Voidstrap.Integrations.RiShade
             return string.Join(",", parts);
         }
 
-        // RiShade on Linux only runs inside Mocktail. On Sober (or any other
-        // runtime) nothing from RiShade is loaded, so it cannot crash Roblox.
         public static bool RuntimeSupported =>
-            Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
+            Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime
+                is Voidstrap.Utility.LinuxRuntimeChoice.Sober
+                    or Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
 
         public static bool HasAnyActiveEffect()
         {
@@ -146,15 +174,6 @@ namespace Voidstrap.Integrations.RiShade
         {
             if (!HasAnyActiveEffect())
                 return null;
-
-            if (!forMocktail)
-            {
-                // RiShade's Vulkan layer is not supported inside Sober. Sober's
-                // engine only accepts layers from its own sandbox paths, so the
-                // extension is limited to Mocktail.
-                App.Logger.WriteLine("LinuxRiShadeShaders", SoberUnsupportedMessage);
-                return null;
-            }
 
             WriteLiveSettings();
 
@@ -171,7 +190,7 @@ namespace Voidstrap.Integrations.RiShade
                 ["ENABLE_VKBASALT"] = "0",
                 ["DISABLE_VKBASALT"] = "1",
                 ["VOIDSTRAP_RISHADE_LIVE_CONFIG"] = LiveConfigPath,
-                ["VK_ADD_LAYER_PATH"] = layerDir,
+                [forMocktail ? "VK_ADD_LAYER_PATH" : SoberLayerSourceVariable] = layerDir,
                 ["VK_INSTANCE_LAYERS"] = LayerName,
             };
             if (string.Equals(Environment.GetEnvironmentVariable("VOIDSTRAP_RISHADE_TRACE"), "1", StringComparison.Ordinal))
@@ -191,7 +210,7 @@ namespace Voidstrap.Integrations.RiShade
             if (App.Settings.Prop.RiShadeReflectEverything)
                 env["VOIDSTRAP_RISHADE_REFLECT_EVERYTHING"] = "1";
 
-            string? shaderPack = FindShaderPack(flatpak);
+            string? shaderPack = forMocktail ? FindShaderPack(flatpak) : ExtractSoberShaderPack();
             if (!string.IsNullOrWhiteSpace(shaderPack))
                 env["VOIDSTRAP_RISHADE_SHADER_PACK"] = shaderPack;
 
@@ -228,6 +247,11 @@ namespace Voidstrap.Integrations.RiShade
                 AddFilesystem(Path.GetDirectoryName(traceFile), "create");
             if (env.TryGetValue("VK_ADD_LAYER_PATH", out string? layerDir) && !string.IsNullOrWhiteSpace(layerDir))
                 AddFilesystem(layerDir, "ro");
+            if (env.TryGetValue(SoberLayerSourceVariable, out string? soberLayerDir) && !string.IsNullOrWhiteSpace(soberLayerDir))
+            {
+                AddFilesystem(soberLayerDir, "ro");
+                args.Add("--command=" + Path.Combine(soberLayerDir, SoberWrapperName));
+            }
             if (env.TryGetValue("VOIDSTRAP_RISHADE_SHADER_PACK", out string? pack) && !string.IsNullOrWhiteSpace(pack))
             {
                 foreach (string onePack in pack.Split(':', StringSplitOptions.RemoveEmptyEntries))
@@ -252,7 +276,7 @@ namespace Voidstrap.Integrations.RiShade
                     string? assets = Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ResolveActivePayloadAssetsDirectory(useFlatpak);
                     if (string.IsNullOrWhiteSpace(assets))
                         continue;
-                    string pack = Path.Combine(assets, "shaders", "shaders_vulkan_mobile.pack");
+                    string pack = Path.Combine(assets, "shaders", ShaderPackName);
                     if (File.Exists(pack))
                         return pack;
                 }
@@ -263,6 +287,48 @@ namespace Voidstrap.Integrations.RiShade
                 App.Logger.WriteLine("LinuxRiShadeShaders", "Could not find Mocktail's Vulkan shader pack: " + ex.Message);
             }
             return null;
+        }
+
+        // Sober keeps Roblox's shaders inside the package, so they are copied out once per Roblox version.
+        private static string? ExtractSoberShaderPack()
+        {
+            try
+            {
+                string? packageFile = Voidstrap.Platform.Linux.SoberApkAssetIndexProvider.CreateDefault().FindPackageFile(default).Value;
+                if (packageFile is null)
+                {
+                    App.Logger.WriteLine("LinuxRiShadeShaders", "Sober has no Roblox package yet, RiShade cannot tell Roblox's shaders apart");
+                    return null;
+                }
+                FileInfo package = new(packageFile);
+                string root = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "voidstrap", "elixir", "sober-shaders");
+                string directory = Path.Combine(root, package.Length.ToString("x") + "-" + package.LastWriteTimeUtc.Ticks.ToString("x"));
+                string pack = Path.Combine(directory, ShaderPackName);
+                if (File.Exists(pack))
+                    return pack;
+                using System.IO.Compression.ZipArchive archive = System.IO.Compression.ZipFile.OpenRead(package.FullName);
+                System.IO.Compression.ZipArchiveEntry? entry = archive.GetEntry("assets/shaders/" + ShaderPackName);
+                if (entry is null)
+                {
+                    App.Logger.WriteLine("LinuxRiShadeShaders", "Roblox's package has no Vulkan shader pack, RiShade cannot tell Roblox's shaders apart");
+                    return null;
+                }
+                if (Directory.Exists(root))
+                    Directory.Delete(root, true);
+                Directory.CreateDirectory(directory);
+                string temporary = pack + ".tmp";
+                using (Stream source = entry.Open())
+                using (FileStream target = File.Create(temporary))
+                    source.CopyTo(target);
+                File.Move(temporary, pack, true);
+                return pack;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+            {
+                App.Logger.WriteLine("LinuxRiShadeShaders", "Could not read Roblox's Vulkan shader pack: " + ex.Message);
+                return null;
+            }
         }
 
         private static string? InstallLayer()
@@ -293,6 +359,10 @@ namespace Voidstrap.Integrations.RiShade
                 string manifestPath = Path.Combine(dir, LayerManifestName);
                 if (!File.Exists(manifestPath) || File.ReadAllText(manifestPath) != LayerManifest)
                     File.WriteAllText(manifestPath, LayerManifest, new UTF8Encoding(false));
+                string wrapperPath = Path.Combine(dir, SoberWrapperName);
+                if (!File.Exists(wrapperPath) || File.ReadAllText(wrapperPath) != SoberWrapper)
+                    File.WriteAllText(wrapperPath, SoberWrapper, new UTF8Encoding(false));
+                File.SetUnixFileMode(wrapperPath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
                 return dir;
             }
             catch (Exception ex)

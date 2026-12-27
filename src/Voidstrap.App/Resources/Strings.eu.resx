@@ -9758,16 +9758,16 @@ Adibidea:
     <value>Desgaitu konposatzailea erreproduzitzen ari zaren bitartean</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>RiShade-ren Vulkan post-prozesatze itzalgailuak, sakonera-efektuak eta zeru/eguraldi aurrezarpenak exekutatzen ditu Mocktail-en, Roblox-en itzalgailuak ukitu gabe.</value>
+    <value>RiShade-ren Vulkan post-prozesatze itzalgailuak, sakonera-efektuak eta zeru/eguraldi aurrezarpenak exekutatzen ditu Sober / Mocktail-en, Roblox-en itzalgailuak ukitu gabe.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade itzalgailuak (Mocktail)</value>
+    <value>RiShade itzalgailuak</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan post-prozesatzea, sakonera-efektuak eta zeru/eguraldi aurrezarpenak Mocktail-entzat.</value>
+    <value>Vulkan post-prozesatzea, sakonera-efektuak eta zeru/eguraldi aurrezarpenak Sober / Mocktail-entzat.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade luzapenak ez du Sober onartzen. Aldatu jokalariaren exekuzio-ingurunea Mocktail-era RiShade itzalgailuak erabiltzeko.</value>
+    <value>Aldatu jokalariaren exekuzio-ingurunea Sober / Mocktail-era RiShade itzalgailuak erabiltzeko.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Zerua eta eguraldia</value>
@@ -9848,7 +9848,7 @@ Adibidea:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade-k bere Vulkan itzalgailu-katea erabiltzen du Mocktail-en, Roblox-en itzalgailuak ukitu gabe. Sober ez da onartzen.
+    <value>RiShade-k bere Vulkan itzalgailu-katea erabiltzen du Sober / Mocktail-en, Roblox-en itzalgailuak ukitu gabe.
 
 RiShade gaitu?</value>
   </data>
@@ -10204,7 +10204,7 @@ RiShade gaitu?</value>
     <value>ReShade Sober eta Mocktail-en dabil. Aldatu jokalariaren exekuzio-ingurunea horietako batera.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade aktibatuta dago, eta RiShade eta ReShade ezin dira batera ibili Mocktail-en, beraz ReShade saltatu egiten da. Desaktibatu RiShade edo erabili Sober.</value>
+    <value>RiShade aktibatuta dago, eta RiShade eta ReShade ezin dira batera ibili Sober / Mocktail-en, beraz ReShade saltatu egiten da. Desaktibatu RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirazioa eta kredituak</value>

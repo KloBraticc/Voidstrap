@@ -9754,16 +9754,16 @@ Mfano:
     <value>Zima mtunzi wakati wa kucheza</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Huendesha shader za uchakataji wa baadaye za RiShade Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwenye Mocktail bila kugusa shader za Roblox.</value>
+    <value>Huendesha shader za uchakataji wa baadaye za RiShade Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwenye Sober / Mocktail bila kugusa shader za Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader za RiShade (Mocktail)</value>
+    <value>Shader za RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Uchakataji wa baadaye wa Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwa Mocktail.</value>
+    <value>Uchakataji wa baadaye wa Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwa Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober haitumiki na kiendelezi cha RiShade. Badilisha mazingira ya utekelezaji wa mchezaji kuwa Mocktail ili kutumia shader za RiShade.</value>
+    <value>Badilisha mazingira ya utekelezaji wa mchezaji kuwa Sober / Mocktail ili kutumia shader za RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Anga na hali ya hewa</value>
@@ -9844,7 +9844,7 @@ Mfano:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade hutumia mfumo wake wa shader za Vulkan kwenye Mocktail bila kugusa shader za Roblox. Sober haitumiki.
+    <value>RiShade hutumia mfumo wake wa shader za Vulkan kwenye Sober / Mocktail bila kugusa shader za Roblox.
 
 Washa RiShade?</value>
   </data>
@@ -10200,7 +10200,7 @@ Washa RiShade?</value>
     <value>ReShade hufanya kazi katika Sober na Mocktail. Badilisha mazingira ya mchezaji kuwa mojawapo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Mocktail, hivyo ReShade imerukwa. Zima RiShade au tumia Sober.</value>
+    <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Sober / Mocktail, hivyo ReShade imerukwa. Zima RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Msukumo na mikopo</value>

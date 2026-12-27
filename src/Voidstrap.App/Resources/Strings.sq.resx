@@ -9759,16 +9759,16 @@ Shembull:
     <value>Çaktivizo kompozitorin gjatë lojës</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ekzekuton shaderat e përpunimit pasues Vulkan të RiShade, efektet e thellësisë dhe paracaktimet e qiellit/motit në Mocktail pa prekur shaderat e Roblox.</value>
+    <value>Ekzekuton shaderat e përpunimit pasues Vulkan të RiShade, efektet e thellësisë dhe paracaktimet e qiellit/motit në Sober / Mocktail pa prekur shaderat e Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaderat RiShade (Mocktail)</value>
+    <value>Shaderat RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Përpunim pasues Vulkan, efekte thellësie dhe paracaktime të qiellit/motit për Mocktail.</value>
+    <value>Përpunim pasues Vulkan, efekte thellësie dhe paracaktime të qiellit/motit për Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober nuk mbështetet nga shtesa RiShade. Kalo mjedisin e ekzekutimit të lojtarit në Mocktail për të përdorur shaderat RiShade.</value>
+    <value>Kalo mjedisin e ekzekutimit të lojtarit në Sober / Mocktail për të përdorur shaderat RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Qielli dhe moti</value>
@@ -9849,7 +9849,7 @@ Shembull:
     <value>Aurorë</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade përdor kanalin e vet të shaderave Vulkan në Mocktail pa prekur shaderat e Roblox. Sober nuk mbështetet.
+    <value>RiShade përdor kanalin e vet të shaderave Vulkan në Sober / Mocktail pa prekur shaderat e Roblox.
 
 Të aktivizohet RiShade?</value>
   </data>
@@ -10205,7 +10205,7 @@ Të aktivizohet RiShade?</value>
     <value>ReShade punon në Sober dhe Mocktail. Kalo mjedisin e lojtarit në njërin prej tyre.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade është aktiv, dhe RiShade e ReShade nuk mund të punojnë bashkë në Mocktail, ndaj ReShade kapërcehet. Çaktivizo RiShade ose përdor Sober.</value>
+    <value>RiShade është aktiv, dhe RiShade e ReShade nuk mund të punojnë bashkë në Sober / Mocktail, ndaj ReShade kapërcehet. Çaktivizo RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Frymëzimi dhe kreditet</value>

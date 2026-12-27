@@ -10065,16 +10065,16 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
     <value>재생하는 동안 컴포지터 비활성화</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox 셰이더를 건드리지 않고 Mocktail에서 RiShade Vulkan 후처리 셰이더, 깊이 효과, 하늘/날씨 프리셋을 실행합니다.</value>
+    <value>Roblox 셰이더를 건드리지 않고 Sober / Mocktail에서 RiShade Vulkan 후처리 셰이더, 깊이 효과, 하늘/날씨 프리셋을 실행합니다.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade 셰이더 (Mocktail)</value>
+    <value>RiShade 셰이더</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail용 Vulkan 후처리, 깊이 효과, 하늘/날씨 프리셋입니다.</value>
+    <value>Sober / Mocktail용 Vulkan 후처리, 깊이 효과, 하늘/날씨 프리셋입니다.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade 확장 프로그램은 Sober를 지원하지 않습니다. RiShade 셰이더를 사용하려면 플레이어 런타임을 Mocktail로 전환하세요.</value>
+    <value>RiShade 셰이더를 사용하려면 플레이어 런타임을 Sober / Mocktail로 전환하세요.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>하늘 및 날씨</value>
@@ -10155,7 +10155,7 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
     <value>오로라</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade는 Roblox 셰이더를 건드리지 않고 Mocktail에서 자체 Vulkan 셰이더 파이프라인을 사용합니다. Sober는 지원되지 않습니다.
+    <value>RiShade는 Roblox 셰이더를 건드리지 않고 Sober / Mocktail에서 자체 Vulkan 셰이더 파이프라인을 사용합니다.
 
 RiShade를 사용하시겠습니까?</value>
   </data>
@@ -10511,7 +10511,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>ReShade는 Sober와 Mocktail에서 실행됩니다. 플레이어 런타임을 둘 중 하나로 바꾸세요.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade가 켜져 있고 Mocktail에서는 RiShade와 ReShade를 함께 쓸 수 없어 ReShade를 건너뜁니다. RiShade를 끄거나 Sober를 사용하세요.</value>
+    <value>RiShade가 켜져 있고 Sober / Mocktail에서는 RiShade와 ReShade를 함께 쓸 수 없어 ReShade를 건너뜁니다. RiShade를 끄세요.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>영감과 크레딧</value>

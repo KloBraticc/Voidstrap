@@ -10064,16 +10064,16 @@ Voidstrap блокира програми, други папки и Вашия �
     <value>Деактивирайте композитора по време на игра</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Изпълнява шейдъри за последваща обработка RiShade Vulkan, ефекти на дълбочината и предварителни настройки за небе/време в Mocktail, без да променя шейдърите на Roblox.</value>
+    <value>Изпълнява шейдъри за последваща обработка RiShade Vulkan, ефекти на дълбочината и предварителни настройки за небе/време в Sober / Mocktail, без да променя шейдърите на Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шейдъри RiShade (Mocktail)</value>
+    <value>Шейдъри RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Последваща обработка с Vulkan, ефекти на дълбочината и предварителни настройки за небе/време за Mocktail.</value>
+    <value>Последваща обработка с Vulkan, ефекти на дълбочината и предварителни настройки за небе/време за Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober не се поддържа от разширението RiShade. Превключете средата за изпълнение на играча на Mocktail, за да използвате шейдърите на RiShade.</value>
+    <value>Превключете средата за изпълнение на играча на Sober / Mocktail, за да използвате шейдърите на RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Небе и време</value>
@@ -10154,7 +10154,7 @@ Voidstrap блокира програми, други папки и Вашия �
     <value>Полярно сияние</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade използва своя Vulkan шейдърен конвейер в Mocktail, без да променя шейдърите на Roblox. Sober не се поддържа.
+    <value>RiShade използва своя Vulkan шейдърен конвейер в Sober / Mocktail, без да променя шейдърите на Roblox.
 
 Да се включи ли RiShade?</value>
   </data>
@@ -10510,7 +10510,7 @@ Voidstrap блокира програми, други папки и Вашия �
     <value>ReShade работи в Sober и Mocktail. Превключете средата на играча към един от тях.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade е включен, а RiShade и ReShade не могат да работят заедно в Mocktail, затова ReShade се пропуска. Изключете RiShade или използвайте Sober.</value>
+    <value>RiShade е включен, а RiShade и ReShade не могат да работят заедно в Sober / Mocktail, затова ReShade се пропуска. Изключете RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Вдъхновение и кредити</value>

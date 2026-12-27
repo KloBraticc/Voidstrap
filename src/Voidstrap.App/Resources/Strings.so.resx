@@ -9755,16 +9755,16 @@ Tusaale:
     <value>Dami curiyaha marka aad ciyaareyso</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Wuxuu ku shaqeeyaa shaders-ka habaynta dambe ee RiShade Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada Mocktail adigoon taaban shaders-ka Roblox.</value>
+    <value>Wuxuu ku shaqeeyaa shaders-ka habaynta dambe ee RiShade Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada Sober / Mocktail adigoon taaban shaders-ka Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders-ka RiShade (Mocktail)</value>
+    <value>Shaders-ka RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Habaynta dambe ee Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada ee Mocktail.</value>
+    <value>Habaynta dambe ee Vulkan, saamaynta qoto-dheerida iyo dejinta hore ee cirka/cimilada ee Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Kordhinta RiShade ma taageerto Sober. U beddel deegaanka shaqaynta ciyaaryahanka Mocktail si aad u isticmaasho shaders-ka RiShade.</value>
+    <value>U beddel deegaanka shaqaynta ciyaaryahanka Sober / Mocktail si aad u isticmaasho shaders-ka RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cirka iyo cimilada</value>
@@ -9845,7 +9845,7 @@ Tusaale:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade wuxuu isticmaalaa dhuumaha shaders-ka Vulkan ee Mocktail isagoon taaban shaders-ka Roblox. Sober lama taageero.
+    <value>RiShade wuxuu isticmaalaa dhuumaha shaders-ka Vulkan ee Sober / Mocktail isagoon taaban shaders-ka Roblox.
 
 Ma la shidaa RiShade?</value>
   </data>
@@ -10201,7 +10201,7 @@ Ma la shidaa RiShade?</value>
     <value>ReShade wuxuu ku shaqeeyaa Sober iyo Mocktail. U beddel deegaanka ciyaaryahanka mid ka mid ah.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade waa shidan yahay, RiShade iyo ReShade si wada jir ah ugama shaqeyn karaan Mocktail, sidaas darteed ReShade waa laga boodayaa. Dami RiShade ama isticmaal Sober.</value>
+    <value>RiShade waa shidan yahay, RiShade iyo ReShade si wada jir ah ugama shaqeyn karaan Sober / Mocktail, sidaas darteed ReShade waa laga boodayaa. Dami RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Dhiirigelin iyo credits</value>

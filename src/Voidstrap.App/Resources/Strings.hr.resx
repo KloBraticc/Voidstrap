@@ -10065,16 +10065,16 @@ Primjer:
     <value>Onemogući kompozitor tijekom reprodukcije</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Pokreće RiShade Vulkan sjenčače za naknadnu obradu, efekte dubine i unaprijed postavljene postavke neba/vremena u Mocktailu bez diranja Roblox sjenčača.</value>
+    <value>Pokreće RiShade Vulkan sjenčače za naknadnu obradu, efekte dubine i unaprijed postavljene postavke neba/vremena u Sober / Mocktailu bez diranja Roblox sjenčača.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade sjenčači (Mocktail)</value>
+    <value>RiShade sjenčači</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan naknadna obrada, efekti dubine i unaprijed postavljene postavke neba/vremena za Mocktail.</value>
+    <value>Vulkan naknadna obrada, efekti dubine i unaprijed postavljene postavke neba/vremena za Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Proširenje RiShade ne podržava Sober. Prebacite okruženje igrača na Mocktail da biste koristili RiShade sjenčače.</value>
+    <value>Prebacite okruženje igrača na Sober / Mocktail da biste koristili RiShade sjenčače.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Nebo i vrijeme</value>
@@ -10155,7 +10155,7 @@ Primjer:
     <value>Polarna svjetlost</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade koristi svoj Vulkan cjevovod sjenčača u Mocktailu bez diranja Roblox sjenčača. Sober nije podržan.
+    <value>RiShade koristi svoj Vulkan cjevovod sjenčača u Sober / Mocktailu bez diranja Roblox sjenčača.
 
 Omogućiti RiShade?</value>
   </data>
@@ -10511,7 +10511,7 @@ Omogućiti RiShade?</value>
     <value>ReShade radi u Soberu i Mocktailu. Prebacite okruženje igrača na jedno od njih.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade je uključen, a RiShade i ReShade ne mogu raditi zajedno u Mocktailu, pa je ReShade preskočen. Isključite RiShade ili koristite Sober.</value>
+    <value>RiShade je uključen, a RiShade i ReShade ne mogu raditi zajedno u Sober / Mocktailu, pa je ReShade preskočen. Isključite RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiracija i zasluge</value>

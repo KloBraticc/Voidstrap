@@ -9761,16 +9761,16 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Онемогућите композитор током играња</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Покреће RiShade Vulkan шејдере за накнадну обраду, ефекте дубине и унапред подешене поставке неба/времена у Mocktail-у без мењања Roblox шејдера.</value>
+    <value>Покреће RiShade Vulkan шејдере за накнадну обраду, ефекте дубине и унапред подешене поставке неба/времена у Sober / Mocktail-у без мењања Roblox шејдера.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade шејдери (Mocktail)</value>
+    <value>RiShade шејдери</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan накнадна обрада, ефекти дубине и унапред подешене поставке неба/времена за Mocktail.</value>
+    <value>Vulkan накнадна обрада, ефекти дубине и унапред подешене поставке неба/времена за Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Проширење RiShade не подржава Sober. Пребаците окружење играча на Mocktail да бисте користили RiShade шејдере.</value>
+    <value>Пребаците окружење играча на Sober / Mocktail да бисте користили RiShade шејдере.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Небо и време</value>
@@ -9851,7 +9851,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Поларна светлост</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade користи свој Vulkan цевовод шејдера у Mocktail-у без мењања Roblox шејдера. Sober није подржан.
+    <value>RiShade користи свој Vulkan цевовод шејдера у Sober / Mocktail-у без мењања Roblox шејдера.
 
 Омогућити RiShade?</value>
   </data>
@@ -10207,7 +10207,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>ReShade ради у Sober-у и Mocktail-у. Пребаците окружење играча на једно од њих.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade је укључен, а RiShade и ReShade не могу радити заједно у Mocktail-у, па је ReShade прескочен. Искључите RiShade или користите Sober.</value>
+    <value>RiShade је укључен, а RiShade и ReShade не могу радити заједно у Sober / Mocktail-у, па је ReShade прескочен. Искључите RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Инспирација и заслуге</value>

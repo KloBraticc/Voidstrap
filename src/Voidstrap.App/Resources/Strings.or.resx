@@ -9759,16 +9759,16 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ଖେଳିବା ସମୟରେ ରଚନାକୁ ଅକ୍ଷମ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox ଶେଡରକୁ ନଛୁଇଁ Mocktail ରେ RiShade Vulkan ପୋଷ୍ଟ ପ୍ରୋସେସିଂ ଶେଡର, ଗଭୀରତା ପ୍ରଭାବ ଏବଂ ଆକାଶ/ପାଣିପାଗ ପ୍ରିସେଟ ଚଲାଏ।</value>
+    <value>Roblox ଶେଡରକୁ ନଛୁଇଁ Sober / Mocktail ରେ RiShade Vulkan ପୋଷ୍ଟ ପ୍ରୋସେସିଂ ଶେଡର, ଗଭୀରତା ପ୍ରଭାବ ଏବଂ ଆକାଶ/ପାଣିପାଗ ପ୍ରିସେଟ ଚଲାଏ।</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ଶେଡର (Mocktail)</value>
+    <value>RiShade ଶେଡର</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail ପାଇଁ Vulkan ପୋଷ୍ଟ ପ୍ରୋସେସିଂ, ଗଭୀରତା ପ୍ରଭାବ ଏବଂ ଆକାଶ/ପାଣିପାଗ ପ୍ରିସେଟ।</value>
+    <value>Sober / Mocktail ପାଇଁ Vulkan ପୋଷ୍ଟ ପ୍ରୋସେସିଂ, ଗଭୀରତା ପ୍ରଭାବ ଏବଂ ଆକାଶ/ପାଣିପାଗ ପ୍ରିସେଟ।</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade ଏକ୍ସଟେନସନ Sober କୁ ସମର୍ଥନ କରେ ନାହିଁ। RiShade ଶେଡର ବ୍ୟବହାର କରିବାକୁ ପ୍ଲେୟାର ରନଟାଇମକୁ Mocktail କୁ ବଦଳାନ୍ତୁ।</value>
+    <value>RiShade ଶେଡର ବ୍ୟବହାର କରିବାକୁ ପ୍ଲେୟାର ରନଟାଇମକୁ Sober / Mocktail କୁ ବଦଳାନ୍ତୁ।</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ଆକାଶ ଓ ପାଣିପାଗ</value>
@@ -9849,7 +9849,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ମେରୁଜ୍ୟୋତି</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox ଶେଡରକୁ ନଛୁଇଁ Mocktail ରେ ଏହାର Vulkan ଶେଡର ପାଇପଲାଇନ ବ୍ୟବହାର କରେ। Sober ସମର୍ଥିତ ନୁହେଁ।
+    <value>RiShade, Roblox ଶେଡରକୁ ନଛୁଇଁ Sober / Mocktail ରେ ଏହାର Vulkan ଶେଡର ପାଇପଲାଇନ ବ୍ୟବହାର କରେ।
 
 RiShade ସକ୍ଷମ କରିବେ?</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>ReShade Sober ଓ Mocktail ରେ ଚାଲେ। ପ୍ଲେୟାର ରନଟାଇମକୁ ସେଥିରୁ ଗୋଟିଏକୁ ବଦଳାନ୍ତୁ।</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ଅନ ଅଛି, ଏବଂ RiShade ଓ ReShade Mocktail ରେ ଏକାଠି ଚାଲିପାରିବେ ନାହିଁ, ତେଣୁ ReShade ଛାଡ଼ି ଦିଆଗଲା। RiShade ବନ୍ଦ କରନ୍ତୁ କିମ୍ବା Sober ବ୍ୟବହାର କରନ୍ତୁ।</value>
+    <value>RiShade ଅନ ଅଛି, ଏବଂ RiShade ଓ ReShade Sober / Mocktail ରେ ଏକାଠି ଚାଲିପାରିବେ ନାହିଁ, ତେଣୁ ReShade ଛାଡ଼ି ଦିଆଗଲା। RiShade ବନ୍ଦ କରନ୍ତୁ।</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ପ୍ରେରଣା ଏବଂ କ୍ରେଡିଟ୍ |</value>

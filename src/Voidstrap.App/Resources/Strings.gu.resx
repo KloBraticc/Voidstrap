@@ -9759,16 +9759,16 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
     <value>વગાડતી વખતે કમ્પોઝિટરને અક્ષમ કરો</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox શેડર્સને સ્પર્શ કર્યા વિના Mocktail પર RiShade Vulkan પોસ્ટ પ્રોસેસિંગ શેડર્સ, ઊંડાઈ અસરો અને આકાશ/હવામાન પ્રીસેટ ચલાવે છે.</value>
+    <value>Roblox શેડર્સને સ્પર્શ કર્યા વિના Sober / Mocktail પર RiShade Vulkan પોસ્ટ પ્રોસેસિંગ શેડર્સ, ઊંડાઈ અસરો અને આકાશ/હવામાન પ્રીસેટ ચલાવે છે.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade શેડર્સ (Mocktail)</value>
+    <value>RiShade શેડર્સ</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail માટે Vulkan પોસ્ટ પ્રોસેસિંગ, ઊંડાઈ અસરો અને આકાશ/હવામાન પ્રીસેટ.</value>
+    <value>Sober / Mocktail માટે Vulkan પોસ્ટ પ્રોસેસિંગ, ઊંડાઈ અસરો અને આકાશ/હવામાન પ્રીસેટ.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade એક્સ્ટેન્શન Sober ને સપોર્ટ કરતું નથી. RiShade શેડર્સ વાપરવા માટે પ્લેયર રનટાઇમ Mocktail પર બદલો.</value>
+    <value>RiShade શેડર્સ વાપરવા માટે પ્લેયર રનટાઇમ Sober / Mocktail પર બદલો.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>આકાશ અને હવામાન</value>
@@ -9849,7 +9849,7 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
     <value>ધ્રુવીય પ્રકાશ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox શેડર્સને સ્પર્શ કર્યા વિના Mocktail પર તેની Vulkan શેડર પાઇપલાઇનનો ઉપયોગ કરે છે. Sober સમર્થિત નથી.
+    <value>RiShade, Roblox શેડર્સને સ્પર્શ કર્યા વિના Sober / Mocktail પર તેની Vulkan શેડર પાઇપલાઇનનો ઉપયોગ કરે છે.
 
 RiShade ચાલુ કરીએ?</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>ReShade Sober અને Mocktail માં ચાલે છે. ઉપયોગ કરવા પ્લેયર રનટાઇમ તેમાંથી એક પર બદલો.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ચાલુ છે, અને RiShade તથા ReShade Mocktail માં સાથે ચાલી શકતા નથી, તેથી ReShade છોડી દેવાયું છે. RiShade બંધ કરો અથવા Sober વાપરો.</value>
+    <value>RiShade ચાલુ છે, અને RiShade તથા ReShade Sober / Mocktail માં સાથે ચાલી શકતા નથી, તેથી ReShade છોડી દેવાયું છે. RiShade બંધ કરો.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>પ્રેરણા અને ક્રેડિટ્સ</value>

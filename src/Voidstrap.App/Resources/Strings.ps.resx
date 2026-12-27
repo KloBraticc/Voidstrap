@@ -9759,16 +9759,16 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>د لوبې کولو پرمهال کمپوزونکی غیر فعال کړئ</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Mocktail کې د RiShade Vulkan وروسته پروسس شېډرونه، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات چلوي.</value>
+    <value>پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Sober / Mocktail کې د RiShade Vulkan وروسته پروسس شېډرونه، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات چلوي.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>د RiShade شېډرونه (Mocktail)</value>
+    <value>د RiShade شېډرونه</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>د Mocktail لپاره Vulkan وروسته پروسس، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات.</value>
+    <value>د Sober / Mocktail لپاره Vulkan وروسته پروسس، د ژوروالي اغېزې او د اسمان/هوا مخکېني تنظیمات.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>د RiShade غځونه Sober نه ملاتړ کوي. د RiShade شېډرونو کارولو لپاره د لوبغاړي چلولو چاپېریال Mocktail ته بدل کړئ.</value>
+    <value>د RiShade شېډرونو کارولو لپاره د لوبغاړي چلولو چاپېریال Sober / Mocktail ته بدل کړئ.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>اسمان او هوا</value>
@@ -9849,7 +9849,7 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>قطبي رڼا</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Mocktail کې خپل د Vulkan شېډر پایپ‌لاین کاروي. Sober ملاتړ نه لري.
+    <value>RiShade پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Sober / Mocktail کې خپل د Vulkan شېډر پایپ‌لاین کاروي.
 
 RiShade فعال شي؟</value>
   </data>
@@ -10205,7 +10205,7 @@ RiShade فعال شي؟</value>
     <value>ReShade په Sober او Mocktail کې چلېږي. د لوبغاړي چلولو چاپېریال یو یې ته بدل کړئ.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade فعال دی، او RiShade او ReShade په Mocktail کې یوځای نه شي چلېدای، نو ReShade پرېښودل شو. RiShade بند کړئ یا Sober وکاروئ.</value>
+    <value>RiShade فعال دی، او RiShade او ReShade په Sober / Mocktail کې یوځای نه شي چلېدای، نو ReShade پرېښودل شو. RiShade بند کړئ.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>الهام او کریډیټ</value>

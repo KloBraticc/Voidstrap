@@ -9753,16 +9753,16 @@ Misali:
     <value>Kashe mahaɗa yayin wasa</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Yana gudanar da shaders na sarrafawa bayan RiShade Vulkan, tasirin zurfi da saitunan sama/yanayi a kan Mocktail ba tare da taɓa shaders na Roblox ba.</value>
+    <value>Yana gudanar da shaders na sarrafawa bayan RiShade Vulkan, tasirin zurfi da saitunan sama/yanayi a kan Sober / Mocktail ba tare da taɓa shaders na Roblox ba.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders na RiShade (Mocktail)</value>
+    <value>Shaders na RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Sarrafawa bayan Vulkan, tasirin zurfi da saitunan sama/yanayi don Mocktail.</value>
+    <value>Sarrafawa bayan Vulkan, tasirin zurfi da saitunan sama/yanayi don Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ƙarin RiShade ba ya goyon bayan Sober. Canja yanayin gudanarwar ɗan wasa zuwa Mocktail don amfani da shaders na RiShade.</value>
+    <value>Canja yanayin gudanarwar ɗan wasa zuwa Sober / Mocktail don amfani da shaders na RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Sama da yanayi</value>
@@ -9843,7 +9843,7 @@ Misali:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade yana amfani da hanyar shaders ɗinsa na Vulkan a kan Mocktail ba tare da taɓa shaders na Roblox ba. Ba a goyon bayan Sober.
+    <value>RiShade yana amfani da hanyar shaders ɗinsa na Vulkan a kan Sober / Mocktail ba tare da taɓa shaders na Roblox ba.
 
 A kunna RiShade?</value>
   </data>
@@ -10199,7 +10199,7 @@ A kunna RiShade?</value>
     <value>ReShade yana aiki a Sober da Mocktail. Canja yanayin ɗan wasa zuwa ɗaya daga cikinsu.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Mocktail ba, don haka an tsallake ReShade. Kashe RiShade ko yi amfani da Sober.</value>
+    <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Sober / Mocktail ba, don haka an tsallake ReShade. Kashe RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ilham da daraja</value>

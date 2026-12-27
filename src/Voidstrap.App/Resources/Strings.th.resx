@@ -10064,16 +10064,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ปิดการใช้งานผู้แต่งขณะเล่น</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>เรียกใช้ shader ประมวลผลภายหลัง Vulkan ของ RiShade เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศบน Mocktail โดยไม่แตะต้อง shader ของ Roblox</value>
+    <value>เรียกใช้ shader ประมวลผลภายหลัง Vulkan ของ RiShade เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศบน Sober / Mocktail โดยไม่แตะต้อง shader ของ Roblox</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>การประมวลผลภายหลัง Vulkan เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศสำหรับ Mocktail</value>
+    <value>การประมวลผลภายหลัง Vulkan เอฟเฟกต์ความลึก และพรีเซ็ตท้องฟ้า/สภาพอากาศสำหรับ Sober / Mocktail</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>ส่วนขยาย RiShade ไม่รองรับ Sober เปลี่ยนรันไทม์ผู้เล่นเป็น Mocktail เพื่อใช้ shader ของ RiShade</value>
+    <value>เปลี่ยนรันไทม์ผู้เล่นเป็น Sober / Mocktail เพื่อใช้ shader ของ RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ท้องฟ้าและสภาพอากาศ</value>
@@ -10154,7 +10154,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>แสงเหนือ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ใช้ไปป์ไลน์ shader Vulkan ของตนบน Mocktail โดยไม่แตะต้อง shader ของ Roblox ไม่รองรับ Sober
+    <value>RiShade ใช้ไปป์ไลน์ shader Vulkan ของตนบน Sober / Mocktail โดยไม่แตะต้อง shader ของ Roblox
 
 เปิดใช้ RiShade หรือไม่?</value>
   </data>
@@ -10510,7 +10510,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ReShade ทำงานใน Sober และ Mocktail เปลี่ยนรันไทม์ผู้เล่นเป็นอย่างใดอย่างหนึ่ง</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade เปิดอยู่ และ RiShade กับ ReShade ทำงานพร้อมกันใน Mocktail ไม่ได้ จึงข้าม ReShade ปิด RiShade หรือใช้ Sober</value>
+    <value>RiShade เปิดอยู่ และ RiShade กับ ReShade ทำงานพร้อมกันใน Sober / Mocktail ไม่ได้ จึงข้าม ReShade ปิด RiShade</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>แรงบันดาลใจและเครดิต</value>

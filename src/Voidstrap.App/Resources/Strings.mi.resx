@@ -9758,16 +9758,16 @@ Tauira:
     <value>Monokia te kaitito i te wa e purei ana</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ka whakahaere i ngā atarangi tukatuka-muri Vulkan a RiShade, ngā pānga hōhonu me ngā tautuhinga rangi/huarere ki Mocktail me te kore e pā ki ngā atarangi a Roblox.</value>
+    <value>Ka whakahaere i ngā atarangi tukatuka-muri Vulkan a RiShade, ngā pānga hōhonu me ngā tautuhinga rangi/huarere ki Sober / Mocktail me te kore e pā ki ngā atarangi a Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ngā atarangi RiShade (Mocktail)</value>
+    <value>Ngā atarangi RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Tukatuka-muri Vulkan, ngā pānga hōhonu me ngā tautuhinga rangi/huarere mō Mocktail.</value>
+    <value>Tukatuka-muri Vulkan, ngā pānga hōhonu me ngā tautuhinga rangi/huarere mō Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Kāore te toronga RiShade e tautoko i a Sober. Hurihia te taiao whakahaere a te kaitākaro ki Mocktail kia whakamahi ai i ngā atarangi RiShade.</value>
+    <value>Hurihia te taiao whakahaere a te kaitākaro ki Sober / Mocktail kia whakamahi ai i ngā atarangi RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Rangi me te huarere</value>
@@ -9848,7 +9848,7 @@ Tauira:
     <value>Tahu-nui-a-rangi</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Ka whakamahi a RiShade i tana paipa atarangi Vulkan ki Mocktail me te kore e pā ki ngā atarangi a Roblox. Kāore a Sober e tautokona.
+    <value>Ka whakamahi a RiShade i tana paipa atarangi Vulkan ki Sober / Mocktail me te kore e pā ki ngā atarangi a Roblox.
 
 Whakahohe i a RiShade?</value>
   </data>
@@ -10204,7 +10204,7 @@ Whakahohe i a RiShade?</value>
     <value>Ka rere a ReShade i Sober me Mocktail. Hurihia te taiao kaitākaro ki tētahi o ēnei.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Kua kā a RiShade, ā, e kore e taea e RiShade me ReShade te rere tahi i Mocktail, nō reira ka pekehia a ReShade. Wetohia a RiShade, whakamahia rānei a Sober.</value>
+    <value>Kua kā a RiShade, ā, e kore e taea e RiShade me ReShade te rere tahi i Sober / Mocktail, nō reira ka pekehia a ReShade. Wetohia a RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration and credits</value>

@@ -9759,16 +9759,16 @@ Dæmi:
     <value>Slökktu á tónskáldi meðan þú spilar</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Mocktail án þess að snerta skyggja Roblox.</value>
+    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Sober / Mocktail án þess að snerta skyggja Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-skyggjar (Mocktail)</value>
+    <value>RiShade-skyggjar</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Mocktail.</value>
+    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade-viðbótin styður ekki Sober. Skiptu keyrsluumhverfi spilarans yfir í Mocktail til að nota RiShade-skyggja.</value>
+    <value>Skiptu keyrsluumhverfi spilarans yfir í Sober / Mocktail til að nota RiShade-skyggja.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himinn og veður</value>
@@ -9849,7 +9849,7 @@ Dæmi:
     <value>Norðurljós</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Mocktail án þess að snerta skyggja Roblox. Sober er ekki stutt.
+    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Sober / Mocktail án þess að snerta skyggja Roblox.
 
 Virkja RiShade?</value>
   </data>
@@ -10205,7 +10205,7 @@ Virkja RiShade?</value>
     <value>ReShade keyrir í Sober og Mocktail. Skiptu keyrsluumhverfi spilarans yfir í annað þeirra.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Mocktail, svo ReShade er sleppt. Slökktu á RiShade eða notaðu Sober.</value>
+    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Sober / Mocktail, svo ReShade er sleppt. Slökktu á RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Innblástur og inneign</value>

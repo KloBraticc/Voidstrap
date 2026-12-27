@@ -9758,16 +9758,16 @@ Ekzemplo:
     <value>Malebligu kompostiston dum ludado</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Rulas RiShade Vulkan-postprilaborajn ombrumilojn, profundecajn efikojn kaj ĉielajn/veterajn antaŭagordojn en Mocktail sen tuŝi la ombrumilojn de Roblox.</value>
+    <value>Rulas RiShade Vulkan-postprilaborajn ombrumilojn, profundecajn efikojn kaj ĉielajn/veterajn antaŭagordojn en Sober / Mocktail sen tuŝi la ombrumilojn de Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-ombrumiloj (Mocktail)</value>
+    <value>RiShade-ombrumiloj</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-postprilaborado, profundecaj efikoj kaj ĉielaj/veteraj antaŭagordoj por Mocktail.</value>
+    <value>Vulkan-postprilaborado, profundecaj efikoj kaj ĉielaj/veteraj antaŭagordoj por Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober ne estas subtenata de la RiShade-etendaĵo. Ŝanĝu la ludantan rultempon al Mocktail por uzi RiShade-ombrumilojn.</value>
+    <value>Ŝanĝu la ludantan rultempon al Sober / Mocktail por uzi RiShade-ombrumilojn.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ĉielo kaj vetero</value>
@@ -9848,7 +9848,7 @@ Ekzemplo:
     <value>Aŭroro</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade uzas sian Vulkan-ombrumilan dukton en Mocktail sen tuŝi la ombrumilojn de Roblox. Sober ne estas subtenata.
+    <value>RiShade uzas sian Vulkan-ombrumilan dukton en Sober / Mocktail sen tuŝi la ombrumilojn de Roblox.
 
 Ŝalti RiShade?</value>
   </data>
@@ -10204,7 +10204,7 @@ Ekzemplo:
     <value>ReShade funkcias en Sober kaj Mocktail. Ŝanĝu la ludantan rultempon al unu el ili.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade estas ŝaltita, kaj RiShade kaj ReShade ne povas funkcii kune en Mocktail, do ReShade estas preterlasita. Malŝaltu RiShade aŭ uzu Sober.</value>
+    <value>RiShade estas ŝaltita, kaj RiShade kaj ReShade ne povas funkcii kune en Sober / Mocktail, do ReShade estas preterlasita. Malŝaltu RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiro kaj kreditoj</value>

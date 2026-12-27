@@ -9758,16 +9758,16 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>דיסייבאַל קאָמפּאָסיטאָר בשעת פּלייינג</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>לויפט RiShade Vulkan נאָכפּראַצעסירונג שיידערס, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען אויף Mocktail אָן אָנרירן די Roblox שיידערס.</value>
+    <value>לויפט RiShade Vulkan נאָכפּראַצעסירונג שיידערס, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען אויף Sober / Mocktail אָן אָנרירן די Roblox שיידערס.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade שיידערס (Mocktail)</value>
+    <value>RiShade שיידערס</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan נאָכפּראַצעסירונג, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען פֿאַר Mocktail.</value>
+    <value>Vulkan נאָכפּראַצעסירונג, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען פֿאַר Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober ווערט נישט געשטיצט פֿון דער RiShade פֿאַרלענגערונג. בײַט די שפּילער לויפֿצײַט צו Mocktail כּדי צו ניצן RiShade שיידערס.</value>
+    <value>בײַט די שפּילער לויפֿצײַט צו Sober / Mocktail כּדי צו ניצן RiShade שיידערס.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>הימל און וועטער</value>
@@ -9848,7 +9848,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>צפֿון־ליכט</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ניצט זײַן Vulkan שיידער־רער אויף Mocktail אָן אָנרירן די Roblox שיידערס. Sober ווערט נישט געשטיצט.
+    <value>RiShade ניצט זײַן Vulkan שיידער־רער אויף Sober / Mocktail אָן אָנרירן די Roblox שיידערס.
 
 אַקטיווירן RiShade?</value>
   </data>
@@ -10204,7 +10204,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>ReShade לויפֿט אין Sober און Mocktail. בײַט די שפּילער לויפֿצײַט צו איינעם פֿון זיי.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade אָדער נוץ Sober.</value>
+    <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Sober / Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ינספּיראַציע און קרעדיץ</value>

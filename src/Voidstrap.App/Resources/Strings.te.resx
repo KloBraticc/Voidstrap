@@ -9758,16 +9758,16 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>ఆడుతున్నప్పుడు కంపోజిటర్‌ని నిలిపివేయండి</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox షేడర్‌లను తాకకుండా Mocktail‌లో RiShade Vulkan పోస్ట్ ప్రాసెసింగ్ షేడర్‌లు, లోతు ప్రభావాలు మరియు ఆకాశం/వాతావరణ ప్రీసెట్‌లను నడుపుతుంది.</value>
+    <value>Roblox షేడర్‌లను తాకకుండా Sober / Mocktail‌లో RiShade Vulkan పోస్ట్ ప్రాసెసింగ్ షేడర్‌లు, లోతు ప్రభావాలు మరియు ఆకాశం/వాతావరణ ప్రీసెట్‌లను నడుపుతుంది.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade షేడర్‌లు (Mocktail)</value>
+    <value>RiShade షేడర్‌లు</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail కోసం Vulkan పోస్ట్ ప్రాసెసింగ్, లోతు ప్రభావాలు మరియు ఆకాశం/వాతావరణ ప్రీసెట్‌లు.</value>
+    <value>Sober / Mocktail కోసం Vulkan పోస్ట్ ప్రాసెసింగ్, లోతు ప్రభావాలు మరియు ఆకాశం/వాతావరణ ప్రీసెట్‌లు.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade ఎక్స్‌టెన్షన్ Sober‌కు మద్దతు ఇవ్వదు. RiShade షేడర్‌లను ఉపయోగించడానికి ప్లేయర్ రన్‌టైమ్‌ను Mocktail‌కు మార్చండి.</value>
+    <value>RiShade షేడర్‌లను ఉపయోగించడానికి ప్లేయర్ రన్‌టైమ్‌ను Sober / Mocktail‌కు మార్చండి.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ఆకాశం &amp; వాతావరణం</value>
@@ -9848,7 +9848,7 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>ధ్రువ కాంతి</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox షేడర్‌లను తాకకుండా Mocktail‌లో తన Vulkan షేడర్ పైప్‌లైన్‌ను ఉపయోగిస్తుంది. Sober‌కు మద్దతు లేదు.
+    <value>RiShade, Roblox షేడర్‌లను తాకకుండా Sober / Mocktail‌లో తన Vulkan షేడర్ పైప్‌లైన్‌ను ఉపయోగిస్తుంది.
 
 RiShade‌ను ప్రారంభించాలా?</value>
   </data>
@@ -10204,7 +10204,7 @@ RiShade‌ను ప్రారంభించాలా?</value>
     <value>ReShade, Sober మరియు Mocktail లో నడుస్తుంది. ప్లేయర్ రన్‌టైమ్‌ను వాటిలో ఒకదానికి మార్చండి.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ఆన్‌లో ఉంది, RiShade మరియు ReShade Mocktail లో కలిసి నడవలేవు, కాబట్టి ReShade దాటవేయబడింది. RiShade ఆఫ్ చేయండి లేదా Sober ఉపయోగించండి.</value>
+    <value>RiShade ఆన్‌లో ఉంది, RiShade మరియు ReShade Sober / Mocktail లో కలిసి నడవలేవు, కాబట్టి ReShade దాటవేయబడింది. RiShade ఆఫ్ చేయండి.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ప్రేరణ మరియు క్రెడిట్స్</value>

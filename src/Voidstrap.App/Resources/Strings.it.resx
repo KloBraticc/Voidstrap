@@ -10065,16 +10065,16 @@ Esempio:
     <value>Disabilita il compositore durante la riproduzione</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Esegue gli shader di post-elaborazione Vulkan di RiShade, effetti di profondità e preimpostazioni di cielo/meteo su Mocktail senza toccare gli shader di Roblox.</value>
+    <value>Esegue gli shader di post-elaborazione Vulkan di RiShade, effetti di profondità e preimpostazioni di cielo/meteo su Sober / Mocktail senza toccare gli shader di Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Post-elaborazione Vulkan, effetti di profondità e preimpostazioni di cielo/meteo per Mocktail.</value>
+    <value>Post-elaborazione Vulkan, effetti di profondità e preimpostazioni di cielo/meteo per Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober non è supportato dall'estensione RiShade. Passa l'ambiente di esecuzione del giocatore a Mocktail per usare gli shader RiShade.</value>
+    <value>Passa l'ambiente di esecuzione del giocatore a Sober / Mocktail per usare gli shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cielo e meteo</value>
@@ -10155,7 +10155,7 @@ Esempio:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade usa la sua pipeline di shader Vulkan su Mocktail senza toccare gli shader di Roblox. Sober non è supportato.
+    <value>RiShade usa la sua pipeline di shader Vulkan su Sober / Mocktail senza toccare gli shader di Roblox.
 
 Attivare RiShade?</value>
   </data>
@@ -10511,7 +10511,7 @@ Attivare RiShade?</value>
     <value>ReShade funziona in Sober e Mocktail. Imposta l'ambiente di esecuzione del giocatore su uno dei due.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade è attivo, e RiShade e ReShade non possono funzionare insieme in Mocktail, quindi ReShade viene saltato. Disattiva RiShade o usa Sober.</value>
+    <value>RiShade è attivo, e RiShade e ReShade non possono funzionare insieme in Sober / Mocktail, quindi ReShade viene saltato. Disattiva RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ispirazione e crediti</value>

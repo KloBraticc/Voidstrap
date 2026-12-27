@@ -9759,16 +9759,16 @@ Uptime: {1}
     <value>გამორთეთ კომპოზიტორი დაკვრის დროს</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>უშვებს RiShade Vulkan-ის პოსტდამუშავების შეიდერებს, სიღრმის ეფექტებსა და ცის/ამინდის წინასწარ პარამეტრებს Mocktail-ში Roblox-ის შეიდერების შეცვლის გარეშე.</value>
+    <value>უშვებს RiShade Vulkan-ის პოსტდამუშავების შეიდერებს, სიღრმის ეფექტებსა და ცის/ამინდის წინასწარ პარამეტრებს Sober / Mocktail-ში Roblox-ის შეიდერების შეცვლის გარეშე.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade შეიდერები (Mocktail)</value>
+    <value>RiShade შეიდერები</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan პოსტდამუშავება, სიღრმის ეფექტები და ცის/ამინდის წინასწარი პარამეტრები Mocktail-ისთვის.</value>
+    <value>Vulkan პოსტდამუშავება, სიღრმის ეფექტები და ცის/ამინდის წინასწარი პარამეტრები Sober / Mocktail-ისთვის.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade გაფართოება Sober-ს არ უჭერს მხარს. RiShade შეიდერების გამოსაყენებლად მოთამაშის გაშვების გარემო Mocktail-ზე გადართეთ.</value>
+    <value>RiShade შეიდერების გამოსაყენებლად მოთამაშის გაშვების გარემო Sober / Mocktail-ზე გადართეთ.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ცა და ამინდი</value>
@@ -9849,7 +9849,7 @@ Uptime: {1}
     <value>ჩრდილოეთის ციალი</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade იყენებს თავის Vulkan შეიდერების კონვეიერს Mocktail-ში Roblox-ის შეიდერების შეცვლის გარეშე. Sober არ არის მხარდაჭერილი.
+    <value>RiShade იყენებს თავის Vulkan შეიდერების კონვეიერს Sober / Mocktail-ში Roblox-ის შეიდერების შეცვლის გარეშე.
 
 ჩაირთოს RiShade?</value>
   </data>
@@ -10205,7 +10205,7 @@ Uptime: {1}
     <value>ReShade მუშაობს Sober-სა და Mocktail-ში. გადართეთ მოთამაშის გაშვების გარემო ერთ-ერთზე.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ჩართულია, RiShade და ReShade კი Mocktail-ში ერთად ვერ იმუშავებს, ამიტომ ReShade გამოტოვებულია. გამორთეთ RiShade ან გამოიყენეთ Sober.</value>
+    <value>RiShade ჩართულია, RiShade და ReShade კი Sober / Mocktail-ში ერთად ვერ იმუშავებს, ამიტომ ReShade გამოტოვებულია. გამორთეთ RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>შთაგონება და კრედიტები</value>

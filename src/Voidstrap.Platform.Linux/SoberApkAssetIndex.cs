@@ -601,7 +601,7 @@ public sealed class SoberApkAssetIndexProvider
 		return OperationResult<List<string>>.Success(paths);
 	}
 
-	private OperationResult<string> FindPackageFile(CancellationToken cancellationToken)
+	public OperationResult<string> FindPackageFile(CancellationToken cancellationToken)
 	{
 		string activePackage = Path.GetFullPath(_paths.ActivePackageFile);
 		if (File.Exists(activePackage))

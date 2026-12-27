@@ -38,7 +38,7 @@ public static class ExtensionCatalog
                 Author = "Voidstrap",
                 AuthorIcon = RiShadeIcon,
                 Type = ExtensionViewModel.TypeExtensions,
-                WorksWith = Voidstrap.Utility.Platform.UsesLinuxHost ? ["Mocktail"] : ["Roblox Player"],
+                WorksWith = Voidstrap.Utility.Platform.UsesLinuxHost ? ["Sober", "Mocktail"] : ["Roblox Player"],
                 Tags = ["Shaders", "Visuals", "Screenshots"],
                 Summary = Voidstrap.Utility.Platform.UsesLinuxHost
                     ? Voidstrap.Resources.Strings.Ui_RiShade_Linux_Summary
@@ -47,7 +47,7 @@ public static class ExtensionCatalog
                 Icon = RiShadeIcon,
                 CanOpen = App.RiShadeAvailable && !Voidstrap.Utility.Platform.UsesLinuxHost,
                 ComingSoon = !App.RiShadeAvailable,
-                SearchText = "RiShade shaders sky weather visuals effects depth Vulkan Mocktail",
+                SearchText = "RiShade shaders sky weather visuals effects depth Vulkan Sober Mocktail",
             },
             new ExtensionEntry("rojo", () => vm.rojoenabler, value => vm.rojoenabler = value)
             {

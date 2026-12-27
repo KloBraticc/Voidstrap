@@ -135,11 +135,6 @@ public static partial class McpTools
         return new McpToolResult("RiShade is only available on Linux right now.", true);
     }
 
-    private static string UnsupportedRiShadeRuntime() =>
-        Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Sober
-            ? LinuxRiShadeShaders.SoberUnsupportedMessage
-            : "RiShade on Linux only runs in Mocktail, the current player runtime is " + Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime + ". Switch the player runtime to Mocktail to use RiShade shaders.";
-
     private static McpToolResult ManageLinuxRiShade(JsonObject args)
     {
         Voidstrap.Models.Persistable.AppSettings settings = App.Settings.Prop;
@@ -154,7 +149,7 @@ public static partial class McpTools
             ["enabled"] = settings.RiShadeEnabled,
             ["playerRuntime"] = Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime,
             ["runtimeSupported"] = LinuxRiShadeShaders.RuntimeSupported,
-            ["note"] = LinuxRiShadeShaders.RuntimeSupported ? null : UnsupportedRiShadeRuntime(),
+            ["note"] = LinuxRiShadeShaders.RuntimeSupported ? null : LinuxRiShadeShaders.UnsupportedRuntimeMessage,
             ["sky"] = settings.RiShadeSky ?? string.Empty,
             ["skies"] = new JsonArray(skies.Select(key => (JsonNode)(key.Length == 0 ? "off" : key)).ToArray()),
             ["reflectEverything"] = settings.RiShadeReflectEverything,
@@ -182,7 +177,7 @@ public static partial class McpTools
                     Apply();
                     PushUndo($"{action} RiShade", () => { settings.RiShadeEnabled = before; Apply(); });
                     return new McpToolResult($"RiShade is now {(enabled ? "on" : "off")}."
-                        + (LinuxRiShadeShaders.RuntimeSupported ? " It applies the next time Mocktail starts." : " " + UnsupportedRiShadeRuntime()));
+                        + (LinuxRiShadeShaders.RuntimeSupported ? " It applies the next time Roblox starts." : " " + LinuxRiShadeShaders.UnsupportedRuntimeMessage));
                 }
             case "set":
                 {

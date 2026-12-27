@@ -9753,16 +9753,16 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Gbanyụọ onye na-ede ihe mgbe ị na-egwu egwu</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Na-agba ihe nkwụnye mmezi Vulkan nke RiShade, mmetụta omimi na ntọala eluigwe/ihu igwe na Mocktail na-emetụghị ihe nkwụnye Roblox.</value>
+    <value>Na-agba ihe nkwụnye mmezi Vulkan nke RiShade, mmetụta omimi na ntọala eluigwe/ihu igwe na Sober / Mocktail na-emetụghị ihe nkwụnye Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ihe nkwụnye RiShade (Mocktail)</value>
+    <value>Ihe nkwụnye RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mmezi Vulkan, mmetụta omimi na ntọala eluigwe/ihu igwe maka Mocktail.</value>
+    <value>Mmezi Vulkan, mmetụta omimi na ntọala eluigwe/ihu igwe maka Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ndọtị RiShade anaghị akwado Sober. Gbanwee gburugburu ọrụ onye egwuregwu ka ọ bụrụ Mocktail iji jiri ihe nkwụnye RiShade.</value>
+    <value>Gbanwee gburugburu ọrụ onye egwuregwu ka ọ bụrụ Sober / Mocktail iji jiri ihe nkwụnye RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Eluigwe na ihu igwe</value>
@@ -9843,7 +9843,7 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade na-eji usoro ihe nkwụnye Vulkan ya na Mocktail na-emetụghị ihe nkwụnye Roblox. Akwadoghị Sober.
+    <value>RiShade na-eji usoro ihe nkwụnye Vulkan ya na Sober / Mocktail na-emetụghị ihe nkwụnye Roblox.
 
 Mee ka RiShade rụọ ọrụ?</value>
   </data>
@@ -10199,7 +10199,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>ReShade na-arụ ọrụ na Sober na Mocktail. Gbanwee gburugburu ọrụ onye egwuregwu gaa n'otu n'ime ha.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade ma ọ bụ jiri Sober.</value>
+    <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Sober / Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Mkpali na kredit</value>

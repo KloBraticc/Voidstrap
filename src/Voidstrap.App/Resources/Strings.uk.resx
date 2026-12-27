@@ -10064,16 +10064,16 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Вимкнути композитор під час відтворення</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Запускає шейдери постобробки RiShade Vulkan, ефекти глибини та пресети неба/погоди в Mocktail, не змінюючи шейдери Roblox.</value>
+    <value>Запускає шейдери постобробки RiShade Vulkan, ефекти глибини та пресети неба/погоди в Sober / Mocktail, не змінюючи шейдери Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шейдери RiShade (Mocktail)</value>
+    <value>Шейдери RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Постобробка Vulkan, ефекти глибини та пресети неба/погоди для Mocktail.</value>
+    <value>Постобробка Vulkan, ефекти глибини та пресети неба/погоди для Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Розширення RiShade не підтримує Sober. Перемкніть середовище виконання гравця на Mocktail, щоб використовувати шейдери RiShade.</value>
+    <value>Перемкніть середовище виконання гравця на Sober / Mocktail, щоб використовувати шейдери RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Небо та погода</value>
@@ -10154,7 +10154,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Полярне сяйво</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade використовує свій конвеєр шейдерів Vulkan у Mocktail, не змінюючи шейдери Roblox. Sober не підтримується.
+    <value>RiShade використовує свій конвеєр шейдерів Vulkan у Sober / Mocktail, не змінюючи шейдери Roblox.
 
 Увімкнути RiShade?</value>
   </data>
@@ -10510,7 +10510,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>ReShade працює в Sober і Mocktail. Перемкніть середовище виконання гравця на одне з них.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade увімкнено, а RiShade і ReShade не можуть працювати разом у Mocktail, тому ReShade пропущено. Вимкніть RiShade або використовуйте Sober.</value>
+    <value>RiShade увімкнено, а RiShade і ReShade не можуть працювати разом у Sober / Mocktail, тому ReShade пропущено. Вимкніть RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Натхнення та кредити</value>

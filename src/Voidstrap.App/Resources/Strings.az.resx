@@ -9760,16 +9760,16 @@ Misal:
     <value>Oynayarkən kompozitoru deaktiv edin</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox şeyderlərinə toxunmadan Mocktail-də RiShade Vulkan son emal şeyderlərini, dərinlik effektlərini və səma/hava hazır ayarlarını işə salır.</value>
+    <value>Roblox şeyderlərinə toxunmadan Sober / Mocktail-də RiShade Vulkan son emal şeyderlərini, dərinlik effektlərini və səma/hava hazır ayarlarını işə salır.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade şeyderləri (Mocktail)</value>
+    <value>RiShade şeyderləri</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail üçün Vulkan son emalı, dərinlik effektləri və səma/hava hazır ayarları.</value>
+    <value>Sober / Mocktail üçün Vulkan son emalı, dərinlik effektləri və səma/hava hazır ayarları.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober RiShade genişlənməsi tərəfindən dəstəklənmir. RiShade şeyderlərindən istifadə etmək üçün oyunçu iş mühitini Mocktail-ə dəyişin.</value>
+    <value>RiShade şeyderlərindən istifadə etmək üçün oyunçu iş mühitini Sober / Mocktail-ə dəyişin.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Səma və hava</value>
@@ -9850,7 +9850,7 @@ Misal:
     <value>Qütb parıltısı</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox şeyderlərinə toxunmadan Mocktail-də öz Vulkan şeyder axınından istifadə edir. Sober dəstəklənmir.
+    <value>RiShade Roblox şeyderlərinə toxunmadan Sober / Mocktail-də öz Vulkan şeyder axınından istifadə edir.
 
 RiShade aktiv edilsin?</value>
   </data>
@@ -10206,7 +10206,7 @@ RiShade aktiv edilsin?</value>
     <value>ReShade Sober və Mocktail-də işləyir. İstifadə üçün oyunçu iş mühitini onlardan birinə dəyişin.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade aktivdir, RiShade və ReShade Mocktail-də birlikdə işləyə bilməz, ona görə ReShade ötürülür. RiShade-i söndürün və ya Sober istifadə edin.</value>
+    <value>RiShade aktivdir, RiShade və ReShade Sober / Mocktail-də birlikdə işləyə bilməz, ona görə ReShade ötürülür. RiShade-i söndürün.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>İlham və kreditlər</value>

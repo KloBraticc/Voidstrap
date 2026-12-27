@@ -9754,16 +9754,16 @@ Mohlala:
     <value>Tlosa sekontiri ha u ntse u bapala</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>E tsamaisa li-shader tsa ts'ebetso ea morao ea RiShade Vulkan, litlamorao tsa botebo le litlhophiso tsa pele tsa leholimo/boemo ba leholimo ho Mocktail ntle le ho ama li-shader tsa Roblox.</value>
+    <value>E tsamaisa li-shader tsa ts'ebetso ea morao ea RiShade Vulkan, litlamorao tsa botebo le litlhophiso tsa pele tsa leholimo/boemo ba leholimo ho Sober / Mocktail ntle le ho ama li-shader tsa Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Li-shader tsa RiShade (Mocktail)</value>
+    <value>Li-shader tsa RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ts'ebetso ea morao ea Vulkan, litlamorao tsa botebo le litlhophiso tsa pele tsa leholimo/boemo ba leholimo bakeng sa Mocktail.</value>
+    <value>Ts'ebetso ea morao ea Vulkan, litlamorao tsa botebo le litlhophiso tsa pele tsa leholimo/boemo ba leholimo bakeng sa Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober ha e tšehetsoe ke katoloso ea RiShade. Fetolela tikoloho ea ts'ebetso ea sebapali ho Mocktail ho sebelisa li-shader tsa RiShade.</value>
+    <value>Fetolela tikoloho ea ts'ebetso ea sebapali ho Sober / Mocktail ho sebelisa li-shader tsa RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Leholimo le boemo ba leholimo</value>
@@ -9844,7 +9844,7 @@ Mohlala:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade e sebelisa phaephe ea eona ea li-shader tsa Vulkan ho Mocktail ntle le ho ama li-shader tsa Roblox. Sober ha e tšehetsoe.
+    <value>RiShade e sebelisa phaephe ea eona ea li-shader tsa Vulkan ho Sober / Mocktail ntle le ho ama li-shader tsa Roblox.
 
 Bulela RiShade?</value>
   </data>
@@ -10200,7 +10200,7 @@ Bulela RiShade?</value>
     <value>ReShade e sebetsa ho Sober le Mocktail. Fetolela tikoloho ea sebapali ho e 'ngoe ea tsona.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade e butsoe, 'me RiShade le ReShade li ke ke tsa sebetsa hammoho ho Mocktail, kahoo ReShade e tlōloa. Tima RiShade kapa u sebelise Sober.</value>
+    <value>RiShade e butsoe, 'me RiShade le ReShade li ke ke tsa sebetsa hammoho ho Sober / Mocktail, kahoo ReShade e tlōloa. Tima RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Khothatso le mekitlane</value>

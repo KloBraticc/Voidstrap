@@ -10065,16 +10065,16 @@ Exemplu:
     <value>Dezactivează compozitorul în timpul redării</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Rulează shaderele de post-procesare Vulkan RiShade, efecte de adâncime și presetări de cer/vreme în Mocktail fără a modifica shaderele Roblox.</value>
+    <value>Rulează shaderele de post-procesare Vulkan RiShade, efecte de adâncime și presetări de cer/vreme în Sober / Mocktail fără a modifica shaderele Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadere RiShade (Mocktail)</value>
+    <value>Shadere RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Post-procesare Vulkan, efecte de adâncime și presetări de cer/vreme pentru Mocktail.</value>
+    <value>Post-procesare Vulkan, efecte de adâncime și presetări de cer/vreme pentru Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober nu este acceptat de extensia RiShade. Comută mediul de rulare al jucătorului la Mocktail pentru a folosi shaderele RiShade.</value>
+    <value>Comută mediul de rulare al jucătorului la Sober / Mocktail pentru a folosi shaderele RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cer și vreme</value>
@@ -10155,7 +10155,7 @@ Exemplu:
     <value>Auroră</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade folosește propriul pipeline de shadere Vulkan în Mocktail fără a modifica shaderele Roblox. Sober nu este acceptat.
+    <value>RiShade folosește propriul pipeline de shadere Vulkan în Sober / Mocktail fără a modifica shaderele Roblox.
 
 Activezi RiShade?</value>
   </data>
@@ -10511,7 +10511,7 @@ Activezi RiShade?</value>
     <value>ReShade rulează în Sober și Mocktail. Comută mediul de rulare al jucătorului la unul dintre ele.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Mocktail, deci ReShade este omis. Oprește RiShade sau folosește Sober.</value>
+    <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Sober / Mocktail, deci ReShade este omis. Oprește RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirație și credite</value>

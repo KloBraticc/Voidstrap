@@ -10065,16 +10065,16 @@ Voorbeeld:
     <value>Schakel de compositor uit tijdens het spelen</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Voert RiShade Vulkan-nabewerkingsshaders, diepte-effecten en lucht-/weervoorinstellingen uit in Mocktail zonder de shaders van Roblox aan te raken.</value>
+    <value>Voert RiShade Vulkan-nabewerkingsshaders, diepte-effecten en lucht-/weervoorinstellingen uit in Sober / Mocktail zonder de shaders van Roblox aan te raken.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-shaders (Mocktail)</value>
+    <value>RiShade-shaders</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-nabewerking, diepte-effecten en lucht-/weervoorinstellingen voor Mocktail.</value>
+    <value>Vulkan-nabewerking, diepte-effecten en lucht-/weervoorinstellingen voor Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober wordt niet ondersteund door de RiShade-extensie. Zet de speler-runtime op Mocktail om RiShade-shaders te gebruiken.</value>
+    <value>Zet de speler-runtime op Sober / Mocktail om RiShade-shaders te gebruiken.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Lucht en weer</value>
@@ -10155,7 +10155,7 @@ Voorbeeld:
     <value>Poollicht</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade gebruikt zijn Vulkan-shaderpijplijn in Mocktail zonder de shaders van Roblox aan te raken. Sober wordt niet ondersteund.
+    <value>RiShade gebruikt zijn Vulkan-shaderpijplijn in Sober / Mocktail zonder de shaders van Roblox aan te raken.
 
 RiShade inschakelen?</value>
   </data>
@@ -10511,7 +10511,7 @@ RiShade inschakelen?</value>
     <value>ReShade werkt in Sober en Mocktail. Zet de speler-runtime op een van beide.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade staat aan, en RiShade en ReShade kunnen niet samen in Mocktail draaien, dus ReShade wordt overgeslagen. Zet RiShade uit of gebruik Sober.</value>
+    <value>RiShade staat aan, en RiShade en ReShade kunnen niet samen in Sober / Mocktail draaien, dus ReShade wordt overgeslagen. Zet RiShade uit.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiratie en credits</value>

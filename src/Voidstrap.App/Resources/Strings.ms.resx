@@ -10065,16 +10065,16 @@ Contoh:
     <value>Lumpuhkan penggubah semasa bermain</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Menjalankan shader pascapemprosesan Vulkan RiShade, kesan kedalaman dan pratetap langit/cuaca pada Mocktail tanpa menyentuh shader Roblox.</value>
+    <value>Menjalankan shader pascapemprosesan Vulkan RiShade, kesan kedalaman dan pratetap langit/cuaca pada Sober / Mocktail tanpa menyentuh shader Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Pascapemprosesan Vulkan, kesan kedalaman dan pratetap langit/cuaca untuk Mocktail.</value>
+    <value>Pascapemprosesan Vulkan, kesan kedalaman dan pratetap langit/cuaca untuk Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober tidak disokong oleh sambungan RiShade. Tukar masa jalan pemain kepada Mocktail untuk menggunakan shader RiShade.</value>
+    <value>Tukar masa jalan pemain kepada Sober / Mocktail untuk menggunakan shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Langit &amp; Cuaca</value>
@@ -10155,7 +10155,7 @@ Contoh:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade menggunakan saluran paip shader Vulkan miliknya pada Mocktail tanpa menyentuh shader Roblox. Sober tidak disokong.
+    <value>RiShade menggunakan saluran paip shader Vulkan miliknya pada Sober / Mocktail tanpa menyentuh shader Roblox.
 
 Dayakan RiShade?</value>
   </data>
@@ -10511,7 +10511,7 @@ Dayakan RiShade?</value>
     <value>ReShade berjalan dalam Sober dan Mocktail. Tukar masa jalan pemain kepada salah satunya.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade dihidupkan, dan RiShade serta ReShade tidak boleh berjalan bersama dalam Mocktail, jadi ReShade dilangkau. Matikan RiShade atau gunakan Sober.</value>
+    <value>RiShade dihidupkan, dan RiShade serta ReShade tidak boleh berjalan bersama dalam Sober / Mocktail, jadi ReShade dilangkau. Matikan RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasi dan kredit</value>

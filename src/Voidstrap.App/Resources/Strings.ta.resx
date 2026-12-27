@@ -9758,16 +9758,16 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>விளையாடும்போது கம்போசிட்டரை முடக்கவும்</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox ஷேடர்களைத் தொடாமல் Mocktail-இல் RiShade Vulkan பிந்தைய செயலாக்க ஷேடர்கள், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகளை இயக்குகிறது.</value>
+    <value>Roblox ஷேடர்களைத் தொடாமல் Sober / Mocktail-இல் RiShade Vulkan பிந்தைய செயலாக்க ஷேடர்கள், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகளை இயக்குகிறது.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ஷேடர்கள் (Mocktail)</value>
+    <value>RiShade ஷேடர்கள்</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail-க்கான Vulkan பிந்தைய செயலாக்கம், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகள்.</value>
+    <value>Sober / Mocktail-க்கான Vulkan பிந்தைய செயலாக்கம், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகள்.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade நீட்டிப்பு Sober-ஐ ஆதரிக்காது. RiShade ஷேடர்களைப் பயன்படுத்த பிளேயர் இயக்கச்சூழலை Mocktail-க்கு மாற்றவும்.</value>
+    <value>RiShade ஷேடர்களைப் பயன்படுத்த பிளேயர் இயக்கச்சூழலை Sober / Mocktail-க்கு மாற்றவும்.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>வானம் &amp; வானிலை</value>
@@ -9848,7 +9848,7 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>துருவ ஒளி</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox ஷேடர்களைத் தொடாமல் Mocktail-இல் தனது Vulkan ஷேடர் பைப்லைனைப் பயன்படுத்துகிறது. Sober ஆதரிக்கப்படவில்லை.
+    <value>RiShade, Roblox ஷேடர்களைத் தொடாமல் Sober / Mocktail-இல் தனது Vulkan ஷேடர் பைப்லைனைப் பயன்படுத்துகிறது.
 
 RiShade-ஐ இயக்கவா?</value>
   </data>
@@ -10204,7 +10204,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>ReShade, Sober மற்றும் Mocktail இல் இயங்கும். பிளேயர் இயக்கச்சூழலை அவற்றில் ஒன்றுக்கு மாற்றவும்.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade இயக்கத்தில் உள்ளது, RiShade மற்றும் ReShade Mocktail இல் ஒன்றாக இயங்க முடியாது, எனவே ReShade தவிர்க்கப்பட்டது. RiShade ஐ அணைக்கவும் அல்லது Sober ஐப் பயன்படுத்தவும்.</value>
+    <value>RiShade இயக்கத்தில் உள்ளது, RiShade மற்றும் ReShade Sober / Mocktail இல் ஒன்றாக இயங்க முடியாது, எனவே ReShade தவிர்க்கப்பட்டது. RiShade ஐ அணைக்கவும்.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>உத்வேகம் மற்றும் வரவுகள்</value>
