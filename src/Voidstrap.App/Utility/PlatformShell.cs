@@ -48,7 +48,7 @@ internal static class PlatformShell
                 return process is not null;
             }
 
-            if (Platform.UsesLinuxHost && TryRevealFileLinux(file))
+            if (Platform.UsesLinuxHost && WaitNextToWindow(() => TryRevealFileLinux(file)))
             {
                 return true;
             }
@@ -83,10 +83,12 @@ internal static class PlatformShell
 
         bool isKde = (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Contains("KDE", StringComparison.OrdinalIgnoreCase);
         if (
-            (isKde && (TryLinuxOpener("kde-open", null, file) || TryLinuxOpener("kde-open5", null, file)))
-            || TryLinuxOpener("gio", "open", file)
-            || ExternalEditor.TryOpenInstalledLinuxEditor(file)
-            || LinuxOpeners.Any(opener => TryLinuxOpener(opener.Command, opener.Verb, file))
+            WaitNextToWindow(() =>
+                (isKde && (TryLinuxOpener("kde-open", null, file) || TryLinuxOpener("kde-open5", null, file)))
+                || TryLinuxOpener("gio", "open", file)
+                || ExternalEditor.TryOpenInstalledLinuxEditor(file)
+                || LinuxOpeners.Any(opener => TryLinuxOpener(opener.Command, opener.Verb, file))
+            )
         )
         {
             return true;
@@ -174,6 +176,16 @@ internal static class PlatformShell
             }
         }
         return false;
+    }
+
+    // The answer comes once the other app has started, and the window would stand still for those seconds
+    private static bool WaitNextToWindow(Func<bool> open)
+    {
+#if CROSSPLAT
+        if (System.Windows.Application.Current?.Dispatcher.CheckAccess() == true)
+            return Voidstrap.UI.LinuxModalWindows.RunWhileOpen(open);
+#endif
+        return open();
     }
 
     private static bool TryRevealFileLinux(string file)
