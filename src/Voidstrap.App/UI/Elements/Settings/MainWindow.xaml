@@ -1008,15 +1008,17 @@
               <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <StackPanel x:Name="ModTopBannerHost" Grid.Row="0" Margin="0,0,12,0" />
-            <Frame Name="RootFrame" Grid.Row="1" ClipToBounds="True">
-              <Frame.OpacityMask>
+            <!-- Reaches past the pages on the left, so the highlight around the first tile of a row is not cut off -->
+            <Border Grid.Row="1" Margin="-12,0,0,0" Padding="12,0,0,0" ClipToBounds="True">
+              <Border.OpacityMask>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                   <GradientStop Offset="0.0" Color="#FF000000" />
                   <GradientStop Offset="0.98" Color="#FF000000" />
                   <GradientStop Offset="1.0" Color="#00000000" />
                 </LinearGradientBrush>
-              </Frame.OpacityMask>
-            </Frame>
+              </Border.OpacityMask>
+              <Frame Name="RootFrame" />
+            </Border>
             <StackPanel x:Name="ModBottomBannerHost" Grid.Row="2" Margin="0,0,12,0" />
           </Grid>
         </Border>

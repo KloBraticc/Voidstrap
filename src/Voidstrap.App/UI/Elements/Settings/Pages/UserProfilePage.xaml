@@ -204,8 +204,9 @@
     </ResourceDictionary>
   </FrameworkElement.Resources>
   <Grid>
-    <ui:DynamicScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-      <StackPanel Margin="0,4,18,16" MaxWidth="1320">
+    <!-- The tiles reach 8 pixels past the headings on both sides, so the scrolled area does as well -->
+    <ui:DynamicScrollViewer x:Name="Scroller" Margin="-8,0,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="8,4,18,16" MaxWidth="1320">
         <StackPanel Visibility="{Binding ContentVisibility}">
           <Border Style="{StaticResource ProfileCard}" Margin="0,0,0,14">
             <Grid Height="336" util:RoundedClip.Radius="11">
