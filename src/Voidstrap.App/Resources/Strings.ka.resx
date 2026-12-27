@@ -3142,11 +3142,11 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>ტალღები რელიეფის წყალზე</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>წყლის გადახედვა</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>აქ გადახედვის სანახავად ერთხელ გაუშვით Roblox</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ეს არის ზუსტი ტალღოვანი ტექსტურა, რომელიც იტვირთება Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>აირჩიეთ GIF ან მაქსიმუმ 25 სურათი. ნათელი ადგილები ტალღების მწვერვალებად იქცევა</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>წყლის ანიმაციური სურათები</value>
@@ -9997,8 +9997,8 @@ Uptime: {1}
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>აირჩიეთ Rojo პროექტის საქაღალდე</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>აირჩიეთ წყლის ანიმაციის სურათები</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox ჯერჯერობით საკუთარ ტექსტურებს ინარჩუნებს, რადგან Fast Flags გამორთულია ან მხოლოდ Roblox Studio-ზე ვრცელდება.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap იწყება</value>

@@ -3142,11 +3142,11 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ripples akan ruwan ƙasa</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Duban ruwa</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Buɗe Roblox sau ɗaya don ganin samfoti a nan</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Wannan shi ne ainihin nauyin nau'in rubutun Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Zaɓi GIF ko har zuwa hotuna 25. Wurare masu haske suna zama kololuwar raƙuman ruwa</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Hotunan rayarwa na ruwa</value>
@@ -9991,8 +9991,8 @@ A kunna RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Zaɓi babban fayil ɗin aikin Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Zaɓi hotunan motsi na ruwa</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox yana riƙe da nasa laushi a yanzu, saboda an kashe Fast Flags ko suna aiki ne kawai ga Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ana fara Voidstrap</value>

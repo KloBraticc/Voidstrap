@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Voidstrap.Core;
+using Voidstrap.Integrations.TextureSwaps;
 using Voidstrap.Platform;
 using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Settings.Pages;
@@ -129,10 +130,26 @@ internal static partial class SearchCatalog
         {
             if (loaded.Length > 0)
             {
-                _options = loaded;
+                _options = [.. loaded, .. TextureSwapOptions()];
             }
             _loadTask = null;
         }
+    }
+
+    // The cards on this page are made from code, so the catalog can't read them from the page. An option leads to its card.
+    private static IEnumerable<SearchCatalogOption> TextureSwapOptions()
+    {
+        foreach (TextureSwap swap in TextureSwaps.All)
+        {
+            yield return Option(swap.Title, swap.Description, []);
+            foreach (SwapOption option in swap.Options)
+                yield return Option(option.Title, option.Description, [Token(swap.Title)]);
+
+            SearchCatalogOption Option(string title, string description, string[] containers) =>
+                new("TextureSwaps.Card." + title, typeof(AdvancedFastFlagsPage), Token(title), Token(description), [], swap.Title, containers, false);
+        }
+
+        static string Token(string name) => "{resources:Loc " + name + "}";
     }
 
     private const string NvidiaTabPage = "NvidiaFastFlagsPage";

@@ -10,7 +10,13 @@ public static class SpotifyNowPlaying
 
     private static readonly TimeSpan ReuseFor = TimeSpan.FromMilliseconds(700);
 
+    private const int ConfirmReads = 4;
+
+    private const int ConfirmDelayMs = 150;
+
     private static readonly SemaphoreSlim CommandGate = new(1, 1);
+
+    private static long _volumeRequest;
 
     private static readonly object ReadSync = new();
 
@@ -132,10 +138,13 @@ public static class SpotifyNowPlaying
 
     private static async Task<MusicCommandResult> ExecuteCoreAsync(MusicCommand command, double? value, TimeSpan? target, bool notify)
     {
+        long volumeRequest = command == MusicCommand.SetVolume ? Interlocked.Increment(ref _volumeRequest) : 0;
         await CommandGate.WaitAsync().ConfigureAwait(false);
         MusicPlaybackSnapshot? snapshot = Current;
         try
         {
+            if (command == MusicCommand.SetVolume && volumeRequest != Interlocked.Read(ref _volumeRequest))
+                return Finish(command, MusicCommandStatus.Accepted, snapshot, notify: false);
             snapshot = await RefreshAsync(null).ConfigureAwait(false);
             if (snapshot == null)
                 return Finish(command, MusicCommandStatus.Unavailable, null, notify);
@@ -147,6 +156,9 @@ public static class SpotifyNowPlaying
                 MusicCommand.SeekBackward or MusicCommand.SeekForward or MusicCommand.SeekTo => await SeekAsync(snapshot, command, value, target, notify).ConfigureAwait(false),
                 MusicCommand.VolumeDown or MusicCommand.VolumeUp or MusicCommand.SetVolume => await ChangeVolumeAsync(snapshot, command, value, notify).ConfigureAwait(false),
                 MusicCommand.Mute => await ToggleMuteAsync(snapshot, notify).ConfigureAwait(false),
+                MusicCommand.Shuffle => await ToggleShuffleAsync(snapshot, notify).ConfigureAwait(false),
+                MusicCommand.Repeat => await ToggleRepeatAsync(snapshot, notify).ConfigureAwait(false),
+                MusicCommand.Like => await ToggleLikeAsync(snapshot, notify).ConfigureAwait(false),
                 _ => Finish(command, MusicCommandStatus.Unavailable, snapshot, notify),
             };
         }
@@ -170,11 +182,7 @@ public static class SpotifyNowPlaying
             : await SpotifyDesktopSession.ToggleAsync().ConfigureAwait(false);
         if (!accepted)
             return Finish(MusicCommand.PlayPause, MusicCommandStatus.Failed, snapshot, notify);
-        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync().ConfigureAwait(false);
-        MusicCommandStatus status = fresh != null && fresh.Playing != snapshot.Playing
-            ? MusicCommandStatus.Accepted
-            : MusicCommandStatus.Pending;
-        return Finish(MusicCommand.PlayPause, status, fresh ?? snapshot, notify);
+        return await ConfirmAsync(MusicCommand.PlayPause, snapshot, fresh => fresh.Playing != snapshot.Playing, notify).ConfigureAwait(false);
     }
 
     private static async Task<MusicCommandResult> SkipTrackAsync(MusicPlaybackSnapshot snapshot, bool next, bool notify)
@@ -187,7 +195,11 @@ public static class SpotifyNowPlaying
             : await SpotifyDesktopSession.SkipAsync(next).ConfigureAwait(false);
         if (!accepted)
             return Finish(command, MusicCommandStatus.Failed, snapshot, notify);
-        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync().ConfigureAwait(false);
+        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync(track =>
+                track.Artist.Length > 0
+                && (track.Title != snapshot.Title || track.Artist != snapshot.Artist || !next && track.PositionNow < TimeSpan.FromSeconds(2))
+            )
+            .ConfigureAwait(false);
         bool changed = fresh != null && (fresh.Title != snapshot.Title || fresh.Artist != snapshot.Artist);
         return Finish(command, changed ? MusicCommandStatus.Accepted : MusicCommandStatus.Pending, fresh ?? snapshot, notify);
     }
@@ -221,7 +233,7 @@ public static class SpotifyNowPlaying
             : await SpotifyDesktopSession.SeekAsync(progress, snapshot.Duration).ConfigureAwait(false);
         if (!accepted)
             return Finish(command, MusicCommandStatus.Failed, snapshot, notify);
-        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync().ConfigureAwait(false);
+        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync(track => Math.Abs((track.PositionNow - requested).TotalSeconds) <= 1.5).ConfigureAwait(false);
         TimeSpan reported = fresh?.PositionNow ?? snapshot.PositionNow;
         bool moved = Math.Abs((reported - requested).TotalSeconds) <= 1.5;
         MusicCommandStatus status = moved ? MusicCommandStatus.Accepted : MusicCommandStatus.Pending;
@@ -264,7 +276,11 @@ public static class SpotifyNowPlaying
                 _appMuted = false;
             nowMuted = _appMuted;
         }
-        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync().ConfigureAwait(false);
+        else if (!snapshot.FromApp && snapshot.Muted && Voidstrap.Utility.Platform.IsWindows)
+        {
+            nowMuted = !await SpotifyDesktopSession.SetMutedAsync(false).ConfigureAwait(false);
+        }
+        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync(track => Math.Abs(track.Volume - target) < 0.02).ConfigureAwait(false);
         bool applied = fresh != null && Math.Abs(fresh.Volume - target) < 0.02;
         double level = applied && fresh != null ? fresh.Volume : target;
         bool muted = fresh?.Muted ?? nowMuted;
@@ -276,12 +292,58 @@ public static class SpotifyNowPlaying
         if (!snapshot.CanToggleMute)
             return Finish(MusicCommand.Mute, MusicCommandStatus.Unavailable, snapshot, notify, level: snapshot.Volume, muted: snapshot.Muted);
         bool target = !snapshot.Muted;
-        if (!SetEngineMuted(target))
+        if (!(snapshot.FromApp ? SetEngineMuted(target) : await SpotifyDesktopSession.SetMutedAsync(target).ConfigureAwait(false)))
             return Finish(MusicCommand.Mute, MusicCommandStatus.Failed, snapshot, notify, level: snapshot.Volume, muted: snapshot.Muted);
-        _appMuted = target;
-        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync().ConfigureAwait(false);
+        if (snapshot.FromApp)
+            _appMuted = target;
+        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync(track => track.Muted == target).ConfigureAwait(false);
         bool applied = fresh?.Muted == target;
         return Finish(MusicCommand.Mute, applied ? MusicCommandStatus.Accepted : MusicCommandStatus.Pending, fresh ?? snapshot, notify, level: fresh?.Volume ?? snapshot.Volume, muted: target);
+    }
+
+    private static async Task<MusicCommandResult> ToggleShuffleAsync(MusicPlaybackSnapshot snapshot, bool notify)
+    {
+        if (!snapshot.CanShuffle)
+            return Finish(MusicCommand.Shuffle, MusicCommandStatus.Unavailable, snapshot, notify);
+        bool accepted = snapshot.FromApp
+            ? await RunEngineAsync(static engine => engine.ToggleShuffleAsync()).ConfigureAwait(false)
+            : await SpotifyDesktopSession.ToggleShuffleAsync().ConfigureAwait(false);
+        return accepted
+            ? await ConfirmAsync(MusicCommand.Shuffle, snapshot, fresh => fresh.Shuffle != snapshot.Shuffle, notify).ConfigureAwait(false)
+            : Finish(MusicCommand.Shuffle, MusicCommandStatus.Failed, snapshot, notify);
+    }
+
+    private static async Task<MusicCommandResult> ToggleRepeatAsync(MusicPlaybackSnapshot snapshot, bool notify)
+    {
+        if (!snapshot.CanRepeat)
+            return Finish(MusicCommand.Repeat, MusicCommandStatus.Unavailable, snapshot, notify);
+        bool accepted = snapshot.FromApp
+            ? await RunEngineAsync(static engine => engine.PressAsync("control-button-repeat")).ConfigureAwait(false)
+            : await SpotifyDesktopSession.ToggleRepeatAsync().ConfigureAwait(false);
+        return accepted
+            ? await ConfirmAsync(MusicCommand.Repeat, snapshot, fresh => fresh.Repeat != snapshot.Repeat, notify).ConfigureAwait(false)
+            : Finish(MusicCommand.Repeat, MusicCommandStatus.Failed, snapshot, notify);
+    }
+
+    private static async Task<MusicCommandResult> ToggleLikeAsync(MusicPlaybackSnapshot snapshot, bool notify)
+    {
+        if (!snapshot.CanLike)
+            return Finish(MusicCommand.Like, MusicCommandStatus.Unavailable, snapshot, notify);
+        return await RunEngineAsync(static engine => engine.ToggleLikeAsync()).ConfigureAwait(false)
+            ? await ConfirmAsync(MusicCommand.Like, snapshot, fresh => fresh.Liked != snapshot.Liked, notify).ConfigureAwait(false)
+            : Finish(MusicCommand.Like, MusicCommandStatus.Failed, snapshot, notify);
+    }
+
+    private static async Task<MusicCommandResult> ConfirmAsync(
+        MusicCommand command,
+        MusicPlaybackSnapshot snapshot,
+        Func<MusicPlaybackSnapshot, bool> applied,
+        bool notify
+    )
+    {
+        MusicPlaybackSnapshot? fresh = await RefreshAfterCommandAsync(applied).ConfigureAwait(false);
+        MusicCommandStatus status = fresh != null && applied(fresh) ? MusicCommandStatus.Accepted : MusicCommandStatus.Pending;
+        return Finish(command, status, fresh ?? snapshot, notify);
     }
 
     private static MusicCommandResult Finish(
@@ -310,7 +372,18 @@ public static class SpotifyNowPlaying
         return new MusicCommandResult(status, feedback, snapshot);
     }
 
-    private static async Task<MusicPlaybackSnapshot?> RefreshAfterCommandAsync()
+    private static async Task<MusicPlaybackSnapshot?> RefreshAfterCommandAsync(Func<MusicPlaybackSnapshot, bool> applied)
+    {
+        MusicPlaybackSnapshot? fresh = await RefreshUncachedAsync().ConfigureAwait(false);
+        for (int read = 1; read < ConfirmReads && (fresh == null || !applied(fresh)); read++)
+        {
+            await Task.Delay(ConfirmDelayMs).ConfigureAwait(false);
+            fresh = await RefreshUncachedAsync().ConfigureAwait(false);
+        }
+        return fresh;
+    }
+
+    private static async Task<MusicPlaybackSnapshot?> RefreshUncachedAsync()
     {
         Task<SpotifyDesktopTrack?>? reading = _reading;
         if (reading is { IsCompleted: false })
@@ -365,17 +438,28 @@ public static class SpotifyNowPlaying
                     track.SampledAt,
                     track.Duration,
                     Math.Clamp(track.Volume, 0, 1),
-                    fromApp && _appMuted,
+                    fromApp ? _appMuted : track.Muted,
                     fromApp || track.CanControl,
                     fromApp || track.CanSeek,
                     fromApp || track.CanGoNext,
                     fromApp || track.CanGoPrevious,
                     fromApp || track.CanSetVolume,
-                    fromApp,
+                    fromApp || track.CanMute,
                     Interlocked.Increment(ref _revision),
                     fromApp,
                     true,
-                    generation
+                    generation,
+                    track.Shuffle,
+                    track.LoopStatus switch
+                    {
+                        "Playlist" => MusicRepeat.All,
+                        "Track" => MusicRepeat.One,
+                        _ => MusicRepeat.Off,
+                    },
+                    track.Liked,
+                    fromApp || track.CanSetShuffle,
+                    fromApp || track.CanSetLoopStatus,
+                    fromApp
                 );
                 Volatile.Write(ref _current, snapshot);
                 changed = true;
@@ -590,7 +674,10 @@ public static class SpotifyNowPlaying
                 previous.Cover,
                 previous.Position,
                 previous.Duration,
-                previous.Volume
+                previous.Volume,
+                previous.Shuffle,
+                ToLoopStatus(state.Repeat),
+                Liked: previous.Liked
             )
             {
                 IsAdvertisement = true,
@@ -605,8 +692,26 @@ public static class SpotifyNowPlaying
         if (position < TimeSpan.Zero)
             position = TimeSpan.Zero;
         byte[]? cover = await SpotifyCovers.ReadAsync(state.Image).ConfigureAwait(false);
-        return new SpotifyDesktopTrack(state.Title, state.Artist, state.Playing, cover, position, duration, state.Volume);
+        return new SpotifyDesktopTrack(
+            state.Title,
+            state.Artist,
+            state.Playing,
+            cover,
+            position,
+            duration,
+            state.Volume,
+            state.Shuffle,
+            ToLoopStatus(state.Repeat),
+            Liked: state.Liked
+        );
     }
+
+    private static string ToLoopStatus(string repeat) => repeat switch
+    {
+        "true" => "Playlist",
+        "mixed" => "Track",
+        _ => "None",
+    };
 
     private static TimeSpan ParseClock(string? text)
     {

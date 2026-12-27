@@ -35,6 +35,9 @@ public static partial class LaunchInterceptor
         !string.IsNullOrWhiteSpace(args)
         && (args.Contains("RequestFollowUser", StringComparison.OrdinalIgnoreCase) || FollowUserDeeplinkPattern.IsMatch(args.Trim()));
 
+    public static bool IsGameJoin(string? args) =>
+        !string.IsNullOrWhiteSpace(args) && (ExtractPlaceId(args) != 0 || IsFriendJoin(args) || IsPrivateServerJoin(args));
+
     public static bool IsPrivateServerJoin(string? args) =>
         !string.IsNullOrWhiteSpace(args)
         && (

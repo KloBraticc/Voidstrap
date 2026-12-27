@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using Tmds.DBus;
 #else
+using Windows.Media;
 using Windows.Media.Control;
 using Windows.Storage.Streams;
 #endif
@@ -25,7 +26,10 @@ public sealed record SpotifyDesktopTrack(
     bool CanGoPrevious = false,
     bool CanSetVolume = false,
     bool CanSetShuffle = false,
-    bool CanSetLoopStatus = false
+    bool CanSetLoopStatus = false,
+    bool Muted = false,
+    bool CanMute = false,
+    bool Liked = false
 )
 {
     public DateTime SampledAt { get; init; } = DateTime.UtcNow;
@@ -72,6 +76,8 @@ public static class SpotifyDesktopSession
     }
 
 #if CROSSPLAT
+    private const double SilentVolume = 0.001;
+
     private const string MprisPrefix = "org.mpris.MediaPlayer2.";
 
     private static readonly ObjectPath MprisPath = new("/org/mpris/MediaPlayer2");
@@ -94,6 +100,8 @@ public static class SpotifyDesktopSession
     ];
 
     private static readonly SemaphoreSlim BusGate = new(1, 1);
+
+    private static double? _volumeBeforeMute;
 
     private static Connection? _bus;
 
@@ -233,29 +241,38 @@ public static class SpotifyDesktopSession
 #endif
     }
 
-    public static async Task ToggleShuffleAsync()
+    public static async Task<bool> SetMutedAsync(bool muted)
     {
-#if CROSSPLAT
-        SpotifyDesktopTrack? track = await ReadLinuxAsync().ConfigureAwait(false);
-        if (track != null)
-            await SetPlayerPropertyAsync("Shuffle", !track.Shuffle).ConfigureAwait(false);
-#endif
+        if (!muted)
+        {
+            double volume = _volumeBeforeMute ?? 1;
+            _volumeBeforeMute = null;
+            return await SetVolumeAsync(volume).ConfigureAwait(false);
+        }
+        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
+        if (track == null)
+            return false;
+        _volumeBeforeMute = track.Volume > SilentVolume ? track.Volume : 1;
+        return await SetVolumeAsync(0).ConfigureAwait(false);
     }
 
-    public static async Task ToggleRepeatAsync()
+    public static async Task<bool> ToggleShuffleAsync()
     {
-#if CROSSPLAT
-        SpotifyDesktopTrack? track = await ReadLinuxAsync().ConfigureAwait(false);
-        if (track == null)
-            return;
-        string next = track.LoopStatus switch
-        {
-            "None" => "Playlist",
-            "Playlist" => "Track",
-            _ => "None",
-        };
-        await SetPlayerPropertyAsync("LoopStatus", next).ConfigureAwait(false);
-#endif
+        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
+        return track != null && await SetPlayerPropertyAsync("Shuffle", !track.Shuffle).ConfigureAwait(false);
+    }
+
+    private static string NextLoopStatus(string current) => current switch
+    {
+        "None" => "Playlist",
+        "Playlist" => "Track",
+        _ => "None",
+    };
+
+    public static async Task<bool> ToggleRepeatAsync()
+    {
+        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
+        return track != null && await SetPlayerPropertyAsync("LoopStatus", NextLoopStatus(track.LoopStatus)).ConfigureAwait(false);
     }
 
     private static async Task<bool> SetPlayerPropertyAsync(string property, object value)
@@ -449,7 +466,9 @@ public static class SpotifyDesktopSession
             picked.CanGoPrevious,
             picked.CanSetVolume,
             picked.CanSetShuffle,
-            picked.CanSetLoopStatus
+            picked.CanSetLoopStatus,
+            picked.CanSetVolume && picked.Volume <= SilentVolume,
+            picked.CanSetVolume
         );
     }
 
@@ -652,12 +671,6 @@ public static class SpotifyDesktopSession
 
     private static bool IsSpotifyApp(string? appId) => appId != null && appId.Contains("spoti", StringComparison.OrdinalIgnoreCase);
 
-    private static void ReportRefused(GlobalSystemMediaTransportControlsSession session, string command, bool accepted)
-    {
-        if (!accepted)
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player " + session.SourceAppUserModelId + " refused the " + command + " command");
-    }
-
     public static async Task<SpotifyDesktopTrack?> ReadAsync(string? knownTitle)
     {
         try
@@ -670,6 +683,7 @@ public static class SpotifyDesktopSession
                 return null;
             GlobalSystemMediaTransportControlsSessionPlaybackInfo playback = session.GetPlaybackInfo();
             bool playing = playback.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
+            (double Volume, bool Muted)? sound = await SpotifyDesktopVolume.ReadAsync().ConfigureAwait(false);
             byte[]? cover = media.Title == knownTitle ? null : await ReadCoverAsync(media).ConfigureAwait(false);
             GlobalSystemMediaTransportControlsSessionTimelineProperties timeline = session.GetTimelineProperties();
             TimeSpan duration = timeline.EndTime - timeline.StartTime;
@@ -684,9 +698,23 @@ public static class SpotifyDesktopSession
                 cover,
                 position,
                 duration,
+                sound?.Volume ?? 1,
+                playback.IsShuffleActive == true,
+                playback.AutoRepeatMode switch
+                {
+                    MediaPlaybackAutoRepeatMode.List => "Playlist",
+                    MediaPlaybackAutoRepeatMode.Track => "Track",
+                    _ => "None",
+                },
+                playback.Controls.IsPlaybackPositionEnabled && duration > TimeSpan.Zero,
                 CanControl: playback.Controls.IsPlayPauseToggleEnabled,
                 CanGoNext: playback.Controls.IsNextEnabled,
-                CanGoPrevious: playback.Controls.IsPreviousEnabled
+                CanGoPrevious: playback.Controls.IsPreviousEnabled,
+                CanSetVolume: sound != null,
+                CanSetShuffle: playback.Controls.IsShuffleEnabled,
+                CanSetLoopStatus: playback.Controls.IsRepeatEnabled,
+                Muted: sound?.Muted == true,
+                CanMute: sound != null
             )
             {
                 SampledAt = sampled,
@@ -719,49 +747,65 @@ public static class SpotifyDesktopSession
         return bytes;
     }
 
-    public static async Task<bool> SkipAsync(bool next)
+    public static Task<bool> SkipAsync(bool next) =>
+        ControlAsync(
+            next ? "next track" : "previous track",
+            session => (next ? session.TrySkipNextAsync() : session.TrySkipPreviousAsync()).AsTask()
+        );
+
+    public static Task<bool> ToggleAsync() => ControlAsync("play pause", static session => session.TryTogglePlayPauseAsync().AsTask());
+
+    public static Task<bool> SeekAsync(double progress, TimeSpan duration) =>
+        ControlAsync(
+            "seek",
+            session =>
+            {
+                TimeSpan start = session.GetTimelineProperties().StartTime;
+                return session.TryChangePlaybackPositionAsync((start + duration * Math.Clamp(progress, 0, 1)).Ticks).AsTask();
+            }
+        );
+
+    public static Task<bool> ToggleShuffleAsync() =>
+        ControlAsync("shuffle", static session => session.TryChangeShuffleActiveAsync(session.GetPlaybackInfo().IsShuffleActive != true).AsTask());
+
+    public static Task<bool> ToggleRepeatAsync() =>
+        ControlAsync(
+            "repeat",
+            static session =>
+                session
+                    .TryChangeAutoRepeatModeAsync(
+                        session.GetPlaybackInfo().AutoRepeatMode switch
+                        {
+                            MediaPlaybackAutoRepeatMode.List => MediaPlaybackAutoRepeatMode.Track,
+                            MediaPlaybackAutoRepeatMode.Track => MediaPlaybackAutoRepeatMode.None,
+                            _ => MediaPlaybackAutoRepeatMode.List,
+                        }
+                    )
+                    .AsTask()
+        );
+
+    public static Task<bool> SetVolumeAsync(double value) => SpotifyDesktopVolume.SetVolumeAsync(Math.Clamp(value, 0, 1));
+
+    public static Task<bool> SetMutedAsync(bool muted) => SpotifyDesktopVolume.SetMutedAsync(muted);
+
+    private static async Task<bool> ControlAsync(string command, Func<GlobalSystemMediaTransportControlsSession, Task<bool>> change)
     {
         try
         {
             GlobalSystemMediaTransportControlsSession? session = await FindAsync().ConfigureAwait(false);
             if (session == null)
                 return false;
-            bool accepted = await (next ? session.TrySkipNextAsync() : session.TrySkipPreviousAsync()).AsTask().ConfigureAwait(false);
-            ReportRefused(session, next ? "next track" : "previous track", accepted);
+            bool accepted = await change(session).ConfigureAwait(false);
+            if (!accepted)
+                App.Logger.WriteLine(LOG_IDENT, "The desktop player " + session.SourceAppUserModelId + " refused the " + command + " command");
             return accepted;
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not skip: " + ex.GetType().Name);
+            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not run the " + command + " command: " + ex.GetType().Name);
             return false;
         }
     }
-
-    public static async Task<bool> ToggleAsync()
-    {
-        try
-        {
-            GlobalSystemMediaTransportControlsSession? session = await FindAsync().ConfigureAwait(false);
-            if (session == null)
-                return false;
-            bool accepted = await session.TryTogglePlayPauseAsync().AsTask().ConfigureAwait(false);
-            ReportRefused(session, "play pause", accepted);
-            return accepted;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be toggled: " + ex.GetType().Name);
-            return false;
-        }
-    }
-
-    public static Task<bool> SeekAsync(double progress, TimeSpan duration) => Task.FromResult(false);
-
-    public static Task<bool> SetVolumeAsync(double value) => Task.FromResult(false);
-
-    public static Task ToggleShuffleAsync() => Task.CompletedTask;
-
-    public static Task ToggleRepeatAsync() => Task.CompletedTask;
 
     public static Task<bool> OpenUriAsync(string uri) => Task.FromResult(false);
 #endif

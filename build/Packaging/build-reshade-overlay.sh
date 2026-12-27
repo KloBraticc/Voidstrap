@@ -52,7 +52,7 @@ CPP_FILES=(
   effects/effect_registry.cpp effects/effect_source.cpp effects/effect_texture.cpp effects/full_screen_shader.cpp
   effects/parameter_values.cpp effects/reshade_effect.cpp effects/texture_file.cpp effects/builtin/builtin_effects.cpp
   barriers.cpp basalt.cpp config.cpp config_serializer.cpp debug_dump.cpp depth_resolve.cpp depth_tracker.cpp
-  device_objects.cpp effect_session.cpp format.cpp game_input.cpp graphics_pipeline.cpp logger.cpp logical_device.cpp
+  device_objects.cpp effect_session.cpp format.cpp game_input.cpp graphics_pipeline.cpp home_screen_signal.cpp logger.cpp logical_device.cpp
   lut_cube.cpp picture_buffers.cpp reshade_uniforms.cpp settings_manager.cpp swapchain_renderer.cpp util.cpp
   vkdispatch.cpp
 )

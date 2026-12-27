@@ -24,6 +24,14 @@ Voidstrap changes:
   frames pass straight through.
 - `VOIDSTRAP_RESHADE_WAIT_EFFECTS=1` makes frames wait until the effects are
   ready, for tests.
+- Voidstrap also uses the layer for its homepage background. Effects listed in
+  `homeScreenEffects` only run while Roblox shows its home screen. The file in
+  `homeScreenSignal` tells the layer when that is: Voidstrap writes a little
+  endian 32 bit number to it, the lowest bit is set at home and the rest changes
+  every 250 ms. If the number stops changing for a second, or the file is missing
+  or unreadable, those effects stay off.
+- `VOIDSTRAP_RESHADE_MENU=0` leaves only the effects from the config file: no
+  menu, no reload key and no settings folder. The toggle key still works.
 - Depth: the layer picks the depth buffer that matches the screen (Roblox
   creates several), keeps render passes from discarding it, and copies it
   into an R32F texture each frame. The copy resolves Roblox's 4x MSAA depth

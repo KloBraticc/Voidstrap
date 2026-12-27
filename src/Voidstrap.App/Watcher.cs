@@ -144,7 +144,11 @@ public partial class Watcher : IDisposable
         _disableAppPatchEnabled = App.Settings.Prop.UseDisableAppPatch;
         if (enableActivityTracking || flag || _overlayGameStateEnabled || FullscreenModeActive)
         {
-            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
+            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId)
+            {
+                ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
+                ExpectGameJoin = _watcherData.JoiningGame,
+            };
             ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
             ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
             if (enableActivityTracking && App.Settings.Prop.UseDisableAppPatch)
@@ -489,7 +493,11 @@ public partial class Watcher : IDisposable
         }
         if (ActivityWatcher == null)
         {
-            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
+            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId)
+            {
+                ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
+                ExpectGameJoin = _watcherData.JoiningGame,
+            };
             ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
             ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
             ActivityWatcher.Start();
@@ -563,7 +571,11 @@ public partial class Watcher : IDisposable
         {
             if (ActivityWatcher == null)
             {
-                ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
+                ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId)
+                {
+                    ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
+                    ExpectGameJoin = _watcherData.JoiningGame,
+                };
                 ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
                 ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
                 ActivityWatcher.Start();
@@ -994,7 +1006,7 @@ public partial class Watcher : IDisposable
         MessageBoxResult answer = Frontend.ShowMessageBox(
             "Roblox crashed while loading your mods, so Voidstrap turned these off:\n\n"
                 + list
-                + "\n\nYou can turn them back on in My Mods. Launch Roblox again now?",
+                + "\n\nYou can turn them back on in the settings. Launch Roblox again now?",
             MessageBoxImage.Warning,
             MessageBoxButton.YesNo,
             MessageBoxResult.Yes

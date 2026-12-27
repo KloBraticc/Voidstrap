@@ -3142,11 +3142,11 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>ਭੂਮੀ ਦੇ ਪਾਣੀ 'ਤੇ ਲਹਿਰਾਂ</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ਪਾਣੀ ਦੀ ਝਲਕ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ਇੱਥੇ ਝਲਕ ਦੇਖਣ ਲਈ Roblox ਨੂੰ ਇੱਕ ਵਾਰ ਸ਼ੁਰੂ ਕਰੋ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ਇਹ ਸਟੀਕ ਰਿਪਲ ਟੈਕਸਟਚਰ Roblox ਲੋਡ ਹੈ</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ਇੱਕ GIF ਜਾਂ 25 ਤੱਕ ਤਸਵੀਰਾਂ ਚੁਣੋ। ਚਮਕਦਾਰ ਹਿੱਸੇ ਲਹਿਰਾਂ ਦੀਆਂ ਸਿਖਰਾਂ ਬਣ ਜਾਂਦੇ ਹਨ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>ਵਾਟਰ ਐਨੀਮੇਸ਼ਨ ਚਿੱਤਰ</value>
@@ -9997,8 +9997,8 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo ਪ੍ਰੋਜੈਕਟ ਫੋਲਡਰ ਚੁਣੋ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ਪਾਣੀ ਐਨੀਮੇਸ਼ਨ ਤਸਵੀਰਾਂ ਚੁਣੋ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ਬੰਦ ਹਨ ਜਾਂ ਸਿਰਫ਼ Roblox Studio 'ਤੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ Roblox ਹਾਲੇ ਆਪਣੇ ਹੀ ਟੈਕਸਚਰ ਰੱਖਦਾ ਹੈ।</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ</value>

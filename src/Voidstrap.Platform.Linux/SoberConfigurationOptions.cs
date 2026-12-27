@@ -75,7 +75,8 @@ public sealed record LinuxPlayerPreparationOptions(
 	bool ApplyModifications = true,
 	IReadOnlyList<LinuxModSource>? AdditionalModSources = null,
 	Func<string, bool>? IgnoreModFile = null,
-	IReadOnlyDictionary<string, IReadOnlyList<string>>? RecoverableAssetHashes = null);
+	IReadOnlyDictionary<string, IReadOnlyList<string>>? RecoverableAssetHashes = null,
+	Func<CancellationToken, Task<IReadOnlyList<LinuxModSource>>>? FindBaseSources = null);
 
 public interface ISoberProcessProbe
 {

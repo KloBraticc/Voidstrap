@@ -3142,11 +3142,11 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ainer suwundaky bölekler</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Suw deslapky syn</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Bu ýerde deslapky syny görmek üçin Roblox-y bir gezek işlediň</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Bu, Roblox ýükleriniň takyk dokumasy</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Bir GIF ýa-da 25-e çenli surat saýlaň. Ýagty ýerler tolkunlaryň depelerine öwrülýär</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Suw animasiýa şekilleri</value>
@@ -9996,8 +9996,8 @@ RiShade açylsynmy?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo taslama papkasyny saýlaň</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Suw animasiýa suratlaryny saýlaň</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags öçürilendigi ýa-da diňe Roblox Studio üçin ulanylýandygy sebäpli, Roblox häzirlikçe öz dokumalaryny saklaýar.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap açylýar</value>

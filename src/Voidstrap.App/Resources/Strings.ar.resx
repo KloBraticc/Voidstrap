@@ -3388,11 +3388,11 @@
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>التموجات على ماء التضاريس</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>معاينة الماء</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>شغّل Roblox مرة واحدة لرؤية المعاينة هنا</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>هذه هي بالضبط خامة التموجات التي يحمّلها Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>اختر صورة GIF أو ما يصل إلى 25 صورة. المناطق الساطعة تصبح قمم التموجات</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>صور حركة الماء</value>
@@ -10302,8 +10302,8 @@
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>اختر مجلد مشروع Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>اختر صور حركة الماء</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>يستخدم Roblox خاماته الأصلية حاليًا لأن Fast Flags متوقفة أو تنطبق على Roblox Studio فقط.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>جارٍ تشغيل Voidstrap</value>

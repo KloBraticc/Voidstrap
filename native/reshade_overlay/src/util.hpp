@@ -25,6 +25,10 @@ namespace vkBasalt
 
     bool writeFileAtomically(const std::string& path, const std::string& contents);
 
+    // Voidstrap turns the menu off when it only uses the layer for its own
+    // effects. The menu's keys and its settings folder are then left alone.
+    bool menuIsOff();
+
     template<typename T>
     std::string convertToString(T object)
     {

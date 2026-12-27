@@ -3142,11 +3142,11 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>D'Rippelen um Terrain Waasser</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Waasser Virschau</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Start Roblox eemol fir hei eng Virschau ze gesinn</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Dëst ass déi exakt Ripple Textur Roblox lued</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Wiel e GIF oder bis zu 25 Biller. Hell Beräicher ginn zu de Spëtze vun de Wellen</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Waasser Animatioun Biller</value>
@@ -9997,8 +9997,8 @@ RiShade aktivéieren?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Wielt e Rojo Projekt Dossier</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Wielt Biller fir d'Waasseranimatioun</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox behält fir de Moment seng eege Texturen, well Fast Flags ausgeschalt sinn oder nëmme fir Roblox Studio gëllen.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap gëtt gestart</value>

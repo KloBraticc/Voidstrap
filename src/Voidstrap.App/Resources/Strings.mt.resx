@@ -3142,11 +3142,11 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ir-ripples fuq l-ilma tat-terren</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Preview tal-ilma</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Ibda Roblox darba biex tara preview hawn</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Dan huwa t-tagħbijiet eżatti tat-tessut tax-xwejjaħ Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Agħżel GIF jew sa 25 immaġini. Iż-żoni ċari jsiru l-qċaċet tal-mewġ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Immaġini animazzjoni ilma</value>
@@ -9997,8 +9997,8 @@ Tixgħel RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Agħżel folder tal-proġett Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Agħżel immaġini tal-animazzjoni tal-ilma</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Għalissa Roblox iżomm in-nisġa tiegħu stess, għax Fast Flags huma mitfija jew japplikaw biss għal Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Qed jibda Voidstrap</value>

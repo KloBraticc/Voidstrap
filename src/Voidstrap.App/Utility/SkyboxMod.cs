@@ -30,7 +30,7 @@ internal static class SkyboxMod
     public static void Apply(string packFolder)
     {
         Dictionary<string, byte[]> faces = App.SkyboxFileNames.ToDictionary(face => face, face => ReadFace(Path.Combine(packFolder, face)));
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             HashSet<string> owned = LoadOwnedHashes();
@@ -60,13 +60,13 @@ internal static class SkyboxMod
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 
     public static void Remove()
     {
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             if (!Directory.Exists(TargetFolder) && !Directory.Exists(OriginalsFolder))
@@ -92,7 +92,7 @@ internal static class SkyboxMod
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 

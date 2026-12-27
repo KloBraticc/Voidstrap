@@ -3142,11 +3142,11 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Жер бетіндегі судағы толқындар</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Суды алдын ала қарау</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Алдын ала қарауды осында көру үшін Roblox-ты бір рет іске қосыңыз</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Бұл Roblox жүктемелерінің дәл толқындық құрылымы</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF немесе 25-ке дейін сурет таңдаңыз. Жарық жерлер толқын шыңдарына айналады</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Судағы анимациялық суреттер</value>
@@ -9999,8 +9999,8 @@ RiShade қосылсын ба?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo жоба қалтасын таңдаңыз</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Су анимациясының суреттерін таңдаңыз</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags өшірулі немесе тек Roblox Studio үшін қолданылатындықтан, Roblox әзірге өз текстураларын пайдаланады.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap іске қосылуда</value>

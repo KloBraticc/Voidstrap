@@ -318,10 +318,12 @@ public partial class SessionDock : Window
             case "Volume up": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.VolumeUp, App.Settings.Prop.MusicIsland.VolumeStep / 100.0); break;
             case "Mute": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Mute); break;
             case "Expand / collapse island":
-                MusicIslandOverlayWindow.ToggleExpanded();
+                if (!ToggleMusicPlayer())
+                    MusicIslandOverlayWindow.ToggleExpanded();
                 break;
             case "Close / hide island":
-                MusicIslandOverlayWindow.HideForNow();
+                if (!HideMusicPlayer())
+                    MusicIslandOverlayWindow.HideForNow();
                 break;
         }
     }
@@ -675,6 +677,7 @@ public partial class SessionDock : Window
         _opened = false;
         _deckOpening = false;
         SetDeckVisibility(false, animate && IsVisible);
+        RefreshMusicPlayer();
         _deckJoinDialog?.Close();
         bool returnFocus = RobloxWindowTracker.IsRobloxForeground();
         if (_tookPointer)
@@ -914,6 +917,7 @@ public partial class SessionDock : Window
             SetDeckVisibility(false, false);
         _deckOpening = true;
         _opened = true;
+        RefreshMusicPlayer();
         UpdateClipperVisibility();
         UpdateReadout();
         _showingDockWindow = true;
@@ -1028,6 +1032,7 @@ public partial class SessionDock : Window
             ApplyLinuxDockShape();
             if (PopoutOpen)
                 PlacePopout();
+            FollowDockWithMusic();
             if (_dimmer != null)
             {
                 double target = _screenDragDimOverride
@@ -1471,6 +1476,8 @@ public partial class SessionDock : Window
         _dimmer?.Place(bounds);
         if (PopoutOpen)
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(PlacePopout));
+        if (_musicWindow != null && _musicShown)
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(FollowDockWithMusic));
     }
 
     private bool _dimmerFrameHooked;
@@ -1493,6 +1500,7 @@ public partial class SessionDock : Window
     private void RaiseAboveDimmer(Window? active = null)
     {
         RaiseDockWindow(this);
+        RaiseMusicPlayer();
         foreach (SessionPanelWindow panel in _panels.Values)
             if (!ReferenceEquals(panel, active))
                 RaiseDockWindow(panel);
@@ -2953,6 +2961,7 @@ public partial class SessionDock : Window
             _popoutSlide.Stop();
             _popoutSlide.Tick -= OnPopoutSlideTick;
         }
+        CloseMusicPlayer();
         ClipperService.StateChanged -= OnClipperStateChanged;
         RobloxWindowTracker.Changed -= OnTrackerChanged;
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())

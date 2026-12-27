@@ -3449,11 +3449,11 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>The ripples on terrain water</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Water preview</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Start Roblox once to see a preview here</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>This is the exact ripple texture Roblox loads</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Pick a GIF or up to 25 images. Bright areas become ripple peaks</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Water animation images</value>
@@ -10308,8 +10308,8 @@ Enable RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Choose a Rojo project folder</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Choose water animation images</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox keeps its own textures for now, because Fast Flags are turned off or only apply to Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Starting Voidstrap</value>

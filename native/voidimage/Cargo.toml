@@ -10,10 +10,10 @@ crate-type = ["cdylib"]
 
 [dependencies]
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "ico", "tga"] }
-fast_image_resize = "6"
+fast_image_resize = { version = "6", features = ["only_u8x4"] }
 
 [profile.release]
 opt-level = 3
 lto = true
-codegen-units = 1
+codegen-units = 16
 strip = true

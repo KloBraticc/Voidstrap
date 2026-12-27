@@ -3142,11 +3142,11 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>မြေပြင်ရေတွေပေါ်မှာ လှိုင်းတွေထနေတယ်။</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ရေစမ်း</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ဤနေရာတွင် အစမ်းကြည့်ရန် Roblox ကို တစ်ကြိမ် ဖွင့်ပါ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ဤသည်မှာ အတိအကျ ripple texture Roblox loads ဖြစ်သည်။</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF တစ်ခု သို့မဟုတ် ပုံ ၂၅ ပုံအထိ ရွေးပါ။ တောက်ပသောနေရာများသည် လှိုင်းထိပ်များ ဖြစ်လာသည်</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>ရေကာတွန်းပုံများ</value>
@@ -9996,8 +9996,8 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo ပရောဂျက် ဖိုလ်ဒါ ရွေးပါ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ရေလှုပ်ရှားမှု ပုံများ ရွေးပါ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ကို ပိတ်ထားသောကြောင့် သို့မဟုတ် Roblox Studio အတွက်သာ သက်ရောက်သောကြောင့် Roblox သည် လောလောဆယ် ၎င်း၏ကိုယ်ပိုင် အသွင်အပြင်များကို သုံးနေသည်။</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap စတင်နေသည်</value>

@@ -588,6 +588,7 @@ public partial class SessionDock
             || _panels.Values.Any(panel => panel.IsRequested && panel.IsVisible)
             || (_deckOpening && HasOpeningPanel());
         SetDeckVisibility(App.Settings.Prop.SessionDockGameCards && _opened && IsVisible && !covered, true);
+        RefreshMusicPlayer();
     }
 
     private void SetDeckVisibility(bool visible, bool animate)
@@ -1001,6 +1002,7 @@ public partial class SessionDock
         };
         dialog.ButtonTwo.IsCancel = true;
         _deckJoinDialog = dialog;
+        RefreshMusicPlayer();
         IntPtr handle = IntPtr.Zero;
 
         void RegisterDialog(object? sender, EventArgs e)
@@ -1030,6 +1032,7 @@ public partial class SessionDock
             else
                 OverlayDiagnostics.UnregisterOverlayHandle(handle);
             _deckJoinDialog = null;
+            RefreshMusicPlayer();
         }
     }
 }

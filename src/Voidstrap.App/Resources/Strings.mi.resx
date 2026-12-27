@@ -3141,11 +3141,11 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Nga ripples i runga i te wai whenua</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Arokite wai</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Whakarewahia a Roblox kia kotahi kia kite i te arokite ki konei</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Koinei te tino kakano ripple e utaina ana e Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Kōwhiria he GIF, kia 25 rānei ngā whakaahua. Ka huri ngā wāhi mārama hei tihi ngaru</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>He whakaahua pakiwaituhi wai</value>
@@ -9996,8 +9996,8 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Kōwhiria he kōpaki kaupapa Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Kōwhiria he atahanga hākoritanga wai</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Kei te pupuri a Roblox i ōna ake kakano mō tēnei wā, nā te mea kua whakawetohia ngā Fast Flags, mō Roblox Studio anake rānei.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ka tīmata ana a Voidstrap</value>

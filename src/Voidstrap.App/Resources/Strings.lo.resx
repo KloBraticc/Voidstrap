@@ -3142,11 +3142,11 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>ຄື້ນຟອງໃນນ້ໍາພູມສັນຖານ</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ຕົວຢ່າງນ້ໍາ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ເປີດ Roblox ໜຶ່ງຄັ້ງເພື່ອເບິ່ງຕົວຢ່າງຢູ່ບ່ອນນີ້</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ນີ້ແມ່ນການໂຫຼດໂຄງສ້າງ Roblox ທີ່ແນ່ນອນ</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ເລືອກ GIF ຫຼື ຮູບພາບສູງສຸດ 25 ຮູບ. ບໍລິເວນທີ່ສະຫວ່າງຈະກາຍເປັນຍອດຄື້ນ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>ຮູບພາບເຄື່ອນໄຫວນ້ໍາ</value>
@@ -9997,8 +9997,8 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>ເລືອກໂຟນເດີໂຄງການ Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ເລືອກຮູບພາບການເຄື່ອນໄຫວນ້ຳ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>ຕອນນີ້ Roblox ໃຊ້ພື້ນຜິວຂອງມັນເອງ ເພາະ Fast Flags ຖືກປິດ ຫຼື ໃຊ້ກັບ Roblox Studio ເທົ່ານັ້ນ.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>ກຳລັງເລີ່ມ Voidstrap</value>

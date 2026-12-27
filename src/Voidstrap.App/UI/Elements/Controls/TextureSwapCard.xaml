@@ -1,0 +1,43 @@
+<UserControl
+    x:Class="Voidstrap.UI.Elements.Controls.TextureSwapCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:resources="clr-namespace:Voidstrap.Resources"
+    xmlns:util="clr-namespace:Voidstrap.Utility">
+  <ui:CardExpander x:Name="Card" Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}">
+    <HeaderedContentControl.Header>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="TitleText" FontSize="14" />
+          <TextBlock x:Name="DescriptionText" Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+        </StackPanel>
+        <ComboBox x:Name="StyleBox" Grid.Column="1" Width="200" Margin="16,0,0,0" Padding="10,5,10,5" VerticalAlignment="Center" SelectionChanged="OnStyleChanged" />
+      </Grid>
+    </HeaderedContentControl.Header>
+    <StackPanel>
+      <Grid x:Name="PreviewPanel" Margin="0,0,0,12" IsVisibleChanged="OnPreviewVisibleChanged">
+        <WrapPanel x:Name="PreviewPictures">
+          <Grid Width="240" Height="160" Margin="0,0,8,0" util:RoundedClip.Radius="6" Background="#FF1E1F24">
+            <Image x:Name="BeforeImage" />
+            <Border Margin="6" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="4" Background="#AA000000">
+              <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="White" Text="{resources:Loc Ui_FastFlags_Preview_Before}" />
+            </Border>
+          </Grid>
+          <Grid Width="240" Height="160" util:RoundedClip.Radius="6" Background="#FF1E1F24">
+            <Image x:Name="AfterImage" />
+            <Border Margin="6" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="4" Background="#AA000000">
+              <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="White" Text="{resources:Loc Ui_FastFlags_Preview_After}" />
+            </Border>
+          </Grid>
+        </WrapPanel>
+        <TextBlock x:Name="PreviewMissing" Visibility="Collapsed" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_FastFlags_TexturePreviewMissing}" />
+      </Grid>
+      <StackPanel x:Name="Rows" Margin="0,-8,0,0" />
+    </StackPanel>
+  </ui:CardExpander>
+</UserControl>

@@ -3142,11 +3142,11 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Брановите на теренската вода</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Преглед на вода</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Стартувајте го Roblox еднаш за да видите преглед овде</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ова е точната текстура на брановидни вчитувања на Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Изберете GIF или до 25 слики. Светлите области стануваат врвови на брановите</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Слики за анимација на вода</value>
@@ -9997,8 +9997,8 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Изберете папка на Rojo проект</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Изберете слики за анимација на вода</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox засега ги задржува сопствените текстури, бидејќи Fast Flags се исклучени или важат само за Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Се стартува Voidstrap</value>

@@ -5,7 +5,10 @@ namespace Voidstrap.Utility;
 
 internal static class VinegarConfigurationMapper
 {
-    public static LinuxStudioPreparationOptions CreateStudioOptions(AppSettings settings)
+    public static LinuxStudioPreparationOptions CreateStudioOptions(
+        AppSettings settings,
+        Func<CancellationToken, Task<IReadOnlyList<LinuxModSource>>> findTextureSwaps
+    )
     {
         ArgumentNullException.ThrowIfNull(settings);
         bool modsAllowed = settings.ModApplyTarget is Voidstrap.Enums.ModApplyTarget.Both or Voidstrap.Enums.ModApplyTarget.Studio;
@@ -16,7 +19,8 @@ internal static class VinegarConfigurationMapper
             ApplyVirtualMachineProfile(CreateNativeOptions(settings)),
             modsAllowed,
             modsAllowed ? CollectManagedModSources() : null,
-            ModAutoFixer.IsIgnoredModFile
+            ModAutoFixer.IsIgnoredModFile,
+            settings.VinegarApplyFastFlags ? findTextureSwaps : null
         );
     }
 

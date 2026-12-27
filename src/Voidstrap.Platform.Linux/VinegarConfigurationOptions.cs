@@ -60,7 +60,8 @@ public sealed record LinuxStudioPreparationOptions(
 	VinegarNativeConfigurationOptions? NativeConfiguration = null,
 	bool ApplyModifications = true,
 	IReadOnlyList<LinuxModSource>? AdditionalModSources = null,
-	Func<string, bool>? IgnoreModFile = null);
+	Func<string, bool>? IgnoreModFile = null,
+	Func<CancellationToken, Task<IReadOnlyList<LinuxModSource>>>? FindBaseSources = null);
 
 public interface IVinegarProcessProbe
 {

@@ -419,7 +419,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Moving => ResourceManager.GetString("Ui.Moving", resourceCulture);
         public static string Ui_LocateClientFolder => ResourceManager.GetString("Ui.LocateClientFolder", resourceCulture);
         public static string Ui_ChooseRojoFolder => ResourceManager.GetString("Ui.ChooseRojoFolder", resourceCulture);
-        public static string Ui_ChooseWaterImages => ResourceManager.GetString("Ui.ChooseWaterImages", resourceCulture);
+        public static string Ui_FastFlags_TexturesPaused => ResourceManager.GetString("Ui.FastFlags.TexturesPaused", resourceCulture);
         public static string Ui_StartingVoidstrap => ResourceManager.GetString("Ui.StartingVoidstrap", resourceCulture);
         public static string Ui_SelectDeathSound => ResourceManager.GetString("Ui.SelectDeathSound", resourceCulture);
         public static string Ui_ChooseHomepageBackground => ResourceManager.GetString("Ui.ChooseHomepageBackground", resourceCulture);
@@ -1169,9 +1169,9 @@ namespace Voidstrap.Resources {
 
         public static string Ui_FastFlags_TheRipplesOnTerrainWater => ResourceManager.GetString("Ui.FastFlags.TheRipplesOnTerrainWater", resourceCulture);
 
-        public static string Ui_FastFlags_WaterPreview => ResourceManager.GetString("Ui.FastFlags.WaterPreview", resourceCulture);
+        public static string Ui_FastFlags_TexturePreviewMissing => ResourceManager.GetString("Ui.FastFlags.TexturePreviewMissing", resourceCulture);
 
-        public static string Ui_FastFlags_ThisIsTheExactRippleTexture => ResourceManager.GetString("Ui.FastFlags.ThisIsTheExactRippleTexture", resourceCulture);
+        public static string Ui_FastFlags_PickAGifOrImages => ResourceManager.GetString("Ui.FastFlags.PickAGifOrImages", resourceCulture);
 
         public static string Ui_FastFlags_WaterAnimationImages => ResourceManager.GetString("Ui.FastFlags.WaterAnimationImages", resourceCulture);
 

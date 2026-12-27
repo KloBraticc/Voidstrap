@@ -3142,11 +3142,11 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ռելիեֆի ջրի վրա ալիքները</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Ջրի նախադիտում</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Մեկ անգամ գործարկեք Roblox-ը՝ այստեղ նախադիտումը տեսնելու համար</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Սա ճշգրիտ ալիքային հյուսվածք է, որը բեռնում է Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Ընտրեք GIF կամ մինչև 25 նկար։ Պայծառ հատվածները դառնում են ալիքների գագաթներ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Ջրային անիմացիոն պատկերներ</value>
@@ -9997,8 +9997,8 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Ընտրեք Rojo նախագծի թղթապանակ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Ընտրեք ջրի անիմացիայի պատկերներ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox-ն առայժմ պահում է իր սեփական հյուսվածքները, քանի որ Fast Flags-ն անջատված է կամ կիրառվում է միայն Roblox Studio-ի համար։</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap-ը մեկնարկվում է</value>

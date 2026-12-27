@@ -3142,11 +3142,11 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>די ריפּאַלז אויף טעריין וואַסער</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>וואַסער פאָרויסיקע ווייַזונג</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>הייבט אָן Roblox איין מאָל צו זען אַ פאָרויסיקע ווייַזונג דאָ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>דאָס איז די פּינטלעך ריפּאַל געוועב Roblox לאָודז</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>קלייַבט אַ GIF אָדער ביז 25 בילדער. ליכטיקע ערטער ווערן די שפּיצן פון די כוואַליעס</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>וואַסער אַנאַמיישאַן בילדער</value>
@@ -9996,8 +9996,8 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>קלײַבט אַ Rojo פּראָיעקט טעקע</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>קלײַבט וואַסער אַנימירונג בילדער</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox האַלט דערווייַל זייַנע אייגענע טעקסטשערז, ווייַל Fast Flags זענען אויסגעלאָשן אָדער גילטן בלויז פֿאַר Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap הייבט אָן</value>

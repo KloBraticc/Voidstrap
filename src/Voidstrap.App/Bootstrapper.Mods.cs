@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Voidstrap.Integrations.TextureSwaps;
 
 namespace Voidstrap;
 
@@ -91,25 +92,31 @@ public partial class Bootstrapper
                 $"Fast Flags are set to {App.Settings.Prop.FastFlagApplyTarget}, so this {(IsStudioLaunch ? "Studio" : "Player")} launch runs without them. Your Fast Flags are kept."
             );
         }
-        else
-        {
-            CursorManager.ApplyOnLaunch();
-            FileModManager.ApplyFromSettings(_latestVersionDirectory, _latestVersionGuid);
-        }
+
+        WindowsRobloxFiles roblox = new(_latestVersionDirectory, _latestVersionGuid, AppData, GetPreviousModManifest(), DownloadPackagesOfAsync);
+        IReadOnlyDictionary<string, string> textureSwaps = await PrepareTextureSwapsAsync(
+            () => Task.FromResult<RobloxFiles?>(roblox),
+            _cancelTokenSource.Token
+        );
 
         if (modsAllowed)
         {
+            CursorManager.ApplyOnLaunch();
             ModAutoFixer.PrepareModSources(_latestVersionDirectory);
         }
         HashSet<string> modFolderFiles = new(StringComparer.OrdinalIgnoreCase);
         int ignoredModFiles = 0;
         int appliedModCount = 0;
         int failedModCount = 0;
-        Dictionary<string, string> selectedMods = new(StringComparer.OrdinalIgnoreCase);
+        Dictionary<string, string> selectedMods = textureSwaps.ToDictionary(
+            static swap => swap.Key.Replace('/', '\\'),
+            static swap => swap.Value,
+            StringComparer.OrdinalIgnoreCase
+        );
         Dictionary<string, string> modLabels = new(StringComparer.OrdinalIgnoreCase);
         Dictionary<string, List<string>> nextManagedManifest = new(StringComparer.OrdinalIgnoreCase);
         HashSet<string> preservedManagedPaths = new(StringComparer.OrdinalIgnoreCase);
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             foreach (string text in Directory.EnumerateFiles(Paths.Mods, "*", SearchOption.AllDirectories))
@@ -151,7 +158,7 @@ public partial class Bootstrapper
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
         IReadOnlyDictionary<string, string>? preparedTextures = null;
         if (modsAllowed && !IsStudioLaunch)
@@ -424,7 +431,6 @@ public partial class Bootstrapper
                 value.Add(loc[keyValuePair.Value.Length..]);
             }
         }
-        bool packageManifestFetched = false;
         foreach (KeyValuePair<string, List<string>> item in dictionary)
         {
             string pkgName;
@@ -436,22 +442,7 @@ public partial class Bootstrapper
             }
             try
             {
-                Package? pkg = ResolveInstalledPackage(pkgName);
-                if (pkg == null || !IsPackageCacheValid(pkg))
-                {
-                    if (!packageManifestFetched)
-                    {
-                        await GetLatestVersionInfo(fetchManifest: true, forceManifest: true);
-                        packageManifestFetched = true;
-                    }
-                    pkg = ResolveInstalledPackage(pkgName);
-                }
-                if (pkg == null)
-                {
-                    throw new InvalidDataException("The Roblox package could not be identified");
-                }
-                await DownloadPackage(pkg);
-                ExtractPackage(pkg, files2);
+                ExtractPackage(await FetchPackageAsync(pkgName), files2);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -562,6 +553,26 @@ public partial class Bootstrapper
             return App.State.Prop.ManagedModManifest ?? [];
         }
         return [];
+    }
+
+    private Task? _packageManifestFetch;
+
+    // Downloads a package of the installed version again if it is no longer there
+    private async Task<Package> FetchPackageAsync(string packageName)
+    {
+        Package? package = ResolveInstalledPackage(packageName);
+        if (package == null || !IsPackageCacheValid(package))
+        {
+            // One try for the whole launch, so it doesn't wait for every package again when Roblox can't be reached
+            await (_packageManifestFetch ??= GetLatestVersionInfo(fetchManifest: true, forceManifest: true));
+            package = ResolveInstalledPackage(packageName);
+        }
+        if (package == null)
+        {
+            throw new InvalidDataException("The Roblox package could not be identified");
+        }
+        await DownloadPackage(package);
+        return package;
     }
 
     private Package? ResolveInstalledPackage(string packageName)

@@ -3142,11 +3142,11 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Kunyerera hejuru y'amazi y'ubutaka</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Amazi yo kureba</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Tangiza Roblox rimwe kugira ngo ubone igaragazambere hano</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Nibisobanuro byukuri bya Roblox imizigo</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Hitamo GIF cyangwa amashusho agera kuri 25. Ahantu hera hahinduka udusongero tw'imivumba</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Amashusho ya animasiyo</value>
@@ -9997,8 +9997,8 @@ Gufungura RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Hitamo dosiye ya proje Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Hitamo amashusho y'urujya n'uruza rw'amazi</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox iracyakoresha imiterere yayo bwite, kuko Fast Flags zizimije cyangwa zikora kuri Roblox Studio gusa.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Turatangiza Voidstrap</value>

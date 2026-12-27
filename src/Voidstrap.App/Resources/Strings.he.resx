@@ -3142,11 +3142,11 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>האדוות על מי השטח</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>תצוגה מקדימה של מים</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>הפעל את Roblox פעם אחת כדי לראות כאן תצוגה מקדימה</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>זהו מרקם האדוות המדויק ש-Roblox טוען</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>בחר GIF או עד 25 תמונות. אזורים בהירים הופכים לפסגות האדוות</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>תמונות אנימציה של מים</value>
@@ -9991,8 +9991,8 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>בחר תיקיית פרויקט Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>בחר תמונות אנימציית מים</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox שומר בינתיים על הטקסטורות שלו, כי Fast Flags כבויים או חלים רק על Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>מפעיל את Voidstrap</value>

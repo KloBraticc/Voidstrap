@@ -33,10 +33,15 @@ internal static class MacModSync
         return File.Exists(Path.Combine(resources, MarkerName)) && File.Exists(backup) ? backup : null;
     }
 
-    public static Dictionary<string, string> Collect(bool includeSky, IReadOnlyDictionary<string, string>? preparedFiles = null)
+    // Files that come later in here win over the ones before them
+    public static Dictionary<string, string> Collect(
+        bool includeSky,
+        IReadOnlyDictionary<string, string>? preparedFiles,
+        IReadOnlyDictionary<string, string> textureSwaps
+    )
     {
-        Dictionary<string, string> selected = new(StringComparer.OrdinalIgnoreCase);
-        FileModManager.FolderGate.Wait();
+        Dictionary<string, string> selected = new(textureSwaps, StringComparer.OrdinalIgnoreCase);
+        ModsFolder.Gate.Wait();
         try
         {
             if (Directory.Exists(Paths.Mods))
@@ -51,7 +56,7 @@ internal static class MacModSync
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
         try
         {

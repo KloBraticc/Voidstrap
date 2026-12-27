@@ -3394,11 +3394,11 @@
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>موج‌های روی آب زمین</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>پیش‌نمایش آب</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>برای دیدن پیش‌نمایش در اینجا، یک بار Roblox را اجرا کنید</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>این دقیقاً همان بافت موجی است که Roblox بارگذاری می‌کند</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>یک GIF یا تا ۲۵ تصویر انتخاب کنید. قسمت‌های روشن به قله‌های موج تبدیل می‌شوند</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>تصاویر انیمیشن آب</value>
@@ -10302,8 +10302,8 @@ RiShade فعال شود؟</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>انتخاب پوشه پروژه Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>انتخاب تصاویر انیمیشن آب</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox فعلاً بافت‌های خودش را نگه می‌دارد، چون Fast Flags خاموش است یا فقط برای Roblox Studio اعمال می‌شود.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>در حال شروع Voidstrap</value>

@@ -3142,11 +3142,11 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>زمینی پانی پر لہریں</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>پانی کا پیش نظارہ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>یہاں پیش نظارہ دیکھنے کے لیے Roblox کو ایک بار شروع کریں</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>یہ عین مطابق ریپل ٹیکسچر Roblox بوجھ ہے۔</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ایک GIF یا 25 تک تصاویر منتخب کریں۔ روشن حصے لہروں کی چوٹیاں بن جاتے ہیں</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>پانی کی حرکت پذیری کی تصاویر</value>
@@ -9996,8 +9996,8 @@ RiShade فعال کریں؟</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo پروجیکٹ فولڈر منتخب کریں</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>پانی کی اینیمیشن تصاویر منتخب کریں</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox فی الحال اپنے ٹیکسچر رکھتا ہے، کیونکہ Fast Flags بند ہیں یا صرف Roblox Studio پر لاگو ہوتے ہیں۔</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap شروع ہو رہا ہے</value>

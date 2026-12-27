@@ -16,6 +16,8 @@ namespace Voidstrap.Integrations.Overlays
 
         private static volatile bool _compositorLive;
         private static volatile bool _linuxHomepageNativeShaderActive;
+        private const int HomeScreenSilenceMilliseconds = 5000;
+        private static long _homeScreenConfirmedAt;
         private static int _crosshairRefreshPending;
 
         public static bool InGame => _inGame;
@@ -128,11 +130,36 @@ namespace Voidstrap.Integrations.Overlays
             }
         }
 
+        private static bool OnHomeScreen
+        {
+            get
+            {
+                long confirmedAt = Volatile.Read(ref _homeScreenConfirmedAt);
+                return confirmedAt != 0 && Environment.TickCount64 - confirmedAt < HomeScreenSilenceMilliseconds;
+            }
+        }
+
+        private static bool HomepageBackgroundWanted =>
+            OnHomeScreen && !_inGame && !_gameTransition && !_shutdown && OverlaySettings.HomepageBackgroundEnabled;
+
         public static bool HomepageBackgroundActive =>
-            !_inGame
-            && !_gameTransition
-            && OverlaySettings.HomepageBackgroundEnabled
+            HomepageBackgroundWanted
             && (!Voidstrap.Utility.Platform.UsesLinuxHost || !_linuxHomepageNativeShaderActive && IsLinuxHomepageLifecycleActive());
+
+        internal static bool LinuxHomepageSignalWanted => _linuxHomepageNativeShaderActive && HomepageBackgroundWanted;
+
+        internal static bool CompositorWanted => _inGame ? OverlaySettings.GameEffectsEnabled : HomepageBackgroundActive;
+
+        // The homepage background only shows while this keeps being confirmed, so it stays off whenever nobody knows what Roblox shows
+        internal static void ReportHomeScreen(bool visible)
+        {
+            bool known = OnHomeScreen;
+            Volatile.Write(ref _homeScreenConfirmedAt, visible ? Environment.TickCount64 : 0);
+            if (known == visible)
+                return;
+            App.Logger.WriteLine("Overlays", visible ? "Roblox shows its home screen" : "Roblox left its home screen");
+            Refresh();
+        }
 
         internal static bool LinuxHomepageNativeShaderActive => _linuxHomepageNativeShaderActive;
 
@@ -153,6 +180,7 @@ namespace Voidstrap.Integrations.Overlays
         public static bool Refresh()
         {
             RefreshCrosshair();
+            LinuxHomeScreenSignal.Set(LinuxHomepageSignalWanted);
             if (OverlaySettings.AnyEnabled && !_gameTransition)
                 return Start();
             Stop();
@@ -226,6 +254,7 @@ namespace Voidstrap.Integrations.Overlays
         {
             _inGame = true;
             _gameTransition = true;
+            LinuxHomeScreenSignal.Set(false);
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 SetLinuxGameplayLease(true);
             Stop();
@@ -244,6 +273,7 @@ namespace Voidstrap.Integrations.Overlays
         {
             _shutdown = true;
             _inGame = false;
+            LinuxHomeScreenSignal.Set(false);
             RefreshCrosshair();
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 ShutdownLinuxGameplayLease();
@@ -526,6 +556,11 @@ namespace Voidstrap.Integrations.Overlays
 
         private static bool StartMacHomepage()
         {
+            if (!HomepageBackgroundActive)
+            {
+                StopMacHomepage();
+                return false;
+            }
             System.Windows.Application? app = System.Windows.Application.Current;
             if (app == null || app.Dispatcher.HasShutdownStarted)
                 return false;
@@ -912,6 +947,13 @@ namespace Voidstrap.Integrations.Overlays
                         HomepageBackgroundRenderer.Prepare();
                     }
 
+                    if (!CompositorWanted)
+                    {
+                        if (token.WaitHandle.WaitOne(100))
+                            break;
+                        continue;
+                    }
+
                     if (!RobloxLightingOverlay.RobloxWindow.TryGet(out _))
                     {
                         if (!loggedWaitRoblox)
@@ -951,6 +993,11 @@ namespace Voidstrap.Integrations.Overlays
 
                     if (!OverlaySettings.AnyEnabled)
                         break;
+                    if (!CompositorWanted)
+                    {
+                        fastFailures = 0;
+                        continue;
+                    }
                     IntPtr currentHwnd = RobloxLightingOverlay.RobloxWindow.GetHandle();
                     if (Environment.TickCount64 - sessionStartedMs < 3000 && sessionHwnd != IntPtr.Zero && currentHwnd == sessionHwnd)
                         fastFailures++;

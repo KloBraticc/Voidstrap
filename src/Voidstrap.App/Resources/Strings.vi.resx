@@ -3364,11 +3364,11 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Gợn sóng trên nước địa hình</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Xem trước nước</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Khởi động Roblox một lần để xem trước tại đây</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Đây chính là kết cấu gợn sóng mà Roblox tải</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Chọn một ảnh GIF hoặc tối đa 25 hình ảnh. Vùng sáng sẽ trở thành đỉnh gợn sóng</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Hình ảnh hoạt ảnh nước</value>
@@ -10302,8 +10302,8 @@ Bật RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Chọn thư mục dự án Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Chọn ảnh động nước</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Hiện tại Roblox giữ kết cấu của riêng mình, vì Fast Flag đang tắt hoặc chỉ áp dụng cho Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Đang khởi động Voidstrap</value>

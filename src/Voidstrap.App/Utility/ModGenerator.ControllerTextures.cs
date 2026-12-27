@@ -162,7 +162,7 @@ public static partial class ModGenerator
         return ReadPackagedOriginal(data, relative, archives) is { } original ? Raster.Decode(original) : null;
     }
 
-    private static byte[]? ReadPackagedOriginal(RobloxPlayerData data, string relative, Dictionary<string, ZipArchive?> archives)
+    internal static byte[]? ReadPackagedOriginal(IAppData data, string relative, Dictionary<string, ZipArchive?> archives)
     {
         foreach ((string package, string prefix) in data.PackageDirectoryMap.OrderByDescending(pair => pair.Value.Length))
         {

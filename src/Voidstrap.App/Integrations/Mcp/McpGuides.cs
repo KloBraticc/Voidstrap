@@ -187,8 +187,9 @@ public static class McpGuides
 		THE LAUNCH PIPELINE
 		Command line flags land in LaunchHandler.ProcessLaunchArgs: installer, settings, watcher, Roblox launch, Bloxshade, quiet.
 		A Roblox launch creates Bootstrapper.Run, which shows the launch dialog, checks the Roblox version, applies modifications in
-		this order: ApplySkyboxAsync, custom font, CursorManager.ApplyOnLaunch, FileModManager.ApplyFromSettings (textures
-		through a shared folder gate), ModAutoFixer.PrepareModSources (converts sky textures), the mods folder enumeration,
+		this order: ApplySkyboxAsync, custom font, TextureSwaps.PrepareAsync (Advanced FFlags, built in a folder of their own and
+		placed below every mod), CursorManager.ApplyOnLaunch, ModAutoFixer.PrepareModSources (converts sky textures), the mods
+		folder enumeration,
 		ModGenerator.RefreshOutdatedAsync, ManagedModStore.ScanEnabledFiles, then a parallel copy of every selected file into the
 		Roblox version folder, FastFlags written to ClientAppSettings.json, and the process start. Sober (Linux) and macOS reuse the
 		same steps through PrepareSoberLaunchAsync and PrepareMacLaunchAsync with MacModSync applying the bundle.
@@ -197,7 +198,7 @@ public static class McpGuides
 		  1 Roblox content mods. Plain files under Mods/ copied over the Roblox client on launch, plus indexed Managed Mods under
 		    ManagedModPackages with a JSON index (ManagedModStore), variant slots (ModVariantStore), a crash guard (ModCrashGuard)
 		    that turns off recently changed mods after a Roblox crash, and community installs from GameBanana and the marketplace
-		    (Integrations/CommunityMods). All folder writes share FileModManager.FolderGate, so launch and live edits never collide.
+		    (Integrations/CommunityMods). All folder writes share ModsFolder.Gate, so launch and live edits never collide.
 		  2 Voidstrap mods. Sandboxed TypeScript or JavaScript mods in Plugins/<name>/ with plugin.json, loaded by Jint through
 		    PluginHost. They render panes, banners, widgets, dialogs, sidebar pages and keyboard anchors, react to events
 		    (session.start, roblox.launch, cursor.move and more) and get the $ API. PluginHost.MutationGate serializes reloads with

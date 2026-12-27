@@ -3142,11 +3142,11 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Viļņi uz reljefa ūdens</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Ūdens priekšskatījums</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Palaidiet Roblox vienu reizi, lai šeit redzētu priekšskatījumu</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Šī ir precīza Roblox viļņošanās tekstūra</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Izvēlieties GIF vai līdz 25 attēliem. Gaišās vietas kļūst par viļņošanās virsotnēm</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Ūdens animācijas attēli</value>
@@ -9997,8 +9997,8 @@ Iespējot RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Izvēlieties Rojo projekta mapi</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Izvēlieties ūdens animācijas attēlus</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox pagaidām saglabā savas tekstūras, jo Fast Flags ir izslēgti vai attiecas tikai uz Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Palaiž Voidstrap</value>

@@ -3189,11 +3189,11 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ang mga alon sa tubig ng terrain</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Preview ng tubig</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Simulan ang Roblox nang isang beses para makakita ng preview dito</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ito mismo ang ripple texture na nilo-load ng Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Pumili ng GIF o hanggang 25 larawan. Nagiging tuktok ng mga alon ang maliliwanag na bahagi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Mga larawan ng animation ng tubig</value>
@@ -10301,8 +10301,8 @@ I-enable ang RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Pumili ng folder ng Rojo project</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Pumili ng mga larawan ng animation ng tubig</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Pinapanatili muna ng Roblox ang sarili nitong mga texture dahil naka-off ang Fast Flags o para lang sa Roblox Studio ang mga ito.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Sinisimulan ang Voidstrap</value>

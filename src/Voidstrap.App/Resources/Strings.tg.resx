@@ -3142,11 +3142,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Мавҷҳо дар обҳои заминӣ</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Пешнамоиши об</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Барои дидани пешнамоиш дар ин ҷо Roblox-ро як бор оғоз кунед</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ин матни дақиқи ripple Roblox бор мекунад</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Як GIF ё то 25 тасвир интихоб кунед. Ҷойҳои равшан қуллаи мавҷҳо мешаванд</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Тасвирҳои аниматсионии об</value>
@@ -9998,8 +9998,8 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Ҷузвдони лоиҳаи Rojo-ро интихоб кунед</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Тасвирҳои аниматсияи обро интихоб кунед</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox ҳоло текстураҳои худро нигоҳ медорад, зеро Fast Flags хомӯш аст ё танҳо ба Roblox Studio дахл дорад.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap оғоз мешавад</value>

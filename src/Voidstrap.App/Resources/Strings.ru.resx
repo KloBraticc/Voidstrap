@@ -3361,11 +3361,11 @@
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Рябь на воде рельефа</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Предпросмотр воды</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Запустите Roblox один раз, чтобы увидеть здесь предпросмотр</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Это именно та текстура ряби, которую загружает Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Выберите GIF или до 25 изображений. Светлые участки станут гребнями ряби</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Кадры анимации воды</value>
@@ -10303,8 +10303,8 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Выберите папку проекта Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Выберите изображения анимации воды</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox пока использует собственные текстуры, потому что Fast Flags отключены или применяются только к Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Запуск Voidstrap</value>

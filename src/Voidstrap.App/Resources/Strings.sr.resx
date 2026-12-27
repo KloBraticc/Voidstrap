@@ -3142,11 +3142,11 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Мрешкање воде на терену</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Преглед воде</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Покрените Roblox једном да бисте овде видели преглед</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ово је тачна текстура таласања Roblox оптерећења</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Изаберите GIF или до 25 слика. Светла подручја постају врхови таласа</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Слике водене анимације</value>
@@ -9999,8 +9999,8 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Изаберите фасциклу Rojo пројекта</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Изаберите слике анимације воде</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox засад задржава сопствене текстуре, јер су Fast Flags искључени или важе само за Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Покреће се Voidstrap</value>

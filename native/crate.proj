@@ -1,0 +1,16 @@
+<Project DefaultTargets="Build">
+	<PropertyGroup>
+		<CrateDirectory>$(MSBuildThisFileDirectory)$(Crate)/</CrateDirectory>
+		<CrateLibrary>$(CrateTargetDirectory)/x86_64-pc-windows-msvc/release/$(Crate).dll</CrateLibrary>
+		<CrateCargo Condition="Exists('$(USERPROFILE)/.cargo/bin/cargo.exe')">$(USERPROFILE)/.cargo/bin/cargo.exe</CrateCargo>
+		<CrateCargo Condition="'$(CrateCargo)' == ''">cargo</CrateCargo>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<CrateSources Include="$(CrateDirectory)src/**/*" />
+	</ItemGroup>
+
+	<Target Name="Build" Condition="Exists('$(CrateDirectory)Cargo.toml')" Inputs="$(MSBuildThisFileDirectory).cargo/config.toml;$(CrateDirectory)Cargo.toml;$(CrateDirectory)Cargo.lock;@(CrateSources)" Outputs="$(CrateLibrary)">
+		<Exec Command="&quot;$(CrateCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(CrateTargetDirectory)&quot;" WorkingDirectory="$(CrateDirectory)" IgnoreExitCode="$(CrateOptional)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
+	</Target>
+</Project>

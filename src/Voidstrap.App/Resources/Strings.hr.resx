@@ -3361,11 +3361,11 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Mreškanje na vodi terena</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Pregled vode</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Pokrenite Roblox jednom kako biste ovdje vidjeli pregled</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ovo je točno tekstura mreškanja koju Roblox učitava</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Odaberite GIF ili do 25 slika. Svijetla područja postaju vrhovi mreškanja</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Slike animacije vode</value>
@@ -10303,8 +10303,8 @@ Omogućiti RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Odaberi mapu Rojo projekta</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Odaberi slike animacije vode</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox zasad zadržava vlastite teksture jer su Fast Flags isključeni ili se primjenjuju samo na Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Pokretanje Voidstrapa</value>

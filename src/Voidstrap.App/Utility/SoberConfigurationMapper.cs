@@ -5,7 +5,11 @@ namespace Voidstrap.Utility;
 
 internal static class SoberConfigurationMapper
 {
-    public static LinuxPlayerPreparationOptions CreatePlayerOptions(AppSettings settings, IReadOnlyDictionary<string, string>? preparedFiles = null)
+    public static LinuxPlayerPreparationOptions CreatePlayerOptions(
+        AppSettings settings,
+        IReadOnlyDictionary<string, string>? preparedFiles,
+        Func<CancellationToken, Task<IReadOnlyList<LinuxModSource>>> findTextureSwaps
+    )
     {
         ArgumentNullException.ThrowIfNull(settings);
         bool modsAllowed = settings.ModApplyTarget is Voidstrap.Enums.ModApplyTarget.Both or Voidstrap.Enums.ModApplyTarget.Player;
@@ -16,7 +20,8 @@ internal static class SoberConfigurationMapper
             modsAllowed,
             modsAllowed ? CollectManagedModSources(preparedFiles) : null,
             ModAutoFixer.IsIgnoredModFile,
-            CursorManager.GetPresetAssetHashes()
+            CursorManager.GetPresetAssetHashes(),
+            findTextureSwaps
         );
     }
 

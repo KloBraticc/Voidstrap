@@ -3142,11 +3142,11 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ama-ripples emanzini e-terrain</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Ukubuka kuqala kwamanzi</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Qala i-Roblox kanye ukuze ubone ukubuka kuqala lapha</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Lona yi-ripple texture imithwalo ye-Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Khetha i-GIF noma izithombe ezingafika kwezingu-25. Izindawo ezikhanyayo ziba yiziqongo zamagagasi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Izithombe ezinyakazayo zamanzi</value>
@@ -9994,8 +9994,8 @@ Vula i-RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Khetha ifolda yephrojekthi ye-Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Khetha izithombe zokunyakaza kwamanzi</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>I-Roblox igcina ukwakheka kwayo okwamanje, ngoba i-Fast Flags zivaliwe noma zisebenza ku-Roblox Studio kuphela.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Iqala i-Voidstrap</value>

@@ -394,6 +394,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["Releases"] = "Releases",
         ["ServerBrowserPage"] = "Server Browser",
         ["NvidiaFastFlagsPage"] = "NVIDIA FastFlags",
+        ["AdvancedFastFlagsPage"] = "Advanced FFlags",
         ["ModGeneratorPage"] = "Mod Generator",
         ["EmoteManagerPage"] = "Emote Manager",
         ["AdvancedMatchmakerPage"] = "Advanced Matchmaker",
@@ -2346,6 +2347,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (hostPage == typeof(BehaviourPage) && RootFrame.Content is BehaviourPage { IsLoaded: true } behaviourPage)
         {
             behaviourPage.OpenSubPage(entry.PageType);
+            return;
+        }
+        if (hostPage == typeof(FastFlagsPage) && RootFrame.Content is FastFlagsPage { IsLoaded: true } fastFlagsPage)
+        {
+            fastFlagsPage.OpenSubPage(entry.PageType);
             return;
         }
         SettingsSubPages.Pending = entry.PageType;

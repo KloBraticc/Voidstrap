@@ -3142,11 +3142,11 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Maqhubu a holim'a metsi</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Tlhahlobo ea metsi</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Qala Roblox hang e le 'ngoe ho bona ponelopele mona</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ena ke meroalo e hlakileng ea li-ripple Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Khetha GIF kapa litšoantšo tse ka bang 25. Libaka tse khanyang li fetoha litlhōrō tsa maqhubu</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Litšoantšo tsa metsi</value>
@@ -9992,8 +9992,8 @@ Bulela RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Khetha foldara ya projeke ya Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Khetha ditshwantsho tsa animation ya metsi</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox e boloka masela a eona hajoale, hobane Fast Flags li tingoe kapa li sebetsa ho Roblox Studio feela.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ho qala Voidstrap</value>

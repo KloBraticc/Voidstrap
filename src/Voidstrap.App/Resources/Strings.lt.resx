@@ -3394,11 +3394,11 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Raibuliai ant reljefo vandens</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Vandens peržiūra</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Paleiskite Roblox vieną kartą, kad čia matytumėte peržiūrą</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Tai lygiai ta raibulių tekstūra, kurią įkelia Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Pasirinkite GIF arba iki 25 vaizdų. Šviesios sritys tampa raibulių viršūnėmis</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Vandens animacijos vaizdai</value>
@@ -10303,8 +10303,8 @@ Pavyzdys:
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Pasirinkite Rojo projekto aplanką</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Pasirinkite vandens animacijos vaizdus</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox kol kas naudoja savo tekstūras, nes Fast Flags yra išjungti arba taikomi tik Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Paleidžiama Voidstrap</value>

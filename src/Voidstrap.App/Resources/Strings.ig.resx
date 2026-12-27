@@ -3142,11 +3142,11 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>The ripples na teren mmiri</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Nlele anya mmiri</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Malite Roblox otu ugboro ka ị hụ nlele anya ebe a</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Nke a bụ nnukwu udidi Roblox nke na-agba agba</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Họrọ GIF ma ọ bụ ihe ruru onyonyo 25. Ebe na-egbuke egbuke na-aghọ elu ebili mmiri</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Onyonyo animation mmiri</value>
@@ -9991,8 +9991,8 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Họrọ folda ọrụ Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Họrọ onyonyo mmegharị mmiri</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox na-edebe textures nke ya ugbu a, n'ihi na agbanyụrụ Fast Flags ma ọ bụ na ha metụtara naanị Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Na-amalite Voidstrap</value>

@@ -1463,8 +1463,8 @@ public partial class Bootstrapper
                 LinuxRuntimeConfiguration configuration = LinuxRuntimeConfiguration.CreateDefault(Paths.Mods, host.Processes);
                 OperationResult prepared = await configuration.PrepareAsync(
                     installation,
-                    Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, PreparedLinuxControllerTextures),
-                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop),
+                    Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, PreparedLinuxControllerTextures, FindLinuxTextureSwapsAsync),
+                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop, FindLinuxTextureSwapsAsync),
                     cancellationToken
                 );
                 if (!prepared.Succeeded)
@@ -1976,6 +1976,7 @@ public partial class Bootstrapper
             AutoclosePids = [.. _integrationAutoclosePids],
             JoiningFriend = ServerMatchmaker.StaysWithFriend(App.LaunchSettings.RobloxLaunchArgs),
             JoiningPrivateServer = LaunchInterceptor.IsPrivateServerJoin(App.LaunchSettings.RobloxLaunchArgs),
+            JoiningGame = LaunchInterceptor.IsGameJoin(App.LaunchSettings.RobloxLaunchArgs),
             ControllerFeedbackSupported = controllerFeedbackSupported,
         };
         string text = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(watcherData)));

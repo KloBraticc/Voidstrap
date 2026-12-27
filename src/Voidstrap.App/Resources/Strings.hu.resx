@@ -3364,11 +3364,11 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>A terepvíz fodrozódása</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Víz előnézete</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Indítsa el egyszer a Robloxot, hogy itt lássa az előnézetet</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ez pontosan az a hullámtextúra, amelyet a Roblox betölt</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Válasszon egy GIF-et vagy legfeljebb 25 képet. A világos részekből lesznek a fodrok csúcsai</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Vízanimáció képei</value>
@@ -10303,8 +10303,8 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo projektmappa kiválasztása</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Víz animációs képek kiválasztása</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>A Roblox egyelőre megtartja a saját textúráit, mert a Fast Flags ki van kapcsolva, vagy csak a Roblox Studióra vonatkozik.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap indítása</value>

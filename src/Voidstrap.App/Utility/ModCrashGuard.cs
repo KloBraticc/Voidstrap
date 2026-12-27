@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Voidstrap.Integrations.CommunityMods;
+using Voidstrap.Integrations.TextureSwaps;
 
 namespace Voidstrap.Utility;
 
@@ -12,6 +13,8 @@ internal sealed class ModCrashGuardState
     public bool HasLastGood { get; set; }
 
     public List<string> LastGoodModIds { get; set; } = [];
+
+    public string LastGoodTextures { get; set; } = string.Empty;
 
     public DateTime SessionStartedUtc { get; set; }
 
@@ -65,6 +68,7 @@ internal static class ModCrashGuard
             state.SessionSettled = true;
             state.HasLastGood = true;
             state.LastGoodModIds = [.. ManagedModStore.Load().Where(record => record.Enabled).Select(record => record.Id)];
+            state.LastGoodTextures = DescribeTextures();
             Save(state);
             App.Logger?.WriteLine(LogIdent, "Roblox settled with " + state.LastGoodModIds.Count + " managed mods enabled, remembering this set as working");
         }
@@ -121,6 +125,13 @@ internal static class ModCrashGuard
             }
 
             List<string> names = [];
+            // The textures from Advanced FFlags are a suspect too, as long as no mod with engine files is
+            if (state.HasLastGood && engine.Count == 0 && DescribeTextures() is { Length: > 0 } textures && textures != state.LastGoodTextures)
+            {
+                TextureSwaps.TurnOff(App.Settings.Prop);
+                App.Settings.Save();
+                names.Add(Strings.Ui_FastFlags_AdvancedFFlags);
+            }
             foreach (ManagedModRecord record in chosen)
             {
                 try
@@ -145,6 +156,9 @@ internal static class ModCrashGuard
             return names;
         }
     }
+
+    private static string DescribeTextures() =>
+        TextureSwaps.ApplyToPlayer(App.Settings.Prop) ? TextureSwaps.Describe(App.Settings.Prop) : string.Empty;
 
     public static bool HasEngineFiles(ManagedModRecord record)
     {

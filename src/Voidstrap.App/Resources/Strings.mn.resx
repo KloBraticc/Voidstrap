@@ -3142,11 +3142,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Газар дээрх усны долгион</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Усны урьдчилан харах</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Энд урьдчилан харахын тулд Roblox-ийг нэг удаа эхлүүлнэ үү</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Энэ нь яг Roblox-ийн ачаалалтай долгионы бүтэц юм</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF эсвэл 25 хүртэлх зураг сонгоно уу. Гэрэлтэй хэсгүүд долгионы орой болно</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Усны хөдөлгөөнт дүрс</value>
@@ -9999,8 +9999,8 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo төслийн хавтсыг сонгоно уу</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Усны хөдөлгөөний дүрсүүдийг сонгоно уу</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags унтраалттай эсвэл зөвхөн Roblox Studio-д үйлчилдэг тул Roblox одоохондоо өөрийн бүтцийг хэрэглэнэ.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap эхэлж байна</value>

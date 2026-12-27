@@ -605,6 +605,10 @@
 		</ItemGroup>
 	</Target>
 
+	<PropertyGroup>
+		<BrotliTranslatedStrings>true</BrotliTranslatedStrings>
+	</PropertyGroup>
+
 	<Import Project="..\Voidstrap.App\CompressedStrings.targets" />
 
 	<ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64' Or '$(RuntimeIdentifier)' == ''">

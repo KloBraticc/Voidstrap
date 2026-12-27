@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+#if CROSSPLAT
 using System.IO.Compression;
+#endif
 using System.Reflection;
 using System.Resources;
 using System.Text;
@@ -51,8 +53,8 @@ public sealed class CompressedResourceManager : ResourceManager
             if (!createIfNotExists)
                 return null;
 
-            string? values = ReadText(_baseName + "." + cultureName + ".resources.br");
-            ResourceSet? set = values == null ? null : BuildSet(_keys ??= (ReadText(_baseName + ".keys.br") ?? "").Split('\0'), values.Split('\0'));
+            string? values = ReadText(_baseName + "." + cultureName + ".strings");
+            ResourceSet? set = values == null ? null : BuildSet(_keys ??= (ReadText(_baseName + ".keys") ?? "").Split('\0'), values.Split('\0'));
             _sets[cultureName] = set;
             return set;
         }
@@ -63,8 +65,12 @@ public sealed class CompressedResourceManager : ResourceManager
         using Stream? stream = _assembly.GetManifestResourceStream(name);
         if (stream == null)
             return null;
+#if CROSSPLAT
         using BrotliStream brotli = new(stream, CompressionMode.Decompress);
         using StreamReader reader = new(brotli, Encoding.UTF8);
+#else
+        using StreamReader reader = new(stream, Encoding.UTF8);
+#endif
         return reader.ReadToEnd();
     }
 
