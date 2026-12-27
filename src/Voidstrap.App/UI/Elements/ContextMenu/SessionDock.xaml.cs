@@ -2101,6 +2101,10 @@ public partial class SessionDock : Window
             }
             else
             {
+                new WindowInteropHelper(_popout).EnsureHandle();
+                if (!wasVisible)
+                    StartPopoutSlide();
+                PlacePopout(opening: true);
                 _popout.Show();
             }
         }
@@ -2108,12 +2112,6 @@ public partial class SessionDock : Window
         {
             App.Logger.WriteLine("SessionDock", "The server popout could not be shown: " + ex.Message);
             return;
-        }
-        if (!PortableOverlay.Active)
-        {
-            if (!wasVisible)
-                StartPopoutSlide();
-            PlacePopout();
         }
         RaiseAboveDimmer(_popout);
         if (_popoutView == PopoutView.Profile)
@@ -2621,9 +2619,9 @@ public partial class SessionDock : Window
         OverlayDiagnostics.RegisterOverlayHandle(_popoutHandle);
     }
 
-    private void PlacePopout()
+    private void PlacePopout(bool opening = false)
     {
-        if (_popout is not { IsVisible: true } popout)
+        if (_popout is not { } popout || (!opening && !popout.IsVisible))
             return;
         if (PortableOverlay.Active)
         {
@@ -2668,8 +2666,8 @@ public partial class SessionDock : Window
             _popoutY = sideY;
             _popoutSlideHorizontal = true;
             _popoutSlideFrom = (int)Math.Round(PopoutSlideDistance * dpi.DpiScaleX) * (onLeft ? -1 : 1);
-            int sideLeft = _popoutSlide is { IsEnabled: true } ? _popoutX + SlideOffset() : _popoutX;
-            SetWindowPos(_popoutHandle, HwndTopmost, sideLeft, sideY, sideWidth, height, 0x0010 | 0x0040);
+            int sideLeft = _popoutSliding ? _popoutX + SlideOffset() : _popoutX;
+            SetWindowPos(_popoutHandle, HwndTopmost, sideLeft, sideY, sideWidth, height, 0x0010);
             return;
         }
         if (RobloxWindowTracker.Current is { Valid: true } gameRect)
@@ -2683,8 +2681,8 @@ public partial class SessionDock : Window
         _popoutY = targetY;
         _popoutSlideHorizontal = false;
         _popoutSlideFrom = topEdge ? -(int)Math.Round(PopoutSlideDistance * dpi.DpiScaleY) : (int)Math.Round(PopoutSlideDistance * dpi.DpiScaleY);
-        int y = _popoutSlide is { IsEnabled: true } ? targetY + SlideOffset() : targetY;
-        SetWindowPos(_popoutHandle, HwndTopmost, left, y, width, height, 0x0010 | 0x0040);
+        int y = _popoutSliding ? targetY + SlideOffset() : targetY;
+        SetWindowPos(_popoutHandle, HwndTopmost, left, y, width, height, 0x0010);
     }
 
     private bool PlacePortablePopout(Window popout)
@@ -2738,9 +2736,9 @@ public partial class SessionDock : Window
 
     private static readonly Voidstrap.UI.SpringEase PopoutSlideEase = new();
 
-    private DispatcherTimer? _popoutSlide;
+    private bool _popoutSliding;
 
-    private DateTime _popoutSlideStart;
+    private long _popoutSlideStart;
 
     private int _popoutX;
 
@@ -2752,38 +2750,43 @@ public partial class SessionDock : Window
 
     private int SlideOffset()
     {
-        double progress = Math.Clamp((DateTime.UtcNow - _popoutSlideStart).TotalMilliseconds / PopoutSlideDuration.TotalMilliseconds, 0, 1);
+        double progress = Math.Clamp(System.Diagnostics.Stopwatch.GetElapsedTime(_popoutSlideStart) / PopoutSlideDuration, 0, 1);
         return (int)Math.Round(_popoutSlideFrom * (1 - PopoutSlideEase.Ease(progress)));
     }
 
     private void StartPopoutSlide()
     {
-        if (_popoutHandle == IntPtr.Zero || PortableOverlay.Active || !Voidstrap.Utility.Platform.IsWindows)
+        if (_popoutHandle == IntPtr.Zero || DockReducedMotion || !Voidstrap.Utility.Platform.IsWindows)
             return;
-        if (_popoutSlide == null)
-        {
-            _popoutSlide = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(16) };
-            _popoutSlide.Tick += OnPopoutSlideTick;
-        }
-        _popoutSlideStart = DateTime.UtcNow;
-        _popoutSlide.Start();
-        OnPopoutSlideTick(null, EventArgs.Empty);
+        _popoutSlideStart = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (_popoutSliding)
+            return;
+        _popoutSliding = true;
+        CompositionTarget.Rendering += OnPopoutSlideFrame;
     }
 
-    private void OnPopoutSlideTick(object? sender, EventArgs e)
+    private void StopPopoutSlide()
+    {
+        if (!_popoutSliding)
+            return;
+        _popoutSliding = false;
+        CompositionTarget.Rendering -= OnPopoutSlideFrame;
+    }
+
+    private void OnPopoutSlideFrame(object? sender, EventArgs e)
     {
         if (_closed || !PopoutOpen || _popoutHandle == IntPtr.Zero)
         {
-            _popoutSlide?.Stop();
+            StopPopoutSlide();
             return;
         }
-        bool done = DateTime.UtcNow - _popoutSlideStart >= PopoutSlideDuration;
+        bool done = System.Diagnostics.Stopwatch.GetElapsedTime(_popoutSlideStart) >= PopoutSlideDuration;
         int offset = done ? 0 : SlideOffset();
         int x = _popoutSlideHorizontal ? _popoutX + offset : _popoutX;
         int y = _popoutSlideHorizontal ? _popoutY : _popoutY + offset;
         SetWindowPos(_popoutHandle, IntPtr.Zero, x, y, 0, 0, 0x0001 | 0x0004 | 0x0010);
         if (done)
-            _popoutSlide?.Stop();
+            StopPopoutSlide();
     }
 
     // Fills the popout: the game's main thumbnail as the banner and the friends who are in this server
@@ -2967,11 +2970,7 @@ public partial class SessionDock : Window
             _robuxTimer.Tick -= OnRobuxTimerTick;
             _robuxTimer = null;
         }
-        if (_popoutSlide != null)
-        {
-            _popoutSlide.Stop();
-            _popoutSlide.Tick -= OnPopoutSlideTick;
-        }
+        StopPopoutSlide();
         CloseMusicPlayer();
         ClipperService.StateChanged -= OnClipperStateChanged;
         RobloxWindowTracker.Changed -= OnTrackerChanged;
