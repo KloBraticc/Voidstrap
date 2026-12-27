@@ -427,6 +427,9 @@ namespace Voidstrap.Integrations.Overlays
 
         private static void OnLinuxWindowChanged() => QueuePublish(IntPtr.Zero, false);
 
+        internal static DispatcherPriority FollowPriority =>
+            Voidstrap.Utility.Platform.IsWindows ? DispatcherPriority.Render : DispatcherPriority.Background;
+
         private static void QueuePublish(IntPtr hwnd, bool destroyed)
         {
             if (!_started)
@@ -447,7 +450,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             try
             {
-                dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(FlushPublish));
+                dispatcher.BeginInvoke(FollowPriority, new Action(FlushPublish));
             }
             catch (InvalidOperationException)
             {
@@ -1045,7 +1048,7 @@ namespace Voidstrap.Integrations.Overlays
                     return;
                 try
                 {
-                    _window.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(FlushApply));
+                    _window.Dispatcher.BeginInvoke(RobloxWindowTracker.FollowPriority, new Action(FlushApply));
                 }
                 catch (InvalidOperationException)
                 {

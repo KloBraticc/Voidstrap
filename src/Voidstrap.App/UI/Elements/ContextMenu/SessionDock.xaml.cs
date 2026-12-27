@@ -1581,7 +1581,7 @@ public partial class SessionDock : Window
             );
             return;
         }
-        _dimmerFadeStarted = Environment.TickCount64;
+        _dimmerFadeStarted = System.Diagnostics.Stopwatch.GetTimestamp();
         if (!_dimmerFrameHooked)
         {
             CompositionTarget.Rendering += OnDimmerFrame;
@@ -1591,7 +1591,7 @@ public partial class SessionDock : Window
 
     private void OnDimmerFrame(object? sender, EventArgs e)
     {
-        double progress = Math.Clamp((Environment.TickCount64 - _dimmerFadeStarted) / DimmerFadeMs, 0, 1);
+        double progress = Math.Clamp(System.Diagnostics.Stopwatch.GetElapsedTime(_dimmerFadeStarted).TotalMilliseconds / DimmerFadeMs, 0, 1);
         double eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.Pow(-2 * progress + 2, 2) / 2;
         SetDimmerAlpha(_dimmerFrom + (_dimmerTarget - _dimmerFrom) * eased);
         if (progress < 1)
@@ -1624,22 +1624,7 @@ public partial class SessionDock : Window
             ParkDimmer();
     }
 
-    private void DimmerFade_Tick(object? sender, EventArgs e)
-    {
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            FinishLinuxDimmerFade(_linuxDimmerGeneration);
-            return;
-        }
-        double progress = Math.Clamp((Environment.TickCount64 - _dimmerFadeStarted) / DimmerFadeMs, 0, 1);
-        double eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.Pow(-2 * progress + 2, 2) / 2;
-        SetDimmerAlpha(_dimmerFrom + (_dimmerTarget - _dimmerFrom) * eased);
-        if (progress < 1)
-            return;
-        _dimmerFade?.Stop();
-        if (_dimmerTarget == 0)
-            ParkDimmer();
-    }
+    private void DimmerFade_Tick(object? sender, EventArgs e) => FinishLinuxDimmerFade(_linuxDimmerGeneration);
 
     private void SetDimmerAlpha(double opacity)
     {
