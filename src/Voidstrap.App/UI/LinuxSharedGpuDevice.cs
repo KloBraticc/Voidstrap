@@ -401,6 +401,7 @@ public static class LinuxSharedGpuDevice
 
 	private static System.Windows.Media.ProGPU.ProGpuWpfWindowHost CreateTunedHost(object window)
 	{
+		LinuxAnimationParity.ForgetDroppedFrame();
 		System.Windows.Media.ProGPU.ProGpuWpfWindowOptions options = ApplySurfaceOptions(
 			System.Windows.Media.ProGPU.WpfPortableWindowActivation.CreateHostOptions(window),
 			window

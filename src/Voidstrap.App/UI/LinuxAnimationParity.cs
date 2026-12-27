@@ -29,6 +29,10 @@ internal static class LinuxAnimationParity
         ("_stylusHotTracking", "StylusHotTracking")
     };
 
+    private static readonly Type? RenderContextType = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext");
+
+    private static readonly FieldInfo? PendingFrameField = RenderContextType?.GetField("_currentRenderOp", BindingFlags.NonPublic | BindingFlags.Instance);
+
     private static bool _applied;
 
     public static void Apply()
@@ -93,6 +97,30 @@ internal static class LinuxAnimationParity
         ApplyRenderTier();
     }
 
+    // The engine drops a frame that comes up while no window is open but keeps waiting for it. Nothing would move anymore in the
+    // windows that open after that, and they would stay invisible for seconds, so every new window starts over.
+    public static void ForgetDroppedFrame()
+    {
+        try
+        {
+            if (
+                CurrentRenderContext() is { } context
+                && PendingFrameField?.GetValue(context)
+                    is DispatcherOperation { Status: DispatcherOperationStatus.Completed or DispatcherOperationStatus.Aborted }
+            )
+                PendingFrameField.SetValue(context, null);
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine("LinuxAnimationParity::ForgetDroppedFrame", "The frame state could not be checked: " + ex.Message);
+        }
+    }
+
+    private static object? CurrentRenderContext() =>
+        RenderContextType?
+            .GetMethod("From", BindingFlags.NonPublic | BindingFlags.Static, null, [typeof(Dispatcher)], null)?
+            .Invoke(null, [Dispatcher.CurrentDispatcher]);
+
     private static bool DisableCrossWindowReplayDrain()
     {
         if (string.Equals(Environment.GetEnvironmentVariable("VOIDSTRAP_PRECISE_REPLAY"), "1", StringComparison.Ordinal))
@@ -112,11 +140,8 @@ internal static class LinuxAnimationParity
         if (Voidstrap.Utility.RenderAcceleration.RendersInSoftware)
             return RenderCapability.Tier >> 16;
 
-        Type? mediaContextType = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext");
-        object? mediaContext = mediaContextType?
-            .GetMethod("From", BindingFlags.NonPublic | BindingFlags.Static, null, [typeof(Dispatcher)], null)?
-            .Invoke(null, [Dispatcher.CurrentDispatcher]);
-        FieldInfo? tierField = mediaContextType?.GetField("_tier", BindingFlags.NonPublic | BindingFlags.Instance);
+        object? mediaContext = CurrentRenderContext();
+        FieldInfo? tierField = RenderContextType?.GetField("_tier", BindingFlags.NonPublic | BindingFlags.Instance);
         if (mediaContext is not null && tierField is not null && tierField.GetValue(mediaContext) is int current && current == 0)
             tierField.SetValue(mediaContext, Tier2Value);
 
