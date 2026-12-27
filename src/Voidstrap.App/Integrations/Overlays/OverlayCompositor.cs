@@ -196,9 +196,10 @@ namespace Voidstrap.Integrations.Overlays
                     if (!OverlayHub.HomepageBackgroundActive)
                         ReleaseHomepage();
 
-                    if (!OverlaySettings.AnyEnabled)
+                    if (!OverlayHub.CompositorWanted)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "All overlays turned off, closing the compositor");
+                        HideOutput();
+                        App.Logger.WriteLine(LOG_IDENT, "No overlay is needed right now, closing the compositor");
                         break;
                     }
 

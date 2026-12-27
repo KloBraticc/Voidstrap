@@ -1170,7 +1170,8 @@ public static class LaunchHandler
         Task<Voidstrap.Platform.ProcessExecution>? processCompletion = null,
         bool mocktail = false,
         bool resumed = false,
-        Task<int>? rosemaryExit = null
+        Task<int>? rosemaryExit = null,
+        string? logFile = null
     )
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost && !isPlayer)
@@ -1178,7 +1179,13 @@ public static class LaunchHandler
 
         try
         {
-            Voidstrap.Models.WatcherData watcherData = new() { ProcessId = processId, AutoclosePids = [] };
+            Voidstrap.Models.WatcherData watcherData = new()
+            {
+                ProcessId = processId,
+                LogFile = logFile,
+                AutoclosePids = [],
+                JoiningGame = !resumed && Voidstrap.Integrations.LaunchInterceptor.IsGameJoin(App.LaunchSettings.RobloxLaunchArgs),
+            };
 
             Watcher resident = new(watcherData);
             Voidstrap.Integrations.LinuxAutoFullscreen? autoFullscreen = null;
@@ -1287,6 +1294,7 @@ public static class LaunchHandler
                     new WatcherData
                     {
                         ProcessId = processId,
+                        LogFile = logFile,
                         AutoclosePids = [],
                         Mocktail = mocktail,
                         WaitForLinuxRuntime = waitForLinuxPlayerExit,
@@ -2142,11 +2150,25 @@ public static class LaunchHandler
             }
             DateTime launchRequestedUtc = DateTime.UtcNow;
             Voidstrap.Core.RuntimeLaunchCoordinator coordinator = new(host.PlayerRuntime, host.StudioRuntime);
-            Voidstrap.Platform.OperationResult<Voidstrap.Platform.LaunchSession> result = await coordinator.LaunchAsync(
-                runtimeKind,
-                launchTarget,
-                cancellation
-            );
+            using CancellationTokenSource launchFinished = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+            Task<string?> followedLog =
+                Voidstrap.Utility.Platform.UsesLinuxHost
+                && (sober || mocktail)
+                && Voidstrap.Integrations.Overlays.OverlaySettings.HomepageBackgroundEnabled
+                    ? Voidstrap.Integrations.ActivityWatcher.FollowLaunchAsync(
+                        Voidstrap.Integrations.LaunchInterceptor.IsGameJoin(launchTarget),
+                        launchFinished.Token
+                    )
+                    : Task.FromResult<string?>(null);
+            Voidstrap.Platform.OperationResult<Voidstrap.Platform.LaunchSession> result;
+            try
+            {
+                result = await coordinator.LaunchAsync(runtimeKind, launchTarget, cancellation);
+            }
+            finally
+            {
+                await launchFinished.CancelAsync();
+            }
             if (!result.Succeeded || result.Value == null)
             {
                 string failure = result.Failure?.Message ?? "The Roblox runtime did not accept the launch request.";
@@ -2165,7 +2187,8 @@ public static class LaunchHandler
                     runtimeKind == Voidstrap.Platform.RuntimeKind.Player,
                     sober || mocktail,
                     result.Value.ProcessCompletion,
-                    mocktail
+                    mocktail,
+                    logFile: await followedLog
                 )
             )
             {
@@ -2451,6 +2474,9 @@ public static class LaunchHandler
 
             if (flatpak)
                 await EnsureEffectLayersInstalledAsync(options, flatpakAppId);
+            // The window renderer draws the homepage background in that case
+            if (!forMocktail && options.WantsOverlay && !Voidstrap.Platform.Linux.LinuxEffectLayers.SoberAcceptsOverlay)
+                options = options with { OverlayLayerDirectory = null, HomepageShader = null };
 
             Voidstrap.Platform.OperationResult written = Voidstrap.Platform.Linux.LinuxEffectLayers.WriteConfiguration(options);
             if (!written.Succeeded)
@@ -2633,11 +2659,10 @@ public static class LaunchHandler
             return;
         }
 
-        if (
-            options.WantsShaders
-            && string.IsNullOrWhiteSpace(options.OverlayLayerDirectory)
-            && !Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId, flatpakAppId)
-        )
+        bool shaderLayerMissing = options.WantsOverlay
+            ? flatpakAppId is null && !Voidstrap.Platform.Linux.LinuxEffectLayers.SoberAcceptsOverlay
+            : !Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId, flatpakAppId);
+        if (options.WantsShaders && shaderLayerMissing)
         {
             await PromptInstallEffectLayerAsync(
                 host,
@@ -2905,7 +2930,14 @@ public static class LaunchHandler
             Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartedInThisProcess = session.Mocktail;
             Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartedInThisProcess = session.WaitForLinuxRuntime && !session.Mocktail;
             Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(session.HomepageShader);
-            return StartResidentWatcher(session.ProcessId, true, session.WaitForLinuxRuntime, mocktail: session.Mocktail, resumed: true);
+            return StartResidentWatcher(
+                session.ProcessId,
+                true,
+                session.WaitForLinuxRuntime,
+                mocktail: session.Mocktail,
+                resumed: true,
+                logFile: session.LogFile
+            );
         }
         catch (Exception ex)
         {

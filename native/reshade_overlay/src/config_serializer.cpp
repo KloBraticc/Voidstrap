@@ -100,6 +100,9 @@ namespace vkBasalt
 
     std::string ConfigSerializer::getBaseConfigDir()
     {
+        if (menuIsOff())
+            return "";
+
         const char* xdgConfig = std::getenv("XDG_CONFIG_HOME");
         if (xdgConfig && *xdgConfig)
             return std::string(xdgConfig) + "/voidstrap-reshade";

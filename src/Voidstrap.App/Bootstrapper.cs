@@ -1976,6 +1976,7 @@ public partial class Bootstrapper
             AutoclosePids = [.. _integrationAutoclosePids],
             JoiningFriend = ServerMatchmaker.StaysWithFriend(App.LaunchSettings.RobloxLaunchArgs),
             JoiningPrivateServer = LaunchInterceptor.IsPrivateServerJoin(App.LaunchSettings.RobloxLaunchArgs),
+            JoiningGame = LaunchInterceptor.IsGameJoin(App.LaunchSettings.RobloxLaunchArgs),
             ControllerFeedbackSupported = controllerFeedbackSupported,
         };
         string text = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(watcherData)));

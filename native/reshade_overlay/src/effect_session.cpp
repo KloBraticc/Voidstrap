@@ -8,6 +8,7 @@
 #include "config_serializer.hpp"
 #include "logger.hpp"
 #include "settings_manager.hpp"
+#include "util.hpp"
 
 namespace vkBasalt
 {
@@ -75,6 +76,18 @@ namespace vkBasalt
             return;
         currentConfig = std::move(config);
         catalog.reset();
+
+        const auto signal = currentConfig->getOption<std::string>("homeScreenSignal");
+        if (signal.empty())
+            homeScreen.reset();
+        else if (!homeScreen || homeScreen->filePath() != signal)
+            homeScreen = std::make_unique<HomeScreenSignal>(signal);
+    }
+
+    bool EffectSession::needsHomeScreen(const std::string& effect) const
+    {
+        const auto wanted = currentConfig->getOption<std::vector<std::string>>("homeScreenEffects");
+        return std::find(wanted.begin(), wanted.end(), effect) != wanted.end();
     }
 
     void EffectSession::readConfigAgain()
@@ -88,6 +101,7 @@ namespace vkBasalt
 
     void EffectSession::beginFrame(uint64_t renderer, bool effectsUseInput)
     {
+        onHomeScreen   = homeScreen && homeScreen->isHome();
         const auto now = Clock::now();
         if (leader != renderer && now - lastLeaderFrame < leaderTimeout)
             return;
@@ -98,9 +112,9 @@ namespace vkBasalt
         {
             if (input.wasPressed(settingsManager.getToggleKey()))
                 toggleEffects();
-            if (input.wasPressed(settingsManager.getReloadKey()))
+            if (!menuIsOff() && input.wasPressed(settingsManager.getReloadKey()))
                 recompile();
-            if (input.wasPressed(settingsManager.getOverlayKey()))
+            if (!menuIsOff() && input.wasPressed(settingsManager.getOverlayKey()))
                 setMenuVisible(!menuOpen);
         }
 

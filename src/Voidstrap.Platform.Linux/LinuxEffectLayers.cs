@@ -25,7 +25,8 @@ public sealed record LinuxEffectOptions(
 	string? ReShadeShaderPath = null,
 	string? ReShadeTexturePath = null,
 	bool DepthCapture = false,
-	string? OverlayLayerDirectory = null)
+	string? OverlayLayerDirectory = null,
+	bool ReShade = false)
 {
 	public bool WantsOverlay => !string.IsNullOrWhiteSpace(OverlayLayerDirectory);
 
@@ -57,11 +58,16 @@ public static class LinuxEffectLayers
 
 	public const string OverlaySoberWrapperName = "reshade-sober-launch.sh";
 
+	private const string OverlayMenuVariable = "VOIDSTRAP_RESHADE_MENU";
+
 	// Sober only loads Vulkan layers from trusted system paths and is killed in
 	// vkCreateInstance when a layer comes from the home directory. The Vulkan
 	// extension directory is a writable tmpfs inside its sandbox, so a launch
 	// script copies the layer there first.
 	public const string OverlaySoberLayerDirectory = "/usr/lib/extensions/vulkan/VoidstrapReShade";
+
+	// Without any Vulkan layer from Flatpak that directory is read-only.
+	public static bool SoberAcceptsOverlay => IsInstalled(ShaderLayerId) || IsInstalled(MangoHudLayerId) || IsInstalled(FrameGenLayerId);
 
 	private const string VulkanLayerExtension = "org.freedesktop.Platform.VulkanLayer";
 
@@ -109,6 +115,8 @@ public static class LinuxEffectLayers
 	public static string GradingShaderFile => Path.Combine(ConfigDirectory, "VoidstrapGrade.fx");
 
 	public static string HomepageShaderFile => Path.Combine(ConfigDirectory, "VoidstrapHomepage.fx");
+
+	public static string HomeScreenSignalFile => Path.Combine(ConfigDirectory, "home-screen");
 
 	public static string HomepageMediaFile(string sourcePath)
 	{
@@ -380,9 +388,11 @@ public static class LinuxEffectLayers
 			Directory.CreateDirectory(ConfigDirectory);
 			List<string> effects = [];
 
-			if (!string.IsNullOrWhiteSpace(options.HomepageShader))
+			// vkBasalt cannot be told when a game starts, so only Voidstrap's own layer gets the homepage background
+			bool homepage = options.WantsOverlay && !string.IsNullOrWhiteSpace(options.HomepageShader);
+			if (homepage)
 			{
-				ReplaceText(HomepageShaderFile, options.HomepageShader);
+				ReplaceText(HomepageShaderFile, options.HomepageShader!);
 				if (!string.IsNullOrWhiteSpace(options.HomepageMediaPath) && File.Exists(options.HomepageMediaPath))
 				{
 					foreach (string previous in Directory.EnumerateFiles(ConfigDirectory, "VoidstrapHomepageMedia.*"))
@@ -416,7 +426,7 @@ public static class LinuxEffectLayers
 				reshade.Add((key, effect));
 				effects.Add(key);
 			}
-			bool usesReShade = (reshade.Count > 0 || options.WantsOverlay) && !string.IsNullOrWhiteSpace(options.ReShadeShaderPath);
+			bool usesReShade = (reshade.Count > 0 || options.WantsOverlay && options.ReShade) && !string.IsNullOrWhiteSpace(options.ReShadeShaderPath);
 
 			StringBuilder builder = new();
 			builder.AppendLine("effects = " + (effects.Count == 0 ? "" : string.Join(":", effects)));
@@ -444,8 +454,12 @@ public static class LinuxEffectLayers
 			}
 			if (!string.IsNullOrWhiteSpace(options.GradingShader))
 				builder.AppendLine("voidstrapGrade = " + ConfigPath(GradingShaderFile));
-			if (!string.IsNullOrWhiteSpace(options.HomepageShader))
+			if (homepage)
+			{
 				builder.AppendLine("voidstrapHomepage = " + ConfigPath(HomepageShaderFile));
+				builder.AppendLine("homeScreenEffects = voidstrapHomepage");
+				builder.AppendLine("homeScreenSignal = " + ConfigPath(HomeScreenSignalFile));
+			}
 
 			ReplaceText(ConfigFile, builder.ToString());
 			return OperationResult.Success();
@@ -481,7 +495,7 @@ public static class LinuxEffectLayers
 
 	private static string? ReShadeRoot(LinuxEffectOptions options)
 	{
-		return string.IsNullOrWhiteSpace(options.ReShadeShaderPath) ? null : Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(options.ReShadeShaderPath));
+		return !options.ReShade || string.IsNullOrWhiteSpace(options.ReShadeShaderPath) ? null : Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(options.ReShadeShaderPath));
 	}
 
 	private static bool IsInside(string path, string directory)
@@ -518,9 +532,16 @@ public static class LinuxEffectLayers
 			arguments.Add("--filesystem=" + ConfigDirectory + ":ro");
 			if (!IsInside(overlay, ConfigDirectory))
 				arguments.Add("--filesystem=" + overlay + ":ro");
-			arguments.Add("--nosocket=wayland");
-			arguments.Add("--socket=x11");
-			arguments.Add("--env=SDL_VIDEODRIVER=x11");
+			if (options.ReShade)
+			{
+				arguments.Add("--nosocket=wayland");
+				arguments.Add("--socket=x11");
+				arguments.Add("--env=SDL_VIDEODRIVER=x11");
+			}
+			else
+			{
+				arguments.Add("--env=" + OverlayMenuVariable + "=0");
+			}
 			arguments.Add("--env=VK_LOADER_LAYERS_ENABLE=" + OverlayLayerName);
 			arguments.Add("--env=VKBASALT_CONFIG_FILE=" + ConfigFile);
 			string? reshadeRoot = ReShadeRoot(options);
@@ -564,7 +585,10 @@ public static class LinuxEffectLayers
 			environment["VK_ADD_LAYER_PATH"] = options.OverlayLayerDirectory!;
 			environment["VK_LOADER_LAYERS_ENABLE"] = OverlayLayerName;
 			environment["VKBASALT_CONFIG_FILE"] = ConfigFile;
-			environment["SDL_VIDEODRIVER"] = "x11";
+			if (options.ReShade)
+				environment["SDL_VIDEODRIVER"] = "x11";
+			else
+				environment[OverlayMenuVariable] = "0";
 			string? reshadeRoot = ReShadeRoot(options);
 			if (reshadeRoot is not null)
 				environment["VOIDSTRAP_RESHADE_DIR"] = reshadeRoot;

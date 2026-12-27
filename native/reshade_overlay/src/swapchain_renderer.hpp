@@ -64,6 +64,8 @@ namespace vkBasalt
         std::vector<Frame>             frames;
         std::shared_ptr<PictureBuffers> pictures;
         std::shared_ptr<DepthResolver> resolver;
+        std::shared_ptr<EffectChain>   homeChain;
+        std::shared_ptr<EffectChain>   gameChain;
         std::shared_ptr<EffectChain>   chain;
         std::vector<VkFramebuffer>     overlayFramebuffers;
         VkQueryPool                    timestamps         = VK_NULL_HANDLE;
@@ -83,6 +85,8 @@ namespace vkBasalt
         VkSemaphore renderFrame(DeviceQueue& queue, uint32_t imageIndex, const std::vector<VkSemaphore>& waitSemaphores);
         void updateChain();
         void useResult(ChainResult& result);
+        void dropChains();
+        void pickChain();
         void prepareFrames(const DeviceQueue& queue);
         void finishFrame(Frame& frame);
         void finishCompletedFrames();

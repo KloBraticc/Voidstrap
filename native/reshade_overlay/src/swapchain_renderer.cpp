@@ -49,7 +49,7 @@ namespace vkBasalt
         requestAt           = previous != nullptr && !sameSize ? started + resizeSettleTime : started;
         if (effectsAreAwaited())
             longestWait = awaitedEffectsLimit;
-        else if (sameSize && previous->chain)
+        else if (sameSize && previous->homeChain)
             longestWait = cachedEffectsLimit;
         updateChain();
     }
@@ -129,13 +129,18 @@ namespace vkBasalt
     void SwapchainRenderer::useResult(ChainResult& result)
     {
         std::vector<ActiveEffect> active;
+        std::vector<ActiveEffect> inGame;
         for (const auto& built : result.effects)
-            if (built.effect)
-                active.push_back({built.name, built.effect});
+        {
+            if (!built.effect)
+                continue;
+            active.push_back({built.name, built.effect});
+            if (!session.needsHomeScreen(built.name))
+                inGame.push_back(active.back());
+        }
         session.effects().merge(result);
 
-        chain.reset();
-        texturesPrepared = false;
+        dropChains();
         effectTimings.clear();
         if (active.empty())
         {
@@ -155,7 +160,31 @@ namespace vkBasalt
             resolver     = std::make_shared<DepthResolver>(pLogicalDevice, extent(), static_cast<uint32_t>(frames.size()));
             depthIsEmpty = false;
         }
-        chain = std::make_shared<EffectChain>(pLogicalDevice, window, pictures, resolver ? resolver->view() : VK_NULL_HANDLE, active);
+        const auto createChain = [&](const std::vector<ActiveEffect>& effects) {
+            return std::make_shared<EffectChain>(pLogicalDevice, window, pictures, resolver ? resolver->view() : VK_NULL_HANDLE, effects);
+        };
+        homeChain = createChain(active);
+        if (inGame.size() == active.size())
+            gameChain = homeChain;
+        else if (!inGame.empty())
+            gameChain = createChain(inGame);
+    }
+
+    void SwapchainRenderer::dropChains()
+    {
+        homeChain.reset();
+        gameChain.reset();
+        chain.reset();
+        texturesPrepared = false;
+    }
+
+    void SwapchainRenderer::pickChain()
+    {
+        const auto& wanted = session.homeScreenVisible() ? homeChain : gameChain;
+        if (chain == wanted)
+            return;
+        chain            = wanted;
+        texturesPrepared = false;
     }
 
     void SwapchainRenderer::prepareFrames(const DeviceQueue& queue)
@@ -325,7 +354,7 @@ namespace vkBasalt
         {
             Logger::err(std::string("effects are off until something changes: ") + e.what());
         }
-        chain.reset();
+        dropChains();
         session.setMenuVisible(false);
         return VK_NULL_HANDLE;
     }
@@ -336,6 +365,7 @@ namespace vkBasalt
             return VK_NULL_HANDLE;
         session.beginFrame(id, chain && chain->usesInput());
         updateChain();
+        pickChain();
         if (chain)
             chain->advance(std::chrono::duration<double, std::milli>(Clock::now() - lastFrame).count());
 
