@@ -43,6 +43,10 @@ internal static partial class LinuxStartup
 
     private const string NvidiaDriverVersionPath = "/proc/driver/nvidia/version";
 
+    // The NVIDIA driver profiles shaders in the background on every graphics device. On some new devices, as after the PC slept,
+    // that job never finishes, and each window that opens, closes or changes its size then stands still for 22 seconds.
+    private const string NvidiaShaderProfilingKey = "__GL_0xc0def0";
+
     private const string SoftwareStage = "software";
 
     private const string ApplicationName = "Voidstrap";
@@ -813,6 +817,10 @@ internal static partial class LinuxStartup
             SetIfMissing("AMD_DEBUG", "nodcc");
             SetIfMissing("RADV_DEBUG", "nodcc");
             SetIfMissing("INTEL_DEBUG", "noccs");
+        }
+        if (backend != "Software" && HasNvidiaDriver())
+        {
+            SetIfMissing(NvidiaShaderProfilingKey, "0");
         }
         if (libraryPath.Length == 0)
         {
