@@ -425,6 +425,7 @@ public static class LinuxSharedGpuDevice
 		if (Voidstrap.Utility.Platform.UsesLinuxHost)
 		{
 			LinuxWindowReveal.Prepare(window, host);
+			LinuxModalWindows.Prepare(window, host);
 			if (window is System.Windows.Window wpf)
 				LinuxLauncherTile.ApplyLimitsBeforeShow(wpf, host);
 		}

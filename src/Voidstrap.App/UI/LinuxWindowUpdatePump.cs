@@ -111,6 +111,25 @@ internal static class LinuxWindowUpdatePump
 		return NativeLoopRunningField is null || NativeLoopRunningField.GetValue(host) is true;
 	}
 
+	private static bool DrivesItself(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		return RunsNativeLoop(host) && !LinuxModalWindows.IsWaiting(host);
+	}
+
+	internal static void RefreshAll()
+	{
+		Pump[] snapshot;
+		lock (ActiveSync)
+			snapshot = [.. ActivePumps];
+		foreach (Pump pump in snapshot)
+			pump.Refresh();
+	}
+
+	// A dialog that opens while a window updates runs its own loop inside that update, the other windows must not wait for it
+	internal static bool LeaveUpdate() => Pump.SetUpdating(false);
+
+	internal static void ReturnToUpdate(bool updating) => Pump.SetUpdating(updating);
+
 	private sealed class Pump
 	{
 		private readonly Window _window;
@@ -179,6 +198,23 @@ internal static class LinuxWindowUpdatePump
 
 		private static bool IsShuttingDown => Volatile.Read(ref _shuttingDown) != 0;
 
+		internal static bool SetUpdating(bool updating)
+		{
+			bool before = _updating;
+			_updating = updating;
+			return before;
+		}
+
+		internal void Refresh()
+		{
+			if (_host is null || !_window.IsVisible)
+				return;
+			if (DrivesItself(_host))
+				Unsubscribe();
+			else
+				Subscribe();
+		}
+
 		private void Subscribe()
 		{
 			if (IsShuttingDown || _stopped || !_window.IsVisible || _window.Dispatcher.HasShutdownStarted || _window.Dispatcher.HasShutdownFinished)
@@ -212,13 +248,13 @@ internal static class LinuxWindowUpdatePump
 
 				for (int index = _owners.Count - 1; index >= 0; index--)
 				{
-					if (RunsNativeLoop(_owners[index]))
+					if (DrivesItself(_owners[index]))
 						continue;
 					RemoveUpdateTick.Invoke(_owners[index], [_ownerTick]);
 					_owners.RemoveAt(index);
 				}
 
-				if (NativeLoopRunningField is not null && RunsNativeLoop(_host))
+				if (NativeLoopRunningField is not null && DrivesItself(_host))
 					return;
 
 				StartFallback();
@@ -234,7 +270,7 @@ internal static class LinuxWindowUpdatePump
 						|| owner is null
 						|| ReferenceEquals(owner, _host)
 						|| _owners.Contains(owner)
-						|| !RunsNativeLoop(owner)
+						|| !DrivesItself(owner)
 					)
 						continue;
 
@@ -392,7 +428,7 @@ internal static class LinuxWindowUpdatePump
 		}
 
 		private bool HasRecentOwnerTick() =>
-			_lastOwnerTick != 0 && Stopwatch.GetElapsedTime(_lastOwnerTick) < (IsIdlePanel ? IdlePanelInterval : ActiveInterval) && _owners.Exists(RunsNativeLoop);
+			_lastOwnerTick != 0 && Stopwatch.GetElapsedTime(_lastOwnerTick) < (IsIdlePanel ? IdlePanelInterval : ActiveInterval) && _owners.Exists(DrivesItself);
 
 		private void OnOwnerUpdateTick(object? sender, EventArgs e)
 		{
@@ -409,7 +445,7 @@ internal static class LinuxWindowUpdatePump
 				|| _stopped
 				|| _host is null
 				|| !_window.IsVisible
-				|| RunsNativeLoop(_host)
+				|| DrivesItself(_host)
 				|| _window.Dispatcher.HasShutdownStarted
 				|| _window.Dispatcher.HasShutdownFinished
 			)
@@ -467,7 +503,7 @@ internal static class LinuxWindowUpdatePump
 				|| _stopped
 				|| _host is null
 				|| !_window.IsVisible
-				|| RunsNativeLoop(_host)
+				|| DrivesItself(_host)
 				|| _window.Dispatcher.HasShutdownStarted
 				|| _window.Dispatcher.HasShutdownFinished
 				|| Application.Current is null
@@ -482,6 +518,7 @@ internal static class LinuxWindowUpdatePump
 				return;
 			}
 			bool ownsFrame = false;
+			bool waits = RunsNativeLoop(_host);
 			try
 			{
 				if (_host.SilkWindow is { } nativeWindow)
@@ -503,7 +540,7 @@ internal static class LinuxWindowUpdatePump
 			{
 				try
 				{
-					if (ownsFrame)
+					if (ownsFrame && !waits)
 					{
 						NativeLoopRunningField!.SetValue(_host, false);
 						DisposeDeferredNativeWindow?.Invoke(_host, null);

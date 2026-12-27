@@ -3322,6 +3322,24 @@ public static partial class LinuxWindowInterop
 		}
 	}
 
+	public static bool TrySetTransientFor(nint window, nint owner)
+	{
+		nint display = Display;
+		if (display == 0 || window == 0 || owner == 0)
+			return false;
+
+		try
+		{
+			_ = XSetTransientForHint(display, window, owner);
+			_ = XFlush(display);
+			return true;
+		}
+		catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+		{
+			return false;
+		}
+	}
+
 	public static bool TrySetDialogWindowType(nint window)
 	{
 		nint display = Display;
@@ -4637,6 +4655,9 @@ public static partial class LinuxWindowInterop
 
 	[LibraryImport("libX11.so.6")]
 	private static partial int XSendEvent(nint display, nint window, [MarshalAs(UnmanagedType.Bool)] bool propagate, nint eventMask, ref XClientMessage send_event);
+
+	[LibraryImport("libX11.so.6")]
+	private static partial int XSetTransientForHint(nint display, nint window, nint owner);
 
 	[LibraryImport("libX11.so.6")]
 	private static partial int XRaiseWindow(nint display, nint window);
