@@ -31,6 +31,9 @@ internal sealed class AvatarPump
 
     private static readonly TimeSpan StopCheck = TimeSpan.FromMilliseconds(200);
 
+    // Only Windows can show a frame without drawing the whole window again. Slow turning looks just as smooth at half the rate.
+    private readonly bool _everyFrame = Voidstrap.Utility.Platform.IsWindows;
+
     private readonly Dispatcher _dispatcher;
 
     private readonly DispatcherPriority _priority;
@@ -209,7 +212,7 @@ internal sealed class AvatarPump
             double now = AvatarClock.Now();
             if (_time <= 0.0)
                 _time = now;
-            double shortest = _held ? HeldInterval : _calm ? CalmInterval : SmoothInterval;
+            double shortest = _held ? HeldInterval : _calm || !_everyFrame && !_motion.Steered ? CalmInterval : SmoothInterval;
             double due = _time + Math.Max(_cadence, Steps(shortest, period)) * period;
             if (due < now)
                 due += Math.Ceiling((now - due) / period) * period;

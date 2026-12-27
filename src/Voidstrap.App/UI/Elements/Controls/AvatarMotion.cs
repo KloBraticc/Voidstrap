@@ -79,9 +79,17 @@ internal sealed class AvatarMotion
         get
         {
             lock (_gate)
-                return _autoRotate
-                    || _held
-                    || Math.Abs(_spin) > 0.05
+                return _autoRotate || Math.Abs(_spin) > 0.05 || Steered;
+        }
+    }
+
+    // Whether the view follows the user instead of turning slowly by itself
+    public bool Steered
+    {
+        get
+        {
+            lock (_gate)
+                return _held
                     || _fling != 0.0
                     || Math.Abs(_yawTarget - _yaw) > 0.02
                     || Math.Abs(_pitchTarget - _pitch) > 0.02

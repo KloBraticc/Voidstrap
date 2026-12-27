@@ -70,6 +70,8 @@ namespace Voidstrap.UI.Elements.Controls
 
         private Window? _window;
 
+        private ScrollViewer? _scroller;
+
         public AvatarPreviewControl()
         {
             InitializeComponent();
@@ -214,11 +216,18 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void UpdateActivity()
         {
-            bool shown = IsLoaded && IsVisible && _window is { WindowState: not System.Windows.WindowState.Minimized };
+            bool shown = IsLoaded && IsVisible && _window is { WindowState: not System.Windows.WindowState.Minimized } && IsInView();
             Stage.SetActive(shown, _window is { IsActive: false } || LinuxUiPerformance.ReducedMotion);
         }
 
+        private bool IsInView() =>
+            _scroller == null
+            || !_scroller.IsAncestorOf(this)
+            || TransformToAncestor(_scroller).TransformBounds(new Rect(RenderSize)).IntersectsWith(new Rect(_scroller.RenderSize));
+
         private void OnWindowChanged(object? sender, EventArgs e) => UpdateActivity();
+
+        private void OnScrolled(object sender, ScrollChangedEventArgs e) => UpdateActivity();
 
         private void OnRotateClick(object sender, RoutedEventArgs e)
         {
@@ -237,6 +246,10 @@ namespace Voidstrap.UI.Elements.Controls
                 _window.Activated += OnWindowChanged;
                 _window.Deactivated += OnWindowChanged;
             }
+            for (DependencyObject? parent = VisualTreeHelper.GetParent(this); parent != null && _scroller == null; parent = VisualTreeHelper.GetParent(parent))
+                _scroller = parent as ScrollViewer;
+            if (_scroller != null)
+                _scroller.ScrollChanged += OnScrolled;
             if (SnapshotView.Source == null)
                 ShowSnapshot();
             if (Scene != null)
@@ -257,6 +270,9 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void DetachWindow()
         {
+            if (_scroller != null)
+                _scroller.ScrollChanged -= OnScrolled;
+            _scroller = null;
             if (_window == null)
                 return;
             _window.StateChanged -= OnWindowChanged;

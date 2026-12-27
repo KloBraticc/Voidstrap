@@ -16,7 +16,14 @@ internal sealed class AvatarRenderer
 
     private const int MaxFragments = 3;
 
-    private const int ShadowSize = 512;
+    private const int LargePicture = 480;
+
+    private const int LargeShadow = 512;
+
+    private const int SmallShadow = 320;
+
+    // A thread for this many pixels, more of them for a small picture only get in each other's way
+    private const int PixelsPerWorker = 45000;
 
     private const int ContactSize = 64;
 
@@ -32,7 +39,10 @@ internal sealed class AvatarRenderer
 
     private const float BackdropRadius = 9f;
 
-    private static readonly int Workers = Math.Clamp(Environment.ProcessorCount / 2, 1, 6);
+    // Neighboring triangles that face almost the same way are shaded together where they share a pixel
+    private const float SameFacing = 0.92f;
+
+    private static readonly int MaxWorkers = Math.Clamp(Environment.ProcessorCount / 2, 1, 6);
 
     private static readonly Vector256<float> OffsetX = Vector256.Create(0.5625f, 0.4375f, 0.8125f, 0.3125f, 0.1875f, 0.0625f, 0.6875f, 0.9375f);
 
@@ -40,12 +50,11 @@ internal sealed class AvatarRenderer
 
     private static readonly Vector256<float> AlphaSteps = Vector256.Create(0.5f, 8.5f, 4.5f, 12.5f, 2.5f, 10.5f, 14.5f, 6.5f) * (255f / 16f);
 
-    private static readonly Vector2[] OcclusionTaps = Enumerable.Range(0, 12).Select(i =>
-    {
-        float angle = i * 2.39996f;
-        float reach = MathF.Sqrt((i + 0.5f) / 12f);
-        return new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * reach;
-    }).ToArray();
+    private const int OcclusionTaps = 16;
+
+    private static readonly float[] OcclusionX = Enumerable.Range(0, OcclusionTaps).Select(i => MathF.Cos(i * 2.39996f) * MathF.Sqrt((i + 0.5f) / OcclusionTaps)).ToArray();
+
+    private static readonly float[] OcclusionY = Enumerable.Range(0, OcclusionTaps).Select(i => MathF.Sin(i * 2.39996f) * MathF.Sqrt((i + 0.5f) / OcclusionTaps)).ToArray();
 
     private static readonly float[] Linear = Enumerable.Range(0, 257).Select(i => ToLinear(Math.Min(i, 255) / 255f)).ToArray();
 
@@ -81,13 +90,24 @@ internal sealed class AvatarRenderer
 
     private readonly Triangle[] _triangles;
 
+    // The middle of each triangle on its texture, and how far it reaches from there
+    private readonly Vector3[] _patches;
+
     private AvatarTexture?[]? _cutouts;
 
-    private readonly float[] _shadow = new float[ShadowSize * ShadowSize];
+    private float[] _shadow = [];
+
+    private int _shadowSize;
+
+    private int _workers = MaxWorkers;
 
     private readonly float[] _contact = new float[ContactSize * ContactSize];
 
     private readonly float[] _blur = new float[ContactSize * ContactSize];
+
+    private readonly Bands _bands = new();
+
+    private readonly Bands _shadowBands = new();
 
     private float[] _depth = [];
 
@@ -105,7 +125,7 @@ internal sealed class AvatarRenderer
         for (int i = 0; i < _pieces.Length; i++)
         {
             AvatarMesh mesh = scene.Pieces[i].Mesh;
-            _pieces[i] = new Piece(scene.Pieces[i], vertices);
+            _pieces[i] = new Piece(scene.Pieces[i], vertices, IsOneSided(scene.Pieces[i]));
             vertices += mesh.Positions.Length;
             indices += mesh.Indices.Length / 3 * 3;
         }
@@ -117,6 +137,7 @@ internal sealed class AvatarRenderer
         _indices = new int[indices];
         _owners = new int[indices / 3];
         _triangles = new Triangle[indices / 3];
+        _patches = new Vector3[indices / 3];
         int next = 0;
         for (int i = 0; i < _pieces.Length; i++)
         {
@@ -125,6 +146,9 @@ internal sealed class AvatarRenderer
             for (int k = 0; k + 2 < mesh.Indices.Length; k += 3)
             {
                 _owners[next / 3] = i;
+                (Vector2 a, Vector2 b, Vector2 c) = (mesh.Coords[mesh.Indices[k]], mesh.Coords[mesh.Indices[k + 1]], mesh.Coords[mesh.Indices[k + 2]]);
+                Vector2 middle = (a + b + c) / 3f;
+                _patches[next / 3] = new Vector3(middle, Math.Max(Vector2.Distance(a, middle), Math.Max(Vector2.Distance(b, middle), Vector2.Distance(c, middle))));
                 _indices[next++] = mesh.Indices[k] + _pieces[i].Start;
                 _indices[next++] = mesh.Indices[k + 1] + _pieces[i].Start;
                 _indices[next++] = mesh.Indices[k + 2] + _pieces[i].Start;
@@ -135,19 +159,32 @@ internal sealed class AvatarRenderer
     public void Render(int[] frame, int width, int height, AvatarCamera camera, double time, double elapsed, AvatarTexture? backdrop)
     {
         _cutouts ??= FindCutouts();
-        View view = View.Create(camera, width, height, _scene);
+        _workers = Math.Clamp((width * height + PixelsPerWorker - 1) / PixelsPerWorker, 1, MaxWorkers);
+        int shadowSize = Math.Max(width, height) > LargePicture ? LargeShadow : SmallShadow;
+        if (_shadowSize != shadowSize)
+        {
+            _shadowSize = shadowSize;
+            _shadow = new float[shadowSize * shadowSize];
+        }
+        View view = View.Create(camera, width, height, _scene, shadowSize);
         Dictionary<string, RobloxCFrame> pose = _scene.Rig == null ? new() : AvatarPose.Evaluate(_scene.Rig, time);
         Matrix4x4 Locate(string part, Matrix3D offset) => ToMatrix(pose.TryGetValue(part, out RobloxCFrame bone) ? offset * bone.ToMatrix3D() : offset);
         Run(_pieces.Length, i => Transform(_pieces[i], view, pose, Locate));
-        int chunk = Math.Max(256, _triangles.Length / (Workers * 4) + 1);
+        int chunk = Math.Max(256, _triangles.Length / (_workers * 4) + 1);
         Run((_triangles.Length + chunk - 1) / chunk, i => SetUp(i * chunk, Math.Min(_triangles.Length, (i + 1) * chunk), view));
-        int shadowRows = ShadowSize / (Workers * 2) + 1;
-        Run((ShadowSize + shadowRows - 1) / shadowRows + 1, i =>
+        int shadowRows = _shadowSize / (_workers * 2) + 1;
+        int shadowBands = (_shadowSize + shadowRows - 1) / shadowRows;
+        _shadowBands.Sort(_triangles.Length, shadowBands, t =>
+        {
+            ref readonly Triangle triangle = ref _triangles[t];
+            return (Math.Max(0, (int)triangle.ShadowTop) / shadowRows, Math.Min(_shadowSize - 1, (int)Math.Min(triangle.ShadowBottom, _shadowSize)) / shadowRows);
+        });
+        Run(shadowBands + 1, i =>
         {
             if (i == 0)
                 DrawContact(view);
             else
-                DrawShadow((i - 1) * shadowRows, Math.Min(ShadowSize, i * shadowRows), view);
+                DrawShadow(i - 1, (i - 1) * shadowRows, Math.Min(_shadowSize, i * shadowRows));
         });
         int pixels = width * height;
         if (_nearest.Length != pixels)
@@ -156,12 +193,32 @@ internal sealed class AvatarRenderer
             _depth = new float[pixels * Samples];
             _ids = new int[pixels * Samples];
         }
-        int rows = Math.Max(8, height / (Workers * 4) + 1);
+        // An even number of rows, since the shadow on the ground is worked out for two rows at a time
+        int rows = Math.Max(8, (height / (_workers * 4) + 2) & ~1);
         int bands = (height + rows - 1) / rows;
-        Run(bands, i => Rasterize(i * rows, Math.Min(height, (i + 1) * rows), width));
+        _bands.Sort(_triangles.Length, bands, t => (_triangles[t].MinY / rows, _triangles[t].MaxY < 0 ? -1 : _triangles[t].MaxY / rows));
+        Run(bands, i => Rasterize(i, i * rows, Math.Min(height, (i + 1) * rows), width));
         Run(bands, i => Shade(frame, i * rows, Math.Min(height, (i + 1) * rows), view, backdrop));
         if (_particles != null)
             DrawSprites(frame, _particles.Update((float)elapsed, Locate), view);
+    }
+
+    // Roblox draws only the front of a surface unless it is marked as double sided. Leaving out the backs saves half of the
+    // work, as long as the triangles and the normals agree on where the front is.
+    private static bool IsOneSided(AvatarPiece piece)
+    {
+        if (piece.DoubleSided)
+            return false;
+        AvatarMesh mesh = piece.Mesh;
+        int against = 0;
+        for (int i = 0; i + 2 < mesh.Indices.Length; i += 3)
+        {
+            (int a, int b, int c) = (mesh.Indices[i], mesh.Indices[i + 1], mesh.Indices[i + 2]);
+            Vector3 face = Vector3.Cross(mesh.Positions[b] - mesh.Positions[a], mesh.Positions[c] - mesh.Positions[a]);
+            if (Vector3.Dot(face, mesh.Normals[a] + mesh.Normals[b] + mesh.Normals[c]) < 0f)
+                against++;
+        }
+        return against <= mesh.Indices.Length / 3 / 100;
     }
 
     private AvatarTexture?[] FindCutouts()
@@ -176,15 +233,15 @@ internal sealed class AvatarRenderer
         return cutouts;
     }
 
-    private static void Run(int count, Action<int> work)
+    private void Run(int count, Action<int> work)
     {
-        if (Workers == 1 || count < 2)
+        if (_workers == 1 || count < 2)
         {
             for (int i = 0; i < count; i++)
                 work(i);
             return;
         }
-        Parallel.For(0, count, new ParallelOptions { MaxDegreeOfParallelism = Workers }, work);
+        Parallel.For(0, count, new ParallelOptions { MaxDegreeOfParallelism = _workers }, work);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
@@ -239,6 +296,8 @@ internal sealed class AvatarRenderer
             int ia = _indices[t * 3];
             int ib = _indices[t * 3 + 1];
             int ic = _indices[t * 3 + 2];
+            triangle.ShadowTop = Math.Min(_lit[ia].Y, Math.Min(_lit[ib].Y, _lit[ic].Y));
+            triangle.ShadowBottom = Math.Max(_lit[ia].Y, Math.Max(_lit[ib].Y, _lit[ic].Y));
             Vector3 a = _screen[ia];
             Vector3 b = _screen[ib];
             Vector3 c = _screen[ic];
@@ -253,6 +312,13 @@ internal sealed class AvatarRenderer
             float bottom = Math.Max(a.Y, Math.Max(b.Y, c.Y));
             if (high < 0f || bottom < 0f || low >= view.Width || top >= view.Height)
                 continue;
+            Vector3 corner = _world[ia];
+            Vector3 face = Vector3.Cross(_world[ib] - corner, _world[ic] - corner);
+            if (!_pieces[_owners[t]].OneSided && Vector3.Dot(face, _normals[ia] + _normals[ib] + _normals[ic]) < 0f)
+                face = -face;
+            triangle.Side = Vector3.Dot(face, view.Origin - corner) < 0f ? -1f : 1f;
+            if (triangle.Side < 0f && _pieces[_owners[t]].OneSided)
+                continue;
             float inverse = 1f / area;
             triangle.A0 = (b.Y - c.Y) * inverse;
             triangle.B0 = (c.X - b.X) * inverse;
@@ -264,11 +330,7 @@ internal sealed class AvatarRenderer
             triangle.MaxX = Math.Min(view.Width - 1, (int)high);
             triangle.MinY = Math.Max(0, (int)top);
             triangle.MaxY = Math.Min(view.Height - 1, (int)bottom);
-            Vector3 corner = _world[ia];
-            Vector3 face = Vector3.Cross(_world[ib] - corner, _world[ic] - corner);
-            if (Vector3.Dot(face, _normals[ia] + _normals[ib] + _normals[ic]) < 0f)
-                face = -face;
-            triangle.Side = Vector3.Dot(face, view.Origin - corner) < 0f ? -1f : 1f;
+            triangle.Facing = Vector3.Normalize(face) * triangle.Side;
             if (_pieces[_owners[t]].Source.Texture is AvatarTexture texture)
             {
                 Vector2 u = _coords[ib] - _coords[ia];
@@ -280,19 +342,12 @@ internal sealed class AvatarRenderer
     }
 
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-    private void DrawShadow(int from, int to, View view)
+    private void DrawShadow(int band, int from, int to)
     {
         AvatarTexture?[] cutouts = _cutouts!;
-        Array.Fill(_shadow, float.MinValue, from * ShadowSize, (to - from) * ShadowSize);
-        for (int t = 0; t < _owners.Length; t++)
-        {
-            ref readonly Vector3 a = ref _lit[_indices[t * 3]];
-            ref readonly Vector3 b = ref _lit[_indices[t * 3 + 1]];
-            ref readonly Vector3 c = ref _lit[_indices[t * 3 + 2]];
-            if ((a.Y < from && b.Y < from && c.Y < from) || (a.Y > to && b.Y > to && c.Y > to))
-                continue;
-            FillDepth(_shadow, ShadowSize, from, to, a, b, c, cutouts[t], t);
-        }
+        Array.Fill(_shadow, float.MinValue, from * _shadowSize, (to - from) * _shadowSize);
+        foreach (int t in _shadowBands[band])
+            FillDepth(_shadow, _shadowSize, from, to, _lit[_indices[t * 3]], _lit[_indices[t * 3 + 1]], _lit[_indices[t * 3 + 2]], cutouts[t], t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
@@ -371,18 +426,16 @@ internal sealed class AvatarRenderer
     }
 
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-    private void Rasterize(int from, int to, int width)
+    private void Rasterize(int band, int from, int to, int width)
     {
         Array.Clear(_depth, from * width * Samples, (to - from) * width * Samples);
         Array.Clear(_ids, from * width * Samples, (to - from) * width * Samples);
         AvatarTexture?[] cutouts = _cutouts!;
         ref float depths = ref MemoryMarshal.GetArrayDataReference(_depth);
         ref int ids = ref MemoryMarshal.GetArrayDataReference(_ids);
-        for (int t = 0; t < _triangles.Length; t++)
+        foreach (int t in _bands[band])
         {
             ref readonly Triangle triangle = ref _triangles[t];
-            if (triangle.MaxY < from || triangle.MinY >= to)
-                continue;
             float az = _screen[_indices[t * 3]].Z;
             float bz = _screen[_indices[t * 3 + 1]].Z;
             float cz = _screen[_indices[t * 3 + 2]].Z;
@@ -448,46 +501,67 @@ internal sealed class AvatarRenderer
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private void Shade(int[] frame, int from, int to, View view, AvatarTexture? backdrop)
     {
-        Span<int> seen = stackalloc int[Samples];
+        float[] ground = new float[view.Width / 2 + 1];
         for (int y = from; y < to; y++)
         for (int x = 0; x < view.Width; x++)
         {
+            if ((y & 1) == 0 && (x & 1) == 0)
+                ground[x / 2] = ShadeGround(x + 1f, y + 1f, view);
             int pixel = y * view.Width + x;
+            if (_nearest[pixel] <= 0f && backdrop == null && ground[x / 2] == 0f)
+            {
+                frame[pixel] = 0;
+                continue;
+            }
             Vector4 color = default;
             int open = Samples;
             if (_nearest[pixel] > 0f)
             {
                 ReadOnlySpan<int> ids = _ids.AsSpan(pixel * Samples, Samples);
                 int kinds = 0;
+                int done = 0;
+                int covered = 0;
                 float occlusion = -1f;
-                for (int s = 0; s < Samples && kinds < MaxFragments; s++)
+                for (int s = 0; s < Samples; s++)
                 {
                     int id = ids[s];
-                    if (id == 0 || seen[..kinds].Contains(id))
+                    if (id == 0)
                         continue;
-                    seen[kinds++] = id;
+                    covered++;
+                    if ((done >> s & 1) != 0 || kinds == MaxFragments)
+                        continue;
+                    kinds++;
                     float px = 0f;
                     float py = 0f;
                     int hits = 0;
                     for (int k = s; k < Samples; k++)
-                        if (ids[k] == id)
+                        if ((done >> k & 1) == 0 && (ids[k] == id || ids[k] != 0 && BelongTogether(ids[k] - 1, id - 1)))
                         {
                             px += OffsetX.GetElement(k);
                             py += OffsetY.GetElement(k);
                             hits++;
+                            done |= 1 << k;
                         }
                     color += new Vector4(ShadeSurface(id - 1, x + px / hits, y + py / hits, view, ref occlusion), 255f) * hits;
                     open -= hits;
                 }
-                int covered = Samples - ids.Count(0);
                 color *= covered / (float)(Samples - open);
                 open = Samples - covered;
             }
             if (open > 0)
-                color += ShadeSurroundings(x + 0.5f, y + 0.5f, view, backdrop) * open;
+                color += ShadeSurroundings(x + 0.5f, y + 0.5f, view, backdrop, ground[x / 2]) * open;
             color = Vector4.Min(color / Samples + new Vector4(0.5f), new Vector4(255f));
             frame[pixel] = (int)color.W << 24 | (int)color.X << 16 | (int)color.Y << 8 | (int)color.Z;
         }
+    }
+
+    private bool BelongTogether(int first, int second)
+    {
+        if (_owners[first] != _owners[second] || Vector3.Dot(_triangles[first].Facing, _triangles[second].Facing) < SameFacing)
+            return false;
+        Vector3 apart = _patches[first] - _patches[second];
+        float reach = _patches[first].Z + _patches[second].Z;
+        return apart.X * apart.X + apart.Y * apart.Y <= reach * reach;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
@@ -516,7 +590,7 @@ internal sealed class AvatarRenderer
         float facing = Vector3.Dot(normal, view.Light);
         float key = Math.Clamp((facing + 0.2f) / 1.2f, 0f, 1f);
         if (key > 0f)
-            key *= Lit(view.ToLight(world + normal * (view.ShadowTexel * 2.5f)), view.ShadowTexel * 1.5f, 2, 1);
+            key *= LitNearby(view.ToLight(world + normal * (view.ShadowTexel * 2.5f)), view.ShadowTexel * 1.5f);
         float up = normal.Y * 0.5f + 0.5f;
         float grazing = 1f - Math.Clamp(Vector3.Dot(normal, toEye), 0f, 1f);
         grazing *= grazing * grazing;
@@ -538,27 +612,56 @@ internal sealed class AvatarRenderer
         float distance = Vector3.Dot(relative, view.Forward);
         Vector3 position = new(Vector3.Dot(relative, view.Right), Vector3.Dot(relative, view.Up), distance);
         Vector3 facing = new(Vector3.Dot(normal, view.Right), Vector3.Dot(normal, view.Up), Vector3.Dot(normal, view.Forward));
-        float reach = OcclusionRadius * view.ScaleX / distance;
-        float sum = 0f;
-        foreach (Vector2 tap in OcclusionTaps)
+        Vector256<float> reach = Vector256.Create(OcclusionRadius * view.ScaleX / distance);
+        Vector256<float> width = Vector256.Create((float)view.Width);
+        Vector256<float> height = Vector256.Create((float)view.Height);
+        Vector256<float> sum = Vector256<float>.Zero;
+        Span<int> slots = stackalloc int[Vector256<int>.Count];
+        for (int first = 0; first < OcclusionTaps; first += Vector256<float>.Count)
         {
-            float sx = px + tap.X * reach;
-            float sy = py + tap.Y * reach;
-            if (sx < 0f || sy < 0f || sx >= view.Width || sy >= view.Height)
-                continue;
-            float inverse = _nearest[(int)sy * view.Width + (int)sx];
-            if (inverse <= 0f)
-                continue;
-            float z = 1f / inverse;
-            Vector3 other = new(((int)sx + 0.5f - view.Width * 0.5f) / view.ScaleX * z, (view.Height * 0.5f - (int)sy - 0.5f) / view.ScaleY * z, z);
-            other -= position;
-            float square = other.LengthSquared();
-            float weight = 1f - square / (OcclusionRadius * OcclusionRadius * 2f);
-            if (weight <= 0f)
-                continue;
-            sum += Math.Max(0f, Vector3.Dot(other, facing) / MathF.Sqrt(square + 1e-4f) - 0.12f) * weight;
+            Vector256<float> sx = Vector256.Create(px) + Vector256.Create(OcclusionX, first) * reach;
+            Vector256<float> sy = Vector256.Create(py) + Vector256.Create(OcclusionY, first) * reach;
+            Vector256<float> valid = Vector256.GreaterThanOrEqual(Vector256.Min(sx, sy), Vector256<float>.Zero) & Vector256.LessThan(sx, width) & Vector256.LessThan(sy, height);
+            Vector256<int> column = Vector256.ConvertToInt32(sx & valid);
+            Vector256<int> row = Vector256.ConvertToInt32(sy & valid);
+            (row * view.Width + column).CopyTo(slots);
+            Vector256<float> inverse = Vector256.Create(_nearest[slots[0]], _nearest[slots[1]], _nearest[slots[2]], _nearest[slots[3]], _nearest[slots[4]], _nearest[slots[5]], _nearest[slots[6]], _nearest[slots[7]]);
+            valid &= Vector256.GreaterThan(inverse, Vector256<float>.Zero);
+            Vector256<float> z = Vector256<float>.One / inverse;
+            Vector256<float> half = Vector256.Create(0.5f);
+            Vector256<float> ox = (Vector256.ConvertToSingle(column) + half - width * half) / Vector256.Create(view.ScaleX) * z - Vector256.Create(position.X);
+            Vector256<float> oy = (height * half - Vector256.ConvertToSingle(row) - half) / Vector256.Create(view.ScaleY) * z - Vector256.Create(position.Y);
+            Vector256<float> oz = z - Vector256.Create(position.Z);
+            Vector256<float> square = ox * ox + oy * oy + oz * oz;
+            Vector256<float> weight = Vector256<float>.One - square * (1f / (OcclusionRadius * OcclusionRadius * 2f));
+            Vector256<float> along = (ox * facing.X + oy * facing.Y + oz * facing.Z) / Vector256.Sqrt(square + Vector256.Create(1e-4f)) - Vector256.Create(0.12f);
+            valid &= Vector256.GreaterThan(Vector256.Min(weight, along), Vector256<float>.Zero);
+            sum += along * weight & valid;
         }
-        return Math.Clamp(1f - sum * (1.9f / OcclusionTaps.Length), 0.15f, 1f);
+        return Math.Clamp(1f - Vector256.Sum(sum) * (1.9f / OcclusionTaps), 0.15f, 1f);
+    }
+
+    // The same as Lit with a radius of 2 and a stride of 1, which every pixel of the avatar needs, four texels at a time
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    private float LitNearby(Vector3 position, float bias)
+    {
+        float fx = position.X - 0.5f;
+        float fy = position.Y - 0.5f;
+        int x0 = (int)MathF.Floor(fx) - 1;
+        int y0 = (int)MathF.Floor(fy) - 1;
+        if ((uint)x0 > _shadowSize - 4 || (uint)y0 > _shadowSize - 4)
+            return Lit(position, bias, 2, 1);
+        float tx = fx - x0 - 1f;
+        float ty = fy - y0 - 1f;
+        Vector128<float> depth = Vector128.Create(position.Z + bias);
+        Vector128<float> weights = Vector128.Create(1f - tx, 1f, 1f, tx);
+        nuint line = (nuint)_shadowSize;
+        ref float texel = ref _shadow[y0 * _shadowSize + x0];
+        Vector128<float> sum = Vector128.LessThanOrEqual(Vector128.LoadUnsafe(ref texel), depth) & Vector128.Create(1f - ty);
+        sum += Vector128.LessThanOrEqual(Vector128.LoadUnsafe(ref texel, line), depth) & Vector128<float>.One;
+        sum += Vector128.LessThanOrEqual(Vector128.LoadUnsafe(ref texel, line * 2), depth) & Vector128<float>.One;
+        sum += Vector128.LessThanOrEqual(Vector128.LoadUnsafe(ref texel, line * 3), depth) & Vector128.Create(ty);
+        return Vector128.Dot(sum, weights) / 9f;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
@@ -580,7 +683,7 @@ internal sealed class AvatarRenderer
             {
                 int x = (x0 + i) * stride;
                 float wx = i == -radius + 1 ? 1f - tx : i == radius ? tx : 1f;
-                if ((uint)x >= ShadowSize || (uint)y >= ShadowSize || _shadow[y * ShadowSize + x] <= depth)
+                if ((uint)x >= _shadowSize || (uint)y >= _shadowSize || _shadow[y * _shadowSize + x] <= depth)
                     sum += wx * wy;
             }
         }
@@ -588,22 +691,28 @@ internal sealed class AvatarRenderer
         return sum / (side * side);
     }
 
-    private Vector4 ShadeSurroundings(float px, float py, View view, AvatarTexture? backdrop)
+    private static Vector4 ShadeSurroundings(float px, float py, View view, AvatarTexture? backdrop, float dark)
     {
-        Vector3 ray = view.Forward + view.Right * ((px - view.Width * 0.5f) / view.ScaleX) + view.Up * ((view.Height * 0.5f - py) / view.ScaleY);
-        Vector4 color = backdrop == null ? default : SampleBackdrop(ray, view, backdrop);
+        Vector4 color = backdrop == null ? default : SampleBackdrop(view.Ray(px, py), view, backdrop);
+        return color * (1f - dark) + new Vector4(0f, 0f, 0f, 255f * dark);
+    }
+
+    // How dark the shadow of the avatar makes the ground there
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    private float ShadeGround(float px, float py, View view)
+    {
+        Vector3 ray = view.Ray(px, py);
         float drop = view.Ground - view.Origin.Y;
         if (drop >= 0f || ray.Y > -1e-4f)
-            return color;
+            return 0f;
         Vector3 point = view.Origin + ray * (drop / ray.Y);
         float away = new Vector2(point.X - view.Center.X, point.Z - view.Center.Z).Length() / view.GroundRadius;
         if (away >= 1f)
-            return color;
+            return 0f;
         float fade = 1f - away * away;
         float cast = 1f - Lit(view.ToLight(point), view.ShadowTexel * 2f, 3, 2);
         Vector3 spot = view.ToContact(point);
-        float dark = 1f - (1f - cast * 0.34f * fade * fade) * (1f - Contact(spot.X, spot.Y) * 0.62f * fade);
-        return new Vector4(color.X * (1f - dark), color.Y * (1f - dark), color.Z * (1f - dark), color.W * (1f - dark) + 255f * dark);
+        return 1f - (1f - cast * 0.34f * fade * fade) * (1f - Contact(spot.X, spot.Y) * 0.62f * fade);
     }
 
     private float Contact(float x, float y)
@@ -715,7 +824,7 @@ internal sealed class AvatarRenderer
     internal static Matrix4x4 ToMatrix(Matrix3D m) =>
         new((float)m.M11, (float)m.M12, (float)m.M13, 0f, (float)m.M21, (float)m.M22, (float)m.M23, 0f, (float)m.M31, (float)m.M32, (float)m.M33, 0f, (float)m.OffsetX, (float)m.OffsetY, (float)m.OffsetZ, 1f);
 
-    private readonly record struct Piece(AvatarPiece Source, int Start);
+    private readonly record struct Piece(AvatarPiece Source, int Start, bool OneSided);
 
     private readonly record struct Corner(float A, float B, float C);
 
@@ -729,10 +838,44 @@ internal sealed class AvatarRenderer
         public float C1;
         public float Lod;
         public float Side;
+        public float ShadowTop;
+        public float ShadowBottom;
+        public Vector3 Facing;
         public int MinX;
         public int MaxX;
         public int MinY;
         public int MaxY;
+    }
+
+    // Sorts the triangles into the horizontal bands of a picture they touch, so that no band has to go through all of them
+    private sealed class Bands
+    {
+        private int[] _ends = [];
+
+        private int[] _triangles = [];
+
+        public ReadOnlySpan<int> this[int band] => _triangles.AsSpan(_ends[band].._ends[band + 1]);
+
+        public void Sort(int triangles, int bands, Func<int, (int First, int Last)> touched)
+        {
+            _ends = new int[bands + 2];
+            for (int t = 0; t < triangles; t++)
+            {
+                (int first, int last) = touched(t);
+                for (int band = first; band <= last; band++)
+                    _ends[band + 2]++;
+            }
+            for (int band = 2; band < _ends.Length; band++)
+                _ends[band] += _ends[band - 1];
+            if (_triangles.Length < _ends[^1])
+                _triangles = new int[_ends[^1] * 5 / 4];
+            for (int t = 0; t < triangles; t++)
+            {
+                (int first, int last) = touched(t);
+                for (int band = first; band <= last; band++)
+                    _triangles[_ends[band + 1]++] = t;
+            }
+        }
     }
 
     private sealed class View
@@ -767,13 +910,15 @@ internal sealed class AvatarRenderer
 
         public required int Height { get; init; }
 
+        public required int ShadowSize { get; init; }
+
         public Vector3 Back => -Forward;
 
         public float GroundRadius => Radius * 1.6f;
 
         public float ShadowTexel => Radius * 2.2f / ShadowSize;
 
-        public static View Create(AvatarCamera camera, int width, int height, AvatarScene scene)
+        public static View Create(AvatarCamera camera, int width, int height, AvatarScene scene, int shadowSize)
         {
             Vector3 forward = Vector3.Normalize(camera.Look);
             Vector3 right = Vector3.Normalize(Vector3.Cross(forward, Vector3.UnitY));
@@ -799,6 +944,7 @@ internal sealed class AvatarRenderer
                 ScaleY = scale * width,
                 Width = width,
                 Height = height,
+                ShadowSize = shadowSize,
             };
         }
 
@@ -812,6 +958,8 @@ internal sealed class AvatarRenderer
             float inverse = 1f / z;
             return new Vector3(Width * 0.5f + Vector3.Dot(world, Right) * ScaleX * inverse, Height * 0.5f - Vector3.Dot(world, Up) * ScaleY * inverse, inverse);
         }
+
+        public Vector3 Ray(float px, float py) => Forward + Right * ((px - Width * 0.5f) / ScaleX) + Up * ((Height * 0.5f - py) / ScaleY);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Vector3 ToLight(Vector3 world)

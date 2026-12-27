@@ -17,6 +17,8 @@ public sealed class AvatarTexture
 
     private const int OpaqueMargin = 2;
 
+    private const long MaxPixels = 16L * 1024 * 1024;
+
     private readonly Level[] _levels;
 
     private AvatarTexture(Level[] levels, bool transparent)
@@ -52,8 +54,13 @@ public sealed class AvatarTexture
     {
         if (bytes == null || bytes.Length == 0)
             return null;
-        if (!Utility.Platform.IsWindows && Application.Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
-            return dispatcher.Invoke(() => Decode(bytes));
+        if (!Utility.Platform.IsWindows)
+        {
+            if (Utility.NativeImaging.TryDecodeBgra(bytes, 0, MaxPixels * 4, out int width, out int height, out byte[] pixels))
+                return (pixels, width, height);
+            if (Application.Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
+                return dispatcher.Invoke(() => Decode(bytes));
+        }
         try
         {
             return SafeImaging.FromBytes(bytes) is BitmapSource source ? Read(source) : null;
@@ -74,7 +81,7 @@ public sealed class AvatarTexture
         }
         int width = source.PixelWidth;
         int height = source.PixelHeight;
-        if (width <= 0 || height <= 0 || (long)width * height > 16L * 1024 * 1024)
+        if (width <= 0 || height <= 0 || (long)width * height > MaxPixels)
             return null;
         byte[] pixels = new byte[width * height * 4];
         source.CopyPixels(pixels, width * 4, 0);
