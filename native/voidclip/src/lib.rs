@@ -66,6 +66,7 @@ unsafe fn path<'a>(text: *const c_char) -> Result<&'a Path> {
     CStr::from_ptr(text).to_str().map(Path::new).map_err(|error| Error::new(Code::Internal, error))
 }
 
+#[cfg(windows)]
 unsafe fn optional_text(text: *const c_char) -> Result<Option<String>> {
     if text.is_null() {
         return Ok(None);
