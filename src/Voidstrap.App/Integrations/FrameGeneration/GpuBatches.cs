@@ -5,10 +5,12 @@ namespace Voidstrap.Integrations.FrameGeneration
     internal sealed class GpuBatches : IDisposable
     {
         private const int Slots = 8;
+        private const double LongestWaitMs = 100;
 
         private readonly ID3D11DeviceContext _context;
         private readonly ID3D11Query[] _queries = new ID3D11Query[Slots * 3];
         private readonly double[] _pairStarts = new double[Slots];
+        private readonly long[] _sentAt = new long[Slots];
 
         public GpuBatches(ID3D11Device device, ID3D11DeviceContext context)
         {
@@ -20,6 +22,8 @@ namespace Voidstrap.Integrations.FrameGeneration
         public long Sent { get; private set; }
 
         public long Finished { get; private set; }
+
+        public double WaitMs { get; set; }
 
         public void Begin()
         {
@@ -35,6 +39,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             _context.End(_queries[slot]);
             _context.Flush();
             _pairStarts[Sent % Slots] = pairStartMs;
+            _sentAt[Sent % Slots] = Stopwatch.GetTimestamp();
             Sent++;
         }
 
@@ -50,6 +55,8 @@ namespace Voidstrap.Integrations.FrameGeneration
                 || !_context.GetData(_queries[slot + 2], AsyncGetDataFlags.DoNotFlush, out ulong end)
             )
                 return false;
+            double waitMs = Stopwatch.GetElapsedTime(_sentAt[Finished % Slots]).TotalMilliseconds;
+            WaitMs += (Math.Min(waitMs, LongestWaitMs) - WaitMs) * 0.25;
             Finished++;
             if (!clock.Disjoint && end > start)
                 busyMs = (end - start) * 1000.0 / clock.Frequency;

@@ -556,6 +556,11 @@ namespace Voidstrap.Integrations.Overlays
 
         private void SetContent(OutputImage? image)
         {
+            if (_readoutImage != null && (_readoutImage == image || _readoutImage == _onScreen))
+            {
+                _dcompVisual!.SetOffsetX(image == _readoutImage ? HudX : 0);
+                _dcompVisual.SetOffsetY(image == _readoutImage ? HudY : 0);
+            }
             RetireOutput(_onScreen);
             _onScreen = image;
             _dcompVisual!.SetContent(image?.Chain);
@@ -1111,6 +1116,8 @@ namespace Voidstrap.Integrations.Overlays
                 {
                     fresh = true;
                     _captured++;
+                    if (measureOnly)
+                        _presented++;
                     _captureSrcMs = captured;
                     ObserveFrame(captured);
                 }
@@ -1338,9 +1345,9 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             }
 
-            bool idle = frameGen && !_aaAttached && !_mbAttached && !homepage && _readout == null;
+            bool idle = frameGen && !_aaAttached && !_mbAttached && !homepage && (_readout == null || _wgc != null);
             if (idle)
-                HideOutput();
+                ShowNative();
             bool fresh = CaptureFrame(idle);
             if (!fresh)
             {
@@ -1585,6 +1592,8 @@ namespace Voidstrap.Integrations.Overlays
                 _motionBlur.DisposeExternal();
                 ReleaseFrameGen();
                 SyncReadout(false);
+                _readoutImage?.Dispose();
+                _readoutImage = null;
                 ReleaseHomepage();
                 _wgc?.Dispose();
                 _duplication?.Dispose();

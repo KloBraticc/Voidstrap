@@ -24,6 +24,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private double _refreshTimeMs;
         private double _refreshCount;
         private double _switchSinceMs;
+        private double _pausedUntilMs;
 
         public int Count { get; private set; }
 
@@ -34,6 +35,8 @@ namespace Voidstrap.Integrations.FrameGeneration
         public double SlotMs { get; private set; }
 
         public bool Generating { get; private set; }
+
+        public int MostStep => Math.Max(1, (int)(IntervalMs * 0.87 / RefreshMs));
 
         public double NextSlotMs => SlotMs + RefreshMs + Math.Clamp(RefreshMs * 0.22, 0.4, 3);
 
@@ -53,6 +56,14 @@ namespace Voidstrap.Integrations.FrameGeneration
             Count = 0;
             _delayMs = 0;
             _shownMs = 0;
+        }
+
+        public void Pause(double untilMs)
+        {
+            _pausedUntilMs = untilMs;
+            _switchSinceMs = 0;
+            Generating = false;
+            DropFrames();
         }
 
         public bool TryBeginSlot(double nowMs)
@@ -111,7 +122,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             double share = _intervalCount >= 8 ? RefreshMs / IntervalMs : 1;
             bool wanted = Generating
                 ? share < 0.95 && IntervalMs < LongestIntervalMs * 1.2
-                : share < 0.87 && IntervalMs < LongestIntervalMs;
+                : share < 0.87 && IntervalMs < LongestIntervalMs && nowMs >= _pausedUntilMs;
             if (wanted == Generating)
             {
                 _switchSinceMs = 0;
@@ -126,14 +137,16 @@ namespace Voidstrap.Integrations.FrameGeneration
             return true;
         }
 
-        public bool TryPlan(out double slotMs, out double position)
+        public bool TryPlan(int step, double leadMs, out double slotMs, out double position)
         {
-            double ahead = Math.Max(0, Math.Round((_plannedMs - SlotMs) / RefreshMs)) + 1;
-            slotMs = SlotMs + ahead * RefreshMs;
+            slotMs = 0;
             position = 0;
             if (Count < 2)
                 return false;
             double newest = _frames[Count - 1];
+            double ahead = Math.Max(1, Math.Round((_plannedMs - SlotMs) / RefreshMs) + step);
+            double last = Math.Floor((newest + _delayMs - SlotMs) / RefreshMs);
+            slotMs = SlotMs + Math.Max(ahead, Math.Min(Math.Ceiling(leadMs / RefreshMs), last)) * RefreshMs;
             double delay = NextDelay(Math.Clamp(slotMs - _plannedMs, 0, 100));
             double target = Math.Max(slotMs - delay, _shownMs);
             if (target > newest + RefreshMs * 0.1)

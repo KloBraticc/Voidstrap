@@ -1,5 +1,7 @@
 using Voidstrap.Integrations.FrameGeneration;
 using Vortice.Direct3D11;
+using Vortice.DXGI;
+using Vortice.Mathematics;
 
 namespace Voidstrap.Integrations.Overlays
 {
@@ -11,11 +13,13 @@ namespace Voidstrap.Integrations.Overlays
         private const int OutputPixels = 34_000_000;
         private const double GpuWindowMs = 3000;
         private const double HighestGpuShare = 0.15;
+        private const double CostlyGpuShare = 0.25;
         private const double UselessGpuShare = 0.5;
         private static readonly int[] WorkSizes = [129600, 57600, 32400];
         private static int _workSize;
 
         private readonly FrameTimeline _timeline = new();
+        private readonly GenerationLoad _load = new();
         private readonly RenderImage?[] _history = new RenderImage?[FrameTimeline.Capacity + 1];
         private readonly WaitHandle[] _slotSignals = new WaitHandle[3];
         private FrameInterpolator? _interpolator;
@@ -39,6 +43,7 @@ namespace Voidstrap.Integrations.Overlays
         private int _outputs;
 
         private OverlayHud? _readout;
+        private OutputImage? _readoutImage;
         private bool _readoutFailed;
         private double _readoutMs;
         private long _readoutCaptured;
@@ -64,6 +69,7 @@ namespace Voidstrap.Integrations.Overlays
                 _gpuTime = new ProcessGpuTime(_device!);
                 _interpolator = new FrameInterpolator(_device!, _context!);
                 ResizeFrameGen();
+                WarmUp();
                 App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage attached, it starts once Roblox runs below the display rate");
             }
             catch (Exception ex)
@@ -80,6 +86,21 @@ namespace Voidstrap.Integrations.Overlays
             _frameGenFailed = true;
             ReleaseFrameGen();
             App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off for this session, the overlay keeps running without it");
+        }
+
+        private void WarmUp()
+        {
+            RenderImage before = _history[0] = CreateImage(), after = _history[1] = CreateImage();
+            _context!.ClearRenderTargetView(before.Target, new Color4(0, 0, 0, 1));
+            _context.ClearRenderTargetView(after.Target, new Color4(1, 1, 1, 1));
+            OutputImage image = TakeOutput();
+            _batches!.Begin();
+            _interpolator!.Push(null, before.Read);
+            _interpolator.Push(before.Read, after.Read);
+            _interpolator.Render(before.Read, after.Read, 0.5f, image.Target);
+            image.Chain.Present(0, PresentFlags.None);
+            _batches.End(double.NaN);
+            _free.Push(image);
         }
 
         private void ReleaseFrameGen()
@@ -107,7 +128,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void RetireOutput(OutputImage? image)
         {
-            if (image == null || image == _output)
+            if (image == null || image == _output || image == _readoutImage)
                 return;
             if (_retired != null)
                 _free.Push(_retired);
@@ -124,7 +145,7 @@ namespace Voidstrap.Integrations.Overlays
             _historyCount = 0;
             _analyzed = 0;
             _lastReal = null;
-            if (_onScreen != _output)
+            if (_onScreen != _output && _onScreen != _readoutImage)
             {
                 _onScreen?.Dispose();
                 _onScreen = null;
@@ -157,7 +178,11 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             _timeline.DropFrames();
             if (_timeline.Generating)
+            {
                 SetQueuedFrames(QueuedFrames);
+                _load.Start(QpcMs);
+                _batches!.WaitMs = 0;
+            }
             else
                 ReleaseImages();
             App.Logger.WriteLine(
@@ -166,6 +191,19 @@ namespace Voidstrap.Integrations.Overlays
                     ? $"Generating frames, Roblox runs at {1000 / _timeline.IntervalMs:0} fps on a {_refreshHz:0}Hz display"
                     : $"Frame Generation is idle, Roblox runs at {1000 / _timeline.IntervalMs:0} fps on a {_refreshHz:0}Hz display"
             );
+        }
+
+        private void PauseFrameGen(string reason)
+        {
+            double pauseMs = _load.Pause(QpcMs);
+            _timeline.Pause(QpcMs + pauseMs);
+            while (_ready.TryDequeue(out OutputImage? image))
+                _free.Push(image);
+            _historyCount = 0;
+            _analyzed = 0;
+            _lastReal = null;
+            SetQueuedFrames(2);
+            App.Logger.WriteLine(LOG_IDENT, $"Frame Generation paused for {pauseMs / 1000:0} s, {reason}, Roblox shows its own frames");
         }
 
         private void Generate(CancellationToken token)
@@ -178,10 +216,15 @@ namespace Voidstrap.Integrations.Overlays
                 if (_timeline.TryBeginSlot(QpcMs))
                     ShowSlot();
                 if (CaptureHistory())
+                {
                     ClearCaptureStall();
+                    ShowRealFrame();
+                }
                 else if (HandleCaptureStall())
                     return;
                 UpdateMode();
+                if (_timeline.Generating && !_load.KeepsUp(QpcMs, _timeline.IntervalMs))
+                    PauseFrameGen("the graphics card is too busy");
                 if (_timeline.Generating)
                     RenderAhead();
             }
@@ -214,6 +257,9 @@ namespace Voidstrap.Integrations.Overlays
                     return fresh;
                 fresh = true;
                 _captured++;
+                if (!_load.Proven && _onScreen != _output)
+                    _presented++;
+                _load.FrameCaptured();
                 _captureSrcMs = captured;
                 if (effects)
                     ApplyEffects(_raw!.Read, next.Target);
@@ -224,6 +270,14 @@ namespace Voidstrap.Integrations.Overlays
                 while (_historyCount > _timeline.Count)
                     DropOldestImage();
             }
+        }
+
+        private void ShowRealFrame()
+        {
+            if (_load.Proven || _onScreen != _output)
+                return;
+            DrawBlit(_psPass!, _output!.Target, _history[_historyCount - 1]!.Read);
+            Present();
         }
 
         private void DropOldestImage()
@@ -255,8 +309,15 @@ namespace Voidstrap.Integrations.Overlays
                 }
                 next = _ready.Dequeue();
             }
+            _load.Adapt(QpcMs, _batches!.WaitMs, _timeline.IntervalMs, _timeline.MostStep);
             if (next == null)
                 return;
+            _load.ImageReady(QpcMs);
+            if (!_load.Proven)
+            {
+                _free.Push(next);
+                return;
+            }
             ShowOutput(next);
             _presented++;
         }
@@ -268,7 +329,11 @@ namespace Voidstrap.Integrations.Overlays
             bool started = false;
             double pairStartMs = double.NaN;
             int most = Math.Clamp(OutputPixels / (_width * _height), FewestOutputs, MostOutputs);
-            while ((_free.Count > 0 || _outputs < most) && _timeline.TryPlan(out double slotMs, out double position))
+            int step = Math.Min(_load.Step, _timeline.MostStep);
+            while (
+                (_free.Count > 0 || _outputs < most)
+                && _timeline.TryPlan(step, _batches.WaitMs, out double slotMs, out double position)
+            )
             {
                 while (_historyCount > _timeline.Count)
                     DropOldestImage();
@@ -292,7 +357,8 @@ namespace Voidstrap.Integrations.Overlays
                 else
                 {
                     _interpolator!.Render(_history[0]!.Read, _history[1]!.Read, (float)position, image.Target);
-                    _generated++;
+                    if (_load.Proven)
+                        _generated++;
                 }
                 _lastReal = real;
                 _redraw = false;
@@ -356,8 +422,8 @@ namespace Voidstrap.Integrations.Overlays
             _gpuOverloads = 0;
             if (_workSize == WorkSizes.Length - 1)
             {
-                if (_gpuShare > UselessGpuShare)
-                    throw new InvalidOperationException($"This graphics card is too slow, it needs {_gpuShare * 100:0} percent of its time");
+                if (_gpuShare > CostlyGpuShare && !_load.Reduce(QpcMs, _timeline.MostStep) && _gpuShare > UselessGpuShare)
+                    PauseFrameGen($"it needs {_gpuShare * 100:0} percent of the graphics card");
                 return;
             }
             _workSize++;
@@ -399,6 +465,24 @@ namespace Voidstrap.Integrations.Overlays
             _readoutCaptured = _captured;
             _readoutPresented = _presented;
             _readoutGenerated = _generated;
+        }
+
+        private void ShowNative()
+        {
+            if (_readout == null)
+            {
+                HideOutput();
+                return;
+            }
+            if (_onScreen == _readoutImage && _outputShown && !_redraw)
+                return;
+            _redraw = false;
+            _readoutImage ??= new OutputImage(_factory!, _device!, OverlayHud.Width, OverlayHud.Height, 2, AlphaMode.Premultiplied);
+            ShowOutput(_readoutImage);
+            _context!.ClearRenderTargetView(_readoutImage.Target, new Color4(0, 0, 0, 0));
+            DrawOverlay(_readoutImage.Target, _readout.Read, 0, 0, OverlayHud.Width, OverlayHud.Height);
+            _readoutImage.Chain.Present(0, PresentFlags.None);
+            _context.Flush();
         }
 
         private void DrawReadout(ID3D11RenderTargetView target)

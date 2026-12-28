@@ -5,7 +5,7 @@ namespace Voidstrap.Integrations.Overlays
 {
     internal sealed class OutputImage : IDisposable
     {
-        public OutputImage(IDXGIFactory2 factory, ID3D11Device device, int width, int height, int buffers)
+        public OutputImage(IDXGIFactory2 factory, ID3D11Device device, int width, int height, int buffers, AlphaMode alpha = AlphaMode.Ignore)
         {
             Chain = factory.CreateSwapChainForComposition(
                 device,
@@ -19,7 +19,7 @@ namespace Voidstrap.Integrations.Overlays
                     BufferCount = (uint)buffers,
                     Scaling = Scaling.Stretch,
                     SwapEffect = SwapEffect.FlipDiscard,
-                    AlphaMode = AlphaMode.Ignore,
+                    AlphaMode = alpha,
                 },
                 null
             );
