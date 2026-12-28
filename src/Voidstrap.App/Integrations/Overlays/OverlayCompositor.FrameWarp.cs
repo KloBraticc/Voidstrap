@@ -194,7 +194,7 @@ namespace Voidstrap.Integrations.Overlays
                 _wgc!.FinishReading();
                 if (_drawing != null)
                 {
-                    _drawMs += (now - _drawing.StartedMs - _drawMs) * 0.1;
+                    _drawMs += (Math.Min(now - _drawing.StartedMs, StuckMs) - _drawMs) * 0.1;
                     if (_trial > 0)
                         _trial--;
                     else
@@ -217,6 +217,7 @@ namespace Voidstrap.Integrations.Overlays
             );
             _pausedUntilMs = QpcMs + pauseMs;
             _trial = TrialPictures;
+            _drawing = null;
             _drawMs = 0;
         }
 
