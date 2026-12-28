@@ -1,14 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
 using System.Security.Cryptography;
-using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
+using Voidstrap.Core.Search;
 
 namespace Voidstrap.Integrations.Plugins;
 
@@ -560,7 +552,6 @@ public static class ModLibrarySearch
 
     public sealed record Query(
         List<string> Words,
-        List<string> Excluded,
         HashSet<string> Tags,
         string? Author,
         HashSet<string> Flags,
@@ -570,7 +561,6 @@ public static class ModLibrarySearch
     public static Query Parse(string text)
     {
         Query query = new(
-            [],
             [],
             new HashSet<string>(StringComparer.OrdinalIgnoreCase),
             null,
@@ -602,13 +592,9 @@ public static class ModLibrarySearch
             {
                 query = query with { Sort = ParseSort(value) };
             }
-            else if (token.StartsWith('-') && token.Length > 1)
-            {
-                query.Excluded.Add(token[1..]);
-            }
             else
             {
-                query.Words.Add(token);
+                query.Words.Add(token.Contains(' ') ? '"' + token + '"' : token);
             }
         }
         return query;
@@ -653,7 +639,7 @@ public static class ModLibrarySearch
         Query query = Parse(text);
         if (!string.IsNullOrEmpty(tag))
             query.Tags.Add(tag);
-        List<(ModLibrary.LibraryMod Mod, double Score)> results = [];
+        List<ModLibrary.LibraryMod> results = [];
         foreach (ModLibrary.LibraryMod mod in mods)
         {
             if (query.Tags.Count > 0 && !query.Tags.All(t => mod.Tags.Contains(t, StringComparer.OrdinalIgnoreCase)))
@@ -662,40 +648,27 @@ public static class ModLibrarySearch
                 continue;
             if (!MatchesFlags(mod, query.Flags))
                 continue;
-            string haystack = mod.Name + " " + mod.Description + " " + string.Join(' ', mod.Tags) + " " + mod.Login;
-            if (query.Excluded.Any(word => haystack.Contains(word, StringComparison.OrdinalIgnoreCase)))
-                continue;
-            double score = 0;
-            bool all = true;
-            foreach (string word in query.Words)
-            {
-                double best = ScoreWord(mod, word);
-                if (best <= 0)
-                {
-                    all = false;
-                    break;
-                }
-                score += best;
-            }
-            if (!all)
-                continue;
-            score += (mod.Verified ? 25 : 0) + (mod.Trusted ? 10 : 0) + mod.Featured / 2.0;
-            results.Add((mod, score));
+            results.Add(mod);
         }
-        Sort sort = chosenSort ?? query.Sort ?? (query.Words.Count > 0 ? Sort.Relevance : Sort.Featured);
-        IEnumerable<(ModLibrary.LibraryMod Mod, double Score)> ordered = sort switch
+        string wanted = string.Join(' ', query.Words);
+        bool hasRanking = query.Words.Exists(static word => !word.StartsWith('-'));
+        results = hasRanking
+            ? new SearchIndex<ModLibrary.LibraryMod>(results, Describe).Search(wanted, Trust).Hits.Select(static hit => hit.Item).ToList()
+            : SearchFilter.Apply(results, wanted, static mod => Describe(mod).Select(static part => part.Text)).ToList();
+        Sort sort = chosenSort ?? query.Sort ?? (hasRanking ? Sort.Relevance : Sort.Featured);
+        IEnumerable<ModLibrary.LibraryMod> ordered = sort switch
         {
-            Sort.Newest => results.OrderByDescending(r => r.Mod.Created ?? DateTime.MinValue),
-            Sort.Updated => results.OrderByDescending(r => r.Mod.Updated ?? DateTime.MinValue),
-            Sort.Name => results.OrderBy(r => r.Mod.Name, StringComparer.OrdinalIgnoreCase),
+            Sort.Newest => results.OrderByDescending(r => r.Created ?? DateTime.MinValue),
+            Sort.Updated => results.OrderByDescending(r => r.Updated ?? DateTime.MinValue),
+            Sort.Name => results.OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase),
             Sort.Featured => results
-                .OrderByDescending(r => r.Mod.Featured)
-                .ThenByDescending(r => r.Mod.Verified)
-                .ThenByDescending(r => r.Mod.Trusted)
-                .ThenByDescending(r => r.Mod.Updated ?? DateTime.MinValue),
-            _ => results.OrderByDescending(r => r.Score).ThenBy(r => r.Mod.Name, StringComparer.OrdinalIgnoreCase),
+                .OrderByDescending(r => r.Featured)
+                .ThenByDescending(r => r.Verified)
+                .ThenByDescending(r => r.Trusted)
+                .ThenByDescending(r => r.Updated ?? DateTime.MinValue),
+            _ => hasRanking ? results : results.OrderByDescending(Trust).ThenBy(r => r.Name, StringComparer.OrdinalIgnoreCase),
         };
-        return ordered.Select(r => r.Mod).ToList();
+        return ordered.ToList();
     }
 
     private static bool MatchesFlags(ModLibrary.LibraryMod mod, HashSet<string> flags)
@@ -721,54 +694,13 @@ public static class ModLibrarySearch
         return true;
     }
 
-    private static double ScoreWord(ModLibrary.LibraryMod mod, string word)
-    {
-        double score = 0;
-        if (mod.Name.Equals(word, StringComparison.OrdinalIgnoreCase))
-            score = 100;
-        else if (mod.Name.StartsWith(word, StringComparison.OrdinalIgnoreCase))
-            score = 60;
-        else if (mod.Name.Contains(word, StringComparison.OrdinalIgnoreCase))
-            score = 40;
-        if (mod.Tags.Any(t => t.Equals(word, StringComparison.OrdinalIgnoreCase)))
-            score = Math.Max(score, 35);
-        else if (mod.Tags.Any(t => t.StartsWith(word, StringComparison.OrdinalIgnoreCase)))
-            score = Math.Max(score, 20);
-        if (mod.Login.Contains(word, StringComparison.OrdinalIgnoreCase))
-            score = Math.Max(score, 20);
-        if (mod.Description.Contains(word, StringComparison.OrdinalIgnoreCase))
-            score = Math.Max(score, 12);
-        if (score == 0 && word.Length >= 4 && mod.Name.Split('-').Any(part => Distance(part, word) <= 1 + word.Length / 6))
-            score = 8;
-        if (score == 0 && word.Length >= 3 && IsSubsequence(word, mod.Name.Replace("-", "")))
-            score = 6;
-        return score;
-    }
+    private static IEnumerable<SearchPart> Describe(ModLibrary.LibraryMod mod) =>
+        [
+            new(SearchField.Title, mod.Name),
+            .. mod.Tags.Select(static tag => new SearchPart(SearchField.Keyword, tag)),
+            new(SearchField.Place, mod.Login),
+            new(SearchField.Description, mod.Description),
+        ];
 
-    private static bool IsSubsequence(string needle, string haystack)
-    {
-        int i = 0;
-        foreach (char c in haystack)
-        {
-            if (i < needle.Length && char.ToLowerInvariant(c) == char.ToLowerInvariant(needle[i]))
-                i++;
-        }
-        return i == needle.Length;
-    }
-
-    private static int Distance(string a, string b)
-    {
-        a = a.ToLowerInvariant();
-        b = b.ToLowerInvariant();
-        int[] previous = Enumerable.Range(0, b.Length + 1).ToArray();
-        int[] current = new int[b.Length + 1];
-        for (int i = 1; i <= a.Length; i++)
-        {
-            current[0] = i;
-            for (int j = 1; j <= b.Length; j++)
-                current[j] = Math.Min(Math.Min(current[j - 1] + 1, previous[j] + 1), previous[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
-            (previous, current) = (current, previous);
-        }
-        return previous[b.Length];
-    }
+    private static double Trust(ModLibrary.LibraryMod mod) => (mod.Verified ? 0.12 : 0) + (mod.Trusted ? 0.05 : 0) + mod.Featured / 400.0;
 }

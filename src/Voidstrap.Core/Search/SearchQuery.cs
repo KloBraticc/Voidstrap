@@ -41,7 +41,7 @@ public sealed partial class SearchQuery
 
 	public string Text { get; }
 
-	public bool IsEmpty => _terms.Count == 0;
+	public bool IsEmpty => _terms.Count == 0 && _excluded.Count == 0;
 
 	internal IReadOnlyList<SearchTerm> Terms => _terms;
 

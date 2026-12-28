@@ -51,7 +51,7 @@ public sealed class SearchIndex<T>
 	public SearchResults<T> Search(string? text, Func<T, double>? boost = null, CancellationToken token = default)
 	{
 		SearchQuery query = new(text);
-		if (query.IsEmpty)
+		if (query.Terms.Count == 0)
 			return new SearchResults<T>(query, [], null);
 		Attempt best = Try(query, boost, true, token);
 		if (best.TopScore >= RetypedScore)
