@@ -5679,6 +5679,9 @@ Ungependa kujaribu kuondoa tena?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 matokeo</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Je, ulimaanisha {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Matokeo ya {0}</value>
   </data>

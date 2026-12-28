@@ -5679,6 +5679,9 @@ Skúsiť odstránenie znova?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 výsledok</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Mysleli ste {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Výsledky{0}</value>
   </data>

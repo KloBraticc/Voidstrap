@@ -5679,6 +5679,9 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 արդյունք</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Նկատի ունեի՞ք {0}։</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} արդյունքները</value>
   </data>

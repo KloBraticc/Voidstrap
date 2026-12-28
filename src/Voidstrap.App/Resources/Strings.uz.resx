@@ -5679,6 +5679,9 @@ O'chirishni qaytadan sinab ko'ringmi?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ta natija</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0} demoqchimidingiz?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} natijalari</value>
   </data>

@@ -5679,6 +5679,9 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 вынік</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Магчыма, вы мелі на ўвазе {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Вынікі{0}</value>
   </data>

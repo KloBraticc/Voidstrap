@@ -5675,6 +5675,9 @@ Subukan ulit ang pag alis?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 resulta</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0} ba ang ibig mong sabihin?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} resulta</value>
   </data>

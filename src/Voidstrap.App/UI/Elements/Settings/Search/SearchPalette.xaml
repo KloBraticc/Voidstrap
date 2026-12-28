@@ -1,0 +1,203 @@
+<UserControl x:Class="Voidstrap.UI.Elements.Settings.Search.SearchPalette" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:search="clr-namespace:Voidstrap.UI.Elements.Settings.Search" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:wpfconv="clr-namespace:Wpf.Ui.Converters;assembly=Wpf.Ui" Focusable="False">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="WhenTrue" />
+    <Style x:Key="KeyCap" TargetType="{x:Type Border}">
+      <Setter Property="Height" Value="20" />
+      <Setter Property="MinWidth" Value="20" />
+      <Setter Property="Padding" Value="6,0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style x:Key="KeyText" TargetType="{x:Type TextBlock}">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+    <Style x:Key="KeyIcon" TargetType="{x:Type ui:SymbolIcon}">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+    <Style x:Key="ChipButton" TargetType="{x:Type Button}">
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Margin" Value="0,0,4,0" />
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Chip" Padding="{TemplateBinding Padding}" CornerRadius="6" Background="Transparent">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" Foreground="{TemplateBinding Foreground}" />
+                <TextBlock Margin="6,0,0,0" Text="{Binding CountText}" Opacity="0.6" FontWeight="Normal" Foreground="{TemplateBinding Foreground}" Visibility="{Binding HasCount, Converter={StaticResource WhenTrue}}" />
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+              </Trigger>
+              <DataTrigger Binding="{Binding IsActive}" Value="True">
+                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsActive}" Value="True">
+          <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="ResultItem" TargetType="{x:Type ListBoxItem}">
+      <Setter Property="OverridesDefaultStyle" Value="True" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding Title.Text}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ListBoxItem}">
+            <Border x:Name="Row" MinHeight="40" Margin="0,1" CornerRadius="6" Background="Transparent">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="Accent" Width="3" Height="16" CornerRadius="1.5" VerticalAlignment="Center" Background="{DynamicResource SystemAccentBrush}" Visibility="Hidden" />
+                <ui:SymbolIcon x:Name="Symbol" Grid.Column="1" Width="24" Margin="9,0,0,0" Symbol="{Binding Icon}" FontSize="16" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <Border Grid.Column="1" Width="24" Height="24" Margin="9,0,0,0" CornerRadius="5" util:RoundedClip.Radius="5" VerticalAlignment="Center" Visibility="{Binding HasImage, Converter={StaticResource WhenTrue}}">
+                  <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                </Border>
+                <StackPanel Grid.Column="2" Margin="10,6,12,6" VerticalAlignment="Center">
+                  <TextBlock FontSize="13.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" search:HighlightedText.Content="{Binding Title}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="11.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" search:HighlightedText.Content="{Binding Subtitle}" Visibility="{Binding HasSubtitle, Converter={StaticResource WhenTrue}}" />
+                </StackPanel>
+                <TextBlock Grid.Column="3" MaxWidth="180" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <Border Grid.Column="4" Style="{StaticResource KeyCap}" Margin="0,0,10,0" Visibility="{Binding HasShortcut, Converter={StaticResource WhenTrue}}">
+                  <TextBlock Style="{StaticResource KeyText}" Text="{Binding Shortcut}" />
+                </Border>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+                <Setter TargetName="Accent" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Symbol" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+              </Trigger>
+              <DataTrigger Binding="{Binding HasImage}" Value="True">
+                <Setter TargetName="Symbol" Property="Visibility" Value="Collapsed" />
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsHeader}" Value="True">
+          <Setter Property="IsHitTestVisible" Value="False" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                <TextBlock Margin="10,12,10,6" FontSize="11.5" FontWeight="SemiBold" Text="{Binding Title.Text}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+  </UserControl.Resources>
+  <StackPanel>
+    <Grid Height="54" Margin="20,4,10,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <ui:SymbolIcon Symbol="Search24" FontSize="18" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+      <TextBlock x:Name="Placeholder" Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="15" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" IsHitTestVisible="False" />
+      <TextBlock x:Name="Completion" Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="15" IsHitTestVisible="False" Visibility="Collapsed"><Run x:Name="CompletionTyped" Foreground="Transparent" /><Run x:Name="CompletionRest" Foreground="{DynamicResource TextFillColorTertiaryBrush}" /></TextBlock>
+      <TextBox x:Name="SearchBox" Grid.Column="1" Style="{x:Null}" Margin="12,0,0,0" FontSize="15" MaxLength="200" VerticalAlignment="Center" OverridesDefaultStyle="True" Background="Transparent" BorderThickness="0" FocusVisualStyle="{x:Null}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" CaretBrush="{DynamicResource TextFillColorPrimaryBrush}" SelectionBrush="{DynamicResource SystemAccentBrush}" AutomationProperties.Name="{resources:Loc Ui_Main_SearchTitle}" TextChanged="SearchBox_TextChanged" SelectionChanged="SearchBox_SelectionChanged" PreviewKeyDown="SearchBox_PreviewKeyDown">
+        <TextBox.Template>
+          <ControlTemplate TargetType="{x:Type TextBox}">
+            <ScrollViewer x:Name="PART_ContentHost" Style="{x:Null}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+          </ControlTemplate>
+        </TextBox.Template>
+      </TextBox>
+      <Border x:Name="CompletionKey" Grid.Column="2" Style="{StaticResource KeyCap}" Margin="8,0,4,0" Visibility="Collapsed">
+        <TextBlock Style="{StaticResource KeyText}" Text="Tab" />
+      </Border>
+      <ui:Button x:Name="ClearButton" Grid.Column="3" Width="32" Height="32" Padding="0" Focusable="False" Appearance="Transparent" Icon="Dismiss24" FontSize="14" ToolTip="{resources:Loc Ui_Main_ClearSearch}" AutomationProperties.Name="{resources:Loc Ui_Main_ClearSearch}" Click="Clear_Click" />
+    </Grid>
+    <Grid Margin="16,0,20,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <ScrollViewer x:Name="ChipScroll" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+        <ItemsControl x:Name="Chips" Focusable="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Style="{StaticResource ChipButton}" AutomationProperties.Name="{Binding}" Click="Chip_Click" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="SuggestionButton" Margin="0,0,12,0" MaxWidth="260" Focusable="False" Cursor="Hand" Visibility="Collapsed" Click="Suggestion_Click">
+          <Button.Template>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <TextBlock Background="Transparent" FontSize="12.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SystemAccentBrush}" Text="{TemplateBinding Content}" />
+            </ControlTemplate>
+          </Button.Template>
+        </Button>
+        <TextBlock x:Name="CountText" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </Grid>
+    <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+    <Grid Height="420">
+      <ListBox x:Name="Results" Margin="10,4,10,8" Padding="0" Focusable="False" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource ResultItem}" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{resources:Loc Ui_Main_SearchTitle}" PreviewMouseMove="Results_PreviewMouseMove" PreviewMouseLeftButtonUp="Results_PreviewMouseLeftButtonUp">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <VirtualizingStackPanel />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+      </ListBox>
+      <StackPanel x:Name="EmptyPanel" Margin="24,30" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+        <ui:SymbolIcon Symbol="Search24" FontSize="28" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+        <TextBlock x:Name="EmptyText" Margin="0,10,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="380" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        <TextBlock x:Name="EmptyHint" Margin="0,4,0,0" HorizontalAlignment="Center" TextAlignment="Center" FontSize="12" Text="{resources:Loc Ui_Main_NoResultsHint}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+        <ui:Button x:Name="RetryButton" Margin="0,14,0,0" HorizontalAlignment="Center" Content="{resources:Loc Ui_Session_TryAgain}" Visibility="Collapsed" Click="Retry_Click" />
+      </StackPanel>
+    </Grid>
+    <Border Height="40" Padding="18,0" CornerRadius="0,0,7,7" BorderThickness="0,1,0,0" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" TextElement.FontSize="11.5" TextElement.Foreground="{DynamicResource TextFillColorTertiaryBrush}">
+        <Border Style="{StaticResource KeyCap}" Padding="0"><ui:SymbolIcon Symbol="ChevronUp24" Style="{StaticResource KeyIcon}" /></Border>
+        <Border Style="{StaticResource KeyCap}" Margin="3,0,0,0" Padding="0"><ui:SymbolIcon Symbol="ChevronDown24" Style="{StaticResource KeyIcon}" /></Border>
+        <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToMove}" />
+        <Border Style="{StaticResource KeyCap}"><TextBlock Style="{StaticResource KeyText}" Text="{Binding Source='Enter', Converter={x:Static wpfconv:ShortcutTextConverter.Instance}}" /></Border>
+        <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToOpen}" />
+        <Border Style="{StaticResource KeyCap}"><TextBlock Style="{StaticResource KeyText}" Text="Esc" /></Border>
+        <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToClose}" />
+        <Border Style="{StaticResource KeyCap}"><TextBlock Style="{StaticResource KeyText}" Text="{Binding Source='Ctrl L', Converter={x:Static wpfconv:ShortcutTextConverter.Instance}}" /></Border>
+        <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_SearchRobloxGames}" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

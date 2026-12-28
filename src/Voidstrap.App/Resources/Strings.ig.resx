@@ -5679,6 +5679,9 @@ Gbalịa iwepụ ọzọ?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 nsonaazụ</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Ị pụtara {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>nsonaazụ{0}</value>
   </data>

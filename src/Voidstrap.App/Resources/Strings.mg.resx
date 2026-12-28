@@ -5679,6 +5679,9 @@ Andramo indray ny fanesorana?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 vokatra</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0} ve no tianao holazaina?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} vokatra</value>
   </data>

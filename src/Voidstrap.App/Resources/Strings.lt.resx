@@ -5880,6 +5880,9 @@ Bandyti pašalinti dar kartą?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 rezultatas</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Gal turėjote omenyje {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Rezultatai: {0}</value>
   </data>

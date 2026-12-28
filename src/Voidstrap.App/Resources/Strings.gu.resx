@@ -5679,6 +5679,9 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 પરિણામ</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>શું તમારો અર્થ {0} હતો?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} પરિણામો</value>
   </data>

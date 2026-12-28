@@ -5679,6 +5679,9 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 نەتىجە</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0} دېمەكچىمۇ؟</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} نەتىجىسى</value>
   </data>

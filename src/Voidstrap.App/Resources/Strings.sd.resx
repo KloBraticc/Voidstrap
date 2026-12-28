@@ -5679,6 +5679,9 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 نتيجو</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>ڇا توهان جو مطلب {0} هو؟</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} نتيجا</value>
   </data>

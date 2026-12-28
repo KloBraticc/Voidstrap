@@ -5679,6 +5679,9 @@ Zama ukususa kwakhona?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 isiphumo</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Ubuthetha i-{0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Iziphumo ze-{0}</value>
   </data>

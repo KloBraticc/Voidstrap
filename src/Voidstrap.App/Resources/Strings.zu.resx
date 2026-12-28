@@ -5679,6 +5679,9 @@ Zama ukususa futhi?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 umphumela</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Ubusho {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Imiphumela ye-{0}</value>
   </data>

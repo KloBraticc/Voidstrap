@@ -5853,6 +5853,9 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 件の結果</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>もしかして: {0}</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} 件の結果</value>
   </data>

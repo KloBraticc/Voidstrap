@@ -5679,6 +5679,9 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 үр дүн</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Та {0} гэж хэлэх гэсэн үү?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} үр дүн</value>
   </data>

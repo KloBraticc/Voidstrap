@@ -5844,6 +5844,9 @@
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 筆結果</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>你是不是要找 {0}？</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} 筆結果</value>
   </data>

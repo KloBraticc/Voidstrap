@@ -5679,6 +5679,9 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ଫଳାଫଳ</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>ଆପଣ {0} କହିବାକୁ ଚାହୁଁଥିଲେ କି?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ଫଳାଫଳ |</value>
   </data>

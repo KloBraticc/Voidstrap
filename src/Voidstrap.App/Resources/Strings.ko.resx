@@ -5853,6 +5853,9 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>결과 1개</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0}을(를) 찾으셨나요?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>결과 {0}개</value>
   </data>

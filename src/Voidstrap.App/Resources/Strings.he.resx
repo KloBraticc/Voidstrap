@@ -5679,6 +5679,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>תוצאה אחת</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>האם התכוונת ל {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>תוצאות{0}</value>
   </data>

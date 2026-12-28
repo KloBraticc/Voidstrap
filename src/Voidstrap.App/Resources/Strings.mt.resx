@@ -5679,6 +5679,9 @@ Erġa' pprova t-tneħħija?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 riżultat</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Ridt tfisser {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Riżultati{0}</value>
   </data>

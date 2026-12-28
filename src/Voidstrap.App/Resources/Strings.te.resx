@@ -5679,6 +5679,9 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ఫలితం</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>మీ ఉద్దేశం {0} ఆ?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ఫలితాలు</value>
   </data>

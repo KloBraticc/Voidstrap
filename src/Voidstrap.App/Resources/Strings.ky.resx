@@ -5679,6 +5679,9 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 натыйжа</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0} дегиңиз келдиби?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} натыйжалары</value>
   </data>

@@ -5679,6 +5679,9 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ഫലം</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0} എന്നാണോ ഉദ്ദേശിച്ചത്?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ഫലങ്ങൾ</value>
   </data>

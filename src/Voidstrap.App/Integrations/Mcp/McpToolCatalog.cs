@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text.Json.Nodes;
 
 namespace Voidstrap.Integrations.Mcp;
@@ -333,7 +330,7 @@ public static class McpToolCatalog
                 {
                     ["page"] = P(
                         "string",
-                        "Home, Integrations, Deployment, Appearance, FastFlags, FastFlagEditor, Mods, More, Global, Shortcuts, Extensions, Manager, Settings, Accounts, Library, PrivateServers."
+                        Voidstrap.UI.Elements.Settings.AppPages.AvailableNames + "."
                     ),
                     ["search"] = P("string", "Setting to search for and highlight."),
                     ["focusWindow"] = P("boolean", "Bring the window to the front (default true)."),

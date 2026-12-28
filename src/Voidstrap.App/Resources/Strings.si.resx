@@ -5679,6 +5679,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ප්රතිඵලය</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>ඔබ අදහස් කළේ {0} ද?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ප්රතිඵල</value>
   </data>

@@ -5810,6 +5810,9 @@ Försöka ta bort igen?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 resultat</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Menade du {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} resultat</value>
   </data>

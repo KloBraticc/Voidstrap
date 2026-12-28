@@ -5679,6 +5679,9 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ಫಲಿತಾಂಶ</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>ನೀವು {0} ಎಂದು ಹೇಳಲು ಬಯಸಿದ್ದೀರಾ?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ಫಲಿತಾಂಶಗಳು</value>
   </data>

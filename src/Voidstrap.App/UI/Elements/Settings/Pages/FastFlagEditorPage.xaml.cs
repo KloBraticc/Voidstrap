@@ -1,12 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -17,11 +9,8 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
-using Voidstrap.Models;
-using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Dialogs;
 using Wpf.Ui.Controls;
-using Wpf.Ui.Mvvm.Contracts;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
@@ -807,29 +796,26 @@ public partial class FastFlagEditorPage : UiPage
             App.FastFlags.SetValue(name, value);
             RecordHistory(FlagHistoryAction.Added, name, null, value);
             InsertSorted(CreateFlag(name, value));
-            if (!name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
-            {
-                ClearSearchBox();
-            }
-            RefreshView();
         }
         else
         {
             Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_AlreadyExists, MessageBoxImage.Asterisk);
-            if (!_showPresets && _presetFlagValues.Contains(name))
-            {
-                TogglePresetsButton.IsChecked = true;
-                _showPresets = true;
-                PresetColumn.Visibility = Visibility.Visible;
-            }
-            if (!name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
-            {
-                ClearSearchBox();
-            }
-            RefreshView();
         }
-        SelectFlag(name);
+        ShowFlag(name);
         UpdateExistsColumn();
+    }
+
+    internal void ShowFlag(string name)
+    {
+        if (!_showPresets && _presetFlagValues.Contains(name))
+        {
+            TogglePresetsButton.IsChecked = true;
+            _showPresets = true;
+            PresetColumn.Visibility = Visibility.Visible;
+        }
+        ClearSearchBox();
+        RefreshView();
+        SelectFlag(name);
     }
 
     private void SelectFlag(string name)

@@ -3366,6 +3366,8 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Main_PaletteOneResult => ResourceManager.GetString("Ui.Main.PaletteOneResult", resourceCulture);
 
+        public static string Ui_Main_PaletteDidYouMean => ResourceManager.GetString("Ui.Main.PaletteDidYouMean", resourceCulture);
+
         public static string Ui_Main_PaletteResults => ResourceManager.GetString("Ui.Main.PaletteResults", resourceCulture);
 
         public static string Ui_Bootstrapper_FullscreenNormal => ResourceManager.GetString("Ui.Bootstrapper.FullscreenNormal", resourceCulture);

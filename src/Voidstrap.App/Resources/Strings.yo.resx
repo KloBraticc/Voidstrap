@@ -5679,6 +5679,9 @@ Gbiyanju yiyọ kuro lẹẹkansi bi?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 esi</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Ṣé {0} ni o ní lọ́kàn?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Awọn abajade {0}</value>
   </data>

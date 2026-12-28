@@ -5679,6 +5679,9 @@ Ceisiwch dynnu eto?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 canlyniad</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Ai {0} oeddech chi'n ei feddwl?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Canlyniadau{0}</value>
   </data>

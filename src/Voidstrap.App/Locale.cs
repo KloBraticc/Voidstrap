@@ -1,12 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using Voidstrap.Resources;
 using FontFamily = System.Windows.Media.FontFamily;
 
 namespace Voidstrap;
@@ -166,7 +159,7 @@ internal static class Locale
         }
     }
 
-    private static readonly CultureInfo SystemUICulture = CultureInfo.CurrentUICulture;
+    internal static readonly CultureInfo SystemUICulture = CultureInfo.CurrentUICulture;
 
     public static CultureInfo CurrentCulture { get; private set; } = CultureInfo.InvariantCulture;
 

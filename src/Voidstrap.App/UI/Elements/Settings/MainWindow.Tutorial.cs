@@ -5,7 +5,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Navigation;
 using System.Windows.Threading;
-using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Settings.Pages;
 
 namespace Voidstrap.UI.Elements.Settings;
@@ -38,7 +37,7 @@ public partial class MainWindow
 
     private void AppMenuTutorial_Click(object sender, RoutedEventArgs e) => OpenTutorial();
 
-    private void OpenTutorial()
+    internal void OpenTutorial()
     {
         if (_tutorialStep.HasValue)
             return;

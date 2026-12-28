@@ -5679,6 +5679,9 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 परिणाम</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>क्या आपका मतलब {0} था?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} परिणाम</value>
   </data>

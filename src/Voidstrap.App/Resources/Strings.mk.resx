@@ -5679,6 +5679,9 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 резултат</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Дали мислевте на {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Резултати од{0}</value>
   </data>

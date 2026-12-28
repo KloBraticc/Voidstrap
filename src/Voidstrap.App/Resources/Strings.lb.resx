@@ -5679,6 +5679,9 @@ Probéiert d'Entfernung nach eng Kéier?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 Resultat</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Hues du {0} gemengt?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} Resultater</value>
   </data>

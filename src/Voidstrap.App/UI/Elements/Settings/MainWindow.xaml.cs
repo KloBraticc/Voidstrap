@@ -1,41 +1,22 @@
-using System;
-using System.CodeDom.Compiler;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
-using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
 using System.Windows.Threading;
-using Voidstrap.Enums;
-using Voidstrap.Extensions;
 using Voidstrap.Integrations;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Resources;
-using Voidstrap.UI;
 using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.Elements.Settings.Pages;
 using Voidstrap.UI.ViewModels.Settings;
-using Voidstrap.Utility;
 using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Controls.Interfaces;
@@ -113,65 +94,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Debug.Assert(SidebarCustomizationItems.All(item => item.Section is "Core" or "Configuration" or "Footer"));
         Debug.Assert(SidebarCustomizationItems.Where(item => item.Key is "HomeNavItem" or "AppearanceNavItem").All(item => !item.CanHide));
         Debug.Assert(NormalizeSidebarName("  My\nPage  ", "Page") == "My Page");
-    }
-
-    private sealed partial class PageSearchTarget
-    {
-        public FrameworkElement Element { get; init; } = null!;
-
-        public string Text { get; init; } = null!;
-    }
-
-    private sealed partial class TopSearchEntry
-    {
-        public string Id { get; }
-
-        public string DisplayText { get; }
-
-        public string SearchText { get; }
-
-        public Type PageType { get; }
-
-        public string? TargetText { get; }
-
-        public IReadOnlyList<string> TargetTerms { get; }
-
-        public List<string> ContainerTerms { get; }
-
-        public string NormalizedSearchText { get; }
-
-        public string NormalizedTargetText { get; }
-
-        public bool HiddenByDefault { get; }
-
-        public TopSearchEntry(
-            string id,
-            string displayText,
-            string searchText,
-            Type pageType,
-            string? targetText = null,
-            IEnumerable<string>? targetTerms = null,
-            IEnumerable<string>? containerTerms = null,
-            bool hiddenByDefault = false
-        )
-        {
-            Id = id;
-            HiddenByDefault = hiddenByDefault;
-            DisplayText = displayText;
-            SearchText = searchText;
-            PageType = pageType;
-            TargetText = targetText;
-            TargetTerms = (targetTerms ?? Enumerable.Empty<string>())
-                .Where(term => !string.IsNullOrWhiteSpace(term))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
-            ContainerTerms = (containerTerms ?? Enumerable.Empty<string>())
-                .Where(term => !string.IsNullOrWhiteSpace(term))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
-            NormalizedSearchText = NormalizeSearchText(searchText);
-            NormalizedTargetText = NormalizeSearchText(targetText ?? string.Empty);
-        }
     }
 
     private sealed partial class TopBarNotificationItem : NotifyPropertyChangedViewModel
@@ -297,57 +219,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    private sealed partial class CommandPaletteRow : INotifyPropertyChanged
-    {
-        private bool _isSelected;
-
-        public bool IsHeader { get; init; }
-
-        public bool IsSetting { get; init; }
-
-        public bool DetailIsKey { get; init; }
-
-        public bool IsGame { get; init; }
-
-        public string TitleBefore { get; init; } = "";
-
-        public string TitleMatch { get; init; } = "";
-
-        public string TitleAfter { get; init; } = "";
-
-        public string Title { get; init; } = "";
-
-        public string Detail { get; init; } = "";
-
-        public string Subtitle { get; init; } = "";
-
-        public bool HasSubtitle => Subtitle.Length > 0;
-
-        public SymbolRegular Icon { get; init; } = SymbolRegular.Document24;
-
-        public string? ImageUrl { get; init; }
-
-        public bool HasImage => ImageUrl != null;
-
-        public Action? Open { get; init; }
-
-        public bool IsSelected
-        {
-            get => _isSelected;
-            set
-            {
-                if (_isSelected == value)
-                {
-                    return;
-                }
-                _isSelected = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSelected)));
-            }
-        }
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-    }
-
     private bool _isClosed;
 
     private bool _restartNotificationBusy;
@@ -427,58 +298,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private double _targetRotation;
 
-    private readonly List<PageSearchTarget> _pageSearchTargets = new List<PageSearchTarget>();
-
-    private readonly List<TopSearchEntry> _topSearchEntriesList = new List<TopSearchEntry>();
-
-    private readonly Dictionary<string, TopSearchEntry> _topSearchEntries = new Dictionary<string, TopSearchEntry>(
-        StringComparer.OrdinalIgnoreCase
-    );
-
-    private readonly ObservableCollection<CommandPaletteRow> _commandPaletteRows = new ObservableCollection<CommandPaletteRow>();
-
-    private int _commandPaletteSelected = -1;
-
-    private const int CommandPaletteMaxSettings = 30;
-
-    private const int CommandPaletteMaxRecent = 5;
-
-    private readonly List<CommandPaletteRow> _commandPaletteRecent = new List<CommandPaletteRow>();
-
-    private int _commandPaletteSearchGeneration;
-
-    private int _commandPaletteAppliedGeneration;
-
-    private CancellationTokenSource? _commandPaletteSearchCts;
-
-    private DispatcherTimer? _commandPaletteTypingTimer;
-
-    private sealed record CommandPalettePage(
-        Type PageType,
-        string Name,
-        SymbolRegular Icon,
-        string Shortcut,
-        Action Open,
-        string Section = "Footer"
-    );
-
-    private sealed record CommandPaletteSnapshot(
-        string Query,
-        IReadOnlyList<CommandPalettePage> Pages,
-        IReadOnlyDictionary<Type, string> PageNames,
-        IReadOnlyDictionary<Type, SymbolRegular> PageIcons,
-        TopSearchEntry[] Entries
-    );
-
-    private readonly Dictionary<string, (WeakReference<FrameworkElement> Element, bool Visible)> _searchTargetStates = new Dictionary<
-        string,
-        (WeakReference<FrameworkElement>, bool)
-    >(StringComparer.Ordinal);
-
-    private TopSearchEntry? _pendingTopSearchEntry;
-
-    private int _topSearchNavigationGeneration;
-
     private bool _navigationInitialized;
 
     private INavigationControl[]? _defaultMainSidebarItems;
@@ -486,8 +305,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private INavigationControl[]? _defaultFooterSidebarItems;
 
     private Dictionary<string, object?>? _defaultSidebarContent;
-
-    private Page? _lastPage;
 
 
     private Dictionary<string, SymbolRegular>? _defaultSidebarIcons;
@@ -638,15 +455,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                         Navigate(typeof(HomePage));
                     break;
                 case Voidstrap.UI.TaskbarJumpList.ModInstallView:
-                    _voidstrapModsPage ??= new VoidstrapModsPage();
-                    if (!ReferenceEquals(RootFrame.Content, _voidstrapModsPage))
-                        RootNavigation.NavigateExternal(_voidstrapModsPage);
-                    _voidstrapModsPage.RequestPendingInstall();
+                    ShowVoidstrapModsPage().RequestPendingInstall();
                     break;
                 case "accounts":
-                    _accountsPage ??= new AccountsPage();
-                    if (!ReferenceEquals(RootFrame.Content, _accountsPage))
-                        RootNavigation.NavigateExternal(_accountsPage);
+                    ShowAccountsPage();
                     break;
                 case Voidstrap.UI.TaskbarJumpList.NotificationsView:
                     if (RootFrame.Content is ChannelPage channel && channel.IsLoaded)
@@ -791,7 +603,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             RootNavigation.TransitionDuration = 0;
         }
-        CommandPaletteResultsList.ItemsSource = _commandPaletteRows;
         PrepareLinuxRestartNotificationInput();
         UpdateLinuxRuntimeTitleButton();
         Voidstrap.Utility.LinuxRuntimeChoice.Changed += OnLinuxRuntimeChanged;
@@ -887,22 +698,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 yield return item;
             }
         }
-    }
-
-    private static T? FindAncestor<T>(DependencyObject current)
-        where T : DependencyObject
-    {
-        while (current != null)
-        {
-            T? val = (T?)(object?)((current is T) ? current : null);
-            if (val != null)
-            {
-                return val;
-            }
-            bool flag = ((current is Visual || current is Visual3D) ? true : false);
-            current = (flag ? VisualTreeHelper.GetParent(current) : LogicalTreeHelper.GetParent(current));
-        }
-        return default(T);
     }
 
     private long _navigationStartedTicks;
@@ -1125,8 +920,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
 
-        _pageSearchTargets.Clear();
-        _lastPage = null;
         TrackHostPage(e.Content, openedByPage: e.ExtraData == null);
         TrackNavigationHistory(e.Content, _pendingNavigationMode);
         _pendingNavigationMode = NavigationMode.New;
@@ -1165,17 +958,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         SynchronizeSidebarSelection(content);
         Dispatcher.BeginInvoke(new Action(SynchronizeCurrentSidebarSelection), DispatcherPriority.Loaded);
         UpdateTopNavActive(content);
-        if (content is Page)
-        {
-            Dispatcher.BeginInvoke(
-                new Action(IndexLoadedPageSearchEntries),
-                _pendingTopSearchEntry != null ? DispatcherPriority.Loaded : DispatcherPriority.ApplicationIdle
-            );
-        }
-        else if (_pendingTopSearchEntry != null)
-        {
-            _pendingTopSearchEntry = null;
-        }
         UpdateBreadcrumbIcon();
         RefreshHomeTargetButton();
         if (_tutorialOfferPending && e.Content is Page)
@@ -1465,150 +1247,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return content?.GetType().Name.Replace("Page", "", StringComparison.Ordinal) ?? "";
     }
 
-    public void NavigateFromPlugin(string target, string? plugin = null)
-    {
-        string trimmed = target.Trim();
-        if (trimmed.StartsWith("mod:", StringComparison.OrdinalIgnoreCase))
-        {
-            string rest = trimmed[4..];
-            IReadOnlyList<Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo> modPages =
-                Voidstrap.Integrations.Plugins.PluginSidebar.GetModPages();
-            Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo? match = modPages.FirstOrDefault(p =>
-                string.Equals(p.Plugin + ":" + p.Id, rest, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(p.Id, rest, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(p.Key, rest, StringComparison.OrdinalIgnoreCase)
-            );
-            if (match == null)
-            {
-                Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry? menuMatch = Voidstrap
-                    .Integrations.Plugins.PluginModPages.GetEntries()
-                    .FirstOrDefault(p =>
-                        string.Equals(p.Plugin + ":" + p.Id, rest, StringComparison.OrdinalIgnoreCase)
-                        || string.Equals(p.Id, rest, StringComparison.OrdinalIgnoreCase)
-                        || string.Equals(p.Key, rest, StringComparison.OrdinalIgnoreCase)
-                    );
-                if (menuMatch != null)
-                    match = ToPageInfo(menuMatch);
-            }
-            if (match != null)
-            {
-                OpenModCustomPage(match);
-                return;
-            }
-        }
-        if (plugin != null)
-        {
-            Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo? ownMatch = Voidstrap
-                .Integrations.Plugins.PluginSidebar.GetModPages()
-                .FirstOrDefault(p =>
-                    string.Equals(p.Plugin, plugin, StringComparison.OrdinalIgnoreCase)
-                    && string.Equals(p.Id, trimmed, StringComparison.OrdinalIgnoreCase)
-                );
-            if (ownMatch != null)
-            {
-                OpenModCustomPage(ownMatch);
-                return;
-            }
-        }
-        switch (trimmed.ToLowerInvariant())
-        {
-            case "home":
-            case "homepage":
-                Navigate(typeof(HomePage));
-                break;
-            case "integrations":
-            case "integrationspage":
-                Navigate(typeof(IntegrationsPage));
-                break;
-            case "deployment":
-            case "behaviour":
-            case "behaviourpage":
-                Navigate(typeof(BehaviourPage));
-                break;
-            case "appearance":
-            case "appearancepage":
-                Navigate(typeof(AppearancePage));
-                break;
-            case "fastflagsettings":
-            case "fastflags":
-            case "fastflagspage":
-                Navigate(typeof(FastFlagsPage));
-                break;
-            case "fastflageditor":
-            case "fastflageditorpage":
-                Navigate(typeof(FastFlagEditorPage));
-                break;
-            case "mods":
-            case "modspage":
-                Navigate(typeof(ModsPage));
-                break;
-            case "global":
-            case "gbseditor":
-            case "gbseditorpage":
-                Navigate(typeof(GBSEditorPage));
-                break;
-            case "shortcuts":
-            case "shortcutspage":
-                Navigate(typeof(ShortcutsPage));
-                break;
-            case "extensions":
-            case "extensionpage":
-                if (Voidstrap.Utility.Platform.IsWindows)
-                    Navigate(typeof(ExtensionPage));
-                break;
-            case "manager":
-            case "downloads":
-            case "downloadspage":
-                if (Voidstrap.Utility.Platform.IsWindows)
-                    Navigate(typeof(DownloadsPage));
-                break;
-            case "settings":
-            case "channel":
-            case "channelpage":
-                Navigate(typeof(ChannelPage));
-                break;
-            case "modpacks":
-            case "modpackspage":
-                OpenModPacksPage();
-                break;
-            case "voidstrapmods":
-            case "voidstrapmodspage":
-                TopNavVoidstrapMods_Click(this, new RoutedEventArgs());
-                break;
-            case "library":
-            case "librarypage":
-                TopNavLibrary_Click(this, new RoutedEventArgs());
-                break;
-            case "privateservers":
-            case "privateserverspage":
-            case "servers":
-                TopNavServers_Click(this, new RoutedEventArgs());
-                break;
-            case "accounts":
-            case "accountspage":
-                _accountsPage ??= new AccountsPage();
-                if (!ReferenceEquals(RootFrame.Content, _accountsPage))
-                    RootNavigation.NavigateExternal(_accountsPage);
-                break;
-            case "serverbrowser":
-            case "serverbrowserpage":
-                Navigate(typeof(ServerBrowserPage));
-                break;
-            case "sober":
-            case "soberpage":
-                OpenLinuxRuntimeTab(false);
-                break;
-            case "mocktail":
-            case "mocktailpage":
-                OpenLinuxRuntimeTabForRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Mocktail);
-                break;
-            case "rosemary":
-            case "rosemarypage":
-                OpenLinuxRuntimeTab(true);
-                break;
-        }
-    }
-
     public void ApplySidebarCustomization()
     {
         if (RootNavigation == null)
@@ -1784,7 +1422,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             LeaveRemovedModPage();
             SynchronizeCurrentSidebarSelection();
-            PopulateTopSearch();
         }
     }
 
@@ -1966,99 +1603,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         e.Handled = true;
     }
 
-    private void PopulateTopSearch()
-    {
-        try
-        {
-            Dictionary<Type, string> navigationPages = new Dictionary<Type, string>();
-            foreach (NavigationItem item in GetNavigationItemsInServiceOrder())
-            {
-                if (item.PageType != null)
-                {
-                    navigationPages.TryAdd(item.PageType, item.Content as string ?? item.PageType.Name);
-                }
-            }
-            SettingsSubPages.AddNames(navigationPages);
-            List<TopSearchEntry> entries = new List<TopSearchEntry>();
-            foreach (SearchCatalogOption option in SearchCatalog.Options)
-            {
-                if (!navigationPages.TryGetValue(option.PageType, out string? pageName))
-                {
-                    continue;
-                }
-                string title = SearchCatalog.Resolve(option.TitleToken).Trim();
-                if (title.Length == 0)
-                {
-                    continue;
-                }
-                string description = SearchCatalog.Resolve(option.DescriptionToken).Trim();
-                string[] containers = option
-                    .Containers.Select(SearchCatalog.Resolve)
-                    .Where(value => !string.IsNullOrWhiteSpace(value))
-                    .ToArray();
-                string displayText =
-                    "Option: " + title + " | " + pageName + (containers.Length > 0 ? " | " + string.Join(" › ", containers) : string.Empty);
-                List<string> terms = new List<string> { title, option.TitleToken, description, option.TargetName, option.Id };
-                terms.AddRange(option.Aliases);
-                terms.AddRange(containers);
-                entries.Add(
-                    new TopSearchEntry(
-                        option.Id,
-                        displayText,
-                        string.Join(" ", terms),
-                        option.PageType,
-                        title,
-                        terms,
-                        containers,
-                        option.HiddenByDefault
-                    )
-                    {
-                        Description = description,
-                    }
-                );
-            }
-            _topSearchEntriesList.Clear();
-            _topSearchEntries.Clear();
-            Dictionary<string, int> displayCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            foreach (TopSearchEntry originalEntry in entries)
-            {
-                int occurrence = displayCounts.TryGetValue(originalEntry.DisplayText, out int count) ? count + 1 : 1;
-                displayCounts[originalEntry.DisplayText] = occurrence;
-                TopSearchEntry entry =
-                    occurrence == 1
-                        ? originalEntry
-                        : new TopSearchEntry(
-                            originalEntry.Id,
-                            originalEntry.DisplayText + " | " + occurrence,
-                            originalEntry.SearchText,
-                            originalEntry.PageType,
-                            originalEntry.TargetText,
-                            originalEntry.TargetTerms,
-                            originalEntry.ContainerTerms,
-                            originalEntry.HiddenByDefault
-                        )
-                        {
-                            Description = originalEntry.Description,
-                        };
-                _topSearchEntriesList.Add(entry);
-                _topSearchEntries.Add(entry.DisplayText, entry);
-            }
-            _indexedSearchPages.Clear();
-            if (!_isClosed && RootFrame?.Content is Page currentPage && _indexedSearchPages.TryAdd(currentPage, currentPage))
-            {
-                IndexDynamicPageSearchEntries(currentPage);
-            }
-            if (_commandPaletteOpen)
-            {
-                RefreshCommandPaletteResults();
-            }
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("MainWindow::Search", "Could not populate settings search: " + ex.Message);
-        }
-    }
-
     private void OnStartupContentRendered(object? sender, EventArgs e)
     {
         ContentRendered -= OnStartupContentRendered;
@@ -2079,46 +1623,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             _ = SpotifyPlayer.PreloadAsync();
         }
-        _ = LoadCatalogOptionsAsync();
+        _ = PrepareSearchAsync();
         if (_introFinished)
             ScheduleLaunchTargetWarmup();
-    }
-
-    private static readonly char[] separatorArray = new[] { ' ', '\t', '\r', '\n', ',', '.', ':', '/', '\\', '_', '-' };
-    private static readonly char[] separator = new[] { ' ', '\t', '\r', '\n', ',', '.', ':', '/', '\\' };
-
-    private async Task LoadCatalogOptionsAsync()
-    {
-        long searchStarted = System.Diagnostics.Stopwatch.GetTimestamp();
-        try
-        {
-            for (int attempt = 0; attempt < 3 && !_lifetimeCts.IsCancellationRequested; attempt++)
-            {
-                await SearchCatalog.LoadOptionsAsync().ConfigureAwait(false);
-                if (SearchCatalog.Options.Count > 0)
-                {
-                    break;
-                }
-                await Task.Delay(TimeSpan.FromMilliseconds(500), _lifetimeCts.SafeToken()).ConfigureAwait(false);
-            }
-            if (!_lifetimeCts.IsCancellationRequested)
-            {
-                await Dispatcher.InvokeAsync(
-                    () =>
-                    {
-                        PopulateTopSearch();
-                        Voidstrap.UI.LinuxUiPerformance.Duration("Settings search indexing", searchStarted);
-                        Voidstrap.UI.LinuxUiPerformance.Mark("Settings search ready with " + _topSearchEntriesList.Count + " entries");
-                    },
-                    DispatcherPriority.Background
-                );
-            }
-        }
-        catch (OperationCanceledException) when (_lifetimeCts.IsCancellationRequested) { }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("MainWindow::Search", "Could not load settings search: " + ex.Message);
-        }
     }
 
     private bool IsTitleBarPage(NavigationItem item)
@@ -2145,410 +1652,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return pages;
     }
 
-    private Dictionary<Type, string> GetSearchPageNames()
-    {
-        Dictionary<Type, string> pages = GetSidebarPageNames();
-        SettingsSubPages.AddNames(pages);
-        return pages;
-    }
-
-    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<Page, object> _indexedSearchPages =
-        new System.Runtime.CompilerServices.ConditionalWeakTable<Page, object>();
-
-    private void IndexLoadedPageSearchEntries()
-    {
-        if (_isClosed || RootFrame.Content is not Page page)
-        {
-            _pendingTopSearchEntry = null;
-            return;
-        }
-        bool pending = _pendingTopSearchEntry?.PageType == page.GetType();
-        if (pending)
-        {
-            page.UpdateLayout();
-        }
-        if (_indexedSearchPages.TryAdd(page, page))
-        {
-            IndexDynamicPageSearchEntries(page);
-        }
-        if (pending)
-        {
-            ApplyPendingTopSearchEntry();
-        }
-        else if (_pendingTopSearchEntry != null && SettingsSubPages.HostOf(_pendingTopSearchEntry.PageType) != page.GetType())
-        {
-            _pendingTopSearchEntry = null;
-        }
-    }
-
-    private void IndexDynamicPageSearchEntries(Page page)
-    {
-        if (!GetSearchPageNames().TryGetValue(page.GetType(), out string? pageName))
-        {
-            return;
-        }
-        Type pageType = page.GetType();
-        Dictionary<string, FrameworkElement> optionHeaders = new Dictionary<string, FrameworkElement>(StringComparer.Ordinal);
-        Dictionary<string, FrameworkElement> namedElements = new Dictionary<string, FrameworkElement>(StringComparer.OrdinalIgnoreCase);
-        HashSet<string> catalogTitles = _topSearchEntriesList
-            .Where(entry => entry.PageType == pageType && !entry.Id.StartsWith("Dynamic.", StringComparison.Ordinal))
-            .Select(entry => entry.NormalizedTargetText)
-            .ToHashSet(StringComparer.Ordinal);
-        foreach (FrameworkElement element in EnumerateSearchElements(page))
-        {
-            if (!string.IsNullOrWhiteSpace(element.Name))
-            {
-                namedElements.TryAdd(element.Name, element);
-            }
-            if (element is OptionControl option)
-            {
-                optionHeaders.TryAdd(NormalizeSearchText(SearchCatalog.Resolve(option.Header)), option);
-                continue;
-            }
-            if (FindAncestor<OptionControl>(element) != null)
-            {
-                continue;
-            }
-            string text = GetSearchableElementText(element);
-            if (text.Length < 2 || text.Length > 160 || text.Contains("http", StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-            if (catalogTitles.Contains(NormalizeSearchText(text)))
-            {
-                continue;
-            }
-            string displayText = "Option: " + text + " | " + pageName;
-            if (_topSearchEntries.TryGetValue(displayText, out TopSearchEntry? existing))
-            {
-                if (existing.Id.StartsWith("Dynamic.", StringComparison.Ordinal))
-                {
-                    TrackSearchTarget(existing.Id, element);
-                }
-                continue;
-            }
-            TopSearchEntry entry = new TopSearchEntry(
-                "Dynamic." + pageType.Name + "." + element.Name + "." + _topSearchEntriesList.Count,
-                displayText,
-                text + " " + element.Name,
-                pageType,
-                text,
-                new[] { text, element.Name }
-            );
-            _topSearchEntriesList.Add(entry);
-            _topSearchEntries.Add(displayText, entry);
-            TrackSearchTarget(entry.Id, element);
-        }
-        foreach (TopSearchEntry entry in _topSearchEntriesList)
-        {
-            if (entry.PageType != pageType || entry.Id.StartsWith("Dynamic.", StringComparison.Ordinal))
-            {
-                continue;
-            }
-            FrameworkElement? target =
-                optionHeaders.GetValueOrDefault(entry.NormalizedTargetText)
-                ?? entry.TargetTerms.Select(term => namedElements.GetValueOrDefault(term)).FirstOrDefault(element => element != null);
-            if (target != null)
-            {
-                TrackSearchTarget(entry.Id, target);
-            }
-        }
-    }
-
-    private void TrackSearchTarget(string id, FrameworkElement element)
-    {
-        _searchTargetStates[id] = (new WeakReference<FrameworkElement>(element), IsSearchElementShown(element));
-    }
-
-    private bool IsSearchEntryShown(TopSearchEntry entry)
-    {
-        if (!_searchTargetStates.TryGetValue(entry.Id, out var state))
-        {
-            return !entry.HiddenByDefault;
-        }
-        if (state.Element.TryGetTarget(out FrameworkElement? element))
-        {
-            state.Visible = IsSearchElementShown(element);
-            _searchTargetStates[entry.Id] = state;
-        }
-        return state.Visible;
-    }
-
-    private static bool IsSearchElementShown(FrameworkElement element)
-    {
-        DependencyObject? current = element;
-        while (current != null)
-        {
-            if (current is UIElement { Visibility: not Visibility.Visible })
-            {
-                return false;
-            }
-            current = LogicalTreeHelper.GetParent(current) ?? (current is Visual or Visual3D ? VisualTreeHelper.GetParent(current) : null);
-        }
-        return true;
-    }
-
-    private void QueueTopSearchNavigation(TopSearchEntry entry)
-    {
-        _pendingTopSearchEntry = entry;
-        Dispatcher.BeginInvoke(new Action(CompleteTopSearchNavigation), DispatcherPriority.Input);
-    }
-
-    private void CompleteTopSearchNavigation()
-    {
-        TopSearchEntry? entry = _pendingTopSearchEntry;
-        _pendingTopSearchEntry = null;
-        if (entry != null)
-        {
-            NavigateTopSearchEntry(entry);
-        }
-    }
-
-    private void NavigateTopSearchEntry(TopSearchEntry entry)
-    {
-        if (SettingsSubPages.HostOf(entry.PageType) is Type hostPage)
-        {
-            NavigateSubPageSearchEntry(entry, hostPage);
-            return;
-        }
-        if (!GetSidebarPageNames().ContainsKey(entry.PageType))
-        {
-            _pendingTopSearchEntry = null;
-            return;
-        }
-        if (!string.IsNullOrWhiteSpace(entry.TargetText))
-        {
-            _pendingTopSearchEntry = entry;
-        }
-        if (RootFrame.Content?.GetType() == entry.PageType)
-        {
-            Dispatcher.BeginInvoke(new Action(ApplyPendingTopSearchEntry), DispatcherPriority.Loaded);
-            return;
-        }
-        NavigateTopNav(entry.PageType);
-    }
-
-    private void NavigateSubPageSearchEntry(TopSearchEntry entry, Type hostPage)
-    {
-        if (!GetSidebarPageNames().ContainsKey(hostPage))
-        {
-            _pendingTopSearchEntry = null;
-            return;
-        }
-        _pendingTopSearchEntry = entry;
-        if (RootFrame.Content?.GetType() == entry.PageType)
-        {
-            Dispatcher.BeginInvoke(new Action(ApplyPendingTopSearchEntry), DispatcherPriority.Loaded);
-            return;
-        }
-        if (hostPage == typeof(ModsPage) && RootFrame.Content is ModsPage { IsLoaded: true } modsPage)
-        {
-            modsPage.OpenSubPage(entry.PageType);
-            return;
-        }
-        if (hostPage == typeof(BehaviourPage) && RootFrame.Content is BehaviourPage { IsLoaded: true } behaviourPage)
-        {
-            behaviourPage.OpenSubPage(entry.PageType);
-            return;
-        }
-        if (hostPage == typeof(FastFlagsPage) && RootFrame.Content is FastFlagsPage { IsLoaded: true } fastFlagsPage)
-        {
-            fastFlagsPage.OpenSubPage(entry.PageType);
-            return;
-        }
-        SettingsSubPages.Pending = entry.PageType;
-        if (SettingsSubPages.HostOf(RootFrame.Content?.GetType()) == hostPage && RootFrame.CanGoBack)
-        {
-            RootFrame.GoBack();
-            return;
-        }
-        NavigateTopNav(hostPage);
-    }
-
-    private void ApplyPendingTopSearchEntry()
-    {
-        TopSearchEntry? entry = _pendingTopSearchEntry;
-        _pendingTopSearchEntry = null;
-        if (
-            entry == null
-            || string.IsNullOrWhiteSpace(entry.TargetText)
-            || RootFrame.Content?.GetType() != entry.PageType
-            || RootFrame.Content is not Page page
-        )
-        {
-            return;
-        }
-        int generation = Interlocked.Increment(ref _topSearchNavigationGeneration);
-        _ = ApplyTopSearchEntryAsync(page, entry, generation);
-    }
-
-    private async Task ApplyTopSearchEntryAsync(Page page, TopSearchEntry entry, int generation)
-    {
-        try
-        {
-            FrameworkElement? target = null;
-            for (int attempt = 0; attempt < 3 && generation == Volatile.Read(ref _topSearchNavigationGeneration) && !_isClosed; attempt++)
-            {
-                page.UpdateLayout();
-                target = FindTopSearchTarget(page, entry);
-                if (target != null)
-                {
-                    RevealTopSearchTarget(target, page);
-                    if (!target.IsVisible)
-                    {
-                        RevealSearchContainers(page, entry);
-                    }
-                    page.UpdateLayout();
-                    await Dispatcher.InvokeAsync(
-                        page.UpdateLayout,
-                        attempt == 0 ? DispatcherPriority.Loaded : DispatcherPriority.ContextIdle
-                    );
-                    if (target.IsVisible || attempt == 2)
-                    {
-                        break;
-                    }
-                }
-                else
-                {
-                    RevealSearchContainers(page, entry);
-                    await Dispatcher.InvokeAsync(page.UpdateLayout, DispatcherPriority.Loaded);
-                }
-            }
-            if (
-                generation != Volatile.Read(ref _topSearchNavigationGeneration)
-                || _isClosed
-                || RootFrame.Content?.GetType() != entry.PageType
-            )
-            {
-                return;
-            }
-            if (target == null)
-            {
-                PerformSearch(entry.TargetText ?? string.Empty);
-                return;
-            }
-            CachePageSearchTargets(page);
-            ScrollSearchTargetIntoView(target);
-            FocusSearchTarget(target);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("MainWindow::Search", "Could not navigate to the selected setting: " + ex.Message);
-            if (!_isClosed && RootFrame.Content is Page currentPage && RootFrame.Content?.GetType() == entry.PageType)
-            {
-                PerformSearch(entry.TargetText ?? string.Empty);
-            }
-        }
-    }
-
-    private static FrameworkElement? FindTopSearchTarget(Page page, TopSearchEntry entry)
-    {
-        return EnumerateSearchElements(page)
-            .Select(element => (Element: element, Score: ScoreSearchTarget(element, entry)))
-            .Where(item => item.Score < int.MaxValue)
-            .OrderBy(item => item.Score)
-            .ThenByDescending(item => item.Element.IsVisible)
-            .Select(item => item.Element)
-            .FirstOrDefault();
-    }
-
-    private static int ScoreSearchTarget(FrameworkElement element, TopSearchEntry entry)
-    {
-        if (
-            !string.IsNullOrWhiteSpace(element.Name)
-            && entry.TargetTerms.Any(term => string.Equals(element.Name, term, StringComparison.OrdinalIgnoreCase))
-        )
-        {
-            return 0;
-        }
-        string text = GetSearchableElementText(element);
-        if (element is OptionControl option)
-        {
-            if (
-                entry.TargetTerms.Any(term =>
-                    string.Equals(SearchCatalog.Resolve(option.Header), SearchCatalog.Resolve(term), StringComparison.OrdinalIgnoreCase)
-                )
-            )
-            {
-                return 1;
-            }
-            if (entry.TargetTerms.Any(term => IsFuzzyMatch(option.Header + " " + option.Description, SearchCatalog.Resolve(term))))
-            {
-                return 10;
-            }
-        }
-        if (
-            text.Length > 0
-            && entry.TargetTerms.Any(term =>
-                string.Equals(NormalizeSearchText(text), NormalizeSearchText(SearchCatalog.Resolve(term)), StringComparison.Ordinal)
-            )
-        )
-        {
-            return 20;
-        }
-        if (text.Length > 0 && entry.TargetTerms.Any(term => IsFuzzyMatch(text, SearchCatalog.Resolve(term))))
-        {
-            return 50;
-        }
-        return int.MaxValue;
-    }
-
-    private static void RevealSearchContainers(Page page, TopSearchEntry entry)
-    {
-        if (entry.ContainerTerms.Count == 0)
-        {
-            return;
-        }
-        foreach (FrameworkElement element in EnumerateSearchElements(page))
-        {
-            string text = GetSearchableElementText(element);
-            if (!entry.ContainerTerms.Any(term => IsFuzzyMatch(text, SearchCatalog.Resolve(term))))
-            {
-                continue;
-            }
-            if (
-                element is TabItem tabItem
-                && tabItem.IsEnabled
-                && tabItem.Visibility == Visibility.Visible
-                && ItemsControl.ItemsControlFromItemContainer(tabItem) is TabControl tabControl
-            )
-            {
-                tabControl.SelectedItem = tabItem;
-            }
-            else if (element is System.Windows.Controls.Expander nativeExpander)
-            {
-                nativeExpander.IsExpanded = true;
-            }
-            else if (element is Voidstrap.UI.Elements.Controls.Expander expander)
-            {
-                expander.IsExpanded = true;
-            }
-        }
-    }
-
-    internal static void RevealTopSearchTarget(FrameworkElement target, Page page)
-    {
-        for (DependencyObject? current = target; current != null && current != page; current = GetParent(current))
-        {
-            if (current is Voidstrap.UI.Elements.Controls.Expander expander)
-            {
-                expander.IsExpanded = true;
-            }
-            if (current is System.Windows.Controls.Expander nativeExpander)
-            {
-                nativeExpander.IsExpanded = true;
-            }
-            if (current is TabItem tabItem)
-            {
-                TabControl? tabControl = FindAncestor<TabControl>(tabItem);
-                if (tabControl != null)
-                {
-                    tabControl.SelectedItem = tabItem;
-                }
-            }
-        }
-    }
-
     private static DependencyObject? GetParent(DependencyObject current)
     {
         if (current is Visual || current is Visual3D)
@@ -2560,83 +1663,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             }
         }
         return LogicalTreeHelper.GetParent(current);
-    }
-
-    internal static IReadOnlyList<FrameworkElement> EnumerateSearchElements(DependencyObject root)
-    {
-        List<FrameworkElement> elements = new List<FrameworkElement>();
-        Queue<DependencyObject> pending = new Queue<DependencyObject>();
-        HashSet<DependencyObject> seen = new HashSet<DependencyObject>(ReferenceEqualityComparer.Instance);
-        pending.Enqueue(root);
-        while (pending.Count > 0)
-        {
-            DependencyObject current = pending.Dequeue();
-            if (!seen.Add(current))
-            {
-                continue;
-            }
-            if (current is FrameworkElement element)
-            {
-                elements.Add(element);
-            }
-            if (current is Visual or System.Windows.Media.Media3D.Visual3D)
-            {
-                try
-                {
-                    int visualChildren = VisualTreeHelper.GetChildrenCount(current);
-                    for (int index = 0; index < visualChildren; index++)
-                    {
-                        pending.Enqueue(VisualTreeHelper.GetChild(current, index));
-                    }
-                }
-                catch (Exception ex) when (ex is InvalidOperationException or ArgumentException) { }
-            }
-            object[] logicalChildren;
-            try
-            {
-                logicalChildren = LogicalTreeHelper.GetChildren(current).Cast<object>().ToArray();
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
-            {
-                logicalChildren = Array.Empty<object>();
-            }
-            foreach (object child in logicalChildren)
-            {
-                if (child is DependencyObject dependencyChild)
-                {
-                    pending.Enqueue(dependencyChild);
-                }
-            }
-            if (current is ContentControl contentControl && contentControl.Content is DependencyObject content)
-            {
-                pending.Enqueue(content);
-            }
-            if (current is ItemsControl itemsControl)
-            {
-                object[] items;
-                try
-                {
-                    items = itemsControl.Items.Cast<object>().ToArray();
-                }
-                catch (InvalidOperationException)
-                {
-                    items = Array.Empty<object>();
-                }
-                foreach (object item in items)
-                {
-                    if (item is DependencyObject dependencyItem)
-                    {
-                        pending.Enqueue(dependencyItem);
-                    }
-                }
-            }
-        }
-        return elements;
-    }
-
-    private static string FormatSearchName(string name)
-    {
-        return CamelCaseBoundaryPattern.Replace(name.Replace('_', ' '), " ");
     }
 
     private void PagesMenuButton_Click(object sender, RoutedEventArgs e)
@@ -2694,23 +1720,28 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void ModPageMenuItem_Click(object sender, RoutedEventArgs e)
     {
         ModPagesMenuPopup.IsOpen = false;
-        if (sender is FrameworkElement { Tag: Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry { IsAction: true } action })
+        if (sender is FrameworkElement { Tag: Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry entry })
+            OpenModPageEntry(entry);
+    }
+
+    internal void OpenModPageEntry(Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry entry)
+    {
+        if (!entry.IsAction)
         {
-            System.Text.Json.Nodes.JsonObject payload = new()
-            {
-                ["id"] = action.Id,
-                ["plugin"] = action.Plugin,
-                ["event"] = "menu",
-                ["name"] = action.Key,
-                ["type"] = "ModPage",
-                ["text"] = action.Title,
-                ["window"] = "MainWindow",
-            };
-            _ = Task.Run(() => Voidstrap.Integrations.Plugins.PluginHost.Invoke("ui.event", payload));
+            OpenModCustomPage(ToPageInfo(entry));
             return;
         }
-        if (sender is FrameworkElement { Tag: Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry entry })
-            OpenModCustomPage(ToPageInfo(entry));
+        System.Text.Json.Nodes.JsonObject payload = new()
+        {
+            ["id"] = entry.Id,
+            ["plugin"] = entry.Plugin,
+            ["event"] = "menu",
+            ["name"] = entry.Key,
+            ["type"] = "ModPage",
+            ["text"] = entry.Title,
+            ["window"] = "MainWindow",
+        };
+        _ = Task.Run(() => Voidstrap.Integrations.Plugins.PluginHost.Invoke("ui.event", payload));
     }
 
     private static Voidstrap.Integrations.Plugins.PluginSidebar.ModPageInfo ToPageInfo(Voidstrap.Integrations.Plugins.PluginModPages.ModPageEntry entry) =>
@@ -2755,29 +1786,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ShowLibraryPage();
     }
 
-    private LibraryPage ShowLibraryPage()
-    {
-        _libraryPage ??= new LibraryPage();
-        if (!ReferenceEquals(RootFrame.Content, _libraryPage))
-        {
-            RootNavigation.NavigateExternal(_libraryPage);
-        }
-        return _libraryPage;
-    }
-
     internal void ShowLibraryGame(long placeId, long universeId, string name)
     {
         if (placeId > 0 || universeId > 0)
             _ = ShowLibraryPage().OpenGameAsync(placeId, universeId, name);
-    }
-
-    public void ShowRobloxNews()
-    {
-        _robloxNewsPage ??= new Pages.RobloxNewsPage();
-        if (!ReferenceEquals(RootFrame.Content, _robloxNewsPage))
-        {
-            RootNavigation.NavigateExternal(_robloxNewsPage);
-        }
     }
 
     private async void TopNavSpotify_Click(object sender, RoutedEventArgs e)
@@ -2785,6 +1797,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (Voidstrap.Utility.Platform.IsMacOS)
             return;
         PagesMenuPopup.IsOpen = false;
+        await OpenSpotifyAsync();
+    }
+
+    internal async Task OpenSpotifyAsync()
+    {
         if (SpotifyOverlay.Visibility != Visibility.Visible)
         {
             SpotifyPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
@@ -2996,7 +2013,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void LinuxRuntimeTitleButton_Click(object sender, RoutedEventArgs e) =>
         OpenLinuxRuntimeTabForRuntime(Voidstrap.Utility.LinuxRuntimeChoice.PageRuntime);
 
-    private bool OpenLinuxRuntimeTabForRuntime(string runtime)
+    internal bool OpenLinuxRuntimeTabForRuntime(string runtime)
     {
         if (!Voidstrap.Utility.Platform.UsesLinuxHost || _isClosed)
             return false;
@@ -3021,7 +2038,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return true;
     }
 
-    private bool OpenLinuxRuntimeTab(bool? rosemary = null)
+    internal bool OpenLinuxRuntimeTab(bool? rosemary = null)
     {
         if (!Voidstrap.Utility.Platform.UsesLinuxHost || _isClosed)
         {
@@ -3157,8 +2174,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 Navigate(typeof(ShortcutsPage));
                 break;
             case "About":
-                if (DataContext is MainWindowViewModel vm)
-                    vm.OpenAboutCommand.Execute(null);
+                OpenAbout();
                 break;
         }
     }
@@ -3172,11 +2188,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void TopNavManager_Click(object sender, RoutedEventArgs e)
     {
         PagesMenuPopup.IsOpen = false;
-        _managerPage ??= new DownloadsPage();
-        if (!ReferenceEquals(RootFrame.Content, _managerPage))
-        {
-            RootNavigation.NavigateExternal(_managerPage);
-        }
+        ShowPage(ref _managerPage);
     }
 
     private DownloadsPage? _managerPage;
@@ -3189,7 +2201,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         OpenNewsPage();
     }
 
-    private void OpenNewsPage()
+    internal void OpenNewsPage()
     {
         if (_newsPage != null && ReferenceEquals(RootFrame.Content, _newsPage))
             return;
@@ -3205,20 +2217,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private ThemeEditorPage? _themeEditorPage;
 
     private EffectsPage? _effectsPage;
-
-    internal void OpenEffectsPage()
-    {
-        _effectsPage ??= new EffectsPage();
-        if (!ReferenceEquals(RootFrame.Content, _effectsPage))
-            RootNavigation.NavigateExternal(_effectsPage);
-    }
-
-    internal void OpenThemeEditorPage()
-    {
-        _themeEditorPage ??= new ThemeEditorPage();
-        if (!ReferenceEquals(RootFrame.Content, _themeEditorPage))
-            RootNavigation.NavigateExternal(_themeEditorPage);
-    }
 
     private void TopNavModPacks_Click(object sender, RoutedEventArgs e) => OpenModPacksPage();
 
@@ -3250,19 +2248,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _modPacksPage.Arrange(new Rect(size));
     }
 
-    internal void OpenModPacksPage()
-    {
-        PagesMenuPopup.IsOpen = false;
-        _modPacksPage ??= new ModPacksPage();
-        if (!ReferenceEquals(RootFrame.Content, _modPacksPage))
-            RootNavigation.NavigateExternal(_modPacksPage);
-    }
-
     private FriendsPage? _friendsPage;
 
     private void FriendsButton_Click(object sender, RoutedEventArgs e) => ShowFriendsPage();
 
-    private FriendsPage ShowFriendsPage()
+    internal FriendsPage ShowFriendsPage()
     {
         if (_friendsPage == null)
         {
@@ -3310,23 +2300,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ShowVoidstrapModsPage();
     }
 
-    private void ShowVoidstrapModsPage()
-    {
-        _voidstrapModsPage ??= new VoidstrapModsPage();
-        if (!ReferenceEquals(RootFrame.Content, _voidstrapModsPage))
-        {
-            RootNavigation.NavigateExternal(_voidstrapModsPage);
-        }
-    }
-
     private void TopNavServers_Click(object sender, RoutedEventArgs e)
     {
         PagesMenuPopup.IsOpen = false;
-        _privateServersPage ??= new PrivateServersPage();
-        if (!ReferenceEquals(RootFrame.Content, _privateServersPage))
-        {
-            RootNavigation.NavigateExternal(_privateServersPage);
-        }
+        ShowPrivateServersPage();
     }
 
     private async Task WarmPrivateServersAsync()
@@ -3363,418 +2340,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _privateServersPage.Arrange(new Rect(size));
     }
 
-    private void TopSearchButton_Click(object sender, RoutedEventArgs e)
-    {
-        ToggleCommandPalette(false);
-    }
-
-    private void ToggleCommandPalette(bool games)
-    {
-        if (_commandPaletteOpen)
-        {
-            if (_commandPaletteGames == games)
-            {
-                CloseCommandPalette();
-                return;
-            }
-            _commandPaletteGames = games;
-            ApplyCommandPaletteMode();
-            CommandPaletteSearchBox.Text = "";
-            RefreshCommandPaletteResults();
-            FocusCommandPalette();
-            return;
-        }
-        CloseOverlayPopups();
-        ReleaseOpenModals();
-        _commandPaletteGames = games;
-        ApplyCommandPaletteMode();
-        CommandPaletteSearchBox.Text = "";
-        _commandPaletteOpen = true;
-        RefreshCommandPaletteResults();
-        OpenModalOverlay(CommandPalettePanel, CommandPalettePanelScale);
-        Dispatcher.BeginInvoke(new Action(FocusCommandPalette), DispatcherPriority.Input);
-    }
-
-    private void FocusCommandPalette()
-    {
-        if (!_commandPaletteOpen)
-        {
-            return;
-        }
-        CommandPaletteSearchBox.Focus();
-        Keyboard.Focus(CommandPaletteSearchBox);
-    }
-
-    private void CloseCommandPalette()
-    {
-        CancelCommandPaletteSearch();
-        if (!_commandPaletteOpen)
-        {
-            return;
-        }
-        _commandPaletteOpen = false;
-        CloseModalOverlay();
-    }
-
-    private void CommandPaletteClear_Click(object sender, RoutedEventArgs e)
-    {
-        if (string.IsNullOrEmpty(CommandPaletteSearchBox.Text))
-        {
-            CloseCommandPalette();
-            return;
-        }
-        CommandPaletteSearchBox.Clear();
-        CommandPaletteSearchBox.Focus();
-    }
-
-    private void CommandPaletteModeSettings_Click(object sender, RoutedEventArgs e) => SetCommandPaletteMode(false);
-
-    private void CommandPaletteModeGames_Click(object sender, RoutedEventArgs e) => SetCommandPaletteMode(true);
-
-    private void SetCommandPaletteMode(bool games)
-    {
-        if (!_commandPaletteOpen || _commandPaletteGames == games)
-        {
-            FocusCommandPalette();
-            return;
-        }
-        _commandPaletteGames = games;
-        ApplyCommandPaletteMode();
-        RefreshCommandPaletteResults();
-        FocusCommandPalette();
-    }
-
-    private void AddCommandPaletteRecentRows(bool games)
-    {
-        List<CommandPaletteRow> recent = _commandPaletteRecent.Where(row => row.IsGame == games).ToList();
-        if (recent.Count == 0)
-            return;
-        _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = Strings.Ui_Session_Recent });
-        foreach (CommandPaletteRow row in recent)
-            _commandPaletteRows.Add(CopyCommandPaletteRow(row));
-    }
-
-    private static CommandPaletteRow CopyCommandPaletteRow(CommandPaletteRow row) =>
-        new CommandPaletteRow
-        {
-            Title = row.Title,
-            TitleBefore = row.Title,
-            Detail = row.Detail,
-            Icon = row.Icon,
-            ImageUrl = row.ImageUrl,
-            Open = row.Open,
-            IsSetting = row.IsSetting,
-            DetailIsKey = row.DetailIsKey,
-            IsGame = row.IsGame,
-        };
-
-    private void RememberCommandPaletteRow(CommandPaletteRow row)
-    {
-        if (row.IsHeader || row.Open == null)
-            return;
-        _commandPaletteRecent.RemoveAll(item => item.IsGame == row.IsGame && item.Title == row.Title && item.Detail == row.Detail);
-        _commandPaletteRecent.Insert(0, CopyCommandPaletteRow(row));
-        int kept = 0;
-        _commandPaletteRecent.RemoveAll(item => item.IsGame == row.IsGame && ++kept > CommandPaletteMaxRecent);
-    }
-
-    private void OpenCommandPaletteRow(CommandPaletteRow row)
-    {
-        Action? open = row.Open;
-        if (open == null)
-            return;
-        RememberCommandPaletteRow(row);
-        CloseCommandPalette();
-        open();
-    }
-
-    private void ResetCommandPalette()
-    {
-        CancelCommandPaletteSearch();
-        CommandPaletteSearchBox.Text = "";
-        _commandPaletteRows.Clear();
-        _commandPaletteSelected = -1;
-    }
-
-    private void CancelCommandPaletteSearch()
-    {
-        _commandPaletteTypingTimer?.Stop();
-        Interlocked.Increment(ref _commandPaletteSearchGeneration);
-        CancellationTokenSource? cts = _commandPaletteSearchCts;
-        _commandPaletteSearchCts = null;
-        if (cts == null)
-        {
-            return;
-        }
-        cts.Cancel();
-        cts.Dispose();
-    }
-
-    private void ApplyCommandPaletteMode()
-    {
-        CommandPalettePlaceholder.Text = _commandPaletteGames ? Strings.Ui_Main_SearchRobloxGames : Strings.Ui_Main_SearchTitle;
-        ShowCommandPaletteSuggestion(null);
-        CommandPaletteModeSettings.Tag = _commandPaletteGames ? null : "Active";
-        CommandPaletteModeGames.Tag = _commandPaletteGames ? "Active" : null;
-        CommandPaletteEmptyHint.Visibility = _commandPaletteGames ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    internal static long ParseCommandPalettePlaceId(string query)
-    {
-        if (long.TryParse(query, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out long id))
-            return id > 0 ? id : 0;
-        System.Text.RegularExpressions.Match match = System.Text.RegularExpressions.Regex.Match(
-            query,
-            @"(?:/games/|placeId=)(\d{1,18})",
-            System.Text.RegularExpressions.RegexOptions.IgnoreCase
-        );
-        return match.Success && long.TryParse(match.Groups[1].Value, out id) && id > 0 ? id : 0;
-    }
-
-    private void RefreshRobloxGameResults()
-    {
-        CancelCommandPaletteSearch();
-        int generation = Volatile.Read(ref _commandPaletteSearchGeneration);
-        string query = CommandPaletteSearchBox.Text?.Trim() ?? "";
-        _commandPaletteAppliedGeneration = generation;
-        if (query.Length == 0)
-        {
-            ShowRobloxGameResults(query, null, Strings.Ui_Main_PaletteGamesHint);
-            return;
-        }
-        ShowRobloxGameResults(query, null, null);
-        CancellationTokenSource cts = new CancellationTokenSource();
-        _commandPaletteSearchCts = cts;
-        _ = SearchRobloxGamesAsync(generation, query, cts.Token);
-    }
-
-    private async Task SearchRobloxGamesAsync(int generation, string query, CancellationToken token)
-    {
-        const string LOG_IDENT = "MainWindow::SearchRobloxGames";
-        List<(string Name, long PlaceId, long Players, string? Icon)> games;
-        string? error = null;
-        try
-        {
-            await Task.Delay(300, token);
-            games = await Task.Run(() => FetchRobloxGamesAsync(query, token), token);
-        }
-        catch (OperationCanceledException)
-        {
-            return;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException(LOG_IDENT, ex);
-            games = new List<(string, long, long, string?)>();
-            error = Strings.Ui_Main_PaletteGamesFailed;
-        }
-        if (token.IsCancellationRequested || generation != Volatile.Read(ref _commandPaletteSearchGeneration) || !_commandPaletteOpen || !_commandPaletteGames)
-            return;
-        ShowRobloxGameResults(query, games, error);
-    }
-
-    private async Task<List<(string Name, long PlaceId, long Players, string? Icon)>> FetchRobloxGamesAsync(string query, CancellationToken token)
-    {
-        string url = "https://apis.roblox.com/search-api/omni-search?searchQuery=" + Uri.EscapeDataString(query)
-            + "&pageToken=&sessionId=" + _robloxGameSearchSession + "&pageType=all";
-        string body = await Http.GetStringBoundedAsync(App.HttpClient, url, 4 * 1024 * 1024, token).ConfigureAwait(false);
-        List<(string, long, long, string?)> results = new();
-        List<long> universes = new();
-        HashSet<long> seen = new();
-        using JsonDocument document = JsonDocument.Parse(body);
-        if (!document.RootElement.TryGetProperty("searchResults", out JsonElement groups) || groups.ValueKind != JsonValueKind.Array)
-            return results;
-        foreach (JsonElement group in groups.EnumerateArray())
-        {
-            if (group.ValueKind != JsonValueKind.Object || !group.TryGetProperty("contents", out JsonElement contents) || contents.ValueKind != JsonValueKind.Array)
-                continue;
-            foreach (JsonElement item in contents.EnumerateArray())
-            {
-                if (results.Count >= 40)
-                    break;
-                if (item.ValueKind != JsonValueKind.Object)
-                    continue;
-                if (item.TryGetProperty("isSponsored", out JsonElement sponsored) && sponsored.ValueKind == JsonValueKind.True)
-                    continue;
-                if (!item.TryGetProperty("rootPlaceId", out JsonElement place) || place.ValueKind != JsonValueKind.Number || !place.TryGetInt64(out long id) || id <= 0 || !seen.Add(id))
-                    continue;
-                string name = item.TryGetProperty("name", out JsonElement nameElement) && nameElement.ValueKind == JsonValueKind.String
-                    ? nameElement.GetString() ?? ""
-                    : "";
-                long players = item.TryGetProperty("playerCount", out JsonElement count) && count.ValueKind == JsonValueKind.Number && count.TryGetInt64(out long value) ? value : 0;
-                long universe = item.TryGetProperty("universeId", out JsonElement universeElement) && universeElement.ValueKind == JsonValueKind.Number && universeElement.TryGetInt64(out long universeValue) ? universeValue : 0;
-                universes.Add(universe);
-                results.Add((string.IsNullOrWhiteSpace(name) ? id.ToString(System.Globalization.CultureInfo.InvariantCulture) : name.Trim(), id, players, null));
-            }
-        }
-        if (results.Count == 0)
-            return results;
-        try
-        {
-            string ids = string.Join(',', universes.Where(static id => id > 0).Distinct());
-            if (ids.Length == 0)
-                return results;
-            string iconBody = await Http.GetStringBoundedAsync(
-                App.HttpClient,
-                "https://thumbnails.roblox.com/v1/games/icons?universeIds=" + ids + "&size=50x50&format=Png&isCircular=false",
-                1024 * 1024,
-                token
-            ).ConfigureAwait(false);
-            Dictionary<long, string> icons = new();
-            using JsonDocument iconDocument = JsonDocument.Parse(iconBody);
-            if (iconDocument.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
-            {
-                foreach (JsonElement icon in data.EnumerateArray())
-                {
-                    if (icon.ValueKind == JsonValueKind.Object
-                        && icon.TryGetProperty("targetId", out JsonElement target) && target.ValueKind == JsonValueKind.Number && target.TryGetInt64(out long targetId)
-                        && icon.TryGetProperty("imageUrl", out JsonElement image) && image.ValueKind == JsonValueKind.String
-                        && image.GetString() is string imageUrl && imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-                        icons[targetId] = imageUrl;
-                }
-            }
-            for (int index = 0; index < results.Count; index++)
-            {
-                if (icons.TryGetValue(universes[index], out string? iconUrl))
-                    results[index] = (results[index].Item1, results[index].Item2, results[index].Item3, iconUrl);
-            }
-        }
-        catch (Exception ex) when (ex is HttpRequestException or JsonException or InvalidOperationException)
-        {
-            App.Logger.WriteLine("MainWindow::FetchRobloxGames", "Game icons could not be loaded: " + ex.Message);
-        }
-        return results;
-    }
-
-    private void ShowRobloxGameResults(string query, List<(string Name, long PlaceId, long Players, string? Icon)>? games, string? message)
-    {
-        _commandPaletteRows.Clear();
-        _commandPaletteSelected = -1;
-        int results = 0;
-        if (query.Length == 0)
-        {
-            AddCommandPaletteRecentRows(true);
-            results = _commandPaletteRows.Count(row => !row.IsHeader);
-        }
-        long direct = ParseCommandPalettePlaceId(query);
-        if (direct > 0)
-        {
-            _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = Strings.Ui_Main_PalettePlace });
-            _commandPaletteRows.Add(
-                CreateCommandPaletteRow(
-                    string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.Ui_Main_PaletteJoinPlace, direct),
-                    "",
-                    SymbolRegular.Play24,
-                    "",
-                    () => LaunchRobloxGameFromPalette(direct),
-                    isGame: true
-                )
-            );
-            results++;
-        }
-        if (games != null && games.Count > 0)
-        {
-            _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = Strings.Ui_Main_PaletteGames });
-            foreach ((string name, long placeId, long players, string? iconUrl) in games)
-            {
-                long captured = placeId;
-                _commandPaletteRows.Add(
-                    CreateCommandPaletteRow(
-                        name,
-                        players > 0 ? string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.Ui_Main_PalettePlaying, players) : "",
-                        SymbolRegular.Games24,
-                        query,
-                        () => LaunchRobloxGameFromPalette(captured),
-                        imageUrl: iconUrl,
-                        isGame: true
-                    )
-                );
-                results++;
-            }
-        }
-        bool searching = games == null && message == null && query.Length > 0;
-        CommandPaletteEmpty.Visibility = !searching && results == 0 ? Visibility.Visible : Visibility.Collapsed;
-        CommandPaletteEmptyText.Text = message ?? string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.Ui_Main_PaletteNoResults, query);
-        CommandPaletteResultsScroll.Visibility = results == 0 ? Visibility.Collapsed : Visibility.Visible;
-        CommandPaletteCount.Text =
-            query.Length == 0 ? ""
-            : searching ? Strings.Ui_Main_PaletteSearching
-            : results == 1 ? Strings.Ui_Main_PaletteOneResult
-            : string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.Ui_Main_PaletteResults, results);
-        CommandPaletteResultsScroll.ScrollToTop();
-        MoveCommandPaletteSelection(1);
-    }
-
-    private static void LaunchRobloxGameFromPalette(long placeId)
-    {
-        if (placeId > 0)
-            LibraryViewModel.TryLaunchPlayer($"roblox://experiences/start?placeId={placeId}");
-    }
-
-    private void RefreshCommandPaletteResults()
-    {
-        if (_commandPaletteGames)
-        {
-            RefreshRobloxGameResults();
-            return;
-        }
-        CancelCommandPaletteSearch();
-        int generation = Volatile.Read(ref _commandPaletteSearchGeneration);
-        CommandPaletteSnapshot snapshot = CaptureCommandPaletteSnapshot();
-        List<CommandPalettePage> pages = MatchCommandPalettePages(snapshot);
-        if (snapshot.Query.Length == 0)
-        {
-            ApplyCommandPaletteResults(generation, snapshot, pages, new List<TopSearchEntry>());
-            return;
-        }
-        CommandPaletteCount.Text = Strings.Ui_Main_PaletteSearching;
-        CancellationTokenSource cts = new CancellationTokenSource();
-        _commandPaletteSearchCts = cts;
-        _ = RankCommandPaletteSettingsAsync(generation, snapshot, pages, cts.Token);
-    }
-
-    private CommandPaletteSnapshot CaptureCommandPaletteSnapshot()
-    {
-        string query = CommandPaletteSearchBox.Text?.Trim() ?? "";
-        Dictionary<Type, string> pageNames = GetSearchPageNames();
-        Dictionary<Type, SymbolRegular> pageIcons = new Dictionary<Type, SymbolRegular>();
-        List<CommandPalettePage> pages = new List<CommandPalettePage>();
-        foreach (NavigationItem item in GetNavigationItemsInServiceOrder())
-        {
-            if (
-                item.PageType == null
-                || !pageNames.TryGetValue(item.PageType, out string? pageName)
-                || pageIcons.ContainsKey(item.PageType)
-            )
-            {
-                continue;
-            }
-            SymbolRegular icon = item.Icon == SymbolRegular.Empty ? SymbolRegular.Document24 : item.Icon;
-            pageIcons.Add(item.PageType, icon);
-            Type pageType = item.PageType;
-            string section = SidebarCustomizationItems.FirstOrDefault(definition => definition.Key == item.Name)?.Section ?? "Footer";
-            pages.Add(
-                new CommandPalettePage(pageType, pageName, icon, GetNavShortcutLabel(pageType), () => NavigateTopNav(pageType), section)
-            );
-        }
-        foreach (Type subPage in SettingsSubPages.All)
-        {
-            if (SettingsSubPages.HostOf(subPage) is Type hostPage && pageIcons.TryGetValue(hostPage, out SymbolRegular hostIcon))
-                pageIcons.TryAdd(subPage, hostIcon);
-        }
-        pages.Add(
-            new CommandPalettePage(
-                typeof(Page),
-                Strings.Ui_Pages_Library,
-                SymbolRegular.Apps24,
-                "",
-                () => TopNavLibrary_Click(this, new RoutedEventArgs())
-            )
-        );
-        return new CommandPaletteSnapshot(query, pages, pageNames, pageIcons, _topSearchEntriesList.ToArray());
-    }
-
-    private static string GetNavShortcutLabel(Type pageType)
+    internal static string GetNavShortcutLabel(Type pageType)
     {
         foreach (var shortcut in NavShortcuts)
         {
@@ -3786,454 +2352,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             }
         }
         return "";
-    }
-
-    private static List<CommandPalettePage> MatchCommandPalettePages(CommandPaletteSnapshot snapshot)
-    {
-        if (snapshot.Query.Length == 0)
-        {
-            return snapshot.Pages.ToList();
-        }
-        string normalizedQuery = NormalizeSearchText(snapshot.Query);
-        return snapshot
-            .Pages.Where(page => IsFuzzyMatch(page.Name, snapshot.Query))
-            .OrderBy(page => NormalizeSearchText(page.Name).StartsWith(normalizedQuery, StringComparison.Ordinal) ? 0 : 1)
-            .ToList();
-    }
-
-    private async Task RankCommandPaletteSettingsAsync(
-        int generation,
-        CommandPaletteSnapshot snapshot,
-        List<CommandPalettePage> pages,
-        CancellationToken token
-    )
-    {
-        FeatureSearchResult ranked;
-        try
-        {
-            ranked = await Task.Run(() => RankFeatureSearch(snapshot, token), token);
-        }
-        catch (OperationCanceledException)
-        {
-            return;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("MainWindow::Search", "Could not rank search results: " + ex.Message);
-            return;
-        }
-        if (
-            _isClosed
-            || token.IsCancellationRequested
-            || generation != Volatile.Read(ref _commandPaletteSearchGeneration)
-            || !_commandPaletteOpen
-        )
-        {
-            return;
-        }
-        ApplyCommandPaletteResults(generation, snapshot, pages, ranked.Entries, ranked.Suggestion);
-    }
-
-    private void ApplyCommandPaletteResults(
-        int generation,
-        CommandPaletteSnapshot snapshot,
-        List<CommandPalettePage> pages,
-        List<TopSearchEntry>? rankedSettings,
-        string? suggestion = null
-    )
-    {
-        if (rankedSettings != null || snapshot.Query.Length == 0)
-            ShowCommandPaletteSuggestion(suggestion);
-        CommandPaletteRow? previous =
-            _commandPaletteSelected >= 0 && _commandPaletteSelected < _commandPaletteRows.Count
-                ? _commandPaletteRows[_commandPaletteSelected]
-                : null;
-        string? keepTitle =
-            rankedSettings != null && previous != null && !previous.IsHeader ? previous.Title + "\n" + previous.Detail : null;
-        _commandPaletteRows.Clear();
-        _commandPaletteSelected = -1;
-        int results = 0;
-        if (snapshot.Query.Length == 0)
-        {
-            AddCommandPaletteRecentRows(false);
-            results += _commandPaletteRows.Count(row => !row.IsHeader);
-        }
-        if (pages.Count > 0 && snapshot.Query.Length == 0)
-        {
-            foreach (
-                (string section, string title) in new[]
-                {
-                    ("Core", Strings.Ui_Nav_Core),
-                    ("Configuration", Strings.Ui_Nav_Configuration),
-                    ("Footer", Strings.Ui_Appearance_TabApplication),
-                }
-            )
-            {
-                List<CommandPalettePage> sectionPages = pages.Where(page => page.Section == section).ToList();
-                if (sectionPages.Count == 0)
-                    continue;
-                _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = title });
-                foreach (CommandPalettePage page in sectionPages)
-                {
-                    _commandPaletteRows.Add(CreateCommandPaletteRow(page.Name, page.Shortcut, page.Icon, snapshot.Query, page.Open, detailIsKey: true));
-                    results++;
-                }
-            }
-        }
-        else if (pages.Count > 0)
-        {
-            _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = Strings.Ui_Main_PalettePages });
-            foreach (CommandPalettePage page in pages)
-            {
-                _commandPaletteRows.Add(CreateCommandPaletteRow(page.Name, page.Shortcut, page.Icon, snapshot.Query, page.Open, detailIsKey: true));
-                results++;
-            }
-        }
-        if (rankedSettings != null && rankedSettings.Count > 0)
-        {
-            List<TopSearchEntry> shown = rankedSettings
-                .Where(IsSearchEntryShown)
-                .DistinctBy(entry => (entry.PageType, entry.NormalizedTargetText))
-                .Take(CommandPaletteMaxSettings)
-                .ToList();
-            if (shown.Count > 0)
-            {
-                _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = Strings.Ui_Main_PaletteSettings });
-                foreach (TopSearchEntry entry in shown)
-                {
-                    TopSearchEntry captured = entry;
-                    string pageName = snapshot.PageNames.GetValueOrDefault(entry.PageType, "");
-                    CommandPaletteRow row = CreateCommandPaletteRow(
-                        entry.TargetText ?? pageName,
-                        FeatureSearchLocation(entry, pageName),
-                        snapshot.PageIcons.GetValueOrDefault(entry.PageType, SymbolRegular.Document24),
-                        snapshot.Query,
-                        () => QueueTopSearchNavigation(captured),
-                        true,
-                        subtitle: FeatureSearchSubtitle(entry, snapshot.Query)
-                    );
-                    _commandPaletteRows.Add(row);
-                    results++;
-                }
-            }
-        }
-        if (rankedSettings != null)
-        {
-            _commandPaletteAppliedGeneration = generation;
-        }
-        bool searching = rankedSettings == null && snapshot.Query.Length > 0;
-        CommandPaletteEmpty.Visibility = !searching && results == 0 ? Visibility.Visible : Visibility.Collapsed;
-        CommandPaletteEmptyText.Text = string.Format(
-            System.Globalization.CultureInfo.CurrentCulture,
-            Strings.Ui_Main_PaletteNoResults,
-            snapshot.Query
-        );
-        CommandPaletteResultsScroll.Visibility = results == 0 ? Visibility.Collapsed : Visibility.Visible;
-        CommandPaletteCount.Text =
-            snapshot.Query.Length == 0 ? ""
-            : searching ? Strings.Ui_Main_PaletteSearching
-            : results == 1 ? Strings.Ui_Main_PaletteOneResult
-            : string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.Ui_Main_PaletteResults, results);
-        int keep =
-            keepTitle == null
-                ? -1
-                : _commandPaletteRows.ToList().FindIndex(row => !row.IsHeader && row.Title + "\n" + row.Detail == keepTitle);
-        if (keep >= 0)
-        {
-            SelectCommandPaletteRow(keep);
-            return;
-        }
-        CommandPaletteResultsScroll.ScrollToTop();
-        MoveCommandPaletteSelection(1);
-    }
-
-    private static CommandPaletteRow CreateCommandPaletteRow(
-        string title,
-        string detail,
-        SymbolRegular icon,
-        string query,
-        Action open,
-        bool isSetting = false,
-        string? imageUrl = null,
-        bool detailIsKey = false,
-        bool isGame = false,
-        string subtitle = ""
-    )
-    {
-        (string before, string match, string after) = SplitCommandPaletteMatch(title, query);
-        return new CommandPaletteRow
-        {
-            Title = title,
-            TitleBefore = before,
-            TitleMatch = match,
-            TitleAfter = after,
-            Detail = detail,
-            Icon = icon,
-            ImageUrl = imageUrl,
-            Open = open,
-            IsSetting = isSetting,
-            DetailIsKey = detailIsKey,
-            IsGame = isGame,
-            Subtitle = subtitle,
-        };
-    }
-
-    internal static (string Before, string Match, string After) SplitCommandPaletteMatch(string title, string query)
-    {
-        string trimmed = query.Trim();
-        if (title.Length == 0 || trimmed.Length == 0)
-        {
-            return (title, "", "");
-        }
-        int position = FindCommandPaletteMatch(title, trimmed);
-        int length = trimmed.Length;
-        if (position < 0)
-        {
-            foreach (string term in trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries).OrderByDescending(term => term.Length))
-            {
-                position = FindCommandPaletteMatch(title, term);
-                if (position >= 0)
-                {
-                    length = term.Length;
-                    break;
-                }
-            }
-        }
-        if (position < 0)
-        {
-            return (title, "", "");
-        }
-        return (title[..position], title.Substring(position, length), title[(position + length)..]);
-    }
-
-    private static int FindCommandPaletteMatch(string title, string term)
-    {
-        int first = title.IndexOf(term, StringComparison.OrdinalIgnoreCase);
-        for (int position = first; position >= 0; position = title.IndexOf(term, position + 1, StringComparison.OrdinalIgnoreCase))
-        {
-            if (
-                position == 0
-                || !char.IsLetterOrDigit(title[position - 1])
-                || (char.IsUpper(title[position]) && char.IsLower(title[position - 1]))
-            )
-            {
-                return position;
-            }
-        }
-        return first;
-    }
-
-    private void CommandPaletteSearchBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        CommandPalettePlaceholder.Visibility = string.IsNullOrEmpty(CommandPaletteSearchBox.Text)
-            ? Visibility.Visible
-            : Visibility.Collapsed;
-        CommandPaletteClearButton.Visibility = string.IsNullOrEmpty(CommandPaletteSearchBox.Text)
-            ? Visibility.Collapsed
-            : Visibility.Visible;
-        if (!_commandPaletteOpen)
-        {
-            return;
-        }
-        if (string.IsNullOrWhiteSpace(CommandPaletteSearchBox.Text))
-        {
-            RefreshCommandPaletteResults();
-            return;
-        }
-        if (_commandPaletteTypingTimer == null)
-        {
-            _commandPaletteTypingTimer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(110) };
-            _commandPaletteTypingTimer.Tick += CommandPaletteTypingTimer_Tick;
-        }
-        _commandPaletteTypingTimer.Stop();
-        _commandPaletteTypingTimer.Start();
-    }
-
-    private void CommandPaletteTypingTimer_Tick(object? sender, EventArgs e)
-    {
-        _commandPaletteTypingTimer?.Stop();
-        if (_commandPaletteOpen && !_isClosed)
-        {
-            RefreshCommandPaletteResults();
-        }
-    }
-
-    private void FlushCommandPaletteTyping()
-    {
-        if (_commandPaletteTypingTimer?.IsEnabled == true)
-        {
-            CommandPaletteTypingTimer_Tick(null, EventArgs.Empty);
-        }
-    }
-
-    private void CommandPaletteSearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key is Key.Down or Key.Up or Key.Enter or Key.Return)
-        {
-            FlushCommandPaletteTyping();
-        }
-        switch (e.Key)
-        {
-            case Key.Down:
-                MoveCommandPaletteSelection(1);
-                e.Handled = true;
-                break;
-            case Key.Up:
-                MoveCommandPaletteSelection(-1);
-                e.Handled = true;
-                break;
-            case Key.Tab when !Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) && AcceptCommandPaletteSuggestion():
-                e.Handled = true;
-                break;
-            case Key.Tab:
-                MoveCommandPaletteSelection(Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? -1 : 1);
-                e.Handled = true;
-                break;
-            case Key.PageDown:
-                MoveCommandPaletteSelection(8);
-                e.Handled = true;
-                break;
-            case Key.PageUp:
-                MoveCommandPaletteSelection(-8);
-                e.Handled = true;
-                break;
-            case Key.Enter:
-                OpenSelectedCommandPaletteRow();
-                e.Handled = true;
-                break;
-        }
-    }
-
-    private void MoveCommandPaletteSelection(int direction)
-    {
-        int count = _commandPaletteRows.Count;
-        if (count == 0 || direction == 0)
-        {
-            return;
-        }
-        int step = Math.Sign(direction);
-        if (Math.Abs(direction) == 1)
-        {
-            int index = _commandPaletteSelected;
-            for (int tries = 0; tries < count; tries++)
-            {
-                index = ((index + step) % count + count) % count;
-                if (!_commandPaletteRows[index].IsHeader)
-                {
-                    SelectCommandPaletteRow(index);
-                    return;
-                }
-            }
-            return;
-        }
-        int target = Math.Clamp((_commandPaletteSelected < 0 ? 0 : _commandPaletteSelected) + direction, 0, count - 1);
-        while (target >= 0 && target < count && _commandPaletteRows[target].IsHeader)
-        {
-            target += step;
-        }
-        if (target < 0 || target >= count)
-        {
-            target = step > 0 ? LastSelectableCommandPaletteRow() : FirstSelectableCommandPaletteRow();
-        }
-        if (target >= 0)
-        {
-            SelectCommandPaletteRow(target);
-        }
-    }
-
-    private int FirstSelectableCommandPaletteRow()
-    {
-        for (int index = 0; index < _commandPaletteRows.Count; index++)
-        {
-            if (!_commandPaletteRows[index].IsHeader)
-            {
-                return index;
-            }
-        }
-        return -1;
-    }
-
-    private int LastSelectableCommandPaletteRow()
-    {
-        for (int index = _commandPaletteRows.Count - 1; index >= 0; index--)
-        {
-            if (!_commandPaletteRows[index].IsHeader)
-            {
-                return index;
-            }
-        }
-        return -1;
-    }
-
-    private void SelectCommandPaletteRow(int index)
-    {
-        if (_commandPaletteSelected >= 0 && _commandPaletteSelected < _commandPaletteRows.Count)
-        {
-            _commandPaletteRows[_commandPaletteSelected].IsSelected = false;
-        }
-        _commandPaletteSelected = index;
-        if (index < 0 || index >= _commandPaletteRows.Count || _commandPaletteRows[index].IsHeader)
-        {
-            _commandPaletteSelected = -1;
-            return;
-        }
-        _commandPaletteRows[index].IsSelected = true;
-        int reveal = index > 0 && _commandPaletteRows[index - 1].IsHeader ? index - 1 : index;
-        if (CommandPaletteResultsList.ItemContainerGenerator.ContainerFromIndex(index) is FrameworkElement container)
-        {
-            container.BringIntoView();
-        }
-        if (reveal != index && CommandPaletteResultsList.ItemContainerGenerator.ContainerFromIndex(reveal) is FrameworkElement header)
-        {
-            header.BringIntoView();
-        }
-    }
-
-    private void OpenSelectedCommandPaletteRow()
-    {
-        if (
-            !_commandPaletteGames
-            && _commandPaletteAppliedGeneration != Volatile.Read(ref _commandPaletteSearchGeneration)
-            && CommandPaletteSearchBox.Text.Trim().Length > 0
-        )
-        {
-            CancelCommandPaletteSearch();
-            int generation = Volatile.Read(ref _commandPaletteSearchGeneration);
-            CommandPaletteSnapshot snapshot = CaptureCommandPaletteSnapshot();
-            FeatureSearchResult ranked = RankFeatureSearch(snapshot, CancellationToken.None);
-            ApplyCommandPaletteResults(generation, snapshot, MatchCommandPalettePages(snapshot), ranked.Entries, ranked.Suggestion);
-        }
-        if (_commandPaletteSelected < 0 || _commandPaletteSelected >= _commandPaletteRows.Count)
-        {
-            return;
-        }
-        OpenCommandPaletteRow(_commandPaletteRows[_commandPaletteSelected]);
-    }
-
-    private void CommandPaletteRow_MouseEnter(object sender, MouseEventArgs e)
-    {
-        if (sender is FrameworkElement { DataContext: CommandPaletteRow row } && !row.IsHeader)
-        {
-            int index = _commandPaletteRows.IndexOf(row);
-            if (index >= 0 && index != _commandPaletteSelected)
-            {
-                SelectCommandPaletteRow(index);
-            }
-        }
-    }
-
-    private void CommandPaletteRow_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-    {
-        if (sender is FrameworkElement { DataContext: CommandPaletteRow row } && !row.IsHeader)
-        {
-            int index = _commandPaletteRows.IndexOf(row);
-            if (index < 0)
-            {
-                return;
-            }
-            SelectCommandPaletteRow(index);
-            OpenCommandPaletteRow(row);
-        }
     }
 
     private void AppMenuButton_Click(object sender, RoutedEventArgs e)
@@ -4253,8 +2371,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             if (!await CloseAppMenuBeforeDialogAsync())
                 return;
-            Voidstrap.UI.Elements.About.MainWindow window = new Voidstrap.UI.Elements.About.MainWindow { Owner = this };
-            window.ShowOwnedDialog();
+            OpenAbout();
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
@@ -4262,6 +2379,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             App.Logger.WriteException("MainWindow::AppMenuAbout_Click", ex);
         }
     }
+
+    internal void OpenAbout() => new Voidstrap.UI.Elements.About.MainWindow { Owner = this }.ShowOwnedDialog();
 
     private async Task<bool> CloseAppMenuBeforeDialogAsync()
     {
@@ -4286,7 +2405,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool _checkingForUpdates;
 
-    private async Task CheckForUpdatesAsync()
+    internal async Task CheckForUpdatesAsync()
     {
         if (_checkingForUpdates)
         {
@@ -4418,9 +2537,14 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool _creatingSupportFile;
 
-    private async void AppMenuSupportFile_Click(object sender, RoutedEventArgs e)
+    private void AppMenuSupportFile_Click(object sender, RoutedEventArgs e)
     {
         AppMenuPopup.IsOpen = false;
+        CreateSupportFile();
+    }
+
+    internal async void CreateSupportFile()
+    {
         if (_creatingSupportFile)
             return;
         _creatingSupportFile = true;
@@ -4445,7 +2569,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    private static void OpenTopBarFolder(string path)
+    internal static void OpenTopBarFolder(string path)
     {
         if (!Voidstrap.Utility.PlatformShell.TryOpenFolder(path))
         {
@@ -4485,87 +2609,14 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    public bool NavigateToPageByName(string pageName, string? searchQuery = null, bool focusWindow = true)
-    {
-        if (focusWindow)
-        {
-            if (WindowState == System.Windows.WindowState.Minimized)
-                WindowState = System.Windows.WindowState.Normal;
-            Activate();
-        }
-
-        string key = pageName
-            .Trim()
-            .Replace(" ", "", StringComparison.Ordinal)
-            .Replace("Page", "", StringComparison.OrdinalIgnoreCase)
-            .ToLowerInvariant();
-        bool navigated;
-
-        switch (key)
-        {
-            case "library":
-                _libraryPage ??= new LibraryPage();
-                if (!ReferenceEquals(RootFrame.Content, _libraryPage))
-                    RootNavigation.NavigateExternal(_libraryPage);
-                navigated = true;
-                break;
-            case "privateservers":
-            case "servers":
-                _privateServersPage ??= new PrivateServersPage();
-                if (!ReferenceEquals(RootFrame.Content, _privateServersPage))
-                    RootNavigation.NavigateExternal(_privateServersPage);
-                navigated = true;
-                break;
-            case "accounts":
-            case "accountmanager":
-                _accountsPage ??= new AccountsPage();
-                if (!ReferenceEquals(RootFrame.Content, _accountsPage))
-                    RootNavigation.NavigateExternal(_accountsPage);
-                navigated = true;
-                break;
-            case "sober":
-                navigated = OpenLinuxRuntimeTab(false);
-                break;
-            case "mocktail":
-                navigated = OpenLinuxRuntimeTabForRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Mocktail);
-                break;
-            case "rosemary":
-                navigated = OpenLinuxRuntimeTab(true);
-                break;
-            default:
-                Type? targetType = key switch
-                {
-                    "home" => typeof(HomePage),
-                    "integrations" => typeof(IntegrationsPage),
-                    "bootstrapper" or "deployment" => typeof(BehaviourPage),
-                    "appearance" or "customtheme" => typeof(AppearancePage),
-                    "fastflags" or "fastflagsettings" => typeof(FastFlagsPage),
-                    "fastflageditor" => typeof(FastFlagEditorPage),
-                    "mods" => typeof(ModsPage),
-                    "global" or "gbseditor" or "globalbasicsettings" => typeof(GBSEditorPage),
-                    "shortcuts" => typeof(ShortcutsPage),
-                    "extensions" or "extension" => typeof(ExtensionPage),
-                    "downloads" or "manager" => typeof(DownloadsPage),
-                    "settings" or "channel" => typeof(ChannelPage),
-                    _ => null,
-                };
-                if (targetType == null)
-                    return false;
-                navigated = Navigate(targetType);
-                break;
-        }
-
-        if (!string.IsNullOrWhiteSpace(searchQuery))
-        {
-            PerformSearch(searchQuery);
-        }
-
-        return navigated;
-    }
-
     private void AppMenuRestart_Click(object sender, RoutedEventArgs e)
     {
         AppMenuPopup.IsOpen = false;
+        RestartVoidstrap();
+    }
+
+    internal void RestartVoidstrap()
+    {
         App.Settings.FlushDeferred();
         App.State.FlushDeferred();
         App.FastFlags.FlushDeferred();
@@ -4595,267 +2646,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         Navigate(pageType);
-    }
-
-    private readonly List<PageSearchTarget> _searchMatches = new List<PageSearchTarget>();
-
-    private void PerformSearch(string query)
-    {
-        query = query.Trim();
-        if (query.Length == 0 || RootFrame.Content is not Page page)
-        {
-            _searchMatches.Clear();
-            return;
-        }
-        try
-        {
-            page.UpdateLayout();
-            CachePageSearchTargets(page);
-            _lastPage = page;
-            string normalizedQuery = NormalizeSearchText(query);
-            List<(PageSearchTarget Target, int Rank)> ranked = new List<(PageSearchTarget, int)>();
-            foreach (PageSearchTarget target in _pageSearchTargets)
-            {
-                if (!target.Element.IsVisible || !IsFuzzyMatch(target.Text, query))
-                    continue;
-                string text = NormalizeSearchText(target.Text);
-                int rank = text == normalizedQuery ? 0 : text.StartsWith(normalizedQuery, StringComparison.Ordinal) ? 1 : text.Contains(normalizedQuery, StringComparison.Ordinal) ? 2 : 3;
-                ranked.Add((target, rank));
-            }
-            _searchMatches.Clear();
-            _searchMatches.AddRange(ranked.OrderBy(item => item.Rank).Select(item => item.Target));
-            if (_searchMatches.Count > 0)
-                ScrollToSearchMatch(_searchMatches[0]);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("MainWindow::PerformSearch", ex);
-        }
-    }
-
-    private static void ScrollToSearchMatch(PageSearchTarget match)
-    {
-        ScrollViewer? scrollViewer = FindAncestor<ScrollViewer>(match.Element);
-        if (scrollViewer == null)
-        {
-            match.Element.BringIntoView();
-            return;
-        }
-        try
-        {
-            Point point = match.Element.TransformToAncestor(scrollViewer).Transform(new Point(0.0, 0.0));
-            double desiredOffset = scrollViewer.VerticalOffset + point.Y - Math.Max(0.0, (scrollViewer.ViewportHeight - match.Element.ActualHeight) / 2.0);
-            SmoothScrollTo(scrollViewer, Math.Clamp(desiredOffset, 0.0, scrollViewer.ScrollableHeight));
-        }
-        catch (InvalidOperationException)
-        {
-            match.Element.BringIntoView();
-        }
-    }
-
-    private void CachePageSearchTargets(Page page)
-    {
-        _pageSearchTargets.Clear();
-        foreach (FrameworkElement element in EnumerateSearchElements(page))
-        {
-            string text = GetSearchableElementText(element);
-            if (text.Length == 0)
-            {
-                continue;
-            }
-            _pageSearchTargets.Add(new PageSearchTarget { Element = element, Text = text });
-        }
-    }
-
-    private static string GetSearchableElementText(FrameworkElement element)
-    {
-        List<string> parts = new List<string>();
-        if (element is OptionControl optionControl)
-        {
-            parts.Add(SearchCatalog.Resolve(optionControl.Header));
-            parts.Add(SearchCatalog.Resolve(optionControl.Description));
-        }
-        if (element is TextBlock textBlock && !string.IsNullOrWhiteSpace(textBlock.Text))
-        {
-            parts.Add(textBlock.Text);
-        }
-        if (element is System.Windows.Controls.TextBox textBox && !string.IsNullOrWhiteSpace(textBox.Text))
-        {
-            parts.Add(textBox.Text);
-        }
-        if (element is Wpf.Ui.Controls.TextBox uiTextBox && !string.IsNullOrWhiteSpace(uiTextBox.PlaceholderText))
-        {
-            parts.Add(uiTextBox.PlaceholderText);
-        }
-        if (
-            element is HeaderedContentControl headeredContentControl
-            && headeredContentControl.Header is string header
-            && !string.IsNullOrWhiteSpace(header)
-        )
-        {
-            parts.Add(header);
-        }
-        else if (element is HeaderedContentControl complexHeaderControl && complexHeaderControl.Header is DependencyObject complexHeader)
-        {
-            parts.AddRange(
-                EnumerateSearchElements(complexHeader)
-                    .OfType<TextBlock>()
-                    .Select(text => text.Text)
-                    .Where(text => !string.IsNullOrWhiteSpace(text))
-            );
-        }
-        if (element is ContentControl contentControl && contentControl.Content is string content && !string.IsNullOrWhiteSpace(content))
-        {
-            parts.Add(content);
-        }
-        if (element.ToolTip is string toolTip && !string.IsNullOrWhiteSpace(toolTip))
-        {
-            parts.Add(toolTip);
-        }
-        if (!string.IsNullOrWhiteSpace(element.Name))
-        {
-            parts.Add(FormatSearchName(element.Name));
-        }
-        return string.Join(" ", parts.Distinct(StringComparer.OrdinalIgnoreCase));
-    }
-
-    internal static void ScrollSearchTargetIntoView(FrameworkElement target)
-    {
-        try
-        {
-            target.BringIntoView();
-            target.UpdateLayout();
-            ScrollViewer? scrollViewer = null;
-            for (DependencyObject? current = target; current != null; current = GetParent(current))
-            {
-                if (current is ScrollViewer found)
-                {
-                    scrollViewer = found;
-                    break;
-                }
-            }
-            if (scrollViewer == null || !target.IsVisible)
-            {
-                return;
-            }
-            Point point = target.TransformToAncestor(scrollViewer).Transform(new Point(0.0, 0.0));
-            double targetOffset =
-                scrollViewer.VerticalOffset + point.Y - Math.Max(0.0, (scrollViewer.ViewportHeight - target.ActualHeight) / 2.0);
-            scrollViewer.ScrollToVerticalOffset(Math.Clamp(targetOffset, 0.0, scrollViewer.ScrollableHeight));
-        }
-        catch (InvalidOperationException)
-        {
-            target.BringIntoView();
-        }
-    }
-
-    private static void FocusSearchTarget(FrameworkElement target)
-    {
-        Control? control = EnumerateSearchElements(target)
-            .OfType<Control>()
-            .FirstOrDefault(item => item is not OptionControl && item.Focusable && item.IsEnabled && item.IsVisible);
-        if (control != null)
-        {
-            Keyboard.Focus(control);
-        }
-    }
-
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ScrollViewer, DispatcherTimer> _searchScrollTimers = new();
-
-    private static void SmoothScrollTo(ScrollViewer scrollViewer, double targetOffset)
-    {
-        if (_searchScrollTimers.TryGetValue(scrollViewer, out DispatcherTimer? running))
-        {
-            running.Stop();
-            _searchScrollTimers.Remove(scrollViewer);
-        }
-        double startOffset = scrollViewer.VerticalOffset;
-        double distance = targetOffset - startOffset;
-        if (Math.Abs(distance) < 0.5)
-            return;
-        const int steps = 15;
-        int currentStep = 0;
-        DispatcherTimer timer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(15L) };
-        EventHandler? onTick = null;
-        onTick = delegate
-        {
-            currentStep++;
-            double t = (double)currentStep / steps;
-            t = t * t * (3.0 - 2.0 * t);
-            scrollViewer.ScrollToVerticalOffset(startOffset + distance * t);
-            if (currentStep >= steps)
-            {
-                timer.Stop();
-                timer.Tick -= onTick;
-                _searchScrollTimers.Remove(scrollViewer);
-            }
-        };
-        timer.Tick += onTick;
-        _searchScrollTimers.AddOrUpdate(scrollViewer, timer);
-        timer.Start();
-    }
-
-    private static string NormalizeSearchText(string value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return string.Empty;
-        }
-        return WhitespacePattern.Replace(value.Trim().ToLowerInvariant().Replace('_', ' ').Replace('-', ' '), " ");
-    }
-
-    private static bool IsFuzzyMatch(string text, string query)
-    {
-        string normalizedText = NormalizeSearchText(text);
-        string[] terms = NormalizeSearchText(query).Split(separator, StringSplitOptions.RemoveEmptyEntries);
-        if (terms.Length == 0)
-        {
-            return true;
-        }
-        string[] words = normalizedText.Split(separatorArray, StringSplitOptions.RemoveEmptyEntries);
-        foreach (string term in terms)
-        {
-            if (normalizedText.Contains(term, StringComparison.Ordinal))
-            {
-                continue;
-            }
-            int threshold = term.Length < 4 ? 0 : Math.Max(1, term.Length / 4);
-            if (
-                !words.Any(word =>
-                    word.Contains(term, StringComparison.Ordinal)
-                    || (Math.Abs(word.Length - term.Length) <= threshold && LevenshteinDistance(word, term) <= threshold)
-                )
-            )
-            {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    private static int LevenshteinDistance(string s, string t)
-    {
-        if (s.Length > t.Length)
-        {
-            (s, t) = (t, s);
-        }
-        int[] previous = new int[s.Length + 1];
-        int[] current = new int[s.Length + 1];
-        for (int index = 0; index <= s.Length; index++)
-        {
-            previous[index] = index;
-        }
-        for (int row = 1; row <= t.Length; row++)
-        {
-            current[0] = row;
-            for (int column = 1; column <= s.Length; column++)
-            {
-                int substitution = previous[column - 1] + (s[column - 1] == t[row - 1] ? 0 : 1);
-                current[column] = Math.Min(Math.Min(current[column - 1] + 1, previous[column] + 1), substitution);
-            }
-            (previous, current) = (current, previous);
-        }
-        return previous[s.Length];
     }
 
     private void OnGlobalBackgroundChanged(GlobalBackground.State state)
@@ -5471,6 +3261,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void TestModeMenuItem_Click(object sender, RoutedEventArgs e)
     {
         AccountMenuPopup.IsOpen = false;
+        ToggleTestMode();
+    }
+
+    internal void ToggleTestMode()
+    {
         if (DataContext is MainWindowViewModel viewModel)
             viewModel.TestModeEnabled = !viewModel.TestModeEnabled;
     }
@@ -5482,11 +3277,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             ToggleAccountMenu();
             return;
         }
-        _accountsPage ??= new AccountsPage();
-        if (!ReferenceEquals(RootFrame.Content, _accountsPage))
-        {
-            RootNavigation.NavigateExternal(_accountsPage);
-        }
+        ShowAccountsPage();
     }
 
     private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, RpcTabCache> _rpcTabCaches =
@@ -6126,9 +3917,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             e.Handled = true;
             return;
         }
-        if (e.Key == Key.Escape && _commandPaletteOpen && !string.IsNullOrEmpty(CommandPaletteSearchBox.Text))
+        if (e.Key == Key.Escape && _commandPaletteOpen && CommandPalette.HasText)
         {
-            CommandPaletteSearchBox.Clear();
+            CommandPalette.Clear();
             e.Handled = true;
             return;
         }
@@ -6212,7 +4003,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         e.Handled = true;
     }
 
-    private void StepZoom(int direction)
+    internal void StepZoom(int direction)
     {
         int current = App.Settings.Prop.UiZoomPercent;
         int index = Array.IndexOf(ZoomSteps, current);
@@ -6775,7 +4566,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         SidebarToggleIcon.Data = closed ? SidebarClosedIcon : SidebarOpenIcon;
     }
 
-    private void SidebarToggle_Click(object sender, RoutedEventArgs e)
+    private void SidebarToggle_Click(object sender, RoutedEventArgs e) => ToggleSidebar();
+
+    internal void ToggleSidebar()
     {
         if (RootFrame.Content is LibraryPage libraryPage)
         {
@@ -7085,7 +4878,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Mouse.Capture(null);
     }
 
-    private void NotificationsButton_Click(object sender, RoutedEventArgs e)
+    private void NotificationsButton_Click(object sender, RoutedEventArgs e) => OpenNotifications();
+
+    internal void OpenNotifications()
     {
         bool wasOpen = NotificationsOpen;
         CloseTopBarMenus();
@@ -7360,6 +5155,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         UpdateButtonContent();
         UpdateLinuxRuntimeTitleButton();
     }
+
+    internal MainWindowViewModel? ViewModel => DataContext as MainWindowViewModel;
 
     private void UpdateButtonContent()
     {
@@ -7982,14 +5779,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Voidstrap.UI.TaskbarJumpList.UnpublishWindow(_publishedHandle);
         _publishedHandle = 0;
         MainWindowViewModel? closingViewModel = DataContext as MainWindowViewModel;
-        Interlocked.Increment(ref _topSearchNavigationGeneration);
+        CancelPageOpening();
         CloseCommandPalette();
-        if (_commandPaletteTypingTimer != null)
-        {
-            _commandPaletteTypingTimer.Stop();
-            _commandPaletteTypingTimer.Tick -= CommandPaletteTypingTimer_Tick;
-            _commandPaletteTypingTimer = null;
-        }
+        ReleaseSearch();
         ReleaseZoomIndicator();
         _backgroundGeneration++;
         foreach (TaskCompletionSource<bool> waiter in _backgroundAnimationWaiters.Values)
@@ -8191,9 +5983,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _navHistoryForward.Clear();
         _navHistoryCurrent = null;
         _hostPage = null;
-        _pageSearchTargets.Clear();
-        _topSearchEntries.Clear();
-        _topSearchEntriesList.Clear();
         if (LaunchTargetList is not null)
             LaunchTargetList.ItemsSource = null;
         _libraryPage = null;
@@ -8201,7 +5990,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _accountsPage?.Release();
         _accountsPage = null;
         _robloxNewsPage = null;
-        _lastPage = null;
         try
         {
             RootNavigation.ClearCache();
@@ -8382,7 +6170,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    private void ManageModsButton_Click(object sender, RoutedEventArgs e)
+    private void ManageModsButton_Click(object sender, RoutedEventArgs e) => ManageMods();
+
+    internal void ManageMods()
     {
         if (_isClosed)
             return;
@@ -8560,12 +6350,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool _launchTargetOverlayOpen;
 
-    private bool _commandPaletteOpen;
-
-    private bool _commandPaletteGames;
-
-    private readonly string _robloxGameSearchSession = Guid.NewGuid().ToString();
-
     private Border? _modalPanel;
 
     private ScaleTransform? _modalScale;
@@ -8596,7 +6380,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private const int LaunchTargetFrameRate = 240;
 
-    private void OpenLaunchTargetOverlay()
+    internal void OpenLaunchTargetOverlay()
     {
         CloseTopBarMenus();
         ReleaseOpenModals();
@@ -8951,7 +6735,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (_modalPanel != null)
             _modalPanel.CacheMode = null;
         if (ReferenceEquals(_modalPanel, CommandPalettePanel))
-            ResetCommandPalette();
+            CommandPalette.Reset();
         if (_modalPanel != null)
             ReleaseModalContent(_modalPanel);
         if (_modalScale != null)
@@ -8993,7 +6777,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         if (_commandPaletteOpen)
         {
-            CancelCommandPaletteSearch();
+            CommandPalette.Stop();
             _commandPaletteOpen = false;
         }
         _simpleModalOpen = false;
@@ -9045,7 +6829,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Navigate(typeof(ExtensionPage));
     }
 
-    private void ShowReleaseNotes()
+    internal void ShowReleaseNotes()
     {
         ReleaseReleaseNotes();
         Voidstrap.UI.Elements.Dialogs.ReleaseNotesDialog view = new();
@@ -9268,10 +7052,4 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             CloseActiveModal();
         e.Handled = true;
     }
-
-    [GeneratedRegex("(?<=[a-z0-9])(?=[A-Z])")]
-    private static partial Regex CamelCaseBoundaryPattern { get; }
-
-    [GeneratedRegex("\\s+")]
-    private static partial Regex WhitespacePattern { get; }
 }

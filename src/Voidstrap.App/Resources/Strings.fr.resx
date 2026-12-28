@@ -5771,6 +5771,9 @@ Réessayer la suppression ?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 résultat</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Vouliez-vous dire {0} ?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} résultats</value>
   </data>

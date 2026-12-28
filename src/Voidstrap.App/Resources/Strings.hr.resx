@@ -5847,6 +5847,9 @@ Pokušati uklanjanje ponovno?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 rezultat</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Jesi li mislio na {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Rezultati: {0}</value>
   </data>

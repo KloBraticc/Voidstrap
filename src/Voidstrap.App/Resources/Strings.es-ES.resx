@@ -5838,6 +5838,9 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 resultado</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>¿Quisiste decir {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} resultados</value>
   </data>

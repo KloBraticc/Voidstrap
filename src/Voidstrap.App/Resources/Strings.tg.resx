@@ -5679,6 +5679,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 натиҷа</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Оё шумо {0}-ро дар назар доштед?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Натиҷаҳои{0}</value>
   </data>

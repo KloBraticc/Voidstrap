@@ -5679,6 +5679,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 លទ្ធផល</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>តើអ្នកចង់មានន័យថា {0} មែនទេ?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>លទ្ធផល{0}</value>
   </data>

@@ -5856,6 +5856,9 @@
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 результат</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Можливо, Ви мали на увазі {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>Результатів: {0}</value>
   </data>

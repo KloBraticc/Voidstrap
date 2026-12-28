@@ -5678,6 +5678,9 @@ Ngana ano ki te tango?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 hua</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Ko {0} tō tikanga?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} hua</value>
   </data>

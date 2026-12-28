@@ -5679,6 +5679,9 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 முடிவு</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>நீங்கள் {0} என்று குறிப்பிட்டீர்களா?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} முடிவுகள்</value>
   </data>

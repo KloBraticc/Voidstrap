@@ -5679,6 +5679,9 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ရလဒ်</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>{0} ကို ဆိုလိုတာလား။</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ရလဒ်များ</value>
   </data>

@@ -5679,6 +5679,9 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 परिणाम</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>के तपाईंले {0} भन्न खोज्नुभएको हो?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} परिणामहरू</value>
   </data>
