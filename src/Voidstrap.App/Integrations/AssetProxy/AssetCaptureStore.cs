@@ -971,7 +971,7 @@ public static partial class AssetCaptureStore
             {
                 return;
             }
-            string requestUri = $"https://avatar.roblox.com/v1/users/{robloxAccount.UserId}/avatar";
+            string requestUri = $"https://avatar.roblox.com/v4/avatar/users/{robloxAccount.UserId}?selectionTypes=AvatarModel";
             using HttpResponseMessage response = await App
                 .HttpClient.GetAsync(requestUri, HttpCompletionOption.ResponseHeadersRead, ct)
                 .ConfigureAwait(continueOnCapturedContext: false);
@@ -985,7 +985,12 @@ public static partial class AssetCaptureStore
                 return;
             }
             using JsonDocument jsonDocument = JsonDocument.Parse(payload);
-            if (!jsonDocument.RootElement.TryGetProperty("assets", out var value) || value.ValueKind != JsonValueKind.Array)
+            if (
+                !jsonDocument.RootElement.TryGetProperty("avatarModel", out JsonElement model)
+                || model.ValueKind != JsonValueKind.Object
+                || !model.TryGetProperty("assets", out var value)
+                || value.ValueKind != JsonValueKind.Array
+            )
             {
                 return;
             }

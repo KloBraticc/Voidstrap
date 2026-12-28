@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text.Json.Nodes;
 using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.Integrations;
@@ -8,6 +9,8 @@ internal static class RobloxOutfits
     private static readonly ConcurrentDictionary<long, string> ThumbnailCache = new();
 
     private static readonly int[] ThumbnailRetryDelaysMs = [1000, 1500, 2500, 4000, 6000, 8000, 10000, 15000];
+
+    private const string OutfitUrl = "https://avatar.roblox.com/v4/outfits/";
 
     private static readonly TimeSpan LaunchTimeout = TimeSpan.FromSeconds(8);
 
@@ -34,7 +37,7 @@ internal static class RobloxOutfits
     {
         List<OutfitRow> loaded = new();
         RobloxApiResponse list = await RobloxCookie.SendGetWithCookieAsync(
-            "https://avatar.roblox.com/v1/users/" + userId + "/outfits?page=1&itemsPerPage=50",
+            "https://avatar.roblox.com/v2/avatar/users/" + userId + "/outfits?page=1&itemsPerPage=50&isEditable=true",
             cookie,
             token
         );
@@ -58,71 +61,35 @@ internal static class RobloxOutfits
     {
         const string LOG_IDENT = "RobloxOutfits::WearAsync";
         RobloxApiResponse details = await RobloxCookie.SendGetWithCookieAsync(
-            "https://avatar.roblox.com/v3/outfits/" + outfitId.ToString(CultureInfo.InvariantCulture) + "/details",
+            OutfitUrl + outfitId.ToString(CultureInfo.InvariantCulture) + "/details",
             cookie,
             token
         );
-        if (details.StatusCode != 200 || string.IsNullOrEmpty(details.Body))
+        if (details.StatusCode != 200)
             return details.StatusCode;
-        try
-        {
-            using JsonDocument doc = JsonDocument.Parse(details.Body);
-            JsonElement root = doc.RootElement;
-            if (!root.TryGetProperty("assets", out JsonElement assets) || assets.ValueKind != JsonValueKind.Array)
-                return 0;
-            using MemoryStream stream = new();
-            using (Utf8JsonWriter writer = new(stream))
-            {
-                writer.WriteStartObject();
-                writer.WriteStartArray("assets");
-                foreach (JsonElement asset in assets.EnumerateArray())
-                {
-                    if (!asset.TryGetProperty("id", out JsonElement id) || id.ValueKind != JsonValueKind.Number)
-                        continue;
-                    writer.WriteStartObject();
-                    writer.WritePropertyName("id");
-                    id.WriteTo(writer);
-                    foreach (string key in WearAssetKeys)
-                        if (asset.TryGetProperty(key, out JsonElement value) && value.ValueKind == JsonValueKind.Object)
-                        {
-                            writer.WritePropertyName(key);
-                            value.WriteTo(writer);
-                        }
-                    writer.WriteEndObject();
-                }
-                writer.WriteEndArray();
-                writer.WriteEndObject();
-            }
-            RobloxApiResponse wear = await RobloxCookie.SendPostWithCookieAsync(
-                "https://avatar.roblox.com/v2/avatar/set-wearing-assets",
-                Encoding.UTF8.GetString(stream.ToArray()),
-                cookie,
-                token
-            );
-            if (wear.StatusCode != 200)
-                return wear.StatusCode;
-            if (root.TryGetProperty("bodyColor3s", out JsonElement colors) && colors.ValueKind == JsonValueKind.Object)
-                await ApplyPartAsync("v2/avatar/set-body-colors", colors.GetRawText(), cookie, LOG_IDENT, token);
-            if (root.TryGetProperty("scale", out JsonElement scale) && scale.ValueKind == JsonValueKind.Object)
-                await ApplyPartAsync("v1/avatar/set-scales", scale.GetRawText(), cookie, LOG_IDENT, token);
-            if (root.TryGetProperty("playerAvatarType", out JsonElement type) && type.ValueKind == JsonValueKind.String && type.GetString() is "R6" or "R15")
-                await ApplyPartAsync("v1/avatar/set-player-avatar-type", "{\"playerAvatarType\":\"" + type.GetString() + "\"}", cookie, LOG_IDENT, token);
-            return 200;
-        }
-        catch (JsonException ex)
-        {
-            App.Logger?.WriteLine(LOG_IDENT, "The outfit details could not be read: " + ex.Message);
+        if (ReadModel(details.Body, "outfitModel", "scale", "scales") is not JsonObject model)
             return 0;
-        }
+        RobloxApiResponse wear = await RobloxAvatar.UpdateAsync(UpdateTypes(model), model, null, cookie, token);
+        LogRefusal(LOG_IDENT, wear);
+        return wear.StatusCode;
     }
 
-    private static readonly string[] WearAssetKeys = ["assetType", "meta"];
-
-    private static async Task ApplyPartAsync(string path, string body, string? cookie, string logIdent, CancellationToken token)
+    private static readonly Dictionary<string, string> UpdateTypeNames = new(StringComparer.Ordinal)
     {
-        RobloxApiResponse response = await RobloxCookie.SendPostWithCookieAsync("https://avatar.roblox.com/" + path, body, cookie, token);
-        if (response.StatusCode != 200)
-            App.Logger?.WriteLine(logIdent, "Applying " + path + " returned " + response.StatusCode);
+        ["name"] = "UpdateName",
+        ["assets"] = "UpdateAssets",
+        ["bodyColors"] = "UpdateBodyColors",
+        ["scale"] = "UpdateScales",
+        ["scales"] = "UpdateScales",
+        ["playerAvatarType"] = "UpdateAvatarType",
+    };
+
+    private static IEnumerable<string> UpdateTypes(JsonObject model) => model.Select(section => UpdateTypeNames[section.Key]);
+
+    private static void LogRefusal(string logIdent, RobloxApiResponse response)
+    {
+        if (response.StatusCode != 200 || RobloxAvatar.ReportsFailure(response.Body))
+            App.Logger?.WriteLine(logIdent, "Roblox did not apply everything, status " + response.StatusCode + ": " + response.Body);
     }
 
     public static async Task ApplySavedForLaunchAsync(string launchCommandLine, CancellationToken token)
@@ -249,8 +216,6 @@ internal static class RobloxOutfits
         return pending;
     }
 
-    private const int BackgroundAssetType = 92;
-
     public static string? AskName(string title, string initial)
     {
         Voidstrap.UI.Elements.Dialogs.TextInputDialog dialog = new(title, initial);
@@ -261,142 +226,89 @@ internal static class RobloxOutfits
 
     public static async Task<RobloxApiResponse> CreateFromCurrentAsync(string name, string cookie, CancellationToken token)
     {
-        string? body = await ReadCurrentAvatarAsync(cookie, name, token);
-        if (body == null)
+        const string LOG_IDENT = "RobloxOutfits::CreateFromCurrentAsync";
+        if (await ReadCurrentAvatarAsync(cookie, name, token) is not JsonObject model)
             return new RobloxApiResponse(0, null, null);
-        RobloxApiResponse response = await RobloxCookie.SendPostWithCookieAsync("https://avatar.roblox.com/v3/outfits/create", body, cookie, token);
-        if (!NeedsV4(response))
-            return response;
-        return await SendV4Async(
-            "https://avatar.roblox.com/v4/outfits/create",
-            false,
-            [Wrap("outfitDefinition", body), Wrap("outfitDefinition", Wrap("updateOutfitModel", body)), body],
-            response,
+        JsonObject body = new() { ["outfitDefinition"] = new JsonObject { ["updateOutfitModel"] = model } };
+        RobloxApiResponse response = await RobloxCookie.SendPostWithCookieAsync(OutfitUrl + "create", body.ToJsonString(), cookie, token);
+        LogRefusal(LOG_IDENT, response);
+        return response;
+    }
+
+    public static async Task<RobloxApiResponse> UpdateFromCurrentAsync(long outfitId, string name, string cookie, CancellationToken token) =>
+        await ReadCurrentAvatarAsync(cookie, name, token) is JsonObject model
+            ? await UpdateAsync(outfitId, model, cookie, token)
+            : new RobloxApiResponse(0, null, null);
+
+    public static Task<RobloxApiResponse> RenameAsync(long outfitId, string name, string cookie, CancellationToken token) =>
+        UpdateAsync(outfitId, new JsonObject { ["name"] = name }, cookie, token);
+
+    public static Task<RobloxApiResponse> DeleteAsync(long outfitId, string cookie, CancellationToken token) =>
+        RobloxCookie.SendPostWithCookieAsync("https://avatar.roblox.com/v1/outfits/" + outfitId.ToString(CultureInfo.InvariantCulture) + "/delete", null, cookie, token);
+
+    private static async Task<RobloxApiResponse> UpdateAsync(long outfitId, JsonObject model, string cookie, CancellationToken token)
+    {
+        const string LOG_IDENT = "RobloxOutfits::UpdateAsync";
+        JsonObject body = new()
+        {
+            ["updateTypes"] = RobloxAvatar.ToJsonArray(UpdateTypes(model)),
+            ["outfitDefinition"] = new JsonObject { ["updateOutfitModel"] = model },
+        };
+        RobloxApiResponse response = await RobloxCookie.SendPatchWithCookieAsync(
+            OutfitUrl + outfitId.ToString(CultureInfo.InvariantCulture),
+            body.ToJsonString(),
             cookie,
             token
         );
+        LogRefusal(LOG_IDENT, response);
+        return response;
     }
 
-    public static async Task<RobloxApiResponse> UpdateFromCurrentAsync(long outfitId, string name, string cookie, CancellationToken token)
+    private static async Task<JsonObject?> ReadCurrentAvatarAsync(string cookie, string name, CancellationToken token)
     {
-        string? body = await ReadCurrentAvatarAsync(cookie, name, token);
-        if (body == null)
-            return new RobloxApiResponse(0, null, null);
-        string id = outfitId.ToString(CultureInfo.InvariantCulture);
-        RobloxApiResponse response = await RobloxCookie.SendPatchWithCookieAsync("https://avatar.roblox.com/v3/outfits/" + id, body, cookie, token);
-        if (!NeedsV4(response))
-            return response;
-        return await SendV4Async("https://avatar.roblox.com/v4/outfits/" + id, true, V4Updates(["UpdateAssets", "UpdateName"], body), response, cookie, token);
+        RobloxApiResponse avatar = await RobloxCookie.SendGetWithCookieAsync("https://avatar.roblox.com/v4/avatar?selectionTypes=AvatarModel", cookie, token);
+        JsonObject? model = avatar.StatusCode == 200 ? ReadModel(avatar.Body, "avatarModel", "scales", "scale") : null;
+        if (model != null)
+            model["name"] = name;
+        return model;
     }
 
-    public static async Task<RobloxApiResponse> RenameAsync(long outfitId, string name, string cookie, CancellationToken token)
+    private static JsonObject? ReadModel(string? body, string modelKey, string scaleKey, string targetScaleKey)
     {
-        string id = outfitId.ToString(CultureInfo.InvariantCulture);
-        string body = "{\"name\":" + JsonSerializer.Serialize(name) + "}";
-        RobloxApiResponse response = await RobloxCookie.SendPatchWithCookieAsync("https://avatar.roblox.com/v1/outfits/" + id, body, cookie, token);
-        if (!NeedsV4(response))
-            return response;
-        return await SendV4Async("https://avatar.roblox.com/v4/outfits/" + id, true, V4Updates(["UpdateName"], body), response, cookie, token);
-    }
-
-    public static async Task<RobloxApiResponse> DeleteAsync(long outfitId, string cookie, CancellationToken token)
-    {
-        string id = outfitId.ToString(CultureInfo.InvariantCulture);
-        RobloxApiResponse response = await RobloxCookie.SendPostWithCookieAsync("https://avatar.roblox.com/v1/outfits/" + id + "/delete", null, cookie, token);
-        if (!NeedsV4(response))
-            return response;
-        RobloxApiResponse fallback = await RobloxCookie.SendDeleteWithCookieAsync("https://avatar.roblox.com/v4/outfits/" + id, cookie, token);
-        return fallback.StatusCode == 200 ? fallback : response;
-    }
-
-    private static bool NeedsV4(RobloxApiResponse response) => response.StatusCode is 400 or 404 or 405 or 410 or 501;
-
-    private static string Wrap(string key, string json) => "{" + JsonSerializer.Serialize(key) + ":" + json + "}";
-
-    private static string[] V4Updates(string[] updateTypes, string body)
-    {
-        string types = JsonSerializer.Serialize(updateTypes);
-        return
-        [
-            "{\"updateTypes\":" + types + ",\"outfitDefinition\":" + Wrap("updateOutfitModel", body) + "}",
-            "{\"updateTypes\":" + types + ",\"outfitDefinition\":" + body + "}",
-            "{\"updateTypes\":" + types + ",\"updateOutfitModel\":" + body + "}",
-        ];
-    }
-
-    private static async Task<RobloxApiResponse> SendV4Async(string url, bool patch, string[] bodies, RobloxApiResponse original, string cookie, CancellationToken token)
-    {
-        const string LOG_IDENT = "RobloxOutfits::SendV4Async";
-        App.Logger?.WriteLine(LOG_IDENT, "Roblox returned " + original.StatusCode + " for the older outfit route, trying the newer one");
-        RobloxApiResponse last = original;
-        foreach (string body in bodies)
-        {
-            last = patch ? await RobloxCookie.SendPatchWithCookieAsync(url, body, cookie, token) : await RobloxCookie.SendPostWithCookieAsync(url, body, cookie, token);
-            if (last.StatusCode == 200)
-                return last;
-            App.Logger?.WriteLine(LOG_IDENT, "The newer outfit route returned " + last.StatusCode + ": " + last.Body);
-            if (last.StatusCode != 400)
-                break;
-        }
-        return last.StatusCode is 404 or 405 ? original : last;
-    }
-
-    private static async Task<string?> ReadCurrentAvatarAsync(string cookie, string name, CancellationToken token)
-    {
-        RobloxApiResponse avatar = await RobloxCookie.SendGetWithCookieAsync("https://avatar.roblox.com/v2/avatar/avatar", cookie, token);
-        if (avatar.StatusCode != 200 || string.IsNullOrEmpty(avatar.Body))
-            return null;
+        const string LOG_IDENT = "RobloxOutfits::ReadModel";
         try
         {
-            using JsonDocument doc = JsonDocument.Parse(avatar.Body);
-            JsonElement root = doc.RootElement;
-            using System.IO.MemoryStream stream = new();
-            using (Utf8JsonWriter writer = new(stream))
+            using JsonDocument doc = JsonDocument.Parse(body ?? "");
+            if (
+                !doc.RootElement.TryGetProperty(modelKey, out JsonElement source)
+                || source.ValueKind != JsonValueKind.Object
+                || !source.TryGetProperty("assets", out JsonElement assets)
+                || assets.ValueKind != JsonValueKind.Array
+            )
+                return null;
+            JsonArray worn = new();
+            foreach (JsonElement asset in assets.EnumerateArray())
+                if (RobloxAvatar.ParseAsset(asset) is AvatarAsset item && item.TypeId != RobloxAvatar.BackgroundTypeId)
+                    worn.Add((JsonNode)RobloxAvatar.CreateWear(item));
+            JsonObject model = new() { ["assets"] = worn };
+            if (source.TryGetProperty("bodyColors", out JsonElement colors) && colors.ValueKind == JsonValueKind.Object)
             {
-                writer.WriteStartObject();
-                writer.WriteString("name", name);
-                if (root.TryGetProperty("bodyColor3s", out JsonElement colors))
-                {
-                    writer.WritePropertyName("bodyColor3s");
-                    colors.WriteTo(writer);
-                }
-                if (root.TryGetProperty("scales", out JsonElement scales))
-                {
-                    writer.WritePropertyName("scale");
-                    scales.WriteTo(writer);
-                }
-                if (root.TryGetProperty("playerAvatarType", out JsonElement type))
-                {
-                    writer.WritePropertyName("playerAvatarType");
-                    type.WriteTo(writer);
-                }
-                writer.WritePropertyName("assets");
-                writer.WriteStartArray();
-                if (root.TryGetProperty("assets", out JsonElement assets) && assets.ValueKind == JsonValueKind.Array)
-                    foreach (JsonElement asset in assets.EnumerateArray())
-                    {
-                        if (!asset.TryGetProperty("id", out JsonElement id) || asset.TryGetProperty("assetType", out JsonElement kind) && kind.TryGetProperty("id", out JsonElement kindId) && kindId.TryGetInt32(out int kindValue) && kindValue == BackgroundAssetType)
-                            continue;
-                        writer.WriteStartObject();
-                        writer.WritePropertyName("id");
-                        id.WriteTo(writer);
-                        if (asset.TryGetProperty("meta", out JsonElement meta) && meta.ValueKind == JsonValueKind.Object)
-                        {
-                            writer.WritePropertyName("meta");
-                            meta.WriteTo(writer);
-                        }
-                        writer.WriteEndObject();
-                    }
-                writer.WriteEndArray();
-                writer.WriteString("outfitType", "Avatar");
-                writer.WriteEndObject();
+                JsonObject hexColors = new();
+                foreach (JsonProperty color in colors.EnumerateObject())
+                    if (color.Value.ValueKind == JsonValueKind.String)
+                        hexColors[color.Name] = RobloxAvatar.ToHexColor(color.Value.GetString()!);
+                model["bodyColors"] = hexColors;
             }
-            return System.Text.Encoding.UTF8.GetString(stream.ToArray());
+            if (source.TryGetProperty(scaleKey, out JsonElement scale) && scale.ValueKind == JsonValueKind.Object)
+                model[targetScaleKey] = JsonNode.Parse(scale.GetRawText());
+            if (source.TryGetProperty("playerAvatarType", out JsonElement type) && type.ValueKind == JsonValueKind.String && type.GetString() is "R6" or "R15")
+                model["playerAvatarType"] = type.GetString();
+            return model;
         }
-        catch (JsonException)
+        catch (JsonException ex)
         {
+            App.Logger?.WriteLine(LOG_IDENT, "The avatar could not be read: " + ex.Message);
             return null;
         }
     }
-
 }
