@@ -20,6 +20,7 @@ namespace Voidstrap.Integrations.Overlays
         private readonly WaitHandle[] _slotSignals = new WaitHandle[3];
         private FrameInterpolator? _interpolator;
         private GpuBatches? _batches;
+        private ProcessGpuTime? _gpuTime;
         private SlotTimer? _slotTimer;
         private RenderImage? _lastReal;
         private int _historyCount;
@@ -28,6 +29,7 @@ namespace Voidstrap.Integrations.Overlays
         private bool _frameGenFailed;
         private readonly List<double> _gpuTimes = [];
         private double _gpuWindowStartMs;
+        private double _gpuTimeMs;
         private double _gpuShare;
         private int _gpuOverloads;
 
@@ -59,6 +61,7 @@ namespace Voidstrap.Integrations.Overlays
             {
                 _slotTimer = new SlotTimer();
                 _batches = new GpuBatches(_device!, _context!);
+                _gpuTime = new ProcessGpuTime(_device!);
                 _interpolator = new FrameInterpolator(_device!, _context!);
                 ResizeFrameGen();
                 App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage attached, it starts once Roblox runs below the display rate");
@@ -246,7 +249,10 @@ namespace Voidstrap.Integrations.Overlays
             )
             {
                 if (next != null)
+                {
                     _free.Push(next);
+                    _late++;
+                }
                 next = _ready.Dequeue();
             }
             if (next == null)
@@ -332,9 +338,16 @@ namespace Voidstrap.Integrations.Overlays
             double window = now - _gpuWindowStartMs;
             if (window < GpuWindowMs)
                 return;
+            double gpuTimeMs = _gpuTime!.ReadMs();
+            double usedMs = gpuTimeMs - _gpuTimeMs;
+            _gpuTimeMs = gpuTimeMs;
             _gpuTimes.Sort();
-            _gpuShare =
-                window < GpuWindowMs * 1.2 && _gpuTimes.Count > 0 ? _gpuTimes[_gpuTimes.Count / 2] * _gpuTimes.Count / window : 0;
+            _gpuShare = 0;
+            if (window < GpuWindowMs * 1.2 && _gpuTimes.Count > 0)
+            {
+                double batchMs = _gpuTimes[_gpuTimes.Count / 2] * _gpuTimes.Count;
+                _gpuShare = (double.IsNaN(usedMs) ? batchMs : Math.Min(batchMs, usedMs)) / window;
+            }
             _gpuTimes.Clear();
             _gpuWindowStartMs = now;
             _gpuOverloads = _gpuShare > HighestGpuShare ? _gpuOverloads + 1 : 0;
