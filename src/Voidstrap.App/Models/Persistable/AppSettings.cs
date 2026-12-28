@@ -323,6 +323,7 @@ namespace Voidstrap.Models.Persistable
         public bool Crosshair { get; set; } = false;
         public bool CrosshairShortcutEnabled { get; set; } = false;
         public OverlayShortcut CrosshairShortcut { get; set; } = new() { Modifiers = OverlayShortcut.Alt, Key = 0x58 };
+        public List<CrosshairPreset> CrosshairPresets { get; set; } = [];
         public int CrosshairShapeIndex { get; set; }
         public string CrosshairImagePath { get; set; } = "";
         public string CrosshairColorHex { get; set; } = "#FF00FF00";

@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 using Voidstrap.Models.Persistable;
 using Voidstrap.Resources;
 using Voidstrap.UI;
+using Voidstrap.Integrations.Overlays;
 
 namespace Voidstrap.Utility;
 
@@ -168,6 +169,8 @@ internal static class SettingsProfiles
             }
             throw;
         }
+        CrosshairPresetStore.Instance.NotifyExternalChange();
+        CrosshairPresetStore.Instance.NotifyPresetsChanged();
     }
 
     public static void Delete(string name) => Delete(DirectoryPath, name);

@@ -464,6 +464,16 @@
           </Grid>
         </HeaderedContentControl.Header>
         <StackPanel>
+          <StackPanel DataContext="{x:Static settings:CrosshairPresetPickerViewModel.Instance}">
+            <controls:OptionControl Header="{resources:Loc Common_Presets}">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <ComboBox x:Name="CrosshairPresetPickerBox" MinWidth="190" Padding="10,5" ItemsSource="{Binding Presets}" DisplayMemberPath="Label" SelectedValuePath="Key" SelectedValue="{Binding SelectedPresetKey, Mode=TwoWay}">
+                </ComboBox>
+                <ui:Button Content="{resources:Loc Common_Save}" Margin="8,0,0,0" Padding="12,5" Appearance="Secondary" Focusable="False" Click="SaveCrosshairPreset_Click" />
+                <ui:Button Content="{resources:Loc Ui_Mods_Remove}" Margin="8,0,0,0" Padding="12,5" Appearance="Secondary" Focusable="False" IsEnabled="{Binding CanRemoveSelectedPreset}" Click="RemoveCrosshairPreset_Click" />
+              </StackPanel>
+            </controls:OptionControl>
+          </StackPanel>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_CrosshairShortcut_Title}" Description="{resources:Loc Ui_Mods_CrosshairShortcut_Description}">
             <ui:ToggleSwitch IsChecked="{Binding CrosshairShortcutEnabled, Mode=TwoWay}" />
           </controls:OptionControl>
@@ -487,27 +497,35 @@
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_Colors}" Description="{resources:Loc Ui_Mods_FillAndOutline}" Visibility="{Binding SelectedShape, Converter={StaticResource EnumNotEqualsVisibilityConverter}, ConverterParameter=Image}">
             <StackPanel Orientation="Horizontal">
+              <Border x:Name="CrosshairFillSwatch" Width="20" Height="20" CornerRadius="4" Margin="0,0,6,0" VerticalAlignment="Center" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Cursor="Hand" Background="{Binding CursorColorPreview}" ToolTip="{resources:Loc Ui_Misc_ClickToChangeThisColour}" MouseLeftButtonUp="CrosshairFillSwatch_MouseLeftButtonUp" />
               <ui:TextBox Width="100" Text="{Binding CursorColorHex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <ui:Button Content="{resources:Loc Ui_Mods_Pick}" Margin="4,0,10,0" Command="{Binding PickCursorColorCommand}" />
+              <ui:Button Content="{resources:Loc Ui_Mods_Pick}" Margin="4,0,12,0" Command="{Binding PickCursorColorCommand}" />
+              <Border x:Name="CrosshairOutlineSwatch" Width="20" Height="20" CornerRadius="4" Margin="0,0,6,0" VerticalAlignment="Center" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Cursor="Hand" Background="{Binding CursorOutlineColorPreview}" ToolTip="{resources:Loc Ui_Misc_ClickToChangeThisColour}" MouseLeftButtonUp="CrosshairOutlineSwatch_MouseLeftButtonUp" />
               <ui:TextBox Width="100" Text="{Binding CursorOutlineColorHex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
               <ui:Button Content="{resources:Loc Ui_Mods_Pick}" Margin="4,0,0,0" Command="{Binding PickOutlineColorCommand}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_Size}">
             <StackPanel Orientation="Horizontal">
-              <Slider Width="200" Minimum="4" Maximum="60" VerticalAlignment="Center" Value="{Binding CursorSize, Mode=TwoWay}" />
+              <Slider Width="200" Minimum="2" Maximum="60" VerticalAlignment="Center" Value="{Binding CursorSize, Mode=TwoWay}" />
               <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CursorSize}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_Thickness}" Visibility="{Binding SelectedShape, Converter={StaticResource EnumNotEqualsVisibilityConverter}, ConverterParameter=Image}">
             <StackPanel Orientation="Horizontal">
-              <Slider Width="200" Minimum="1" Maximum="10" VerticalAlignment="Center" Value="{Binding CrosshairThickness, Mode=TwoWay}" />
+              <Slider Width="200" Minimum="1" Maximum="16" VerticalAlignment="Center" Value="{Binding CrosshairThickness, Mode=TwoWay}" />
               <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairThickness}" />
+            </StackPanel>
+          </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_OverlayStudio_CrosshairOutlineThickness}" Visibility="{Binding SelectedShape, Converter={StaticResource EnumNotEqualsVisibilityConverter}, ConverterParameter=Image}">
+            <StackPanel Orientation="Horizontal">
+              <Slider Width="200" Minimum="0" Maximum="6" VerticalAlignment="Center" Value="{Binding CrosshairOutlineThickness, Mode=TwoWay}" />
+              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairOutlineThickness}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_CenterGap}" Visibility="{Binding SelectedShape, Converter={StaticResource EnumNotEqualsVisibilityConverter}, ConverterParameter=Image}">
             <StackPanel Orientation="Horizontal">
-              <Slider Width="200" Minimum="0" Maximum="32" VerticalAlignment="Center" Value="{Binding Gap, Mode=TwoWay}" />
+              <Slider Width="200" Minimum="0" Maximum="40" VerticalAlignment="Center" Value="{Binding Gap, Mode=TwoWay}" />
               <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding Gap}" />
             </StackPanel>
           </controls:OptionControl>
@@ -515,6 +533,18 @@
             <StackPanel Orientation="Horizontal">
               <Slider Width="200" Minimum="0.1" Maximum="1.0" VerticalAlignment="Center" Value="{Binding CursorOpacity, Mode=TwoWay}" />
               <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CursorOpacity, StringFormat=0.00}" />
+            </StackPanel>
+          </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_OverlayStudio_CrosshairOffsetX}">
+            <StackPanel Orientation="Horizontal">
+              <Slider Width="200" Minimum="-200" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CrosshairOffsetX, Mode=TwoWay}" />
+              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairOffsetX, StringFormat=+#;-#;0}" />
+            </StackPanel>
+          </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_OverlayStudio_CrosshairOffsetY}">
+            <StackPanel Orientation="Horizontal">
+              <Slider Width="200" Minimum="-200" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CrosshairOffsetY, Mode=TwoWay}" />
+              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairOffsetY, StringFormat=+#;-#;0}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc CustomTheme_Editor_Preview}">

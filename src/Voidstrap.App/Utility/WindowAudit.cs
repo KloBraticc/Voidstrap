@@ -5,7 +5,10 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Voidstrap.Integrations.Overlays;
+using Voidstrap.Models.Persistable;
 using Voidstrap.UI.Elements.Dialogs;
+using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.Utility;
 
@@ -182,6 +185,8 @@ internal static class WindowAudit
         AuditIcons();
         AuditImaging();
         AuditCrosshairExports();
+        AuditCrosshairPresets();
+        AuditCrosshairPresetUi();
         AuditModsFeatures();
         AuditImageTools();
         AuditLicensesPage();
@@ -2738,6 +2743,395 @@ internal static class WindowAudit
         {
             Emit($"crosshair export audit: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
         }
+    }
+
+    private static void AuditCrosshairPresets()
+    {
+        string iniPath = System.IO.Path.Combine(Paths.UserData, "crosshair.ini");
+        byte[]? originalIni = File.Exists(iniPath) ? File.ReadAllBytes(iniPath) : null;
+        Voidstrap.Models.Persistable.AppSettings settings = App.Settings.Prop;
+        int previousShape = settings.CrosshairShapeIndex;
+        string previousFill = settings.CrosshairColorHex;
+        string previousOutline = settings.CrosshairOutlineColorHex;
+        int previousSize = settings.CrosshairSize;
+        int previousLine = settings.CrosshairLineThickness;
+        int previousOutlineThickness = settings.CrosshairOutlineThickness;
+        int previousGap = settings.CrosshairGap;
+        double previousOpacity = settings.CrosshairOpacity;
+        string previousImage = settings.CrosshairImagePath;
+        bool previousEnabled = settings.Crosshair;
+        int previousOffsetX = settings.OverlayLayout?.CrosshairOffsetX ?? 0;
+        int previousOffsetY = settings.OverlayLayout?.CrosshairOffsetY ?? 0;
+        List<Voidstrap.Models.Persistable.CrosshairPreset> previousPresets = settings.CrosshairPresets?.ToList() ?? [];
+        try
+        {
+            settings.CrosshairPresets = [];
+            CrosshairPresetStore.Instance.SetEnabled(true);
+            bool defaultApplied = CrosshairPresetStore.Instance.ApplyKey("default");
+            bool defaultSelection = CrosshairPresetStore.Instance.GetSelectionKey() == "default";
+            bool enabledKept = settings.Crosshair;
+
+            bool dotApplied = CrosshairPresetStore.Instance.ApplyKey("dot");
+            bool dotValues =
+                settings.CrosshairShapeIndex == 1
+                && settings.CrosshairSize == 6
+                && settings.CrosshairColorHex == "#FFFFFF"
+                && settings.CrosshairGap == 0;
+            bool dotSelection = CrosshairPresetStore.Instance.GetSelectionKey() == "dot";
+
+            bool changed = CrosshairPresetStore.Instance.Update(current =>
+            {
+                Voidstrap.Models.Persistable.CrosshairPresetData next = current.Copy();
+                next.ShapeIndex = 0;
+                next.Size = 33;
+                next.FillColorHex = "#FF123456";
+                next.OutlineThickness = 99;
+                next.OffsetX = 900;
+                return next;
+            });
+            bool normalized =
+                changed
+                && settings.CrosshairSize == 33
+                && settings.CrosshairColorHex == "#123456"
+                && settings.CrosshairOutlineThickness == CrosshairPresetData.MaxOutlineThickness
+                && settings.OverlayLayout?.CrosshairOffsetX == CrosshairPresetData.MaxOffset;
+            bool customSelection = CrosshairPresetStore.Instance.GetSelectionKey() == CrosshairPresetStore.CustomKey;
+
+            bool saved = CrosshairPresetStore.Instance.SaveCurrentPreset("Audit crosshair");
+            Voidstrap.Models.Persistable.CrosshairPreset? savedPreset = settings.CrosshairPresets.FirstOrDefault();
+            string savedKey = savedPreset == null ? "" : CrosshairPresetStore.SavedPrefix + savedPreset.Id;
+            bool savedSelection = savedPreset != null && CrosshairPresetStore.Instance.GetSelectionKey() == savedKey;
+
+            Voidstrap.UI.ViewModels.Settings.CrosshairPresetPickerViewModel picker =
+                Voidstrap.UI.ViewModels.Settings.CrosshairPresetPickerViewModel.Instance;
+            bool pickerPresets = picker.Presets.Any(item => item.Key == CrosshairPresetStore.CustomKey && !item.CanSelect);
+            bool pickerSelection = picker.SelectedPresetKey == savedKey && picker.CanRemoveSelectedPreset;
+
+            bool removed = savedPreset != null && CrosshairPresetStore.Instance.RemoveSavedPreset(savedPreset.Id);
+            bool removedSelection =
+                removed
+                && settings.CrosshairPresets.Count == 0
+                && CrosshairPresetStore.Instance.GetSelectionKey() == CrosshairPresetStore.CustomKey;
+            bool pickerAfterRemove =
+                picker.SelectedPresetKey == CrosshairPresetStore.CustomKey && !picker.CanRemoveSelectedPreset;
+
+            bool normalizedData = new CrosshairPresetData
+            {
+                ShapeIndex = 99,
+                Size = 500,
+                LineThickness = 0,
+                Gap = 900,
+                Opacity = 9,
+                OffsetX = -900,
+                FillColorHex = "not-a-color",
+            }
+                .Normalize()
+                .Matches(
+                    new CrosshairPresetData
+                    {
+                        ShapeIndex = 3,
+                        Size = CrosshairPresetData.MaxSize,
+                        LineThickness = CrosshairPresetData.MinLineThickness,
+                        Gap = CrosshairPresetData.MaxGap,
+                        Opacity = CrosshairPresetData.MaxOpacity,
+                        OffsetX = -CrosshairPresetData.MaxOffset,
+                        FillColorHex = CrosshairPresetData.DefaultFillColorHex,
+                    }
+                );
+
+            bool passed =
+                (defaultApplied || defaultSelection)
+                && defaultSelection
+                && enabledKept
+                && dotApplied
+                && dotValues
+                && dotSelection
+                && changed
+                && normalized
+                && customSelection
+                && saved
+                && savedSelection
+                && pickerPresets
+                && pickerSelection
+                && removed
+                && removedSelection
+                && pickerAfterRemove
+                && normalizedData;
+            Emit(
+                passed
+                    ? "crosshair preset audit: PASS, built-ins, normalize, save/remove, derived selection and shared picker state"
+                    : $"crosshair preset audit: FAIL, default {defaultApplied}/{defaultSelection}, enabled {enabledKept}, dot {dotApplied}/{dotValues}/{dotSelection}, changed {changed}, normalized {normalized}, custom {customSelection}, save {saved}/{savedSelection}, picker {pickerPresets}/{pickerSelection}, remove {removed}/{removedSelection}/{pickerAfterRemove}, data {normalizedData}"
+            );
+        }
+        catch (Exception ex)
+        {
+            Emit($"crosshair preset audit: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
+        }
+        finally
+        {
+            settings.CrosshairShapeIndex = previousShape;
+            settings.CrosshairColorHex = previousFill;
+            settings.CrosshairOutlineColorHex = previousOutline;
+            settings.CrosshairSize = previousSize;
+            settings.CrosshairLineThickness = previousLine;
+            settings.CrosshairOutlineThickness = previousOutlineThickness;
+            settings.CrosshairGap = previousGap;
+            settings.CrosshairOpacity = previousOpacity;
+            settings.CrosshairImagePath = previousImage;
+            settings.Crosshair = previousEnabled;
+            settings.CrosshairPresets = previousPresets;
+            if (settings.OverlayLayout != null)
+            {
+                settings.OverlayLayout.CrosshairOffsetX = previousOffsetX;
+                settings.OverlayLayout.CrosshairOffsetY = previousOffsetY;
+            }
+            App.Settings.Save();
+            CrosshairPresetStore.Instance.NotifyExternalChange();
+            CrosshairPresetStore.Instance.NotifyPresetsChanged();
+            try
+            {
+                if (originalIni != null)
+                    File.WriteAllBytes(iniPath, originalIni);
+                else if (File.Exists(iniPath))
+                    File.Delete(iniPath);
+            }
+            catch { }
+        }
+    }
+
+    private static void AuditCrosshairPresetUi()
+    {
+        string iniPath = System.IO.Path.Combine(Paths.UserData, "crosshair.ini");
+        byte[]? originalIni = File.Exists(iniPath) ? File.ReadAllBytes(iniPath) : null;
+        Voidstrap.Models.Persistable.AppSettings settings = App.Settings.Prop;
+        int previousShape = settings.CrosshairShapeIndex;
+        string previousFill = settings.CrosshairColorHex;
+        string previousOutline = settings.CrosshairOutlineColorHex;
+        int previousSize = settings.CrosshairSize;
+        int previousLine = settings.CrosshairLineThickness;
+        int previousOutlineThickness = settings.CrosshairOutlineThickness;
+        int previousGap = settings.CrosshairGap;
+        double previousOpacity = settings.CrosshairOpacity;
+        string previousImage = settings.CrosshairImagePath;
+        bool previousEnabled = settings.Crosshair;
+        int previousOffsetX = settings.OverlayLayout?.CrosshairOffsetX ?? 0;
+        int previousOffsetY = settings.OverlayLayout?.CrosshairOffsetY ?? 0;
+        Window? settingsProbe = null;
+        Window? editorProbe = null;
+        try
+        {
+            CrosshairPresetStore.Instance.ApplyKey("dot");
+            CrosshairPresetPickerViewModel picker = CrosshairPresetPickerViewModel.Instance;
+            int expectedPresets = picker.Presets.Count;
+            bool expectedSelection = picker.SelectedPresetKey == "dot";
+
+            Voidstrap.UI.Elements.Settings.Pages.OverlaysPage page = new();
+            settingsProbe = new Window
+            {
+                Width = 980,
+                Height = 760,
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                WindowStyle = WindowStyle.None,
+                Content = page,
+            };
+            settingsProbe.Show();
+            Pump(200);
+            ComboBox? settingsBox = page.FindName("CrosshairPresetPickerBox") as ComboBox;
+            bool settingsBound =
+                settingsBox != null
+                && settingsBox.Items.Count == expectedPresets
+                && string.Equals(settingsBox.SelectedValue as string, "dot", StringComparison.Ordinal);
+            Border? fillSwatch = page.FindName("CrosshairFillSwatch") as Border;
+            Border? outlineSwatch = page.FindName("CrosshairOutlineSwatch") as Border;
+            bool swatchesBound =
+                SwatchColor(fillSwatch) == Color.FromRgb(0xFF, 0xFF, 0xFF)
+                && SwatchColor(outlineSwatch) == Color.FromRgb(0x00, 0x00, 0x00);
+            bool settingsCustom = false;
+            bool swatchesFollow = false;
+            if (settingsBound)
+            {
+                CrosshairPresetStore.Instance.Update(current =>
+                {
+                    CrosshairPresetData next = current.Copy();
+                    next.Size = 41;
+                    next.FillColorHex = "#2CB0FF";
+                    next.OutlineColorHex = "#112233";
+                    return next;
+                });
+                Pump(80);
+                settingsCustom = string.Equals(
+                    settingsBox!.SelectedValue as string,
+                    CrosshairPresetStore.CustomKey,
+                    StringComparison.Ordinal
+                );
+                swatchesFollow =
+                    SwatchColor(fillSwatch) == Color.FromRgb(0x2C, 0xB0, 0xFF)
+                    && SwatchColor(outlineSwatch) == Color.FromRgb(0x11, 0x22, 0x33);
+                CrosshairPresetStore.Instance.ApplyKey("dot");
+                Pump(80);
+            }
+            bool fillPickerOpened = ClickSwatchAndDismissPicker(fillSwatch);
+            bool outlinePickerOpened = ClickSwatchAndDismissPicker(outlineSwatch);
+            settingsProbe.Close();
+            settingsProbe = null;
+            Pump(80);
+
+            editorProbe = new Voidstrap.UI.Elements.Overlay.SessionOverlayLayoutEditor
+            {
+                Left = -4000,
+                Top = -4000,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+            };
+            editorProbe.Show();
+            Pump(200);
+            if (editorProbe.FindName("TabCrosshair") is RadioButton crosshairTab)
+                crosshairTab.IsChecked = true;
+            Pump(120);
+            StackPanel? crosshairInspector = editorProbe.FindName("CrosshairInspector") as StackPanel;
+            ComboBox? editorBox = editorProbe.FindName("CrosshairPresetPicker") as ComboBox;
+            bool editorBound =
+                crosshairInspector?.Visibility == Visibility.Visible
+                && editorBox != null
+                && editorBox.Items.Count == expectedPresets
+                && string.Equals(editorBox.SelectedValue as string, "dot", StringComparison.Ordinal);
+            Border? generalCard = editorProbe.FindName("CrosshairGeneralCard") as Border;
+            Border? presetRow = editorProbe.FindName("CrosshairPresetRow") as Border;
+            Wpf.Ui.Controls.ToggleSwitch? enableToggle =
+                editorProbe.FindName("CrosshairEnableToggle") as Wpf.Ui.Controls.ToggleSwitch;
+            TextBlock? shapeSection = editorProbe.FindName("CrosshairShapeSection") as TextBlock;
+            bool editorGrouped =
+                crosshairInspector != null
+                && generalCard != null
+                && presetRow != null
+                && enableToggle != null
+                && shapeSection != null
+                && editorBox != null
+                && ReferenceEquals(generalCard.Parent, crosshairInspector)
+                && generalCard.IsAncestorOf(editorBox)
+                && generalCard.IsAncestorOf(presetRow)
+                && generalCard.IsAncestorOf(enableToggle)
+                && ReferenceEquals(presetRow.Style, editorProbe.FindResource("LastRow"))
+                && presetRow.Parent is StackPanel presetRows
+                && presetRows.Children.IndexOf(presetRow) == presetRows.Children.Count - 1
+                && ReferenceEquals(shapeSection.Parent, crosshairInspector)
+                && crosshairInspector.Children.IndexOf(generalCard) < crosshairInspector.Children.IndexOf(shapeSection);
+            bool editorCustom = false;
+            if (editorBound)
+            {
+                CrosshairPresetStore.Instance.Update(current =>
+                {
+                    CrosshairPresetData next = current.Copy();
+                    next.Size = 42;
+                    return next;
+                });
+                Pump(80);
+                editorCustom = string.Equals(
+                    editorBox!.SelectedValue as string,
+                    CrosshairPresetStore.CustomKey,
+                    StringComparison.Ordinal
+                );
+                CrosshairPresetStore.Instance.ApplyKey("dot");
+                Pump(80);
+            }
+            editorProbe.Close();
+            editorProbe = null;
+            Pump(80);
+
+            Emit(
+                expectedSelection
+                    && settingsBound
+                    && swatchesBound
+                    && settingsCustom
+                    && swatchesFollow
+                    && fillPickerOpened
+                    && outlinePickerOpened
+                    && editorBound
+                    && editorCustom
+                    && editorGrouped
+                    ? $"crosshair preset UI audit: PASS, settings and Overlay Studio pickers bound {expectedPresets} options, selected dot and followed Custom, Settings fill and outline previews matched the colors and opened the color picker, Overlay Studio presets are the last General row"
+                    : $"crosshair preset UI audit: FAIL, expected {expectedSelection}, presets {expectedPresets}, settings {settingsBound}/{swatchesBound}/{settingsCustom}/{swatchesFollow}/{fillPickerOpened}/{outlinePickerOpened}, editor {editorBound}/{editorCustom}/{editorGrouped}"
+            );
+        }
+        catch (Exception ex)
+        {
+            Emit($"crosshair preset UI audit: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
+        }
+        finally
+        {
+            try
+            {
+                settingsProbe?.Close();
+            }
+            catch { }
+            try
+            {
+                editorProbe?.Close();
+            }
+            catch { }
+            settings.CrosshairShapeIndex = previousShape;
+            settings.CrosshairColorHex = previousFill;
+            settings.CrosshairOutlineColorHex = previousOutline;
+            settings.CrosshairSize = previousSize;
+            settings.CrosshairLineThickness = previousLine;
+            settings.CrosshairOutlineThickness = previousOutlineThickness;
+            settings.CrosshairGap = previousGap;
+            settings.CrosshairOpacity = previousOpacity;
+            settings.CrosshairImagePath = previousImage;
+            settings.Crosshair = previousEnabled;
+            if (settings.OverlayLayout != null)
+            {
+                settings.OverlayLayout.CrosshairOffsetX = previousOffsetX;
+                settings.OverlayLayout.CrosshairOffsetY = previousOffsetY;
+            }
+            App.Settings.Save();
+            CrosshairPresetStore.Instance.NotifyExternalChange();
+            try
+            {
+                if (originalIni != null)
+                    File.WriteAllBytes(iniPath, originalIni);
+                else if (File.Exists(iniPath))
+                    File.Delete(iniPath);
+            }
+            catch { }
+        }
+    }
+
+    private static Color SwatchColor(Border? swatch) =>
+        swatch?.Background is SolidColorBrush brush ? brush.Color : Colors.Transparent;
+
+    private static bool ClickSwatchAndDismissPicker(Border? swatch)
+    {
+        if (swatch is null)
+            return false;
+        bool opened = false;
+        DispatcherTimer timer = new(DispatcherPriority.Send, swatch.Dispatcher)
+        {
+            Interval = TimeSpan.FromMilliseconds(40),
+        };
+        EventHandler onTick = null!;
+        onTick = (_, _) =>
+        {
+            foreach (Window window in Application.Current.Windows)
+            {
+                if (window is not Voidstrap.UI.Elements.Controls.RinColorPickerDialog picker || !picker.IsVisible)
+                    continue;
+                opened = true;
+                timer.Stop();
+                picker.Close();
+                return;
+            }
+        };
+        timer.Tick += onTick;
+        timer.Start();
+        SendMouseLeftButtonUp(swatch);
+        timer.Stop();
+        timer.Tick -= onTick;
+        Pump(80);
+        return opened;
     }
 
     private static void AuditKeystrokeThemes()

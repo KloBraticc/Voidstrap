@@ -586,9 +586,7 @@ public partial class MenuContainer : WpfUiWindow
             return;
         try
         {
-            App.Settings.Prop.Crosshair = !App.Settings.Prop.Crosshair;
-            App.Settings.SaveDeferred();
-            Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
+            CrosshairPresetStore.Instance.SetEnabled(!App.Settings.Prop.Crosshair);
             App.Logger.WriteLine(
                 "MenuContainer",
                 "Crosshair turned " + (App.Settings.Prop.Crosshair ? "on" : "off") + " from its shortcut"

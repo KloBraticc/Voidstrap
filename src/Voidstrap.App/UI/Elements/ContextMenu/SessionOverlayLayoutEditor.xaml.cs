@@ -9,10 +9,12 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
 using Voidstrap.Integrations.Keystrokes;
+using Voidstrap.Integrations.Overlays;
 using Voidstrap.Models.Persistable;
 using Voidstrap.Resources;
 using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Dialogs;
+using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Common;
 
 namespace Voidstrap.UI.Elements.Overlay;
@@ -78,6 +80,7 @@ public partial class SessionOverlayLayoutEditor : Window
     private bool _dockActionRowsLoaded;
     private bool _refreshingPresetPicker;
     private bool _notificationStageRefreshQueued;
+    private bool _applyingCrosshair;
 
     private static readonly (string Id, Func<string> Label)[] BuiltInPresetDefinitions =
     [
@@ -250,6 +253,7 @@ public partial class SessionOverlayLayoutEditor : Window
 
         _ready = true;
         LoadAllControls();
+        CrosshairPresetStore.Instance.SettingsChanged += OnCrosshairStoreChanged;
         RefreshPresetPickerState();
         ActiveInstance = this;
         SelectLayer(OverlayStudioLayer.Readout);
@@ -330,6 +334,7 @@ public partial class SessionOverlayLayoutEditor : Window
         _presetPickerTimer.Tick -= OnPresetPickerTick;
         NotificationSettings.AppearanceChanged -= NotificationSettings_AppearanceChanged;
         MusicSettings.SettingsChanged -= MusicSettings_SettingsChanged;
+        CrosshairPresetStore.Instance.SettingsChanged -= OnCrosshairStoreChanged;
         MusicSettings.CompletePendingChanges();
         SessionDock.ActiveInstance?.CloseTool(SessionOverlayPresetSaveWindow.ToolKey);
         CloseScreenDragWindow();
@@ -401,6 +406,8 @@ public partial class SessionOverlayLayoutEditor : Window
         SetHiddenForScreenDrag(false);
         if (!_closed)
         {
+            if (_selectedLayer == OverlayStudioLayer.Crosshair)
+                NotifyCrosshairEdited();
             LoadAllControls();
             LayoutStagePreview();
         }
@@ -455,14 +462,18 @@ public partial class SessionOverlayLayoutEditor : Window
             DockDimmerSlider.Value = Math.Round(layout.ResolveDockBackdropOpacity(defaultDimmer) * 100);
 
             CrosshairEnableToggle.IsChecked = prop.Crosshair;
-            int shape = Math.Clamp(prop.CrosshairShapeIndex, 0, 2);
+            int shape = Math.Clamp(prop.CrosshairShapeIndex, 0, 3);
             CrosshairShapeCross.IsChecked = shape == 0;
             CrosshairShapeDot.IsChecked = shape == 1;
             CrosshairShapeCircle.IsChecked = shape == 2;
-            CrosshairSizeSlider.Value = Math.Clamp(prop.CrosshairSize, 4, 60);
-            CrosshairThicknessSlider.Value = Math.Clamp(prop.CrosshairLineThickness, 1, 12);
+            CrosshairSizeSlider.Value = Math.Clamp(prop.CrosshairSize, CrosshairPresetData.MinSize, CrosshairPresetData.MaxSize);
+            CrosshairThicknessSlider.Value = Math.Clamp(
+                prop.CrosshairLineThickness,
+                CrosshairPresetData.MinLineThickness,
+                CrosshairPresetData.MaxLineThickness
+            );
             CrosshairOutlineSlider.Value = Math.Clamp(prop.CrosshairOutlineThickness, 0, CrosshairRenderer.MaxOutlineThickness);
-            CrosshairGapSlider.Value = Math.Clamp(prop.CrosshairGap, 0, 30);
+            CrosshairGapSlider.Value = Math.Clamp(prop.CrosshairGap, 0, CrosshairPresetData.MaxGap);
             CrosshairOpacitySlider.Value = Math.Round(Math.Clamp(prop.CrosshairOpacity, 0.1, 1.0) * 100);
             CrosshairOffsetXSlider.Value = layout.SafeCrosshairOffsetX;
             CrosshairOffsetYSlider.Value = layout.SafeCrosshairOffsetY;
@@ -990,11 +1001,44 @@ public partial class SessionOverlayLayoutEditor : Window
 
     private void CommitLayerChange()
     {
+        if (_selectedLayer == OverlayStudioLayer.Crosshair)
+            NotifyCrosshairEdited();
         RefreshAllLiveOverlays();
         SaveEditorSettingsDeferred();
         LoadAllControls();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
+    }
+
+    private void OnCrosshairStoreChanged()
+    {
+        if (_closed)
+            return;
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(new Action(OnCrosshairStoreChanged));
+            return;
+        }
+        if (_applyingCrosshair)
+            return;
+        LoadAllControls();
+        LayoutStagePreview();
+        RefreshPresetPickerState();
+        _screenDragWindow?.RefreshFromEditor(_selectedLayer);
+    }
+
+    private void NotifyCrosshairEdited()
+    {
+        bool previous = _applyingCrosshair;
+        _applyingCrosshair = true;
+        try
+        {
+            CrosshairPresetStore.Instance.NotifyExternalChange();
+        }
+        finally
+        {
+            _applyingCrosshair = previous;
+        }
     }
 
     private static double MusicStageGap(MusicIslandSettings music, double stageScale) =>
@@ -1187,7 +1231,7 @@ public partial class SessionOverlayLayoutEditor : Window
                 anchorY < 50 ? -60
                 : anchorY > 50 ? 60
                 : 0;
-            Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
+            NotifyCrosshairEdited();
         }
         else if (_selectedLayer == OverlayStudioLayer.Keystrokes)
         {
@@ -1564,13 +1608,29 @@ public partial class SessionOverlayLayoutEditor : Window
             LoadDockActionRows();
     }
 
+    private void SaveCrosshairPreset_Click(object sender, RoutedEventArgs e)
+    {
+        CrosshairPresetPickerViewModel.Instance.SavePresetFromDialog();
+    }
+
+    private void RemoveCrosshairPreset_Click(object sender, RoutedEventArgs e)
+    {
+        CrosshairPresetPickerViewModel.Instance.RemoveSelectedPreset();
+    }
+
     private void CrosshairControl_Changed(object sender, RoutedEventArgs e)
     {
         if (!_ready || _loading)
             return;
-        App.Settings.Prop.Crosshair = CrosshairEnableToggle.IsChecked == true;
-        SyncCrosshairIni();
-        Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
+        _applyingCrosshair = true;
+        try
+        {
+            CrosshairPresetStore.Instance.SetEnabled(CrosshairEnableToggle.IsChecked == true);
+        }
+        finally
+        {
+            _applyingCrosshair = false;
+        }
         SaveEditorSettingsDeferred();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
@@ -1584,8 +1644,7 @@ public partial class SessionOverlayLayoutEditor : Window
             CrosshairShapeDot.IsChecked == true ? 1
             : CrosshairShapeCircle.IsChecked == true ? 2
             : 0;
-        SyncCrosshairIni();
-        Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
+        NotifyCrosshairEdited();
         SaveEditorSettingsDeferred();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
@@ -1702,9 +1761,7 @@ public partial class SessionOverlayLayoutEditor : Window
             CrosshairOutlineColorHexBox.Text = norm;
             UpdateCrosshairSwatch(CrosshairOutlineSwatch, norm);
         }
-        SyncCrosshairIni();
-        Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
-        Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
+        NotifyCrosshairEdited();
         SaveEditorSettingsDeferred();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
@@ -1712,20 +1769,7 @@ public partial class SessionOverlayLayoutEditor : Window
 
     private static string NormalizeHex(string? raw, string fallback)
     {
-        string text = (raw ?? "").Trim();
-        if (string.IsNullOrEmpty(text))
-            return fallback;
-        if (!text.StartsWith('#'))
-            text = "#" + text;
-        try
-        {
-            Color c = (Color)ColorConverter.ConvertFromString(text);
-            return $"#{c.R:X2}{c.G:X2}{c.B:X2}";
-        }
-        catch
-        {
-            return fallback;
-        }
+        return CrosshairPresetData.NormalizeColorHex(raw, fallback);
     }
 
     private static void UpdateCrosshairSwatch(Border swatch, string hex)
@@ -1734,38 +1778,6 @@ public partial class SessionOverlayLayoutEditor : Window
         {
             Color c = (Color)ColorConverter.ConvertFromString(hex);
             swatch.Background = new SolidColorBrush(c);
-        }
-        catch { }
-    }
-
-    internal static void SyncCrosshairIni()
-    {
-        try
-        {
-            AppSettings prop = App.Settings.Prop;
-            string dir = Paths.UserData;
-            Paths.TryEnsureDirectory(dir);
-            string file = System.IO.Path.Combine(dir, "crosshair.ini");
-            IniFile.Write(
-                file,
-                new Dictionary<string, string>
-                {
-                    ["Shape"] = (Math.Clamp(prop.CrosshairShapeIndex, 0, 3)) switch
-                    {
-                        1 => "Dot",
-                        2 => "Circle",
-                        3 => "Image",
-                        _ => "Cross",
-                    },
-                    ["Color"] = prop.CrosshairColorHex ?? "#00FF00",
-                    ["Outline"] = prop.CrosshairOutlineColorHex ?? "#000000",
-                    ["Size"] = prop.CrosshairSize.ToString(CultureInfo.InvariantCulture),
-                    ["Thickness"] = prop.CrosshairLineThickness.ToString(CultureInfo.InvariantCulture),
-                    ["Gap"] = prop.CrosshairGap.ToString(CultureInfo.InvariantCulture),
-                    ["Opacity"] = prop.CrosshairOpacity.ToString(CultureInfo.InvariantCulture),
-                    ["ImageUrl"] = prop.CrosshairImagePath ?? "",
-                }
-            );
         }
         catch { }
     }
@@ -1784,8 +1796,7 @@ public partial class SessionOverlayLayoutEditor : Window
         layout.CrosshairOffsetX = (int)Math.Round(CrosshairOffsetXSlider.Value);
         layout.CrosshairOffsetY = (int)Math.Round(CrosshairOffsetYSlider.Value);
         UpdateValueLabels();
-        SyncCrosshairIni();
-        Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
+        NotifyCrosshairEdited();
         SaveEditorSettingsDeferred();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
@@ -1795,7 +1806,7 @@ public partial class SessionOverlayLayoutEditor : Window
     {
         OverlayLayoutSettings layout = App.Settings.Prop.OverlayLayout ??= new OverlayLayoutSettings();
         layout.ResetCrosshairOffset();
-        Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
+        NotifyCrosshairEdited();
         SaveEditorSettingsDeferred();
         LoadAllControls();
         LayoutStagePreview();
@@ -1921,7 +1932,7 @@ public partial class SessionOverlayLayoutEditor : Window
 
         preset.Settings ??= new SessionOverlayPresetData();
         preset.Settings.ApplyTo(prop);
-        SyncCrosshairIni();
+        NotifyCrosshairEdited();
         RefreshDockActionRowsIfLoaded();
         prop.SessionOverlayPresetId = "saved:" + preset.Id;
         prop.SessionOverlayPresetSnapshot = SessionOverlayPresetData.Capture(prop);
@@ -2111,6 +2122,7 @@ public partial class SessionOverlayLayoutEditor : Window
 
         App.Settings.Prop.NotificationAppearance = notif.Copy();
         layout.DockHiddenActions = [];
+        NotifyCrosshairEdited();
         RefreshDockActionRowsIfLoaded();
 
         prop.SessionOverlayPresetId = preset;
@@ -2148,7 +2160,7 @@ public partial class SessionOverlayLayoutEditor : Window
         else if (_selectedLayer == OverlayStudioLayer.Crosshair)
         {
             layout.ResetCrosshairOffset();
-            Voidstrap.UI.Elements.Crosshair.CrosshairWindow.Reconcile();
+            NotifyCrosshairEdited();
         }
         else if (_selectedLayer == OverlayStudioLayer.Keystrokes)
         {
@@ -2178,6 +2190,7 @@ public partial class SessionOverlayLayoutEditor : Window
     {
         OverlayLayoutSettings layout = App.Settings.Prop.OverlayLayout ??= new OverlayLayoutSettings();
         layout.ResetAll();
+        NotifyCrosshairEdited();
         DeleteDockActionImages(null);
         RefreshDockActionRowsIfLoaded();
         App.Settings.Prop.NotificationAppearance = new NotificationAppearance();
