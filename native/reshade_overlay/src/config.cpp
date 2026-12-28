@@ -14,7 +14,9 @@ namespace vkBasalt
         std::vector<std::string> baseConfigPaths()
         {
             std::vector<std::string> paths;
-            const char*              home = std::getenv("HOME");
+            if (menuIsOff())
+                return paths;
+            const char* home = std::getenv("HOME");
 
             const auto addUserPath = [&](const char* variable, const char* folderInHome) {
                 const char* directory = std::getenv(variable);

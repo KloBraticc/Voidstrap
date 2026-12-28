@@ -3142,11 +3142,11 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ama-ripples emanzini e-terrain</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Ukubuka kuqala kwamanzi</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Qala i-Roblox kanye ukuze ubone ukubuka kuqala lapha</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Lona yi-ripple texture imithwalo ye-Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Khetha i-GIF noma izithombe ezingafika kwezingu-25. Izindawo ezikhanyayo ziba yiziqongo zamagagasi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Izithombe ezinyakazayo zamanzi</value>
@@ -7983,6 +7983,72 @@ Uyakuvumela?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Phinda</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Injini ye-Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Injini ye-Spotify kufanele iqale nini?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Khetha ukuthi i-Voidstrap iqala nini isidlali esakhelwe ngaphakathi. Inkinobho ethi Qala iyayiqala njalo.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Kuphela uma ngicindezela inkinobho ethi Qala</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Uma ngivula ithebhu ye-Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Uma ngivula isidlali somculo</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Uma i-Voidstrap iqala</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Ukuma kuvala isidlali esakhelwe ngaphakathi futhi kumise noma yimuphi umculo we-Spotify esiwudlalayo.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Misa i-Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Isimo: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Iqala</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Iyasebenza</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Kuvaliwe</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>I-Spotify ivaliwe</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Qala injini ukuze uphequlule futhi udlale umculo.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Iqala i-Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Ixhumeka kulabhulali yakho.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>I-Spotify ayikwazanga ukuqala</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Hlola uxhumano lwakho bese uzama futhi.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Zama futhi</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Qala i-Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>I-Void Edit iyisandiso se-alpha se-Voidstrap futhi kusasetshenzwa kuyo.</value>
   </data>
@@ -9994,8 +10060,8 @@ Vula i-RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Khetha ifolda yephrojekthi ye-Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Khetha izithombe zokunyakaza kwamanzi</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>I-Roblox igcina ukwakheka kwayo okwamanje, ngoba i-Fast Flags zivaliwe noma zisebenza ku-Roblox Studio kuphela.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Iqala i-Voidstrap</value>

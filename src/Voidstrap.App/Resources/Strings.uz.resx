@@ -3142,11 +3142,11 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Er yuzidagi suv to'lqinlari</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Suvni oldindan ko'rish</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Bu yerda oldindan ko'rish uchun Roblox-ni bir marta ishga tushiring</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Bu aynan Roblox to'lqinli to'qimalarni yuklaydi</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF yoki 25 tagacha rasm tanlang. Yorug' joylar to'lqinlarning cho'qqisiga aylanadi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Suv animatsiya rasmlar</value>
@@ -7987,6 +7987,72 @@ Ruxsat berasizmi?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Takrorlash</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify dvigateli</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify dvigateli qachon ishga tushsin?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap ichki pleerni qachon ishga tushirishini tanlang. Ishga tushirish tugmasi uni har doim ishga tushiradi.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Faqat men ishga tushirishni bosganimda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Spotify varagʻini ochganimda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Musiqa pleyerini ochganimda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap ishga tushganda</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Toʻxtatish tugmasi ichki pleerni yopadi va unda ijro etilayotgan har qanday Spotify musiqasini toʻxtatadi.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotifyni toʻxtatish</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Status: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Ishga tushmoqda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Ishlamoqda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>O'chiq</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify oʻchirilgan</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Musiqani koʻrib chiqish va ijro etish uchun dvigatelni ishga tushiring.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify ishga tushmoqda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Kutubxonangizga ulanmoqda.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ishga tushmadi</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Ulanishni tekshirib, qayta urinib koʻring.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Qayta urinish</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotifyni ishga tushirish</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit Voidstrap uchun alfa kengaytmasi boʻlib, ustida hali ham ish olib borilmoqda.</value>
   </data>
@@ -9998,8 +10064,8 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo loyiha jildini tanlang</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Suv animatsiyasi rasmlarini tanlang</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags o'chirilgani yoki faqat Roblox Studio uchun qo'llanilgani sababli Roblox hozircha o'z teksturalarini saqlaydi.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ishga tushirilmoqda</value>

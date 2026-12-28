@@ -3142,11 +3142,11 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>زمینی پانی پر لہریں</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>پانی کا پیش نظارہ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>یہاں پیش نظارہ دیکھنے کے لیے Roblox کو ایک بار شروع کریں</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>یہ عین مطابق ریپل ٹیکسچر Roblox بوجھ ہے۔</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ایک GIF یا 25 تک تصاویر منتخب کریں۔ روشن حصے لہروں کی چوٹیاں بن جاتے ہیں</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>پانی کی حرکت پذیری کی تصاویر</value>
@@ -7987,6 +7987,72 @@ Voidstrap لائبریری کے خلاف ہر فائل کو انسٹال کرن�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>دہرائیں</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify انجن</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify انجن کب شروع ہونا چاہیے؟</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>منتخب کریں کہ Voidstrap ایمبیڈڈ پلیئر کب شروع کرے۔ اسٹارٹ بٹن ہمیشہ اسے شروع کرتا ہے۔</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>صرف جب میں اسٹارٹ دباؤں</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>جب میں Spotify ٹیب کھولوں</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>جب میں میوزک پلیئر کھولوں</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>جب Voidstrap شروع ہو</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>اسٹاپ بٹن ایمبیڈڈ پلیئر کو بند کرتا ہے اور اس میں چلنے والا کوئی بھی Spotify میوزک روک دیتا ہے۔</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify روکیں</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>حیثیت: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>شروع ہو رہا ہے</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>چل رہا ہے</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify آف ہے</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>میوزک براؤز کرنے اور چلانے کے لیے انجن شروع کریں۔</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify شروع ہو رہا ہے</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>آپ کی لائبریری سے منسلک ہو رہا ہے۔</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify شروع نہیں ہو سکا</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>دوبارہ کوشش کریں</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify شروع کریں</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit، Voidstrap کے لیے ایک الفا ایکسٹینشن ہے اور اس پر ابھی بھی کام جاری ہے۔</value>
   </data>
@@ -9996,8 +10062,8 @@ RiShade فعال کریں؟</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo پروجیکٹ فولڈر منتخب کریں</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>پانی کی اینیمیشن تصاویر منتخب کریں</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox فی الحال اپنے ٹیکسچر رکھتا ہے، کیونکہ Fast Flags بند ہیں یا صرف Roblox Studio پر لاگو ہوتے ہیں۔</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap شروع ہو رہا ہے</value>

@@ -3142,11 +3142,11 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Жер бетиндеги суулардын толкундары</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Суу алдын ала көрүү</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Бул жерден алдын ала көрүү үчүн Roblox'ту бир жолу иштетиңиз</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Бул Roblox жүктөөчү так быдыр текстурасы</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF же 25ке чейин сүрөт тандаңыз. Жарык жерлер толкундардын чокуларына айланат</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Суу анимациялык сүрөттөр</value>
@@ -7988,6 +7988,72 @@ Voidstrap ар бир файлды орнотуудан мурун китепк�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Кайталоо</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify кыймылдаткычы</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify кыймылдаткычы качан иштеп башташы керек?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap курулган ойноткучту качан иштетерин тандаңыз. «Баштоо» баскычы аны дайыма иштетет.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Мен «Баштоо» баскычын басканда гана</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Spotify өтмөгүн ачканда</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Музыка ойноткучту ачканда</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap иштетилгенде</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Токтотуу курулган ойноткучту жабат жана анын ойногон Spotify музыкасын токтотот.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify токтотуу</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Абалы: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Башталууда</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Иштеп жатат</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Өчүк</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify өчүк</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Музыка изилдөө жана угуу үчүн кыймылдаткычты иштетиңиз.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify башталууда</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Китепканаңызга туташууда.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify башталбай калды</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Байланышыңызды текшерип, кайра аракет кылыңыз.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Кайра аракет кылуу</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify баштоо</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit — Voidstrap үчүн альфа кеңейтүүсү, анын үстүндө иш дагы эле улантылууда.</value>
   </data>
@@ -9999,8 +10065,8 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo долбоор папкасын тандаңыз</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Суу анимациясынын сүрөттөрүн тандаңыз</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags өчүрүлгөндүктөн же Roblox Studio үчүн гана колдонулгандыктан, Roblox азырынча өз текстураларын сактайт.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap башталууда</value>

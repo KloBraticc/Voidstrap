@@ -3142,11 +3142,11 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Na ripples ar uisce tír-raon</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Réamhamharc uisce</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Tosaigh Roblox uair amháin chun réamhamharc a fheiceáil anseo</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Is é seo an uigeacht cruinn ripple Roblox ualaí</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Roghnaigh GIF nó suas le 25 íomhá. Déantar buaiceanna na gcuilithíní de na háiteanna geala</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Íomhánna beochan uisce</value>
@@ -7988,6 +7988,72 @@ Ceadaigh é?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Athsheinm</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Inneall Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Cathain ar cheart inneall Spotify a thosú?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Roghnaigh cathain a thosaíonn Voidstrap an t-imreoir leabaithe. Tosaíonn an cnaipe Tosaigh Spotify é i gcónaí.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Ach amháin nuair a bhrúim Tosaigh</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Nuair a osclaím an cluaisín Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Nuair a osclaím seinnteoir ceoil</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Nuair a thosaíonn Voidstrap</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Dúnann an cnaipe Stad Spotify an t-imreoir leabaithe agus cuireann sé stop le haon cheol Spotify atá á sheinm.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Stad Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Stádas: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Ag tosú</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Ag rith</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>As</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Tá Spotify as</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Tosaigh an t-inneall chun ceol a bhrabhsáil agus a sheinm.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Ag tosú Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Ag nascadh le do leabharlann.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Níorbh fhéidir Spotify a thosú</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Seiceáil do nasc agus bain triail eile as.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Bain triail eile as</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Tosaigh Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Is síneadh alfa do Voidstrap é Void Edit agus táthar fós ag obair air.</value>
   </data>
@@ -9997,8 +10063,8 @@ Cumasaigh RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Roghnaigh fillteán tionscadail Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Roghnaigh íomhánna beochana uisce</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Coinníonn Roblox a uigeachtaí féin faoi láthair, mar tá Fast Flags múchta nó ní bhaineann siad ach le Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ag tosú Voidstrap</value>

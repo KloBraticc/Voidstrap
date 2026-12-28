@@ -82,6 +82,7 @@ public partial class MusicIslandInspector : UserControl
             MusicButtonToggle.IsChecked = music.ShowMusicButton;
             ShowWhenPausedToggle.IsChecked = music.ShowWhenPaused;
             HoverExpandToggle.IsChecked = music.HoverExpand;
+            AnimationsToggle.IsChecked = music.Animations;
             CollapseDelaySlider.Value = music.CollapseDelay;
             ReturnOnTrackChangeToggle.IsChecked = music.ReturnOnTrackChange;
             SeekStepCombo.SelectedItem = music.SeekStep;
@@ -194,6 +195,7 @@ public partial class MusicIslandInspector : UserControl
         music.ShowMusicButton = MusicButtonToggle.IsChecked == true;
         music.ShowWhenPaused = ShowWhenPausedToggle.IsChecked == true;
         music.HoverExpand = HoverExpandToggle.IsChecked == true;
+        music.Animations = AnimationsToggle.IsChecked == true;
         music.CollapseDelay = (int)Math.Round(CollapseDelaySlider.Value);
         music.ReturnOnTrackChange = ReturnOnTrackChangeToggle.IsChecked == true;
         if (SeekStepCombo.SelectedItem is int seekStep)

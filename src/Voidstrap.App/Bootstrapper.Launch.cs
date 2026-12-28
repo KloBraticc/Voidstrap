@@ -821,7 +821,7 @@ public partial class Bootstrapper
                 ? "Roblox kept crashing while starting, so Voidstrap exhausted every retry. You can install a fresh copy of Roblox, open the startup log, or close this message."
                 : "Roblox crashed while loading your mods, so Voidstrap turned these off:\n\n"
                     + string.Join("\n", disabled.Select(name => "  " + name))
-                    + "\n\nYou can turn them back on in My Mods. You can also install a fresh copy of Roblox or open the startup log.";
+                    + "\n\nYou can turn them back on in the settings. You can also install a fresh copy of Roblox or open the startup log.";
         Voidstrap.Utility.AppNotifications.RecordInfo("roblox:startupcrashrepeated", "Roblox kept crashing while starting", message);
         MessageBoxResult result = Frontend.ShowMessageBox(
             message,

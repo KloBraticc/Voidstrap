@@ -3394,11 +3394,11 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Raibuliai ant reljefo vandens</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Vandens peržiūra</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Paleiskite Roblox vieną kartą, kad čia matytumėte peržiūrą</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Tai lygiai ta raibulių tekstūra, kurią įkelia Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Pasirinkite GIF arba iki 25 vaizdų. Šviesios sritys tampa raibulių viršūnėmis</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Vandens animacijos vaizdai</value>
@@ -8294,6 +8294,72 @@ Leisti?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Kartoti</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify variklis</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Kada turėtų būti paleidžiamas Spotify variklis?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Pasirinkite, kada Voidstrap paleidžia integruotąjį grotuvą. Mygtukas „Paleisti“ jį paleidžia visada.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Tik kai paspaudžiu „Paleisti“</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Kai atveriu Spotify skirtuką</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Kai atveriu muzikos grotuvą</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Kai paleidžiama Voidstrap</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Stabdymas uždaro integruotąjį grotuvą ir sustabdo bet kokią jo grojamą Spotify muziką.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Stabdyti Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Būsena: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Paleidžiama</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Veikia</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Išjungta</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify išjungta</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Paleiskite variklį, kad galėtumėte naršyti ir groti muziką.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Paleidžiama Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Jungiamasi prie jūsų bibliotekos.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Nepavyko paleisti Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Patikrinkite ryšį ir bandykite dar kartą.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Bandyti dar kartą</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Paleisti Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit yra alfa versijos Voidstrap plėtinys, ir jį vis dar tobuliname.</value>
   </data>
@@ -10303,8 +10369,8 @@ Pavyzdys:
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Pasirinkite Rojo projekto aplanką</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Pasirinkite vandens animacijos vaizdus</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox kol kas naudoja savo tekstūras, nes Fast Flags yra išjungti arba taikomi tik Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Paleidžiama Voidstrap</value>

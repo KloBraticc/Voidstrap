@@ -1,7 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -25,6 +24,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     private readonly bool _interactive;
     private readonly MusicIslandView _view;
+    private readonly double _room;
     private readonly RobloxOverlayAnchor _anchor;
     private readonly DispatcherTimer _poll = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) };
     private readonly DispatcherTimer _clock = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(200) };
@@ -39,6 +39,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     private bool _shown;
     private bool _expanded;
     private bool _hovered;
+    private bool _pressClosedVolume;
     private bool _polling;
     private bool _refreshingForReturn;
     private bool _initialRefreshPending = true;
@@ -93,6 +94,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             catch (InvalidOperationException) { }
             return;
         }
+        SessionDock.ActiveInstance?.ApplyMusicSettings();
         if (!App.Settings.Prop.MusicIslandOverlay)
         {
             CloseAll();
@@ -110,6 +112,12 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _active = new MusicIslandOverlayWindow(WantsInteractive);
         application.Resources[ResourceKey] = _active;
         _active.Show();
+    }
+
+    public static void SyncWithDock()
+    {
+        if (_active is { _disposed: false } active)
+            active.UpdateVisibility();
     }
 
     public static void Refresh()
@@ -188,16 +196,18 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
         _view = new MusicIslandView();
         _view.Visibility = Visibility.Collapsed;
+        _room = interactive ? MusicIslandView.PullRoom : 0;
         _view.CommandRequested += OnCommandRequested;
         _view.OpenMusicRequested += OnOpenMusicRequested;
-        _view.MouseEnter += OnIslandMouseEnter;
-        _view.MouseLeave += OnIslandMouseLeave;
+        _view.PointerOverChanged += OnPointerOverChanged;
         _view.LayoutRequested += OnViewLayoutRequested;
         _view.QueueRequested += OnQueueRequested;
         _view.ShellAnimationCompleted += OnShellAnimationCompleted;
         _view.InputBoundsChanged += OnInputBoundsChanged;
+        _view.MovingChanged += ApplyNativeInputRegion;
+        _view.PillClicked += OnPillClicked;
         PreviewMouseLeftButtonDown += OnPreviewMouseDown;
-        Content = _view;
+        Content = new Border { Padding = new Thickness(_room), Child = _view };
 
         _poll.Tick += OnPollTick;
         _clock.Tick += OnClockTick;
@@ -373,6 +383,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             && !_screenDragHidden
             && !_hiddenForNow
             && !pageOpen
+            && SessionDock.ActiveInstance?.ShowsMusicPlayer != true
             && !_refreshingForReturn
             && !_initialRefreshPending
             && _track != null
@@ -380,7 +391,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             && live
             && (_track.Playing || settings.ShowWhenPaused);
         Visibility expectedVisibility = show ? Visibility.Visible : Visibility.Collapsed;
-        if (_shown == show && _view.Visibility == expectedVisibility)
+        if (_shown == show && (_view.Visibility == expectedVisibility || _view.IsLeaving))
             return;
         _shown = show;
         if (!show)
@@ -391,10 +402,12 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             _feedbackTimer.Stop();
             _feedback = null;
             _view.SetFeedback(null);
+            double from = _view.DisplayedShellHeight;
             _view.SetExpanded(false);
             _hovered = false;
             _view.SetHovered(false);
-            _view.Visibility = Visibility.Collapsed;
+            _view.AnimateShellHeight(from, _view.TargetCompactShellHeight, true);
+            _view.Leave(animate: !_screenDragHidden);
             _expanded = false;
         }
         else
@@ -403,7 +416,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             _view.SetTrack(_track);
             _view.SetFeedback(_feedback);
             _view.SetExpanded(_expanded);
-            _view.Visibility = Visibility.Visible;
+            _view.Appear();
             _view.SetMusicAvailable(SessionDock.ActiveInstance != null && _interactive);
             ResizeToContent();
             _anchor.Refresh();
@@ -459,7 +472,15 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         }
     }
 
-    private void OnIslandMouseEnter(object sender, MouseEventArgs e)
+    private void OnPointerOverChanged()
+    {
+        if (_view.IsPointerOver)
+            OnPointerEntered();
+        else
+            OnPointerLeft();
+    }
+
+    private void OnPointerEntered()
     {
         if (!_interactive || !_shown)
             return;
@@ -470,7 +491,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _view.SetHovered(true);
     }
 
-    private void OnIslandMouseLeave(object sender, MouseEventArgs e)
+    private void OnPointerLeft()
     {
         if (_view.IsVolumeOpen)
             _view.CloseVolume();
@@ -486,7 +507,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _collapseTimer.Stop();
         if (_disposed || (!_expanded && !_hovered))
             return;
-        if (_view.IsMouseOver)
+        if (_view.IsPointerOver)
             return;
         _hovered = false;
         _view.SetHovered(false);
@@ -575,65 +596,21 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     {
         if (!_interactive || _disposed)
             return;
-        double? argument = value;
-        TimeSpan? target = null;
-        switch (command)
-        {
-            case MusicCommand.VolumeUp:
-            case MusicCommand.VolumeDown:
-                argument = Math.Clamp(Settings.VolumeStep, 1, 100) / 100.0;
-                break;
-            case MusicCommand.SeekBackward:
-            case MusicCommand.SeekForward:
-                argument = Settings.SeekStep;
-                break;
-            case MusicCommand.SeekTo:
-                if (value is double seconds && double.IsFinite(seconds))
-                    target = TimeSpan.FromSeconds(Math.Max(0, seconds));
-                else
-                    return;
-                argument = null;
-                break;
-            case MusicCommand.SetVolume:
-                if (value is double volume && double.IsFinite(volume))
-                    argument = Math.Clamp(volume, 0, 1);
-                else
-                    return;
-                break;
-        }
-        try
-        {
-            await SpotifyNowPlaying.ExecuteAsync(command, argument, target).ConfigureAwait(true);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("MusicIslandOverlayWindow", "The music command could not be completed: " + ex.GetType().Name);
-        }
+        await MusicIslandCommands.RunAsync(command, value).ConfigureAwait(true);
     }
 
     private void OnServiceFeedback(MusicFeedback feedback)
     {
         if (_disposed || App.Settings.Prop.MusicIslandOverlay != true)
             return;
-        if (feedback.Command is MusicCommand.Previous or MusicCommand.Next
-            && feedback.Status == MusicCommandStatus.Accepted)
-            return;
-        MusicIslandSettings settings = Settings;
-        if (!settings.ShowFeedback || _hiddenForNow || _screenDragHidden || IsMusicPanelOpen())
+        if (_hiddenForNow || _screenDragHidden || IsMusicPanelOpen() || !MusicIslandCommands.ShowsFeedback(feedback))
             return;
         if (!_shown || _expanded || _track == null || !SpotifyNowPlaying.IsLive(_track))
-            return;
-        bool category = feedback.Command is MusicCommand.VolumeUp or MusicCommand.VolumeDown or MusicCommand.SetVolume or MusicCommand.Mute
-            ? settings.FeedbackVolume
-            : feedback.Command is MusicCommand.SeekBackward or MusicCommand.SeekForward or MusicCommand.SeekTo
-                ? settings.FeedbackSeek
-                : settings.FeedbackTransport;
-        if (!category)
             return;
         _feedback = feedback;
         _view.SetFeedback(feedback);
         _feedbackTimer.Stop();
-        _feedbackTimer.Interval = TimeSpan.FromSeconds(Math.Clamp(settings.FeedbackSeconds, 1, 10));
+        _feedbackTimer.Interval = TimeSpan.FromSeconds(Math.Clamp(Settings.FeedbackSeconds, 1, 10));
         _feedbackTimer.Start();
         ResizeToContent();
     }
@@ -658,35 +635,29 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     {
         if (!_interactive || !_shown)
             return;
-        bool closedVolume = false;
-        if (_view.IsVolumeOpen && !_view.IsVolumeTarget(e.OriginalSource as DependencyObject))
-        {
+        _pressClosedVolume = _view.IsVolumeOpen && !_view.IsVolumeTarget(e.OriginalSource as DependencyObject);
+        if (_pressClosedVolume)
             _view.CloseVolume();
-            closedVolume = true;
-        }
-        if (!_expanded && _feedback != null)
-        {
-            ClearFeedback();
-            UpdateVisibility();
-            e.Handled = true;
+        if (_expanded || _feedback == null)
             return;
-        }
-        DependencyObject? source = e.OriginalSource as DependencyObject;
-        while (source != null && !ReferenceEquals(source, _view))
-        {
-            if (source is ButtonBase or Slider or Thumb)
-                return;
-            source = source is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(source) : LogicalTreeHelper.GetParent(source);
-        }
-        if (!closedVolume && _view.IsPillSurfaceTarget(e.OriginalSource as DependencyObject))
-        {
-            SetExpanded(!_expanded);
-            e.Handled = true;
-        }
+        ClearFeedback();
+        UpdateVisibility();
+        e.Handled = true;
     }
 
-    private (int Left, int Top) ComputeOverlayPosition(RobloxWindowRect rect, double scaleX, double scaleY, int width, int height) =>
-        ComputePosition(rect, scaleX, scaleY, width, height, _expanded);
+    private void OnPillClicked()
+    {
+        if (_interactive && _shown && !_pressClosedVolume)
+            SetExpanded(!_expanded);
+    }
+
+    private (int Left, int Top) ComputeOverlayPosition(RobloxWindowRect rect, double scaleX, double scaleY, int width, int height)
+    {
+        int roomX = (int)Math.Round(_room * scaleX);
+        int roomY = (int)Math.Round(_room * scaleY);
+        (int left, int top) = ComputePosition(rect, scaleX, scaleY, Math.Max(1, width - roomX * 2), Math.Max(1, height - roomY * 2), _expanded);
+        return (left - roomX, top - roomY);
+    }
 
     public static (int Left, int Top) ComputePosition(RobloxWindowRect rect, double scaleX, double scaleY, int width, int height) =>
         ComputePosition(rect, scaleX, scaleY, width, height, false);
@@ -760,10 +731,12 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         double envelopeHeight = Math.Min(Math.Ceiling(EnvelopeHeight * effectiveScale), availableHeight);
         _view.SetEnvelopeTopAligned(_expanded || Settings.Style == MusicIslandStyle.Notch || Settings.Vertical <= 50);
         // Not a number until it is set the first time, which no comparison is ever true for
-        if (!(Math.Abs(Width - width) <= 0.25))
-            Width = width;
-        if (!(Math.Abs(Height - envelopeHeight) <= 0.25))
-            Height = envelopeHeight;
+        double windowWidth = width + _room * 2;
+        double windowHeight = envelopeHeight + _room * 2;
+        if (!(Math.Abs(Width - windowWidth) <= 0.25))
+            Width = windowWidth;
+        if (!(Math.Abs(Height - windowHeight) <= 0.25))
+            Height = windowHeight;
         _targetHeight = Height;
         _view.Measure(new Size(width, envelopeHeight));
         _view.UpdateLayout();
@@ -799,7 +772,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         nint hwnd = new WindowInteropHelper(this).Handle;
         if (hwnd == 0)
             return;
-        if (!_interactive || !_shown || _screenDragHidden || !IsVisible)
+        if (!_interactive || !_shown || _screenDragHidden || !IsVisible || _view.IsMoving)
         {
             ClearNativeInputRegion(hwnd);
             return;
@@ -816,10 +789,10 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         for (int index = 0; index < bounds.Length; index++)
         {
             Rect rect = bounds[index];
-            int left = (int)Math.Floor(rect.Left * dpi.DpiScaleX);
-            int top = (int)Math.Floor(rect.Top * dpi.DpiScaleY);
-            int right = (int)Math.Ceiling(rect.Right * dpi.DpiScaleX);
-            int bottom = (int)Math.Ceiling(rect.Bottom * dpi.DpiScaleY);
+            int left = (int)Math.Floor((rect.Left + _room) * dpi.DpiScaleX);
+            int top = (int)Math.Floor((rect.Top + _room) * dpi.DpiScaleY);
+            int right = (int)Math.Ceiling((rect.Right + _room) * dpi.DpiScaleX);
+            int bottom = (int)Math.Ceiling((rect.Bottom + _room) * dpi.DpiScaleY);
             if (right <= left || bottom <= top)
                 continue;
             pixelBounds[pixelCount++] = left;
@@ -926,6 +899,7 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     private void OnClosed(object? sender, EventArgs e)
     {
         _disposed = true;
+        _view.Release();
         _poll.Stop();
         _clock.Stop();
         _feedbackTimer.Stop();
@@ -943,8 +917,9 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         _view.QueueRequested -= OnQueueRequested;
         _view.ShellAnimationCompleted -= OnShellAnimationCompleted;
         _view.InputBoundsChanged -= OnInputBoundsChanged;
-        _view.MouseEnter -= OnIslandMouseEnter;
-        _view.MouseLeave -= OnIslandMouseLeave;
+        _view.MovingChanged -= ApplyNativeInputRegion;
+        _view.PillClicked -= OnPillClicked;
+        _view.PointerOverChanged -= OnPointerOverChanged;
         PreviewMouseLeftButtonDown -= OnPreviewMouseDown;
         SpotifyNowPlaying.CurrentChanged -= OnCurrentChanged;
         SpotifyNowPlaying.Feedback -= OnServiceFeedback;

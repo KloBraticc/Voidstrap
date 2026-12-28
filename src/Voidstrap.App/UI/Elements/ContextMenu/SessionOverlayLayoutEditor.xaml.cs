@@ -150,6 +150,8 @@ public partial class SessionOverlayLayoutEditor : Window
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 
+    private readonly System.Windows.Threading.DispatcherTimer _presetPickerTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+
     internal bool IsScreenDragActive => _screenDragWindow is { IsVisible: true };
 
     private static readonly (string Key, Func<string> Label, string Glyph)[] ManagedPanels =
@@ -254,6 +256,7 @@ public partial class SessionOverlayLayoutEditor : Window
         Loaded += OnEditorLoaded;
         Closed += OnEditorClosed;
         PreviewKeyDown += OnEditorPreviewKeyDown;
+        _presetPickerTimer.Tick += OnPresetPickerTick;
     }
 
     private Border WrapStageElement(OverlayStudioLayer layer, UIElement child)
@@ -323,6 +326,8 @@ public partial class SessionOverlayLayoutEditor : Window
         Loaded -= OnEditorLoaded;
         Closed -= OnEditorClosed;
         PreviewKeyDown -= OnEditorPreviewKeyDown;
+        _presetPickerTimer.Stop();
+        _presetPickerTimer.Tick -= OnPresetPickerTick;
         NotificationSettings.AppearanceChanged -= NotificationSettings_AppearanceChanged;
         MusicSettings.SettingsChanged -= MusicSettings_SettingsChanged;
         MusicSettings.CompletePendingChanges();
@@ -1899,6 +1904,7 @@ public partial class SessionOverlayLayoutEditor : Window
         prop.SessionOverlayPresetId = "saved:" + existing.Id;
         prop.SessionOverlayPresetSnapshot = snapshot.Copy();
         SaveEditorSettingsDeferred();
+        RefreshPresetPickerState();
         return true;
     }
 
@@ -1921,6 +1927,7 @@ public partial class SessionOverlayLayoutEditor : Window
         prop.SessionOverlayPresetSnapshot = SessionOverlayPresetData.Capture(prop);
         RefreshAllLiveOverlays();
         SaveEditorSettingsDeferred();
+        RefreshPresetPickerState();
         LoadAllControls();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
@@ -1995,7 +2002,19 @@ public partial class SessionOverlayLayoutEditor : Window
     private void SaveEditorSettingsDeferred()
     {
         App.Settings.SaveDeferred();
-        RefreshPresetPickerState();
+        if (_closed)
+            return;
+        _presetPickerTimer.Stop();
+        _presetPickerTimer.Start();
+    }
+
+    private void OnPresetPickerTick(object? sender, EventArgs e)
+    {
+        _presetPickerTimer.Stop();
+        if (PresetPicker.IsDropDownOpen)
+            _presetPickerTimer.Start();
+        else
+            RefreshPresetPickerState();
     }
 
     private void ApplyPreset(string preset)
@@ -2099,6 +2118,7 @@ public partial class SessionOverlayLayoutEditor : Window
 
         RefreshAllLiveOverlays();
         SaveEditorSettingsDeferred();
+        RefreshPresetPickerState();
         LoadAllControls();
         LayoutStagePreview();
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);

@@ -38,6 +38,10 @@ public partial class ActivityWatcher : IDisposable
     private const string GameJoinSnapshotEntry = "[FLog::Network] Join snapshot timer:";
     private const string GameServerPrefixEntry = "[FLog::Output] Server Prefix: ";
     private const string GameLoadedEntry = "\"type\":\"game_loaded\"";
+    private const string AppStageEntry = "[FLog::SingleSurfaceApp] setStage: ";
+    private const string HomeStageEntry = "[FLog::SingleSurfaceApp] setStage: (stage:LuaApp)";
+    private const string HomeResumedEntry = "[FLog::SingleSurfaceApp] returnToLuaApp: (in LuaApp stage)";
+    private const string GameLaunchEntry = "[FLog::SingleSurfaceApp] launchUGCGame: ";
 
     internal static readonly string[] LogMarkers =
     [
@@ -51,6 +55,9 @@ public partial class ActivityWatcher : IDisposable
         GameJoinedEntry,
         GameLoadedEntry,
         GameTeleportEntry,
+        AppStageEntry,
+        HomeResumedEntry,
+        GameLaunchEntry,
         SdkGameMessageEntry,
         CorestrapGameMessageEntry,
         GameMessageEntry,
@@ -119,12 +126,22 @@ public partial class ActivityWatcher : IDisposable
     private static readonly TimeSpan IdleReadDelay = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan GameMessageReadDelay = TimeSpan.FromMilliseconds(250);
     private static readonly TimeSpan FastReadDelay = TimeSpan.FromMilliseconds(10);
+    private static readonly TimeSpan HomeScreenReadDelay = TimeSpan.FromMilliseconds(100);
+    private const long ExpectedJoinMilliseconds = 15000;
 
     private static readonly string? LaunchStatusFile = Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE");
 
     private bool _teleportMarker;
 
     public bool ExpectPrivateJoin { get; set; }
+
+    public bool ExpectGameJoin { get; set; }
+
+    private long _homeScreenSince;
+
+    private bool _logCaughtUp;
+
+    private bool _followsLaunchOnly;
 
     private bool _reservedTeleportMarker;
 
@@ -204,7 +221,8 @@ public partial class ActivityWatcher : IDisposable
 
     private TimeSpan ReadDelay =>
         Environment.TickCount64 < Volatile.Read(ref _fastReadsUntil) ? FastReadDelay
-        : ExpectsGameMessages && InGame ? GameMessageReadDelay
+        : _homeScreenSince != 0 && Overlays.OverlaySettings.HomepageBackgroundEnabled ? HomeScreenReadDelay
+        : ExpectsGameMessages && InGame || Overlays.OverlaySettings.HomepageBackgroundEnabled ? GameMessageReadDelay
         : IdleReadDelay;
 
     internal void ReadFasterFor(TimeSpan duration)
@@ -776,6 +794,15 @@ public partial class ActivityWatcher : IDisposable
         _ = StartAsync();
     }
 
+    // Sober and Mocktail count as started seconds after their home screen is up, this follows it until the session takes over
+    internal static async Task<string?> FollowLaunchAsync(bool expectGameJoin, CancellationToken token)
+    {
+        using ActivityWatcher watcher = new() { _followsLaunchOnly = true, ExpectGameJoin = expectGameJoin };
+        await using CancellationTokenRegistration stop = token.Register(watcher._playerLifetimeCts.Cancel);
+        await watcher.StartAsync().ConfigureAwait(false);
+        return watcher.LogLocation;
+    }
+
     private async Task StartAsync()
     {
         try
@@ -790,6 +817,8 @@ public partial class ActivityWatcher : IDisposable
         finally
         {
             StopLogWatcher();
+            if (!_followsLaunchOnly)
+                Overlays.OverlayHub.ReportHomeScreen(false);
         }
     }
 
@@ -941,6 +970,7 @@ public partial class ActivityWatcher : IDisposable
                 {
                     if (fileStream.Length < fileStream.Position)
                     {
+                        LeaveHomeScreen();
                         fileStream.Seek(0, SeekOrigin.Begin);
                         streamReader.DiscardBufferedData();
                         lines = new LogLineReader(streamReader);
@@ -968,6 +998,7 @@ public partial class ActivityWatcher : IDisposable
                             App.Logger.WriteLine("ActivityWatcher::Start", "Could not open the new player runtime log: " + ex.Message);
                         }
                     }
+                    ReportHomeScreen();
                     try
                     {
                         await _logSignal.WaitAsync(ReadDelay, token);
@@ -1025,6 +1056,7 @@ public partial class ActivityWatcher : IDisposable
                 }
                 if (result == NativeLogTail.Result.Restarted)
                 {
+                    LeaveHomeScreen();
                     App.Logger.WriteLine("ActivityWatcher::Start", "The Roblox log started over, reading it again from the top");
                     continue;
                 }
@@ -1043,6 +1075,7 @@ public partial class ActivityWatcher : IDisposable
                     CloseSessionForNewLinuxLog();
                     continue;
                 }
+                ReportHomeScreen();
                 try
                 {
                     await _logSignal.WaitAsync(ReadDelay, token);
@@ -1083,7 +1116,7 @@ public partial class ActivityWatcher : IDisposable
                             : "Waiting for Sober to write its log"
                 );
             }
-            if (!await WaitAsync(1500, token))
+            if (!await WaitAsync(_followsLaunchOnly ? 250 : 1500, token))
             {
                 return null;
             }
@@ -1174,6 +1207,7 @@ public partial class ActivityWatcher : IDisposable
 
     private void CloseSessionForNewLinuxLog()
     {
+        LeaveHomeScreen();
         _teleportMarker = false;
         _reservedTeleportMarker = false;
         _teleportDisconnectPending = false;
@@ -1320,8 +1354,37 @@ public partial class ActivityWatcher : IDisposable
         );
     }
 
+    private void LeaveHomeScreen()
+    {
+        _homeScreenSince = 0;
+        if (_logCaughtUp)
+            Overlays.OverlayHub.ReportHomeScreen(false);
+    }
+
+    // Older lines say nothing about what Roblox shows now, so this waits until every line is read
+    private void ReportHomeScreen()
+    {
+        _logCaughtUp = true;
+        bool joinExpected = ExpectGameJoin && Environment.TickCount64 - _homeScreenSince < ExpectedJoinMilliseconds;
+        Overlays.OverlayHub.ReportHomeScreen(_homeScreenSince != 0 && !joinExpected);
+    }
+
     private void ReadLogEntry(string entry)
     {
+        if (entry.Contains(HomeStageEntry, StringComparison.Ordinal) || entry.Contains(HomeResumedEntry, StringComparison.Ordinal))
+        {
+            _homeScreenSince = Environment.TickCount64;
+            return;
+        }
+        if (entry.Contains(GameLaunchEntry, StringComparison.Ordinal) || entry.Contains(AppStageEntry, StringComparison.Ordinal))
+        {
+            if (entry.Contains(GameLaunchEntry, StringComparison.Ordinal))
+                ExpectGameJoin = false;
+            LeaveHomeScreen();
+            return;
+        }
+        if (_followsLaunchOnly)
+            return;
         if (entry.Contains(GameLeavingEntry))
         {
             App.Logger.WriteLine("ActivityWatcher::ReadLogEntry", "User is back into the desktop app");
@@ -1348,6 +1411,8 @@ public partial class ActivityWatcher : IDisposable
             Match joining = JoiningGamePattern.Match(entry);
             if (!joining.Success || !long.TryParse(joining.Groups[2].Value, out long nextPlace) || nextPlace <= 0)
                 return;
+            ExpectGameJoin = false;
+            LeaveHomeScreen();
             if (Data.PlaceId == nextPlace && string.Equals(Data.JobId, joining.Groups[1].Value, StringComparison.OrdinalIgnoreCase))
                 return;
             if (InGame)

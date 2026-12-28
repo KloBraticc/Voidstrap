@@ -33,10 +33,12 @@ internal static class LinuxEffectMapper
         float sharpnessAmount = soberSharpen ? soberSharpness / 100f : 0.4f;
 
         LinuxHomepageShader.HomepageMedia? homepageMedia = LinuxHomepageShader.ResolveMedia();
-        string? homepageShader = LinuxHomepageShader.Build(homepageMedia);
+        string? homepageShader = Voidstrap.Integrations.RiShade.LinuxReShade.BlockedByRiShade ? null : LinuxHomepageShader.Build(homepageMedia);
 
         bool usesReShade = Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply;
-        string? overlayDirectory = usesReShade ? Voidstrap.Integrations.RiShade.LinuxReShade.InstallOverlay() : null;
+        string? overlayDirectory = usesReShade || homepageShader is not null ? Voidstrap.Integrations.RiShade.LinuxReShade.InstallOverlay() : null;
+        if (overlayDirectory is null)
+            homepageShader = null;
         IReadOnlyList<string> reshadeEffects = usesReShade
             ? Voidstrap.Integrations.RiShade.LinuxReShade.EnabledEffectPaths()
             : Array.Empty<string>();
@@ -55,7 +57,8 @@ internal static class LinuxEffectMapper
             ReShadeShaderPath: Voidstrap.Integrations.RiShade.LinuxReShade.ShaderDirectory,
             ReShadeTexturePath: Voidstrap.Integrations.RiShade.LinuxReShade.TextureDirectory,
             DepthCapture: App.Settings.Prop.LinuxReShadeDepth,
-            OverlayLayerDirectory: overlayDirectory);
+            OverlayLayerDirectory: overlayDirectory,
+            ReShade: usesReShade);
     }
 
     public static string? MapAntiAliasing()

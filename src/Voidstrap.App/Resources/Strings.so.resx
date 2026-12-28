@@ -3142,11 +3142,11 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Dooxooyinka biyaha dhulka</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Muuqaalka biyaha</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Hal mar bilow Roblox si aad halkan ugu aragto horudhac</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Tani waa culeyska texture Roblox ee saxda ah</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Dooro GIF ama ilaa 25 sawir. Meelaha iftiimaya waxay noqdaan figta hirarka</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Sawirada animation biyaha</value>
@@ -7982,6 +7982,72 @@ Oggolow?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Ku celi</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Mishiinka Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Goorma ayuu mishiinka Spotify bilaabmayaa?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Dooro goorta Voidstrap uu bilaabayo player-ka gudaha. Badhanka Bilow Spotify had iyo jeer wuu bilaabaa.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Kaliya marka aan riixo Bilow</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Marka aan furo tabka Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Marka aan furo player-ka muusiga</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Marka Voidstrap bilaabmo</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Joojintu waxay xirtaa player-ka gudaha waxayna joojinaysaa muusiga Spotify ee uu ciyaarayo.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Jooji Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Xaalada: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Bilaabaya</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Shaqaynaya</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Dansan</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify waa damisan yahay</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Bilow mishiinka si aad u baadhito oo u ciyaarto muusiga.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify waa bilaabmayaa</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Ku xidhaya maktabadaada.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify lama bilaabi karin</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Hubi xiriirkaaga oo isku day mar kale.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Isku day mar kale</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Bilow Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit waa kordhin alfa ah oo loogu talagalay Voidstrap, weli waa la shaqaynayaa.</value>
   </data>
@@ -9993,8 +10059,8 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Dooro galka mashruuca Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Dooro sawirada animation-ka biyaha</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox hadda waxay haysanaysaa textures-keeda, sababtoo ah Fast Flags way dansan yihiin ama waxay khuseeyaan Roblox Studio oo keliya.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ayaa bilaabanayaa</value>

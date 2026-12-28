@@ -3142,11 +3142,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>භූමි ජලය මත රැළි</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ජල පෙරදසුන</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>මෙහි පෙරදසුනක් බැලීමට Roblox එක් වරක් ආරම්භ කරන්න</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>මෙය Roblox හි නිශ්චිත රැළි වයනයයි</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF එකක් හෝ පින්තූර 25ක් දක්වා තෝරන්න. දීප්තිමත් ප්‍රදේශ රැළිවල මුදුන් බවට පත් වේ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>ජල සජීවිකරණ පින්තූර</value>
@@ -7988,6 +7988,72 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>පුනරාවර්තනය</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify එන්ජිම</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify එන්ජිම කවදා ආරම්භ කළ යුතුද?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap ඇතුළත් වාදකය ආරම්භ කරන්නේ කවදාද යන්න තෝරන්න. ආරම්භ කරන්න බොත්තම සැමවිටම එය ආරම්භ කරයි.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>මම ආරම්භ කරන්න ඔබන විට පමණි</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>මම Spotify ටැබය විවෘත කරන විට</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>මම සංගීත වාදකයක් විවෘත කරන විට</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap ආරම්භ වන විට</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>නවත්වීම ඇතුළත් වාදකය වසා දමා එය වාදනය කරන ඕනෑම Spotify සංගීතයක් නවත්වයි.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify නවත්වන්න</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>තත්ත්වය: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>ආරම්භ වෙමින්</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>ක්‍රියාත්මකයි</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>අක්‍රිය</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify අක්‍රියයි</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>සංගීතය බ්‍රවුස් කිරීමට සහ වාදනය කිරීමට එන්ජිම ආරම්භ කරන්න.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify ආරම්භ වෙමින්</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>ඔබේ පුස්තකාලයට සම්බන්ධ වෙමින්.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ආරම්භ කළ නොහැකි විය</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>නැවත උත්සාහ කරන්න</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify ආරම්භ කරන්න</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit යනු Voidstrap සඳහා වූ ඇල්ෆා දිගුවක් වන අතර එය තවමත් සංවර්ධනය වෙමින් පවතී.</value>
   </data>
@@ -9997,8 +10063,8 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo ව්‍යාපෘති ෆෝල්ඩරයක් තෝරන්න</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ජල සජීවීකරණ රූප තෝරන්න</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags අක්‍රිය කර ඇති නිසා හෝ Roblox Studio සඳහා පමණක් අදාළ වන නිසා Roblox දැනට එහිම වයනය තබා ගනී.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ආරම්භ වෙමින්</value>

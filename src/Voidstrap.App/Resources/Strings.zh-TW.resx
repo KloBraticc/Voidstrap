@@ -3358,11 +3358,11 @@
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>地形水面的漣漪</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>水預覽</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>啟動一次 Roblox 後即可在此查看預覽</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>這正是 Roblox 載入的漣漪材質</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>選擇一個 GIF 或最多 25 張圖片。明亮的區域會成為漣漪的波峰</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>水動畫圖片</value>
@@ -8293,6 +8293,72 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>重複播放</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify 引擎</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify 引擎要在什麼時候啟動？</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>選擇 Voidstrap 何時啟動內建播放器。「啟動」按鈕一律會啟動它。</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>只有在我按下「啟動」時</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>當我開啟 Spotify 分頁時</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>當我開啟音樂播放器時</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>當 Voidstrap 啟動時</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>停止會關閉內建播放器，並停止它正在播放的任何 Spotify 音樂。</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>停止 Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>狀態：{0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>正在啟動</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>執行中</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify 已關閉</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>啟動引擎以瀏覽及播放音樂。</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>正在啟動 Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>正在連線到你的音樂庫。</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify 無法啟動</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>請檢查你的連線，然後再試一次。</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>啟動 Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit 是 Voidstrap 的 Alpha 版擴充功能，目前仍在持續開發中。</value>
   </data>
@@ -10304,8 +10370,8 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>選擇 Rojo 專案資料夾</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>選擇水面動畫圖片</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>由於 Fast Flags 已關閉或僅套用於 Roblox Studio，Roblox 目前使用自己的材質。</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>正在啟動 Voidstrap</value>

@@ -3142,11 +3142,11 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Maqhubu a holim'a metsi</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Tlhahlobo ea metsi</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Qala Roblox hang e le 'ngoe ho bona ponelopele mona</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ena ke meroalo e hlakileng ea li-ripple Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Khetha GIF kapa litšoantšo tse ka bang 25. Libaka tse khanyang li fetoha litlhōrō tsa maqhubu</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Litšoantšo tsa metsi</value>
@@ -7981,6 +7981,72 @@ E lumella?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Pheta</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Enjine ea Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Enjine ea Spotify e lokela ho qala neng?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Khetha hore na Voidstrap e qala sebapadi se ka hare neng. Konopo ya Qala Spotify e qala kamehla.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Feela ha ke tobetsa Qala</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Ha ke bula tab ya Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Ha ke bula sebapadi sa mmino</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Ha Voidstrap e qala</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Ho emisa ho koala sebapadi se ka hare mme ho emisa mmino ofe kapa ofe wa Spotify oo se o bapalang.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Ema Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Boemo: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>E a qala</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>E a sebetsa</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>E timile</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify e tima</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Qala enjine ho sheba le ho bapala mmino.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>E qala Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>E hokela laeboraring ya hao.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ha e a kgona ho qala</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Hlahloba khokahano ya hao mme o leke hape.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Leka hape</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Qala Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ke katoloso ya alpha ya Voidstrap mme e ntse e sebetswa.</value>
   </data>
@@ -9992,8 +10058,8 @@ Bulela RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Khetha foldara ya projeke ya Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Khetha ditshwantsho tsa animation ya metsi</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox e boloka masela a eona hajoale, hobane Fast Flags li tingoe kapa li sebetsa ho Roblox Studio feela.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ho qala Voidstrap</value>

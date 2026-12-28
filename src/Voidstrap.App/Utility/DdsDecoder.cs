@@ -101,7 +101,7 @@ internal static class DdsDecoder
             bMask = BitConverter.ToUInt32(dds, 100);
             aMask = (formatFlags & 0x1) != 0 ? BitConverter.ToUInt32(dds, 104) : 0u;
         }
-        else if ((formatFlags & 0x200) != 0 && bits == 8)
+        else if ((formatFlags & 0x20000) != 0 && bits == 8)
         {
             format = Format.Uncompressed;
             rMask = 0xFFu;
@@ -223,7 +223,8 @@ internal static class DdsDecoder
             for (int bx = 0; bx < blocksX; bx++)
             {
                 int blockStart = dataOffset + (by * blocksX + bx) * blockBytes;
-                DecodeColorBlock(dds, blockStart, format != Format.Dxt1, pixelColors);
+                // The colors are the last 8 bytes of a block, DXT3 and DXT5 have the alpha in front of them
+                DecodeColorBlock(dds, blockStart + blockBytes - 8, format != Format.Dxt1, pixelColors);
                 if (format == Format.Dxt3)
                     DecodeDxt3Alpha(dds, blockStart, pixelAlpha);
                 else if (format == Format.Dxt5)
@@ -312,10 +313,11 @@ internal static class DdsDecoder
         }
     }
 
-    private static void DecodeDxt5Alpha(byte[] dds, int blockStart, byte[] alphaPalette)
+    private static void DecodeDxt5Alpha(byte[] dds, int blockStart, byte[] pixelsOut)
     {
         byte a0 = dds[blockStart];
         byte a1 = dds[blockStart + 1];
+        Span<byte> alphaPalette = stackalloc byte[8];
         alphaPalette[0] = a0;
         alphaPalette[1] = a1;
         if (a0 > a1)
@@ -334,7 +336,7 @@ internal static class DdsDecoder
         for (int pixelIndex = 0; pixelIndex < 16; pixelIndex++)
         {
             int code = (int)((codes >> (pixelIndex * 3)) & 0x7u);
-            alphaPalette[pixelIndex] = alphaPalette[code];
+            pixelsOut[pixelIndex] = alphaPalette[code];
         }
     }
 }

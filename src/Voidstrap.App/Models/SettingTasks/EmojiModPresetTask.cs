@@ -68,7 +68,7 @@ public class EmojiModPresetTask : EnumBaseTask<EmojiType>
                             "sha256:" + NewState.GetHash()
                         )
                         .ConfigureAwait(false);
-                    FileModManager.FolderGate.Wait();
+                    ModsFolder.Gate.Wait();
                     try
                     {
                         Filesystem.AssertReadOnly(_filePath);
@@ -76,7 +76,7 @@ public class EmojiModPresetTask : EnumBaseTask<EmojiType>
                     }
                     finally
                     {
-                        FileModManager.FolderGate.Release();
+                        ModsFolder.Gate.Release();
                     }
                 }
                 finally
@@ -101,7 +101,7 @@ public class EmojiModPresetTask : EnumBaseTask<EmojiType>
                 return;
             }
         }
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             if (enumerable != null && enumerable.Any())
@@ -113,7 +113,7 @@ public class EmojiModPresetTask : EnumBaseTask<EmojiType>
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 }

@@ -164,6 +164,7 @@ public partial class MenuContainer : WpfUiWindow
         _activityWatcher = watcher.ActivityWatcher;
         InitializeComponent();
         _currentInstance = this;
+        SpotifyEngine.Shared.EngineStateChanged += OnSpotifyEngineStateChanged;
         if (Voidstrap.Utility.Platform.IsWindows)
         {
             _handle = new WindowInteropHelper(this).EnsureHandle();
@@ -217,6 +218,7 @@ public partial class MenuContainer : WpfUiWindow
             RichPresenceMenuItem.Visibility = Visibility.Visible;
         }
         SyncFrameGenItems();
+        SyncSpotifyItems();
         VersionTextBlock.Text = "Voidstrap v" + App.Version;
         if (!string.IsNullOrEmpty(_activityWatcher?.LogLocation))
             LogTracerMenuItem.Visibility = Visibility.Visible;
@@ -914,24 +916,24 @@ public partial class MenuContainer : WpfUiWindow
                 if (_activityWatcher is { } activityWatcher)
                     _sessionDock?.ShowTool(
                         "browser",
-                        "Servers",
+                        Strings.Ui_Session_Servers,
                         () => new SessionServerBrowser(activityWatcher, _watcher.ServerMatchmaker)
                     );
                 break;
             case "games":
                 if (_activityWatcher is { } gameActivityWatcher)
-                    _sessionDock?.ShowTool("games", "Games", () => new SessionGameBrowser(gameActivityWatcher, _watcher.ServerMatchmaker));
+                    _sessionDock?.ShowTool("games", Strings.Ui_Session_Games, () => new SessionGameBrowser(gameActivityWatcher, _watcher.ServerMatchmaker));
                 break;
             case "chat":
-                _sessionDock?.ShowTool("chat", "Messages", () => new SessionChatWindow());
+                _sessionDock?.ShowTool("chat", Strings.Ui_Session_ChatWithFriends, () => new SessionChatWindow());
                 break;
             case "music":
-                _sessionDock?.ShowTool("music", "Music", () => new MusicPlayer(_activityWatcher));
+                _sessionDock?.ShowTool("music", Strings.Ui_Session_Music, () => new MusicPlayer(_activityWatcher));
                 break;
             case "adjustments":
                 _sessionDock?.ShowTool(
                     "notifications",
-                    "Settings",
+                    Strings.Ui_Nav_Settings,
                     () => new SessionNotificationSettings()
                 );
                 break;
@@ -957,7 +959,7 @@ public partial class MenuContainer : WpfUiWindow
                 break;
             case "web":
 #if !CROSSPLAT
-                _sessionDock?.ShowTool("web", "Browser", () => new SessionWebBrowser());
+                _sessionDock?.ShowTool("web", Strings.Ui_Session_Browser, () => new SessionWebBrowser());
 #endif
                 break;
             case "invite":
@@ -1042,6 +1044,7 @@ public partial class MenuContainer : WpfUiWindow
             _activityWatcher != null && !App.Settings.Prop.UseDisableAppPatch ? Visibility.Visible : Visibility.Collapsed;
         MusicMenuItem.Visibility = _activityWatcher != null ? Visibility.Visible : Visibility.Collapsed;
         SyncFrameGenItems();
+        SyncSpotifyItems();
         CantSeeOverlaysMenuItem.Visibility = OverlayHelpAvailable() ? Visibility.Visible : Visibility.Collapsed;
         LogTracerMenuItem.Visibility = !string.IsNullOrEmpty(_activityWatcher?.LogLocation) ? Visibility.Visible : Visibility.Collapsed;
         OutputConsoleMenuItem.Visibility = inGame && ActivityWatcher.PlayerLoggingEnabled ? Visibility.Visible : Visibility.Collapsed;
@@ -1060,6 +1063,28 @@ public partial class MenuContainer : WpfUiWindow
         }
         if (base.ContextMenu != null)
             UpdateSeparators(base.ContextMenu.Items);
+    }
+
+    private void SyncSpotifyItems()
+    {
+        bool active = SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
+        SpotifyParentMenuItem.Visibility =
+            SpotifyEngine.IsSupported && (active || App.Settings.Prop.SpotifySignedIn) ? Visibility.Visible : Visibility.Collapsed;
+        SpotifyEngineMenuItem.IsChecked = active;
+    }
+
+    private void OnSpotifyEngineStateChanged(object? sender, EventArgs e)
+    {
+        if (_closed)
+            return;
+        if (!Dispatcher.CheckAccess())
+        {
+            _ = Dispatcher.BeginInvoke(new Action(() => OnSpotifyEngineStateChanged(sender, e)));
+            return;
+        }
+        if (base.ContextMenu?.IsOpen == true)
+            SyncMenuState();
+        RequestTrayRefresh();
     }
 
     private static void UpdateSeparators(ItemCollection items)
@@ -2274,6 +2299,7 @@ public partial class MenuContainer : WpfUiWindow
         if (_closed)
             return;
         _closed = true;
+        SpotifyEngine.Shared.EngineStateChanged -= OnSpotifyEngineStateChanged;
 #if CROSSPLAT
         DetachTrayMenuProvider();
 #endif
@@ -2490,6 +2516,17 @@ public partial class MenuContainer : WpfUiWindow
         if (_activityWatcher == null)
             return;
         ShowMusicPlayerWindow();
+    }
+
+    private async void SpotifyEngineMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (!SpotifyEngineMenuItem.IsChecked)
+        {
+            SpotifyEngine.Shared.Stop();
+            return;
+        }
+        await PortableOverlay.RunAsync(this, SpotifyEngine.Shared.StartExplicitAsync);
+        SyncSpotifyItems();
     }
 
     private void OutputConsoleMenuItem_Click(object sender, RoutedEventArgs e)

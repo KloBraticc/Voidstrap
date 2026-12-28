@@ -3142,11 +3142,11 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ir-ripples fuq l-ilma tat-terren</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Preview tal-ilma</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Ibda Roblox darba biex tara preview hawn</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Dan huwa t-tagħbijiet eżatti tat-tessut tax-xwejjaħ Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Agħżel GIF jew sa 25 immaġini. Iż-żoni ċari jsiru l-qċaċet tal-mewġ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Immaġini animazzjoni ilma</value>
@@ -7988,6 +7988,72 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Irrepeti</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Magna Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Meta għandha tibda l-magna ta' Spotify?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Agħżel meta Voidstrap jibda l-plejer inkorporat. Il-buttuna Ibda dejjem tibdih.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Biss meta nagħfas Ibda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Meta niftaħ it-tab ta' Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Meta niftaħ plejer tal-mużika</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Meta jibda Voidstrap</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Meta tagħfas Waqqaf, il-plejer inkorporat jagħlaq u tieqaf kull mużika ta' Spotify li tkun qed tindaqq.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Waqqaf Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Status: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Qed tibda</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Qed taħdem</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Mitfi</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify mitfi</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Ibda l-magna biex tfittex u tindaqq il-mużika.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Qed tibda Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Qed tikkonnettja mal-librerija tiegħek.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ma setax jibda</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Iċċekkja l-konnessjoni tiegħek u erġa' pprova.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Erġa' pprova</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Ibda Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit huwa estensjoni alfa għal Voidstrap u għadu qed jinħadem fuqu.</value>
   </data>
@@ -9997,8 +10063,8 @@ Tixgħel RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Agħżel folder tal-proġett Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Agħżel immaġini tal-animazzjoni tal-ilma</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Għalissa Roblox iżomm in-nisġa tiegħu stess, għax Fast Flags huma mitfija jew japplikaw biss għal Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Qed jibda Voidstrap</value>

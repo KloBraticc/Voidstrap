@@ -14,6 +14,7 @@
 #include "effects/effect_library.hpp"
 #include "effects/effect_registry.hpp"
 #include "game_input.hpp"
+#include "home_screen_signal.hpp"
 
 namespace vkBasalt
 {
@@ -29,6 +30,8 @@ namespace vkBasalt
 
         bool         effectsEnabled() const { return enabled; }
         bool         menuVisible() const { return menuOpen; }
+        bool         homeScreenVisible() const { return onHomeScreen; }
+        bool         needsHomeScreen(const std::string& effect) const;
         uint64_t     revision() const { return currentRevision; }
         uint64_t     recompilations() const { return recompileCount; }
         ChainRequest chainRequest(const PictureFormat& picture) const;
@@ -59,6 +62,7 @@ namespace vkBasalt
         std::shared_ptr<Config>                     currentConfig;
         EffectRegistry                              registry;
         GameInput                                   input;
+        std::unique_ptr<HomeScreenSignal>           homeScreen;
         std::optional<std::vector<AvailableEffect>> catalog;
         Clock::time_point                           nextConfigCheck = {};
         std::optional<Clock::time_point>            applyAt;
@@ -70,6 +74,7 @@ namespace vkBasalt
         bool                                        enabled         = true;
         bool                                        menuOpen        = false;
         bool                                        keysCaptured    = false;
+        bool                                        onHomeScreen    = false;
 
         void loadConfigs();
         void readConfigAgain();

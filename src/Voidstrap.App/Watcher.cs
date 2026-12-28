@@ -22,8 +22,6 @@ namespace Voidstrap;
 
 public partial class Watcher : IDisposable
 {
-    private const int MaximumSettingsBytes = 4 * 1024 * 1024;
-
     private const int SettingsPollMilliseconds = 2000;
 
     private readonly InterProcessLock _lock = new InterProcessLock(
@@ -144,7 +142,11 @@ public partial class Watcher : IDisposable
         _disableAppPatchEnabled = App.Settings.Prop.UseDisableAppPatch;
         if (enableActivityTracking || flag || _overlayGameStateEnabled || FullscreenModeActive)
         {
-            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
+            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId)
+            {
+                ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
+                ExpectGameJoin = _watcherData.JoiningGame,
+            };
             ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
             ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
             if (enableActivityTracking && App.Settings.Prop.UseDisableAppPatch)
@@ -172,6 +174,7 @@ public partial class Watcher : IDisposable
 
     private void StartSettingsWatcher()
     {
+        App.Settings.ExternalChangesAdopted += OnExternalSettingsAdopted;
         try
         {
             _settingsReloadTimer = new Timer(SettingsReloadTimerCallback, null, Timeout.Infinite, Timeout.Infinite);
@@ -288,31 +291,12 @@ public partial class Watcher : IDisposable
         }
         try
         {
-            AppSettings? settings = null;
-            if (!Voidstrap.Utility.Platform.UsesLinuxHost || App.Settings.HasFileOnDiskChanged())
-            {
-                settings = JsonFile.Deserialize<AppSettings>(App.Settings.FileLocation, JsonOptions.Tolerant, MaximumSettingsBytes);
-                if (settings == null)
-                {
-                    return;
-                }
-            }
+            App.Settings.RefreshFromDisk();
             lock (_lifecycleGate)
             {
                 if (_disposed)
                 {
                     return;
-                }
-                if (settings != null)
-                {
-                    bool dockSoundsChanged = App.Settings.Prop.SessionDockSounds != settings.SessionDockSounds;
-                    bool dockGameCardsChanged = App.Settings.Prop.SessionDockGameCards != settings.SessionDockGameCards
-                        || App.Settings.Prop.SessionDockGameCardSize != settings.SessionDockGameCardSize;
-                    App.Settings.Prop = settings;
-                    if (dockSoundsChanged)
-                        RunOnApplicationDispatcher(SessionDockSettingsViewModel.Instance.Refresh);
-                    if (dockGameCardsChanged)
-                        RunOnApplicationDispatcher(SessionDockSettingsViewModel.Instance.RefreshGameCards);
                 }
                 ApplyLiveSettings();
             }
@@ -321,6 +305,24 @@ public partial class Watcher : IDisposable
         {
             App.Logger.WriteLine("Watcher", "Settings reload failed: " + ex.Message);
         }
+    }
+
+    private void OnExternalSettingsAdopted(IReadOnlyList<string> names)
+    {
+        if (_disposed)
+            return;
+        if (names.Contains(nameof(AppSettings.SessionDockSounds)))
+            RunOnApplicationDispatcher(SessionDockSettingsViewModel.Instance.Refresh);
+        if (names.Contains(nameof(AppSettings.SessionDockGameCards)) || names.Contains(nameof(AppSettings.SessionDockGameCardSize)))
+            RunOnApplicationDispatcher(SessionDockSettingsViewModel.Instance.RefreshGameCards);
+        if (names.Contains(nameof(AppSettings.OverlayLayout)))
+            RunOnApplicationDispatcher(RefreshSessionDockLayout);
+    }
+
+    private static void RefreshSessionDockLayout()
+    {
+        SessionDock.ActiveInstance?.RefreshLayoutLive();
+        SessionDock.ActiveInstance?.RefreshDockActionLayoutLive();
     }
 
     private void ApplyLiveSettings()
@@ -489,7 +491,11 @@ public partial class Watcher : IDisposable
         }
         if (ActivityWatcher == null)
         {
-            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
+            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId)
+            {
+                ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
+                ExpectGameJoin = _watcherData.JoiningGame,
+            };
             ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
             ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
             ActivityWatcher.Start();
@@ -563,7 +569,11 @@ public partial class Watcher : IDisposable
         {
             if (ActivityWatcher == null)
             {
-                ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
+                ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId)
+                {
+                    ExpectPrivateJoin = _watcherData.JoiningPrivateServer,
+                    ExpectGameJoin = _watcherData.JoiningGame,
+                };
                 ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
                 ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
                 ActivityWatcher.Start();
@@ -994,7 +1004,7 @@ public partial class Watcher : IDisposable
         MessageBoxResult answer = Frontend.ShowMessageBox(
             "Roblox crashed while loading your mods, so Voidstrap turned these off:\n\n"
                 + list
-                + "\n\nYou can turn them back on in My Mods. Launch Roblox again now?",
+                + "\n\nYou can turn them back on in the settings. Launch Roblox again now?",
             MessageBoxImage.Warning,
             MessageBoxButton.YesNo,
             MessageBoxResult.Yes
@@ -1464,6 +1474,7 @@ public partial class Watcher : IDisposable
         _lifetimeCancellation.Cancel();
         lock (_lifecycleGate) { }
         App.Logger.WriteLine("Watcher::Dispose", "Disposing Watcher");
+        App.Settings.ExternalChangesAdopted -= OnExternalSettingsAdopted;
         try
         {
             if (_settingsWatcher != null)

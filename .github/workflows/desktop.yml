@@ -537,6 +537,7 @@ jobs:
             <ItemGroup>
               <Compile Include="$PWD/src/Voidstrap.Platform.MacOS/MacOSBinaryCookies.cs" />
               <Compile Include="$PWD/src/Voidstrap.App/Utility/MacModSync.cs" />
+              <Compile Include="$PWD/src/Voidstrap.App/Utility/ModsFolder.cs" />
               <Compile Include="$PWD/src/Voidstrap.App/Utility/ManagedModStore.cs" />
               <Compile Include="$PWD/src/Voidstrap.App/Enums/ModInstallTargets.cs" />
               <Using Include="Voidstrap.Enums" />
@@ -569,6 +570,9 @@ jobs:
               string resources = Path.Combine(root, "Roblox.app", "Contents", "Resources");
               string original = Path.Combine(resources, "content", "textures", "test.png");
               Write(original, "original");
+              string swap = Path.Combine(root, "swap.png");
+              Write(swap, "swap");
+              Dictionary<string, string> swaps = new() { ["content/textures/test.png"] = swap, ["content/textures/swap.png"] = swap };
               Write(Path.Combine(Paths.Mods, "Content", "textures", "test.png"), "loose");
               RootRepair.RepairModRootCase();
               Assert(File.ReadAllText(Path.Combine(Paths.Mods, "content", "textures", "test.png")) == "loose");
@@ -581,14 +585,14 @@ jobs:
               Write(Path.Combine(ManagedModStore.GetFolder(second.Id), "unsafe.dll"), "excluded");
               ModPackInfo.Write(ManagedModStore.GetFolder(second.Id), new() { Name = "Synthetic pack", Source = "test" });
               Assert(ManagedModStore.ScanLibrary().Single(entry => entry.Record.Id == second.Id).Pack?.Name == "Synthetic pack");
-              MacModSync.Apply(resources, MacModSync.Collect(true));
-              Assert(File.ReadAllText(original) == "second" && !File.Exists(Path.Combine(resources, "unsafe.dll")) && !File.Exists(Path.Combine(resources, ModPackInfo.FileName)));
+              MacModSync.Apply(resources, MacModSync.Collect(true, null, swaps));
+              Assert(File.ReadAllText(original) == "second" && File.ReadAllText(Path.Combine(resources, "content/textures/swap.png")) == "swap" && !File.Exists(Path.Combine(resources, "unsafe.dll")) && !File.Exists(Path.Combine(resources, ModPackInfo.FileName)));
               ManagedModStore.MoveRelative(first.Id, second.Id, false);
-              MacModSync.Apply(resources, MacModSync.Collect(true));
+              MacModSync.Apply(resources, MacModSync.Collect(true, null, swaps));
               Assert(File.ReadAllText(original) == "first");
               ManagedModStore.SetEnabled(first.Id, false);
               ManagedModStore.SetEnabled(second.Id, false);
-              MacModSync.Apply(resources, MacModSync.Collect(true));
+              MacModSync.Apply(resources, MacModSync.Collect(true, null, swaps));
               Assert(File.ReadAllText(original) == "loose" && !File.Exists(Path.Combine(resources, "content/textures/added.png")));
               string backup = Path.Combine(Paths.Data, "MacMods", "Roblox", relative);
               string saved = File.ReadAllText(backup);
@@ -650,7 +654,6 @@ jobs:
               }
               internal static class App { public static Log Logger { get; } = new(); }
               internal sealed class Log { public void WriteLine(string component, string message) { } }
-              internal static class FileModManager { public static readonly System.Threading.SemaphoreSlim FolderGate = new(1, 1); }
           }
           namespace Voidstrap.Utility
           {

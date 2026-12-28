@@ -21,7 +21,7 @@ public class FontModPresetTask : StringBaseTask
 
     public static void Rescale(string? pendingSource = null)
     {
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             if (File.Exists(Paths.CustomFontSource))
@@ -35,7 +35,7 @@ public class FontModPresetTask : StringBaseTask
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 
@@ -83,14 +83,14 @@ public class FontModPresetTask : StringBaseTask
 
     public override void Execute()
     {
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             ExecuteCore();
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 

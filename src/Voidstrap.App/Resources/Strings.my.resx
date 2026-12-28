@@ -3142,11 +3142,11 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>မြေပြင်ရေတွေပေါ်မှာ လှိုင်းတွေထနေတယ်။</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>ရေစမ်း</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ဤနေရာတွင် အစမ်းကြည့်ရန် Roblox ကို တစ်ကြိမ် ဖွင့်ပါ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ဤသည်မှာ အတိအကျ ripple texture Roblox loads ဖြစ်သည်။</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF တစ်ခု သို့မဟုတ် ပုံ ၂၅ ပုံအထိ ရွေးပါ။ တောက်ပသောနေရာများသည် လှိုင်းထိပ်များ ဖြစ်လာသည်</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>ရေကာတွန်းပုံများ</value>
@@ -7987,6 +7987,72 @@ Voidstrap ဖိုင်တိုင်းကို ၎င်းကိုမထ
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>ထပ်ဖွင့်ရန်</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify အင်ဂျင်</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify အင်ဂျင်ကို မည်သည့်အချိန်တွင် စတင်သင့်သနည်း။</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap သည် ထည့်သွင်းထားသော ပလေယာကို မည်သည့်အချိန်တွင် စတင်မည်ကို ရွေးချယ်ပါ။ စတင်ပါ ခလုတ်သည် ၎င်းကို အမြဲစတင်ပေးသည်။</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>ကျွန်ုပ် စတင်ပါ ခလုတ်ကို နှိပ်မှသာ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>ကျွန်ုပ် Spotify တက်ဘ်ကို ဖွင့်သောအခါ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>ကျွန်ုပ် ဂီတပလေယာကို ဖွင့်သောအခါ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap စတင်သောအခါ</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ရပ်တန့်ခြင်းသည် ထည့်သွင်းထားသော ပလေယာကို ပိတ်ပြီး ၎င်းတီးနေသော Spotify ဂီတအားလုံးကို ရပ်တန့်စေသည်။</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify ကို ရပ်တန့်ပါ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>အခြေအနေ: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>စတင်နေသည်</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>လည်ပတ်နေသည်</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ပိတ်</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ပိတ်ထားသည်</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>ဂီတများကို ရှာဖွေဖွင့်ရန် အင်ဂျင်ကို စတင်ပါ။</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify စတင်နေသည်</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>သင့်စာကြည့်တိုက်နှင့် ချိတ်ဆက်နေသည်။</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ကို စတင်၍မရပါ</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>ထပ်စမ်းပါ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify ကို စတင်ပါ</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit သည် Voidstrap အတွက် အယ်လ်ဖာ တိုးချဲ့မှုတစ်ခုဖြစ်ပြီး ဆက်လက်ဖန်တီးနေဆဲဖြစ်သည်။</value>
   </data>
@@ -9996,8 +10062,8 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo ပရောဂျက် ဖိုလ်ဒါ ရွေးပါ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>ရေလှုပ်ရှားမှု ပုံများ ရွေးပါ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ကို ပိတ်ထားသောကြောင့် သို့မဟုတ် Roblox Studio အတွက်သာ သက်ရောက်သောကြောင့် Roblox သည် လောလောဆယ် ၎င်း၏ကိုယ်ပိုင် အသွင်အပြင်များကို သုံးနေသည်။</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap စတင်နေသည်</value>

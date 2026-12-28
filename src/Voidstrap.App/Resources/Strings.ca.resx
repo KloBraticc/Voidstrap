@@ -3142,11 +3142,11 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Les ondulacions a l'aigua del terreny</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Vista prèvia de l'aigua</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Inicia Roblox una vegada per veure aquí una vista prèvia</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Aquesta és la textura de ondulació exacta que carrega Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Tria un GIF o fins a 25 imatges. Les zones clares es converteixen en crestes de les ondulacions</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Imatges d'animació d'aigua</value>
@@ -7987,6 +7987,72 @@ Ho permets?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Repeteix</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Motor de Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Quan s'ha d'iniciar el motor de Spotify?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Tria quan Voidstrap inicia el reproductor integrat. El botó Inicia Spotify sempre l'inicia.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Només quan premo Inicia</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Quan obro la pestanya de Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Quan obro un reproductor de música</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Quan s'inicia Voidstrap</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Aturar tanca el reproductor integrat i atura tota la música de Spotify que s'està reproduint.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Atura Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Estat: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>S'iniciant</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>En marxa</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Desactivat</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify està aturat</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Inicia el motor per explorar i reproduir música.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>S'està iniciant Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Connectant amb la teva biblioteca.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>No s'ha pogut iniciar Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Comprova la connexió i torna-ho a provar.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Torna-ho a provar</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Inicia Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit és una extensió alfa per a Voidstrap i encara s'hi està treballant.</value>
   </data>
@@ -9996,8 +10062,8 @@ Vols activar RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Trieu una carpeta de projecte Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Trieu imatges d'animació d'aigua</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>De moment Roblox manté les seves pròpies textures, perquè les Fast Flags estan desactivades o només s'apliquen a Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>S'està iniciant Voidstrap</value>

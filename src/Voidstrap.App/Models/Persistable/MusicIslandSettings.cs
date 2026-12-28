@@ -48,6 +48,8 @@ public sealed class MusicIslandSettings
 
     public bool HoverExpand { get; set; } = true;
 
+    public bool Animations { get; set; } = true;
+
     public int CollapseDelay { get; set; } = 250;
 
     public bool ReturnOnTrackChange { get; set; } = true;

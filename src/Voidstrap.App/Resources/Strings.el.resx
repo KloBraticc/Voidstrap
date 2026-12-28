@@ -3142,11 +3142,11 @@
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Οι κυματισμοί στο νερό του εδάφους</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Προεπισκόπηση νερού</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Ξεκινήστε το Roblox μία φορά για να δείτε εδώ μια προεπισκόπηση</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Αυτή είναι η ακριβής υφή κυματισμού που φορτώνει το Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Επιλέξτε ένα GIF ή έως 25 εικόνες. Οι φωτεινές περιοχές γίνονται κορυφές των κυματισμών</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Εικόνες κινούμενων σχεδίων για το νερό</value>
@@ -7987,6 +7987,72 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Επανάληψη</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Κινητήρας Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Πότε πρέπει να ξεκινά ο κινητήρας Spotify;</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Επιλέξτε πότε το Voidstrap ξεκινά το ενσωματωμένο πρόγραμμα αναπαραγωγής. Το κουμπί Έναρξη Spotify το ξεκινά πάντα.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Μόνο όταν πατήσω Έναρξη</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Όταν ανοίγω την καρτέλα Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Όταν ανοίγω ένα πρόγραμμα αναπαραγωγής μουσικής</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Όταν ξεκινά το Voidstrap</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Η διακοπή κλείνει το ενσωματωμένο πρόγραμμα αναπαραγωγής και σταματά οποιαδήποτε μουσική Spotify αναπαράγει.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Διακοπή Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Κατάσταση: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Εκκίνηση</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Σε λειτουργία</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Ανενεργό</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Το Spotify είναι απενεργοποιημένο</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Ξεκινήστε τον κινητήρα για περιήγηση και αναπαραγωγή μουσικής.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Εκκίνηση Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Σύνδεση με τη βιβλιοθήκη σας.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Δοκιμάστε ξανά</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Έναρξη Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Το Void Edit είναι μια επέκταση άλφα για το Voidstrap και βρίσκεται ακόμη υπό ανάπτυξη.</value>
   </data>
@@ -9996,8 +10062,8 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Επιλέξτε φάκελο έργου Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Επιλέξτε εικόνες κίνησης νερού</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Το Roblox διατηρεί προς το παρόν τις δικές του υφές, επειδή τα Fast Flags είναι απενεργοποιημένα ή ισχύουν μόνο για το Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Γίνεται εκκίνηση του Voidstrap</value>

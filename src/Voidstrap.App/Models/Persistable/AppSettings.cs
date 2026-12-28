@@ -107,6 +107,8 @@ namespace Voidstrap.Models.Persistable
 
         public bool SpotifyMiniPlayer { get; set; }
 
+        public SpotifyEngineStartTrigger SpotifyEngineStartTrigger { get; set; } = SpotifyEngineStartTrigger.WhenMusicPlayerOpens;
+
         public string RobloxTheme { get; set; } = "";
 
         public bool RobloxMinimizeToTray { get; set; }
@@ -758,14 +760,14 @@ namespace Voidstrap.Models.Persistable
         public bool WebUsernameColor { get; set; } = true;
         public bool WebViewDevMode { get; set; } = false;
 
-        public int TextureParticleStyle { get; set; } = 0;
+        public ParticleTextureStyle TextureParticleStyle { get; set; }
         public int TextureParticleOpacity { get; set; } = 100;
-        public int TextureStudStyle { get; set; } = 0;
+        public StudTextureStyle TextureStudStyle { get; set; }
         public int TextureStudShade { get; set; } = 50;
         public bool TextureTerrainEnabled { get; set; } = false;
         public double TextureTerrainSize { get; set; } = 0.5;
         public double TextureTerrainRepeat { get; set; } = 4;
-        public int TextureWaterStyle { get; set; } = 0;
+        public WaterTextureStyle TextureWaterStyle { get; set; }
         public int TextureWaterStrength { get; set; } = 100;
         public int TextureWaterSpeed { get; set; } = 1;
         public int TextureWaterFrame { get; set; } = 1;

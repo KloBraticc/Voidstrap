@@ -3142,11 +3142,11 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Mawimbi kwenye maji ya ardhini</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Muhtasari wa maji</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Anzisha Roblox mara moja ili kuona onyesho la kukagua hapa</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Huu ndio upakuaji halisi wa upakiaji wa Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Chagua GIF au hadi picha 25. Sehemu angavu huwa vilele vya mawimbi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Picha za uhuishaji wa maji</value>
@@ -7981,6 +7981,72 @@ Je, unairuhusu?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Rudia</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Injini ya Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Injini ya Spotify ianze lini?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Chagua wakati Voidstrap inapoanzisha kicheza kilichojengwa ndani. Kitufe cha Anza Spotify huanzisha kila wakati.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Ni wakati nabonyeza Anza tu</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Ninapofungua kichupo cha Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Ninapofungua kicheza muziki</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap inapoanza</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Kusimamisha hufunga kicheza kilichojengwa ndani na kusimamisha muziki wowote wa Spotify unaochezwa.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Acha Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Hali: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Inaanza</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Inaendesha</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Imezimwa</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify imezimwa</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Anzisha injini ili kuvinjari na kucheza muziki.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Inaanza Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Inaunganisha na maktaba yako.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify haikuweza kuanza</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Angalia muunganisho wako na ujaribu tena.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Jaribu tena</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Anza Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ni kiendelezi cha alfa cha Voidstrap na bado kinaendelea kufanyiwa kazi.</value>
   </data>
@@ -9992,8 +10058,8 @@ Washa RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Chagua folda ya mradi wa Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Chagua picha za uhuishaji wa maji</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox inabaki na michoro yake yenyewe kwa sasa, kwa sababu Fast Flags zimezimwa au zinatumika kwa Roblox Studio pekee.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Inaanzisha Voidstrap</value>

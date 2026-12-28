@@ -1,10 +1,12 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Voidstrap.Integrations;
+using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Dialogs;
 using Wpf.Ui.Common;
 
@@ -25,6 +27,8 @@ public partial class SpotifyLibraryView : UserControl
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
 
     private readonly ObservableCollection<SpotifyItem> _rows = [];
+
+    private static readonly int[] PlaceholderRows = [0, 1, 2, 3, 4, 5];
 
     private List<SpotifyItem> _library = [];
 
@@ -72,6 +76,8 @@ public partial class SpotifyLibraryView : UserControl
 
     private bool _usingDesktopPlayer;
 
+    private bool _engineEventsSubscribed;
+
     private void ExpectPlaybackToggle()
     {
         _overrideValue = !_isPlaying;
@@ -80,8 +86,6 @@ public partial class SpotifyLibraryView : UserControl
     }
 
     private bool DesktopMode => _usesDesktopApp ??= Voidstrap.Utility.Platform.UsesLinuxHost && !SpotifyEngine.IsSupported;
-
-    public event EventHandler? Failed;
 
     public event EventHandler<SpotifyState>? StateChanged;
 
@@ -120,6 +124,10 @@ public partial class SpotifyLibraryView : UserControl
     {
         InitializeComponent();
         ItemsList.ItemsSource = _rows;
+        PlaceholderItems.ItemsSource = PlaceholderRows;
+        _engine.EngineStateChanged += Engine_EngineStateChanged;
+        LocalizedStrings.Instance.PropertyChanged += LocalizedStrings_PropertyChanged;
+        _engineEventsSubscribed = true;
     }
 
     public bool ShowTopBarOption
@@ -127,7 +135,7 @@ public partial class SpotifyLibraryView : UserControl
         set
         {
             _showTopBarOption = value;
-            MiniToggle.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
+            MiniToggle.Visibility = value && _engine.State == SpotifyEngineState.Running && App.Settings.Prop.SpotifySignedIn ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
@@ -191,28 +199,49 @@ public partial class SpotifyLibraryView : UserControl
         _timer.Tick -= Timer_Tick;
         _timer.Tick += Timer_Tick;
         _timer.Start();
-        if (!await OpenPlayerAsync() && _shown)
-            Failed?.Invoke(this, EventArgs.Empty);
+        await OpenPlayerAsync();
     }
 
-    private async Task<bool> OpenPlayerAsync()
+    private async Task OpenPlayerAsync()
     {
         if (_starting)
-            return true;
+            return;
         _starting = true;
         try
         {
-            if (!await WithLoadingAsync(_engine.EnsureStartedAsync()) && !await WithLoadingAsync(_engine.EnsureStartedAsync()))
-                return false;
+            if (_engine.State == SpotifyEngineState.Starting)
+            {
+                ApplyEngineVisualState();
+                return;
+            }
+            if (_engine.State == SpotifyEngineState.Stopped)
+            {
+                if (!_engine.CanStartAutomatically(SpotifyEngineStartTrigger.WhenSpotifyTabOpens))
+                {
+                    ApplyEngineVisualState();
+                    return;
+                }
+                bool started = await WithLoadingAsync(_engine.EnsureStartedAsync());
+                if (!started && _engine.State != SpotifyEngineState.Running)
+                {
+                    ApplyEngineVisualState();
+                    return;
+                }
+            }
+            ApplyEngineVisualState();
         }
         finally
         {
             _starting = false;
         }
+        await RefreshEngineContentAsync();
+    }
+
+    private async Task RefreshEngineContentAsync()
+    {
         await RefreshStateAsync();
         if (DateTime.UtcNow - _libraryAt > LibraryAge)
             await LoadLibraryAsync();
-        return true;
     }
 
     private async Task WithLoadingAsync(Task work)
@@ -254,28 +283,174 @@ public partial class SpotifyLibraryView : UserControl
 
     public void Shutdown()
     {
+        UnsubscribeEngineEvents();
         _timer.Stop();
         _timer.Tick -= Timer_Tick;
         Hide();
-        if (!_engine.HasViews)
+        if (!_engine.HasViews && Voidstrap.Utility.Platform.SupportsWindowsClient)
             _engine.Shutdown();
     }
 
     public void Detach()
     {
+        UnsubscribeEngineEvents();
         _timer.Stop();
         _timer.Tick -= Timer_Tick;
         Hide();
     }
 
+    private void UnsubscribeEngineEvents()
+    {
+        if (!_engineEventsSubscribed)
+            return;
+        _engine.EngineStateChanged -= Engine_EngineStateChanged;
+        LocalizedStrings.Instance.PropertyChanged -= LocalizedStrings_PropertyChanged;
+        _engineEventsSubscribed = false;
+    }
+
     private void ShowSignIn(bool show)
     {
+        if (show)
+        {
+            ShowSignedOutState();
+            return;
+        }
+        ApplyEngineVisualState();
+    }
+
+    private async void Engine_EngineStateChanged(object? sender, EventArgs e)
+    {
+        try
+        {
+            if (DesktopMode || !_shown)
+                return;
+            ApplyEngineVisualState();
+            if (_engine.State == SpotifyEngineState.Stopped)
+                ReportStopped();
+            else if (_engine.State == SpotifyEngineState.Running && App.Settings.Prop.SpotifySignedIn)
+                await RefreshEngineContentAsync();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine("SpotifyLibraryView::Engine_EngineStateChanged", "The Spotify state could not be applied: " + ex.GetType().Name);
+        }
+    }
+
+    private void LocalizedStrings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (!DesktopMode && _shown)
+            ApplyEngineVisualState();
+    }
+
+    private void ApplyEngineVisualState()
+    {
+        if (DesktopMode)
+            return;
+        if (!App.Settings.Prop.SpotifySignedIn)
+        {
+            ShowSignedOutState();
+            return;
+        }
+        switch (_engine.State)
+        {
+            case SpotifyEngineState.Starting:
+                ShowEngineActionState(
+                    Strings.Ui_Spotify_EngineStartingTitle,
+                    Strings.Ui_Spotify_EngineStartingDescription,
+                    string.Empty,
+                    false,
+                    false
+                );
+                break;
+            case SpotifyEngineState.Running:
+                ShowRunningState();
+                break;
+            default:
+                if (_engine.LastStartFailed)
+                    ShowEngineActionState(
+                        Strings.Ui_Spotify_EngineFailedTitle,
+                        Strings.Ui_Spotify_EngineFailedDescription,
+                        Strings.Ui_Spotify_EngineRetryAction,
+                        true,
+                        true
+                    );
+                else
+                    ShowEngineActionState(
+                        Strings.Ui_Spotify_EngineOffTitle,
+                        Strings.Ui_Spotify_EngineOffDescription,
+                        Strings.Ui_Spotify_EngineStartAction,
+                        true,
+                        false
+                    );
+                break;
+        }
+    }
+
+    private void ShowSignedOutState()
+    {
         SignInButton.Content = Voidstrap.Resources.Strings.Accounts_SignInBrowser.Replace("Roblox", "Spotify");
-        SignInButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        SignOutButton.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
-        SearchBox.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
-        ListArea.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
-        PlayerCard.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        SignInButton.Visibility = Visibility.Visible;
+        SignOutButton.Visibility = Visibility.Collapsed;
+        StopEngineButton.Visibility = Visibility.Collapsed;
+        SearchBox.Visibility = Visibility.Collapsed;
+        SearchBox.IsEnabled = false;
+        ListArea.Visibility = Visibility.Collapsed;
+        ItemsList.Visibility = Visibility.Visible;
+        PlaceholderList.Visibility = Visibility.Collapsed;
+        EmptyText.Visibility = Visibility.Collapsed;
+        PlayerCard.Visibility = Visibility.Collapsed;
+        MiniToggle.Visibility = Visibility.Collapsed;
+    }
+
+    private void ShowRunningState()
+    {
+        SignInButton.Visibility = Visibility.Collapsed;
+        SignOutButton.Visibility = Visibility.Visible;
+        StopEngineButton.Visibility = Visibility.Visible;
+        StopEngineButton.IsEnabled = true;
+        SearchBox.Visibility = Visibility.Visible;
+        SearchBox.IsEnabled = true;
+        ListArea.Visibility = Visibility.Visible;
+        ItemsList.Visibility = Visibility.Visible;
+        PlaceholderList.Visibility = Visibility.Collapsed;
+        OpenHeader.Visibility = _openHref == null ? Visibility.Collapsed : Visibility.Visible;
+        PlayerCard.Visibility = Visibility.Visible;
+        MiniToggle.Visibility = _showTopBarOption ? Visibility.Visible : Visibility.Collapsed;
+        SeekRow.Visibility = Visibility.Visible;
+        PlayerControlsRow.Visibility = Visibility.Visible;
+        TransportControls.Visibility = Visibility.Visible;
+        StartEngineButton.Visibility = Visibility.Collapsed;
+    }
+
+    private void ShowEngineActionState(string title, string description, string action, bool enabled, bool retry)
+    {
+        SignInButton.Visibility = Visibility.Collapsed;
+        SignOutButton.Visibility = Visibility.Collapsed;
+        StopEngineButton.Visibility = _engine.State == SpotifyEngineState.Starting ? Visibility.Visible : Visibility.Collapsed;
+        StopEngineButton.IsEnabled = _engine.State == SpotifyEngineState.Starting;
+        SearchBox.Visibility = Visibility.Visible;
+        SearchBox.IsEnabled = false;
+        ListArea.Visibility = Visibility.Visible;
+        ItemsList.Visibility = Visibility.Collapsed;
+        PlaceholderList.Visibility = Visibility.Visible;
+        EmptyText.Visibility = Visibility.Collapsed;
+        OpenHeader.Visibility = Visibility.Collapsed;
+        PlayerCard.Visibility = Visibility.Visible;
+        MiniToggle.Visibility = Visibility.Collapsed;
+        SeekRow.Visibility = Visibility.Collapsed;
+        PlayerControlsRow.Visibility = Visibility.Collapsed;
+        TransportControls.Visibility = Visibility.Collapsed;
+        StartEngineButton.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+        StartEngineButton.IsEnabled = enabled;
+        StartEngineButton.Content = action;
+        StartEngineButton.Icon = retry ? SymbolRegular.ArrowClockwise24 : SymbolRegular.Play24;
+        NowTitle.Text = title;
+        NowArtist.Text = description;
+        PositionText.Text = string.Empty;
+        DurationText.Text = string.Empty;
+        _nowImage = null;
+        NowImage.Source = null;
+        PlayPause.Icon = SymbolRegular.Play24;
     }
 
     private async Task LoadLibraryAsync()
@@ -399,7 +574,7 @@ public partial class SpotifyLibraryView : UserControl
                 _timer.Stop();
                 _timer.Tick -= Timer_Tick;
                 _ = Task.Run(CollectQuietly);
-                StateChanged?.Invoke(this, new SpotifyState(App.Settings.Prop.SpotifySignedIn, "", "", null, false, "", "", 0, 0, false, "false", false));
+                ReportStopped();
             }
         }
         finally
@@ -408,10 +583,18 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
+    private void ReportStopped() =>
+        StateChanged?.Invoke(this, new SpotifyState(App.Settings.Prop.SpotifySignedIn, "", "", null, false, "", "", 0, 0, false, "false", false));
+
     private async Task KeepRunningAsync()
     {
         bool complete = _engine.IsRunning && _libraryAt != default;
         if (complete || _starting || _loadingLibrary || !App.Settings.Prop.SpotifySignedIn)
+        {
+            _quietTicks = 0;
+            return;
+        }
+        if (!_engine.IsRunning && !_engine.CanStartAutomatically(SpotifyEngineStartTrigger.WhenSpotifyTabOpens))
         {
             _quietTicks = 0;
             return;
@@ -430,6 +613,9 @@ public partial class SpotifyLibraryView : UserControl
             return;
         }
         SpotifyState? state = await _engine.GetStateAsync();
+        bool running = _engine.State == SpotifyEngineState.Running;
+        if (!running)
+            state = null;
         if (state != null)
         {
             ShowSignIn(!state.SignedIn);
@@ -443,7 +629,7 @@ public partial class SpotifyLibraryView : UserControl
             if (!state.SignedIn && _library.Count > 0)
                 ClearLibrary();
         }
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && (state == null || (string.IsNullOrEmpty(state.Title) && !state.Playing && !_engine.IsPlayingAudio)))
+        if (running && Voidstrap.Utility.Platform.UsesLinuxHost && (state == null || (string.IsNullOrEmpty(state.Title) && !state.Playing && !_engine.IsPlayingAudio)))
         {
             SpotifyDesktopTrack? desktop = await SpotifyDesktopSession.ReadAsync(_usingDesktopPlayer ? _lastTitle : null);
             if (desktop != null)
@@ -616,6 +802,23 @@ public partial class SpotifyLibraryView : UserControl
 
     private static BitmapSource? LoadSpotifyCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 160);
 
+    private async void StartEngine_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, StartEngineAsync);
+
+    private async Task StartEngineAsync()
+    {
+        bool started = await WithLoadingAsync(_engine.StartExplicitAsync());
+        ApplyEngineVisualState();
+        if (started)
+            await RefreshEngineContentAsync();
+    }
+
+    private void StopEngine_Click(object sender, RoutedEventArgs e)
+    {
+        _engine.Stop();
+        ApplyEngineVisualState();
+    }
+
     private async void SignIn_Click(object sender, RoutedEventArgs e) =>
         await PortableOverlay.RunAsync(this, SignInAsync);
 
@@ -629,6 +832,14 @@ public partial class SpotifyLibraryView : UserControl
         SpotifySignInDialog dialog = new();
         if (dialog.ShowOwnedDialog() != true)
             return;
+        if (_engine.State == SpotifyEngineState.Stopped)
+        {
+            bool started = await WithLoadingAsync(_engine.StartExplicitAsync());
+            ApplyEngineVisualState();
+            if (started)
+                await RefreshEngineContentAsync();
+            return;
+        }
         await WithLoadingAsync(_engine.ReloadAsync());
         await LoadLibraryAsync();
     }

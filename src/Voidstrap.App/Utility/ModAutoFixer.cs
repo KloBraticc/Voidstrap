@@ -99,14 +99,14 @@ internal static class ModAutoFixer
 
     public static void PrepareModSources(string robloxFolder)
     {
-        FileModManager.FolderGate.Wait();
+        ModsFolder.Gate.Wait();
         try
         {
             PrepareModSourcesCore(robloxFolder);
         }
         finally
         {
-            FileModManager.FolderGate.Release();
+            ModsFolder.Gate.Release();
         }
     }
 

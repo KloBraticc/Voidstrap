@@ -118,6 +118,7 @@ public partial class SessionDock : Window
     private long _selfUserId;
     private DispatcherTimer? _robuxTimer;
     private bool _robuxRefreshing;
+    private DateTime _robuxLoadedUtc = DateTime.MinValue;
     private bool _robuxPurchasesLoading;
     private (long UniverseId, long PlaceId) _robuxPurchasesCacheKey;
     private DateTime _robuxPurchasesUtc = DateTime.MinValue;
@@ -172,6 +173,8 @@ public partial class SessionDock : Window
         _gameMatchmaker = matchmaker;
         Voidstrap.UI.CornerStyle.SetKeep(this, true);
         InitializeComponent();
+        if (UsesGlassSurface)
+            AllowsTransparency = false;
         PortableOverlay.Prepare(this);
         PreviewKeyDown += OnDockKey;
         // The browser is built on Edge WebView2, which only exists on Windows
@@ -318,10 +321,12 @@ public partial class SessionDock : Window
             case "Volume up": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.VolumeUp, App.Settings.Prop.MusicIsland.VolumeStep / 100.0); break;
             case "Mute": _ = SpotifyNowPlaying.ExecuteShortcutAsync(MusicCommand.Mute); break;
             case "Expand / collapse island":
-                MusicIslandOverlayWindow.ToggleExpanded();
+                if (!ToggleMusicPlayer())
+                    MusicIslandOverlayWindow.ToggleExpanded();
                 break;
             case "Close / hide island":
-                MusicIslandOverlayWindow.HideForNow();
+                if (!HideMusicPlayer())
+                    MusicIslandOverlayWindow.HideForNow();
                 break;
         }
     }
@@ -413,6 +418,11 @@ public partial class SessionDock : Window
             panel.HiddenByUser += UpdateActiveButtons;
             panel.IsVisibleChanged += OnDeckWindowVisibilityChanged;
             _panels[key] = panel;
+        }
+        if (_prewarming)
+        {
+            panel.Prepare();
+            return;
         }
         // Panels brought back because they were pinned must not take the keyboard from the game
         panel.Present(true, !_restoringPinned);
@@ -572,8 +582,8 @@ public partial class SessionDock : Window
             {
                 await Dispatcher.InvokeAsync(() =>
                 {
-                    ProfileName.Text = "Not signed in";
-                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? "Sign in again" : string.Empty;
+                    ProfileName.Text = Strings.Accounts_NotSignedIn;
+                    ProfileHandle.Text = self.Status == RobloxChatStatus.SignInExpired ? Strings.Accounts_SignInAgain : string.Empty;
                     QueueFitWidth();
                 });
                 return;
@@ -675,6 +685,7 @@ public partial class SessionDock : Window
         _opened = false;
         _deckOpening = false;
         SetDeckVisibility(false, animate && IsVisible);
+        RefreshMusicPlayer();
         _deckJoinDialog?.Close();
         bool returnFocus = RobloxWindowTracker.IsRobloxForeground();
         if (_tookPointer)
@@ -913,10 +924,13 @@ public partial class SessionDock : Window
         _popoutOnSettle = restorePopout;
         if (fresh)
             SetDeckVisibility(false, false);
+        _prewarmTimer?.Stop();
         _deckOpening = true;
         _opened = true;
+        RefreshMusicPlayer();
         UpdateClipperVisibility();
         UpdateReadout();
+        FitWidth();
         _showingDockWindow = true;
         try
         {
@@ -994,6 +1008,7 @@ public partial class SessionDock : Window
     {
         _screenDragDimOverride = active;
         DockSurface.Visibility = active ? Visibility.Hidden : Visibility.Visible;
+        CloakGlassSurface(active);
         RefreshDeckVisibility();
         if (_opened && _dimmer != null)
             FadeDimmer(active ? Math.Min(0.10, ResolveConfiguredDimmerOpacity()) : ResolveConfiguredDimmerOpacity());
@@ -1025,10 +1040,8 @@ public partial class SessionDock : Window
         FitWidth();
         if (_opened)
         {
-            _anchor?.Refresh();
             ApplyLinuxDockShape();
-            if (PopoutOpen)
-                PlacePopout();
+            PlaceAttachedWindows();
             if (_dimmer != null)
             {
                 double target = _screenDragDimOverride
@@ -1039,10 +1052,19 @@ public partial class SessionDock : Window
             foreach (SessionPanelWindow panel in _panels.Values.ToArray())
             {
                 if (!panel.IsClosed)
-                    panel.ReloadLayoutLive();
+                    panel.FollowDockLayout();
             }
-            RaiseAboveDimmer();
         }
+    }
+
+    private void PlaceAttachedWindows()
+    {
+        if (_closed || !_opened || (!PopoutOpen && !_musicShown))
+            return;
+        UpdateLayout();
+        if (PopoutOpen)
+            PlacePopout();
+        FollowDockWithMusic();
     }
 
     public void OpenAction(string action)
@@ -1126,6 +1148,8 @@ public partial class SessionDock : Window
         if (_refreshTask is not { IsCompleted: false } && DateTime.UtcNow - _lastRefreshUtc >= RefreshInterval)
             StartRefresh();
         _ = PortableOverlay.RunAsync(this, LoadProfileAsync);
+        if (_robuxTimer != null && DateTime.UtcNow - _robuxLoadedUtc >= _robuxTimer.Interval)
+            _ = RefreshRobuxAsync();
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
         {
             if (panel.IsRequested)
@@ -1142,24 +1166,6 @@ public partial class SessionDock : Window
         RaiseAboveDimmer();
     }
 
-    public void Preload()
-    {
-        if (_closed)
-            return;
-        KeystrokeAudioService.PrepareDockSounds();
-        if (Voidstrap.Utility.Platform.IsWindows)
-        {
-            try
-            {
-                new WindowInteropHelper(this).EnsureHandle();
-            }
-            catch (InvalidOperationException ex)
-            {
-                App.Logger.WriteLine("SessionDock", "The dock window could not be built ahead of time: " + ex.Message);
-            }
-        }
-    }
-
     private void RestorePinnedPanels()
     {
         if (_pinnedRestored)
@@ -1169,7 +1175,7 @@ public partial class SessionDock : Window
         if (saved == null || saved.Count == 0)
             return;
         string[] pinned = saved
-            .Where(pair => pair.Value is { Pinned: true } && !_panels.ContainsKey(pair.Key))
+            .Where(pair => pair.Value is { Pinned: true } && !(_panels.TryGetValue(pair.Key, out SessionPanelWindow? panel) && panel.IsRequested))
             .Select(pair => pair.Key)
             .ToArray();
         if (pinned.Length == 0)
@@ -1284,6 +1290,7 @@ public partial class SessionDock : Window
             Voidstrap.Platform.Linux.LinuxWindowInterop.ReleaseFocusAnchor();
         if (IsVisible)
             Hide();
+        StartPrewarm(RebuildDelay);
     }
 
     private static OverlayDockSide CurrentSide =>
@@ -1409,7 +1416,7 @@ public partial class SessionDock : Window
     {
         bool orientationChanged = ApplyOrientation();
         bool sideways = _appliedSide is OverlayDockSide.Left or OverlayDockSide.Right;
-        bool changed = FitDeckAndCommands(sideways, orientationChanged);
+        bool changed = FitDeckAndCommands(sideways, orientationChanged) || orientationChanged;
         if (!changed && !_fitAnchorPending)
             return;
         if (_anchor != null)
@@ -1424,10 +1431,11 @@ public partial class SessionDock : Window
 
     private double PillLength(bool vertical) => vertical ? Pill.DesiredSize.Height : Pill.DesiredSize.Width;
 
+    private double PillScale => Pill.LayoutTransform is ScaleTransform existing ? existing.ScaleX : 1.0;
+
     private void SetPillScale(double scale)
     {
-        double current = Pill.LayoutTransform is ScaleTransform existing ? existing.ScaleX : 1.0;
-        if (Math.Abs(current - scale) < 0.005)
+        if (Math.Abs(PillScale - scale) < 0.005)
             return;
         Pill.LayoutTransform = Math.Abs(scale - 1.0) > 0.005 ? new ScaleTransform(scale, scale) : Transform.Identity;
     }
@@ -1470,8 +1478,8 @@ public partial class SessionDock : Window
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(ResumeDock));
         }
         _dimmer?.Place(bounds);
-        if (PopoutOpen)
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(PlacePopout));
+        if (PopoutOpen || _musicShown)
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(PlaceAttachedWindows));
     }
 
     private bool _dimmerFrameHooked;
@@ -1494,6 +1502,7 @@ public partial class SessionDock : Window
     private void RaiseAboveDimmer(Window? active = null)
     {
         RaiseDockWindow(this);
+        RaiseMusicPlayer();
         foreach (SessionPanelWindow panel in _panels.Values)
             if (!ReferenceEquals(panel, active))
                 RaiseDockWindow(panel);
@@ -1566,7 +1575,7 @@ public partial class SessionDock : Window
             );
             return;
         }
-        _dimmerFadeStarted = Environment.TickCount64;
+        _dimmerFadeStarted = System.Diagnostics.Stopwatch.GetTimestamp();
         if (!_dimmerFrameHooked)
         {
             CompositionTarget.Rendering += OnDimmerFrame;
@@ -1576,7 +1585,7 @@ public partial class SessionDock : Window
 
     private void OnDimmerFrame(object? sender, EventArgs e)
     {
-        double progress = Math.Clamp((Environment.TickCount64 - _dimmerFadeStarted) / DimmerFadeMs, 0, 1);
+        double progress = Math.Clamp(System.Diagnostics.Stopwatch.GetElapsedTime(_dimmerFadeStarted).TotalMilliseconds / DimmerFadeMs, 0, 1);
         double eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.Pow(-2 * progress + 2, 2) / 2;
         SetDimmerAlpha(_dimmerFrom + (_dimmerTarget - _dimmerFrom) * eased);
         if (progress < 1)
@@ -1609,22 +1618,7 @@ public partial class SessionDock : Window
             ParkDimmer();
     }
 
-    private void DimmerFade_Tick(object? sender, EventArgs e)
-    {
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            FinishLinuxDimmerFade(_linuxDimmerGeneration);
-            return;
-        }
-        double progress = Math.Clamp((Environment.TickCount64 - _dimmerFadeStarted) / DimmerFadeMs, 0, 1);
-        double eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.Pow(-2 * progress + 2, 2) / 2;
-        SetDimmerAlpha(_dimmerFrom + (_dimmerTarget - _dimmerFrom) * eased);
-        if (progress < 1)
-            return;
-        _dimmerFade?.Stop();
-        if (_dimmerTarget == 0)
-            ParkDimmer();
-    }
+    private void DimmerFade_Tick(object? sender, EventArgs e) => FinishLinuxDimmerFade(_linuxDimmerGeneration);
 
     private void SetDimmerAlpha(double opacity)
     {
@@ -1750,7 +1744,7 @@ public partial class SessionDock : Window
             HideDock();
             return;
         }
-        if (_appliedSide != CurrentSide)
+        if (_appliedSide != CurrentSide || _appliedTopEdge != (App.Settings.Prop.OverlayLayout?.DockTopEdge == true))
             RefreshLayoutLive();
         UpdateReadout();
         if (PopoutOpen && _popoutView == PopoutView.Server && _data is { } data && !_friendsRefreshing && DateTime.UtcNow - _friendsLoadedUtc >= FriendsInterval)
@@ -1847,14 +1841,16 @@ public partial class SessionDock : Window
         if (_closed || _fitWidthQueued)
             return;
         _fitWidthQueued = true;
-        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RunQueuedFitWidth));
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(RunQueuedFitWidth));
     }
 
     private void RunQueuedFitWidth()
     {
         _fitWidthQueued = false;
-        if (!_closed)
-            FitWidth();
+        if (_closed)
+            return;
+        FitWidth();
+        PlaceAttachedWindows();
     }
 
     private static void SetText(TextBlock block, string text)
@@ -2084,6 +2080,10 @@ public partial class SessionDock : Window
             }
             else
             {
+                new WindowInteropHelper(_popout).EnsureHandle();
+                if (!wasVisible)
+                    StartPopoutSlide();
+                PlacePopout(opening: true);
                 _popout.Show();
             }
         }
@@ -2091,12 +2091,6 @@ public partial class SessionDock : Window
         {
             App.Logger.WriteLine("SessionDock", "The server popout could not be shown: " + ex.Message);
             return;
-        }
-        if (!PortableOverlay.Active)
-        {
-            if (!wasVisible)
-                StartPopoutSlide();
-            PlacePopout();
         }
         RaiseAboveDimmer(_popout);
         if (_popoutView == PopoutView.Profile)
@@ -2120,7 +2114,7 @@ public partial class SessionDock : Window
             ShowProfileDetails(_profileInfo);
         else
         {
-            ProfileStatus.Text = "Loading your profile";
+            ProfileStatus.Text = Strings.Ui_Misc2_Loading;
             ProfileStatus.Visibility = Visibility.Visible;
             if (ProfileAccountText.Parent is UIElement account)
                 account.Visibility = Visibility.Collapsed;
@@ -2179,26 +2173,26 @@ public partial class SessionDock : Window
         if (ProfileSocialText.Parent is UIElement social)
             social.Visibility = Visibility.Visible;
         ProfileBannerName.Text = info.DisplayName.Length > 0 ? info.DisplayName : info.Name;
-        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  Premium" : string.Empty);
+        ProfileBannerHandle.Text = "@" + info.Name + (info.Premium == true ? "  ·  " + Strings.Accounts_Premium : string.Empty);
         ProfileVerified.Visibility = info.Verified ? Visibility.Visible : Visibility.Collapsed;
         string joined = info.Created is DateTimeOffset created
             ? created.LocalDateTime.ToString("d MMM yyyy", culture) + " (" + AccountAge(created) + ")"
-            : "Unavailable";
+            : Strings.OverlayDiagnostics_Unavailable;
         ProfileAccountText.Text =
             "User ID: "
             + info.UserId.ToString(CultureInfo.InvariantCulture)
-            + "\nJoined: "
+            + "\n" + Strings.Accounts_Joined + ": "
             + joined
-            + "\nRobux: "
-            + (info.Robux is long robux ? robux.ToString("N0", culture) : "Unavailable")
-            + "\nPremium: "
-            + (info.Premium is bool premium ? (premium ? "Yes" : "No") : "Unavailable");
+            + "\n" + Strings.Accounts_Robux + ": "
+            + (info.Robux is long robux ? robux.ToString("N0", culture) : Strings.OverlayDiagnostics_Unavailable)
+            + "\n" + Strings.Accounts_Premium + ": "
+            + (info.Premium is bool premium ? (premium ? Strings.Common_Yes : Strings.Common_No) : Strings.OverlayDiagnostics_Unavailable);
         ProfileSocialText.Text =
-            "Friends: "
+            Strings.Accounts_Friends + ": "
             + Count(info.Friends)
-            + "\nFollowers: "
+            + "\n" + Strings.Accounts_Followers + ": "
             + Count(info.Followers)
-            + "\nFollowing: "
+            + "\n" + Strings.Ui_Profile_Following + ": "
             + Count(info.Following)
             + "\nPlaying: "
             + (string.IsNullOrWhiteSpace(GameTitle.Text) ? "Roblox" : GameTitle.Text);
@@ -2241,7 +2235,7 @@ public partial class SessionDock : Window
     private static string Count(long? value)
     {
         if (value is not long number)
-            return "Unavailable";
+            return Strings.OverlayDiagnostics_Unavailable;
         CultureInfo culture = CultureInfo.CurrentCulture;
         return number >= 1_000_000 ? (number / 1_000_000d).ToString("0.#", culture) + "M"
             : number >= 10_000 ? (number / 1_000d).ToString("0.#", culture) + "K"
@@ -2290,10 +2284,10 @@ public partial class SessionDock : Window
         {
             if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(link))
                 return;
-            CopyProfileButton.Content = "Copied";
+            CopyProfileButton.Content = Strings.Accounts_Copied;
             await Task.Delay(1200);
             if (!_closed)
-                CopyProfileButton.Content = "Copy profile link";
+                CopyProfileButton.Content = Strings.Ui_Session_CopyProfileLink;
         }
         catch (Exception ex)
         {
@@ -2314,7 +2308,7 @@ public partial class SessionDock : Window
     {
         try
         {
-            if (!_closed)
+            if (!_closed && _opened)
                 _ = RefreshRobuxAsync();
         }
         catch (Exception ex)
@@ -2333,6 +2327,7 @@ public partial class SessionDock : Window
             long? robux = await RobloxEconomy.GetRobuxAsync(_selfUserId, _lifetimeToken);
             if (_closed || robux is not long value)
                 return;
+            _robuxLoadedUtc = DateTime.UtcNow;
             await Dispatcher.InvokeAsync(() =>
             {
                 try
@@ -2603,9 +2598,9 @@ public partial class SessionDock : Window
         OverlayDiagnostics.RegisterOverlayHandle(_popoutHandle);
     }
 
-    private void PlacePopout()
+    private void PlacePopout(bool opening = false)
     {
-        if (_popout is not { IsVisible: true } popout)
+        if (_popout is not { } popout || (!opening && !popout.IsVisible))
             return;
         if (PortableOverlay.Active)
         {
@@ -2650,8 +2645,8 @@ public partial class SessionDock : Window
             _popoutY = sideY;
             _popoutSlideHorizontal = true;
             _popoutSlideFrom = (int)Math.Round(PopoutSlideDistance * dpi.DpiScaleX) * (onLeft ? -1 : 1);
-            int sideLeft = _popoutSlide is { IsEnabled: true } ? _popoutX + SlideOffset() : _popoutX;
-            SetWindowPos(_popoutHandle, HwndTopmost, sideLeft, sideY, sideWidth, height, 0x0010 | 0x0040);
+            int sideLeft = _popoutSliding ? _popoutX + SlideOffset() : _popoutX;
+            SetWindowPos(_popoutHandle, HwndTopmost, sideLeft, sideY, sideWidth, height, 0x0010);
             return;
         }
         if (RobloxWindowTracker.Current is { Valid: true } gameRect)
@@ -2665,8 +2660,8 @@ public partial class SessionDock : Window
         _popoutY = targetY;
         _popoutSlideHorizontal = false;
         _popoutSlideFrom = topEdge ? -(int)Math.Round(PopoutSlideDistance * dpi.DpiScaleY) : (int)Math.Round(PopoutSlideDistance * dpi.DpiScaleY);
-        int y = _popoutSlide is { IsEnabled: true } ? targetY + SlideOffset() : targetY;
-        SetWindowPos(_popoutHandle, HwndTopmost, left, y, width, height, 0x0010 | 0x0040);
+        int y = _popoutSliding ? targetY + SlideOffset() : targetY;
+        SetWindowPos(_popoutHandle, HwndTopmost, left, y, width, height, 0x0010);
     }
 
     private bool PlacePortablePopout(Window popout)
@@ -2720,9 +2715,9 @@ public partial class SessionDock : Window
 
     private static readonly Voidstrap.UI.SpringEase PopoutSlideEase = new();
 
-    private DispatcherTimer? _popoutSlide;
+    private bool _popoutSliding;
 
-    private DateTime _popoutSlideStart;
+    private long _popoutSlideStart;
 
     private int _popoutX;
 
@@ -2734,38 +2729,43 @@ public partial class SessionDock : Window
 
     private int SlideOffset()
     {
-        double progress = Math.Clamp((DateTime.UtcNow - _popoutSlideStart).TotalMilliseconds / PopoutSlideDuration.TotalMilliseconds, 0, 1);
+        double progress = Math.Clamp(System.Diagnostics.Stopwatch.GetElapsedTime(_popoutSlideStart) / PopoutSlideDuration, 0, 1);
         return (int)Math.Round(_popoutSlideFrom * (1 - PopoutSlideEase.Ease(progress)));
     }
 
     private void StartPopoutSlide()
     {
-        if (_popoutHandle == IntPtr.Zero || PortableOverlay.Active || !Voidstrap.Utility.Platform.IsWindows)
+        if (_popoutHandle == IntPtr.Zero || DockReducedMotion || !Voidstrap.Utility.Platform.IsWindows)
             return;
-        if (_popoutSlide == null)
-        {
-            _popoutSlide = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(16) };
-            _popoutSlide.Tick += OnPopoutSlideTick;
-        }
-        _popoutSlideStart = DateTime.UtcNow;
-        _popoutSlide.Start();
-        OnPopoutSlideTick(null, EventArgs.Empty);
+        _popoutSlideStart = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (_popoutSliding)
+            return;
+        _popoutSliding = true;
+        CompositionTarget.Rendering += OnPopoutSlideFrame;
     }
 
-    private void OnPopoutSlideTick(object? sender, EventArgs e)
+    private void StopPopoutSlide()
+    {
+        if (!_popoutSliding)
+            return;
+        _popoutSliding = false;
+        CompositionTarget.Rendering -= OnPopoutSlideFrame;
+    }
+
+    private void OnPopoutSlideFrame(object? sender, EventArgs e)
     {
         if (_closed || !PopoutOpen || _popoutHandle == IntPtr.Zero)
         {
-            _popoutSlide?.Stop();
+            StopPopoutSlide();
             return;
         }
-        bool done = DateTime.UtcNow - _popoutSlideStart >= PopoutSlideDuration;
+        bool done = System.Diagnostics.Stopwatch.GetElapsedTime(_popoutSlideStart) >= PopoutSlideDuration;
         int offset = done ? 0 : SlideOffset();
         int x = _popoutSlideHorizontal ? _popoutX + offset : _popoutX;
         int y = _popoutSlideHorizontal ? _popoutY : _popoutY + offset;
         SetWindowPos(_popoutHandle, IntPtr.Zero, x, y, 0, 0, 0x0001 | 0x0004 | 0x0010);
         if (done)
-            _popoutSlide?.Stop();
+            StopPopoutSlide();
     }
 
     // Fills the popout: the game's main thumbnail as the banner and the friends who are in this server
@@ -2836,7 +2836,7 @@ public partial class SessionDock : Window
         try
         {
             if (FriendsList.ItemsSource == null)
-                FriendsStatus.Text = "Looking for friends";
+                FriendsStatus.Text = Strings.Ui_Session_LookingForFriends;
             FriendsInServerResult result = await RobloxPresence.GetFriendsInServerAsync(data.UserId, data.JobId, _lifetimeToken);
             if (_closed || !ReferenceEquals(_data, data))
                 return;
@@ -2864,10 +2864,10 @@ public partial class SessionDock : Window
                 _friendsJobId = data.JobId ?? string.Empty;
                 _friendsLoadedUtc = DateTime.UtcNow;
                 FriendCountText.Text =
-                    result.FriendCount > 0 ? "Friends: " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
+                    result.FriendCount > 0 ? Strings.Accounts_Friends + ": " + result.FriendCount.ToString(Locale.CurrentCulture) : string.Empty;
                 List<DockFriend> friends = loadedFriends.ToList();
                 FriendsList.ItemsSource = friends;
-                FriendsHeader.Text = friends.Count > 0 ? $"Friends in this server ({friends.Count})" : "Friends in this server";
+                FriendsHeader.Text = friends.Count > 0 ? $"{Strings.Ui_Session_FriendsInThisServer} ({friends.Count})" : Strings.Ui_Session_FriendsInThisServer;
                 FriendsStatus.Text = result.Status switch
                 {
                     FriendsInServerStatus.NotSignedIn => "Sign in to Roblox in Voidstrap to see friends in this server",
@@ -2949,11 +2949,8 @@ public partial class SessionDock : Window
             _robuxTimer.Tick -= OnRobuxTimerTick;
             _robuxTimer = null;
         }
-        if (_popoutSlide != null)
-        {
-            _popoutSlide.Stop();
-            _popoutSlide.Tick -= OnPopoutSlideTick;
-        }
+        StopPopoutSlide();
+        CloseMusicPlayer();
         ClipperService.StateChanged -= OnClipperStateChanged;
         RobloxWindowTracker.Changed -= OnTrackerChanged;
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
@@ -2969,6 +2966,7 @@ public partial class SessionDock : Window
         _clock.Tick -= OnClock;
         DetachDockTransition();
         StopHeartbeat();
+        StopPrewarm();
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
             Voidstrap.Platform.Linux.LinuxWindowShadow.Forget(PortableOverlay.Handle(this));
         if (_focusLoss != null)
@@ -3071,6 +3069,8 @@ public partial class SessionDock : Window
         // Its own slide is the only animation, Windows' fade when a window appears would fight it
         int disabled = 1;
         _ = DwmSetWindowAttribute(handle, 3, ref disabled, sizeof(int));
+        if (UsesGlassSurface)
+            ApplyGlassSurface(handle);
     }
 
     private void OnDockLoaded(object sender, RoutedEventArgs e)

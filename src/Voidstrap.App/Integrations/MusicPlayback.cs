@@ -12,6 +12,16 @@ public enum MusicCommand
     VolumeUp,
     SetVolume,
     Mute,
+    Shuffle,
+    Repeat,
+    Like,
+}
+
+public enum MusicRepeat
+{
+    Off,
+    All,
+    One,
 }
 
 public enum MusicCommandStatus
@@ -52,7 +62,13 @@ public sealed record MusicPlaybackSnapshot(
     long Revision,
     bool FromApp = false,
     bool IsLive = false,
-    long AppGeneration = 0
+    long AppGeneration = 0,
+    bool Shuffle = false,
+    MusicRepeat Repeat = MusicRepeat.Off,
+    bool Liked = false,
+    bool CanShuffle = false,
+    bool CanRepeat = false,
+    bool CanLike = false
 )
 {
     public TimeSpan PositionNow

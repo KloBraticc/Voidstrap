@@ -3189,11 +3189,11 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ang mga alon sa tubig ng terrain</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Preview ng tubig</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Simulan ang Roblox nang isang beses para makakita ng preview dito</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ito mismo ang ripple texture na nilo-load ng Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Pumili ng GIF o hanggang 25 larawan. Nagiging tuktok ng mga alon ang maliliwanag na bahagi</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Mga larawan ng animation ng tubig</value>
@@ -8292,6 +8292,72 @@ Payagan ba?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Ulitin</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify engine</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Kailan dapat magsimula ang Spotify engine?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Piliin kung kailan sinisimula ng Voidstrap ang naka-embed na player. Palaging sinisimula ito ng Start button.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Kapag pinindot ko lang ang Start</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Kapag binuksan ko ang Spotify tab</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Kapag binuksan ko ang music player</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Kapag bumukas ang Voidstrap</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Isinasara ng Stop ang naka-embed na player at itinitigil ang anumang Spotify music na pinapatugtog nito.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Itigil ang Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Katayuan: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Nagsisimula</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Tumatakbo</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Naka-off</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Naka-off ang Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Simulan ang engine para mag-browse at magpatugtog ng musika.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Sinisimula ang Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Kumokonekta sa iyong library.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Hindi masimula ang Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Suriin ang koneksyon mo at subukan muli.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Subukan muli</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Simulan ang Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Ang Void Edit ay isang alpha na extension para sa Voidstrap at patuloy pa itong ginagawa.</value>
   </data>
@@ -10301,8 +10367,8 @@ I-enable ang RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Pumili ng folder ng Rojo project</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Pumili ng mga larawan ng animation ng tubig</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Pinapanatili muna ng Roblox ang sarili nitong mga texture dahil naka-off ang Fast Flags o para lang sa Roblox Studio ang mga ito.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Sinisimulan ang Voidstrap</value>

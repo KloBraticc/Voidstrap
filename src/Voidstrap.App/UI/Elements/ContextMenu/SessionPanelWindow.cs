@@ -159,9 +159,9 @@ public sealed partial class SessionPanelWindow : Window
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Top,
         };
-        _pin = new CaptionButton(PinGlyph, 13, false, "Pin panel");
+        _pin = new CaptionButton(PinGlyph, 13, false, Strings.Library_Pin);
         _pin.Visibility = key == SessionDock.HubKey ? Visibility.Collapsed : Visibility.Visible;
-        _close = new CaptionButton("\uE8BB", 10, true, "Close panel");
+        _close = new CaptionButton("\uE8BB", 10, true, Strings.Common_Close);
         _pin.Click += OnPin;
         _close.Click += OnClosePanel;
         actions.Children.Add(_pin);
@@ -300,7 +300,7 @@ public sealed partial class SessionPanelWindow : Window
 
     // The dock's strip along the bottom of the game (its gap from the edge, the pill and a little room above it).
     // Panels stop above it, so they can never be moved or sized over the dock.
-    private const double DockReserve = 104;
+    private static double DockReserve => SessionDock.PanelReserve;
 
     private static OverlayDockSide DockSide =>
         App.Settings.Prop.OverlayLayout is { DockSideways: true } layout ? layout.DockSide : OverlayDockSide.None;
@@ -414,7 +414,7 @@ public sealed partial class SessionPanelWindow : Window
         // A pinned panel shows a filled pin in the accent colour
         _pin.SetGlyph(IsPinned ? PinnedGlyph : PinGlyph);
         _pin.SetAccent(IsPinned);
-        _pin.ToolTip = IsPinned ? "Unpin, closes with the dock" : "Pin, opens here with the dock every time";
+        _pin.ToolTip = IsPinned ? Strings.Library_Unpin : Strings.Library_Pin;
     }
 
     private static void DetachTitleBar(Window view)
@@ -999,6 +999,8 @@ public sealed partial class SessionPanelWindow : Window
     }
 
     public string PanelKey => _key;
+
+    internal void FollowDockLayout() => ApplyBounds(RobloxWindowTracker.Current);
 
     public void ReloadLayoutLive()
     {

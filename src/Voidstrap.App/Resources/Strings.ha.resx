@@ -3142,11 +3142,11 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ripples akan ruwan ƙasa</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Duban ruwa</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Buɗe Roblox sau ɗaya don ganin samfoti a nan</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Wannan shi ne ainihin nauyin nau'in rubutun Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Zaɓi GIF ko har zuwa hotuna 25. Wurare masu haske suna zama kololuwar raƙuman ruwa</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Hotunan rayarwa na ruwa</value>
@@ -7982,6 +7982,72 @@ Bada shi?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Maimaita</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Injin Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Yaushe ne ya kamata injin Spotify ya fara?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Zaɓi lokacin da Voidstrap ke farawa mai kunna Spotify da ke ciki. Maɓallin Fara yana farawa koyaushe.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Sai lokacin da na danna Fara</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Idan na buɗe tab ɗin Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Idan na buɗe mai kunna kiɗa</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Idan Voidstrap ya fara</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Tsayar da Spotify yana rufe mai kunna da ke ciki kuma yana tsayar da duk wani kiɗan Spotify da yake kunna.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Tsayar da Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Matsayi: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Yana farawa</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Yana gudana</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>A kashe</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>An kashe Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Fara injin don bincika da kunna kiɗa.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Ana fara Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Ana haɗawa da ɗakin karatun ku.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Ba a iya fara Spotify ba</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Duba haɗin ku kuma ku sake gwadawa.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Sake gwadawa</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Fara Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit tsawaitawa ce ta alpha don Voidstrap kuma ana ci gaba da aiki a kanta.</value>
   </data>
@@ -9991,8 +10057,8 @@ A kunna RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Zaɓi babban fayil ɗin aikin Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Zaɓi hotunan motsi na ruwa</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox yana riƙe da nasa laushi a yanzu, saboda an kashe Fast Flags ko suna aiki ne kawai ga Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Ana fara Voidstrap</value>

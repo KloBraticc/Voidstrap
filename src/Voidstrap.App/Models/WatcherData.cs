@@ -14,6 +14,8 @@ internal sealed class WatcherData
 
     public bool JoiningPrivateServer { get; set; }
 
+    public bool JoiningGame { get; set; }
+
     public bool ControllerFeedbackSupported { get; set; }
 
     public bool Mocktail { get; set; }

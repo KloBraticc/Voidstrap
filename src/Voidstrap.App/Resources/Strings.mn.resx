@@ -3142,11 +3142,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Газар дээрх усны долгион</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Усны урьдчилан харах</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Энд урьдчилан харахын тулд Roblox-ийг нэг удаа эхлүүлнэ үү</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Энэ нь яг Roblox-ийн ачаалалтай долгионы бүтэц юм</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF эсвэл 25 хүртэлх зураг сонгоно уу. Гэрэлтэй хэсгүүд долгионы орой болно</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Усны хөдөлгөөнт дүрс</value>
@@ -7988,6 +7988,72 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Давтах</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify-ийн хөдөлгүүр</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify-ийн хөдөлгүүр хэзээ эхлэх ёстой вэ?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap-д багтсан плеерийг хэзээ эхлүүлэхийг сонгоно уу. Эхлүүлэх товч үүнийг үргэлж эхлүүлнэ.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Зөвхөн Эхлүүлэх товчийг дарахад</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Spotify табыг нээхэд</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Хөгжим тоглуулагчийг нээхэд</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap эхлэхэд</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Зогсоох нь багтсан плеерийг хааж, түүний тоглож буй Spotify хөгжмийг зогсооно.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify-г зогсоох</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Төлөв: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Эхэлж байна</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Ажиллаж байна</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Унтраалттай</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify унтарсан байна</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Хөгжим үзэж, тоглуулахын тулд хөдөлгүүрийг эхлүүлнэ үү.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify эхэлж байна</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Таны хөгжмийн сантай холбогдож байна.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify эхэлж чадсангүй</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Холболтоо шалгаад дахин оролдоно уу.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Дахин оролдох</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify эхлүүлэх</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit нь Voidstrap-ын альфа өргөтгөл бөгөөд одоо ч хөгжүүлэлт нь үргэлжилж байна.</value>
   </data>
@@ -9999,8 +10065,8 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo төслийн хавтсыг сонгоно уу</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Усны хөдөлгөөний дүрсүүдийг сонгоно уу</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags унтраалттай эсвэл зөвхөн Roblox Studio-д үйлчилдэг тул Roblox одоохондоо өөрийн бүтцийг хэрэглэнэ.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap эхэлж байна</value>

@@ -198,10 +198,11 @@ public class JsonManager<T>
     public void SaveChecked(bool createBackup = true)
     {
         Interlocked.Increment(ref _revision);
+        IReadOnlyList<string> adopted = [];
         lock (_saveLock)
         {
             if (SupportsMerge)
-                AdoptExternalChanges(LOG_IDENT_CLASS + "::Save");
+                adopted = AdoptExternalChanges(LOG_IDENT_CLASS + "::Save");
             JsonFile.SerializeAtomic(FileLocation, Prop, JsonOptions.Indented, createBackup);
             LastFileHash = SafeGetFileHash(FileLocation);
             if (SupportsMerge)
@@ -210,6 +211,7 @@ public class JsonManager<T>
                 _baselineSource = null;
             }
         }
+        NotifyAdopted(adopted);
     }
 
     private static string? SafeGetFileHash(string path)
@@ -277,15 +279,34 @@ public class JsonManager<T>
         }
     }
 
+    public event Action<IReadOnlyList<string>>? ExternalChangesAdopted;
+
     public bool RefreshFromDisk()
     {
         if (!SupportsMerge)
             return false;
+        IReadOnlyList<string> adopted;
         lock (_saveLock)
-            return AdoptExternalChanges(LOG_IDENT_CLASS + "::RefreshFromDisk");
+            adopted = AdoptExternalChanges(LOG_IDENT_CLASS + "::RefreshFromDisk");
+        NotifyAdopted(adopted);
+        return adopted.Count > 0;
     }
 
-    private bool AdoptExternalChanges(string identifier)
+    private void NotifyAdopted(IReadOnlyList<string> names)
+    {
+        if (names.Count == 0)
+            return;
+        try
+        {
+            ExternalChangesAdopted?.Invoke(names);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT_CLASS + "::NotifyAdopted", ex);
+        }
+    }
+
+    private IReadOnlyList<string> AdoptExternalChanges(string identifier)
     {
         try
         {
@@ -294,18 +315,18 @@ public class JsonManager<T>
         catch (Exception ex)
         {
             App.Logger.WriteLine(identifier, "Changes saved by another Voidstrap process could not be merged: " + ex.Message);
-            return false;
+            return [];
         }
     }
 
-    private bool TryAdoptExternalChanges(string identifier)
+    private IReadOnlyList<string> TryAdoptExternalChanges(string identifier)
     {
         if ((_baseline is null && _baselineSource is null) || !File.Exists(FileLocation) || !HasFileOnDiskChanged())
-            return false;
+            return [];
 
         JsonObject? baseline = Baseline;
         if (baseline is null)
-            return false;
+            return [];
 
         byte[] bytes;
         T? disk;
@@ -316,13 +337,13 @@ public class JsonManager<T>
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or NotSupportedException)
         {
-            return false;
+            return [];
         }
 
         JsonObject? diskSnapshot = disk is null ? null : Snapshot(disk);
         JsonObject? current = Snapshot(Prop);
         if (disk is null || diskSnapshot is null || current is null)
-            return false;
+            return [];
 
         List<string> adopted = [];
         foreach (PropertyInfo property in MergeableProperties)
@@ -350,7 +371,7 @@ public class JsonManager<T>
                 $"Kept {adopted.Count} change(s) another Voidstrap process saved: " + string.Join(", ", adopted.Take(12))
             );
         }
-        return adopted.Count > 0;
+        return adopted;
     }
 
     private static JsonObject? Snapshot(T value)

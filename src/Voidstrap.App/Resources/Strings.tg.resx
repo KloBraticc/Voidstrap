@@ -3142,11 +3142,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Мавҷҳо дар обҳои заминӣ</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Пешнамоиши об</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Барои дидани пешнамоиш дар ин ҷо Roblox-ро як бор оғоз кунед</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Ин матни дақиқи ripple Roblox бор мекунад</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Як GIF ё то 25 тасвир интихоб кунед. Ҷойҳои равшан қуллаи мавҷҳо мешаванд</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Тасвирҳои аниматсионии об</value>
@@ -7987,6 +7987,72 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Такрор</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Муҳаррики Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Муҳаррики Spotify кай бояд оғоз шавад?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Интихоб кунед, ки Voidstrap плеери дохилиро кай оғоз мекунад. Тугмаи Оғоз ҳамеша онро оғоз мекунад.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Танҳо вақте ки ман тугмаи Оғозро пахш мекунам</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Вақте ки ман варақаи Spotify-ро мекушоям</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Вақте ки ман плеери мусиқиро мекушоям</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Вақте ки Voidstrap оғоз мешавад</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Ист плеери дохилиро мепӯшад ва ҳар гуна мусиқии Spotify-ро, ки он навозанд, қатъ мекунад.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify-ро қатъ кунед</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Ҳолат: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Оғоз мешавад</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Кор мекунад</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Хомӯш</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify хомӯш аст</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Барои дидан ва навозандани мусиқӣ муҳаррикро оғоз кунед.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify оғоз мешавад</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Ба китобхонаи шумо пайваст мешавад.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify оғоз нашуд</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Пайвасти худро тафтиш кунед ва боз кӯшиш кунед.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Боз кӯшиш кунед</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify-ро оғоз кунед</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit васеъкунандаи алфа барои Voidstrap аст ва кор дар он ҳоло идома дорад.</value>
   </data>
@@ -9998,8 +10064,8 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Ҷузвдони лоиҳаи Rojo-ро интихоб кунед</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Тасвирҳои аниматсияи обро интихоб кунед</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox ҳоло текстураҳои худро нигоҳ медорад, зеро Fast Flags хомӯш аст ё танҳо ба Roblox Studio дахл дорад.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap оғоз мешавад</value>

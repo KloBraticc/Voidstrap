@@ -357,127 +357,21 @@
 		</None>
 	</ItemGroup>
 
-	<PropertyGroup>
-		<VoidImageCrate>$(MSBuildThisFileDirectory)../../native/voidimage</VoidImageCrate>
-		<VoidImageTargetDir>$(MSBuildThisFileDirectory)obj/voidimage</VoidImageTargetDir>
-		<VoidImageDll>$(VoidImageTargetDir)/x86_64-pc-windows-msvc/release/voidimage.dll</VoidImageDll>
-		<VoidImageCargo Condition="Exists('$(USERPROFILE)/.cargo/bin/cargo.exe')">$(USERPROFILE)/.cargo/bin/cargo.exe</VoidImageCargo>
-		<VoidImageCargo Condition="'$(VoidImageCargo)' == ''">cargo</VoidImageCargo>
-		<VoidCargoConfig>$(MSBuildThisFileDirectory)../../native/.cargo/config.toml</VoidCargoConfig>
-	</PropertyGroup>
-
-	<Target Name="BuildVoidImage" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidImageCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidImageCrate)/Cargo.toml;$(VoidImageCrate)/Cargo.lock;@(VoidImageSources)" Outputs="$(VoidImageDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidImageTargetDir)&quot;" WorkingDirectory="$(VoidImageCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-	</Target>
-
 	<ItemGroup>
-		<VoidImageSources Include="$(MSBuildThisFileDirectory)../../native/voidimage/src/**/*.rs" />
+		<VoidCrate Include="voidimage;voidclip;voidrpc;voidlog;voidstate" Crate="%(Identity)" Optional="true" />
+		<VoidCrate Include="voidpkg" Crate="%(Identity)" Optional="false" />
+		<VoidCrateBuild Include="@(VoidCrate->'$(MSBuildThisFileDirectory)../../native/crate.proj')" AdditionalProperties="Crate=%(Crate);CrateOptional=%(Optional);CrateTargetDirectory=$(MSBuildThisFileDirectory)obj/%(Crate)" />
 	</ItemGroup>
 
-	<Target Name="IncludeVoidImage" AfterTargets="BuildVoidImage" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidImageDll)')">
+	<Target Name="BuildVoidCrates" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT'">
+		<MSBuild Projects="@(VoidCrateBuild)" BuildInParallel="true" />
+		<Error Condition="!Exists('$(MSBuildThisFileDirectory)obj/voidpkg/x86_64-pc-windows-msvc/release/voidpkg.dll')" Text="The package extraction library voidpkg.dll could not be built. Install Rust with the x86_64-pc-windows-msvc target." />
+	</Target>
+
+	<Target Name="IncludeVoidCrates" AfterTargets="BuildVoidCrates" BeforeTargets="AssignTargetPaths">
 		<ItemGroup>
-			<None Include="$(VoidImageDll)" Link="voidimage.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-		</ItemGroup>
-	</Target>
-
-	<PropertyGroup>
-		<VoidClipCrate>$(MSBuildThisFileDirectory)../../native/voidclip</VoidClipCrate>
-		<VoidClipTargetDir>$(MSBuildThisFileDirectory)obj/voidclip</VoidClipTargetDir>
-		<VoidClipDll>$(VoidClipTargetDir)/x86_64-pc-windows-msvc/release/voidclip.dll</VoidClipDll>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<VoidClipSources Include="$(MSBuildThisFileDirectory)../../native/voidclip/src/**/*" />
-	</ItemGroup>
-
-	<Target Name="BuildVoidClip" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidClipCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidClipCrate)/Cargo.toml;$(VoidClipCrate)/Cargo.lock;@(VoidClipSources)" Outputs="$(VoidClipDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidClipTargetDir)&quot;" WorkingDirectory="$(VoidClipCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-	</Target>
-
-	<Target Name="IncludeVoidClip" AfterTargets="BuildVoidClip" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidClipDll)')">
-		<ItemGroup>
-			<None Include="$(VoidClipDll)" Link="voidclip.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-		</ItemGroup>
-	</Target>
-
-	<PropertyGroup>
-		<VoidPkgCrate>$(MSBuildThisFileDirectory)../../native/voidpkg</VoidPkgCrate>
-		<VoidPkgTargetDir>$(MSBuildThisFileDirectory)obj/voidpkg</VoidPkgTargetDir>
-		<VoidPkgDll>$(VoidPkgTargetDir)/x86_64-pc-windows-msvc/release/voidpkg.dll</VoidPkgDll>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<VoidPkgSources Include="$(MSBuildThisFileDirectory)../../native/voidpkg/src/**/*.rs" />
-	</ItemGroup>
-
-	<Target Name="BuildVoidPkg" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidPkgCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidPkgCrate)/Cargo.toml;$(VoidPkgCrate)/Cargo.lock;@(VoidPkgSources)" Outputs="$(VoidPkgDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidPkgTargetDir)&quot;" WorkingDirectory="$(VoidPkgCrate)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-		<Error Condition="!Exists('$(VoidPkgDll)')" Text="The package extraction library voidpkg.dll could not be built. Install Rust with the x86_64-pc-windows-msvc target." />
-	</Target>
-
-	<Target Name="IncludeVoidPkg" AfterTargets="BuildVoidPkg" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidPkgDll)')">
-		<ItemGroup>
-			<None Include="$(VoidPkgDll)" Link="voidpkg.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-		</ItemGroup>
-	</Target>
-
-	<PropertyGroup>
-		<VoidRpcCrate>$(MSBuildThisFileDirectory)../../native/voidrpc</VoidRpcCrate>
-		<VoidRpcTargetDir>$(MSBuildThisFileDirectory)obj/voidrpc</VoidRpcTargetDir>
-		<VoidRpcDll>$(VoidRpcTargetDir)/x86_64-pc-windows-msvc/release/voidrpc.dll</VoidRpcDll>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<VoidRpcSources Include="$(MSBuildThisFileDirectory)../../native/voidrpc/src/**/*.rs" />
-	</ItemGroup>
-
-	<Target Name="BuildVoidRpc" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidRpcCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidRpcCrate)/Cargo.toml;$(VoidRpcCrate)/Cargo.lock;@(VoidRpcSources)" Outputs="$(VoidRpcDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidRpcTargetDir)&quot;" WorkingDirectory="$(VoidRpcCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-	</Target>
-
-	<Target Name="IncludeVoidRpc" AfterTargets="BuildVoidRpc" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidRpcDll)')">
-		<ItemGroup>
-			<None Include="$(VoidRpcDll)" Link="voidrpc.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-		</ItemGroup>
-	</Target>
-
-	<PropertyGroup>
-		<VoidLogCrate>$(MSBuildThisFileDirectory)../../native/voidlog</VoidLogCrate>
-		<VoidLogTargetDir>$(MSBuildThisFileDirectory)obj/voidlog</VoidLogTargetDir>
-		<VoidLogDll>$(VoidLogTargetDir)/x86_64-pc-windows-msvc/release/voidlog.dll</VoidLogDll>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<VoidLogSources Include="$(MSBuildThisFileDirectory)../../native/voidlog/src/**/*.rs" />
-	</ItemGroup>
-
-	<Target Name="BuildVoidLog" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidLogCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidLogCrate)/Cargo.toml;$(VoidLogCrate)/Cargo.lock;@(VoidLogSources)" Outputs="$(VoidLogDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidLogTargetDir)&quot;" WorkingDirectory="$(VoidLogCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-	</Target>
-
-	<Target Name="IncludeVoidLog" AfterTargets="BuildVoidLog" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidLogDll)')">
-		<ItemGroup>
-			<None Include="$(VoidLogDll)" Link="voidlog.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-		</ItemGroup>
-	</Target>
-
-	<PropertyGroup>
-		<VoidStateCrate>$(MSBuildThisFileDirectory)../../native/voidstate</VoidStateCrate>
-		<VoidStateTargetDir>$(MSBuildThisFileDirectory)obj/voidstate</VoidStateTargetDir>
-		<VoidStateDll>$(VoidStateTargetDir)/x86_64-pc-windows-msvc/release/voidstate.dll</VoidStateDll>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<VoidStateSources Include="$(MSBuildThisFileDirectory)../../native/voidstate/src/**/*.rs" />
-	</ItemGroup>
-
-	<Target Name="BuildVoidState" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true' And '$(OS)' == 'Windows_NT' And Exists('$(VoidStateCrate)/Cargo.toml')" Inputs="$(VoidCargoConfig);$(VoidStateCrate)/Cargo.toml;$(VoidStateCrate)/Cargo.lock;@(VoidStateSources)" Outputs="$(VoidStateDll)">
-		<Exec Command="&quot;$(VoidImageCargo)&quot; build --release --locked --quiet --target x86_64-pc-windows-msvc --target-dir &quot;$(VoidStateTargetDir)&quot;" WorkingDirectory="$(VoidStateCrate)" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" />
-	</Target>
-
-	<Target Name="IncludeVoidState" AfterTargets="BuildVoidState" BeforeTargets="AssignTargetPaths" Condition="Exists('$(VoidStateDll)')">
-		<ItemGroup>
-			<None Include="$(VoidStateDll)" Link="voidstate.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+			<VoidCrateLibrary Include="@(VoidCrate->'$(MSBuildThisFileDirectory)obj/%(Identity)/x86_64-pc-windows-msvc/release/%(Identity).dll')" />
+			<None Include="@(VoidCrateLibrary->Exists())" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 		</ItemGroup>
 	</Target>
 
@@ -487,6 +381,10 @@
 			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.RelativePath)' == 'runtimes\win-x64\native\WebView2Loader.dll' Or '%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'Microsoft.Web.WebView2.WinForms.dll'" />
 		</ItemGroup>
 	</Target>
+
+	<PropertyGroup>
+		<BrotliTranslatedStrings>false</BrotliTranslatedStrings>
+	</PropertyGroup>
 
 	<Import Project="CompressedStrings.targets" />
 

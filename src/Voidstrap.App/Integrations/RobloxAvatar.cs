@@ -197,7 +197,13 @@ internal static partial class RobloxAvatar
 
     public static async Task<AvatarState?> GetAsync(long userId, string? cookie, CancellationToken token)
     {
-        RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync("https://avatar.roblox.com/v2/avatar/avatar", cookie, token);
+        RobloxApiResponse response = await RobloxCookie.SendGetWithCookieAsync(
+            "https://avatar.roblox.com/v4/avatar?selectionTypes=AvatarModel&selectionTypes=Emotes&selectionTypes=Background",
+            cookie,
+            token
+        );
+        if (response.StatusCode != 200)
+            response = await RobloxCookie.SendGetWithCookieAsync("https://avatar.roblox.com/v2/avatar/avatar", cookie, token);
         if (response.StatusCode != 200 || string.IsNullOrEmpty(response.Body))
             return null;
         AvatarState? state = ParseState(response.Body);
@@ -223,6 +229,12 @@ internal static partial class RobloxAvatar
         {
             using JsonDocument doc = JsonDocument.Parse(body);
             JsonElement root = doc.RootElement;
+            JsonElement config = root;
+            if (root.TryGetProperty("avatarModel", out JsonElement model) && model.ValueKind == JsonValueKind.Object)
+            {
+                config = root.TryGetProperty("avatarConfigurations", out JsonElement configurations) && configurations.ValueKind == JsonValueKind.Object ? configurations : model;
+                root = model;
+            }
             AvatarState state = new();
             if (root.TryGetProperty("playerAvatarType", out JsonElement type) && type.ValueKind == JsonValueKind.String)
                 state.AvatarType = type.GetString() ?? "R15";
@@ -234,7 +246,11 @@ internal static partial class RobloxAvatar
                 foreach (JsonProperty color in colors.EnumerateObject())
                     if (color.Value.ValueKind == JsonValueKind.String)
                         state.BodyColors[color.Name] = color.Value.GetString() ?? "";
-            if (root.TryGetProperty("emotes", out JsonElement emotes) && emotes.ValueKind == JsonValueKind.Array)
+            if (root.TryGetProperty("bodyColors", out JsonElement hexColors) && hexColors.ValueKind == JsonValueKind.Object)
+                foreach (JsonProperty color in hexColors.EnumerateObject())
+                    if (color.Value.ValueKind == JsonValueKind.String)
+                        state.BodyColors[color.Name + "3"] = color.Value.GetString() ?? "";
+            if (config.TryGetProperty("emotes", out JsonElement emotes) && emotes.ValueKind == JsonValueKind.Array)
                 foreach (JsonElement emote in emotes.EnumerateArray())
                 {
                     long emoteId = emote.TryGetProperty("assetId", out JsonElement emoteIdEl) && emoteIdEl.TryGetInt64(out long e) ? e : 0;
@@ -245,20 +261,20 @@ internal static partial class RobloxAvatar
             if (root.TryGetProperty("assets", out JsonElement assets) && assets.ValueKind == JsonValueKind.Array)
                 foreach (JsonElement asset in assets.EnumerateArray())
                 {
-                    long id = asset.TryGetProperty("id", out JsonElement idEl) && idEl.TryGetInt64(out long l) ? l : 0;
-                    if (id == 0)
+                    if (ParseAsset(asset) is not AvatarAsset worn)
                         continue;
-                    string name = asset.TryGetProperty("name", out JsonElement nameEl) ? nameEl.GetString() ?? "" : "";
-                    int typeId = 0;
-                    string typeName = "";
-                    if (asset.TryGetProperty("assetType", out JsonElement assetType) && assetType.ValueKind == JsonValueKind.Object)
-                    {
-                        typeId = assetType.TryGetProperty("id", out JsonElement typeIdEl) && typeIdEl.TryGetInt32(out int i) ? i : 0;
-                        typeName = assetType.TryGetProperty("name", out JsonElement typeNameEl) ? typeNameEl.GetString() ?? "" : "";
-                    }
-                    string? meta = asset.TryGetProperty("meta", out JsonElement metaEl) && metaEl.ValueKind == JsonValueKind.Object ? metaEl.GetRawText() : null;
-                    state.Assets.Add(new AvatarAsset(id, name, typeId, typeName, meta));
+                    if (worn.TypeId == BackgroundTypeId)
+                        state.Background = CreateBackground(worn.Id, worn.Name);
+                    else
+                        state.Assets.Add(worn);
                 }
+            if (
+                config.TryGetProperty("background", out JsonElement background)
+                && background.ValueKind == JsonValueKind.Object
+                && background.TryGetProperty("backgroundAsset", out JsonElement backgroundAsset)
+                && ParseAsset(backgroundAsset) is AvatarAsset shown
+            )
+                state.Background = CreateBackground(shown.Id, shown.Name);
             return state;
         }
         catch (JsonException ex)
@@ -266,6 +282,24 @@ internal static partial class RobloxAvatar
             App.Logger?.WriteLine(LOG_IDENT, "The avatar response could not be parsed: " + ex.Message);
             return null;
         }
+    }
+
+    public static AvatarAsset CreateBackground(long id, string name) => new(id, name, BackgroundTypeId, BackgroundType, null);
+
+    private static AvatarAsset? ParseAsset(JsonElement asset)
+    {
+        if (asset.ValueKind != JsonValueKind.Object || !asset.TryGetProperty("id", out JsonElement idEl) || !idEl.TryGetInt64(out long id) || id == 0)
+            return null;
+        string name = asset.TryGetProperty("name", out JsonElement nameEl) ? nameEl.GetString() ?? "" : "";
+        int typeId = 0;
+        string typeName = "";
+        if (asset.TryGetProperty("assetType", out JsonElement assetType) && assetType.ValueKind == JsonValueKind.Object)
+        {
+            typeId = assetType.TryGetProperty("id", out JsonElement typeIdEl) && typeIdEl.TryGetInt32(out int i) ? i : 0;
+            typeName = assetType.TryGetProperty("name", out JsonElement typeNameEl) ? typeNameEl.GetString() ?? "" : "";
+        }
+        string? meta = asset.TryGetProperty("meta", out JsonElement metaEl) && metaEl.ValueKind == JsonValueKind.Object ? metaEl.GetRawText() : null;
+        return new AvatarAsset(id, name, typeId, typeName, meta);
     }
 
     private static Task<AvatarRules>? _rulesTask;
@@ -359,7 +393,7 @@ internal static partial class RobloxAvatar
         {
             writer.WriteStartObject();
             writer.WriteStartArray("assets");
-            foreach (AvatarAsset asset in assets.Where(a => a.TypeName != BackgroundType))
+            foreach (AvatarAsset asset in assets)
             {
                 writer.WriteStartObject();
                 writer.WriteNumber("id", asset.Id);
@@ -391,40 +425,35 @@ internal static partial class RobloxAvatar
             App.Logger?.WriteLine(LOG_IDENT, "Roblox refused the avatar change: " + response.Body);
             return false;
         }
-        try
-        {
-            using JsonDocument doc = JsonDocument.Parse(response.Body ?? "{}");
-            bool failed = doc.RootElement.TryGetProperty("success", out JsonElement success) && success.ValueKind == JsonValueKind.False;
-            if (failed)
-                App.Logger?.WriteLine(LOG_IDENT, "Roblox rejected part of the avatar: " + response.Body);
-            return !failed;
-        }
-        catch (JsonException)
-        {
+        if (!ReportsFailure(response.Body))
             return true;
-        }
+        App.Logger?.WriteLine(LOG_IDENT, "Roblox rejected part of the avatar: " + response.Body);
+        return false;
     }
 
     public static async Task<bool> SetBackgroundAsync(long assetId, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxAvatar::SetBackgroundAsync";
-        object[] configs =
-        [
-            new { background = new { backgroundAssetId = assetId } },
-            new { backgroundAssetId = assetId },
-            new { background = new { backgroundAsset = new { id = assetId } } },
-        ];
-        foreach (object config in configs)
+        string body = JsonSerializer.Serialize(
+            new { updateTypes = new[] { "UpdateBackground" }, avatarDefinition = new { updateAvatarConfig = new { backgroundRequestModel = new { id = assetId } } } }
+        );
+        RobloxApiResponse response = await RobloxCookie.SendPatchWithCookieAsync("https://avatar.roblox.com/v4/avatar", body, cookie, token);
+        bool applied = response.StatusCode == 200 && !ReportsFailure(response.Body);
+        App.Logger?.WriteLine(LOG_IDENT, applied ? "Roblox applied background " + assetId : "Roblox refused background " + assetId + " with status " + response.StatusCode + ": " + response.Body);
+        return applied;
+    }
+
+    private static bool ReportsFailure(string? body)
+    {
+        try
         {
-            string body = JsonSerializer.Serialize(new { updateTypes = new[] { "UpdateBackground" }, avatarDefinition = new { updateAvatarConfig = config } });
-            RobloxApiResponse response = await RobloxCookie.SendPatchWithCookieAsync("https://avatar.roblox.com/v4/avatar", body, cookie, token);
-            if (response.StatusCode == 200)
-                return true;
-            App.Logger?.WriteLine(LOG_IDENT, "Roblox refused the background change: " + response.Body);
-            if (response.StatusCode != 400)
-                return false;
+            using JsonDocument doc = JsonDocument.Parse(body ?? "{}");
+            return doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("success", out JsonElement success) && success.ValueKind == JsonValueKind.False;
         }
-        return false;
+        catch (JsonException)
+        {
+            return false;
+        }
     }
 
     public static async Task<bool> SetAvatarTypeAsync(bool r15, string? cookie, CancellationToken token)

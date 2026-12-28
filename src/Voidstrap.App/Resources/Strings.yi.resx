@@ -3142,11 +3142,11 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>די ריפּאַלז אויף טעריין וואַסער</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>וואַסער פאָרויסיקע ווייַזונג</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>הייבט אָן Roblox איין מאָל צו זען אַ פאָרויסיקע ווייַזונג דאָ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>דאָס איז די פּינטלעך ריפּאַל געוועב Roblox לאָודז</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>קלייַבט אַ GIF אָדער ביז 25 בילדער. ליכטיקע ערטער ווערן די שפּיצן פון די כוואַליעס</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>וואַסער אַנאַמיישאַן בילדער</value>
@@ -7987,6 +7987,72 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>איבערחזרן</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify ענדזשין</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>ווען זאָל דער Spotify ענדזשין אָנהייבן?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>קלייַבט אויס ווען Voidstrap הייבט אָן דעם אַרײַנגעבויטערן שפּילער. דער אָנהייב קנעפּל הייבט אים שטענדיק אָן.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>נאָר ווען איך דריק אָנהייב</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>ווען איך עפֿן דעם Spotify קוויטל</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>ווען איך עפֿן אַ מוזיק שפּילער</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>ווען Voidstrap הייבט זיך אָן</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>האַלטן שליסט דעם אַרײַנגעבויטערן שפּילער און שטעלט אָפּ יעדע Spotify מוזיק וואָס ער שפּילט.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>האַלטן Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>סטאַטוס: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>סטאַרטינג</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>אין גאַנג</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>אויס</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify איז אַוועק</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>הייבט אָן דעם ענדזשין צו בלעטערן און שפּילן מוזיק.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify הייבט זיך אָן</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>מען פֿאַרבינדט זיך צו דײַנער ביבליאָטעק.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify האָט נישט געקענט אָנהייבן</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>קאָנטראָליר דײַן פֿאַרבינדונג און פּרוּווט ווידער.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>פּרוּווט ווידער</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>אָנהייב Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit איז אַן אַלפֿאַ פֿאַרברייטערונג פֿאַר Voidstrap, און מען אַרבעט נאָך אויף איר.</value>
   </data>
@@ -9996,8 +10062,8 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>קלײַבט אַ Rojo פּראָיעקט טעקע</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>קלײַבט וואַסער אַנימירונג בילדער</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox האַלט דערווייַל זייַנע אייגענע טעקסטשערז, ווייַל Fast Flags זענען אויסגעלאָשן אָדער גילטן בלויז פֿאַר Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap הייבט אָן</value>

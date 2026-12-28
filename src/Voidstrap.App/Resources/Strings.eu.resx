@@ -3142,11 +3142,11 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Lurraren ur gaineko uhinak</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Uraren aurrebista</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Abiarazi Roblox behin hemen aurrebista ikusteko</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Hau da Roblox-ren karga zehatza</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Aukeratu GIF bat edo 25 irudi gehienez. Eremu argiak uhinen gailur bihurtzen dira</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Uraren animazio irudiak</value>
@@ -7987,6 +7987,72 @@ Baimendu al duzu?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Errepikatu</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify motorra</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Noiz hasi behar du Spotify motorrak?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Aukeratu Voidstrapek txertatutako erreproduzitzailea noiz abiaraziko duen. Abiarazi Spotify botoiak beti abiarazten du.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Abiarazi botoia sakatzen dudanean bakarrik</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Spotify fitxa irekitzen dudanean</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Musika erreproduzitzaile bat irekitzen dudanean</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap hasten denean</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Gelditu txertatutako erreproduzitzailea ixten du eta Spotify-n jotzen ari den musika gelditzen du.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Gelditu Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Egoera: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Hasten</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Martxan</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Desaktibatuta</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify desaktibatuta dago</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Abiarazi motorra musika arakatzeko eta erreproduzitzeko.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify abiarazten</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Zure liburutegira konektatzen.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Ezin izan da Spotify abiarazi</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Egiaztatu zure konexioa eta saiatu berriro.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Saiatu berriro</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Abiarazi Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit Voidstrap-erako alfa luzapen bat da, eta oraindik lanean ari gara harekin.</value>
   </data>
@@ -9996,8 +10062,8 @@ RiShade gaitu?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Aukeratu Rojo proiektuaren karpeta</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Aukeratu ur animazioko irudiak</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Robloxek bere ehundurak mantentzen ditu oraingoz, Fast Flags desaktibatuta daudelako edo Roblox Studiori bakarrik aplikatzen zaizkiolako.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap abiarazten</value>

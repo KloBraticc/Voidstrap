@@ -3142,11 +3142,11 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Kunyerera hejuru y'amazi y'ubutaka</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Amazi yo kureba</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Tangiza Roblox rimwe kugira ngo ubone igaragazambere hano</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Nibisobanuro byukuri bya Roblox imizigo</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Hitamo GIF cyangwa amashusho agera kuri 25. Ahantu hera hahinduka udusongero tw'imivumba</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Amashusho ya animasiyo</value>
@@ -7988,6 +7988,72 @@ Emera?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Gusubiramo</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Moteri ya Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Moteri ya Spotify igomba gutangira ryari?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Hitamo igihe Voidstrap itangiza umucuraranzi wubatswemo. Buto ya Tangiza ihora iyitangiza.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Gusa iyo nkanda buto ya Tangiza</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Igihe nfungura tab ya Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Igihe nfungura umucuraranzi w'umuziki</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Igihe Voidstrap itangira</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Guhagarika bifunga umucuraranzi wubatswemo kandi bigahagarika umuziki wose wa Spotify urimo gutera.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Hagarika Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Imiterere: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Gutangira</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Irakora</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Bizimye</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ntikora</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Tangiza moteri kugira ngo ushakishe kandi utere umuziki.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Turatangiza Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Turi kwihuza ku isomero ryawe.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ntiyashobotse gutangira</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Reba interineti hanyuma ugerageze.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Ongera ugerageze</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Tangiza Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ni umugereka wa alpha wa Voidstrap kandi uracyakorwaho.</value>
   </data>
@@ -9997,8 +10063,8 @@ Gufungura RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Hitamo dosiye ya proje Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Hitamo amashusho y'urujya n'uruza rw'amazi</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox iracyakoresha imiterere yayo bwite, kuko Fast Flags zizimije cyangwa zikora kuri Roblox Studio gusa.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Turatangiza Voidstrap</value>

@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+
 namespace Voidstrap.Integrations.MusicDucking;
 
 internal static class MusicDucker
@@ -21,12 +23,15 @@ internal static class MusicDucker
     private const float WriteStep = 0.03f;
 
     private static readonly object Gate = new();
+    private static readonly ConcurrentDictionary<string, float> NormalVolumes = new(StringComparer.Ordinal);
     private static CancellationTokenSource? _cts;
     private static Task _loop = Task.CompletedTask;
 
     private static string RecordFile => Path.Combine(Paths.Data, "MusicDucking.json");
 
     public static bool Wanted => Voidstrap.Utility.Platform.SupportsAudioDucking && App.Settings.Prop.MusicDucking;
+
+    public static float? NormalVolume(string source) => NormalVolumes.TryGetValue(source, out float volume) ? volume : null;
 
     public static void Reconcile()
     {
@@ -283,6 +288,10 @@ internal static class MusicDucker
     {
         try
         {
+            foreach (string source in NormalVolumes.Keys.Except(records.Keys))
+                NormalVolumes.TryRemove(source, out _);
+            foreach ((string source, MusicVolumeRecord record) in records)
+                NormalVolumes[source] = record.Normal;
             if (records.Count == 0)
                 File.Delete(RecordFile);
             else

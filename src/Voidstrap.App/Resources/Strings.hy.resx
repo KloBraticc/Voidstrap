@@ -3142,11 +3142,11 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Ռելիեֆի ջրի վրա ալիքները</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Ջրի նախադիտում</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Մեկ անգամ գործարկեք Roblox-ը՝ այստեղ նախադիտումը տեսնելու համար</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Սա ճշգրիտ ալիքային հյուսվածք է, որը բեռնում է Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Ընտրեք GIF կամ մինչև 25 նկար։ Պայծառ հատվածները դառնում են ալիքների գագաթներ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Ջրային անիմացիոն պատկերներ</value>
@@ -7988,6 +7988,72 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Կրկնել</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify շարժիչ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Ե՞րբ պետք է գործարկվի Spotify շարժիչը:</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Ընտրեք, թե երբ Voidstrap-ը կգործարկի ներկառուցված նվագարկիչը: «Սկսել Spotify» կոճակը միշտ գործարկում է այն:</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Միայն երբ ես սեղմում եմ Սկսել</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Երբ բացում եմ Spotify ներդիրը</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Երբ բացում եմ երաժշտական նվագարկիչը</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Երբ Voidstrap-ը սկսում է աշխատել</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>«Կանգնեցնել Spotify»-ը փակում է ներկառուցված նվագարկիչը և դադարեցնում է նվագարկվող ցանկացած Spotify երաժշտություն:</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Կանգնեցնել Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Կարգավիճակ՝ {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Սկսվում է</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Աշխատում է</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Անջատված</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify-ն անջատված է</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Սկսեք շարժիչը՝ երաժշտություն դիտելու և նվագարկելու համար:</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify-ն սկսվում է</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Միացում ձեր գրադարանին:</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Չհաջողվեց սկսել Spotify-ն</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Ստուգեք կապը և կրկին փորձեք:</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Կրկին փորձել</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Սկսել Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit-ը Voidstrap-ի ալֆա ընդլայնում է, և դրա վրա դեռ աշխատանք է տարվում։</value>
   </data>
@@ -9997,8 +10063,8 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Ընտրեք Rojo նախագծի թղթապանակ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Ընտրեք ջրի անիմացիայի պատկերներ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox-ն առայժմ պահում է իր սեփական հյուսվածքները, քանի որ Fast Flags-ն անջատված է կամ կիրառվում է միայն Roblox Studio-ի համար։</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap-ը մեկնարկվում է</value>

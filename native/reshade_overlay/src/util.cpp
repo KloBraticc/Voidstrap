@@ -15,6 +15,15 @@
 
 namespace vkBasalt
 {
+    bool menuIsOff()
+    {
+        static const bool off = [] {
+            const char* value = std::getenv("VOIDSTRAP_RESHADE_MENU");
+            return value != nullptr && std::strcmp(value, "0") == 0;
+        }();
+        return off;
+    }
+
     bool containsCString(const std::vector<const char*>& strings, const char* wanted)
     {
         return std::any_of(strings.begin(), strings.end(), [wanted](const char* text) { return std::strcmp(text, wanted) == 0; });

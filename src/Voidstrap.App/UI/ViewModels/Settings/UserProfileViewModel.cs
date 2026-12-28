@@ -542,7 +542,7 @@ internal sealed class UserProfileViewModel : NotifyPropertyChangedViewModel
         else
         {
             _avatar = avatar;
-            Wearing.Set(avatar.Assets.DistinctBy(static asset => asset.Id).OrderBy(WearingRank).Select(static asset => new ProfileTile(asset.Id, asset.Name)));
+            Wearing.Set(avatar.Worn.DistinctBy(static asset => asset.Id).OrderBy(WearingRank).Select(static asset => new ProfileTile(asset.Id, asset.Name)));
         }
         Task scene = BuildSceneAsync(avatar, token);
         AvatarUrl = await picture ?? AvatarUrl;

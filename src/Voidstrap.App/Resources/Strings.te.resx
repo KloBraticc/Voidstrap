@@ -3142,11 +3142,11 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>భూభాగం నీటిపై అలలు</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>నీటి ప్రివ్యూ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ఇక్కడ ప్రివ్యూ చూడటానికి Roblox ను ఒకసారి ప్రారంభించండి</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ఇది ఖచ్చితమైన అలల ఆకృతి Roblox లోడ్లు</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>ఒక GIF లేదా 25 చిత్రాల వరకు ఎంచుకోండి. ప్రకాశవంతమైన భాగాలు అలల శిఖరాలుగా మారతాయి</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>నీటి యానిమేషన్ చిత్రాలు</value>
@@ -7987,6 +7987,72 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>పునరావృతం</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify ఇంజిన్</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify ఇంజిన్ ఎప్పుడు ప్రారంభం కావాలి?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap అంతర్నిర్మిత ప్లేయర్ను ఎప్పుడు ప్రారంభించాలో ఎంచుకోండి. ప్రారంభించు బటన్ ఎప్పుడూ దానిని ప్రారంభిస్తుంది.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>నేను ప్రారంభించు బటన్ నొక్కినప్పుడు మాత్రమే</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>నేను Spotify ట్యాబ్ తెరిచినప్పుడు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>నేను మ్యూజిక్ ప్లేయర్ తెరిచినప్పుడు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap ప్రారంభమైనప్పుడు</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ఆపు అనేది అంతర్నిర్మిత ప్లేయర్ను మూసివేసి, అది ప్లే చేస్తున్న ఏదైనా Spotify సంగీతాన్ని ఆపుతుంది.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify ఆపు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>స్థితి: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>ప్రారంభమవుతోంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>నడుస్తోంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ఆఫ్</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ఆఫ్లో ఉంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>సంగీతాన్ని బ్రౌజ్ చేసి ప్లే చేయడానికి ఇంజిన్ను ప్రారంభించండి.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify ప్రారంభమవుతోంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>మీ లైబ్రరీకి కనెక్ట్ అవుతోంది.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ప్రారంభం కాలేకపోయింది</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>మీ కనెక్షన్ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify ప్రారంభించు</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit అనేది Voidstrap కోసం ఒక ఆల్ఫా ఎక్స్‌టెన్షన్, దానిపై ఇంకా పని జరుగుతోంది.</value>
   </data>
@@ -9996,8 +10062,8 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Rojo ప్రాజెక్ట్ ఫోల్డర్‌ను ఎంచుకోండి</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>నీటి యానిమేషన్ చిత్రాలను ఎంచుకోండి</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ఆఫ్ చేయబడినందున లేదా Roblox Studio కు మాత్రమే వర్తిస్తున్నందున Roblox ప్రస్తుతానికి దాని సొంత అల్లికలను ఉంచుతుంది.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap ను ప్రారంభిస్తోంది</value>

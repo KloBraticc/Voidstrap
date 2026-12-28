@@ -3142,11 +3142,11 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Y crychdonnau ar ddŵr tir</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Rhagolwg dwr</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Dechreuwch Roblox unwaith i weld rhagolwg yma</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Dyma'r union ripple gwead llwythi Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Dewiswch GIF neu hyd at 25 delwedd. Mae mannau llachar yn troi'n gopaon crychdonnau</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Delweddau animeiddio dŵr</value>
@@ -7987,6 +7987,72 @@ Caniatáu iddo?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Ailadrodd</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Injan Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Pryd ddylai injan Spotify ddechrau?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Dewiswch pryd mae Voidstrap yn dechrau'r chwaraewr sydd wedi'i fewnosod. Mae'r botwm Dechrau Spotify yn ei ddechrau bob tro.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Dim ond pan fyddaf yn pwyso Dechrau</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Pan fyddaf yn agor tab Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Pan fyddaf yn agor chwaraewr cerddoriaeth</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Pan fydd Voidstrap yn dechrau</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>Mae atal yn cau'r chwaraewr sydd wedi'i fewnosod ac yn atal unrhyw gerddoriaeth Spotify sy'n chwarae.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Atal Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Statws: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Yn dechrau</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Yn rhedeg</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>I ffwrdd</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Mae Spotify wedi'i ddiffodd</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Dechreuwch yr injan i bori drwy gerddoriaeth a'i chwarae.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Yn dechrau Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Yn cysylltu â eich llyfrgell.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Ni allai Spotify ddechrau</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Gwiriwch eich cysylltiad a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Ceisiwch eto</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Dechrau Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Mae Void Edit yn estyniad alffa ar gyfer Voidstrap ac mae gwaith yn dal i fynd rhagddo arno.</value>
   </data>
@@ -9996,8 +10062,8 @@ Galluogi RiShade?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Dewiswch ffolder prosiect Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Dewiswch luniau animeiddiad dŵr</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Mae Roblox yn cadw ei weadau ei hun am y tro, oherwydd bod Fast Flags wedi'u diffodd neu'n berthnasol i Roblox Studio yn unig.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Yn cychwyn Voidstrap</value>

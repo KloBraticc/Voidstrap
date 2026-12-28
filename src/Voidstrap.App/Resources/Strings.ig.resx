@@ -3142,11 +3142,11 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>The ripples na teren mmiri</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Nlele anya mmiri</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Malite Roblox otu ugboro ka ị hụ nlele anya ebe a</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Nke a bụ nnukwu udidi Roblox nke na-agba agba</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Họrọ GIF ma ọ bụ ihe ruru onyonyo 25. Ebe na-egbuke egbuke na-aghọ elu ebili mmiri</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Onyonyo animation mmiri</value>
@@ -7982,6 +7982,72 @@ kwe ya?</value>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Megharịa</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Injin Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Kedụ mgbe injin Spotify ga-amalite?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Họrọ mgbe Voidstrap ga-amalite igwe egwu egwu dị n’ime ya. Bọtịnụ «Malite Spotify» na-amalite ya mgbe niile.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Naanị mgbe m pịara Malite</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Mgbe m mepere taabụ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Mgbe m mepere igwe egwu egwu</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Mgbe Voidstrap malitere</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>«Kwụsị Spotify» na-emechi igwe egwu egwu dị n’ime ya ma na-akwụsị egwu Spotify ọ bụla ọ na-akpọ.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Kwụsị Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Ọnọdụ: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Na-amalite</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Na-agba</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Gbanyụrụ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify gbanyụrụ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Malite injin ahụ iji lelee ma kpọọ egwu.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Na-amalite Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Na-ejikọ na ọbá akwụkwọ egwu gị.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Enweghị ike ịmalite Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Lelee njikọ gị ma nwaa ọzọ.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Nwaa ọzọ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Malite Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit bụ ndọtị alfa maka Voidstrap, a ka na-arụkwa ọrụ na ya.</value>
   </data>
@@ -9991,8 +10057,8 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Họrọ folda ọrụ Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Họrọ onyonyo mmegharị mmiri</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox na-edebe textures nke ya ugbu a, n'ihi na agbanyụrụ Fast Flags ma ọ bụ na ha metụtara naanị Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Na-amalite Voidstrap</value>

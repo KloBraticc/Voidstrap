@@ -3142,11 +3142,11 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>Рабізна на вадзе мясцовасці</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>Папярэдні прагляд вады</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>Запусціце Roblox адзін раз, каб убачыць тут папярэдні прагляд</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>Гэта дакладная тэкстура рабізны, якую нагружае Roblox</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>Выберыце GIF або да 25 малюнкаў. Светлыя ўчасткі стануць грабянямі хваль</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>Карцінкі з анімацыяй вады</value>
@@ -7987,6 +7987,72 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>Паўтараць</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Рухавічок Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Калі павінен запускацца рухавічок Spotify?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Выберыце, калі Voidstrap запускае ўбудаваны прайгравальнік. Кнопка «Запусціць Spotify» заўсёды запускае яго.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>Толькі калі я націскаю «Запусціць Spotify»</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Калі я адкрываю ўкладку Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>Калі я адкрываю музычны прайгравальнік</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Калі Voidstrap запускаецца</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>«Спыніць Spotify» закрывае ўбудаваны прайгравальнік і спыняе любую музыку Spotify, якую ён прайграе.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Спыніць Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>Статус: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>Запускаецца</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>Працуе</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify выключаны</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>Запусціце рухавічок, каб праглядаць і слухаць музыку.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Запуск Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>Падключэнне да вашай бібліятэкі.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Не ўдалося запусціць Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>Праверце падключэнне і паспрабуйце яшчэ раз.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>Паспрабаваць яшчэ раз</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Запусціць Spotify</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit — гэта альфа-пашырэнне для Voidstrap, і праца над ім яшчэ працягваецца.</value>
   </data>
@@ -9996,8 +10062,8 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>Выберыце папку праекта Rojo</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>Выберыце выявы анімацыі вады</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Roblox пакуль выкарыстоўвае ўласныя тэкстуры, бо Fast Flags выключаны або прымяняюцца толькі да Roblox Studio.</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Запуск Voidstrap</value>

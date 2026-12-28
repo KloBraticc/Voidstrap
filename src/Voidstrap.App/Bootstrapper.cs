@@ -1463,8 +1463,8 @@ public partial class Bootstrapper
                 LinuxRuntimeConfiguration configuration = LinuxRuntimeConfiguration.CreateDefault(Paths.Mods, host.Processes);
                 OperationResult prepared = await configuration.PrepareAsync(
                     installation,
-                    Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, PreparedLinuxControllerTextures),
-                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop),
+                    Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, PreparedLinuxControllerTextures, FindLinuxTextureSwapsAsync),
+                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop, FindLinuxTextureSwapsAsync),
                     cancellationToken
                 );
                 if (!prepared.Succeeded)
@@ -1952,6 +1952,11 @@ public partial class Bootstrapper
         bool shouldHostHotkeys = _launchMode == LaunchMode.Player && Watcher.NeedsInGameHotkeys;
         bool controllerFeedbackSupported = _launchMode == LaunchMode.Player && Voidstrap.Utility.Platform.IsWindows;
         bool shouldManageController = controllerFeedbackSupported && DualSenseFeedback.ReadPresets(App.Settings?.Prop).Enabled;
+        bool shouldHostSpotify =
+            _launchMode == LaunchMode.Player
+            && Voidstrap.Integrations.SpotifyEngine.IsSupported
+            && (App.Settings?.Prop.SpotifySignedIn ?? false)
+            && (App.Settings?.Prop.SpotifyEngineStartTrigger ?? SpotifyEngineStartTrigger.Manual) == SpotifyEngineStartTrigger.WhenVoidstrapStarts;
         if (
             !(
                 (App.Settings?.Prop.EnableActivityTracking ?? false)
@@ -1962,6 +1967,7 @@ public partial class Bootstrapper
                 || shouldManageFullscreen
                 || shouldHostHotkeys
                 || shouldManageController
+                || shouldHostSpotify
                 || CursorManager.OverrideActive
                 || JoinAlerts.Active
             ) && !(App.LaunchSettings.TestModeFlag?.Active ?? false)
@@ -1976,6 +1982,7 @@ public partial class Bootstrapper
             AutoclosePids = [.. _integrationAutoclosePids],
             JoiningFriend = ServerMatchmaker.StaysWithFriend(App.LaunchSettings.RobloxLaunchArgs),
             JoiningPrivateServer = LaunchInterceptor.IsPrivateServerJoin(App.LaunchSettings.RobloxLaunchArgs),
+            JoiningGame = LaunchInterceptor.IsGameJoin(App.LaunchSettings.RobloxLaunchArgs),
             ControllerFeedbackSupported = controllerFeedbackSupported,
         };
         string text = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(watcherData)));

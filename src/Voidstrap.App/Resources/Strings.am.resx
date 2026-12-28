@@ -3142,11 +3142,11 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.FastFlags.TheRipplesOnTerrainWater" xml:space="preserve">
     <value>በመሬት ላይ ውሃ ላይ ያሉ ሞገዶች</value>
   </data>
-  <data name="Ui.FastFlags.WaterPreview" xml:space="preserve">
-    <value>የውሃ ቅድመ እይታ</value>
+  <data name="Ui.FastFlags.TexturePreviewMissing" xml:space="preserve">
+    <value>ቅድመ እይታውን እዚህ ለማየት Robloxን አንዴ ያስጀምሩ</value>
   </data>
-  <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>ይህ ትክክለኛው የሞገድ ሸካራነት Roblox ጭነቶች ነው።</value>
+  <data name="Ui.FastFlags.PickAGifOrImages" xml:space="preserve">
+    <value>GIF ወይም እስከ 25 ምስሎች ይምረጡ። ብሩህ ቦታዎች የሞገድ ጫፎች ይሆናሉ</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>የውሃ አኒሜሽን ምስሎች</value>
@@ -7987,6 +7987,72 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>ድገም</value>
   </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify ኤንጂን</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>የSpotify ኤንጂን መቼ መጀመር አለበት?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap አብሮ የተካተተውን አጫዋች መቼ እንደሚጀምር ይምረጡ። «Spotifyን ጀምር» ቁልፍ ሁልጊዜ ይጀምረዋል።</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>የጀምር ቁልፍን ስጭን ብቻ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>Spotify ትርን ስከፍት</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>የሙዚቃ አጫዋችን ስከፍት</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap ሲጀመር</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ማቆም አብሮ የተካተተውን አጫዋች ይዘጋል፣ እንዲሁም እየተጫወተ ያለውን የSpotify ሙዚቃ ያቆማል።</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotifyን አቁም</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>ሁኔታ: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>በመጀመር ላይ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>በመስራት ላይ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ጠፍቷል</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ጠፍቷል</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>ሙዚቃ ለማሰስና ለመጫወት ኤንጂኑን ያስጀምሩ።</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify በመጀመር ላይ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>ወደ ላይብረሪዎ በመገናኘት ላይ።</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ማስጀመር አልተቻለም</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>እንደገና ሞክር</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotifyን ጀምር</value>
+  </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit ለVoidstrap የአልፋ ቅጥያ ነው፣ እና አሁንም እየተሰራበት ነው።</value>
   </data>
@@ -9996,8 +10062,8 @@ RiShade ይንቃ?</value>
   <data name="Ui.ChooseRojoFolder" xml:space="preserve">
     <value>የRojo ፕሮጀክት አቃፊ ይምረጡ</value>
   </data>
-  <data name="Ui.ChooseWaterImages" xml:space="preserve">
-    <value>የውሃ እንቅስቃሴ ምስሎችን ይምረጡ</value>
+  <data name="Ui.FastFlags.TexturesPaused" xml:space="preserve">
+    <value>Fast Flags ስለጠፉ ወይም ለRoblox Studio ብቻ ስለሚተገበሩ Roblox ለአሁን የራሱን ሸካራማነቶች ይጠቀማል።</value>
   </data>
   <data name="Ui.StartingVoidstrap" xml:space="preserve">
     <value>Voidstrap በመጀመር ላይ</value>
