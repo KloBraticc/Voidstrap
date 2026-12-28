@@ -164,6 +164,7 @@ internal static class WindowAudit
         AuditThemeEditorWindow();
         AuditKeystrokeThemes();
         AuditKeystrokeTelemetry();
+        AuditKeystrokeTrailTicker();
         AuditPlacement();
         AuditOwnedDialogs();
         AuditDownloadBindings();
@@ -2956,6 +2957,37 @@ internal static class WindowAudit
         catch (Exception ex)
         {
             Emit($"keystroke telemetry: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
+        }
+    }
+
+    private static void AuditKeystrokeTrailTicker()
+    {
+        try
+        {
+            System.Windows.Controls.Canvas canvas = new();
+            Brush brush = Brushes.White;
+            Voidstrap.Integrations.Keystrokes.KeystrokePressTrail trail = new(canvas, 54, 300, 1200, 40, brush);
+            bool lazyPool = trail.AllocatedCount == 0;
+            trail.Spawn(0);
+            bool allocatedOne = trail.AllocatedCount == 1 && trail.ActiveCount == 1;
+            bool grows = trail.Tick(100);
+            bool stopsWhenFull = !trail.Tick(1200) && trail.ActiveCount == 1 && !trail.Tick(5000);
+            trail.Release(5000);
+            bool resumesOnRelease = trail.Tick(5100);
+            bool expires = !trail.Tick(5200) && trail.ActiveCount == 0;
+            trail.Spawn(6000);
+            bool reusesPool = trail.AllocatedCount == 1;
+            trail.Clear();
+            bool ok = lazyPool && allocatedOne && grows && stopsWhenFull && resumesOnRelease && expires && reusesPool;
+            Emit(
+                ok
+                    ? "keystroke trail ticker: OK, lazy pool, held growth, idle stop at full height, resume on release, expiry and reuse"
+                    : $"keystroke trail ticker: FAIL, lazy {lazyPool}, allocated {allocatedOne}, grows {grows}, stops {stopsWhenFull}, resumes {resumesOnRelease}, expires {expires}, reuses {reusesPool}"
+            );
+        }
+        catch (Exception ex)
+        {
+            Emit($"keystroke trail ticker: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
         }
     }
 

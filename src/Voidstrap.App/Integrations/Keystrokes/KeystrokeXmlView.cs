@@ -244,6 +244,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         }
         if (down && _keys.Any(static key => key.PressTrail != null))
             StartTrailTimer();
+        if (!down && _keys.Any(static key => key.PressTrail is { ActiveCount: > 0 }))
+            StartTrailTimer();
         if (KeystrokeKeyNames.IsClickButton(name))
         {
             double scale = _held.Any(KeystrokeKeyNames.IsClickButton) ? 1.2 : 1.0;
