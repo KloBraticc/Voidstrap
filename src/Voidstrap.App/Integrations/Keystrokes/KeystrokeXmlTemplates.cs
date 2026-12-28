@@ -26,6 +26,7 @@ internal static class KeystrokeXmlTemplates
           PressedScale          size while held, 0.96 by default, 1 turns it off
           PressTrailHeight      optional upward press-bar lane height, 0 by default (off)
           PressTrailMs          lifetime of one press bar, 450 by default
+          PressTrailBlockHeight minimum height of each emitted block, 18 by default
           PressTrailBrush       press-bar brush, Accent by default
           Image  PressedImage   picture from the theme folder, theme://name.png
           ImageStretch  ImageOpacity
@@ -125,9 +126,10 @@ internal static class KeystrokeXmlTemplates
     public const string Jkps = """
         <VoidstrapKeystrokes Version="1">
           <KeyStyle Background="#101116" PressedBackground="#2A2C36" BorderBrush="#383B46" BorderThickness="1"
-                    CornerRadius="10" Width="58" Height="62" Foreground="#D9DBE1" PressedForeground="#FFFFFF"
+                    CornerRadius="10" Width="54" Height="56" Foreground="#D9DBE1" PressedForeground="#FFFFFF"
                     FontFamily="Segoe UI" FontSize="26" FontWeight="SemiBold" PressedScale="1" ShowCps="False"
-                    PressTrailHeight="150" PressTrailMs="550" PressTrailBrush="#FFE8D2" />
+                    PressTrailHeight="300" PressTrailMs="1200" PressTrailBlockHeight="40"
+                    PressTrailBrush="#F4F4F4" />
           <Border Background="#D01B1C22" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="12" Padding="14,10,16,10">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
               <Key Input="D" Margin="0,0,7,0" />

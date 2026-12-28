@@ -10,6 +10,8 @@ internal sealed class KeystrokeTelemetry
 
     private const int BpmIntervalCount = 16;
 
+    private const double ChordWindowMs = 20;
+
     private const int MaxSamplesPerScope = 4096;
 
     private readonly Dictionary<string, Queue<double>> _byInput = new(StringComparer.OrdinalIgnoreCase);
@@ -176,10 +178,24 @@ internal sealed class KeystrokeTelemetry
             return 0;
 
         double[] times = presses.ToArray();
-        List<double> intervals = new(BpmIntervalCount);
-        for (int index = times.Length - 1; index > 0 && intervals.Count < BpmIntervalCount; index--)
+        List<double> taps = new(times.Length);
+        double groupStart = times[0];
+        for (int index = 1; index < times.Length; index++)
         {
-            double interval = times[index] - times[index - 1];
+            double timestamp = times[index];
+            if (timestamp - groupStart < ChordWindowMs)
+                continue;
+            taps.Add(groupStart);
+            groupStart = timestamp;
+        }
+        taps.Add(groupStart);
+        if (taps.Count < 2)
+            return 0;
+
+        List<double> intervals = new(BpmIntervalCount);
+        for (int index = taps.Count - 1; index > 0 && intervals.Count < BpmIntervalCount; index--)
+        {
+            double interval = taps[index] - taps[index - 1];
             if (interval > 0 && interval <= BpmWindowMs)
                 intervals.Add(interval);
         }

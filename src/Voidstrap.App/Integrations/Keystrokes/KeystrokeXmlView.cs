@@ -233,6 +233,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
             ApplyState(key, down);
             if (down)
                 key.PressTrail?.Spawn(now);
+            else
+                key.PressTrail?.Release(now);
         }
         if (down && _trackedInputs.Contains(name))
         {

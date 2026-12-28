@@ -142,9 +142,10 @@ public static class McpGuides
 		3. set_editor_code or edit_editor, read the reply, then save_editor.
 		<KeyStyle> sets the look shared by every <Key Input="W" />, and a Key can override any of it. <CpsText> shows one
 		input's clicks per second and <MouseCircle> follows the mouse. <StatText Metric="Kps|MaxKps|Total|Bpm" /> shows live
-		statistics across the visible keys (or an explicit Inputs="D,F,J,K" list). Optional PressTrailHeight, PressTrailMs and
-		PressTrailBrush on Key or KeyStyle make a bar rise and fade from that key when pressed; PressTrailHeight defaults to 0,
-		so trails are opt-in. Layout uses Grid, StackPanel, Border, TextBlock, Image and the shapes, brushes, transforms and
+		statistics across the visible keys (or an explicit Inputs="D,F,J,K" list). Optional PressTrailHeight, PressTrailMs,
+		PressTrailBlockHeight and PressTrailBrush on Key or KeyStyle emit a block that stretches while held, then lifts off
+		and rises while fading; PressTrailHeight defaults to 0, so trails are opt-in. Layout uses Grid, StackPanel, Border,
+		TextBlock, Image and the shapes, brushes, transforms and
 		effects from launcher themes. TitleBar, Button, ProgressBar, ProgressRing and WebPanel are launcher only. Colors are
 		#RRGGBB or #AARRGGBB, the word Accent, or {ResourceName}. Images use theme://file.png. The preview in the editor window
 		updates after every change. A reply that is not a success means nothing was applied.

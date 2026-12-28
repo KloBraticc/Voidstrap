@@ -2827,7 +2827,7 @@ internal static class WindowAudit
                         pressed &= ReferenceEquals(key.Label.Foreground, key.Foreground);
                         if (name == "template JKPS")
                         {
-                            Pump(650);
+                            Pump(1600);
                             trailFinished = key.PressTrail is { ActiveCount: 0 };
                         }
                     }
@@ -2942,12 +2942,15 @@ internal static class WindowAudit
             telemetry.RecordPress("F", 20000);
             var chord = telemetry.GetSnapshot(keys, 20000);
             var chordOk = chord == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(2, 2, 2, 0);
+            telemetry.RecordPress("D", 20300);
+            var afterChord = telemetry.GetSnapshot(keys, 20300);
+            var chordGroupOk = afterChord == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(3, 3, 3, 200);
 
-            bool ok = firstOk && untrackedOk && rollingOk && expiredOk && scopedOk && activeOk && idleOk && chordOk;
+            bool ok = firstOk && untrackedOk && rollingOk && expiredOk && scopedOk && activeOk && idleOk && chordOk && chordGroupOk;
             Emit(
                 ok
                     ? "keystroke telemetry: OK, rolling KPS, peak, total, scoped inputs, BPM, idle expiry, reset and chord handling"
-                    : $"keystroke telemetry: FAIL, first {firstOk}, untracked {untrackedOk}, rolling {rollingOk}, expired {expiredOk}, scoped {scopedOk}, active {activeOk}, idle {idleOk}, chord {chordOk}"
+                    : $"keystroke telemetry: FAIL, first {firstOk}, untracked {untrackedOk}, rolling {rollingOk}, expired {expiredOk}, scoped {scopedOk}, active {activeOk}, idle {idleOk}, chord {chordOk}, chord group {chordGroupOk}"
             );
         }
         catch (Exception ex)

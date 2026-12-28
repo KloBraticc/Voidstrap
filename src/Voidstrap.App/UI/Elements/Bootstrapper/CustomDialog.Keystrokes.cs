@@ -197,6 +197,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             string input = GetXmlAttribute(merged, "Input").Trim();
             double trailHeight = Math.Clamp(ParseXmlAttribute<double>(merged, "PressTrailHeight", 0), 0, 400);
             double trailMs = Math.Clamp(ParseXmlAttribute<double>(merged, "PressTrailMs", 450), 80, 2000);
+            double trailBlockHeight = ParseXmlAttribute<double>(merged, "PressTrailBlockHeight", 18);
             (double width, double height) = DefaultKeySize(input);
             if (merged.Attribute("Width") == null)
                 merged.SetAttributeValue("Width", width);
@@ -289,7 +290,14 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Bottom,
                 };
-                pressTrail = new KeystrokePressTrail(trailCanvas, key.Width, trailHeight, trailMs, trailBrush, key.CornerRadius.TopLeft);
+                pressTrail = new KeystrokePressTrail(
+                    trailCanvas,
+                    key.Width,
+                    trailHeight,
+                    trailMs,
+                    Math.Clamp(trailBlockHeight, 1, Math.Max(1, trailHeight)),
+                    trailBrush
+                );
                 keyRoot = WrapKeyWithTrail(key, trailCanvas, trailHeight);
             }
 
