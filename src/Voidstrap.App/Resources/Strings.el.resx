@@ -11388,4 +11388,40 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ένταση ήχου {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Το {0} δεν είναι εγκατεστημένο. Το {1} μπορεί να ανοίξει το Roblox αυτή τη φορά και το {0} παραμένει η προεπιλογή σας.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Χρήση {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Το Mocktail δεν ολοκλήρωσε την εκκίνηση εγκαίρως.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Τελευταίο ολοκληρωμένο βήμα: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Το επίπεδο Vulkan {0} δεν είναι εγκατεστημένο.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Το Roblox θα ξεκινήσει χωρίς αυτά τα εφέ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Διατηρείται αντίγραφο του αρχικού αρχείου.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>δεν ανήκει στο εγκατεστημένο Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Το Roblox δεν φορτώνει αρχεία {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Το {0} είναι εγκατεστημένο για αυτόν τον χρήστη</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Το {0} είναι εγκατεστημένο για όλο το σύστημα</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Υπάρχει εγκατεστημένο άλλο ένα αντίγραφο του Sober που δεν χρησιμοποιείται.</value>
+  </data>
 </root>

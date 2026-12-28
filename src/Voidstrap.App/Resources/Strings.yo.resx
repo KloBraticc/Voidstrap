@@ -11384,4 +11384,40 @@ Apeere:
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ìwọ̀n ohùn {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>A kò tíì fi {0} sórí ẹ̀rọ. {1} lè ṣí Roblox ní àkókò yìí, {0} sì ṣì jẹ́ àṣàyàn àkọ́kọ́ rẹ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Lo {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail kò parí ìbẹ̀rẹ̀ ní àkókò.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Ìgbésẹ̀ tó parí kẹ́yìn: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>A kò tíì fi ìpele Vulkan {0} sórí ẹ̀rọ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox yóò bẹ̀rẹ̀ láìsí àwọn ipa yẹn.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>A tọ́jú ẹ̀dà fáìlì àkọ́kọ́.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>kì í ṣe ara Roblox tí a fi sórí ẹ̀rọ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox kì í ṣí àwọn fáìlì {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>A ti fi {0} sórí ẹ̀rọ fún oníṣe yìí</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>A ti fi {0} sórí ẹ̀rọ fún gbogbo ètò</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Ẹ̀dà Sober mìíràn wà lórí ẹ̀rọ, a kò sì lò ó.</value>
+  </data>
 </root>

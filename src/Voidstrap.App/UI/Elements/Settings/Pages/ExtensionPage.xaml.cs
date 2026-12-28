@@ -449,7 +449,9 @@ public partial class ExtensionPage : UiPage
                 ? string.Format(Voidstrap.Resources.Strings.Ui_ReShade_Linux_DownloadFailed, error)
                 : !Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled
                     ? Voidstrap.Resources.Strings.Ui_ReShade_Linux_NotDownloaded
-                    : null;
+                    : Voidstrap.Integrations.RiShade.LinuxReShade.MissingEffects() is { Count: > 0 } missing
+                        ? Voidstrap.Resources.Strings.FlagSearch_NotFound + ": " + string.Join(", ", missing)
+                        : null;
         ReShadeLinuxStatus.Text = status ?? string.Empty;
         ReShadeLinuxStatus.Visibility = status != null ? Visibility.Visible : Visibility.Collapsed;
 

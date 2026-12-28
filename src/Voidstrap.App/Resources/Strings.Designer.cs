@@ -7310,6 +7310,7 @@ namespace Voidstrap.Resources {
             }
         }
 
+        public static string FlagSearch_NotFound => ResourceManager.GetString("FlagSearch.NotFound", resourceCulture);
         public static string FlagSearch_Label1 => ResourceManager.GetString("FlagSearch.Label1", resourceCulture);
         public static string FlagSearch_Label2 => ResourceManager.GetString("FlagSearch.Label2", resourceCulture);
         public static string FlagSearch_Label3 => ResourceManager.GetString("FlagSearch.Label3", resourceCulture);
@@ -9180,5 +9181,17 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_FileType => ResourceManager.GetString("Ui.Clipper.FileType", resourceCulture);
 
         public static string Ui_Clipper_AudioFormat => ResourceManager.GetString("Ui.Clipper.AudioFormat", resourceCulture);
+        public static string Ui_LinuxLaunch_RuntimeMissing => ResourceManager.GetString("Ui.LinuxLaunch.RuntimeMissing", resourceCulture);
+        public static string Ui_LinuxLaunch_UseRuntime => ResourceManager.GetString("Ui.LinuxLaunch.UseRuntime", resourceCulture);
+        public static string Ui_LinuxLaunch_MocktailTimeout => ResourceManager.GetString("Ui.LinuxLaunch.MocktailTimeout", resourceCulture);
+        public static string Ui_LinuxLaunch_LastStep => ResourceManager.GetString("Ui.LinuxLaunch.LastStep", resourceCulture);
+        public static string Ui_LinuxLaunch_LayerMissing => ResourceManager.GetString("Ui.LinuxLaunch.LayerMissing", resourceCulture);
+        public static string Ui_LinuxLaunch_WithoutEffects => ResourceManager.GetString("Ui.LinuxLaunch.WithoutEffects", resourceCulture);
+        public static string Ui_LinuxLaunch_OriginalKept => ResourceManager.GetString("Ui.LinuxLaunch.OriginalKept", resourceCulture);
+        public static string Ui_LinuxLaunch_ModFileNotInRoblox => ResourceManager.GetString("Ui.LinuxLaunch.ModFileNotInRoblox", resourceCulture);
+        public static string Ui_LinuxLaunch_ModFileUnsupported => ResourceManager.GetString("Ui.LinuxLaunch.ModFileUnsupported", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberForUser => ResourceManager.GetString("Ui.LinuxLaunch.SoberForUser", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberForSystem => ResourceManager.GetString("Ui.LinuxLaunch.SoberForSystem", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberSecondCopy => ResourceManager.GetString("Ui.LinuxLaunch.SoberSecondCopy", resourceCulture);
 }
 }

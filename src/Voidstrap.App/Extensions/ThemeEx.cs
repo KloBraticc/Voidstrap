@@ -35,6 +35,10 @@ public static class ThemeEx
         {
             return dark ? Theme.Dark : Theme.Light;
         }
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            return Voidstrap.Utility.LinuxAppearancePortal.PrefersLight ? Theme.Light : Theme.Dark;
+        }
         if (!Voidstrap.Utility.Platform.SupportsRegistry)
         {
             return Theme.Dark;

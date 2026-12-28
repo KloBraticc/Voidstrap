@@ -12,7 +12,40 @@ public static class LinuxRuntimeChoice
     public const string Rosemary = "rosemary";
     public const string Mocktail = "mocktail";
 
-    public static string PlayerRuntime => NormalizePlayerRuntime(App.Settings?.Prop.LinuxPlayerRuntime);
+    private static string? _launchRuntime;
+
+    public static string PlayerRuntime => NormalizePlayerRuntime(_launchRuntime ?? App.Settings?.Prop.LinuxPlayerRuntime);
+
+    public static string Label(string runtime) =>
+        runtime switch
+        {
+            Mocktail => "Mocktail",
+            Rosemary => "Rosemary",
+            _ => "Sober",
+        };
+
+    public static void UseForThisLaunch(string runtime) => _launchRuntime = runtime;
+
+    public static async Task<string?> FindInstalledAlternativeAsync(LinuxPlatformHost host, CancellationToken cancellation)
+    {
+        string selected = PlayerRuntime;
+        if (await IsInstalledAsync(host, selected, cancellation))
+            return null;
+        foreach (string runtime in new[] { Sober, Mocktail, Rosemary })
+        {
+            if (runtime != selected && NormalizePlayerRuntime(runtime) == runtime && await IsInstalledAsync(host, runtime, cancellation))
+                return runtime;
+        }
+        return null;
+    }
+
+    private static async Task<bool> IsInstalledAsync(LinuxPlatformHost host, string runtime, CancellationToken cancellation)
+    {
+        if (runtime == Rosemary)
+            return LinuxRosemary.InstalledRuntimeVersion is not null;
+        host.SelectPlayerRuntime(runtime, App.Settings.Prop.MocktailExecutablePath);
+        return (await host.PlayerRuntime.FindInstallationAsync(cancellation)).Capability.IsAvailable;
+    }
 
     public static string PageRuntime => _pageRuntime ?? PlayerRuntime;
 
@@ -50,6 +83,7 @@ public static class LinuxRuntimeChoice
     {
         if (App.Settings?.Prop == null)
             return;
+        _launchRuntime = null;
         if (mode == LaunchMode.Player)
             App.Settings.Prop.LinuxPlayerRuntime = NormalizePlayerRuntime(runtime);
         else

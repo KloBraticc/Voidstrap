@@ -11695,4 +11695,40 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>음량 {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0}이(가) 설치되어 있지 않습니다. 이번에는 {1}(으)로 Roblox를 열 수 있으며, 기본값은 {0}(으)로 유지됩니다.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} 사용</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail이 제시간에 시작을 마치지 못했습니다.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>마지막으로 완료된 단계: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan 레이어가 설치되어 있지 않습니다.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox가 해당 효과 없이 시작됩니다.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>원본 파일의 사본은 보관됩니다.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>설치된 Roblox에 포함되지 않음</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox는 {0} 파일을 불러오지 않습니다</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0}이(가) 이 사용자용으로 설치되어 있습니다</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0}이(가) 시스템 전체에 설치되어 있습니다</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober가 하나 더 설치되어 있으며 사용되지 않습니다.</value>
+  </data>
 </root>

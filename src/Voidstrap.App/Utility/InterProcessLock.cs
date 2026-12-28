@@ -16,9 +16,11 @@ public class InterProcessLock : IDisposable
     {
     }
 
-    public InterProcessLock(string name, TimeSpan timeout)
+    public InterProcessLock(string name, TimeSpan timeout, bool acrossSessions = false)
     {
-        Mutex = new Mutex(initiallyOwned: false, "Voidstrap-" + name);
+        Mutex = acrossSessions
+            ? new Mutex(false, "Voidstrap-" + name, new NamedWaitHandleOptions { CurrentUserOnly = true, CurrentSessionOnly = false })
+            : new Mutex(initiallyOwned: false, "Voidstrap-" + name);
         try
         {
             IsAcquired = Mutex.WaitOne(timeout);

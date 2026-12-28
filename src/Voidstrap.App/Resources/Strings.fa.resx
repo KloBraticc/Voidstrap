@@ -11694,4 +11694,40 @@ RiShade فعال شود؟</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>حجم صدا {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} نصب نیست. این بار {1} می‌تواند Roblox را باز کند و {0} پیش‌فرض شما می‌ماند.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>استفاده از {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>راه‌اندازی Mocktail به‌موقع تمام نشد.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>آخرین مرحلهٔ تکمیل‌شده: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>لایهٔ Vulkan ‏{0} نصب نیست.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox بدون آن جلوه‌ها اجرا می‌شود.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>یک نسخه از فایل اصلی نگه داشته می‌شود.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>بخشی از Roblox نصب‌شده نیست</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox فایل‌های {0} را بارگذاری نمی‌کند</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} برای این کاربر نصب شده است</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} برای کل سیستم نصب شده است</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>نسخهٔ دیگری از Sober نصب شده است و استفاده نمی‌شود.</value>
+  </data>
 </root>

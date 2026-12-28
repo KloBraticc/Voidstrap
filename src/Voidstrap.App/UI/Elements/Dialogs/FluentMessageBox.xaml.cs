@@ -154,6 +154,8 @@ public partial class FluentMessageBox : WpfUiWindow
     {
         ButtonOne.Content = primaryButtonText;
         ButtonTwo.Content = secondaryButtonText;
+        if (string.IsNullOrEmpty(secondaryButtonText))
+            ButtonTwo.Visibility = Visibility.Collapsed;
         ButtonThree.Content = closeButtonText;
         base.Width = Math.Max(base.Width, 560.0);
     }

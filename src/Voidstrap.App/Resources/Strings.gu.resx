@@ -11389,4 +11389,40 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>વોલ્યુમ {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ઇન્સ્ટોલ નથી. આ વખતે {1} Roblox ખોલી શકે છે, અને {0} તમારું ડિફોલ્ટ રહેશે.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} વાપરો</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail સમયસર શરૂ થઈ શક્યું નહીં.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>છેલ્લું પૂર્ણ થયેલું પગલું: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan લેયર ઇન્સ્ટોલ નથી.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox તે ઇફેક્ટ્સ વિના શરૂ થશે.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>મૂળ ફાઇલની નકલ રાખવામાં આવી છે.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ઇન્સ્ટોલ કરેલા Roblox નો ભાગ નથી</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ફાઇલો લોડ કરતું નથી</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} આ વપરાશકર્તા માટે ઇન્સ્ટોલ છે</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} આખી સિસ્ટમ માટે ઇન્સ્ટોલ છે</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober ની બીજી નકલ ઇન્સ્ટોલ છે અને તેનો ઉપયોગ થતો નથી.</value>
+  </data>
 </root>

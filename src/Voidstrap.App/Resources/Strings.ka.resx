@@ -11389,4 +11389,40 @@ Uptime: {1}
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ხმა {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} დაინსტალირებული არ არის. ამჯერად Roblox-ს {1} გახსნის, {0} კი ნაგულისხმევად დარჩება.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0}-ის გამოყენება</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail დროულად ვერ გაეშვა.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ბოლო დასრულებული ნაბიჯი: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-ის ფენა {0} დაინსტალირებული არ არის.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ამ ეფექტების გარეშე გაეშვება.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ორიგინალი ფაილის ასლი შენახულია.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>არ არის დაინსტალირებული Roblox-ის ნაწილი</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox არ ტვირთავს {0} ფაილებს</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} დაინსტალირებულია ამ მომხმარებლისთვის</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} დაინსტალირებულია მთელი სისტემისთვის</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>დაინსტალირებულია Sober-ის სხვა ასლიც, რომელიც არ გამოიყენება.</value>
+  </data>
 </root>

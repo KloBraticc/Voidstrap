@@ -11389,4 +11389,40 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>भोल्युम {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} स्थापना गरिएको छैन। यस पटक {1} ले Roblox खोल्न सक्छ, र {0} तपाईंको पूर्वनिर्धारित रहनेछ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} प्रयोग गर्नुहोस्</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail समयमै सुरु भइसकेन।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>अन्तिम पूरा भएको चरण: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan लेयर स्थापना गरिएको छैन।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ती प्रभावहरू बिना सुरु हुनेछ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>मूल फाइलको प्रतिलिपि राखिएको छ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>स्थापना गरिएको Roblox को भाग होइन</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ले {0} फाइलहरू लोड गर्दैन</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} यस प्रयोगकर्ताका लागि स्थापना गरिएको छ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} सम्पूर्ण प्रणालीका लागि स्थापना गरिएको छ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober को अर्को प्रतिलिपि स्थापना गरिएको छ र प्रयोग हुँदैन।</value>
+  </data>
 </root>

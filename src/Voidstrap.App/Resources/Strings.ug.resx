@@ -11388,4 +11388,40 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ئاۋاز مىقدارى {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} قاچىلانمىغان. بۇ قېتىم {1} Roblox نى ئاچالايدۇ، {0} كۆڭۈلدىكى تاللاش بولۇپ قالىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} نى ئىشلىتىش</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ۋاقتىدا قوزغىلىپ بولالمىدى.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ئاخىرقى تاماملانغان قەدەم: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan قەۋىتى قاچىلانمىغان.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox بۇ ئۈنۈملەرسىز قوزغىلىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ئەسلى ھۆججەتنىڭ كۆپەيتىلمىسى ساقلىنىدۇ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>قاچىلانغان Roblox نىڭ بىر قىسمى ئەمەس</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ھۆججەتلىرىنى يۈكلىمەيدۇ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} بۇ ئىشلەتكۈچى ئۈچۈن قاچىلانغان</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} پۈتۈن سىستېما ئۈچۈن قاچىلانغان</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober نىڭ يەنە بىر نۇسخىسى قاچىلانغان، ئۇ ئىشلىتىلمەيدۇ.</value>
+  </data>
 </root>

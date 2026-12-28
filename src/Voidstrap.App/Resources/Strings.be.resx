@@ -11388,4 +11388,40 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Гучнасць {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не ўсталяваны. Гэтым разам Roblox можа адкрыць {1}, а {0} застанецца стандартным.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Выкарыстаць {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не паспеў запусціцца своечасова.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Апошні завершаны крок: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Слой Vulkan {0} не ўсталяваны.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox запусціцца без гэтых эфектаў.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Копія зыходнага файла захавана.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не ўваходзіць ва ўсталяваны Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не загружае файлы {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} усталяваны для гэтага карыстальніка</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} усталяваны для ўсёй сістэмы</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Усталявана яшчэ адна копія Sober, яна не выкарыстоўваецца.</value>
+  </data>
 </root>

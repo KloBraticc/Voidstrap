@@ -11389,4 +11389,40 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ລະດັບສຽງ {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>ບໍ່ໄດ້ຕິດຕັ້ງ {0}. ເທື່ອນີ້ {1} ສາມາດເປີດ Roblox ໄດ້ ແລະ {0} ຍັງເປັນຄ່າເລີ່ມຕົ້ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ໃຊ້ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ເລີ່ມຕົ້ນບໍ່ສຳເລັດທັນເວລາ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ຂັ້ນຕອນສຸດທ້າຍທີ່ສຳເລັດ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>ບໍ່ໄດ້ຕິດຕັ້ງຊັ້ນ Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ຈະເລີ່ມຕົ້ນໂດຍບໍ່ມີເອັບເຟັກເຫຼົ່ານັ້ນ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ສຳເນົາຂອງໄຟລ໌ຕົ້ນສະບັບຖືກເກັບໄວ້.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ບໍ່ແມ່ນສ່ວນໜຶ່ງຂອງ Roblox ທີ່ຕິດຕັ້ງໄວ້</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ບໍ່ໂຫຼດໄຟລ໌ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ຖືກຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ຖືກຕິດຕັ້ງສຳລັບທັງລະບົບ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>ມີ Sober ອີກສຳເນົາໜຶ່ງຕິດຕັ້ງຢູ່ ແລະ ບໍ່ໄດ້ຖືກໃຊ້.</value>
+  </data>
 </root>

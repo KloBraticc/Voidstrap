@@ -15,6 +15,26 @@ public static class SoberLaunchLink
 		return TryConvertWebsiteLink(deeplink.AbsoluteUri, out Uri? converted) ? converted! : deeplink;
 	}
 
+	public static bool IsMalformed(Uri deeplink)
+	{
+		ArgumentNullException.ThrowIfNull(deeplink);
+		Uri link = Normalize(deeplink);
+		if (!string.Equals(link.Scheme, "roblox", StringComparison.OrdinalIgnoreCase))
+			return false;
+		Dictionary<string, string> query = ParseQuery(link.Query);
+		return (query.TryGetValue("placeId", out string? placeId) && !IsNumber(placeId))
+			|| (query.TryGetValue("userId", out string? userId) && !IsNumber(userId));
+	}
+
+	public static bool LooksLikeLink(string? value)
+	{
+		string text = (value ?? string.Empty).Trim().TrimStart('"', '\'');
+		return text.StartsWith("roblox:", StringComparison.OrdinalIgnoreCase)
+			|| text.StartsWith("roblox-", StringComparison.OrdinalIgnoreCase)
+			|| text.StartsWith("https://www.roblox.com/games/", StringComparison.OrdinalIgnoreCase)
+			|| text.StartsWith("https://roblox.com/games/", StringComparison.OrdinalIgnoreCase);
+	}
+
 	public static bool IsHomeLaunch(Uri deeplink)
 	{
 		ArgumentNullException.ThrowIfNull(deeplink);

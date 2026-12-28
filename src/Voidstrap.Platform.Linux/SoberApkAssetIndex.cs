@@ -773,8 +773,16 @@ public sealed class SoberApkAssetIndexProvider
 		if (IsSymbolicLink(new FileInfo(cacheFile)))
 			return OperationResult<SoberApkAssetIndex>.Fail("SoberApkCacheInvalid", "The Sober asset index cache cannot be a symbolic link");
 
-		await using FileStream stream = new(cacheFile, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, FileOptions.Asynchronous | FileOptions.SequentialScan);
-		CacheDocument? cache = await JsonSerializer.DeserializeAsync<CacheDocument>(stream, JsonOptions, cancellationToken).ConfigureAwait(false);
+		CacheDocument? cache;
+		try
+		{
+			await using FileStream stream = new(cacheFile, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, FileOptions.Asynchronous | FileOptions.SequentialScan);
+			cache = await JsonSerializer.DeserializeAsync<CacheDocument>(stream, JsonOptions, cancellationToken).ConfigureAwait(false);
+		}
+		catch (JsonException)
+		{
+			return null;
+		}
 		if (cache is null || !string.Equals(cache.PackageSha256, sha256, StringComparison.Ordinal) || cache.Paths is null)
 			return null;
 
@@ -782,9 +790,9 @@ public sealed class SoberApkAssetIndexProvider
 		{
 			return OperationResult<SoberApkAssetIndex>.Success(new SoberApkAssetIndex(packageFile, sha256, cache.Paths));
 		}
-		catch (InvalidDataException ex)
+		catch (InvalidDataException)
 		{
-			return OperationResult<SoberApkAssetIndex>.Fail("SoberApkCacheInvalid", ex.Message);
+			return null;
 		}
 	}
 

@@ -11694,4 +11694,40 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ระดับเสียง {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้ง {0} ครั้งนี้ {1} เปิด Roblox ได้ และ {0} ยังคงเป็นค่าเริ่มต้นของคุณ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ใช้ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail เริ่มทำงานไม่เสร็จทันเวลา</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ขั้นตอนล่าสุดที่เสร็จสิ้น: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>ยังไม่ได้ติดตั้งเลเยอร์ Vulkan {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox จะเริ่มโดยไม่มีเอฟเฟกต์เหล่านั้น</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>สำเนาของไฟล์ต้นฉบับจะถูกเก็บไว้</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ไม่ได้เป็นส่วนหนึ่งของ Roblox ที่ติดตั้งไว้</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ไม่โหลดไฟล์ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>ติดตั้ง {0} สำหรับผู้ใช้นี้แล้ว</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>ติดตั้ง {0} สำหรับทั้งระบบแล้ว</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>มี Sober อีกชุดหนึ่งติดตั้งอยู่และไม่ได้ใช้งาน</value>
+  </data>
 </root>

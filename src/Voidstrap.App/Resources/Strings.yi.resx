@@ -11388,4 +11388,40 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>קלאַנג שטאַרקייט {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} איז נישט אינסטאַלירט. {1} קען דאָס מאָל עפֿענען Roblox, און {0} בלײַבט דײַן פֿעליקער אויסקלײַב.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ניצן {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail האָט נישט פֿאַרענדיקט דאָס אָנהייבן אין צײַט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>לעצטער פֿאַרענדיקטער שריט: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>די Vulkan שיכט {0} איז נישט אינסטאַלירט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox וועט זיך אָנהייבן אָן די עפֿעקטן.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>אַ קאָפּיע פֿון דער אָריגינעלער טעקע ווערט אָפּגעהיט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>נישט קיין טייל פֿון דעם אינסטאַלירטן Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox לאָדט נישט קיין {0} טעקעס</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} איז אינסטאַלירט פֿאַר דעם באַניצער</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} איז אינסטאַלירט פֿאַר דער גאַנצער סיסטעם</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>אַן אַנדער קאָפּיע פֿון Sober איז אינסטאַלירט און ווערט נישט געניצט.</value>
+  </data>
 </root>

@@ -11388,4 +11388,40 @@ Galluogi RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lefel sain {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Nid yw {0} wedi'i osod. Gall {1} agor Roblox y tro hwn, ac mae {0} yn aros yn ddiofyn.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Defnyddio {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Ni orffennodd Mocktail gychwyn mewn pryd.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Cam olaf a gwblhawyd: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Nid yw haen Vulkan {0} wedi'i gosod.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Bydd Roblox yn cychwyn heb yr effeithiau hynny.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Cedwir copi o'r ffeil wreiddiol.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ddim yn rhan o'r Roblox sydd wedi'i osod</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Nid yw Roblox yn llwytho ffeiliau {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Mae {0} wedi'i osod ar gyfer y defnyddiwr hwn</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Mae {0} wedi'i osod ar gyfer y system gyfan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Mae copi arall o Sober wedi'i osod ac nid yw'n cael ei ddefnyddio.</value>
+  </data>
 </root>

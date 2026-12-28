@@ -11388,4 +11388,40 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>အသံအတိုးအကျယ် {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ကို ထည့်သွင်းမထားပါ။ ဒီတစ်ကြိမ် {1} ဖြင့် Roblox ကို ဖွင့်နိုင်ပြီး {0} သည် သင့်မူရင်းအဖြစ် ဆက်ရှိမည်။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ကို သုံးရန်</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail သည် အချိန်မီ စတင်မှု မပြီးပါ။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>နောက်ဆုံးပြီးသော အဆင့်: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan အလွှာကို ထည့်သွင်းမထားပါ။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox သည် ထိုအကျိုးသက်ရောက်မှုများမပါဘဲ စတင်မည်။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>မူရင်းဖိုင်၏ မိတ္တူကို သိမ်းထားသည်။</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ထည့်သွင်းထားသော Roblox ၏ အစိတ်အပိုင်း မဟုတ်ပါ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox သည် {0} ဖိုင်များကို မဖွင့်ပါ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ကို ဤအသုံးပြုသူအတွက် ထည့်သွင်းထားသည်</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ကို စနစ်တစ်ခုလုံးအတွက် ထည့်သွင်းထားသည်</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober နောက်ထပ်မိတ္တူတစ်ခု ထည့်သွင်းထားပြီး အသုံးမပြုပါ။</value>
+  </data>
 </root>

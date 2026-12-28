@@ -2534,7 +2534,22 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         if (item is null)
             return;
         bool enable = !item.Enabled;
-        List<string> conflicts = [];
+        if (enable)
+        {
+            IReadOnlyList<string> conflicts = await Task.Run(() => ManagedModStore.DescribeConflicts(item.Id));
+            if (
+                conflicts.Count > 0
+                && Frontend.ShowMessageBox(
+                    string.Format(Voidstrap.Resources.Strings.Ui_AppCode_ConflictWarning, string.Join("\n", conflicts)),
+                    MessageBoxImage.Warning,
+                    MessageBoxButton.OKCancel
+                ) != MessageBoxResult.OK
+            )
+            {
+                await LoadManagedModsAsync();
+                return;
+            }
+        }
         await _managedModsMutationGate.WaitAsync();
         try
         {
@@ -2543,8 +2558,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
                 ApplyAssetCacheState(item.Id, enable);
                 ExternalModConfigs.SetEnabled(item.Id, enable);
                 ManagedModStore.SetEnabled(item.Id, enable);
-                if (enable)
-                    conflicts.AddRange(ManagedModStore.DescribeConflicts(item.Id));
             });
             await LoadManagedModsAsync();
         }
@@ -2555,13 +2568,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         finally
         {
             _managedModsMutationGate.Release();
-        }
-        if (conflicts.Count > 0)
-        {
-            Frontend.ShowMessageBox(
-                string.Format(Voidstrap.Resources.Strings.Ui_AppCode_ConflictWarning, string.Join("\n", conflicts)),
-                MessageBoxImage.Warning
-            );
         }
     }
 

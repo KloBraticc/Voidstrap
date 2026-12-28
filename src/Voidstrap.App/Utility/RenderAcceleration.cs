@@ -139,6 +139,7 @@ namespace Voidstrap.Utility
             List<string> arguments = [.. App.LaunchSettings.Args];
             if (!App.LaunchSettings.NoGPUFlag.Active)
                 arguments.Add("-nogpu");
+            arguments.AddRange(["-elevatedwait", Environment.ProcessId.ToString()]);
             if (App.RestartApplication(arguments, closeRuntime: false))
                 return true;
 

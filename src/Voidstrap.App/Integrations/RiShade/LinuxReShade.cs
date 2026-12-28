@@ -234,6 +234,16 @@ namespace Voidstrap.Integrations.RiShade
             }
         }
 
+        public static IReadOnlyList<string> MissingEffects()
+        {
+            if (!ShadersInstalled)
+                return Array.Empty<string>();
+            return App.Settings.Prop.LinuxReShadeEffects
+                .Where(name => !File.Exists(Path.Combine(ShaderDirectory, name)))
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+        }
+
         public static IReadOnlyList<string> EnabledEffectPaths()
         {
             if (!ShadersInstalled)
@@ -445,6 +455,12 @@ namespace Voidstrap.Integrations.RiShade
                 File.WriteAllText(path, text, new UTF8Encoding(false));
         }
 
+        private static void RestoreInterruptedUpdate()
+        {
+            if (!Directory.Exists(Root) && Directory.Exists(PreviousRoot))
+                Directory.Move(PreviousRoot, Root);
+        }
+
         public static async Task<bool> EnsureShadersAsync(bool force = false, CancellationToken cancellationToken = default)
         {
             if (ShadersInstalled && !force)
@@ -466,10 +482,9 @@ namespace Voidstrap.Integrations.RiShade
             string archives = Root + ".archives";
             try
             {
+                RestoreInterruptedUpdate();
                 if (ShadersInstalled && !force)
                     return true;
-                if (!Directory.Exists(Root) && Directory.Exists(PreviousRoot))
-                    Directory.Move(PreviousRoot, Root);
                 IsDownloading = true;
                 LastError = null;
                 Volatile.Write(ref _packagesDone, 0);

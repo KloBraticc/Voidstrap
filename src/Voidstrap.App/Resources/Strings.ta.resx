@@ -11388,4 +11388,40 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ஒலியளவு {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} நிறுவப்படவில்லை. இந்த முறை {1} Roblox ஐத் திறக்கலாம், {0} உங்கள் இயல்புநிலையாகவே இருக்கும்.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} பயன்படுத்து</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail சரியான நேரத்தில் தொடங்கி முடிக்கவில்லை.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>கடைசியாக முடிந்த படி: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan அடுக்கு நிறுவப்படவில்லை.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox அந்த விளைவுகள் இல்லாமல் தொடங்கும்.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>அசல் கோப்பின் நகல் வைக்கப்படுகிறது.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>நிறுவப்பட்ட Roblox இன் பகுதி அல்ல</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} கோப்புகளை ஏற்றாது</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} இந்தப் பயனருக்காக நிறுவப்பட்டுள்ளது</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} முழு கணினிக்கும் நிறுவப்பட்டுள்ளது</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober இன் மற்றொரு நகல் நிறுவப்பட்டுள்ளது, அது பயன்படுத்தப்படவில்லை.</value>
+  </data>
 </root>

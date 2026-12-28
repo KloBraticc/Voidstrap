@@ -12,7 +12,12 @@ public enum SoberInstallationStatus
 	Installed
 }
 
-public sealed record SoberInstallationState(SoberInstallationStatus Status, string? Version, string Message);
+public sealed record SoberInstallationState(
+	SoberInstallationStatus Status,
+	string? Version,
+	string Message,
+	string? Scope = null,
+	bool HasSecondCopy = false);
 
 public sealed partial class LinuxSoberInstaller
 {
@@ -60,10 +65,25 @@ public sealed partial class LinuxSoberInstaller
 		}
 
 		string? version = FlatpakApplicationInfo.ParseVersion(result.Value.StandardOutput);
+		OperationResult<LinuxSoberRuntimeProvider.SoberFlatpakSelection> selection = await LinuxSoberRuntimeProvider
+			.FindSoberInstallationAsync(_processes, cancellationToken)
+			.ConfigureAwait(false);
+		string? scope = selection.Value?.Scope;
 		return new SoberInstallationState(
 			SoberInstallationStatus.Installed,
 			string.IsNullOrWhiteSpace(version) ? null : version,
-			string.IsNullOrWhiteSpace(version) ? "Sober is installed" : "Sober " + version + " is installed");
+			string.IsNullOrWhiteSpace(version) ? "Sober is installed" : "Sober " + version + " is installed",
+			scope,
+			scope is not null && await HasSecondCopyAsync(scope, cancellationToken).ConfigureAwait(false));
+	}
+
+	private async Task<bool> HasSecondCopyAsync(string launchedScope, CancellationToken cancellationToken)
+	{
+		string otherScope = launchedScope == "--user" ? "--system" : "--user";
+		if (!LinuxFlatpakHost.TryCreateCommand(_processes, ["info", otherScope, SoberApplicationId], out ProcessCommand command))
+			return false;
+		OperationResult<ProcessExecution> other = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
+		return other.Value is { ExitCode: 0 };
 	}
 
 	public Task<OperationResult> InstallAsync(CancellationToken cancellationToken = default, Action<string>? report = null)

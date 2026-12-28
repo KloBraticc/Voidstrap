@@ -11389,4 +11389,40 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ਵਾਲੀਅਮ {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ। ਇਸ ਵਾਰ {1} Roblox ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ, ਅਤੇ {0} ਤੁਹਾਡਾ ਡਿਫਾਲਟ ਰਹੇਗਾ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ਵਰਤੋ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ਸਮੇਂ ਸਿਰ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ਆਖਰੀ ਪੂਰਾ ਹੋਇਆ ਕਦਮ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan ਲੇਅਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ਉਹਨਾਂ ਪ੍ਰਭਾਵਾਂ ਤੋਂ ਬਿਨਾਂ ਸ਼ੁਰੂ ਹੋਵੇਗਾ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ਅਸਲੀ ਫਾਈਲ ਦੀ ਇੱਕ ਕਾਪੀ ਰੱਖੀ ਗਈ ਹੈ।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ਇੰਸਟਾਲ ਕੀਤੇ Roblox ਦਾ ਹਿੱਸਾ ਨਹੀਂ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} ਫਾਈਲਾਂ ਲੋਡ ਨਹੀਂ ਕਰਦਾ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ਇਸ ਵਰਤੋਂਕਾਰ ਲਈ ਇੰਸਟਾਲ ਹੈ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ਪੂਰੇ ਸਿਸਟਮ ਲਈ ਇੰਸਟਾਲ ਹੈ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober ਦੀ ਇੱਕ ਹੋਰ ਕਾਪੀ ਇੰਸਟਾਲ ਹੈ ਅਤੇ ਵਰਤੀ ਨਹੀਂ ਜਾਂਦੀ।</value>
+  </data>
 </root>
