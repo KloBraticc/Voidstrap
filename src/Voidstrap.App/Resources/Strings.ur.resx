@@ -11100,4 +11100,235 @@ RiShade فعال کریں؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap کی اطلاعات بند ہیں۔ شمولیت کے الرٹس حاصل کرنے کے لیے انہیں ترتیبات میں آن کریں۔</value>
   </data>
+  <data name="Ui.MusicIsland.Style" xml:space="preserve">
+    <value>انداز</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleCapsule" xml:space="preserve">
+    <value>کیپسول</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleNotch" xml:space="preserve">
+    <value>نوچ</value>
+  </data>
+  <data name="Ui.MusicIsland.Horizontal" xml:space="preserve">
+    <value>افقی پوزیشن</value>
+  </data>
+  <data name="Ui.MusicIsland.Vertical" xml:space="preserve">
+    <value>عمودی پوزیشن</value>
+  </data>
+  <data name="Ui.MusicIsland.EdgeSpacing" xml:space="preserve">
+    <value>کنارے سے فاصلہ</value>
+  </data>
+  <data name="Ui.MusicIsland.PercentFormat" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonSide" xml:space="preserve">
+    <value>موسیقی کھولنے والے بٹن کی سمت</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonRight" xml:space="preserve">
+    <value>دائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonLeft" xml:space="preserve">
+    <value>بائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.ShortcutsFeedback" xml:space="preserve">
+    <value>شارٹ کٹس اور فیڈ بیک</value>
+  </data>
+  <data name="Ui.MusicIsland.QuickToggle" xml:space="preserve">
+    <value>میوزک آئی لینڈ کا فوری ٹوگل</value>
+  </data>
+  <data name="Ui.MusicIsland.Appearance" xml:space="preserve">
+    <value>ظاہری شکل</value>
+  </data>
+  <data name="Ui.MusicIsland.Border" xml:space="preserve">
+    <value>بارڈر</value>
+  </data>
+  <data name="Ui.MusicIsland.Shadow" xml:space="preserve">
+    <value>سایہ</value>
+  </data>
+  <data name="Ui.MusicIsland.Scale" xml:space="preserve">
+    <value>پیمانہ</value>
+  </data>
+  <data name="Ui.MusicIsland.Width" xml:space="preserve">
+    <value>چوڑائی</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerStyle" xml:space="preserve">
+    <value>کونوں کا انداز</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerPill" xml:space="preserve">
+    <value>گولی</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerRounded" xml:space="preserve">
+    <value>گول</value>
+  </data>
+  <data name="Ui.MusicIsland.Opacity" xml:space="preserve">
+    <value>سطح کا دھندلاپن</value>
+  </data>
+  <data name="Ui.MusicIsland.PositionGroup" xml:space="preserve">
+    <value>پوزیشن</value>
+  </data>
+  <data name="Ui.MusicIsland.HorizontalOffset" xml:space="preserve">
+    <value>افقی آفسیٹ</value>
+  </data>
+  <data name="Ui.MusicIsland.VerticalOffset" xml:space="preserve">
+    <value>عمودی آفسیٹ</value>
+  </data>
+  <data name="Ui.MusicIsland.ResetPosition" xml:space="preserve">
+    <value>پوزیشن ری سیٹ کریں</value>
+  </data>
+  <data name="Ui.MusicIsland.Content" xml:space="preserve">
+    <value>مواد</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtwork" xml:space="preserve">
+    <value>کور تصویر</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtist" xml:space="preserve">
+    <value>فنکار</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMeter" xml:space="preserve">
+    <value>ویو فارم</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeDisplay" xml:space="preserve">
+    <value>وقت کی نمائش</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeOff" xml:space="preserve">
+    <value>آف</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeElapsed" xml:space="preserve">
+    <value>گزرا ہوا</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeRemaining" xml:space="preserve">
+    <value>باقی</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeBoth" xml:space="preserve">
+    <value>گزرا ہوا اور باقی</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowProgress" xml:space="preserve">
+    <value>پیش رفت بار</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowSeekButtons" xml:space="preserve">
+    <value>آگے پیچھے کرنے کے بٹن</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowVolume" xml:space="preserve">
+    <value>والیوم کنٹرول</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMusicButton" xml:space="preserve">
+    <value>موسیقی کھولنے والا بٹن</value>
+  </data>
+  <data name="Ui.MusicIsland.Behaviour" xml:space="preserve">
+    <value>برتاؤ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowWhenPaused" xml:space="preserve">
+    <value>رکے ہونے پر دکھائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpand" xml:space="preserve">
+    <value>ہوور پر بڑا کریں</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpandDescription" xml:space="preserve">
+    <value>ہوور کرنے پر آئی لینڈ کو تھوڑا بڑا کرتا ہے۔ پلے بیک کنٹرول کھولنے کے لیے آئی لینڈ پر کلک کریں۔</value>
+  </data>
+  <data name="Ui.MusicIsland.CollapseDelay" xml:space="preserve">
+    <value>سمٹنے میں تاخیر</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowPin" xml:space="preserve">
+    <value>پن بٹن</value>
+  </data>
+  <data name="Ui.MusicIsland.ReturnOnTrackChange" xml:space="preserve">
+    <value>ٹریک بدلنے پر چھوٹی شکل میں واپس جائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.Commands" xml:space="preserve">
+    <value>کمانڈز</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekStep" xml:space="preserve">
+    <value>آگے پیچھے کرنے کا قدم</value>
+  </data>
+  <data name="Ui.MusicIsland.VolumeStep" xml:space="preserve">
+    <value>والیوم کا قدم</value>
+  </data>
+  <data name="Ui.MusicIsland.Feedback" xml:space="preserve">
+    <value>کمانڈ فیڈ بیک</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowFeedback" xml:space="preserve">
+    <value>کمانڈ فیڈ بیک دکھائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackDuration" xml:space="preserve">
+    <value>فیڈ بیک کا دورانیہ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolumeToggle" xml:space="preserve">
+    <value>والیوم اور خاموشی کا فیڈ بیک</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackTransport" xml:space="preserve">
+    <value>پلے بیک کا فیڈ بیک</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeek" xml:space="preserve">
+    <value>آگے پیچھے کرنے کا فیڈ بیک</value>
+  </data>
+  <data name="Ui.MusicIsland.OpenMusic" xml:space="preserve">
+    <value>موسیقی کھولیں</value>
+  </data>
+  <data name="Ui.MusicIsland.Pin" xml:space="preserve">
+    <value>پن کریں</value>
+  </data>
+  <data name="Ui.MusicIsland.Unpin" xml:space="preserve">
+    <value>ان پن کریں</value>
+  </data>
+  <data name="Ui.MusicIsland.Mute" xml:space="preserve">
+    <value>آواز بند کریں</value>
+  </data>
+  <data name="Ui.MusicIsland.Unmute" xml:space="preserve">
+    <value>آواز چالو کریں</value>
+  </data>
+  <data name="Ui.MusicIsland.Volume" xml:space="preserve">
+    <value>والیوم</value>
+  </data>
+  <data name="Ui.MusicIsland.Progress" xml:space="preserve">
+    <value>پلے بیک کی پیش رفت</value>
+  </data>
+  <data name="Ui.MusicIsland.Play" xml:space="preserve">
+    <value>چلائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.Pause" xml:space="preserve">
+    <value>روکیں</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekBack" xml:space="preserve">
+    <value>پیچھے جائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekForward" xml:space="preserve">
+    <value>آگے جائیں</value>
+  </data>
+  <data name="Ui.MusicIsland.Muted" xml:space="preserve">
+    <value>آواز بند ہے</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPlay" xml:space="preserve">
+    <value>چل رہا ہے</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPause" xml:space="preserve">
+    <value>رکا ہوا ہے</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPrevious" xml:space="preserve">
+    <value>پچھلا ٹریک</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPreviousPending" xml:space="preserve">
+    <value>پچھلے ٹریک پر جا رہا ہے</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNext" xml:space="preserve">
+    <value>اگلا ٹریک</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNextPending" xml:space="preserve">
+    <value>اگلے ٹریک پر جا رہا ہے</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekBack" xml:space="preserve">
+    <value>{0} سیکنڈ پیچھے گیا</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekForward" xml:space="preserve">
+    <value>{0} سیکنڈ آگے گیا</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackUnavailable" xml:space="preserve">
+    <value>یہ پلیئر ایسا نہیں کر سکتا</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackAtLimit" xml:space="preserve">
+    <value>والیوم اپنی حد پر ہے</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
+    <value>والیوم {0}%</value>
+  </data>
 </root>

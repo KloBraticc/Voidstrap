@@ -11101,4 +11101,235 @@ Aktivere RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Varsler fra Voidstrap er slått av. Slå dem på i Innstillinger for å få deltakelsesvarsler.</value>
   </data>
+  <data name="Ui.MusicIsland.Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleCapsule" xml:space="preserve">
+    <value>Kapsel</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleNotch" xml:space="preserve">
+    <value>Hakk</value>
+  </data>
+  <data name="Ui.MusicIsland.Horizontal" xml:space="preserve">
+    <value>Horisontal posisjon</value>
+  </data>
+  <data name="Ui.MusicIsland.Vertical" xml:space="preserve">
+    <value>Vertikal posisjon</value>
+  </data>
+  <data name="Ui.MusicIsland.EdgeSpacing" xml:space="preserve">
+    <value>Avstand til kanten</value>
+  </data>
+  <data name="Ui.MusicIsland.PercentFormat" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonSide" xml:space="preserve">
+    <value>Side for knappen Åpne musikk</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonRight" xml:space="preserve">
+    <value>Høyre</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonLeft" xml:space="preserve">
+    <value>Venstre</value>
+  </data>
+  <data name="Ui.MusicIsland.ShortcutsFeedback" xml:space="preserve">
+    <value>Snarveier og tilbakemelding</value>
+  </data>
+  <data name="Ui.MusicIsland.QuickToggle" xml:space="preserve">
+    <value>Hurtigbryter for musikkøy</value>
+  </data>
+  <data name="Ui.MusicIsland.Appearance" xml:space="preserve">
+    <value>Utseende</value>
+  </data>
+  <data name="Ui.MusicIsland.Border" xml:space="preserve">
+    <value>Kantlinje</value>
+  </data>
+  <data name="Ui.MusicIsland.Shadow" xml:space="preserve">
+    <value>Skygge</value>
+  </data>
+  <data name="Ui.MusicIsland.Scale" xml:space="preserve">
+    <value>Skala</value>
+  </data>
+  <data name="Ui.MusicIsland.Width" xml:space="preserve">
+    <value>Bredde</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerStyle" xml:space="preserve">
+    <value>Hjørnestil</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerPill" xml:space="preserve">
+    <value>Pille</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerRounded" xml:space="preserve">
+    <value>Avrundet</value>
+  </data>
+  <data name="Ui.MusicIsland.Opacity" xml:space="preserve">
+    <value>Overflatens opasitet</value>
+  </data>
+  <data name="Ui.MusicIsland.PositionGroup" xml:space="preserve">
+    <value>Posisjon</value>
+  </data>
+  <data name="Ui.MusicIsland.HorizontalOffset" xml:space="preserve">
+    <value>Horisontal forskyvning</value>
+  </data>
+  <data name="Ui.MusicIsland.VerticalOffset" xml:space="preserve">
+    <value>Vertikal forskyvning</value>
+  </data>
+  <data name="Ui.MusicIsland.ResetPosition" xml:space="preserve">
+    <value>Tilbakestill posisjon</value>
+  </data>
+  <data name="Ui.MusicIsland.Content" xml:space="preserve">
+    <value>Innhold</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtwork" xml:space="preserve">
+    <value>Omslag</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtist" xml:space="preserve">
+    <value>Artist</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMeter" xml:space="preserve">
+    <value>Bølgeform</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeDisplay" xml:space="preserve">
+    <value>Tidsvisning</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeOff" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeElapsed" xml:space="preserve">
+    <value>Forløpt</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeRemaining" xml:space="preserve">
+    <value>Gjenstående</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeBoth" xml:space="preserve">
+    <value>Forløpt og gjenstående</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowProgress" xml:space="preserve">
+    <value>Fremdriftslinje</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowSeekButtons" xml:space="preserve">
+    <value>Spoleknapper</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowVolume" xml:space="preserve">
+    <value>Volumkontroll</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMusicButton" xml:space="preserve">
+    <value>Knappen Åpne musikk</value>
+  </data>
+  <data name="Ui.MusicIsland.Behaviour" xml:space="preserve">
+    <value>Oppførsel</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowWhenPaused" xml:space="preserve">
+    <value>Vis når på pause</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpand" xml:space="preserve">
+    <value>Zoom når musen er over</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpandDescription" xml:space="preserve">
+    <value>Forstørrer øya litt mens musen er over den. Klikk på øya for å åpne avspillingskontrollene.</value>
+  </data>
+  <data name="Ui.MusicIsland.CollapseDelay" xml:space="preserve">
+    <value>Forsinkelse før skjuling</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowPin" xml:space="preserve">
+    <value>Festeknapp</value>
+  </data>
+  <data name="Ui.MusicIsland.ReturnOnTrackChange" xml:space="preserve">
+    <value>Gå tilbake til kompakt visning ved sporbytte</value>
+  </data>
+  <data name="Ui.MusicIsland.Commands" xml:space="preserve">
+    <value>Kommandoer</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekStep" xml:space="preserve">
+    <value>Spoletrinn</value>
+  </data>
+  <data name="Ui.MusicIsland.VolumeStep" xml:space="preserve">
+    <value>Volumtrinn</value>
+  </data>
+  <data name="Ui.MusicIsland.Feedback" xml:space="preserve">
+    <value>Kommandotilbakemelding</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowFeedback" xml:space="preserve">
+    <value>Vis kommandotilbakemelding</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackDuration" xml:space="preserve">
+    <value>Varighet på tilbakemelding</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolumeToggle" xml:space="preserve">
+    <value>Tilbakemelding for volum og demping</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackTransport" xml:space="preserve">
+    <value>Tilbakemelding for avspilling</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeek" xml:space="preserve">
+    <value>Tilbakemelding for spoling</value>
+  </data>
+  <data name="Ui.MusicIsland.OpenMusic" xml:space="preserve">
+    <value>Åpne musikk</value>
+  </data>
+  <data name="Ui.MusicIsland.Pin" xml:space="preserve">
+    <value>Fest</value>
+  </data>
+  <data name="Ui.MusicIsland.Unpin" xml:space="preserve">
+    <value>Løsne</value>
+  </data>
+  <data name="Ui.MusicIsland.Mute" xml:space="preserve">
+    <value>Slå av lyden</value>
+  </data>
+  <data name="Ui.MusicIsland.Unmute" xml:space="preserve">
+    <value>Slå på lyden</value>
+  </data>
+  <data name="Ui.MusicIsland.Volume" xml:space="preserve">
+    <value>Volum</value>
+  </data>
+  <data name="Ui.MusicIsland.Progress" xml:space="preserve">
+    <value>Avspillingsfremdrift</value>
+  </data>
+  <data name="Ui.MusicIsland.Play" xml:space="preserve">
+    <value>Spill av</value>
+  </data>
+  <data name="Ui.MusicIsland.Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekBack" xml:space="preserve">
+    <value>Spol tilbake</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekForward" xml:space="preserve">
+    <value>Spol fremover</value>
+  </data>
+  <data name="Ui.MusicIsland.Muted" xml:space="preserve">
+    <value>Lyd av</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPlay" xml:space="preserve">
+    <value>Spiller av</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPause" xml:space="preserve">
+    <value>På pause</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPrevious" xml:space="preserve">
+    <value>Forrige spor</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPreviousPending" xml:space="preserve">
+    <value>Går til forrige spor</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNext" xml:space="preserve">
+    <value>Neste spor</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNextPending" xml:space="preserve">
+    <value>Går til neste spor</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekBack" xml:space="preserve">
+    <value>Spolte {0} sekunder tilbake</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekForward" xml:space="preserve">
+    <value>Spolte {0} sekunder fremover</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackUnavailable" xml:space="preserve">
+    <value>Denne spilleren kan ikke gjøre det</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackAtLimit" xml:space="preserve">
+    <value>Volumet er på grensen</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
+    <value>Volum {0}%</value>
+  </data>
 </root>

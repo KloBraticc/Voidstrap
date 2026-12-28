@@ -11101,4 +11101,235 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap അറിയിപ്പുകൾ ഓഫാണ്. ചേരൽ അറിയിപ്പുകൾ ലഭിക്കാൻ അവ ക്രമീകരണങ്ങളിൽ ഓണാക്കുക.</value>
   </data>
+  <data name="Ui.MusicIsland.Style" xml:space="preserve">
+    <value>ശൈലി</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleCapsule" xml:space="preserve">
+    <value>ക്യാപ്സ്യൂൾ</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleNotch" xml:space="preserve">
+    <value>നോച്ച്</value>
+  </data>
+  <data name="Ui.MusicIsland.Horizontal" xml:space="preserve">
+    <value>തിരശ്ചീന സ്ഥാനം</value>
+  </data>
+  <data name="Ui.MusicIsland.Vertical" xml:space="preserve">
+    <value>ലംബ സ്ഥാനം</value>
+  </data>
+  <data name="Ui.MusicIsland.EdgeSpacing" xml:space="preserve">
+    <value>അരികിൽ നിന്നുള്ള അകലം</value>
+  </data>
+  <data name="Ui.MusicIsland.PercentFormat" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonSide" xml:space="preserve">
+    <value>സംഗീതം തുറക്കാനുള്ള ബട്ടണിന്റെ വശം</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonRight" xml:space="preserve">
+    <value>വലത്</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonLeft" xml:space="preserve">
+    <value>ഇടത്</value>
+  </data>
+  <data name="Ui.MusicIsland.ShortcutsFeedback" xml:space="preserve">
+    <value>കുറുക്കുവഴികളും ഫീഡ്ബാക്കും</value>
+  </data>
+  <data name="Ui.MusicIsland.QuickToggle" xml:space="preserve">
+    <value>മ്യൂസിക് ഐലൻഡ് ദ്രുത ടോഗിൾ</value>
+  </data>
+  <data name="Ui.MusicIsland.Appearance" xml:space="preserve">
+    <value>രൂപഭാവം</value>
+  </data>
+  <data name="Ui.MusicIsland.Border" xml:space="preserve">
+    <value>ബോർഡർ</value>
+  </data>
+  <data name="Ui.MusicIsland.Shadow" xml:space="preserve">
+    <value>നിഴൽ</value>
+  </data>
+  <data name="Ui.MusicIsland.Scale" xml:space="preserve">
+    <value>സ്കെയിൽ</value>
+  </data>
+  <data name="Ui.MusicIsland.Width" xml:space="preserve">
+    <value>വീതി</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerStyle" xml:space="preserve">
+    <value>കോണുകളുടെ ശൈലി</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerPill" xml:space="preserve">
+    <value>ഗുളിക</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerRounded" xml:space="preserve">
+    <value>വൃത്താകൃതി</value>
+  </data>
+  <data name="Ui.MusicIsland.Opacity" xml:space="preserve">
+    <value>പ്രതലത്തിന്റെ അതാര്യത</value>
+  </data>
+  <data name="Ui.MusicIsland.PositionGroup" xml:space="preserve">
+    <value>സ്ഥാനം</value>
+  </data>
+  <data name="Ui.MusicIsland.HorizontalOffset" xml:space="preserve">
+    <value>തിരശ്ചീന ഓഫ്സെറ്റ്</value>
+  </data>
+  <data name="Ui.MusicIsland.VerticalOffset" xml:space="preserve">
+    <value>ലംബ ഓഫ്സെറ്റ്</value>
+  </data>
+  <data name="Ui.MusicIsland.ResetPosition" xml:space="preserve">
+    <value>സ്ഥാനം പുനഃസജ്ജമാക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Content" xml:space="preserve">
+    <value>ഉള്ളടക്കം</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtwork" xml:space="preserve">
+    <value>കവർ ചിത്രം</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtist" xml:space="preserve">
+    <value>കലാകാരൻ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMeter" xml:space="preserve">
+    <value>തരംഗരൂപം</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeDisplay" xml:space="preserve">
+    <value>സമയ പ്രദർശനം</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeOff" xml:space="preserve">
+    <value>ഓഫ്</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeElapsed" xml:space="preserve">
+    <value>കഴിഞ്ഞത്</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeRemaining" xml:space="preserve">
+    <value>ബാക്കി</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeBoth" xml:space="preserve">
+    <value>കഴിഞ്ഞതും ബാക്കിയും</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowProgress" xml:space="preserve">
+    <value>പുരോഗതി ബാർ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowSeekButtons" xml:space="preserve">
+    <value>മുന്നോട്ടും പിന്നോട്ടും പോകാനുള്ള ബട്ടണുകൾ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowVolume" xml:space="preserve">
+    <value>വോളിയം നിയന്ത്രണം</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMusicButton" xml:space="preserve">
+    <value>സംഗീതം തുറക്കാനുള്ള ബട്ടൺ</value>
+  </data>
+  <data name="Ui.MusicIsland.Behaviour" xml:space="preserve">
+    <value>പെരുമാറ്റം</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowWhenPaused" xml:space="preserve">
+    <value>താൽക്കാലികമായി നിർത്തുമ്പോൾ കാണിക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpand" xml:space="preserve">
+    <value>ഹോവർ ചെയ്യുമ്പോൾ വലുതാക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpandDescription" xml:space="preserve">
+    <value>ഹോവർ ചെയ്യുമ്പോൾ ഐലൻഡ് ചെറുതായി വലുതാക്കുന്നു. പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ തുറക്കാൻ ഐലൻഡിൽ ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="Ui.MusicIsland.CollapseDelay" xml:space="preserve">
+    <value>ചുരുക്കാനുള്ള കാലതാമസം</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowPin" xml:space="preserve">
+    <value>പിൻ ബട്ടൺ</value>
+  </data>
+  <data name="Ui.MusicIsland.ReturnOnTrackChange" xml:space="preserve">
+    <value>ട്രാക്ക് മാറുമ്പോൾ ചെറിയ രൂപത്തിലേക്ക് മടങ്ങുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Commands" xml:space="preserve">
+    <value>കമാൻഡുകൾ</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekStep" xml:space="preserve">
+    <value>മുന്നോട്ടും പിന്നോട്ടും പോകുന്ന അളവ്</value>
+  </data>
+  <data name="Ui.MusicIsland.VolumeStep" xml:space="preserve">
+    <value>വോളിയം മാറുന്ന അളവ്</value>
+  </data>
+  <data name="Ui.MusicIsland.Feedback" xml:space="preserve">
+    <value>കമാൻഡ് ഫീഡ്ബാക്ക്</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowFeedback" xml:space="preserve">
+    <value>കമാൻഡ് ഫീഡ്ബാക്ക് കാണിക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackDuration" xml:space="preserve">
+    <value>ഫീഡ്ബാക്കിന്റെ ദൈർഘ്യം</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolumeToggle" xml:space="preserve">
+    <value>വോളിയം, നിശബ്ദമാക്കൽ ഫീഡ്ബാക്ക്</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackTransport" xml:space="preserve">
+    <value>പ്ലേബാക്ക് ഫീഡ്ബാക്ക്</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeek" xml:space="preserve">
+    <value>മുന്നോട്ടും പിന്നോട്ടും പോകുന്നതിന്റെ ഫീഡ്ബാക്ക്</value>
+  </data>
+  <data name="Ui.MusicIsland.OpenMusic" xml:space="preserve">
+    <value>സംഗീതം തുറക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Pin" xml:space="preserve">
+    <value>പിൻ ചെയ്യുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Unpin" xml:space="preserve">
+    <value>പിൻ നീക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Mute" xml:space="preserve">
+    <value>നിശബ്ദമാക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Unmute" xml:space="preserve">
+    <value>ശബ്ദം പുനഃസ്ഥാപിക്കുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Volume" xml:space="preserve">
+    <value>വോളിയം</value>
+  </data>
+  <data name="Ui.MusicIsland.Progress" xml:space="preserve">
+    <value>പ്ലേബാക്ക് പുരോഗതി</value>
+  </data>
+  <data name="Ui.MusicIsland.Play" xml:space="preserve">
+    <value>പ്ലേ ചെയ്യുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Pause" xml:space="preserve">
+    <value>താൽക്കാലികമായി നിർത്തുക</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekBack" xml:space="preserve">
+    <value>പിന്നോട്ട് പോകുക</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekForward" xml:space="preserve">
+    <value>മുന്നോട്ട് പോകുക</value>
+  </data>
+  <data name="Ui.MusicIsland.Muted" xml:space="preserve">
+    <value>നിശബ്ദമാക്കി</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPlay" xml:space="preserve">
+    <value>പ്ലേ ചെയ്യുന്നു</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPause" xml:space="preserve">
+    <value>താൽക്കാലികമായി നിർത്തി</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPrevious" xml:space="preserve">
+    <value>മുമ്പത്തെ ട്രാക്ക്</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPreviousPending" xml:space="preserve">
+    <value>മുമ്പത്തെ ട്രാക്കിലേക്ക് പോകുന്നു</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNext" xml:space="preserve">
+    <value>അടുത്ത ട്രാക്ക്</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNextPending" xml:space="preserve">
+    <value>അടുത്ത ട്രാക്കിലേക്ക് പോകുന്നു</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekBack" xml:space="preserve">
+    <value>{0} സെക്കൻഡ് പിന്നോട്ട് പോയി</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekForward" xml:space="preserve">
+    <value>{0} സെക്കൻഡ് മുന്നോട്ട് പോയി</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackUnavailable" xml:space="preserve">
+    <value>ഈ പ്ലെയറിന് അത് ചെയ്യാൻ കഴിയില്ല</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackAtLimit" xml:space="preserve">
+    <value>വോളിയം അതിന്റെ പരിധിയിലാണ്</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
+    <value>വോളിയം {0}%</value>
+  </data>
 </root>
