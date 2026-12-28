@@ -11388,4 +11388,16 @@ RiShade açylsynmy?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ses {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Her çarçuwany görmeziňizden öň syçanjygyňyzyň iň soňky hereketine görä öwürýär, şonuň üçin kamera has çalt jogap berýär. NVIDIA Reflex 2-ni ähli grafika kartalary üçin täzeden döredýär. Biraz boş grafika kuwwaty gerek, şonuň üçin çarçuwa tizliginiň çägini belläň. Çarçuwa döretmegi öçürýär.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kameranyň gijikmesini görkeziň</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Kameranyň syçanjygyňyzyň yzyna düşmegi üçin näçe wagt gerekdigini Frame Warp bolmazdan we onuň bilen görkezýär.</value>
+  </data>
 </root>

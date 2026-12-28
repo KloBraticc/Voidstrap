@@ -11388,4 +11388,16 @@ RiShade فعال کریں؟</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>والیوم {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>آپ کے دیکھنے سے ذرا پہلے ہر فریم کو آپ کے ماؤس کی تازہ ترین حرکت کے مطابق گھماتا ہے، اس لیے کیمرہ تیزی سے ردعمل دیتا ہے۔ ہر گرافکس کارڈ کے لیے NVIDIA Reflex 2 کو دوبارہ بناتا ہے۔ اسے تھوڑی خالی گرافکس طاقت چاہیے، اس لیے فریم ریٹ کی حد مقرر کریں۔ فریم جنریشن بند کر دیتا ہے۔</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>کیمرے کی تاخیر دکھائیں</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>دکھاتا ہے کہ کیمرے کو آپ کے ماؤس کی پیروی میں کتنا وقت لگتا ہے، Frame Warp کے بغیر اور اس کے ساتھ۔</value>
+  </data>
 </root>

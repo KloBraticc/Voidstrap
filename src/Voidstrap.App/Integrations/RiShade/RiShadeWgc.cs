@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Voidstrap.Integrations.AntiAliasing;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 using Vortice.Mathematics;
@@ -40,8 +41,12 @@ namespace Voidstrap.Integrations.RiShade
         private int _disposed;
         private long _lastCaptured;
         private long _sizeMismatchSince;
+        private IntPtr _held;
+        private IntPtr _read;
 
         public bool IsClosed => _closed;
+
+        public bool HoldsFrame => _held != IntPtr.Zero;
 
         public WaitHandle FrameReady => _frameReady;
 
@@ -157,12 +162,23 @@ namespace Voidstrap.Integrations.RiShade
             ID3D11Texture2D? destination,
             int width,
             int height,
+            in AntiAliasingInterop.RECT margins,
             out double capturedMs
         )
+        {
+            if (!TryHoldFrame(out capturedMs))
+                return false;
+            bool copied = destination == null || ReadFrame(context, destination, width, height, margins);
+            ReleaseFrames();
+            return copied;
+        }
+
+        public bool TryHoldFrame(out double capturedMs)
         {
             capturedMs = 0;
             while (!_closed && TakeFrame() is IntPtr frame && frame != IntPtr.Zero)
             {
+                IntPtr unwanted = frame;
                 try
                 {
                     long captured;
@@ -178,17 +194,36 @@ namespace Voidstrap.Integrations.RiShade
                         ResizePool(size);
                         return false;
                     }
-                    if (destination != null && !CopySurface(frame, context, destination, width, height))
-                        return false;
+                    (unwanted, _held) = (_held, frame);
                     capturedMs = captured / 10000.0;
                     return true;
                 }
                 finally
                 {
-                    CloseFrame(frame);
+                    CloseFrame(unwanted);
                 }
             }
             return false;
+        }
+
+        public bool ReadFrame(ID3D11DeviceContext context, ID3D11Texture2D destination, int width, int height, in AntiAliasingInterop.RECT margins)
+        {
+            FinishReading();
+            (_read, _held) = (_held, IntPtr.Zero);
+            return CopySurface(_read, context, destination, width, height, margins);
+        }
+
+        public void FinishReading()
+        {
+            CloseFrame(_read);
+            _read = IntPtr.Zero;
+        }
+
+        private void ReleaseFrames()
+        {
+            FinishReading();
+            CloseFrame(_held);
+            _held = IntPtr.Zero;
         }
 
         private IntPtr TakeFrame()
@@ -201,6 +236,8 @@ namespace Voidstrap.Integrations.RiShade
 
         private static void CloseFrame(IntPtr frame)
         {
+            if (frame == IntPtr.Zero)
+                return;
             if (Marshal.QueryInterface(frame, in ClosableIid, out IntPtr closable) >= 0)
             {
                 ((delegate* unmanaged[Stdcall]<IntPtr, int>)(*(IntPtr**)closable)[6])(closable);
@@ -222,9 +259,18 @@ namespace Voidstrap.Integrations.RiShade
                 );
         }
 
-        private bool CopySurface(IntPtr frame, ID3D11DeviceContext context, ID3D11Texture2D destination, int width, int height)
+        private bool CopySurface(
+            IntPtr frame,
+            ID3D11DeviceContext context,
+            ID3D11Texture2D destination,
+            int width,
+            int height,
+            in AntiAliasingInterop.RECT margins
+        )
         {
-            bool mismatched = Math.Abs(_width - width) > 2 || Math.Abs(_height - height) > 2;
+            bool mismatched =
+                Math.Abs(_width - margins.Left - width - margins.Right) > 2
+                || Math.Abs(_height - margins.Top - height - margins.Bottom) > 2;
             long now = Environment.TickCount64;
             if (!mismatched)
                 _sizeMismatchSince = 0;
@@ -238,7 +284,8 @@ namespace Voidstrap.Integrations.RiShade
             try
             {
                 using var texture = new ID3D11Texture2D(QueryAndCall(surface, DxgiInterfaceAccessIid, null, Texture2DIid));
-                var box = new Box(0, 0, 0, Math.Min(width, _width), Math.Min(height, _height), 1);
+                int right = Math.Min(margins.Left + width, _width), bottom = Math.Min(margins.Top + height, _height);
+                var box = new Box(margins.Left, margins.Top, 0, right, bottom, 1);
                 context.CopySubresourceRegion(destination, 0, 0, 0, 0, texture, 0, box);
             }
             finally
@@ -272,6 +319,7 @@ namespace Voidstrap.Integrations.RiShade
             if (Interlocked.Exchange(ref _disposed, 1) != 0)
                 return;
             _closed = true;
+            ReleaseFrames();
             if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
             {
                 try

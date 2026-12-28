@@ -11389,4 +11389,16 @@ Omogočim RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Glasnost {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Zasuka vsako sličico po vašem zadnjem premiku miške, tik preden jo vidite, zato se kamera odziva hitreje. Poustvari NVIDIA Reflex 2 za vsako grafično kartico. Potrebuje nekaj proste grafične moči, zato nastavite omejitev hitrosti sličic. Izklopi ustvarjanje sličic.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Prikaži zakasnitev kamere</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Prikaže, koliko časa kamera potrebuje, da sledi vaši miški, brez Frame Warp in z njim.</value>
+  </data>
 </root>

@@ -11384,4 +11384,16 @@ Washa RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Sauti {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Hugeuza kila fremu kufuata mwendo wa mwisho wa kipanya chako kabla tu hujaiona, hivyo kamera hujibu haraka zaidi. Huunda upya NVIDIA Reflex 2 kwa kila kadi ya michoro. Inahitaji nguvu kidogo ya michoro iliyo huru, kwa hivyo weka kikomo cha kiwango cha fremu. Huzima uundaji wa fremu.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Onyesha ucheleweshaji wa kamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Huonyesha muda ambao kamera huchukua kufuata kipanya chako, bila Frame Warp na ikiwa nayo.</value>
+  </data>
 </root>

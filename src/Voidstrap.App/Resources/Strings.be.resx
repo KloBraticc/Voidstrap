@@ -11388,4 +11388,16 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Гучнасць {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Паварочвае кожны кадр паводле апошняга руху вашай мышы непасрэдна перад паказам, таму камера рэагуе хутчэй. Узнаўляе NVIDIA Reflex 2 для любой графічнай карты. Патрабуе крыху свабоднай магутнасці графікі, таму задайце ліміт частаты кадраў. Выключае генерацыю кадраў.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Паказаць затрымку камеры</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Паказвае, наколькі камера адстае ад вашай мышы, без Frame Warp і з ім.</value>
+  </data>
 </root>

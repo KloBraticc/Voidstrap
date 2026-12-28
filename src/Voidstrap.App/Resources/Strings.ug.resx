@@ -11388,4 +11388,16 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ئاۋاز مىقدارى {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ھەر بىر كادىرنى سىز كۆرۈشتىن سەل بۇرۇن چاشقىنەكنىڭ ئەڭ يېڭى ھەرىكىتى بويىچە بۇرايدۇ، شۇڭا كامېرا تېخىمۇ تېز ئىنكاس قايتۇرىدۇ. NVIDIA Reflex 2 نى بارلىق گرافىك كارتىلىرى ئۈچۈن قايتىدىن ياسايدۇ. ئازراق بوش گرافىك كۈچى كېرەك، شۇڭا رامكا نىسبىتى چېكىنى بەلگىلەڭ. كادىر ھاسىللاشنى تاقايدۇ.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>كامېرا كېچىكىشىنى كۆرسەت</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>كامېرانىڭ چاشقىنىكىڭىزگە ئەگىشىشىگە قانچىلىك ۋاقىت كېتىدىغانلىقىنى Frame Warp بولمىغاندا ۋە بولغاندا كۆرسىتىدۇ.</value>
+  </data>
 </root>

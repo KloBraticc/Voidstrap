@@ -11384,4 +11384,16 @@ Bulela RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Bolumo {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>E sotha foreimi e 'ngoe le e 'ngoe ho latela motsamao oa morao-rao oa toeba ea hau pele u e bona, kahoo k'hamera e arabela ka potlako. E aha NVIDIA Reflex 2 bocha bakeng sa karete e 'ngoe le e 'ngoe ea litšoantšo. E hloka matla a manyenyane a litšoantšo a lokolohileng, kahoo beha moeli oa sekhahla sa foreimi. E tima tlhahiso ea liforeimi.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Bontša tieho ea k'hamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>E bontša hore na k'hamera e nka nako e kae ho latela toeba ea hau, ntle le Frame Warp le ka eona.</value>
+  </data>
 </root>

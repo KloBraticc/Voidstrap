@@ -11695,4 +11695,16 @@ RiShade inschakelen?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Draait elk frame naar je laatste muisbeweging, vlak voordat je het ziet, zodat de camera sneller reageert. Bouwt NVIDIA Reflex 2 na voor elke videokaart. Heeft wat vrije grafische kracht nodig, dus stel een framesnelheidlimiet in. Schakelt framegeneratie uit.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Cameravertraging tonen</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Toont hoelang de camera erover doet om je muis te volgen, zonder en met Frame Warp.</value>
+  </data>
 </root>

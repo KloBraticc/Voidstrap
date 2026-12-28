@@ -11389,4 +11389,16 @@ Cumasaigh RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Airde fuaime {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Casann sé gach fráma de réir ghluaiseacht dheireanach do luiche díreach sula bhfeiceann tú é, agus mar sin freagraíonn an ceamara níos tapúla. Athchruthaíonn sé NVIDIA Reflex 2 do gach cárta grafaicí. Teastaíonn beagán cumhachta grafaicí saor uaidh, mar sin socraigh teorainn ráta fráma. Múchann sé giniúint frámaí.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Taispeáin moill an cheamara</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Taispeánann sé cé chomh fada a thógann sé ar an gceamara do luch a leanúint, gan Frame Warp agus leis.</value>
+  </data>
 </root>

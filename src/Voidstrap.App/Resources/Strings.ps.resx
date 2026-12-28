@@ -11389,4 +11389,16 @@ RiShade فعال شي؟</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>د غږ کچه {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>هر چوکاټ ستاسو د موږک د وروستي حرکت سره سم د لیدلو څخه لږ دمخه څرخوي، نو کیمره ګړندۍ غبرګون ښیي. د هر ګرافیک کارت لپاره NVIDIA Reflex 2 بیا جوړوي. لږ خالي ګرافیکي ځواک ته اړتیا لري، نو د چوکاټ نرخ حد وټاکئ. د چوکاټ تولید بندوي.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>د کیمرې ځنډ وښایاست</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ښیي چې کیمره ستاسو د موږک تعقیبولو لپاره څومره وخت نیسي، د Frame Warp پرته او ورسره.</value>
+  </data>
 </root>

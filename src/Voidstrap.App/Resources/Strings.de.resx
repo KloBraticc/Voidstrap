@@ -11693,4 +11693,16 @@ RiShade aktivieren?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lautstärke {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Dreht jedes Bild nach deiner neuesten Mausbewegung, kurz bevor du es siehst, damit die Kamera schneller reagiert. Bildet NVIDIA Reflex 2 für jede Grafikkarte nach. Braucht etwas freie Grafikleistung, stelle deshalb eine Begrenzung der Bildrate ein. Schaltet die Bildgenerierung aus.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kameraverzögerung anzeigen</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Zeigt, wie lange die Kamera braucht, um deiner Maus zu folgen, ohne und mit Frame Warp.</value>
+  </data>
 </root>

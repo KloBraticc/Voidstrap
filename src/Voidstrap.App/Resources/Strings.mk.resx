@@ -11389,4 +11389,16 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Јачина на звук {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Ја врти секоја рамка според вашето последно движење на глувчето непосредно пред да ја видите, па камерата реагира побрзо. Го пресоздава NVIDIA Reflex 2 за секоја графичка картичка. Потребна е малку слободна графичка моќ, затоа поставете ограничување на стапката на рамки. Го исклучува генерирањето рамки.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Прикажи го доцнењето на камерата</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Прикажува колку време ѝ треба на камерата да го следи вашето глувче, без и со Frame Warp.</value>
+  </data>
 </root>

@@ -11694,4 +11694,16 @@ Zapnout RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hlasitost {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Natočí každý snímek podle vašeho posledního pohybu myši těsně předtím, než ho uvidíte, takže kamera reaguje rychleji. Napodobuje NVIDIA Reflex 2 pro každou grafickou kartu. Potřebuje trochu volného grafického výkonu, proto nastavte limit snímkové frekvence. Vypne generování snímků.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Zobrazit zpoždění kamery</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Zobrazuje, jak dlouho kamera potřebuje, aby následovala vaši myš, bez Frame Warp a s ním.</value>
+  </data>
 </root>

@@ -11389,4 +11389,16 @@ RiShade चालू करें?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>वॉल्यूम {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>आपके देखने से ठीक पहले हर फ़्रेम को आपके माउस की नवीनतम हलचल के अनुसार घुमाता है, जिससे कैमरा तेज़ी से प्रतिक्रिया देता है। हर ग्राफ़िक्स कार्ड के लिए NVIDIA Reflex 2 को फिर से बनाता है। इसे थोड़ी खाली ग्राफ़िक्स क्षमता चाहिए, इसलिए फ़्रेम दर सीमा सेट करें। फ़्रेम जनरेशन बंद कर देता है।</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>कैमरे का विलंब दिखाएं</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>दिखाता है कि Frame Warp के बिना और उसके साथ कैमरे को आपके माउस का अनुसरण करने में कितना समय लगता है।</value>
+  </data>
 </root>

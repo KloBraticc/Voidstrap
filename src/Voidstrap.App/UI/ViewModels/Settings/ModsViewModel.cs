@@ -1187,6 +1187,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetEnabled(value);
             OnPropertyChanged(nameof(FrameGenEnabled));
+            OnPropertyChanged(nameof(FrameWarpEnabled));
         }
     }
 
@@ -1198,6 +1199,28 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             App.Settings.Prop.FrameGenOverlayShow = value;
             App.Settings.SaveDeferred();
             OnPropertyChanged(nameof(FrameGenOverlayShow));
+        }
+    }
+
+    public bool FrameWarpEnabled
+    {
+        get { return Voidstrap.Integrations.FrameWarp.FrameWarpSettings.Enabled; }
+        set
+        {
+            Voidstrap.Integrations.FrameWarp.FrameWarpManager.SetEnabled(value);
+            OnPropertyChanged(nameof(FrameWarpEnabled));
+            OnPropertyChanged(nameof(FrameGenEnabled));
+        }
+    }
+
+    public bool FrameWarpOverlayShow
+    {
+        get { return App.Settings.Prop.FrameWarpOverlayShow; }
+        set
+        {
+            App.Settings.Prop.FrameWarpOverlayShow = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(FrameWarpOverlayShow));
         }
     }
 

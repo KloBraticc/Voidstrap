@@ -1019,6 +1019,14 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_DisplaysHowManyFramesAreBeing => ResourceManager.GetString("Ui.Mods.DisplaysHowManyFramesAreBeing", resourceCulture);
 
+        public static string Ui_Mods_FrameWarp => ResourceManager.GetString("Ui.Mods.FrameWarp", resourceCulture);
+
+        public static string Ui_Mods_FrameWarpDescription => ResourceManager.GetString("Ui.Mods.FrameWarpDescription", resourceCulture);
+
+        public static string Ui_Mods_ShowCameraLatency => ResourceManager.GetString("Ui.Mods.ShowCameraLatency", resourceCulture);
+
+        public static string Ui_Mods_ShowCameraLatencyDescription => ResourceManager.GetString("Ui.Mods.ShowCameraLatencyDescription", resourceCulture);
+
         public static string Ui_Mods_ColorBlindness => ResourceManager.GetString("Ui.Mods.ColorBlindness", resourceCulture);
 
         public static string Ui_Mods_RecolorsTheScreenSoColorsAre => ResourceManager.GetString("Ui.Mods.RecolorsTheScreenSoColorsAre", resourceCulture);

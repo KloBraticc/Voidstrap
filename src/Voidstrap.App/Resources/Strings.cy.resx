@@ -11388,4 +11388,16 @@ Galluogi RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lefel sain {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Yn troi pob ffrâm yn ôl symudiad diweddaraf eich llygoden ychydig cyn i chi ei gweld, felly mae'r camera yn ymateb yn gyflymach. Yn ail-greu NVIDIA Reflex 2 ar gyfer pob cerdyn graffeg. Mae angen ychydig o bŵer graffeg rhydd, felly gosodwch derfyn cyfradd ffrâm. Yn diffodd cynhyrchu fframiau.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Dangos oedi'r camera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Yn dangos faint o amser mae'r camera yn ei gymryd i ddilyn eich llygoden, heb Frame Warp a gydag ef.</value>
+  </data>
 </root>

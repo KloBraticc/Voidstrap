@@ -11695,4 +11695,16 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Громкость {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Поворачивает каждый кадр по последнему движению Вашей мыши прямо перед показом, поэтому камера реагирует быстрее. Воссоздаёт NVIDIA Reflex 2 для любой видеокарты. Нужен небольшой запас мощности видеокарты, поэтому задайте ограничение частоты кадров. Отключает генерацию кадров.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Показывать задержку камеры</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Показывает, с какой задержкой камера следует за Вашей мышью без Frame Warp и с ним.</value>
+  </data>
 </root>

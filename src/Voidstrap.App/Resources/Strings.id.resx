@@ -11695,4 +11695,16 @@ Aktifkan RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Memutar setiap frame mengikuti gerakan mouse terbaru Anda tepat sebelum Anda melihatnya, sehingga kamera merespons lebih cepat. Membuat ulang NVIDIA Reflex 2 untuk semua kartu grafis. Butuh sedikit tenaga grafis yang bebas, jadi atur batas kecepatan bingkai. Mematikan pembuatan frame.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Tampilkan latensi kamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Menampilkan berapa lama kamera mengikuti mouse Anda, tanpa dan dengan Frame Warp.</value>
+  </data>
 </root>

@@ -11695,4 +11695,16 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hangerő {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Minden képkockát a legutóbbi egérmozdulatodhoz fordít, közvetlenül mielőtt meglátnád, így a kamera gyorsabban reagál. Az NVIDIA Reflex 2 újraalkotása minden videokártyához. Kell hozzá egy kis szabad grafikus teljesítmény, ezért állíts be képkockasebesség-korlátot. Kikapcsolja a képkockagenerálást.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kamera késleltetésének megjelenítése</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Megmutatja, mennyi idő alatt követi a kamera az egeredet Frame Warp nélkül és vele.</value>
+  </data>
 </root>

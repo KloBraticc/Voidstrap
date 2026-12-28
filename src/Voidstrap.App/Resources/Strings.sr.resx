@@ -11391,4 +11391,16 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Јачина звука {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Окреће сваки оквир према вашем последњем покрету миша непосредно пре него што га видите, па камера брже реагује. Поново ствара NVIDIA Reflex 2 за сваку графичку картицу. Потребно је мало слободне графичке снаге, зато поставите ограничење брзине кадрова. Искључује генерисање оквира.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Прикажи кашњење камере</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Приказује колико камери треба да испрати ваш миш, без Frame Warp и са њим.</value>
+  </data>
 </root>

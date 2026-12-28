@@ -11384,4 +11384,16 @@ Apeere:
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ìwọ̀n ohùn {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Yi fireemu kọọkan pada gẹgẹ bi agbeka asin rẹ to kẹhin ki o to ri i, nitorina kamẹra n dahun yiyara. Tun NVIDIA Reflex 2 kọ fun gbogbo kaadi eya aworan. O nilo agbara eya aworan diẹ to ṣofo, nitorina ṣeto idiwọn fireemu. O n pa iran fireemu.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Ṣe afihan idaduro kamẹra</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ṣe afihan bi o ṣe pẹ to ki kamẹra to tẹle asin rẹ, laisi Frame Warp ati pẹlu rẹ.</value>
+  </data>
 </root>

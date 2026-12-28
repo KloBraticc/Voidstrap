@@ -1,3 +1,4 @@
+using Voidstrap.Integrations.FrameWarp;
 using Voidstrap.Integrations.MotionBlur;
 using Voidstrap.Integrations.Overlays;
 
@@ -15,6 +16,8 @@ namespace Voidstrap.Integrations.FrameGeneration
         {
             const string LOG_IDENT = "FrameGenManager::SetEnabled";
             App.Settings.Prop.FrameGenModeIndex = enabled ? 1 : 0;
+            if (enabled)
+                App.Settings.Prop.FrameWarpEnabled = false;
             App.Settings.SaveDeferred();
             App.Logger.WriteLine(LOG_IDENT, enabled ? "Frame Generation turned on" : "Frame Generation turned off");
             OverlayHub.Refresh();
@@ -32,6 +35,8 @@ namespace Voidstrap.Integrations.FrameGeneration
                     App.Logger.WriteLine(LOG_IDENT, "Game transition started, game effects wait until the server is ready");
                 if (Voidstrap.Utility.Platform.IsWindows && (FrameGenSettings.Enabled || MotionBlurSettings.StrengthIndex > 0))
                     MotionPreparation.Start();
+                if (FrameWarpSettings.Enabled)
+                    WarpPreparation.Start();
                 OverlayHub.OnGameTransitionStarted();
                 _transitionTimeout = new CancellationTokenSource();
                 _ = ExpireTransitionAsync(++_transitionGeneration, _transitionTimeout.Token);

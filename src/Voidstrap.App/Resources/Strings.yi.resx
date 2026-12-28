@@ -11388,4 +11388,16 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>קלאַנג שטאַרקייט {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>דרייט יעדן ראַם לויט דיין לעצטער מויז באַוועגונג פּונקט איידער דו זעסט אים, אַזוי די קאַמעראַ רעאַגירט שנעלער. בויט איבער NVIDIA Reflex 2 פֿאַר יעדער גראַפיקס קאָרט. עס דאַרף אַ ביסל פֿרייע גראַפישע קראַפט, שטעל דערפֿאַר אַ שיעור פֿאַר דער ראַם קורס. שאַלט אויס ראַם דזשענעריישאַן.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ווייַז די פאַרהאַלטונג פון דער קאַמעראַ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ווייזט ווי לאַנג די קאַמעראַ נעמט צו נאָכפֿאָלגן דיין מויז, אָן און מיט Frame Warp.</value>
+  </data>
 </root>

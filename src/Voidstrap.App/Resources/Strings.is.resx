@@ -11389,4 +11389,16 @@ Virkja RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hljóðstyrkur {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Snýr hverjum ramma eftir nýjustu músarhreyfingu þinni rétt áður en þú sérð hann, svo myndavélin bregst hraðar við. Endurgerir NVIDIA Reflex 2 fyrir öll skjákort. Þarf smá laust skjákortsafl, stilltu því takmörk rammahraða. Slekkur á rammamyndun.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Sýna töf myndavélar</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Sýnir hversu lengi myndavélin er að fylgja músinni þinni, án og með Frame Warp.</value>
+  </data>
 </root>

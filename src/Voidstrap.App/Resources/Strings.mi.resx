@@ -11388,4 +11388,16 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Rōrahi {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Ka huri i ia anga ki tō nekehanga kiore hou i mua tonu i tō kitenga, kia tere ake te urupare a te kāmera. He hanganga hou o NVIDIA Reflex 2 mō ngā kāri whakairoiro katoa. Me whai mana whakairoiro wātea iti, nō reira tautuhia he tepe reiti anga. Ka whakaweto i te whakatupu anga.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Whakaatuhia te tōmuri o te kāmera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ka whakaatu i te roa o te kāmera ki te whai i tō kiore, me te kore me te whai i a Frame Warp.</value>
+  </data>
 </root>

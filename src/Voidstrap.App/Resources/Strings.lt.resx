@@ -11695,4 +11695,16 @@ Pavyzdys:
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Garsumas {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Pasuka kiekvieną kadrą pagal naujausią jūsų pelės judesį prieš pat jums jį pamatant, todėl kamera reaguoja greičiau. Atkuria NVIDIA Reflex 2 kiekvienai vaizdo plokštei. Reikia šiek tiek laisvos vaizdo plokštės galios, todėl nustatykite kadrų dažnio ribą. Išjungia kadrų generavimą.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Rodyti kameros delsą</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Rodo, per kiek laiko kamera paseka jūsų pelę, be Frame Warp ir su juo.</value>
+  </data>
 </root>

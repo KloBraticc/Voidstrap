@@ -11383,4 +11383,16 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hamafin'ny feo {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Mamadika ny frame tsirairay araka ny fihetsiky ny totozinao farany alohan'ny hahitanao azy, ka mamaly haingana kokoa ny fakan-tsary. Mamerina manamboatra ny NVIDIA Reflex 2 ho an'ny karatra sary rehetra. Mila hery sary malalaka kely, koa mametraha fetra ho an'ny tahan'ny frame. Mamono ny famoronana frame.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Asehoy ny fahataran'ny fakan-tsary</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Mampiseho ny fotoana ilain'ny fakan-tsary hanarahana ny totozinao, tsy misy sy misy Frame Warp.</value>
+  </data>
 </root>

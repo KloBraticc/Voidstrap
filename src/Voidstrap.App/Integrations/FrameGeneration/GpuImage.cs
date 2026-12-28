@@ -5,13 +5,11 @@ namespace Voidstrap.Integrations.FrameGeneration
 {
     internal sealed class GpuImage : IDisposable
     {
-        private readonly ID3D11Texture2D _texture;
-
         public GpuImage(ID3D11Device device, int width, int height, Format format)
         {
             Width = width;
             Height = height;
-            _texture = device.CreateTexture2D(
+            Texture = device.CreateTexture2D(
                 new Texture2DDescription
                 {
                     Width = (uint)width,
@@ -24,13 +22,15 @@ namespace Voidstrap.Integrations.FrameGeneration
                     BindFlags = BindFlags.ShaderResource | BindFlags.UnorderedAccess,
                 }
             );
-            Read = device.CreateShaderResourceView(_texture);
-            Write = device.CreateUnorderedAccessView(_texture);
+            Read = device.CreateShaderResourceView(Texture);
+            Write = device.CreateUnorderedAccessView(Texture);
         }
 
         public int Width { get; }
 
         public int Height { get; }
+
+        public ID3D11Texture2D Texture { get; }
 
         public ID3D11ShaderResourceView Read { get; }
 
@@ -40,7 +40,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         {
             Write.Dispose();
             Read.Dispose();
-            _texture.Dispose();
+            Texture.Dispose();
         }
     }
 }

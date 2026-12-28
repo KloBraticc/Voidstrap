@@ -161,6 +161,13 @@ namespace Voidstrap.Integrations.AntiAliasing
         [return: MarshalAs(UnmanagedType.Bool)]
         public static partial bool GetWindowRect(IntPtr hWnd, out RECT rect);
 
+        [LibraryImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static partial bool GetClientRect(IntPtr hWnd, out RECT rect);
+
+        [LibraryImport("user32.dll")]
+        public static partial int MapWindowPoints(IntPtr from, IntPtr to, ref RECT points, uint count);
+
         public const int DWMWA_EXTENDED_FRAME_BOUNDS = 9;
 
         [LibraryImport("dwmapi.dll")]

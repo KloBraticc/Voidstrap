@@ -11694,4 +11694,16 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Äänenvoimakkuus {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Kääntää jokaisen ruudun viimeisimmän hiiren liikkeesi mukaan juuri ennen kuin näet sen, joten kamera reagoi nopeammin. Toteuttaa NVIDIA Reflex 2:n uudelleen kaikille näytönohjaimille. Tarvitsee hieman vapaata grafiikkatehoa, joten aseta kuvanopeusrajoitus. Poistaa kuvien luonnin käytöstä.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Näytä kameran viive</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Näyttää, kuinka kauan kameralla kestää seurata hiirtäsi ilman Frame Warpia ja sen kanssa.</value>
+  </data>
 </root>

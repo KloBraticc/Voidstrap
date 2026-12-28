@@ -11389,4 +11389,16 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>កម្រិតសំឡេង {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>បង្វិលស៊ុមនីមួយៗតាមចលនាកណ្ដុរចុងក្រោយរបស់អ្នក មុនពេលអ្នកឃើញវាបន្តិច ដូច្នេះកាមេរ៉ាឆ្លើយតបលឿនជាងមុន។ បង្កើត NVIDIA Reflex 2 ឡើងវិញសម្រាប់កាតក្រាហ្វិកទាំងអស់។ ត្រូវការថាមពលក្រាហ្វិកទំនេរបន្តិច ដូច្នេះសូមកំណត់ដែនកំណត់អត្រាស៊ុម។ បិទការបង្កើតស៊ុម។</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>បង្ហាញភាពយឺតយ៉ាវរបស់កាមេរ៉ា</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>បង្ហាញថាតើកាមេរ៉ាត្រូវការពេលប៉ុន្មានដើម្បីតាមកណ្ដុររបស់អ្នក ដោយគ្មាន និងមាន Frame Warp។</value>
+  </data>
 </root>

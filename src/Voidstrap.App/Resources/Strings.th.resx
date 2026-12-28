@@ -11694,4 +11694,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ระดับเสียง {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>หมุนแต่ละเฟรมตามการเคลื่อนไหวล่าสุดของเมาส์ก่อนที่คุณจะเห็น กล้องจึงตอบสนองเร็วขึ้น สร้าง NVIDIA Reflex 2 ขึ้นใหม่สำหรับการ์ดจอทุกรุ่น ต้องมีกำลังกราฟิกเหลือเล็กน้อย จึงควรตั้งขีดจำกัดอัตราเฟรม และจะปิดการสร้างเฟรม</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>แสดงความหน่วงของกล้อง</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>แสดงเวลาที่กล้องใช้ในการตามเมาส์ของคุณ ทั้งแบบไม่มีและมี Frame Warp</value>
+  </data>
 </root>

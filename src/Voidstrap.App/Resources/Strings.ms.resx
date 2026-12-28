@@ -11695,4 +11695,16 @@ Dayakan RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Kelantangan {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Memutar setiap bingkai mengikut pergerakan tetikus terkini anda sejurus sebelum anda melihatnya, jadi kamera bertindak balas lebih pantas. Membina semula NVIDIA Reflex 2 untuk semua kad grafik. Memerlukan sedikit kuasa grafik yang lapang, jadi tetapkan had kadar bingkai. Mematikan penjanaan bingkai.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Paparkan latensi kamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Memaparkan berapa lama kamera mengambil masa untuk mengikut tetikus anda, tanpa dan dengan Frame Warp.</value>
+  </data>
 </root>

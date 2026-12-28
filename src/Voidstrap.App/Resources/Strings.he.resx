@@ -11383,4 +11383,16 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>עוצמת קול {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>מסובב כל פריים לפי תנועת העכבר האחרונה שלך רגע לפני שהוא מוצג, כך שהמצלמה מגיבה מהר יותר. בונה מחדש את NVIDIA Reflex 2 לכל כרטיס מסך. דורש מעט כוח גרפי פנוי, לכן כדאי להגדיר מגבלת קצב פריימים. מכבה את יצירת הפריימים.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>הצג את השהיית המצלמה</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>מציג כמה זמן לוקח למצלמה לעקוב אחרי העכבר שלך, בלי Frame Warp ואיתו.</value>
+  </data>
 </root>

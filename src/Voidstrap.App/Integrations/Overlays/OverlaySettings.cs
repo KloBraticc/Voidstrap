@@ -1,5 +1,6 @@
 using Voidstrap.Integrations.AntiAliasing;
 using Voidstrap.Integrations.FrameGeneration;
+using Voidstrap.Integrations.FrameWarp;
 using Voidstrap.Integrations.MotionBlur;
 
 namespace Voidstrap.Integrations.Overlays
@@ -9,7 +10,8 @@ namespace Voidstrap.Integrations.Overlays
         public static bool GameEffectsEnabled =>
             AntiAliasingSettings.MethodIndex > 0
             || MotionBlurSettings.StrengthIndex > 0
-            || FrameGenSettings.Enabled;
+            || FrameGenSettings.Enabled
+            || FrameWarpSettings.Enabled;
 
         public static bool HomepageBackgroundEnabled =>
             App.Settings.Prop.HomepageBackgroundOverlayEnabled

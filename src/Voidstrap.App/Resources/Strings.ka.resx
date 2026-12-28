@@ -11389,4 +11389,16 @@ Uptime: {1}
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ხმა {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>აბრუნებს თითოეულ კადრს თქვენი თაგვის ბოლო მოძრაობის მიხედვით ზუსტად მანამდე, სანამ მას დაინახავთ, ამიტომ კამერა უფრო სწრაფად რეაგირებს. ხელახლა ქმნის NVIDIA Reflex 2-ს ყველა გრაფიკული ბარათისთვის. სჭირდება ცოტა თავისუფალი გრაფიკული სიმძლავრე, ამიტომ დააყენეთ კადრების სიჩქარის ლიმიტი. თიშავს კადრების გენერაციას.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>კამერის შეყოვნების ჩვენება</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>აჩვენებს, რამდენი დრო სჭირდება კამერას, რომ თქვენს თაგვს მიჰყვეს, Frame Warp-ის გარეშე და მასთან ერთად.</value>
+  </data>
 </root>

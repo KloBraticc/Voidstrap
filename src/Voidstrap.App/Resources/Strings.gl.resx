@@ -11389,4 +11389,16 @@ Activar RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Xira cada cadro segundo o último movemento do teu rato xusto antes de que o vexas, así a cámara responde máis rápido. Recrea NVIDIA Reflex 2 para calquera tarxeta gráfica. Precisa un pouco de potencia gráfica libre, así que pon un límite de velocidade de cadros. Desactiva a xeración de cadros.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Mostrar a latencia da cámara</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Mostra canto tarda a cámara en seguir o teu rato, sen Frame Warp e con el.</value>
+  </data>
 </root>

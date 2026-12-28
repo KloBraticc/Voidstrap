@@ -11695,4 +11695,16 @@ RiShade を有効にしますか?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>音量 {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>表示される直前に、最新のマウスの動きに合わせて各フレームの向きを変えるため、カメラの反応が速くなります。NVIDIA Reflex 2 をすべてのグラフィックカード向けに再現した機能です。グラフィックカードに少し余裕が必要なため、フレームレート制限を設定してください。フレーム生成はオフになります。</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>カメラの遅延を表示</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>カメラがマウスに追従するまでの時間を、Frame Warp なしの場合とありの場合で表示します。</value>
+  </data>
 </root>

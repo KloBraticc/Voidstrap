@@ -11389,4 +11389,16 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ձայն {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Պտտում է յուրաքանչյուր շրջանակ ըստ ձեր մկնիկի վերջին շարժման՝ հենց այն տեսնելուց առաջ, ուստի տեսախցիկն ավելի արագ է արձագանքում: Վերստեղծում է NVIDIA Reflex 2-ը բոլոր գրաֆիկական քարտերի համար: Պահանջում է մի փոքր ազատ գրաֆիկական հզորություն, ուստի սահմանեք շրջանակների արագության սահմանաչափ: Անջատում է շրջանակների ստեղծումը:</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Ցույց տալ տեսախցիկի ուշացումը</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ցույց է տալիս, թե որքան ժամանակ է պետք տեսախցիկին ձեր մկնիկին հետևելու համար՝ առանց Frame Warp-ի և դրա հետ:</value>
+  </data>
 </root>

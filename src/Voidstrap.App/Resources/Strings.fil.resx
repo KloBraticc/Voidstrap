@@ -11693,4 +11693,16 @@ I-enable ang RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Iniikot ang bawat frame ayon sa pinakahuling galaw ng mouse mo bago mo ito makita, kaya mas mabilis tumugon ang camera. Muling binuong NVIDIA Reflex 2 para sa lahat ng graphics card. Kailangan nito ng kaunting bakanteng lakas ng graphics, kaya maglagay ng limitasyon sa rate ng frame. Pinapatay ang frame generation.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Ipakita ang delay ng camera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ipinapakita kung gaano katagal bago sumunod ang camera sa mouse mo, nang wala at may Frame Warp.</value>
+  </data>
 </root>

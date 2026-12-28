@@ -11391,4 +11391,16 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Дууны түвшин {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Таныг харахын өмнөхөн кадр бүрийг хулганы тань хамгийн сүүлийн хөдөлгөөнд тааруулан эргүүлдэг тул камер илүү хурдан хариу үйлдэл үзүүлнэ. NVIDIA Reflex 2-ыг бүх график картад зориулан дахин бүтээсэн. Бага зэрэг сул график хүчин чадал хэрэгтэй тул кадрын хурдны хязгаар тохируулна уу. Кадр үүсгэхийг унтраана.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Камерын саатлыг харуулах</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Камер таны хулганыг дагахад хэр удаж байгааг Frame Warp-гүй болон Frame Warp-тай үед харуулна.</value>
+  </data>
 </root>

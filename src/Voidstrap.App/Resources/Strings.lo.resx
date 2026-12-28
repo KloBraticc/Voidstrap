@@ -11389,4 +11389,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ລະດັບສຽງ {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ໝຸນແຕ່ລະເຟມຕາມການເຄື່ອນໄຫວເມົາສ໌ຫຼ້າສຸດຂອງທ່ານກ່ອນທີ່ທ່ານຈະເຫັນມັນ, ດັ່ງນັ້ນກ້ອງຈຶ່ງຕອບສະໜອງໄວຂຶ້ນ. ສ້າງ NVIDIA Reflex 2 ຂຶ້ນໃໝ່ສຳລັບບັດກາຟິກທຸກລຸ້ນ. ຕ້ອງການພະລັງກາຟິກຫວ່າງໜ້ອຍໜຶ່ງ, ສະນັ້ນໃຫ້ຕັ້ງຂີດຈຳກັດອັດຕາເຟມ. ປິດການຜະລິດກອບ.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ສະແດງຄວາມຊັກຊ້າຂອງກ້ອງ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ສະແດງວ່າກ້ອງໃຊ້ເວລາດົນປານໃດເພື່ອຕາມເມົາສ໌ຂອງທ່ານ, ໂດຍບໍ່ມີ ແລະ ມີ Frame Warp.</value>
+  </data>
 </root>

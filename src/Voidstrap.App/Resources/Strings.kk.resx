@@ -11391,4 +11391,16 @@ RiShade қосылсын ба?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Дыбыс деңгейі {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Әр кадрды сіз көрер алдында тінтуіріңіздің соңғы қозғалысына қарай бұрады, сондықтан камера жылдамырақ жауап береді. NVIDIA Reflex 2 мүмкіндігін барлық графикалық карталар үшін қайта жасайды. Аздап бос графикалық қуат қажет, сондықтан кадр жиілігінің шегін орнатыңыз. Кадр генерациясын өшіреді.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Камера кідірісін көрсету</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Камераның тінтуіріңізге ілесуіне қанша уақыт кететінін Frame Warp қоспай және қосып көрсетеді.</value>
+  </data>
 </root>

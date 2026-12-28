@@ -11389,4 +11389,16 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ଭଲ୍ୟୁମ୍ {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ଆପଣ ଦେଖିବାର ଠିକ୍ ପୂର୍ବରୁ ପ୍ରତ୍ୟେକ ଫ୍ରେମ୍ କୁ ଆପଣଙ୍କ ମାଉସ୍ ର ସର୍ବଶେଷ ଗତି ଅନୁଯାୟୀ ଘୁରାଏ, ତେଣୁ କ୍ୟାମେରା ଶୀଘ୍ର ପ୍ରତିକ୍ରିୟା କରେ। ସମସ୍ତ ଗ୍ରାଫିକ୍ସ କାର୍ଡ ପାଇଁ NVIDIA Reflex 2 କୁ ପୁଣି ତିଆରି କରେ। କିଛି ଖାଲି ଗ୍ରାଫିକ୍ସ କ୍ଷମତା ଆବଶ୍ୟକ, ତେଣୁ ଏକ ଫ୍ରେମ୍ ରେଟ୍ ସୀମା ସେଟ୍ କରନ୍ତୁ। ଫ୍ରେମ୍ ଜେନେରେସନ୍ ବନ୍ଦ କରେ।</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>କ୍ୟାମେରାର ବିଳମ୍ବ ଦେଖାନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Frame Warp ବିନା ଏବଂ ସହିତ କ୍ୟାମେରା ଆପଣଙ୍କ ମାଉସ୍ କୁ ଅନୁସରଣ କରିବାକୁ କେତେ ସମୟ ନିଏ ତାହା ଦେଖାଏ।</value>
+  </data>
 </root>

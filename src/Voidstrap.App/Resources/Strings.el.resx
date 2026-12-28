@@ -11388,4 +11388,16 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ένταση ήχου {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Στρέφει κάθε καρέ σύμφωνα με την τελευταία κίνηση του ποντικιού σας λίγο πριν το δείτε, ώστε η κάμερα να αντιδρά πιο γρήγορα. Αναδημιουργεί το NVIDIA Reflex 2 για κάθε κάρτα γραφικών. Χρειάζεται λίγη ελεύθερη ισχύ γραφικών, οπότε ορίστε ένα όριο ρυθμού καρέ. Απενεργοποιεί τη δημιουργία καρέ.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Εμφάνιση καθυστέρησης κάμερας</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Δείχνει πόσο αργεί η κάμερα να ακολουθήσει το ποντίκι σας, χωρίς και με το Frame Warp.</value>
+  </data>
 </root>

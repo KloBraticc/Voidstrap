@@ -11388,4 +11388,16 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>အသံအတိုးအကျယ် {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>သင်မမြင်မီလေးတွင် ဖရိမ်တစ်ခုစီကို သင့်မောက်စ်၏ နောက်ဆုံးလှုပ်ရှားမှုအတိုင်း လှည့်ပေးသောကြောင့် ကင်မရာက ပိုမြန်စွာ တုံ့ပြန်သည်။ ဂရပ်ဖစ်ကတ်အားလုံးအတွက် NVIDIA Reflex 2 ကို ပြန်လည်ဖန်တီးထားသည်။ ဂရပ်ဖစ်စွမ်းအား အနည်းငယ် လွတ်နေရန် လိုသောကြောင့် ဖရိမ်နှုန်းကန့်သတ်ချက် သတ်မှတ်ပါ။ ဖရိမ်ထုတ်လုပ်ခြင်းကို ပိတ်သည်။</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ကင်မရာ နှောင့်နှေးမှုကို ပြပါ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Frame Warp မပါဘဲနှင့် ပါလျက် ကင်မရာက သင့်မောက်စ်နောက်လိုက်ရန် အချိန်မည်မျှကြာသည်ကို ပြသည်။</value>
+  </data>
 </root>

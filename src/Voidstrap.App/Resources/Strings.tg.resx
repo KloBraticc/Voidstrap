@@ -11390,4 +11390,16 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Баландии овоз {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Ҳар як чаҳорчӯбаро мувофиқи ҳаракати охирини муши шумо каме пеш аз дидани он мегардонад, аз ин рӯ камера тезтар вокуниш нишон медиҳад. NVIDIA Reflex 2-ро барои ҳар як корти графикӣ аз нав месозад. Каме қувваи холии графикӣ лозим аст, бинобар ин маҳдудияти суръати чаҳорчӯбаро таъин кунед. Тавлиди чаҳорчӯбаҳоро хомӯш мекунад.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Таъхири камераро нишон диҳед</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Нишон медиҳад, ки камера барои пайравӣ ба муши шумо чӣ қадар вақт сарф мекунад, бе Frame Warp ва бо он.</value>
+  </data>
 </root>

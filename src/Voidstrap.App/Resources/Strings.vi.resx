@@ -11694,4 +11694,16 @@ Bật RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Âm lượng {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Xoay mỗi khung hình theo chuyển động chuột mới nhất của bạn ngay trước khi bạn nhìn thấy, nên camera phản hồi nhanh hơn. Tái tạo NVIDIA Reflex 2 cho mọi card đồ họa. Cần một chút sức mạnh đồ họa còn trống, vì vậy hãy đặt giới hạn tốc độ khung hình. Tắt tạo khung hình.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Hiển thị độ trễ camera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Hiển thị camera mất bao lâu để theo chuột của bạn, khi không có và khi có Frame Warp.</value>
+  </data>
 </root>

@@ -11383,4 +11383,16 @@ A kunna RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ƙarar sauti {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Yana juya kowane firam bisa ga motsin linzamin kwamfutarku na ƙarshe kafin ku gan shi, don haka kyamara tana amsawa da sauri. Yana sake gina NVIDIA Reflex 2 don kowane katin zane-zane. Yana buƙatar ɗan ƙarfin zane da ba a amfani da shi, don haka ku saita iyakar ƙimar firam. Yana kashe samar da firam.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Nuna jinkirin kyamara</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Yana nuna tsawon lokacin da kyamara ke ɗauka don bin linzamin kwamfutarku, ba tare da Frame Warp ba da kuma tare da shi.</value>
+  </data>
 </root>

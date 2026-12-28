@@ -11385,4 +11385,16 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Codka {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Wuxuu u wareejiyaa xayndaab kasta sida dhaqdhaqaaqii ugu dambeeyay ee jiirkaaga wax yar ka hor intaadan arkin, markaa kamaradu si dhakhso ah ayay u jawaabtaa. Wuxuu dib u dhisaa NVIDIA Reflex 2 kaar kasta oo garaafyada ah. Wuxuu u baahan yahay awood garaaf oo yar oo bannaan, markaa deji xadka heerka xayndaabyada. Wuxuu damiyaa soo saarista xayndaabyada.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Tus daahitaanka kamarada</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Wuxuu muujiyaa inta ay kamaradu ku qaadato inay raacdo jiirkaaga, Frame Warp la'aantiis iyo isaga oo la socda.</value>
+  </data>
 </root>

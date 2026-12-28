@@ -11389,4 +11389,16 @@ Aktivere RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volum {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Dreier hvert bilde etter den siste musebevegelsen din rett før du ser det, så kameraet reagerer raskere. Gjenskaper NVIDIA Reflex 2 for alle grafikkort. Trenger litt ledig grafikkraft, så sett en grense for bildefrekvens. Slår av bildegenerering.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Vis kameraforsinkelse</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Viser hvor lang tid kameraet bruker på å følge musen din, uten og med Frame Warp.</value>
+  </data>
 </root>

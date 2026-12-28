@@ -117,6 +117,7 @@ namespace Voidstrap.Integrations.Overlays
         private void ResizeFrameGen()
         {
             _interpolator?.Resize(_width, _height, WorkSizes[_workSize]);
+            ResizeWarp();
             ResetFrameGen();
         }
 
@@ -124,6 +125,7 @@ namespace Voidstrap.Integrations.Overlays
         {
             _timeline.Reset(1000 / _refreshHz);
             ReleaseImages();
+            ResetWarp();
         }
 
         private void RetireOutput(OutputImage? image)
@@ -162,14 +164,15 @@ namespace Voidstrap.Integrations.Overlays
 
         private void ObserveFrame(double capturedMs)
         {
-            if (_interpolator == null)
+            if (_interpolator == null && _warp == null)
                 return;
             double now = QpcMs;
             _timeline.TryBeginSlot(now);
             _timeline.AddFrame(capturedMs, now);
             while (_timeline.Count > 2)
                 _timeline.RemoveOldest();
-            UpdateMode();
+            if (_interpolator != null)
+                UpdateMode();
         }
 
         private void UpdateMode()
@@ -253,7 +256,7 @@ namespace Voidstrap.Integrations.Overlays
             while (true)
             {
                 RenderImage next = _history[_historyCount] ??= CreateImage();
-                if (!_wgc!.TryCopyFrame(_context!, (effects ? _raw! : next).Texture, _width, _height, out double captured))
+                if (!_wgc!.TryCopyFrame(_context!, (effects ? _raw! : next).Texture, _width, _height, _margins, out double captured))
                     return fresh;
                 fresh = true;
                 _captured++;
@@ -447,9 +450,11 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             try
             {
-                string text = "FPS";
+                string text = _warp == null ? "FPS" : "ms";
                 if (_readout == null)
                     _readout = new OverlayHud(_device!);
+                else if (_warp != null)
+                    text = !_warpReady ? "? ms" : Warping ? $"{UsualLatencyMs:0} → {WarpLatencyMs:0} ms" : $"{UsualLatencyMs:0} ms";
                 else if (_generated > _readoutGenerated)
                     text = $"{(_captured - _readoutCaptured) / seconds:0} → {(_presented - _readoutPresented) / seconds:0} FPS";
                 else

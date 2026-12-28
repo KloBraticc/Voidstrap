@@ -90,9 +90,11 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
 namespace Voidstrap.Integrations.RiShade
 {
-	public sealed class RiShadeWgc : IDisposable
+	internal sealed class RiShadeWgc : IDisposable
 	{
 		public bool IsClosed => true;
+
+		public bool HoldsFrame => false;
 
 		public WaitHandle FrameReady { get; } = new ManualResetEvent(false);
 
@@ -106,12 +108,31 @@ namespace Voidstrap.Integrations.RiShade
 			Vortice.Direct3D11.ID3D11Texture2D? destination,
 			int width,
 			int height,
+			in Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop.RECT margins,
 			out double capturedMs
 		)
+		{
+			return TryHoldFrame(out capturedMs);
+		}
+
+		public bool TryHoldFrame(out double capturedMs)
 		{
 			capturedMs = 0;
 			return false;
 		}
+
+		public bool ReadFrame(
+			Vortice.Direct3D11.ID3D11DeviceContext context,
+			Vortice.Direct3D11.ID3D11Texture2D destination,
+			int width,
+			int height,
+			in Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop.RECT margins
+		)
+		{
+			return false;
+		}
+
+		public void FinishReading() { }
 
 		public void Dispose()
 		{

@@ -11389,4 +11389,16 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volumi {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Rrotullon çdo kornizë sipas lëvizjes suaj të fundit të miut pak para se ta shihni, kështu kamera reagon më shpejt. Rikrijon NVIDIA Reflex 2 për çdo kartë grafike. Kërkon pak fuqi grafike të lirë, prandaj vendosni një kufi të shpejtësisë së kornizave. Çaktivizon gjenerimin e kornizave.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Shfaq vonesën e kamerës</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Tregon sa kohë i duhet kamerës të ndjekë miun tuaj, pa dhe me Frame Warp.</value>
+  </data>
 </root>

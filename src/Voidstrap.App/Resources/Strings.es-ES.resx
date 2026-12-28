@@ -11694,4 +11694,16 @@ Ejemplo:
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volumen {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Gira cada fotograma según tu último movimiento del ratón justo antes de que lo veas, así la cámara responde más rápido. Recrea NVIDIA Reflex 2 para cualquier tarjeta gráfica. Necesita algo de potencia gráfica libre, así que pon un límite de velocidad de fotogramas. Desactiva la generación de fotogramas.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Mostrar la latencia de la cámara</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Muestra cuánto tarda la cámara en seguir tu ratón, sin Frame Warp y con él.</value>
+  </data>
 </root>

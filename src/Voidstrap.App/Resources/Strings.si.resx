@@ -11389,4 +11389,16 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>හඬ පරිමාව {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ඔබ දැකීමට මොහොතකට පෙර සෑම රාමුවක්ම ඔබේ මූසිකයේ නවතම චලනයට අනුව හරවයි, එබැවින් කැමරාව වඩා වේගයෙන් ප්‍රතිචාර දක්වයි. සෑම ග්‍රැෆික් කාඩ්පතකටම NVIDIA Reflex 2 නැවත ගොඩනඟයි. නිදහස් ග්‍රැෆික් බලය ස්වල්පයක් අවශ්‍යයි, එබැවින් රාමු අනුපාත සීමාවක් සකසන්න. රාමු ජනනය අක්‍රිය කරයි.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>කැමරාවේ ප්‍රමාදය පෙන්වන්න</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Frame Warp නොමැතිව සහ එය සමඟ කැමරාව ඔබේ මූසිකය අනුගමනය කිරීමට ගතවන කාලය පෙන්වයි.</value>
+  </data>
 </root>

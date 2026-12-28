@@ -11694,4 +11694,16 @@
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>مستوى الصوت {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>يدير كل إطار وفق آخر حركة للماوس قبل أن تراه مباشرة، فتستجيب الكاميرا بشكل أسرع. نسخة معاد بناؤها من NVIDIA Reflex 2 لكل بطاقات الرسوميات. يحتاج إلى بعض القدرة الرسومية الحرة، لذا اضبط حدًا لمعدل الإطار. يوقف توليد الإطارات.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>إظهار تأخر الكاميرا</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>يعرض المدة التي تحتاجها الكاميرا لتتبع الماوس، بدون Frame Warp ومعه.</value>
+  </data>
 </root>

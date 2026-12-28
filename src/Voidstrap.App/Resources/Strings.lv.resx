@@ -11389,4 +11389,16 @@ Iespējot RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Skaļums {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Pagriež katru kadru atbilstoši jūsu pēdējai peles kustībai tieši pirms jūs to redzat, tāpēc kamera reaģē ātrāk. Atveido NVIDIA Reflex 2 jebkurai grafikas kartei. Nepieciešama neliela brīva grafikas jauda, tāpēc iestatiet kadru ātruma ierobežojumu. Izslēdz kadru ģenerēšanu.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Rādīt kameras aizkavi</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Rāda, cik ilgs laiks kamerai vajadzīgs, lai sekotu jūsu pelei, bez Frame Warp un ar to.</value>
+  </data>
 </root>

@@ -11695,4 +11695,16 @@ Włączyć RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Głośność {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Obraca każdą klatkę według twojego ostatniego ruchu myszy tuż przed jej wyświetleniem, dzięki czemu kamera reaguje szybciej. Odtwarza NVIDIA Reflex 2 dla każdej karty graficznej. Potrzebuje trochę wolnej mocy karty graficznej, więc ustaw limit liczby klatek na sekundę. Wyłącza generowanie klatek.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Pokaż opóźnienie kamery</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Pokazuje, ile czasu kamera potrzebuje, by podążyć za twoją myszą, bez Frame Warp i z nim.</value>
+  </data>
 </root>

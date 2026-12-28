@@ -11700,4 +11700,16 @@ Enable RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Turns every frame to your latest mouse movement right before you see it, so the camera reacts faster. A remake of NVIDIA Reflex 2 for every graphics card. Needs a little spare graphics power, so set a frame rate limit. Turns off frame generation.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Show camera latency</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Displays how long the camera takes to follow your mouse, without and with Frame Warp.</value>
+  </data>
 </root>

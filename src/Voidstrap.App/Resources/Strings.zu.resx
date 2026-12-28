@@ -11386,4 +11386,16 @@ Vula i-RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ivolumu {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Iphendukisa uzimele ngamunye ngokunyakaza kwakamuva kwegundane lakho ngaphambi nje kokuba uwubone, ngakho ikhamera iphendula ngokushesha. Yakha kabusha i-NVIDIA Reflex 2 kuwo wonke amakhadi ezithombe. Idinga amandla amancane akhululekile ezithombe, ngakho setha umkhawulo wesilinganiso sozimele. Icisha ukukhiqizwa kozimele.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Bonisa ukubambezeleka kwekhamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ibonisa ukuthi ikhamera ithatha isikhathi esingakanani ukulandela igundane lakho, ngaphandle kwe-Frame Warp nangayo.</value>
+  </data>
 </root>

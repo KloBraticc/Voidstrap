@@ -11389,4 +11389,16 @@ RiShade aktivéieren?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lautstäerkt {0}%</value>
   </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Dréit all Frame no Ärer leschter Mausbewegung, kuerz ier Dir e gesitt, sou datt d'Kamera méi séier reagéiert. Baut NVIDIA Reflex 2 fir all Grafikkaart no. Brauch e bësse fräi Grafikleeschtung, setzt dofir eng Limit fir de Frame Taux. Schalt d'Frame Generatioun aus.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kameraverzögerung weisen</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Weist, wéi laang d'Kamera brauch, fir Ärer Maus ze follegen, ouni a mat Frame Warp.</value>
+  </data>
 </root>
