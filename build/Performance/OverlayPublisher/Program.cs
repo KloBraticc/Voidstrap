@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Windows;
 using Voidstrap;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Performance;
 
+FieldInfo painted = typeof(LinuxGameOverlay).GetField("_painted", BindingFlags.NonPublic | BindingFlags.Static)!;
 string mode = args.Length > 0 ? args[0] : "check";
 int argument = args.Length > 1 ? int.Parse(args[1], CultureInfo.InvariantCulture) : 0;
 TestWindow.Connect();
@@ -110,11 +112,13 @@ void Mutate(List<TestWindow> windows, Random random, ref (int Width, int Height)
 string Compare(List<TestWindow> windows, (int Width, int Height) frame)
 {
     RobloxWindowRect game = RobloxWindowTracker.Current;
-    byte[] expected = Reference.Compose(windows, game, frame.Width, frame.Height, out bool drawn);
-    if (!drawn)
+    byte[] expected = Reference.Compose(windows, game, frame.Width, frame.Height, out List<nint> drawn);
+    if (drawn.Count == 0)
         return reader.Visible ? "the overlay is still visible" : "";
     if (!reader.Visible)
         return "the overlay is hidden";
+    if (!drawn.SequenceEqual((nint[])painted.GetValue(null)!))
+        return "the hidden desktop windows are different";
     if (!reader.Texture.AsSpan().SequenceEqual(expected))
         return "the uploaded texture is different";
     if (!reader.ReadSlot().AsSpan().SequenceEqual(expected))

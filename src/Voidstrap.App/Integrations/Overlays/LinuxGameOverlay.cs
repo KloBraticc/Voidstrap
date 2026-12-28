@@ -14,10 +14,11 @@ internal static class LinuxGameOverlay
 
     private const uint Magic = 0x564f5356;
     private const uint Version = 2;
-    private const int HeaderSize = 128;
+    private const int HeaderSize = 160;
     private const int RegionTable = 64;
-    private const int RegionEntry = 32;
+    private const int RegionEntry = 48;
     private const int DamageEntry = 16;
+    private const int SizeEntry = 32;
     private const int FrameInterval = 16;
     private const int IdleInterval = 250;
     private const int RefreshInterval = 250;
@@ -594,8 +595,8 @@ internal static class LinuxGameOverlay
             WritePixels(view, HeaderSize + slot * SlotSize, Stale[slot]);
             WriteRegion(view, RegionTable + slot * RegionEntry, bounds);
             WriteRegion(view, RegionTable + slot * RegionEntry + DamageEntry, _pending);
-            view.Write(16, (uint)_width);
-            view.Write(20, (uint)_height);
+            view.Write(RegionTable + slot * RegionEntry + SizeEntry, (uint)_width);
+            view.Write(RegionTable + slot * RegionEntry + SizeEntry + 4, (uint)_height);
             Thread.MemoryBarrier();
             view.Write(8, sequence);
             view.Write(24, 1u);
@@ -677,11 +678,13 @@ internal static class LinuxGameOverlay
 
         public void Draw(byte[] target, int width, OverlayRegion frame, OverlayRegion region)
         {
-            if (!_shown || region.Intersect(_placement.Area).IsEmpty)
+            if (!_shown || _placement.Area.Intersect(frame).IsEmpty)
             {
-                Drawn = Drawn && _shown;
+                Drawn = false;
                 return;
             }
+            if (region.Intersect(_placement.Area).IsEmpty)
+                return;
             OverlayComposer.Blend(target, width, _current, _placement, region);
             Drawn = OverlayComposer.HasContent(_current, _placement, frame);
         }

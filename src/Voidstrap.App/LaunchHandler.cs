@@ -2461,11 +2461,18 @@ public static class LaunchHandler
         if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply)
             return;
         Voidstrap.Integrations.RiShade.LinuxReShade.RepairShaders();
-        if (Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled && Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked)
-            return;
-        if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
-            SetPortableLaunchStatus(Strings.Ui_ReShade_Linux_Downloading);
-        await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync(cancellationToken: cancellation);
+        if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled || !Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked)
+        {
+            if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
+                SetPortableLaunchStatus(Strings.Ui_ReShade_Linux_Downloading);
+            await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync(cancellationToken: cancellation);
+        }
+        if (Voidstrap.Integrations.RiShade.LinuxReShade.MissingEffects() is { Count: > 0 } missingEffects)
+        {
+            string missingText = Strings.FlagSearch_NotFound + ": " + string.Join(", ", missingEffects);
+            App.Logger.WriteLine("LaunchHandler::EnsureReShadeShaders", "ReShade effects missing: " + string.Join(", ", missingEffects));
+            Voidstrap.Utility.AppNotifications.RecordInfo("reshade:missing", "ReShade", missingText);
+        }
     }
 
     private static async Task AddRosemaryReShadeAsync(Dictionary<string, string> environment, CancellationToken cancellation)
@@ -2519,12 +2526,6 @@ public static class LaunchHandler
             Voidstrap.Platform.Linux.LinuxEffectLayers.RefreshState();
             await EnsureReShadeShadersAsync(cancellation);
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
-            if (Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply && Voidstrap.Integrations.RiShade.LinuxReShade.MissingEffects() is { Count: > 0 } missingEffects)
-            {
-                string missingText = Strings.FlagSearch_NotFound + ": " + string.Join(", ", missingEffects);
-                App.Logger.WriteLine("LaunchHandler::PrepareLinuxEffectLayers", "ReShade effects missing: " + string.Join(", ", missingEffects));
-                Voidstrap.Utility.AppNotifications.RecordInfo("reshade:missing", "ReShade", missingText);
-            }
             if (App.Settings.Prop.LinuxReShadeEnabled)
                 App.Logger.WriteLine(
                     "LaunchHandler::PrepareLinuxEffectLayers",

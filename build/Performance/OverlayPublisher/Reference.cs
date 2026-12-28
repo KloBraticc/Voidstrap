@@ -6,17 +6,18 @@ namespace Voidstrap.Performance;
 
 internal static class Reference
 {
-    public static byte[] Compose(List<TestWindow> windows, RobloxWindowRect game, int width, int height, out bool drawn)
+    public static byte[] Compose(List<TestWindow> windows, RobloxWindowRect game, int width, int height, out List<nint> drawn)
     {
         byte[] pixels = new byte[width * height * 4];
         double scaleX = (double)width / game.Width;
         double scaleY = (double)height / game.Height;
-        drawn = false;
+        drawn = [];
         foreach (TestWindow window in windows)
         {
             if (!window.Mapped || window.Opacity <= 0)
                 continue;
-            drawn |= Composite(pixels, width, height, window, window.Left - game.Left, window.Top - game.Top, scaleX, scaleY);
+            if (Composite(pixels, width, height, window, window.Left - game.Left, window.Top - game.Top, scaleX, scaleY))
+                drawn.Add(window.Handle);
         }
         return pixels;
     }

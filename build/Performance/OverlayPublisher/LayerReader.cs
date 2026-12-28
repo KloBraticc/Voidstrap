@@ -22,7 +22,7 @@ internal sealed class LayerReader : IDisposable
         _file = MemoryMappedFile.CreateFromFile(path, System.IO.FileMode.Open, null, 0, MemoryMappedFileAccess.ReadWrite);
         _view = _file.CreateViewAccessor();
         _regions = _view.ReadUInt32(4) == 2;
-        _header = _regions ? 128 : 64;
+        _header = _regions ? 160 : 64;
     }
 
     public uint Sequence => _view.ReadUInt32(8);
@@ -45,19 +45,19 @@ internal sealed class LayerReader : IDisposable
         if (sequence == _uploaded || sequence == 0)
             return false;
         Thread.MemoryBarrier();
-        int width = (int)_view.ReadUInt32(16);
-        int height = (int)_view.ReadUInt32(20);
         int slot = _regions ? (int)(sequence & 1) : (int)_view.ReadUInt32(12);
+        int width = (int)_view.ReadUInt32(_regions ? 96 + slot * 48 : 16);
+        int height = (int)_view.ReadUInt32(_regions ? 100 + slot * 48 : 20);
         bool fresh = width != _width || height != _height;
         if (fresh)
         {
             _texture = new byte[width * height * 4];
             (_width, _height) = (width, height);
         }
-        (int X, int Y, int Width, int Height) bounds = _regions ? ReadRegion(64 + slot * 32) : (0, 0, width, height);
+        (int X, int Y, int Width, int Height) bounds = _regions ? ReadRegion(64 + slot * 48) : (0, 0, width, height);
         (int X, int Y, int Width, int Height) area = !_regions || fresh || sequence != _uploaded + 1
             ? Join(fresh ? bounds : _bounds, bounds)
-            : ReadRegion(80 + slot * 32);
+            : ReadRegion(80 + slot * 48);
         for (int y = area.Y; y < area.Y + area.Height; y++)
         {
             int start = (y * width + area.X) * 4;

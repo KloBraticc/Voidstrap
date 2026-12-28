@@ -13,7 +13,7 @@
 #define LAYER_NAME "VK_LAYER_VOIDSTRAP_overlay"
 #define SHM_MAGIC 0x564f5356u
 #define SHM_VERSION 2u
-#define SHM_HEADER 128u
+#define SHM_HEADER 160u
 #define MAX_EDGE 4096u
 #define MAX_ITEMS 64
 #define MAX_WAITS 8
@@ -29,15 +29,16 @@ typedef struct {
 typedef struct {
 	region bounds;
 	region damage;
-} slot_regions;
+	uint32_t width;
+	uint32_t height;
+	uint32_t reserved[2];
+} slot_entry;
 
 typedef struct {
 	uint32_t magic;
 	uint32_t version;
 	volatile uint32_t sequence;
-	uint32_t reserved;
-	uint32_t width;
-	uint32_t height;
+	uint32_t reserved[3];
 	uint32_t visible;
 	volatile uint32_t capture_wanted;
 	volatile uint64_t presented;
@@ -46,7 +47,7 @@ typedef struct {
 	volatile uint32_t swap_height;
 	volatile uint32_t capture_sequence;
 	volatile uint32_t capture_format;
-	slot_regions slots[2];
+	slot_entry slots[2];
 } shm_header;
 
 _Static_assert(sizeof(shm_header) == SHM_HEADER, "the shared header must match the writer");
@@ -814,9 +815,9 @@ static int overlay_visible(swapchain_entry *chain)
 static int prepare_overlay(swapchain_entry *chain, frame_entry *frame, region *upload)
 {
 	uint32_t sequence = __atomic_load_n(&shared->sequence, __ATOMIC_ACQUIRE);
-	uint32_t width = shared->width;
-	uint32_t height = shared->height;
 	uint32_t slot = sequence & 1u;
+	uint32_t width = shared->slots[slot].width;
+	uint32_t height = shared->slots[slot].height;
 	if (width == 0 || height == 0 || width > MAX_EDGE || height > MAX_EDGE)
 		return 0;
 	if (width != chain->texture_width || height != chain->texture_height) {

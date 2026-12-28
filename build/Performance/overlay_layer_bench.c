@@ -77,11 +77,15 @@ static void publish(rect area, uint32_t step)
 	for (uint32_t y = 0; y < area.height; y++)
 		for (uint32_t x = 0; x < area.width; x++)
 			pixels[(size_t)(area.y + y) * width + area.x + x] = pattern(x, y, step);
-	header[4] = width;
-	header[5] = height;
 	if (protocol == 2) {
-		memcpy(header + 16 + slot * 8, &area, sizeof(area));
-		memcpy(header + 20 + slot * 8, &area, sizeof(area));
+		uint32_t *entry = header + 16 + slot * 12;
+		memcpy(entry, &area, sizeof(area));
+		memcpy(entry + 4, &area, sizeof(area));
+		entry[8] = width;
+		entry[9] = height;
+	} else {
+		header[4] = width;
+		header[5] = height;
 	}
 	__atomic_thread_fence(__ATOMIC_SEQ_CST);
 	header[3] = slot;
@@ -94,7 +98,7 @@ static char *create_shared(void)
 {
 	static char path[] = "/tmp/voidstrap-layer-bench-XXXXXX";
 	int fd = mkstemp(path);
-	header_bytes = protocol == 2 ? 128 : 64;
+	header_bytes = protocol == 2 ? 160 : 64;
 	size_t size = header_bytes + 3 * SLOT_BYTES;
 	if (fd < 0 || ftruncate(fd, (off_t)size)) {
 		perror("shared file");
