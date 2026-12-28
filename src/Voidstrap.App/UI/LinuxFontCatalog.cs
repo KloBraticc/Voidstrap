@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Threading.Tasks;
 
 namespace Voidstrap.UI;
 
@@ -18,6 +19,14 @@ public static class LinuxFontCatalog
 		"Arial"
 	];
 #endif
+
+    public static void Warm()
+    {
+#if CROSSPLAT
+		_ = ProGPU.Text.FontApi.WarmUpSystemFontsAsync();
+		_ = Task.Run(LoadSystemFamilies);
+#endif
+    }
 
     public static void Install()
     {
@@ -99,6 +108,17 @@ public static class LinuxFontCatalog
     }
 
 #if CROSSPLAT
+	private static void LoadSystemFamilies()
+	{
+		try
+		{
+			_ = new System.Windows.Media.FontFamily("Selawik").GetTypefaces();
+		}
+		catch
+		{
+		}
+	}
+
 	private static void EnsureBundledFontsPresent(List<ProGPU.Text.FontInfo> fonts)
 	{
 		if (fonts.Exists(font => string.Equals(font.FamilyName, "Inter 18pt", StringComparison.OrdinalIgnoreCase))

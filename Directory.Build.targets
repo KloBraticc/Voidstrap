@@ -1,4 +1,7 @@
 <Project>
+	<ItemGroup Condition="'$(MSBuildProjectName)' == 'Voidstrap.Cross'">
+		<RuntimeHostConfigurationOption Include="System.Threading.ThreadPool.UnfairSemaphoreSpinLimit" Value="0" />
+	</ItemGroup>
 
 	<UsingTask TaskName="EnablePortableControlMotion" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
 		<ParameterGroup>
