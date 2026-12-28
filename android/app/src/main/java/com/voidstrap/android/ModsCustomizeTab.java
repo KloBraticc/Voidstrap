@@ -24,7 +24,6 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.function.Consumer;
 
 final class ModsCustomizeTab {
@@ -595,10 +594,10 @@ final class ModsCustomizeTab {
         };
         list.setAdapter(adapter);
         Runnable filter = () -> {
-            String q = search.getText() == null ? "" : search.getText().toString().trim().toLowerCase(Locale.ROOT);
+            SearchText wanted = new SearchText(search.getText() == null ? "" : search.getText().toString());
             int old = shown.size();
             shown.clear();
-            if (fontCatalog != null) for (String f : fontCatalog) if (q.isEmpty() || f.toLowerCase(Locale.ROOT).contains(q)) shown.add(f);
+            if (fontCatalog != null) for (String f : fontCatalog) if (wanted.isIn(f)) shown.add(f);
             Ui.replaced(adapter, old);
             if (fontCatalog != null) status.setText(c.getResources().getQuantityString(R.plurals.mods_font_count, shown.size(), shown.size()));
         };
