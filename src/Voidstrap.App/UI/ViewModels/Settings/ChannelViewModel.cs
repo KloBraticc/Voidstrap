@@ -58,6 +58,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
             App.Settings.Prop.LinuxRenderBackend = selected;
             App.Settings.SaveDeferred();
+            LinuxStartup.ForgetRenderer();
             OnPropertyChanged(nameof(RenderBackendChoice));
         }
     }
