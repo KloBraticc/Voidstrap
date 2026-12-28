@@ -9,6 +9,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using Voidstrap.Core.Search;
 using Voidstrap.UI.Elements.Dialogs;
 using Wpf.Ui.Controls;
 
@@ -119,7 +120,7 @@ public partial class FastFlagEditorPage : UiPage
 
     private bool _showPresets = true;
 
-    private string _searchFilter = string.Empty;
+    private SearchQuery _search = new("");
 
     private bool _suppressSearchChanged;
 
@@ -426,7 +427,7 @@ public partial class FastFlagEditorPage : UiPage
         {
             return false;
         }
-        if (_searchFilter.Length != 0 && !flag.Name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
+        if (!SearchFilter.IsMatch(_search, flag.Name))
         {
             return false;
         }
@@ -471,9 +472,9 @@ public partial class FastFlagEditorPage : UiPage
             text = "Go to FFlag Settings to add Preset FFlags.";
             icon = Wpf.Ui.Common.SymbolRegular.Flag24;
         }
-        else if (_searchFilter.Length != 0)
+        else if (!_search.IsEmpty)
         {
-            text = "No flags match your search.";
+            text = string.Format(Strings.Ui_Main_PaletteNoResults, _search.Text);
             icon = Wpf.Ui.Common.SymbolRegular.Search24;
         }
         else if (!_showPresets)
@@ -724,11 +725,11 @@ public partial class FastFlagEditorPage : UiPage
     {
         _searchDebounce.Stop();
         string newSearch = SearchTextBox.Text.Trim();
-        if (newSearch == _searchFilter)
+        if (newSearch == _search.Text)
         {
             return;
         }
-        _searchFilter = newSearch;
+        _search = new SearchQuery(newSearch);
         RefreshView();
         ShowSearchSuggestion(newSearch);
     }
@@ -739,7 +740,7 @@ public partial class FastFlagEditorPage : UiPage
         _suppressSearchChanged = true;
         SearchTextBox.Text = string.Empty;
         _suppressSearchChanged = false;
-        _searchFilter = string.Empty;
+        _search = new SearchQuery("");
         AnimateSuggestionVisibility(0.0);
     }
 
@@ -1071,7 +1072,7 @@ public partial class FastFlagEditorPage : UiPage
             flag.Index = known.Contains(newName);
         }
         InsertSorted(flag);
-        if (!newName.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
+        if (!SearchFilter.IsMatch(_search, newName))
         {
             ClearSearchBox();
         }
@@ -1381,46 +1382,16 @@ public partial class FastFlagEditorPage : UiPage
         Frontend.ShowMessageBox(message, MessageBoxImage.Asterisk);
     }
 
-    private void ShowSearchSuggestion(string searchFilter)
+    private void ShowSearchSuggestion(string text)
     {
-        if (string.IsNullOrWhiteSpace(searchFilter))
-        {
-            AnimateSuggestionVisibility(0.0);
-            return;
-        }
-        string? best = null;
-        int bestStart = int.MaxValue;
-        int bestIndex = int.MaxValue;
-        int bestLength = int.MaxValue;
-        foreach (string flag in App.FastFlags.Prop.Keys)
-        {
-            int index = flag.IndexOf(searchFilter, StringComparison.OrdinalIgnoreCase);
-            if (index < 0)
-            {
-                continue;
-            }
-            int start = (index == 0) ? 0 : 1;
-            if (start > bestStart)
-            {
-                continue;
-            }
-            if (start == bestStart)
-            {
-                if (index > bestIndex)
-                {
-                    continue;
-                }
-                if (index == bestIndex && flag.Length >= bestLength)
-                {
-                    continue;
-                }
-            }
-            best = flag;
-            bestStart = start;
-            bestIndex = index;
-            bestLength = flag.Length;
-        }
-        if (!string.IsNullOrEmpty(best))
+        string? best = text.Length == 0
+            ? null
+            : SearchFilter
+                .Apply(App.FastFlags.Prop.Keys, text, static flag => [flag])
+                .OrderByDescending(flag => flag.StartsWith(text, StringComparison.OrdinalIgnoreCase))
+                .ThenBy(static flag => flag.Length)
+                .FirstOrDefault();
+        if (best != null && !best.Equals(text, StringComparison.OrdinalIgnoreCase))
         {
             SuggestionKeywordRun.Text = best;
             AnimateSuggestionVisibility(1.0);

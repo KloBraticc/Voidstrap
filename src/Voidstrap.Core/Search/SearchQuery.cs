@@ -15,9 +15,9 @@ public sealed partial class SearchQuery
 	private const float JoinedWords = 0.96f;
 
 	private readonly List<SearchTerm> _terms = [];
-	private readonly List<SearchAlternative> _alternatives = [];
 	private readonly List<string> _excluded = [];
 	private readonly List<string> _phrases = [];
+	private readonly Lazy<List<SearchAlternative>> _alternatives;
 
 	public SearchQuery(string? text)
 	{
@@ -36,8 +36,7 @@ public sealed partial class SearchQuery
 		}
 		Letters = folded.Letters;
 		MeaningfulLetters = string.Concat(words.Where((_, index) => !_terms[index].IsFiller).Select(word => folded[word].ToString()));
-		AddParts(folded, words);
-		AddPhrases(folded, words, dictionary);
+		_alternatives = new Lazy<List<SearchAlternative>>(() => [.. FindParts(folded, words), .. FindPhrases(folded, words, dictionary)]);
 	}
 
 	public string Text { get; }
@@ -46,7 +45,7 @@ public sealed partial class SearchQuery
 
 	internal IReadOnlyList<SearchTerm> Terms => _terms;
 
-	internal IReadOnlyList<SearchAlternative> Alternatives => _alternatives;
+	internal IReadOnlyList<SearchAlternative> Alternatives => _alternatives.Value;
 
 	internal IReadOnlyList<string> Excluded => _excluded;
 
@@ -59,7 +58,7 @@ public sealed partial class SearchQuery
 	internal bool IsWholeQuery(SearchAlternative alternative) =>
 		!_terms.Where((term, index) => !term.IsFiller && (index < alternative.FirstTerm || index >= alternative.FirstTerm + alternative.TermCount)).Any();
 
-	[GeneratedRegex("(?<!\\S)-(?<excluded>[\\p{L}\\p{N}]\\S*)|[\"“”„«](?<phrase>[^\"“”„«»]+)[\"“”»]", RegexOptions.CultureInvariant)]
+	[GeneratedRegex("(?<!\\S)-(?<excluded>[\\p{L}\\p{N}]\\S*)|(?<![\\p{N}.])(?<phrase>\\d+(?:\\.\\d+)+)(?![\\p{L}\\p{N}.])|[\"“”„«](?<phrase>[^\"“”„«»]+)[\"“”»]", RegexOptions.CultureInvariant)]
 	private static partial Regex SpecialPattern { get; }
 
 	private string ReadSpecial(Match match)
@@ -76,7 +75,7 @@ public sealed partial class SearchQuery
 		return new string(' ', match.Length);
 	}
 
-	private void AddParts(FoldedText folded, List<FoldedWord> words)
+	private static IEnumerable<SearchAlternative> FindParts(FoldedText folded, List<FoldedWord> words)
 	{
 		for (int index = 0; index < words.Count; index++)
 		{
@@ -86,11 +85,11 @@ public sealed partial class SearchQuery
 				.Select(word => folded[word].ToString())
 				.ToArray();
 			if (parts.Length > 0)
-				_alternatives.Add(new SearchAlternative(parts, index, 1, JoinedWords));
+				yield return new SearchAlternative(parts, index, 1, JoinedWords);
 		}
 	}
 
-	private void AddPhrases(FoldedText folded, List<FoldedWord> words, SearchDictionary dictionary)
+	private IEnumerable<SearchAlternative> FindPhrases(FoldedText folded, List<FoldedWord> words, SearchDictionary dictionary)
 	{
 		for (int first = 0; first < words.Count; first++)
 		{
@@ -99,13 +98,13 @@ public sealed partial class SearchQuery
 				FoldedWord last = words[first + count - 1];
 				string letters = folded.Letters[words[first].Start..last.End];
 				if (count == 2 && words[first].End == last.Start)
-					_alternatives.Add(new SearchAlternative([letters], first, count, JoinedWords));
+					yield return new SearchAlternative([letters], first, count, JoinedWords);
 				IReadOnlyList<DictionaryTarget> targets = dictionary.Find(letters);
 				bool isGuess = targets.Count == 0 && count <= LongestGuess && !_terms[first].IsFiller && !_terms[first + count - 1].IsFiller;
 				if (isGuess)
 					targets = dictionary.Guess(letters);
 				foreach (DictionaryTarget target in targets)
-					_alternatives.Add(new SearchAlternative(target.Words, first, count, target.Closeness, isGuess));
+					yield return new SearchAlternative(target.Words, first, count, target.Closeness, isGuess);
 			}
 		}
 	}

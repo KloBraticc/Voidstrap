@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Base;
 
@@ -251,9 +252,8 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
             return;
         }
         HashSet<long> added = _users.Select(static user => user.Id).ToHashSet();
-        List<FriendSuggestion> matches = _friends
-            .Where(friend => !added.Contains(friend.Id)
-                && (friend.Name.Contains(query, StringComparison.OrdinalIgnoreCase) || friend.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase)))
+        List<FriendSuggestion> matches = SearchFilter
+            .Apply(_friends.Where(friend => !added.Contains(friend.Id)), query, static friend => [friend.Name, friend.DisplayName])
             .OrderByDescending(friend => friend.Name.StartsWith(query, StringComparison.OrdinalIgnoreCase) || friend.DisplayName.StartsWith(query, StringComparison.OrdinalIgnoreCase))
             .ThenBy(static friend => friend.Name, StringComparer.OrdinalIgnoreCase)
             .Take(8)

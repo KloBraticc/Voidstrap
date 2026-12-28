@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.Elements.Dialogs;
@@ -225,7 +226,7 @@ public partial class GameOfTheMonthDialog : UserControl
     }
 
     private static List<GameOfTheMonthGame> Matches(GameOfTheMonthState state, string query) =>
-        state.Games.Where(game => game.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        SearchFilter.Apply(state.Games, query, static game => [game.Name]).ToList();
 
     private async Task SearchAsync(string query, List<GameOfTheMonthGame> matches, CancellationToken token)
     {

@@ -1,23 +1,10 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
-using Voidstrap.Models.Entities;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Resources;
-using Voidstrap.Utility;
-using Voidstrap.UI.ViewModels.Pages;
+using Voidstrap.Core.Search;
 
 namespace Voidstrap.UI.ViewModels.Settings;
 
@@ -2463,11 +2450,7 @@ public class LibraryViewModel : INotifyPropertyChanged
 
     private void RebuildSidebar(bool force = true)
     {
-        string query = _sidebarSearch.Trim();
-        IEnumerable<LibraryGameEntry> filtered = _masterGames;
-        if (query.Length > 0)
-            filtered = filtered.Where(g => g.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
-        IEnumerable<LibraryGameEntry> ordered = filtered
+        IEnumerable<LibraryGameEntry> ordered = SearchFilter.Apply(_masterGames, _sidebarSearch, static game => [game.Name])
             .OrderByDescending(static game => game.IsPinned)
             .ThenBy(static game => game.Name, StringComparer.OrdinalIgnoreCase);
         _suppressSelectionReset = true;

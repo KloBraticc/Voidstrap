@@ -1,28 +1,19 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Drawing;
-using System.IO;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Interop;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using DiscordRPC;
 using DiscordRPC.Message;
 using Microsoft.Win32;
-using Voidstrap.Utility;
+using Voidstrap.Core.Search;
 using RichPresence = DiscordRPC.RichPresence;
 
 namespace Voidstrap.UI.ViewModels.ContextMenu;
@@ -60,7 +51,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
     private readonly string _eqPath = Path.Combine(Paths.Config, "music_eq.json");
 
     private string _searchQuery = string.Empty;
-    private string _searchTerm = string.Empty;
+    private SearchQuery _search = new("");
     private double _positionSeconds;
     private double _durationSeconds;
     private double _volume = 1.0;
@@ -543,23 +534,13 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
 
     public void UpdateFilteredLibrary()
     {
-        _searchTerm = _searchQuery.Trim();
+        _search = new SearchQuery(_searchQuery);
         _libraryView.Refresh();
         OnPropertyChanged(nameof(HasNoTracks));
         OnPropertyChanged(nameof(HasNoSearchMatches));
     }
 
-    private bool MatchesSearch(object item)
-    {
-        if (_searchTerm.Length == 0)
-            return true;
-        return item is TrackItem track
-            && (
-                (track.Title?.Contains(_searchTerm, StringComparison.CurrentCultureIgnoreCase) ?? false)
-                || (track.Artist?.Contains(_searchTerm, StringComparison.CurrentCultureIgnoreCase) ?? false)
-                || (track.FileType?.Contains(_searchTerm, StringComparison.CurrentCultureIgnoreCase) ?? false)
-            );
-    }
+    private bool MatchesSearch(object item) => item is TrackItem track && SearchFilter.IsMatch(_search, track.Title, track.Artist, track.FileType);
 
     private void Tracks_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {

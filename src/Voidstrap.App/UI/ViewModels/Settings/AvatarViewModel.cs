@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.Input;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.ViewModels.Settings
@@ -771,8 +772,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private void ApplyFilter()
         {
-            string search = _searchText.Trim();
-            Items = new ObservableCollection<AvatarItemRow>(search.Length == 0 ? _all : _all.Where(row => row.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)));
+            Items = new ObservableCollection<AvatarItemRow>(SearchFilter.Apply(_all, _searchText, static row => [row.Name]));
             OnPropertyChanged(nameof(EmptyVisibility));
         }
 

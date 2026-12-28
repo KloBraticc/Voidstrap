@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations.Nvidia;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.Elements.Editor;
@@ -28,6 +28,8 @@ public partial class NvidiaFFlagEditorPage : UiPage
     private List<NvidiaEditorEntry>? _editSnapshot;
 
     private bool _editCommitted;
+
+    private SearchQuery _search = new("");
 
     public ObservableCollection<NvidiaEditorEntry> Entries { get; } = [];
 
@@ -63,20 +65,13 @@ public partial class NvidiaFFlagEditorPage : UiPage
 
     private void Page_Unloaded(object sender, RoutedEventArgs e) => CommitEdit();
 
-    private bool MatchesSearch(object item)
-    {
-        string search = SearchTextBox.Text.Trim();
-        return item is NvidiaEditorEntry entry
-            && (search.Length == 0
-                || entry.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || entry.SettingId.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || entry.Value.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || entry.ValueType.Contains(search, StringComparison.OrdinalIgnoreCase));
-    }
+    private bool MatchesSearch(object item) =>
+        item is NvidiaEditorEntry entry && SearchFilter.IsMatch(_search, entry.Name, entry.SettingId, entry.Value, entry.ValueType);
 
     private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         CommitEdit();
+        _search = new SearchQuery(SearchTextBox.Text);
         RefreshView();
     }
 

@@ -1,11 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using Voidstrap.Core.Search;
 using Voidstrap.UI.Elements.Base;
 using Wpf.Ui.Common;
 
@@ -82,7 +80,7 @@ public partial class SidebarIconPickerDialog : WpfUiWindow
     private readonly ListCollectionView _symbols = new ListCollectionView(AllSymbols);
     private readonly bool _hosted;
 
-    private string _query = "";
+    private HashSet<SymbolOption> _found = [.. AllSymbols];
 
     public event EventHandler? ChoiceCommitted;
 
@@ -107,10 +105,7 @@ public partial class SidebarIconPickerDialog : WpfUiWindow
         IconList.SelectedItem = AllSymbols.FirstOrDefault(item => item.Icon == currentIcon) ?? AllSymbols.FirstOrDefault();
     }
 
-    private bool FilterSymbol(object item)
-    {
-        return item is SymbolOption option && (_query.Length == 0 || option.Name.Contains(_query, StringComparison.OrdinalIgnoreCase));
-    }
+    private bool FilterSymbol(object item) => item is SymbolOption option && _found.Contains(option);
 
     private void SearchBox_Loaded(object sender, RoutedEventArgs e)
     {
@@ -121,7 +116,7 @@ public partial class SidebarIconPickerDialog : WpfUiWindow
 
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
     {
-        _query = SearchBox.Text.Trim();
+        _found = [.. SearchFilter.Apply(AllSymbols, SearchBox.Text, static option => [option.Name])];
         _symbols.Refresh();
         if (IconList.SelectedItem == null && _symbols.Count > 0)
         {

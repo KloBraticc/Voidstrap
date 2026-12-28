@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using Voidstrap.Core.Search;
 using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.About.Pages;
@@ -57,8 +58,8 @@ public partial class TranslatorsPage : UiPage
 
     private void ApplyFilter(string? query)
     {
-        string text = query?.Trim() ?? string.Empty;
-        List<TranslatorGroup> visible = text.Length == 0 ? [.. Groups] : [.. Groups.Select(group => Match(group, text)).OfType<TranslatorGroup>()];
+        SearchQuery wanted = new(query);
+        List<TranslatorGroup> visible = wanted.IsEmpty ? [.. Groups] : [.. Groups.Select(group => Match(group, wanted)).OfType<TranslatorGroup>()];
         ItemsControl[] columns = [Column0, Column1, Column2, Column3];
         List<TranslatorGroup>[] buckets = [[], [], [], []];
         double total = visible.Sum(Weight);
@@ -79,11 +80,11 @@ public partial class TranslatorsPage : UiPage
 
     private static double Weight(TranslatorGroup group) => group.Count + 2.5;
 
-    private static TranslatorGroup? Match(TranslatorGroup group, string text)
+    private static TranslatorGroup? Match(TranslatorGroup group, SearchQuery query)
     {
-        if (group.Language.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+        if (SearchFilter.IsMatch(query, group.Language))
             return group;
-        string[] names = [.. group.Names.Where(name => name.Contains(text, StringComparison.CurrentCultureIgnoreCase))];
+        string[] names = [.. group.Names.Where(name => SearchFilter.IsMatch(query, name))];
         return names.Length > 0 ? group with { Names = names } : null;
     }
 }

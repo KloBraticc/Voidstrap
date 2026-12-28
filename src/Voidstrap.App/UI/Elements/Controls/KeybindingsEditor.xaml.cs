@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations.Clipper;
 using Voidstrap.UI.Elements.ContextMenu;
 
@@ -86,11 +87,16 @@ public partial class KeybindingsEditor : UserControl
             Groups.ItemsSource = _groups;
             return;
         }
+        HashSet<KeybindingEntry> found = SearchFilter
+            .Apply(
+                _groups.SelectMany(static group => group.Entries.Select(entry => (Group: group, Entry: entry))),
+                search,
+                static item => [item.Entry.Command, item.Group.Title, item.Entry.IsSet ? item.Entry.Binding!.Describe() : null]
+            )
+            .Select(static item => item.Entry)
+            .ToHashSet();
         Groups.ItemsSource = _groups
-            .Select(group => new KeybindingGroup(group.TitleKey, group.Entries.Where(entry =>
-                entry.Command.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || group.Title.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || (entry.IsSet && entry.Binding!.Describe().Contains(search, StringComparison.OrdinalIgnoreCase)))))
+            .Select(group => new KeybindingGroup(group.TitleKey, group.Entries.Where(found.Contains)))
             .Where(static group => group.Entries.Count > 0)
             .ToList();
     }

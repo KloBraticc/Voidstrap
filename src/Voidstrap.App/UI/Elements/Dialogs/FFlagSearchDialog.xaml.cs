@@ -1,25 +1,12 @@
-using System;
-using System.CodeDom.Compiler;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
 using System.Text.Encodings.Web;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Markup;
 using System.Windows.Threading;
 using Microsoft.Win32;
-using Voidstrap.Extensions;
+using Voidstrap.Core.Search;
 using Voidstrap.UI.Elements.Base;
-using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Dialogs;
 
@@ -333,11 +320,9 @@ public partial class FFlagSearchDialog : WpfUiWindow
                 () =>
                 {
                     var matches = new List<FlagSearchResult>();
-                    foreach (var flag in flags)
+                    foreach (var flag in SearchFilter.Apply(flags, term, static flag => [flag.Key]))
                     {
                         token.ThrowIfCancellationRequested();
-                        if (!flag.Key.Contains(term, StringComparison.OrdinalIgnoreCase))
-                            continue;
                         if (filter == 1 && !IsTrueValue(flag.Value) || filter == 2 && !IsFalseValue(flag.Value))
                             continue;
                         matches.Add(

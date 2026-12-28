@@ -81,13 +81,8 @@ internal sealed class PrivateServerGame : NotifyPropertyChangedViewModel
 
     private long MonthlyCost => _servers.Where(row => row.Server.IsMine && row.Server.WillRenew).Sum(row => row.Server.Price);
 
-    public bool Matches(string query) =>
-        query.Length == 0
-        || Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)
-        || _servers.Exists(row =>
-            row.Title.Contains(query, StringComparison.CurrentCultureIgnoreCase)
-            || (!row.Server.IsMine && row.Server.OwnerName.Contains(query, StringComparison.CurrentCultureIgnoreCase))
-        );
+    public IEnumerable<string> SearchTexts =>
+        [Name, .. _servers.Select(row => row.Title), .. _servers.Where(row => !row.Server.IsMine).Select(row => row.Server.OwnerName)];
 
     public void Refresh()
     {

@@ -78,9 +78,11 @@ internal sealed class SearchDictionary
 		foreach (char letter in text.ToLowerInvariant())
 			keys.Append(char.IsBetween(letter, '가', '힣') ? LetterFolding.Fold(new Rune(letter)).Letters : letter.ToString());
 		string typed = keys.ToString();
+		string letters = new FoldedText(text).Letters;
 		return _keyboards.Skip(1)
 			.SelectMany(keyboard => new[] { Retype(typed, keyboard, _keyboards[0]), Retype(typed, _keyboards[0], keyboard) })
 			.OfType<string>()
+			.Where(retyped => new FoldedText(retyped).Letters != letters)
 			.Distinct(StringComparer.Ordinal);
 	}
 
