@@ -1356,7 +1356,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         _addPreviewCts?.Dispose();
         CancellationTokenSource cts = new();
         _addPreviewCts = cts;
-        long placeId = ParsePlaceId(text.Trim());
+        long placeId = RobloxPlaceLink.Read(text);
         if (placeId <= 0)
         {
             AddPreviewIconUrl = null;
@@ -1366,7 +1366,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         try
         {
             await Task.Delay(400, cts.Token);
-            DiscoverGameEntry? game = await HomePageViewModel.LookupPlaceAsync(placeId, cts.Token);
+            RobloxGame? game = await Integrations.RobloxGameSearch.FindByPlaceAsync(placeId, cts.Token);
             string? icon = game == null ? null : await Voidstrap.UI.TaskbarJumpList.ResolveIconUrlAsync(game.UniverseId, cts.Token);
             if (cts.IsCancellationRequested)
                 return;
@@ -2800,7 +2800,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         string text = AddGameText.Trim();
         if (text.Length == 0)
             return;
-        long placeId = ParsePlaceId(text);
+        long placeId = RobloxPlaceLink.Read(text);
         if (placeId <= 0)
         {
             StatusText = Strings.Library_InvalidPlace;
@@ -2846,21 +2846,6 @@ public class LibraryViewModel : INotifyPropertyChanged
             App.Logger.WriteLine("LibraryViewModel", "Add game failed: " + ex.Message);
             StatusText = Strings.Library_PlaceNotFound;
         }
-    }
-
-    private static long ParsePlaceId(string text)
-    {
-        if (long.TryParse(text, out long direct))
-            return direct;
-        int index = text.IndexOf("/games/", StringComparison.OrdinalIgnoreCase);
-        if (index >= 0)
-        {
-            string rest = text.Substring(index + 7);
-            string digits = new string(rest.TakeWhile(char.IsDigit).ToArray());
-            if (long.TryParse(digits, out long fromUrl))
-                return fromUrl;
-        }
-        return 0;
     }
 
     private async Task LoadGamePassesAsync(long universeId, long version, CancellationTokenSource cancellation)
