@@ -11132,4 +11132,10 @@ Washa RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Zima sauti</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Aina ya faili</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Umbizo la sauti</value>
+  </data>
 </root>

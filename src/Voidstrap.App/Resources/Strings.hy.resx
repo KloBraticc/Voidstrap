@@ -11137,4 +11137,10 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Անջատել ձայնը</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Ֆայլի տեսակը</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Ձայնի ձևաչափը</value>
+  </data>
 </root>

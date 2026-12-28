@@ -11136,4 +11136,10 @@ Vula i-RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Thulisa</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Uhlobo lwefayile</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Ifomathi yesandi</value>
+  </data>
 </root>

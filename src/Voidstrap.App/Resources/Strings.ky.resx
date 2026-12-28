@@ -11139,4 +11139,10 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Үнүн өчүрүү</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Файлдын түрү</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Үн форматы</value>
+  </data>
 </root>

@@ -11136,4 +11136,10 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Без гуку</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Тып файла</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Фармат гуку</value>
+  </data>
 </root>

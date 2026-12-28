@@ -11442,4 +11442,10 @@ RiShade فعال شود؟</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>بی‌صدا</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>نوع فایل</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>قالب صدا</value>
+  </data>
 </root>

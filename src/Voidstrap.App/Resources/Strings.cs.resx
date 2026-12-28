@@ -11442,4 +11442,10 @@ Zapnout RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Ztlumit</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Typ souboru</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Formát zvuku</value>
+  </data>
 </root>

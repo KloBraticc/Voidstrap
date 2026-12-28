@@ -11136,4 +11136,10 @@ RiShade ይንቃ?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>ድምጸ-ከል አድርግ</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>የፋይል ዓይነት</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>የድምጽ ቅርጸት</value>
+  </data>
 </root>

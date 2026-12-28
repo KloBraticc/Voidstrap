@@ -11137,4 +11137,10 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Hiq zërin</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Lloji i skedarit</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Formati i audios</value>
+  </data>
 </root>

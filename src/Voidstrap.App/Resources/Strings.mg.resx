@@ -11131,4 +11131,10 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Vonoy ny feo</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Karazana rakitra</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Endrika feo</value>
+  </data>
 </root>

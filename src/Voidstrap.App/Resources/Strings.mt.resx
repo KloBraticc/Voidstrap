@@ -11137,4 +11137,10 @@ Tixgħel RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Agħlaq il-ħoss</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Tip ta' fajl</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Format tal-awdjo</value>
+  </data>
 </root>

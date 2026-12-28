@@ -11136,4 +11136,10 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Whakangū</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Momo kōnae</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Hōputu oro</value>
+  </data>
 </root>

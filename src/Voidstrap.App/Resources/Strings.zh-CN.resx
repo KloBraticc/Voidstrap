@@ -11442,4 +11442,10 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>静音</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>文件类型</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>音频格式</value>
+  </data>
 </root>

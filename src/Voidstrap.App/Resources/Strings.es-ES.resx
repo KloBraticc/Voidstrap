@@ -11442,4 +11442,10 @@ Ejemplo:
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Silenciar</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Tipo de archivo</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Formato de audio</value>
+  </data>
 </root>

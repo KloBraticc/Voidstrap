@@ -11443,4 +11443,10 @@ RiShade inschakelen?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Dempen</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Bestandstype</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Audioformaat</value>
+  </data>
 </root>

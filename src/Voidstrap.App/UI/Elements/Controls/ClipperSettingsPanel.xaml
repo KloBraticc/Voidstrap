@@ -17,12 +17,12 @@
     <controls:OptionControl Margin="0,0,0,10" Header="{resources:Loc Ui_Keybindings_Title}">
       <Button Padding="14,7" VerticalAlignment="Center" Click="KeybindButton_Click" Content="{resources:Loc Ui_Keybindings_Open}" />
     </controls:OptionControl>
-    <ui:CardExpander Header="{resources:Loc Ui_Clipper_StatusRecording}" Icon="VideoClip24" IsExpanded="True" Margin="0,0,0,8">
+    <ui:CardExpander Header="{resources:Loc Ui_Clipper_CaptureSettings}" Icon="VideoClip24" IsExpanded="True" Margin="0,0,0,8">
       <StackPanel>
         <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/rishade/#video-clipper" Header="{resources:Loc Ui_Clipper_RecordingMode}" Description="{resources:Loc Ui_Clipper_RecordingModeHint}">
           <ComboBox MinWidth="190" Padding="10,5" ItemsSource="{Binding Modes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Mode, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Header="{resources:Loc Ui_Pages_Preset}">
+        <controls:OptionControl Header="{resources:Loc Common_Presets}">
           <ComboBox MinWidth="190" Padding="10,5" ItemsSource="{Binding QualityPresets}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding QualityPreset, Mode=TwoWay}" />
         </controls:OptionControl>
         <controls:OptionControl Header="{resources:Loc Ui_Clipper_BufferLength}" Description="{resources:Loc Ui_Clipper_BufferLengthHint}"
@@ -35,7 +35,7 @@
       </StackPanel>
     </ui:CardExpander>
 
-    <ui:CardExpander Header="{resources:Loc Ui_Clipper_VideoQuality}" Icon="Video24" IsExpanded="False" Margin="0,0,0,8">
+    <ui:CardExpander Header="{resources:Loc Ui_Clipper_QualitySection}" Icon="Video24" IsExpanded="False" Margin="0,0,0,8">
       <StackPanel>
         <controls:OptionControl Header="{resources:Loc Ui_Clipper_VideoQuality}" Description="{resources:Loc Ui_Clipper_VideoQualityHint}">
           <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding Qualities}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Quality, Mode=TwoWay}" />
@@ -55,7 +55,7 @@
       </StackPanel>
     </ui:CardExpander>
 
-    <ui:CardExpander Header="{resources:Loc Menu_Mocktail_Group_Audio}" Icon="Desktop24" IsExpanded="False" Margin="0,0,0,8">
+    <ui:CardExpander Header="{resources:Loc Ui_Sound_Tab}" Icon="Speaker224" IsExpanded="False" Margin="0,0,0,8">
       <StackPanel>
         <controls:OptionControl Header="{resources:Loc Ui_Clipper_GameAudio}" Description="{resources:Loc Ui_Clipper_GameAudioHint}">
           <ComboBox MinWidth="190" Padding="10,5" ItemsSource="{Binding AudioSources}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AudioSource, Mode=TwoWay}" />
@@ -85,7 +85,7 @@
             <CheckBox Content="{resources:Loc Ui_Clipper_Mute}" Margin="14,0,0,0" VerticalAlignment="Center" IsChecked="{Binding MicrophoneMuted, Mode=TwoWay}" />
           </StackPanel>
         </controls:OptionControl>
-        <controls:OptionControl Header="{resources:Loc Ui_Misc_Format}">
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_AudioFormat}">
           <StackPanel Orientation="Horizontal">
             <ComboBox MinWidth="105" Padding="10,5" ItemsSource="{Binding SampleRates}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AudioSampleRate, Mode=TwoWay}" />
             <ComboBox MinWidth="96" Margin="6,0,0,0" Padding="10,5" ItemsSource="{Binding AudioChannelOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AudioChannels, Mode=TwoWay}" />
@@ -97,7 +97,7 @@
 
     <ui:CardExpander Header="{resources:Loc Ui_Misc2_Files}" Icon="Folder24" IsExpanded="False" Margin="0,0,0,8">
       <StackPanel>
-        <controls:OptionControl Header="{resources:Loc Ui_Misc_Format}">
+        <controls:OptionControl Header="{resources:Loc Ui_Clipper_FileType}">
           <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding Formats}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Format, Mode=TwoWay}" />
         </controls:OptionControl>
         <TextBlock Text="{resources:Loc Ui_Clipper_ClipsFolder}" FontWeight="SemiBold" Margin="0,8,0,2" />

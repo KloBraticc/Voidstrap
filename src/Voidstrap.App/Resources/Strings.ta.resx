@@ -11136,4 +11136,10 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>ஒலியடக்கு</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>கோப்பு வகை</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ஒலி வடிவம்</value>
+  </data>
 </root>

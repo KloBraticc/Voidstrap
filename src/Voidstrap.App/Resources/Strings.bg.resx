@@ -11442,4 +11442,10 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Без звук</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Тип файл</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Аудио формат</value>
+  </data>
 </root>

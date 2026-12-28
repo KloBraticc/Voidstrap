@@ -11443,4 +11443,10 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>음소거</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>파일 형식</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>오디오 형식</value>
+  </data>
 </root>

@@ -11131,4 +11131,10 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>השתקה</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>סוג קובץ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>תבנית שמע</value>
+  </data>
 </root>

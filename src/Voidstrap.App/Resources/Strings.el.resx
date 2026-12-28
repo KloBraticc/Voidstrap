@@ -11136,4 +11136,10 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Σίγαση</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Τύπος αρχείου</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Μορφή ήχου</value>
+  </data>
 </root>

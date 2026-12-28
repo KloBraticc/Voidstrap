@@ -11136,4 +11136,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>שטיל מאַכן</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>טעקע טיפּ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>קלאַנג פֿאָרמאַט</value>
+  </data>
 </root>

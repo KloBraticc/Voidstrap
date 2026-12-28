@@ -11132,4 +11132,10 @@ Apeere:
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Pa ohùn mọ́</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Irú fáìlì</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Ọ̀nà ìgbékalẹ̀ ohùn</value>
+  </data>
 </root>

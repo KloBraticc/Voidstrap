@@ -11136,4 +11136,10 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>ئۈنسىز قىلىش</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ھۆججەت تىپى</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ئاۋاز فورماتى</value>
+  </data>
 </root>

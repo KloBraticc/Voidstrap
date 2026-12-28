@@ -11131,4 +11131,10 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Gbachie ụda</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Ụdị faịlụ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Usoro ụda</value>
+  </data>
 </root>

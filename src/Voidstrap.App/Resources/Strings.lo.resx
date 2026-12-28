@@ -11137,4 +11137,10 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>ປິດສຽງ</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ປະເພດໄຟລ໌</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ຮູບແບບສຽງ</value>
+  </data>
 </root>

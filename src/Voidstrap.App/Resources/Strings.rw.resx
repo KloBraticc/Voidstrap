@@ -11137,4 +11137,10 @@ Gufungura RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Cecekesha</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Ubwoko bwa dosiye</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Imiterere y'amajwi</value>
+  </data>
 </root>

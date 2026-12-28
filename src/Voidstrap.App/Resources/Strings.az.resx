@@ -11138,4 +11138,10 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Səsi söndür</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Fayl növü</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Səs formatı</value>
+  </data>
 </root>

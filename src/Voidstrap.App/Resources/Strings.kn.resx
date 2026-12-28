@@ -11137,4 +11137,10 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>ಮ್ಯೂಟ್ ಮಾಡಿ</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ಫೈಲ್ ಪ್ರಕಾರ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ಆಡಿಯೊ ಸ್ವರೂಪ</value>
+  </data>
 </root>

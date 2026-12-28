@@ -11443,4 +11443,10 @@ Pavyzdys:
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Nutildyti</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Failo tipas</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Garso formatas</value>
+  </data>
 </root>

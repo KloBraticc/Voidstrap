@@ -11132,4 +11132,10 @@ Bulela RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Thodisa</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Mofuta wa faele</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Sebopeho sa molumo</value>
+  </data>
 </root>

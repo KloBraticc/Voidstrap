@@ -11442,4 +11442,10 @@ Bật RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Tắt tiếng</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Loại tệp</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Định dạng âm thanh</value>
+  </data>
 </root>

@@ -11137,4 +11137,10 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>آواز بند ڪريو</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>فائل جو قسم</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>آڊيو فارميٽ</value>
+  </data>
 </root>

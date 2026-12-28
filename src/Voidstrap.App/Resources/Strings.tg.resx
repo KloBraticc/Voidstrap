@@ -11138,4 +11138,10 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Бесадо кардан</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Навъи файл</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Формати садо</value>
+  </data>
 </root>

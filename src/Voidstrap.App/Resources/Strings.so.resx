@@ -11133,4 +11133,10 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Clipper.Mute" xml:space="preserve">
     <value>Aamusi</value>
   </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Nooca faylka</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Qaabka codka</value>
+  </data>
 </root>

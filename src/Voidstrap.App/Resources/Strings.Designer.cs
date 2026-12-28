@@ -9166,5 +9166,9 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_MicrophoneVolume => ResourceManager.GetString("Ui.Clipper.MicrophoneVolume", resourceCulture);
 
         public static string Ui_Clipper_Mute => ResourceManager.GetString("Ui.Clipper.Mute", resourceCulture);
+
+        public static string Ui_Clipper_FileType => ResourceManager.GetString("Ui.Clipper.FileType", resourceCulture);
+
+        public static string Ui_Clipper_AudioFormat => ResourceManager.GetString("Ui.Clipper.AudioFormat", resourceCulture);
 }
 }
