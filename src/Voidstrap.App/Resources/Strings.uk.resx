@@ -11403,4 +11403,43 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Сповіщення Voidstrap вимкнено. Увімкніть їх у Налаштуваннях, щоб отримувати сповіщення про вхід.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Увесь робочий стіл</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Лише звук гри</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Почати або зупинити запис</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Моно</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Стерео</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Якщо вимкнути запис кліпів, ще не збережений повтор буде видалено. Продовжити?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Кодувальник</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Автоматичний режим вибирає найкращий кодувальник на цьому комп’ютері та використовує H.264, якщо HEVC недоступний.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Лише апаратний</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Лише програмний</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Гучність гри</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Гучність мікрофона</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Вимкнути звук</value>
+  </data>
 </root>

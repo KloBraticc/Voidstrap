@@ -9,6 +9,8 @@ internal enum ClipperAudioSource
 
 internal sealed record ClipperPreferences
 {
+    public static readonly int[] AudioBitrates = [128_000, 160_000, 192_000, 256_000];
+
     public string Mode { get; init; } = "record";
 
     public int BufferSeconds { get; init; } = 30;
@@ -66,8 +68,8 @@ internal sealed record ClipperPreferences
     public static ClipperPreferences FromSettings(AppSettings settings)
     {
         ClipperAudioSource audio = ParseAudio(settings.ClipperAudioSource, settings.ClipperGameAudio);
-        if (audio == ClipperAudioSource.Game && !Voidstrap.Utility.Platform.IsWindows)
-            audio = ClipperAudioSource.Off;
+        if (audio == ClipperAudioSource.Game && !Utility.Platform.IsWindows)
+            audio = ClipperAudioSource.Desktop;
         (OverlayShortcut save, OverlayShortcut record) = FromSettingsShortcuts(settings);
         return new ClipperPreferences
         {
@@ -84,7 +86,7 @@ internal sealed record ClipperPreferences
             Microphone = settings.ClipperMicrophone,
             AudioSampleRate = NormalizeSampleRate(settings.ClipperAudioSampleRate),
             AudioChannels = settings.ClipperAudioChannels == 1 ? 1 : 2,
-            AudioBitrate = NormalizeAudioBitrate(settings.ClipperAudioBitrate),
+            AudioBitrate = NormalizeAudioBitrate(settings.ClipperAudioBitrate, settings.ClipperAudioChannels),
             OutputDevice = settings.ClipperOutputDevice ?? string.Empty,
             MicrophoneDevice = settings.ClipperMicrophoneDevice ?? string.Empty,
             OutputVolume = Math.Clamp(settings.ClipperOutputVolume, 5, 200),
@@ -117,7 +119,7 @@ internal sealed record ClipperPreferences
         settings.ClipperMicrophone = Microphone;
         settings.ClipperAudioSampleRate = NormalizeSampleRate(AudioSampleRate);
         settings.ClipperAudioChannels = AudioChannels == 1 ? 1 : 2;
-        settings.ClipperAudioBitrate = NormalizeAudioBitrate(AudioBitrate);
+        settings.ClipperAudioBitrate = NormalizeAudioBitrate(AudioBitrate, AudioChannels);
         settings.ClipperOutputDevice = OutputDevice ?? string.Empty;
         settings.ClipperMicrophoneDevice = MicrophoneDevice ?? string.Empty;
         settings.ClipperOutputVolume = Math.Clamp(OutputVolume, 5, 200);
@@ -169,10 +171,11 @@ internal sealed record ClipperPreferences
 
     private static int NormalizeSampleRate(int rate) => rate == 44_100 ? 44_100 : 48_000;
 
-    private static int NormalizeAudioBitrate(int bitrate)
+    public static int NormalizeAudioBitrate(int bitrate, int channels)
     {
-        int[] supported = [128_000, 160_000, 192_000, 256_000];
-        return supported.Contains(bitrate) ? bitrate : 160_000;
+        if (!AudioBitrates.Contains(bitrate))
+            return 160_000;
+        return channels == 1 ? Math.Min(bitrate, 192_000) : bitrate;
     }
 
     public static string NormalizeFormat(string? format) => format?.ToLowerInvariant() switch
@@ -190,25 +193,4 @@ internal sealed record ClipperPreferences
         "software" => "software",
         _ => "auto",
     };
-
-    public static bool NeedsNewCapture(ClipperPreferences current, ClipperPreferences next) =>
-        current.Mode != next.Mode
-        || current.BufferSeconds != next.BufferSeconds
-        || current.Height != next.Height
-        || current.Fps != next.Fps
-        || current.Quality != next.Quality
-        || current.Codec != next.Codec
-        || current.Format != next.Format
-        || current.EncoderPreference != next.EncoderPreference
-        || current.AudioSource != next.AudioSource
-        || current.Microphone != next.Microphone
-        || current.AudioSampleRate != next.AudioSampleRate
-        || current.AudioChannels != next.AudioChannels
-        || current.AudioBitrate != next.AudioBitrate
-        || current.OutputDevice != next.OutputDevice
-        || current.MicrophoneDevice != next.MicrophoneDevice
-        || current.OutputVolume != next.OutputVolume
-        || current.MicrophoneVolume != next.MicrophoneVolume
-        || current.OutputMuted != next.OutputMuted
-        || current.MicrophoneMuted != next.MicrophoneMuted;
 }

@@ -11403,4 +11403,43 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap bildirimleri kapalı. Katılma bildirimleri almak için Ayarlar'dan açın.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Tüm masaüstü</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Yalnızca oyun sesi</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Kaydı başlat veya durdur</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Klip kaydediciyi kapatmak henüz kaydedilmemiş tekrarı siler. Devam edilsin mi?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Kodlayıcı</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Otomatik, bu bilgisayardaki en iyi kodlayıcıyı seçer ve HEVC kullanılamadığında H.264 kullanır.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Yalnızca donanım</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Yalnızca yazılım</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Oyun sesi düzeyi</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Mikrofon sesi düzeyi</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Sesi kapat</value>
+  </data>
 </root>

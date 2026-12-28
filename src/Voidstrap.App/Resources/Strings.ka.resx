@@ -11098,4 +11098,43 @@ Uptime: {1}
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-ის შეტყობინებები გამორთულია. ჩართეთ ისინი პარამეტრებში, რომ მიიღოთ შესვლის შეტყობინებები.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>მთელი სამუშაო მაგიდა</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>მხოლოდ თამაშის ხმა</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ჩაწერის დაწყება ან შეჩერება</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>მონო</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>სტერეო</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>კლიპების ჩამწერის გამორთვა წაშლის ჯერ შეუნახავ გამეორებას. გაგრძელდეს?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>კოდირების მოდული</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ავტომატური რეჟიმი ირჩევს ამ კომპიუტერის საუკეთესო კოდირების მოდულს და იყენებს H.264-ს, როცა HEVC მიუწვდომელია.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>მხოლოდ აპარატურული</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>მხოლოდ პროგრამული</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>თამაშის ხმის სიმაღლე</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>მიკროფონის ხმის სიმაღლე</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>დადუმება</value>
+  </data>
 </root>

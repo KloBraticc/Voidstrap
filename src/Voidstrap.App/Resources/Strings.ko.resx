@@ -11404,4 +11404,43 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap 알림이 꺼져 있습니다. 참가 알림을 받으려면 설정에서 켜 주세요.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>전체 데스크톱</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>게임 소리만</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>녹화 시작 또는 중지</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>모노</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>스테레오</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>클리퍼를 끄면 아직 저장하지 않은 리플레이가 삭제됩니다. 계속하시겠습니까?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>인코더</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>자동은 이 컴퓨터에서 가장 적합한 인코더를 선택하고 HEVC를 사용할 수 없으면 H.264를 사용합니다.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>하드웨어만</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>소프트웨어만</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>게임 소리 볼륨</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>마이크 볼륨</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>음소거</value>
+  </data>
 </root>

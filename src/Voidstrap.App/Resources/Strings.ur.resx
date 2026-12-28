@@ -11097,4 +11097,43 @@ RiShade فعال کریں؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap کی اطلاعات بند ہیں۔ شمولیت کے الرٹس حاصل کرنے کے لیے انہیں ترتیبات میں آن کریں۔</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>پورا ڈیسک ٹاپ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>صرف گیم کی آواز</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ریکارڈنگ شروع یا بند کریں</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>مونو</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>اسٹیریو</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>کلپر بند کرنے سے وہ ری پلے حذف ہو جائے گا جو ابھی محفوظ نہیں ہوا۔ جاری رکھیں؟</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>انکوڈر</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>خودکار اس کمپیوٹر کا بہترین انکوڈر منتخب کرتا ہے اور HEVC دستیاب نہ ہونے پر H.264 استعمال کرتا ہے۔</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>صرف ہارڈویئر</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>صرف سافٹ ویئر</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>گیم کی آواز کی سطح</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>مائیکروفون کی آواز کی سطح</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>خاموش کریں</value>
+  </data>
 </root>

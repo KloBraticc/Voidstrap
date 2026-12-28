@@ -11403,4 +11403,43 @@ RiShade فعال شود؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>اعلان‌های Voidstrap خاموش هستند. برای دریافت هشدار پیوستن، آن‌ها را در تنظیمات روشن کنید.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>کل دسکتاپ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>فقط صدای بازی</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>شروع یا توقف ضبط</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>مونو</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>استریو</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>خاموش کردن ضبط کلیپ، بازپخشی را که هنوز ذخیره نشده حذف می‌کند. ادامه می‌دهید؟</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>رمزگذار</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>حالت خودکار بهترین رمزگذار این رایانه را انتخاب می‌کند و وقتی HEVC در دسترس نباشد از H.264 استفاده می‌کند.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>فقط سخت‌افزاری</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>فقط نرم‌افزاری</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>بلندی صدای بازی</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>بلندی صدای میکروفون</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>بی‌صدا</value>
+  </data>
 </root>

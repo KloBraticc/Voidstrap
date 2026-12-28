@@ -37,7 +37,7 @@ public partial class ClipperSettingsPanel : UserControl
             return;
         Microsoft.Win32.OpenFolderDialog dialog = new()
         {
-            Title = Strings.Ui_Clipper_BrowseFolder,
+            Title = Strings.Ui_Clipper_ClipsFolder,
             Multiselect = false,
         };
         if (Directory.Exists(settings.OutputFolder))

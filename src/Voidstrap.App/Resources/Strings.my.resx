@@ -11097,4 +11097,43 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap အသိပေးချက်များ ပိတ်ထားသည်။ ဝင်ရောက်မှု သတိပေးချက်များ ရရန် ဆက်တင်များတွင် ဖွင့်ပါ။</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ဒက်စ်တော့တစ်ခုလုံး</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>ဂိမ်းအသံသာ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ရိုက်ကူးမှု စတင် သို့မဟုတ် ရပ်တန့်ရန်</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>မိုနို</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>စတီရီယို</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ကလစ်ရိုက်ကူးစက်ကို ပိတ်ပါက မသိမ်းရသေးသော ပြန်ဖွင့်မှု ပျက်သွားပါမည်။ ဆက်လုပ်မလား။</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>အန်ကုဒ်ဒါ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>အလိုအလျောက်သည် ဤကွန်ပျူတာရှိ အကောင်းဆုံး အန်ကုဒ်ဒါကို ရွေးပြီး HEVC မရနိုင်လျှင် H.264 ကို သုံးသည်။</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>ဟာ့ဒ်ဝဲသာ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>ဆော့ဖ်ဝဲသာ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ဂိမ်းအသံ ပမာဏ</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>မိုက်ခရိုဖုန်း အသံပမာဏ</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>အသံပိတ်ရန်</value>
+  </data>
 </root>

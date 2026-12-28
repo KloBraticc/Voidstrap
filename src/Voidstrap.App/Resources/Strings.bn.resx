@@ -11097,4 +11097,43 @@ RiShade চালু করবেন?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap বিজ্ঞপ্তি বন্ধ আছে। যোগদানের সতর্কতা পেতে সেটিংসে চালু করুন।</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>সম্পূর্ণ ডেস্কটপ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>শুধু গেমের শব্দ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>রেকর্ডিং শুরু বা বন্ধ</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>মনো</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>স্টেরিও</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ক্লিপার বন্ধ করলে এখনও সংরক্ষণ না করা রিপ্লে মুছে যাবে। চালিয়ে যাবেন?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>এনকোডার</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>স্বয়ংক্রিয় এই কম্পিউটারের সেরা এনকোডার বেছে নেয় এবং HEVC না থাকলে H.264 ব্যবহার করে।</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>শুধু হার্ডওয়্যার</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>শুধু সফটওয়্যার</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>গেমের শব্দের মাত্রা</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>মাইক্রোফোনের শব্দের মাত্রা</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>শব্দ বন্ধ</value>
+  </data>
 </root>

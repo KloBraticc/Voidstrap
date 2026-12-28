@@ -11402,4 +11402,43 @@ I-enable ang RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Naka-off ang mga notification ng Voidstrap. I-on ang mga ito sa Mga setting para makatanggap ng mga abiso sa pagsali.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Buong desktop</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Audio lang ng laro</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Simulan o ihinto ang pag-record</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Kapag pinatay ang clipper, mawawala ang replay na hindi pa nase-save. Magpatuloy?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Encoder</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Pinipili ng Awtomatiko ang pinakamahusay na encoder sa computer na ito at gumagamit ng H.264 kapag hindi available ang HEVC.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Hardware lang</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Software lang</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Volume ng audio ng laro</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Volume ng mikropono</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>I-mute</value>
+  </data>
 </root>

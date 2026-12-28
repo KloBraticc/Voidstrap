@@ -11,30 +11,36 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 {
     public static ClipperSettingsViewModel Instance { get; } = new();
 
-    private ClipperPreferences _draft;
-
     private IReadOnlyList<ChoiceOption<string>> _outputDevices = [];
 
     private IReadOnlyList<ChoiceOption<string>> _microphoneDevices = [];
 
     private ClipperSettingsViewModel()
     {
-        _draft = ClipperPreferences.FromSettings(App.Settings.Prop);
-        if (string.IsNullOrWhiteSpace(_draft.OutputFolder))
-            _draft = _draft with { OutputFolder = ClipLibrary.Folder };
-        if (Voidstrap.Utility.Platform.IsWindows)
-        {
-            _outputDevices = DeviceOptions(DataFlow.Render, _draft.OutputDevice);
-            _microphoneDevices = DeviceOptions(DataFlow.Capture, _draft.MicrophoneDevice);
-        }
         PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
+    }
+
+    private static ClipperPreferences Current => ClipperPreferences.FromSettings(App.Settings.Prop);
+
+    public async Task ReloadAsync()
+    {
+        OnPropertyChanged(string.Empty);
+        if (!SupportsAudioDeviceSelection)
+            return;
+        ClipperPreferences current = Current;
+        (_outputDevices, _microphoneDevices) = await Task.Run(() =>
+            (DeviceOptions(DataFlow.Render, current.OutputDevice), DeviceOptions(DataFlow.Capture, current.MicrophoneDevice)));
+        OnPropertyChanged(nameof(OutputDevices));
+        OnPropertyChanged(nameof(MicrophoneDevices));
+        OnPropertyChanged(nameof(OutputDevice));
+        OnPropertyChanged(nameof(MicrophoneDevice));
     }
 
     public IReadOnlyList<ChoiceOption<string>> Modes { get; } =
         [new("record", static () => Strings.Ui_Clipper_ModeRecord), new("clip", static () => Strings.Ui_Clipper_ModeClip)];
 
     public IReadOnlyList<ChoiceOption<int>> Buffers { get; } =
-        Options(30, static seconds => string.Format(Strings.Ui_Clipper_Seconds, seconds), 15, 30, 60, 120, 300);
+        Options(Current.BufferSeconds, static seconds => string.Format(Strings.Ui_Clipper_Seconds, seconds), 15, 30, 60, 120, 300);
 
     public IReadOnlyList<ChoiceOption<int>> Qualities { get; } =
     [
@@ -45,45 +51,39 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
     ];
 
     public IReadOnlyList<ChoiceOption<int>> Resolutions { get; } =
-        Options(1080, static height => height == 0 ? Strings.Ui_Clipper_ResNative : height + "p", 0, 720, 1080, 1440, 2160);
+        Options(Current.Height, static height => height == 0 ? Strings.Ui_Clipper_ResNative : height + "p", 0, 720, 1080, 1440, 2160);
 
     public IReadOnlyList<ChoiceOption<int>> FrameRates { get; } =
-        Options(60, static rate => rate + " FPS", 30, 60, 120, 144);
+        Options(Current.Fps, static rate => rate + " FPS", 30, 60, 120, 144);
 
     public IReadOnlyList<ChoiceOption<string>> Codecs { get; } =
-        [.. new[] { ("h264", ClipperCapabilities.H264), ("hevc", ClipperCapabilities.Hevc) }
-            .Where(codec => NativeClipper.Capabilities.HasFlag(codec.Item2))
-            .Select(static codec => new ChoiceOption<string>(codec.Item1, () => codec.Item1 == "hevc" ? "HEVC" : "H.264"))];
+        [new("h264", static () => "H.264"), new("hevc", static () => "HEVC")];
 
     public IReadOnlyList<ChoiceOption<string>> Formats { get; } =
-        [.. new[] { ("mp4", ClipperCapabilities.Mp4), ("mov", ClipperCapabilities.Mov), ("m4v", ClipperCapabilities.M4v) }
-            .Where(format => NativeClipper.Capabilities.HasFlag(format.Item2))
-            .Select(static format => new ChoiceOption<string>(format.Item1, () => format.Item1.ToUpperInvariant()))];
+        [new("mp4", static () => "MP4"), new("mov", static () => "MOV"), new("m4v", static () => "M4V")];
 
     public IReadOnlyList<ChoiceOption<string>> EncoderPreferences { get; } =
-        [.. new (string Value, ClipperCapabilities Capability, Func<string> Label)[]
-        {
-            ("auto", ClipperCapabilities.EncoderAuto, static () => Strings.Ui_Clipper_EncoderAuto),
-            ("hardware", ClipperCapabilities.EncoderHardware, static () => Strings.Ui_Clipper_EncoderHardware),
-            ("software", ClipperCapabilities.EncoderSoftware, static () => Strings.Ui_Clipper_EncoderSoftware),
-        }.Where(encoder => NativeClipper.Capabilities.HasFlag(encoder.Item2)).Select(static encoder => new ChoiceOption<string>(encoder.Item1, encoder.Item3))];
+    [
+        new("auto", static () => Strings.Common_Automatic),
+        new("hardware", static () => Strings.Ui_Clipper_EncoderHardware),
+        new("software", static () => Strings.Ui_Clipper_EncoderSoftware),
+    ];
 
     public IReadOnlyList<ChoiceOption<ClipperAudioSource>> AudioSources { get; } =
-        [.. new (ClipperAudioSource Value, ClipperCapabilities Capability, Func<string> Label)[]
-        {
-            (ClipperAudioSource.Off, ClipperCapabilities.AudioOff, static () => Strings.Ui_Clipper_AudioOff),
-            (ClipperAudioSource.Desktop, ClipperCapabilities.AudioDesktop, static () => Strings.Ui_Clipper_AudioDesktop),
-            (ClipperAudioSource.Game, ClipperCapabilities.AudioGame, static () => Strings.Ui_Clipper_AudioVoidstrap),
-        }.Where(source => NativeClipper.Capabilities.HasFlag(source.Item2)).Select(static source => new ChoiceOption<ClipperAudioSource>(source.Item1, source.Item3))];
-
-    public bool SupportsGameAudio { get; } = NativeClipper.Capabilities.HasFlag(ClipperCapabilities.AudioGame);
+    [
+        new(ClipperAudioSource.Off, static () => Strings.Menu_Mocktail_Choice_Off),
+        new(ClipperAudioSource.Desktop, static () => Strings.Ui_Clipper_AudioDesktop),
+        .. Voidstrap.Utility.Platform.IsWindows
+            ? new ChoiceOption<ClipperAudioSource>[] { new(ClipperAudioSource.Game, static () => Strings.Ui_Clipper_AudioGame) }
+            : [],
+    ];
 
     public IReadOnlyList<ChoiceOption<int>> QualityPresets { get; } =
     [
-        new(0, static () => Strings.Ui_Clipper_PresetStandard),
-        new(1, static () => Strings.Ui_Clipper_PresetHigh),
-        new(2, static () => Strings.Ui_Clipper_PresetMaximum),
-        new(-1, static () => Strings.Ui_Clipper_PresetCustom),
+        new(0, static () => Strings.Common_Default),
+        new(1, static () => Strings.Ui_Clipper_QualityHighShort),
+        new(2, static () => Strings.Menu_Mocktail_Sharpness_Maximum),
+        new(-1, static () => Strings.Common_Custom),
     ];
 
     public IReadOnlyList<ChoiceOption<int>> SampleRates { get; } =
@@ -93,15 +93,14 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
         [new(2, static () => Strings.Ui_Clipper_AudioStereo), new(1, static () => Strings.Ui_Clipper_AudioMono)];
 
     public IReadOnlyList<ChoiceOption<int>> AudioBitrateOptions { get; } =
-        [.. new[] { 128_000, 160_000, 192_000, 256_000 }
-            .Select(static bitrate => new ChoiceOption<int>(bitrate, () => bitrate / 1000 + " kbps"))];
+        [.. ClipperPreferences.AudioBitrates.Select(static bitrate => new ChoiceOption<int>(bitrate, () => bitrate / 1000 + " kbps"))];
 
     public string Mode
     {
-        get => _draft.Mode;
+        get => Current.Mode;
         set
         {
-            Update(_draft with { Mode = value == "clip" ? "clip" : "record" });
+            Update(draft => draft with { Mode = value == "clip" ? "clip" : "record" });
             OnPropertyChanged(nameof(IsReplay));
         }
     }
@@ -110,74 +109,74 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 
     public int BufferSeconds
     {
-        get => _draft.BufferSeconds;
-        set => Update(_draft with { BufferSeconds = Math.Clamp(value, 5, 300) });
+        get => Current.BufferSeconds;
+        set => Update(draft => draft with { BufferSeconds = Math.Clamp(value, 5, 300) });
     }
 
     public bool RecordOnGameStart
     {
-        get => _draft.RecordOnGameStart;
-        set => Update(_draft with { RecordOnGameStart = value });
+        get => Current.RecordOnGameStart;
+        set => Update(draft => draft with { RecordOnGameStart = value });
     }
 
     public int ResolutionHeight
     {
-        get => _draft.Height;
+        get => Current.Height;
         set
         {
-            Update(_draft with { Height = Math.Clamp(value, 0, 4320) });
+            Update(draft => draft with { Height = Math.Clamp(value, 0, 4320) });
             OnPropertyChanged(nameof(QualityPreset));
         }
     }
 
     public int FrameRate
     {
-        get => _draft.Fps;
+        get => Current.Fps;
         set
         {
-            Update(_draft with { Fps = Math.Clamp(value, 15, 240) });
+            Update(draft => draft with { Fps = Math.Clamp(value, 15, 240) });
             OnPropertyChanged(nameof(QualityPreset));
         }
     }
 
     public int Quality
     {
-        get => _draft.Quality;
+        get => Current.Quality;
         set
         {
-            Update(_draft with { Quality = Math.Clamp(value, 0, 3) });
+            Update(draft => draft with { Quality = Math.Clamp(value, 0, 3) });
             OnPropertyChanged(nameof(QualityPreset));
         }
     }
 
     public string Codec
     {
-        get => _draft.Codec;
+        get => Current.Codec;
         set
         {
-            Update(_draft with { Codec = value == "hevc" ? "hevc" : "h264" });
+            Update(draft => draft with { Codec = value == "hevc" ? "hevc" : "h264" });
             OnPropertyChanged(nameof(QualityPreset));
         }
     }
 
     public string Format
     {
-        get => _draft.Format;
-        set => Update(_draft with { Format = ClipperPreferences.NormalizeFormat(value) });
+        get => Current.Format;
+        set => Update(draft => draft with { Format = ClipperPreferences.NormalizeFormat(value) });
     }
 
     public string EncoderPreference
     {
-        get => _draft.EncoderPreference;
-        set => Update(_draft with { EncoderPreference = ClipperPreferences.NormalizeEncoderPreference(value) });
+        get => Current.EncoderPreference;
+        set => Update(draft => draft with { EncoderPreference = ClipperPreferences.NormalizeEncoderPreference(value) });
     }
 
     public ClipperAudioSource AudioSource
     {
-        get => _draft.AudioSource;
+        get => Current.AudioSource;
         set
         {
-            Update(_draft with { AudioSource = Enum.IsDefined(value) ? value : ClipperAudioSource.Off });
+            Update(draft => draft with { AudioSource = Enum.IsDefined(value) ? value : ClipperAudioSource.Off });
             OnPropertyChanged(nameof(UsesDesktopAudio));
             OnPropertyChanged(nameof(UsesSystemAudio));
         }
@@ -185,8 +184,8 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 
     public bool Microphone
     {
-        get => _draft.Microphone;
-        set => Update(_draft with { Microphone = value });
+        get => Current.Microphone;
+        set => Update(draft => draft with { Microphone = value });
     }
 
     public IReadOnlyList<ChoiceOption<string>> OutputDevices => _outputDevices;
@@ -195,38 +194,46 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 
     public string OutputDevice
     {
-        get => _draft.OutputDevice;
-        set => Update(_draft with { OutputDevice = value ?? string.Empty });
+        get => Current.OutputDevice;
+        set
+        {
+            if (value != null)
+                Update(draft => draft with { OutputDevice = value });
+        }
     }
 
     public string MicrophoneDevice
     {
-        get => _draft.MicrophoneDevice;
-        set => Update(_draft with { MicrophoneDevice = value ?? string.Empty });
+        get => Current.MicrophoneDevice;
+        set
+        {
+            if (value != null)
+                Update(draft => draft with { MicrophoneDevice = value });
+        }
     }
 
     public int OutputVolume
     {
-        get => _draft.OutputVolume;
-        set => Update(_draft with { OutputVolume = Math.Clamp(value, 5, 200) });
+        get => Current.OutputVolume;
+        set => Update(draft => draft with { OutputVolume = Math.Clamp(value, 5, 200) });
     }
 
     public int MicrophoneVolume
     {
-        get => _draft.MicrophoneVolume;
-        set => Update(_draft with { MicrophoneVolume = Math.Clamp(value, 5, 200) });
+        get => Current.MicrophoneVolume;
+        set => Update(draft => draft with { MicrophoneVolume = Math.Clamp(value, 5, 200) });
     }
 
     public bool OutputMuted
     {
-        get => _draft.OutputMuted;
-        set => Update(_draft with { OutputMuted = value });
+        get => Current.OutputMuted;
+        set => Update(draft => draft with { OutputMuted = value });
     }
 
     public bool MicrophoneMuted
     {
-        get => _draft.MicrophoneMuted;
-        set => Update(_draft with { MicrophoneMuted = value });
+        get => Current.MicrophoneMuted;
+        set => Update(draft => draft with { MicrophoneMuted = value });
     }
 
     public bool UsesDesktopAudio => AudioSource == ClipperAudioSource.Desktop;
@@ -237,160 +244,168 @@ internal sealed class ClipperSettingsViewModel : NotifyPropertyChangedViewModel
 
     public int AudioSampleRate
     {
-        get => _draft.AudioSampleRate;
-        set => Update(_draft with { AudioSampleRate = value == 44_100 ? 44_100 : 48_000 });
+        get => Current.AudioSampleRate;
+        set => Update(draft => draft with { AudioSampleRate = value == 44_100 ? 44_100 : 48_000 });
     }
 
     public int AudioChannels
     {
-        get => _draft.AudioChannels;
+        get => Current.AudioChannels;
         set
         {
-            int channels = value == 1 ? 1 : 2;
-            int bitrate = channels == 1 && !Voidstrap.Utility.Platform.UsesLinuxHost && _draft.AudioBitrate > 192_000
-                ? 192_000
-                : _draft.AudioBitrate;
-            Update(_draft with { AudioChannels = channels, AudioBitrate = bitrate });
+            Update(draft => draft with
+            {
+                AudioChannels = value == 1 ? 1 : 2,
+                AudioBitrate = ClipperPreferences.NormalizeAudioBitrate(draft.AudioBitrate, value),
+            });
+            OnPropertyChanged(nameof(AudioBitrate));
         }
     }
 
     public int AudioBitrate
     {
-        get => _draft.AudioBitrate;
-        set => Update(_draft with
+        get => Current.AudioBitrate;
+        set
         {
-            AudioBitrate = new[] { 128_000, 160_000, 192_000, 256_000 }.Contains(value)
-                && (value < 256_000 || AudioChannels == 2 || Voidstrap.Utility.Platform.UsesLinuxHost)
-                ? value
-                : 160_000,
-        });
+            Update(draft => draft with { AudioBitrate = ClipperPreferences.NormalizeAudioBitrate(value, draft.AudioChannels) });
+            OnPropertyChanged();
+        }
     }
 
     public bool RedBorder
     {
-        get => _draft.RedBorder;
-        set => Update(_draft with { RedBorder = value });
+        get => Current.RedBorder;
+        set => Update(draft => draft with { RedBorder = value });
     }
 
     public bool ShowIndicator
     {
-        get => _draft.ShowIndicator;
-        set => Update(_draft with { ShowIndicator = value });
+        get => Current.ShowIndicator;
+        set => Update(draft => draft with { ShowIndicator = value });
     }
 
     public string OutputFolder
     {
-        get => _draft.OutputFolder;
-        set => Update(_draft with { OutputFolder = value ?? string.Empty });
+        get => Current.OutputFolder is { Length: > 0 } folder ? folder : ClipLibrary.Folder;
+        set
+        {
+            string folder = value?.Trim() ?? string.Empty;
+            if (folder != OutputFolder)
+                Update(draft => draft with { OutputFolder = folder });
+            OnPropertyChanged();
+        }
+    }
+
+    public bool AskForRecordings
+    {
+        get => Current.AskForRecordings;
+        set => Update(draft => draft with { AskForRecordings = value });
     }
 
     public int QualityPreset
     {
-        get => _draft switch
+        get => Current switch
         {
             { Height: 1080, Fps: 60, Quality: 2, Codec: "h264" } => 0,
             { Height: 1440, Fps: 60, Quality: 3, Codec: "h264" } => 1,
-            { Height: 0, Fps: 60, Quality: 3 } when _draft.Codec == MaximumCodec => 2,
+            { Height: 0, Fps: 60, Quality: 3, Codec: "hevc" } => 2,
             _ => -1,
         };
         set
         {
-            ClipperPreferences preset = value switch
+            Update(draft => value switch
             {
-                0 => _draft with { Height = 1080, Fps = 60, Quality = 2, Codec = "h264" },
-                1 => _draft with { Height = 1440, Fps = 60, Quality = 3, Codec = "h264" },
-                2 => _draft with { Height = 0, Fps = 60, Quality = 3, Codec = MaximumCodec },
-                _ => _draft,
-            };
-            if (preset != _draft)
-            {
-                _draft = preset;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(ResolutionHeight));
-                OnPropertyChanged(nameof(FrameRate));
-                OnPropertyChanged(nameof(Quality));
-                OnPropertyChanged(nameof(Codec));
-                OnPropertyChanged(nameof(QualityPreset));
-                NotifySummaryChanged();
-                Persist();
-            }
+                0 => draft with { Height = 1080, Fps = 60, Quality = 2, Codec = "h264" },
+                1 => draft with { Height = 1440, Fps = 60, Quality = 3, Codec = "h264" },
+                2 => draft with { Height = 0, Fps = 60, Quality = 3, Codec = "hevc" },
+                _ => draft,
+            });
+            OnPropertyChanged(nameof(ResolutionHeight));
+            OnPropertyChanged(nameof(FrameRate));
+            OnPropertyChanged(nameof(Quality));
+            OnPropertyChanged(nameof(Codec));
         }
     }
 
-    private string MaximumCodec => NativeClipper.Capabilities.HasFlag(ClipperCapabilities.Hevc) ? "hevc" : "h264";
-
-    public string Summary => Describe(_draft, includeAdvanced: true);
-
-    public static string Describe(ClipperPreferences preferences, bool includeAdvanced = false)
+    public static string Describe(ClipperPreferences preferences)
     {
         List<string> parts =
         [
             preferences.Mode == "clip"
-                ? string.Format(Strings.Ui_Clipper_SummaryReplay, preferences.BufferSeconds)
-                : Strings.Ui_Clipper_SummaryRecord,
+                ? Strings.Ui_Clipper_ModeClip + ", " + string.Format(Strings.Ui_Clipper_Seconds, preferences.BufferSeconds)
+                : Strings.Ui_Clipper_ModeRecord,
         ];
         parts.Add(preferences.Height == 0 ? Strings.Ui_Clipper_ResNative : preferences.Height + "p");
         parts.Add(preferences.Fps + " FPS");
-        if (includeAdvanced || preferences.Format != "mp4")
+        if (preferences.Format != "mp4")
             parts.Add(preferences.Format.ToUpperInvariant());
-        if (includeAdvanced)
-            parts.Add(preferences.Codec == "hevc" ? "HEVC" : "H.264");
         parts.Add(preferences.AudioSource == ClipperAudioSource.Off
-            ? preferences.Microphone ? Strings.Ui_Clipper_Microphone : Strings.Ui_Clipper_AudioOff
-            : preferences.AudioSource == ClipperAudioSource.Desktop ? Strings.Ui_Clipper_AudioDesktop : Strings.Ui_Clipper_AudioVoidstrap);
+            ? preferences.Microphone ? Strings.Ui_Clipper_Microphone : Strings.Menu_Mocktail_Choice_Off
+            : preferences.AudioSource == ClipperAudioSource.Desktop ? Strings.Ui_Clipper_AudioDesktop : Strings.Ui_Clipper_AudioGame);
         if (preferences.AudioSource != ClipperAudioSource.Off && preferences.Microphone)
             parts.Add(Strings.Ui_Clipper_Microphone);
         return string.Join("  ·  ", parts);
     }
 
-    private void Update(ClipperPreferences next, [CallerMemberName] string? property = null)
+    private void Update(Func<ClipperPreferences, ClipperPreferences> change, [CallerMemberName] string? property = null)
     {
-        if (next == _draft)
+        ClipperPreferences current = Current;
+        ClipperPreferences next = change(current);
+        if (next == current)
             return;
-        _draft = next;
-        OnPropertyChanged(property);
-        NotifySummaryChanged();
-        Persist();
-    }
-
-    private void Persist()
-    {
-        _draft.CopyTo(App.Settings.Prop);
+        next.CopyTo(App.Settings.Prop);
         App.Settings.SaveDeferred();
+        OnPropertyChanged(property);
         ClipperService.ApplySettings();
         MenuContainer.SyncClipperHotkey();
-    }
-
-    private void NotifySummaryChanged()
-    {
-        OnPropertyChanged(nameof(Summary));
     }
 
     private static List<ChoiceOption<int>> Options(int current, Func<int, string> label, params int[] presets) =>
         [.. presets.Append(current).Distinct().Order().Select(value => new ChoiceOption<int>(value, () => label(value)))];
 
-    private static IReadOnlyList<ChoiceOption<string>> DeviceOptions(DataFlow flow, string selected)
+    private static List<ChoiceOption<string>> DeviceOptions(DataFlow flow, string selected)
     {
-        List<ChoiceOption<string>> options = [new(string.Empty, static () => Strings.Ui_Clipper_DefaultAudioDevice)];
+        const string LOG_IDENT = "ClipperSettingsViewModel::DeviceOptions";
+        List<ChoiceOption<string>> options = [new(string.Empty, static () => Strings.Ui_Sound_SystemDefault)];
         try
         {
             using MMDeviceEnumerator enumerator = new();
             foreach (MMDevice device in enumerator.EnumerateAudioEndPoints(flow, DeviceState.Active))
             {
-                string id = device.ID;
-                string name = device.FriendlyName;
-                options.Add(new(id, () => name));
+                using (device)
+                {
+                    string name = device.FriendlyName;
+                    options.Add(new(device.ID, () => name));
+                }
             }
         }
         catch (Exception ex) when (ex is COMException or InvalidOperationException)
         {
-            App.Logger?.WriteLine("ClipperSettingsViewModel::DeviceOptions", "Audio devices could not be listed: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "Audio devices could not be listed: " + ex.Message);
         }
         if (!string.IsNullOrEmpty(selected) && options.All(option => !string.Equals(option.Value, selected, StringComparison.Ordinal)))
-            options.Add(new(selected, static () => Strings.Ui_Clipper_UnavailableAudioDevice));
+            options.Add(new(selected, static () => Strings.OverlayDiagnostics_Unavailable));
         return options;
     }
 
-    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e) => OnPropertyChanged(string.Empty);
+    private static void Relabel<T>(IReadOnlyList<ChoiceOption<T>> options)
+    {
+        foreach (ChoiceOption<T> option in options)
+            option.Refresh();
+    }
 
+    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        Relabel(Modes);
+        Relabel(Buffers);
+        Relabel(Qualities);
+        Relabel(Resolutions);
+        Relabel(EncoderPreferences);
+        Relabel(AudioSources);
+        Relabel(QualityPresets);
+        Relabel(AudioChannelOptions);
+        Relabel(OutputDevices);
+        Relabel(MicrophoneDevices);
+        OnPropertyChanged(string.Empty);
+    }
 }

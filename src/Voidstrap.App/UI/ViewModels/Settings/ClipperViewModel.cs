@@ -1,7 +1,5 @@
 using System.ComponentModel;
 using System.Windows;
-using System.Windows.Input;
-using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations.Clipper;
 
 namespace Voidstrap.UI.ViewModels.Settings;
@@ -13,9 +11,7 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
         PropertyChangedEventManager.AddHandler(LocalizedStrings.Instance, OnLanguageChanged, string.Empty);
     }
 
-    public ICommand OpenClipsFolderCommand { get; } = new RelayCommand(static () => Utilities.ShellExecute(ClipLibrary.Folder));
-
-    public string ClipperDescription => ClipperSettingsViewModel.Describe(ClipperService.ActivePreferences);
+    public string ClipperDescription => ClipperSettingsViewModel.Describe(ClipperService.Preferences);
 
     public bool ClipperIsClipMode => ClipperService.ClipMode;
 
@@ -26,18 +22,12 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
         {
             if (value == App.Settings.Prop.ClipperEnabled)
                 return;
-            if (!value && (ClipperService.Status.Recording != 0 || ClipperService.Status.BufferedMs > 0))
+            if (!value
+                && ClipperService.Status.BufferedMs > 0
+                && Frontend.ShowMessageBox(Strings.Ui_Clipper_DisablePrompt, MessageBoxImage.Warning, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
             {
-                MessageBoxResult answer = MessageBox.Show(
-                    string.Format(Strings.Ui_Clipper_DisablePrompt, ClipperService.Status.Recording != 0 ? Strings.Ui_Clipper_SummaryRecord : Strings.Ui_Clipper_CaptureSettings),
-                    Strings.Ui_Clipper_Title,
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
-                if (answer != MessageBoxResult.Yes)
-                {
-                    OnPropertyChanged(nameof(ClipperEnabled));
-                    return;
-                }
+                OnPropertyChanged(nameof(ClipperEnabled));
+                return;
             }
             App.Settings.Prop.ClipperEnabled = value;
             App.Settings.SaveDeferred();
@@ -49,7 +39,6 @@ public sealed class ClipperViewModel : NotifyPropertyChangedViewModel
     public void Refresh()
     {
         OnPropertyChanged(string.Empty);
-        OnPropertyChanged(nameof(ClipperDescription));
     }
 
     public void Activate()

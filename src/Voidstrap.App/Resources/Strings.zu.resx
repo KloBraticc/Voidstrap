@@ -11095,4 +11095,43 @@ Vula i-RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Izaziso ze-Voidstrap zivaliwe. Zivule Kuzilungiselelo ukuze uthole izexwayiso zokungena.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Ideskithophu yonke</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Umsindo wegeyimu kuphela</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Qala noma umise ukurekhoda</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Ukuvala isirekhodi seziqeshana kuzosusa ukudlala kabusha okungakalondolozwa. Qhubeka?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Isiguquli sevidiyo</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Okuzenzakalelayo kukhetha isiguquli sevidiyo esihle kakhulu kule khompyutha futhi kusebenzisa i-H.264 uma i-HEVC ingatholakali.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Ihadiwe kuphela</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Isofthiwe kuphela</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Ivolumu yomsindo wegeyimu</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Ivolumu yemakrofoni</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Thulisa</value>
+  </data>
 </root>

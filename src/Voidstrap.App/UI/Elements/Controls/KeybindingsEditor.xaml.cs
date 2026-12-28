@@ -59,8 +59,8 @@ public partial class KeybindingsEditor : UserControl
                 new(CrosshairId, "SessionKeybindings.ToggleCrosshair", CrosshairDefault, App.Settings.Prop.CrosshairShortcut ?? CrosshairDefault),
                 Catalog("Keystrokes", "SessionKeybindings.ToggleKeystrokes"),
                 Catalog("Music island", "SessionKeybindings.ToggleMusicIsland"),
-                new(ClipperSaveId, "Ui.Clipper.SaveReplayShortcut", null, ClipperService.SaveShortcut),
-                new(ClipperRecordId, "Ui.Clipper.ToggleRecordingShortcut", null, ClipperService.RecordShortcut),
+                new(ClipperSaveId, "Ui.Clipper.SaveClip", ClipperService.DefaultShortcut, ClipperService.SaveShortcut),
+                new(ClipperRecordId, "Ui.Clipper.ToggleRecordingShortcut", ClipperService.DefaultShortcut, ClipperService.RecordShortcut),
             ]),
             new("Ui.OverlayStudio.LayerMusic",
             [
@@ -166,7 +166,7 @@ public partial class KeybindingsEditor : UserControl
         }
 
         KeybindingEntry entry = _recording;
-        KeybindingEntry? owner = AllEntries.FirstOrDefault(other => !ReferenceEquals(other, entry) && other.Binding?.SameAs(candidate) == true);
+        KeybindingEntry? owner = AllEntries.FirstOrDefault(other => !ReferenceEquals(other, entry) && !(IsClipper(other.Id) && IsClipper(entry.Id)) && other.Binding?.SameAs(candidate) == true);
         if (owner != null)
         {
             ShowStatus(string.Format(Strings.Ui_Keybindings_AssignedHint, candidate.Describe(), owner.Command));
@@ -205,7 +205,9 @@ public partial class KeybindingsEditor : UserControl
         StatusText.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    private static bool IsRegisteredGlobal(string id) => id is DockId or ClipperSaveId or ClipperRecordId or CrosshairId;
+    private static bool IsClipper(string id) => id is ClipperSaveId or ClipperRecordId;
+
+    private static bool IsRegisteredGlobal(string id) => id is DockId or CrosshairId || IsClipper(id);
 
     private static void Suspend(KeybindingEntry entry, bool suspend)
     {

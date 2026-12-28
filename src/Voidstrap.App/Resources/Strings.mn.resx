@@ -11100,4 +11100,43 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap мэдэгдэл унтраалттай байна. Нэгдэх мэдэгдэл авахын тулд Тохиргоо хэсэгт асаана уу.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Бүх дэлгэц</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Зөвхөн тоглоомын дуу</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Бичлэг эхлүүлэх эсвэл зогсоох</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Моно</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Стерео</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Клип бичигчийг унтраавал хадгалаагүй дахин тоглуулалт устана. Үргэлжлүүлэх үү?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Кодлогч</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Автомат горим энэ компьютерын хамгийн сайн кодлогчийг сонгож, HEVC боломжгүй үед H.264 ашиглана.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Зөвхөн техник хангамж</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Зөвхөн програм хангамж</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Тоглоомын дууны түвшин</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Микрофоны дууны түвшин</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Дууг хаах</value>
+  </data>
 </root>

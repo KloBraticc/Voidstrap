@@ -11404,4 +11404,43 @@ Pavyzdys:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>„Voidstrap“ pranešimai išjungti. Įjunkite juos nustatymuose, kad gautumėte prisijungimo pranešimus.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Visas darbalaukis</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Tik žaidimo garsas</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Pradėti arba sustabdyti įrašymą</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Išjungus klipų įrašymą, dar neišsaugotas pakartojimas bus prarastas. Tęsti?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Kodavimo priemonė</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Automatinis režimas parenka geriausią šio kompiuterio kodavimo priemonę ir naudoja H.264, kai HEVC nepasiekiamas.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Tik aparatinė įranga</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Tik programinė įranga</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Žaidimo garsumas</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Mikrofono garsumas</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Nutildyti</value>
+  </data>
 </root>

@@ -11403,4 +11403,43 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>การแจ้งเตือนของ Voidstrap ปิดอยู่ เปิดในการตั้งค่าเพื่อรับการแจ้งเตือนเข้าร่วม</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ทั้งเดสก์ท็อป</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>เฉพาะเสียงเกม</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>เริ่มหรือหยุดบันทึก</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>โมโน</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>สเตอริโอ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>การปิดตัวบันทึกคลิปจะลบรีเพลย์ที่ยังไม่ได้บันทึก ดำเนินการต่อหรือไม่</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ตัวเข้ารหัส</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>อัตโนมัติจะเลือกตัวเข้ารหัสที่ดีที่สุดในคอมพิวเตอร์เครื่องนี้ และใช้ H.264 เมื่อไม่มี HEVC</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>เฉพาะฮาร์ดแวร์</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>เฉพาะซอฟต์แวร์</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ระดับเสียงเกม</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>ระดับเสียงไมโครโฟน</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ปิดเสียง</value>
+  </data>
 </root>

@@ -11097,4 +11097,43 @@ Ekzemplo:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Sciigoj de Voidstrap estas malŝaltitaj. Ŝaltu ilin en Agordoj por ricevi aliĝajn sciigojn.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Tuta labortablo</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Nur ludsono</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Komenci aŭ haltigi registradon</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Monofonia</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereofonia</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Malŝalti la klipilon forigas la ankoraŭ ne konservitan reludon. Ĉu daŭrigi?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Kodilo</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Aŭtomata elektas la plej bonan kodilon en ĉi tiu komputilo kaj uzas H.264 kiam HEVC ne disponeblas.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Nur aparataro</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Nur programaro</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Laŭteco de ludsono</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Laŭteco de mikrofono</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Silentigi</value>
+  </data>
 </root>

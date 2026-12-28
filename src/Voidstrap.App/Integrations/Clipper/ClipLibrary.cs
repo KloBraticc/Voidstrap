@@ -45,8 +45,8 @@ internal static class ClipLibrary
 
     private static readonly string[] Extensions = [".mp4", ".mov", ".m4v"];
 
-    public static string NewPath(string? title, bool recording, DateTime time) =>
-        FreePath(Folder, CleanTitle(title) + (recording ? "_Rec_" : "_") + time.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture), ClipperPreferences.Extension(ClipperService.ActiveFormat));
+    public static string NewPath(string? title, bool recording, DateTime time, string extension) =>
+        FreePath(Folder, CleanTitle(title) + (recording ? "_Rec_" : "_") + time.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture), extension);
 
     public static SavedClipInfo Describe(string path)
     {

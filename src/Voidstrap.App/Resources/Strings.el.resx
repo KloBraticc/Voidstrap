@@ -11097,4 +11097,43 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Οι ειδοποιήσεις του Voidstrap είναι απενεργοποιημένες. Ενεργοποιήστε τις στις Ρυθμίσεις για να λαμβάνετε ειδοποιήσεις εισόδου.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Ολόκληρη η επιφάνεια εργασίας</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Μόνο ήχος παιχνιδιού</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Έναρξη ή διακοπή εγγραφής</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Μονοφωνικός</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Στερεοφωνικός</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Η απενεργοποίηση της εγγραφής κλιπ απορρίπτει την επανάληψη που δεν έχει αποθηκευτεί ακόμη. Συνέχεια;</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Κωδικοποιητής</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Η αυτόματη επιλογή διαλέγει τον καλύτερο κωδικοποιητή σε αυτόν τον υπολογιστή και χρησιμοποιεί H.264 όταν το HEVC δεν είναι διαθέσιμο.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Μόνο υλικό</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Μόνο λογισμικό</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Ένταση ήχου παιχνιδιού</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Ένταση μικροφώνου</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Σίγαση</value>
+  </data>
 </root>

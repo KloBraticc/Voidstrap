@@ -11098,4 +11098,43 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ। ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਲਈ ਉਹਨਾਂ ਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ਪੂਰਾ ਡੈਸਕਟਾਪ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਗੇਮ ਦੀ ਆਵਾਜ਼</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਜਾਂ ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>ਮੋਨੋ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ਸਟੀਰੀਓ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ਕਲਿੱਪਰ ਬੰਦ ਕਰਨ ਨਾਲ ਉਹ ਰੀਪਲੇ ਹਟ ਜਾਵੇਗਾ ਜੋ ਅਜੇ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ਐਨਕੋਡਰ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ ਇਸ ਕੰਪਿਊਟਰ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਐਨਕੋਡਰ ਚੁਣਦਾ ਹੈ ਅਤੇ HEVC ਉਪਲਬਧ ਨਾ ਹੋਣ 'ਤੇ H.264 ਵਰਤਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਹਾਰਡਵੇਅਰ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਸਾਫਟਵੇਅਰ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ਗੇਮ ਦੀ ਆਵਾਜ਼ ਦਾ ਪੱਧਰ</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਆਵਾਜ਼ ਦਾ ਪੱਧਰ</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ਮਿਊਟ ਕਰੋ</value>
+  </data>
 </root>

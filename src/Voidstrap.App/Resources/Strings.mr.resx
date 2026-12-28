@@ -11098,4 +11098,43 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap सूचना बंद आहेत. सामील होण्याच्या सूचना मिळवण्यासाठी त्या सेटिंग्जमध्ये चालू करा.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>संपूर्ण डेस्कटॉप</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>फक्त गेमचा आवाज</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>रेकॉर्डिंग सुरू किंवा बंद करा</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>मोनो</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>स्टिरिओ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>क्लिपर बंद केल्यास अजून जतन न केलेला रीप्ले हटवला जाईल. पुढे जायचे?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>एन्कोडर</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>स्वयंचलित या संगणकावरील सर्वोत्तम एन्कोडर निवडते आणि HEVC उपलब्ध नसल्यास H.264 वापरते.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>फक्त हार्डवेअर</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>फक्त सॉफ्टवेअर</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>गेमच्या आवाजाची पातळी</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>मायक्रोफोनच्या आवाजाची पातळी</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>म्यूट करा</value>
+  </data>
 </root>

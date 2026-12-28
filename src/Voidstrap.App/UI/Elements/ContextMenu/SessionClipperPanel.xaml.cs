@@ -29,6 +29,7 @@ public partial class SessionClipperPanel : Window
         InitializeComponent();
         InlineSettings.DataContext = ClipperSettingsViewModel.Instance;
         InlineSettings.KeybindRequested += KeybindButton_Click;
+        _ = ClipperSettingsViewModel.Instance.ReloadAsync();
         _timer.Tick += OnTick;
         ClipperService.StateChanged += OnStateChanged;
         ClipperService.ClipSaved += OnClipSaved;
@@ -133,13 +134,14 @@ public partial class SessionClipperPanel : Window
 
     private async void RecordButton_Click(object sender, RoutedEventArgs e)
     {
-        await RunAsync(ClipperService.ToggleRecordingAsync);
+        _settings.ClipperEnabled = true;
+        await RunAsync(static () => ClipperService.ToggleRecordingAsync());
     }
 
     private async void SaveButton_Click(object sender, RoutedEventArgs e)
     {
         _saving = true;
-        await RunAsync(ClipperService.SaveClipAsync);
+        await RunAsync(static () => ClipperService.SaveClipAsync());
         _saving = false;
         UpdateStatus();
     }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -91,6 +91,8 @@ public partial class MenuContainer : WpfUiWindow
     private OverlayShortcut? _registeredClipperShortcut;
     private OverlayShortcut? _registeredClipperRecordShortcut;
     private OverlayShortcut? _takenClipperShortcut;
+
+    private OverlayShortcut? _takenClipperRecordShortcut;
     private IDisposable? _portableHotkey;
     private IDisposable? _portableClipperHotkey;
     private IDisposable? _portableClipperRecordHotkey;
@@ -629,19 +631,17 @@ public partial class MenuContainer : WpfUiWindow
         if (_closed)
             return;
         _sessionDock?.UpdateClipperVisibility();
-        ReleaseClipperHotkeys();
-        if (!ClipperService.Enabled || _clipperHotkeySuspended)
+        OverlayShortcut none = new() { Key = 0, Modifiers = 0 };
+        bool active = ClipperService.Enabled && !_clipperHotkeySuspended;
+        OverlayShortcut save = active && ClipperService.ClipMode ? ClipperService.SaveShortcut : none;
+        OverlayShortcut record = active ? ClipperService.RecordShortcut : none;
+        if (record.SameAs(save))
+            record = none;
+        if (save.SameAs(_registeredClipperShortcut ?? none) && record.SameAs(_registeredClipperRecordShortcut ?? none))
             return;
-        if (ClipperService.ClipMode)
-        {
-            OverlayShortcut save = ClipperService.SaveShortcut;
-            RegisterClipperShortcut(ClipperHotkeyId, save, OnPortableClipperShortcut, ref _clipperHotkeyRegistered, ref _portableClipperHotkey, ref _registeredClipperShortcut, ref _takenClipperShortcut);
-        }
-        else
-        {
-            OverlayShortcut record = ClipperService.RecordShortcut;
-            RegisterClipperShortcut(ClipperRecordHotkeyId, record, OnPortableClipperRecordShortcut, ref _clipperRecordHotkeyRegistered, ref _portableClipperRecordHotkey, ref _registeredClipperRecordShortcut, ref _takenClipperShortcut);
-        }
+        ReleaseClipperHotkeys();
+        RegisterClipperShortcut(ClipperHotkeyId, save, OnPortableClipperShortcut, ref _clipperHotkeyRegistered, ref _portableClipperHotkey, ref _registeredClipperShortcut, ref _takenClipperShortcut);
+        RegisterClipperShortcut(ClipperRecordHotkeyId, record, OnPortableClipperRecordShortcut, ref _clipperRecordHotkeyRegistered, ref _portableClipperRecordHotkey, ref _registeredClipperRecordShortcut, ref _takenClipperRecordShortcut);
     }
 
     private void RegisterClipperShortcut(
@@ -667,8 +667,7 @@ public partial class MenuContainer : WpfUiWindow
         if (registered)
         {
             saved = shortcut.Copy();
-            if (shortcut.SameAs(taken))
-                taken = null;
+            taken = null;
             return;
         }
         App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered for the clipper, another app already uses it");
@@ -706,36 +705,22 @@ public partial class MenuContainer : WpfUiWindow
             Dispatcher.BeginInvoke(new Action(TriggerClipperRecord));
     }
 
-    private async void TriggerClipperSave()
+    private void TriggerClipperSave()
     {
-        if (_closed || !ClipperService.Enabled || Interlocked.Exchange(ref _clipperTriggered, 1) != 0)
-            return;
-        try
-        {
-            ClipperResult result = await ClipperService.SaveClipAsync();
-            if (result.Error != null)
-                OnClipperFailed(result.Error);
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _clipperTriggered, 0);
-        }
+        if (ClipperService.SaveShortcut.SameAs(ClipperService.RecordShortcut))
+            TriggerClipper(ClipperService.TriggerAsync);
+        else
+            TriggerClipper(static () => ClipperService.SaveClipAsync(true));
     }
 
-    private async void TriggerClipperRecord()
+    private void TriggerClipperRecord() => TriggerClipper(static () => ClipperService.ToggleRecordingAsync(true));
+
+    private async void TriggerClipper(Func<Task> action)
     {
         if (_closed || !ClipperService.Enabled || Interlocked.Exchange(ref _clipperTriggered, 1) != 0)
             return;
-        try
-        {
-            ClipperResult result = await ClipperService.ToggleRecordingAsync();
-            if (result.Error != null)
-                OnClipperFailed(result.Error);
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _clipperTriggered, 0);
-        }
+        await action();
+        Interlocked.Exchange(ref _clipperTriggered, 0);
     }
 
     private void OnClipSaved(SavedClipInfo clip) =>

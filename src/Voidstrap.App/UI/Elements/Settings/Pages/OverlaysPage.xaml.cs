@@ -69,6 +69,7 @@ public partial class OverlaysPage : UiPage
         _keystrokes.PropertyChanged -= OnKeystrokesChanged;
         _keystrokes.PropertyChanged += OnKeystrokesChanged;
         _clipper.Activate();
+        _ = _clipperSettings.ReloadAsync();
         ClipperInlineSettings.KeybindRequested -= OnClipperKeybindRequested;
         ClipperInlineSettings.KeybindRequested += OnClipperKeybindRequested;
         ShowCrosshairKey(null);

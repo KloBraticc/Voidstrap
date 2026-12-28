@@ -25,23 +25,6 @@ internal enum ClipperError
     Busy,
 }
 
-[Flags]
-internal enum ClipperCapabilities : uint
-{
-    None = 0,
-    Mp4 = 1,
-    Mov = 2,
-    M4v = 4,
-    AudioOff = 1 << 4,
-    AudioDesktop = 1 << 5,
-    AudioGame = 1 << 6,
-    EncoderAuto = 1 << 7,
-    EncoderHardware = 1 << 8,
-    EncoderSoftware = 1 << 9,
-    H264 = 1 << 10,
-    Hevc = 1 << 11,
-}
-
 [StructLayout(LayoutKind.Sequential)]
 internal readonly record struct ClipperTarget(long Window, int Left, int Top, int Right, int Bottom);
 
@@ -134,8 +117,6 @@ internal static partial class NativeClipper
         }
     }
 
-    public static ClipperCapabilities Capabilities => Loaded.Value ? (ClipperCapabilities)vc_capabilities() : ClipperCapabilities.None;
-
     public static string Detail
     {
         get
@@ -173,7 +154,7 @@ internal static partial class NativeClipper
 
     public static void SetAudioEndpoints(string output, string microphone)
     {
-        if (Active)
+        if (Loaded.Value)
             _ = vc_audio_endpoints(output, microphone);
     }
 
@@ -242,9 +223,6 @@ internal static partial class NativeClipper
 
     [LibraryImport(Library)]
     private static partial void vc_status(out ClipperStatus status);
-
-    [LibraryImport(Library)]
-    private static partial uint vc_capabilities();
 
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
     private static partial ClipperError vc_save(string path, uint seconds);

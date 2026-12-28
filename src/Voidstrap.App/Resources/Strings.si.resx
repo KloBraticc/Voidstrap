@@ -11098,4 +11098,43 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap දැනුම්දීම් අක්‍රියයි. එක්වීමේ දැනුම්දීම් ලබා ගැනීමට ඒවා සැකසීම් තුළ සක්‍රිය කරන්න.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>සම්පූර්ණ ඩෙස්ක්ටොපය</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>ක්‍රීඩාවේ ශබ්දය පමණයි</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>පටිගත කිරීම අරඹන්න හෝ නවත්වන්න</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>මොනෝ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ස්ටීරියෝ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ක්ලිප් පටිගත කරන්නා අක්‍රිය කළ විට තවම සුරකින ලද නැති නැවත ධාවනය ඉවත් වේ. ඉදිරියට යන්නද?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>එන්කෝඩරය</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ස්වයංක්‍රීය මාදිලිය මෙම පරිගණකයේ හොඳම එන්කෝඩරය තෝරන අතර HEVC නොමැති විට H.264 භාවිත කරයි.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>දෘඩාංග පමණයි</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>මෘදුකාංග පමණයි</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ක්‍රීඩා ශබ්ද මට්ටම</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>මයික්‍රෆෝන ශබ්ද මට්ටම</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>නිහඬ කරන්න</value>
+  </data>
 </root>
