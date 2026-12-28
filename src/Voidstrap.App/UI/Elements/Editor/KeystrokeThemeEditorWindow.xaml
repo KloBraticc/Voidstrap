@@ -47,7 +47,6 @@
           <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleMinimal}" Tag="Minimal" Click="OnExampleClicked" />
           <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleMouse}" Tag="Mouse" Click="OnExampleClicked" />
           <MenuItem Header="{resources:Loc Ui_Keystrokes_Editor_ExampleCps}" Tag="Cps" Click="OnExampleClicked" />
-          <MenuItem Header="JKPS" Tag="Jkps" Click="OnExampleClicked" />
         </MenuItem>
       </Menu>
     </DockPanel>
