@@ -1,0 +1,5 @@
+<Project DefaultTargets="Build">
+	<Target Name="Build">
+		<MSBuild Projects="$(LaneProject)" Targets="$(LaneTargets)" Properties="VoidstrapNativeLane=$(LaneTargets.Replace(';', '-'))" RemoveProperties="LaneProject;LaneTargets" />
+	</Target>
+</Project>
