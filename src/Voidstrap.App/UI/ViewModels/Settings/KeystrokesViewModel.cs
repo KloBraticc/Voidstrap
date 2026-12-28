@@ -41,6 +41,7 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     public KeystrokesViewModel()
     {
         ResetLookCommand = new RelayCommand(ResetLook);
+        ResetStatisticsCommand = new RelayCommand(KeystrokeOverlayWindow.ResetStatistics);
         GrantMacInputCommand = new AsyncRelayCommand(GrantMacInputAsync);
         NewThemeCommand = new RelayCommand(NewTheme);
         EditThemeCommand = new RelayCommand(EditTheme);
@@ -61,6 +62,8 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     private static OverlayLayoutSettings Layout => Settings.OverlayLayout ??= new();
 
     public ICommand ResetLookCommand { get; }
+
+    public ICommand ResetStatisticsCommand { get; }
 
     public ICommand GrantMacInputCommand { get; }
 

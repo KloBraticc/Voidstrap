@@ -1818,6 +1818,9 @@ public partial class SessionOverlayLayoutEditor : Window
         _screenDragWindow?.RefreshFromEditor(_selectedLayer);
     }
 
+    private void ResetKeystrokesStatistics_Click(object sender, RoutedEventArgs e) =>
+        KeystrokeOverlayWindow.ResetStatistics();
+
     private void KeystrokesSlider_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (!_ready || _loading)

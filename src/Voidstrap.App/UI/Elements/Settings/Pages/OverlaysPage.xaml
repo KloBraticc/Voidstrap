@@ -180,6 +180,7 @@
               <CheckBox Content="{resources:Loc Ui_Keystrokes_ShowMouseButtons}" ToolTip="{resources:Loc Ui_Keystrokes_ShowMouseButtonsHint}" IsChecked="{Binding ShowMouseButtons, Mode=TwoWay}" />
               <CheckBox Content="{resources:Loc Ui_Keystrokes_ShowSpaceAndShift}" ToolTip="{resources:Loc Ui_Keystrokes_ShowSpaceAndShiftHint}" IsChecked="{Binding ShowSpaceAndShift, Mode=TwoWay}" />
               <CheckBox Content="{resources:Loc Ui_Keystrokes_ShowCps}" ToolTip="{resources:Loc Ui_Keystrokes_ShowCpsHint}" IsChecked="{Binding ShowCps, Mode=TwoWay}" />
+              <ui:Button Margin="0,8,0,0" HorizontalAlignment="Left" Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Command="{Binding ResetStatisticsCommand}" />
             </StackPanel>
           </controls:OptionControl>
 

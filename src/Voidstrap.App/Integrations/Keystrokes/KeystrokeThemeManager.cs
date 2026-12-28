@@ -104,6 +104,11 @@ internal static class KeystrokeThemeManager
             FontFamily = "Consolas",
             FontWeight = "Bold",
         },
+        new()
+        {
+            Name = "JKPS (Rhythm)",
+            XmlSource = KeystrokeXmlTemplates.Jkps,
+        },
     ];
 
     private static KeystrokeTheme? _activeTheme;

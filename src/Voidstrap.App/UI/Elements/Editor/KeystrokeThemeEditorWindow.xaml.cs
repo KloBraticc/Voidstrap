@@ -94,6 +94,7 @@ public partial class KeystrokeThemeEditorWindow : WpfUiWindow
                 "Minimal" => KeystrokeXmlTemplates.Minimal,
                 "Mouse" => KeystrokeXmlTemplates.Mouse,
                 "Cps" => KeystrokeXmlTemplates.Cps,
+                "Jkps" => KeystrokeXmlTemplates.Jkps,
                 _ => KeystrokeXmlTemplates.Classic,
             }
         );

@@ -1036,7 +1036,7 @@
                 <ui:ToggleSwitch x:Name="KeystrokesShowSpaceToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
             </Border>
-            <Border Style="{StaticResource LastRow}">
+            <Border Style="{StaticResource Row}">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
@@ -1048,6 +1048,9 @@
                 </StackPanel>
                 <ui:ToggleSwitch x:Name="KeystrokesShowCpsToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
+            </Border>
+            <Border Style="{StaticResource LastRow}">
+              <ui:Button HorizontalAlignment="Right" Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Click="ResetKeystrokesStatistics_Click" />
             </Border>
           </StackPanel>
         </Border>

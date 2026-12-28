@@ -10,9 +10,9 @@ namespace Voidstrap.Integrations.Keystrokes;
 
 internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, IDisposable
 {
-    private const int CpsIntervalMs = 500;
+    private const int StatsIntervalMs = 100;
 
-    private const int ClickWindowMs = 1000;
+    private const int TrailIntervalMs = 16;
 
     private const int MouseIntervalMs = 33;
 
@@ -21,15 +21,19 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     private const double MouseDecayMs = 120.0;
 
     private static readonly DoubleAnimation ReleaseFade = CreateReleaseFade();
-    private readonly DispatcherTimer _cpsTimer = new() { Interval = TimeSpan.FromMilliseconds(CpsIntervalMs) };
+    private readonly DispatcherTimer _statsTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(StatsIntervalMs) };
+    private readonly DispatcherTimer _trailTimer = new(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(TrailIntervalMs) };
     private readonly DispatcherTimer _mouseTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(MouseIntervalMs) };
     private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private readonly KeystrokeTelemetry _telemetry = new();
     private readonly bool _liveInput;
     private readonly List<KeystrokeKeyVisual> _keys = [];
     private readonly List<(string Input, TextBlock Text, string Format)> _cpsTexts = [];
-    private readonly Dictionary<string, Queue<double>> _clicks = new(StringComparer.OrdinalIgnoreCase);
+    private readonly List<KeystrokeStatVisual> _statTexts = [];
+    private readonly HashSet<string> _trackedInputs = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<(FrameworkElement Dot, double Travel, TranslateTransform Move, ScaleTransform Scale)> _circles = [];
     private readonly HashSet<string> _held = new(StringComparer.OrdinalIgnoreCase);
+    private string[] _defaultStatInputs = [];
     private string _themeDirectory = string.Empty;
     private string? _configured;
     private KeystrokeRgbEffect? _rgb;
@@ -47,7 +51,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         _liveInput = liveInput;
         Voidstrap.UI.CornerStyle.SetKeep(this, true);
         Focusable = false;
-        _cpsTimer.Tick += OnCpsTick;
+        _statsTimer.Tick += OnStatsTick;
+        _trailTimer.Tick += OnTrailTick;
         _mouseTimer.Tick += OnMouseTick;
         Loaded += OnViewLoaded;
         Unloaded += OnViewUnloaded;
@@ -56,6 +61,12 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     public bool IsRunning { get; private set; }
 
     internal IReadOnlyList<KeystrokeKeyVisual> Keys => _keys;
+
+    internal KeystrokeTelemetry Telemetry => _telemetry;
+
+    internal IReadOnlyList<KeystrokeStatVisual> StatTexts => _statTexts;
+
+    internal IReadOnlyList<(string Input, TextBlock Text, string Format)> CpsTexts => _cpsTexts;
 
     string ICustomThemeHost.ThemeDir => _themeDirectory;
 
@@ -75,7 +86,11 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     void IKeystrokeThemeHost.AddCpsText(string input, TextBlock text, string format)
     {
         _cpsTexts.Add((input, text, format));
-        _clicks.TryAdd(input, new());
+    }
+
+    void IKeystrokeThemeHost.AddStatText(KeystrokeStatVisual stat)
+    {
+        _statTexts.Add(stat);
     }
 
     void IKeystrokeThemeHost.AddMouseCircle(FrameworkElement dot, double travel)
@@ -130,7 +145,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private void StartRgb()
     {
-        _rgb = KeystrokeRgbEffect.Create(this, _keys, _cpsTexts.Select(static item => item.Text), _circles.Select(static circle => circle.Dot));
+        IEnumerable<TextBlock> texts = _cpsTexts.Select(static item => item.Text).Concat(_statTexts.Select(static item => item.Text));
+        _rgb = KeystrokeRgbEffect.Create(this, _keys, texts, _circles.Select(static circle => circle.Dot));
         if (_rgb == null)
             return;
         foreach (KeystrokeKeyVisual key in _keys)
@@ -155,31 +171,77 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
             return ex.Message;
         }
         IsRunning = true;
+        ConfigureTelemetry();
+        double now = _clock.Elapsed.TotalMilliseconds;
+        RefreshStatistics(now);
         foreach (string input in _liveInput ? _keys.Select(static key => key.Input).Where(KeystrokeInputService.IsDown).ToArray() : held)
-            SetKey(input, true);
-        UpdateCps();
+            RestoreHeld(input);
         StartTimers();
         ThemeStateChanged?.Invoke(null);
         return null;
     }
 
-    public bool Uses(string name) =>
-        _keys.Any(key => key.Input.Equals(name, StringComparison.OrdinalIgnoreCase)) || _clicks.ContainsKey(name);
+    private void ConfigureTelemetry()
+    {
+        _defaultStatInputs = _keys
+            .Where(static key => key.Key.Visibility == Visibility.Visible)
+            .Select(static key => key.Input)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        IReadOnlyCollection<string>[] explicitScopes = _statTexts
+            .Where(static stat => stat.Inputs != null)
+            .Select(static stat => stat.Inputs!)
+            .ToArray();
+        string[] trackedInputs = _defaultStatInputs
+            .Concat(_cpsTexts.Select(static item => item.Input))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        _telemetry.Configure(trackedInputs, explicitScopes);
+
+        _trackedInputs.Clear();
+        foreach (string input in trackedInputs)
+            _trackedInputs.Add(input);
+        foreach (IReadOnlyCollection<string> scope in explicitScopes)
+        {
+            foreach (string input in scope)
+                _trackedInputs.Add(input);
+        }
+    }
+
+    private void RestoreHeld(string name)
+    {
+        if (!_held.Add(name))
+            return;
+        foreach (KeystrokeKeyVisual key in _keys)
+        {
+            if (key.Input.Equals(name, StringComparison.OrdinalIgnoreCase))
+                ApplyState(key, true);
+        }
+    }
+
+    public bool Uses(string name) => _trackedInputs.Contains(name);
 
     public void SetKey(string name, bool down)
     {
         if (!IsRunning || (down ? !_held.Add(name) : !_held.Remove(name)))
             return;
+        double now = _clock.Elapsed.TotalMilliseconds;
         foreach (KeystrokeKeyVisual key in _keys)
         {
-            if (key.Input.Equals(name, StringComparison.OrdinalIgnoreCase))
-                ApplyState(key, down);
+            if (!key.Input.Equals(name, StringComparison.OrdinalIgnoreCase))
+                continue;
+            ApplyState(key, down);
+            if (down)
+                key.PressTrail?.Spawn(now);
         }
-        if (down && _clicks.TryGetValue(name, out Queue<double>? clicks))
+        if (down && _trackedInputs.Contains(name))
         {
-            clicks.Enqueue(_clock.Elapsed.TotalMilliseconds);
-            UpdateCps();
+            _telemetry.RecordPress(name, now);
+            RefreshStatistics(now);
+            StartStatsTimer();
         }
+        if (down && _keys.Any(static key => key.PressTrail != null))
+            StartTrailTimer();
         if (KeystrokeKeyNames.IsClickButton(name))
         {
             double scale = _held.Any(KeystrokeKeyNames.IsClickButton) ? 1.2 : 1.0;
@@ -194,6 +256,15 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
             SetKey(name, false);
     }
 
+    internal void ResetStatistics()
+    {
+        _telemetry.Reset();
+        RefreshStatistics(_clock.Elapsed.TotalMilliseconds);
+        _statsTimer.Stop();
+    }
+
+    internal int CurrentInputCps(string input) => _telemetry.GetInputCount(input, _clock.Elapsed.TotalMilliseconds);
+
     public void AddMouse(double dx, double dy)
     {
         _pendingDx += dx;
@@ -204,7 +275,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
 
     private void OnViewUnloaded(object sender, RoutedEventArgs e)
     {
-        _cpsTimer.Stop();
+        _statsTimer.Stop();
+        _trailTimer.Stop();
         _mouseTimer.Stop();
         _rgb?.Stop();
     }
@@ -214,8 +286,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         if (!IsRunning || !IsLoaded)
             return;
         _rgb?.Start();
-        if (_cpsTexts.Count > 0)
-            _cpsTimer.Start();
+        if (_cpsTexts.Count > 0 || _statTexts.Count > 0)
+            _statsTimer.Start();
         if (_circles.Count > 0)
         {
             _lastMouseFrame = _clock.Elapsed.TotalMilliseconds;
@@ -223,19 +295,39 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         }
     }
 
+    private void StartStatsTimer()
+    {
+        if (!IsRunning || !IsLoaded || (_cpsTexts.Count == 0 && _statTexts.Count == 0))
+            return;
+        if (!_statsTimer.IsEnabled)
+            _statsTimer.Start();
+    }
+
+    private void StartTrailTimer()
+    {
+        if (!IsRunning || !IsLoaded || _trailTimer.IsEnabled)
+            return;
+        _trailTimer.Start();
+    }
+
     private void Reset()
     {
-        _cpsTimer.Stop();
+        _statsTimer.Stop();
+        _trailTimer.Stop();
         _mouseTimer.Stop();
         _rgb?.Dispose();
         _rgb = null;
         IsRunning = false;
         _configured = null;
+        foreach (KeystrokeKeyVisual key in _keys)
+            key.PressTrail?.Clear();
         _keys.Clear();
         _cpsTexts.Clear();
-        _clicks.Clear();
+        _statTexts.Clear();
         _circles.Clear();
         _held.Clear();
+        _trackedInputs.Clear();
+        _defaultStatInputs = [];
         _mouseX = _mouseY = _pendingDx = _pendingDy = 0;
         ((ICustomThemeHost)this).UsedNames.Clear();
         ((IKeystrokeThemeHost)this).KeyStyle = null;
@@ -265,25 +357,54 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         return animation;
     }
 
-    private void OnCpsTick(object? sender, EventArgs e) => UpdateCps();
-
-    private void UpdateCps()
+    private void OnStatsTick(object? sender, EventArgs e)
     {
-        double oldest = _clock.Elapsed.TotalMilliseconds - ClickWindowMs;
-        foreach (Queue<double> clicks in _clicks.Values)
+        double now = _clock.Elapsed.TotalMilliseconds;
+        _telemetry.Advance(now);
+        RefreshStatistics(now);
+        if (!_telemetry.HasRecentActivity(now))
+            _statsTimer.Stop();
+    }
+
+    private void OnTrailTick(object? sender, EventArgs e)
+    {
+        double now = _clock.Elapsed.TotalMilliseconds;
+        bool any = false;
+        foreach (KeystrokeKeyVisual key in _keys)
         {
-            while (clicks.TryPeek(out double click) && click < oldest)
-                clicks.Dequeue();
+            if (key.PressTrail?.Tick(now) == true)
+                any = true;
+        }
+        if (!any)
+            _trailTimer.Stop();
+    }
+
+    private void RefreshStatistics(double now)
+    {
+        foreach (KeystrokeStatVisual stat in _statTexts)
+        {
+            KeystrokeSnapshot snapshot = _telemetry.GetSnapshot(stat.Inputs ?? _defaultStatInputs, now);
+            int value = stat.Metric switch
+            {
+                KeystrokeMetric.Kps => snapshot.Kps,
+                KeystrokeMetric.MaxKps => snapshot.MaxKps,
+                KeystrokeMetric.Total => snapshot.Total,
+                KeystrokeMetric.Bpm => snapshot.Bpm,
+                _ => 0,
+            };
+            string next = FormatValue(stat.Format, value);
+            if (stat.Text.Text != next)
+                stat.Text.Text = next;
         }
         foreach (var (input, text, format) in _cpsTexts)
         {
-            string next = FormatCps(format, _clicks[input].Count);
+            string next = FormatValue(format, _telemetry.GetInputCount(input, now));
             if (text.Text != next)
                 text.Text = next;
         }
     }
 
-    private static string FormatCps(string format, int value)
+    private static string FormatValue(string format, int value)
     {
         try
         {
@@ -329,11 +450,13 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         if (_disposed)
             return;
         _disposed = true;
-        _cpsTimer.Tick -= OnCpsTick;
+        _statsTimer.Tick -= OnStatsTick;
+        _trailTimer.Tick -= OnTrailTick;
         _mouseTimer.Tick -= OnMouseTick;
         Loaded -= OnViewLoaded;
         Unloaded -= OnViewUnloaded;
         Reset();
+        _telemetry.Reset();
         Content = null;
         GC.SuppressFinalize(this);
     }

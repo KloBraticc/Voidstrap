@@ -15,7 +15,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
         private const string KeyStyleName = "KeyStyle";
 
-        private static readonly HashSet<string> KeystrokeElementNames = new(StringComparer.Ordinal) { KeyStyleName, "Key", "CpsText", "MouseCircle" };
+        private static readonly HashSet<string> KeystrokeElementNames = new(StringComparer.Ordinal) { KeyStyleName, "Key", "CpsText", "StatText", "MouseCircle" };
 
         private static readonly HashSet<string> DialogOnlyElementNames = new(StringComparer.Ordinal)
         {
@@ -190,11 +190,13 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             return new DummyFrameworkElement { Visibility = Visibility.Collapsed };
         }
 
-        private static Border HandleXmlElement_Key(ICustomThemeHost dialog, XElement xmlElement)
+        private static FrameworkElement HandleXmlElement_Key(ICustomThemeHost dialog, XElement xmlElement)
         {
             IKeystrokeThemeHost host = RequireKeystrokes(dialog, xmlElement);
             XElement merged = MergeKeyStyle(host, xmlElement);
             string input = GetXmlAttribute(merged, "Input").Trim();
+            double trailHeight = Math.Clamp(ParseXmlAttribute<double>(merged, "PressTrailHeight", 0), 0, 400);
+            double trailMs = Math.Clamp(ParseXmlAttribute<double>(merged, "PressTrailMs", 450), 80, 2000);
             (double width, double height) = DefaultKeySize(input);
             if (merged.Attribute("Width") == null)
                 merged.SetAttributeValue("Width", width);
@@ -277,8 +279,26 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             layers.Children.Add(content);
             key.Child = layers;
 
-            if (!KeystrokeKeyNames.IsAllowedBySettings(input, App.Settings.Prop))
+            KeystrokePressTrail? pressTrail = null;
+            FrameworkElement keyRoot = key;
+            if (trailHeight > 0)
+            {
+                Brush trailBrush = ResolveKeystrokeBrush(host, merged, "PressTrailBrush", "Accent");
+                Canvas trailCanvas = new()
+                {
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Bottom,
+                };
+                pressTrail = new KeystrokePressTrail(trailCanvas, key.Width, trailHeight, trailMs, trailBrush, key.CornerRadius.TopLeft);
+                keyRoot = WrapKeyWithTrail(key, trailCanvas, trailHeight);
+            }
+
+            bool allowed = KeystrokeKeyNames.IsAllowedBySettings(input, App.Settings.Prop);
+            if (!allowed)
+            {
                 key.Visibility = Visibility.Collapsed;
+                keyRoot.Visibility = Visibility.Collapsed;
+            }
 
             host.AddKey(
                 new KeystrokeKeyVisual
@@ -294,9 +314,47 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                     CpsForeground = cpsForeground,
                     PressedCpsForeground = pressedCpsForeground,
                     PressedScale = Math.Clamp(ParseXmlAttribute<double>(merged, "PressedScale", 0.96), 0.5, 1.5),
+                    PressTrail = pressTrail,
                 }
             );
-            return key;
+            return keyRoot;
+        }
+
+        private static FrameworkElement WrapKeyWithTrail(Border key, Canvas trail, double trailHeight)
+        {
+            Grid lane = new()
+            {
+                SnapsToDevicePixels = true,
+                Width = key.Width,
+                Height = trailHeight + key.Height,
+                Margin = key.Margin,
+                HorizontalAlignment = key.HorizontalAlignment,
+                VerticalAlignment = key.VerticalAlignment,
+                Opacity = key.Opacity,
+            };
+            Grid.SetRow(lane, Grid.GetRow(key));
+            Grid.SetColumn(lane, Grid.GetColumn(key));
+            Grid.SetRowSpan(lane, Grid.GetRowSpan(key));
+            Grid.SetColumnSpan(lane, Grid.GetColumnSpan(key));
+            Panel.SetZIndex(lane, Panel.GetZIndex(key));
+
+            Grid.SetRow(key, 0);
+            Grid.SetColumn(key, 0);
+            Grid.SetRowSpan(key, 1);
+            Grid.SetColumnSpan(key, 1);
+            Panel.SetZIndex(key, 0);
+            key.Margin = new Thickness(0);
+            key.HorizontalAlignment = HorizontalAlignment.Center;
+            key.VerticalAlignment = VerticalAlignment.Center;
+            key.Opacity = 1;
+
+            lane.RowDefinitions.Add(new RowDefinition { Height = new GridLength(trailHeight) });
+            lane.RowDefinitions.Add(new RowDefinition { Height = new GridLength(key.Height) });
+            Grid.SetRow(trail, 0);
+            Grid.SetRow(key, 1);
+            lane.Children.Add(trail);
+            lane.Children.Add(key);
+            return lane;
         }
 
         private static TextBlock HandleXmlElement_CpsText(ICustomThemeHost dialog, XElement xmlElement)
@@ -309,6 +367,54 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                 text.Visibility = Visibility.Collapsed;
             host.AddCpsText(input, text, xmlElement.Attribute("Format")?.Value ?? "{0} CPS");
             return text;
+        }
+
+        private static TextBlock HandleXmlElement_StatText(ICustomThemeHost dialog, XElement xmlElement)
+        {
+            IKeystrokeThemeHost host = RequireKeystrokes(dialog, xmlElement);
+            string rawMetric = GetXmlAttribute(xmlElement, "Metric").Trim();
+            if (!Enum.TryParse(rawMetric, ignoreCase: true, out KeystrokeMetric metric) || !Enum.IsDefined(metric))
+                throw new CustomThemeException("CustomTheme.Errors.ElementAttributeConversionError", xmlElement.Name, "Metric", rawMetric);
+
+            IReadOnlyCollection<string>? inputs = ParseStatInputs(xmlElement);
+            string defaultFormat = metric switch
+            {
+                KeystrokeMetric.Kps => "{0} KPS",
+                KeystrokeMetric.MaxKps => "Max: {0}",
+                KeystrokeMetric.Total => "Total: {0}",
+                KeystrokeMetric.Bpm => "BPM: {0}",
+                _ => "{0}",
+            };
+            TextBlock text = new();
+            HandleXmlElement_TextBlock_Base(host, text, xmlElement);
+            host.AddStatText(
+                new KeystrokeStatVisual
+                {
+                    Text = text,
+                    Metric = metric,
+                    Format = xmlElement.Attribute("Format")?.Value ?? defaultFormat,
+                    Inputs = inputs,
+                }
+            );
+            return text;
+        }
+
+        private static IReadOnlyCollection<string>? ParseStatInputs(XElement xmlElement)
+        {
+            XAttribute? attribute = xmlElement.Attribute("Inputs");
+            if (attribute == null)
+                return null;
+
+            List<string> inputs = [];
+            foreach (string part in attribute.Value.Split(','))
+            {
+                string input = part.Trim();
+                if (!KeystrokeKeyNames.IsSupportedInput(input))
+                    throw new CustomThemeException("CustomTheme.Errors.ElementAttributeConversionError", xmlElement.Name, "Inputs", attribute.Value);
+                if (!inputs.Contains(input, StringComparer.OrdinalIgnoreCase))
+                    inputs.Add(input);
+            }
+            return inputs;
         }
 
         private static Border HandleXmlElement_MouseCircle(ICustomThemeHost dialog, XElement xmlElement)

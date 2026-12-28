@@ -163,6 +163,7 @@ internal static class WindowAudit
         AuditBootstrapperIcons();
         AuditThemeEditorWindow();
         AuditKeystrokeThemes();
+        AuditKeystrokeTelemetry();
         AuditPlacement();
         AuditOwnedDialogs();
         AuditDownloadBindings();
@@ -2743,8 +2744,17 @@ internal static class WindowAudit
     private static void AuditKeystrokeThemes()
     {
         Window? probe = null;
+        AppSettings settings = App.Settings.Prop;
+        bool showKeys = settings.KeystrokesShowKeys;
+        bool showMouse = settings.KeystrokesShowMouseButtons;
+        bool showSpace = settings.KeystrokesShowSpaceAndShift;
+        bool showCps = settings.KeystrokesShowCps;
         try
         {
+            settings.KeystrokesShowKeys = true;
+            settings.KeystrokesShowMouseButtons = true;
+            settings.KeystrokesShowSpaceAndShift = true;
+            settings.KeystrokesShowCps = true;
             List<(string Name, string Xml)> themes = Voidstrap.Integrations.Keystrokes.KeystrokeThemeManager
                 .GetBuiltInThemes()
                 .Select(theme => (theme.Name, theme.GetXml()))
@@ -2753,6 +2763,7 @@ internal static class WindowAudit
             themes.Add(("template Minimal", Voidstrap.Integrations.Keystrokes.KeystrokeXmlTemplates.Minimal));
             themes.Add(("template Mouse", Voidstrap.Integrations.Keystrokes.KeystrokeXmlTemplates.Mouse));
             themes.Add(("template Cps", Voidstrap.Integrations.Keystrokes.KeystrokeXmlTemplates.Cps));
+            themes.Add(("template JKPS", Voidstrap.Integrations.Keystrokes.KeystrokeXmlTemplates.Jkps));
             Voidstrap.Integrations.Keystrokes.KeystrokeTheme legacy = new()
             {
                 Name = "legacy",
@@ -2789,6 +2800,11 @@ internal static class WindowAudit
                 bool drawn = content is { ActualWidth: > 8, ActualHeight: > 8 };
                 bool expectsKeys = name != "template Cps";
                 bool pressed = true;
+                bool trailSpawned = true;
+                bool trailFinished = true;
+                bool statsUpdated = true;
+                bool cpsUpdated = true;
+                string cpsDetail = string.Empty;
                 if (expectsKeys)
                 {
                     Voidstrap.Integrations.Keystrokes.KeystrokeKeyVisual? key = view.Keys.FirstOrDefault(k => k.Key.Visibility == Visibility.Visible);
@@ -2798,14 +2814,38 @@ internal static class WindowAudit
                     {
                         view.SetKey(key.Input, true);
                         pressed = key.Highlight.Opacity > 0.99 && ReferenceEquals(key.Label.Foreground, key.PressedForeground);
+                        if (name == "template JKPS")
+                        {
+                            trailSpawned = key.PressTrail is { ActiveCount: > 0 };
+                            statsUpdated = view.StatTexts.Count == 4
+                                && view.StatTexts.Any(stat =>
+                                    stat.Metric == Voidstrap.Integrations.Keystrokes.KeystrokeMetric.Total
+                                    && stat.Text.Text == "Total: 1"
+                                );
+                        }
                         view.SetKey(key.Input, false);
                         pressed &= ReferenceEquals(key.Label.Foreground, key.Foreground);
+                        if (name == "template JKPS")
+                        {
+                            Pump(650);
+                            trailFinished = key.PressTrail is { ActiveCount: 0 };
+                        }
                     }
                 }
+                if (name == "template Cps")
+                {
+                    view.ResetStatistics();
+                    view.SetKey("LMB", true);
+                    int cpsCount = view.CurrentInputCps("LMB");
+                    string? cpsText = view.CpsTexts.FirstOrDefault(item => string.Equals(item.Input, "LMB", StringComparison.OrdinalIgnoreCase)).Text?.Text;
+                    cpsUpdated = cpsCount == 1 && cpsText == "1 L";
+                    cpsDetail = $" count {cpsCount}, text '{cpsText}', bindings {view.CpsTexts.Count}";
+                    view.SetKey("LMB", false);
+                }
                 Emit(
-                    drawn && pressed
+                    drawn && pressed && trailSpawned && trailFinished && statsUpdated && cpsUpdated
                         ? $"keystroke theme {name}: OK, {view.Keys.Count} keys, {content!.ActualWidth:0}x{content.ActualHeight:0}"
-                        : $"keystroke theme {name}: FAIL, drawn {drawn}, press state {pressed}, {view.Keys.Count} keys"
+                        : $"keystroke theme {name}: FAIL, drawn {drawn}, press state {pressed}, trail spawn {trailSpawned}, trail finish {trailFinished}, stats {statsUpdated}, cps {cpsUpdated}{cpsDetail}, {view.Keys.Count} keys"
                 );
             }
 
@@ -2815,6 +2855,23 @@ internal static class WindowAudit
             Emit(launcherOnly != null ? "keystroke theme launcher element: OK, rejected" : "keystroke theme launcher element: FAIL, accepted");
             string? wrongRoot = view.Load("<VoidstrapCustomBootstrapper Version=\"1\" />", directory);
             Emit(wrongRoot != null ? "keystroke theme wrong root: OK, rejected" : "keystroke theme wrong root: FAIL, accepted");
+            string? badMetric = view.Load("<VoidstrapKeystrokes Version=\"1\"><StatText Metric=\"Nope\" /></VoidstrapKeystrokes>", directory);
+            Emit(badMetric != null ? "keystroke theme invalid statistic: OK, rejected" : "keystroke theme invalid statistic: FAIL, accepted");
+            string? badInputs = view.Load("<VoidstrapKeystrokes Version=\"1\"><StatText Metric=\"Kps\" Inputs=\"D,Missing\" /></VoidstrapKeystrokes>", directory);
+            Emit(badInputs != null ? "keystroke theme invalid statistic inputs: OK, rejected" : "keystroke theme invalid statistic inputs: FAIL, accepted");
+            string? optionalError = view.Load(
+                "<VoidstrapKeystrokes Version=\"1\"><Key Input=\"D\" /><StatText Metric=\"Total\" Format=\"Total: {0}\" /></VoidstrapKeystrokes>",
+                directory
+            );
+            Pump(60);
+            bool optionalOk = optionalError == null && view.Keys.Count == 1 && view.Keys[0].PressTrail == null && view.StatTexts.Count == 1;
+            if (optionalOk)
+            {
+                view.SetKey("D", true);
+                optionalOk = view.StatTexts[0].Text.Text == "Total: 1";
+                view.SetKey("D", false);
+            }
+            Emit(optionalOk ? "keystroke theme no-trail statistics: OK, optional trail omitted" : $"keystroke theme no-trail statistics: FAIL, {optionalError ?? "press state or values wrong"}");
             view.Dispose();
 
             Voidstrap.UI.Elements.Bootstrapper.CustomDialog launcher = new();
@@ -2834,8 +2891,68 @@ internal static class WindowAudit
         }
         finally
         {
+            settings.KeystrokesShowKeys = showKeys;
+            settings.KeystrokesShowMouseButtons = showMouse;
+            settings.KeystrokesShowSpaceAndShift = showSpace;
+            settings.KeystrokesShowCps = showCps;
             probe?.Close();
             Pump(80);
+        }
+    }
+
+    private static void AuditKeystrokeTelemetry()
+    {
+        try
+        {
+            string[] keys = ["D", "F", "J", "K"];
+            Voidstrap.Integrations.Keystrokes.KeystrokeTelemetry telemetry = new();
+            telemetry.Configure(keys, new IReadOnlyCollection<string>[] { keys, ["D"] });
+            telemetry.RecordPress("D", 0);
+            telemetry.RecordPress("F", 100);
+            telemetry.RecordPress("J", 200);
+            telemetry.RecordPress("K", 300);
+            var first = telemetry.GetSnapshot(keys, 300);
+            var firstOk = first == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(4, 4, 4, 600);
+
+            telemetry.RecordPress("Z", 400);
+            var untracked = telemetry.GetSnapshot(keys, 400);
+            var untrackedOk = untracked == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(4, 4, 4, 600);
+
+            telemetry.RecordPress("D", 1000);
+            var rolling = telemetry.GetSnapshot(keys, 1000);
+            var rollingOk = rolling == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(5, 5, 5, 600);
+
+            telemetry.Advance(1001);
+            var expired = telemetry.GetSnapshot(keys, 1001);
+            var expiredOk = expired == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(4, 5, 5, 600);
+            var scoped = telemetry.GetSnapshot(["D"], 1001);
+            var scopedOk = scoped == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(1, 2, 2, 60);
+
+            telemetry.Reset();
+            telemetry.RecordPress("D", 10000);
+            telemetry.RecordPress("F", 10250);
+            var active = telemetry.GetSnapshot(keys, 10250);
+            var activeOk = active == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(2, 2, 2, 240);
+            telemetry.Advance(12250);
+            var idle = telemetry.GetSnapshot(keys, 12250);
+            var idleOk = idle == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(0, 2, 2, 0);
+
+            telemetry.Reset();
+            telemetry.RecordPress("D", 20000);
+            telemetry.RecordPress("F", 20000);
+            var chord = telemetry.GetSnapshot(keys, 20000);
+            var chordOk = chord == new Voidstrap.Integrations.Keystrokes.KeystrokeSnapshot(2, 2, 2, 0);
+
+            bool ok = firstOk && untrackedOk && rollingOk && expiredOk && scopedOk && activeOk && idleOk && chordOk;
+            Emit(
+                ok
+                    ? "keystroke telemetry: OK, rolling KPS, peak, total, scoped inputs, BPM, idle expiry, reset and chord handling"
+                    : $"keystroke telemetry: FAIL, first {firstOk}, untracked {untrackedOk}, rolling {rollingOk}, expired {expiredOk}, scoped {scopedOk}, active {activeOk}, idle {idleOk}, chord {chordOk}"
+            );
+        }
+        catch (Exception ex)
+        {
+            Emit($"keystroke telemetry: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
         }
     }
 
