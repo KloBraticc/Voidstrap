@@ -12,17 +12,30 @@
 
 #define LAYER_NAME "VK_LAYER_VOIDSTRAP_overlay"
 #define SHM_MAGIC 0x564f5356u
-#define SHM_VERSION 1u
-#define SHM_HEADER 64u
+#define SHM_VERSION 2u
+#define SHM_HEADER 128u
 #define MAX_EDGE 4096u
 #define MAX_ITEMS 64
+#define MAX_WAITS 8
 #define EXPORT __attribute__((visibility("default")))
+
+typedef struct {
+	uint32_t x;
+	uint32_t y;
+	uint32_t width;
+	uint32_t height;
+} region;
+
+typedef struct {
+	region bounds;
+	region damage;
+} slot_regions;
 
 typedef struct {
 	uint32_t magic;
 	uint32_t version;
 	volatile uint32_t sequence;
-	volatile uint32_t slot;
+	uint32_t reserved;
 	uint32_t width;
 	uint32_t height;
 	uint32_t visible;
@@ -33,7 +46,10 @@ typedef struct {
 	volatile uint32_t swap_height;
 	volatile uint32_t capture_sequence;
 	volatile uint32_t capture_format;
+	slot_regions slots[2];
 } shm_header;
+
+_Static_assert(sizeof(shm_header) == SHM_HEADER, "the shared header must match the writer");
 
 typedef struct {
 	void *key;
@@ -51,8 +67,12 @@ typedef struct {
 	VkCommandBuffer commands;
 	VkFence fence;
 	VkSemaphore finished;
+	VkBuffer staging;
+	VkDeviceMemory staging_memory;
+	void *staging_mapped;
+	VkDeviceSize staging_size;
 	int submitted;
-	int captured;
+	int reusable;
 } frame_entry;
 
 typedef struct swapchain_entry swapchain_entry;
@@ -112,6 +132,7 @@ typedef struct {
 	PFN_vkCmdSetViewport cmd_viewport;
 	PFN_vkCmdSetScissor cmd_scissor;
 	PFN_vkCmdPipelineBarrier cmd_barrier;
+	PFN_vkCmdClearColorImage cmd_clear;
 	PFN_vkCmdCopyBufferToImage cmd_copy;
 	PFN_vkCmdCopyImageToBuffer cmd_copy_out;
 	PFN_vkGetFenceStatus fence_status;
@@ -154,13 +175,12 @@ struct swapchain_entry {
 	VkImage texture;
 	VkDeviceMemory texture_memory;
 	VkImageView texture_view;
-	VkBuffer staging;
-	VkDeviceMemory staging_memory;
-	void *staging_mapped;
 	uint32_t texture_width;
 	uint32_t texture_height;
 	uint32_t uploaded_sequence;
+	region bounds;
 	int texture_ready;
+	int texture_stale;
 	int capturable;
 	VkBuffer capture;
 	VkDeviceMemory capture_memory;
@@ -250,6 +270,48 @@ static int memory_type(device_entry *device, uint32_t bits, VkMemoryPropertyFlag
 	return -1;
 }
 
+static uint32_t smaller(uint32_t a, uint32_t b)
+{
+	return a < b ? a : b;
+}
+
+static uint32_t larger(uint32_t a, uint32_t b)
+{
+	return a > b ? a : b;
+}
+
+static region clamp_region(region area, uint32_t width, uint32_t height)
+{
+	area.x = smaller(area.x, width);
+	area.y = smaller(area.y, height);
+	area.width = smaller(area.width, width - area.x);
+	area.height = smaller(area.height, height - area.y);
+	return area;
+}
+
+static region join_regions(region a, region b)
+{
+	if (!a.width || !a.height)
+		return b;
+	if (!b.width || !b.height)
+		return a;
+	uint32_t right = larger(a.x + a.width, b.x + b.width), bottom = larger(a.y + a.height, b.y + b.height);
+	region joined = { smaller(a.x, b.x), smaller(a.y, b.y), 0, 0 };
+	joined.width = right - joined.x;
+	joined.height = bottom - joined.y;
+	return joined;
+}
+
+static void wait_for_frames(swapchain_entry *chain)
+{
+	device_entry *d = chain->device;
+	for (uint32_t i = 0; i < chain->count; i++) {
+		if (chain->frames[i].submitted)
+			d->wait_fences(d->device, 1, &chain->frames[i].fence, VK_TRUE, UINT64_MAX);
+		chain->frames[i].reusable = 0;
+	}
+}
+
 static void destroy_texture(swapchain_entry *chain)
 {
 	device_entry *d = chain->device;
@@ -259,16 +321,9 @@ static void destroy_texture(swapchain_entry *chain)
 		d->destroy_image(d->device, chain->texture, NULL);
 	if (chain->texture_memory)
 		d->free_memory(d->device, chain->texture_memory, NULL);
-	if (chain->staging)
-		d->destroy_buffer(d->device, chain->staging, NULL);
-	if (chain->staging_memory)
-		d->free_memory(d->device, chain->staging_memory, NULL);
 	chain->texture_view = VK_NULL_HANDLE;
 	chain->texture = VK_NULL_HANDLE;
 	chain->texture_memory = VK_NULL_HANDLE;
-	chain->staging = VK_NULL_HANDLE;
-	chain->staging_memory = VK_NULL_HANDLE;
-	chain->staging_mapped = NULL;
 	chain->texture_width = 0;
 	chain->texture_height = 0;
 	chain->texture_ready = 0;
@@ -277,6 +332,7 @@ static void destroy_texture(swapchain_entry *chain)
 static int create_texture(swapchain_entry *chain, uint32_t width, uint32_t height)
 {
 	device_entry *d = chain->device;
+	wait_for_frames(chain);
 	destroy_texture(chain);
 	VkImageCreateInfo image = {
 		.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
@@ -311,25 +367,6 @@ static int create_texture(swapchain_entry *chain, uint32_t width, uint32_t heigh
 	};
 	if (d->create_view(d->device, &view, NULL, &chain->texture_view) != VK_SUCCESS)
 		return 0;
-	VkBufferCreateInfo buffer = {
-		.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
-		.size = (VkDeviceSize)width * height * 4,
-		.usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-		.sharingMode = VK_SHARING_MODE_EXCLUSIVE
-	};
-	if (d->create_buffer(d->device, &buffer, NULL, &chain->staging) != VK_SUCCESS)
-		return 0;
-	d->buffer_requirements(d->device, chain->staging, &requirements);
-	type = memory_type(d, requirements.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-	if (type < 0)
-		return 0;
-	allocate.allocationSize = requirements.size;
-	allocate.memoryTypeIndex = (uint32_t)type;
-	if (d->allocate_memory(d->device, &allocate, NULL, &chain->staging_memory) != VK_SUCCESS)
-		return 0;
-	d->bind_buffer(d->device, chain->staging, chain->staging_memory, 0);
-	if (d->map_memory(d->device, chain->staging_memory, 0, VK_WHOLE_SIZE, 0, &chain->staging_mapped) != VK_SUCCESS)
-		return 0;
 	VkDescriptorImageInfo descriptor = { chain->sampler, chain->texture_view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL };
 	VkWriteDescriptorSet write = {
 		.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
@@ -341,7 +378,51 @@ static int create_texture(swapchain_entry *chain, uint32_t width, uint32_t heigh
 	d->update_sets(d->device, 1, &write, 0, NULL);
 	chain->texture_width = width;
 	chain->texture_height = height;
-	chain->uploaded_sequence = 0xffffffffu;
+	chain->bounds = (region){ 0, 0, 0, 0 };
+	chain->texture_stale = 1;
+	return 1;
+}
+
+static void destroy_staging(device_entry *d, frame_entry *frame)
+{
+	if (frame->staging)
+		d->destroy_buffer(d->device, frame->staging, NULL);
+	if (frame->staging_memory)
+		d->free_memory(d->device, frame->staging_memory, NULL);
+	frame->staging = VK_NULL_HANDLE;
+	frame->staging_memory = VK_NULL_HANDLE;
+	frame->staging_mapped = NULL;
+	frame->staging_size = 0;
+}
+
+static int reserve_staging(device_entry *d, frame_entry *frame, VkDeviceSize needed)
+{
+	if (frame->staging_size >= needed)
+		return 1;
+	destroy_staging(d, frame);
+	VkDeviceSize size = 65536;
+	while (size < needed)
+		size *= 2;
+	VkBufferCreateInfo buffer = {
+		.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
+		.size = size,
+		.usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+		.sharingMode = VK_SHARING_MODE_EXCLUSIVE
+	};
+	if (d->create_buffer(d->device, &buffer, NULL, &frame->staging) != VK_SUCCESS)
+		return 0;
+	VkMemoryRequirements requirements;
+	d->buffer_requirements(d->device, frame->staging, &requirements);
+	int type = memory_type(d, requirements.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+	VkMemoryAllocateInfo allocate = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = requirements.size, .memoryTypeIndex = (uint32_t)type };
+	if (type < 0
+		|| d->allocate_memory(d->device, &allocate, NULL, &frame->staging_memory) != VK_SUCCESS
+		|| d->bind_buffer(d->device, frame->staging, frame->staging_memory, 0) != VK_SUCCESS
+		|| d->map_memory(d->device, frame->staging_memory, 0, VK_WHOLE_SIZE, 0, &frame->staging_mapped) != VK_SUCCESS) {
+		destroy_staging(d, frame);
+		return 0;
+	}
+	frame->staging_size = size;
 	return 1;
 }
 
@@ -494,6 +575,7 @@ static void destroy_chain_resources(swapchain_entry *chain)
 			d->destroy_fence(d->device, frame->fence, NULL);
 		if (frame->finished)
 			d->destroy_semaphore(d->device, frame->finished, NULL);
+		destroy_staging(d, frame);
 	}
 	free(chain->frames);
 	chain->frames = NULL;
@@ -684,135 +766,191 @@ fail:
 	return 0;
 }
 
-static void record_upload(device_entry *d, swapchain_entry *chain, VkCommandBuffer commands)
+static void record_upload(device_entry *d, swapchain_entry *chain, frame_entry *frame, region area, VkCommandBuffer commands)
 {
-	VkImageMemoryBarrier to_transfer = {
+	int fresh = !chain->texture_ready;
+	VkImageMemoryBarrier barrier = {
 		.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
 		.srcAccessMask = 0,
 		.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
-		.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED,
+		.oldLayout = fresh ? VK_IMAGE_LAYOUT_UNDEFINED : VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
 		.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 		.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
 		.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
 		.image = chain->texture,
 		.subresourceRange = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1 }
 	};
-	d->cmd_barrier(commands, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1, &to_transfer);
-	VkBufferImageCopy region = {
+	d->cmd_barrier(commands, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1, &barrier);
+	if (fresh) {
+		VkClearColorValue transparent = { .float32 = { 0.0f, 0.0f, 0.0f, 0.0f } };
+		d->cmd_clear(commands, chain->texture, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &transparent, 1, &barrier.subresourceRange);
+		barrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+		barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+		d->cmd_barrier(commands, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1, &barrier);
+	}
+	VkBufferImageCopy copy = {
 		.imageSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 },
-		.imageExtent = { chain->texture_width, chain->texture_height, 1 }
+		.imageOffset = { (int32_t)area.x, (int32_t)area.y, 0 },
+		.imageExtent = { area.width, area.height, 1 }
 	};
-	d->cmd_copy(commands, chain->staging, chain->texture, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
-	VkImageMemoryBarrier to_shader = to_transfer;
-	to_shader.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
-	to_shader.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
-	to_shader.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-	to_shader.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-	d->cmd_barrier(commands, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, NULL, 0, NULL, 1, &to_shader);
+	d->cmd_copy(commands, frame->staging, chain->texture, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+	barrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+	barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+	barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	barrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	d->cmd_barrier(commands, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, NULL, 0, NULL, 1, &barrier);
 }
 
-static int prepare_overlay(swapchain_entry *chain, int *needs_upload)
+static int overlay_visible(swapchain_entry *chain)
 {
-	*needs_upload = 0;
 	open_shared();
 	if (!shared)
 		return 0;
 	shared->swap_width = chain->extent.width;
 	shared->swap_height = chain->extent.height;
-	if (!shared->visible)
-		return 0;
-	uint32_t sequence = shared->sequence;
-	__atomic_thread_fence(__ATOMIC_ACQUIRE);
+	return shared->visible != 0;
+}
+
+static int prepare_overlay(swapchain_entry *chain, frame_entry *frame, region *upload)
+{
+	uint32_t sequence = __atomic_load_n(&shared->sequence, __ATOMIC_ACQUIRE);
 	uint32_t width = shared->width;
 	uint32_t height = shared->height;
-	uint32_t slot = shared->slot & 1u;
+	uint32_t slot = sequence & 1u;
 	if (width == 0 || height == 0 || width > MAX_EDGE || height > MAX_EDGE)
 		return 0;
 	if (width != chain->texture_width || height != chain->texture_height) {
 		if (!create_texture(chain, width, height))
 			return 0;
 	}
-	if (sequence != chain->uploaded_sequence) {
-		const uint8_t *pixels = (const uint8_t *)shared + SHM_HEADER + (size_t)slot * MAX_EDGE * MAX_EDGE * 4u;
-		memcpy(chain->staging_mapped, pixels, (size_t)width * height * 4u);
+	if (sequence != chain->uploaded_sequence || chain->texture_stale) {
+		region bounds = clamp_region(shared->slots[slot].bounds, width, height);
+		region damage = clamp_region(shared->slots[slot].damage, width, height);
+		region area = chain->texture_stale || sequence != chain->uploaded_sequence + 1u ? join_regions(chain->bounds, bounds) : damage;
+		if (area.width && area.height) {
+			size_t row = (size_t)area.width * 4u;
+			if (!reserve_staging(chain->device, frame, (VkDeviceSize)row * area.height))
+				return chain->texture_ready;
+			const uint8_t *pixels = (const uint8_t *)shared + SHM_HEADER + (size_t)slot * MAX_EDGE * MAX_EDGE * 4u;
+			pixels += ((size_t)area.y * width + area.x) * 4u;
+			for (uint32_t y = 0; y < area.height; y++)
+				memcpy((uint8_t *)frame->staging_mapped + y * row, pixels + (size_t)y * width * 4u, row);
+			*upload = area;
+		}
+		__atomic_thread_fence(__ATOMIC_ACQUIRE);
+		int overwritten = shared->sequence != sequence;
+		chain->bounds = overwritten ? join_regions(area, bounds) : bounds;
+		chain->texture_stale = overwritten;
 		chain->uploaded_sequence = sequence;
-		*needs_upload = 1;
 	}
-	return chain->texture_ready || *needs_upload;
+	return (chain->texture_ready || upload->width) && chain->bounds.width && chain->bounds.height;
+}
+
+static VkRect2D overlay_area(const swapchain_entry *chain)
+{
+	uint64_t width = chain->texture_width, height = chain->texture_height;
+	VkExtent2D extent = chain->extent;
+	region area = chain->bounds;
+	uint32_t left = (uint32_t)((uint64_t)area.x * extent.width / width);
+	uint32_t top = (uint32_t)((uint64_t)area.y * extent.height / height);
+	uint32_t right = (uint32_t)(((uint64_t)(area.x + area.width) * extent.width + width - 1) / width);
+	uint32_t bottom = (uint32_t)(((uint64_t)(area.y + area.height) * extent.height + height - 1) / height);
+	if (extent.width != width || extent.height != height) {
+		uint32_t margin_x = 1u + extent.width / (uint32_t)width, margin_y = 1u + extent.height / (uint32_t)height;
+		left = left > margin_x ? left - margin_x : 0;
+		top = top > margin_y ? top - margin_y : 0;
+		right = smaller(right + margin_x, extent.width);
+		bottom = smaller(bottom + margin_y, extent.height);
+	}
+	return (VkRect2D){ { (int32_t)left, (int32_t)top }, { right - left, bottom - top } };
+}
+
+static void record_draw(device_entry *d, swapchain_entry *chain, frame_entry *frame, VkCommandBuffer commands)
+{
+	VkRect2D area = overlay_area(chain);
+	VkRenderPassBeginInfo pass = {
+		.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,
+		.renderPass = chain->render_pass,
+		.framebuffer = frame->framebuffer,
+		.renderArea = area
+	};
+	d->cmd_begin_pass(commands, &pass, VK_SUBPASS_CONTENTS_INLINE);
+	VkViewport viewport = { 0.0f, 0.0f, (float)chain->extent.width, (float)chain->extent.height, 0.0f, 1.0f };
+	d->cmd_viewport(commands, 0, 1, &viewport);
+	d->cmd_scissor(commands, 0, 1, &area);
+	d->cmd_bind_pipeline(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, chain->pipeline);
+	d->cmd_bind_sets(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, chain->pipeline_layout, 0, 1, &chain->descriptor_set, 0, NULL);
+	d->cmd_draw(commands, 3, 1, 0, 0);
+	d->cmd_end_pass(commands);
 }
 
 static VkResult VKAPI_CALL layer_QueuePresentKHR(VkQueue queue, const VkPresentInfoKHR *info)
 {
-	device_entry *d;
-	pthread_mutex_lock(&lock);
-	d = find_device(dispatch_key(queue));
-	pthread_mutex_unlock(&lock);
-	if (!d)
-		return VK_ERROR_DEVICE_LOST;
 	if (shared) {
 		__atomic_add_fetch(&shared->presented, 1, __ATOMIC_RELAXED);
 		shared->present_ns = now_ns();
 	}
-	int graphics_queue = 0;
 	pthread_mutex_lock(&lock);
+	device_entry *d = find_device(dispatch_key(queue));
+	if (!d) {
+		pthread_mutex_unlock(&lock);
+		return VK_ERROR_DEVICE_LOST;
+	}
+	PFN_vkQueuePresentKHR present = d->present;
+	int graphics_queue = 0;
 	for (uint32_t i = 0; i < d->queue_count; i++)
 		if (d->queues[i] == queue)
 			graphics_queue = d->queue_families[i] == d->graphics_family;
-	pthread_mutex_unlock(&lock);
-	if (!info || info->swapchainCount != 1 || !d->has_graphics || !graphics_queue)
-		return d->present(queue, info);
-
-	pthread_mutex_lock(&lock);
-	swapchain_entry *chain = d->swapchains;
-	while (chain && chain->handle != info->pSwapchains[0])
-		chain = chain->next;
-	int upload = 0;
-	int usable = chain && !chain->failed && info->pImageIndices[0] < chain->count;
-	if (usable)
-		finish_capture(chain);
-	int draw = usable && prepare_overlay(chain, &upload);
-	frame_entry *frame = usable ? &chain->frames[info->pImageIndices[0]] : NULL;
-	int capture = usable && wants_capture(chain);
+	swapchain_entry *chain = NULL;
+	if (info && info->swapchainCount == 1 && d->has_graphics && graphics_queue) {
+		chain = d->swapchains;
+		while (chain && chain->handle != info->pSwapchains[0])
+			chain = chain->next;
+	}
+	if (!chain || chain->failed || info->pImageIndices[0] >= chain->count) {
+		pthread_mutex_unlock(&lock);
+		return present(queue, info);
+	}
+	finish_capture(chain);
+	int draw = overlay_visible(chain);
+	int capture = wants_capture(chain);
 	if (!draw && !capture) {
 		pthread_mutex_unlock(&lock);
-		return d->present(queue, info);
+		return present(queue, info);
 	}
+	frame_entry *frame = &chain->frames[info->pImageIndices[0]];
 	if (frame->submitted)
 		d->wait_fences(d->device, 1, &frame->fence, VK_TRUE, UINT64_MAX);
-	d->reset_fences(d->device, 1, &frame->fence);
-	d->reset_commands(frame->commands, 0);
-	VkCommandBufferBeginInfo begin = { .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO, .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT };
-	d->begin_commands(frame->commands, &begin);
-	if (upload)
-		record_upload(d, chain, frame->commands);
-	if (capture)
-		record_capture(d, chain, frame, frame->commands);
-	if (draw) {
-		VkRenderPassBeginInfo pass = {
-			.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,
-			.renderPass = chain->render_pass,
-			.framebuffer = frame->framebuffer,
-			.renderArea = { { 0, 0 }, chain->extent }
-		};
-		d->cmd_begin_pass(frame->commands, &pass, VK_SUBPASS_CONTENTS_INLINE);
-		VkViewport viewport = { 0.0f, 0.0f, (float)chain->extent.width, (float)chain->extent.height, 0.0f, 1.0f };
-		VkRect2D scissor = { { 0, 0 }, chain->extent };
-		d->cmd_viewport(frame->commands, 0, 1, &viewport);
-		d->cmd_scissor(frame->commands, 0, 1, &scissor);
-		d->cmd_bind_pipeline(frame->commands, VK_PIPELINE_BIND_POINT_GRAPHICS, chain->pipeline);
-		d->cmd_bind_sets(frame->commands, VK_PIPELINE_BIND_POINT_GRAPHICS, chain->pipeline_layout, 0, 1, &chain->descriptor_set, 0, NULL);
-		d->cmd_draw(frame->commands, 3, 1, 0, 0);
-		d->cmd_end_pass(frame->commands);
+	region upload = { 0, 0, 0, 0 };
+	region drawn = chain->bounds;
+	draw = draw && prepare_overlay(chain, frame, &upload);
+	if (!draw && !capture && !upload.width) {
+		pthread_mutex_unlock(&lock);
+		return present(queue, info);
 	}
-	d->end_commands(frame->commands);
+	if (memcmp(&drawn, &chain->bounds, sizeof(drawn)))
+		for (uint32_t i = 0; i < chain->count; i++)
+			chain->frames[i].reusable = 0;
+	d->reset_fences(d->device, 1, &frame->fence);
+	if (!draw || upload.width || capture || !frame->reusable) {
+		d->reset_commands(frame->commands, 0);
+		VkCommandBufferBeginInfo begin = { .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+		d->begin_commands(frame->commands, &begin);
+		if (upload.width)
+			record_upload(d, chain, frame, upload, frame->commands);
+		if (capture)
+			record_capture(d, chain, frame, frame->commands);
+		if (draw)
+			record_draw(d, chain, frame, frame->commands);
+		d->end_commands(frame->commands);
+		frame->reusable = draw && !upload.width && !capture;
+	}
 
 	uint32_t waits = info->waitSemaphoreCount;
-	VkPipelineStageFlags *stages = NULL;
-	if (waits) {
-		stages = malloc(sizeof(VkPipelineStageFlags) * waits);
-		for (uint32_t i = 0; stages && i < waits; i++)
-			stages[i] = capture ? VK_PIPELINE_STAGE_ALL_COMMANDS_BIT : VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-	}
+	VkPipelineStageFlags few_stages[MAX_WAITS];
+	VkPipelineStageFlags *stages = waits <= MAX_WAITS ? few_stages : malloc(sizeof(VkPipelineStageFlags) * waits);
+	for (uint32_t i = 0; stages && i < waits; i++)
+		stages[i] = capture ? VK_PIPELINE_STAGE_ALL_COMMANDS_BIT : VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
 	VkSubmitInfo submit = {
 		.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
 		.waitSemaphoreCount = stages ? waits : 0,
@@ -824,14 +962,15 @@ static VkResult VKAPI_CALL layer_QueuePresentKHR(VkQueue queue, const VkPresentI
 		.pSignalSemaphores = &frame->finished
 	};
 	VkResult submitted = d->submit(queue, 1, &submit, frame->fence);
-	free(stages);
+	if (stages != few_stages)
+		free(stages);
 	if (submitted != VK_SUCCESS) {
 		chain->failed = 1;
 		pthread_mutex_unlock(&lock);
-		return d->present(queue, info);
+		return present(queue, info);
 	}
 	frame->submitted = 1;
-	if (upload)
+	if (upload.width)
 		chain->texture_ready = 1;
 	if (capture) {
 		chain->capture_pending = 1;
@@ -841,7 +980,7 @@ static VkResult VKAPI_CALL layer_QueuePresentKHR(VkQueue queue, const VkPresentI
 	replaced.waitSemaphoreCount = 1;
 	replaced.pWaitSemaphores = &frame->finished;
 	pthread_mutex_unlock(&lock);
-	return d->present(queue, &replaced);
+	return present(queue, &replaced);
 }
 
 static void remember_queue(device_entry *d, uint32_t family, VkQueue queue)
@@ -1034,6 +1173,7 @@ static VkResult VKAPI_CALL layer_CreateDevice(VkPhysicalDevice physical, const V
 	LOAD(cmd_viewport, "vkCmdSetViewport");
 	LOAD(cmd_scissor, "vkCmdSetScissor");
 	LOAD(cmd_barrier, "vkCmdPipelineBarrier");
+	LOAD(cmd_clear, "vkCmdClearColorImage");
 	LOAD(cmd_copy, "vkCmdCopyBufferToImage");
 	LOAD(cmd_copy_out, "vkCmdCopyImageToBuffer");
 	LOAD(fence_status, "vkGetFenceStatus");
