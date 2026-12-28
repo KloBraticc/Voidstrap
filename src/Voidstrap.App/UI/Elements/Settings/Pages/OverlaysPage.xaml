@@ -129,6 +129,26 @@
             </StackPanel>
           </controls:OptionControl>
 
+          <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_Rgb}" Description="{resources:Loc Ui_Keystrokes_RgbDescription}">
+            <ComboBox MinWidth="180" Padding="10,5" ItemsSource="{Binding RgbModes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding RgbMode, Mode=TwoWay}" />
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Ui_Misc3_Speed}" Visibility="{Binding RgbEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal">
+              <Slider Width="200" Minimum="25" Maximum="300" TickFrequency="25" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding RgbSpeed, Mode=TwoWay}" />
+              <TextBlock Width="48" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding RgbSpeed, StringFormat={}{0:0}%}" />
+            </StackPanel>
+          </controls:OptionControl>
+
+          <controls:OptionControl Header="{resources:Loc Menu_Mods_Managed_AppliesTo}" Visibility="{Binding RgbEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel>
+              <CheckBox Content="{resources:Loc Ui_Keystrokes_KeyColor}" IsChecked="{Binding RgbKeys, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_EditorSettings_TextColor}" IsChecked="{Binding RgbText, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Keystrokes_BorderColor}" IsChecked="{Binding RgbBorder, Mode=TwoWay}" />
+              <CheckBox Content="{resources:Loc Ui_Keystrokes_PressedColor}" IsChecked="{Binding RgbPressed, Mode=TwoWay}" />
+            </StackPanel>
+          </controls:OptionControl>
+
           <controls:OptionControl Header="{resources:Loc Ui_Appearance_CornerRoundness}">
             <StackPanel Orientation="Horizontal">
               <Slider Width="200" Minimum="0" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CornerRadius, Mode=TwoWay}" />

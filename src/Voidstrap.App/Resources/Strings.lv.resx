@@ -10969,6 +10969,18 @@ Iespējot RiShade?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Apmales krāsa</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB krāsas</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Taustiņi nepārtraukti maina krāsu, izejot cauri visām varavīksnes krāsām.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Krāsu cikls</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Varavīksnes vilnis</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Rādāmie taustiņi</value>
   </data>

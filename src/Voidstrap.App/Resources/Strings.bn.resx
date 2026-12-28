@@ -10968,6 +10968,18 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>বর্ডারের রঙ</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB রং</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>কী গুলোর রঙ রংধনুর সব রঙে ক্রমাগত বদলাতে থাকে।</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>রঙের চক্র</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>রংধনু তরঙ্গ</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>যে কী দেখানো হবে</value>
   </data>

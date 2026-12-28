@@ -10968,6 +10968,18 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>అంచు రంగు</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB రంగులు</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>కీల రంగు ఇంద్రధనుస్సు రంగులలో నిరంతరం మారుతూ ఉంటుంది.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>రంగుల చక్రం</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>ఇంద్రధనుస్సు తరంగం</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>చూపించాల్సిన కీలు</value>
   </data>

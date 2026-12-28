@@ -10969,6 +10969,18 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>അരികിന്റെ നിറം</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB നിറങ്ങൾ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>കീകളുടെ നിറം മഴവില്ലിന്റെ നിറങ്ങളിലൂടെ തുടർച്ചയായി മാറുന്നു.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>വർണ്ണ ചക്രം</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>മഴവിൽ തരംഗം</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>കാണിക്കേണ്ട കീകൾ</value>
   </data>

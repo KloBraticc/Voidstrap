@@ -10970,6 +10970,18 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Hoshiya rangi</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB ranglar</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Tugmalar rangi kamalak ranglari bo'ylab uzluksiz o'zgarib turadi.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Rang sikli</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Kamalak to'lqini</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Ko'rsatiladigan tugmalar</value>
   </data>

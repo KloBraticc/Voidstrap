@@ -10969,6 +10969,18 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Ngjyra e kufirit</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>Ngjyrat RGB</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Tastet ndryshojnë vazhdimisht nëpër ngjyrat e ylberit.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Cikli i ngjyrave</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Vala e ylberit</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Tastet që shfaqen</value>
   </data>

@@ -10968,6 +10968,18 @@ Aktiveer RiShade?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Randkleur</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB-kleure</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Laat die sleutels aanhoudend deur die kleure van die reënboog verander.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Kleursiklus</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Reënbooggolf</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Sleutels om te wys</value>
   </data>

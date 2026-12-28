@@ -10968,6 +10968,18 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>بارڈر کا رنگ</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB رنگ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>کلیدوں کا رنگ قوس قزح کے رنگوں میں مسلسل بدلتا رہتا ہے۔</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>رنگوں کا چکر</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>قوس قزح کی لہر</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>دکھائی جانے والی کلیدیں</value>
   </data>

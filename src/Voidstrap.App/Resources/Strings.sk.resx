@@ -10969,6 +10969,18 @@ Zapnúť RiShade?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Farba okraja</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB farby</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Klávesy plynule menia farbu cez všetky farby dúhy.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Cyklus farieb</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Dúhová vlna</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Zobrazené klávesy</value>
   </data>

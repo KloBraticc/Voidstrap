@@ -480,6 +480,12 @@ namespace Voidstrap.Models.Persistable
         public bool KeystrokesShowMouseButtons { get; set; } = true;
         public bool KeystrokesShowSpaceAndShift { get; set; } = true;
         public bool KeystrokesShowCps { get; set; } = true;
+        public KeystrokesRgbMode KeystrokesRgbMode { get; set; } = KeystrokesRgbMode.Off;
+        public double KeystrokesRgbSpeed { get; set; } = 100;
+        public bool KeystrokesRgbKeys { get; set; } = false;
+        public bool KeystrokesRgbText { get; set; } = true;
+        public bool KeystrokesRgbBorder { get; set; } = true;
+        public bool KeystrokesRgbPressed { get; set; } = true;
         public bool KeystrokesKeyboardSound { get; set; } = false;
         public string KeystrokesKeyboardSoundPack { get; set; } = "Mechanical";
         public string KeystrokesKeyboardCustomWav { get; set; } = string.Empty;

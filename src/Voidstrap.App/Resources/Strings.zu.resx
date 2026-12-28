@@ -10966,6 +10966,18 @@ Vula i-RiShade?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Umbala womngcele</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>Imibala ye-RGB</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Okhiye bashintsha njalo ngemibala yothingo lwenkosazane.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Umjikelezo wemibala</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Igagasi lothingo</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Okhiye abazoboniswa</value>
   </data>

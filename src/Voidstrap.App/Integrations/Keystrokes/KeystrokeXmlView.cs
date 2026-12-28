@@ -28,10 +28,11 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     private readonly List<KeystrokeKeyVisual> _keys = [];
     private readonly List<(string Input, TextBlock Text, string Format)> _cpsTexts = [];
     private readonly Dictionary<string, Queue<double>> _clicks = new(StringComparer.OrdinalIgnoreCase);
-    private readonly List<(double Travel, TranslateTransform Move, ScaleTransform Scale)> _circles = [];
+    private readonly List<(FrameworkElement Dot, double Travel, TranslateTransform Move, ScaleTransform Scale)> _circles = [];
     private readonly HashSet<string> _held = new(StringComparer.OrdinalIgnoreCase);
     private string _themeDirectory = string.Empty;
     private string? _configured;
+    private KeystrokeRgbEffect? _rgb;
     private double _mouseX;
     private double _mouseY;
     private double _pendingDx;
@@ -82,7 +83,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         TranslateTransform move = new();
         ScaleTransform scale = new();
         dot.RenderTransform = new TransformGroup { Children = { scale, move } };
-        _circles.Add((travel, move, scale));
+        _circles.Add((dot, travel, move, scale));
     }
 
     public static string? Validate(string source, string themeDirectory)
@@ -110,6 +111,12 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
             settings.KeystrokesShowMouseButtons,
             settings.KeystrokesShowSpaceAndShift,
             settings.KeystrokesShowCps,
+            settings.KeystrokesRgbMode,
+            settings.KeystrokesRgbSpeed,
+            settings.KeystrokesRgbKeys,
+            settings.KeystrokesRgbText,
+            settings.KeystrokesRgbBorder,
+            settings.KeystrokesRgbPressed,
             source
         );
         if (!force && signature == _configured && IsRunning)
@@ -117,7 +124,19 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         string folder = KeystrokeThemeManager.GetThemeFolder(theme.Name);
         if (Load(source, folder) != null)
             Load(KeystrokeXmlTemplates.Classic, folder);
+        StartRgb();
         _configured = signature;
+    }
+
+    private void StartRgb()
+    {
+        _rgb = KeystrokeRgbEffect.Create(this, _keys, _cpsTexts.Select(static item => item.Text), _circles.Select(static circle => circle.Dot));
+        if (_rgb == null)
+            return;
+        foreach (KeystrokeKeyVisual key in _keys)
+            ApplyText(key, _held.Contains(key.Input));
+        if (IsLoaded)
+            _rgb.Start();
     }
 
     public string? Load(string source, string themeDirectory)
@@ -187,12 +206,14 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     {
         _cpsTimer.Stop();
         _mouseTimer.Stop();
+        _rgb?.Stop();
     }
 
     private void StartTimers()
     {
         if (!IsRunning || !IsLoaded)
             return;
+        _rgb?.Start();
         if (_cpsTexts.Count > 0)
             _cpsTimer.Start();
         if (_circles.Count > 0)
@@ -206,6 +227,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     {
         _cpsTimer.Stop();
         _mouseTimer.Stop();
+        _rgb?.Dispose();
+        _rgb = null;
         IsRunning = false;
         _configured = null;
         _keys.Clear();
@@ -224,10 +247,15 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         key.Highlight.Opacity = down ? 1.0 : 0.0;
         if (!down)
             key.Highlight.BeginAnimation(OpacityProperty, ReleaseFade);
+        ApplyText(key, down);
+        key.Key.RenderTransform = down && Math.Abs(key.PressedScale - 1.0) > 0.001 ? new ScaleTransform(key.PressedScale, key.PressedScale) : Transform.Identity;
+    }
+
+    private static void ApplyText(KeystrokeKeyVisual key, bool down)
+    {
         key.Label.Foreground = down ? key.PressedForeground : key.Foreground;
         if (key.Cps != null)
             key.Cps.Foreground = down ? key.PressedCpsForeground : key.CpsForeground;
-        key.Key.RenderTransform = down && Math.Abs(key.PressedScale - 1.0) > 0.001 ? new ScaleTransform(key.PressedScale, key.PressedScale) : Transform.Identity;
     }
 
     private static DoubleAnimation CreateReleaseFade()

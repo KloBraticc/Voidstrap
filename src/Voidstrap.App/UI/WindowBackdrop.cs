@@ -840,7 +840,7 @@ public static partial class WindowBackdrop
         }
     }
 
-    private static Color FromHsl(double hue, double saturation, double lightness)
+    internal static Color FromHsl(double hue, double saturation, double lightness)
     {
         if (saturation <= 0.0)
         {

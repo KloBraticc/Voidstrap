@@ -11275,6 +11275,18 @@ Pavyzdys:
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Rėmelio spalva</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB spalvos</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Klavišai nuolat keičia spalvą pereidami visas vaivorykštės spalvas.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Spalvų ciklas</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Vaivorykštės banga</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Rodomi klavišai</value>
   </data>

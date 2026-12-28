@@ -10964,6 +10964,18 @@ Apeere:
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Awọ aala</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>Àwọn àwọ̀ RGB</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Àwọn bọ́tìnì ń yípadà láìdáwọ́dúró láàárín àwọn àwọ̀ òṣùmàrè.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Ìyípo àwọ̀</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Ìgbì òṣùmàrè</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Awọn bọtini lati fihan</value>
   </data>

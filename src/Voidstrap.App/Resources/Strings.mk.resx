@@ -10969,6 +10969,18 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Боја на работ</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB бои</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Копчињата постојано се менуваат низ боите на виножитото.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Циклус на бои</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Виножитен бран</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Копчиња за прикажување</value>
   </data>

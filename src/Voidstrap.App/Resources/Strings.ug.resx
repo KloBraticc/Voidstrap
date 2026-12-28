@@ -10968,6 +10968,18 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>گىرۋەك رەڭگى</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB رەڭلىرى</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>كۇنۇپكىلارنىڭ رەڭگى ھەسەن ھۈسەن رەڭلىرى بويىچە ئۈزلۈكسىز ئۆزگىرىدۇ.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>رەڭ ئايلىنىشى</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>ھەسەن ھۈسەن دولقۇنى</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>كۆرسىتىلىدىغان كۇنۇپكىلار</value>
   </data>

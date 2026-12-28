@@ -10969,6 +10969,18 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>कडेचा रंग</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB रंग</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>कीचा रंग इंद्रधनुष्याच्या रंगांमधून सतत बदलत राहतो.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>रंग चक्र</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>इंद्रधनुष्य लहर</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>दाखवायच्या की</value>
   </data>

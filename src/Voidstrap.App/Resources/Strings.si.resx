@@ -10969,6 +10969,18 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>මායිම් වර්ණය</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB වර්ණ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>යතුරුවල වර්ණය දේදුන්නේ වර්ණ ඔස්සේ දිගටම වෙනස් වේ.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>වර්ණ චක්‍රය</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>දේදුනු තරංගය</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>පෙන්වන යතුරු</value>
   </data>

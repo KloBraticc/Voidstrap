@@ -10969,6 +10969,18 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Եզրագծի գույնը</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB գույներ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Ստեղները անընդհատ փոխում են գույնը՝ անցնելով ծիածանի գույներով։</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Գույների ցիկլ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Ծիածանի ալիք</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Ցուցադրվող ստեղները</value>
   </data>

@@ -10969,6 +10969,18 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>ສີຂອບ</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>ສີ RGB</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>ເຮັດໃຫ້ປຸ່ມປ່ຽນສີຢ່າງຕໍ່ເນື່ອງຕາມສີຂອງຮຸ້ງ.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>ວົງຈອນສີ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>ຄື້ນສີຮຸ້ງ</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>ປຸ່ມທີ່ຈະສະແດງ</value>
   </data>

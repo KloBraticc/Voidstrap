@@ -7643,6 +7643,14 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_PressedColor => ResourceManager.GetString("Ui.Keystrokes.PressedColor", resourceCulture);
         public static string Ui_Keystrokes_PressedTextColor => ResourceManager.GetString("Ui.Keystrokes.PressedTextColor", resourceCulture);
         public static string Ui_Keystrokes_BorderColor => ResourceManager.GetString("Ui.Keystrokes.BorderColor", resourceCulture);
+
+        public static string Ui_Keystrokes_Rgb => ResourceManager.GetString("Ui.Keystrokes.Rgb", resourceCulture);
+
+        public static string Ui_Keystrokes_RgbDescription => ResourceManager.GetString("Ui.Keystrokes.RgbDescription", resourceCulture);
+
+        public static string Ui_Keystrokes_RgbCycle => ResourceManager.GetString("Ui.Keystrokes.RgbCycle", resourceCulture);
+
+        public static string Ui_Keystrokes_RgbWave => ResourceManager.GetString("Ui.Keystrokes.RgbWave", resourceCulture);
         public static string Ui_Keystrokes_VisibleKeys => ResourceManager.GetString("Ui.Keystrokes.VisibleKeys", resourceCulture);
         public static string Ui_Keystrokes_Editor_AllKeys => ResourceManager.GetString("Ui.Keystrokes.Editor.AllKeys", resourceCulture);
         public static string Ui_Keystrokes_Editor_Key => ResourceManager.GetString("Ui.Keystrokes.Editor.Key", resourceCulture);

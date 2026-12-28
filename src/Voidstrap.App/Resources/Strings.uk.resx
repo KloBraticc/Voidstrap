@@ -11274,6 +11274,18 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Колір рамки</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>Кольори RGB</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Клавіші постійно змінюють колір, проходячи всі кольори веселки.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Цикл кольорів</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Веселкова хвиля</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Які клавіші показувати</value>
   </data>

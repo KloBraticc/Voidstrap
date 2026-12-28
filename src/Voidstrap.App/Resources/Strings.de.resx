@@ -11273,6 +11273,18 @@ RiShade aktivieren?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Rahmenfarbe</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB-Farben</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Lässt die Tasten ständig durch die Farben des Regenbogens wechseln.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Farbwechsel</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Regenbogenwelle</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Angezeigte Tasten</value>
   </data>

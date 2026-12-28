@@ -10963,6 +10963,18 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Agba oke</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>Agba RGB</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Igodo ndị ahụ na-agbanwe mgbe niile site n'agba nke eke na egwurugwu.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Okirikiri agba</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Ebili eke na egwurugwu</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Igodo a ga egosi</value>
   </data>

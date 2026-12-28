@@ -10968,6 +10968,18 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>ဘောင်အရောင်</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB အရောင်များ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>ခလုတ်များ၏ အရောင်ကို သက်တံအရောင်များအတိုင်း ဆက်တိုက်ပြောင်းလဲစေသည်။</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>အရောင်လှည့်ပတ်မှု</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>သက်တံလှိုင်း</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>ပြသမည့်ခလုတ်များ</value>
   </data>

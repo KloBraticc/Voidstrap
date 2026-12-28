@@ -10971,6 +10971,18 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Хүрээний өнгө</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB өнгө</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Товчнуудын өнгө солонгын өнгөөр тасралтгүй солигдоно.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Өнгөний эргэлт</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Солонгон долгион</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Харуулах товчнууд</value>
   </data>

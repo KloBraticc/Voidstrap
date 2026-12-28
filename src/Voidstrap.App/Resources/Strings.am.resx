@@ -10968,6 +10968,18 @@ RiShade ይንቃ?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>የድንበር ቀለም</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>የRGB ቀለሞች</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>የቁልፎቹን ቀለም በቀስተ ደመና ቀለማት ያለማቋረጥ ይቀያይራል።</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>የቀለም ዑደት</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>የቀስተ ደመና ሞገድ</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>የሚታዩ ቁልፎች</value>
   </data>

@@ -10968,6 +10968,18 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>விளிம்பு நிறம்</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB நிறங்கள்</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>விசைகளின் நிறம் வானவில்லின் நிறங்களில் தொடர்ந்து மாறிக்கொண்டே இருக்கும்.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>நிறச் சுழற்சி</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>வானவில் அலை</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>காட்ட வேண்டிய விசைகள்</value>
   </data>

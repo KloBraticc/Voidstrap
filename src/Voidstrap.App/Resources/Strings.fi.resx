@@ -11274,6 +11274,18 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>Reunuksen väri</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB-värit</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>Näppäimet vaihtavat jatkuvasti väriä sateenkaaren värien läpi.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>Värikierto</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>Sateenkaariaalto</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>Näytettävät näppäimet</value>
   </data>
