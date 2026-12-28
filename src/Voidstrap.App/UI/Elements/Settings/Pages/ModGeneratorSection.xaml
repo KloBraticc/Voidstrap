@@ -76,7 +76,7 @@
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock Style="{StaticResource OptionLabel}" FontWeight="SemiBold" Text="{resources:Loc Ui_ModGen_Colour}" />
-            <ComboBox x:Name="FillPicker" Grid.Column="1" MinWidth="160" SelectionChanged="Input_Changed">
+            <ComboBox x:Name="FillPicker" AutomationProperties.Name="{resources:Loc Ui_ModGen_Colour}" Grid.Column="1" MinWidth="160" SelectionChanged="Input_Changed">
               <ComboBoxItem Content="{resources:Loc Ui_ModGen_FillSolid}" />
               <ComboBoxItem Content="{resources:Loc Ui_ModGen_FillGradient}" />
               <ComboBoxItem Content="{resources:Loc Ui_ModGen_FillImage}" />

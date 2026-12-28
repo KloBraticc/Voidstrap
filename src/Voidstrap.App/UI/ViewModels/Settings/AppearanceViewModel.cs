@@ -535,9 +535,6 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         }
     }
 
-    public System.Windows.Visibility WindowsOnlyVisibility =>
-        Voidstrap.Utility.Platform.IsWindows ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
-
     public bool ClearFont
     {
         get { return _clearFont; }
