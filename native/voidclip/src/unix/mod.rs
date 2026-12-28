@@ -21,11 +21,7 @@ const SILENT: i64 = 3_000_000;
 const JUMPED: i64 = 3_000_000;
 const LARGEST_LOG: usize = 8192;
 
-static CHOICE: [AtomicUsize; 4] = [const { AtomicUsize::new(0) }; 4];
-
-pub fn video_availability() -> (bool, bool, bool, bool) {
-    Encoder::availability()
-}
+static CHOICE: [AtomicUsize; 12] = [const { AtomicUsize::new(0) }; 12];
 
 struct Capture<'a> {
     hub: &'a Hub,
@@ -59,11 +55,11 @@ impl Capture<'_> {
             return Ok(());
         }
         let (hevc, portal) = (self.config.hevc != 0, target.window == 0);
-        let choice = &CHOICE[hevc as usize + 2 * portal as usize];
+        let choice = &CHOICE[hevc as usize + 2 * portal as usize + 4 * self.config.encoder_preference as usize];
         let encoders: Vec<Encoder> = Encoder::all(hevc, !portal)
             .into_iter()
             .filter(|encoder| match self.config.encoder_preference {
-                1 => !encoder.software(),
+                1 => !encoder.software() && encoder.hevc == hevc,
                 2 => encoder.software(),
                 _ => true,
             })

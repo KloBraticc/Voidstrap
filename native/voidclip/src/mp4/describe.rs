@@ -1,4 +1,5 @@
 use super::boxes::Boxes;
+
 pub fn sound(sample_rate: u32, channels: u32, bitrate: u32) -> Vec<u8> {
     let mut b = Boxes::default();
     b.full(b"stsd", 0, 0, |b| {

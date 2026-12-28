@@ -21,6 +21,7 @@ use windows::core::{implement, HSTRING, IUnknown, Interface, Ref};
 
 const BLOCK: usize = 1024;
 const RECHECK: Duration = Duration::from_secs(1);
+const ACTIVATION: Duration = Duration::from_secs(3);
 
 type Frame = [f32; 2];
 
@@ -72,9 +73,9 @@ unsafe fn activate_process_client(process: u32) -> Result<IAudioClient> {
     let handler: IActivateAudioInterfaceCompletionHandler = ActivationHandler(ready.clone()).into();
     let operation = ActivateAudioInterfaceAsync(VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK, &IAudioClient::IID, Some(std::ptr::from_ref(property.get_ref())), &handler)?;
     let (lock, wake) = &*ready;
-    let mut completed = lock.lock().unwrap();
-    while !*completed {
-        completed = wake.wait(completed).unwrap();
+    let (completed, _) = wake.wait_timeout_while(lock.lock().unwrap(), ACTIVATION, |completed| !*completed).unwrap();
+    if !*completed {
+        return Err(Error::new(Code::NoCapture, "the game audio did not answer"));
     }
     drop(completed);
     let mut client: Option<IUnknown> = None;
@@ -108,48 +109,28 @@ pub fn track(format: Format) -> Track {
     }
 }
 
-pub fn run(hub: &Hub, index: usize, game: bool, microphone: bool, format: Format, process: Option<u32>, levels: Levels) -> Result<()> {
+pub fn run(hub: &Hub, index: usize, game: bool, microphone: bool, format: Format, only_game: bool, levels: Levels) -> Result<()> {
     let encoder = Aac::open(format)?;
     let devices: IMMDeviceEnumerator = unsafe { CoCreateInstance(&MMDeviceEnumerator, None, CLSCTX_ALL)? };
     let (output_device, microphone_device) = ENDPOINTS.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).clone();
     let mut inputs: Vec<Input> = Vec::new();
-    if game && process.is_some() {
-        inputs.push(Input::new("game audio", eRender, format.rate, process, None, levels.output));
-    } else if game {
-        inputs.push(Input::new("desktop audio", eRender, format.rate, None, output_device, levels.output));
+    if game {
+        let name = if only_game { "game audio" } else { "desktop audio" };
+        inputs.push(Input::new(name, eRender, format.rate, only_game, output_device, levels.output));
     }
     if microphone {
-        inputs.push(Input::new("microphone", eCapture, format.rate, None, microphone_device, levels.microphone));
+        inputs.push(Input::new("microphone", eCapture, format.rate, false, microphone_device, levels.microphone));
     }
     let mut position = samples(hub.now() * 10, format.rate);
     let mut sent = position;
     let latency = format.rate as i64 * 15 / 100;
-    let mut unavailable_since = None;
-    let mut unavailable_detail = String::new();
     inputs.iter_mut().for_each(|input| input.start = position);
     while !hub.stopping() {
         thread::sleep(Duration::from_millis(20));
         let origin = counter()? - hub.now() * 10;
         for input in &mut inputs {
-            if let Err(error) = input.refresh(&devices) {
-                unavailable_detail = format!("{}: {error}", input.name);
-            }
-            if let Err(error) = input.pump(origin) {
-                input.device = None;
-                unavailable_detail = format!("{}: {error}", input.name);
-            }
-        }
-        if inputs.iter().any(|input| input.device.is_some()) {
-            unavailable_since = None;
-        } else {
-            let unavailable = unavailable_since.get_or_insert_with(Instant::now);
-            if unavailable.elapsed() >= Duration::from_secs(5) {
-                let detail = if unavailable_detail.is_empty() {
-                    "no requested audio input could be opened".to_owned()
-                } else {
-                    format!("no requested audio input could be opened: {unavailable_detail}")
-                };
-                return Err(Error::new(Code::NoCapture, detail));
+            if let Err(error) = input.refresh(&devices, hub.target().window).and_then(|_| input.pump(origin)) {
+                input.lose(error);
             }
         }
         while position + BLOCK as i64 + latency <= samples(hub.now() * 10, format.rate) {
@@ -188,46 +169,55 @@ struct Input {
     name: &'static str,
     flow: EDataFlow,
     rate: u32,
-    process: Option<u32>,
+    only_game: bool,
+    process: u32,
     endpoint: Option<String>,
     gain: f32,
     device: Option<Device>,
+    lost: bool,
     checked: Option<Instant>,
     start: i64,
     queue: VecDeque<Frame>,
 }
 
 impl Input {
-    fn new(name: &'static str, flow: EDataFlow, rate: u32, process: Option<u32>, endpoint: Option<String>, gain: f32) -> Self {
-        Input { name, flow, rate, process, endpoint, gain, device: None, checked: None, start: 0, queue: VecDeque::new() }
+    fn new(name: &'static str, flow: EDataFlow, rate: u32, only_game: bool, endpoint: Option<String>, gain: f32) -> Self {
+        Input { name, flow, rate, only_game, process: 0, endpoint, gain, device: None, lost: false, checked: None, start: 0, queue: VecDeque::new() }
     }
 
-    fn refresh(&mut self, devices: &IMMDeviceEnumerator) -> Result<()> {
+    fn lose(&mut self, error: Error) {
+        self.device = None;
+        if !std::mem::replace(&mut self.lost, true) {
+            crate::note(&Error::new(error.code, format!("{} is silent: {}", self.name, error.detail)));
+        }
+    }
+
+    fn refresh(&mut self, devices: &IMMDeviceEnumerator, window: i64) -> Result<()> {
         if self.checked.is_some_and(|checked| checked.elapsed() < RECHECK) {
             return Ok(());
         }
         self.checked = Some(Instant::now());
-        if let Some(process) = self.process {
-            if self.device.is_none() {
-                self.device = Some(
-                    Device::process(process, self.rate)
-                        .map_err(|error| Error::new(Code::NoCapture, format!("could not open {}: {error}", self.name)))?,
-                );
+        if self.only_game {
+            let process = super::game_process(window).unwrap_or(0);
+            if process != self.process {
+                self.device = None;
+                self.process = process;
+            }
+            if self.device.is_none() && process != 0 {
+                self.device = Some(Device::process(process, self.rate)?);
+                self.lost = false;
             }
             return Ok(());
         }
         let found = match &self.endpoint {
             Some(id) => unsafe { devices.GetDevice(&HSTRING::from(id)) },
             None => unsafe { devices.GetDefaultAudioEndpoint(self.flow, eConsole) },
-        }
-        .map_err(|error| Error::new(Code::NoCapture, format!("could not find {} endpoint: {error}", self.name)))?;
+        }?;
         let id = identify(&found);
         if self.device.as_ref().map(|device| &device.id) != Some(&id) {
             self.device = None;
-            self.device = Some(
-                Device::open(&found, id, self.flow, self.rate)
-                    .map_err(|error| Error::new(Code::NoCapture, format!("could not open {}: {error}", self.name)))?,
-            );
+            self.device = Some(Device::open(&found, id, self.flow, self.rate)?);
+            self.lost = false;
         }
         Ok(())
     }

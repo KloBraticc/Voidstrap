@@ -41,26 +41,19 @@ pub struct Encoder {
 }
 
 impl Encoder {
-    pub fn availability() -> (bool, bool, bool, bool) {
-        let cards = fs::read_dir("/dev/dri").into_iter().flatten().flatten().any(|entry| entry.path().to_string_lossy().contains("renderD"));
-        let nvidia = Path::new("/dev/nvidia0").exists();
-        let hardware = cards || nvidia;
-        (hardware, true, hardware, false)
-    }
-
     pub fn all(hevc: bool, direct: bool) -> Vec<Encoder> {
         let mut cards: Vec<PathBuf> = fs::read_dir("/dev/dri").into_iter().flatten().flatten().map(|entry| entry.path()).collect();
         cards.retain(|path| path.to_string_lossy().contains("renderD"));
         cards.sort();
         let engines: Vec<Engine> = cards.into_iter().map(Engine::Vaapi).chain([Engine::Nvenc]).collect();
         let mut all = Vec::new();
-        for engine in &engines {
-            let ways = [true, false].into_iter().filter(|way| direct || !way);
-            all.extend(ways.map(|direct| Encoder { engine: engine.clone(), hevc, direct }));
+        for hevc in [true, false].into_iter().filter(|codec| hevc || !codec) {
+            for engine in &engines {
+                let ways = [true, false].into_iter().filter(|way| direct || !way);
+                all.extend(ways.map(|direct| Encoder { engine: engine.clone(), hevc, direct }));
+            }
         }
-        if !hevc {
-            all.push(Encoder { engine: Engine::Software, hevc: false, direct: false });
-        }
+        all.push(Encoder { engine: Engine::Software, hevc: false, direct: false });
         all
     }
 

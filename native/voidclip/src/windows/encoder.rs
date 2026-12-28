@@ -3,18 +3,18 @@ use super::screen::{surface, Gpu, Picture};
 use crate::error::{Code, Error, Result};
 use crate::media::{largest_rate, Size, QUALITY};
 use std::mem::ManuallyDrop;
-use std::time::Instant;
+use std::thread;
+use std::time::{Duration, Instant};
 use windows::core::{Interface, GUID, PWSTR};
 use windows::Win32::Graphics::Direct3D11::*;
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_NV12;
 use windows::Win32::Media::MediaFoundation::*;
 use windows::Win32::System::Com::CoTaskMemFree;
 use windows::Win32::System::Variant::VARIANT;
-use std::ops::{Deref, DerefMut};
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 pub const SECOND: i64 = 10_000_000;
 const KEY_SECONDS: u32 = 1;
+const DRAIN: Duration = Duration::from_secs(1);
 const WORST: u32 = 48;
 
 #[derive(Clone, Copy)]
@@ -55,49 +55,8 @@ pub struct Encoder {
     output: MFT_OUTPUT_STREAM_INFO,
     wanted: u32,
     governor: Governor,
-    _activate: IMFActivate,
+    activate: IMFActivate,
     gpu: Gpu,
-}
-
-pub struct RetiredEncoder(Option<Encoder>);
-
-static RETIRED: AtomicUsize = AtomicUsize::new(0);
-
-pub fn retired_count() -> usize {
-    RETIRED.load(Ordering::Relaxed)
-}
-
-impl RetiredEncoder {
-    pub fn new(encoder: Encoder) -> Self {
-        RetiredEncoder(Some(encoder))
-    }
-}
-
-impl Deref for RetiredEncoder {
-    type Target = Encoder;
-
-    fn deref(&self) -> &Self::Target {
-        self.0.as_ref().unwrap()
-    }
-}
-
-impl DerefMut for RetiredEncoder {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        self.0.as_mut().unwrap()
-    }
-}
-
-impl Drop for RetiredEncoder {
-    fn drop(&mut self) {
-        if let Some(encoder) = self.0.take() {
-            if encoder.format.software {
-                drop(encoder);
-            } else {
-                RETIRED.fetch_add(1, Ordering::Relaxed);
-                std::mem::forget(encoder);
-            }
-        }
-    }
 }
 
 struct Governor {
@@ -132,19 +91,10 @@ pub fn candidates(gpu: &Gpu, hevc: bool) -> Vec<Candidate> {
         let codec = if hevc { MFVideoFormat_HEVC } else { MFVideoFormat_H264 };
         list(codec, MFT_ENUM_FLAG_HARDWARE).into_iter().filter(ours).map(move |activate| Candidate { activate, hevc, software: false })
     };
-    let mut found: Vec<Candidate> = hardware(hevc).collect();
-    if !hevc {
-        let software = list(MFVideoFormat_H264, MFT_ENUM_FLAG_SYNCMFT);
-        found.extend(software.into_iter().map(|activate| Candidate { activate, hevc: false, software: true }));
-    }
+    let mut found: Vec<Candidate> = hevc.then(|| hardware(true)).into_iter().flatten().chain(hardware(false)).collect();
+    let software = list(MFVideoFormat_H264, MFT_ENUM_FLAG_SYNCMFT);
+    found.extend(software.into_iter().map(|activate| Candidate { activate, hevc: false, software: true }));
     found
-}
-
-pub fn availability() -> (bool, bool, bool, bool) {
-    let hardware_h264 = !list(MFVideoFormat_H264, MFT_ENUM_FLAG_HARDWARE).is_empty();
-    let hardware_hevc = !list(MFVideoFormat_HEVC, MFT_ENUM_FLAG_HARDWARE).is_empty();
-    let software_h264 = !list(MFVideoFormat_H264, MFT_ENUM_FLAG_SYNCMFT).is_empty();
-    (hardware_h264, software_h264, hardware_hevc, false)
 }
 
 fn list(codec: GUID, kind: MFT_ENUM_FLAG) -> Vec<IMFActivate> {
@@ -247,7 +197,7 @@ impl Encoder {
             name: text(activate, &MFT_FRIENDLY_NAME_Attribute).unwrap_or_default(),
             format,
             gpu: gpu.clone(),
-            _activate: activate.clone(),
+            activate: activate.clone(),
             transform,
             codec,
             wanted: events.is_none() as u32,
@@ -391,6 +341,46 @@ impl Encoder {
                 Ok(blob)
             };
             blob().unwrap_or_default()
+        }
+    }
+}
+
+impl Encoder {
+    unsafe fn drain(&mut self) {
+        let _ = self.transform.ProcessMessage(MFT_MESSAGE_NOTIFY_END_OF_STREAM, 0);
+        if self.transform.ProcessMessage(MFT_MESSAGE_COMMAND_DRAIN, 0).is_err() {
+            return;
+        }
+        let Some(events) = self.events.clone() else {
+            while let Ok(Some(_)) = self.take() {}
+            return;
+        };
+        let end = Instant::now() + DRAIN;
+        while Instant::now() < end {
+            let event = match events.GetEvent(MF_EVENT_FLAG_NO_WAIT) {
+                Err(error) if error.code() == MF_E_NO_EVENTS_AVAILABLE => {
+                    thread::sleep(Duration::from_millis(1));
+                    continue;
+                }
+                Err(_) => return,
+                Ok(event) => event,
+            };
+            let kind = event.GetType().map_or(MEError, |kind| MF_EVENT_TYPE(kind as i32));
+            if kind == METransformHaveOutput {
+                let _ = self.take();
+            } else if kind == METransformDrainComplete || kind == MEError {
+                return;
+            }
+        }
+    }
+}
+
+impl Drop for Encoder {
+    fn drop(&mut self) {
+        unsafe {
+            self.drain();
+            let _ = self.transform.ProcessMessage(MFT_MESSAGE_NOTIFY_END_STREAMING, 0);
+            let _ = self.activate.ShutdownObject();
         }
     }
 }

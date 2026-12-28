@@ -25,15 +25,6 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 static SESSION: Mutex<Option<Session>> = Mutex::new(None);
 static DETAIL: Mutex<String> = Mutex::new(String::new());
 
-const CAP_FORMATS: u32 = 0b111;
-const CAP_AUDIO_OFF: u32 = 1 << 4;
-const CAP_AUDIO_DESKTOP: u32 = 1 << 5;
-const CAP_AUDIO_GAME: u32 = 1 << 6;
-const CAP_ENCODER_AUTO: u32 = 1 << 7;
-const CAP_ENCODER_HARDWARE: u32 = 1 << 8;
-const CAP_ENCODER_SOFTWARE: u32 = 1 << 9;
-const CAP_VIDEO_H264: u32 = 1 << 10;
-const CAP_VIDEO_HEVC: u32 = 1 << 11;
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
@@ -82,28 +73,6 @@ pub unsafe extern "C" fn vc_setup(ffmpeg: *const c_char, display: *const c_char)
         platform::setup(path(ffmpeg)?, path(display)?);
         Ok(())
     })
-}
-
-#[no_mangle]
-pub extern "C" fn vc_capabilities() -> u32 {
-    let (hardware_h264, software_h264, hardware_hevc, software_hevc) = platform::video_availability();
-    let mut capabilities = CAP_FORMATS | CAP_AUDIO_OFF | CAP_AUDIO_DESKTOP | CAP_ENCODER_AUTO;
-    if hardware_h264 || hardware_hevc {
-        capabilities |= CAP_ENCODER_HARDWARE;
-    }
-    if software_h264 || software_hevc {
-        capabilities |= CAP_ENCODER_SOFTWARE;
-    }
-    if hardware_h264 || software_h264 {
-        capabilities |= CAP_VIDEO_H264;
-    }
-    if hardware_hevc || software_hevc {
-        capabilities |= CAP_VIDEO_HEVC;
-    }
-    if cfg!(windows) {
-        capabilities |= CAP_AUDIO_GAME;
-    }
-    capabilities
 }
 
 #[no_mangle]

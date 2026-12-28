@@ -1,6 +1,6 @@
 use super::convert::Converter;
 use super::screen::{surface, Gpu, Picture};
-use super::{audio, Media};
+use super::{audio, encoder, Media};
 use windows::Win32::Graphics::Direct3D11::*;
 use windows::Win32::Graphics::Dxgi::Common::*;
 
@@ -15,6 +15,36 @@ fn process_loopback_opens_for_the_captured_process() {
     let _media = Media::start().unwrap();
     assert!(audio::process_loopback_opens(std::process::id(), 48_000));
     assert!(audio::process_loopback_opens(std::process::id(), 44_100));
+}
+
+#[test]
+fn hardware_encoders_survive_many_restarts() {
+    let _media = Media::start().unwrap();
+    let Ok(screen) = super::screen::Screen::open(0) else {
+        return;
+    };
+    let gpu = &screen.gpu;
+    let mut slot = None;
+    let desc = surface(1280, 720, DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_SHADER_RESOURCE);
+    let picture = Picture::fit(&mut slot, gpu, &desc, DXGI_MODE_ROTATION_IDENTITY, 0.0).unwrap();
+    for round in 0..30 {
+        for hevc in [true, false] {
+            let Some(found) = encoder::candidates(gpu, hevc).into_iter().find(|found| !found.software && found.hevc == hevc) else {
+                continue;
+            };
+            let format = encoder::Format { size: (1280, 720), fps: 60, quality: 2, hevc, software: false };
+            let mut encoder = encoder::Encoder::start(found.activate, gpu, format).unwrap_or_else(|error| panic!("round {round}: {error}"));
+            let mut sent = 0;
+            let end = std::time::Instant::now() + std::time::Duration::from_secs(5);
+            while sent < 4 + round % 5 && std::time::Instant::now() < end {
+                encoder.poll().unwrap();
+                if encoder.ready() && encoder.feed(picture, sent * encoder::SECOND / 60, false).unwrap() {
+                    sent += 1;
+                }
+            }
+            assert!(sent > 0);
+        }
+    }
 }
 
 fn convert(gpu: &Gpu, rotation: DXGI_MODE_ROTATION, wide: bool, target: (u32, u32), points: &[(u32, u32)]) -> Vec<[u8; 3]> {

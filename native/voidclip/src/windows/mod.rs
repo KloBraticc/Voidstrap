@@ -14,7 +14,7 @@ use crate::error::{Code, Coded, Error, Result};
 use crate::media::{fit, limits, Packet, Track};
 use crate::mp4::describe;
 use crate::session::{Config, Hub};
-use encoder::{Candidate, Encoded, Encoder, Format, RetiredEncoder, SECOND};
+use encoder::{Candidate, Encoded, Encoder, Format, SECOND};
 use screen::Screen;
 use std::sync::Arc;
 use std::thread;
@@ -34,13 +34,6 @@ pub fn set_audio_endpoints(output: Option<String>, microphone: Option<String>) {
 }
 
 pub struct Media(bool);
-
-pub fn video_availability() -> (bool, bool, bool, bool) {
-    let Ok(_media) = Media::start() else {
-        return (false, false, false, false);
-    };
-    encoder::availability()
-}
 
 impl Media {
     pub fn start() -> Result<Self> {
@@ -72,13 +65,12 @@ fn prioritize() {
 }
 
 pub fn capture(hub: &Arc<Hub>, config: &Config) -> Result<()> {
-    let media = Media::start()?;
-    let retired = encoder::retired_count();
+    let _media = Media::start()?;
     prioritize();
     let (game, microphone) = (config.sound != 0, config.microphone != 0);
     let (rate, channels, bitrate) = config.audio();
     let format = audio::Format { rate, channels, bitrate };
-    let process = (config.audio_source == 1).then(|| game_process(config.target.window)).flatten();
+    let only_game = config.audio_source == 1;
     let levels = audio::Levels { output: config.output_gain(), microphone: config.microphone_gain() };
     let sound = if game || microphone {
         let hub = hub.clone();
@@ -86,11 +78,11 @@ pub fn capture(hub: &Arc<Hub>, config: &Config) -> Result<()> {
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let _media = Media::start()?;
                 prioritize();
-                audio::run(&hub, 1, game, microphone, format, process, levels)
+                audio::run(&hub, 1, game, microphone, format, only_game, levels)
             }))
             .unwrap_or_else(|_| Err(Error::new(Code::Internal, "the audio capture stopped unexpectedly")));
             if let Err(error) = &result {
-                hub.fail(error.clone());
+                crate::note(error);
             }
             result
         })?)
@@ -102,9 +94,6 @@ pub fn capture(hub: &Arc<Hub>, config: &Config) -> Result<()> {
     hub.close();
     if let Some(sound) = sound {
         let _ = sound.join();
-    }
-    if encoder::retired_count() != retired {
-        std::mem::forget(media);
     }
     result
 }
@@ -122,7 +111,7 @@ fn game_process(window: i64) -> Option<u32> {
 
 fn session(hub: &Hub, config: &Config, choice: &mut usize, worked: &mut bool) -> Result<()> {
     let mut screen = Screen::open(hub.target().window)?;
-    let mut encoder = RetiredEncoder::new(open(&screen, config, *choice)?);
+    let mut encoder = open(&screen, config, *choice)?;
     let Format { size, fps, software, .. } = encoder.format;
     let (rate, channels, bitrate) = config.audio();
     let format = audio::Format { rate, channels, bitrate };
@@ -174,7 +163,7 @@ fn open(screen: &Screen, config: &Config, choice: usize) -> Result<Encoder> {
     for Candidate { activate, hevc, software } in encoder::candidates(&screen.gpu, config.hevc != 0)
         .into_iter()
         .filter(|candidate| match config.encoder_preference {
-            1 => !candidate.software,
+            1 => !candidate.software && candidate.hevc == (config.hevc != 0),
             2 => candidate.software,
             _ => true,
         })

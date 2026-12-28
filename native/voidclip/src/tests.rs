@@ -6,20 +6,6 @@ use std::path::PathBuf;
 
 const FPS: i64 = 60;
 
-#[test]
-fn capabilities_describe_the_compiled_options() {
-    let capabilities = crate::vc_capabilities();
-    assert_eq!(capabilities & 0b111, 0b111);
-    assert_ne!(capabilities & (1 << 4), 0);
-    assert_ne!(capabilities & (1 << 5), 0);
-    assert_ne!(capabilities & (1 << 7), 0);
-    assert_ne!(capabilities & (1 << 10), 0);
-    #[cfg(windows)]
-    assert_ne!(capabilities & (1 << 6), 0);
-    #[cfg(not(windows))]
-    assert_eq!(capabilities & (1 << 6), 0);
-}
-
 fn folder(name: &str) -> PathBuf {
     let folder = std::env::temp_dir().join(format!("voidclip-{}-{name}", std::process::id()));
     fs::create_dir_all(&folder).unwrap();
