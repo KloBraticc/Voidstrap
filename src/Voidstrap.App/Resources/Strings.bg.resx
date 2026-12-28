@@ -5844,6 +5844,9 @@
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 резултат</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Може би имахте предвид {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} резултата</value>
   </data>
@@ -11447,5 +11450,236 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
     <value>Аудио формат</value>
+  </data>
+  <data name="Ui.MusicIsland.Style" xml:space="preserve">
+    <value>Стил</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleCapsule" xml:space="preserve">
+    <value>Капсула</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleNotch" xml:space="preserve">
+    <value>Изрез</value>
+  </data>
+  <data name="Ui.MusicIsland.Horizontal" xml:space="preserve">
+    <value>Хоризонтална позиция</value>
+  </data>
+  <data name="Ui.MusicIsland.Vertical" xml:space="preserve">
+    <value>Вертикална позиция</value>
+  </data>
+  <data name="Ui.MusicIsland.EdgeSpacing" xml:space="preserve">
+    <value>Разстояние от ръба</value>
+  </data>
+  <data name="Ui.MusicIsland.PercentFormat" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonSide" xml:space="preserve">
+    <value>Страна на бутона за отваряне на музиката</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonRight" xml:space="preserve">
+    <value>Дясно</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonLeft" xml:space="preserve">
+    <value>Ляво</value>
+  </data>
+  <data name="Ui.MusicIsland.ShortcutsFeedback" xml:space="preserve">
+    <value>Клавишни комбинации и известия</value>
+  </data>
+  <data name="Ui.MusicIsland.QuickToggle" xml:space="preserve">
+    <value>Бърз превключвател за музикалния остров</value>
+  </data>
+  <data name="Ui.MusicIsland.Appearance" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="Ui.MusicIsland.Border" xml:space="preserve">
+    <value>Рамка</value>
+  </data>
+  <data name="Ui.MusicIsland.Shadow" xml:space="preserve">
+    <value>Сянка</value>
+  </data>
+  <data name="Ui.MusicIsland.Scale" xml:space="preserve">
+    <value>Мащаб</value>
+  </data>
+  <data name="Ui.MusicIsland.Width" xml:space="preserve">
+    <value>Ширина</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerStyle" xml:space="preserve">
+    <value>Стил на ъглите</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerPill" xml:space="preserve">
+    <value>Хапче</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerRounded" xml:space="preserve">
+    <value>Заоблени</value>
+  </data>
+  <data name="Ui.MusicIsland.Opacity" xml:space="preserve">
+    <value>Непрозрачност на повърхността</value>
+  </data>
+  <data name="Ui.MusicIsland.PositionGroup" xml:space="preserve">
+    <value>Позиция</value>
+  </data>
+  <data name="Ui.MusicIsland.HorizontalOffset" xml:space="preserve">
+    <value>Хоризонтално отместване</value>
+  </data>
+  <data name="Ui.MusicIsland.VerticalOffset" xml:space="preserve">
+    <value>Вертикално отместване</value>
+  </data>
+  <data name="Ui.MusicIsland.ResetPosition" xml:space="preserve">
+    <value>Нулиране на позицията</value>
+  </data>
+  <data name="Ui.MusicIsland.Content" xml:space="preserve">
+    <value>Съдържание</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtwork" xml:space="preserve">
+    <value>Обложка</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtist" xml:space="preserve">
+    <value>Изпълнител</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMeter" xml:space="preserve">
+    <value>Звукова вълна</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeDisplay" xml:space="preserve">
+    <value>Показване на времето</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeOff" xml:space="preserve">
+    <value>Изключено</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeElapsed" xml:space="preserve">
+    <value>Изминало</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeRemaining" xml:space="preserve">
+    <value>Оставащо</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeBoth" xml:space="preserve">
+    <value>Изминало и оставащо</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowProgress" xml:space="preserve">
+    <value>Лента за напредъка</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowSeekButtons" xml:space="preserve">
+    <value>Бутони за превъртане</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowVolume" xml:space="preserve">
+    <value>Контрол на силата на звука</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMusicButton" xml:space="preserve">
+    <value>Бутон за отваряне на музиката</value>
+  </data>
+  <data name="Ui.MusicIsland.Behaviour" xml:space="preserve">
+    <value>Поведение</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowWhenPaused" xml:space="preserve">
+    <value>Показване при пауза</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpand" xml:space="preserve">
+    <value>Увеличаване при посочване</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpandDescription" xml:space="preserve">
+    <value>Леко увеличава острова, докато го посочвате. Щракнете върху острова, за да отворите бутоните за възпроизвеждане.</value>
+  </data>
+  <data name="Ui.MusicIsland.CollapseDelay" xml:space="preserve">
+    <value>Забавяне при свиване</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowPin" xml:space="preserve">
+    <value>Бутон за закачане</value>
+  </data>
+  <data name="Ui.MusicIsland.ReturnOnTrackChange" xml:space="preserve">
+    <value>Връщане към компактен изглед при смяна на песента</value>
+  </data>
+  <data name="Ui.MusicIsland.Commands" xml:space="preserve">
+    <value>Команди</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekStep" xml:space="preserve">
+    <value>Стъпка на превъртане</value>
+  </data>
+  <data name="Ui.MusicIsland.VolumeStep" xml:space="preserve">
+    <value>Стъпка на силата на звука</value>
+  </data>
+  <data name="Ui.MusicIsland.Feedback" xml:space="preserve">
+    <value>Известия за команди</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowFeedback" xml:space="preserve">
+    <value>Показване на известия за команди</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackDuration" xml:space="preserve">
+    <value>Продължителност на известието</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolumeToggle" xml:space="preserve">
+    <value>Известия за сила на звука и заглушаване</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackTransport" xml:space="preserve">
+    <value>Известия за възпроизвеждане</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeek" xml:space="preserve">
+    <value>Известия за превъртане</value>
+  </data>
+  <data name="Ui.MusicIsland.OpenMusic" xml:space="preserve">
+    <value>Отваряне на музиката</value>
+  </data>
+  <data name="Ui.MusicIsland.Pin" xml:space="preserve">
+    <value>Закачи</value>
+  </data>
+  <data name="Ui.MusicIsland.Unpin" xml:space="preserve">
+    <value>Откачи</value>
+  </data>
+  <data name="Ui.MusicIsland.Mute" xml:space="preserve">
+    <value>Изключи звука</value>
+  </data>
+  <data name="Ui.MusicIsland.Unmute" xml:space="preserve">
+    <value>Включи звука</value>
+  </data>
+  <data name="Ui.MusicIsland.Volume" xml:space="preserve">
+    <value>Сила на звука</value>
+  </data>
+  <data name="Ui.MusicIsland.Progress" xml:space="preserve">
+    <value>Напредък на възпроизвеждането</value>
+  </data>
+  <data name="Ui.MusicIsland.Play" xml:space="preserve">
+    <value>Пусни</value>
+  </data>
+  <data name="Ui.MusicIsland.Pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekBack" xml:space="preserve">
+    <value>Превърти назад</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekForward" xml:space="preserve">
+    <value>Превърти напред</value>
+  </data>
+  <data name="Ui.MusicIsland.Muted" xml:space="preserve">
+    <value>Звукът е изключен</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPlay" xml:space="preserve">
+    <value>Възпроизвежда се</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPause" xml:space="preserve">
+    <value>На пауза</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPrevious" xml:space="preserve">
+    <value>Предишна песен</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPreviousPending" xml:space="preserve">
+    <value>Преминаване към предишната песен</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNext" xml:space="preserve">
+    <value>Следваща песен</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNextPending" xml:space="preserve">
+    <value>Преминаване към следващата песен</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekBack" xml:space="preserve">
+    <value>Превъртяно назад с {0} секунди</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekForward" xml:space="preserve">
+    <value>Превъртяно напред с {0} секунди</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackUnavailable" xml:space="preserve">
+    <value>Този плейър не може да направи това</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackAtLimit" xml:space="preserve">
+    <value>Силата на звука е на границата си</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
+    <value>Сила на звука {0}%</value>
   </data>
 </root>

@@ -185,11 +185,7 @@
                 <ComboBox Width="240" AutomationProperties.Name="{resources:Loc Ui_Spotify_EngineStartupHeader}" ItemsSource="{Binding SpotifyStartTriggers}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding SpotifyStartTrigger, Mode=TwoWay}" />
               </controls:OptionControl>
               <controls:OptionControl Header="{resources:Loc Ui_Spotify_EngineHeading}" Description="{resources:Loc Ui_Spotify_EngineControlsDescription}">
-                <StackPanel Orientation="Horizontal">
-                  <ui:Button Margin="0,0,8,0" Content="{resources:Loc Ui_Spotify_EngineStartAction}" Command="{Binding StartSpotifyEngineCommand}" IsEnabled="{Binding CanStartSpotifyEngine}" />
-                  <ui:Button Margin="0,0,12,0" Appearance="Secondary" Content="{resources:Loc Ui_Spotify_EngineStop}" Command="{Binding StopSpotifyEngineCommand}" IsEnabled="{Binding CanStopSpotifyEngine}" />
-                  <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SpotifyEngineStatus}" />
-                </StackPanel>
+                <ui:Button Appearance="{Binding SpotifyEngineAppearance, Mode=OneWay}" Content="{Binding SpotifyEngineActionText, Mode=OneWay}" Command="{Binding SpotifyEngineCommand, Mode=OneWay}" />
               </controls:OptionControl>
             </StackPanel>
             <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">

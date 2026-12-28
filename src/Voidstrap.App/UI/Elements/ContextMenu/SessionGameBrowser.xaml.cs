@@ -47,9 +47,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
     private const int MaxRecentGames = 24;
     private const int MaxFavorites = 48;
     private const int MaxSearchResults = 20;
-    private const int MaxResponseBytes = 2 * 1024 * 1024;
     private const long MaxHistoryBytes = 8 * 1024 * 1024;
-    private static readonly string SearchSessionId = Guid.NewGuid().ToString();
     private readonly ActivityWatcher _activity;
     private readonly ServerMatchmaker? _matchmaker;
     private readonly DispatcherTimer _searchTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
@@ -328,9 +326,8 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         SetBusy(true, Strings.ContextMenu_GameBrowser_Loading);
         try
         {
-            List<ActivityData> results = long.TryParse(query, out long placeId) && placeId > 0
-                ? [new ActivityData { PlaceId = placeId }]
-                : await SearchGamesAsync(query, request.Token);
+            List<ActivityData> results = (await RobloxGameSearch.FindAsync(query, MaxSearchResults, request.Token))
+                .ConvertAll(static game => new ActivityData { PlaceId = game.PlaceId, UniverseId = game.UniverseId });
             if (_closed || generation != _searchGeneration)
                 return;
             await UniverseDetails.FetchForEntriesAsync(results, request.Token);
@@ -350,8 +347,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         {
             App.Logger.WriteLine("SessionGameBrowser", "Game search failed: " + ex.Message);
             if (!_closed && generation == _searchGeneration)
-                if (!_closed)
-                    StatusText.Text = Strings.ContextMenu_GameBrowser_Failed;
+                StatusText.Text = Strings.ContextMenu_GameBrowser_Failed;
         }
         finally
         {
@@ -363,39 +359,6 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
                 UpdateCount();
             }
         }
-    }
-
-    internal static async Task<List<ActivityData>> SearchGamesAsync(string query, CancellationToken token)
-    {
-        string url = "https://apis.roblox.com/search-api/omni-search?searchQuery=" + Uri.EscapeDataString(query)
-            + "&pageToken=&sessionId=" + SearchSessionId + "&pageType=all";
-        using HttpResponseMessage response = await App.HttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
-        response.EnsureSuccessStatusCode();
-        string body = await Http.ReadStringBoundedAsync(response.Content, MaxResponseBytes, token);
-        using JsonDocument document = JsonDocument.Parse(body);
-        if (!document.RootElement.TryGetProperty("searchResults", out JsonElement groups) || groups.ValueKind != JsonValueKind.Array)
-            return new List<ActivityData>();
-        List<ActivityData> results = new();
-        HashSet<long> seen = new();
-        foreach (JsonElement group in groups.EnumerateArray())
-        {
-            if (!group.TryGetProperty("contents", out JsonElement contents) || contents.ValueKind != JsonValueKind.Array)
-                continue;
-            foreach (JsonElement item in contents.EnumerateArray())
-            {
-                if (results.Count >= MaxSearchResults)
-                    return results;
-                if (item.TryGetProperty("isSponsored", out JsonElement sponsored) && sponsored.ValueKind == JsonValueKind.True)
-                    continue;
-                if (!item.TryGetProperty("rootPlaceId", out JsonElement place) || !place.TryGetInt64(out long id) || id <= 0 || !seen.Add(id))
-                    continue;
-                ActivityData activity = new() { PlaceId = id };
-                if (item.TryGetProperty("universeId", out JsonElement universe) && universe.TryGetInt64(out long universeId))
-                    activity.UniverseId = universeId;
-                results.Add(activity);
-            }
-        }
-        return results;
     }
 
     // Adds or removes the game from Favorites without launching it

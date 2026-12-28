@@ -17,8 +17,11 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 public final class SearchFragment extends Page {
     private static final int GROUP = 0;
@@ -27,6 +30,8 @@ public final class SearchFragment extends Page {
     private static final int FIND_MIN = 2;
     private static final int GAMES_MAX = 12;
     private static final int NONE = -1;
+    private static final double[] FEATURE_WEIGHTS = {1, 0.95, 0.55, 0.42, 0.4};
+    private static final double[] GAME_WEIGHTS = {1, 0.6};
 
     private static final class Feature {
         final int page;
@@ -35,8 +40,7 @@ public final class SearchFragment extends Page {
         final int title;
         final int body;
         String where = "";
-        String name = "";
-        String text = "";
+        final SearchText[] texts = new SearchText[FEATURE_WEIGHTS.length];
 
         Feature(int page, int section, int icon, int title, int body) {
             this.page = page;
@@ -47,11 +51,24 @@ public final class SearchFragment extends Page {
         }
     }
 
+    private static final class Suggestion {
+        final String text;
+
+        Suggestion(String text) {
+            this.text = text;
+        }
+    }
+
+    private enum Retry {GAMES}
+
     private final Adapter adapter = new Adapter();
     private List<Feature> features = Collections.emptyList();
     private List<LibraryData.Game> found = Collections.emptyList();
-    private String query = "";
+    private SearchWords words = SearchWords.EMPTY;
+    private SearchQuery query = new SearchQuery("", words);
     private String foundFor = "";
+    private boolean failed;
+    private TextInputEditText field;
     private String language = "";
     private final Runnable find = this::find;
 
@@ -65,11 +82,11 @@ public final class SearchFragment extends Page {
         list.setLayoutManager(new LinearLayoutManager(requireContext()));
         list.setItemAnimator(null);
         list.setAdapter(adapter);
-        TextInputEditText field = v.findViewById(R.id.search_field);
+        field = v.findViewById(R.id.search_field);
         field.addTextChangedListener(new LibraryFragment.Watcher(() -> {
-            query = field.getText() == null ? "" : field.getText().toString().trim().toLowerCase(Locale.ROOT);
+            read();
             store.main.removeCallbacks(find);
-            if (query.length() >= FIND_MIN) store.main.postDelayed(find, FIND_DELAY_MS);
+            if (findable()) store.main.postDelayed(find, FIND_DELAY_MS);
             render();
             list.scrollToPosition(0);
         }));
@@ -79,8 +96,20 @@ public final class SearchFragment extends Page {
         });
     }
 
+    private void read() {
+        query = new SearchQuery(field.getText() == null ? "" : field.getText().toString(), words);
+    }
+
+    private boolean findable() {
+        return query.text.length() >= FIND_MIN;
+    }
+
+    private void type(String text) {
+        field.setText(text);
+        field.setSelection(text.length());
+    }
+
     void focus() {
-        TextInputEditText field = requireView().findViewById(R.id.search_field);
         field.selectAll();
         field.post(() -> Ui.showKeyboard(field));
     }
@@ -88,12 +117,13 @@ public final class SearchFragment extends Page {
     @Override
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
-        if (hidden && getView() != null) Ui.hideKeyboard(getView().findViewById(R.id.search_field));
+        if (hidden && getView() != null) Ui.hideKeyboard(field);
     }
 
     @Override
     public void onDestroyView() {
         store.main.removeCallbacks(find);
+        field = null;
         super.onDestroyView();
     }
 
@@ -104,21 +134,43 @@ public final class SearchFragment extends Page {
             language = lang;
             features = index(requireContext());
         }
+        if (words == SearchWords.EMPTY) loadWords();
         render();
     }
 
+    private void loadWords() {
+        Context app = requireContext().getApplicationContext();
+        store.work.execute(() -> {
+            SearchWords ready = SearchWords.load(app);
+            store.main.post(() -> {
+                if (ready == SearchWords.EMPTY || getView() == null) return;
+                words = ready;
+                read();
+                render();
+            });
+        });
+    }
+
     private void find() {
-        String wanted = query;
+        String wanted = query.text;
+        failed = false;
         Context app = requireContext().getApplicationContext();
         store.work.execute(() -> {
             List<LibraryData.Game> games = LibraryData.find(app, wanted);
             store.main.post(() -> {
-                if (!wanted.equals(query) || getView() == null) return;
-                found = games;
+                if (!wanted.equals(query.text) || getView() == null) return;
+                failed = games == null;
+                found = failed ? Collections.emptyList() : games;
                 foundFor = wanted;
                 render();
             });
         });
+    }
+
+    private void retry() {
+        foundFor = "";
+        find();
+        render();
     }
 
     private void render() {
@@ -133,45 +185,69 @@ public final class SearchFragment extends Page {
             adapter.set(rows);
             return;
         }
-        String[] words = query.split("\\s+");
-        List<Feature> strong = new ArrayList<>();
-        List<Feature> weak = new ArrayList<>();
-        for (Feature f : features) {
-            if (!contains(f.text, words)) continue;
-            (contains(f.name, words) ? strong : weak).add(f);
+        List<Feature> best = features(query, false);
+        List<LibraryData.Game> games = games(query, false);
+        if (best.isEmpty() && games.isEmpty()) {
+            best = features(query, true);
+            games = games(query, true);
+            String better = !best.isEmpty() ? query.corrected(best.get(0).texts) : !games.isEmpty() ? query.corrected(texts(games.get(0))) : null;
+            if (better != null) {
+                SearchQuery corrected = new SearchQuery(better, words);
+                best = features(corrected, false);
+                games = games(corrected, false);
+                rows.add(new Suggestion(better));
+            }
         }
-        strong.addAll(weak);
-        if (!strong.isEmpty()) {
+        if (!best.isEmpty()) {
             rows.add(getString(R.string.search_features));
-            rows.addAll(strong);
+            rows.addAll(best);
         }
-        List<LibraryData.Game> games = games(words);
+        boolean done = query.text.equals(foundFor);
+        if (done) addFound(games);
         if (!games.isEmpty()) {
             rows.add(getString(R.string.search_games));
             rows.addAll(games);
         }
-        boolean waiting = query.length() >= FIND_MIN && !query.equals(foundFor);
-        if (rows.isEmpty()) rows.add(getString(waiting ? R.string.search_loading : R.string.search_none));
+        if (findable() && done && failed) rows.add(Retry.GAMES);
+        else if (findable() && !done) rows.add(getString(R.string.search_loading));
+        else if (rows.isEmpty()) rows.add(getString(R.string.search_none));
         adapter.set(rows);
     }
 
-    private List<LibraryData.Game> games(String[] words) {
-        List<LibraryData.Game> out = new ArrayList<>();
-        for (LibraryData.Game g : LibraryData.base(store)) {
-            if (out.size() < GAMES_MAX && contains(g.title().toLowerCase(Locale.ROOT), words)) out.add(g);
+    private interface Scorer<T> {
+        double score(T item);
+    }
+
+    private static <T> List<T> ranked(List<T> items, Scorer<T> scorer) {
+        Map<T, Double> scores = new IdentityHashMap<>();
+        List<T> out = new ArrayList<>();
+        for (T item : items) {
+            double score = scorer.score(item);
+            if (score <= 0) continue;
+            scores.put(item, score);
+            out.add(item);
         }
-        if (!query.equals(foundFor)) return out;
-        for (LibraryData.Game g : found) {
-            boolean known = false;
-            for (LibraryData.Game o : out) known |= o.placeId == g.placeId;
-            if (!known) out.add(g);
-        }
+        Collections.sort(out, (a, b) -> Double.compare(scores.get(b), scores.get(a)));
         return out;
     }
 
-    private static boolean contains(String text, String[] words) {
-        for (String w : words) if (!text.contains(w)) return false;
-        return true;
+    private static SearchText[] texts(LibraryData.Game g) {
+        return new SearchText[]{new SearchText(g.title()), new SearchText(g.creator)};
+    }
+
+    private List<Feature> features(SearchQuery query, boolean typos) {
+        return ranked(features, f -> query.score(typos, f.texts, FEATURE_WEIGHTS));
+    }
+
+    private List<LibraryData.Game> games(SearchQuery query, boolean typos) {
+        List<LibraryData.Game> out = ranked(LibraryData.base(store), g -> query.score(typos, texts(g), GAME_WEIGHTS));
+        return out.size() > GAMES_MAX ? new ArrayList<>(out.subList(0, GAMES_MAX)) : out;
+    }
+
+    private void addFound(List<LibraryData.Game> games) {
+        Set<Long> known = new HashSet<>();
+        for (LibraryData.Game g : games) known.add(g.placeId);
+        for (LibraryData.Game g : found) if (known.add(g.placeId)) games.add(g);
     }
 
     private List<Feature> index(Context c) {
@@ -259,8 +335,10 @@ public final class SearchFragment extends Page {
     private static void group(List<Feature> out, Context c, int where, Feature... list) {
         for (Feature f : list) {
             f.where = c.getString(where);
-            f.name = c.getString(f.title).toLowerCase(Locale.ROOT);
-            f.text = f.name + " " + f.where.toLowerCase(Locale.ROOT) + (f.body == 0 ? "" : " " + c.getString(f.body).toLowerCase(Locale.ROOT));
+            f.texts[0] = new SearchText(c.getString(f.title));
+            f.texts[1] = f.texts[4] = new SearchText("");
+            f.texts[2] = new SearchText(f.where);
+            f.texts[3] = new SearchText(f.body == 0 ? "" : c.getString(f.body));
             out.add(f);
         }
     }
@@ -275,9 +353,8 @@ public final class SearchFragment extends Page {
         Object[] hits = Translator.lookup(language, texts);
         for (int i = 0; i < list.size(); i++) {
             Feature f = list.get(i);
-            if (hits[2 * i] instanceof String) f.name += " " + ((String) hits[2 * i]).toLowerCase(Locale.ROOT);
-            if (hits[2 * i + 1] instanceof String) f.text += " " + ((String) hits[2 * i + 1]).toLowerCase(Locale.ROOT);
-            f.text += " " + f.name;
+            if (hits[2 * i] instanceof String) f.texts[1] = new SearchText((String) hits[2 * i]);
+            if (hits[2 * i + 1] instanceof String) f.texts[4] = new SearchText((String) hits[2 * i + 1]);
         }
     }
 
@@ -321,9 +398,19 @@ public final class SearchFragment extends Page {
             } else {
                 Row row = new Row(h.itemView);
                 if (o instanceof Feature) feature(row, (Feature) o);
+                else if (o instanceof Suggestion) note(row, R.drawable.ic_search, getString(R.string.search_suggestion, ((Suggestion) o).text), () -> type(((Suggestion) o).text));
+                else if (o == Retry.GAMES) note(row, R.drawable.ic_arrow_sync, getString(R.string.search_failed), SearchFragment.this::retry);
                 else game(row, (LibraryData.Game) o);
             }
             LiveTranslator.translateTree(h.itemView);
+        }
+
+        private void note(Row row, int icon, String text, Runnable open) {
+            row.set(icon, text, "");
+            row.title.setTag(R.id.vs_no_translate, null);
+            row.action.setVisibility(View.GONE);
+            row.chevron.setVisibility(View.GONE);
+            row.view.setOnClickListener(x -> open.run());
         }
 
         private void feature(Row row, Feature f) {

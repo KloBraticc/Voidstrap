@@ -596,6 +596,13 @@ public sealed partial class SpotifyEngine
               return true;
             }
           };
+
+          var loadedAt = 0;
+          (function announce() {
+            if (!loadedAt && document.readyState === 'complete') loadedAt = Date.now();
+            if (document.querySelector(NAV) || loadedAt && Date.now() - loadedAt > 3000) post({ spotify: 0, ready: true });
+            else setTimeout(announce, 30);
+          })();
         })();
         """;
 
@@ -614,6 +621,8 @@ public sealed partial class SpotifyEngine
             using JsonDocument document = JsonDocument.Parse(message);
             if (Text(document.RootElement, "fault") is { } fault)
                 App.Logger.WriteLine(LOG_IDENT, "Spotify reported a playback problem: " + fault);
+            if (Flag(document.RootElement, "ready"))
+                _ready?.TrySetResult();
             if (
                 document.RootElement.TryGetProperty("spotify", out JsonElement id)
                 && id.TryGetInt32(out int call)
@@ -634,6 +643,8 @@ public sealed partial class SpotifyEngine
     private async Task<JsonElement?> CallAsync(string name, TimeSpan limit, params object?[] arguments)
     {
         const string LOG_IDENT = "SpotifyEngine::CallAsync";
+        if (_starting is { } starting)
+            await starting;
         if (_controller == null)
             return null;
         int id = ++_callId;
@@ -642,7 +653,7 @@ public sealed partial class SpotifyEngine
         try
         {
             string script = $"window.__vsSpotify ? window.__vsSpotify.call({id.ToString(CultureInfo.InvariantCulture)},{JsonSerializer.Serialize(name)},{JsonSerializer.Serialize(arguments)}) : false";
-            if (await _controller.CoreWebView2.ExecuteScriptAsync(script) != "true")
+            if (await ExecuteAsync(script) != "true")
                 return null;
             if (await waiting.Task.WaitAsync(limit) is not { } answer)
                 return null;
@@ -672,6 +683,23 @@ public sealed partial class SpotifyEngine
     private async Task<string?> AskAsync(string name, TimeSpan limit, params object?[] arguments) =>
         await CallAsync(name, limit, arguments) is { ValueKind: JsonValueKind.String } answer ? answer.GetString() : null;
 
+    private async Task<string> ExecuteAsync(string script)
+    {
+        CoreWebView2Controller? controller = _controller;
+        if (controller == null)
+            return "null";
+        try
+        {
+            return await controller.CoreWebView2.ExecuteScriptAsync(script).WaitAsync(ControlLimit);
+        }
+        catch (TimeoutException)
+        {
+            if (ReferenceEquals(_controller, controller))
+                _ = RestartIfHungAsync(DateTime.UtcNow - _lastAudioAt < RecentAudio);
+            throw;
+        }
+    }
+
     private async Task<JsonDocument?> RunAsync(string expression)
     {
         const string LOG_IDENT = "SpotifyEngine::RunAsync";
@@ -679,13 +707,13 @@ public sealed partial class SpotifyEngine
             return null;
         try
         {
-            string json = await _controller.CoreWebView2.ExecuteScriptAsync("window.__vsSpotify ? JSON.stringify(window.__vsSpotify." + expression + ") : null");
+            string json = await ExecuteAsync("window.__vsSpotify ? JSON.stringify(window.__vsSpotify." + expression + ") : null");
             if (string.IsNullOrEmpty(json) || json == "null")
                 return null;
             string? inner = JsonSerializer.Deserialize<string>(json);
             return inner is null or "null" ? null : JsonDocument.Parse(inner);
         }
-        catch (Exception ex) when (ex is JsonException || IsClosed(ex))
+        catch (Exception ex) when (ex is JsonException or TimeoutException || IsClosed(ex))
         {
             App.Logger.WriteLine(LOG_IDENT, "A player request failed: " + ex.GetType().Name);
             return null;

@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.Elements.Controls;
@@ -197,9 +198,12 @@ public partial class CommunityFeedControl : UserControl
     private void Rebuild()
     {
         _dirty = false;
-        _shown = _games.Values
-            .SelectMany(static game => game.Cards.Values)
-            .Where(card => _filter.Length == 0 || Matches(card, _filter))
+        _shown = SearchFilter
+            .Apply(
+                _games.Values.SelectMany(static game => game.Cards.Values),
+                _filter,
+                static card => [card.Game.Name, card.Game.CreatorName, card.Review.AuthorName, card.Review.Content]
+            )
             .OrderByDescending(static card => card.Review.UnixTime)
             .Take(MaxCards)
             .ToList();
@@ -247,14 +251,6 @@ public partial class CommunityFeedControl : UserControl
             return;
         _narrow = narrow;
         ArrangeRows();
-    }
-
-    private static bool Matches(CommunityCard card, string filter)
-    {
-        return card.Game.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
-            || (card.Game.CreatorName ?? string.Empty).Contains(filter, StringComparison.OrdinalIgnoreCase)
-            || (card.Review.AuthorName ?? string.Empty).Contains(filter, StringComparison.OrdinalIgnoreCase)
-            || (card.Review.Content ?? string.Empty).Contains(filter, StringComparison.OrdinalIgnoreCase);
     }
 
     private void Card_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

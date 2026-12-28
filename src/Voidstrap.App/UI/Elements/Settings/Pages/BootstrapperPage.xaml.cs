@@ -10,9 +10,8 @@ using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
-public partial class BehaviourPage : UiPage
+public partial class BehaviourPage : UiPage, ISubPageHost
 {
-
     private int _settingsRevision;
 
     public BehaviourPage()
@@ -63,9 +62,8 @@ public partial class BehaviourPage : UiPage
 
     internal void OpenAdvancedGeneral() => OpenSubPage(typeof(AdvancedGeneralPage));
 
-    internal void OpenSubPage(Type pageType)
+    public void OpenSubPage(Type pageType)
     {
-        SettingsSubPages.Pending = null;
         if (DataContext is not BehaviourViewModel viewModel)
             return;
         UiPage? page =
@@ -92,8 +90,6 @@ public partial class BehaviourPage : UiPage
             if (behaviourViewModel.Mtu.RefreshCommand.CanExecute(null))
                 behaviourViewModel.Mtu.RefreshCommand.Execute(null);
         }
-        if (SettingsSubPages.Pending is Type pendingSubPage && SettingsSubPages.HostOf(pendingSubPage) == typeof(BehaviourPage))
-            OpenSubPage(pendingSubPage);
     }
 
     private void OnPageUnloaded(object sender, RoutedEventArgs e)

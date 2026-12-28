@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 public final class LibraryFragment extends Page {
@@ -72,7 +71,7 @@ public final class LibraryFragment extends Page {
         v.findViewById(R.id.lib_add).setOnClickListener(x -> addGame(""));
         TextInputEditText search = v.findViewById(R.id.lib_search);
         search.addTextChangedListener(new Watcher(() -> {
-            query = search.getText() == null ? "" : search.getText().toString().trim().toLowerCase(Locale.ROOT);
+            query = search.getText() == null ? "" : search.getText().toString().trim();
             store.main.removeCallbacks(applySearch);
             store.main.postDelayed(applySearch, 150);
         }));
@@ -176,14 +175,15 @@ public final class LibraryFragment extends Page {
 
     private List<Object> shown() {
         List<Object> out = new ArrayList<>();
+        SearchText wanted = new SearchText(query);
         if (filter == EVENTS) {
-            for (LibraryData.Event e : events) if ((e.title + " " + e.subtitle).toLowerCase(Locale.ROOT).contains(query)) out.add(e);
+            for (LibraryData.Event e : events) if (wanted.isIn(e.title, e.subtitle)) out.add(e);
             return out;
         }
         long cutoff = System.currentTimeMillis() - 30 * DateUtils.DAY_IN_MILLIS;
         List<LibraryData.Game> found = new ArrayList<>();
         for (LibraryData.Game g : games) {
-            if (!g.title().toLowerCase(Locale.ROOT).contains(query) && !String.valueOf(g.placeId).contains(query)) continue;
+            if (!wanted.isIn(g.title(), g.creator, String.valueOf(g.placeId))) continue;
             if (filter == PINNED && !g.pinned || filter == PLAYED && g.lastPlayed <= 0 || filter == UPDATED && g.updated < cutoff) continue;
             found.add(g);
         }

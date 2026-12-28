@@ -268,10 +268,7 @@ public sealed class PlatformOverviewWindow : Window
 
 	private async Task LoadSettingsCatalogAsync()
 	{
-		OperationResult<IReadOnlyCollection<SettingsCatalogEntry>> result = await SettingsCatalogImporter.LoadAsync(cancellationToken: _lifetimeCancellation.Token);
-		_settingsCatalog = result.Succeeded && result.Value is not null
-			? result.Value
-			: Array.Empty<SettingsCatalogEntry>();
+		_settingsCatalog = await Task.Run(SettingsCatalog.Load);
 	}
 
 	private async Task RegisterNonWindowsProtocolsAsync()
@@ -711,14 +708,9 @@ public sealed class PlatformOverviewWindow : Window
 
 	private void RenderCatalogSettings(DesktopPageDefinition page)
 	{
-		string[] sourcePages = GetCatalogSourcePages(page.Id);
-		if (sourcePages.Length == 0)
-		{
-			return;
-		}
-
+		string? sourcePage = GetCatalogSourcePage(page.Id);
 		SettingsCatalogEntry[] entries = _settingsCatalog
-			.Where(entry => sourcePages.Contains(entry.SourcePage, StringComparer.Ordinal))
+			.Where(entry => entry.Kind == SettingsCatalogKind.Setting && entry.Source == sourcePage)
 			.ToArray();
 		if (entries.Length == 0)
 		{
@@ -728,24 +720,19 @@ public sealed class PlatformOverviewWindow : Window
 		_content.Children.Add(CreateSectionTitle("Settings"));
 		foreach (SettingsCatalogEntry entry in entries)
 		{
-			if (entry.Aliases.Contains("Theme", StringComparer.OrdinalIgnoreCase) || entry.Aliases.Contains("SelectedBackdrop", StringComparer.OrdinalIgnoreCase))
+			if (entry.Bindings.Contains("Theme") || entry.Bindings.Contains("SelectedBackdrop"))
 			{
 				continue;
 			}
 
-			string title = SettingsCatalogImporter.GetDisplayText(entry.Title);
-			if (string.IsNullOrWhiteSpace(title))
-			{
-				title = entry.Aliases.FirstOrDefault() ?? "Setting";
-			}
-
-			string description = SettingsCatalogImporter.GetDisplayText(entry.Description);
+			string title = entry.Title.ToString();
+			string description = entry.Description.ToString();
 			if (string.IsNullOrWhiteSpace(description))
 			{
 				description = "This setting is available in the current configuration.";
 			}
 
-			string? key = _settings is null ? null : SettingsKeyResolver.Resolve(_settings, entry.Aliases);
+			string? key = _settings is null ? null : SettingsKeyResolver.Resolve(_settings, entry.Bindings);
 			PortableSettingSupport support = PortableSettingSupportResolver.Resolve(_host, key);
 			Control? editor = support.IsEditable && key is not null ? CreateStoredSettingEditor(key) : CreateReadOnlySettingValue(key);
 			_content.Children.Add(editor is null
@@ -1260,20 +1247,20 @@ public sealed class PlatformOverviewWindow : Window
 		_actionInputs.Clear();
 	}
 
-	private static string[] GetCatalogSourcePages(string pageId)
+	private static string? GetCatalogSourcePage(string pageId)
 	{
 		return pageId switch
 		{
-			"Appearance" => ["AppearancePage"],
-			"Deployment" => ["BehaviourPage", "BootstrapperPage"],
-			"Settings" => ["ChannelPage"],
-			"FastFlagSettings" => ["FastFlagsPage"],
-			"Global" => ["GBSEditorPage"],
-			"Integrations" => ["IntegrationsPage"],
-			"Mods" => ["ModsPage"],
-			"Shortcuts" => ["ShortcutsPage"],
-			"NvidiaFastFlags" => ["NvidiaFastFlagsPage"],
-			_ => Array.Empty<string>()
+			"Appearance" => "AppearancePage",
+			"Deployment" => "BehaviourPage",
+			"Settings" => "ChannelPage",
+			"FastFlagSettings" => "FastFlagsPage",
+			"Global" => "GBSEditorPage",
+			"Integrations" => "IntegrationsPage",
+			"Mods" => "ModsPage",
+			"Shortcuts" => "ShortcutsPage",
+			"NvidiaFastFlags" => "NvidiaFastFlagsPage",
+			_ => null
 		};
 	}
 

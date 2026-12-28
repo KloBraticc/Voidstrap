@@ -1,17 +1,11 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.Elements.Overlay;
@@ -224,13 +218,7 @@ public partial class SessionChatWindow : Window
         if (_closed)
             return;
         string filter = FilterBox.Text.Trim();
-        IEnumerable<ChatListItem> source = _showFriends ? _friends : _conversations;
-        if (filter.Length > 0)
-            source = source.Where(item =>
-                item.Title.Contains(filter, StringComparison.CurrentCultureIgnoreCase)
-                || item.Preview.Contains(filter, StringComparison.CurrentCultureIgnoreCase)
-            );
-        List<ChatListItem> items = source.ToList();
+        List<ChatListItem> items = SearchFilter.Apply(_showFriends ? _friends : _conversations, filter, static item => [item.Title, item.Preview]).ToList();
         string signature = (_showFriends ? "f|" : "c|") + filter + "|" + string.Join("|", items.Select(item => item.Signature));
         if (!force && signature == _listSignature && ConversationList.ItemsSource != null)
             return;

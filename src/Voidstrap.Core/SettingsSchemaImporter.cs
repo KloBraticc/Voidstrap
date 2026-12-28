@@ -23,10 +23,7 @@ public static partial class SettingsSchemaImporter
 		{
 			if (string.IsNullOrWhiteSpace(schemaPath))
 			{
-				string embedded = SettingsCatalogImporter.ReadResource("Catalog/AppSettings.cs");
-				return embedded.Length == 0
-					? OperationResult<IReadOnlyCollection<SettingsDefaultDefinition>>.Fail("SettingsSchemaMissing", "The current settings schema is unavailable")
-					: OperationResult<IReadOnlyCollection<SettingsDefaultDefinition>>.Success(Parse(embedded));
+				return OperationResult<IReadOnlyCollection<SettingsDefaultDefinition>>.Success(Parse(SettingsCatalog.ReadResource("Catalog/AppSettings.cs")));
 			}
 			string path = schemaPath;
 			if (!File.Exists(path))

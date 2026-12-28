@@ -375,8 +375,13 @@ public partial class App : Application
 
     private const int LinuxRendererSettleTicks = 8;
 
+    private const int LinuxRendererBlankTicks = 12;
+
+    private static bool _linuxRendererBlank;
+
     private static void OnLinuxRendererTimerTick(object? sender, EventArgs e)
     {
+        const string LOG_IDENT = "App::OnLinuxRendererTimerTick";
         _linuxRendererActiveTicks = Voidstrap.Utility.LinuxStartup.IsRendererActive() ? _linuxRendererActiveTicks + 1 : 0;
         if (
             _linuxRendererActiveTicks >= LinuxRendererSettleTicks
@@ -389,6 +394,17 @@ public partial class App : Application
         else if (++_linuxRendererChecks >= 120)
         {
             StopLinuxRendererTimer();
+        }
+        else if (
+            !_linuxRendererBlank
+            && Voidstrap.Utility.LinuxStartup.StaysBlank()
+            && (_linuxRendererChecks >= LinuxRendererBlankTicks || Voidstrap.Utility.LinuxStartup.KeepsLosingDevices())
+        )
+        {
+            _linuxRendererBlank = true;
+            Logger.WriteLine(LOG_IDENT, "No window could show a picture with the " + Voidstrap.Utility.LinuxStartup.ActiveStage + " renderer");
+            Logger.Flush();
+            _ = Voidstrap.Utility.LinuxStartup.TryReplaceRenderer();
         }
     }
 
@@ -490,6 +506,8 @@ public partial class App : Application
             Logger.WriteException("App::GlobalExceptionHandler", ex);
             return;
         }
+        if (TryReplaceLinuxRenderer(ex))
+            return;
         if (Voidstrap.Integrations.Plugins.ModCrashGuard.TryContain(ex))
             return;
         Logger.WriteLine("App::GlobalExceptionHandler", "An exception occurred");
@@ -502,6 +520,16 @@ public partial class App : Application
             Logger.WriteException("App::GlobalExceptionHandler", ex);
             Logger.Flush();
         }
+    }
+
+    private static bool TryReplaceLinuxRenderer(Exception ex)
+    {
+        const string LOG_IDENT = "App::TryReplaceLinuxRenderer";
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || !Voidstrap.Utility.LinuxStartup.IsRendererFailure(ex))
+            return false;
+        Logger.WriteLine(LOG_IDENT, "The " + Voidstrap.Utility.LinuxStartup.ActiveStage + " renderer failed: " + ex.Message.ReplaceLineEndings(" "));
+        Logger.Flush();
+        return Voidstrap.Utility.LinuxStartup.TryReplaceRenderer();
     }
 
     private static Exception UnwrapException(Exception ex)
@@ -654,6 +682,8 @@ public partial class App : Application
         {
             Logger.WriteException("App::FinalizeExceptionHandling", ex);
         }
+        if (TryReplaceLinuxRenderer(ex))
+            return;
         Voidstrap.Utility.AppNotifications.RecordCrash("App::FinalizeExceptionHandling", ex);
         Voidstrap.Utility.LinuxSessionGuard.ReportFailure();
         Logger.Flush();
@@ -2204,7 +2234,7 @@ public partial class App : Application
                     + ", windowing: "
                     + (Environment.GetEnvironmentVariable("PROGPU_WPF_LINUX_WINDOWING") ?? "auto")
                     + ", renderer stage: "
-                    + (Environment.GetEnvironmentVariable("VOIDSTRAP_GPU_RETRY") ?? "default")
+                    + Voidstrap.Utility.LinuxStartup.ActiveStage
                     + ", backend: "
                     + (Environment.GetEnvironmentVariable("VOIDSTRAP_RENDER_BACKEND") ?? "Auto")
             );

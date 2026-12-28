@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.ViewModels.Settings
@@ -393,25 +394,20 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private void ApplyFilter()
         {
-            string query = _searchText.Trim();
             IEnumerable<AccountRow> rows = _all.Any(a => a.Model.Order != 0)
                 ? _all.OrderBy(a => a.Model.Order == 0 ? int.MaxValue : a.Model.Order)
                 : _all.OrderByDescending(a => a.Model.Pinned)
                     .ThenByDescending(a => a.Model.LastUsedUtc)
                     .ThenBy(a => a.Title, StringComparer.CurrentCultureIgnoreCase);
-            if (query.Length > 0)
-            {
-                rows = rows.Where(a =>
-                    a.Model.Username.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || a.Model.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || a.Model.Note.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || a.Model.UserId.ToString(CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal)
-                );
-            }
+            IReadOnlyList<AccountRow> found = SearchFilter.Apply(
+                rows,
+                _searchText,
+                static row => [row.Model.Username, row.Model.DisplayName, row.Model.Note, row.Model.UserId.ToString(CultureInfo.InvariantCulture)]
+            );
             AccountRow? keep = _selected;
             _updatingList = true;
             Accounts.Clear();
-            foreach (AccountRow row in rows)
+            foreach (AccountRow row in found)
                 Accounts.Add(row);
             _updatingList = false;
             AccountRow? next = keep != null && Accounts.Contains(keep) ? keep : null;

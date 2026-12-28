@@ -1,17 +1,13 @@
 using System.ComponentModel;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
-using Voidstrap.Models.Persistable;
-using Voidstrap.Resources;
 using Voidstrap.UI.Elements.ContextMenu;
-using Voidstrap.UI.Elements.Overlay;
 using Wpf.Ui.Controls;
 using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
-public partial class OverlaysPage : UiPage
+public partial class OverlaysPage : UiPage, ISubPageHost
 {
     private static readonly OverlayShortcut DefaultCrosshairShortcut = new() { Modifiers = OverlayShortcut.Alt, Key = 0x58 };
 
@@ -31,9 +27,12 @@ public partial class OverlaysPage : UiPage
 
     private System.Windows.Controls.TextBlock? _crosshairKeyStatus;
 
-    private void OpenKeybindings_Click(object sender, RoutedEventArgs e)
+    private void OpenKeybindings_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(KeybindingsPage));
+
+    public void OpenSubPage(Type pageType)
     {
-        NavigationService?.Navigate(new KeybindingsPage());
+        if (pageType == typeof(KeybindingsPage))
+            NavigationService?.Navigate(new KeybindingsPage());
     }
 
     private void OnClipperKeybindRequested(object? sender, EventArgs e) => OpenKeybindings_Click(this, new RoutedEventArgs());

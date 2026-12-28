@@ -13,6 +13,10 @@ public sealed partial class SpotifyEngine
 
 #if !CROSSPLAT
     private const long WebCacheBudgetBytes = 96L * 1024 * 1024;
+
+    private static readonly TimeSpan CacheTrimDelay = TimeSpan.FromMinutes(1);
+
+    private DateTime? _trimAt;
 #endif
 
     private static readonly TimeSpan IdleLimit = TimeSpan.FromSeconds(60);
@@ -35,7 +39,17 @@ public sealed partial class SpotifyEngine
 
     private const int RestartsPerMinute = 3;
 
-    private const int LibraryAttempts = 40;
+    private static readonly TimeSpan CreateLimit = TimeSpan.FromSeconds(30);
+
+    private static readonly TimeSpan ReadyLimit = TimeSpan.FromSeconds(15);
+
+    private static readonly TimeSpan LibraryLimit = TimeSpan.FromSeconds(20);
+
+    private static readonly TimeSpan LibraryPageCheck = TimeSpan.FromSeconds(2);
+
+    private static readonly TimeSpan LibrarySidebarDelay = TimeSpan.FromSeconds(3);
+
+    private static readonly TimeSpan LibraryRetryDelay = TimeSpan.FromMilliseconds(150);
 
     private const int MissingCovers = 100;
 
@@ -75,6 +89,8 @@ public sealed partial class SpotifyEngine
 
     private Task<bool>? _starting;
 
+    private CancellationTokenSource? _startCancellation;
+
     private TaskCompletionSource? _ready;
 
     private HwndSource? _host;
@@ -102,6 +118,10 @@ public sealed partial class SpotifyEngine
     private bool _resuming;
 
     private bool _signingOut;
+
+    private bool _checkingHung;
+
+    private static bool _resumeMarked;
 
     private volatile bool _stoppedByUser;
 
@@ -158,6 +178,13 @@ public sealed partial class SpotifyEngine
             _reloadAt = null;
             Reload();
         }
+#if !CROSSPLAT
+        if (DateTime.UtcNow >= _trimAt && _controller != null)
+        {
+            _trimAt = null;
+            _ = TrimWebCacheAsync(_controller.CoreWebView2);
+        }
+#endif
         if (IsPlayingAudio)
         {
             _lastAudioAt = DateTime.UtcNow;
@@ -211,7 +238,7 @@ public sealed partial class SpotifyEngine
     {
         try
         {
-            if (ReadResumeOwner()?.ProcessId == Environment.ProcessId)
+            if (_resumeMarked)
             {
                 File.SetLastWriteTimeUtc(ResumePath, DateTime.UtcNow);
                 return;
@@ -224,12 +251,19 @@ public sealed partial class SpotifyEngine
                     current.StartTime.ToUniversalTime().Ticks.ToString(CultureInfo.InvariantCulture),
                 ]
             );
+            _resumeMarked = true;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException) { }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            _resumeMarked = false;
+        }
     }
 
     private static void DropResumeMarker()
     {
+        if (!_resumeMarked)
+            return;
+        _resumeMarked = false;
         try
         {
             if (ReadResumeOwner()?.ProcessId == Environment.ProcessId)
@@ -360,15 +394,29 @@ public sealed partial class SpotifyEngine
     {
         const string LOG_IDENT = "SpotifyEngine::RestartIfHungAsync";
         CoreWebView2Controller? controller = _controller;
-        if (controller == null || !await WebViewStart.IsHungAsync(controller.CoreWebView2) || !ReferenceEquals(_controller, controller))
+        if (controller == null || _checkingHung)
             return;
+        _checkingHung = true;
+        try
+        {
+            if (!await WebViewStart.IsHungAsync(controller.CoreWebView2) || !ReferenceEquals(_controller, controller))
+                return;
+        }
+        catch (Exception ex) when (IsClosed(ex))
+        {
+            return;
+        }
+        finally
+        {
+            _checkingHung = false;
+        }
         App.Logger.WriteLine(LOG_IDENT, "The player page stopped answering, the player is started again");
         Restart(resume);
     }
 
     private async Task StartAgainAsync(bool resume)
     {
-        await Task.Delay(1000);
+        await Task.Delay(250);
         if (!_stoppedByUser && await EnsureStartedAsync() && resume)
             await RecoverPlaybackAsync();
     }
@@ -404,8 +452,12 @@ public sealed partial class SpotifyEngine
             return;
         try
         {
-            foreach (CoreWebView2ProcessInfo info in environment.GetProcessInfos())
-                MemoryManager.RestoreNormalPriority(info.ProcessId, info.Kind == CoreWebView2ProcessKind.Renderer);
+            (int Id, bool Renderer)[] processes = environment.GetProcessInfos().Select(static info => (info.ProcessId, info.Kind == CoreWebView2ProcessKind.Renderer)).ToArray();
+            _ = Task.Run(() =>
+            {
+                foreach ((int id, bool renderer) in processes)
+                    MemoryManager.RestoreNormalPriority(id, renderer);
+            });
         }
         catch (Exception ex) when (IsClosed(ex)) { }
 #endif
@@ -462,7 +514,20 @@ public sealed partial class SpotifyEngine
 
     public long RunGeneration => Interlocked.Read(ref _runGeneration);
 
-    internal string CurrentSource => _controller?.CoreWebView2.Source ?? string.Empty;
+    internal string CurrentSource
+    {
+        get
+        {
+            try
+            {
+                return _controller?.CoreWebView2.Source ?? string.Empty;
+            }
+            catch (Exception ex) when (IsClosed(ex))
+            {
+                return string.Empty;
+            }
+        }
+    }
 
     public bool IsPlayingAudio
     {
@@ -481,7 +546,7 @@ public sealed partial class SpotifyEngine
 
     private static bool IsClosed(Exception ex) => ex is InvalidOperationException or System.Runtime.InteropServices.COMException;
 
-    public SpotifyEngineState State => _starting != null ? SpotifyEngineState.Starting : _controller != null ? SpotifyEngineState.Running : SpotifyEngineState.Stopped;
+    public SpotifyEngineState State => _controller != null ? SpotifyEngineState.Running : _starting != null ? SpotifyEngineState.Starting : SpotifyEngineState.Stopped;
 
     public bool LastStartFailed => _lastStartFailed;
 
@@ -572,7 +637,10 @@ public sealed partial class SpotifyEngine
         if (_controller != null)
             return Task.FromResult(true);
         if (!TryClaimHost(TimeSpan.Zero))
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Another Voidstrap process already runs the Spotify engine");
             return Task.FromResult(false);
+        }
         Task<bool> starting = StartAsync();
         if (!starting.IsCompleted)
             _starting = starting;
@@ -602,6 +670,8 @@ public sealed partial class SpotifyEngine
         IntPtr gameWindow = Voidstrap.Integrations.Overlays.RobloxWindowTracker.Current.Hwnd;
         bool restoreGameFocus = gameWindow != IntPtr.Zero && Voidstrap.Integrations.Overlays.RobloxWindowTracker.IsRobloxForeground();
         _lastStartFailed = false;
+        using CancellationTokenSource cancellation = new();
+        _startCancellation = cancellation;
         try
         {
             if (Voidstrap.Utility.Platform.IsWindows)
@@ -616,7 +686,7 @@ public sealed partial class SpotifyEngine
                     Height = 1
                 });
             }
-            CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(null, UserDataFolder, new CoreWebView2EnvironmentOptions(Arguments));
+            CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(null, UserDataFolder, new CoreWebView2EnvironmentOptions(Arguments)).WaitAsync(CreateLimit, cancellation.Token);
             if (session != _session)
                 return false;
             _environment = environment;
@@ -624,7 +694,7 @@ public sealed partial class SpotifyEngine
             environment.ProcessInfosChanged += Environment_ProcessInfosChanged;
 #endif
             KeepPlayerResponsive();
-            CoreWebView2Controller controller = await WebViewStart.WhenFreeAsync(() => environment.CreateCoreWebView2ControllerAsync(_host?.Handle ?? IntPtr.Zero));
+            CoreWebView2Controller controller = await CreateControllerAsync(environment, _host?.Handle ?? IntPtr.Zero, cancellation.Token);
             if (session != _session)
             {
                 controller.Close();
@@ -643,19 +713,20 @@ public sealed partial class SpotifyEngine
             core.IsDocumentPlayingAudioChanged += Core_AudioChanged;
             core.ProcessFailed += Core_ProcessFailed;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
-                await core.AddScriptToExecuteOnDocumentCreatedAsync(LinuxNoEmeGuard);
-            await core.AddScriptToExecuteOnDocumentCreatedAsync(Bridge);
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(LinuxNoEmeGuard).WaitAsync(CreateLimit, cancellation.Token);
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(Bridge).WaitAsync(CreateLimit, cancellation.Token);
             if (session != _session)
                 return false;
             core.Navigate(PlayerUrl);
 #if !CROSSPLAT
-            _ = TrimWebCacheAsync(core);
+            _trimAt = DateTime.UtcNow + CacheTrimDelay;
 #endif
             _silentSince = DateTime.UtcNow;
             _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
             _idleTimer.Tick += IdleTimer_Tick;
             _idleTimer.Start();
-            bool ready = await Task.WhenAny(_ready.Task, Task.Delay(15000)) == _ready.Task;
+            NotifyEngineStateChanged();
+            bool ready = await Task.WhenAny(_ready.Task, Task.Delay(ReadyLimit)) == _ready.Task;
             if (session != _session)
                 return false;
             TimeSpan startupDuration = System.Diagnostics.Stopwatch.GetElapsedTime(startTimestamp);
@@ -681,6 +752,8 @@ public sealed partial class SpotifyEngine
         }
         finally
         {
+            if (ReferenceEquals(_startCancellation, cancellation))
+                _startCancellation = null;
             if (session == _session)
             {
                 _starting = null;
@@ -688,6 +761,33 @@ public sealed partial class SpotifyEngine
             }
             if (restoreGameFocus && IsHostForeground && SetForegroundWindow(gameWindow))
                 App.Logger.WriteLine(LOG_IDENT, "Returned focus to Roblox after player startup");
+        }
+    }
+
+    private static async Task<CoreWebView2Controller> CreateControllerAsync(CoreWebView2Environment environment, IntPtr host, CancellationToken token)
+    {
+        Task<CoreWebView2Controller> creating = WebViewStart.WhenFreeAsync(() => environment.CreateCoreWebView2ControllerAsync(host));
+        try
+        {
+            return await creating.WaitAsync(CreateLimit, token);
+        }
+        catch (Exception ex) when (ex is TimeoutException or OperationCanceledException)
+        {
+            _ = CloseLateAsync(creating);
+            throw;
+        }
+    }
+
+    private static async Task CloseLateAsync(Task<CoreWebView2Controller> creating)
+    {
+        try
+        {
+            (await creating).Close();
+        }
+        catch (System.Runtime.InteropServices.COMException ex) when (ex.HResult == unchecked((int)0x80004004)) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "A player that started too late could not be closed: " + ex.GetType().Name);
         }
     }
 
@@ -738,7 +838,8 @@ public sealed partial class SpotifyEngine
         const string LOG_IDENT = "SpotifyEngine::Core_NavigationCompleted";
         if (e.WebErrorStatus == CoreWebView2WebErrorStatus.OperationCanceled)
             return;
-        _ready?.TrySetResult();
+        if (!e.IsSuccess || !CurrentSource.StartsWith(PlayerUrl, StringComparison.Ordinal))
+            _ready?.TrySetResult();
         if (e.IsSuccess)
         {
             _failedLoads = 0;
@@ -776,7 +877,7 @@ public sealed partial class SpotifyEngine
         _ready = new TaskCompletionSource();
         Task loaded = _ready.Task;
         Reload();
-        await Task.WhenAny(loaded, Task.Delay(15000));
+        await Task.WhenAny(loaded, Task.Delay(ReadyLimit));
     }
 
     public async Task<bool> SignOutAsync()
@@ -792,7 +893,7 @@ public sealed partial class SpotifyEngine
             _ready = new TaskCompletionSource();
             core.Navigate("about:blank");
             await Task.WhenAny(_ready.Task, Task.Delay(3000));
-            await core.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.AllSite);
+            await core.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.AllSite).WaitAsync(ListLimit);
             SignOutCount++;
             DropResumeMarker();
             SaveCachedLibrary(null);
@@ -868,7 +969,7 @@ public sealed partial class SpotifyEngine
             return "controller null";
         try
         {
-            string json = await _controller.CoreWebView2.ExecuteScriptAsync(
+            string json = await ExecuteAsync(
                 "(function(){var nav=!!document.querySelector('[data-testid=\"global-nav-bar\"]');var login=!!document.querySelector('[data-testid=\"login-button\"]');var txt=document.body?document.body.innerText:'';var drm=/protected content is not enabled/i.test(txt);return JSON.stringify({nav:nav,login:login,drm:drm});})()"
             );
             if (string.IsNullOrEmpty(json) || json == "null")
@@ -883,7 +984,7 @@ public sealed partial class SpotifyEngine
             bool drm = root.TryGetProperty("drm", out JsonElement drmEl) && drmEl.ValueKind == JsonValueKind.True;
             return $"nav {nav}, login {login}, drm {drm}";
         }
-        catch (Exception ex) when (ex is JsonException or InvalidOperationException or ObjectDisposedException or System.Runtime.InteropServices.COMException)
+        catch (Exception ex) when (ex is JsonException or TimeoutException || IsClosed(ex))
         {
             return "diag " + ex.GetType().Name;
         }
@@ -893,17 +994,20 @@ public sealed partial class SpotifyEngine
     {
         const string LOG_IDENT = "SpotifyEngine::GetLibraryAsync";
         bool reloaded = false;
-        for (int attempt = 0; attempt < LibraryAttempts && _controller != null; attempt++)
+        if (_starting is { } starting)
+            await starting;
+        long startTimestamp = Stopwatch.GetTimestamp();
+        for (TimeSpan waited = TimeSpan.Zero; waited < LibraryLimit && _controller != null; waited = Stopwatch.GetElapsedTime(startTimestamp))
         {
-            if (await CallAsync("library", ListLimit, attempt >= 6) is { } library)
+            if (await CallAsync("library", ListLimit, waited >= LibrarySidebarDelay) is { } library)
                 return ReadItems(library);
-            if (!reloaded && attempt >= 4 && (await DiagnosePageAsync()).Contains("drm True", StringComparison.Ordinal))
+            if (!reloaded && waited >= LibraryPageCheck && (await DiagnosePageAsync()).Contains("drm True", StringComparison.Ordinal))
             {
                 reloaded = true;
                 App.Logger.WriteLine(LOG_IDENT, "Reloading the Spotify player after a protected content screen");
                 Reload();
             }
-            await Task.Delay(500);
+            await Task.Delay(LibraryRetryDelay);
         }
         return null;
     }
@@ -1031,7 +1135,7 @@ public sealed partial class SpotifyEngine
     private async Task ClickAsync(string target)
     {
         using JsonDocument? spot = await RunAsync(target);
-        if (_controller == null || spot == null || spot.RootElement.ValueKind != JsonValueKind.Object)
+        if (_controller is not { } controller || spot == null || spot.RootElement.ValueKind != JsonValueKind.Object)
         {
             App.Logger.WriteLine(LOG_IDENT, "A player button was not found: " + target);
             return;
@@ -1045,9 +1149,9 @@ public sealed partial class SpotifyEngine
             string parameters = JsonSerializer.Serialize(new { type, x, y, button = type == "mouseMoved" ? "none" : "left", clickCount = type == "mouseMoved" ? 0 : 1 });
             try
             {
-                await _controller.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent", parameters);
+                await controller.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent", parameters).WaitAsync(ControlLimit);
             }
-            catch (Exception ex) when (ex is InvalidOperationException or ObjectDisposedException or ArgumentException or System.Runtime.InteropServices.COMException)
+            catch (Exception ex) when (ex is ArgumentException or TimeoutException || IsClosed(ex))
             {
                 App.Logger.WriteLine(LOG_IDENT, "A player click failed: " + ex.GetType().Name);
                 return;
@@ -1057,11 +1161,13 @@ public sealed partial class SpotifyEngine
 
     public void Shutdown()
     {
-        const string LOG_IDENT = "SpotifyEngine::Shutdown";
         bool wasActive = _controller != null || _starting != null;
         _session++;
         _playRequest++;
         _starting = null;
+        CancellationTokenSource? cancellation = _startCancellation;
+        _startCancellation = null;
+        cancellation?.Cancel();
         _asked = null;
         _reloadAt = null;
         _failedLoads = 0;
@@ -1078,24 +1184,22 @@ public sealed partial class SpotifyEngine
         CoreWebView2Controller? controller = _controller;
         _controller = null;
         Interlocked.Increment(ref _runGeneration);
-        try
+        if (controller != null)
         {
-            if (controller != null)
+            LetGo(() =>
             {
-                controller.CoreWebView2.NavigationCompleted -= Core_NavigationCompleted;
-                controller.CoreWebView2.WebMessageReceived -= Core_WebMessageReceived;
-                controller.CoreWebView2.IsDocumentPlayingAudioChanged -= Core_AudioChanged;
-                controller.CoreWebView2.ProcessFailed -= Core_ProcessFailed;
-                controller.Close();
-            }
-        }
-        catch (Exception ex) when (IsClosed(ex))
-        {
-            App.Logger.WriteLine(LOG_IDENT, "The hidden player was already closed: " + ex.GetType().Name);
+                CoreWebView2 core = controller.CoreWebView2;
+                core.NavigationCompleted -= Core_NavigationCompleted;
+                core.WebMessageReceived -= Core_WebMessageReceived;
+                core.IsDocumentPlayingAudioChanged -= Core_AudioChanged;
+                core.ProcessFailed -= Core_ProcessFailed;
+            });
+            LetGo(controller.Close);
         }
 #if !CROSSPLAT
-        if (_environment != null)
-            _environment.ProcessInfosChanged -= Environment_ProcessInfosChanged;
+        _trimAt = null;
+        if (_environment is { } environment)
+            LetGo(() => environment.ProcessInfosChanged -= Environment_ProcessInfosChanged);
 #endif
         _environment = null;
         _host?.Dispose();
@@ -1104,6 +1208,18 @@ public sealed partial class SpotifyEngine
         _hostLock = null;
         if (wasActive)
             NotifyEngineStateChanged();
+    }
+
+    private static void LetGo(Action release)
+    {
+        try
+        {
+            release();
+        }
+        catch (Exception ex) when (IsClosed(ex))
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The hidden player was already closed: " + ex.GetType().Name);
+        }
     }
 
     [LibraryImport("user32.dll")]

@@ -39,6 +39,18 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public Visibility LikeVisibility => LikePercent.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
+        public static DiscoverGameEntry From(RobloxGame game) => new()
+        {
+            UniverseId = game.UniverseId,
+            PlaceId = UniverseDetails.TryGetRootPlaceId(game.UniverseId, out long rootPlaceId) ? rootPlaceId : game.PlaceId,
+            Name = game.Name,
+            PlayerCount = HomePageViewModel.FormatCount(game.Players),
+            Players = game.Players,
+            Rating = game.Rating,
+            LikePercent = game.Rating >= 0 ? game.Rating + "%" : string.Empty,
+            Price = GameLiveData.TryGetPrice(game.UniverseId, out long? price) ? price : null,
+        };
+
         public long? Price
         {
             get => _price;
@@ -373,11 +385,8 @@ namespace Voidstrap.UI.ViewModels.Pages
                 string sortId = sort.TryGetProperty("sortId", out JsonElement id) ? id.GetString() ?? "" : "";
                 List<DiscoverGameEntry> target = sortId.Contains("top-playing", StringComparison.OrdinalIgnoreCase) ? topPlaying : fallback;
                 foreach (JsonElement game in games.EnumerateArray())
-                {
-                    DiscoverGameEntry? entry = ReadGame(game);
-                    if (entry != null)
-                        target.Add(entry);
-                }
+                    if (RobloxGameSearch.ReadGame(game) is { } entry)
+                        target.Add(DiscoverGameEntry.From(entry));
             }
         }
 
@@ -417,32 +426,11 @@ namespace Voidstrap.UI.ViewModels.Pages
                         continue;
                     if (!item.TryGetProperty("contentId", out JsonElement contentId))
                         continue;
-                    if (gameData.TryGetProperty(contentId.ToString(), out JsonElement game) && ReadGame(game) is DiscoverGameEntry entry)
-                        result.Add(entry);
+                    if (gameData.TryGetProperty(contentId.ToString(), out JsonElement game) && RobloxGameSearch.ReadGame(game) is { } entry)
+                        result.Add(DiscoverGameEntry.From(entry));
                 }
             }
             return result;
-        }
-
-        private static DiscoverGameEntry? ReadGame(JsonElement game)
-        {
-            long universeId = ReadLong(game, "universeId");
-            long placeId = ReadLong(game, "rootPlaceId");
-            string name = game.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? "" : "";
-            if (universeId <= 0 || placeId <= 0 || name.Length == 0)
-                return null;
-            long up = ReadLong(game, "totalUpVotes");
-            long down = ReadLong(game, "totalDownVotes");
-            return new DiscoverGameEntry
-            {
-                UniverseId = universeId,
-                PlaceId = placeId,
-                Name = name,
-                PlayerCount = FormatCount(ReadLong(game, "playerCount")),
-                Players = ReadLong(game, "playerCount"),
-                Rating = up + down > 0 ? (int)(up * 100 / (up + down)) : -1,
-                LikePercent = up + down > 0 ? (up * 100 / (up + down)) + "%" : string.Empty,
-            };
         }
 
         private static long ReadLong(JsonElement element, string property)
@@ -450,86 +438,6 @@ namespace Voidstrap.UI.ViewModels.Pages
             if (!element.TryGetProperty(property, out JsonElement value))
                 return 0;
             return value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long number) ? number : 0;
-        }
-
-        internal static async Task<List<DiscoverGameEntry>> SearchGamesAsync(string query, string session, int maxPages, CancellationToken token)
-        {
-            List<DiscoverGameEntry> result = new();
-            string pageToken = string.Empty;
-            for (int page = 0; page < maxPages; page++)
-            {
-                RobloxApiResponse response = await RobloxCookie
-                    .SendGetWithCookieAsync(
-                        "https://apis.roblox.com/search-api/omni-search?searchQuery=" + Uri.EscapeDataString(query) + "&pageToken=" + Uri.EscapeDataString(pageToken) + "&sessionId=" + session + "&pageType=all",
-                        null,
-                        token
-                    )
-                    .ConfigureAwait(false);
-                if (response.StatusCode != 200 || response.Body == null)
-                    break;
-                using JsonDocument doc = JsonDocument.Parse(response.Body);
-                if (!doc.RootElement.TryGetProperty("searchResults", out JsonElement groups) || groups.ValueKind != JsonValueKind.Array)
-                    break;
-                foreach (JsonElement group in groups.EnumerateArray())
-                {
-                    if (!group.TryGetProperty("contents", out JsonElement contents) || contents.ValueKind != JsonValueKind.Array)
-                        continue;
-                    foreach (JsonElement item in contents.EnumerateArray())
-                    {
-                        if (item.TryGetProperty("isSponsored", out JsonElement sponsored) && sponsored.ValueKind == JsonValueKind.True)
-                            continue;
-                        if (ReadGame(item) is DiscoverGameEntry entry)
-                            result.Add(entry);
-                    }
-                }
-                pageToken = doc.RootElement.TryGetProperty("nextPageToken", out JsonElement next) && next.ValueKind == JsonValueKind.String ? next.GetString() ?? string.Empty : string.Empty;
-                if (pageToken.Length == 0)
-                    break;
-            }
-            return result;
-        }
-
-        internal static async Task<DiscoverGameEntry?> LookupPlaceAsync(long placeId, CancellationToken token)
-        {
-            RobloxApiResponse universe = await RobloxCookie
-                .SendGetWithCookieAsync("https://apis.roblox.com/universes/v1/places/" + placeId + "/universe", null, token)
-                .ConfigureAwait(false);
-            if (universe.StatusCode != 200 || universe.Body == null)
-                return null;
-            long universeId;
-            using (JsonDocument doc = JsonDocument.Parse(universe.Body))
-                universeId = ReadLong(doc.RootElement, "universeId");
-            if (universeId <= 0)
-                return null;
-            if (await RobloxGamesApi.GetAsync(universeId, token).ConfigureAwait(false) is not GameDetailResponse game)
-                return null;
-            long? price = game.Price is > 0 ? game.Price : null;
-            GameLiveData.RememberPrice(universeId, price);
-            long up = 0;
-            long down = 0;
-            RobloxApiResponse votes = await RobloxCookie
-                .SendGetWithCookieAsync("https://games.roblox.com/v1/games/votes?universeIds=" + universeId, null, token)
-                .ConfigureAwait(false);
-            if (votes.StatusCode == 200 && votes.Body != null)
-            {
-                using JsonDocument doc = JsonDocument.Parse(votes.Body);
-                if (doc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array && data.GetArrayLength() > 0)
-                {
-                    up = ReadLong(data[0], "upVotes");
-                    down = ReadLong(data[0], "downVotes");
-                }
-            }
-            return new DiscoverGameEntry
-            {
-                UniverseId = universeId,
-                PlaceId = game.RootPlaceId > 0 ? game.RootPlaceId : placeId,
-                Name = string.IsNullOrEmpty(game.Name) ? "Place " + placeId : game.Name,
-                PlayerCount = FormatCount(game.Playing),
-                Players = game.Playing,
-                Rating = up + down > 0 ? (int)(up * 100 / (up + down)) : -1,
-                LikePercent = up + down > 0 ? (up * 100 / (up + down)) + "%" : string.Empty,
-                Price = price,
-            };
         }
 
         internal static async Task FillGamePricesAsync(List<DiscoverGameEntry> games, CancellationToken token)

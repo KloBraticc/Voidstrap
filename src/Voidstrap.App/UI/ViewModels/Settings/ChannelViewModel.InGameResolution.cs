@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using Voidstrap.Integrations;
-using Voidstrap.UI.Elements.Settings;
 
 namespace Voidstrap.UI.ViewModels.Settings;
 
@@ -62,7 +61,7 @@ public partial class ChannelViewModel
         if (!App.Settings.Prop.UsePlaceId)
             return;
         string saved = App.Settings.Prop.PlaceId ?? "";
-        long placeId = MainWindow.ParseCommandPalettePlaceId(saved.Trim());
+        long placeId = RobloxPlaceLink.Read(saved);
         if (placeId <= 0)
             return;
         _inGameResolutionGame = new GameSuggestion(placeId, App.Settings.Prop.TargetUniverseId ?? 0, saved, "", null);

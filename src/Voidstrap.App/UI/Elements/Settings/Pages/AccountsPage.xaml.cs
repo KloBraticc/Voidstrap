@@ -7,7 +7,7 @@ using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Settings.Pages
 {
-    public partial class AccountsPage : UiPage
+    public partial class AccountsPage : UiPage, ISubPageHost
     {
         private const double StackedLinksWidth = 500;
 
@@ -22,6 +22,8 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         private readonly AccountsViewModel _viewModel;
 
         private readonly PageSidebar _sidebar;
+
+        private Task _loading = Task.CompletedTask;
 
         private Point _dragStart;
 
@@ -41,7 +43,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private void OnPageLoaded(object sender, RoutedEventArgs e)
         {
-            _ = _viewModel.LoadAsync();
+            _loading = _viewModel.LoadAsync();
         }
 
         public bool IsSidebarCollapsed => _sidebar.IsCollapsed;
@@ -57,11 +59,30 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             _viewModel.Dispose();
         }
 
-        private void OpenAvatar_Click(object sender, RoutedEventArgs e)
+        public async void OpenSubPage(Type pageType)
         {
-            if (_viewModel.SelectedAccount is AccountRow row && row.Model.UserId > 0)
-                NavigationService?.Navigate(new AvatarPage(row.Model));
+            if (_viewModel.SelectedAccount == null)
+                await _loading;
+            if (_viewModel.SelectedAccount is not { Model: { UserId: > 0 } account })
+                return;
+            UiPage? page =
+                pageType == typeof(AvatarPage) ? new AvatarPage(account)
+                : pageType == typeof(StatisticsPage) ? new StatisticsPage(account)
+                : pageType == typeof(TransactionsPage) ? new TransactionsPage(account)
+                : null;
+            if (page != null)
+                NavigationService?.Navigate(page);
         }
+
+        internal async Task ShowAccountAsync(long userId)
+        {
+            await _loading;
+            _viewModel.SearchText = "";
+            if (_viewModel.Accounts.FirstOrDefault(row => row.Model.UserId == userId) is { } account)
+                _viewModel.SelectedAccount = account;
+        }
+
+        private void OpenAvatar_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(AvatarPage));
 
         private void PrepareAvatar_MouseEnter(object sender, MouseEventArgs e)
         {
@@ -69,17 +90,9 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 _ = Task.Run(() => RobloxAvatar.PrepareAsync(row.Model));
         }
 
-        private void OpenStatistics_Click(object sender, RoutedEventArgs e)
-        {
-            if (_viewModel.SelectedAccount is AccountRow row && row.Model.UserId > 0)
-                NavigationService?.Navigate(new StatisticsPage(row.Model));
-        }
+        private void OpenStatistics_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(StatisticsPage));
 
-        private void OpenTransactions_Click(object sender, RoutedEventArgs e)
-        {
-            if (_viewModel.SelectedAccount is AccountRow row && row.Model.UserId > 0)
-                NavigationService?.Navigate(new TransactionsPage(row.Model));
-        }
+        private void OpenTransactions_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(TransactionsPage));
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {

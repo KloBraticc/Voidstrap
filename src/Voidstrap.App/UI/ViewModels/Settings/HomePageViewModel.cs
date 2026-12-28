@@ -1299,7 +1299,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
         }
 
-        private static string FormatCount(long count)
+        internal static string FormatCount(long count)
         {
             if (count >= 1_000_000)
                 return $"{count / 1_000_000.0:0.#}M";

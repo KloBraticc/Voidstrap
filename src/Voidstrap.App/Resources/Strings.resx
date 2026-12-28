@@ -5736,6 +5736,9 @@ Try the removal again?</value>
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 result</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>Did you mean {0}?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} results</value>
   </data>

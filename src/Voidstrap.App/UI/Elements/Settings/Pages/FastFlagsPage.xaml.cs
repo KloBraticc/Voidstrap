@@ -10,7 +10,7 @@ using Wpf.Ui.Mvvm.Contracts;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
-public partial class FastFlagsPage : UiPage
+public partial class FastFlagsPage : UiPage, ISubPageHost
 {
     [GeneratedRegex("^[\\+\\-]?[0-9]*$")]
     private static partial Regex SignedIntegerInputPattern { get; }
@@ -45,23 +45,15 @@ public partial class FastFlagsPage : UiPage
         InitializeComponent();
         base.Loaded += LoadFlagsOnLoaded;
         base.Loaded += WarmPreviewFrames;
-        base.Loaded += OpenPendingSubPage;
         base.Loaded += RestartNvidiaWarning;
         base.Unloaded += FastFlagsPage_Unloaded;
         Wpf.Ui.Controls.Breadcrumb.AddBackRequestedHandler(this, OnBreadcrumbBack);
     }
 
-    internal void OpenSubPage(Type pageType)
+    public void OpenSubPage(Type pageType)
     {
-        SettingsSubPages.Pending = null;
         if (pageType == typeof(AdvancedFastFlagsPage))
             NavigationService?.Navigate(new AdvancedFastFlagsPage());
-    }
-
-    private void OpenPendingSubPage(object sender, RoutedEventArgs e)
-    {
-        if (SettingsSubPages.Pending is Type pendingSubPage && SettingsSubPages.HostOf(pendingSubPage) == typeof(FastFlagsPage))
-            OpenSubPage(pendingSubPage);
     }
 
     private void OnBreadcrumbBack(object sender, RoutedEventArgs e)

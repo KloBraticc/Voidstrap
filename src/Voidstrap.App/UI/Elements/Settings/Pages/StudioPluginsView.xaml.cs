@@ -1,18 +1,9 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Voidstrap.Exceptions;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations.Studio;
-using Voidstrap.Resources;
-using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
@@ -113,11 +104,7 @@ public partial class StudioPluginsView : UserControl
             }
             else
             {
-                foreach (
-                    InstalledStudioPlugin plugin in installed.Where(plugin =>
-                        query.Length == 0 || plugin.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)
-                    )
-                )
+                foreach (InstalledStudioPlugin plugin in SearchFilter.Apply(installed, query, static plugin => [plugin.Name]))
                     added.Add(new StudioPluginEntry(null, plugin));
             }
             foreach (StudioPluginEntry entry in added)

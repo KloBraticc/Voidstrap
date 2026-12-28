@@ -156,14 +156,13 @@ val cargoBuildPlay = cargoTask("play", emptyList())
 val cargoBuildDirect = cargoTask("direct", listOf("voidstrap_core/matchmaker", "voidstrap_core/updates"))
 cargoBuildDirect.configure { mustRunAfter(cargoBuildPlay) }
 
-abstract class BundleLicenseNotices : DefaultTask() {
-    @get:InputFile
-    @get:PathSensitive(PathSensitivity.NONE)
-    abstract val notices: RegularFileProperty
-
+abstract class BundleAssets : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceArchives: ConfigurableFileCollection
+    abstract val files: ConfigurableFileCollection
+
+    @get:Input
+    abstract val folder: Property<String>
 
     @get:OutputDirectory
     abstract val output: DirectoryProperty
@@ -174,26 +173,34 @@ abstract class BundleLicenseNotices : DefaultTask() {
     @TaskAction
     fun bundle() {
         fileSystemOperations.sync {
-            from(notices, sourceArchives)
-            into(output.dir("licenses"))
+            from(files)
+            into(output.dir(folder))
         }
     }
 }
 
-val bundleLicenseNotices = tasks.register<BundleLicenseNotices>("bundleLicenseNotices") {
-    notices.set(rootProject.layout.projectDirectory.file("../THIRD-PARTY-NOTICES.txt"))
-    sourceArchives.from(
+val bundleLicenseNotices = tasks.register<BundleAssets>("bundleLicenseNotices") {
+    folder.set("licenses")
+    files.from(
+        rootProject.layout.projectDirectory.file("../THIRD-PARTY-NOTICES.txt"),
         rootProject.layout.projectDirectory.file("../legal/sources/Bibata-Cursor-v2.0.7.tar.gz"),
         rootProject.layout.projectDirectory.file("../legal/sources/desugar_jdk_libs_nio-2.1.5.tar.xz")
     )
     output.set(rootProject.layout.buildDirectory.dir("licenseAssets"))
 }
 
+val bundleSearchWords = tasks.register<BundleAssets>("bundleSearchWords") {
+    folder.set("search")
+    files.from(rootProject.layout.projectDirectory.file("../src/Voidstrap.Core/Search/SearchWords.json"))
+    output.set(rootProject.layout.buildDirectory.dir("searchAssets"))
+}
+
 androidComponents {
     onVariants { variant ->
         val cargo = if (variant.flavorName == "direct") cargoBuildDirect else cargoBuildPlay
         variant.sources.jniLibs?.addGeneratedSourceDirectory(cargo, CargoBuild::output)
-        variant.sources.assets?.addGeneratedSourceDirectory(bundleLicenseNotices, BundleLicenseNotices::output)
+        variant.sources.assets?.addGeneratedSourceDirectory(bundleLicenseNotices, BundleAssets::output)
+        variant.sources.assets?.addGeneratedSourceDirectory(bundleSearchWords, BundleAssets::output)
     }
 }
 

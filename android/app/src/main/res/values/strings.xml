@@ -1061,6 +1061,8 @@
     <string name="search_games">Games</string>
     <string name="search_loading">Searching</string>
     <string name="search_none">Nothing found. Try another word.</string>
+    <string name="search_suggestion">Did you mean %1$s?</string>
+    <string name="search_failed">Games could not be searched. Tap to try again.</string>
     <string name="search_target_body">Switch between Roblox, Roblox VNG and other versions on this device</string>
     <string name="search_helper_body">The access Voidstrap uses to apply FastFlags and mods</string>
     <string name="search_theme_body">Dark, light or the device setting</string>

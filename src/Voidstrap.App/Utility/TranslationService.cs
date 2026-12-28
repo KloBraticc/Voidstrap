@@ -1,14 +1,4 @@
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Text;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -82,6 +72,18 @@ namespace Voidstrap.Utility
         }
 
         private static string Key(string lang, string text) => lang + "\x01" + text;
+
+        public static bool TryGetCached(string text, string targetLanguage, out string translated)
+        {
+            EnsureCacheLoaded();
+            if (_cache.TryGetValue(NormalizeLang(targetLanguage), out var bucket) && bucket.TryGetValue(text, out string? cached))
+            {
+                translated = cached;
+                return true;
+            }
+            translated = text;
+            return false;
+        }
 
         public static string Translate(string text, string targetLanguage)
         {

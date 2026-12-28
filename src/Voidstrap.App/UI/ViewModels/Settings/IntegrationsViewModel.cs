@@ -52,9 +52,9 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 
     public ICommand MusicWindowCommand { get; }
 
-    public IAsyncRelayCommand StartSpotifyEngineCommand { get; }
+    private IAsyncRelayCommand StartSpotifyEngineCommand { get; }
 
-    public ICommand StopSpotifyEngineCommand { get; }
+    private ICommand StopSpotifyEngineCommand { get; }
 
     public ICommand GrantSnapTapAccessCommand { get; }
 
@@ -292,20 +292,15 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
         }
     }
 
-    public bool CanStartSpotifyEngine => SpotifyEngine.Shared.State == SpotifyEngineState.Stopped;
+    private static bool SpotifyEngineActive => SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
 
-    public bool CanStopSpotifyEngine => SpotifyEngine.Shared.State != SpotifyEngineState.Stopped;
+    public ICommand SpotifyEngineCommand => SpotifyEngineActive ? StopSpotifyEngineCommand : StartSpotifyEngineCommand;
 
-    public string SpotifyEngineStatus =>
-        string.Format(
-            Strings.Ui_Spotify_EngineStatusLabel,
-            SpotifyEngine.Shared.State switch
-            {
-                SpotifyEngineState.Starting => Strings.Ui_Spotify_EngineStatusStarting,
-                SpotifyEngineState.Running => Strings.Ui_Spotify_EngineStatusRunning,
-                _ => Strings.Ui_Spotify_EngineStatusOff,
-            }
-        );
+    public string SpotifyEngineActionText => SpotifyEngineActive ? Strings.Ui_Spotify_EngineStop : Strings.Ui_Spotify_EngineStartAction;
+
+    public Wpf.Ui.Common.ControlAppearance SpotifyEngineAppearance => SpotifyEngineActive
+        ? Wpf.Ui.Common.ControlAppearance.Danger
+        : Wpf.Ui.Common.ControlAppearance.Secondary;
 
     public ObservableCollection<RobloxAudioOutput> AudioOutputs { get; } = new();
 
@@ -1160,14 +1155,14 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             option.Refresh();
         foreach (ChoiceOption<SpotifyEngineStartTrigger> option in SpotifyStartTriggers)
             option.Refresh();
-        OnPropertyChanged(nameof(SpotifyEngineStatus));
+        OnPropertyChanged(nameof(SpotifyEngineActionText));
     }
 
     private void OnSpotifyEngineStateChanged(object? sender, EventArgs e)
     {
-        OnPropertyChanged(nameof(CanStartSpotifyEngine));
-        OnPropertyChanged(nameof(CanStopSpotifyEngine));
-        OnPropertyChanged(nameof(SpotifyEngineStatus));
+        OnPropertyChanged(nameof(SpotifyEngineCommand));
+        OnPropertyChanged(nameof(SpotifyEngineActionText));
+        OnPropertyChanged(nameof(SpotifyEngineAppearance));
     }
 
     private async Task StartSpotifyEngineAsync()

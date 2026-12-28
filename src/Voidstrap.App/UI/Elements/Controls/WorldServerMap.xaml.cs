@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Voidstrap.Core.Search;
 using Datacenter = Voidstrap.UI.ViewModels.Settings.BehaviourViewModel.DatacenterItem;
 
 namespace Voidstrap.UI.Elements.Controls;
@@ -334,7 +335,7 @@ public partial class WorldServerMap : Border
     }
 
     private Datacenter? Search() =>
-        string.IsNullOrWhiteSpace(SearchBox.Text) ? null : _pins.Find(pin => pin.Location.Contains(SearchBox.Text.Trim(), StringComparison.OrdinalIgnoreCase));
+        string.IsNullOrWhiteSpace(SearchBox.Text) ? null : SearchFilter.Apply(_pins, SearchBox.Text, static pin => [pin.Location]).FirstOrDefault();
 
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) => Find(Search());
 

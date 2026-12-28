@@ -430,9 +430,10 @@ public partial class SpotifyLibraryView : UserControl
         StopEngineButton.IsEnabled = _engine.State == SpotifyEngineState.Starting;
         SearchBox.Visibility = Visibility.Visible;
         SearchBox.IsEnabled = false;
+        bool keepList = _engine.State == SpotifyEngineState.Starting && _rows.Count > 0;
         ListArea.Visibility = Visibility.Visible;
-        ItemsList.Visibility = Visibility.Collapsed;
-        PlaceholderList.Visibility = Visibility.Visible;
+        ItemsList.Visibility = keepList ? Visibility.Visible : Visibility.Collapsed;
+        PlaceholderList.Visibility = keepList ? Visibility.Collapsed : Visibility.Visible;
         EmptyText.Visibility = Visibility.Collapsed;
         OpenHeader.Visibility = Visibility.Collapsed;
         PlayerCard.Visibility = Visibility.Visible;
