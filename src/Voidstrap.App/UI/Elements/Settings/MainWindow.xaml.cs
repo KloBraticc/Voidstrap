@@ -2189,7 +2189,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Dictionary<string, FrameworkElement> optionHeaders = new Dictionary<string, FrameworkElement>(StringComparer.Ordinal);
         Dictionary<string, FrameworkElement> namedElements = new Dictionary<string, FrameworkElement>(StringComparer.OrdinalIgnoreCase);
         HashSet<string> catalogTitles = _topSearchEntriesList
-            .Where(entry => entry.PageType == pageType && entry.Id.Contains(".Card.", StringComparison.Ordinal))
+            .Where(entry => entry.PageType == pageType && !entry.Id.StartsWith("Dynamic.", StringComparison.Ordinal))
             .Select(entry => entry.NormalizedTargetText)
             .ToHashSet(StringComparer.Ordinal);
         foreach (FrameworkElement element in EnumerateSearchElements(page))

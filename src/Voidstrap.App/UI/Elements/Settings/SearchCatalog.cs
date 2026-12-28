@@ -5,7 +5,6 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Voidstrap.Core;
 using Voidstrap.Integrations.TextureSwaps;
-using Voidstrap.Platform;
 using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Settings.Pages;
 
@@ -87,39 +86,26 @@ internal static partial class SearchCatalog
         SearchCatalogOption[] loaded = Array.Empty<SearchCatalogOption>();
         try
         {
-            OperationResult<IReadOnlyCollection<SettingsCatalogEntry>> result = await SettingsCatalogImporter
-                .LoadAsync()
-                .ConfigureAwait(false);
-            if (result.Succeeded && result.Value is not null)
-            {
-                loaded = result
-                    .Value.Select(static entry => new { Entry = entry, PageType = ResolvePageType(entry.SourcePage) })
-                    .Where(static item =>
-                        item.PageType is not null
-                        && IsPageAvailableOnThisPlatform(item.Entry.SourcePage)
-                        && IsVisibleOnThisPlatform(item.Entry.VisibilityExpression)
-                    )
-                    .Select(static item => new SearchCatalogOption(
-                        item.Entry.Id,
-                        item.PageType!,
-                        item.Entry.Title,
-                        item.Entry.Description,
-                        item.Entry.Aliases.ToArray(),
-                        item.Entry.TargetName,
-                        item.Entry.SourcePage == NvidiaTabPage
-                            ? item.Entry.Containers.Prepend(NvidiaTabHeader).ToArray()
-                            : item.Entry.Containers.ToArray(),
-                        item.Entry.VisibilityExpression.StartsWith("Collapsed", StringComparison.Ordinal)
-                    ))
-                    .ToArray();
-            }
-            else
-            {
-                App.Logger.WriteLine(
-                    "SearchCatalog",
-                    "Settings catalog load failed: " + result.Failure?.Code + ", " + result.Failure?.Message
-                );
-            }
+            IReadOnlyList<SettingsCatalogEntry> entries = await Task.Run(SettingsCatalog.Load).ConfigureAwait(false);
+            loaded = entries
+                .Where(static entry =>
+                    entry.Kind == SettingsCatalogKind.Setting
+                    && IsPageAvailableOnThisPlatform(entry.Source)
+                    && entry.Platforms.All(IsVisibleOnThisPlatform)
+                )
+                .Select(static entry => new { Entry = entry, PageType = ResolvePageType(entry.Page) })
+                .Where(static item => item.PageType is not null)
+                .Select(static item => new SearchCatalogOption(
+                    item.Entry.Id,
+                    item.PageType!,
+                    Token(item.Entry.Title),
+                    Token(item.Entry.Description),
+                    item.Entry.Bindings,
+                    item.Entry.Name,
+                    item.Entry.Containers.Select(static container => Token(container)).ToArray(),
+                    false
+                ))
+                .ToArray();
         }
         catch (Exception ex)
         {
@@ -148,18 +134,14 @@ internal static partial class SearchCatalog
             SearchCatalogOption Option(string title, string description, string[] containers) =>
                 new("TextureSwaps.Card." + title, typeof(AdvancedFastFlagsPage), Token(title), Token(description), [], swap.Title, containers, false);
         }
-
-        static string Token(string name) => "{resources:Loc " + name + "}";
     }
 
     private const string NvidiaTabPage = "NvidiaFastFlagsPage";
 
-    private const string NvidiaTabHeader = "{resources:Loc Ui_FastFlags_Tab_Nvidia}";
-
     private static readonly HashSet<string> WindowsOnlyPages = new(StringComparer.Ordinal)
     {
         "ShortcutsPage",
-        "NvidaEditor",
+        "NvidiaFFlagEditorPage",
         "DownloadsPage",
         "DeploymentControllerPage",
     };
@@ -171,21 +153,11 @@ internal static partial class SearchCatalog
         return Voidstrap.Utility.Platform.IsWindows || !WindowsOnlyPages.Contains(sourcePage);
     }
 
-    private static bool IsVisibleOnThisPlatform(string visibilityExpression)
-    {
-        if (string.IsNullOrWhiteSpace(visibilityExpression))
-            return true;
-
-        Match match = PlatformVisibilityMemberPattern.Match(visibilityExpression);
-        if (!match.Success)
-            return true;
-
-        System.Reflection.PropertyInfo? member = typeof(Voidstrap.UI.PlatformFeatureVisibility).GetProperty(
-            match.Groups["member"].Value,
-            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static
-        );
-        return member?.GetValue(null) is not System.Windows.Visibility visibility || visibility == System.Windows.Visibility.Visible;
-    }
+    private static bool IsVisibleOnThisPlatform(string member) =>
+        typeof(PlatformFeatureVisibility)
+            .GetProperty(member, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            ?.GetValue(null) is not System.Windows.Visibility visibility
+        || visibility == System.Windows.Visibility.Visible;
 
     public static string Resolve(string value)
     {
@@ -199,21 +171,12 @@ internal static partial class SearchCatalog
         return match.Success ? LocalizedStrings.Find(match.Groups[1].Value) ?? string.Empty : value;
     }
 
-    private static Type? ResolvePageType(string sourcePage)
-    {
-        if (string.IsNullOrWhiteSpace(sourcePage))
-        {
-            return null;
-        }
+    private static Type? ResolvePageType(string page) =>
+        typeof(SearchCatalog).Assembly.GetType("Voidstrap.UI.Elements.Settings.Pages." + page);
 
-        if (sourcePage == NvidiaTabPage)
-            return typeof(FastFlagsPage);
+    private static string Token(string name) => "{resources:Loc " + name + "}";
 
-        return typeof(SearchCatalog).Assembly.GetType("Voidstrap.UI.Elements.Settings.Pages." + sourcePage);
-    }
-
-    [GeneratedRegex(@"PlatformFeatureVisibility\.(?<member>[A-Za-z0-9_]+)")]
-    private static partial Regex PlatformVisibilityMemberPattern { get; }
+    private static string Token(CatalogText text) => text.Key.Length > 0 ? Token(text.Key) : text.Plain;
 
     [GeneratedRegex(@"\{\s*resources:Loc\s+(?:Key\s*=\s*)?([A-Za-z0-9_]+)\s*\}")]
     private static partial Regex LocResourcePattern { get; }
