@@ -635,7 +635,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                     break;
                 case Voidstrap.UI.TaskbarJumpList.HomeView:
                     if (RootFrame.Content is not HomePage)
-                        RootNavigation.Navigate(typeof(HomePage));
+                        Navigate(typeof(HomePage));
                     break;
                 case Voidstrap.UI.TaskbarJumpList.ModInstallView:
                     _voidstrapModsPage ??= new VoidstrapModsPage();
@@ -656,7 +656,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                     else
                     {
                         ChannelPage.PendingNotificationsTab = true;
-                        RootNavigation.Navigate(typeof(ChannelPage));
+                        Navigate(typeof(ChannelPage));
                     }
                     break;
             }
@@ -831,6 +831,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         base.StateChanged += MainWindow_StateChanged;
         RootFrame.Navigating += RootFrame_Navigating;
         RootFrame.Navigated += RootFrame_Navigated;
+        RootNavigation.AddHandler(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler(SidebarItem_Click));
         StartSpotifyDesktopWatch();
         PageSidebar.CollapsedChanged += UpdateSidebarToggleIcon;
         Wpf.Ui.Controls.Navigation.NavigationTiming.PageCreated += OnNavigationPageCreated;
@@ -1120,12 +1121,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 hiddenPage.Visibility = Visibility.Collapsed;
             }
 
-            Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => RootNavigation.Navigate(typeof(HomePage))));
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => Navigate(typeof(HomePage))));
             return;
         }
 
         _pageSearchTargets.Clear();
         _lastPage = null;
+        TrackHostPage(e.Content, openedByPage: e.ExtraData == null);
         TrackNavigationHistory(e.Content, _pendingNavigationMode);
         _pendingNavigationMode = NavigationMode.New;
         object readyContent = e.Content;
@@ -1512,58 +1514,58 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             case "home":
             case "homepage":
-                RootNavigation.Navigate(typeof(HomePage));
+                Navigate(typeof(HomePage));
                 break;
             case "integrations":
             case "integrationspage":
-                RootNavigation.Navigate(typeof(IntegrationsPage));
+                Navigate(typeof(IntegrationsPage));
                 break;
             case "deployment":
             case "behaviour":
             case "behaviourpage":
-                RootNavigation.Navigate(typeof(BehaviourPage));
+                Navigate(typeof(BehaviourPage));
                 break;
             case "appearance":
             case "appearancepage":
-                RootNavigation.Navigate(typeof(AppearancePage));
+                Navigate(typeof(AppearancePage));
                 break;
             case "fastflagsettings":
             case "fastflags":
             case "fastflagspage":
-                RootNavigation.Navigate(typeof(FastFlagsPage));
+                Navigate(typeof(FastFlagsPage));
                 break;
             case "fastflageditor":
             case "fastflageditorpage":
-                RootNavigation.Navigate(typeof(FastFlagEditorPage));
+                Navigate(typeof(FastFlagEditorPage));
                 break;
             case "mods":
             case "modspage":
-                RootNavigation.Navigate(typeof(ModsPage));
+                Navigate(typeof(ModsPage));
                 break;
             case "global":
             case "gbseditor":
             case "gbseditorpage":
-                RootNavigation.Navigate(typeof(GBSEditorPage));
+                Navigate(typeof(GBSEditorPage));
                 break;
             case "shortcuts":
             case "shortcutspage":
-                RootNavigation.Navigate(typeof(ShortcutsPage));
+                Navigate(typeof(ShortcutsPage));
                 break;
             case "extensions":
             case "extensionpage":
                 if (Voidstrap.Utility.Platform.IsWindows)
-                    RootNavigation.Navigate(typeof(ExtensionPage));
+                    Navigate(typeof(ExtensionPage));
                 break;
             case "manager":
             case "downloads":
             case "downloadspage":
                 if (Voidstrap.Utility.Platform.IsWindows)
-                    RootNavigation.Navigate(typeof(DownloadsPage));
+                    Navigate(typeof(DownloadsPage));
                 break;
             case "settings":
             case "channel":
             case "channelpage":
-                RootNavigation.Navigate(typeof(ChannelPage));
+                Navigate(typeof(ChannelPage));
                 break;
             case "modpacks":
             case "modpackspage":
@@ -1590,7 +1592,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 break;
             case "serverbrowser":
             case "serverbrowserpage":
-                RootNavigation.Navigate(typeof(ServerBrowserPage));
+                Navigate(typeof(ServerBrowserPage));
                 break;
             case "sober":
             case "soberpage":
@@ -1904,7 +1906,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         object? current = _navHistoryCurrent;
         bool hasTarget = entry.Content.TryGetTarget(out object? target) && !IsDiscardedPage(target);
         _navHistorySuppressPush = true;
-        bool navigated = hasTarget ? RootNavigation.NavigateExternal(target!) : RootNavigation.Navigate(entry.PageType);
+        bool navigated = hasTarget ? RootNavigation.NavigateExternal(target!) : Navigate(entry.PageType);
         if (!navigated)
         {
             _navHistorySuppressPush = false;
@@ -2726,7 +2728,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 .Select(ToPageInfo)
                 .FirstOrDefault();
         if (current == null)
-            RootNavigation.Navigate(typeof(HomePage));
+            Navigate(typeof(HomePage));
         else if (!active.IsCurrent(current))
             active.UpdateDefinition(current);
     }
@@ -3006,7 +3008,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         IntegrationsPage.PendingRuntimeTabRosemary = null;
         IntegrationsPage.PendingRuntimeTabKey = runtime;
-        if (!RootNavigation.Navigate(typeof(IntegrationsPage)))
+        if (!Navigate(typeof(IntegrationsPage)))
         {
             if (RootFrame.Content is IntegrationsPage existing)
                 existing.SelectRuntimeTabByRuntime(runtime);
@@ -3033,7 +3035,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return true;
         }
         IntegrationsPage.PendingRuntimeTabRosemary = useRosemary;
-        if (!RootNavigation.Navigate(typeof(IntegrationsPage)))
+        if (!Navigate(typeof(IntegrationsPage)))
         {
             if (RootFrame.Content is IntegrationsPage existing)
             {
@@ -3143,16 +3145,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         switch ((sender as FrameworkElement)?.Tag as string)
         {
             case "Extensions":
-                RootNavigation.Navigate(typeof(ExtensionPage));
+                Navigate(typeof(ExtensionPage));
                 break;
             case "Manager":
-                RootNavigation.Navigate(typeof(DownloadsPage));
+                Navigate(typeof(DownloadsPage));
                 break;
             case "Global":
-                RootNavigation.Navigate(typeof(GBSEditorPage));
+                Navigate(typeof(GBSEditorPage));
                 break;
             case "Shortcuts":
-                RootNavigation.Navigate(typeof(ShortcutsPage));
+                Navigate(typeof(ShortcutsPage));
                 break;
             case "About":
                 if (DataContext is MainWindowViewModel vm)
@@ -3164,7 +3166,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void SidebarSettingsButton_Click(object sender, RoutedEventArgs e)
     {
         CloseOverlayPopups();
-        RootNavigation.Navigate(typeof(ChannelPage));
+        Navigate(typeof(ChannelPage));
     }
 
     private void TopNavManager_Click(object sender, RoutedEventArgs e)
@@ -4592,7 +4594,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             return;
         }
-        RootNavigation.Navigate(pageType);
+        Navigate(pageType);
     }
 
     private readonly List<PageSearchTarget> _searchMatches = new List<PageSearchTarget>();
@@ -6172,7 +6174,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             {
                 return;
             }
-            RootNavigation.Navigate(shortcut.Page);
+            Navigate(shortcut.Page);
             e.Handled = true;
             return;
         }
@@ -8008,6 +8010,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.AnyProgressChanged -= OnExtensionProgressChanged;
         RootFrame.Navigating -= RootFrame_Navigating;
         RootFrame.Navigated -= RootFrame_Navigated;
+        RootNavigation.RemoveHandler(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler(SidebarItem_Click));
         ResetTutorial();
         PageSidebar.CollapsedChanged -= UpdateSidebarToggleIcon;
         Wpf.Ui.Controls.Navigation.NavigationTiming.PageCreated -= OnNavigationPageCreated;
@@ -8187,6 +8190,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _navHistoryBack.Clear();
         _navHistoryForward.Clear();
         _navHistoryCurrent = null;
+        _hostPage = null;
         _pageSearchTargets.Clear();
         _topSearchEntries.Clear();
         _topSearchEntriesList.Clear();
@@ -8289,6 +8293,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void SaveNavigation(INavigation sender, RoutedNavigationEventArgs e)
     {
+        _hostPage = null;
         App.State.Prop.LastPage = RootNavigation.SelectedPageIndex;
         UpdateDiscordPresence();
     }
@@ -8301,16 +8306,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     public INavigation GetNavigation()
     {
         return RootNavigation;
-    }
-
-    public bool Navigate(Type pageType)
-    {
-        if (!Voidstrap.Utility.Platform.IsWindows && (pageType == typeof(DownloadsPage) || (pageType == typeof(ExtensionPage) && !Voidstrap.Utility.Platform.UsesLinuxHost)))
-        {
-            return false;
-        }
-
-        return RootNavigation.Navigate(pageType);
     }
 
     public void SetPageService(IPageService pageService)
@@ -8398,27 +8393,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         ModsPage.PendingMyModsTab = true;
-        if (RootFrame.Content is OverlaysPage or ModGeneratorPage or EmoteManagerPage && RootFrame.CanGoBack)
-        {
-            RootFrame.GoBack();
-            return;
-        }
-        if (!RootNavigation.Navigate(typeof(ModsPage)))
-        {
-            if (RootFrame.Content is ModsPage existing)
-            {
-                existing.ShowMyModsTab();
-            }
-            else
-            {
-                RootFrame.Navigate(new ModsPage());
-            }
-            return;
-        }
-        if (RootFrame.Content is ModsPage navigatedModsPage && navigatedModsPage.IsLoaded)
-        {
-            navigatedModsPage.ShowMyModsTab();
-        }
+        Navigate(typeof(ModsPage));
     }
 
     private void LaunchTargetButton_Click(object sender, RoutedEventArgs e)
@@ -9067,7 +9042,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         CloseSimpleModal();
         ExtensionPage.RequestedExtension = "rishade";
-        RootNavigation.Navigate(typeof(ExtensionPage));
+        Navigate(typeof(ExtensionPage));
     }
 
     private void ShowReleaseNotes()
