@@ -25,6 +25,8 @@ internal static class ClipperService
 
     private static ClipperConfig? _applied;
 
+    private static (string Output, string Microphone) _appliedDevices;
+
     private static ClipperConfig? _rejected;
 
     private static long _retryAt;
@@ -49,21 +51,37 @@ internal static class ClipperService
 
     public static bool SessionActive => _session != null;
 
-    public static bool ClipMode => App.Settings.Prop.ClipperMode == "clip";
+    public static ClipperPreferences Preferences => ClipperPreferences.FromSettings(App.Settings.Prop);
 
-    public static int BufferSeconds => Math.Clamp(App.Settings.Prop.ClipperBufferSeconds, 5, 300);
+    public static bool ClipMode => Preferences.Mode == "clip";
 
-    public static int Quality => Math.Clamp(App.Settings.Prop.ClipperQuality, 0, 3);
+    public static int BufferSeconds => Preferences.BufferSeconds;
 
-    public static int Height => Math.Clamp(App.Settings.Prop.ClipperResolutionHeight, 0, 4320);
+    public static int Quality => Preferences.Quality;
 
-    public static int FrameRate => Math.Clamp(App.Settings.Prop.ClipperFps, 15, 240);
+    public static int Height => Preferences.Height;
 
-    public static bool Hevc => App.Settings.Prop.ClipperCodec == "hevc";
+    public static int FrameRate => Preferences.Fps;
 
-    public static OverlayShortcut DefaultShortcut => new() { Modifiers = OverlayShortcut.Alt, Key = 0x79 };
+    public static bool Hevc => Preferences.Codec == "hevc";
 
-    public static OverlayShortcut Shortcut => App.Settings.Prop.ClipperShortcut ??= DefaultShortcut;
+    public static string Format => Preferences.Format;
+
+    public static ClipperAudioSource AudioSource => Preferences.AudioSource;
+
+    public static int AudioSampleRate => Preferences.AudioSampleRate;
+
+    public static int AudioChannels => Preferences.AudioChannels;
+
+    public static int AudioBitrate => Preferences.AudioBitrate;
+
+    public static string EncoderPreference => Preferences.EncoderPreference;
+
+    public static OverlayShortcut DefaultShortcut => new() { Modifiers = OverlayShortcut.Alt, Key = 0x78 };
+
+    public static OverlayShortcut SaveShortcut => Preferences.SaveShortcut;
+
+    public static OverlayShortcut RecordShortcut => Preferences.RecordShortcut;
 
     public static bool Recording => _wantsRecording;
 
@@ -153,10 +171,10 @@ internal static class ClipperService
 
     public static void ApplySettings() => _ = RunAsync(ApplySettingsAsync, true);
 
-    public static Task<ClipperResult> ToggleRecordingAsync() =>
-        RunAsync(static token => _wantsRecording ? StopRecordingAsync(token) : StartRecordingAsync(token));
+    public static Task<ClipperResult> ToggleRecordingAsync(bool announceErrors = false) =>
+        RunAsync(static token => _wantsRecording ? StopRecordingAsync(token) : StartRecordingAsync(token), announceErrors);
 
-    public static Task<ClipperResult> SaveClipAsync() => RunAsync(SaveClipAsync);
+    public static Task<ClipperResult> SaveClipAsync(bool announceErrors = false) => RunAsync(SaveClipAsync, announceErrors);
 
     public static Task TriggerAsync() =>
         RunAsync(
@@ -290,23 +308,33 @@ internal static class ClipperService
         }
         ClipperConfig wanted = WantedConfig();
         ClipperStatus status = Status;
+        ClipperPreferences preferences = Preferences;
+        (string Output, string Microphone) devices = (preferences.OutputDevice, preferences.MicrophoneDevice);
         bool writing = _recording != null && status is { Recording: not 0, RecordedBytes: not 0 };
-        if (!writing && (_applied != wanted || status.Phase == ClipperPhase.Failed))
+        if (!writing && (_applied != wanted || _appliedDevices != devices || status.Phase == ClipperPhase.Failed))
         {
             FinishRecording();
             StopCapture();
             if (waitForGame && !RobloxWindowTracker.Current.Valid)
                 return ClipperError.None;
-            ClipperError error = await StartCaptureAsync(wanted, token).ConfigureAwait(false);
+            ClipperError error = await StartCaptureAsync(wanted, devices, token).ConfigureAwait(false);
             if (error != ClipperError.None)
                 return error;
         }
         return _wantsRecording && _recording == null ? StartFile() : ClipperError.None;
     }
 
-    private static async Task<ClipperError> StartCaptureAsync(ClipperConfig wanted, CancellationToken token)
+    private static async Task<ClipperError> StartCaptureAsync(
+        ClipperConfig wanted,
+        (string Output, string Microphone) devices,
+        CancellationToken token
+    )
     {
         const string LOG_IDENT = "ClipperService::StartCaptureAsync";
+        if (Utility.Platform.IsWindows)
+        {
+            NativeClipper.SetAudioEndpoints(devices.Output, devices.Microphone);
+        }
         ClipperConfig config = wanted with { Target = TargetOf(RobloxWindowTracker.Current), Portal = -1 };
         if (Utility.Platform.UsesLinuxHost)
         {
@@ -340,6 +368,7 @@ internal static class ClipperService
             return error;
         }
         _applied = wanted;
+        _appliedDevices = devices;
         KeepGameComplete(config.Target);
         App.Logger.WriteLine(
             LOG_IDENT,
@@ -367,7 +396,7 @@ internal static class ClipperService
     {
         DateTime now = DateTime.Now;
         string? title = TitleOf(_game);
-        string path = ClipLibrary.NewPath(title, true, now);
+        string path = ClipLibrary.NewPath(title, true, now, ClipperPreferences.Extension(Format));
         ClipperError error = NativeClipper.StartRecording(path);
         if (error == ClipperError.None)
             _recording = new ActiveRecording(path, title, now, _game);
@@ -394,7 +423,7 @@ internal static class ClipperService
         {
             try
             {
-                string named = ClipLibrary.NewPath(title, true, recording.Started);
+                string named = ClipLibrary.NewPath(title, true, recording.Started, Path.GetExtension(recording.Path));
                 File.Move(path, named);
                 path = named;
             }
@@ -569,7 +598,7 @@ internal static class ClipperService
 
     private static ClipperConfig WantedConfig()
     {
-        AppSettings settings = App.Settings.Prop;
+        ClipperPreferences preferences = Preferences;
         return new ClipperConfig
         {
             Seconds = ClipMode ? (uint)BufferSeconds : 0,
@@ -577,9 +606,18 @@ internal static class ClipperService
             Fps = (uint)FrameRate,
             Quality = (uint)Quality,
             Hevc = Hevc ? 1u : 0u,
-            Sound = settings.ClipperGameAudio ? 1u : 0u,
-            Microphone = settings.ClipperMicrophone ? 1u : 0u,
+            Sound = preferences.AudioSource == ClipperAudioSource.Off ? 0u : 1u,
+            Microphone = preferences.Microphone ? 1u : 0u,
             Portal = NeedsPortal ? 1 : 0,
+            SampleRate = (uint)AudioSampleRate,
+            Channels = (uint)AudioChannels,
+            AudioBitrate = (uint)AudioBitrate,
+            EncoderPreference = EncoderPreference switch { "hardware" => 1u, "software" => 2u, _ => 0u },
+            AudioSource = AudioSource == ClipperAudioSource.Game ? 1u : 0u,
+            OutputVolume = (uint)preferences.OutputVolume,
+            MicrophoneVolume = (uint)preferences.MicrophoneVolume,
+            OutputMuted = preferences.OutputMuted ? 1u : 0u,
+            MicrophoneMuted = preferences.MicrophoneMuted ? 1u : 0u,
         };
     }
 
@@ -589,5 +627,6 @@ internal static class ClipperService
         return string.IsNullOrWhiteSpace(name) ? null : name;
     }
 
-    private static string NewClipPath() => ClipLibrary.NewPath(TitleOf(_game), false, DateTime.Now);
+    private static string NewClipPath() => 
+        ClipLibrary.NewPath(TitleOf(_game), false, DateTime.Now, ClipperPreferences.Extension(Format));
 }

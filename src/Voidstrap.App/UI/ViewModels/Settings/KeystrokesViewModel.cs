@@ -26,6 +26,13 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
         new("100,100", static () => Strings.Ui_SessionNotify_BottomRight),
     ];
 
+    private static readonly ChoiceOption<KeystrokesRgbMode>[] RgbModeOptions =
+    [
+        new(KeystrokesRgbMode.Off, static () => Strings.Ui_Sound_Equalizer_Off),
+        new(KeystrokesRgbMode.Cycle, static () => Strings.Ui_Keystrokes_RgbCycle),
+        new(KeystrokesRgbMode.Wave, static () => Strings.Ui_Keystrokes_RgbWave),
+    ];
+
     private static readonly ChoiceOption<string> CustomPositionOption = new(CustomPosition, static () => Strings.Common_Custom);
 
     private KeystrokesLook _themeLook = new();
@@ -185,6 +192,50 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     }
 
     public bool LookChanged => Look != new KeystrokesLook();
+
+    public IReadOnlyList<ChoiceOption<KeystrokesRgbMode>> RgbModes => RgbModeOptions;
+
+    public KeystrokesRgbMode RgbMode
+    {
+        get => Settings.KeystrokesRgbMode;
+        set
+        {
+            if (Set(RgbMode, value, static mode => Settings.KeystrokesRgbMode = mode))
+                OnPropertyChanged(nameof(RgbEnabled));
+        }
+    }
+
+    public bool RgbEnabled => RgbMode != KeystrokesRgbMode.Off;
+
+    public double RgbSpeed
+    {
+        get => KeystrokeRgbEffect.SafeSpeed(Settings.KeystrokesRgbSpeed);
+        set => Set(RgbSpeed, Math.Round(value), static speed => Settings.KeystrokesRgbSpeed = speed);
+    }
+
+    public bool RgbKeys
+    {
+        get => Settings.KeystrokesRgbKeys;
+        set => Set(RgbKeys, value, static color => Settings.KeystrokesRgbKeys = color);
+    }
+
+    public bool RgbText
+    {
+        get => Settings.KeystrokesRgbText;
+        set => Set(RgbText, value, static color => Settings.KeystrokesRgbText = color);
+    }
+
+    public bool RgbBorder
+    {
+        get => Settings.KeystrokesRgbBorder;
+        set => Set(RgbBorder, value, static color => Settings.KeystrokesRgbBorder = color);
+    }
+
+    public bool RgbPressed
+    {
+        get => Settings.KeystrokesRgbPressed;
+        set => Set(RgbPressed, value, static color => Settings.KeystrokesRgbPressed = color);
+    }
 
     public bool ShowKeys
     {
@@ -435,6 +486,8 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
     {
         foreach (ChoiceOption<string> option in AnchorPositions.Append(CustomPositionOption).Concat(KeyboardPacks).Concat(MousePacks))
+            option.Refresh();
+        foreach (ChoiceOption<KeystrokesRgbMode> option in RgbModeOptions)
             option.Refresh();
         OnPropertyChanged(string.Empty);
     }

@@ -5679,6 +5679,9 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ఫలితం</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>మీ ఉద్దేశం {0} ఆ?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ఫలితాలు</value>
   </data>
@@ -7986,6 +7989,72 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   </data>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>పునరావృతం</value>
+  </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify ఇంజిన్</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify ఇంజిన్ ఎప్పుడు ప్రారంభం కావాలి?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>Voidstrap అంతర్నిర్మిత ప్లేయర్ను ఎప్పుడు ప్రారంభించాలో ఎంచుకోండి. ప్రారంభించు బటన్ ఎప్పుడూ దానిని ప్రారంభిస్తుంది.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>నేను ప్రారంభించు బటన్ నొక్కినప్పుడు మాత్రమే</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>నేను Spotify ట్యాబ్ తెరిచినప్పుడు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>నేను మ్యూజిక్ ప్లేయర్ తెరిచినప్పుడు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>Voidstrap ప్రారంభమైనప్పుడు</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ఆపు అనేది అంతర్నిర్మిత ప్లేయర్ను మూసివేసి, అది ప్లే చేస్తున్న ఏదైనా Spotify సంగీతాన్ని ఆపుతుంది.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify ఆపు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>స్థితి: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>ప్రారంభమవుతోంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>నడుస్తోంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ఆఫ్</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ఆఫ్లో ఉంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>సంగీతాన్ని బ్రౌజ్ చేసి ప్లే చేయడానికి ఇంజిన్ను ప్రారంభించండి.</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify ప్రారంభమవుతోంది</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>మీ లైబ్రరీకి కనెక్ట్ అవుతోంది.</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ప్రారంభం కాలేకపోయింది</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>మీ కనెక్షన్ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify ప్రారంభించు</value>
   </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit అనేది Voidstrap కోసం ఒక ఆల్ఫా ఎక్స్‌టెన్షన్, దానిపై ఇంకా పని జరుగుతోంది.</value>
@@ -10899,6 +10968,18 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>అంచు రంగు</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB రంగులు</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>కీల రంగు ఇంద్రధనుస్సు రంగులలో నిరంతరం మారుతూ ఉంటుంది.</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>రంగుల చక్రం</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>ఇంద్రధనుస్సు తరంగం</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>చూపించాల్సిన కీలు</value>
   </data>
@@ -11030,5 +11111,281 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap నోటిఫికేషన్లు ఆఫ్లో ఉన్నాయి. చేరిక హెచ్చరికలు పొందడానికి వాటిని సెట్టింగ్లలో ఆన్ చేయండి.</value>
+  </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>మొత్తం డెస్క్‌టాప్</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>గేమ్ ధ్వని మాత్రమే</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>రికార్డింగ్ ప్రారంభించండి లేదా ఆపండి</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>మోనో</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>స్టీరియో</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>క్లిప్పర్‌ను ఆఫ్ చేస్తే ఇంకా సేవ్ చేయని రీప్లే తొలగిపోతుంది. కొనసాగించాలా?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ఎన్‌కోడర్</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ఆటోమేటిక్ ఈ కంప్యూటర్‌లోని ఉత్తమ ఎన్‌కోడర్‌ను ఎంచుకుంటుంది, HEVC అందుబాటులో లేనప్పుడు H.264 ఉపయోగిస్తుంది.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>హార్డ్‌వేర్ మాత్రమే</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>సాఫ్ట్‌వేర్ మాత్రమే</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>గేమ్ ధ్వని స్థాయి</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>మైక్రోఫోన్ ధ్వని స్థాయి</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>మ్యూట్ చేయండి</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ఫైల్ రకం</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ఆడియో ఫార్మాట్</value>
+  </data>
+  <data name="Ui.MusicIsland.Style" xml:space="preserve">
+    <value>శైలి</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleCapsule" xml:space="preserve">
+    <value>క్యాప్సూల్</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleNotch" xml:space="preserve">
+    <value>నాచ్</value>
+  </data>
+  <data name="Ui.MusicIsland.Horizontal" xml:space="preserve">
+    <value>క్షితిజసమాంతర స్థానం</value>
+  </data>
+  <data name="Ui.MusicIsland.Vertical" xml:space="preserve">
+    <value>నిలువు స్థానం</value>
+  </data>
+  <data name="Ui.MusicIsland.EdgeSpacing" xml:space="preserve">
+    <value>అంచు నుండి దూరం</value>
+  </data>
+  <data name="Ui.MusicIsland.PercentFormat" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonSide" xml:space="preserve">
+    <value>సంగీతం తెరిచే బటన్ వైపు</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonRight" xml:space="preserve">
+    <value>కుడి</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonLeft" xml:space="preserve">
+    <value>ఎడమ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShortcutsFeedback" xml:space="preserve">
+    <value>షార్ట్కట్లు మరియు ఫీడ్బ్యాక్</value>
+  </data>
+  <data name="Ui.MusicIsland.QuickToggle" xml:space="preserve">
+    <value>మ్యూజిక్ ఐలాండ్ త్వరిత టోగుల్</value>
+  </data>
+  <data name="Ui.MusicIsland.Appearance" xml:space="preserve">
+    <value>స్వరూపం</value>
+  </data>
+  <data name="Ui.MusicIsland.Border" xml:space="preserve">
+    <value>అంచు</value>
+  </data>
+  <data name="Ui.MusicIsland.Shadow" xml:space="preserve">
+    <value>నీడ</value>
+  </data>
+  <data name="Ui.MusicIsland.Scale" xml:space="preserve">
+    <value>స్కేల్</value>
+  </data>
+  <data name="Ui.MusicIsland.Width" xml:space="preserve">
+    <value>వెడల్పు</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerStyle" xml:space="preserve">
+    <value>మూలల శైలి</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerPill" xml:space="preserve">
+    <value>పిల్</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerRounded" xml:space="preserve">
+    <value>గుండ్రని</value>
+  </data>
+  <data name="Ui.MusicIsland.Opacity" xml:space="preserve">
+    <value>ఉపరితల అపారదర్శకత</value>
+  </data>
+  <data name="Ui.MusicIsland.PositionGroup" xml:space="preserve">
+    <value>స్థానం</value>
+  </data>
+  <data name="Ui.MusicIsland.HorizontalOffset" xml:space="preserve">
+    <value>క్షితిజసమాంతర ఆఫ్సెట్</value>
+  </data>
+  <data name="Ui.MusicIsland.VerticalOffset" xml:space="preserve">
+    <value>నిలువు ఆఫ్సెట్</value>
+  </data>
+  <data name="Ui.MusicIsland.ResetPosition" xml:space="preserve">
+    <value>స్థానాన్ని రీసెట్ చేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.Content" xml:space="preserve">
+    <value>కంటెంట్</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtwork" xml:space="preserve">
+    <value>కవర్ చిత్రం</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtist" xml:space="preserve">
+    <value>కళాకారుడు</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMeter" xml:space="preserve">
+    <value>తరంగ రూపం</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeDisplay" xml:space="preserve">
+    <value>సమయ ప్రదర్శన</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeOff" xml:space="preserve">
+    <value>ఆఫ్</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeElapsed" xml:space="preserve">
+    <value>గడిచినది</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeRemaining" xml:space="preserve">
+    <value>మిగిలినది</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeBoth" xml:space="preserve">
+    <value>గడిచినది మరియు మిగిలినది</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowProgress" xml:space="preserve">
+    <value>పురోగతి పట్టీ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowSeekButtons" xml:space="preserve">
+    <value>ముందుకు వెనక్కు జరిపే బటన్లు</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowVolume" xml:space="preserve">
+    <value>వాల్యూమ్ నియంత్రణ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMusicButton" xml:space="preserve">
+    <value>సంగీతం తెరిచే బటన్</value>
+  </data>
+  <data name="Ui.MusicIsland.Behaviour" xml:space="preserve">
+    <value>ప్రవర్తన</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowWhenPaused" xml:space="preserve">
+    <value>పాజ్ చేసినప్పుడు చూపు</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpand" xml:space="preserve">
+    <value>హోవర్ చేసినప్పుడు పెద్దది చేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpandDescription" xml:space="preserve">
+    <value>హోవర్ చేస్తున్నప్పుడు ఐలాండ్ను కొద్దిగా పెద్దది చేస్తుంది. ప్లేబ్యాక్ నియంత్రణలు తెరవడానికి ఐలాండ్ను క్లిక్ చేయండి.</value>
+  </data>
+  <data name="Ui.MusicIsland.CollapseDelay" xml:space="preserve">
+    <value>కుదించే ఆలస్యం</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowPin" xml:space="preserve">
+    <value>పిన్ బటన్</value>
+  </data>
+  <data name="Ui.MusicIsland.ReturnOnTrackChange" xml:space="preserve">
+    <value>ట్రాక్ మారినప్పుడు చిన్న రూపానికి తిరిగి వెళ్ళు</value>
+  </data>
+  <data name="Ui.MusicIsland.Commands" xml:space="preserve">
+    <value>ఆదేశాలు</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekStep" xml:space="preserve">
+    <value>ముందుకు వెనక్కు జరిపే దశ</value>
+  </data>
+  <data name="Ui.MusicIsland.VolumeStep" xml:space="preserve">
+    <value>వాల్యూమ్ దశ</value>
+  </data>
+  <data name="Ui.MusicIsland.Feedback" xml:space="preserve">
+    <value>ఆదేశ ఫీడ్బ్యాక్</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowFeedback" xml:space="preserve">
+    <value>ఆదేశ ఫీడ్బ్యాక్ చూపు</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackDuration" xml:space="preserve">
+    <value>ఫీడ్బ్యాక్ వ్యవధి</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolumeToggle" xml:space="preserve">
+    <value>వాల్యూమ్ మరియు మ్యూట్ ఫీడ్బ్యాక్</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackTransport" xml:space="preserve">
+    <value>ప్లేబ్యాక్ ఫీడ్బ్యాక్</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeek" xml:space="preserve">
+    <value>ముందుకు వెనక్కు జరిపే ఫీడ్బ్యాక్</value>
+  </data>
+  <data name="Ui.MusicIsland.OpenMusic" xml:space="preserve">
+    <value>సంగీతం తెరువు</value>
+  </data>
+  <data name="Ui.MusicIsland.Pin" xml:space="preserve">
+    <value>పిన్ చేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.Unpin" xml:space="preserve">
+    <value>పిన్ తీసివేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.Mute" xml:space="preserve">
+    <value>మ్యూట్ చేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.Unmute" xml:space="preserve">
+    <value>మ్యూట్ తీసివేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.Volume" xml:space="preserve">
+    <value>వాల్యూమ్</value>
+  </data>
+  <data name="Ui.MusicIsland.Progress" xml:space="preserve">
+    <value>ప్లేబ్యాక్ పురోగతి</value>
+  </data>
+  <data name="Ui.MusicIsland.Play" xml:space="preserve">
+    <value>ప్లే చేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.Pause" xml:space="preserve">
+    <value>పాజ్ చేయి</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekBack" xml:space="preserve">
+    <value>వెనక్కు జరుపు</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekForward" xml:space="preserve">
+    <value>ముందుకు జరుపు</value>
+  </data>
+  <data name="Ui.MusicIsland.Muted" xml:space="preserve">
+    <value>మ్యూట్ అయింది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPlay" xml:space="preserve">
+    <value>ప్లే అవుతోంది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPause" xml:space="preserve">
+    <value>పాజ్ అయింది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPrevious" xml:space="preserve">
+    <value>మునుపటి ట్రాక్</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPreviousPending" xml:space="preserve">
+    <value>మునుపటి ట్రాక్కు వెళ్తోంది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNext" xml:space="preserve">
+    <value>తదుపరి ట్రాక్</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNextPending" xml:space="preserve">
+    <value>తదుపరి ట్రాక్కు వెళ్తోంది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekBack" xml:space="preserve">
+    <value>{0} సెకన్లు వెనక్కు జరిగింది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekForward" xml:space="preserve">
+    <value>{0} సెకన్లు ముందుకు జరిగింది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackUnavailable" xml:space="preserve">
+    <value>ఈ ప్లేయర్లో అది సాధ్యం కాదు</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackAtLimit" xml:space="preserve">
+    <value>వాల్యూమ్ దాని పరిమితిలో ఉంది</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
+    <value>వాల్యూమ్ {0}%</value>
   </data>
 </root>

@@ -1,41 +1,20 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Json;
-using System.Runtime.CompilerServices;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
-using ICSharpCode.SharpZipLib.Zip;
-using Microsoft.Win32;
 using Voidstrap.AppData;
-using Voidstrap.Enums;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.AssetProxy;
-using Voidstrap.Models.SettingTasks;
-using Voidstrap.Resources;
 using Voidstrap.UI.Elements.ContextMenu;
-using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.Elements.Settings.Pages;
-using Voidstrap.Utility;
-using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.Shell;
-using Point = System.Windows.Point;
 
 namespace Voidstrap.UI.ViewModels.Settings;
 
@@ -2357,14 +2336,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     private void ApplyManagedModFilter()
     {
         string query = ManagedModSearchText.Trim();
-        List<ManagedModItem> filtered = (
-            string.IsNullOrEmpty(query)
-                ? _allManagedMods
-                : _allManagedMods.Where(item =>
-                    item.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || item.Id.Contains(query, StringComparison.OrdinalIgnoreCase)
-                )
-        ).ToList();
+        IReadOnlyList<ManagedModItem> filtered = SearchFilter.Apply(_allManagedMods, query, static item => [item.Name, item.Id]);
         bool sameOrder = filtered.Count == ManagedMods.Count;
         for (int index = 0; sameOrder && index < filtered.Count; index++)
             sameOrder = ReferenceEquals(ManagedMods[index], filtered[index]);
@@ -2377,7 +2349,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         bool searchHasNoResults = ManagedMods.Count == 0 && _allManagedMods.Count > 0 && !string.IsNullOrEmpty(query);
         ManagedModsEmptyTitle = searchHasNoResults ? Strings.Menu_Mods_Managed_NoMatchTitle : Strings.Menu_Mods_Managed_EmptyTitle;
         ManagedModsEmptyDescription = searchHasNoResults
-            ? "Try a different name or identifier."
+            ? Strings.Ui_Main_NoResultsHint
             : "Roblox is better with mods. Add your first mod to create its indexed folder, then place its files inside.";
     }
 
@@ -3355,14 +3327,14 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             }
         }
 
-        string filter = _explorerSearchText ?? "";
+        string filter = (_explorerSearchText ?? "").Trim();
         List<ModFile> built;
         string status;
 
         try
         {
             built = await Task.Run(() => BuildModFileList(path, root, filter, token), token).ConfigureAwait(true);
-            status = built.Count != 0 ? "" : (filter.Length != 0 ? "Nothing here matches your search." : "This folder is empty.");
+            status = built.Count != 0 ? "" : (filter.Length != 0 ? string.Format(Strings.Ui_Main_PaletteNoResults, filter) : "This folder is empty.");
         }
         catch (OperationCanceledException)
         {
@@ -3401,11 +3373,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             string name = Path.GetFileName(directory);
             if (HiddenExplorerItems.Contains(name, StringComparer.OrdinalIgnoreCase))
                 continue;
-            if (filter.Length != 0 && !name.Contains(filter, StringComparison.OrdinalIgnoreCase))
-                continue;
-            ModFile entry = CreateModFile(directory, isFolder: true);
-            UpdateModStatus(entry, robloxRoot);
-            built.Add(entry);
+            built.Add(CreateModFile(directory, isFolder: true));
         }
 
         foreach (string file in Directory.EnumerateFiles(path))
@@ -3416,14 +3384,16 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             string name = Path.GetFileName(file);
             if (HiddenExplorerItems.Contains(name, StringComparer.OrdinalIgnoreCase))
                 continue;
-            if (filter.Length != 0 && !name.Contains(filter, StringComparison.OrdinalIgnoreCase))
-                continue;
-            ModFile entry = CreateModFile(file, isFolder: false);
-            UpdateModStatus(entry, robloxRoot);
-            built.Add(entry);
+            built.Add(CreateModFile(file, isFolder: false));
         }
 
-        return built;
+        List<ModFile> shown = SearchFilter.Apply(built, filter, static entry => [entry.Name]).ToList();
+        foreach (ModFile entry in shown)
+        {
+            token.ThrowIfCancellationRequested();
+            UpdateModStatus(entry, robloxRoot);
+        }
+        return shown;
     }
 
     private static void UpdateModStatus(ModFile file, string robloxPlayerDir)
@@ -3647,40 +3617,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         catch { }
     }
 
-    private bool PassesFilter(CapturedAsset a)
-    {
-        if (CacheFilter != "All" && !string.Equals(a.Category, CacheFilter, StringComparison.OrdinalIgnoreCase))
-        {
-            return false;
-        }
-        if (!string.IsNullOrWhiteSpace(_captureSearch))
-        {
-            string value = _captureSearch.Trim();
-            string assetId = a.AssetId;
-            if (assetId == null || !assetId.Contains(value, StringComparison.OrdinalIgnoreCase))
-            {
-                string hash = a.Hash;
-                if (hash == null || !hash.Contains(value, StringComparison.OrdinalIgnoreCase))
-                {
-                    string resolvedName = a.ResolvedName;
-                    if (resolvedName == null || !resolvedName.Contains(value, StringComparison.OrdinalIgnoreCase))
-                    {
-                        string creator = a.Creator;
-                        if (creator == null || !creator.Contains(value, StringComparison.OrdinalIgnoreCase))
-                        {
-                            string type = a.Type;
-                            if (type == null || !type.Contains(value, StringComparison.OrdinalIgnoreCase))
-                            {
-                                return false;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return true;
-    }
-
     private void RebuildCaptures()
     {
         try
@@ -3688,7 +3624,14 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             AssetCaptureStore.ApplyLinks();
         }
         catch { }
-        List<CapturedAsset> list = AssetCaptureStore.Snapshot().Where(PassesFilter).Take(5000).ToList();
+        List<CapturedAsset> list = SearchFilter
+            .Apply(
+                AssetCaptureStore.Snapshot().Where(asset => CacheFilter == "All" || string.Equals(asset.Category, CacheFilter, StringComparison.OrdinalIgnoreCase)),
+                _captureSearch,
+                static asset => [asset.AssetId, asset.Hash, asset.ResolvedName, asset.Creator, asset.Type]
+            )
+            .Take(5000)
+            .ToList();
         string sig =
             list.Count
             + "|"

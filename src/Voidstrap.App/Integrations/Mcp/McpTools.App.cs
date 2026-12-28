@@ -1,27 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Reflection;
-using System.Text;
-using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Threading;
-using Voidstrap.Enums;
 using Voidstrap.Integrations.Keystrokes;
-using Voidstrap.Models.Persistable;
-using Voidstrap.UI.Elements.Editor;
 using Voidstrap.UI.Elements.Settings;
-using Voidstrap.UI.Elements.Settings.Pages;
-using Voidstrap.Utility;
 
 namespace Voidstrap.Integrations.Mcp;
 
@@ -114,9 +94,7 @@ public static partial class McpTools
         sb.AppendLine();
 
         sb.AppendLine("Navigable UI Pages (use with navigate_ui):");
-        sb.AppendLine(
-            "  Home, Integrations, Deployment (or Bootstrapper), Appearance, FastFlags, FastFlagEditor, Mods, More, Global (or GBSEditor), Shortcuts, Extensions, Manager (or Downloads), Settings (or Channel), Accounts, Library, PrivateServers"
-        );
+        sb.AppendLine("  " + AppPages.AvailableNames);
 
         return new McpToolResult(sb.ToString().TrimEnd());
     }
@@ -147,12 +125,12 @@ public static partial class McpTools
         bool ok = mainWin.NavigateToPageByName(pageName, search, focusWindow);
         if (!ok)
             return new McpToolResult(
-                $"Could not navigate to '{pageName}'. Valid pages: Home, Integrations, Deployment (or Bootstrapper), Appearance, FastFlags, FastFlagEditor, Mods, More, Global (or GBSEditor), Shortcuts, Extensions, Manager (or Downloads), Settings (or Channel), Accounts, Library, PrivateServers.",
+                $"Could not navigate to '{pageName}'. Valid pages: {AppPages.AvailableNames}.",
                 true
             );
 
         return new McpToolResult(
-            $"Navigated MainWindow to '{mainWin.CurrentPageName}'{(string.IsNullOrEmpty(search) ? "" : $" and searched '{search}'")}."
+            $"Navigated MainWindow to '{AppPages.Find(pageName)?.Name}'{(string.IsNullOrEmpty(search) ? "" : $" and searched '{search}'")}."
         );
     }
 

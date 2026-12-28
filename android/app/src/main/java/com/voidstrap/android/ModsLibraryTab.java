@@ -21,7 +21,6 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 final class ModsLibraryTab {
     private final ModsFragment host;
@@ -54,7 +53,7 @@ final class ModsLibraryTab {
         v.findViewById(R.id.library_refresh).setOnClickListener(x -> reload());
         TextInputEditText search = v.findViewById(R.id.library_search);
         search.addTextChangedListener(new LibraryFragment.Watcher(() -> {
-            query = search.getText() == null ? "" : search.getText().toString().trim().toLowerCase(Locale.ROOT);
+            query = search.getText() == null ? "" : search.getText().toString().trim();
             filter();
         }));
     }
@@ -76,10 +75,8 @@ final class ModsLibraryTab {
     private void filter() {
         int old = shown.size();
         shown.clear();
-        for (ManagedMods.Entry e : all) {
-            if (query.isEmpty() || e.record.name.toLowerCase(Locale.ROOT).contains(query) || e.record.id.startsWith(query)
-                    || (e.pack != null && e.pack.author.toLowerCase(Locale.ROOT).contains(query))) shown.add(e);
-        }
+        SearchText wanted = new SearchText(query);
+        for (ManagedMods.Entry e : all) if (wanted.isIn(e.record.name, e.record.id, e.pack == null ? null : e.pack.author)) shown.add(e);
         Ui.replaced(adapter, old);
         int on = 0;
         for (ManagedMods.Entry e : all) if (e.record.enabled) on++;

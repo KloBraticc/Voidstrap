@@ -1,6 +1,4 @@
 using Voidstrap.Integrations.Plugins;
-using Voidstrap.UI.Elements.Overlay;
-using Voidstrap.UI.Elements.Settings;
 
 namespace Voidstrap.Integrations;
 
@@ -13,6 +11,8 @@ internal static class GameOfTheMonth
     private const int MaxResponseBytes = 512 * 1024;
 
     private const int MaxNameLength = 120;
+
+    private const int MaxSearchResults = 20;
 
     private const int VisibleTiles = 8;
 
@@ -187,7 +187,7 @@ internal static class GameOfTheMonth
     {
         if (Current is not { } state)
             return [];
-        List<long> ids = await FindUniversesAsync(query, token).ConfigureAwait(false);
+        List<long> ids = (await RobloxGameSearch.FindAsync(query, MaxSearchResults, token).ConfigureAwait(false)).ConvertAll(static game => game.UniverseId);
         Dictionary<long, GameDetailResponse> details = await RobloxGamesApi.GetManyAsync(ids, token).ConfigureAwait(false);
         if (ids.Count > 0 && details.Count == 0)
             throw new HttpRequestException("Roblox did not return the game details");
@@ -208,19 +208,6 @@ internal static class GameOfTheMonth
                 game.Icon = icon;
         }
         return found;
-    }
-
-    private static async Task<List<long>> FindUniversesAsync(string query, CancellationToken token)
-    {
-        long placeId = MainWindow.ParseCommandPalettePlaceId(query);
-        if (placeId > 0)
-        {
-            await UniverseDetails.ResolvePlacesToUniversesAsync([placeId], token).ConfigureAwait(false);
-            if (UniverseDetails.TryGetUniverseForPlace(placeId, out long universeId) && universeId > 0)
-                return [universeId];
-        }
-        List<ActivityData> results = await SessionGameBrowser.SearchGamesAsync(query, token).ConfigureAwait(false);
-        return results.Select(static game => game.UniverseId).Where(static id => id > 0).Distinct().ToList();
     }
 
     public static void Vote(GameOfTheMonthGame game, Action<string?> finished)

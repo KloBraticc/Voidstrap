@@ -107,6 +107,8 @@ namespace Voidstrap.Models.Persistable
 
         public bool SpotifyMiniPlayer { get; set; }
 
+        public SpotifyEngineStartTrigger SpotifyEngineStartTrigger { get; set; } = SpotifyEngineStartTrigger.WhenMusicPlayerOpens;
+
         public string RobloxTheme { get; set; } = "";
 
         public bool RobloxMinimizeToTray { get; set; }
@@ -419,7 +421,15 @@ namespace Voidstrap.Models.Persistable
 
         public bool ClipperRedBorder { get; set; } = true;
 
-        public OverlayShortcut ClipperShortcut { get; set; } = new() { Modifiers = OverlayShortcut.Alt, Key = 0x79 };
+        public OverlayShortcut ClipperShortcut { get; set; } = new() { Modifiers = OverlayShortcut.Alt, Key = 0x78 };
+
+        public OverlayShortcut ClipperSaveShortcut { get; set; } = new();
+
+        public OverlayShortcut ClipperRecordShortcut { get; set; } = new();
+
+        public bool ClipperShortcutsSplit { get; set; } = false;
+
+        public bool ClipperShortcutDefaultsUpdated { get; set; } = false;
 
         public int ClipperBufferSeconds { get; set; } = 30;
 
@@ -431,9 +441,33 @@ namespace Voidstrap.Models.Persistable
 
         public string ClipperCodec { get; set; } = "h264";
 
+        public string ClipperFormat { get; set; } = "mp4";
+
+        public string ClipperEncoderPreference { get; set; } = "auto";
+
         public bool ClipperGameAudio { get; set; } = true;
 
+        public string ClipperAudioSource { get; set; } = string.Empty;
+
         public bool ClipperMicrophone { get; set; } = false;
+
+        public int ClipperAudioSampleRate { get; set; } = 48000;
+
+        public int ClipperAudioChannels { get; set; } = 2;
+
+        public int ClipperAudioBitrate { get; set; } = 160000;
+
+        public string ClipperOutputDevice { get; set; } = string.Empty;
+
+        public string ClipperMicrophoneDevice { get; set; } = string.Empty;
+
+        public int ClipperOutputVolume { get; set; } = 100;
+
+        public int ClipperMicrophoneVolume { get; set; } = 100;
+
+        public bool ClipperOutputMuted { get; set; } = false;
+
+        public bool ClipperMicrophoneMuted { get; set; } = false;
 
         public bool ClipperShowIndicator { get; set; } = true;
 
@@ -446,6 +480,12 @@ namespace Voidstrap.Models.Persistable
         public bool KeystrokesShowMouseButtons { get; set; } = true;
         public bool KeystrokesShowSpaceAndShift { get; set; } = true;
         public bool KeystrokesShowCps { get; set; } = true;
+        public KeystrokesRgbMode KeystrokesRgbMode { get; set; } = KeystrokesRgbMode.Off;
+        public double KeystrokesRgbSpeed { get; set; } = 100;
+        public bool KeystrokesRgbKeys { get; set; } = false;
+        public bool KeystrokesRgbText { get; set; } = true;
+        public bool KeystrokesRgbBorder { get; set; } = true;
+        public bool KeystrokesRgbPressed { get; set; } = true;
         public bool KeystrokesKeyboardSound { get; set; } = false;
         public string KeystrokesKeyboardSoundPack { get; set; } = "Mechanical";
         public string KeystrokesKeyboardCustomWav { get; set; } = string.Empty;

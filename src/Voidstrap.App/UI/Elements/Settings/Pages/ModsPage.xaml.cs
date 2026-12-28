@@ -1,26 +1,15 @@
-using System;
-using System.CodeDom.Compiler;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-using System.Windows.Markup;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using Microsoft.Win32;
-using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
-public partial class ModsPage : UiPage
+public partial class ModsPage : UiPage, ISubPageHost
 {
     private const long MaxPreviewFileBytes = 32L * 1024 * 1024;
 
@@ -47,9 +36,8 @@ public partial class ModsPage : UiPage
 
     internal static bool PendingMyModsTab;
 
-    internal void OpenSubPage(Type pageType)
+    public void OpenSubPage(Type pageType)
     {
-        SettingsSubPages.Pending = null;
         UiPage? page =
             pageType == typeof(OverlaysPage) ? new OverlaysPage(ViewModel)
             : pageType == typeof(ModGeneratorPage) ? new ModGeneratorPage(ViewModel)
@@ -67,6 +55,12 @@ public partial class ModsPage : UiPage
             ModsTabs.SelectedItem = MyModsTab;
         UpdateBreadcrumb();
         PublishPresence();
+    }
+
+    internal void ShowMod(string name)
+    {
+        ShowMyModsTab();
+        ViewModel.ManagedModSearchText = name;
     }
 
     private async void ModsPage_Loaded(object sender, RoutedEventArgs e)
@@ -97,8 +91,6 @@ public partial class ModsPage : UiPage
             PublishPresence();
             ViewModel.ModPackViewRequested -= OnModPackViewRequested;
             ViewModel.ModPackViewRequested += OnModPackViewRequested;
-            if (SettingsSubPages.Pending is Type pendingSubPage && SettingsSubPages.HostOf(pendingSubPage) == typeof(ModsPage))
-                OpenSubPage(pendingSubPage);
             await ViewModel.InitializeAsync();
         }
         catch (Exception ex)

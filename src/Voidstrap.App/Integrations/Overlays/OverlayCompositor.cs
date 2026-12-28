@@ -114,6 +114,8 @@ namespace Voidstrap.Integrations.Overlays
         private long _capturedAtLastLog;
         private long _presentedAtLastLog;
         private long _generatedAtLastLog;
+        private long _late;
+        private long _lateAtLastLog;
         private double _lastStatsLog;
         private string _chain = "";
         private (bool, bool, bool) _loggedStages;
@@ -1543,9 +1545,8 @@ namespace Voidstrap.Integrations.Overlays
                 _settingsFileTimeUtc = stamp;
                 if (!changed)
                     return;
-                App.Settings.Load();
+                App.Settings.RefreshFromDisk();
                 _homepageRepaintDue = true;
-                App.Logger.WriteLine(LOG_IDENT, "Settings changed on disk, reloaded so overlay toggles apply live");
             }
             catch (Exception ex)
             {
@@ -1563,10 +1564,12 @@ namespace Voidstrap.Integrations.Overlays
             double captured = (_captured - _capturedAtLastLog) / window;
             double presented = (_presented - _presentedAtLastLog) / window;
             double generated = (_generated - _generatedAtLastLog) / window;
+            double late = (_late - _lateAtLastLog) / window;
             _capturedAtLastLog = _captured;
             _presentedAtLastLog = _presented;
             _generatedAtLastLog = _generated;
-            string frameGen = _interpolator == null ? "" : $", {generated:0} fps of it generated, GPU share {_gpuShare * 100:0.0} percent";
+            _lateAtLastLog = _late;
+            string frameGen = _interpolator == null ? "" : $", {generated:0} fps generated, {late:0} fps ready too late, GPU share {_gpuShare * 100:0.0} percent";
             App.Logger.WriteLine(
                 LOG_IDENT,
                 $"chain [{_chain}], Roblox {captured:0} fps, presented {presented:0} fps on a {_refreshHz:0}Hz display{frameGen}"

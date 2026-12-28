@@ -100,15 +100,15 @@
                   </controls:OptionControl>
                 </StackPanel>
               </ui:CardExpander>
-              <ui:CardExpander Icon="TextFont24" Margin="0,0,0,8" IsExpanded="False" Visibility="{Binding WindowsOnlyVisibility}">
+              <ui:CardExpander Icon="TextFont24" Margin="0,0,0,8" IsExpanded="False" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
                 <HeaderedContentControl.Header>
                   <TextBlock FontSize="14" Text="{resources:Loc Ui_Appearance_TextAndScrolling}" />
                 </HeaderedContentControl.Header>
                 <StackPanel>
-                  <controls:OptionControl Header="{resources:Loc Installer_Appearance_ClearFont_Title}" Description="{resources:Loc Installer_Appearance_ClearFont_Description}" Visibility="{Binding WindowsOnlyVisibility}">
+                  <controls:OptionControl Header="{resources:Loc Installer_Appearance_ClearFont_Title}" Description="{resources:Loc Installer_Appearance_ClearFont_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
                     <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}" IsChecked="{Binding ClearFont, Mode=TwoWay}" />
                   </controls:OptionControl>
-                  <controls:OptionControl Header="{resources:Loc Ui_Appearance_SmoothScrollbar}" Description="{resources:Loc Ui_Appearance_SmoothScrollbarDescription}" Visibility="{Binding WindowsOnlyVisibility}">
+                  <controls:OptionControl Header="{resources:Loc Ui_Appearance_SmoothScrollbar}" Description="{resources:Loc Ui_Appearance_SmoothScrollbarDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
                     <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}" IsChecked="{Binding SmooothBARRyesirikikthxlucipook, Mode=TwoWay}" />
                   </controls:OptionControl>
                 </StackPanel>

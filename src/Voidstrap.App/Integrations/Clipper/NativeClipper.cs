@@ -50,6 +50,24 @@ internal readonly record struct ClipperConfig
     public int Portal { get; init; }
 
     public uint Node { get; init; }
+
+    public uint SampleRate { get; init; }
+
+    public uint Channels { get; init; }
+
+    public uint AudioBitrate { get; init; }
+
+    public uint EncoderPreference { get; init; }
+
+    public uint AudioSource { get; init; }
+
+    public uint OutputVolume { get; init; }
+
+    public uint MicrophoneVolume { get; init; }
+
+    public uint OutputMuted { get; init; }
+
+    public uint MicrophoneMuted { get; init; }
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -134,6 +152,12 @@ internal static partial class NativeClipper
 
     public static ClipperError Start(in ClipperConfig config) => Loaded.Value ? vc_start(config) : ClipperError.MissingMedia;
 
+    public static void SetAudioEndpoints(string output, string microphone)
+    {
+        if (Loaded.Value)
+            _ = vc_audio_endpoints(output, microphone);
+    }
+
     public static void Stop()
     {
         if (Active)
@@ -190,6 +214,9 @@ internal static partial class NativeClipper
 
     [LibraryImport(Library)]
     private static partial ClipperError vc_stop();
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    private static partial int vc_audio_endpoints(string output, string microphone);
 
     [LibraryImport(Library)]
     private static partial void vc_aim(ClipperTarget target);

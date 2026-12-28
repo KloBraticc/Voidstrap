@@ -1,8 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
-using Voidstrap.Models;
 using Voidstrap.UI.Elements.Overlay;
 using Voidstrap.UI.ViewModels.Pages;
 using Wpf.Ui.Controls;
@@ -213,18 +213,9 @@ public partial class FriendsPage : UiPage
 
     private void ApplyFilter()
     {
-        string query = SearchBox.Text.Trim();
-        List<FriendEntry> shown = query.Length == 0
-            ? _friends
-            : _friends
-                .Where(entry =>
-                    entry.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || entry.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || entry.Nickname.Contains(query, StringComparison.OrdinalIgnoreCase)
-                )
-                .ToList();
+        IReadOnlyList<FriendEntry> shown = SearchFilter.Apply(_friends, SearchBox.Text, static entry => [entry.Name, entry.DisplayName, entry.Nickname]);
         FriendList.ItemsSource = shown;
-        FriendsEmpty.Text = Strings.Ui_Friends_NoFriends;
+        FriendsEmpty.Text = _friends.Count == 0 ? Strings.Ui_Friends_NoFriends : string.Format(Strings.Ui_Main_PaletteNoResults, SearchBox.Text.Trim());
         FriendsEmpty.Visibility = shown.Count == 0 && StatusText.Visibility != Visibility.Visible ? Visibility.Visible : Visibility.Collapsed;
     }
 

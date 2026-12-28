@@ -1,18 +1,8 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
-using System.Windows.Media;
 using System.Windows.Threading;
-using Voidstrap.Resources;
-using Voidstrap.Utility;
+using Voidstrap.Core.Search;
 using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
 
@@ -135,19 +125,12 @@ public partial class ExtensionPage : UiPage
 
     private void ApplyAssetFilter()
     {
-        string query = _vm.SearchText.Trim();
         string type = _vm.SelectedExtensionType;
+        HashSet<ExtensionEntry> shown = SearchFilter
+            .Apply(_assets.Where(asset => type == ExtensionViewModel.TypeAll || asset.Type == type), _vm.SearchText, static asset => [asset.Name, asset.SearchText])
+            .ToHashSet();
         foreach (ExtensionEntry asset in _assets)
-        {
-            bool show =
-                (type == ExtensionViewModel.TypeAll || asset.Type == type)
-                && (
-                    query.Length == 0
-                    || asset.SearchText.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || asset.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
-                );
-            asset.Visible = show;
-        }
+            asset.Visible = shown.Contains(asset);
     }
 
     private void ViewAsset_Click(object sender, RoutedEventArgs e)
@@ -504,13 +487,8 @@ public partial class ExtensionPage : UiPage
     private List<ReShadeEffectItem> _reShadeEffectItems = [];
     private string? _reShadeEffectsSignature;
 
-    private void ApplyReShadeEffectFilter()
-    {
-        string query = ReShadeLinuxSearch.Text?.Trim() ?? string.Empty;
-        ReShadeLinuxEffects.ItemsSource = query.Length == 0
-            ? _reShadeEffectItems
-            : _reShadeEffectItems.Where(item => item.Label.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
-    }
+    private void ApplyReShadeEffectFilter() =>
+        ReShadeLinuxEffects.ItemsSource = SearchFilter.Apply(_reShadeEffectItems, ReShadeLinuxSearch.Text, static item => [item.Label]);
 
     private void ReShadeLinuxSearch_TextChanged(object sender, TextChangedEventArgs e) => ApplyReShadeEffectFilter();
 

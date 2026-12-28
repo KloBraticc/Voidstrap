@@ -2,6 +2,7 @@
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using Voidstrap.Core.Search;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
 
@@ -13,7 +14,7 @@ public partial class DownloadsPage : UiPage
 
     private const double DetailPanelWidth = 300.0;
 
-    private string _search = "";
+    private SearchQuery _search = new("");
 
     private readonly System.Predicate<object> _searchFilter;
 
@@ -64,7 +65,7 @@ public partial class DownloadsPage : UiPage
 
     private void SearchBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
     {
-        _search = SearchBox.Text?.Trim() ?? "";
+        _search = new SearchQuery(SearchBox.Text);
         ApplyFilters();
     }
 
@@ -79,18 +80,13 @@ public partial class DownloadsPage : UiPage
         }
     }
 
-    private bool MatchesSearch(object item)
-    {
-        if (_search.Length == 0)
-            return true;
-        string title = item switch
+    private bool MatchesSearch(object item) =>
+        item switch
         {
-            DownloadsViewModel.DownloadItem download => download.Title + " " + download.Subtitle,
-            DownloadsViewModel.VrItem vr => vr.Title + " " + vr.Subtitle + " SteamVR",
-            _ => "",
+            DownloadsViewModel.DownloadItem download => SearchFilter.IsMatch(_search, download.Title, download.Subtitle),
+            DownloadsViewModel.VrItem vr => SearchFilter.IsMatch(_search, vr.Title, vr.Subtitle, "SteamVR"),
+            _ => false,
         };
-        return title.Contains(_search, System.StringComparison.OrdinalIgnoreCase);
-    }
 
     private void ApplyFilters()
     {
@@ -99,7 +95,7 @@ public partial class DownloadsPage : UiPage
         int filter = _filter;
         RobloxSection.Visibility = filter == 0 || filter == 1 ? Visibility.Visible : Visibility.Collapsed;
         VrSection.Visibility = _viewModel.HasVr && (filter == 0 || filter == 2) ? Visibility.Visible : Visibility.Collapsed;
-        System.Predicate<object>? searchFilter = _search.Length == 0 ? null : _searchFilter;
+        System.Predicate<object>? searchFilter = _search.IsEmpty ? null : _searchFilter;
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.Items), searchFilter);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.VrItems), searchFilter);
     }

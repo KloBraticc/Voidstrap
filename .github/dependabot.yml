@@ -10,7 +10,7 @@ updates:
       - dependency-name: "Microsoft.ML.OnnxRuntime"
         versions: [">= 1.25.0"]
       - dependency-name: "System.Drawing.Common"
-        versions: [">= 11.0.0"]
+        versions: [">= 10.0.16"]
       - dependency-name: "Azure.Core"
       - dependency-name: "Azure.Identity"
       - dependency-name: "System.ClientModel"

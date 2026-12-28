@@ -5679,6 +5679,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 លទ្ធផល</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>តើអ្នកចង់មានន័យថា {0} មែនទេ?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>លទ្ធផល{0}</value>
   </data>
@@ -7987,6 +7990,72 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>ចាក់ឡើងវិញ</value>
+  </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>ម៉ាស៊ីន Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>តើគួរចាប់ផ្តើមម៉ាស៊ីន Spotify នៅពេលណា?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>ជ្រើសរើសពេលដែល Voidstrap ចាប់ផ្តើមកម្មវិធីចាក់ដែលភ្ជាប់មកជាមួយ។ ប៊ូតុងចាប់ផ្តើម Spotify តែងតែចាប់ផ្តើមវា។</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>តែនៅពេលខ្ញុំចុចចាប់ផ្តើមប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>នៅពេលខ្ញុំបើកផ្ទាំង Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>នៅពេលខ្ញុំបើកកម្មវិធីចាក់តន្ត្រី</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>នៅពេល Voidstrap ចាប់ផ្តើម</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ការឈប់នឹងបិទកម្មវិធីចាក់ដែលភ្ជាប់មកជាមួយ ហើយបញ្ឈប់តន្ត្រី Spotify ដែលកំពុងចាក់។</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>ឈប់ Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>ស្ថានភាព៖ {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>កំពុងចាប់ផ្តើម</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>កំពុងដំណើរការ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify បិទ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>ចាប់ផ្តើមម៉ាស៊ីនដើម្បីរកមើល និងចាក់តន្ត្រី។</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>កំពុងចាប់ផ្តើម Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>កំពុងភ្ជាប់ទៅបណ្ណាល័យរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>មិនអាចចាប់ផ្តើម Spotify បានទេ</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>ព្យាយាមម្តងទៀត</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>ចាប់ផ្តើម Spotify</value>
   </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit គឺជាផ្នែកបន្ថែមកំណែអាល់ហ្វាសម្រាប់ Voidstrap ហើយកំពុងត្រូវបានអភិវឌ្ឍនៅឡើយ។</value>
@@ -10900,6 +10969,18 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>ពណ៌ស៊ុម</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>ពណ៌ RGB</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>ធ្វើឱ្យគ្រាប់ចុចប្តូរពណ៌ជាបន្តបន្ទាប់តាមពណ៌ឥន្ទធនូ។</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>វដ្តពណ៌</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>រលកឥន្ទធនូ</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>គ្រាប់ចុចដែលត្រូវបង្ហាញ</value>
   </data>
@@ -11031,5 +11112,281 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ការជូនដំណឹងរបស់ Voidstrap ត្រូវបានបិទ។ បើកវានៅក្នុងការកំណត់ ដើម្បីទទួលការជូនដំណឹងពេលចូលរួម។</value>
+  </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ផ្ទៃតុទាំងមូល</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>តែសំឡេងហ្គេមប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ចាប់ផ្ដើម ឬបញ្ឈប់ការថត</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>ម៉ូណូ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ស្តេរ៉េអូ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ការបិទកម្មវិធីថតឃ្លីបនឹងលុបការចាក់ឡើងវិញដែលមិនទាន់បានរក្សាទុក។ បន្តឬទេ?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>កម្មវិធីអ៊ិនកូដ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ស្វ័យប្រវត្តិជ្រើសរើសកម្មវិធីអ៊ិនកូដល្អបំផុតលើកុំព្យូទ័រនេះ ហើយប្រើ H.264 នៅពេលមិនមាន HEVC។</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>តែផ្នែករឹងប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>តែផ្នែកទន់ប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>កម្រិតសំឡេងហ្គេម</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>កម្រិតសំឡេងមីក្រូហ្វូន</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>បិទសំឡេង</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ប្រភេទឯកសារ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ទម្រង់សំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.Style" xml:space="preserve">
+    <value>រចនាប័ទ្ម</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleCapsule" xml:space="preserve">
+    <value>កាប់ស៊ុល</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleNotch" xml:space="preserve">
+    <value>ចំណោល</value>
+  </data>
+  <data name="Ui.MusicIsland.Horizontal" xml:space="preserve">
+    <value>ទីតាំងផ្ដេក</value>
+  </data>
+  <data name="Ui.MusicIsland.Vertical" xml:space="preserve">
+    <value>ទីតាំងបញ្ឈរ</value>
+  </data>
+  <data name="Ui.MusicIsland.EdgeSpacing" xml:space="preserve">
+    <value>គម្លាតពីគែម</value>
+  </data>
+  <data name="Ui.MusicIsland.PercentFormat" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonSide" xml:space="preserve">
+    <value>ខាងនៃប៊ូតុងបើកតន្ត្រី</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonRight" xml:space="preserve">
+    <value>ស្ដាំ</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonLeft" xml:space="preserve">
+    <value>ឆ្វេង</value>
+  </data>
+  <data name="Ui.MusicIsland.ShortcutsFeedback" xml:space="preserve">
+    <value>ផ្លូវកាត់ និងមតិឆ្លើយតប</value>
+  </data>
+  <data name="Ui.MusicIsland.QuickToggle" xml:space="preserve">
+    <value>ប៊ូតុងបិទបើករហ័សនៃកោះតន្ត្រី</value>
+  </data>
+  <data name="Ui.MusicIsland.Appearance" xml:space="preserve">
+    <value>រូបរាង</value>
+  </data>
+  <data name="Ui.MusicIsland.Border" xml:space="preserve">
+    <value>ស៊ុម</value>
+  </data>
+  <data name="Ui.MusicIsland.Shadow" xml:space="preserve">
+    <value>ស្រមោល</value>
+  </data>
+  <data name="Ui.MusicIsland.Scale" xml:space="preserve">
+    <value>មាត្រដ្ឋាន</value>
+  </data>
+  <data name="Ui.MusicIsland.Width" xml:space="preserve">
+    <value>ទទឹង</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerStyle" xml:space="preserve">
+    <value>រចនាប័ទ្មជ្រុង</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerPill" xml:space="preserve">
+    <value>ថ្នាំគ្រាប់</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerRounded" xml:space="preserve">
+    <value>មូល</value>
+  </data>
+  <data name="Ui.MusicIsland.Opacity" xml:space="preserve">
+    <value>ភាពស្រអាប់នៃផ្ទៃ</value>
+  </data>
+  <data name="Ui.MusicIsland.PositionGroup" xml:space="preserve">
+    <value>ទីតាំង</value>
+  </data>
+  <data name="Ui.MusicIsland.HorizontalOffset" xml:space="preserve">
+    <value>គម្លាតផ្ដេក</value>
+  </data>
+  <data name="Ui.MusicIsland.VerticalOffset" xml:space="preserve">
+    <value>គម្លាតបញ្ឈរ</value>
+  </data>
+  <data name="Ui.MusicIsland.ResetPosition" xml:space="preserve">
+    <value>កំណត់ទីតាំងឡើងវិញ</value>
+  </data>
+  <data name="Ui.MusicIsland.Content" xml:space="preserve">
+    <value>មាតិកា</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtwork" xml:space="preserve">
+    <value>រូបគម្រប</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtist" xml:space="preserve">
+    <value>សិល្បករ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMeter" xml:space="preserve">
+    <value>ទម្រង់រលក</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeDisplay" xml:space="preserve">
+    <value>ការបង្ហាញពេលវេលា</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeOff" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeElapsed" xml:space="preserve">
+    <value>បានកន្លង</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeRemaining" xml:space="preserve">
+    <value>នៅសល់</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeBoth" xml:space="preserve">
+    <value>បានកន្លង និងនៅសល់</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowProgress" xml:space="preserve">
+    <value>របារដំណើរការ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowSeekButtons" xml:space="preserve">
+    <value>ប៊ូតុងរំលង</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowVolume" xml:space="preserve">
+    <value>ការគ្រប់គ្រងកម្រិតសំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMusicButton" xml:space="preserve">
+    <value>ប៊ូតុងបើកតន្ត្រី</value>
+  </data>
+  <data name="Ui.MusicIsland.Behaviour" xml:space="preserve">
+    <value>ឥរិយាបថ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowWhenPaused" xml:space="preserve">
+    <value>បង្ហាញពេលផ្អាក</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpand" xml:space="preserve">
+    <value>ពង្រីកពេលដាក់ទស្សន៍ទ្រនិច</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpandDescription" xml:space="preserve">
+    <value>ពង្រីកកោះបន្តិចពេលដាក់ទស្សន៍ទ្រនិចពីលើ។ ចុចលើកោះដើម្បីបើកឧបករណ៍ចាក់។</value>
+  </data>
+  <data name="Ui.MusicIsland.CollapseDelay" xml:space="preserve">
+    <value>ការពន្យារពេលបង្រួម</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowPin" xml:space="preserve">
+    <value>ប៊ូតុងខ្ទាស់</value>
+  </data>
+  <data name="Ui.MusicIsland.ReturnOnTrackChange" xml:space="preserve">
+    <value>ត្រឡប់ទៅទម្រង់តូចពេលប្ដូរបទ</value>
+  </data>
+  <data name="Ui.MusicIsland.Commands" xml:space="preserve">
+    <value>ពាក្យបញ្ជា</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekStep" xml:space="preserve">
+    <value>ជំហានរំលង</value>
+  </data>
+  <data name="Ui.MusicIsland.VolumeStep" xml:space="preserve">
+    <value>ជំហានកម្រិតសំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.Feedback" xml:space="preserve">
+    <value>មតិឆ្លើយតបនៃពាក្យបញ្ជា</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowFeedback" xml:space="preserve">
+    <value>បង្ហាញមតិឆ្លើយតបនៃពាក្យបញ្ជា</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackDuration" xml:space="preserve">
+    <value>រយៈពេលនៃមតិឆ្លើយតប</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolumeToggle" xml:space="preserve">
+    <value>មតិឆ្លើយតបកម្រិតសំឡេង និងការបិទសំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackTransport" xml:space="preserve">
+    <value>មតិឆ្លើយតបការចាក់</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeek" xml:space="preserve">
+    <value>មតិឆ្លើយតបការរំលង</value>
+  </data>
+  <data name="Ui.MusicIsland.OpenMusic" xml:space="preserve">
+    <value>បើកតន្ត្រី</value>
+  </data>
+  <data name="Ui.MusicIsland.Pin" xml:space="preserve">
+    <value>ខ្ទាស់</value>
+  </data>
+  <data name="Ui.MusicIsland.Unpin" xml:space="preserve">
+    <value>ដកខ្ទាស់</value>
+  </data>
+  <data name="Ui.MusicIsland.Mute" xml:space="preserve">
+    <value>បិទសំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.Unmute" xml:space="preserve">
+    <value>បើកសំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.Volume" xml:space="preserve">
+    <value>កម្រិតសំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.Progress" xml:space="preserve">
+    <value>ដំណើរការចាក់</value>
+  </data>
+  <data name="Ui.MusicIsland.Play" xml:space="preserve">
+    <value>ចាក់</value>
+  </data>
+  <data name="Ui.MusicIsland.Pause" xml:space="preserve">
+    <value>ផ្អាក</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekBack" xml:space="preserve">
+    <value>ថយក្រោយ</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekForward" xml:space="preserve">
+    <value>ទៅមុខ</value>
+  </data>
+  <data name="Ui.MusicIsland.Muted" xml:space="preserve">
+    <value>បានបិទសំឡេង</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPlay" xml:space="preserve">
+    <value>កំពុងចាក់</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPause" xml:space="preserve">
+    <value>បានផ្អាក</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPrevious" xml:space="preserve">
+    <value>បទមុន</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPreviousPending" xml:space="preserve">
+    <value>កំពុងទៅបទមុន</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNext" xml:space="preserve">
+    <value>បទបន្ទាប់</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNextPending" xml:space="preserve">
+    <value>កំពុងទៅបទបន្ទាប់</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekBack" xml:space="preserve">
+    <value>បានថយក្រោយ {0} វិនាទី</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekForward" xml:space="preserve">
+    <value>បានទៅមុខ {0} វិនាទី</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackUnavailable" xml:space="preserve">
+    <value>កម្មវិធីចាក់នេះមិនអាចធ្វើបានទេ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackAtLimit" xml:space="preserve">
+    <value>កម្រិតសំឡេងដល់ដែនកំណត់ហើយ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
+    <value>កម្រិតសំឡេង {0}%</value>
   </data>
 </root>

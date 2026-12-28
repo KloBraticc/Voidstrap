@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -333,14 +330,12 @@ internal static class WindowAudit
         }
         if (Environment.GetEnvironmentVariable("VOIDSTRAP_AUDIT_CAPTURE_PALETTE") == "1")
         {
-            typeof(Voidstrap.UI.Elements.Settings.MainWindow)
-                .GetMethod("ToggleCommandPalette", BindingFlags.Instance | BindingFlags.NonPublic)
-                ?.Invoke(window, null);
+            window.ToggleCommandPalette(false);
             Pump(1200);
             string? query = Environment.GetEnvironmentVariable("VOIDSTRAP_AUDIT_CAPTURE_QUERY");
             if (!string.IsNullOrEmpty(query))
             {
-                window.CommandPaletteSearchBox.Text = query;
+                window.CommandPalette.Text = query;
                 Pump(1500);
             }
             CaptureScreen(window, System.IO.Path.Combine(folder, "CommandPalette.png"));

@@ -38,6 +38,68 @@ pub struct Config {
     pub microphone: u32,
     pub portal: i32,
     pub node: u32,
+    pub sample_rate: u32,
+    pub channels: u32,
+    pub audio_bitrate: u32,
+    pub encoder_preference: u32,
+    pub audio_source: u32,
+    pub output_volume: u32,
+    pub microphone_volume: u32,
+    pub output_muted: u32,
+    pub microphone_muted: u32,
+}
+
+impl Config {
+    pub fn audio(&self) -> (u32, u32, u32) {
+        let rate = if self.sample_rate == 0 { 48_000 } else { self.sample_rate };
+        let channels = if self.channels == 0 { 2 } else { self.channels };
+        let bitrate = if self.audio_bitrate == 0 { 160_000 } else { self.audio_bitrate };
+        (rate, channels, bitrate)
+    }
+
+    pub fn validate_audio(&self) -> Result<()> {
+        if self.audio_source > 1 || self.encoder_preference > 2 {
+            return Err(Error::new(Code::Internal, "unsupported capture option"));
+        }
+        if self.output_volume > 200 || self.microphone_volume > 200 || self.output_muted > 1 || self.microphone_muted > 1 {
+            return Err(Error::new(Code::Internal, "unsupported audio level"));
+        }
+        let (rate, channels, bitrate) = self.audio();
+        let supported = matches!(rate, 44_100 | 48_000) && matches!(channels, 1 | 2);
+        let bitrates = [96_000, 128_000, 160_000, 192_000, 256_000, 320_000];
+        if !supported || !bitrates.contains(&bitrate) {
+            return Err(Error::new(Code::Internal, format!("unsupported audio format: {rate} Hz, {channels} channels, {bitrate} bps")));
+        }
+        #[cfg(windows)]
+        if channels == 1 && bitrate > 192_000 {
+            return Err(Error::new(Code::Internal, "the Windows AAC encoder supports at most 192 kbps for mono audio"));
+        }
+        #[cfg(unix)]
+        if channels == 1 && bitrate == 320_000 {
+            return Err(Error::new(Code::Internal, "the FFmpeg AAC encoder cannot reach 320 kbps for mono audio"));
+        }
+        Ok(())
+    }
+
+    pub fn output_gain(&self) -> f32 {
+        if self.output_muted != 0 {
+            0.0
+        } else if self.output_volume == 0 {
+            1.0
+        } else {
+            self.output_volume as f32 / 100.0
+        }
+    }
+
+    pub fn microphone_gain(&self) -> f32 {
+        if self.microphone_muted != 0 {
+            0.0
+        } else if self.microphone_volume == 0 {
+            1.0
+        } else {
+            self.microphone_volume as f32 / 100.0
+        }
+    }
 }
 
 #[repr(C)]

@@ -30,6 +30,18 @@ internal static class LinuxFrameStall
 
     private static bool _presentedSinceStall = true;
 
+    private static volatile bool _frameExpected;
+
+    private static bool _frameShown;
+
+    internal static bool FrameShown => _frameShown || (_attemptHost is { } host && host.PresentedFrameCount > _attemptPresented && HasDevice(host));
+
+    internal static bool StaysBlank => _frameExpected && !FrameShown;
+
+    internal static void ExpectFrame() => _frameExpected = true;
+
+    private static bool HasDevice(ProGpuWpfWindowHost host) => host.CompositionTarget?.Context is { IsDeviceLost: false };
+
     private static long _everyWindowResumesAt;
 
     internal static bool CanDraw(ProGpuWpfWindowHost host)
@@ -44,6 +56,7 @@ internal static class LinuxFrameStall
             state.ResumeLater(host, resumeAt - now);
             return false;
         }
+        _frameExpected = true;
         _attempt = state;
         _attemptHost = host;
         _attemptStarted = now;
@@ -62,6 +75,7 @@ internal static class LinuxFrameStall
         {
             state.Pause = 0;
             _presentedSinceStall = true;
+            _frameShown |= host.PresentedFrameCount > _attemptPresented && HasDevice(host);
             return;
         }
         if (host.SkippedFrameCount != _attemptSkipped)

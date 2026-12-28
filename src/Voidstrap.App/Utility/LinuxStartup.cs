@@ -100,6 +100,8 @@ internal static partial class LinuxStartup
 
     private static int _confirmed;
 
+    private static int _rendererFailed;
+
     public static string ActiveStage => _activeStage;
 
     public static bool SafeMode => _safeMode;
@@ -309,13 +311,18 @@ internal static partial class LinuxStartup
     {
         if (
             _activeStage is not (HardwareGlStage or SoftwareStage)
-            || string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"))
             || string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY"))
+            || string.Equals(
+                Environment.GetEnvironmentVariable("PROGPU_WPF_LINUX_WINDOWING"),
+                "wayland",
+                StringComparison.OrdinalIgnoreCase
+            )
         )
         {
             return;
         }
-        if (UnsetNativeEnvironment("WAYLAND_DISPLAY") == 0)
+        bool onWayland = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"));
+        if (SetNativeEnvironment("WAYLAND_DISPLAY", string.Empty, 1) == 0 && onWayland)
         {
             WriteError(
                 "Voidstrap draws its own windows through XWayland while it uses the "
@@ -337,11 +344,13 @@ internal static partial class LinuxStartup
             : recorded;
         if (string.IsNullOrEmpty(requested) && !CanRunStage(stage))
             stage = DefaultStage;
+        if (string.IsNullOrEmpty(requested) && stage is DefaultStage or OpaqueStage)
+            stage = ConfiguredStage() ?? stage;
         if (
             string.IsNullOrEmpty(requested)
             && stage is SoftwareStage or HardwareGlStage
             && recorded == stage
-            && File.Exists(ProbeFallbackPath)
+            && MayRetryHardware()
             && ProbeVulkan() == VulkanSupport.Hardware
         )
         {
@@ -374,6 +383,30 @@ internal static partial class LinuxStartup
         }
         confirmed = markerConfirmed && recorded == stage;
         return stage;
+    }
+
+    private static string? ConfiguredStage()
+    {
+        if (Environment.GetEnvironmentVariable(ForceGpuFlag) == "1")
+            return null;
+        return ReadConfiguredBackend() switch
+        {
+            "OpenGL" when HasOpenGlBackend() => HardwareGlStage,
+            "Software" when SoftwareRendererAvailable() => SoftwareStage,
+            _ => null,
+        };
+    }
+
+    public static void ForgetRenderer()
+    {
+        if (!Platform.UsesLinuxHost)
+            return;
+        DeleteProbeFallbackNote();
+        try
+        {
+            File.Delete(RendererMarkerPath);
+        }
+        catch (Exception) { }
     }
 
     private const int GlMaxVertexShaderStorageBlocks = 0x90D6;
@@ -485,7 +518,7 @@ internal static partial class LinuxStartup
             WriteProbeFallbackNote();
             return HardwareGlStage;
         }
-        if (support == VulkanSupport.None && LavapipeDrivers().Length > 0)
+        if (support == VulkanSupport.None && SoftwareRendererAvailable())
         {
             WriteError(
                 "Vulkan is not working with your graphics drivers, so Voidstrap starts with software rendering. Install or update your graphics drivers for full speed."
@@ -499,12 +532,44 @@ internal static partial class LinuxStartup
     private static string ProbeFallbackPath =>
         Path.Combine(Path.GetDirectoryName(RendererMarkerPath) ?? string.Empty, "renderer-probe-fallback");
 
-    private static void WriteProbeFallbackNote()
+    private const string NoVulkanNote = "vulkan";
+
+    private static string DriverState()
+    {
+        string state = "failed " + typeof(LinuxStartup).Assembly.GetName().Version;
+        foreach (string path in new[] { "/proc/sys/kernel/osrelease", NvidiaDriverVersionPath })
+        {
+            try
+            {
+                if (File.Exists(path))
+                    state += "\n" + File.ReadAllText(path).Trim();
+            }
+            catch (Exception) { }
+        }
+        return state;
+    }
+
+    private static bool MayRetryHardware()
+    {
+        try
+        {
+            if (!File.Exists(ProbeFallbackPath))
+                return false;
+            string note = File.ReadAllText(ProbeFallbackPath).Trim();
+            return note == NoVulkanNote || note != DriverState();
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    private static void WriteProbeFallbackNote(string note = NoVulkanNote)
     {
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(ProbeFallbackPath)!);
-            File.WriteAllText(ProbeFallbackPath, "vulkan");
+            File.WriteAllText(ProbeFallbackPath, note);
         }
         catch (Exception) { }
     }
@@ -690,6 +755,8 @@ internal static partial class LinuxStartup
             {
                 ExitWithoutSoftwareRenderer();
             }
+            if (current == OpaqueStage)
+                WriteProbeFallbackNote(DriverState());
             WriteError(RetryMessage(next));
         }
     }
@@ -760,14 +827,14 @@ internal static partial class LinuxStartup
             }
         }
         environment[ConfiguredFlag] = configuredFor;
-        environment[GpuRetryFlag] = stage;
+        Set(GpuRetryFlag, stage);
         Set("RESOURCE_NAME", ApplicationName);
         Set("SDL_VIDEO_X11_WMCLASS", ApplicationName);
         string backend = stage switch
         {
             HardwareGlStage => "OpenGL",
             SoftwareStage => "Software",
-            _ => ReadConfiguredBackend(),
+            _ => "Vulkan",
         };
         environment["VOIDSTRAP_RENDER_BACKEND"] = backend;
         string[] lavapipe = LavapipeDrivers();
@@ -1292,7 +1359,34 @@ internal static partial class LinuxStartup
     public static bool IsRendererActive()
     {
 #if CROSSPLAT
-		return ProGPU.Backend.WgpuContext.TryGetFirstActiveContext(out _);
+		return !Voidstrap.UI.LinuxFrameStall.StaysBlank && ProGPU.Backend.WgpuContext.TryGetFirstActiveContext(out _);
+#else
+        return true;
+#endif
+    }
+
+    public static bool StaysBlank()
+    {
+#if CROSSPLAT
+		return Voidstrap.UI.LinuxFrameStall.StaysBlank;
+#else
+        return false;
+#endif
+    }
+
+    public static bool KeepsLosingDevices()
+    {
+#if CROSSPLAT
+		return Voidstrap.UI.LinuxSharedGpuDevice.KeepsLosingDevices();
+#else
+        return false;
+#endif
+    }
+
+    private static bool HasShownFrame()
+    {
+#if CROSSPLAT
+		return Voidstrap.UI.LinuxFrameStall.FrameShown;
 #else
         return true;
 #endif
@@ -1307,6 +1401,10 @@ internal static partial class LinuxStartup
         if (Volatile.Read(ref _confirmed) != 0)
         {
             return true;
+        }
+        if (StaysBlank() || (Volatile.Read(ref _rendererFailed) != 0 && !HasShownFrame()))
+        {
+            return false;
         }
 #if CROSSPLAT
 		if (requireRenderer && !ProGPU.Backend.WgpuContext.TryGetFirstActiveContext(out _))
@@ -1457,22 +1555,49 @@ internal static partial class LinuxStartup
         catch { }
     }
 
-    private static void OnFatalException(object sender, UnhandledExceptionEventArgs e)
+    public static bool IsRendererFailure(Exception exception)
     {
-        if (e.ExceptionObject is not Exception exception)
-        {
-            return;
-        }
         string text = exception.ToString();
-        bool gpuFailure =
-            text.Contains("WebGPU", StringComparison.OrdinalIgnoreCase)
+        return text.Contains("WebGPU", StringComparison.OrdinalIgnoreCase)
             || text.Contains("WgpuContext", StringComparison.Ordinal)
             || text.Contains("No suitable adapter", StringComparison.OrdinalIgnoreCase)
             || text.Contains("failed to create surface", StringComparison.OrdinalIgnoreCase)
             || text.Contains("EGL_NOT_INITIALIZED", StringComparison.OrdinalIgnoreCase)
             || text.Contains("VK_ERROR", StringComparison.OrdinalIgnoreCase)
             || text.Contains("GLXBad", StringComparison.OrdinalIgnoreCase);
-        if (!gpuFailure || Volatile.Read(ref _confirmed) != 0)
+    }
+
+    public static bool TryReplaceRenderer()
+    {
+        if (
+            !Platform.UsesLinuxHost
+            || Volatile.Read(ref _probeStarted) == 0
+            || Volatile.Read(ref _confirmed) != 0
+            || HasShownFrame()
+            || Interlocked.Exchange(ref _rendererFailed, 1) != 0
+            || _activeStage == SoftwareStage
+            || LinuxSoberRuntimeProvider.StartedInThisProcess
+            || LinuxMocktailRuntimeProvider.StartedInThisProcess
+        )
+        {
+            return false;
+        }
+        if (_supervised)
+        {
+            WriteRendererMarker(_activeStage, false, 1);
+            Environment.Exit(RendererFailedExitCode);
+            return true;
+        }
+        if (Environment.GetEnvironmentVariable(ForceGpuFlag) != "1")
+        {
+            StartNextRenderer();
+        }
+        return false;
+    }
+
+    private static void OnFatalException(object sender, UnhandledExceptionEventArgs e)
+    {
+        if (e.ExceptionObject is not Exception exception || !IsRendererFailure(exception) || Volatile.Read(ref _confirmed) != 0)
         {
             return;
         }
@@ -1497,7 +1622,14 @@ internal static partial class LinuxStartup
             Environment.Exit(1);
             return;
         }
+        StartNextRenderer();
+    }
+
+    private static void StartNextRenderer()
+    {
         string nextStage = NextStage(_activeStage);
+        if (_activeStage == OpaqueStage)
+            WriteProbeFallbackNote(DriverState());
         WriteError(RetryMessage(nextStage));
         try
         {

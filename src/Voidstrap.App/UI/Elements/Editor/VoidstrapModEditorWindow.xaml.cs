@@ -4,9 +4,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Indentation;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations.Plugins;
 using Voidstrap.UI.Elements.Base;
-using Voidstrap.Utility;
 using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
 using TreeViewItem = System.Windows.Controls.TreeViewItem;
@@ -144,7 +144,7 @@ public partial class VoidstrapModEditorWindow : WpfUiWindow
     }
 
     private static bool NameMatches(string path, string query) =>
-        query.Length > 0 && Path.GetFileName(path).Contains(query, StringComparison.OrdinalIgnoreCase);
+        query.Length > 0 && SearchFilter.IsMatch(new SearchQuery(query), Path.GetFileName(path));
 
     private static bool FileContains(string file, string query)
     {

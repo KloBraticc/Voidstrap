@@ -1,14 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
-using Voidstrap.Utility;
+﻿using System.Security.Cryptography;
+using Voidstrap.Core.Search;
 
 namespace Voidstrap.Integrations.CommunityMods;
 
@@ -86,15 +77,6 @@ public static class MarketplaceCatalog
                     blocked++;
                     continue;
                 }
-                if (
-                    !string.IsNullOrWhiteSpace(search)
-                    && entry.Name.IndexOf(search.Trim(), StringComparison.OrdinalIgnoreCase) < 0
-                    && entry.Summary.IndexOf(search.Trim(), StringComparison.OrdinalIgnoreCase) < 0
-                    && entry.Author.IndexOf(search.Trim(), StringComparison.OrdinalIgnoreCase) < 0
-                )
-                {
-                    continue;
-                }
                 CommunityModVerdict verdict = CommunityModGuard.InspectDetail(entry);
                 if (!verdict.Allowed)
                 {
@@ -110,6 +92,7 @@ public static class MarketplaceCatalog
         {
             App.Logger?.WriteLine(LogIdent, "Hidden " + blocked + " entries because they did not pass the safety checks");
         }
+        found = SearchFilter.Apply(found, search, static entry => [entry.Name, entry.Summary, entry.Author]).ToList();
         if (string.Equals(sort, "Name", StringComparison.OrdinalIgnoreCase))
         {
             found = found.OrderBy(entry => entry.Name, StringComparer.CurrentCultureIgnoreCase).ToList();

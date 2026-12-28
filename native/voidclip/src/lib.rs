@@ -25,6 +25,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 static SESSION: Mutex<Option<Session>> = Mutex::new(None);
 static DETAIL: Mutex<String> = Mutex::new(String::new());
 
+
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
@@ -56,6 +57,15 @@ unsafe fn path<'a>(text: *const c_char) -> Result<&'a Path> {
     CStr::from_ptr(text).to_str().map(Path::new).map_err(|error| Error::new(Code::Internal, error))
 }
 
+#[cfg(windows)]
+unsafe fn optional_text(text: *const c_char) -> Result<Option<String>> {
+    if text.is_null() {
+        return Ok(None);
+    }
+    let value = CStr::from_ptr(text).to_str().map_err(|error| Error::new(Code::Internal, error))?;
+    Ok((!value.is_empty()).then(|| value.to_owned()))
+}
+
 #[cfg(unix)]
 #[no_mangle]
 pub unsafe extern "C" fn vc_setup(ffmpeg: *const c_char, display: *const c_char) -> i32 {
@@ -66,9 +76,21 @@ pub unsafe extern "C" fn vc_setup(ffmpeg: *const c_char, display: *const c_char)
 }
 
 #[no_mangle]
+pub unsafe extern "C" fn vc_audio_endpoints(output: *const c_char, microphone: *const c_char) -> i32 {
+    call(|| {
+        #[cfg(windows)]
+        platform::set_audio_endpoints(optional_text(output)?, optional_text(microphone)?);
+        #[cfg(not(windows))]
+        let _ = (output, microphone);
+        Ok(())
+    })
+}
+
+#[no_mangle]
 pub unsafe extern "C" fn vc_start(config: *const Config) -> i32 {
     call(|| {
         let config = *config.as_ref().ok_or_else(|| Error::new(Code::Internal, "missing settings"))?;
+        config.validate_audio()?;
         let old = lock(&SESSION).take();
         drop(old);
         let session = Session::start(config, platform::capture)?;

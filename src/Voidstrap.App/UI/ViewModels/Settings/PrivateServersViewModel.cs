@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Dialogs;
 using ControlAppearance = Wpf.Ui.Common.ControlAppearance;
@@ -327,8 +328,7 @@ internal sealed class PrivateServersViewModel : NotifyPropertyChangedViewModel
 
     private void ApplyFilter()
     {
-        string query = _searchText.Trim();
-        List<PrivateServerGame> games = (_showFriends ? _friendGames : _mineGames).Where(game => game.Matches(query)).ToList();
+        List<PrivateServerGame> games = SearchFilter.Apply(_showFriends ? _friendGames : _mineGames, _searchText, static game => game.SearchTexts).ToList();
         PrivateServerGame? selected = _selectedGame ?? _lastSelected.GetValueOrDefault(_showFriends);
         if (selected == null || !games.Contains(selected))
             selected = games.FirstOrDefault();

@@ -1,11 +1,10 @@
-using System;
-using System.Collections.Generic;
-
 namespace Voidstrap.Models.Persistable;
 
 public class State
 {
     public Dictionary<string, SessionPanelLayout> SessionPanels { get; set; } = new();
+
+    public Dictionary<string, SearchUse> SearchUses { get; set; } = new();
 
     public bool TestModeWarningShown { get; set; }
 

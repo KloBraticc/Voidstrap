@@ -47,7 +47,7 @@ public static class PortFeatureInventory
 	[
 		Page("Home", "Home", "HomePage", null),
 		Page("Integrations", "Integrations", "IntegrationsPage", FeatureId.Notifications),
-		Page("Deployment", "Deployment", "BootstrapperPage", FeatureId.RobloxPlayer),
+		Page("Deployment", "Deployment", "BehaviourPage", FeatureId.RobloxPlayer),
 		Page("Appearance", "Appearance", "AppearancePage", FeatureId.DesktopShell),
 		Page("FastFlagSettings", "FastFlag Settings", "FastFlagsPage", FeatureId.RobloxPlayer),
 		Page("FastFlagEditor", "FastFlag Editor", "FastFlagEditorPage", FeatureId.RobloxPlayer),
@@ -468,19 +468,13 @@ public static class PortFeatureInventory
 
 	private static PortFeatureDefinition CreateSettingDefinition(SettingsCatalogEntry entry)
 	{
-		string title = SettingsCatalogImporter.GetDisplayText(entry.Title);
-		if (string.IsNullOrWhiteSpace(title))
-		{
-			title = entry.Aliases.FirstOrDefault() ?? "Setting";
-		}
-
 		return new PortFeatureDefinition(
 			entry.Id,
 			PortFeatureKind.Setting,
-			title,
-			entry.SourcePage,
+			entry.Title.ToString(),
+			entry.Source,
 			"Port." + entry.Id,
-			GetPageFeature(entry.SourcePage));
+			GetPageFeature(entry.Source));
 	}
 
 	public static FeatureId? GetPageFeature(string? sourcePage)

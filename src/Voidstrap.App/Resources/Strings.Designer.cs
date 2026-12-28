@@ -3366,6 +3366,8 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Main_PaletteOneResult => ResourceManager.GetString("Ui.Main.PaletteOneResult", resourceCulture);
 
+        public static string Ui_Main_PaletteDidYouMean => ResourceManager.GetString("Ui.Main.PaletteDidYouMean", resourceCulture);
+
         public static string Ui_Main_PaletteResults => ResourceManager.GetString("Ui.Main.PaletteResults", resourceCulture);
 
         public static string Ui_Bootstrapper_FullscreenNormal => ResourceManager.GetString("Ui.Bootstrapper.FullscreenNormal", resourceCulture);
@@ -7641,6 +7643,14 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_PressedColor => ResourceManager.GetString("Ui.Keystrokes.PressedColor", resourceCulture);
         public static string Ui_Keystrokes_PressedTextColor => ResourceManager.GetString("Ui.Keystrokes.PressedTextColor", resourceCulture);
         public static string Ui_Keystrokes_BorderColor => ResourceManager.GetString("Ui.Keystrokes.BorderColor", resourceCulture);
+
+        public static string Ui_Keystrokes_Rgb => ResourceManager.GetString("Ui.Keystrokes.Rgb", resourceCulture);
+
+        public static string Ui_Keystrokes_RgbDescription => ResourceManager.GetString("Ui.Keystrokes.RgbDescription", resourceCulture);
+
+        public static string Ui_Keystrokes_RgbCycle => ResourceManager.GetString("Ui.Keystrokes.RgbCycle", resourceCulture);
+
+        public static string Ui_Keystrokes_RgbWave => ResourceManager.GetString("Ui.Keystrokes.RgbWave", resourceCulture);
         public static string Ui_Keystrokes_VisibleKeys => ResourceManager.GetString("Ui.Keystrokes.VisibleKeys", resourceCulture);
         public static string Ui_Keystrokes_Editor_AllKeys => ResourceManager.GetString("Ui.Keystrokes.Editor.AllKeys", resourceCulture);
         public static string Ui_Keystrokes_Editor_Key => ResourceManager.GetString("Ui.Keystrokes.Editor.Key", resourceCulture);
@@ -8753,6 +8763,28 @@ namespace Voidstrap.Resources {
         public static string Ui_Spotify_Queue => ResourceManager.GetString("Ui.Spotify.Queue", resourceCulture);
         public static string Ui_Spotify_Shuffle => ResourceManager.GetString("Ui.Spotify.Shuffle", resourceCulture);
         public static string Ui_Spotify_Repeat => ResourceManager.GetString("Ui.Spotify.Repeat", resourceCulture);
+        public static string Ui_Spotify_Title => ResourceManager.GetString("Ui.Spotify.Title", resourceCulture);
+        public static string Ui_Spotify_EngineHeading => ResourceManager.GetString("Ui.Spotify.EngineHeading", resourceCulture);
+        public static string Ui_Spotify_EngineStartupHeader => ResourceManager.GetString("Ui.Spotify.EngineStartupHeader", resourceCulture);
+        public static string Ui_Spotify_EngineStartupDescription => ResourceManager.GetString("Ui.Spotify.EngineStartupDescription", resourceCulture);
+        public static string Ui_Spotify_EngineStartManual => ResourceManager.GetString("Ui.Spotify.EngineStartManual", resourceCulture);
+        public static string Ui_Spotify_EngineStartTab => ResourceManager.GetString("Ui.Spotify.EngineStartTab", resourceCulture);
+        public static string Ui_Spotify_EngineStartPlayer => ResourceManager.GetString("Ui.Spotify.EngineStartPlayer", resourceCulture);
+        public static string Ui_Spotify_EngineStartApp => ResourceManager.GetString("Ui.Spotify.EngineStartApp", resourceCulture);
+        public static string Ui_Spotify_EngineControlsDescription => ResourceManager.GetString("Ui.Spotify.EngineControlsDescription", resourceCulture);
+        public static string Ui_Spotify_EngineStop => ResourceManager.GetString("Ui.Spotify.EngineStop", resourceCulture);
+        public static string Ui_Spotify_EngineStatusLabel => ResourceManager.GetString("Ui.Spotify.EngineStatusLabel", resourceCulture);
+        public static string Ui_Spotify_EngineStatusStarting => ResourceManager.GetString("Ui.Spotify.EngineStatusStarting", resourceCulture);
+        public static string Ui_Spotify_EngineStatusRunning => ResourceManager.GetString("Ui.Spotify.EngineStatusRunning", resourceCulture);
+        public static string Ui_Spotify_EngineStatusOff => ResourceManager.GetString("Ui.Spotify.EngineStatusOff", resourceCulture);
+        public static string Ui_Spotify_EngineOffTitle => ResourceManager.GetString("Ui.Spotify.EngineOffTitle", resourceCulture);
+        public static string Ui_Spotify_EngineOffDescription => ResourceManager.GetString("Ui.Spotify.EngineOffDescription", resourceCulture);
+        public static string Ui_Spotify_EngineStartingTitle => ResourceManager.GetString("Ui.Spotify.EngineStartingTitle", resourceCulture);
+        public static string Ui_Spotify_EngineStartingDescription => ResourceManager.GetString("Ui.Spotify.EngineStartingDescription", resourceCulture);
+        public static string Ui_Spotify_EngineFailedTitle => ResourceManager.GetString("Ui.Spotify.EngineFailedTitle", resourceCulture);
+        public static string Ui_Spotify_EngineFailedDescription => ResourceManager.GetString("Ui.Spotify.EngineFailedDescription", resourceCulture);
+        public static string Ui_Spotify_EngineRetryAction => ResourceManager.GetString("Ui.Spotify.EngineRetryAction", resourceCulture);
+        public static string Ui_Spotify_EngineStartAction => ResourceManager.GetString("Ui.Spotify.EngineStartAction", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Title => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Title", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Description => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Description", resourceCulture);
         public static string Menu_Mods_Managed_ImportZip => ResourceManager.GetString("Menu.Mods.Managed.ImportZip", resourceCulture);
@@ -9118,5 +9150,35 @@ namespace Voidstrap.Resources {
         public static string Ui_GameOfTheMonth_Unavailable => ResourceManager.GetString("Ui.GameOfTheMonth.Unavailable", resourceCulture);
         public static string Ui_GameOfTheMonth_Won => ResourceManager.GetString("Ui.GameOfTheMonth.Won", resourceCulture);
         public static string Ui_GameOfTheMonth_Browser => ResourceManager.GetString("Ui.GameOfTheMonth.Browser", resourceCulture);
+
+        public static string Ui_Clipper_AudioDesktop => ResourceManager.GetString("Ui.Clipper.AudioDesktop", resourceCulture);
+
+        public static string Ui_Clipper_AudioGame => ResourceManager.GetString("Ui.Clipper.AudioGame", resourceCulture);
+
+        public static string Ui_Clipper_ToggleRecordingShortcut => ResourceManager.GetString("Ui.Clipper.ToggleRecordingShortcut", resourceCulture);
+
+        public static string Ui_Clipper_AudioMono => ResourceManager.GetString("Ui.Clipper.AudioMono", resourceCulture);
+
+        public static string Ui_Clipper_AudioStereo => ResourceManager.GetString("Ui.Clipper.AudioStereo", resourceCulture);
+
+        public static string Ui_Clipper_DisablePrompt => ResourceManager.GetString("Ui.Clipper.DisablePrompt", resourceCulture);
+
+        public static string Ui_Clipper_Encoder => ResourceManager.GetString("Ui.Clipper.Encoder", resourceCulture);
+
+        public static string Ui_Clipper_EncoderHint => ResourceManager.GetString("Ui.Clipper.EncoderHint", resourceCulture);
+
+        public static string Ui_Clipper_EncoderHardware => ResourceManager.GetString("Ui.Clipper.EncoderHardware", resourceCulture);
+
+        public static string Ui_Clipper_EncoderSoftware => ResourceManager.GetString("Ui.Clipper.EncoderSoftware", resourceCulture);
+
+        public static string Ui_Clipper_OutputVolume => ResourceManager.GetString("Ui.Clipper.OutputVolume", resourceCulture);
+
+        public static string Ui_Clipper_MicrophoneVolume => ResourceManager.GetString("Ui.Clipper.MicrophoneVolume", resourceCulture);
+
+        public static string Ui_Clipper_Mute => ResourceManager.GetString("Ui.Clipper.Mute", resourceCulture);
+
+        public static string Ui_Clipper_FileType => ResourceManager.GetString("Ui.Clipper.FileType", resourceCulture);
+
+        public static string Ui_Clipper_AudioFormat => ResourceManager.GetString("Ui.Clipper.AudioFormat", resourceCulture);
 }
 }

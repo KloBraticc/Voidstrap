@@ -13,7 +13,8 @@
 	</ItemGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="..\Voidstrap.App\Models\Persistable\AppSettings.cs" LogicalName="Catalog/AppSettings.cs" Visible="false" />
-		<EmbeddedResource Include="..\Voidstrap.App\UI\Elements\Settings\SearchCatalog.cs" LogicalName="Catalog/SearchCatalog.cs" Visible="false" />
+		<EmbeddedResource Include="Search\SearchWords.json" LogicalName="Search/SearchWords.json" />
 		<EmbeddedResource Include="..\Voidstrap.App\UI\Elements\Settings\Pages\*.xaml" LogicalName="Catalog/Pages/%(Filename)%(Extension)" Visible="false" />
+		<EmbeddedResource Include="..\Voidstrap.App\UI\Elements\Controls\*.xaml" LogicalName="Catalog/Pages/%(Filename)%(Extension)" Visible="false" />
 	</ItemGroup>
 </Project>

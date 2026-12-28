@@ -23,9 +23,15 @@ use windows::Win32::Media::MediaFoundation::{MFShutdown, MFStartup, MFSTARTUP_LI
 use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_MULTITHREADED};
 use windows::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_HIGHEST};
 use windows::Win32::UI::HiDpi::{SetThreadDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2};
+use windows::Win32::Foundation::HWND;
+use windows::Win32::UI::WindowsAndMessaging::GetWindowThreadProcessId;
 
 const SILENT: Duration = Duration::from_secs(3);
 const TICKS: i64 = 100;
+
+pub fn set_audio_endpoints(output: Option<String>, microphone: Option<String>) {
+    audio::set_endpoints(output, microphone);
+}
 
 pub struct Media(bool);
 
@@ -62,28 +68,54 @@ pub fn capture(hub: &Arc<Hub>, config: &Config) -> Result<()> {
     let _media = Media::start()?;
     prioritize();
     let (game, microphone) = (config.sound != 0, config.microphone != 0);
-    let sound = (game || microphone).then(|| {
+    let (rate, channels, bitrate) = config.audio();
+    let format = audio::Format { rate, channels, bitrate };
+    let only_game = config.audio_source == 1;
+    let levels = audio::Levels { output: config.output_gain(), microphone: config.microphone_gain() };
+    let sound = if game || microphone {
         let hub = hub.clone();
-        thread::Builder::new().name("voidclip-sound".into()).spawn(move || {
-            let _media = Media::start()?;
-            prioritize();
-            audio::run(&hub, 1, game, microphone)
-        })
-    });
+        Some(thread::Builder::new().name("voidclip-sound".into()).spawn(move || {
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                let _media = Media::start()?;
+                prioritize();
+                audio::run(&hub, 1, game, microphone, format, only_game, levels)
+            }))
+            .unwrap_or_else(|_| Err(Error::new(Code::Internal, "the audio capture stopped unexpectedly")));
+            if let Err(error) = &result {
+                crate::note(error);
+            }
+            result
+        })?)
+    } else {
+        None
+    };
     let mut choice = 0;
     let result = hub.supervise(|worked| session(hub, config, &mut choice, worked));
     hub.close();
-    if let Some(Ok(sound)) = sound {
+    if let Some(sound) = sound {
         let _ = sound.join();
     }
     result
+}
+
+fn game_process(window: i64) -> Option<u32> {
+    if window == 0 {
+        return None;
+    }
+    let mut process = 0;
+    unsafe {
+        GetWindowThreadProcessId(HWND(window as *mut _), Some(&mut process));
+    }
+    (process != 0).then_some(process)
 }
 
 fn session(hub: &Hub, config: &Config, choice: &mut usize, worked: &mut bool) -> Result<()> {
     let mut screen = Screen::open(hub.target().window)?;
     let mut encoder = open(&screen, config, *choice)?;
     let Format { size, fps, software, .. } = encoder.format;
-    let tracks = |video| [video].into_iter().chain((config.sound != 0 || config.microphone != 0).then(audio::track)).collect();
+    let (rate, channels, bitrate) = config.audio();
+    let format = audio::Format { rate, channels, bitrate };
+    let tracks = |video| [video].into_iter().chain((config.sound != 0 || config.microphone != 0).then(|| audio::track(format))).collect();
     let interval = 1_000_000 / fps as i64;
     let (limit, _) = limits(config.height, config.fps, software);
     let mut heard = Instant::now();
@@ -128,7 +160,15 @@ fn session(hub: &Hub, config: &Config, choice: &mut usize, worked: &mut bool) ->
 
 fn open(screen: &Screen, config: &Config, choice: usize) -> Result<Encoder> {
     let mut failure = Error::new(Code::NoEncoder, "no video encoder is installed");
-    for Candidate { activate, hevc, software } in encoder::candidates(&screen.gpu, config.hevc != 0).into_iter().skip(choice) {
+    for Candidate { activate, hevc, software } in encoder::candidates(&screen.gpu, config.hevc != 0)
+        .into_iter()
+        .filter(|candidate| match config.encoder_preference {
+            1 => !candidate.software && candidate.hevc == (config.hevc != 0),
+            2 => candidate.software,
+            _ => true,
+        })
+        .skip(choice)
+    {
         let (limit, fps) = limits(config.height, config.fps, software);
         match Encoder::start(activate, &screen.gpu, Format { size: fit(screen.size, limit), fps, quality: config.quality.min(3) as usize, hevc, software }) {
             Ok(encoder) => return Ok(encoder),

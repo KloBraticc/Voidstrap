@@ -43,6 +43,8 @@ public static class LinuxSharedGpuDevice
 
 	private static int _shortageQueued;
 
+	private static int _refusalLogged;
+
 	private static int _shortageRetries;
 
 	private static long _lastShortageRetry;
@@ -815,7 +817,10 @@ public static class LinuxSharedGpuDevice
 			"WebGPU device lost (" + reason + "): " + (string.IsNullOrWhiteSpace(message) ? "no details" : message)
 		);
 		if (Voidstrap.Utility.Platform.UsesLinuxHost)
+		{
+			LinuxFrameStall.ExpectFrame();
 			App.Logger?.WriteLine("LinuxSharedGpuDevice", "Windows before the loss: " + LinuxGpuMessages.DescribeRecentWindows());
+		}
 		DispatchRecoveryForLostHosts();
 	}
 
@@ -836,6 +841,11 @@ public static class LinuxSharedGpuDevice
 					|| message?.Contains("Not enough memory left", StringComparison.OrdinalIgnoreCase) == true)
 			)
 				RedrawAfterShortage();
+			else if (
+				message?.Contains("SurfaceConfigure", StringComparison.OrdinalIgnoreCase) == true
+				&& Interlocked.Exchange(ref _refusalLogged, 1) == 0
+			)
+				App.Logger?.WriteLine("LinuxSharedGpuDevice", "The graphics driver refused a window: " + message.ReplaceLineEndings(" "));
 			return;
 		}
 
@@ -1439,7 +1449,7 @@ public static class LinuxSharedGpuDevice
 	private static bool HasDevice() => (_shareDevice && FindOwner() is not null) || OpenDevice();
 
 	// Opening a device takes a moment, so all windows together only get a few quick attempts in a row.
-	private static bool KeepsLosingDevices()
+	internal static bool KeepsLosingDevices()
 	{
 		if (_lastOpen != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(_lastOpen) > SettledAfter)
 			_reopens = 0;

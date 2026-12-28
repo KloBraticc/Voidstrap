@@ -111,7 +111,7 @@ pub fn write(
     if tables.is_empty() {
         return Err(Error::new(Code::Empty, "nothing to save"));
     }
-    let brand = file_type();
+    let brand = file_type(path.extension().and_then(|value| value.to_str()));
     let mut base = 0;
     let header = loop {
         let header = movie(&tables, &window, base, false);
@@ -164,16 +164,34 @@ fn interleave(tables: &mut [Table]) -> (Vec<(usize, Range<usize>)>, u64) {
     (order, offset)
 }
 
-fn file_type() -> Vec<u8> {
+fn file_type(extension: Option<&str>) -> Vec<u8> {
     let mut b = Boxes::default();
     b.open(b"ftyp", |b| {
-        b.bytes(b"isom");
+        let (major, brands): (&[u8; 4], Vec<&[u8; 4]>) = match extension.map(str::to_ascii_lowercase).as_deref() {
+            Some("mov") => (b"qt  ", vec![b"qt  ", b"isom", b"iso2", b"mp41"]),
+            Some("m4v") => (b"M4V ", vec![b"M4V ", b"mp42", b"isom"]),
+            _ => (b"isom", vec![b"isom", b"iso2", b"iso5", b"iso6", b"mp41"]),
+        };
+        b.bytes(major);
         b.u32(0x200);
-        for brand in [b"isom", b"iso2", b"iso5", b"iso6", b"mp41"] {
+        for brand in brands {
             b.bytes(brand);
         }
     });
     b.0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::file_type;
+
+    #[test]
+    fn file_type_follows_selected_container() {
+        assert_eq!(&file_type(None)[8..12], b"isom");
+        assert_eq!(&file_type(Some("mp4"))[8..12], b"isom");
+        assert_eq!(&file_type(Some("MOV"))[8..12], b"qt  ");
+        assert_eq!(&file_type(Some("m4v"))[8..12], b"M4V ");
+    }
 }
 
 fn data_header(size: u64) -> [u8; DATA_HEADER] {

@@ -92,7 +92,7 @@ final class ModsFilesTab {
         });
         TextInputEditText search = v.findViewById(R.id.search);
         search.addTextChangedListener(new LibraryFragment.Watcher(() -> {
-            query = search.getText() == null ? "" : search.getText().toString().trim().toLowerCase(Locale.ROOT);
+            query = search.getText() == null ? "" : search.getText().toString().trim();
             reload();
         }));
     }
@@ -142,7 +142,8 @@ final class ModsFilesTab {
             dir = root;
         }
         List<File> files = new ArrayList<>();
-        for (File f : Mods.list(dir)) if (query.isEmpty() || f.getName().toLowerCase(Locale.ROOT).contains(query)) files.add(f);
+        SearchText wanted = new SearchText(query);
+        for (File f : Mods.list(dir)) if (wanted.isIn(f.getName())) files.add(f);
         adapter.submitList(files);
         String top = rootName == null ? c.getString(R.string.mods_root) : c.getString(R.string.mods_tab_library) + " / " + rootName;
         String rel = root.toURI().relativize(dir.toURI()).getPath();

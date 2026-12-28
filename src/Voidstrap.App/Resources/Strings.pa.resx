@@ -5679,6 +5679,9 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Main.PaletteOneResult" xml:space="preserve">
     <value>1 ਨਤੀਜਾ</value>
   </data>
+  <data name="Ui.Main.PaletteDidYouMean" xml:space="preserve">
+    <value>ਕੀ ਤੁਹਾਡਾ ਮਤਲਬ {0} ਸੀ?</value>
+  </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
     <value>{0} ਨਤੀਜੇ</value>
   </data>
@@ -7987,6 +7990,72 @@ Voidstrap ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਸਥਾਪਿਤ ਕਰਨ ਤ
   </data>
   <data name="Ui.Spotify.Repeat" xml:space="preserve">
     <value>ਦੁਹਰਾਓ</value>
+  </data>
+  <data name="Ui.Spotify.Title" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Ui.Spotify.EngineHeading" xml:space="preserve">
+    <value>Spotify ਇੰਜਣ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupHeader" xml:space="preserve">
+    <value>Spotify ਇੰਜਣ ਕਦੋਂ ਸ਼ੁਰੂ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ?</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartupDescription" xml:space="preserve">
+    <value>ਚੁਣੋ ਕਿ Voidstrap ਇਨਬੈੱਡ ਪਲੇਅਰ ਕਦੋਂ ਸ਼ੁਰੂ ਕਰੇ। ਸ਼ੁਰੂ ਬਟਨ ਇਸਨੂੰ ਹਮੇਸ਼ਾ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartManual" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਜਦੋਂ ਮੈਂ ਸ਼ੁਰੂ ਦਬਾਵਾਂ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartTab" xml:space="preserve">
+    <value>ਜਦੋਂ ਮੈਂ Spotify ਟੈਬ ਖੋਲ੍ਹਾਂ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartPlayer" xml:space="preserve">
+    <value>ਜਦੋਂ ਮੈਂ ਸੰਗੀਤ ਪਲੇਅਰ ਖੋਲ੍ਹਾਂ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartApp" xml:space="preserve">
+    <value>ਜਦੋਂ Voidstrap ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ</value>
+  </data>
+  <data name="Ui.Spotify.EngineControlsDescription" xml:space="preserve">
+    <value>ਰੋਕਣ ਨਾਲ ਇਨਬੈੱਡ ਪਲੇਅਰ ਬੰਦ ਹੁੰਦਾ ਹੈ ਅਤੇ ਇਹ ਜੋ ਵੀ Spotify ਸੰਗੀਤ ਚਲਾ ਰਿਹਾ ਹੈ ਉਹ ਰੁਕ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineStop" xml:space="preserve">
+    <value>Spotify ਰੋਕੋ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusLabel" xml:space="preserve">
+    <value>ਸਥਿਤੀ: {0}</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusStarting" xml:space="preserve">
+    <value>ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusRunning" xml:space="preserve">
+    <value>ਚੱਲ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStatusOff" xml:space="preserve">
+    <value>ਬੰਦ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffTitle" xml:space="preserve">
+    <value>Spotify ਬੰਦ ਹੈ</value>
+  </data>
+  <data name="Ui.Spotify.EngineOffDescription" xml:space="preserve">
+    <value>ਸੰਗੀਤ ਵੇਖਣ ਅਤੇ ਚਲਾਉਣ ਲਈ ਇੰਜਣ ਸ਼ੁਰੂ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingTitle" xml:space="preserve">
+    <value>Spotify ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartingDescription" xml:space="preserve">
+    <value>ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਜੁੜ ਰਿਹਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedTitle" xml:space="preserve">
+    <value>Spotify ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ</value>
+  </data>
+  <data name="Ui.Spotify.EngineFailedDescription" xml:space="preserve">
+    <value>ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Spotify.EngineRetryAction" xml:space="preserve">
+    <value>ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Spotify.EngineStartAction" xml:space="preserve">
+    <value>Spotify ਸ਼ੁਰੂ ਕਰੋ</value>
   </data>
   <data name="Ui.VoidEdit.AlphaNotice" xml:space="preserve">
     <value>Void Edit, Voidstrap ਲਈ ਇੱਕ ਅਲਫ਼ਾ ਐਕਸਟੈਂਸ਼ਨ ਹੈ ਅਤੇ ਇਸ ਉੱਤੇ ਅਜੇ ਵੀ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ।</value>
@@ -10900,6 +10969,18 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Keystrokes.BorderColor" xml:space="preserve">
     <value>ਕਿਨਾਰੇ ਦਾ ਰੰਗ</value>
   </data>
+  <data name="Ui.Keystrokes.Rgb" xml:space="preserve">
+    <value>RGB ਰੰਗ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbDescription" xml:space="preserve">
+    <value>ਕੁੰਜੀਆਂ ਦਾ ਰੰਗ ਸਤਰੰਗੀ ਪੀਂਘ ਦੇ ਰੰਗਾਂ ਵਿੱਚ ਲਗਾਤਾਰ ਬਦਲਦਾ ਰਹਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbCycle" xml:space="preserve">
+    <value>ਰੰਗ ਚੱਕਰ</value>
+  </data>
+  <data name="Ui.Keystrokes.RgbWave" xml:space="preserve">
+    <value>ਸਤਰੰਗੀ ਲਹਿਰ</value>
+  </data>
   <data name="Ui.Keystrokes.VisibleKeys" xml:space="preserve">
     <value>ਦਿਖਾਉਣ ਵਾਲੀਆਂ ਕੁੰਜੀਆਂ</value>
   </data>
@@ -11031,5 +11112,281 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ। ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਲਈ ਉਹਨਾਂ ਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ਪੂਰਾ ਡੈਸਕਟਾਪ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਗੇਮ ਦੀ ਆਵਾਜ਼</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਜਾਂ ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>ਮੋਨੋ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ਸਟੀਰੀਓ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ਕਲਿੱਪਰ ਬੰਦ ਕਰਨ ਨਾਲ ਉਹ ਰੀਪਲੇ ਹਟ ਜਾਵੇਗਾ ਜੋ ਅਜੇ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ਐਨਕੋਡਰ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ ਇਸ ਕੰਪਿਊਟਰ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਐਨਕੋਡਰ ਚੁਣਦਾ ਹੈ ਅਤੇ HEVC ਉਪਲਬਧ ਨਾ ਹੋਣ 'ਤੇ H.264 ਵਰਤਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਹਾਰਡਵੇਅਰ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਸਾਫਟਵੇਅਰ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ਗੇਮ ਦੀ ਆਵਾਜ਼ ਦਾ ਪੱਧਰ</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਆਵਾਜ਼ ਦਾ ਪੱਧਰ</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ਮਿਊਟ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ਫ਼ਾਈਲ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ਆਡੀਓ ਫਾਰਮੈਟ</value>
+  </data>
+  <data name="Ui.MusicIsland.Style" xml:space="preserve">
+    <value>ਸ਼ੈਲੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleCapsule" xml:space="preserve">
+    <value>ਕੈਪਸੂਲ</value>
+  </data>
+  <data name="Ui.MusicIsland.StyleNotch" xml:space="preserve">
+    <value>ਨੌਚ</value>
+  </data>
+  <data name="Ui.MusicIsland.Horizontal" xml:space="preserve">
+    <value>ਖਿਤਿਜੀ ਸਥਿਤੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.Vertical" xml:space="preserve">
+    <value>ਖੜ੍ਹਵੀਂ ਸਥਿਤੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.EdgeSpacing" xml:space="preserve">
+    <value>ਕਿਨਾਰੇ ਤੋਂ ਦੂਰੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.PercentFormat" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonSide" xml:space="preserve">
+    <value>ਸੰਗੀਤ ਖੋਲ੍ਹੋ ਬਟਨ ਦਾ ਪਾਸਾ</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonRight" xml:space="preserve">
+    <value>ਸੱਜੇ</value>
+  </data>
+  <data name="Ui.MusicIsland.ButtonLeft" xml:space="preserve">
+    <value>ਖੱਬੇ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShortcutsFeedback" xml:space="preserve">
+    <value>ਸ਼ਾਰਟਕੱਟ ਅਤੇ ਫੀਡਬੈਕ</value>
+  </data>
+  <data name="Ui.MusicIsland.QuickToggle" xml:space="preserve">
+    <value>ਮਿਊਜ਼ਿਕ ਆਈਲੈਂਡ ਤੇਜ਼ ਟੌਗਲ</value>
+  </data>
+  <data name="Ui.MusicIsland.Appearance" xml:space="preserve">
+    <value>ਦਿੱਖ</value>
+  </data>
+  <data name="Ui.MusicIsland.Border" xml:space="preserve">
+    <value>ਬਾਰਡਰ</value>
+  </data>
+  <data name="Ui.MusicIsland.Shadow" xml:space="preserve">
+    <value>ਪਰਛਾਵਾਂ</value>
+  </data>
+  <data name="Ui.MusicIsland.Scale" xml:space="preserve">
+    <value>ਸਕੇਲ</value>
+  </data>
+  <data name="Ui.MusicIsland.Width" xml:space="preserve">
+    <value>ਚੌੜਾਈ</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerStyle" xml:space="preserve">
+    <value>ਕੋਨਿਆਂ ਦੀ ਸ਼ੈਲੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerPill" xml:space="preserve">
+    <value>ਪਿਲ</value>
+  </data>
+  <data name="Ui.MusicIsland.CornerRounded" xml:space="preserve">
+    <value>ਗੋਲ</value>
+  </data>
+  <data name="Ui.MusicIsland.Opacity" xml:space="preserve">
+    <value>ਸਤ੍ਹਾ ਦਾ ਧੁੰਦਲਾਪਨ</value>
+  </data>
+  <data name="Ui.MusicIsland.PositionGroup" xml:space="preserve">
+    <value>ਸਥਿਤੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.HorizontalOffset" xml:space="preserve">
+    <value>ਖਿਤਿਜੀ ਆਫਸੈੱਟ</value>
+  </data>
+  <data name="Ui.MusicIsland.VerticalOffset" xml:space="preserve">
+    <value>ਖੜ੍ਹਵਾਂ ਆਫਸੈੱਟ</value>
+  </data>
+  <data name="Ui.MusicIsland.ResetPosition" xml:space="preserve">
+    <value>ਸਥਿਤੀ ਰੀਸੈੱਟ ਕਰੋ</value>
+  </data>
+  <data name="Ui.MusicIsland.Content" xml:space="preserve">
+    <value>ਸਮੱਗਰੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtwork" xml:space="preserve">
+    <value>ਕਵਰ ਤਸਵੀਰ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowArtist" xml:space="preserve">
+    <value>ਕਲਾਕਾਰ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMeter" xml:space="preserve">
+    <value>ਵੇਵਫਾਰਮ</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeDisplay" xml:space="preserve">
+    <value>ਸਮਾਂ ਡਿਸਪਲੇ</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeOff" xml:space="preserve">
+    <value>ਬੰਦ</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeElapsed" xml:space="preserve">
+    <value>ਬੀਤਿਆ</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeRemaining" xml:space="preserve">
+    <value>ਬਾਕੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.TimeBoth" xml:space="preserve">
+    <value>ਬੀਤਿਆ ਅਤੇ ਬਾਕੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowProgress" xml:space="preserve">
+    <value>ਪ੍ਰਗਤੀ ਪੱਟੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowSeekButtons" xml:space="preserve">
+    <value>ਅੱਗੇ ਪਿੱਛੇ ਕਰਨ ਵਾਲੇ ਬਟਨ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowVolume" xml:space="preserve">
+    <value>ਵਾਲੀਅਮ ਕੰਟਰੋਲ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowMusicButton" xml:space="preserve">
+    <value>ਸੰਗੀਤ ਖੋਲ੍ਹੋ ਬਟਨ</value>
+  </data>
+  <data name="Ui.MusicIsland.Behaviour" xml:space="preserve">
+    <value>ਵਿਹਾਰ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowWhenPaused" xml:space="preserve">
+    <value>ਰੁਕੇ ਹੋਣ 'ਤੇ ਦਿਖਾਓ</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpand" xml:space="preserve">
+    <value>ਹੋਵਰ 'ਤੇ ਵੱਡਾ ਕਰੋ</value>
+  </data>
+  <data name="Ui.MusicIsland.HoverExpandDescription" xml:space="preserve">
+    <value>ਹੋਵਰ ਕਰਨ ਵੇਲੇ ਆਈਲੈਂਡ ਨੂੰ ਥੋੜ੍ਹਾ ਵੱਡਾ ਕਰਦਾ ਹੈ। ਪਲੇਬੈਕ ਕੰਟਰੋਲ ਖੋਲ੍ਹਣ ਲਈ ਆਈਲੈਂਡ 'ਤੇ ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.MusicIsland.CollapseDelay" xml:space="preserve">
+    <value>ਸਮੇਟਣ ਵਿੱਚ ਦੇਰੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowPin" xml:space="preserve">
+    <value>ਪਿੰਨ ਬਟਨ</value>
+  </data>
+  <data name="Ui.MusicIsland.ReturnOnTrackChange" xml:space="preserve">
+    <value>ਟਰੈਕ ਬਦਲਣ 'ਤੇ ਛੋਟੇ ਰੂਪ ਵਿੱਚ ਵਾਪਸ ਜਾਓ</value>
+  </data>
+  <data name="Ui.MusicIsland.Commands" xml:space="preserve">
+    <value>ਕਮਾਂਡਾਂ</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekStep" xml:space="preserve">
+    <value>ਅੱਗੇ ਪਿੱਛੇ ਕਰਨ ਦਾ ਕਦਮ</value>
+  </data>
+  <data name="Ui.MusicIsland.VolumeStep" xml:space="preserve">
+    <value>ਵਾਲੀਅਮ ਦਾ ਕਦਮ</value>
+  </data>
+  <data name="Ui.MusicIsland.Feedback" xml:space="preserve">
+    <value>ਕਮਾਂਡ ਫੀਡਬੈਕ</value>
+  </data>
+  <data name="Ui.MusicIsland.ShowFeedback" xml:space="preserve">
+    <value>ਕਮਾਂਡ ਫੀਡਬੈਕ ਦਿਖਾਓ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackDuration" xml:space="preserve">
+    <value>ਫੀਡਬੈਕ ਦੀ ਮਿਆਦ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolumeToggle" xml:space="preserve">
+    <value>ਵਾਲੀਅਮ ਅਤੇ ਮਿਊਟ ਫੀਡਬੈਕ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackTransport" xml:space="preserve">
+    <value>ਪਲੇਬੈਕ ਫੀਡਬੈਕ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeek" xml:space="preserve">
+    <value>ਅੱਗੇ ਪਿੱਛੇ ਕਰਨ ਦਾ ਫੀਡਬੈਕ</value>
+  </data>
+  <data name="Ui.MusicIsland.OpenMusic" xml:space="preserve">
+    <value>ਸੰਗੀਤ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="Ui.MusicIsland.Pin" xml:space="preserve">
+    <value>ਪਿੰਨ ਕਰੋ</value>
+  </data>
+  <data name="Ui.MusicIsland.Unpin" xml:space="preserve">
+    <value>ਪਿੰਨ ਹਟਾਓ</value>
+  </data>
+  <data name="Ui.MusicIsland.Mute" xml:space="preserve">
+    <value>ਮਿਊਟ ਕਰੋ</value>
+  </data>
+  <data name="Ui.MusicIsland.Unmute" xml:space="preserve">
+    <value>ਅਨਮਿਊਟ ਕਰੋ</value>
+  </data>
+  <data name="Ui.MusicIsland.Volume" xml:space="preserve">
+    <value>ਵਾਲੀਅਮ</value>
+  </data>
+  <data name="Ui.MusicIsland.Progress" xml:space="preserve">
+    <value>ਪਲੇਬੈਕ ਪ੍ਰਗਤੀ</value>
+  </data>
+  <data name="Ui.MusicIsland.Play" xml:space="preserve">
+    <value>ਚਲਾਓ</value>
+  </data>
+  <data name="Ui.MusicIsland.Pause" xml:space="preserve">
+    <value>ਰੋਕੋ</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekBack" xml:space="preserve">
+    <value>ਪਿੱਛੇ ਜਾਓ</value>
+  </data>
+  <data name="Ui.MusicIsland.SeekForward" xml:space="preserve">
+    <value>ਅੱਗੇ ਜਾਓ</value>
+  </data>
+  <data name="Ui.MusicIsland.Muted" xml:space="preserve">
+    <value>ਮਿਊਟ ਹੈ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPlay" xml:space="preserve">
+    <value>ਚੱਲ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPause" xml:space="preserve">
+    <value>ਰੁਕਿਆ ਹੋਇਆ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPrevious" xml:space="preserve">
+    <value>ਪਿਛਲਾ ਟਰੈਕ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackPreviousPending" xml:space="preserve">
+    <value>ਪਿਛਲੇ ਟਰੈਕ 'ਤੇ ਜਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNext" xml:space="preserve">
+    <value>ਅਗਲਾ ਟਰੈਕ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackNextPending" xml:space="preserve">
+    <value>ਅਗਲੇ ਟਰੈਕ 'ਤੇ ਜਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekBack" xml:space="preserve">
+    <value>{0} ਸਕਿੰਟ ਪਿੱਛੇ ਗਿਆ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackSeekForward" xml:space="preserve">
+    <value>{0} ਸਕਿੰਟ ਅੱਗੇ ਗਿਆ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackUnavailable" xml:space="preserve">
+    <value>ਇਹ ਪਲੇਅਰ ਅਜਿਹਾ ਨਹੀਂ ਕਰ ਸਕਦਾ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackAtLimit" xml:space="preserve">
+    <value>ਵਾਲੀਅਮ ਆਪਣੀ ਸੀਮਾ 'ਤੇ ਹੈ</value>
+  </data>
+  <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
+    <value>ਵਾਲੀਅਮ {0}%</value>
   </data>
 </root>

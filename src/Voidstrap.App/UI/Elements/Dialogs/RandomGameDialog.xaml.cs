@@ -154,9 +154,9 @@ public partial class RandomGameDialog : WpfUiWindow
             outcome = await requestTask.ConfigureAwait(true);
             if (outcome.Status == RandomGameRollStatus.Ok)
             {
-                game = await HomePageViewModel.LookupPlaceAsync(outcome.PlaceId, token).ConfigureAwait(true);
-                if (game == null)
-                    game = new DiscoverGameEntry
+                game = await RobloxGameSearch.FindByPlaceAsync(outcome.PlaceId, token).ConfigureAwait(true) is { } found
+                    ? DiscoverGameEntry.From(found)
+                    : new DiscoverGameEntry
                     {
                         UniverseId = outcome.UniverseId,
                         PlaceId = outcome.PlaceId,

@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.Input;
+using Voidstrap.Core.Search;
 using Voidstrap.Integrations;
 
 namespace Voidstrap.UI.ViewModels.Settings
@@ -107,7 +108,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private AvatarScene? _scene;
 
-        private long _backgroundId;
+        private AvatarAsset? _background;
 
         private long _backgroundShown;
 
@@ -542,14 +543,15 @@ namespace Voidstrap.UI.ViewModels.Settings
                 _scales[key] = percent;
                 OnPropertyChanged(property);
             }
-            AvatarAsset? background = state.Assets.FirstOrDefault(a => a.TypeName == RobloxAvatar.BackgroundType);
-            if (!_backgroundChosen)
-                _backgroundId = background?.Id ?? 0;
+            if (_backgroundChosen)
+                state.Background = _background;
+            else
+                _background = state.Background;
             Dictionary<long, string?> known = new();
             foreach (AvatarItemRow row in Wearing)
                 known[row.Id] = row.ImageUrl;
             Wearing.Clear();
-            foreach (AvatarAsset asset in state.Assets)
+            foreach (AvatarAsset asset in state.Worn)
                 Wearing.Add(
                     new AvatarItemRow(asset.Id, asset.Name, asset.TypeName, false) { Worn = true, ImageUrl = known.GetValueOrDefault(asset.Id) }
                 );
@@ -572,7 +574,7 @@ namespace Voidstrap.UI.ViewModels.Settings
         {
             if (_state == null || _disposed)
                 return;
-            AvatarState predicted = new() { AvatarType = _state.AvatarType };
+            AvatarState predicted = new() { AvatarType = _state.AvatarType, Background = _state.Background };
             predicted.Assets.AddRange(_state.Assets);
             predicted.Emotes.AddRange(_state.Emotes);
             foreach ((string key, double value) in _state.Scales)
@@ -595,7 +597,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 if (_state != null || saved == null || string.IsNullOrEmpty(cookie))
                     return;
                 Task scene = RefreshSceneAsync(saved, cookie);
-                if (saved.Assets.FirstOrDefault(a => a.TypeName == RobloxAvatar.BackgroundType)?.Id is > 0 and long background)
+                if (saved.Background?.Id is long background)
                 {
                     ImageSource? picture = await RobloxAvatar.LoadBackgroundAsync(background, null, _cts.Token);
                     if (picture != null && _state == null && !_backgroundChosen)
@@ -660,14 +662,12 @@ namespace Voidstrap.UI.ViewModels.Settings
             CancellationToken token = _cts.Token;
             try
             {
-                Task<string?> background = _backgroundId > 0 ? RobloxAvatar.ThumbnailAsync("Asset", _backgroundId, token) : Task.FromResult<string?>(null);
+                long backgroundId = _background?.Id ?? 0;
                 Task<string?> image = RobloxAvatar.ThumbnailAsync("Avatar", _account.UserId, token);
-                string? backgroundUrl = await background;
-                string? imageUrl = await image;
+                string? backgroundUrl = backgroundId > 0 ? await RobloxAvatar.ThumbnailAsync("Asset", backgroundId, token) : null;
                 if (version != _previewVersion)
                     return;
                 BackgroundUrl = backgroundUrl;
-                long backgroundId = _backgroundId;
                 if (backgroundId != _backgroundShown || BackgroundImage == null)
                 {
                     ImageSource? picture = backgroundId > 0 ? await RobloxAvatar.LoadBackgroundAsync(backgroundId, backgroundUrl, token) : null;
@@ -676,7 +676,9 @@ namespace Voidstrap.UI.ViewModels.Settings
                     _backgroundShown = backgroundId;
                     BackgroundImage = picture;
                 }
-                AvatarImageUrl = imageUrl ?? AvatarImageUrl;
+                string? imageUrl = await image;
+                if (version == _previewVersion)
+                    AvatarImageUrl = imageUrl ?? AvatarImageUrl;
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
@@ -765,13 +767,12 @@ namespace Voidstrap.UI.ViewModels.Settings
         {
             HashSet<long> worn = _state == null ? new HashSet<long>() : _state.Assets.Select(a => a.Id).Concat(_state.Emotes.Select(e => e.Id)).ToHashSet();
             foreach (AvatarItemRow row in _all)
-                row.Worn = !row.IsOutfit && (worn.Contains(row.Id) || row.Id == _backgroundId && row.TypeName == RobloxAvatar.BackgroundType);
+                row.Worn = !row.IsOutfit && (worn.Contains(row.Id) || row.Id == _background?.Id);
         }
 
         private void ApplyFilter()
         {
-            string search = _searchText.Trim();
-            Items = new ObservableCollection<AvatarItemRow>(search.Length == 0 ? _all : _all.Where(row => row.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)));
+            Items = new ObservableCollection<AvatarItemRow>(SearchFilter.Apply(_all, _searchText, static row => [row.Name]));
             OnPropertyChanged(nameof(EmptyVisibility));
         }
 
@@ -811,12 +812,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
                 else if (row.TypeName == RobloxAvatar.BackgroundType)
                 {
-                    ok = await RobloxAvatar.SetBackgroundAsync(wasWorn ? 0 : row.Id, cookie, _cts.Token);
-                    if (ok)
-                    {
-                        _backgroundId = wasWorn ? 0 : row.Id;
-                        _backgroundChosen = true;
-                    }
+                    ok = await ChangeBackgroundAsync(wasWorn ? null : RobloxAvatar.CreateBackground(row.Id, row.Name), cookie);
                 }
                 else
                 {
@@ -857,6 +853,24 @@ namespace Voidstrap.UI.ViewModels.Settings
                 row.Busy = false;
                 _busy = false;
             }
+        }
+
+        private async Task<bool> ChangeBackgroundAsync(AvatarAsset? background, string cookie)
+        {
+            (AvatarAsset? before, bool chosen) = (_background, _backgroundChosen);
+            ShowBackground(background, true, cookie);
+            if (await RobloxAvatar.SetBackgroundAsync(background?.Id ?? 0, cookie, _cts.Token))
+                return true;
+            ShowBackground(before, chosen, cookie);
+            return false;
+        }
+
+        private void ShowBackground(AvatarAsset? background, bool chosen, string cookie)
+        {
+            _background = background;
+            _backgroundChosen = chosen;
+            MarkWorn();
+            _ = RefreshPreviewAsync(cookie);
         }
 
         public bool CanAdjust(AvatarItemRow row) => Adjustable.Any(a => a.Id == row.Id);

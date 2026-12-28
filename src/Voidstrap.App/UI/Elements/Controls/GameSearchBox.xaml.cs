@@ -113,6 +113,7 @@ public partial class GameSearchBox : UserControl
             return;
         }
         CancelSearch();
+        SuggestList.SelectedIndex = -1;
         _searchCts = new CancellationTokenSource();
         _ = SearchAsync(query, _searchCts.Token);
     }
@@ -188,7 +189,7 @@ public partial class GameSearchBox : UserControl
                 Highlight((SuggestList.SelectedIndex + 1) % count);
                 break;
             case Key.Up when count > 0:
-                Highlight((SuggestList.SelectedIndex - 1 + count) % count);
+                Highlight(SuggestList.SelectedIndex > 0 ? SuggestList.SelectedIndex - 1 : count - 1);
                 break;
             case Key.Enter when SuggestList.SelectedItem is GameSuggestion game:
                 Choose(game);

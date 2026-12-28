@@ -1,16 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
 using System.Reflection;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using Voidstrap.Enums;
-using Voidstrap.Resources;
 using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.Elements.Settings;
 using Wpf.Ui.Controls;
@@ -1159,27 +1151,6 @@ public static class PluginModPages
 
 internal static class PluginNavigation
 {
-    private static readonly string[] BuiltInPages =
-    [
-        "Home",
-        "Integrations",
-        "Deployment",
-        "Appearance",
-        "FastFlagSettings",
-        "FastFlagEditor",
-        "Mods",
-        "Global",
-        "Shortcuts",
-        "Extensions",
-        "Manager",
-        "Settings",
-        "VoidstrapMods",
-        "Library",
-        "PrivateServers",
-        "Accounts",
-        "ServerBrowser",
-    ];
-
     public static T InvokeUiBounded<T>(Func<T> action, T fallback, int timeoutMs = 200)
     {
         System.Windows.Threading.Dispatcher? dispatcher = Application.Current?.Dispatcher;
@@ -1221,8 +1192,8 @@ internal static class PluginNavigation
     public static string Pages()
     {
         JsonArray list = new();
-        foreach (string page in BuiltInPages)
-            list.Add(page);
+        foreach (AppPage page in AppPages.Available)
+            list.Add(page.Name);
         foreach (PluginSidebar.ModPageInfo modPage in PluginSidebar.GetModPages())
             list.Add("mod:" + modPage.Plugin + ":" + modPage.Id);
         foreach (PluginModPages.ModPageEntry modEntry in PluginModPages.GetEntries())

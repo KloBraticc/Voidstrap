@@ -17,11 +17,11 @@ internal sealed class KeystrokeKeyVisual
 
     public string CpsFormat { get; init; } = "{0} CPS";
 
-    public required Brush Foreground { get; init; }
+    public required Brush Foreground { get; set; }
 
     public required Brush PressedForeground { get; init; }
 
-    public required Brush CpsForeground { get; init; }
+    public required Brush CpsForeground { get; set; }
 
     public required Brush PressedCpsForeground { get; init; }
 

@@ -25,6 +25,7 @@ public partial class SessionDock
     private CancellationTokenSource? _deckRequest;
     private long _deckPlaceId;
     private double _deckScale = 1;
+    private double _commandDepth;
     private bool _launchingDeckGame;
     private bool _deckOpening;
     private bool _deckShown;
@@ -67,6 +68,8 @@ public partial class SessionDock
         OverlayDockSide.Right => new Vector(1, 0),
         _ => new Vector(0, _appliedTopEdge ? -1 : 1)
     };
+
+    internal static double PanelReserve => ActiveInstance is { _commandDepth: > 0 } dock ? dock._commandDepth + PopoutGap : 104;
 
     private static int DockDepth(RobloxWindowRect bounds) => CurrentSide == OverlayDockSide.None ? bounds.Height : bounds.Width;
 
@@ -135,14 +138,13 @@ public partial class SessionDock
         double deckScale = scale * AppSettings.ClampSessionDockGameCardSize(App.Settings.Prop.SessionDockGameCardSize) / 100;
         bool resizeCards = orientationChanged || _deckScale != deckScale;
         _deckScale = deckScale;
-        SetPillScale(scale);
+        _commandDepth = DockHeight * scale + inset;
         Pill.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         double sideMargin = Math.Min(12, along * 0.08);
         double usable = Math.Max(1, along - sideMargin * 2);
-        double measured = PillLength(sideways);
+        double measured = PillLength(sideways) / PillScale * scale;
         double commandLength = Math.Max(1, Math.Min(measured, Math.Min(usable, MaxDockWidth * scale)));
-        if (measured > commandLength)
-            SetPillScale(scale * commandLength / measured);
+        SetPillScale(measured > commandLength ? scale * commandLength / measured : scale);
         double lead = sideMargin + (usable - commandLength) * (layout.SafeDockHorizontal / 100);
         DockCommands.Height = sideways ? commandLength : double.NaN;
         DockCommands.Width = sideways ? double.NaN : commandLength;

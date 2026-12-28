@@ -1,22 +1,11 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Text;
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Navigation;
-using Wpf.Ui.Controls;
+using Voidstrap.Core.Search;
 using Process = System.Diagnostics.Process;
 using ProcessStartInfo = System.Diagnostics.ProcessStartInfo;
 
@@ -248,26 +237,8 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            var query = (sender as System.Windows.Controls.TextBox)?.Text?.Trim() ?? string.Empty;
-
-            if (string.IsNullOrWhiteSpace(query))
-            {
-                _releasesView.Filter = null;
-            }
-            else
-            {
-                _releasesView.Filter = obj =>
-                {
-                    if (obj is not GithubRelease r)
-                        return false;
-
-                    bool Matches(string? s) => !string.IsNullOrEmpty(s) && s.Contains(query, StringComparison.OrdinalIgnoreCase);
-
-                    return Matches(r.Name) || Matches(r.TagName) || Matches(r.Body);
-                };
-            }
-
-            _releasesView.Refresh();
+            SearchQuery query = new((sender as System.Windows.Controls.TextBox)?.Text);
+            _releasesView.Filter = query.IsEmpty ? null : item => item is GithubRelease release && SearchFilter.IsMatch(query, release.Name, release.TagName, release.Body);
         }
 
         private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)

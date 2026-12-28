@@ -3,8 +3,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Text.RegularExpressions;
 using System.Windows.Threading;
+using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.Elements.Settings;
 using Voidstrap.UI.ViewModels.Pages;
@@ -15,8 +15,6 @@ namespace Voidstrap.UI.Elements.Controls
     {
         private const int MaxGames = 150;
 
-        private const int SearchPages = 4;
-
         private const double TileGap = 14;
 
         private const double ScrollBarSpace = 14;
@@ -25,7 +23,6 @@ namespace Voidstrap.UI.Elements.Controls
 
         private readonly ObservableCollection<DiscoverGameEntry> _games = new();
         private readonly DispatcherTimer _debounce = new() { Interval = TimeSpan.FromMilliseconds(500) };
-        private readonly string _session = Guid.NewGuid().ToString();
         private CancellationTokenSource? _cts;
         private static readonly TimeSpan RecommendedLifetime = TimeSpan.FromMinutes(10);
         private static readonly string PrefetchSession = Guid.NewGuid().ToString();
@@ -46,14 +43,14 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void OnControlLoaded(object sender, RoutedEventArgs e)
         {
-            Integrations.FavoriteGames.Changed -= OnFavoriteGameChanged;
-            Integrations.FavoriteGames.Changed += OnFavoriteGameChanged;
-            HashSet<long> favorites = Integrations.FavoriteGames.Snapshot();
+            FavoriteGames.Changed -= OnFavoriteGameChanged;
+            FavoriteGames.Changed += OnFavoriteGameChanged;
+            HashSet<long> favorites = FavoriteGames.Snapshot();
             foreach (DiscoverGameEntry game in _games)
                 game.IsFavorite = favorites.Contains(game.PlaceId);
         }
 
-        private void OnControlUnloaded(object sender, RoutedEventArgs e) => Integrations.FavoriteGames.Changed -= OnFavoriteGameChanged;
+        private void OnControlUnloaded(object sender, RoutedEventArgs e) => FavoriteGames.Changed -= OnFavoriteGameChanged;
 
         private void OnFavoriteGameChanged(object? sender, long placeId)
         {
@@ -62,7 +59,7 @@ namespace Voidstrap.UI.Elements.Controls
                 foreach (DiscoverGameEntry game in _games)
                 {
                     if (game.PlaceId == placeId)
-                        game.IsFavorite = Integrations.FavoriteGames.Contains(placeId);
+                        game.IsFavorite = FavoriteGames.Contains(placeId);
                 }
             });
         }
@@ -156,14 +153,6 @@ namespace Voidstrap.UI.Elements.Controls
                 Show(_lastGames, _lastQuery);
         }
 
-        private static long ParsePlaceId(string query)
-        {
-            Match match = Regex.Match(query, @"(?:roblox\.com/(?:[a-z]{2}/)?games/|placeId=)(\d+)", RegexOptions.IgnoreCase);
-            if (match.Success && long.TryParse(match.Groups[1].Value, out long fromUrl))
-                return fromUrl;
-            return query.Length >= 3 && query.All(char.IsAsciiDigit) && long.TryParse(query, out long id) ? id : 0;
-        }
-
         private IEnumerable<DiscoverGameEntry> Sorted(List<DiscoverGameEntry> games) => SortBox?.SelectedIndex switch
         {
             1 => games.OrderByDescending(g => g.Players),
@@ -180,14 +169,14 @@ namespace Voidstrap.UI.Elements.Controls
             int version = ++_showVersion;
             _lastGames = games;
             _lastQuery = query;
-            HashSet<long> favorites = Integrations.FavoriteGames.Snapshot();
+            HashSet<long> favorites = FavoriteGames.Snapshot();
             List<DiscoverGameEntry> ordered = Sorted(games).ToList();
             foreach (DiscoverGameEntry game in ordered)
             {
                 game.IsFavorite = favorites.Contains(game.PlaceId);
-                if (Integrations.GameLiveData.TryGetPrice(game.UniverseId, out long? cachedPrice))
+                if (GameLiveData.TryGetPrice(game.UniverseId, out long? cachedPrice))
                     game.Price = cachedPrice;
-                if (game.HasPrice && Integrations.GameLiveData.TryGetPurchased(game.UniverseId, out bool cachedOwned))
+                if (game.HasPrice && GameLiveData.TryGetPurchased(game.UniverseId, out bool cachedOwned))
                     game.IsPurchased = cachedOwned;
             }
             _games.Clear();
@@ -204,6 +193,14 @@ namespace Voidstrap.UI.Elements.Controls
                 }
                 _games.Add(ordered[i]);
             }
+        }
+
+        private void ShowFailure()
+        {
+            _showVersion++;
+            _games.Clear();
+            StatusText.Text = Strings.ContextMenu_GameBrowser_Failed;
+            StatusText.Visibility = Visibility.Visible;
         }
 
         private void Roll_Click(object sender, RoutedEventArgs e)
@@ -229,24 +226,12 @@ namespace Voidstrap.UI.Elements.Controls
             HeaderText.Text = query.Length == 0 ? Strings.Ui_Home_RecommendedForYou : Strings.Ui_Session_Games;
             StatusText.Visibility = Visibility.Collapsed;
             LoadingBar.Visibility = Visibility.Visible;
+            List<DiscoverGameEntry>? games = null;
             try
             {
-                List<DiscoverGameEntry> games;
-                if (query.Length == 0)
-                    games = await RecommendedAsync().WaitAsync(token);
-                else
-                {
-                    games = await Task.Run(async () =>
-                    {
-                        List<DiscoverGameEntry> found = new();
-                        long placeId = ParsePlaceId(query);
-                        if (placeId > 0 && await HomePageViewModel.LookupPlaceAsync(placeId, token).ConfigureAwait(false) is DiscoverGameEntry direct)
-                            found.Add(direct);
-                        if (placeId <= 0 || !query.Contains('/'))
-                            found.AddRange(await HomePageViewModel.SearchGamesAsync(query, _session, SearchPages, token).ConfigureAwait(false));
-                        return found.GroupBy(g => g.UniverseId).Select(g => g.First()).Take(MaxGames).ToList();
-                    }, token);
-                }
+                games = query.Length == 0
+                    ? await RecommendedAsync().WaitAsync(token)
+                    : (await Task.Run(() => RobloxGameSearch.FindAsync(query, MaxGames, token), token)).ConvertAll(DiscoverGameEntry.From);
                 if (token.IsCancellationRequested)
                     return;
                 Show(games, query);
@@ -260,6 +245,8 @@ namespace Voidstrap.UI.Elements.Controls
             catch (Exception ex)
             {
                 App.Logger.WriteLine(LOG_IDENT, ex.Message);
+                if (games == null && !token.IsCancellationRequested)
+                    ShowFailure();
             }
             finally
             {
@@ -296,7 +283,7 @@ namespace Voidstrap.UI.Elements.Controls
             e.Handled = true;
             if (GameOf(sender) is not DiscoverGameEntry game)
                 return;
-            game.IsFavorite = Integrations.FavoriteGames.Toggle(game.PlaceId);
+            game.IsFavorite = FavoriteGames.Toggle(game.PlaceId);
         }
 
         private void More_Click(object sender, RoutedEventArgs e)

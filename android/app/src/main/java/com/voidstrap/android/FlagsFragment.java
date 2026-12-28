@@ -35,7 +35,6 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
@@ -93,7 +92,7 @@ public final class FlagsFragment extends Page {
         presetsShown = !"0".equals(store.setting("showPresetFlags", "1"));
         v.findViewById(R.id.flags_more).setOnClickListener(this::more);
         search.addTextChangedListener(new LibraryFragment.Watcher(() -> {
-            query = search.getText() == null ? "" : search.getText().toString().trim().toLowerCase(Locale.ROOT);
+            query = search.getText() == null ? "" : search.getText().toString().trim();
             store.main.removeCallbacks(applySearch);
             store.main.postDelayed(applySearch, 150);
         }));
@@ -140,9 +139,10 @@ public final class FlagsFragment extends Page {
         boolean presets = presetsShown;
         selected.retainAll(p.values.keySet());
         List<Map.Entry<String, Object>> items = new ArrayList<>();
+        SearchText wanted = new SearchText(query);
         for (Map.Entry<String, Object> e : p.values.entrySet()) {
             if (!presets && FlagPresets.KEYS.contains(e.getKey())) continue;
-            if (query.isEmpty() || e.getKey().toLowerCase(Locale.ROOT).contains(query) || String.valueOf(e.getValue()).toLowerCase(Locale.ROOT).contains(query)) {
+            if (wanted.isIn(e.getKey(), String.valueOf(e.getValue()))) {
                 items.add(new java.util.AbstractMap.SimpleImmutableEntry<>(e.getKey(), e.getValue()));
             }
         }

@@ -1,11 +1,6 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.IO;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -14,10 +9,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
-using Voidstrap.Resources;
+using Voidstrap.Core.Search;
 using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.Elements.Controls;
-using Voidstrap.Utility;
 
 namespace Voidstrap.UI.Elements.Settings.Pages;
 
@@ -94,6 +88,8 @@ public sealed class ModGeneratorIconSwapDialog : WpfUiWindow
     private readonly Dictionary<string, string> _swaps;
 
     private ICollectionView? _view;
+
+    private HashSet<IconSwapItem> _found = [];
 
     private readonly Wpf.Ui.Controls.Button _done;
 
@@ -278,16 +274,20 @@ public sealed class ModGeneratorIconSwapDialog : WpfUiWindow
             _items.Add(item);
         }
         _view = CollectionViewSource.GetDefaultView(_items);
-        _view.Filter = Matches;
+        ApplySearch();
         _list.ItemsSource = _view;
         UpdateStatus();
     }
 
-    private bool Matches(object value)
+    private void ApplySearch()
     {
-        string query = _search.Text.Trim();
-        return query.Length == 0 || (value is IconSwapItem item && item.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
+        if (_view == null)
+            return;
+        _found = SearchFilter.Apply(_items, _search.Text, static item => [item.Name]).ToHashSet();
+        _view.Filter = Matches;
     }
+
+    private bool Matches(object value) => value is IconSwapItem item && _found.Contains(item);
 
     private void Search_TextChanged(object sender, TextChangedEventArgs e)
     {
@@ -298,7 +298,7 @@ public sealed class ModGeneratorIconSwapDialog : WpfUiWindow
     private void SearchTimer_Tick(object? sender, EventArgs e)
     {
         _searchTimer.Stop();
-        _view?.Refresh();
+        ApplySearch();
     }
 
     private void List_ButtonClick(object sender, RoutedEventArgs e)
