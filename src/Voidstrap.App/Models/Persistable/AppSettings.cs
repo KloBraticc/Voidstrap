@@ -421,7 +421,15 @@ namespace Voidstrap.Models.Persistable
 
         public bool ClipperRedBorder { get; set; } = true;
 
-        public OverlayShortcut ClipperShortcut { get; set; } = new() { Modifiers = OverlayShortcut.Alt, Key = 0x79 };
+        public OverlayShortcut ClipperShortcut { get; set; } = new() { Modifiers = OverlayShortcut.Alt, Key = 0x78 };
+
+        public OverlayShortcut ClipperSaveShortcut { get; set; } = new();
+
+        public OverlayShortcut ClipperRecordShortcut { get; set; } = new();
+
+        public bool ClipperShortcutsSplit { get; set; } = false;
+
+        public bool ClipperShortcutDefaultsUpdated { get; set; } = false;
 
         public int ClipperBufferSeconds { get; set; } = 30;
 
@@ -433,9 +441,33 @@ namespace Voidstrap.Models.Persistable
 
         public string ClipperCodec { get; set; } = "h264";
 
+        public string ClipperFormat { get; set; } = "mp4";
+
+        public string ClipperEncoderPreference { get; set; } = "auto";
+
         public bool ClipperGameAudio { get; set; } = true;
 
+        public string ClipperAudioSource { get; set; } = string.Empty;
+
         public bool ClipperMicrophone { get; set; } = false;
+
+        public int ClipperAudioSampleRate { get; set; } = 48000;
+
+        public int ClipperAudioChannels { get; set; } = 2;
+
+        public int ClipperAudioBitrate { get; set; } = 160000;
+
+        public string ClipperOutputDevice { get; set; } = string.Empty;
+
+        public string ClipperMicrophoneDevice { get; set; } = string.Empty;
+
+        public int ClipperOutputVolume { get; set; } = 100;
+
+        public int ClipperMicrophoneVolume { get; set; } = 100;
+
+        public bool ClipperOutputMuted { get; set; } = false;
+
+        public bool ClipperMicrophoneMuted { get; set; } = false;
 
         public bool ClipperShowIndicator { get; set; } = true;
 

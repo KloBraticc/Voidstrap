@@ -11101,6 +11101,51 @@ Cumasaigh RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Tá fógraí Voidstrap múchta. Cas air iad sna Socruithe chun foláirimh isteach a fháil.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>An deasc iomlán</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Fuaim an chluiche amháin</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Tosaigh nó stop an taifeadadh</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mona</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Steirió</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Má mhúchtar an gearrthóir, caillfear an athimirt nach bhfuil sábháilte fós. Lean ar aghaidh?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Ionchódóir</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Roghnaíonn Uathoibríoch an t-ionchódóir is fearr ar an ríomhaire seo agus úsáideann sé H.264 nuair nach bhfuil HEVC ar fáil.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Crua-earraí amháin</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Bogearraí amháin</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Airde fuaime an chluiche</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Airde fuaime an mhicreafóin</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Balbhaigh</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Cineál comhaid</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Formáid fuaime</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Stíl</value>
   </data>

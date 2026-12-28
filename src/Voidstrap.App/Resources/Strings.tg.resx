@@ -11102,6 +11102,51 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Огоҳиномаҳои Voidstrap хомӯшанд. Барои гирифтани огоҳиҳои ҳамроҳшавӣ онҳоро дар Танзимотҳо фаъол кунед.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Тамоми мизи корӣ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Танҳо садои бозӣ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Оғоз ё қатъи сабт</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Моно</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Стерео</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Хомӯш кардани сабти клипҳо такрори ҳанӯз захиранашударо нест мекунад. Идома диҳед?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Рамзгузор</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Ҳолати худкор беҳтарин рамзгузори ин компютерро интихоб мекунад ва ҳангоми дастнорас будани HEVC аз H.264 истифода мебарад.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Танҳо сахтафзор</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Танҳо нармафзор</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Баландии садои бозӣ</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Баландии садои микрофон</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Бесадо кардан</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Навъи файл</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Формати садо</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Услуб</value>
   </data>

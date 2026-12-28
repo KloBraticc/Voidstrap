@@ -11101,6 +11101,51 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Известувањата на Voidstrap се исклучени. Вклучете ги во Поставки за да добивате известувања за влез.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Целата работна површина</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Само звукот од играта</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Започни или запри снимање</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Моно</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Стерео</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Со исклучување на снимачот на клипови се губи повторувањето што сѐ уште не е зачувано. Да се продолжи?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Енкодер</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Автоматскиот режим го избира најдобриот енкодер на овој компјутер и користи H.264 кога HEVC не е достапен.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Само хардверски</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Само софтверски</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Јачина на звукот од играта</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Јачина на микрофонот</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Исклучи звук</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Тип на датотека</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Аудио формат</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Стил</value>
   </data>

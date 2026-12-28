@@ -11101,6 +11101,51 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Njoftimet e Voidstrap janë të çaktivizuara. Aktivizoji te Cilësimet për të marrë njoftime bashkimi.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>I gjithë desktopi</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Vetëm zëri i lojës</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Nis ose ndalo regjistrimin</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Çaktivizimi i regjistruesit të klipeve fshin riluajtjen që ende nuk është ruajtur. Të vazhdohet?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Koduesi</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Automatiku zgjedh koduesin më të mirë në këtë kompjuter dhe përdor H.264 kur HEVC nuk është i disponueshëm.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Vetëm hardueri</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Vetëm softueri</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Volumi i zërit të lojës</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Volumi i mikrofonit</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Hiq zërin</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Lloji i skedarit</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Formati i audios</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Stili</value>
   </data>

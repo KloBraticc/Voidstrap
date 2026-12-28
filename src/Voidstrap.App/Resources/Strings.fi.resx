@@ -11406,6 +11406,51 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrapin ilmoitukset ovat pois päältä. Ota ne käyttöön asetuksissa, jotta saat liittymisilmoitukset.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Koko työpöytä</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Vain pelin ääni</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Aloita tai lopeta tallennus</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Leiketallentimen sammuttaminen hylkää uusinnan, jota ei ole vielä tallennettu. Jatketaanko?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Kooderi</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Automaattinen valitsee tämän tietokoneen parhaan kooderin ja käyttää H.264:ää, kun HEVC ei ole saatavilla.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Vain laitteisto</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Vain ohjelmisto</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Pelin äänenvoimakkuus</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Mikrofonin äänenvoimakkuus</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Mykistä</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Tiedostotyyppi</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Äänimuoto</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Tyyli</value>
   </data>

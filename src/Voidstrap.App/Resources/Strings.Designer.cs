@@ -9142,5 +9142,35 @@ namespace Voidstrap.Resources {
         public static string Ui_GameOfTheMonth_Unavailable => ResourceManager.GetString("Ui.GameOfTheMonth.Unavailable", resourceCulture);
         public static string Ui_GameOfTheMonth_Won => ResourceManager.GetString("Ui.GameOfTheMonth.Won", resourceCulture);
         public static string Ui_GameOfTheMonth_Browser => ResourceManager.GetString("Ui.GameOfTheMonth.Browser", resourceCulture);
+
+        public static string Ui_Clipper_AudioDesktop => ResourceManager.GetString("Ui.Clipper.AudioDesktop", resourceCulture);
+
+        public static string Ui_Clipper_AudioGame => ResourceManager.GetString("Ui.Clipper.AudioGame", resourceCulture);
+
+        public static string Ui_Clipper_ToggleRecordingShortcut => ResourceManager.GetString("Ui.Clipper.ToggleRecordingShortcut", resourceCulture);
+
+        public static string Ui_Clipper_AudioMono => ResourceManager.GetString("Ui.Clipper.AudioMono", resourceCulture);
+
+        public static string Ui_Clipper_AudioStereo => ResourceManager.GetString("Ui.Clipper.AudioStereo", resourceCulture);
+
+        public static string Ui_Clipper_DisablePrompt => ResourceManager.GetString("Ui.Clipper.DisablePrompt", resourceCulture);
+
+        public static string Ui_Clipper_Encoder => ResourceManager.GetString("Ui.Clipper.Encoder", resourceCulture);
+
+        public static string Ui_Clipper_EncoderHint => ResourceManager.GetString("Ui.Clipper.EncoderHint", resourceCulture);
+
+        public static string Ui_Clipper_EncoderHardware => ResourceManager.GetString("Ui.Clipper.EncoderHardware", resourceCulture);
+
+        public static string Ui_Clipper_EncoderSoftware => ResourceManager.GetString("Ui.Clipper.EncoderSoftware", resourceCulture);
+
+        public static string Ui_Clipper_OutputVolume => ResourceManager.GetString("Ui.Clipper.OutputVolume", resourceCulture);
+
+        public static string Ui_Clipper_MicrophoneVolume => ResourceManager.GetString("Ui.Clipper.MicrophoneVolume", resourceCulture);
+
+        public static string Ui_Clipper_Mute => ResourceManager.GetString("Ui.Clipper.Mute", resourceCulture);
+
+        public static string Ui_Clipper_FileType => ResourceManager.GetString("Ui.Clipper.FileType", resourceCulture);
+
+        public static string Ui_Clipper_AudioFormat => ResourceManager.GetString("Ui.Clipper.AudioFormat", resourceCulture);
 }
 }

@@ -11101,6 +11101,51 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap جا نوٽيفڪيشن بند آهن. شامل ٿيڻ جا اطلاع حاصل ڪرڻ لاءِ انهن کي سيٽنگون ۾ آن ڪريو.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>سڄو ڊيسڪ ٽاپ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>صرف راند جو آواز</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>رڪارڊنگ شروع يا بند ڪريو</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>مونو</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>اسٽيريو</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ڪلپر بند ڪرڻ سان اهو ري پلي ختم ٿي ويندو جيڪو اڃا محفوظ نه ٿيو آهي. جاري رکجي؟</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>انڪوڊر</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>خودڪار هن ڪمپيوٽر جو بهترين انڪوڊر چونڊي ٿو ۽ HEVC موجود نه هجي ته H.264 استعمال ڪري ٿو.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>صرف هارڊويئر</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>صرف سافٽويئر</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>راند جي آواز جي سطح</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>مائيڪروفون جي آواز جي سطح</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>آواز بند ڪريو</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>فائل جو قسم</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>آڊيو فارميٽ</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>انداز</value>
   </data>

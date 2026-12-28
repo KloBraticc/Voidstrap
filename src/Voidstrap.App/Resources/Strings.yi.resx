@@ -11100,6 +11100,51 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap מעלדונגען זענען אויסגעלאָשן. צינדט זיי אָן אין סעטטינגס צו באַקומען אַריינגאַנג מעלדונגען.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>דער גאַנצער דעסקטאָפּ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>בלויז שפּיל קלאַנג</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>אָנהייבן אָדער אָפּשטעלן רעקאָרדירונג</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>מאָנאָ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>סטערעאָ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>אויסלעשן דעם קליפּ רעקאָרדער וועט אויסמעקן דעם איבערשפּיל וואָס איז נאָך נישט אָפּגעהיט. ווײַטער גיין?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>קאָדירער</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>אויטאָמאַטיש קלײַבט דעם בעסטן קאָדירער אויף דעם קאָמפּיוטער און ניצט H.264 ווען HEVC איז נישט פֿאַראַן.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>בלויז האַרדווער</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>בלויז ווייכווער</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>שפּיל קלאַנג שטאַרקייט</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>מיקראָפֿאָן שטאַרקייט</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>שטיל מאַכן</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>טעקע טיפּ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>קלאַנג פֿאָרמאַט</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>סטיל</value>
   </data>

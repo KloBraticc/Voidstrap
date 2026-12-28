@@ -11096,6 +11096,51 @@ Apeere:
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Ìfitónilétí Voidstrap ti wà ní pípa. Tan wọ́n nínú Ètò láti gba ìkìlọ̀ wíwọlé.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Gbogbo tábìlì kọ̀ǹpútà</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Ohùn eré nìkan</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Bẹ̀rẹ̀ tàbí dá ìgbàsílẹ̀ dúró</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Sitẹrio</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Pípa agbohùnsílẹ̀ fídíò yóò pa àtúnṣe eré tí a kò tíì fi pamọ́ rẹ́. Ṣé kí a tẹ̀síwájú?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Aṣàkóòdù</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Aládàáṣe máa ń yan aṣàkóòdù tó dára jù lórí kọ̀ǹpútà yìí, ó sì máa ń lo H.264 nígbà tí HEVC kò bá sí.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Ohun èlò nìkan</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Sọ́fítíwíà nìkan</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Ìwọ̀n ohùn eré</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Ìwọ̀n ohùn makirofóònù</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Pa ohùn mọ́</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Irú fáìlì</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Ọ̀nà ìgbékalẹ̀ ohùn</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Àṣà</value>
   </data>

@@ -11101,6 +11101,51 @@ RiShade aktivéieren?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>D'Voidstrap-Notifikatioune sinn ausgeschalt. Schalt se an den Astellungen un, fir Bäitrëttsmeldungen ze kréien.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Ganzen Desktop</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Nëmmen de Spilltoun</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Opnam starten oder stoppen</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Wann de Clipper ausgeschalt gëtt, geet d'Widderhuelung verluer, déi nach net gespäichert ass. Weiderfueren?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Encoder</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Automatesch wielt de beschten Encoder op dësem Computer a benotzt H.264, wann HEVC net verfügbar ass.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Nëmmen Hardware</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Nëmmen Software</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Lautstäerkt vum Spill</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Lautstäerkt vum Mikro</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Stommschalten</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Dateityp</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Audioformat</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Stil</value>
   </data>

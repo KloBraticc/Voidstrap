@@ -11101,6 +11101,51 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି। ଯୋଗଦାନ ସୂଚନା ପାଇବାକୁ ସେଗୁଡ଼ିକୁ ସେଟିଂସରେ ଚାଲୁ କରନ୍ତୁ।</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ସମ୍ପୂର୍ଣ୍ଣ ଡେସ୍କଟପ୍</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>କେବଳ ଗେମ୍ ଧ୍ୱନି</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ରେକର୍ଡିଂ ଆରମ୍ଭ କିମ୍ବା ବନ୍ଦ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>ମୋନୋ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ଷ୍ଟେରିଓ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>କ୍ଲିପର୍ ବନ୍ଦ କଲେ ଏପର୍ଯ୍ୟନ୍ତ ସଞ୍ଚୟ ହୋଇନଥିବା ରିପ୍ଲେ ହଟିଯିବ। ଜାରି ରଖିବେ?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ଏନକୋଡର୍</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ସ୍ୱୟଂଚାଳିତ ଏହି କମ୍ପ୍ୟୁଟରର ସର୍ବୋତ୍ତମ ଏନକୋଡର୍ ବାଛେ ଏବଂ HEVC ଉପଲବ୍ଧ ନଥିଲେ H.264 ବ୍ୟବହାର କରେ।</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>କେବଳ ହାର୍ଡୱେର୍</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>କେବଳ ସଫ୍ଟୱେର୍</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ଗେମ୍ ଧ୍ୱନିର ସ୍ତର</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>ମାଇକ୍ରୋଫୋନ୍ ଧ୍ୱନିର ସ୍ତର</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ମ୍ୟୁଟ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ଫାଇଲ୍ ପ୍ରକାର</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ଅଡିଓ ଫର୍ମାଟ୍</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>ଶୈଳୀ</value>
   </data>

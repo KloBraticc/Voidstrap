@@ -11407,6 +11407,51 @@ RiShade を有効にしますか?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap の通知がオフになっています。参加通知を受け取るには、設定でオンにしてください。</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>デスクトップ全体</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>ゲームの音声のみ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>録画の開始または停止</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>モノラル</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ステレオ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>クリッパーをオフにすると、まだ保存していないリプレイは破棄されます。続行しますか？</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>エンコーダー</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>自動では、このコンピューターで最適なエンコーダーを選び、HEVC が使えない場合は H.264 を使用します。</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>ハードウェアのみ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>ソフトウェアのみ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ゲーム音声の音量</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>マイクの音量</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ミュート</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ファイルの種類</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>音声形式</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>スタイル</value>
   </data>

@@ -15,6 +15,10 @@ public partial class OverlaysPage : UiPage, ISubPageHost
 
     private readonly KeystrokesViewModel _keystrokes = new();
 
+    private readonly ClipperViewModel _clipper = new();
+
+    private readonly ClipperSettingsViewModel _clipperSettings = ClipperSettingsViewModel.Instance;
+
     private bool _keystrokePadQueued;
 
     private Window? _macHost;
@@ -31,12 +35,15 @@ public partial class OverlaysPage : UiPage, ISubPageHost
             NavigationService?.Navigate(new KeybindingsPage());
     }
 
+    private void OnClipperKeybindRequested(object? sender, EventArgs e) => OpenKeybindings_Click(this, new RoutedEventArgs());
+
     public OverlaysPage()
     {
         DataContext = new ModsViewModel();
         InitializeComponent();
         HomepageCard.DataContext = new HomepageBackgroundViewModel();
-        ClipperCard.DataContext = new ClipperViewModel();
+        ClipperCard.DataContext = _clipper;
+        ClipperInlineSettings.DataContext = _clipperSettings;
         KeystrokesCard.DataContext = _keystrokes;
         Loaded += OnOverlaysPageLoaded;
         Unloaded += OnOverlaysPageUnloaded;
@@ -47,7 +54,8 @@ public partial class OverlaysPage : UiPage, ISubPageHost
         DataContext = viewModel;
         InitializeComponent();
         HomepageCard.DataContext = new HomepageBackgroundViewModel();
-        ClipperCard.DataContext = new ClipperViewModel();
+        ClipperCard.DataContext = _clipper;
+        ClipperInlineSettings.DataContext = _clipperSettings;
         KeystrokesCard.DataContext = _keystrokes;
         Loaded += OnOverlaysPageLoaded;
         Unloaded += OnOverlaysPageUnloaded;
@@ -59,6 +67,10 @@ public partial class OverlaysPage : UiPage, ISubPageHost
         _keystrokes.Refresh();
         _keystrokes.PropertyChanged -= OnKeystrokesChanged;
         _keystrokes.PropertyChanged += OnKeystrokesChanged;
+        _clipper.Activate();
+        _ = _clipperSettings.ReloadAsync();
+        ClipperInlineSettings.KeybindRequested -= OnClipperKeybindRequested;
+        ClipperInlineSettings.KeybindRequested += OnClipperKeybindRequested;
         ShowCrosshairKey(null);
         if (Voidstrap.Utility.Platform.IsMacOS && Window.GetWindow(this) is { } host)
         {
@@ -126,6 +138,8 @@ public partial class OverlaysPage : UiPage, ISubPageHost
     private void OnOverlaysPageUnloaded(object sender, RoutedEventArgs e)
     {
         _keystrokes.PropertyChanged -= OnKeystrokesChanged;
+        _clipper.Deactivate();
+        ClipperInlineSettings.KeybindRequested -= OnClipperKeybindRequested;
         if (_macHost != null)
         {
             _macHost.Activated -= OnMacHostActivated;

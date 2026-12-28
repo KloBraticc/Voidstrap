@@ -11100,6 +11100,51 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap నోటిఫికేషన్లు ఆఫ్లో ఉన్నాయి. చేరిక హెచ్చరికలు పొందడానికి వాటిని సెట్టింగ్లలో ఆన్ చేయండి.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>మొత్తం డెస్క్‌టాప్</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>గేమ్ ధ్వని మాత్రమే</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>రికార్డింగ్ ప్రారంభించండి లేదా ఆపండి</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>మోనో</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>స్టీరియో</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>క్లిప్పర్‌ను ఆఫ్ చేస్తే ఇంకా సేవ్ చేయని రీప్లే తొలగిపోతుంది. కొనసాగించాలా?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ఎన్‌కోడర్</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ఆటోమేటిక్ ఈ కంప్యూటర్‌లోని ఉత్తమ ఎన్‌కోడర్‌ను ఎంచుకుంటుంది, HEVC అందుబాటులో లేనప్పుడు H.264 ఉపయోగిస్తుంది.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>హార్డ్‌వేర్ మాత్రమే</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>సాఫ్ట్‌వేర్ మాత్రమే</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>గేమ్ ధ్వని స్థాయి</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>మైక్రోఫోన్ ధ్వని స్థాయి</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>మ్యూట్ చేయండి</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ఫైల్ రకం</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ఆడియో ఫార్మాట్</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>శైలి</value>
   </data>

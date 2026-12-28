@@ -11101,6 +11101,51 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap-ի ծանուցումներն անջատված են։ Միացրեք դրանք Կարգավորումներում՝ միանալու ծանուցումներ ստանալու համար։</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Ամբողջ աշխատասեղանը</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Միայն խաղի ձայնը</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Սկսել կամ կանգնեցնել ձայնագրումը</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Մոնո</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Ստերեո</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Հոլովակների ձայնագրիչն անջատելիս դեռ չպահված կրկնությունը կջնջվի։ Շարունակե՞լ։</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Կոդավորիչ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Ավտոմատ ռեժիմն ընտրում է այս համակարգչի լավագույն կոդավորիչը և օգտագործում է H.264, երբ HEVC-ը հասանելի չէ։</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Միայն սարքային</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Միայն ծրագրային</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Խաղի ձայնի բարձրությունը</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Խոսափողի ձայնի բարձրությունը</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Անջատել ձայնը</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Ֆայլի տեսակը</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Ձայնի ձևաչափը</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Ոճ</value>
   </data>

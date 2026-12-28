@@ -11095,6 +11095,51 @@ A kunna RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>An kashe sanarwar Voidstrap. Kunna su a Saituna don samun sanarwar shiga.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Dukkan allon kwamfuta</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Sautin wasa kaɗai</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Fara ko dakatar da ɗauka</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Sitiriyo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Kashe mai ɗaukar bidiyo zai goge maimaitawar da ba a adana ba tukuna. A ci gaba?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Mai ɓoye bidiyo</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Na atomatik yana zaɓar mafi kyawun mai ɓoye bidiyo a wannan kwamfuta kuma yana amfani da H.264 idan babu HEVC.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Kayan aiki kaɗai</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Manhaja kaɗai</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Ƙarar sautin wasa</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Ƙarar makirufo</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Kashe sauti</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Nau'in fayil</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Tsarin sauti</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Salo</value>
   </data>

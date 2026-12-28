@@ -11101,6 +11101,51 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ការជូនដំណឹងរបស់ Voidstrap ត្រូវបានបិទ។ បើកវានៅក្នុងការកំណត់ ដើម្បីទទួលការជូនដំណឹងពេលចូលរួម។</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ផ្ទៃតុទាំងមូល</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>តែសំឡេងហ្គេមប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ចាប់ផ្ដើម ឬបញ្ឈប់ការថត</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>ម៉ូណូ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ស្តេរ៉េអូ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ការបិទកម្មវិធីថតឃ្លីបនឹងលុបការចាក់ឡើងវិញដែលមិនទាន់បានរក្សាទុក។ បន្តឬទេ?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>កម្មវិធីអ៊ិនកូដ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ស្វ័យប្រវត្តិជ្រើសរើសកម្មវិធីអ៊ិនកូដល្អបំផុតលើកុំព្យូទ័រនេះ ហើយប្រើ H.264 នៅពេលមិនមាន HEVC។</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>តែផ្នែករឹងប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>តែផ្នែកទន់ប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>កម្រិតសំឡេងហ្គេម</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>កម្រិតសំឡេងមីក្រូហ្វូន</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>បិទសំឡេង</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ប្រភេទឯកសារ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ទម្រង់សំឡេង</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>រចនាប័ទ្ម</value>
   </data>

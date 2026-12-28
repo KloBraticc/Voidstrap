@@ -11406,6 +11406,51 @@
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>إشعارات Voidstrap متوقفة. قم بتشغيلها من الإعدادات لتلقي تنبيهات الانضمام.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>سطح المكتب بالكامل</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>صوت اللعبة فقط</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>بدء التسجيل أو إيقافه</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>أحادي</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ستيريو</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>سيؤدي إيقاف مسجّل المقاطع إلى حذف الإعادة التي لم تُحفظ بعد. هل تريد المتابعة؟</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>المُرمِّز</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>يختار الوضع التلقائي أفضل مُرمِّز على هذا الكمبيوتر ويستخدم H.264 عندما لا يتوفر HEVC.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>العتاد فقط</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>البرمجيات فقط</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>مستوى صوت اللعبة</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>مستوى صوت الميكروفون</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>كتم الصوت</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>نوع الملف</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>تنسيق الصوت</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>النمط</value>
   </data>

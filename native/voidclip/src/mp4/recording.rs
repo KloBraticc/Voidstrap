@@ -35,7 +35,7 @@ impl Recording {
         }
         self.tables = tracks.iter().cloned().map(Table::new).collect();
         self.pending = vec![Vec::new(); tracks.len()];
-        let mut head = file_type();
+        let mut head = file_type(self.path.extension().and_then(|value| value.to_str()));
         self.body = head.len() as u64..0;
         head.extend(movie(&self.tables, &(0..0), 0, true));
         self.file.write_all(&head)?;

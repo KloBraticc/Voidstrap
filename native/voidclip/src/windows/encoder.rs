@@ -3,7 +3,8 @@ use super::screen::{surface, Gpu, Picture};
 use crate::error::{Code, Error, Result};
 use crate::media::{largest_rate, Size, QUALITY};
 use std::mem::ManuallyDrop;
-use std::time::Instant;
+use std::thread;
+use std::time::{Duration, Instant};
 use windows::core::{Interface, GUID, PWSTR};
 use windows::Win32::Graphics::Direct3D11::*;
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_NV12;
@@ -13,6 +14,7 @@ use windows::Win32::System::Variant::VARIANT;
 
 pub const SECOND: i64 = 10_000_000;
 const KEY_SECONDS: u32 = 1;
+const DRAIN: Duration = Duration::from_secs(1);
 const WORST: u32 = 48;
 
 #[derive(Clone, Copy)]
@@ -45,8 +47,6 @@ enum Input {
 pub struct Encoder {
     pub name: String,
     pub format: Format,
-    gpu: Gpu,
-    activate: IMFActivate,
     transform: IMFTransform,
     codec: ICodecAPI,
     events: Option<IMFMediaEventGenerator>,
@@ -55,6 +55,8 @@ pub struct Encoder {
     output: MFT_OUTPUT_STREAM_INFO,
     wanted: u32,
     governor: Governor,
+    activate: IMFActivate,
+    gpu: Gpu,
 }
 
 struct Governor {
@@ -343,11 +345,41 @@ impl Encoder {
     }
 }
 
+impl Encoder {
+    unsafe fn drain(&mut self) {
+        let _ = self.transform.ProcessMessage(MFT_MESSAGE_NOTIFY_END_OF_STREAM, 0);
+        if self.transform.ProcessMessage(MFT_MESSAGE_COMMAND_DRAIN, 0).is_err() {
+            return;
+        }
+        let Some(events) = self.events.clone() else {
+            while let Ok(Some(_)) = self.take() {}
+            return;
+        };
+        let end = Instant::now() + DRAIN;
+        while Instant::now() < end {
+            let event = match events.GetEvent(MF_EVENT_FLAG_NO_WAIT) {
+                Err(error) if error.code() == MF_E_NO_EVENTS_AVAILABLE => {
+                    thread::sleep(Duration::from_millis(1));
+                    continue;
+                }
+                Err(_) => return,
+                Ok(event) => event,
+            };
+            let kind = event.GetType().map_or(MEError, |kind| MF_EVENT_TYPE(kind as i32));
+            if kind == METransformHaveOutput {
+                let _ = self.take();
+            } else if kind == METransformDrainComplete || kind == MEError {
+                return;
+            }
+        }
+    }
+}
+
 impl Drop for Encoder {
     fn drop(&mut self) {
         unsafe {
-            let _ = self.transform.ProcessMessage(MFT_MESSAGE_COMMAND_FLUSH, 0);
-            let _ = self.transform.ProcessMessage(MFT_MESSAGE_SET_D3D_MANAGER, 0);
+            self.drain();
+            let _ = self.transform.ProcessMessage(MFT_MESSAGE_NOTIFY_END_STREAMING, 0);
             let _ = self.activate.ShutdownObject();
         }
     }

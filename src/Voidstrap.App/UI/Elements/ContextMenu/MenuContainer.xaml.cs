@@ -39,6 +39,7 @@ public partial class MenuContainer : WpfUiWindow
 {
     private const int SessionDockHotkeyId = 0x564C;
     private const int ClipperHotkeyId = 0x564F;
+    private const int ClipperRecordHotkeyId = 0x5652;
 
     private const int CrosshairHotkeyId = 0x5651;
     private static MenuContainer? _currentInstance;
@@ -85,11 +86,16 @@ public partial class MenuContainer : WpfUiWindow
 
 
     private bool _clipperHotkeyRegistered;
+    private bool _clipperRecordHotkeyRegistered;
     private OverlayShortcut? _registeredShortcut;
     private OverlayShortcut? _registeredClipperShortcut;
+    private OverlayShortcut? _registeredClipperRecordShortcut;
     private OverlayShortcut? _takenClipperShortcut;
+
+    private OverlayShortcut? _takenClipperRecordShortcut;
     private IDisposable? _portableHotkey;
     private IDisposable? _portableClipperHotkey;
+    private IDisposable? _portableClipperRecordHotkey;
     private bool _sessionDockHotkeySuspended;
     private bool _clipperHotkeySuspended;
     private bool _crosshairHotkeyRegistered;
@@ -398,6 +404,7 @@ public partial class MenuContainer : WpfUiWindow
         if (
             shortcut.SameAs(instance._registeredShortcut)
             || shortcut.SameAs(instance._registeredClipperShortcut)
+            || shortcut.SameAs(instance._registeredClipperRecordShortcut)
             || shortcut.SameAs(instance._registeredCrosshairShortcut)
         )
             return true;
@@ -624,54 +631,95 @@ public partial class MenuContainer : WpfUiWindow
         if (_closed)
             return;
         _sessionDock?.UpdateClipperVisibility();
-        OverlayShortcut shortcut = ClipperService.Shortcut;
-        bool enabled = ClipperService.Enabled && shortcut.IsSet && !_clipperHotkeySuspended;
-        if (enabled && _clipperHotkeyRegistered && shortcut.SameAs(_registeredClipperShortcut))
+        OverlayShortcut none = new() { Key = 0, Modifiers = 0 };
+        bool active = ClipperService.Enabled && !_clipperHotkeySuspended;
+        OverlayShortcut save = active && ClipperService.ClipMode ? ClipperService.SaveShortcut : none;
+        OverlayShortcut record = active ? ClipperService.RecordShortcut : none;
+        if (record.SameAs(save))
+            record = none;
+        if (save.SameAs(_registeredClipperShortcut ?? none) && record.SameAs(_registeredClipperRecordShortcut ?? none))
             return;
-        if (_clipperHotkeyRegistered)
-        {
-            if (Voidstrap.Utility.Platform.IsWindows)
-                UnregisterHotKey(_handle, ClipperHotkeyId);
-            _portableClipperHotkey?.Dispose();
-            _portableClipperHotkey = null;
-            _clipperHotkeyRegistered = false;
-            _registeredClipperShortcut = null;
-        }
-        if (!enabled)
+        ReleaseClipperHotkeys();
+        RegisterClipperShortcut(ClipperHotkeyId, save, OnPortableClipperShortcut, ref _clipperHotkeyRegistered, ref _portableClipperHotkey, ref _registeredClipperShortcut, ref _takenClipperShortcut);
+        RegisterClipperShortcut(ClipperRecordHotkeyId, record, OnPortableClipperRecordShortcut, ref _clipperRecordHotkeyRegistered, ref _portableClipperRecordHotkey, ref _registeredClipperRecordShortcut, ref _takenClipperRecordShortcut);
+    }
+
+    private void RegisterClipperShortcut(
+        int id,
+        OverlayShortcut shortcut,
+        Action portable,
+        ref bool registered,
+        ref IDisposable? portableRegistration,
+        ref OverlayShortcut? saved,
+        ref OverlayShortcut? taken)
+    {
+        if (!shortcut.IsSet)
             return;
-        if (Voidstrap.UI.PortableOverlay.Active)
+        if (PortableOverlay.Active)
         {
-            _portableClipperHotkey = RegisterPortableShortcut(shortcut, OnPortableClipperShortcut);
-            _clipperHotkeyRegistered = _portableClipperHotkey != null;
+            portableRegistration = RegisterPortableShortcut(shortcut, portable);
+            registered = portableRegistration != null;
         }
         else
         {
-            _clipperHotkeyRegistered = RegisterHotKey(_handle, ClipperHotkeyId, shortcut.Modifiers | 0x4000, shortcut.Key);
+            registered = RegisterHotKey(_handle, id, shortcut.Modifiers | 0x4000, shortcut.Key);
         }
-        if (_clipperHotkeyRegistered)
+        if (registered)
         {
-            _registeredClipperShortcut = shortcut.Copy();
-            _takenClipperShortcut = null;
+            saved = shortcut.Copy();
+            taken = null;
             return;
         }
         App.Logger.WriteLine("MenuContainer", shortcut.Describe() + " could not be registered for the clipper, another app already uses it");
-        if (shortcut.SameAs(_takenClipperShortcut))
+        if (shortcut.SameAs(taken))
             return;
-        _takenClipperShortcut = shortcut.Copy();
+        taken = shortcut.Copy();
         OnClipperFailed(string.Format(Strings.Ui_Keybindings_UnavailableHint, shortcut.Describe()));
+    }
+
+    private void ReleaseClipperHotkeys()
+    {
+        if (_clipperHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows && !PortableOverlay.Active)
+            UnregisterHotKey(_handle, ClipperHotkeyId);
+        if (_clipperRecordHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows && !PortableOverlay.Active)
+            UnregisterHotKey(_handle, ClipperRecordHotkeyId);
+        _portableClipperHotkey?.Dispose();
+        _portableClipperHotkey = null;
+        _portableClipperRecordHotkey?.Dispose();
+        _portableClipperRecordHotkey = null;
+        _clipperHotkeyRegistered = false;
+        _clipperRecordHotkeyRegistered = false;
+        _registeredClipperShortcut = null;
+        _registeredClipperRecordShortcut = null;
     }
 
     private void OnPortableClipperShortcut()
     {
         if (!_closed && !Dispatcher.HasShutdownStarted)
-            Dispatcher.BeginInvoke(new Action(TriggerClipper));
+            Dispatcher.BeginInvoke(new Action(TriggerClipperSave));
     }
 
-    private async void TriggerClipper()
+    private void OnPortableClipperRecordShortcut()
+    {
+        if (!_closed && !Dispatcher.HasShutdownStarted)
+            Dispatcher.BeginInvoke(new Action(TriggerClipperRecord));
+    }
+
+    private void TriggerClipperSave()
+    {
+        if (ClipperService.SaveShortcut.SameAs(ClipperService.RecordShortcut))
+            TriggerClipper(ClipperService.TriggerAsync);
+        else
+            TriggerClipper(static () => ClipperService.SaveClipAsync(true));
+    }
+
+    private void TriggerClipperRecord() => TriggerClipper(static () => ClipperService.ToggleRecordingAsync(true));
+
+    private async void TriggerClipper(Func<Task> action)
     {
         if (_closed || !ClipperService.Enabled || Interlocked.Exchange(ref _clipperTriggered, 1) != 0)
             return;
-        await ClipperService.TriggerAsync();
+        await action();
         Interlocked.Exchange(ref _clipperTriggered, 0);
     }
 
@@ -740,7 +788,13 @@ public partial class MenuContainer : WpfUiWindow
         if (message == 0x0312 && wParam.ToInt32() == ClipperHotkeyId)
         {
             handled = true;
-            TriggerClipper();
+            TriggerClipperSave();
+            return IntPtr.Zero;
+        }
+        if (message == 0x0312 && wParam.ToInt32() == ClipperRecordHotkeyId)
+        {
+            handled = true;
+            TriggerClipperRecord();
             return IntPtr.Zero;
         }
         if (message != 0x0312 || wParam.ToInt32() != SessionDockHotkeyId)
@@ -2259,8 +2313,7 @@ public partial class MenuContainer : WpfUiWindow
         ClipperService.EndSession();
         if (_sessionDockHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows)
             UnregisterHotKey(_handle, SessionDockHotkeyId);
-        if (_clipperHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows)
-            UnregisterHotKey(_handle, ClipperHotkeyId);
+        ReleaseClipperHotkeys();
         if (_crosshairHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows)
             UnregisterHotKey(_handle, CrosshairHotkeyId);
         _crosshairHotkeyRegistered = false;
@@ -2271,11 +2324,8 @@ public partial class MenuContainer : WpfUiWindow
         _portableRiShadeHome = null;
         _portableRiShadeInsert?.Dispose();
         _portableRiShadeInsert = null;
-        _clipperHotkeyRegistered = false;
         _portableHotkey?.Dispose();
         _portableHotkey = null;
-        _portableClipperHotkey?.Dispose();
-        _portableClipperHotkey = null;
         _source?.RemoveHook(WindowMessage);
         if (ReferenceEquals(_currentInstance, this))
             _currentInstance = null;

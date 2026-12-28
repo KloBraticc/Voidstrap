@@ -11095,6 +11095,51 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Maty ny fampahafantarana avy amin'ny Voidstrap. Velomy ao amin'ny Fikirana izy ireo mba hahazoana fampandrenesana fidirana.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Birao manontolo</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Feon'ny lalao ihany</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Hanomboka na hampiato ny firaketana</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Ho very ny famerenana mbola tsy voatahiry raha vonoina ny mpandraikitra. Hanohy?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Mpandika horonan-tsary</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Ny mandeha ho azy dia mifidy ny mpandika tsara indrindra amin'ity solosaina ity ary mampiasa H.264 rehefa tsy misy HEVC.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Fitaovana ihany</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Rindrambaiko ihany</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Hamafin'ny feon'ny lalao</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Hamafin'ny mikrô</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Vonoy ny feo</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Karazana rakitra</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Endrika feo</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Endrika</value>
   </data>

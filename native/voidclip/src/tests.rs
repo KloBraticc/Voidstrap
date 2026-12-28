@@ -123,3 +123,22 @@ fn finished_recordings_are_complete() {
     assert!(read(&path).is_err());
     fs::remove_dir_all(folder).unwrap();
 }
+
+#[test]
+fn quicktime_and_m4v_clips_reopen_and_trim() {
+    let folder = folder("variants");
+    for extension in ["mov", "m4v"] {
+        let mut ring = Ring::new(5);
+        ring.begin(&tracks());
+        packets(3, false).into_iter().for_each(|packet| ring.push(packet));
+        let path = folder.join(format!("clip.{extension}"));
+        ring.snapshot().save(&path, i64::MAX, 2).unwrap();
+        assert_eq!(&fs::read(&path).unwrap()[8..12], if extension == "mov" { b"qt  " } else { b"M4V " });
+        let movie = read(&path).unwrap();
+        assert_eq!(movie.window, 0..2_000_000);
+        let cut = folder.join(format!("cut.{extension}"));
+        movie.cut(&cut, 500_000..1_500_000).unwrap();
+        assert_eq!(read(&cut).unwrap().window, 0..1_000_000);
+    }
+    fs::remove_dir_all(folder).unwrap();
+}

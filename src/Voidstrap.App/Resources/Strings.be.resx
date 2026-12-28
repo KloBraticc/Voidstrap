@@ -11100,6 +11100,51 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Апавяшчэнні Voidstrap выключаны. Уключыце іх у Наладах, каб атрымліваць апавяшчэнні пра ўваход.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Увесь працоўны стол</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Толькі гук гульні</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Пачаць або спыніць запіс</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Мона</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Стэрэа</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Калі выключыць запіс кліпаў, яшчэ не захаваны паўтор будзе выдалены. Працягнуць?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Кадавальнік</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Аўтаматычны рэжым выбірае найлепшы кадавальнік на гэтым камп’ютары і выкарыстоўвае H.264, калі HEVC недаступны.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Толькі апаратны</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Толькі праграмны</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Гучнасць гульні</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Гучнасць мікрафона</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Без гуку</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Тып файла</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Фармат гуку</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Стыль</value>
   </data>

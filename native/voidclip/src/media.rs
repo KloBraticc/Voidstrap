@@ -6,8 +6,6 @@ const SOFTWARE_FPS: u32 = 60;
 const LARGEST_RATE: [f64; 4] = [8e6, 16e6, 28e6, 50e6];
 
 pub const QUALITY: [u32; 4] = [34, 31, 28, 24];
-pub const SOUND_RATE: u32 = 48_000;
-pub const SOUND_BITRATE: u32 = 160_000;
 
 pub type Size = (u32, u32);
 

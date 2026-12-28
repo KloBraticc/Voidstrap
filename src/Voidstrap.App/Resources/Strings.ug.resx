@@ -11100,6 +11100,51 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap ئۇقتۇرۇشلىرى تاقاقلىق. قوشۇلۇش ئۇقتۇرۇشىنى تاپشۇرۇۋېلىش ئۈچۈن تەڭشەكتە ئېچىڭ.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>پۈتۈن ئۈستەليۈزى</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>پەقەت ئويۇن ئاۋازى</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>خاتىرىلەشنى باشلاش ياكى توختىتىش</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>مونو</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ستېرېئو</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>كىلىپ خاتىرىلىغۇچنى تاقىسىڭىز تېخى ساقلانمىغان قايتا قويۇش ئۆچۈرۈلىدۇ. داۋاملاشتۇرامسىز؟</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>كودلىغۇچ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ئاپتوماتىك بۇ كومپيۇتېردىكى ئەڭ ياخشى كودلىغۇچنى تاللايدۇ ۋە HEVC بولمىغاندا H.264 نى ئىشلىتىدۇ.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>پەقەت قاتتىق دېتال</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>پەقەت يۇمشاق دېتال</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ئويۇن ئاۋازىنىڭ مىقدارى</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>مىكروفون ئاۋازىنىڭ مىقدارى</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ئۈنسىز قىلىش</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ھۆججەت تىپى</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ئاۋاز فورماتى</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>ئۇسلۇب</value>
   </data>

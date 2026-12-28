@@ -11100,6 +11100,51 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Voidstrap அறிவிப்புகள் முடக்கப்பட்டுள்ளன. சேரும் அறிவிப்புகளைப் பெற அவற்றை அமைப்புகளில் இயக்குங்கள்.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>முழு டெஸ்க்டாப்</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>கேம் ஒலி மட்டும்</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>பதிவைத் தொடங்கு அல்லது நிறுத்து</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>மோனோ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ஸ்டீரியோ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>கிளிப்பரை அணைத்தால் இன்னும் சேமிக்கப்படாத மறுஇயக்கம் நீக்கப்படும். தொடரவா?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>குறியாக்கி</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>தானியங்கு இந்தக் கணினியின் சிறந்த குறியாக்கியைத் தேர்ந்தெடுக்கும், HEVC இல்லாதபோது H.264 ஐப் பயன்படுத்தும்.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>வன்பொருள் மட்டும்</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>மென்பொருள் மட்டும்</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>கேம் ஒலியளவு</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>மைக்ரோஃபோன் ஒலியளவு</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ஒலியடக்கு</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>கோப்பு வகை</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ஒலி வடிவம்</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>பாணி</value>
   </data>

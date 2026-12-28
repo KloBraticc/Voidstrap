@@ -11100,6 +11100,51 @@ Vula i-RiShade?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>Izaziso zeVoidstrap zicinyiwe. Zivule kwiiSetingi ukuze ufumane izaziso zokungena.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>Idesktop yonke</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>Isandi somdlalo kuphela</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>Qala okanye umise ukurekhoda</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>Stereo</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>Ukucima isirekhodi seeklip kuya kulahla ukudlala kwakhona okungekagcinwa. Qhubeka?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>Isiguquli sevidiyo</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>Okuzenzekelayo kukhetha esona siguquli sevidiyo silungileyo kule khompyutha kwaye kusebenzisa iH.264 xa iHEVC ingafumaneki.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>Ihardware kuphela</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>Isoftware kuphela</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>Ivolyum yesandi somdlalo</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>Ivolyum yemakrofoni</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>Thulisa</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>Uhlobo lwefayile</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>Ifomathi yesandi</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>Isimbo</value>
   </data>

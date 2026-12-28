@@ -11095,6 +11095,51 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ההתראות של Voidstrap כבויות. הפעל אותן בהגדרות כדי לקבל התראות הצטרפות.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>כל שולחן העבודה</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>רק שמע המשחק</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>התחלה או עצירה של ההקלטה</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>מונו</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>סטריאו</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>כיבוי מקליט הקליפים ימחק את ההילוך החוזר שעדיין לא נשמר. להמשיך?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>מקודד</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>המצב האוטומטי בוחר את המקודד הטוב ביותר במחשב הזה ומשתמש ב־H.264 כאשר HEVC אינו זמין.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>חומרה בלבד</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>תוכנה בלבד</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>עוצמת שמע המשחק</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>עוצמת המיקרופון</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>השתקה</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>סוג קובץ</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>תבנית שמע</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>סגנון</value>
   </data>

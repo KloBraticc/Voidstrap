@@ -11101,6 +11101,51 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>ການແຈ້ງເຕືອນຂອງ Voidstrap ປິດຢູ່. ເປີດມັນໃນການຕັ້ງຄ່າເພື່ອຮັບການແຈ້ງເຕືອນເຂົ້າຮ່ວມ.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ໜ້າຈໍທັງໝົດ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>ສະເພາະສຽງເກມ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ເລີ່ມ ຫຼື ຢຸດການບັນທຶກ</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>ໂມໂນ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ສະເຕຣິໂອ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>ການປິດຕົວບັນທຶກຄລິບຈະລຶບການຫຼິ້ນຄືນທີ່ຍັງບໍ່ໄດ້ບັນທຶກ. ດຳເນີນການຕໍ່ບໍ?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ຕົວເຂົ້າລະຫັດ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ອັດຕະໂນມັດຈະເລືອກຕົວເຂົ້າລະຫັດທີ່ດີທີ່ສຸດໃນຄອມພິວເຕີນີ້ ແລະ ໃຊ້ H.264 ເມື່ອບໍ່ມີ HEVC.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>ສະເພາະຮາດແວ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>ສະເພາະຊອບແວ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>ລະດັບສຽງເກມ</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>ລະດັບສຽງໄມໂຄຣໂຟນ</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ປິດສຽງ</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>ປະເພດໄຟລ໌</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>ຮູບແບບສຽງ</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>ແບບ</value>
   </data>

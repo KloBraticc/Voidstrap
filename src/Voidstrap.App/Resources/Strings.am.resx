@@ -11100,6 +11100,51 @@ RiShade ይንቃ?</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>የ Voidstrap ማሳወቂያዎች ጠፍተዋል። የመቀላቀል ማሳወቂያዎችን ለማግኘት በቅንብሮች ውስጥ ያብሯቸው።</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ሙሉ ዴስክቶፕ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>የጨዋታ ድምጽ ብቻ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ቅጂ ጀምር ወይም አቁም</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>ሞኖ</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>ስቴሪዮ</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>መቅረጫውን ማጥፋት ገና ያልተቀመጠውን ድጋሚ ማጫወቻ ያስወግዳል። ይቀጥል?</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>ኢንኮደር</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>ራስ-ሰር በዚህ ኮምፒውተር ላይ ያለውን ምርጥ ኢንኮደር ይመርጣል፣ HEVC በማይገኝበት ጊዜ H.264 ይጠቀማል።</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>ሃርድዌር ብቻ</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>ሶፍትዌር ብቻ</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>የጨዋታ ድምጽ መጠን</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>የማይክሮፎን ድምጽ መጠን</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>ድምጸ-ከል አድርግ</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>የፋይል ዓይነት</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>የድምጽ ቅርጸት</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>ቅጥ</value>
   </data>

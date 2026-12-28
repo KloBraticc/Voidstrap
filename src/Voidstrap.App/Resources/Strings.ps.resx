@@ -11101,6 +11101,51 @@ RiShade فعال شي؟</value>
   <data name="Ui.JoinAlerts.NotificationsOff" xml:space="preserve">
     <value>د Voidstrap خبرتیاوې بندې دي. د ګډون خبرتیاوو لپاره یې په ترتیباتو کې چالانې کړئ.</value>
   </data>
+  <data name="Ui.Clipper.AudioDesktop" xml:space="preserve">
+    <value>ټول ډیسټاپ</value>
+  </data>
+  <data name="Ui.Clipper.AudioGame" xml:space="preserve">
+    <value>یوازې د لوبې غږ</value>
+  </data>
+  <data name="Ui.Clipper.ToggleRecordingShortcut" xml:space="preserve">
+    <value>ثبت پیل یا ودرول</value>
+  </data>
+  <data name="Ui.Clipper.AudioMono" xml:space="preserve">
+    <value>مونو</value>
+  </data>
+  <data name="Ui.Clipper.AudioStereo" xml:space="preserve">
+    <value>سټیریو</value>
+  </data>
+  <data name="Ui.Clipper.DisablePrompt" xml:space="preserve">
+    <value>د کلیپ ثبتوونکي بندول هغه بیا غږول له منځه وړي چې لا نه دي خوندي شوي. دوام ورکړئ؟</value>
+  </data>
+  <data name="Ui.Clipper.Encoder" xml:space="preserve">
+    <value>کوډوونکی</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHint" xml:space="preserve">
+    <value>اتومات حالت د دې کمپیوټر غوره کوډوونکی ټاکي او کله چې HEVC شتون ونلري H.264 کاروي.</value>
+  </data>
+  <data name="Ui.Clipper.EncoderHardware" xml:space="preserve">
+    <value>یوازې هارډویر</value>
+  </data>
+  <data name="Ui.Clipper.EncoderSoftware" xml:space="preserve">
+    <value>یوازې سافټویر</value>
+  </data>
+  <data name="Ui.Clipper.OutputVolume" xml:space="preserve">
+    <value>د لوبې د غږ کچه</value>
+  </data>
+  <data name="Ui.Clipper.MicrophoneVolume" xml:space="preserve">
+    <value>د مایکروفون د غږ کچه</value>
+  </data>
+  <data name="Ui.Clipper.Mute" xml:space="preserve">
+    <value>غږ بندول</value>
+  </data>
+  <data name="Ui.Clipper.FileType" xml:space="preserve">
+    <value>د فایل ډول</value>
+  </data>
+  <data name="Ui.Clipper.AudioFormat" xml:space="preserve">
+    <value>د غږ بڼه</value>
+  </data>
   <data name="Ui.MusicIsland.Style" xml:space="preserve">
     <value>سټایل</value>
   </data>
