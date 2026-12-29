@@ -7,8 +7,8 @@ namespace Voidstrap.Integrations.FrameGeneration
         private const int IntervalSamples = 16;
         private const int DelaySamples = 32;
         private const double LongestGapMs = 250;
-        private const double LongestPairMs = 110;
-        private const double LongestIntervalMs = 70;
+        private const double LongestPairMs = 170;
+        private const double LongestIntervalMs = 105;
 
         private readonly double[] _frames = new double[Capacity];
         private readonly double[] _arrivals = new double[Capacity];
