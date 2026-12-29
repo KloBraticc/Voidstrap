@@ -11699,7 +11699,7 @@ Activezi RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Rotește fiecare cadru după ultima ta mișcare a mouse-ului chiar înainte să îl vezi, astfel încât camera răspunde mai repede. Recreează NVIDIA Reflex 2 pentru orice placă video. Are nevoie de puțină putere grafică liberă, așa că setează o limită de frecvență a cadrelor. Oprește generarea de cadre.</value>
+    <value>Rotește fiecare cadru după ultima ta mișcare a mouse-ului chiar înainte să îl vezi, astfel încât camera răspunde mai repede. Recreează NVIDIA Reflex 2 pentru orice placă video. Oprește generarea de cadre.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Afișează latența camerei</value>

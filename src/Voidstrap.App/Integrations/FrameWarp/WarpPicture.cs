@@ -1,26 +1,21 @@
-using System.Numerics;
 using Voidstrap.Integrations.Overlays;
 
 namespace Voidstrap.Integrations.FrameWarp
 {
-    internal sealed class WarpPicture(OutputImage world, OutputImage front) : IDisposable
+    internal sealed class WarpPicture(OutputImage image, NativeObject surface) : IDisposable
     {
-        public OutputImage World => world;
+        public OutputImage Image => image;
 
-        public OutputImage Front => front;
+        public NativeObject Surface => surface;
 
         public double FrameMs { get; set; }
 
-        public Vector3 Shift { get; set; }
-
-        public double StartedMs { get; set; }
-
-        public double LeftMs { get; set; }
+        public double FreeMs { get; set; }
 
         public void Dispose()
         {
-            world.Dispose();
-            front.Dispose();
+            surface.Dispose();
+            image.Dispose();
         }
     }
 }

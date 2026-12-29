@@ -11699,7 +11699,7 @@ Włączyć RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Obraca każdą klatkę według twojego ostatniego ruchu myszy tuż przed jej wyświetleniem, dzięki czemu kamera reaguje szybciej. Odtwarza NVIDIA Reflex 2 dla każdej karty graficznej. Potrzebuje trochę wolnej mocy karty graficznej, więc ustaw limit liczby klatek na sekundę. Wyłącza generowanie klatek.</value>
+    <value>Obraca każdą klatkę według twojego ostatniego ruchu myszy tuż przed jej wyświetleniem, dzięki czemu kamera reaguje szybciej. Odtwarza NVIDIA Reflex 2 dla każdej karty graficznej. Wyłącza generowanie klatek.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Pokaż opóźnienie kamery</value>

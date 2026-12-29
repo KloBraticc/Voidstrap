@@ -256,7 +256,7 @@ namespace Voidstrap.Integrations.Overlays
             while (true)
             {
                 RenderImage next = _history[_historyCount] ??= CreateImage();
-                if (!_wgc!.TryCopyFrame(_context!, (effects ? _raw! : next).Texture, _width, _height, _margins, out double captured))
+                if (!TryCopyFrame((effects ? _raw! : next).Texture, out double captured))
                     return fresh;
                 fresh = true;
                 _captured++;
@@ -475,17 +475,21 @@ namespace Voidstrap.Integrations.Overlays
         private void ShowNative()
         {
             if (_readout == null)
-            {
                 HideOutput();
-                return;
-            }
+            else
+                ShowReadout();
+            HideWarp();
+        }
+
+        private void ShowReadout()
+        {
             if (_onScreen == _readoutImage && _outputShown && !_redraw)
                 return;
             _redraw = false;
             _readoutImage ??= new OutputImage(_factory!, _device!, OverlayHud.Width, OverlayHud.Height, 2, AlphaMode.Premultiplied);
             ShowOutput(_readoutImage);
             _context!.ClearRenderTargetView(_readoutImage.Target, new Color4(0, 0, 0, 0));
-            DrawOverlay(_readoutImage.Target, _readout.Read, 0, 0, OverlayHud.Width, OverlayHud.Height);
+            DrawOverlay(_readoutImage.Target, _readout!.Read, 0, 0, OverlayHud.Width, OverlayHud.Height);
             _readoutImage.Chain.Present(0, PresentFlags.None);
             _context.Flush();
         }

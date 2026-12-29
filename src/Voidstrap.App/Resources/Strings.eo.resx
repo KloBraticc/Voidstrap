@@ -11392,7 +11392,7 @@ Ekzemplo:
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Turnas ĉiun kadron laŭ via lasta musmovo tuj antaŭ ol vi vidas ĝin, do la kamerao reagas pli rapide. Rekreas NVIDIA Reflex 2 por ĉiu grafika karto. Bezonas iom da libera grafika povo, do agordu framfrekvencan limon. Malŝaltas la generadon de kadroj.</value>
+    <value>Turnas ĉiun kadron laŭ via lasta musmovo tuj antaŭ ol vi vidas ĝin, do la kamerao reagas pli rapide. Rekreas NVIDIA Reflex 2 por ĉiu grafika karto. Malŝaltas la generadon de kadroj.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Montru la prokraston de la kamerao</value>

@@ -11698,7 +11698,7 @@ Ejemplo:
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Gira cada fotograma según tu último movimiento del ratón justo antes de que lo veas, así la cámara responde más rápido. Recrea NVIDIA Reflex 2 para cualquier tarjeta gráfica. Necesita algo de potencia gráfica libre, así que pon un límite de velocidad de fotogramas. Desactiva la generación de fotogramas.</value>
+    <value>Gira cada fotograma según tu último movimiento del ratón justo antes de que lo veas, así la cámara responde más rápido. Recrea NVIDIA Reflex 2 para cualquier tarjeta gráfica. Desactiva la generación de fotogramas.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Mostrar la latencia de la cámara</value>

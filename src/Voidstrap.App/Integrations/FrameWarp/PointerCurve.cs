@@ -7,7 +7,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const uint ReadAcceleration = 0x03;
         private const uint ReadSpeed = 0x70;
         private const int UsualSpeed = 10;
-        private static readonly LookAngles[] Curve = [new(0, 0), new(1.505, 0.685), new(4.375, 2.65), new(13.5, 12.15), new(140, 284)];
+        private static readonly (double Counts, double Pointer)[] Curve = [(0, 0), (1.505, 0.685), (4.375, 2.65), (13.5, 12.15), (140, 284)];
 
         private readonly double _speed;
         private readonly bool _accelerated;
@@ -30,17 +30,26 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public LookAngles Move(int x, int y)
         {
-            double scale = _speed;
-            if (_accelerated)
-            {
-                double size = Math.Max(Math.Abs(x), Math.Abs(y)) + Math.Min(Math.Abs(x), Math.Abs(y)) / 2.0;
-                int part = 1;
-                while (part < Curve.Length - 1 && Curve[part].Yaw < size)
-                    part++;
-                LookAngles start = Curve[part - 1], reach = Curve[part] - start;
-                scale *= size > 0 ? (start.Pitch + (size - start.Yaw) * reach.Pitch / reach.Yaw) / size : 0;
-            }
-            return new LookAngles(x * scale, y * scale);
+            double size = Size(x, y);
+            return size > 0 ? new LookAngles(x, y) * (_speed * (_accelerated ? Along(size, false) / size : 1)) : default;
+        }
+
+        public LookAngles Counts(int x, int y)
+        {
+            double size = Size(x, y) / _speed;
+            return size > 0 ? new LookAngles(x, y) * ((_accelerated ? Along(size, true) / size : 1) / _speed) : default;
+        }
+
+        private static double Size(int x, int y) => Math.Max(Math.Abs(x), Math.Abs(y)) + Math.Min(Math.Abs(x), Math.Abs(y)) / 2.0;
+
+        private static double Along(double value, bool back)
+        {
+            int part = 1;
+            while (part < Curve.Length - 1 && (back ? Curve[part].Pointer : Curve[part].Counts) < value)
+                part++;
+            ((double fromCounts, double fromPointer), (double toCounts, double toPointer)) = (Curve[part - 1], Curve[part]);
+            double steepness = (toPointer - fromPointer) / (toCounts - fromCounts);
+            return back ? fromCounts + (value - fromPointer) / steepness : fromPointer + (value - fromCounts) * steepness;
         }
 
         [LibraryImport("user32.dll", EntryPoint = "SystemParametersInfoW")]

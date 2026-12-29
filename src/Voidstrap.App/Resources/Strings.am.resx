@@ -11392,7 +11392,7 @@ RiShade ይንቃ?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>እያንዳንዱን ፍሬም ከማየትዎ በፊት በቅርብ የመዳፊት እንቅስቃሴዎ መሠረት ያዞራል፣ ስለዚህ ካሜራው በፍጥነት ምላሽ ይሰጣል። NVIDIA Reflex 2ን ለሁሉም ግራፊክስ ካርዶች እንደገና ይሠራል። ትንሽ ነፃ የግራፊክስ አቅም ይፈልጋል፣ ስለዚህ የፍሬም ተመን ገደብ ያዘጋጁ። ፍሬም ማመንጨትን ያጠፋል።</value>
+    <value>እያንዳንዱን ፍሬም ከማየትዎ በፊት በቅርብ የመዳፊት እንቅስቃሴዎ መሠረት ያዞራል፣ ስለዚህ ካሜራው በፍጥነት ምላሽ ይሰጣል። NVIDIA Reflex 2ን ለሁሉም ግራፊክስ ካርዶች እንደገና ይሠራል። ፍሬም ማመንጨትን ያጠፋል።</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>የካሜራ መዘግየትን አሳይ</value>

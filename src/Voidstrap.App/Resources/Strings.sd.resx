@@ -11393,7 +11393,7 @@ RiShade فعال ڪجي؟</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>هر فريم کي توهان جي ڏسڻ کان ٿورو اڳ توهان جي ماؤس جي آخري حرڪت مطابق ڦيرائي ٿو، تنهنڪري ڪئميرا تيزيءَ سان جواب ڏئي ٿي. هر گرافڪس ڪارڊ لاءِ NVIDIA Reflex 2 کي ٻيهر ٺاهي ٿو. ٿوري خالي گرافڪس طاقت گهرجي، تنهنڪري فريم جي شرح جي حد مقرر ڪريو. فريم ٺاهڻ بند ڪري ٿو.</value>
+    <value>هر فريم کي توهان جي ڏسڻ کان ٿورو اڳ توهان جي ماؤس جي آخري حرڪت مطابق ڦيرائي ٿو، تنهنڪري ڪئميرا تيزيءَ سان جواب ڏئي ٿي. هر گرافڪس ڪارڊ لاءِ NVIDIA Reflex 2 کي ٻيهر ٺاهي ٿو. فريم ٺاهڻ بند ڪري ٿو.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>ڪئميرا جي دير ڏيکاريو</value>

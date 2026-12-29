@@ -11393,7 +11393,7 @@ RiShade فعال شي؟</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>هر چوکاټ ستاسو د موږک د وروستي حرکت سره سم د لیدلو څخه لږ دمخه څرخوي، نو کیمره ګړندۍ غبرګون ښیي. د هر ګرافیک کارت لپاره NVIDIA Reflex 2 بیا جوړوي. لږ خالي ګرافیکي ځواک ته اړتیا لري، نو د چوکاټ نرخ حد وټاکئ. د چوکاټ تولید بندوي.</value>
+    <value>هر چوکاټ ستاسو د موږک د وروستي حرکت سره سم د لیدلو څخه لږ دمخه څرخوي، نو کیمره ګړندۍ غبرګون ښیي. د هر ګرافیک کارت لپاره NVIDIA Reflex 2 بیا جوړوي. د چوکاټ تولید بندوي.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>د کیمرې ځنډ وښایاست</value>

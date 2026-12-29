@@ -11387,7 +11387,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Na-atụgharị okpokolo agba ọ bụla dịka mmegharị òké gị kacha ọhụrụ si dị tupu ị hụ ya, ya mere igwefoto na-azaghachi ngwa ngwa. Na-emegharị NVIDIA Reflex 2 maka kaadị eserese ọ bụla. Ọ chọrọ obere ike eserese efu, ya mere tọọ oke ọnụego etiti. Na-agbanyụ mmepụta okpokolo agba.</value>
+    <value>Na-atụgharị okpokolo agba ọ bụla dịka mmegharị òké gị kacha ọhụrụ si dị tupu ị hụ ya, ya mere igwefoto na-azaghachi ngwa ngwa. Na-emegharị NVIDIA Reflex 2 maka kaadị eserese ọ bụla. Na-agbanyụ mmepụta okpokolo agba.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Gosi igbu oge nke igwefoto</value>

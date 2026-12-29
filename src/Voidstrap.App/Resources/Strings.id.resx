@@ -11699,7 +11699,7 @@ Aktifkan RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Memutar setiap frame mengikuti gerakan mouse terbaru Anda tepat sebelum Anda melihatnya, sehingga kamera merespons lebih cepat. Membuat ulang NVIDIA Reflex 2 untuk semua kartu grafis. Butuh sedikit tenaga grafis yang bebas, jadi atur batas kecepatan bingkai. Mematikan pembuatan frame.</value>
+    <value>Memutar setiap frame mengikuti gerakan mouse terbaru Anda tepat sebelum Anda melihatnya, sehingga kamera merespons lebih cepat. Membuat ulang NVIDIA Reflex 2 untuk semua kartu grafis. Mematikan pembuatan frame.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Tampilkan latensi kamera</value>

@@ -20,6 +20,8 @@ namespace Voidstrap.Integrations.FrameWarp
             }
         }
 
+        public double LateMs { get; set; }
+
         public void Add(double timeMs, LookAngles counts, LookAngles pointer)
         {
             lock (_gate)
@@ -29,6 +31,30 @@ namespace Voidstrap.Integrations.FrameWarp
                 _counts[at] = _counts[before] + counts;
                 _pointer[at] = _pointer[before] + pointer;
                 _added++;
+            }
+        }
+
+        public void Settle(double sinceMs, LookAngles missing)
+        {
+            lock (_gate)
+            {
+                long first = _added;
+                while (first > Math.Max(1, _added - Capacity + 1) && _times[(first - 1) % Capacity] > sinceMs)
+                    first--;
+                LookAngles before = _counts[(first - 1 + Capacity) % Capacity];
+                double whole = 0;
+                for (long i = first; i < _added; i++)
+                    whole += (_counts[i % Capacity] - _counts[(i - 1) % Capacity]).Length;
+                if (whole == 0)
+                    return;
+                double part = 0;
+                for (long i = first; i < _added; i++)
+                {
+                    LookAngles counts = _counts[i % Capacity];
+                    part += (counts - before).Length;
+                    before = counts;
+                    _counts[i % Capacity] = counts + missing * (part / whole);
+                }
             }
         }
 
@@ -52,7 +78,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     else
                         high = middle;
                 }
-                double end = _times[high % Capacity], start = Math.Max(_times[low % Capacity], end - LongestStepMs);
+                double end = _times[high % Capacity], start = Math.Max(_times[low % Capacity], end - LongestStepMs - LateMs);
                 double share = end > start ? Math.Clamp((timeMs - start) / (end - start), 0, 1) : 1;
                 LookAngles first = values[low % Capacity];
                 return first + (values[high % Capacity] - first) * share;

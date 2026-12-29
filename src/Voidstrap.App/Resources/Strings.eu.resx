@@ -11392,7 +11392,7 @@ RiShade gaitu?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Fotograma bakoitza zure saguaren azken mugimenduaren arabera biratzen du, ikusi baino pixka bat lehenago, kamerak azkarrago erantzun dezan. NVIDIA Reflex 2 berregiten du edozein txartel grafikorentzat. Potentzia grafiko libre apur bat behar du, beraz ezarri fotograma-tasa muga bat. Fotogramen sorkuntza desaktibatzen du.</value>
+    <value>Fotograma bakoitza zure saguaren azken mugimenduaren arabera biratzen du, ikusi baino pixka bat lehenago, kamerak azkarrago erantzun dezan. NVIDIA Reflex 2 berregiten du edozein txartel grafikorentzat. Fotogramen sorkuntza desaktibatzen du.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Erakutsi kameraren atzerapena</value>

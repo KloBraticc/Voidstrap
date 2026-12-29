@@ -65,7 +65,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
             float spread(float2 r, float3 W)
             {
-                return W.x * r.x * r.x + 2 * W.y * r.x * r.y + W.z * r.y * r.y;
+                return max(W.x * r.x * r.x + 2 * W.y * r.x * r.y + W.z * r.y * r.y, 0);
             }
 
             float parted(float frozen, float moved)
@@ -93,7 +93,9 @@ namespace Voidstrap.Integrations.FrameWarp
                 #define SAMPLES 240
                 #define TRIES 4
                 #define SMOOTH 0.1
+                #define SMOOTHER 0.5
                 #define GRAIN 0.000015
+                #define FREE 0.02
 
                 struct Equations
                 {
@@ -176,7 +178,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     return e;
                 }
 
-                void solve(Equations e, float4 m, float3 t, float lift, float units, bool carried, float wanted, out float4 dm, out float3 dt, out float dl, out float3 doubt)
+                void solve(Equations e, float4 m, float3 t, float lift, float units, bool carried, float wanted, bool zooming, out float4 dm, out float3 dt, out float dl, out float3 doubt)
                 {
                     float4 M[24];
                     [unroll] for (int r = 0; r < 8; r++)
@@ -189,7 +191,7 @@ namespace Voidstrap.Integrations.FrameWarp
                         M[r * 3 + 2] = float4(e.part[9 + (r >> 2)][r & 3], r == 0, r == 1, 0);
                     }
                     float size = M[0].x + M[3].y + 1e-3;
-                    float stiff[8] = { 1e-6 * size, 1e-6 * size, 0.002 * size, 0.02 * size, 1e-4 * size, 1e-4 * size, 1e-4 * size, carried ? last.y * units : 1e6 * size };
+                    float stiff[8] = { 1e-6 * size, 1e-6 * size, 0.002 * size, (zooming ? 1e-4 : 0.02) * size, 1e-4 * size, 1e-4 * size, 1e-4 * size, carried ? last.y * units : 1e6 * size };
                     float now[8] = { m.x, m.y, m.z, m.w, t.x, t.y, t.z, lift - (carried ? wanted : 0) };
                     [unroll] for (int n = 0; n < 8; n++)
                     {
@@ -221,11 +223,13 @@ namespace Voidstrap.Integrations.FrameWarp
                             M[u * 3 + 12].xyz -= C[u];
                         }
                     }
+                    float own[8];
+                    [unroll] for (int d = 0; d < 8; d++) own[d] = max(M[d * 3 + (d >> 2)][d & 3], 1e-3 * size);
                     [loop] for (uint i = 0; i < 8; i++)
                     {
                         uint part = i >> 2;
                         float4 pick = uint4(0, 1, 2, 3) == (i & 3);
-                        float inv = 1 / max(dot(M[i * 3 + part], pick), 1e-9 * size);
+                        float inv = 1 / max(dot(M[i * 3 + part], pick), 1e-6 * own[i]);
                         float4 first = M[i * 3] * inv, second = M[i * 3 + 1] * inv, third = M[i * 3 + 2] * inv;
                         [loop] for (uint j = 0; j < 8; j++)
                         {
@@ -265,6 +269,16 @@ namespace Voidstrap.Integrations.FrameWarp
                     nearOut[id.xy] = any(gone < 0) || any(gone > work.xy) ? float2(old.x, 0) : old;
                 }
 
+                RWTexture2D<float4> flowOut : register(u0);
+
+                [numthreads(8, 8, 1)]
+                void CSForesee(uint3 id : SV_DispatchThreadID)
+                {
+                    float2 p = (id.xy + 0.5) * 4;
+                    float near = nearBefore.SampleLevel(lin, cellUv(placed(p, float4(due, 0), 0, 0)), 0).x;
+                    flowOut[id.xy] = float4(placed(p, float4(due, 0), slid + cross(centre, due), near) - p, 0, 0);
+                }
+
                 Texture2D<float4> flowIn : register(t0);
                 Texture2D<float4> tensorIn : register(t1);
                 Texture2D<float> frozenIn : register(t2);
@@ -272,14 +286,25 @@ namespace Voidstrap.Integrations.FrameWarp
                 Texture2D<float4> before : register(t4);
                 RWTexture2D<float4> fitOut : register(u0);
 
-                static bool fresh;
+                static bool fresh, even;
+
+                float2 usualNear(uint row)
+                {
+                    float2 all = 0;
+                    [loop] for (uint i = 0; i < 12; i++)
+                    {
+                        float2 near = nearIn[uint2((i + 0.5) / 12 * grid.x, row)];
+                        all += float2(near.x * near.y, near.y);
+                    }
+                    return float2((all.x + 0.05) / (all.y + 0.05), min(all.y / 12, 1));
+                }
 
                 bool readCell(uint n, out float2 p, out float2 f, out float3 W, out float2 near)
                 {
                     uint2 cell = uint2(n % uint(grid.x), n / uint(grid.x));
                     p = (cell + 0.5) * 4;
                     float4 v = flowIn[cell];
-                    near = fresh ? float2(1, 0) : nearIn[cell];
+                    near = even ? usualNear(cell.y) : fresh ? float2(1, 0) : nearIn[cell];
                     f = v.xy;
                     float trust = saturate(1.25 - v.z * 12);
                     float2 edge = min(p + f, work.xy - p - f);
@@ -442,10 +467,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 {
                     uint total = uint(grid.x) * uint(grid.y), kind = group.x + uint(args.y);
                     bool probe = kind >= 4;
-                    fresh = probe ? before[uint2(1, 0)].w > 0 : kind == 3;
+                    fresh = probe || kind == 3;
+                    even = probe;
                     if (probe)
                     {
-                        float share = kind == 4 ? 1 / args.z : args.z;
+                        float share = pow(args.z, int(kind) - 5);
                         view *= share;
                         due.xy /= share;
                         slid.xy /= share;
@@ -455,7 +481,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     {
                         turn = kind == 0 || probe ? before[uint2(0, 0)] : kind == 1 ? float4(due, 0) : seeds[uint2(0, kind - 2)];
                         step = kind == 0 || probe ? before[uint2(1, 0)].xyz : kind == 1 ? slid + cross(centre, due) : seeds[uint2(1, kind - 2)].xyz;
-                        raised = probe ? before[uint2(4, 0)].x : 0;
+                        raised = 0;
                         turn.xy *= lens.x / view;
                         step.xy *= lens.x / view;
                     }
@@ -473,12 +499,12 @@ namespace Voidstrap.Integrations.FrameWarp
                             float2 p, f, z;
                             float3 W;
                             if (!readCell(n, p, f, W, z)) continue;
-                            float noise = min(0.01 + 0.35 * max(dot(f, f), sway), NOISE) + 0.0005 * dot(f, f), hold = LOOSE + z.y, cost = 0;
+                            float noise = min(0.01 + 0.35 * max(dot(f, f), sway), NOISE) + 0.0005 * dot(f, f), hold = LOOSE + z.y, cost = 0, smooth = probe ? SMOOTHER : SMOOTH;
                             float2 J[COLUMNS];
                             z.x = max(z.x + raised, 0);
                             float2 r = p + f - columns(p, turn.w, step, z.x, J), along = J[7];
                             float2 pull = applied(W, along);
-                            float loose = hold * noise + dot(pull, along);
+                            float loose = hold * noise + spread(along, W);
                             if (z.x + dot(pull, r) / loose < 0)
                             {
                                 cost = z.x * z.x * hold;
@@ -488,7 +514,7 @@ namespace Voidstrap.Integrations.FrameWarp
                                 pull = 0;
                             }
                             float3 V = W - float3(pull.x * pull.x, pull.x * pull.y, pull.y * pull.y) / loose;
-                            cost = 0.5 * (cost + spread(r, V) / noise + SMOOTH * log(loose / (hold * noise)));
+                            cost = 0.5 * (cost + spread(r, V) / noise + smooth * log(loose / (hold * noise)));
                             float world = exp(-cost / reach), still = exp(-(0.5 * spread(f, W) / noise + 0.2) / reach), lost = exp(-6 / reach);
                             float w = world / (world + still + lost), size = W.x + W.z;
                             float2 L = float2(sqrt(max(V.x, 1e-9)), 0);
@@ -504,7 +530,7 @@ namespace Voidstrap.Integrations.FrameWarp
                             add(e, a, dot(L, r), w);
                             add(e, b, M * r.y, w);
                             float2 slope = applied(W, along), lean = applied(W, J[6]);
-                            float g = J[4].x, k = w * SMOOTH * noise / loose;
+                            float g = J[4].x, k = w * smooth * noise / loose;
                             e.part[6].zw += k * g * g * W.xy;
                             e.part[7].xzw += k * g * float3(lean.x, g * W.z, lean.y);
                             e.part[8].y += k * dot(lean, J[6]);
@@ -520,7 +546,7 @@ namespace Voidstrap.Integrations.FrameWarp
                             float3 dt;
                             float dl;
                             Equations whole = gathered();
-                            solve(whole, turn, step, raised, 1, !fresh, last.z, dm, dt, dl, doubt);
+                            solve(whole, turn, step, raised, probe ? FREE : 1, !fresh, last.z, kind == 1 && guess.w > 0, dm, dt, dl, doubt);
                             if (round < ROUNDS - 1 && dot(dm.xyz, dm.xyz) + dot(dt, dt) < 1)
                             {
                                 turn += dm;
@@ -538,11 +564,10 @@ namespace Voidstrap.Integrations.FrameWarp
                         float3 gap = due - turn.xyz, course = dot(due, due) > 1e-10 ? normalize(due) : 0;
                         float3 off = slid + cross(centre, turn.xyz) - step;
                         float strange = last.x * dot(gap, gap) + (guess.w - last.x) * dot(course, gap) * dot(course, gap) + (fresh ? 0 : drift.w * dot(off, off));
-                        state.x += min(strange * 0.001, 0.1);
+                        state.x += probe ? 0 : min(strange * 0.001, 0.1);
                         fitOut[uint2(0, kind)] = turn;
                         fitOut[uint2(1, kind)] = float4(step, fresh);
-                        fitOut[uint2(2, kind)] = float4(state, 0, 0);
-                        fitOut[uint2(3, kind)] = state.x - before[uint2(2, 0)].x;
+                        fitOut[uint2(2, kind)] = float4(state, before[uint2(0, 0)].w, 0);
                         fitOut[uint2(4, kind)] = float4(raised, 0, before[uint2(4, 0)].y, kind);
                     }
                 }
@@ -554,9 +579,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 {
                     uint best = 0;
                     float low = 1e9;
+                    float zoom = choices[uint2(0, 1)].w, gone = choices[uint2(2, 1)].z;
+                    bool zoomed = abs(zoom) > 0.005 && (choices[uint2(2, 1)].x + 0.1 < choices[uint2(2, 0)].x || abs(gone) > 0.005 && zoom * gone > 0);
                     [loop] for (uint i = 0; i < uint(args.x); i++)
                     {
-                        float cost = choices[uint2(2, i)].x + (i == 0 ? 0 : i < 3 ? 0.01 : 0.05);
+                        float cost = choices[uint2(2, i)].x + (i == 1 ? (zoomed || abs(zoom) < 0.002 ? 0.01 : 0.1) : zoomed ? 1 : i == 0 ? 0 : i == 2 ? 0.01 : 0.05);
                         if (!(cost < low)) continue;
                         low = cost;
                         best = i;
@@ -640,7 +667,7 @@ namespace Voidstrap.Integrations.FrameWarp
                         Equations s = gathered();
                         float3 doubt;
                         float noise = s.part[STATS].x / max(s.part[STATS].y, 1) + 1e-6;
-                        solve(s, m, t.xyz, lift.y, noise / NOISE, t.w == 0, 0, dm, dt, dl, doubt);
+                        solve(s, m, t.xyz, lift.y, noise / NOISE, t.w == 0, 0, lift.w == 1, dm, dt, dl, doubt);
                         bool sound = dot(dm.xyz, dm.xyz) + dot(dt, dt) < 0.01;
                         fitOut[uint2(0, 0)] = sound ? m + dm : m;
                         fitOut[uint2(1, 0)] = sound ? float4(t.xyz + dt, t.w) : t;
@@ -689,7 +716,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     float2 miss = gone - (work.xy * 0.5 + f * u);
                     float3 W = tensorIn[id.xy].xyz * saturate(1.25 - flow.z * 12) * open;
                     float2 pull = applied(W, along);
-                    float strength = dot(pull, along), noise = 0.06 + 0.001 * dot(flow.xy, flow.xy);
+                    float strength = spread(along, W), noise = 0.06 + 0.001 * dot(flow.xy, flow.xy);
                     float change = dot(pull, miss) / max(strength, 1e-6);
                     float info = fair * strength / noise / (1 + spread(miss - along * change, W) / noise);
                     float jump = change * change * held * info / max(held + info, 1e-6);
@@ -730,11 +757,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 #define ALIKE 200
                 #define OWN 0.002
                 #define FLAT 0.0005
-                #define SPARE 0.02
 
                 float coverage(float4 trace)
                 {
-                    return smoothstep(0.55, 0.8, trace.y / (trace.x + trace.y + FLOOR));
+                    float through = trace.z / (trace.w + 1e-6), loose = max(trace.x - through * trace.z * trace.w / (trace.w + FLOOR) * (1 - smoothstep(0.5, 0.8, through)), 0);
+                    return smoothstep(0.55, 0.8, trace.y / (loose + trace.y + FLOOR));
                 }
 
                 float clearness(float4 trace)
@@ -800,53 +827,73 @@ namespace Voidstrap.Integrations.FrameWarp
                         plateOut[id.xy] = float4(now, clearness(trace) < 0.9 ? 0.3 : 0.5);
                         return;
                     }
-                    float3 seenChange = now - then, dueChange = old.rgb - was.rgb, wrong = now - old.rgb;
-                    float still = dot(seenChange, seenChange), world = dot(wrong, wrong), due = dot(dueChange, dueChange);
-                    bool keep = false;
-                    if (weight > 0 && proof > 0.45)
+                    float3 seenChange = now - then, dueChange = old.rgb - was.rgb, darkest = old.rgb, brightest = old.rgb;
+                    [unroll] for (int n = 0; n < 4; n++)
                     {
+                        static const float2 beyond[4] = { float2(1, 0), float2(0, 1), float2(-1, 0), float2(0, -1) };
+                        float4 next = plateIn.SampleLevel(lin, (q + guard + beyond[n]) / size, 0);
+                        if (next.a < 0.45) continue;
+                        darkest = min(darkest, next.rgb);
+                        brightest = max(brightest, next.rgb);
+                    }
+                    float3 wrong = now - clamp(now, darkest, brightest);
+                    float still = dot(seenChange, seenChange), due = dot(dueChange, dueChange), world = dot(wrong, wrong);
+                    bool keep = false;
+                    if (weight > 0)
+                    {
+                        float held = 0, loose = 0, around = 0, between = 0;
+                        if (still < FLAT)
+                        {
+                            float holds[12];
+                            [unroll] for (int k = 0; k < 12; k++)
+                            {
+                                static const int2 reach[12] = {
+                                    int2(6, 1), int2(-1, 6), int2(-6, -1), int2(1, -6),
+                                    int2(13, 13), int2(-13, 13), int2(-13, -13), int2(13, -13),
+                                    int2(52, 9), int2(-9, 52), int2(-52, -9), int2(9, -52)
+                                };
+                                int2 next = clamp(at + int2(reach[k] * 0.25 / lens.z), 0, most);
+                                float3 apart = currColor[next].rgb - now;
+                                float4 there = traceIn[next];
+                                float same = dot(apart, apart) < FLAT, over = coverage(there), sum = there.x + there.y;
+                                holds[k] = same * over;
+                                held += holds[k];
+                                around += over;
+                                loose += same * (1 - over) * sum / (sum + FLOOR);
+                            }
+                            [unroll] for (int g = 0; g < 12; g += 4) between += holds[g] * holds[g + 2] + holds[g + 1] * holds[g + 3];
+                        }
                         float3 a = slopes(currColor, at), b = slopes(prevColor, at);
                         float shape = saturate(min(a.z, b.z) * 12 - 0.2) * saturate(dot(a.xy, b.xy) / max(a.z * b.z, 1e-6) * 5 - 4);
-                        float beside = 0;
-                        [unroll] for (int k = 0; k < 8; k++)
+                        float beside = max(around - 1, 0) * 0.4;
+                        [unroll] for (int j = 0; j < 8; j++)
                         {
-                            static const int2 around[8] = { int2(2, 1), int2(-1, 2), int2(-2, -1), int2(1, -2), int2(5, -3), int2(3, 5), int2(-5, 3), int2(-3, -5) };
-                            int2 next = clamp(at + around[k], 0, most);
+                            static const int2 close[8] = { int2(2, 1), int2(-1, 2), int2(-2, -1), int2(1, -2), int2(5, -3), int2(3, 5), int2(-5, 3), int2(-3, -5) };
+                            int2 next = clamp(at + close[j], 0, most);
                             float3 apart = currColor[next].rgb - now;
                             beside += (1 - clearness(traceIn[next])) / (1 + dot(apart, apart) * ALIKE);
                         }
-                        float ease = 1 / (1 + (still + due) * 10), sure = weight * saturate(proof * 5 - 3);
-                        float held = sure * saturate(shape + beside * 0.4);
+                        float sure = weight * saturate(proof * 5 - 3), ease = 1 / (1 + (still + due) * 10);
+                        float2 move = p - q;
+                        float across = abs(dot(a.xy, move)), slant = smoothstep(0.25, 0.5, across / max(a.z * length(move), 1e-6));
+                        float passing = 3 * slant * min(across * across * 0.25, a.z * a.z);
+                        float stays = shape * saturate(1 - still * 4 / max(passing, 1e-6)) * min(passing, 0.06);
                         trace *= exp(-sure / 16);
-                        if (world < 0.0012) trace.y *= 1 - 0.25 * weight;
-                        trace += float4(sure * min(still, 0.06), held * min(world, 0.06), sure * ease * dot(seenChange, dueChange), sure * ease * due);
+                        if (proof > 0.45 && world < 0.0012) trace.y *= 1 - 0.25 * weight;
+                        trace.y += max(sure * saturate(shape + beside * 0.4) * min(world, 0.06), weight * stays);
+                        trace.xzw += sure * ease * float3(still, dot(seenChange, dueChange), due);
                         keep = proof > 0.6 && world > 0.004 && still < world * 0.2 && shape + beside > 0.3;
                         int2 from = int2(q);
                         if (still > 0.004 && all(from >= 0) && all(from <= most) && clearness(traceIn[from]) > 0.9)
                         {
                             float3 direct = now - prevColor.SampleLevel(lin, q * full.zw, 0).rgb;
-                            if (dot(direct, direct) < still * 0.15) trace.y *= 1 - 0.5 * weight;
+                            if (dot(direct, direct) < still * 0.15) trace.y *= 1 - 0.95 * weight;
                         }
-                    }
-                    if (weight > 0 && still < FLAT)
-                    {
-                        float held = 0, loose = 0;
-                        [unroll] for (int k = 0; k < 12; k++)
+                        if (still < FLAT)
                         {
-                            static const int2 reach[12] = {
-                                int2(6, 1), int2(-1, 6), int2(-6, -1), int2(1, -6),
-                                int2(13, 13), int2(-13, 13), int2(-13, -13), int2(13, -13),
-                                int2(52, 9), int2(-9, 52), int2(-52, -9), int2(9, -52)
-                            };
-                            int2 next = clamp(at + int2(reach[k] * 0.25 / lens.z), 0, most);
-                            float3 apart = currColor[next].rgb - now;
-                            float4 there = traceIn[next];
-                            float same = dot(apart, apart) < FLAT, over = coverage(there), sum = there.x + there.y;
-                            held += same * over;
-                            loose += same * (1 - over) * sum / (sum + FLOOR);
+                            if (held > loose && (proof < 0.45 || world > 0.0012 || between > 1.5)) trace.y = max(trace.y, min(trace.y + 0.008 * weight, 0.06));
+                            else if (loose > held * 6) trace.y *= 1 - 0.2 * weight;
                         }
-                        if (held > loose) trace.y = max(trace.y, min(trace.y + 0.008 * weight, 0.06));
-                        else if (loose > held * 6) trace.y *= 1 - 0.2 * weight;
                     }
                     traceOut[at] = trace;
                     float4 fresh = float4(now, weight <= 0 ? max(was.a, 0.5) : world < 0.003 + still * 0.1 ? min(max(proof, 0.5) + 0.1, 1) : 0.5);
@@ -867,92 +914,78 @@ namespace Voidstrap.Integrations.FrameWarp
                     frozenOut[id.xy] = sum / 16;
                 }
 
-                struct VSOut
-                {
-                    float4 pos : SV_Position;
-                    float2 uv : TEXCOORD0;
-                };
+                Texture2D<float2> nearIn : register(t0);
+                Texture2D<float> frozenCells : register(t1);
+                RWTexture2D<float4> rowsOut : register(u0);
 
-                VSOut VSMain(uint id : SV_VertexID)
+                [numthreads(1, 8, 1)]
+                void CSRows(uint3 id : SV_DispatchThreadID)
                 {
-                    VSOut o;
-                    o.uv = float2((id << 1) & 2, id & 2);
-                    o.pos = float4(o.uv * float2(2.0, -2.0) + float2(-1.0, 1.0), 0.0, 1.0);
-                    return o;
+                    float4 sums = 0;
+                    float cross = 0;
+                    [loop] for (uint x = 0; x < (uint)grid.x; x++)
+                    {
+                        float2 near = nearIn[uint2(x, id.y)];
+                        float weight = near.y / (near.y + 20) * (1 - frozenCells[uint2(x, id.y)]), across = (x + 0.5) * grid.z - 0.5;
+                        sums += weight * float4(1, across, across * across, near.x);
+                        cross += weight * across * near.x;
+                    }
+                    rowsOut[uint2(0, id.y)] = sums;
+                    rowsOut[uint2(1, id.y)] = cross;
+                }
+
+                float4 VSMain(uint id : SV_VertexID) : SV_Position
+                {
+                    float2 uv = float2((id << 1) & 2, id & 2);
+                    return float4(uv * float2(2.0, -2.0) + float2(-1.0, 1.0), 0.0, 1.0);
+                }
+
+                Texture2D<float4> captured : register(t0);
+
+                float4 PSShrink(float4 pos : SV_Position) : SV_Target
+                {
+                    float2 size;
+                    captured.GetDimensions(size.x, size.y);
+                    int2 taps = max((int2)ceil(args.xy * 0.5 - 0.01), 1);
+                    float2 low = (pos.xy - 0.5) * args.xy + args.zw, step = args.xy / taps;
+                    float4 sum = 0;
+                    [loop] for (int k = 0; k < taps.x * taps.y; k++)
+                        sum += captured.SampleLevel(lin, (low + (float2(k % taps.x, k / taps.x) + 0.5) * step) / size, 0);
+                    return sum / (taps.x * taps.y);
                 }
 
                 Texture2D<float4> frame : register(t0);
                 Texture2D<float4> plateNow : register(t1);
                 Texture2D<float4> traceMap : register(t2);
-                Texture2D<float2> nearMap : register(t3);
 
-                float nearAt(float2 y)
+                float4 PSBackdrop(float4 pos : SV_Position) : SV_Target
                 {
-                    [branch] if (drift.w > 0) y = placedFull(y, float4(drift.xyz, 0), 0, 0);
-                    return nearMap.SampleLevel(lin, cellUvFull(clamp(y, 0, full.xy)), 0).x;
+                    float4 seen = plateNow[int2(pos.xy)];
+                    float known = smoothstep(0.4, 0.5, seen.a);
+                    return float4(seen.rgb * known, known);
                 }
 
-                float2 older(float2 y)
+                struct Masks
                 {
-                    [branch] if (drift.w <= 0) return y;
-                    return placedFull(y, float4(drift.xyz, 0), orbit.xyz - rotated(orbit.xyz, drift.xyz), nearAt(y));
-                }
+                    float4 world : SV_Target0;
+                    float4 front : SV_Target1;
+                };
 
-                bool direct(float2 y)
+                Masks PSMasks(float4 pos : SV_Position)
                 {
-                    [branch] if (drift.w <= 0 || any(y < 0) || any(y > full.xy)) return false;
-                    int2 low = max(int2(y - 2), 0), high = min(int2(y + 2), int2(full.xy) - 1);
-                    float open = min(clearness(traceMap[low]), clearness(traceMap[high]));
-                    open = min(open, min(clearness(traceMap[int2(low.x, high.y)]), clearness(traceMap[int2(high.x, low.y)])));
-                    return min(open, clearness(traceMap[int2(y)])) > 0.9;
-                }
-
-                float3 behind(float2 y)
-                {
-                    [branch] if (direct(y)) return smooth(frame, y, full.xy).rgb;
-                    return smooth(plateNow, older(y) + plate.zw, plate.xy).rgb;
-                }
-
-                float taper(float inner, float gap)
-                {
-                    if (gap <= 0.5) return inner;
-                    float band = gap * 4;
-                    return inner >= band ? inner - gap : (band - gap) * pow(max(inner / band, 1e-4), 1.3333);
-                }
-
-                float filled(float x, float y, float size)
-                {
-                    return y < x ? taper(abs(x), x - y) : size - taper(abs(size - x), y - x);
-                }
-
-                float4 PSWorld(VSOut i) : SV_Target
-                {
-                    float2 x = i.pos.xy - plate.zw, inside = clamp(x, 0.5, full.xy - 0.5);
-                    float3 step = orbit.xyz - rotated(orbit.xyz, guess.xyz);
-                    float2 y = placedFull(x, last, orbit.xyz - rotated(orbit.xyz, last.xyz), nearAt(x));
-                    [unroll] for (int k = 0; k < 4; k++) y += x - placedFull(y, guess, step, nearAt(y));
-                    float2 z = y;
-                    if (all(y >= 0.5) && all(y <= full.xy - 0.5))
+                    int2 at = int2(pos.xy) - 1, most = int2(full.xy) - 1;
+                    float front = 0;
+                    [loop] for (int k = 0; k < 9; k++)
                     {
-                        [loop] for (int j = 1; j <= 6 && !direct(z) && plateNow[int2(older(z) + plate.zw)].a < 0.45; j++) z = lerp(y, inside, j / 6.0);
+                        int2 p = clamp(at + int2(k % 3, k / 3), 0, most);
+                        float3 off = abs(frame[p].rgb - plateNow[p + int2(plate.zw)].rgb);
+                        front = max(front, smoothstep(0.02, 0.07, max(off.x, max(off.y, off.z))));
+                        front = max(front, smoothstep(0.1, 0.4, 1 - clearness(traceMap[p])));
                     }
-                    else
-                    {
-                        float2 beyond = older(y) + plate.zw, guard = clamp(beyond, 0.5, plate.xy - 0.5);
-                        if (any(abs(guard - beyond) > 0.01) || plateNow.SampleLevel(pnt, guard / plate.xy, 0).a < 0.45)
-                            z = float2(filled(x.x, y.x, full.x), filled(x.y, y.y, full.y));
-                    }
-                    return float4(behind(z), 1);
-                }
-
-                float4 PSFront(VSOut i) : SV_Target
-                {
-                    float3 top = frame[int2(i.pos.xy)].rgb;
-                    float open = clearness(traceMap[int2(i.pos.xy)]);
-                    [branch] if (open <= 0) return float4(top, 1);
-                    float3 under = behind(i.pos.xy), share = (top + SPARE) / max(under, SPARE);
-                    open = min(open, min(share.x, min(share.y, share.z)));
-                    return float4(max(top - open * under, 0), 1 - open);
+                    Masks masks;
+                    masks.world = 1 - front;
+                    masks.front = front;
+                    return masks;
                 }
                 """;
     }

@@ -11698,7 +11698,7 @@ Bật RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Xoay mỗi khung hình theo chuyển động chuột mới nhất của bạn ngay trước khi bạn nhìn thấy, nên camera phản hồi nhanh hơn. Tái tạo NVIDIA Reflex 2 cho mọi card đồ họa. Cần một chút sức mạnh đồ họa còn trống, vì vậy hãy đặt giới hạn tốc độ khung hình. Tắt tạo khung hình.</value>
+    <value>Xoay mỗi khung hình theo chuyển động chuột mới nhất của bạn ngay trước khi bạn nhìn thấy, nên camera phản hồi nhanh hơn. Tái tạo NVIDIA Reflex 2 cho mọi card đồ họa. Tắt tạo khung hình.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Hiển thị độ trễ camera</value>

@@ -11390,7 +11390,7 @@ Vula i-RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Iphendukisa uzimele ngamunye ngokunyakaza kwakamuva kwegundane lakho ngaphambi nje kokuba uwubone, ngakho ikhamera iphendula ngokushesha. Yakha kabusha i-NVIDIA Reflex 2 kuwo wonke amakhadi ezithombe. Idinga amandla amancane akhululekile ezithombe, ngakho setha umkhawulo wesilinganiso sozimele. Icisha ukukhiqizwa kozimele.</value>
+    <value>Iphendukisa uzimele ngamunye ngokunyakaza kwakamuva kwegundane lakho ngaphambi nje kokuba uwubone, ngakho ikhamera iphendula ngokushesha. Yakha kabusha i-NVIDIA Reflex 2 kuwo wonke amakhadi ezithombe. Icisha ukukhiqizwa kozimele.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Bonisa ukubambezeleka kwekhamera</value>

@@ -11698,7 +11698,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Her kareyi, siz görmeden hemen önce son fare hareketinize göre döndürür, böylece kamera daha hızlı tepki verir. NVIDIA Reflex 2'yi tüm ekran kartları için yeniden oluşturur. Biraz boş ekran kartı gücü gerekir, bu yüzden bir kare hızı sınırı belirleyin. Kare üretimini kapatır.</value>
+    <value>Her kareyi, siz görmeden hemen önce son fare hareketinize göre döndürür, böylece kamera daha hızlı tepki verir. NVIDIA Reflex 2'yi tüm ekran kartları için yeniden oluşturur. Kare üretimini kapatır.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Kamera gecikmesini göster</value>

@@ -13,16 +13,18 @@ namespace Voidstrap.Integrations.FrameWarp
         private const int Refinements = 3;
         private const int Tracked = 2;
         private const int Searches = 2;
-        private const int Probes = 2;
+        private const int Probes = 3;
 
         private readonly MotionEstimator _motion;
         private readonly MotionGpu _gpu;
+        private readonly ID3D11ComputeShader _foreseeShader;
         private readonly ID3D11ComputeShader _tensorShader;
         private readonly ID3D11ComputeShader _searchShader;
         private readonly ID3D11ComputeShader _fitShader;
         private readonly ID3D11ComputeShader _pickShader;
         private readonly ID3D11ComputeShader _alignShader;
         private readonly ID3D11ComputeShader _solveShader;
+        private GpuImage? _foreseen;
         private GpuImage? _tensor;
         private GpuImage? _tiles;
         private GpuImage? _fit;
@@ -38,6 +40,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             _motion = motion;
             _gpu = motion.Gpu;
+            _foreseeShader = _gpu.Compute(WarpShaders.Motion, "CSForesee");
             _tensorShader = _gpu.Compute(WarpShaders.Motion, "CSTensor");
             _searchShader = _gpu.Compute(WarpShaders.Motion, "CSSearch");
             _fitShader = _gpu.Compute(WarpShaders.Motion, "CSFit");
@@ -69,6 +72,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             Release();
             GpuImage flow = _motion.Backward, luma = _motion.CurrentLuma;
+            _foreseen = new GpuImage(_gpu.Device, flow.Width, flow.Height, Format.R16G16B16A16_Float);
             _tensor = new GpuImage(_gpu.Device, flow.Width, flow.Height, Format.R16G16B16A16_Float);
             _frozen = new GpuImage(_gpu.Device, flow.Width, flow.Height, Format.R8_UNorm);
             _carried = new GpuImage(_gpu.Device, flow.Width, flow.Height, Format.R16G16_Float);
@@ -77,6 +81,13 @@ namespace Voidstrap.Integrations.FrameWarp
             _seeds = new GpuImage(_gpu.Device, 2, Searches, Format.R32G32B32A32_Float);
             _choices = new GpuImage(_gpu.Device, FitWidth, Tracked + Searches + Probes, Format.R32G32B32A32_Float);
             _spareFit = new GpuImage(_gpu.Device, FitWidth, 1, Format.R32G32B32A32_Float);
+        }
+
+        public GpuImage Foresee(GpuImage near)
+        {
+            _gpu.SetParams(_motion.CurrentLuma, _foreseen!, default);
+            _gpu.Run(_foreseeShader, _foreseen!, null, 8, null, null, near.Read);
+            return _foreseen!;
         }
 
         public void Estimate(GpuImage near, bool search)
@@ -127,7 +138,11 @@ namespace Voidstrap.Integrations.FrameWarp
             int row = (int)data.RowPitch / sizeof(float);
             fit = CameraFit.Read(new ReadOnlySpan<float>(values, CameraFit.Values));
             if (_probed)
-                fit = fit with { Shorter = values[row + 12], Longer = values[row * 2 + 12] };
+            {
+                float shorter = MathF.Log(values[row + 8] / values[row * 2 + 8]), longer = MathF.Log(values[row * 3 + 8] / values[row * 2 + 8]);
+                if (float.IsFinite(shorter + longer))
+                    fit = fit with { Shorter = shorter, Longer = longer };
+            }
             _gpu.Context.Unmap(_result, 0);
             return true;
         }
@@ -143,6 +158,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         private void Release()
         {
+            _foreseen?.Dispose();
             _tensor?.Dispose();
             _tiles?.Dispose();
             _fit?.Dispose();
@@ -151,6 +167,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _choices?.Dispose();
             _frozen?.Dispose();
             _carried?.Dispose();
+            _foreseen = null;
             _tensor = null;
             _tiles = null;
             _fit = null;

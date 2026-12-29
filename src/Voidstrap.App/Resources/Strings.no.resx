@@ -11393,7 +11393,7 @@ Aktivere RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Dreier hvert bilde etter den siste musebevegelsen din rett før du ser det, så kameraet reagerer raskere. Gjenskaper NVIDIA Reflex 2 for alle grafikkort. Trenger litt ledig grafikkraft, så sett en grense for bildefrekvens. Slår av bildegenerering.</value>
+    <value>Dreier hvert bilde etter den siste musebevegelsen din rett før du ser det, så kameraet reagerer raskere. Gjenskaper NVIDIA Reflex 2 for alle grafikkort. Slår av bildegenerering.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Vis kameraforsinkelse</value>

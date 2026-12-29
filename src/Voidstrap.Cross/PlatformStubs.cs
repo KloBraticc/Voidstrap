@@ -92,47 +92,26 @@ namespace Voidstrap.Integrations.RiShade
 {
 	internal sealed class RiShadeWgc : IDisposable
 	{
-		public bool IsClosed => true;
+		public const int UsualBuffers = 3;
 
-		public bool HoldsFrame => false;
+		public bool IsClosed => true;
 
 		public WaitHandle FrameReady { get; } = new ManualResetEvent(false);
 
-		public static RiShadeWgc? TryCreate(Vortice.Direct3D11.ID3D11Device device, IntPtr targetHwnd)
+		public static RiShadeWgc? TryCreate(Vortice.Direct3D11.ID3D11Device device, IntPtr targetHwnd, int buffers = UsualBuffers)
 		{
 			return null;
 		}
 
-		public bool TryCopyFrame(
-			Vortice.Direct3D11.ID3D11DeviceContext context,
-			Vortice.Direct3D11.ID3D11Texture2D? destination,
-			int width,
-			int height,
-			in Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop.RECT margins,
-			out double capturedMs
-		)
+		public CapturedFrame? TakeFrame()
 		{
-			return TryHoldFrame(out capturedMs);
+			return null;
 		}
 
-		public bool TryHoldFrame(out double capturedMs)
-		{
-			capturedMs = 0;
-			return false;
-		}
-
-		public bool ReadFrame(
-			Vortice.Direct3D11.ID3D11DeviceContext context,
-			Vortice.Direct3D11.ID3D11Texture2D destination,
-			int width,
-			int height,
-			in Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop.RECT margins
-		)
+		public bool Fits(CapturedFrame frame, int width, int height, in Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop.RECT margins)
 		{
 			return false;
 		}
-
-		public void FinishReading() { }
 
 		public void Dispose()
 		{

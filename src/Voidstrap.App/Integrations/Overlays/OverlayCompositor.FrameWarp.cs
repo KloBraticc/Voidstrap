@@ -1,5 +1,7 @@
+using System.Numerics;
 using Voidstrap.Integrations.FrameGeneration;
 using Voidstrap.Integrations.FrameWarp;
+using Voidstrap.Integrations.RiShade;
 using Vortice.Direct3D11;
 using Interop = Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop;
 
@@ -12,41 +14,39 @@ namespace Voidstrap.Integrations.Overlays
         private const double SteerLeadMs = 1.3;
         private const double LatestSteerMs = 0.5;
         private const double TimerSlackMs = 0.1;
-        private const double DrawMs = 0.6;
-        private const double LongestGuessMs = 12;
-        private const double LongestGapMs = 50;
-        private const double MostDrawMs = 20;
-        private const double StuckMs = 100;
-        private const int TrialPictures = 8;
+        private const double WorkMs = 0.6;
+        private const double WarpWindowMs = 1000;
+        private const double LagPace = 0.05;
+        private const double TookPace = 0.2;
+        private const double OwnMovementMs = 1000;
 
         private readonly WaitHandle[] _drawingSignals = new WaitHandle[4];
+        private readonly Matrix4x4[] _worldTurns = new Matrix4x4[DepthProfile.Strips];
+        private readonly Matrix4x4[] _backdropTurns = new Matrix4x4[DepthProfile.Strips];
         private WarpEngine? _warp;
         private WarpScreen? _warpScreen;
+        private WarpFeed? _feed;
+        private WarpLoad? _warpLoad;
         private LookInput? _look;
-        private GpuMark? _mark;
-        private WarpPicture? _drawing;
+        private WarpLayers? _usedLayers;
         private bool _warpFailed;
         private bool _warpReady;
-        private int _trial;
-        private double _pausedUntilMs;
-        private int _newest = -1;
-        private int _pushed = -1;
-        private double _frameMs;
+        private bool _warpShown;
         private double _servedMs;
-        private double _drawMs;
-        private double _analysisGapMs;
         private double _analyseAtMs;
-        private double _analysedMs;
-        private double _redrawGapMs;
-        private double _redrawAtMs;
+        private double _pushedMs;
+        private double _tookMs;
+        private double _lagMs;
 
-        private bool Warping => _warp != null && _wgc != null && QpcMs >= _pausedUntilMs && _look!.SinceHeld(QpcMs) < WarpLingerMs;
+        private bool HasEffects => _aaAttached || _mbAttached;
 
-        private bool Stuck => _drawing != null && QpcMs - _drawing.StartedMs > StuckMs || _warp!.Busy && QpcMs - _analysedMs > StuckMs;
+        private bool CopiesFrames => HasEffects || !_feed!.Direct;
 
-        private double UsualLatencyMs => _warp!.Tracker.Model.LagMs + _timeline.IntervalMs / 2;
+        private bool Warping => _warp != null && _wgc != null && _look!.SinceHeld(QpcMs) < WarpLingerMs;
 
-        private double WarpLatencyMs => SteerLeadMs + _timeline.RefreshMs / 2;
+        private double UsualLatencyMs => _lagMs + _timeline.IntervalMs / 2;
+
+        private double WarpLatencyMs => SteerLeadMs + _timeline.RefreshMs / 2 + _look!.Path.LateMs / 2;
 
         private void SyncWarp(bool on)
         {
@@ -70,15 +70,18 @@ namespace Voidstrap.Integrations.Overlays
             {
                 _slotTimer = new SlotTimer();
                 _gpuTime = new ProcessGpuTime(_device!);
-                _mark = new GpuMark(_device!);
                 _look = new LookInput();
                 _look.ReadSettings();
-                _warp = new WarpEngine(_device!, _context!, _look.Path);
-                _trial = TrialPictures;
+                _warpScreen = new WarpScreen(_hwnd);
+                _feed = new WarpFeed(_device!, _factory!, _warpScreen);
+                if (_wgc != null && !OpenCapture())
+                    throw new InvalidOperationException("Windows does not capture Roblox for Frame Warp");
+                _warp = new WarpEngine(_device!, _context!, _factory!, _look.Path);
+                _warpLoad = new WarpLoad(SharesMemory());
                 ResizeFrameGen();
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Frame Warp stage attached, mouse sensitivity {_look.Sensitivity:0.###}, {_look.Pointer}, it starts once it knows how the camera follows the mouse"
+                    $"Frame Warp stage attached, mouse sensitivity {_look.Sensitivity:0.###}, {_look.Source}, {(_feed.Direct ? "frames shown directly" : "frames copied")}, step {_warpLoad.Step + 1} of {WarpEffort.Steps.Length}, it starts once it knows how the camera follows the mouse"
                 );
             }
             catch (Exception ex)
@@ -101,12 +104,16 @@ namespace Voidstrap.Integrations.Overlays
         {
             _look?.Dispose();
             _look = null;
+            HideWarp();
+            WarpFeed? feed = _feed;
+            _feed = null;
+            if (_wgc != null)
+                OpenCapture();
+            feed?.Dispose();
             _warp?.Dispose();
             _warp = null;
             _warpScreen?.Dispose();
             _warpScreen = null;
-            _mark?.Dispose();
-            _mark = null;
             _slotTimer?.Dispose();
             _slotTimer = null;
             _warpReady = false;
@@ -117,22 +124,34 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (_warp == null)
                 return;
-            _warp.Resize(_width, _height, WorkSizes[_workSize]);
-            _warpScreen?.Dispose();
-            _warpScreen = new WarpScreen(_factory!, _device!, _dcompDevice!, _dcompVisual!, _width, _height);
-            _dcompDevice!.Commit();
+            HideWarp();
+            _warp.Resize(_width, _height, _warpLoad!.Effort);
+            _warpScreen!.Resize(_width, _height);
+            ResetWarp();
         }
 
         private void ResetWarp()
         {
-            _newest = _pushed = -1;
-            _servedMs = _analyseAtMs = _redrawAtMs = 0;
-            _drawing = null;
+            _servedMs = _analyseAtMs = _tookMs = 0;
             if (_warp == null)
                 return;
+            HideWarp();
+            _feed!.Reset();
             _warp.Restart();
             _look!.Listening = false;
             SetQueuedFrames(QueuedFrames);
+        }
+
+        private void HideWarp()
+        {
+            if (!_warpShown)
+                return;
+            _warpShown = false;
+            _usedLayers = null;
+            _warpScreen!.Use(null, QpcMs + _timeline.RefreshMs);
+            _warpScreen.Show(false);
+            LayerCompositor.Commit();
+            _feed!.Reset();
         }
 
         private void Warp(CancellationToken token)
@@ -143,18 +162,18 @@ namespace Voidstrap.Integrations.Overlays
                     return;
                 double shownMs = NextShownMs(), steerMs = shownMs - SteerLeadMs;
                 WaitForSteer(steerMs, token);
-                FinishWork();
-                if (HoldNewest())
+                _look!.Catch();
+                FinishAnalysis();
+                if (TakeNewest())
                     ClearCaptureStall();
                 else if (HandleCaptureStall())
                     return;
-                bool due = QpcMs >= steerMs - TimerSlackMs;
-                if (due)
+                if (QpcMs >= steerMs - TimerSlackMs)
                     SteerNewest(shownMs);
-                if (due || QpcMs < steerMs - DrawMs)
-                    DrawNewest();
-                if (_drawMs > Math.Max(MostDrawMs, _timeline.IntervalMs * 1.5) || Stuck)
-                    PauseWarp();
+                else if (QpcMs > steerMs - WorkMs)
+                    return;
+                CopyNewest();
+                AnalyseNewest();
                 MeasureWarp();
             }
             catch (Exception ex)
@@ -177,61 +196,49 @@ namespace Voidstrap.Integrations.Overlays
             if (wait <= 0)
                 return;
             _slotTimer!.Start(wait);
-            WaitHandle[] signals = _mark!.Waiting ? _drawingSignals : _slotSignals;
+            WaitHandle[] signals = _slotSignals;
+            if (_feed!.Drawing is WaitHandle drawing)
+            {
+                signals = _drawingSignals;
+                signals[3] = drawing;
+            }
             signals[0] = _slotTimer;
             signals[1] = _wgc!.FrameReady;
             signals[2] = token.WaitHandle;
-            if (signals == _drawingSignals)
-                signals[3] = _mark.Reached;
             WaitHandle.WaitAny(signals, 100);
         }
 
-        private void FinishWork()
+        private void FinishAnalysis()
         {
             double now = QpcMs;
-            if (_mark!.TryTake())
-            {
-                _wgc!.FinishReading();
-                if (_drawing != null)
-                {
-                    _drawMs += (Math.Min(now - _drawing.StartedMs, StuckMs) - _drawMs) * 0.1;
-                    if (_trial > 0)
-                        _trial--;
-                    else
-                        _warpScreen!.Finished = _drawing;
-                    _drawing = null;
-                }
-            }
-            if (!_warp!.TryFinish(now) || _warp.Ready == _warpReady)
+            if (!_warp!.TryFinish(now))
+                return;
+            _tookMs += (now - _pushedMs - _tookMs) * TookPace;
+            _generated++;
+            _lagMs += (_warp.Tracker.LagMs - _lagMs) * (_warpReady ? LagPace : 1);
+            if (_warp.Ready == _warpReady)
                 return;
             _warpReady = _warp.Ready;
-            App.Logger.WriteLine(LOG_IDENT, _warpReady ? DescribeWarp() : "Frame Warp lost track of the camera, Roblox shows its own frames until it is found again");
+            App.Logger.WriteLine(LOG_IDENT, _warpReady ? DescribeWarp() : "Frame Warp lost track of the camera, Roblox shows its own frames until it is found again" + DescribeCamera());
         }
 
-        private void PauseWarp()
-        {
-            double pauseMs = _load.Pause(QpcMs);
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                $"Frame Warp paused for {pauseMs / 1000:0} s, the graphics card is too busy to finish its pictures in time, a lower frame rate limit helps, Roblox shows its own frames"
-            );
-            _pausedUntilMs = QpcMs + pauseMs;
-            _trial = TrialPictures;
-            _drawing = null;
-            _drawMs = 0;
-        }
-
-        private bool HoldNewest()
+        private bool TakeNewest()
         {
             bool fresh = false;
-            while (_wgc!.TryHoldFrame(out double captured))
+            while (_wgc!.TakeFrame() is CapturedFrame frame)
             {
+                if (!_wgc.Fits(frame, _width, _height, _margins))
+                {
+                    frame.Dispose();
+                    continue;
+                }
                 fresh = true;
                 _captured++;
-                if (_warpScreen!.Shown == null)
+                if (!_warpShown)
                     _presented++;
-                _captureSrcMs = captured;
-                ObserveFrame(captured);
+                _warp!.Tracker.Saw(frame.CapturedMs);
+                ObserveFrame(frame.CapturedMs);
+                _feed!.Add(frame);
             }
             return fresh;
         }
@@ -239,117 +246,111 @@ namespace Voidstrap.Integrations.Overlays
         private void SteerNewest(double shownMs)
         {
             _servedMs = shownMs;
-            if (_trial > 0 || !_warp!.Ready && !_aaAttached && !_mbAttached)
+            double now = QpcMs, freeMs = shownMs + _timeline.RefreshMs;
+            _feed!.Retire(now);
+            WarpLayers? layers = _warp!.Ready ? _warp.Layers : null;
+            if (layers == null && !HasEffects)
             {
                 ShowNative();
                 return;
             }
-            WarpPicture? finished = _warpScreen!.Finished, picture = finished ?? _warpScreen.Shown;
-            if (picture == null || !_warpScreen.Turn(_warp.Steer(picture.Shift, _warp.Aim(picture.FrameMs, QpcMs))) && finished == null)
+            if (!(CopiesFrames ? _feed.ShowCopy(freeMs) : _feed.Show(_margins, _width, _height, freeMs)))
                 return;
-            if (finished != null)
+            if (layers != _usedLayers)
+                _warpScreen!.Use(_usedLayers = layers, freeMs);
+            if (layers != null)
             {
-                if (_onScreen != null)
-                    SetContent(null);
-                _warpScreen.Show(finished, shownMs + 1);
+                _warp.Steer(_feed.ShownMs, now, _worldTurns, _backdropTurns);
+                _warpScreen!.Turn(_worldTurns, _backdropTurns);
             }
-            _dcompDevice!.Commit();
+            if (!_warpShown)
+                _warpScreen!.Show(true);
+            LayerCompositor.Commit();
+            _warpShown = true;
+            if (_readout != null)
+                ShowReadout();
+            else if (_onScreen != null)
+                SetContent(null);
             RevealOutput();
             _presented++;
         }
 
-        private void DrawNewest()
+        private void CopyNewest()
         {
-            if (_mark!.Waiting)
+            if (!CopiesFrames || _feed!.BeginCopy(_width, _height, QpcMs) is not WarpPicture copy)
                 return;
-            double now = QpcMs;
-            bool fresh = _wgc!.HoldsFrame, analyse = fresh && !_warp!.Busy && now >= _analyseAtMs;
-            WarpPicture? picture = (_warp!.Ready || _aaAttached || _mbAttached) && (fresh || NeedsRedraw(now)) ? _warpScreen!.Free(now) : null;
-            if (!analyse && picture == null || fresh && !TakeNewest())
+            CapturedFrame frame = _feed.Newest!;
+            using ID3D11Texture2D? target = HasEffects ? null : copy.Image.Chain.GetBuffer<ID3D11Texture2D>(0);
+            if (!CopyFrame(frame, target ?? _raw!.Texture))
                 return;
-            if (picture != null)
+            if (HasEffects)
             {
-                picture.StartedMs = now;
-                picture.FrameMs = _frameMs;
-                picture.Shift = _warp.Aim(_frameMs, now, Math.Min(_drawMs + _timeline.RefreshMs / 2, LongestGuessMs));
-                _warp.Render(_history[_newest]!.Read, picture);
-                picture.World.Chain.Present(0, Vortice.DXGI.PresentFlags.None);
-                if (!FinishImage(picture.Front))
-                    return;
-                _drawing = picture;
-                _redraw = false;
-                _redrawAtMs = now + _redrawGapMs;
-                _generated++;
+                _captureSrcMs = frame.CapturedMs;
+                ApplyEffects(_raw!.Read, copy.Image.Target);
             }
-            _mark.Send();
-            if (!analyse)
+            _feed.SendCopy(copy);
+        }
+
+        private void AnalyseNewest()
+        {
+            double now = QpcMs;
+            if (_warp!.Busy || _feed!.Newest is not CapturedFrame frame || frame.CapturedMs <= _warp.AnalysedMs || now < _analyseAtMs - _timeline.IntervalMs / 2)
                 return;
             _warp.Tracker.Expected = _look!.Sensitivity * RadiansPerCount;
-            _warp.Push(_pushed < 0 ? null : _history[_pushed]?.Read, _history[_newest]!.Read, _frameMs);
+            using ID3D11Texture2D? texture = ReadFrame(frame);
+            if (texture == null)
+                return;
+            using ID3D11ShaderResourceView view = _device!.CreateShaderResourceView(texture);
+            if (!_warp.Push(view, _margins.Left, _margins.Top, frame.CapturedMs, now))
+                return;
+            _feed.Keep(frame);
             _context!.Flush();
-            _pushed = _newest;
-            _analysedMs = now;
-            _analyseAtMs = now + _analysisGapMs;
-        }
-
-        private bool NeedsRedraw(double now)
-        {
-            if (_newest < 0 || (_warpScreen!.Finished ?? _warpScreen.Shown) is not WarpPicture picture)
-                return false;
-            return _redraw || now >= _redrawAtMs && _warp!.Strays(picture.Shift, _warp.Aim(picture.FrameMs, now));
-        }
-
-        private bool TakeNewest()
-        {
-            bool effects = _aaAttached || _mbAttached;
-            int slot = _newest == _pushed ? (_newest + 1) % 2 : _newest;
-            RenderImage next = _history[slot] ??= CreateImage();
-            if (!_wgc!.ReadFrame(_context!, (effects ? _raw! : next).Texture, _width, _height, _margins))
-                return false;
-            if (effects)
-                ApplyEffects(_raw!.Read, next.Target);
-            _newest = slot;
-            _frameMs = _captureSrcMs;
-            return true;
+            _pushedMs = now;
+            _analyseAtMs = now + _warpLoad!.Effort.GapMs;
         }
 
         private void MeasureWarp()
         {
             double now = QpcMs, window = now - _gpuWindowStartMs;
-            if (window < GpuWindowMs)
+            if (window < WarpWindowMs)
                 return;
             double gpuTimeMs = _gpuTime!.ReadMs(), share = (gpuTimeMs - _gpuTimeMs) / window;
             _gpuTimeMs = gpuTimeMs;
             _gpuWindowStartMs = now;
-            if (window > GpuWindowMs * 1.2 || !double.IsFinite(share))
+            _deviceLost |= _device!.DeviceRemovedReason.Failure;
+            if (window > WarpWindowMs * 1.5 || !double.IsFinite(share))
                 return;
             _gpuShare = share;
-            double strain = share / HighestGpuShare;
-            _redrawGapMs = Stretch(_redrawGapMs, _timeline.RefreshMs, strain);
-            _analysisGapMs = Stretch(_analysisGapMs, _timeline.IntervalMs, strain);
-            if (strain < 1.5 || _analysisGapMs < LongestGapMs)
+            if (!_warpLoad!.Adapt(share, _tookMs, _timeline.IntervalMs, !Warping, now))
                 return;
-            if (_workSize < WorkSizes.Length - 1)
-            {
-                _warp!.Resize(_width, _height, WorkSizes[++_workSize]);
-                App.Logger.WriteLine(LOG_IDENT, $"Frame Warp took {share * 100:0} percent of the graphics card, using less detailed motion now");
-            }
-            else if (share > UselessGpuShare)
-                throw new InvalidOperationException($"This graphics card is too slow, it needs {share * 100:0} percent of its time");
+            App.Logger.WriteLine(LOG_IDENT, $"Frame Warp took {share * 100:0} percent of the graphics card and {_tookMs:0} ms for a look, step {_warpLoad.Step + 1} of {WarpEffort.Steps.Length} now");
+            ResizeWarp();
         }
 
-        private static double Stretch(double gapMs, double leastMs, double strain)
-        {
-            double wanted = Math.Max(gapMs, leastMs) * strain;
-            return wanted <= leastMs ? 0 : Math.Min(wanted, LongestGapMs);
-        }
+        private bool SharesMemory() =>
+            _device!.CheckFeatureSupport<FeatureDataD3D11Options2>(Vortice.Direct3D11.Feature.D3D11Options2).UnifiedMemoryArchitecture;
 
         private string DescribeWarp()
         {
-            LookModel model = _warp!.Tracker.Model;
-            LookAngles pixels = model.Gain * (_warp.Focal / _warp.Tracker.Lens);
-            string source = model.Pointer ? "pointer" : "mouse";
-            return $"Frame Warp follows the camera, Roblox {_look!.Reason} and shows {source} movement after {model.LagMs:0} ms, one count turns {pixels.Yaw:0.00} by {pixels.Pitch:0.00} pixels";
+            string source = _warp!.Tracker.Model.Pointer ? "pointer" : "mouse";
+            return $"Frame Warp follows the camera, Roblox {_look!.Reason} and shows {source} movement after {_lagMs:0} ms" + DescribeCamera();
+        }
+
+        private string DescribeCamera()
+        {
+            LookTracker tracker = _warp!.Tracker;
+            double focal = _warp.Focal, view = Math.Atan(_height / (2 * focal)) * 360 / Math.PI;
+            LookAngles pixels = tracker.Model.Gain * focal;
+            return $", one count turns {pixels.Yaw:0.00} by {pixels.Pitch:0.00} pixels at a view of {view:0} degrees, own camera movement {tracker.OwnMovement(OwnMovementMs) * focal:0} pixels a second, {tracker.Zooms} zooms and {tracker.DelayChanges} delay changes so far";
+        }
+
+        private string DescribeAccuracy()
+        {
+            string latency = $", camera latency {UsualLatencyMs:0} down to {WarpLatencyMs:0} ms" + DescribeCamera();
+            if (!_warp!.Tracker.Accuracy.TryTake(out double behind, out double missed, out double worst) || _look!.Path.LateMs > 0)
+                return latency;
+            double pixels = _warp.Focal;
+            return latency + $", while turning Roblox was {behind * pixels:0.0} pixels behind the mouse and Frame Warp {missed * pixels:0.0}, {worst * pixels:0.0} in the worst moments";
         }
 
         private Interop.RECT CropToClient(ref Interop.RECT frame)

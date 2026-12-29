@@ -1,19 +1,22 @@
 using System.Numerics;
 using Vortice.Direct3D11;
+using Vortice.DXGI;
 
 namespace Voidstrap.Integrations.FrameWarp
 {
-    internal sealed class WarpEngine(ID3D11Device device, ID3D11DeviceContext context, MousePath path) : IDisposable
+    internal sealed class WarpEngine(ID3D11Device device, ID3D11DeviceContext context, IDXGIFactory2 factory, MousePath path) : IDisposable
     {
         private const int FramesPerSearch = 3;
         private const double LeastShift = 0.05;
-        private const double MostParallax = 4;
         private const float WidestShift = 0.5f;
+        private const int LayerSets = 3;
 
         private readonly FrameWarper _warper = new(device, context);
         private readonly LookTracker _tracker = new(path);
         private readonly CameraOrbit _orbit = new();
         private readonly LensTracker _lens = new();
+        private readonly WarpLayers?[] _sets = new WarpLayers?[LayerSets];
+        private WarpLayers? _drawn;
         private CameraHint _hint;
         private double _analysedMs;
         private int _untilSearch;
@@ -28,12 +31,19 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public bool Busy => _warper.Busy;
 
-        public void Resize(int width, int height, int workPixels)
+        public double AnalysedMs => _analysedMs;
+
+        public WarpLayers? Layers { get; private set; }
+
+        public void Resize(int width, int height, in WarpEffort effort)
         {
             _width = width;
             _height = height;
-            _warper.Resize(width, height, workPixels);
+            _warper.Resize(width, height, effort);
             _lens.Resize(height);
+            ReleaseLayers();
+            for (int i = 0; i < LayerSets; i++)
+                _sets[i] = new WarpLayers(factory, device, _warper.LayerWidth, _warper.LayerHeight);
             Restart();
         }
 
@@ -43,77 +53,100 @@ namespace Voidstrap.Integrations.FrameWarp
             _orbit.Reset();
             _tracker.Restart(0);
             _untilSearch = 0;
+            Layers = null;
         }
 
-        public void Push(ID3D11ShaderResourceView? previous, ID3D11ShaderResourceView current, double capturedMs)
+        public bool Push(ID3D11ShaderResourceView captured, int left, int top, double capturedMs, double nowMs)
         {
+            WarpLayers? layers = Array.Find(_sets, set => set != Layers && set!.FreeMs <= nowMs);
+            if (layers == null)
+                return false;
             if (capturedMs - _analysedMs > LookTracker.LongestGapMs)
-            {
                 Restart();
-                previous = null;
-            }
-            _tracker.Lens = _lens.Scale;
-            _hint = previous == null ? default : _tracker.Expect(capturedMs, _orbit);
+            _hint = _tracker.Expect(capturedMs, _orbit);
             bool search = _hint.Along == 0 || _untilSearch-- <= 0;
             if (search)
                 _untilSearch = FramesPerSearch;
-            _analysedMs = capturedMs;
-            if (!_warper.Push(previous, current, (float)Focal, _hint, search, _lens.Probe(_hint)))
+            _analysedMs = layers.FrameMs = capturedMs;
+            _drawn = layers;
+            if (!_warper.Push(captured, left, top, (float)Focal, _hint, search, _lens.Probe(_hint), layers))
                 _tracker.Restart(capturedMs);
+            return true;
         }
 
         public bool TryFinish(double nowMs)
         {
-            if (!_warper.TryFinish(out CameraFit fit))
+            if (!_warper.TryFinish((float)Focal, out CameraFit fit))
                 return false;
+            Layers = _drawn;
             double seconds = (_analysedMs - _tracker.FrameMs) / 1000;
             bool usable = fit.Sound && _tracker.FrameMs > 0 && seconds > 0;
             if (fit.Searched || !fit.Sound)
                 _untilSearch = 0;
             _tracker.Add(_analysedMs, fit, _hint, nowMs);
-            if (usable)
+            if (usable && !_tracker.Strange)
             {
                 _orbit.Add(fit.Turn, fit.Step, seconds);
-                _lens.Add(fit, _tracker.ImpliedLens);
-                _tracker.Lens = _lens.Scale;
+                _lens.Add(fit);
+                _tracker.Focus(_lens.Scale);
             }
             return true;
         }
 
-        public Vector3 Aim(double frameMs, double nowMs, double soonMs = 0)
+        public void Steer(double frameMs, double nowMs, Span<Matrix4x4> world, Span<Matrix4x4> backdrop)
         {
-            Vector3 shift = Ready ? _tracker.Turn(_tracker.Ahead(frameMs, nowMs, soonMs)) : Vector3.Zero;
+            Turn(Aim(frameMs, nowMs), world);
+            Turn(Aim(Layers!.FrameMs, nowMs), backdrop);
+            _tracker.Note(frameMs, nowMs);
+        }
+
+        private Vector3 Aim(double frameMs, double nowMs)
+        {
+            Vector3 shift = Ready ? _tracker.Turn(_tracker.Ahead(frameMs, nowMs)) : Vector3.Zero;
             float size = shift.Length();
             return size * Focal < LeastShift ? Vector3.Zero : shift * Math.Min(1, WidestShift / size);
         }
 
-        public void Render(ID3D11ShaderResourceView frame, WarpPicture picture)
+        private void Turn(Vector3 shift, Span<Matrix4x4> strips)
         {
-            var newer = picture.FrameMs > _analysedMs ? new Vector4(_tracker.Turn(_tracker.Between(_analysedMs, picture.FrameMs)), 1) : default;
-            _warper.Render(frame, (float)Focal, picture.Shift, _orbit.Centre, newer, picture);
+            float angle = shift.Length(), focal = (float)Focal, x = _width * 0.5f, y = _height * 0.5f;
+            Quaternion turn = angle > 0 ? Quaternion.CreateFromAxisAngle(-shift / angle, angle) : Quaternion.Identity;
+            Matrix4x4 rotation = Matrix4x4.CreateFromQuaternion(turn);
+            Vector3 orbit = _orbit.Centre, step = orbit - Vector3.Transform(orbit, turn);
+            var lens = new Matrix4x4(focal, 0, 0, 0, 0, focal, 0, 0, x, y, 1, 0, 0, 0, 0, 1);
+            var ray = new Matrix4x4(1 / focal, 0, 0, 0, 0, 1 / focal, 0, 0, -x / focal, -y / focal, 1, 0, 0, 0, 0, 1);
+            for (int i = 0; i < strips.Length; i++)
+            {
+                float top = (_height * i / (float)strips.Length - y) / focal, bottom = (_height * (i + 1) / (float)strips.Length - y) / focal;
+                Vector3 plane = _warper.Profile.Plane(i, top, bottom);
+                Matrix4x4 bent = rotation;
+                (bent.M11, bent.M12, bent.M13) = (bent.M11 + plane.X * step.X, bent.M12 + plane.X * step.Y, bent.M13 + plane.X * step.Z);
+                (bent.M21, bent.M22, bent.M23) = (bent.M21 + plane.Y * step.X, bent.M22 + plane.Y * step.Y, bent.M23 + plane.Y * step.Z);
+                (bent.M31, bent.M32, bent.M33) = (bent.M31 + plane.Z * step.X, bent.M32 + plane.Z * step.Y, bent.M33 + plane.Z * step.Z);
+                Matrix4x4 flat = ray * bent * lens;
+                float share = 1 / flat.M33;
+                strips[i] = new Matrix4x4(
+                    flat.M11 * share, flat.M12 * share, 0, flat.M13 * share,
+                    flat.M21 * share, flat.M22 * share, 0, flat.M23 * share,
+                    0, 0, 1, 0,
+                    flat.M31 * share, flat.M32 * share, 0, 1
+                );
+            }
         }
 
-        public bool Strays(Vector3 drawn, Vector3 wanted)
+        public void Dispose()
         {
-            double gap = (wanted - drawn).Length() * Focal;
-            return gap * Math.Min(1, _orbit.Centre.Length()) > MostParallax || gap > FrameWarper.Guard(_height) / 2;
+            ReleaseLayers();
+            _warper.Dispose();
         }
 
-        public Matrix4x4 Steer(Vector3 drawn, Vector3 wanted)
+        private void ReleaseLayers()
         {
-            Matrix4x4 turn = Matrix4x4.CreateFromQuaternion(Quaternion.Conjugate(Rotation(wanted)) * Rotation(drawn));
-            float focal = (float)Focal, near = 1 / focal, x = _width * 0.5f, y = _height * 0.5f;
-            var ray = new Matrix4x4(near, 0, 0, 0, 0, near, 0, 0, 0, 0, 0, 0, -(FrameWarper.Guard(_width) + x) * near, -(FrameWarper.Guard(_height) + y) * near, 1, 0);
-            var lens = new Matrix4x4(focal, 0, 0, 0, 0, focal, 0, 0, x, y, 0, 1, 0, 0, 0, 0);
-            return ray * turn * lens with { M33 = 1 };
-        }
-
-        public void Dispose() => _warper.Dispose();
-
-        private static Quaternion Rotation(Vector3 turn)
-        {
-            float angle = turn.Length();
-            return angle > 0 ? Quaternion.CreateFromAxisAngle(turn / angle, angle) : Quaternion.Identity;
+            for (int i = 0; i < LayerSets; i++)
+            {
+                _sets[i]?.Dispose();
+                _sets[i] = null;
+            }
         }
     }
 }
