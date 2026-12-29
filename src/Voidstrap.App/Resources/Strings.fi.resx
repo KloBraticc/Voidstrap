@@ -11719,7 +11719,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Kääntää jokaisen ruudun viimeisimmän hiiren liikkeesi mukaan juuri ennen kuin näet sen, joten kamera reagoi nopeammin. Toteuttaa NVIDIA Reflex 2:n uudelleen kaikille näytönohjaimille. Poistaa kuvien luonnin käytöstä.</value>
+    <value>Kääntää jokaisen ruudun viimeisimmän hiiren liikkeesi mukaan juuri ennen kuin näet sen, joten kamera reagoi nopeammin. Toteuttaa NVIDIA Reflex 2:n uudelleen kaikille näytönohjaimille.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Näytä kameran viive</value>

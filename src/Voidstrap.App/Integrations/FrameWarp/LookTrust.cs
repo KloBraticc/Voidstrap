@@ -27,6 +27,12 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public LookAngles Miss => new(MissOf(_pushed.Yaw, _matched.Yaw), MissOf(_pushed.Pitch, _matched.Pitch));
 
+        public void Start()
+        {
+            Begin();
+            Value = _wanted;
+        }
+
         public void Begin()
         {
             _wanted = new LookAngles(1, 1);

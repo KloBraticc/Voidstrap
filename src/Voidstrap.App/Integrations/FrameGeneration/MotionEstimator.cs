@@ -13,6 +13,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private readonly ID3D11ComputeShader _topShader;
         private readonly ID3D11ComputeShader _flowShader;
         private readonly ID3D11ComputeShader _smoothShader;
+        private readonly ID3D11ComputeShader _courseShader;
         private readonly Direction[] _directions;
         private readonly GpuImage[][] _luma = [[], []];
         private GpuImage[] _spare = [];
@@ -29,6 +30,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 _topShader = Gpu.Compute(MotionShaders.Flow, "CSFlowTop");
                 _flowShader = Gpu.Compute(MotionShaders.Flow, "CSFlow");
                 _smoothShader = Gpu.Compute(MotionShaders.Flow, "CSSmooth");
+                _courseShader = Gpu.Compute(MotionShaders.Flow, "CSCourse");
             }
             catch
             {
@@ -68,6 +70,9 @@ namespace Voidstrap.Integrations.FrameGeneration
                 direction.Levels = new GpuImage[levels];
                 direction.Result = CreateFlow(w, h);
                 direction.Previous = CreateFlow(w, h);
+                direction.Course = CreateFlow(w, h);
+                direction.OldCourse = CreateFlow(w, h);
+                direction.Steered = false;
             }
             _luma[0] = new GpuImage[levels];
             _luma[1] = new GpuImage[levels];
@@ -93,7 +98,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public void Reset() => _frames = 0;
 
-        public bool Push(ID3D11ShaderResourceView frame, GpuImage? foreseen = null)
+        public bool Push(ID3D11ShaderResourceView frame, GpuImage? foreseen = null, Vector4 turn = default)
         {
             _current ^= 1;
             _frames = Math.Min(_frames + 1, 3);
@@ -109,7 +114,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             if (HasFlow)
             {
                 for (int d = 0; d < _directions.Length; d++)
-                    Estimate(_directions[d], _luma[_current ^ d], _luma[_current ^ d ^ 1], foreseen);
+                    Estimate(_directions[d], _luma[_current ^ d], _luma[_current ^ d ^ 1], foreseen, d == 0 ? turn : turn * new Vector4(-1, -1, -1, 1));
             }
             Gpu.EndCompute();
             return HasFlow;
@@ -121,21 +126,29 @@ namespace Voidstrap.Integrations.FrameGeneration
             Gpu.Dispose();
         }
 
-        private void Estimate(Direction direction, GpuImage[] from, GpuImage[] to, GpuImage? foreseen)
+        private void Estimate(Direction direction, GpuImage[] from, GpuImage[] to, GpuImage? foreseen, Vector4 turn)
         {
             (direction.Previous, direction.Result) = (direction.Result, direction.Previous);
-            GpuImage? likely = foreseen ?? (HasPreviousFlow ? direction.Previous : null);
+            GpuImage? likely = foreseen ?? (HasPreviousFlow ? direction.Previous : null), course = null;
+            if (turn.W > 0)
+            {
+                (direction.Course, direction.OldCourse) = (direction.OldCourse, direction.Course);
+                course = direction.Course;
+                Gpu.SetParams(from[0], course!, turn);
+                Gpu.Run(_courseShader, course!, null, 8, null, null, null, null, direction.Steered && HasPreviousFlow ? direction.OldCourse!.Read : null);
+            }
+            direction.Steered = turn.W > 0;
             for (int l = from.Length - 1; l >= 0; l--)
             {
                 GpuImage flow = direction.Levels[l];
-                Gpu.SetParams(from[l], flow, new Vector4(1 << l, likely != null ? 1 : 0, 0, 0));
+                Gpu.SetParams(from[l], flow, new Vector4(1 << l, likely != null ? 1 : 0, course != null ? 1 : 0, 0));
                 if (l == from.Length - 1)
                 {
-                    Gpu.Run(_topShader, flow, null, 1, from[l].Read, to[l].Read);
+                    Gpu.Run(_topShader, flow, null, 1, from[l].Read, to[l].Read, null, null, course?.Read);
                     Gpu.Run(_smoothShader, _spare[l], null, 8, from[l].Read, to[l].Read, flow.Read);
                 }
                 else
-                    Gpu.Run(_flowShader, _spare[l], null, 8, from[l].Read, to[l].Read, direction.Levels[l + 1].Read, likely?.Read);
+                    Gpu.Run(_flowShader, _spare[l], null, 8, from[l].Read, to[l].Read, direction.Levels[l + 1].Read, likely?.Read, course?.Read);
                 Gpu.Run(_smoothShader, l == 0 ? direction.Result! : flow, null, 8, from[l].Read, to[l].Read, _spare[l].Read);
             }
         }
@@ -159,6 +172,9 @@ namespace Voidstrap.Integrations.FrameGeneration
             public GpuImage[] Levels = [];
             public GpuImage? Result;
             public GpuImage? Previous;
+            public GpuImage? Course;
+            public GpuImage? OldCourse;
+            public bool Steered;
 
             public void Release()
             {
@@ -166,9 +182,13 @@ namespace Voidstrap.Integrations.FrameGeneration
                     image?.Dispose();
                 Result?.Dispose();
                 Previous?.Dispose();
+                Course?.Dispose();
+                OldCourse?.Dispose();
                 Levels = [];
                 Result = null;
                 Previous = null;
+                Course = null;
+                OldCourse = null;
             }
         }
     }

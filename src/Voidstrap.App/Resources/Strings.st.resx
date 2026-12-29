@@ -11409,7 +11409,7 @@ Bulela RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>E sotha foreimi e 'ngoe le e 'ngoe ho latela motsamao oa morao-rao oa toeba ea hau pele u e bona, kahoo k'hamera e arabela ka potlako. E aha NVIDIA Reflex 2 bocha bakeng sa karete e 'ngoe le e 'ngoe ea litšoantšo. E tima tlhahiso ea liforeimi.</value>
+    <value>E sotha foreimi e 'ngoe le e 'ngoe ho latela motsamao oa morao-rao oa toeba ea hau pele u e bona, kahoo k'hamera e arabela ka potlako. E aha NVIDIA Reflex 2 bocha bakeng sa karete e 'ngoe le e 'ngoe ea litšoantšo.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Bontša tieho ea k'hamera</value>

@@ -11414,7 +11414,7 @@ Virkja RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Snýr hverjum ramma eftir nýjustu músarhreyfingu þinni rétt áður en þú sérð hann, svo myndavélin bregst hraðar við. Endurgerir NVIDIA Reflex 2 fyrir öll skjákort. Slekkur á rammamyndun.</value>
+    <value>Snýr hverjum ramma eftir nýjustu músarhreyfingu þinni rétt áður en þú sérð hann, svo myndavélin bregst hraðar við. Endurgerir NVIDIA Reflex 2 fyrir öll skjákort.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Sýna töf myndavélar</value>

@@ -29,6 +29,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 Texture2D<float> otherLuma : register(t1);
                 Texture2D<float4> guideFlow : register(t2);
                 Texture2D<float4> oldFlow : register(t3);
+                Texture2D<float4> courseFlow : register(t4);
                 RWTexture2D<float> lumaOut : register(u0);
                 RWTexture2D<float4> flowOut : register(u0);
 
@@ -48,14 +49,34 @@ namespace Voidstrap.Integrations.FrameGeneration
                     lumaOut[id.xy] = refLuma.SampleLevel(lin, (id.xy * 2 + 1) * args.xy, 0);
                 }
 
+                [numthreads(8, 8, 1)]
+                void CSCourse(uint3 id : SV_DispatchThreadID)
+                {
+                    float2 p = min((id.xy + 0.5) * 4, work.xy) - work.xy * 0.5;
+                    float3 ray = float3(p, args.w);
+                    float angle = length(args.xyz), s, c;
+                    float3 axis = args.xyz / max(angle, 1e-6);
+                    sincos(angle, s, c);
+                    ray = ray * c + cross(axis, ray) * s + axis * dot(axis, ray) * (1 - c);
+                    float2 course = ray.xy / ray.z * args.w - p;
+                    uint w, h;
+                    courseFlow.GetDimensions(w, h);
+                    flowOut[id.xy] = float4(course, w > 0 ? course - courseFlow[id.xy].xy : 0);
+                }
+
                 #define QUADS 8
                 #define RADIUS 8
                 #define SPAN 17
                 #define STEP_COST 0.0015
                 #define SMOOTH_COST 0.001
+                #define COURSE_COST 0.008
+                #define COURSE_REACH 6.0
+                #define COURSE_ROUGH 0.25
+                #define LIKELY_SHARE 0.2
 
                 static float4 refQuads[QUADS];
                 static float refMean;
+                static float refRough;
 
                 int2 quad(int i)
                 {
@@ -64,13 +85,15 @@ namespace Voidstrap.Integrations.FrameGeneration
 
                 void loadReference(int2 corner)
                 {
-                    float4 sum = 0;
+                    float4 sum = 0, rough = 0;
                     [unroll] for (int i = 0; i < QUADS; i++)
                     {
                         refQuads[i] = refLuma.GatherRed(lin, (corner + quad(i) + 1) * level.zw);
                         sum += refQuads[i];
+                        rough += abs(refQuads[i] - refQuads[i].yzwx);
                     }
                     refMean = dot(sum, 0.25 / QUADS);
+                    refRough = dot(rough, 0.25 / QUADS);
                 }
 
                 float difference(float4 other[QUADS])
@@ -98,18 +121,31 @@ namespace Voidstrap.Integrations.FrameGeneration
                     GroupMemoryBarrierWithGroupSync();
                     int2 corner = int2(cell.xy) * 4 - 2;
                     loadReference(corner);
+                    int2 course = args.z > 0 ? int2(round(courseFlow.SampleLevel(lin, (cell.xy + 0.5) * grid.zw, 0).xy / args.x)) : 0;
                     int2 d = int2(thread.xy) - RADIUS;
-                    float cost = match(corner + d) + STEP_COST * l1(d);
+                    float cost = match(corner + course + d) + STEP_COST * l1(d);
                     InterlockedMin(topBest, (uint(min(cost, 0.99) * 1048576.0) << 11) | index);
                     GroupMemoryBarrierWithGroupSync();
                     if (index == 0)
                     {
                         uint k = topBest & 2047;
-                        flowOut[cell.xy] = float4((int2(k % SPAN, k / SPAN) - RADIUS) * args.x, (topBest >> 11) / 1048576.0, 0);
+                        flowOut[cell.xy] = float4((int2(k % SPAN, k / SPAN) - RADIUS + course) * args.x, (topBest >> 11) / 1048576.0, 0);
                     }
                 }
 
-                float4 refine(int2 corner, int2 start, float2 guide)
+                static float2 guide;
+                static float2 course;
+                static float2 likely;
+
+                float stray(float2 d)
+                {
+                    float far = l1(d - guide), known = min(l1(d - course), l1(d)), carried = l1(d - likely);
+                    if (args.z == 0) return STEP_COST * far;
+                    float strange = min(saturate(known * args.x / COURSE_REACH), saturate(carried * args.x / COURSE_REACH + LIKELY_SHARE));
+                    return STEP_COST * min(far, min(known, carried)) + (COURSE_COST + COURSE_ROUGH * refRough) * strange;
+                }
+
+                float4 refine(int2 corner, int2 start)
                 {
                     float w[100];
                     [unroll] for (int j = 0; j < 5; j++)
@@ -133,7 +169,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                             other[n] = float4(w[p + 10], w[p + 11], w[p + 1], w[p]);
                         }
                         s[k] = difference(other);
-                        float cost = s[k] + STEP_COST * l1(start + int2(k % 3 - 1, k / 3 - 1) - guide);
+                        float cost = s[k] + stray(start + int2(k % 3 - 1, k / 3 - 1));
                         if (cost < best)
                         {
                             best = cost;
@@ -158,19 +194,23 @@ namespace Voidstrap.Integrations.FrameGeneration
                     float inv = 1.0 / args.x;
                     int2 parent = int2(id.xy) >> 1;
                     int2 side = int2(id.xy & 1) * 2 - 1;
-                    float2 options[6];
+                    float2 options[7];
                     [unroll] for (int k = 0; k < 4; k++)
                         options[k] = guideFlow.Load(int3(parent + side * int2(k & 1, k >> 1), 0)).xy * inv;
                     options[4] = 0;
-                    options[5] = oldFlow.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0).xy * inv;
-                    float2 guide = options[0];
+                    float4 ahead = args.z > 0 ? courseFlow.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0) : 0;
+                    options[5] = args.y > 0 ? (oldFlow.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0).xy + ahead.zw) * inv : ahead.xy * inv;
+                    options[6] = ahead.xy * inv;
+                    guide = options[0];
+                    likely = options[5];
+                    course = options[6];
                     float best = 1e9;
                     float4 r = 0;
-                    int count = args.y > 0 ? 6 : 5;
+                    int count = args.z > 0 ? 7 : args.y > 0 ? 6 : 5;
                     [loop] for (int n = 0; n < count; n++)
                     {
                         int2 d = int2(round(options[n]));
-                        float cost = match(corner + d) + STEP_COST * l1(d - guide);
+                        float cost = match(corner + d) + stray(d);
                         if (cost < best)
                         {
                             best = cost;
@@ -179,7 +219,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                     }
                     int rounds = args.x > 1 ? 2 : 1;
                     [loop] for (int m = 0; m < rounds; m++)
-                        r = refine(corner, int2(round(r.xy)), guide);
+                        r = refine(corner, int2(round(r.xy)));
                     flowOut[id.xy] = float4(r.xy * args.x, r.z, 0);
                 }
 

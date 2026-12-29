@@ -36,6 +36,8 @@ namespace Voidstrap.Integrations.Overlays
 
         public ID3D11RenderTargetView Target { get; }
 
+        public double CapturedMs { get; set; }
+
         public void Dispose()
         {
             Target.Dispose();

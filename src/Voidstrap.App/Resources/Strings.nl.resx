@@ -11720,7 +11720,7 @@ RiShade inschakelen?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Draait elk frame naar je laatste muisbeweging, vlak voordat je het ziet, zodat de camera sneller reageert. Bouwt NVIDIA Reflex 2 na voor elke videokaart. Schakelt framegeneratie uit.</value>
+    <value>Draait elk frame naar je laatste muisbeweging, vlak voordat je het ziet, zodat de camera sneller reageert. Bouwt NVIDIA Reflex 2 na voor elke videokaart.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Cameravertraging tonen</value>

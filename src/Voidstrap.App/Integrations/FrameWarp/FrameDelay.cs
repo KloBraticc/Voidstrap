@@ -3,10 +3,11 @@ namespace Voidstrap.Integrations.FrameWarp
     internal sealed class FrameDelay
     {
         public const double LeastMs = 1;
-        public const double MostMs = 100;
-        private const int Frames = 64;
+        public const double MostMs = 400;
+        private const int Frames = 256;
         private const int Depths = 4;
-        private const int UsualDepth = 2;
+        private const double UsualIntervalMs = 1000.0 / 60;
+        private const double Queued = 0.1;
         private const double Memory = 0.998;
         private const double ClearlyBetter = 0.7;
         private const double LeastEvidence = 30;
@@ -17,9 +18,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly double[] _offsets = new double[Depths];
         private readonly double[] _misses = new double[Depths];
         private long _count;
-        private int _depth = UsualDepth;
+        private int _depth;
 
-        public double OffsetMs => _offsets[_depth];
+        public FrameDelay() => Array.Fill(_offsets, LagSearch.Usual(UsualIntervalMs));
 
         public void Saw(double capturedMs)
         {
@@ -30,7 +31,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _read[at] = double.NaN;
         }
 
-        public double StartMs(double capturedMs) => Start(Find(capturedMs), _depth);
+        public double UsualReadMs(double capturedMs) => Start(Find(capturedMs), _depth) - _offsets[_depth];
 
         public double ReadMs(double capturedMs)
         {
@@ -39,14 +40,17 @@ namespace Voidstrap.Integrations.FrameWarp
             return double.IsNaN(read) ? Math.Min(Start(at, _depth) - _offsets[_depth], _captured[at % Frames] - LeastMs) : read;
         }
 
-        public void Begin(double offsetMs)
+        public void Begin(double lagMs)
         {
-            double start = Start(_count - 1, _depth);
+            double captured = Start(_count - 1, 0), readMs = captured - lagMs, interval = captured - Start(_count - 1, 1);
             Array.Fill(_read, double.NaN);
+            _depth = 0;
             for (int i = 0; i < Depths; i++)
             {
-                _offsets[i] = offsetMs + Start(_count - 1, i) - start;
+                _offsets[i] = Start(_count - 1, i) - readMs;
                 _misses[i] = 0;
+                if (_offsets[i] > -Queued * interval)
+                    _depth = i;
             }
         }
 

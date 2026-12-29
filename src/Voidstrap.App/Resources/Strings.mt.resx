@@ -11414,7 +11414,7 @@ Tixgħel RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Idawwar kull frejm skont l-aħħar moviment tal-ġurdien tiegħek eżatt qabel tarah, u għalhekk il-kamera tirrispondi aktar malajr. Jerġa' joħloq NVIDIA Reflex 2 għal kull karta grafika. Jitfi l-ġenerazzjoni tal-frejms.</value>
+    <value>Idawwar kull frejm skont l-aħħar moviment tal-ġurdien tiegħek eżatt qabel tarah, u għalhekk il-kamera tirrispondi aktar malajr. Jerġa' joħloq NVIDIA Reflex 2 għal kull karta grafika.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Uri d-dewmien tal-kamera</value>

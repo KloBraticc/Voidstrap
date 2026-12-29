@@ -10,12 +10,14 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double MostPerSample = 4;
         private const double Clearly = 10;
         private const double Familiar = 3;
+        private const double MostEvidence = 20;
         private const double CalmPace = 0.002;
         private const double FadePace = 0.003;
         private const double Tail = 3;
 
         private readonly Run[] _runs = new Run[Steps * 2 + Levels];
         private double _calmMs = double.MaxValue;
+        private double _still;
         private LookAngles _push;
         private LookAngles _turn;
         private LookAngles _doubt;
@@ -39,7 +41,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public double Doubt { get; private set; }
 
-        public double OffsetMs { get; private set; }
+        public double LagMs { get; private set; }
 
         public long Since { get; private set; }
 
@@ -49,10 +51,11 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             for (int i = 0; i < _runs.Length; i++)
                 _runs[i] = new Run { Ratio = _runs[i].Ratio };
+            _still = 0;
             Next();
         }
 
-        public bool Add(LookAngles push, LookAngles turn, LookAngles doubt, LookAngles sway, double passed, double activity, double jitterMs, double slipMs, double offsetMs)
+        public bool Add(LookAngles push, LookAngles turn, LookAngles doubt, LookAngles sway, double passed, double activity, double jitterMs, double slipMs, double lagMs)
         {
             _count++;
             _calmMs = Math.Min(jitterMs, _calmMs + passed * CalmPace);
@@ -63,7 +66,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _lived += passed * activity;
             if (_passed < SampleMs)
                 return false;
-            bool found = Judge(_doubt + sway * (_passed * _passed), slipMs, offsetMs);
+            bool found = Judge(_doubt + sway * (_passed * _passed), slipMs, lagMs);
             Next();
             return found;
         }
@@ -75,10 +78,12 @@ namespace Voidstrap.Integrations.FrameWarp
             _from = _count + 1;
         }
 
-        private bool Judge(LookAngles doubt, double slipMs, double offsetMs)
+        private bool Judge(LookAngles doubt, double slipMs, double lagMs)
         {
             LookAngles push = _push, turn = _turn, slip = push * (_calmMs / _passed), shake = slip * slip * 2;
-            double pace = push.Length / _passed, same = Likely(turn - push, doubt + shake), fade = _lived * FadePace, most = Clearly;
+            double pace = push.Length / _passed, same = Likely(turn - push, doubt + shake), fade = _lived * FadePace;
+            _still = Grown(_still, Likely(turn, doubt), same, fade);
+            double most = Math.Max(Clearly, _still);
             for (int i = 0; i < _runs.Length; i++)
             {
                 ref Run run = ref _runs[i];
@@ -86,14 +91,14 @@ namespace Voidstrap.Integrations.FrameWarp
                 if (run.Ratio <= 0 || change < LeastChange)
                     continue;
                 LookAngles missed = turn - push * run.Ratio, spread = doubt + shake * (run.Ratio * run.Ratio);
-                run.Evidence += Math.Clamp(Likely(missed, spread) - same, -MostPerSample, MostPerSample) - fade;
-                if (run.Evidence <= 0)
+                run.Evidence = Grown(run.Evidence, Likely(missed, spread), same, fade);
+                if (run.Evidence == 0)
                 {
                     run = new Run { Ratio = run.Ratio };
                     continue;
                 }
                 if (run.Since == 0)
-                    (run.Since, run.Pace, run.OffsetMs) = (_from, pace, offsetMs);
+                    (run.Since, run.Pace, run.LagMs) = (_from, pace, lagMs);
                 run.Moved += push;
                 run.Clear |= change * run.Moved.Length > slipMs * Math.Max(run.Pace, pace);
                 LookAngles weight = Weight(missed, spread) * push;
@@ -106,11 +111,14 @@ namespace Voidstrap.Integrations.FrameWarp
                 Level = i - Steps * 2;
                 Ratio = Level >= 0 ? run.Ratio : Math.Clamp(run.Matched / run.Pushed, run.Ratio / Step, run.Ratio * Step);
                 Doubt = 1 / Math.Sqrt(run.Pushed) / Ratio;
-                OffsetMs = run.OffsetMs;
+                LagMs = run.LagMs;
                 Since = _count - run.Since;
             }
-            return most > Clearly;
+            return most > Math.Max(Clearly, _still);
         }
+
+        private static double Grown(double evidence, double likely, double same, double fade) =>
+            Math.Clamp(evidence + Math.Clamp(likely - same, -MostPerSample, MostPerSample) - fade, 0, MostEvidence);
 
         private static double Likely(LookAngles missed, LookAngles spread) => Likely(missed.Yaw, spread.Yaw) + Likely(missed.Pitch, spread.Pitch);
 
@@ -129,7 +137,7 @@ namespace Voidstrap.Integrations.FrameWarp
             public double Pushed;
             public double Matched;
             public double Pace;
-            public double OffsetMs;
+            public double LagMs;
             public LookAngles Moved;
             public long Since;
             public bool Clear;

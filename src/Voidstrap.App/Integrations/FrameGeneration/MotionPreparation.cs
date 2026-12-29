@@ -13,6 +13,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             (MotionShaders.Flow, "CSFlowTop", "cs_5_0"),
             (MotionShaders.Flow, "CSLuma", "cs_5_0"),
             (MotionShaders.Flow, "CSDown", "cs_5_0"),
+            (MotionShaders.Flow, "CSCourse", "cs_5_0"),
             (MotionShaders.Interpolation, "CSProject", "cs_5_0"),
             (MotionShaders.Interpolation, "CSVote", "cs_5_0"),
             (MotionShaders.Interpolation, "CSPlan", "cs_5_0"),

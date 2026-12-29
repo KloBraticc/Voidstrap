@@ -11,6 +11,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double Certain = 4;
         private const double Outlier = 4;
         private const double LeastZoomDoubt = 0.05;
+        private const double Familiar = 0.2;
+        private const double RenewMs = 250;
+        private const double Sure = 1;
 
         private Sums _long;
         private Sums _recent;
@@ -42,8 +45,9 @@ namespace Voidstrap.Integrations.FrameWarp
             if (value != 0)
                 _noise += (1 - Math.Exp(-lived / NoiseMs)) * (Math.Clamp(Square(turn - Lately * push) - doubt, 0, Outlier * Outlier * usual) - _noise);
             weight /= 1 + odd / Outlier;
-            _long.Add(push, turn, weight, lived / LongMs, most);
-            _recent.Add(push, turn, weight, lived / RecentMs, most);
+            double renewed = 1 - Math.Exp(-lived / RenewMs);
+            _long.Add(push, turn, weight, lived / LongMs, most, renewed);
+            _recent.Add(push, turn, weight, lived / RecentMs, most, renewed);
         }
 
         public double Settled(double expected, GainAxis other, double share)
@@ -55,7 +59,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 value = (value * info + sign * size * pull) / (info + pull);
                 info += pull;
             }
-            if (expected > 0 && Math.Abs(value * sign - expected) < Math.Max(Exactness * expected, 3 / Math.Sqrt(Math.Max(info, 1e-12))))
+            if (expected > 0 && Math.Abs(value * sign - expected) < Math.Clamp(Sure / Math.Sqrt(Math.Max(info, 1e-12)), Exactness * expected, Familiar * expected))
                 value = sign * expected;
             double hold = 1 / Square(Math.Max(Wander * Math.Abs(value), 1e-9));
             return (_recent.Match + value * hold) / (_recent.Push + hold);
@@ -68,14 +72,16 @@ namespace Voidstrap.Integrations.FrameWarp
             public double Push;
             public double Match;
 
-            public void Add(double push, double turn, double weight, double age, double most)
+            public void Add(double push, double turn, double weight, double age, double most, double renewed)
             {
                 double keep = Math.Exp(-age), evidence = weight * push * push;
                 Push *= keep;
                 Match *= keep;
-                double part = evidence > 0 ? Math.Clamp((most - Push) / evidence, 0, 1) : 0;
-                Push += part * evidence;
-                Match += part * weight * push * turn;
+                if (evidence <= 0 || Push >= most)
+                    return;
+                double fresh = Math.Min(evidence, Math.Max(most - Push, most * renewed)), kept = Math.Min(1, (most - fresh) / Math.Max(Push, 1e-12));
+                Push = Push * kept + fresh;
+                Match = Match * kept + fresh * turn / push;
             }
         }
     }

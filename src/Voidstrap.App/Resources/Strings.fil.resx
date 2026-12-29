@@ -11718,7 +11718,7 @@ I-enable ang RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Iniikot ang bawat frame ayon sa pinakahuling galaw ng mouse mo bago mo ito makita, kaya mas mabilis tumugon ang camera. Muling binuong NVIDIA Reflex 2 para sa lahat ng graphics card. Pinapatay ang frame generation.</value>
+    <value>Iniikot ang bawat frame ayon sa pinakahuling galaw ng mouse mo bago mo ito makita, kaya mas mabilis tumugon ang camera. Muling binuong NVIDIA Reflex 2 para sa lahat ng graphics card.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Ipakita ang delay ng camera</value>

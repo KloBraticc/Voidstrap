@@ -11409,7 +11409,7 @@ Washa RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Hugeuza kila fremu kufuata mwendo wa mwisho wa kipanya chako kabla tu hujaiona, hivyo kamera hujibu haraka zaidi. Huunda upya NVIDIA Reflex 2 kwa kila kadi ya michoro. Huzima uundaji wa fremu.</value>
+    <value>Hugeuza kila fremu kufuata mwendo wa mwisho wa kipanya chako kabla tu hujaiona, hivyo kamera hujibu haraka zaidi. Huunda upya NVIDIA Reflex 2 kwa kila kadi ya michoro.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Onyesha ucheleweshaji wa kamera</value>

@@ -11413,7 +11413,7 @@ Aktiveer RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Draai elke raam volgens jou jongste muisbeweging net voor jy dit sien, sodat die kamera vinniger reageer. Bou NVIDIA Reflex 2 na vir elke grafiese kaart. Skakel raamgenerasie af.</value>
+    <value>Draai elke raam volgens jou jongste muisbeweging net voor jy dit sien, sodat die kamera vinniger reageer. Bou NVIDIA Reflex 2 na vir elke grafiese kaart.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Wys kameravertraging</value>

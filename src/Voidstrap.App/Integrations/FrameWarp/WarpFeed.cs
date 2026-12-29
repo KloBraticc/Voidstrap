@@ -15,14 +15,14 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly IDXGIFactory2 _factory;
         private readonly WarpScreen _screen;
         private readonly GpuMark _mark;
-        private readonly List<WarpPicture> _copies = [];
+        private readonly List<OutputImage> _copies = [];
         private readonly Queue<(CapturedFrame Frame, double FreeMs)> _left = new();
         private CaptureDevice? _capture;
         private DirectSurfaces? _direct;
         private CapturedFrame? _shown;
-        private WarpPicture? _shownCopy;
-        private WarpPicture? _drawing;
-        private WarpPicture? _drawn;
+        private OutputImage? _shownCopy;
+        private OutputImage? _drawing;
+        private OutputImage? _drawn;
 
         public WarpFeed(ID3D11Device device, IDXGIFactory2 factory, WarpScreen screen)
         {
@@ -42,7 +42,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public double ShownMs { get; private set; }
 
-        public WaitHandle? Drawing => _mark.Waiting ? _mark.Reached : null;
+        public WaitHandle? Drawing => _drawing != null ? _mark.Reached : null;
 
         public void Add(CapturedFrame frame)
         {
@@ -106,30 +106,34 @@ namespace Voidstrap.Integrations.FrameWarp
             Leave(freeMs);
             _shownCopy = _drawn;
             _drawn = null;
-            ShownMs = _shownCopy.FrameMs;
-            _screen.Fill(_shownCopy.Surface);
+            ShownMs = _shownCopy.Place.TimeMs;
+            _screen.Fill(_shownCopy.Surface(_screen.Compositor));
             return true;
         }
 
-        public WarpPicture? BeginCopy(int width, int height, double nowMs)
+        public OutputImage? BeginCopy(int width, int height, double nowMs)
         {
-            if (_mark.Waiting || Newest == null || Newest.CapturedMs <= Math.Max(ShownMs, _drawn?.FrameMs ?? 0))
+            if (_mark.Waiting || Newest == null || Newest.CapturedMs <= Math.Max(ShownMs, _drawn?.Place.TimeMs ?? 0))
                 return null;
-            WarpPicture? free = _copies.Find(copy => copy != _shownCopy && copy != _drawn && copy.FreeMs <= nowMs);
-            if (free != null || _copies.Count == Copies)
-                return free;
-            var image = new OutputImage(_factory, _device, width, height, 2);
-            free = new WarpPicture(image, _screen.Compositor.CreateChainSurface(image.Chain.NativePointer));
-            _copies.Add(free);
+            OutputImage? free = _copies.Find(copy => copy != _shownCopy && copy != _drawn && copy.FreeMs <= nowMs);
+            if (free == null && _copies.Count < Copies)
+                _copies.Add(free = new OutputImage(_factory, _device, width, height, 2));
             return free;
         }
 
-        public void SendCopy(WarpPicture copy)
+        public void SendCopy(OutputImage copy)
         {
-            copy.Image.Chain.Present(0, PresentFlags.None);
+            copy.Chain.Present(0, PresentFlags.None);
             _mark.Send();
-            copy.FrameMs = Newest!.CapturedMs;
+            copy.Place = FramePlace.At(Newest!.CapturedMs);
             _drawing = copy;
+        }
+
+        public void Rest(double freeMs)
+        {
+            Leave(freeMs);
+            _drawing = _drawn = null;
+            ShownMs = 0;
         }
 
         public void Retire(double nowMs)
@@ -148,7 +152,7 @@ namespace Voidstrap.Integrations.FrameWarp
             Newest = null;
             _drawing = _drawn = null;
             ShownMs = 0;
-            foreach (WarpPicture copy in _copies)
+            foreach (OutputImage copy in _copies)
                 copy.Dispose();
             _copies.Clear();
             _direct?.Clear();

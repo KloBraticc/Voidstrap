@@ -11415,7 +11415,7 @@ RiShade yoqilsinmi?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Har bir kadrni siz ko'rishingizdan sal oldin sichqonchangizning so'nggi harakatiga qarab buradi, shuning uchun kamera tezroq javob beradi. NVIDIA Reflex 2 ni barcha grafik kartalar uchun qaytadan yaratadi. Ramka yaratishni o'chiradi.</value>
+    <value>Har bir kadrni siz ko'rishingizdan sal oldin sichqonchangizning so'nggi harakatiga qarab buradi, shuning uchun kamera tezroq javob beradi. NVIDIA Reflex 2 ni barcha grafik kartalar uchun qaytadan yaratadi.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Kamera kechikishini ko'rsatish</value>

@@ -31,6 +31,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly MotionEstimator _motion;
         private readonly MotionGpu _gpu;
         private readonly CameraMotion _camera;
+        private readonly FrameFill _fill;
         private readonly ID3D11Buffer _constants;
         private readonly ID3D11ComputeShader _depthShader;
         private readonly ID3D11ComputeShader _spreadShader;
@@ -63,6 +64,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _motion = new MotionEstimator(device, context, false);
             _gpu = _motion.Gpu;
             _camera = new CameraMotion(_motion);
+            _fill = new FrameFill(_gpu);
             _constants = device.CreateBuffer(
                 new BufferDescription
                 {
@@ -113,6 +115,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _oldTrace = new GpuImage(device, layerWidth, layerHeight, Format.R16G16B16A16_Float);
             _plate = new GpuImage(device, layerWidth + Guard(layerWidth) * 2, layerHeight + Guard(layerHeight) * 2, Format.R8G8B8A8_UNorm);
             _oldPlate = new GpuImage(device, _plate.Width, _plate.Height, Format.R8G8B8A8_UNorm);
+            _fill.Resize(layerWidth, layerHeight);
             _rows = new GpuImage(device, RowWidth, cellsY, Format.R32G32B32A32_Float);
             _rowResult = device.CreateTexture2D(
                 new Texture2DDescription
@@ -152,8 +155,8 @@ namespace Voidstrap.Integrations.FrameWarp
             SetCamera(
                 focal * _frame.Width / _fullWidth,
                 new Vector4(hint.Turn, Strength(hint.Along)),
-                new Vector4(Strength(hint.Across), Strength(LiftSpread), (float)hint.Lift, 0),
-                hint.Orbit,
+                new Vector4(Strength(hint.Across), Strength(LiftSpread), (float)hint.Lift, Strength(hint.SureAlong)),
+                new Vector4(hint.Orbit, Strength(hint.SureAcross)),
                 new Vector4(hint.Drift, Strength(hint.Slack))
             );
             _gpu.BeginCompute();
@@ -177,8 +180,12 @@ namespace Voidstrap.Integrations.FrameWarp
             _gpu.Run(_layerShader, _plate!, _trace, 8, _frame.Read, _oldFrame!.Read, _oldPlate!.Read, _oldTrace!.Read, _camera.Fit.Read, _spread!.Read);
             _gpu.Run(_frozenShader, _camera.Frozen, null, 8, _trace!.Read);
             _gpu.Dispatch(_rowShader, _rows!, null, 1, (_rows!.Height + 7) / 8, _spread.Read, _camera.Frozen.Read);
+            _fill.Run(_plate!);
             _gpu.EndCompute();
             BeginDraw();
+            _gpu.Context.OMSetRenderTargets(layers.Fill.Target);
+            Draw(_fill.Shader, FrameFill.Size(_frame.Width), FrameFill.Size(_frame.Height), _fill.Read!);
+            _gpu.SetParams(luma, flow, default);
             _gpu.Context.OMSetRenderTargets(layers.Backdrop.Target);
             Draw(_backdropShader, _plate!.Width, _plate.Height, _frame.Read, _plate.Read);
             (_maskTargets[0], _maskTargets[1]) = (layers.World.Target, layers.Front.Target);
@@ -209,6 +216,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             Release();
             _camera.Dispose();
+            _fill.Dispose();
             _constants.Dispose();
             _motion.Dispose();
         }
@@ -231,13 +239,13 @@ namespace Voidstrap.Integrations.FrameWarp
             _gpu.Context.Draw(3, 0);
         }
 
-        private void SetCamera(float focal, Vector4 guess, Vector4 last, Vector3 orbit, Vector4 drift)
+        private void SetCamera(float focal, Vector4 guess, Vector4 last, Vector4 orbit, Vector4 drift)
         {
             float scale = _motion.FlowScale.X;
             _params.Lens = new Vector4(focal / scale, focal, 1 / scale, 0);
             _params.Guess = guess;
             _params.Last = last;
-            _params.Orbit = new Vector4(orbit, 0);
+            _params.Orbit = orbit;
             _params.Drift = drift;
             _gpu.Context.UpdateSubresource(_params, _constants);
         }

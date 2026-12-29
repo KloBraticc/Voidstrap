@@ -11720,7 +11720,7 @@ Ativar o RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Gira cada quadro conforme seu último movimento do mouse pouco antes de você vê-lo, assim a câmera responde mais rápido. Recria o NVIDIA Reflex 2 para qualquer placa de vídeo. Desativa a geração de quadros.</value>
+    <value>Gira cada quadro conforme seu último movimento do mouse pouco antes de você vê-lo, assim a câmera responde mais rápido. Recria o NVIDIA Reflex 2 para qualquer placa de vídeo.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Mostrar a latência da câmera</value>

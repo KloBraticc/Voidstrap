@@ -11413,7 +11413,7 @@ Galluogi RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Yn troi pob ffrâm yn ôl symudiad diweddaraf eich llygoden ychydig cyn i chi ei gweld, felly mae'r camera yn ymateb yn gyflymach. Yn ail-greu NVIDIA Reflex 2 ar gyfer pob cerdyn graffeg. Yn diffodd cynhyrchu fframiau.</value>
+    <value>Yn troi pob ffrâm yn ôl symudiad diweddaraf eich llygoden ychydig cyn i chi ei gweld, felly mae'r camera yn ymateb yn gyflymach. Yn ail-greu NVIDIA Reflex 2 ar gyfer pob cerdyn graffeg.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Dangos oedi'r camera</value>

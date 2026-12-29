@@ -11720,7 +11720,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>화면에 표시되기 직전에 최신 마우스 움직임에 맞춰 각 프레임을 회전시켜 카메라가 더 빠르게 반응합니다. NVIDIA Reflex 2를 모든 그래픽 카드용으로 재구현한 기능입니다. 프레임 생성은 꺼집니다.</value>
+    <value>화면에 표시되기 직전에 최신 마우스 움직임에 맞춰 각 프레임을 회전시켜 카메라가 더 빠르게 반응합니다. NVIDIA Reflex 2를 모든 그래픽 카드용으로 재구현한 기능입니다.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>카메라 지연 시간 표시</value>

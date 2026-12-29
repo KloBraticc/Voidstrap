@@ -11719,7 +11719,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>在您看到画面之前，按照您最新的鼠标移动转动每一帧，让镜头反应更快。为所有显卡重新实现 NVIDIA Reflex 2。会关闭帧生成。</value>
+    <value>在您看到画面之前，按照您最新的鼠标移动转动每一帧，让镜头反应更快。为所有显卡重新实现 NVIDIA Reflex 2。</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>显示镜头延迟</value>

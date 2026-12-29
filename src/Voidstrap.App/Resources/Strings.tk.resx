@@ -11413,7 +11413,7 @@ RiShade açylsynmy?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Her çarçuwany görmeziňizden öň syçanjygyňyzyň iň soňky hereketine görä öwürýär, şonuň üçin kamera has çalt jogap berýär. NVIDIA Reflex 2-ni ähli grafika kartalary üçin täzeden döredýär. Çarçuwa döretmegi öçürýär.</value>
+    <value>Her çarçuwany görmeziňizden öň syçanjygyňyzyň iň soňky hereketine görä öwürýär, şonuň üçin kamera has çalt jogap berýär. NVIDIA Reflex 2-ni ähli grafika kartalary üçin täzeden döredýär.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Kameranyň gijikmesini görkeziň</value>

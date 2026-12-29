@@ -80,6 +80,71 @@ namespace Voidstrap.Integrations.FrameWarp
 
             """;
 
+        public const string Fill = """
+            cbuffer Params : register(b0)
+            {
+                float4 work;
+                float4 level;
+                float4 grid;
+                float4 args;
+            };
+
+            SamplerState lin : register(s0);
+            Texture2D<float4> known : register(t0);
+            Texture2D<float4> coarse : register(t1);
+            RWTexture2D<float4> image : register(u0);
+
+            [numthreads(8, 8, 1)]
+            void CSGather(uint3 id : SV_DispatchThreadID)
+            {
+                int2 low = int2(floor(id.xy * args.xy + args.zw));
+                float4 sum = 0;
+                [loop] for (int k = 0; k < 16; k++)
+                {
+                    int2 p = low + int2(k & 3, k >> 2);
+                    if (any(p < 0) || any(p >= int2(grid.xy))) continue;
+                    float4 c = known[p];
+                    sum += float4(c.rgb, 1) * smoothstep(0.4, 0.5, c.a);
+                }
+                image[id.xy] = float4(sum.rgb / max(sum.a, 1e-3), sum.a / 16);
+            }
+
+            [numthreads(8, 8, 1)]
+            void CSDown(uint3 id : SV_DispatchThreadID)
+            {
+                float4 sum = 0;
+                [loop] for (int k = 0; k < 4; k++)
+                {
+                    int2 p = id.xy * 2 + int2(k & 1, k >> 1);
+                    if (any(p >= int2(grid.xy))) continue;
+                    float4 c = known[p];
+                    sum += float4(c.rgb * c.a, c.a);
+                }
+                image[id.xy] = float4(sum.rgb / max(sum.a, 1e-3), saturate(sum.a * 0.5));
+            }
+
+            [numthreads(8, 8, 1)]
+            void CSUp(uint3 id : SV_DispatchThreadID)
+            {
+                float2 uv = (id.xy + 0.5) * level.zw;
+                float3 around = 0;
+                [loop] for (int k = 0; k < 4; k++) around += coarse.SampleLevel(lin, uv + (float2(k & 1, k >> 1) - 0.5) * grid.zw, 0).rgb * 0.25;
+                float4 own = known[id.xy];
+                image[id.xy] = float4(lerp(around, own.rgb, own.a), 1);
+            }
+
+            Texture2D<float4> blurs[6] : register(t0);
+
+            float4 PSFill(float4 pos : SV_Position) : SV_Target
+            {
+                float2 p = pos.xy * args.xy - args.zw, q = clamp(p, 0, level.xy);
+                float blur = min(log2(1 + length(p - q) * 0.3), 4.99);
+                float3 c = 0;
+                [unroll] for (int k = 0; k < 6; k++) c += saturate(1 - abs(blur - k)) * blurs[k].SampleLevel(lin, q * level.zw, 0).rgb;
+                return float4(c, 1);
+            }
+            """;
+
         public const string Motion =
             Common
             + """
@@ -96,6 +161,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 #define SMOOTHER 0.5
                 #define GRAIN 0.000015
                 #define FREE 0.02
+                #define PROVEN 6
+                #define GARBAGE 0.9
 
                 struct Equations
                 {
@@ -110,10 +177,16 @@ namespace Voidstrap.Integrations.FrameWarp
                 groupshared float2 state;
 
                 static float3 due = guess.xyz;
+                static float2 firm = float2(guess.w, last.x);
                 static float3 centre = orbit.xyz;
                 static float3 slid = drift.xyz;
                 static float3x3 pose;
                 static float3 ahead;
+
+                float2 sure()
+                {
+                    return guess.w > 0 ? float2(last.w, orbit.w) : firm;
+                }
 
                 void aim(float3 w)
                 {
@@ -199,7 +272,7 @@ namespace Voidstrap.Integrations.FrameWarp
                         M[n * 3 + 2].x -= stiff[n] * now[n];
                     }
                     float3 course = dot(due, due) > 1e-10 ? normalize(due) : 0, gap = due - m.xyz;
-                    float2 hint = float2(guess.w, last.x) * units;
+                    float2 hint = firm * units;
                     float3 pull = hint.y * gap + (hint.x - hint.y) * dot(course, gap) * course;
                     [unroll] for (int g = 0; g < 3; g++)
                     {
@@ -373,6 +446,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
                 void searchStep(uint thread, uint total)
                 {
+                    float2 hold = firm * SAMPLES / (total * view * view);
+                    float3 course = dot(due, due) > 1e-10 ? normalize(due) : 0;
                     float high = (thread + 0.5) / THREADS, around = thread * 2.39996323, wide = sqrt(1 - high * high);
                     float3 t = float3(cos(around) * wide, sin(around) * wide, high), w = 0;
                     float limit = 40, votes = 0, all = 1e-3, sign = 0, size = 0;
@@ -421,12 +496,15 @@ namespace Voidstrap.Integrations.FrameWarp
                             votes *= max(ahead, away) / max(ahead + away, 1e-9);
                             break;
                         }
+                        A += (hold.x - hold.y) * course.x * course + float3(hold.y, 0, 0);
+                        B += (hold.x - hold.y) * float3(course.y * course.yz, course.z * course.z) + float3(hold.y, 0, hold.y);
                         float keep = 1e-3 * (A.x + B.x) + 1e-6;
                         A.x += keep * 0.01;
                         B.x += keep * 0.01;
                         B.z += keep;
                         float c0 = B.x * B.z - B.y * B.y, c1 = A.z * B.y - A.y * B.z, c2 = A.y * B.y - A.z * B.x;
                         float inverse = 1 / max(A.x * c0 + A.y * c1 + A.z * c2, 1e-20);
+                        y += hold.y * due + (hold.x - hold.y) * dot(course, due) * course;
                         w = inverse * float3(
                             dot(float3(c0, c1, c2), y),
                             dot(float3(c1, A.x * B.z - A.z * A.z, A.y * A.z - A.x * B.y), y),
@@ -451,7 +529,8 @@ namespace Voidstrap.Integrations.FrameWarp
                     fresh = true;
                     if (thread == 0) topVote = 0;
                     GroupMemoryBarrierWithGroupSync();
-                    [branch] if (group.x == 0) searchTurn(thread, total);
+                    if (group.x == 0) firm = sure();
+                    [branch] if (group.x == 0 && guess.w <= 0) searchTurn(thread, total);
                     else searchStep(thread, total);
                     if (thread == 0)
                     {
@@ -467,7 +546,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 {
                     uint total = uint(grid.x) * uint(grid.y), kind = group.x + uint(args.y);
                     bool probe = kind >= 4;
-                    fresh = probe || kind == 3;
+                    fresh = probe || kind == 3 || kind == 2 && guess.w > 0;
+                    if (kind == 2) firm = sure();
                     even = probe;
                     if (probe)
                     {
@@ -546,7 +626,7 @@ namespace Voidstrap.Integrations.FrameWarp
                             float3 dt;
                             float dl;
                             Equations whole = gathered();
-                            solve(whole, turn, step, raised, probe ? FREE : 1, !fresh, last.z, kind == 1 && guess.w > 0, dm, dt, dl, doubt);
+                            solve(whole, turn, step, raised, probe ? FREE : 1, !fresh, last.z, kind == 1 && guess.w > 0 && before[uint2(3, 0)].w >= PROVEN, dm, dt, dl, doubt);
                             if (round < ROUNDS - 1 && dot(dm.xyz, dm.xyz) + dot(dt, dt) < 1)
                             {
                                 turn += dm;
@@ -567,7 +647,8 @@ namespace Voidstrap.Integrations.FrameWarp
                         state.x += probe ? 0 : min(strange * 0.001, 0.1);
                         fitOut[uint2(0, kind)] = turn;
                         fitOut[uint2(1, kind)] = float4(step, fresh);
-                        fitOut[uint2(2, kind)] = float4(state, before[uint2(0, 0)].w, 0);
+                        fitOut[uint2(2, kind)] = float4(state, before[uint2(4, 0)].w == 1 ? before[uint2(0, 0)].w : 0, 0);
+                        fitOut[uint2(3, kind)] = before[uint2(3, 0)].w;
                         fitOut[uint2(4, kind)] = float4(raised, 0, before[uint2(4, 0)].y, kind);
                     }
                 }
@@ -579,8 +660,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 {
                     uint best = 0;
                     float low = 1e9;
-                    float zoom = choices[uint2(0, 1)].w, gone = choices[uint2(2, 1)].z;
-                    bool zoomed = abs(zoom) > 0.005 && (choices[uint2(2, 1)].x + 0.1 < choices[uint2(2, 0)].x || abs(gone) > 0.005 && zoom * gone > 0);
+                    float zoom = choices[uint2(0, 1)].w, gone = choices[uint2(2, 1)].z, fair = choices[uint2(2, 1)].x;
+                    bool zoomed = choices[uint2(3, 1)].w >= PROVEN && abs(zoom) > 0.005 && fair + (abs(gone) > 0.005 && zoom * gone > 0 ? max(0.02, 0.04 * fair) : max(0.1, 0.1 * fair)) < choices[uint2(2, 0)].x;
                     [loop] for (uint i = 0; i < uint(args.x); i++)
                     {
                         float cost = choices[uint2(2, i)].x + (i == 1 ? (zoomed || abs(zoom) < 0.002 ? 0.01 : 0.1) : zoomed ? 1 : i == 0 ? 0 : i == 2 ? 0.01 : 0.05);
@@ -588,7 +669,12 @@ namespace Voidstrap.Integrations.FrameWarp
                         low = cost;
                         best = i;
                     }
-                    [unroll] for (uint k = 0; k < 5; k++) fitOut[uint2(k, 0)] = choices[uint2(k, best)];
+                    float4 m = choices[uint2(0, best)], lift = choices[uint2(4, best)];
+                    if (best == 1 && !zoomed) m.w = lift.w = 0;
+                    fitOut[uint2(0, 0)] = m;
+                    [unroll] for (uint k = 1; k < 3; k++) fitOut[uint2(k, 0)] = choices[uint2(k, best)];
+                    fitOut[uint2(3, 0)] = choices[uint2(1, best)].w > 0 && choices[uint2(2, best)].x > GARBAGE ? 0 : choices[uint2(3, best)].w + 1;
+                    fitOut[uint2(4, 0)] = lift;
                 }
 
                 Texture2D<float> currLuma : register(t0);
@@ -672,7 +758,7 @@ namespace Voidstrap.Integrations.FrameWarp
                         fitOut[uint2(0, 0)] = sound ? m + dm : m;
                         fitOut[uint2(1, 0)] = sound ? float4(t.xyz + dt, t.w) : t;
                         fitOut[uint2(2, 0)] = fitIn[uint2(2, 0)];
-                        fitOut[uint2(3, 0)] = float4(doubt * noise, 0);
+                        fitOut[uint2(3, 0)] = float4(doubt * noise, fitIn[uint2(3, 0)].w);
                         fitOut[uint2(4, 0)] = lift + float4(0, sound ? dl : 0, 0, 0);
                     }
                 }
@@ -757,6 +843,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 #define ALIKE 200
                 #define OWN 0.002
                 #define FLAT 0.0005
+                #define FIRST 0.005
 
                 float coverage(float4 trace)
                 {
@@ -801,6 +888,28 @@ namespace Voidstrap.Integrations.FrameWarp
                     return float3(x, y, sqrt(x * x + y * y));
                 }
 
+                float entered(float2 from, float2 to)
+                {
+                    float border = 0;
+                    int2 most = int2(full.xy) - 1;
+                    [unroll] for (int k = 1; k <= 10; k++)
+                    {
+                        float4 there = traceIn[clamp(int2(lerp(to, from, k * 0.11)), 0, most)];
+                        border = max(border, max(coverage(there), saturate(there.y / FIRST - 0.5)));
+                    }
+                    float2 low = 1, high = 0, mean = 0;
+                    [unroll] for (int n = 0; n < 8; n++)
+                    {
+                        static const int2 around[8] = { int2(2, 1), int2(-1, 2), int2(-2, -1), int2(1, -2), int2(4, -1), int2(1, 4), int2(-4, 1), int2(-1, -4) };
+                        float2 light = float2(dot(currColor[clamp(int2(to) + around[n], 0, most)].rgb, 1.0 / 3), dot(plateIn.SampleLevel(lin, (from + plate.zw + around[n]) / plate.xy, 0).rgb, 1.0 / 3));
+                        low = min(low, light);
+                        high = max(high, light);
+                        mean += light / 8;
+                    }
+                    float2 contrast = high - low;
+                    return border * (1 - saturate((contrast.x * 0.9 - contrast.y) * 40) * saturate((mean.x - mean.y) * 20 - 0.5));
+                }
+
                 [numthreads(8, 8, 1)]
                 void CSLayers(uint3 id : SV_DispatchThreadID)
                 {
@@ -828,10 +937,12 @@ namespace Voidstrap.Integrations.FrameWarp
                         return;
                     }
                     float3 seenChange = now - then, dueChange = old.rgb - was.rgb, darkest = old.rgb, brightest = old.rgb;
-                    [unroll] for (int n = 0; n < 4; n++)
+                    float2 move = p - q;
+                    float loosely = 1 + min(length(move) * 0.02, 3);
+                    [unroll] for (int n = 0; n < 8; n++)
                     {
                         static const float2 beyond[4] = { float2(1, 0), float2(0, 1), float2(-1, 0), float2(0, -1) };
-                        float4 next = plateIn.SampleLevel(lin, (q + guard + beyond[n]) / size, 0);
+                        float4 next = plateIn.SampleLevel(lin, (q + guard + beyond[n & 3] * (n < 4 ? 1 : loosely)) / size, 0);
                         if (next.a < 0.45) continue;
                         darkest = min(darkest, next.rgb);
                         brightest = max(brightest, next.rgb);
@@ -873,16 +984,15 @@ namespace Voidstrap.Integrations.FrameWarp
                             float3 apart = currColor[next].rgb - now;
                             beside += (1 - clearness(traceIn[next])) / (1 + dot(apart, apart) * ALIKE);
                         }
-                        float sure = weight * saturate(proof * 5 - 3), ease = 1 / (1 + (still + due) * 10);
-                        float2 move = p - q;
+                        float sure = weight * saturate(proof * 5 - 3), inner = sure > 0 && world > 0.0012 ? entered(q, p) : 0, ease = 1 / (1 + (still + due) * 10);
                         float across = abs(dot(a.xy, move)), slant = smoothstep(0.25, 0.5, across / max(a.z * length(move), 1e-6));
                         float passing = 3 * slant * min(across * across * 0.25, a.z * a.z);
                         float stays = shape * saturate(1 - still * 4 / max(passing, 1e-6)) * min(passing, 0.06);
                         trace *= exp(-sure / 16);
                         if (proof > 0.45 && world < 0.0012) trace.y *= 1 - 0.25 * weight;
-                        trace.y += max(sure * saturate(shape + beside * 0.4) * min(world, 0.06), weight * stays);
+                        trace.y += min(max(sure * saturate(shape * slant + beside * 0.4 + inner) * min(world, 0.06), weight * stays), trace.y * 3 + FIRST);
                         trace.xzw += sure * ease * float3(still, dot(seenChange, dueChange), due);
-                        keep = proof > 0.6 && world > 0.004 && still < world * 0.2 && shape + beside > 0.3;
+                        keep = proof > 0.6 && world > 0.004 && still < world * 0.2 && shape * slant + beside + inner > 0.3;
                         int2 from = int2(q);
                         if (still > 0.004 && all(from >= 0) && all(from <= most) && clearness(traceIn[from]) > 0.9)
                         {
@@ -979,8 +1089,9 @@ namespace Voidstrap.Integrations.FrameWarp
                     {
                         int2 p = clamp(at + int2(k % 3, k / 3), 0, most);
                         float3 off = abs(frame[p].rgb - plateNow[p + int2(plate.zw)].rgb);
-                        front = max(front, smoothstep(0.02, 0.07, max(off.x, max(off.y, off.z))));
-                        front = max(front, smoothstep(0.1, 0.4, 1 - clearness(traceMap[p])));
+                        float4 trace = traceMap[p];
+                        front = max(front, smoothstep(0.02, 0.07, max(off.x, max(off.y, off.z))) * smoothstep(FIRST, FIRST * 2, trace.y));
+                        front = max(front, smoothstep(0.1, 0.4, 1 - clearness(trace)));
                     }
                     Masks masks;
                     masks.world = 1 - front;

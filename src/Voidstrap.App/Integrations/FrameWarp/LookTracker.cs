@@ -14,11 +14,12 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double SeenFloor = 0.16 * PixelSquare;
         private const double UsualStep = 3;
         private const double SureTrust = 0.9;
+        private const double Followed = 0.5;
         private const double UsualSlipMs = 12;
         private const double UsualMiss = 0.1;
+        private const double UnprovenMiss = 0.5;
         private const double ClearCost = 1;
         private const double VagueCost = 3;
-        private const double Refocused = 0.1;
         private const int Places = 16;
         private const int Rounds = 3;
 
@@ -37,7 +38,6 @@ namespace Voidstrap.Integrations.FrameWarp
         private LookAngles _gap;
         private LookAngles _ease;
         private double _easeMs;
-        private double _learnedLens = 1;
 
         public LookTracker(MousePath path)
         {
@@ -68,14 +68,6 @@ namespace Voidstrap.Integrations.FrameWarp
             return Math.Sqrt(sway.Yaw + sway.Pitch);
         }
 
-        public void Focus(double lens)
-        {
-            if (_model.Ready || Math.Abs(Math.Log(lens / _learnedLens)) < Refocused)
-                return;
-            _learnedLens = lens;
-            _model.Forget();
-        }
-
         public void Saw(double capturedMs) => _delay.Saw(capturedMs);
 
         public void Restart(double capturedMs)
@@ -94,8 +86,10 @@ namespace Voidstrap.Integrations.FrameWarp
         public CameraHint Expect(double capturedMs, CameraOrbit orbit)
         {
             double passed = capturedMs - FrameMs;
-            if (FrameMs == 0 || passed > LongestGapMs || !_model.Ready)
+            if (FrameMs == 0 || passed > LongestGapMs)
                 return new CameraHint(Vector3.Zero, 0, 0, Vector3.Zero, Vector3.Zero, UsualStep * Pixel);
+            if (!_model.Ready)
+                return new CameraHint(Turn(Bounded(_model.Usual(FrameMs, capturedMs))), 0, 0, Vector3.Zero, Vector3.Zero, UsualStep * Pixel);
             Vector3 drift = orbit.Drift * (float)(passed / 1000);
             double readMs = _delay.ReadMs(capturedMs);
             LookAngles push = Bounded(Moved(_readMs, readMs)) * _trust.Value, sway = _sway.Usual(passed);
@@ -107,7 +101,9 @@ namespace Voidstrap.Integrations.FrameWarp
                 orbit.Centre,
                 drift,
                 orbit.Known ? 1.5 * Pixel + 0.15 * drift.Length() : 0,
-                _lift.Wanted
+                _lift.Wanted,
+                0.4 * Pixel + slip + push.Length * (0.03 + doubt * 2) + doubt * 20 * Pixel,
+                0.4 * Pixel + push.Length * (0.05 + doubt) + doubt * 20 * Pixel
             );
         }
 
@@ -135,10 +131,10 @@ namespace Voidstrap.Integrations.FrameWarp
                 spread += miss * miss * (1 - belief);
                 Strange = belief < 0.5;
                 bool ready = _model.Ready;
-                LookChange change = _model.Add(capturedMs, alone, spread, slide, _filter.JitterMs, _sway.Usual(1));
+                LookChange change = _model.Add(capturedMs, alone, spread, slide, _filter.JitterMs, _sway.Usual(1), _trust.Least > Followed);
                 if (change != LookChange.None)
                 {
-                    _delay.Begin(_model.OffsetMs);
+                    _delay.Begin(_model.LagMs);
                     if (change == LookChange.Zoom)
                     {
                         Zooms++;
@@ -151,7 +147,9 @@ namespace Voidstrap.Integrations.FrameWarp
                         _filter.LoosenDelay();
                         _sway.Expect(_model.Sway);
                     }
-                    if (!ready || change == LookChange.Zoom)
+                    if (!ready)
+                        _trust.Start();
+                    else if (change == LookChange.Zoom)
                         _trust.Begin();
                     _readMs = _delay.ReadMs(FrameMs);
                     readMs = _delay.ReadMs(capturedMs);
@@ -174,12 +172,14 @@ namespace Voidstrap.Integrations.FrameWarp
                 Accuracy.Seen(_readMs, _places[_placed - 1]);
         }
 
-        public LookAngles Ahead(double frameMs, double nowMs) => At(nowMs) - Place(frameMs);
+        public LookAngles Ahead(in FramePlace frame, double nowMs) => At(nowMs) - Place(frame);
 
-        public void Note(double frameMs, double nowMs)
+        public Vector3 Between(double fromMs, double toMs) => Turn(Place(toMs) - Place(fromMs));
+
+        public void Note(in FramePlace frame, double nowMs)
         {
             LookAngles place = At(nowMs);
-            Accuracy.Aimed(nowMs, place, (place - Place(frameMs)).Length);
+            Accuracy.Aimed(nowMs, place, (place - Place(frame)).Length);
         }
 
         private LookAngles At(double nowMs)
@@ -193,11 +193,11 @@ namespace Voidstrap.Integrations.FrameWarp
 
         private double Belief(LookAngles miss, LookAngles push, double cost, double readMs, double passed)
         {
-            if (_trust.Least < SureTrust)
+            if (_trust.Least < SureTrust || !_model.Ready)
                 return 1;
             LookAngles sway = _sway.Usual(passed);
             double pace = Math.Max(Speed(readMs).Length, push.Length / passed), slip = Math.Max(UsualSlipMs, _filter.DoubtMs) * pace;
-            double usual = sway.Yaw + sway.Pitch + Square(slip) + Square(UsualMiss * push.Length) + PixelSquare;
+            double usual = sway.Yaw + sway.Pitch + Square(slip) + Square((_model.Proven ? UsualMiss : UnprovenMiss) * push.Length) + PixelSquare;
             return usual / (usual + Square(miss.Length) * Math.Clamp((cost - ClearCost) / (VagueCost - ClearCost), 0, 1));
         }
 
@@ -211,6 +211,12 @@ namespace Voidstrap.Integrations.FrameWarp
             }
             _placeTimes[_placed] = capturedMs;
             _places[_placed++] = place;
+        }
+
+        private LookAngles Place(in FramePlace frame)
+        {
+            LookAngles from = Place(frame.FromMs);
+            return frame.Share == 0 ? from : from + (Place(frame.ToMs) - from) * frame.Share;
         }
 
         private LookAngles Place(double timeMs)

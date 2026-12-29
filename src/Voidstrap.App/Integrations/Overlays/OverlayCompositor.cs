@@ -33,6 +33,7 @@ namespace Voidstrap.Integrations.Overlays
         private IntPtr _hInstance;
         private bool _outputShown;
         private bool _displayChanged;
+        private bool _contentShown;
 
         private ID3D11Device? _device;
         private ID3D11DeviceContext? _context;
@@ -118,6 +119,8 @@ namespace Voidstrap.Integrations.Overlays
         private long _generatedAtLastLog;
         private long _late;
         private long _lateAtLastLog;
+        private long _looks;
+        private long _looksAtLastLog;
         private double _lastStatsLog;
         private string _chain = "";
         private (bool, bool, bool, bool) _loggedStages;
@@ -574,6 +577,7 @@ namespace Voidstrap.Integrations.Overlays
             }
             RetireOutput(_onScreen);
             _onScreen = image;
+            _contentShown = image != null;
             _dcompVisual!.SetContent(image?.Chain);
             _dcompDevice!.Commit();
         }
@@ -1111,14 +1115,6 @@ namespace Voidstrap.Integrations.Overlays
             App.Logger.WriteLine(LOG_IDENT, $"First frame captured at {_width}x{_height} via {source}, compositor is live");
         }
 
-        private bool TryCopyFrame(ID3D11Texture2D? destination, out double capturedMs)
-        {
-            using CapturedFrame? frame = _wgc!.TakeFrame();
-            capturedMs = frame?.CapturedMs ?? 0;
-            return frame != null
-                && (destination == null || _wgc.Fits(frame, _width, _height, _margins) && CopyFrame(frame, destination));
-        }
-
         private bool CopyFrame(CapturedFrame frame, ID3D11Texture2D destination)
         {
             using ID3D11Texture2D? source = ReadFrame(frame);
@@ -1153,14 +1149,17 @@ namespace Voidstrap.Integrations.Overlays
                 if (RecoverClosedCapture())
                     return false;
                 bool fresh = false;
-                while (TryCopyFrame(measureOnly ? null : _raw.Texture, out double captured))
+                while (true)
                 {
+                    using CapturedFrame? frame = _wgc!.TakeFrame();
+                    if (frame == null || !measureOnly && !(_wgc.Fits(frame, _width, _height, _margins) && CopyFrame(frame, _raw.Texture)))
+                        break;
                     fresh = true;
                     _captured++;
                     if (measureOnly)
                         _presented++;
-                    _captureSrcMs = captured;
-                    ObserveFrame(captured);
+                    _captureSrcMs = frame.CapturedMs;
+                    ObserveFrame(frame.CapturedMs);
                 }
                 if (fresh && !measureOnly)
                     LogFirstCapture("window capture");
@@ -1375,21 +1374,21 @@ namespace Voidstrap.Integrations.Overlays
             bool inGame = OverlayHub.InGame;
             bool homepage = OverlayHub.HomepageBackgroundActive;
             bool warp = FrameWarpSettings.Enabled && inGame && !homepage && !_warpFailed;
-            bool frameGen = FrameGenSettings.Enabled && inGame && !warp;
+            bool frameGen = FrameGenSettings.Enabled && inGame;
             SyncStages(AntiAliasingSettings.MethodIndex > 0, MotionBlurSettings.StrengthIndex > 0 && inGame);
-            SyncWarp(warp && _interpolator == null);
-            SyncFrameGen(frameGen && _warp == null);
-            SyncReadout(frameGen && App.Settings.Prop.FrameGenOverlayShow || warp && App.Settings.Prop.FrameWarpOverlayShow);
+            SyncWarp(warp);
+            SyncFrameGen(frameGen);
+            SyncReadout(frameGen && App.Settings.Prop.FrameGenOverlayShow, warp && App.Settings.Prop.FrameWarpOverlayShow);
             LogChain();
 
+            if (Warping || _warp != null && _wgc != null && _timeline.Generating)
+            {
+                Warp(token);
+                return;
+            }
             if (_timeline.Generating && _wgc != null)
             {
                 Generate(token);
-                return;
-            }
-            if (Warping)
-            {
-                Warp(token);
                 return;
             }
 
@@ -1570,7 +1569,8 @@ namespace Voidstrap.Integrations.Overlays
 
         private bool FinishImage(OutputImage image)
         {
-            DrawReadout(image.Target);
+            if (image == _output || _warp == null)
+                DrawReadout(image.Target);
             DrawCrosshair(image.Target);
             SharpGen.Runtime.Result result = image.Chain.Present(0, PresentFlags.None);
             if (result == Vortice.DXGI.ResultCode.DeviceRemoved || result == Vortice.DXGI.ResultCode.DeviceReset)
@@ -1625,13 +1625,15 @@ namespace Voidstrap.Integrations.Overlays
             double presented = (_presented - _presentedAtLastLog) / window;
             double generated = (_generated - _generatedAtLastLog) / window;
             double late = (_late - _lateAtLastLog) / window;
+            double looks = (_looks - _looksAtLastLog) / window;
             _capturedAtLastLog = _captured;
             _presentedAtLastLog = _presented;
             _generatedAtLastLog = _generated;
             _lateAtLastLog = _late;
+            _looksAtLastLog = _looks;
             string made = _interpolator == null ? "" : $", {generated:0} fps generated, {late:0} fps ready too late, GPU share {_gpuShare * 100:0.0} percent";
             if (_warp != null)
-                made = $", camera checked {generated:0} times a second, GPU share {_gpuShare * 100:0.0} percent";
+                made += $", camera checked {looks:0} times a second, GPU share {_warpShare * 100:0.0} percent";
             if (_warpReady)
                 made += DescribeAccuracy();
             App.Logger.WriteLine(
@@ -1651,7 +1653,8 @@ namespace Voidstrap.Integrations.Overlays
                 _motionBlur.DisposeExternal();
                 ReleaseFrameGen();
                 ReleaseWarp();
-                SyncReadout(false);
+                _slotTimer?.Dispose();
+                SyncReadout(false, false);
                 _readoutImage?.Dispose();
                 _readoutImage = null;
                 ReleaseHomepage();

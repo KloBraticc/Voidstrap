@@ -1187,7 +1187,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetEnabled(value);
             OnPropertyChanged(nameof(FrameGenEnabled));
-            OnPropertyChanged(nameof(FrameWarpEnabled));
         }
     }
 
@@ -1209,7 +1208,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             Voidstrap.Integrations.FrameWarp.FrameWarpManager.SetEnabled(value);
             OnPropertyChanged(nameof(FrameWarpEnabled));
-            OnPropertyChanged(nameof(FrameGenEnabled));
         }
     }
 

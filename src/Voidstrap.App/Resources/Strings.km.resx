@@ -11414,7 +11414,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>បង្វិលស៊ុមនីមួយៗតាមចលនាកណ្ដុរចុងក្រោយរបស់អ្នក មុនពេលអ្នកឃើញវាបន្តិច ដូច្នេះកាមេរ៉ាឆ្លើយតបលឿនជាងមុន។ បង្កើត NVIDIA Reflex 2 ឡើងវិញសម្រាប់កាតក្រាហ្វិកទាំងអស់។ បិទការបង្កើតស៊ុម។</value>
+    <value>បង្វិលស៊ុមនីមួយៗតាមចលនាកណ្ដុរចុងក្រោយរបស់អ្នក មុនពេលអ្នកឃើញវាបន្តិច ដូច្នេះកាមេរ៉ាឆ្លើយតបលឿនជាងមុន។ បង្កើត NVIDIA Reflex 2 ឡើងវិញសម្រាប់កាតក្រាហ្វិកទាំងអស់។</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>បង្ហាញភាពយឺតយ៉ាវរបស់កាមេរ៉ា</value>

@@ -11719,7 +11719,7 @@ RiShade فعال شود؟</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>هر فریم را درست پیش از دیدن آن بر اساس آخرین حرکت ماوس شما می‌چرخاند تا دوربین سریع‌تر واکنش نشان دهد. NVIDIA Reflex 2 را برای همه کارت‌های گرافیک بازسازی می‌کند. تولید فریم را خاموش می‌کند.</value>
+    <value>هر فریم را درست پیش از دیدن آن بر اساس آخرین حرکت ماوس شما می‌چرخاند تا دوربین سریع‌تر واکنش نشان دهد. NVIDIA Reflex 2 را برای همه کارت‌های گرافیک بازسازی می‌کند.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>نمایش تأخیر دوربین</value>

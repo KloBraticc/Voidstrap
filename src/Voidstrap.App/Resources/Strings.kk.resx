@@ -11416,7 +11416,7 @@ RiShade қосылсын ба?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Әр кадрды сіз көрер алдында тінтуіріңіздің соңғы қозғалысына қарай бұрады, сондықтан камера жылдамырақ жауап береді. NVIDIA Reflex 2 мүмкіндігін барлық графикалық карталар үшін қайта жасайды. Кадр генерациясын өшіреді.</value>
+    <value>Әр кадрды сіз көрер алдында тінтуіріңіздің соңғы қозғалысына қарай бұрады, сондықтан камера жылдамырақ жауап береді. NVIDIA Reflex 2 мүмкіндігін барлық графикалық карталар үшін қайта жасайды.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Камера кідірісін көрсету</value>

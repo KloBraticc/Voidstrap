@@ -11413,7 +11413,7 @@ Kas lubada RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Pöörab iga kaadri teie viimase hiireliigutuse järgi vahetult enne, kui te seda näete, nii et kaamera reageerib kiiremini. Loob NVIDIA Reflex 2 uuesti iga graafikakaardi jaoks. Lülitab kaadrite genereerimise välja.</value>
+    <value>Pöörab iga kaadri teie viimase hiireliigutuse järgi vahetult enne, kui te seda näete, nii et kaamera reageerib kiiremini. Loob NVIDIA Reflex 2 uuesti iga graafikakaardi jaoks.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Kuva kaamera viivitus</value>

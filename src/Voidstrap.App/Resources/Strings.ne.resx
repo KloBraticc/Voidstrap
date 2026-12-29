@@ -11414,7 +11414,7 @@ RiShade सक्षम गर्ने?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>तपाईंले देख्नुअघि नै प्रत्येक फ्रेमलाई तपाईंको माउसको पछिल्लो चालअनुसार घुमाउँछ, त्यसैले क्यामेराले छिटो प्रतिक्रिया दिन्छ। सबै ग्राफिक्स कार्डका लागि NVIDIA Reflex 2 पुनः निर्माण गर्छ। फ्रेम जेनेरेसन बन्द गर्छ।</value>
+    <value>तपाईंले देख्नुअघि नै प्रत्येक फ्रेमलाई तपाईंको माउसको पछिल्लो चालअनुसार घुमाउँछ, त्यसैले क्यामेराले छिटो प्रतिक्रिया दिन्छ। सबै ग्राफिक्स कार्डका लागि NVIDIA Reflex 2 पुनः निर्माण गर्छ।</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>क्यामेराको ढिलाइ देखाउनुहोस्</value>

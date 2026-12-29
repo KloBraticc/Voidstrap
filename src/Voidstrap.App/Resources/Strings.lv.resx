@@ -11414,7 +11414,7 @@ Iespējot RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Pagriež katru kadru atbilstoši jūsu pēdējai peles kustībai tieši pirms jūs to redzat, tāpēc kamera reaģē ātrāk. Atveido NVIDIA Reflex 2 jebkurai grafikas kartei. Izslēdz kadru ģenerēšanu.</value>
+    <value>Pagriež katru kadru atbilstoši jūsu pēdējai peles kustībai tieši pirms jūs to redzat, tāpēc kamera reaģē ātrāk. Atveido NVIDIA Reflex 2 jebkurai grafikas kartei.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Rādīt kameras aizkavi</value>

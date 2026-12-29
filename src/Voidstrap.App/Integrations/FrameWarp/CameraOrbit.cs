@@ -9,6 +9,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double NoiseSeconds = 1;
         private const double Unrelated = 0.25;
         private const double LeastNoise = 1e-6;
+        private const double FirstNoise = 1e-3;
         private const double Crossways = 1 / (0.25 * 0.25);
         private const double Lengthways = 1 / (1.5 * 1.5);
 
@@ -29,7 +30,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             Array.Clear(_known);
             _match = _turns = _steps = Centre = Drift = Vector3.Zero;
-            _noise = 1e-4;
+            _noise = FirstNoise;
             _frames = 0;
         }
 

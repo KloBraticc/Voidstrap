@@ -9,9 +9,13 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double PitchShare = 0.77;
         private const double WidestDoubtMs = 24;
         private const double BusyPace = 0.00025;
-        private const double StirStepMs = 22;
+        private const double StirMs = 132;
         private const int StirSteps = 6;
         private const double Enough = 9;
+        private const double Likely = 3;
+        private const double Doubtful = 0.5;
+        private const double LeastSamples = 0.3;
+        private const double Better = 1.5;
         private const double Certainty = 0.25;
         private const double Unusual = 0.5;
         private const double MostUnusual = 3;
@@ -28,7 +32,6 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly LagSearch[] _patient = [new(PatientMs), new(PatientMs)];
         private readonly LookAngles[] _pushes = new LookAngles[LagSearch.Lags];
         private readonly double[] _times = new double[Frames];
-        private readonly double[] _starts = new double[Frames];
         private readonly LookAngles[] _poses = new LookAngles[Frames];
         private readonly LookAngles[] _doubts = new LookAngles[Frames];
         private readonly double[] _slides = new double[Frames];
@@ -42,7 +45,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public bool Pointer { get; private set; }
 
-        public double OffsetMs { get; private set; }
+        public double LagMs { get; private set; }
 
         public LookAngles Sway { get; private set; }
 
@@ -50,53 +53,57 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public bool Ready { get; private set; }
 
+        public bool Proven { get; private set; }
+
         public double MousePace { get; private set; }
 
         private ZoomLevel Level => _levels[0];
+
+        private LagSearch Quick => _quick[Pointer ? 1 : 0];
 
         public void Restart(double capturedMs)
         {
             _count = 1;
             _times[0] = capturedMs;
-            _starts[0] = delay.StartMs(capturedMs);
             _poses[0] = _doubts[0] = default;
             _slides[0] = 0;
             _since = 0;
             _zoom.Clear();
         }
 
-        public LookChange Add(double capturedMs, LookAngles turn, LookAngles doubt, double slide, double jitterMs, LookAngles sway)
+        public LookChange Add(double capturedMs, LookAngles turn, LookAngles doubt, double slide, double jitterMs, LookAngles sway, bool followed)
         {
             double passed = capturedMs - _times[(_count - 1) % Frames];
             long at = _count % Frames, before = (_count - 1) % Frames;
             _times[at] = capturedMs;
-            _starts[at] = delay.StartMs(capturedMs);
             _poses[at] = _poses[before] + turn;
             _doubts[at] = _doubts[before] + doubt;
             _slides[at] = _slides[before] + slide;
             _count++;
-            MousePace = Expected > 0 ? Stir(_starts[at]) * Expected : turn.Length / passed;
+            MousePace = Expected > 0 ? Stir(capturedMs, capturedMs - delay.UsualReadMs(capturedMs) + passed) * Expected : turn.Length / passed;
             double activity = Math.Min(1, MousePace / BusyPace);
             Search(Before(capturedMs - LagSpanMs) % Frames, at, activity, passed);
             LookAngles slip = turn * (jitterMs / passed);
             LookChange change = Judge(at, slip * slip, passed * activity) ? LookChange.Delay : LookChange.None;
-            if (!Ready)
+            if (!Proven)
                 return change;
             LagSearch search = Surer(Pointer ? 1 : 0);
-            double offsetMs = _wrong < 0 ? delay.OffsetMs : search.OffsetMs, slipMs = Math.Max(LeastSlipMs, passed * QueueSlip) + search.DoubtMs / 2;
+            double lagMs = _wrong < 0 ? double.NaN : search.LagMs, slipMs = Math.Max(LeastSlipMs, passed * QueueSlip) + search.DoubtMs / 2;
             if (change == LookChange.None && Gain != default)
             {
                 for (int i = 1; i <= ZoomWatch.Levels; i++)
                     _zoom.Know(i - 1, i < _levels.Count ? _levels[i].Yaw.Value / Level.Yaw.Value : 0);
-                if (_zoom.Add(Moved(before, at, offsetMs) * Gain, turn, doubt + new LookAngles(slide * slide, slide * slide), sway, passed, activity, jitterMs, slipMs, delay.OffsetMs))
+                if (_zoom.Add(Moved(before, at, lagMs) * Gain, turn, doubt + new LookAngles(slide * slide, slide * slide), sway, passed, activity, jitterMs, slipMs, capturedMs - delay.UsualReadMs(capturedMs)))
                 {
                     Zoom();
                     change = LookChange.Zoom;
                 }
             }
             Level.KnownMs += passed;
+            if (!followed && Gain != default)
+                return change;
             long from = Before(capturedMs - GainAxis.SpanMs) % Frames;
-            LookAngles seen = _poses[at] - _poses[from], moved = Moved(from, at, offsetMs);
+            LookAngles seen = _poses[at] - _poses[from], moved = Moved(from, at, lagMs);
             doubt = _doubts[at] - _doubts[from] + slip * slip;
             slide = _slides[at] - _slides[from];
             Level.Yaw.Add(moved.Yaw, seen.Yaw, doubt.Yaw, slide, passed, activity);
@@ -110,16 +117,15 @@ namespace Voidstrap.Integrations.FrameWarp
             return change;
         }
 
-        public void Forget()
+        public LookAngles Usual(double fromMs, double toMs)
         {
-            for (int source = 0; source < _quick.Length; source++)
-            {
-                _quick[source].Clear();
-                _patient[source].Clear();
-            }
+            double lagMs = LagSearch.Usual(toMs - fromMs);
+            return (path.At(toMs - lagMs, Pointer) - path.At(fromMs - lagMs, Pointer)) * new LookAngles(Expected, Expected * PitchShare);
         }
 
-        private LookAngles Moved(long from, long to, double offsetMs) => path.At(_starts[to] - offsetMs, Pointer) - path.At(_starts[from] - offsetMs, Pointer);
+        private LookAngles Moved(long from, long to, double lagMs) => path.At(ReadMs(to, lagMs), Pointer) - path.At(ReadMs(from, lagMs), Pointer);
+
+        private double ReadMs(long at, double lagMs) => double.IsNaN(lagMs) ? delay.UsualReadMs(_times[at]) : _times[at] - lagMs;
 
         private void Zoom()
         {
@@ -141,39 +147,47 @@ namespace Voidstrap.Integrations.FrameWarp
                 _levels.RemoveAt(_levels.FindLastIndex(IsZoomed));
             _levels.Insert(0, next);
             _since = _count - 1 - _zoom.Since;
-            OffsetMs = _zoom.OffsetMs;
+            LagMs = _zoom.LagMs;
             _zoom.Clear();
             Gain = default;
         }
 
+        private void Forget()
+        {
+            for (int source = 0; source < _quick.Length; source++)
+            {
+                _quick[source].Clear();
+                _patient[source].Clear();
+            }
+        }
+
         private void Search(long from, long at, double activity, double passed)
         {
-            LookAngles doubt = _doubts[at] - _doubts[from], seen = _poses[at] - _poses[from];
+            LookAngles doubt = _doubts[at] - _doubts[from], seen = _poses[at] - _poses[from], usual = new(Expected, Expected * PitchShare);
             var weight = new LookAngles(1 / (1 + doubt.Yaw / LookTracker.PixelSquare), 1 / (1 + doubt.Pitch / LookTracker.PixelSquare));
             for (int source = 0; source < _quick.Length; source++)
             {
                 for (int i = 0; i < _pushes.Length; i++)
                 {
-                    double lag = LagSearch.LeastMs + i * LagSearch.StepMs;
-                    _pushes[i] = path.At(_starts[at] - lag, source == 1) - path.At(_starts[from] - lag, source == 1);
-                    _pushes[i] *= Level.Scale;
+                    double lag = LagSearch.At(i);
+                    _pushes[i] = (path.At(_times[at] - lag, source == 1) - path.At(_times[from] - lag, source == 1)) * Level.Scale;
                 }
-                _quick[source].Add(_pushes, seen, weight, passed * activity, activity, passed);
-                _patient[source].Add(_pushes, seen, weight, passed * activity, activity, passed);
+                _quick[source].Add(_pushes, seen, weight, usual, passed * activity, activity, passed);
+                _patient[source].Add(_pushes, seen, weight, usual, passed * activity, activity, passed);
             }
         }
 
-        private double Stir(double startMs)
+        private double Stir(double laterMs, double spanMs)
         {
-            double sum = 0, laterMs = startMs - LagSearch.LeastMs;
+            double sum = 0, step = Math.Max(StirMs, spanMs) / StirSteps;
             LookAngles later = path.At(laterMs, Pointer);
             for (int i = 1; i <= StirSteps; i++)
             {
-                LookAngles before = path.At(laterMs - i * StirStepMs, Pointer);
+                LookAngles before = path.At(laterMs - i * step, Pointer);
                 sum += (later - before).Length;
                 later = before;
             }
-            return sum / (StirSteps * StirStepMs);
+            return sum / (StirSteps * step);
         }
 
         private long Before(double timeMs)
@@ -188,7 +202,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             int source = Pointer ? 1 : 0;
             LagSearch search = Surer(source);
-            if (!Ready)
+            if (!Proven)
             {
                 LagSearch other = Surer(source ^ 1);
                 double more = Worth(other) - Worth(search);
@@ -197,21 +211,19 @@ namespace Voidstrap.Integrations.FrameWarp
                     Pointer = !Pointer;
                     search = other;
                 }
-                if (Worth(search) < Enough || search.DoubtMs > WidestDoubtMs)
-                    return false;
-                Ready = true;
-                Begin(search);
-                return true;
+                double usedMs = _times[at] - delay.UsualReadMs(_times[at]);
+                return Worth(search) >= Enough && search.DoubtMs <= WidestDoubtMs ? Prove(search, usedMs) : Expected > 0 && Guess(usedMs);
             }
             LagSearch patient = _patient[source];
             if (patient.Evidence < Clearly && patient.Samples > GoneSamples)
             {
-                Ready = false;
+                Proven = Ready = false;
+                Forget();
                 return false;
             }
             long from = Before(_times[at] - LagSpanMs) % Frames;
             LookAngles seen = _poses[at] - _poses[from], doubt = _doubts[at] - _doubts[from] + slip * 2 + new LookAngles(LookTracker.PixelSquare, LookTracker.PixelSquare);
-            LookAngles used = seen - Moved(from, at, delay.OffsetMs) * Gain, found = seen - Moved(from, at, search.OffsetMs) * Gain, better = used * used - found * found;
+            LookAngles used = seen - Moved(from, at, double.NaN) * Gain, found = seen - Moved(from, at, search.LagMs) * Gain, better = used * used - found * found;
             _wrong = _wrong * Math.Exp(-busyMs / CompareMs) + Math.Clamp((better.Yaw / doubt.Yaw + better.Pitch / doubt.Pitch) / 2, -MostPerFrame, MostPerFrame);
             if (_wrong < Wrong)
                 return false;
@@ -219,18 +231,49 @@ namespace Voidstrap.Integrations.FrameWarp
             return true;
         }
 
+        private bool Guess(double usedMs)
+        {
+            LagSearch quick = Quick;
+            if (quick.KnownEvidence < (Ready ? Doubtful : Likely))
+            {
+                if (quick.KnownEvidence < 0 && quick.Samples > LeastSamples)
+                    Forget();
+                Ready = false;
+                return false;
+            }
+            Gain = quick.KnownGain;
+            if (Ready && quick.KnownEvidence - quick.KnownAt(usedMs) < Better)
+                return false;
+            Ready = true;
+            LagMs = quick.KnownLagMs;
+            return true;
+        }
+
+        private bool Prove(LagSearch search, double usedMs)
+        {
+            bool alike = Ready && Math.Abs(search.LagMs - usedMs) < Math.Max(search.DoubtMs, LeastSlipMs) / 2;
+            Proven = Ready = true;
+            LookAngles used = Gain;
+            Begin(search);
+            if (alike)
+                Gain = used;
+            else
+                Settle(search);
+            return !alike;
+        }
+
         private void Settle(LagSearch search)
         {
             _wrong = 0;
-            OffsetMs = search.OffsetMs;
+            LagMs = search.LagMs;
             Sway = search.Unexplained * (1 / (LagSpanMs * LagSpanMs));
         }
 
         private void Begin(LagSearch search)
         {
-            Settle(search);
             double scale = Level.Scale;
-            LookAngles gain = search.Gain * scale, info = search.Info * (Certainty / (scale * scale));
+            LookAngles gain = search.Gain * scale, info = search.Info * (Certainty / (scale * scale)), slid = gain * SlideShare();
+            info = new LookAngles(Math.Min(info.Yaw, 1 / Math.Max(slid.Yaw * slid.Yaw, 1e-18)), Math.Min(info.Pitch, 1 / Math.Max(slid.Pitch * slid.Pitch, 1e-18)));
             _levels.Clear();
             _levels.Add(new ZoomLevel(scale, true));
             LookAngles noise = Sway * (GainAxis.SpanMs * GainAxis.SpanMs);
@@ -238,6 +281,15 @@ namespace Voidstrap.Integrations.FrameWarp
             Level.Pitch.Begin(gain.Pitch, info.Pitch, noise.Pitch);
             _zoom.Clear();
             Gain = default;
+        }
+
+        private double SlideShare()
+        {
+            long at = _count - 1, from = Math.Max(_since, _count - Frames);
+            double turned = 1e-9;
+            for (long i = from; i < at; i++)
+                turned += (_poses[(i + 1) % Frames] - _poses[i % Frames]).Length;
+            return (_slides[at % Frames] - _slides[from % Frames]) / turned;
         }
 
         private static bool IsZoomed(ZoomLevel level) => !level.Usual;

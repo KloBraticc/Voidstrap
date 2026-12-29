@@ -11415,7 +11415,7 @@ RiShade aktiv edilsin?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Hər çərçivəni siz görməmişdən dərhal əvvəl son siçan hərəkətinizə görə döndərir, beləliklə kamera daha tez reaksiya verir. NVIDIA Reflex 2 texnologiyasını bütün qrafik kartları üçün yenidən yaradır. Çərçivə yaradılmasını söndürür.</value>
+    <value>Hər çərçivəni siz görməmişdən dərhal əvvəl son siçan hərəkətinizə görə döndərir, beləliklə kamera daha tez reaksiya verir. NVIDIA Reflex 2 texnologiyasını bütün qrafik kartları üçün yenidən yaradır.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Kamera gecikməsini göstərin</value>

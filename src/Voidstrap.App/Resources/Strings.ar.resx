@@ -11719,7 +11719,7 @@
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>يدير كل إطار وفق آخر حركة للماوس قبل أن تراه مباشرة، فتستجيب الكاميرا بشكل أسرع. نسخة معاد بناؤها من NVIDIA Reflex 2 لكل بطاقات الرسوميات. يوقف توليد الإطارات.</value>
+    <value>يدير كل إطار وفق آخر حركة للماوس قبل أن تراه مباشرة، فتستجيب الكاميرا بشكل أسرع. نسخة معاد بناؤها من NVIDIA Reflex 2 لكل بطاقات الرسوميات.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>إظهار تأخر الكاميرا</value>

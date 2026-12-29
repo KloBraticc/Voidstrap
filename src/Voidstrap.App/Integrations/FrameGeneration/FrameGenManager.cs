@@ -16,8 +16,6 @@ namespace Voidstrap.Integrations.FrameGeneration
         {
             const string LOG_IDENT = "FrameGenManager::SetEnabled";
             App.Settings.Prop.FrameGenModeIndex = enabled ? 1 : 0;
-            if (enabled)
-                App.Settings.Prop.FrameWarpEnabled = false;
             App.Settings.SaveDeferred();
             App.Logger.WriteLine(LOG_IDENT, enabled ? "Frame Generation turned on" : "Frame Generation turned off");
             OverlayHub.Refresh();

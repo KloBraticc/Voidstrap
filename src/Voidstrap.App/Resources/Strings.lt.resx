@@ -11720,7 +11720,7 @@ Pavyzdys:
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Pasuka kiekvieną kadrą pagal naujausią jūsų pelės judesį prieš pat jums jį pamatant, todėl kamera reaguoja greičiau. Atkuria NVIDIA Reflex 2 kiekvienai vaizdo plokštei. Išjungia kadrų generavimą.</value>
+    <value>Pasuka kiekvieną kadrą pagal naujausią jūsų pelės judesį prieš pat jums jį pamatant, todėl kamera reaguoja greičiau. Atkuria NVIDIA Reflex 2 kiekvienai vaizdo plokštei.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Rodyti kameros delsą</value>

@@ -11719,7 +11719,7 @@ Zapnout RiShade?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>Natočí každý snímek podle vašeho posledního pohybu myši těsně předtím, než ho uvidíte, takže kamera reaguje rychleji. Napodobuje NVIDIA Reflex 2 pro každou grafickou kartu. Vypne generování snímků.</value>
+    <value>Natočí každý snímek podle vašeho posledního pohybu myši těsně předtím, než ho uvidíte, takže kamera reaguje rychleji. Napodobuje NVIDIA Reflex 2 pro každou grafickou kartu.</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>Zobrazit zpoždění kamery</value>

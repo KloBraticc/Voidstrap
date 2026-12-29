@@ -12,6 +12,7 @@ namespace Voidstrap.Integrations.FrameWarp
         double SpreadBoth,
         double SpreadY,
         double Lift,
+        bool Zoomed,
         bool Searched,
         float Shorter = 0,
         float Longer = 0
@@ -32,6 +33,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 Crowd * v[13],
                 Crowd * v[14],
                 v[16] + v[17],
+                v[19] is > 0.5f and < 1.5f,
                 v[19] > 1.5f
             );
 

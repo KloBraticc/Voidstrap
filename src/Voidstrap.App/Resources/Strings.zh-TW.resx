@@ -11721,7 +11721,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>在你看到畫面之前，依照你最新的滑鼠移動轉動每個影格，讓鏡頭反應更快。為所有顯示卡重新打造 NVIDIA Reflex 2。會關閉影格生成。</value>
+    <value>在你看到畫面之前，依照你最新的滑鼠移動轉動每個影格，讓鏡頭反應更快。為所有顯示卡重新打造 NVIDIA Reflex 2。</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>顯示鏡頭延遲</value>

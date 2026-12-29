@@ -11413,7 +11413,7 @@ RiShade চালু করবেন?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>আপনি দেখার ঠিক আগে প্রতিটি ফ্রেমকে আপনার সর্বশেষ মাউস নড়াচড়া অনুযায়ী ঘোরায়, তাই ক্যামেরা দ্রুত সাড়া দেয়। সব গ্রাফিক্স কার্ডের জন্য NVIDIA Reflex 2 নতুন করে তৈরি করে। ফ্রেম জেনারেশন বন্ধ করে।</value>
+    <value>আপনি দেখার ঠিক আগে প্রতিটি ফ্রেমকে আপনার সর্বশেষ মাউস নড়াচড়া অনুযায়ী ঘোরায়, তাই ক্যামেরা দ্রুত সাড়া দেয়। সব গ্রাফিক্স কার্ডের জন্য NVIDIA Reflex 2 নতুন করে তৈরি করে।</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>ক্যামেরার বিলম্ব দেখান</value>

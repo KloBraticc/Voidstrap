@@ -11720,7 +11720,7 @@ RiShade を有効にしますか?</value>
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>表示される直前に、最新のマウスの動きに合わせて各フレームの向きを変えるため、カメラの反応が速くなります。NVIDIA Reflex 2 をすべてのグラフィックカード向けに再現した機能です。フレーム生成はオフになります。</value>
+    <value>表示される直前に、最新のマウスの動きに合わせて各フレームの向きを変えるため、カメラの反応が速くなります。NVIDIA Reflex 2 をすべてのグラフィックカード向けに再現した機能です。</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>カメラの遅延を表示</value>

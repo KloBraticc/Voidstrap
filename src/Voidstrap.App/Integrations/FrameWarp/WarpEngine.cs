@@ -86,23 +86,27 @@ namespace Voidstrap.Integrations.FrameWarp
             _tracker.Add(_analysedMs, fit, _hint, nowMs);
             if (usable && !_tracker.Strange)
             {
-                _orbit.Add(fit.Turn, fit.Step, seconds);
-                _lens.Add(fit);
-                _tracker.Focus(_lens.Scale);
+                if (_hint.Along > 0)
+                    _orbit.Add(fit.Turn, fit.Step, seconds);
+                _lens.Add(fit, seconds * 1000);
             }
             return true;
         }
 
-        public void Steer(double frameMs, double nowMs, Span<Matrix4x4> world, Span<Matrix4x4> backdrop)
+        public void Steer(in FramePlace shown, double nowMs, Span<Matrix4x4> world, Span<Matrix4x4> backdrop)
         {
-            Turn(Aim(frameMs, nowMs), world);
-            Turn(Aim(Layers!.FrameMs, nowMs), backdrop);
-            _tracker.Note(frameMs, nowMs);
+            Turn(Aim(shown, nowMs), world);
+            Turn(Aim(FramePlace.At(Layers!.FrameMs), nowMs), backdrop);
+            _tracker.Note(shown, nowMs);
         }
 
-        private Vector3 Aim(double frameMs, double nowMs)
+        public Vector4 Between(double fromMs, double toMs) =>
+            Ready && _tracker.FrameMs > 0 && fromMs >= _tracker.FrameMs - LookTracker.LongestGapMs ? new Vector4(Bounded(_tracker.Between(fromMs, toMs)), (float)Focal) : default;
+
+        private Vector3 Aim(in FramePlace frame, double nowMs) => Ready ? Bounded(_tracker.Turn(_tracker.Ahead(frame, nowMs))) : Vector3.Zero;
+
+        private Vector3 Bounded(Vector3 shift)
         {
-            Vector3 shift = Ready ? _tracker.Turn(_tracker.Ahead(frameMs, nowMs)) : Vector3.Zero;
             float size = shift.Length();
             return size * Focal < LeastShift ? Vector3.Zero : shift * Math.Min(1, WidestShift / size);
         }

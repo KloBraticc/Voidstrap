@@ -11719,7 +11719,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>Frame Warp</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
-    <value>หมุนแต่ละเฟรมตามการเคลื่อนไหวล่าสุดของเมาส์ก่อนที่คุณจะเห็น กล้องจึงตอบสนองเร็วขึ้น สร้าง NVIDIA Reflex 2 ขึ้นใหม่สำหรับการ์ดจอทุกรุ่น และจะปิดการสร้างเฟรม</value>
+    <value>หมุนแต่ละเฟรมตามการเคลื่อนไหวล่าสุดของเมาส์ก่อนที่คุณจะเห็น กล้องจึงตอบสนองเร็วขึ้น สร้าง NVIDIA Reflex 2 ขึ้นใหม่สำหรับการ์ดจอทุกรุ่น</value>
   </data>
   <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
     <value>แสดงความหน่วงของกล้อง</value>

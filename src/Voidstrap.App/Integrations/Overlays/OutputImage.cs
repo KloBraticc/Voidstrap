@@ -1,3 +1,4 @@
+using Voidstrap.Integrations.FrameWarp;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 
@@ -5,6 +6,8 @@ namespace Voidstrap.Integrations.Overlays
 {
     internal sealed class OutputImage : IDisposable
     {
+        private NativeObject? _surface;
+
         public OutputImage(IDXGIFactory2 factory, ID3D11Device device, int width, int height, int buffers, AlphaMode alpha = AlphaMode.Ignore)
         {
             Chain = factory.CreateSwapChainForComposition(
@@ -35,8 +38,15 @@ namespace Voidstrap.Integrations.Overlays
 
         public long Batch { get; set; }
 
+        public FramePlace Place { get; set; }
+
+        public double FreeMs { get; set; }
+
+        public NativeObject Surface(LayerCompositor compositor) => _surface ??= compositor.CreateChainSurface(Chain.NativePointer);
+
         public void Dispose()
         {
+            _surface?.Dispose();
             Target.Dispose();
             Chain.Dispose();
         }
