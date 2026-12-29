@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using Voidstrap.Integrations.FrameGeneration;
 
 namespace Voidstrap.Integrations.Overlays
 {
@@ -192,7 +193,9 @@ namespace Voidstrap.Integrations.Overlays
             if (!Voidstrap.Utility.Platform.IsWindows || _robloxProcessRunning == running)
                 return;
             _robloxProcessRunning = running;
-            if (!running)
+            if (running)
+                FrameGenManager.Prepare();
+            else
             {
                 _inGame = false;
                 _gameTransition = false;

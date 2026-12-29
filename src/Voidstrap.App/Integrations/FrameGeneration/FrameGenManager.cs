@@ -21,6 +21,14 @@ namespace Voidstrap.Integrations.FrameGeneration
             OverlayHub.Refresh();
         }
 
+        public static void Prepare()
+        {
+            if (Voidstrap.Utility.Platform.IsWindows && (FrameGenSettings.Enabled || MotionBlurSettings.StrengthIndex > 0))
+                MotionPreparation.Start();
+            if (FrameWarpSettings.Enabled)
+                WarpPreparation.Start();
+        }
+
         public static void OnGameJoinStarting()
         {
             const string LOG_IDENT = "FrameGenManager::OnGameJoinStarting";
@@ -31,10 +39,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 _gameTransitionActive = true;
                 if (OverlaySettings.GameEffectsEnabled)
                     App.Logger.WriteLine(LOG_IDENT, "Game transition started, game effects wait until the server is ready");
-                if (Voidstrap.Utility.Platform.IsWindows && (FrameGenSettings.Enabled || MotionBlurSettings.StrengthIndex > 0))
-                    MotionPreparation.Start();
-                if (FrameWarpSettings.Enabled)
-                    WarpPreparation.Start();
+                Prepare();
                 OverlayHub.OnGameTransitionStarted();
                 _transitionTimeout = new CancellationTokenSource();
                 _ = ExpireTransitionAsync(++_transitionGeneration, _transitionTimeout.Token);
