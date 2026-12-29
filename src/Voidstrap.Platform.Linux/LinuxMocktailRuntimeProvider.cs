@@ -723,12 +723,10 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 
 	private static bool IsLiveMocktailProcess(int processId)
 	{
-		if (!IsProcessAlive(processId))
-			return false;
 		string? comm = UnixSystem.ReadProcFile(processId, "comm")?.Trim();
 		if (string.Equals(comm, MocktailProcessName, StringComparison.OrdinalIgnoreCase))
-			return true;
-		if (!IsMocktailCgroup(processId))
+			return IsProcessAlive(processId);
+		if (!IsMocktailCgroup(processId) || !IsProcessAlive(processId))
 			return false;
 		try
 		{

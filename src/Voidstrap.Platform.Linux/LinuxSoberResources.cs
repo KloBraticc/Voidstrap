@@ -159,6 +159,20 @@ public static partial class LinuxSoberResources
 		}
 	}
 
+	public static bool HasProcesses(LinuxSoberScope scope)
+	{
+		if (LinuxFlatpakHost.IsSandboxed || string.IsNullOrWhiteSpace(scope.CgroupDirectory))
+			return false;
+		try
+		{
+			return File.ReadLines(Path.Combine(scope.CgroupDirectory, "cgroup.procs")).Any();
+		}
+		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+		{
+			return false;
+		}
+	}
+
 	public static IReadOnlyList<int> GetProcessIds(LinuxSoberScope scope)
 	{
 		if (!LinuxFlatpakHost.IsSandboxed)
