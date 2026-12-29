@@ -2073,10 +2073,8 @@ public partial class Bootstrapper
                     {
                         process.Kill(entireProcessTree: true);
                     }
-                    await process
-                        .WaitForExitAsync(ct)
-                        .WaitAsync(TimeSpan.FromSeconds(8), ct)
-                        .ConfigureAwait(continueOnCapturedContext: false);
+                    if (!await RobloxProcesses.WaitForExitAsync(process, TimeSpan.FromSeconds(8), ct).ConfigureAwait(false))
+                        App.Logger.WriteLine(LOG_IDENT, $"Process {process.Id} did not close in time");
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
