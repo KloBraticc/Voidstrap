@@ -137,9 +137,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 if (hidden > 0)
                 {
                     float2 uv = p * beyond.xy + beyond.zw;
-                    float4 behind = plate.SampleLevel(lin, uv, 0);
-                    float known = smoothstep(0.1, 0.2, behind.a);
-                    c = lerp(c, lerp(fill.SampleLevel(lin, uv, 0).rgb, behind.rgb / max(behind.a, 0.01), known), hidden);
+                    float4 behind = plate.SampleLevel(lin, uv, 0), filled = fill.SampleLevel(lin, uv, 0);
+                    float known = smoothstep(0.1, 0.2, behind.a), filledKnown = smoothstep(0.05, 0.2, filled.a);
+                    float3 background = lerp(c, filled.rgb, filledKnown);
+                    background = lerp(background, behind.rgb / max(behind.a, 0.01), known);
+                    c = lerp(c, background, hidden);
                 }
 
                 Layers o;

@@ -134,10 +134,10 @@ namespace Voidstrap.Integrations.FrameWarp
             void CSUp(uint3 id : SV_DispatchThreadID)
             {
                 float2 uv = (id.xy + 0.5) * level.zw;
-                float3 around = 0;
-                [loop] for (int k = 0; k < 4; k++) around += coarse.SampleLevel(lin, uv + (float2(k & 1, k >> 1) - 0.5) * grid.zw, 0).rgb * 0.25;
+                float4 around = 0;
+                [loop] for (int k = 0; k < 4; k++) around += coarse.SampleLevel(lin, uv + (float2(k & 1, k >> 1) - 0.5) * grid.zw, 0) * 0.25;
                 float4 own = known[id.xy];
-                image[id.xy] = float4(lerp(around, own.rgb, own.a), 1);
+                image[id.xy] = float4(lerp(around.rgb, own.rgb, own.a), saturate(own.a + around.a * (1 - own.a)));
             }
             """;
 
