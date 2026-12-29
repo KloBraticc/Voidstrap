@@ -11,7 +11,10 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double Certain = 4;
         private const double Outlier = 4;
         private const double LeastZoomDoubt = 0.05;
-        private const double Familiar = 0.2;
+        private const double Slower = 0.4;
+        private const double Faster = 0.1;
+        private const double Bias = 0.08;
+        private const double Steady = 0.005;
         private const double RenewMs = 250;
         private const double Sure = 1;
 
@@ -59,9 +62,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 value = (value * info + sign * size * pull) / (info + pull);
                 info += pull;
             }
-            if (expected > 0 && Math.Abs(value * sign - expected) < Math.Clamp(Sure / Math.Sqrt(Math.Max(info, 1e-12)), Exactness * expected, Familiar * expected))
+            double off = value * sign - expected;
+            bool usual = expected > 0 && Math.Abs(off) < Math.Clamp(Sure / Math.Sqrt(Math.Max(info, 1e-12)), Bias * expected, (off < 0 ? Slower : Faster) * expected);
+            if (usual)
                 value = sign * expected;
-            double hold = 1 / Square(Math.Max(Wander * Math.Abs(value), 1e-9));
+            double hold = 1 / Square(Math.Max((usual ? Steady : Wander) * Math.Abs(value), 1e-9));
             return (_recent.Match + value * hold) / (_recent.Push + hold);
         }
 

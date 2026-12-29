@@ -11,8 +11,6 @@ namespace Voidstrap.Integrations.FrameWarp
 {
     internal sealed class FrameWarper : IDisposable
     {
-        private const int GuardShare = 8;
-        private const int RowWidth = 2;
         private const double FlowNoise = 0.09;
         private const double LiftSpread = 0.15;
 
@@ -23,48 +21,46 @@ namespace Voidstrap.Integrations.FrameWarp
             public Vector4 Guess;
             public Vector4 Last;
             public Vector4 Full;
-            public Vector4 Plate;
             public Vector4 Orbit;
             public Vector4 Drift;
+            public Vector4 Beyond;
         }
 
         private readonly MotionEstimator _motion;
         private readonly MotionGpu _gpu;
         private readonly CameraMotion _camera;
+        private readonly FrameMatte _matte;
         private readonly FrameFill _fill;
+        private readonly PanelFinder _panels;
         private readonly ID3D11Buffer _constants;
         private readonly ID3D11ComputeShader _depthShader;
         private readonly ID3D11ComputeShader _spreadShader;
-        private readonly ID3D11ComputeShader _layerShader;
+        private readonly ID3D11ComputeShader _plateShader;
         private readonly ID3D11ComputeShader _frozenShader;
-        private readonly ID3D11ComputeShader _rowShader;
+        private readonly ID3D11ComputeShader _aroundShader;
+        private readonly ID3D11ComputeShader _calmShader;
         private readonly ID3D11VertexShader _vertexShader;
         private readonly ID3D11PixelShader _shrinkShader;
-        private readonly ID3D11PixelShader _backdropShader;
-        private readonly ID3D11PixelShader _maskShader;
-        private readonly ID3D11RenderTargetView[] _maskTargets = new ID3D11RenderTargetView[2];
         private RenderImage? _frame;
-        private RenderImage? _oldFrame;
         private GpuImage? _depth;
         private GpuImage? _oldDepth;
-        private GpuImage? _spread;
-        private GpuImage? _oldSpread;
-        private GpuImage? _trace;
-        private GpuImage? _oldTrace;
-        private GpuImage? _plate;
-        private GpuImage? _oldPlate;
-        private GpuImage? _rows;
-        private ID3D11Texture2D? _rowResult;
+        private GpuImage? _habit;
+        private GpuImage? _oldHabit;
+        private GpuImage? _around;
         private CameraParams _params;
         private Vector2 _scale;
         private int _fullWidth;
+        private int _rimX;
+        private int _rimY;
 
         public FrameWarper(ID3D11Device device, ID3D11DeviceContext context)
         {
             _motion = new MotionEstimator(device, context, false);
             _gpu = _motion.Gpu;
             _camera = new CameraMotion(_motion);
+            _matte = new FrameMatte(_gpu);
             _fill = new FrameFill(_gpu);
+            _panels = new PanelFinder(_gpu);
             _constants = device.CreateBuffer(
                 new BufferDescription
                 {
@@ -75,18 +71,17 @@ namespace Voidstrap.Integrations.FrameWarp
             );
             _depthShader = _gpu.Compute(WarpShaders.Layers, "CSDepth");
             _spreadShader = _gpu.Compute(WarpShaders.Layers, "CSSpread");
-            _layerShader = _gpu.Compute(WarpShaders.Layers, "CSLayers");
+            _plateShader = _gpu.Compute(WarpShaders.Layers, "CSPlate");
             _frozenShader = _gpu.Compute(WarpShaders.Layers, "CSFrozen");
-            _rowShader = _gpu.Compute(WarpShaders.Layers, "CSRows");
+            _aroundShader = _gpu.Compute(WarpShaders.Layers, "CSAround");
+            _calmShader = _gpu.Compute(WarpShaders.Layers, "CSCalm");
             _vertexShader = _gpu.Vertex(WarpShaders.Layers, "VSMain");
             _shrinkShader = _gpu.Pixel(WarpShaders.Layers, "PSShrink");
-            _backdropShader = _gpu.Pixel(WarpShaders.Layers, "PSBackdrop");
-            _maskShader = _gpu.Pixel(WarpShaders.Layers, "PSMasks");
         }
 
-        public static int Guard(int size) => size / GuardShare;
+        public MotionGpu Gpu => _gpu;
 
-        public DepthProfile Profile { get; } = new();
+        public Vector2 Cells => new(_motion.FlowScale.Z, _motion.FlowScale.W);
 
         public int LayerWidth => _frame!.Width;
 
@@ -103,54 +98,55 @@ namespace Voidstrap.Integrations.FrameWarp
             _scale = new Vector2(width / (float)layerWidth, height / (float)layerHeight);
             _motion.Resize(layerWidth, layerHeight, effort.WorkPixels);
             _camera.Resize();
+            _matte.Resize(layerWidth, layerHeight);
+            _rimX = layerWidth / 16 * 4;
+            _rimY = layerHeight / 32 * 4;
+            _fill.Resize(layerWidth + _rimX * 2, layerHeight + _rimY * 2);
+            _panels.Resize(layerWidth, layerHeight);
             ID3D11Device device = _gpu.Device;
-            int cellsX = _motion.Backward.Width, cellsY = _motion.Backward.Height;
             _frame = new RenderImage(device, layerWidth, layerHeight);
-            _oldFrame = new RenderImage(device, layerWidth, layerHeight);
-            _depth = new GpuImage(device, cellsX, cellsY, Format.R16G16_Float);
-            _oldDepth = new GpuImage(device, cellsX, cellsY, Format.R16G16_Float);
-            _spread = new GpuImage(device, cellsX, cellsY, Format.R16G16_Float);
-            _oldSpread = new GpuImage(device, cellsX, cellsY, Format.R16G16_Float);
-            _trace = new GpuImage(device, layerWidth, layerHeight, Format.R16G16B16A16_Float);
-            _oldTrace = new GpuImage(device, layerWidth, layerHeight, Format.R16G16B16A16_Float);
-            _plate = new GpuImage(device, layerWidth + Guard(layerWidth) * 2, layerHeight + Guard(layerHeight) * 2, Format.R8G8B8A8_UNorm);
-            _oldPlate = new GpuImage(device, _plate.Width, _plate.Height, Format.R8G8B8A8_UNorm);
-            _fill.Resize(layerWidth, layerHeight);
-            _rows = new GpuImage(device, RowWidth, cellsY, Format.R32G32B32A32_Float);
-            _rowResult = device.CreateTexture2D(
-                new Texture2DDescription
-                {
-                    Width = RowWidth,
-                    Height = (uint)cellsY,
-                    MipLevels = 1,
-                    ArraySize = 1,
-                    Format = Format.R32G32B32A32_Float,
-                    SampleDescription = new SampleDescription(1, 0),
-                    Usage = ResourceUsage.Staging,
-                    CPUAccessFlags = CpuAccessFlags.Read,
-                }
-            );
+            _depth = new GpuImage(device, _motion.Backward.Width, _motion.Backward.Height, Format.R16G16_Float);
+            _oldDepth = new GpuImage(device, _motion.Backward.Width, _motion.Backward.Height, Format.R16G16_Float);
+            _habit = new GpuImage(device, _motion.Backward.Width, _motion.Backward.Height, Format.R16_Float);
+            _oldHabit = new GpuImage(device, _motion.Backward.Width, _motion.Backward.Height, Format.R16_Float);
+            _around = new GpuImage(device, WarpView.Sights, 4, Format.R16_Float);
             _params.Full = new Vector4(layerWidth, layerHeight, 1f / layerWidth, 1f / layerHeight);
-            _params.Plate = new Vector4(_plate.Width, _plate.Height, Guard(layerWidth), Guard(layerHeight));
+            _params.Beyond = new Vector4(_rimX, _rimY, 1f / (layerWidth + _rimX * 2), 1f / (layerHeight + _rimY * 2));
             Reset();
         }
+
+        public WarpView CreateView() => new(_gpu.Device, LayerWidth, LayerHeight, _rimX, _rimY, _motion.Backward.Width, _motion.Backward.Height);
 
         public void Reset()
         {
             _motion.Reset();
-            Profile.Reset();
+            _camera.Reset();
+            _matte.Reset();
+            _panels.Reset();
             Busy = false;
-            foreach (GpuImage image in (ReadOnlySpan<GpuImage>)[_depth!, _spread!, _trace!, _plate!, _camera.Frozen])
+            foreach (GpuImage image in (ReadOnlySpan<GpuImage>)[_depth!, _habit!, _oldHabit!, _camera.Frozen])
                 _gpu.Context.ClearUnorderedAccessView(image.Write, new Color4(0, 0, 0, 0));
         }
 
-        public bool Push(ID3D11ShaderResourceView captured, int left, int top, float focal, in CameraHint hint, bool search, float probe, WarpLayers layers)
+        public void Clear(WarpView view)
         {
-            (_frame, _oldFrame) = (_oldFrame, _frame);
-            BeginDraw();
-            _gpu.SetParams(_motion.CurrentLuma, _motion.Backward, new Vector4(_scale, left, top));
+            foreach (GpuImage image in (ReadOnlySpan<GpuImage>)[view.Matte, view.Near, view.Plate, view.Fill, view.Around])
+                _gpu.Context.ClearUnorderedAccessView(image.Write, new Color4(0, 0, 0, 0));
+        }
+
+        public bool Push(in WarpPicture captured, float focal, in CameraHint hint, bool search, float probe, WarpView view, WarpView old)
+        {
+            _gpu.BeginDraw();
+            _gpu.Context.OMSetBlendState(null);
+            _gpu.Context.IASetInputLayout(null);
+            _gpu.Context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
+            _gpu.Context.VSSetShader(_vertexShader);
+            _gpu.SetParams(_motion.CurrentLuma, _motion.Backward, new Vector4(_scale, captured.Left, captured.Top));
             _gpu.Context.OMSetRenderTargets(_frame!.Target);
-            Draw(_shrinkShader, _frame.Width, _frame.Height, captured);
+            _gpu.SetPixelInputs(captured.Image);
+            _gpu.Context.RSSetViewport(new Viewport(0, 0, _frame.Width, _frame.Height, 0, 1));
+            _gpu.Context.PSSetShader(_shrinkShader);
+            _gpu.Context.Draw(3, 0);
             _gpu.SetPixelInputs();
             SetCamera(
                 focal * _frame.Width / _fullWidth,
@@ -161,54 +157,44 @@ namespace Voidstrap.Integrations.FrameWarp
             );
             _gpu.BeginCompute();
             _gpu.Context.CSSetConstantBuffer(1, _constants);
-            if (!_motion.Push(_frame.Read, hint.Along > 0 ? _camera.Foresee(_spread!) : null))
+            _matte.Look(_frame);
+            if (!_motion.Push(_frame.Read, hint.Along > 0 ? _camera.Foresee(old.Near) : null))
                 return false;
             _gpu.BeginCompute();
-            _camera.Estimate(_spread!, search);
+            _camera.Estimate(old.Near, search);
             if (probe > 0)
                 _camera.Probe(probe);
             GpuImage flow = _motion.Backward, luma = _motion.CurrentLuma;
             (_depth, _oldDepth) = (_oldDepth, _depth);
-            (_spread, _oldSpread) = (_oldSpread, _spread);
-            (_trace, _oldTrace) = (_oldTrace, _trace);
-            (_plate, _oldPlate) = (_oldPlate, _plate);
             _gpu.SetParams(luma, flow, default);
             _gpu.Run(_depthShader, _depth!, null, 8, flow.Read, _camera.Tensor.Read, _camera.Fit.Read, _oldDepth!.Read, _camera.Frozen.Read);
             _camera.Refine(_depth!);
             _gpu.SetParams(luma, flow, default);
-            _gpu.Run(_spreadShader, _spread!, null, 8, _depth!.Read, luma.Read, _camera.Fit.Read);
-            _gpu.Run(_layerShader, _plate!, _trace, 8, _frame.Read, _oldFrame!.Read, _oldPlate!.Read, _oldTrace!.Read, _camera.Fit.Read, _spread!.Read);
-            _gpu.Run(_frozenShader, _camera.Frozen, null, 8, _trace!.Read);
-            _gpu.Dispatch(_rowShader, _rows!, null, 1, (_rows!.Height + 7) / 8, _spread.Read, _camera.Frozen.Read);
-            _fill.Run(_plate!);
+            _gpu.Run(_spreadShader, view.Near, null, 8, _depth!.Read, luma.Read, _camera.Fit.Read, _camera.Frozen.Read);
+            _matte.Expect(old);
+            _panels.Run(_frame, view.Near, _camera.Fit, luma, _matte.LowPlate, _matte.HighPlate, view.FrameMs, view.OldMs);
+            _matte.Run(_frame, view.Near, _camera.Fit, old, view.Matte, luma, _oldHabit!, _panels.Found);
+            _gpu.SetParams(luma, flow, new Vector4((float)(view.FrameMs % 100), 0, 0, 0));
+            _gpu.Run(_plateShader, view.Plate, null, 8, _frame.Read, view.Matte.Read, old.Plate.Read, view.Near.Read, _camera.Fit.Read, _matte.Belief.Read, _matte.Judged.Read, _panels.Found.Read);
+            (_habit, _oldHabit) = (_oldHabit, _habit);
+            _gpu.SetParams(luma, flow, new Vector4((float)(view.FrameMs - view.OldMs) / 1000, 0, 0, 0));
+            _gpu.Run(_frozenShader, _camera.Frozen, _habit, 8, _oldHabit!.Read, view.Matte.Read, null, null, null, _matte.Belief.Read);
+            _gpu.SetParams(luma, flow, new Vector4(WarpView.Sights, 0, 0, 0));
+            _gpu.Run(_aroundShader, _around!, null, 8, view.Plate.Read);
+            _gpu.Run(_calmShader, view.Around, null, 8, _around!.Read);
+            _fill.Run(view.Plate, view.Fill);
             _gpu.EndCompute();
-            BeginDraw();
-            _gpu.Context.OMSetRenderTargets(layers.Fill.Target);
-            Draw(_fill.Shader, FrameFill.Size(_frame.Width), FrameFill.Size(_frame.Height), _fill.Read!);
-            _gpu.SetParams(luma, flow, default);
-            _gpu.Context.OMSetRenderTargets(layers.Backdrop.Target);
-            Draw(_backdropShader, _plate!.Width, _plate.Height, _frame.Read, _plate.Read);
-            (_maskTargets[0], _maskTargets[1]) = (layers.World.Target, layers.Front.Target);
-            _gpu.Context.OMSetRenderTargets(_maskTargets);
-            Draw(_maskShader, _frame.Width, _frame.Height, _frame.Read, _plate.Read, _trace.Read);
-            _gpu.SetPixelInputs();
-            layers.Present();
-            _gpu.Context.CopyResource(_rowResult!, _rows.Texture);
             _camera.Publish(probe > 0);
             Busy = true;
             return true;
         }
 
-        public unsafe bool TryFinish(float focal, out CameraFit fit)
+        public bool TryFinish(out CameraFit fit)
         {
             fit = default;
             if (!Busy || !_camera.TryRead(out fit))
                 return false;
             Busy = false;
-            MappedSubresource data = _gpu.Context.Map(_rowResult!, 0, MapMode.Read);
-            int stride = (int)data.RowPitch / sizeof(float);
-            Profile.Read(new ReadOnlySpan<float>((void*)data.DataPointer, stride * _rows!.Height), stride, _rows.Height, _fullWidth / focal);
-            _gpu.Context.Unmap(_rowResult!, 0);
             return true;
         }
 
@@ -216,27 +202,11 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             Release();
             _camera.Dispose();
+            _matte.Dispose();
             _fill.Dispose();
+            _panels.Dispose();
             _constants.Dispose();
             _motion.Dispose();
-        }
-
-        private void BeginDraw()
-        {
-            _gpu.BeginDraw();
-            _gpu.Context.PSSetConstantBuffer(1, _constants);
-            _gpu.Context.OMSetBlendState(null);
-            _gpu.Context.IASetInputLayout(null);
-            _gpu.Context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
-            _gpu.Context.VSSetShader(_vertexShader);
-        }
-
-        private void Draw(ID3D11PixelShader shader, int width, int height, params ReadOnlySpan<ID3D11ShaderResourceView?> inputs)
-        {
-            _gpu.SetPixelInputs(inputs);
-            _gpu.Context.RSSetViewport(new Viewport(0, 0, width, height, 0, 1));
-            _gpu.Context.PSSetShader(shader);
-            _gpu.Context.Draw(3, 0);
         }
 
         private void SetCamera(float focal, Vector4 guess, Vector4 last, Vector4 orbit, Vector4 drift)
@@ -255,11 +225,11 @@ namespace Voidstrap.Integrations.FrameWarp
         private void Release()
         {
             _frame?.Dispose();
-            _oldFrame?.Dispose();
-            _rows?.Dispose();
-            _rowResult?.Dispose();
-            foreach (GpuImage? image in (ReadOnlySpan<GpuImage?>)[_depth, _oldDepth, _spread, _oldSpread, _trace, _oldTrace, _plate, _oldPlate])
-                image?.Dispose();
+            _depth?.Dispose();
+            _oldDepth?.Dispose();
+            _habit?.Dispose();
+            _oldHabit?.Dispose();
+            _around?.Dispose();
         }
     }
 }

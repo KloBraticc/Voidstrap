@@ -1,4 +1,3 @@
-using System.Numerics;
 using Voidstrap.Integrations.FrameGeneration;
 using Voidstrap.Integrations.FrameWarp;
 using Voidstrap.Integrations.RiShade;
@@ -9,6 +8,7 @@ namespace Voidstrap.Integrations.Overlays
 {
     internal sealed partial class OverlayCompositor
     {
+        private const int WarpOutputCount = 3;
         private const double RadiansPerCount = Math.PI / 360;
         private const double WarpLingerMs = 5000;
         private const double SteerLeadMs = 1.3;
@@ -21,18 +21,18 @@ namespace Voidstrap.Integrations.Overlays
         private const double OwnMovementMs = 1000;
 
         private readonly WaitHandle[] _drawingSignals = new WaitHandle[4];
-        private readonly Matrix4x4[] _worldTurns = new Matrix4x4[DepthProfile.Strips];
-        private readonly Matrix4x4[] _backdropTurns = new Matrix4x4[DepthProfile.Strips];
+        private readonly List<WarpOutput> _warpOutputs = [];
         private WarpEngine? _warp;
         private WarpScreen? _warpScreen;
         private WarpFeed? _feed;
         private WarpLoad? _warpLoad;
         private LookInput? _look;
-        private WarpLayers? _usedLayers;
+        private WarpOutput? _warpOutput;
         private OutputImage? _steered;
         private bool _warpFailed;
         private bool _warpReady;
         private bool _warpShown;
+        private int _warpMargin;
         private double _servedMs;
         private double _analyseAtMs;
         private double _pushedMs;
@@ -55,6 +55,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void SyncWarp(bool on)
         {
+            const string LOG_IDENT = "OverlayCompositor::SyncWarp";
             if (on && _warp == null && WarpPreparation.Finished)
                 AttachWarp();
             else if (!on && _warp != null)
@@ -71,6 +72,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void AttachWarp()
         {
+            const string LOG_IDENT = "OverlayCompositor::AttachWarp";
             try
             {
                 _slotTimer ??= new SlotTimer();
@@ -81,7 +83,7 @@ namespace Voidstrap.Integrations.Overlays
                 _feed = new WarpFeed(_device!, _factory!, _warpScreen);
                 if (_wgc != null && !OpenCapture())
                     throw new InvalidOperationException("Windows does not capture Roblox for Frame Warp");
-                _warp = new WarpEngine(_device!, _context!, _factory!, _look.Path);
+                _warp = new WarpEngine(_device!, _context!, _look.Path);
                 _warpLoad = new WarpLoad(SharesMemory());
                 ResizeFrameGen();
                 App.Logger.WriteLine(
@@ -111,6 +113,7 @@ namespace Voidstrap.Integrations.Overlays
             _look = null;
             HideWarp();
             ReleaseImages();
+            ReleaseWarpOutputs();
             WarpFeed? feed = _feed;
             _feed = null;
             if (_wgc != null)
@@ -129,8 +132,12 @@ namespace Voidstrap.Integrations.Overlays
             if (_warp == null)
                 return;
             HideWarp();
+            ReleaseWarpOutputs();
+            _warpMargin = Math.Clamp(_height / 20, 32, 144);
             _warp.Resize(_width, _height, _warpLoad!.Effort);
-            _warpScreen!.Resize(_width, _height);
+            _warpScreen!.Resize(_width, _height, _warpMargin);
+            for (int i = 0; i < WarpOutputCount; i++)
+                _warpOutputs.Add(new WarpOutput(_factory!, _device!, _width, _height, _warpMargin));
             ResetWarp();
         }
 
@@ -148,16 +155,26 @@ namespace Voidstrap.Integrations.Overlays
 
         private void HideWarp()
         {
-            if (!_warpShown)
+            if (!_warpShown && _warpOutput == null)
                 return;
             _warpShown = false;
-            _usedLayers = null;
-            _warpScreen!.Use(null, QpcMs + _timeline.RefreshMs);
-            _warpScreen.Show(false);
+            _warpScreen?.Use(null);
+            _warpScreen?.Show(false);
             LayerCompositor.Commit();
-            _feed!.Reset();
+            if (_warpOutput != null)
+                _warpOutput.FreeMs = QpcMs + _timeline.RefreshMs / 2;
+            _warpOutput = null;
+            _feed?.Reset();
             RetireOutput(_steered);
             _steered = null;
+        }
+
+        private void ReleaseWarpOutputs()
+        {
+            foreach (WarpOutput output in _warpOutputs)
+                output.Dispose();
+            _warpOutputs.Clear();
+            _warpOutput = null;
         }
 
         private void Warp(CancellationToken token)
@@ -180,10 +197,13 @@ namespace Voidstrap.Integrations.Overlays
                 else if (QpcMs > steerMs - WorkMs)
                     return;
                 CopyNewest();
-                if (_timeline.Generating)
+                bool useWarp = Warping && _warp!.Ready;
+                if (_timeline.Generating && !useWarp)
                     GenerateAhead(NextShownMs() - SteerLeadMs - WorkMs);
                 if (Warping)
                     AnalyseNewest();
+                if (Warping && _warpReady)
+                    PaintWarpNext();
                 MeasureWarp();
             }
             catch (Exception ex)
@@ -262,13 +282,29 @@ namespace Voidstrap.Integrations.Overlays
         private void SteerNewest(double shownMs)
         {
             _servedMs = shownMs;
-            double now = QpcMs, freeMs = shownMs + _timeline.RefreshMs;
+            double now = QpcMs, freeMs = shownMs + _timeline.RefreshMs / 2;
             _feed!.Retire(now);
-            WarpLayers? layers = Warping && _warp!.Ready ? _warp.Layers : null;
-            OutputImage? next = _timeline.Generating ? NextOutput(shownMs - _timeline.RefreshMs / 2) : null;
-            if (next == null && (_steered == null || !_timeline.Generating))
+            bool cameraActive = Warping;
+            bool useWarp = cameraActive && _warp!.Ready;
+            OutputImage? next = useWarp || !_timeline.Generating ? null : NextOutput(shownMs - _timeline.RefreshMs / 2);
+            WarpOutput? nextWarp = useWarp ? NextWarpOutput(shownMs, now) : null;
+            if (nextWarp != null)
             {
-                if (layers == null && !HasEffects)
+                if (_warpOutput != null && _warpOutput != nextWarp)
+                    _warpOutput.FreeMs = freeMs;
+                _warpOutput = nextWarp;
+            }
+            bool visibleWarp = useWarp && _warpOutput != null;
+            if (next != null)
+            {
+                _warpScreen!.Fill(next.Surface(_warpScreen.Compositor));
+                _feed.Rest(freeMs);
+                RetireOutput(_steered);
+                _steered = next;
+            }
+            else if (!visibleWarp && (_steered == null || !_timeline.Generating))
+            {
+                if (!HasEffects && !cameraActive)
                 {
                     ShowNative();
                     return;
@@ -278,21 +314,20 @@ namespace Voidstrap.Integrations.Overlays
                 RetireOutput(_steered);
                 _steered = null;
             }
-            if (next != null)
+            double placeMs = _steered?.Place.TimeMs ?? (_feed.ShownMs > 0 ? _feed.ShownMs : _feed.Newest?.CapturedMs ?? shownMs);
+            FramePlace place = FramePlace.At(placeMs);
+            _ageMs += ((shownMs - place.TimeMs) - _ageMs) * LagPace;
+            if (visibleWarp)
             {
-                _warpScreen!.Fill(next.Surface(_warpScreen.Compositor));
-                _feed.Rest(freeMs);
-                RetireOutput(_steered);
-                _steered = next;
+                _warpScreen!.Use(_warpOutput);
+                _warpScreen.Turn(_warp!.Rest(_warpOutput!.PaintedAtMs, shownMs));
             }
-            FramePlace place = _steered?.Place ?? FramePlace.At(_feed.ShownMs);
-            _ageMs += ((_steered == null ? _timeline.IntervalMs / 2 : shownMs - place.TimeMs) - _ageMs) * LagPace;
-            if (layers != _usedLayers)
-                _warpScreen!.Use(_usedLayers = layers, freeMs);
-            if (layers != null)
+            else
             {
-                _warp!.Steer(place, now, _worldTurns, _backdropTurns);
-                _warpScreen!.Turn(_worldTurns, _backdropTurns);
+                if (_warpOutput != null)
+                    _warpOutput.FreeMs = freeMs;
+                _warpOutput = null;
+                _warpScreen!.Use(null);
             }
             if (!_warpShown)
                 _warpScreen!.Show(true);
@@ -304,6 +339,50 @@ namespace Voidstrap.Integrations.Overlays
                 SetContent(null);
             RevealOutput();
             _presented++;
+        }
+
+        private WarpOutput? NextWarpOutput(double shownMs, double nowMs)
+        {
+            WarpOutput? next = null;
+            foreach (WarpOutput output in _warpOutputs)
+            {
+                if (
+                    output == _warpOutput
+                    || !output.Poll()
+                    || !output.HasPicture
+                    || output.FreeMs > nowMs
+                    || output.TargetMs < shownMs - _timeline.RefreshMs
+                    || output.TargetMs > shownMs + _timeline.RefreshMs / 2
+                )
+                    continue;
+                if (next == null || output.TargetMs > next.TargetMs)
+                    next = output;
+            }
+            return next;
+        }
+
+        private void PaintWarpNext()
+        {
+            if (_feed?.Newest is not CapturedFrame frame)
+                return;
+            double now = QpcMs;
+            WarpOutput? output = null;
+            foreach (WarpOutput candidate in _warpOutputs)
+            {
+                if (candidate != _warpOutput && candidate.FreeMs <= now && candidate.Poll())
+                {
+                    output = candidate;
+                    break;
+                }
+            }
+            if (output == null)
+                return;
+            double targetMs = NextShownMs();
+            if (!_warp!.TryPaint(FramePlace.At(frame.CapturedMs), now, _warpMargin, output.World.Target, output.Front.Target))
+                return;
+            output.PaintedAtMs = now;
+            output.TargetMs = targetMs;
+            output.Submit();
         }
 
         private void CopyNewest()
@@ -338,7 +417,7 @@ namespace Voidstrap.Integrations.Overlays
             if (texture == null)
                 return;
             using ID3D11ShaderResourceView view = _device!.CreateShaderResourceView(texture);
-            if (!_warp.Push(view, _margins.Left, _margins.Top, frame.CapturedMs, now))
+            if (!_warp.Push(view, _margins.Left, _margins.Top, _width, _height, frame.CapturedMs))
                 return;
             _feed.Keep(frame);
             _context!.Flush();
@@ -348,6 +427,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void MeasureWarp()
         {
+            const string LOG_IDENT = "OverlayCompositor::MeasureWarp";
             double now = QpcMs, window = now - _warpWindowStartMs;
             if (window < WarpWindowMs)
                 return;

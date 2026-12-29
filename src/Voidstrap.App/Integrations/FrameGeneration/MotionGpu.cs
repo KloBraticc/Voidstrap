@@ -7,7 +7,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 {
     internal sealed class MotionGpu : IDisposable
     {
-        private const int Slots = 8;
+        private const int Slots = 14;
 
         private readonly List<IDisposable> _owned = [];
         private readonly ID3D11SamplerState[] _samplers;

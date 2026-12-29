@@ -9,13 +9,17 @@ namespace Voidstrap.Integrations.FrameWarp
         public const double LongestGapMs = 250;
         private const double SettleMs = 8;
         private const double SteepestPitch = 1.396;
-        private const double SlideDoubt = 0.3;
+        private const double SlideDoubt = 0.5;
         private const double PaceMs = 4;
         private const double SeenFloor = 0.16 * PixelSquare;
         private const double UsualStep = 3;
         private const double SureTrust = 0.9;
         private const double Followed = 0.5;
         private const double UsualSlipMs = 12;
+        private const double GuessDoubt = 0.6;
+        private const double UsualOff = 0.06;
+        private const double OddShare = 4;
+        private const double WalkPace = 0.0004;
         private const double UsualMiss = 0.1;
         private const double UnprovenMiss = 0.5;
         private const double ClearCost = 1;
@@ -89,22 +93,30 @@ namespace Voidstrap.Integrations.FrameWarp
             if (FrameMs == 0 || passed > LongestGapMs)
                 return new CameraHint(Vector3.Zero, 0, 0, Vector3.Zero, Vector3.Zero, UsualStep * Pixel);
             if (!_model.Ready)
-                return new CameraHint(Turn(Bounded(_model.Usual(FrameMs, capturedMs))), 0, 0, Vector3.Zero, Vector3.Zero, UsualStep * Pixel);
+                return Guess(Bounded(_model.Usual(FrameMs, capturedMs)), passed);
             Vector3 drift = orbit.Drift * (float)(passed / 1000);
             double readMs = _delay.ReadMs(capturedMs);
             LookAngles push = Bounded(Moved(_readMs, readMs)) * _trust.Value, sway = _sway.Usual(passed);
+            LookAngles miss = _trust.Miss;
             double own = 0.4 * Pixel + 2 * Math.Sqrt(sway.Yaw + sway.Pitch), doubt = 1 - _trust.Least, slip = _filter.Slip(Speed(_readMs).Length, Speed(readMs).Length);
+            double odd = Math.Max(0, Math.Max(Math.Abs(miss.Yaw), Math.Abs(miss.Pitch)) - UsualOff) * OddShare;
             return new CameraHint(
                 Turn(push),
-                own + slip + push.Length * (0.03 + doubt * 2) + doubt * 20 * Pixel,
+                own + slip + push.Length * (0.03 + doubt * 2 + odd) + doubt * 20 * Pixel,
                 own + push.Length * (0.05 + doubt) + doubt * 20 * Pixel,
                 orbit.Centre,
                 drift,
                 orbit.Known ? 1.5 * Pixel + 0.15 * drift.Length() : 0,
                 _lift.Wanted,
-                0.4 * Pixel + slip + push.Length * (0.03 + doubt * 2) + doubt * 20 * Pixel,
+                0.4 * Pixel + slip + push.Length * (0.03 + doubt * 2 + odd) + doubt * 20 * Pixel,
                 0.4 * Pixel + push.Length * (0.05 + doubt) + doubt * 20 * Pixel
             );
+        }
+
+        private CameraHint Guess(LookAngles push, double passed)
+        {
+            double doubt = _model.Expected > 0 ? UsualStep * Pixel + push.Length * Math.Max(GuessDoubt, UsualSlipMs / passed) : 0;
+            return new CameraHint(Turn(push), doubt, doubt, CameraOrbit.Usual, Vector3.Zero, UsualStep * Pixel + push.Length * GuessDoubt + WalkPace * passed, 0, doubt, doubt);
         }
 
         public void Add(double capturedMs, in CameraFit fit, in CameraHint hint, double nowMs)

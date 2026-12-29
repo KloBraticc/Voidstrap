@@ -16,8 +16,6 @@ namespace Voidstrap.Integrations.FrameWarp
         public void Turn(in Matrix4x4 matrix) =>
             Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, Matrix4x4, int>)visual[38])(Address, matrix));
 
-        public void Crop(NativeObject clip) => visual.Set(15, clip.Address);
-
         public void Dispose() => visual.Dispose();
     }
 }

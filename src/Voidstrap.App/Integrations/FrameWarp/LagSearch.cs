@@ -15,8 +15,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double Spread = 0.5;
         private const double KnownWeight = 4;
         private const double Hunch = 5 * LookTracker.Pixel;
-        private const double Unusual = 0.5;
-        private const double MostUnusual = 3;
+        private const double Unusual = 0.3;
+        private const double MostUnusual = 6;
 
         private static readonly double[] s_lags = CreateLags();
 
@@ -30,8 +30,6 @@ namespace Voidstrap.Integrations.FrameWarp
         private double _usualMs = UsualMs;
         private int _best;
         private int _bestKnown;
-        private LookAngles _hunch;
-        private LookAngles _usual;
 
         public double Evidence => _evidence[_best];
 
@@ -44,8 +42,6 @@ namespace Voidstrap.Integrations.FrameWarp
         public double KnownLagMs => Lean(_known, _bestKnown);
 
         public double KnownEvidence => _known[_bestKnown];
-
-        public LookAngles KnownGain => new(Lean(_push[_bestKnown].Yaw, _match[_bestKnown].Yaw, _hunch.Yaw, _usual.Yaw), Lean(_push[_bestKnown].Pitch, _match[_bestKnown].Pitch, _hunch.Pitch, _usual.Pitch));
 
         public LookAngles Gain => new(Slope(_push[_best].Yaw, _match[_best].Yaw), Slope(_push[_best].Pitch, _match[_best].Pitch));
 
@@ -85,8 +81,6 @@ namespace Voidstrap.Integrations.FrameWarp
             _frames = _frames * keep + activity;
             _samples = _samples * keep + busyMs / Math.Max(SampleMs, passed * SampleLooks);
             _usualMs += (Usual(passed) - _usualMs) * (1 - keep);
-            _usual = usual;
-            _hunch = usual.Yaw > 0 ? new LookAngles(Hunch * Hunch / (usual.Yaw * usual.Yaw), Hunch * Hunch / (usual.Pitch * usual.Pitch)) : default;
             int best = 0, known = 0;
             for (int i = 0; i < Lags; i++)
             {
@@ -94,7 +88,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 double unusual = Unlikely(s_lags[i]);
                 _evidence[i] = -0.5 * _samples * (Math.Log(1 - Share(pushed.Yaw, matched.Yaw, _seen.Yaw)) + Math.Log(1 - Share(pushed.Pitch, matched.Pitch, _seen.Pitch))) - unusual;
                 _known[i] = usual.Yaw > 0
-                    ? KnownWeight * _samples * (Followed(pushed.Yaw, matched.Yaw, _seen.Yaw, _hunch.Yaw, usual.Yaw) + Followed(pushed.Pitch, matched.Pitch, _seen.Pitch, _hunch.Pitch, usual.Pitch)) - unusual - Odd(pushed, matched, usual)
+                    ? KnownWeight * _samples * (Followed(pushed.Yaw, matched.Yaw, _seen.Yaw, usual.Yaw) + Followed(pushed.Pitch, matched.Pitch, _seen.Pitch, usual.Pitch)) - unusual - Odd(pushed, matched, usual)
                     : 0;
                 if (_evidence[i] > _evidence[best])
                     best = i;
@@ -107,11 +101,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         private double Share(double push, double match, double seen) => push > 0 ? Math.Min(match * match / (push * (seen + _frames * Floor)), Closest) : 0;
 
-        private double Followed(double push, double match, double seen, double hunch, double usual)
-        {
-            double gain = Lean(push, match, hunch, usual);
-            return -0.5 * Math.Log(1 - Math.Min(gain * (2 * match - gain * push) / (seen + _frames * Floor), Closest));
-        }
+        private double Followed(double push, double match, double seen, double usual) =>
+            -0.5 * Math.Log(1 - Math.Min(usual * (2 * match - usual * push) / (seen + _frames * Floor), Closest));
 
         private double Odd(LookAngles push, LookAngles match, LookAngles usual)
         {
@@ -119,8 +110,6 @@ namespace Voidstrap.Integrations.FrameWarp
             double odd = Math.Log(Math.Max((along + Hunch * Hunch) / (pushed + Hunch * Hunch), 1e-3)) / Unusual;
             return Math.Min(odd * odd / 2, MostUnusual);
         }
-
-        private static double Lean(double push, double match, double hunch, double usual) => hunch > 0 ? (match + hunch * usual) / (push + hunch) : 0;
 
         private double Known(double push, double match, double seen) => push > 0 ? push * _samples / ((seen + _frames * Floor) * (1 - Share(push, match, seen))) : 0;
 

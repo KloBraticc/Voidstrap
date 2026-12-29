@@ -241,7 +241,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 Ready = false;
                 return false;
             }
-            Gain = quick.KnownGain;
+            Gain = new LookAngles(Expected, Expected * PitchShare);
             if (Ready && quick.KnownEvidence - quick.KnownAt(usedMs) < Better)
                 return false;
             Ready = true;

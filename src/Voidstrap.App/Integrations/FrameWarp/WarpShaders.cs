@@ -2,7 +2,7 @@ namespace Voidstrap.Integrations.FrameWarp
 {
     internal static class WarpShaders
     {
-        private const string Common = """
+        public const string Common = """
             cbuffer Params : register(b0)
             {
                 float4 work;
@@ -17,9 +17,9 @@ namespace Voidstrap.Integrations.FrameWarp
                 float4 guess;
                 float4 last;
                 float4 full;
-                float4 plate;
                 float4 orbit;
                 float4 drift;
+                float4 beyond;
             };
 
             static float view = lens.x;
@@ -73,6 +73,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 return 1 - saturate(frozen) / (1 + moved * 8);
             }
 
+            float fairness(float cost)
+            {
+                return saturate(2.5 - 1.5 * cost);
+            }
+
             float2 applied(float3 W, float2 r)
             {
                 return float2(W.x * r.x + W.y * r.y, W.y * r.x + W.z * r.y);
@@ -89,6 +94,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 float4 args;
             };
 
+            #define VAGUE 0.1
+
             SamplerState lin : register(s0);
             Texture2D<float4> known : register(t0);
             Texture2D<float4> coarse : register(t1);
@@ -97,16 +104,16 @@ namespace Voidstrap.Integrations.FrameWarp
             [numthreads(8, 8, 1)]
             void CSGather(uint3 id : SV_DispatchThreadID)
             {
-                int2 low = int2(floor(id.xy * args.xy + args.zw));
+                int2 low = int2(floor(id.xy * args.xy));
                 float4 sum = 0;
                 [loop] for (int k = 0; k < 16; k++)
                 {
                     int2 p = low + int2(k & 3, k >> 2);
-                    if (any(p < 0) || any(p >= int2(grid.xy))) continue;
+                    if (any(p >= int2(grid.xy))) continue;
                     float4 c = known[p];
-                    sum += float4(c.rgb, 1) * smoothstep(0.4, 0.5, c.a);
+                    sum += c * smoothstep(VAGUE, VAGUE * 2, c.a);
                 }
-                image[id.xy] = float4(sum.rgb / max(sum.a, 1e-3), sum.a / 16);
+                image[id.xy] = float4(sum.rgb / max(sum.a, 1e-3), saturate(sum.a / 8));
             }
 
             [numthreads(8, 8, 1)]
@@ -131,17 +138,6 @@ namespace Voidstrap.Integrations.FrameWarp
                 [loop] for (int k = 0; k < 4; k++) around += coarse.SampleLevel(lin, uv + (float2(k & 1, k >> 1) - 0.5) * grid.zw, 0).rgb * 0.25;
                 float4 own = known[id.xy];
                 image[id.xy] = float4(lerp(around, own.rgb, own.a), 1);
-            }
-
-            Texture2D<float4> blurs[6] : register(t0);
-
-            float4 PSFill(float4 pos : SV_Position) : SV_Target
-            {
-                float2 p = pos.xy * args.xy - args.zw, q = clamp(p, 0, level.xy);
-                float blur = min(log2(1 + length(p - q) * 0.3), 4.99);
-                float3 c = 0;
-                [unroll] for (int k = 0; k < 6; k++) c += saturate(1 - abs(blur - k)) * blurs[k].SampleLevel(lin, q * level.zw, 0).rgb;
-                return float4(c, 1);
             }
             """;
 
@@ -767,11 +763,6 @@ namespace Voidstrap.Integrations.FrameWarp
         public const string Layers =
             Common
             + """
-                float fairness(float cost)
-                {
-                    return saturate(2.5 - 1.5 * cost);
-                }
-
                 Texture2D<float4> flowIn : register(t0);
                 Texture2D<float4> tensorIn : register(t1);
                 Texture2D<float4> fitIn : register(t2);
@@ -812,16 +803,24 @@ namespace Voidstrap.Integrations.FrameWarp
                     depthOut[id.xy] = float2(near * both, both);
                 }
 
+                #define FAR 0.3
+
                 Texture2D<float2> depthIn : register(t0);
                 Texture2D<float> lumaIn : register(t1);
                 Texture2D<float4> fitSolved : register(t2);
+                Texture2D<float> frozenBefore : register(t3);
                 RWTexture2D<float2> spreadOut : register(u0);
 
                 [numthreads(8, 8, 1)]
                 void CSSpread(uint3 id : SV_DispatchThreadID)
                 {
-                    float2 sum = float2(0.01, 0.01);
-                    float centre = lumaIn.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0);
+                    float2 sum = float2(FAR, 1) * 0.002;
+                    [loop] for (int i = 0; i < 16; i++)
+                    {
+                        float2 d = depthIn[uint2((i + 0.5) / 16 * grid.x, id.y)];
+                        sum += d * min(1, 60 / max(d.y, 1e-3)) * 0.0005;
+                    }
+                    float centre = lumaIn.SampleLevel(lin, (id.xy + 0.5) * grid.zw, 0), clear = 1 - saturate(frozenBefore[id.xy] * 2);
                     [loop] for (int ring = 0; ring < 6; ring++)
                     {
                         int step = ring == 0 ? 0 : 1 << (ring - 1);
@@ -831,217 +830,331 @@ namespace Voidstrap.Integrations.FrameWarp
                             int2 q = int2(id.xy) + around[k] * step;
                             if (any(q < 0) || any(q >= int2(grid.xy))) continue;
                             float2 d = depthIn[q];
-                            float w = min(1, 60 / max(d.y, 1e-3)) * exp(-12 * abs(lumaIn.SampleLevel(lin, (q + 0.5) * grid.zw, 0) - centre)) / (1 + step * step * 3);
+                            float w = min(1, 60 / max(d.y, 1e-3)) * exp(-12 * clear * abs(lumaIn.SampleLevel(lin, (q + 0.5) * grid.zw, 0) - centre)) * (1.02 - saturate(frozenBefore[q] * 2)) / (1 + step * step * 3);
                             sum += w * d;
                         }
                     }
                     spreadOut[id.xy] = float2(max(sum.x / sum.y + fitSolved[uint2(4, 0)].y, 0), sum.y);
                 }
 
-                #define FLOOR 0.004
-                #define AGING 0.006
-                #define ALIKE 200
-                #define OWN 0.002
-                #define FLAT 0.0005
-                #define FIRST 0.005
+                Texture2D<float4> colour : register(t0);
+                RWTexture2D<float4> lowOut : register(u0);
+                RWTexture2D<float4> highOut : register(u1);
 
-                float coverage(float4 trace)
+                [numthreads(8, 8, 1)]
+                void CSRange(uint3 id : SV_DispatchThreadID)
                 {
-                    float through = trace.z / (trace.w + 1e-6), loose = max(trace.x - through * trace.z * trace.w / (trace.w + FLOOR) * (1 - smoothstep(0.5, 0.8, through)), 0);
-                    return smoothstep(0.55, 0.8, trace.y / (loose + trace.y + FLOOR));
+                    int2 most = int2(full.xy) - 1;
+                    float3 low = 1, high = 0;
+                    [unroll] for (int k = 0; k < 9; k++)
+                    {
+                        float3 c = colour[clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, most)].rgb;
+                        low = min(low, c);
+                        high = max(high, c);
+                    }
+                    float3 span = high - low;
+                    lowOut[id.xy] = float4(low, 1);
+                    highOut[id.xy] = float4(high, max(span.x, max(span.y, span.z)));
                 }
 
-                float clearness(float4 trace)
+                Texture2D<float4> plateIn : register(t0);
+                Texture2D<float4> fillIn : register(t1);
+
+                [numthreads(8, 8, 1)]
+                void CSExpect(uint3 id : SV_DispatchThreadID)
                 {
-                    return lerp(1, saturate((trace.z / (trace.w + FLOOR) - 0.12) * 1.2), coverage(trace));
+                    int2 most = int2(full.xy) - 1;
+                    float3 low = 1, high = 0;
+                    float sure = 1;
+                    [unroll] for (int k = 0; k < 9; k++)
+                    {
+                        int2 n = clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, most);
+                        float4 c = plateIn[n + int2(beyond.xy)];
+                        float3 e = lerp(fillIn.SampleLevel(lin, (n + 0.5 + beyond.xy) * beyond.zw, 0).rgb, c.rgb / max(c.a, 0.01), smoothstep(0.1, 0.4, c.a));
+                        low = min(low, e);
+                        high = max(high, e);
+                        sure = min(sure, c.a);
+                    }
+                    lowOut[id.xy] = float4(low, sure);
+                    highOut[id.xy] = float4(high, 1);
                 }
 
-                Texture2D<float4> currColor : register(t0);
-                Texture2D<float4> prevColor : register(t1);
-                Texture2D<float4> plateIn : register(t2);
-                Texture2D<float4> traceIn : register(t3);
-                Texture2D<float4> fitNow : register(t4);
+                #define KEPT 0.25
+                #define ALIKE 120
+                #define MOST 0.3
+                #define TOLERANCE 0.012
+                #define DOUBT 0.04
+                #define GUESS 0.15
+                #define LEARNING 0.5
+                #define CAREFUL 0.35
+                #define PATCH 9
+                #define NUDGE 3
+                #define PRIOR 0.05
+                #define FORGET 0.03
+                #define LOOSELY 0.3
+                #define UNUSUAL 0.4
+                #define LEAST 0.2
+                #define SELDOM 0.03
+
+                Texture2D<float4> now : register(t0);
+                Texture2D<float4> lowThen : register(t1);
+                Texture2D<float4> highThen : register(t2);
+                Texture2D<float4> votesThen : register(t3);
+                Texture2D<float> matteThen : register(t4);
                 Texture2D<float2> nearCells : register(t5);
-                RWTexture2D<float4> plateOut : register(u0);
-                RWTexture2D<float4> traceOut : register(u1);
+                Texture2D<float4> fitNow : register(t6);
+                Texture2D<float4> lowPlate : register(t7);
+                Texture2D<float4> highPlate : register(t8);
+                Texture2D<float4> lowNow : register(t9);
+                Texture2D<float4> highNow : register(t10);
+                Texture2D<float> habit : register(t11);
+                Texture2D<float2> panels : register(t12);
+                RWTexture2D<float4> votesOut : register(u0);
 
-                float4 smooth(Texture2D<float4> image, float2 at, float2 size)
+                float away(Texture2D<float4> low, Texture2D<float4> high, float3 c, float2 at, float tolerance)
                 {
-                    float2 c = floor(at - 0.5) + 0.5, f = at - c;
-                    float2 w0 = f * (-0.5 + f * (1 - 0.5 * f)), w1 = 1 + f * f * (-2.5 + 1.5 * f);
-                    float2 w2 = f * (0.5 + f * (2 - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
-                    float2 w12 = w1 + w2, t12 = (c + w2 / w12) / size, t0 = (c - 1) / size, t3 = (c + 2) / size;
-                    float4 r = image.SampleLevel(lin, t12, 0) * w12.x * w12.y;
-                    r += image.SampleLevel(lin, float2(t0.x, t12.y), 0) * w0.x * w12.y;
-                    r += image.SampleLevel(lin, float2(t3.x, t12.y), 0) * w3.x * w12.y;
-                    r += image.SampleLevel(lin, float2(t12.x, t0.y), 0) * w12.x * w0.y;
-                    r += image.SampleLevel(lin, float2(t12.x, t3.y), 0) * w12.x * w3.y;
-                    return saturate(r / (w12.x * w12.y + (w0.x + w3.x) * w12.y + w12.x * (w0.y + w3.y)));
+                    float2 uv = at * full.zw;
+                    float3 off = max(max(low.SampleLevel(lin, uv, 0).rgb - c, c - high.SampleLevel(lin, uv, 0).rgb) - tolerance, 0);
+                    return min(max(off.x, max(off.y, off.z)), MOST);
                 }
 
-                float3 slopes(Texture2D<float4> image, int2 at)
+                float apartFrom(float3 c, float2 at, float own)
                 {
-                    int2 most = int2(full.xy) - 1;
-                    float3 light = float3(0.3, 0.55, 0.15);
-                    float x = dot(image[min(at + int2(1, 0), most)].rgb - image[max(at - int2(1, 0), 0)].rgb, light);
-                    float y = dot(image[min(at + int2(0, 1), most)].rgb - image[max(at - int2(0, 1), 0)].rgb, light);
-                    return float3(x, y, sqrt(x * x + y * y));
+                    return away(lowNow, highNow, c, at, TOLERANCE) * saturate(1 - matteThen.SampleLevel(lin, at * full.zw, 0) + own);
                 }
 
-                float entered(float2 from, float2 to)
+                bool within(float2 p)
                 {
-                    float border = 0;
-                    int2 most = int2(full.xy) - 1;
-                    [unroll] for (int k = 1; k <= 10; k++)
-                    {
-                        float4 there = traceIn[clamp(int2(lerp(to, from, k * 0.11)), 0, most)];
-                        border = max(border, max(coverage(there), saturate(there.y / FIRST - 0.5)));
-                    }
-                    float2 low = 1, high = 0, mean = 0;
-                    [unroll] for (int n = 0; n < 8; n++)
-                    {
-                        static const int2 around[8] = { int2(2, 1), int2(-1, 2), int2(-2, -1), int2(1, -2), int2(4, -1), int2(1, 4), int2(-4, 1), int2(-1, -4) };
-                        float2 light = float2(dot(currColor[clamp(int2(to) + around[n], 0, most)].rgb, 1.0 / 3), dot(plateIn.SampleLevel(lin, (from + plate.zw + around[n]) / plate.xy, 0).rgb, 1.0 / 3));
-                        low = min(low, light);
-                        high = max(high, light);
-                        mean += light / 8;
-                    }
-                    float2 contrast = high - low;
-                    return border * (1 - saturate((contrast.x * 0.9 - contrast.y) * 40) * saturate((mean.x - mean.y) * 20 - 0.5));
+                    return all(p > 2) && all(p < full.xy - 2);
+                }
+
+                float2 steady(float2 votes)
+                {
+                    return smoothstep(CAREFUL, CAREFUL * 2, votes);
+                }
+
+                float covered(Texture2D<float> matte, float2 at, float reach)
+                {
+                    float2 uv = at * full.zw, o = reach * full.zw;
+                    float a = max(matte.SampleLevel(lin, uv + o, 0), matte.SampleLevel(lin, uv - o, 0));
+                    float b = max(matte.SampleLevel(lin, uv + float2(o.x, -o.y), 0), matte.SampleLevel(lin, uv + float2(-o.x, o.y), 0));
+                    return max(a, b);
                 }
 
                 [numthreads(8, 8, 1)]
-                void CSLayers(uint3 id : SV_DispatchThreadID)
+                void CSJudge(uint3 id : SV_DispatchThreadID)
                 {
-                    int2 guard = int2(plate.zw), at = int2(id.xy) - guard, most = int2(full.xy) - 1;
+                    static const int2 around[PATCH] = { int2(0, 0), int2(2, 1), int2(-1, 2), int2(-2, -1), int2(1, -2), int2(4, -1), int2(1, 4), int2(-4, 1), int2(-1, -4) };
+                    int2 at = int2(id.xy), most = int2(full.xy) - 1;
                     float2 p = at + 0.5;
-                    float near = nearCells.SampleLevel(lin, cellUvFull(clamp(p, 0, full.xy)), 0).x;
-                    float2 q = placedFull(p, fitNow[uint2(0, 0)], fitNow[uint2(1, 0)].xyz, near), size = plate.xy;
-                    bool seen = all(q + guard > 0) && all(q + guard < size);
-                    float4 old = seen ? smooth(plateIn, q + guard, size) : 0;
-                    float proof = seen ? plateIn[int2(q + guard)].a : 0;
-                    if (any(at < 0) || any(at > most))
+                    float near = nearCells.SampleLevel(lin, cellUvFull(p), 0).x;
+                    float2 q = placedFull(p, fitNow[uint2(0, 0)], fitNow[uint2(1, 0)].xyz, near);
+                    float3 c = now[at].rgb;
+                    float moved = length(q - p);
+                    float2 way = (q - p) * (NUDGE / max(moved, NUDGE));
+                    float trust = saturate((lowPlate.SampleLevel(lin, q * full.zw, 0).a - KEPT) / (1 - KEPT)), tolerance = TOLERANCE + DOUBT * (1 - trust);
+                    float world = 0, still = 0, self = 0, strange = 0, came = 0, sum = 0, free = 0, own = matteThen[at];
+                    [loop] for (int k = 0; k < PATCH; k++)
                     {
-                        float3 t = fitNow[uint2(1, 0)].xyz;
-                        float slide = length(t.xy * lens.y - (p - full.xy * 0.5) * t.z);
-                        plateOut[id.xy] = float4(old.rgb, max(proof - 0.002 - min(slide * AGING, 0.1), 0));
-                        return;
+                        int2 n = clamp(at + around[k], 0, most);
+                        float3 d = now[n].rgb, apart = d - c;
+                        float w = exp(-dot(apart, apart) * ALIKE);
+                        still += w * away(lowThen, highThen, d, n + 0.5, TOLERANCE);
+                        self += w * max(apartFrom(d, n + 0.5 + way, own), apartFrom(d, n + 0.5 - way, own));
+                        strange += w * away(lowPlate, highPlate, d, n + 0.5 + q - p, tolerance);
+                        float clear = w * saturate(1 - 2 * matteThen.SampleLevel(lin, (n + 0.5 + q - p) * full.zw, 0));
+                        float miss = away(lowThen, highThen, d, n + 0.5 + q - p, TOLERANCE);
+                        world += clear * miss;
+                        came += w * miss;
+                        free += clear;
+                        sum += w;
                     }
-                    float3 now = currColor[at].rgb, then = prevColor[at].rgb;
-                    float4 trace = traceIn[at], was = plateIn[id.xy];
-                    float fair = fairness(fitNow[uint2(2, 0)].x), weight = saturate((length(q - p) - 0.5) * 0.5) * fair;
-                    if (fair <= 0)
-                    {
-                        traceOut[at] = trace;
-                        plateOut[id.xy] = float4(now, clearness(trace) < 0.9 ? 0.3 : 0.5);
-                        return;
-                    }
-                    float3 seenChange = now - then, dueChange = old.rgb - was.rgb, darkest = old.rgb, brightest = old.rgb;
-                    float2 move = p - q;
-                    float loosely = 1 + min(length(move) * 0.02, 3);
-                    [unroll] for (int n = 0; n < 8; n++)
-                    {
-                        static const float2 beyond[4] = { float2(1, 0), float2(0, 1), float2(-1, 0), float2(0, -1) };
-                        float4 next = plateIn.SampleLevel(lin, (q + guard + beyond[n & 3] * (n < 4 ? 1 : loosely)) / size, 0);
-                        if (next.a < 0.45) continue;
-                        darkest = min(darkest, next.rgb);
-                        brightest = max(brightest, next.rgb);
-                    }
-                    float3 wrong = now - clamp(now, darkest, brightest);
-                    float still = dot(seenChange, seenChange), due = dot(dueChange, dueChange), world = dot(wrong, wrong);
-                    bool keep = false;
-                    if (weight > 0)
-                    {
-                        float held = 0, loose = 0, around = 0, between = 0;
-                        if (still < FLAT)
-                        {
-                            float holds[12];
-                            [unroll] for (int k = 0; k < 12; k++)
-                            {
-                                static const int2 reach[12] = {
-                                    int2(6, 1), int2(-1, 6), int2(-6, -1), int2(1, -6),
-                                    int2(13, 13), int2(-13, 13), int2(-13, -13), int2(13, -13),
-                                    int2(52, 9), int2(-9, 52), int2(-52, -9), int2(9, -52)
-                                };
-                                int2 next = clamp(at + int2(reach[k] * 0.25 / lens.z), 0, most);
-                                float3 apart = currColor[next].rgb - now;
-                                float4 there = traceIn[next];
-                                float same = dot(apart, apart) < FLAT, over = coverage(there), sum = there.x + there.y;
-                                holds[k] = same * over;
-                                held += holds[k];
-                                around += over;
-                                loose += same * (1 - over) * sum / (sum + FLOOR);
-                            }
-                            [unroll] for (int g = 0; g < 12; g += 4) between += holds[g] * holds[g + 2] + holds[g + 1] * holds[g + 3];
-                        }
-                        float3 a = slopes(currColor, at), b = slopes(prevColor, at);
-                        float shape = saturate(min(a.z, b.z) * 12 - 0.2) * saturate(dot(a.xy, b.xy) / max(a.z * b.z, 1e-6) * 5 - 4);
-                        float beside = max(around - 1, 0) * 0.4;
-                        [unroll] for (int j = 0; j < 8; j++)
-                        {
-                            static const int2 close[8] = { int2(2, 1), int2(-1, 2), int2(-2, -1), int2(1, -2), int2(5, -3), int2(3, 5), int2(-5, 3), int2(-3, -5) };
-                            int2 next = clamp(at + close[j], 0, most);
-                            float3 apart = currColor[next].rgb - now;
-                            beside += (1 - clearness(traceIn[next])) / (1 + dot(apart, apart) * ALIKE);
-                        }
-                        float sure = weight * saturate(proof * 5 - 3), inner = sure > 0 && world > 0.0012 ? entered(q, p) : 0, ease = 1 / (1 + (still + due) * 10);
-                        float across = abs(dot(a.xy, move)), slant = smoothstep(0.25, 0.5, across / max(a.z * length(move), 1e-6));
-                        float passing = 3 * slant * min(across * across * 0.25, a.z * a.z);
-                        float stays = shape * saturate(1 - still * 4 / max(passing, 1e-6)) * min(passing, 0.06);
-                        trace *= exp(-sure / 16);
-                        if (proof > 0.45 && world < 0.0012) trace.y *= 1 - 0.25 * weight;
-                        trace.y += min(max(sure * saturate(shape * slant + beside * 0.4 + inner) * min(world, 0.06), weight * stays), trace.y * 3 + FIRST);
-                        trace.xzw += sure * ease * float3(still, dot(seenChange, dueChange), due);
-                        keep = proof > 0.6 && world > 0.004 && still < world * 0.2 && shape * slant + beside + inner > 0.3;
-                        int2 from = int2(q);
-                        if (still > 0.004 && all(from >= 0) && all(from <= most) && clearness(traceIn[from]) > 0.9)
-                        {
-                            float3 direct = now - prevColor.SampleLevel(lin, q * full.zw, 0).rgb;
-                            if (dot(direct, direct) < still * 0.15) trace.y *= 1 - 0.95 * weight;
-                        }
-                        if (still < FLAT)
-                        {
-                            if (held > loose && (proof < 0.45 || world > 0.0012 || between > 1.5)) trace.y = max(trace.y, min(trace.y + 0.008 * weight, 0.06));
-                            else if (loose > held * 6) trace.y *= 1 - 0.2 * weight;
-                        }
-                    }
-                    traceOut[at] = trace;
-                    float4 fresh = float4(now, weight <= 0 ? max(was.a, 0.5) : world < 0.003 + still * 0.1 ? min(max(proof, 0.5) + 0.1, 1) : 0.5);
-                    bool covered = clearness(trace) < 0.9;
-                    float hidden = !covered ? proof - 0.05 : world < OWN && weight > 0 ? proof * 0.7 : proof - 0.002;
-                    plateOut[id.xy] = !covered && !keep ? fresh : proof > 0.45 ? float4(old.rgb, hidden) : float4(now, 0.3);
+                    still /= sum;
+                    world /= max(free, 0.001);
+                    self /= sum;
+                    strange /= sum;
+                    came /= sum;
+                    float turned = fairness(fitNow[uint2(2, 0)].x) * saturate(moved - 0.75);
+                    float inside = within(q) ? 1 : 0, bare = saturate(free / sum * 2 - 0.5) * (1 - votesThen.SampleLevel(lin, q * full.zw, 0).z);
+                    float odd = min(lerp(MOST, world, bare), strange), known = max(bare, trust), move = turned * inside;
+                    float usual = max(known, lerp(GUESS, 1, smoothstep(0.1, 0.4, habit.SampleLevel(lin, cellUvFull(p), 0))));
+                    float front = move * usual * saturate((min(odd, self) - still * 3) * 25 - 0.4);
+                    float back = move * max(saturate((min(self, still) - came * 3) * 25 - 0.4), known * saturate((still - odd * 3) * 25 - 0.4));
+                    float stood = votesThen[at].x * (1 - saturate(still * 20 - 0.3)) * (1 - FORGET * turned);
+                    float went = inside * votesThen.SampleLevel(lin, q * full.zw, 0).y * (1 - saturate(min(came, strange) * 20 - 0.3));
+                    float panel = panels[at].x;
+                    stood = saturate(stood + CAREFUL * front - LEARNING * back);
+                    went = saturate(went + CAREFUL * back - LEARNING * front) * (1 - panel);
+                    float foreign = inside * usual * saturate(odd * 25 - 0.4) * (1 - steady(went).x), matched = inside * known * (1 - saturate(odd * 40 - 0.2)) * (1 - max(steady(stood).x, panel));
+                    votesOut[at] = float4(stood, went, foreign, matched);
                 }
 
-                Texture2D<float4> traceNow : register(t0);
+                Texture2D<float4> votesIn : register(t1);
+                Texture2D<float4> votesFirst : register(t2);
+
+                [numthreads(8, 8, 1)]
+                void CSVote(uint3 id : SV_DispatchThreadID)
+                {
+                    int2 at = int2(id.xy), most = int2(full.xy) - 1;
+                    float3 c = now[at].rgb;
+                    float2 sum = 0;
+                    float all_ = 0;
+                    float2 kind = votesFirst[at].zw;
+                    [loop] for (int k = 0; k < 9; k++)
+                    {
+                        int2 o = int2(k % 3 - 1, k / 3 - 1), n = at + o * int(args.x);
+                        if (any(n < 0) || any(n > most)) continue;
+                        float3 apart = now[n].rgb - c;
+                        float w = (o.x == 0 ? 2 : 1) * (o.y == 0 ? 2 : 1) * max(exp(-dot(apart, apart) * ALIKE), LOOSELY * kind.x * votesFirst[n].z);
+                        w *= (1 - kind.x * votesFirst[n].w) * (1 - kind.y * votesFirst[n].z);
+                        float2 votes = votesIn[n].xy;
+                        if (args.x == 1) votes = steady(votes);
+                        sum += w * votes;
+                        all_ += w;
+                    }
+                    votesOut[at] = float4(sum / all_, 0, 0);
+                }
+
+                Texture2D<float2> panelsFound : register(t3);
+                RWTexture2D<float> beliefOut : register(u0);
+
+                [numthreads(8, 8, 1)]
+                void CSBelief(uint3 id : SV_DispatchThreadID)
+                {
+                    float4 own = votesFirst[id.xy];
+                    float2 all_ = votesIn[id.xy].xy * float2(1 - own.w, 1);
+                    float2 proof = steady(own.xy);
+                    float belief = proof.x * (1 - own.w) - proof.y, vote = (all_.x - all_.y) / (all_.x + all_.y + PRIOR);
+                    beliefOut[id.xy] = max(lerp(vote, belief, 0.75 * abs(belief)), panelsFound[id.xy].x);
+                }
+
+                Texture2D<float> beliefIn : register(t1);
+                Texture2D<float> habitual : register(t2);
+                RWTexture2D<float> matteOut : register(u0);
+
+                [numthreads(8, 8, 1)]
+                void CSMatte(uint3 id : SV_DispatchThreadID)
+                {
+                    int2 at = int2(id.xy), most = int2(full.xy) - 1;
+                    float3 c = now[at].rgb;
+                    float sum = 0, all_ = 0, proof = lerp(UNUSUAL, LEAST, smoothstep(SELDOM, SELDOM + 0.2, habitual.SampleLevel(lin, cellUvFull(at + 0.5), 0)));
+                    [unroll] for (int k = 0; k < 9; k++)
+                    {
+                        int2 o = int2(k % 3 - 1, k / 3 - 1), n = clamp(at + o, 0, most);
+                        float3 apart = now[n].rgb - c;
+                        float w = (o.x == 0 ? 2 : 1) * (o.y == 0 ? 2 : 1) * (0.05 + exp(-dot(apart, apart) * ALIKE));
+                        sum += w * smoothstep(proof, proof + 0.2, beliefIn[n]);
+                        all_ += w;
+                    }
+                    matteOut[at] = sum / all_;
+                }
+
+                #define TRUST 0.25
+                #define FADE 0.025
+                #define ASTRAY 0.01
+                #define LOOKS 16
+                #define AROUND 0.05
+                #define HABIT 0.7
+                #define BESIDE 6
+
+                Texture2D<float> matteNow : register(t1);
+                Texture2D<float4> plateThen : register(t2);
+                Texture2D<float2> nearNow : register(t3);
+                Texture2D<float4> fitDone : register(t4);
+                Texture2D<float> beliefNow : register(t5);
+                Texture2D<float4> votesNow : register(t6);
+                Texture2D<float2> panelsNow : register(t7);
+                RWTexture2D<float4> plateOut : register(u0);
+
+                float copied(float2 p, float3 c)
+                {
+                    float mine = 0, theirs = 0;
+                    [loop] for (int i = 0; i < LOOKS; i++)
+                    {
+                        float a = i * 2.4 + args.x + dot(p, float2(1.7, 2.9)), r = sqrt((i + 0.5) / LOOKS) * AROUND * full.x;
+                        float2 uv = (p + float2(cos(a), sin(a)) * r) * full.zw;
+                        if (any(uv < 0) || any(uv > 1)) continue;
+                        float3 off = abs(now.SampleLevel(pnt, uv, 0).rgb - c);
+                        float alike = saturate(1.6 - max(off.x, max(off.y, off.z)) * 16), front = matteNow.SampleLevel(pnt, uv, 0);
+                        mine = max(mine, alike * saturate(front * 4 - 3));
+                        theirs = max(theirs, alike * saturate(1 - front * 4));
+                    }
+                    return saturate(mine - theirs * 2);
+                }
+
+                [numthreads(8, 8, 1)]
+                void CSPlate(uint3 id : SV_DispatchThreadID)
+                {
+                    int2 at = int2(id.xy) - int2(beyond.xy);
+                    float2 p = at + 0.5;
+                    float near = nearNow.SampleLevel(lin, cellUvFull(clamp(p, 0, full.xy)), 0).x;
+                    float2 q = placedFull(p, fitDone[uint2(0, 0)], fitDone[uint2(1, 0)].xyz, near);
+                    float2 uv = (q + beyond.xy) * beyond.zw;
+                    float4 old = all(uv > 0) && all(uv < 1) ? plateThen.SampleLevel(lin, uv, 0) : 0;
+                    float strayed = length(q - placedFull(p, fitDone[uint2(0, 0)], 0, 0));
+                    old *= max(exp(-length(q - p) * FADE), min(KEPT / max(old.a, 0.01), 1)) * exp(-strayed * ASTRAY);
+                    if (any(p < 0) || any(p > full.xy))
+                    {
+                        plateOut[id.xy] = old;
+                        return;
+                    }
+                    float cover = covered(matteNow, p, 1.5);
+                    if (cover > 0.05 && old.a > 0.01) old *= 1 - cover * (1 - panelsNow[at].y) * copied(p, old.rgb / old.a);
+                    float sure = min(old.a + max(TRUST, saturate(-beliefNow[at] * 3)), 1);
+                    float adopt = (1 - smoothstep(0.05, 0.3, cover)) * (1 - votesNow[at].z * smoothstep(0.05, 0.3, covered(matteNow, p, BESIDE))) * (1 - panelsNow[at].y);
+                    plateOut[id.xy] = lerp(old, float4(now[at].rgb, 1) * sure, adopt);
+                }
+
+                #define SIGHTS 24
+                #define UNSEEN 0.15
+
+                Texture2D<float4> plateDone : register(t0);
+                Texture2D<float> aroundIn : register(t0);
+                RWTexture2D<float> aroundOut : register(u0);
+
+                [numthreads(8, 8, 1)]
+                void CSAround(uint3 id : SV_DispatchThreadID)
+                {
+                    bool side = (id.y & 1) == 0, first = id.y < 2;
+                    float along = (id.x + 0.5) / args.x, far = 0;
+                    [loop] for (int k = 0; k < SIGHTS; k++)
+                    {
+                        float out_ = (k + 1.0) / SIGHTS * (side ? beyond.x : beyond.y) - 1;
+                        float2 p = side ? float2(first ? -out_ : full.x + out_, along * full.y) : float2(along * full.x, first ? -out_ : full.y + out_);
+                        if (plateDone.SampleLevel(lin, (p + beyond.xy) * beyond.zw, 0).a < UNSEEN) break;
+                        far = out_;
+                    }
+                    aroundOut[id.xy] = far;
+                }
+
+                [numthreads(8, 8, 1)]
+                void CSCalm(uint3 id : SV_DispatchThreadID)
+                {
+                    float sum = 0;
+                    [loop] for (int k = -4; k <= 4; k++)
+                    {
+                        int3 n = clamp(int(id.x) + k + int3(-2, 0, 2), 0, int(args.x) - 1);
+                        sum += (5 - abs(k)) * min(aroundIn[int2(n.x, id.y)], min(aroundIn[int2(n.y, id.y)], aroundIn[int2(n.z, id.y)]));
+                    }
+                    aroundOut[id.xy] = sum / 25;
+                }
+
+                Texture2D<float> habitThen : register(t0);
                 RWTexture2D<float> frozenOut : register(u0);
+                RWTexture2D<float> habitOut : register(u1);
 
                 [numthreads(8, 8, 1)]
                 void CSFrozen(uint3 id : SV_DispatchThreadID)
                 {
-                    float sum = 0;
+                    float2 sum = 0;
                     [unroll] for (int k = 0; k < 16; k++)
-                        sum += clearness(traceNow[int2((id.xy + (float2(k & 3, k >> 2) + 0.5) * 0.25) * 4 / lens.z)]) < 0.5 ? 1 : 0;
-                    frozenOut[id.xy] = sum / 16;
-                }
-
-                Texture2D<float2> nearIn : register(t0);
-                Texture2D<float> frozenCells : register(t1);
-                RWTexture2D<float4> rowsOut : register(u0);
-
-                [numthreads(1, 8, 1)]
-                void CSRows(uint3 id : SV_DispatchThreadID)
-                {
-                    float4 sums = 0;
-                    float cross = 0;
-                    [loop] for (uint x = 0; x < (uint)grid.x; x++)
                     {
-                        float2 near = nearIn[uint2(x, id.y)];
-                        float weight = near.y / (near.y + 20) * (1 - frozenCells[uint2(x, id.y)]), across = (x + 0.5) * grid.z - 0.5;
-                        sums += weight * float4(1, across, across * across, near.x);
-                        cross += weight * across * near.x;
+                        int2 at = min(int2((id.xy + (float2(k & 3, k >> 2) + 0.5) * 0.25) * 4 / lens.z), int2(full.xy) - 1);
+                        sum += float2(matteNow[at], max(matteNow[at], smoothstep(LEAST, LEAST + 0.2, beliefNow[at])));
                     }
-                    rowsOut[uint2(0, id.y)] = sums;
-                    rowsOut[uint2(1, id.y)] = cross;
+                    sum /= 16;
+                    frozenOut[id.xy] = sum.x;
+                    habitOut[id.xy] = lerp(sum.y, habitThen[id.xy], exp(-args.x / HABIT));
                 }
 
                 float4 VSMain(uint id : SV_VertexID) : SV_Position
@@ -1062,41 +1175,6 @@ namespace Voidstrap.Integrations.FrameWarp
                     [loop] for (int k = 0; k < taps.x * taps.y; k++)
                         sum += captured.SampleLevel(lin, (low + (float2(k % taps.x, k / taps.x) + 0.5) * step) / size, 0);
                     return sum / (taps.x * taps.y);
-                }
-
-                Texture2D<float4> frame : register(t0);
-                Texture2D<float4> plateNow : register(t1);
-                Texture2D<float4> traceMap : register(t2);
-
-                float4 PSBackdrop(float4 pos : SV_Position) : SV_Target
-                {
-                    float4 seen = plateNow[int2(pos.xy)];
-                    float known = smoothstep(0.4, 0.5, seen.a);
-                    return float4(seen.rgb * known, known);
-                }
-
-                struct Masks
-                {
-                    float4 world : SV_Target0;
-                    float4 front : SV_Target1;
-                };
-
-                Masks PSMasks(float4 pos : SV_Position)
-                {
-                    int2 at = int2(pos.xy) - 1, most = int2(full.xy) - 1;
-                    float front = 0;
-                    [loop] for (int k = 0; k < 9; k++)
-                    {
-                        int2 p = clamp(at + int2(k % 3, k / 3), 0, most);
-                        float3 off = abs(frame[p].rgb - plateNow[p + int2(plate.zw)].rgb);
-                        float4 trace = traceMap[p];
-                        front = max(front, smoothstep(0.02, 0.07, max(off.x, max(off.y, off.z))) * smoothstep(FIRST, FIRST * 2, trace.y));
-                        front = max(front, smoothstep(0.1, 0.4, 1 - clearness(trace)));
-                    }
-                    Masks masks;
-                    masks.world = 1 - front;
-                    masks.front = front;
-                    return masks;
                 }
                 """;
     }

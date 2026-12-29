@@ -14,19 +14,16 @@ namespace Voidstrap.Integrations.FrameWarp
         private const long LongestShutdownMs = 500;
 
         private static readonly Guid CompositorId = new("B403CA50-7F8C-4E83-985F-CC45060036D8");
-        private static readonly Guid MaskCompositorId = new("735081DC-5E24-45DA-A38F-E32CC349A9A0");
         private static readonly Guid WindowInteropId = new("29E691FA-4567-4DCA-B319-D0F207EB6807");
         private static readonly Guid SurfaceInteropId = new("25297D5C-3AD4-4C9C-B5CF-E36A38512330");
         private static readonly Guid TargetId = new("A1BEA8BA-D726-4663-8129-6B5E7927FFA6");
         private static readonly Guid VisualId = new("117E202D-A859-4C89-873B-C2AA566788E3");
         private static readonly Guid BrushId = new("AB0D7608-30C0-40E9-B568-B60A6BD1FB46");
-        private static readonly Guid ClipId = new("1CCD2A52-CFC7-4ACE-9983-146BB8EB6A3C");
         private static readonly Guid AsyncInfoId = new("00000036-0000-0000-C000-000000000046");
 
         private readonly List<IDisposable> _owned = [];
         private readonly NativeObject _queue;
         private readonly NativeObject _compositor;
-        private readonly NativeObject _maskCompositor;
         private readonly NativeObject _surfaceInterop;
         private readonly NativeObject _layers;
         private readonly Layer _root;
@@ -60,7 +57,6 @@ namespace Voidstrap.Integrations.FrameWarp
             {
                 using (NativeObject instance = Activate())
                     _compositor = Own(instance.As(CompositorId));
-                _maskCompositor = Own(_compositor.As(MaskCompositorId));
                 _surfaceInterop = Own(_compositor.As(SurfaceInteropId));
                 using NativeObject container = _compositor.Get(9);
                 _layers = Own(container.Get(6));
@@ -95,27 +91,9 @@ namespace Voidstrap.Integrations.FrameWarp
             return brush;
         }
 
-        public NativeObject CreateMasked(NativeObject picture, NativeObject mask)
-        {
-            using NativeObject source = picture.As(BrushId), shape = mask.As(BrushId);
-            NativeObject brush = Own(_maskCompositor.Get(13));
-            brush.Set(7, shape.Address);
-            brush.Set(9, source.Address);
-            return brush;
-        }
-
         public NativeObject CreateSurface(IntPtr handle) => _surfaceInterop.Get(3, handle);
 
         public NativeObject CreateChainSurface(IntPtr chain) => _surfaceInterop.Get(4, chain);
-
-        public NativeObject CreateClip(float top, float bottom)
-        {
-            IntPtr result;
-            var create = (delegate* unmanaged[Stdcall]<IntPtr, float, float, float, float, IntPtr*, int>)_compositor[16];
-            Marshal.ThrowExceptionForHR(create(_compositor.Address, 0, top, 0, bottom, &result));
-            using var clip = new NativeObject(result);
-            return clip.As(ClipId);
-        }
 
         public static void Fill(NativeObject picture, NativeObject? surface) => picture.Set(13, surface?.Address ?? IntPtr.Zero);
 

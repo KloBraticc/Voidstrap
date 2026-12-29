@@ -5,13 +5,15 @@ namespace Voidstrap.Integrations.FrameWarp
     internal sealed class CameraOrbit
     {
         private const double MemorySeconds = 6;
+        private const double Behind = 1e12;
         private const double PassSeconds = 0.15;
         private const double NoiseSeconds = 1;
         private const double Unrelated = 0.25;
         private const double LeastNoise = 1e-6;
         private const double FirstNoise = 1e-3;
         private const double Crossways = 1 / (0.25 * 0.25);
-        private const double Lengthways = 1 / (1.5 * 1.5);
+        private const double Lengthways = 1 / (0.5 * 0.5);
+        private const float UsualDistance = 0.3f;
 
         private readonly double[] _known = new double[6];
         private Vector3 _match;
@@ -19,6 +21,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private Vector3 _steps;
         private double _noise;
         private int _frames;
+
+        public static Vector3 Usual => new(0, 0, UsualDistance);
 
         public Vector3 Centre { get; private set; }
 
@@ -29,7 +33,8 @@ namespace Voidstrap.Integrations.FrameWarp
         public void Reset()
         {
             Array.Clear(_known);
-            _match = _turns = _steps = Centre = Drift = Vector3.Zero;
+            _match = _turns = _steps = Drift = Vector3.Zero;
+            Centre = Usual;
             _noise = FirstNoise;
             _frames = 0;
         }
@@ -54,7 +59,8 @@ namespace Voidstrap.Integrations.FrameWarp
             _known[3] += weight * (size - swing.Y * swing.Y);
             _known[4] -= weight * swing.Y * swing.Z;
             _known[5] += weight * (size - swing.Z * swing.Z);
-            Centre = Solve(_known[0] + Crossways, _known[1], _known[2], _known[3] + Crossways, _known[4], _known[5] + Lengthways, _match);
+            Vector3 match = _match + Usual * (float)Lengthways, centre = Solve(_known[0] + Crossways, _known[1], _known[2], _known[3] + Crossways, _known[4], _known[5] + Lengthways, match);
+            Centre = centre.Z >= 0 ? centre : Solve(_known[0] + Crossways, _known[1], _known[2], _known[3] + Crossways, _known[4], Behind, match);
             Vector3 carried = Drift - Vector3.Cross(turn, Drift);
             Drift = carried + ((step - Vector3.Cross(Centre, turn)) / (float)seconds - carried) * 0.6f;
         }

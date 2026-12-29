@@ -68,6 +68,13 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public GpuImage Frozen => _frozen!;
 
+        public void Reset()
+        {
+            foreach (GpuImage image in (ReadOnlySpan<GpuImage>)[_fit!, _spareFit!, _seeds!, _choices!, _carried!])
+                _gpu.Context.ClearUnorderedAccessView(image.Write, new Color4(0, 0, 0, 0));
+            _probed = false;
+        }
+
         public void Resize()
         {
             Release();
