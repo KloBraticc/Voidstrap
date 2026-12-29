@@ -3442,6 +3442,27 @@
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Полная скорость, пока Roblox в фокусе, ограничение, когда Вы переключаетесь на другое окно.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Запускает Roblox на DirectX 12 через Windows, не изменяя сам Roblox. FPS зависит от вашего ПК и может быть ниже, чем с DirectX 11, поэтому попробуйте оба варианта.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>«Режим рендеринга», выбранный в FastFlags, не используется, пока включён DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Этот ПК не может запускать Roblox на DirectX 12. Видеокарта, её драйвер или эта версия Windows его не поддерживает.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox аварийно завершился на DirectX 12, поэтому Voidstrap отключил DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ваш ПК дал сбой или остался без питания, когда Roblox работал на DirectX 12, поэтому Voidstrap отключил DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox запустился без DirectX 12, потому что VR или другой настройке на этом ПК нужен другой графический режим.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Расширенные общие</value>
   </data>

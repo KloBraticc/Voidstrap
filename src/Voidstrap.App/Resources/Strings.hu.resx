@@ -3445,6 +3445,27 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Teljes sebesség, amíg a Roblox fókuszban van, korlátozott, ha máshová váltasz.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>A Robloxot a Windowson keresztül DirectX 12-vel futtatja, a Roblox módosítása nélkül. Az FPS a gépedtől függ, és alacsonyabb is lehet, mint DirectX 11-gyel, ezért próbáld ki mindkettőt.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>A FastFlags alatt választott „Megjelenítési mód” nincs használatban, amíg a DirectX 12 be van kapcsolva.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ez a gép nem tudja DirectX 12-vel futtatni a Robloxot. A videokártya, annak illesztőprogramja vagy ez a Windows-verzió nem támogatja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>A Roblox összeomlott DirectX 12-vel, ezért a Voidstrap kikapcsolta a DirectX 12-t.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>A géped összeomlott vagy elment az áram, miközben a Roblox DirectX 12-vel futott, ezért a Voidstrap kikapcsolta a DirectX 12-t.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>A Roblox DirectX 12 nélkül indult el, mert a VR vagy egy másik beállítás ezen a gépen más grafikus módot igényel.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Speciális általános</value>
   </data>

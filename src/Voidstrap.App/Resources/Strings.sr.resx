@@ -3223,6 +3223,27 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Пуна брзина док Roblox је фокусиран, пригушен док сте искључени.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Покреће Roblox на DirectX 12 преко Windows-а, без мењања Roblox-а. FPS зависи од вашег рачунара и може бити нижи него са DirectX 11, зато испробајте оба.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>„Рендеринг Моде“ који сте изабрали у FastFlags не користи се док је DirectX 12 укључен.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Овај рачунар не може да покреће Roblox на DirectX 12. Графичка картица, њен драјвер или ова верзија Windows-а то не подржава.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox се срушио на DirectX 12, па је Voidstrap искључио DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ваш рачунар се срушио или је остао без напајања док је Roblox радио на DirectX 12, па је Voidstrap искључио DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox је покренут без DirectX 12, јер VR или неко друго подешавање на овом рачунару захтева другачији графички режим.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Адванцед Генерал</value>
   </data>

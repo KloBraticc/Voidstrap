@@ -1231,6 +1231,20 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Bootstrapper_FullSpeedWhileRobloxIsFocused => ResourceManager.GetString("Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused", resourceCulture);
 
+        public static string Ui_Bootstrapper_DirectX12 => ResourceManager.GetString("Ui.Bootstrapper.DirectX12", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Description => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Description", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_RenderingMode => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.RenderingMode", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Unsupported => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Unsupported", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Crashed => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Crashed", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Restarted => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Restarted", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Unavailable => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Unavailable", resourceCulture);
+
         public static string Ui_Bootstrapper_AdvancedGeneral => ResourceManager.GetString("Ui.Bootstrapper.AdvancedGeneral", resourceCulture);
 
         public static string Ui_Bootstrapper_Cleaner => ResourceManager.GetString("Ui.Bootstrapper.Cleaner", resourceCulture);

@@ -3430,6 +3430,27 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Plná rychlost, když je Roblox aktivní, omezení, když přepnete jinam.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Spustí Roblox na DirectX 12 prostřednictvím Windows, aniž by se Roblox měnil. FPS závisí na vašem počítači a může být nižší než s DirectX 11, proto vyzkoušejte obojí.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>„Režim vykreslování“ vybraný ve FastFlags se při zapnutém DirectX 12 nepoužívá.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Tento počítač nemůže spustit Roblox na DirectX 12. Grafická karta, její ovladač nebo tato verze Windows to nepodporuje.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox na DirectX 12 spadl, proto Voidstrap DirectX 12 vypnul.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Váš počítač spadl nebo přišel o napájení, když Roblox běžel na DirectX 12, proto Voidstrap DirectX 12 vypnul.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox se spustil bez DirectX 12, protože VR nebo jiné nastavení na tomto počítači vyžaduje jiný grafický režim.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Pokročilé obecné</value>
   </data>

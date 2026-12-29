@@ -3223,6 +3223,27 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Luas iomlán agus Roblox dírithe, throttled agus tú tabbed amach.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Ritheann sé Roblox ar DirectX 12 trí Windows, gan Roblox a athrú. Braitheann an FPS ar do ríomhaire agus d'fhéadfadh sé a bheith níos ísle ná le DirectX 11, mar sin bain triail as an dá cheann.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>Ní úsáidtear an "Mód Rindreála" a roghnaigh tú faoi FastFlags fad is atá DirectX 12 ar siúl.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ní féidir leis an ríomhaire seo Roblox a rith ar DirectX 12. Ní thacaíonn an cárta grafaicí, a thiománaí nó an leagan seo de Windows leis.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Thuairteáil Roblox ar DirectX 12, mar sin mhúch Voidstrap DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Thuairteáil do ríomhaire nó chaill sé cumhacht agus Roblox ag rith ar DirectX 12, mar sin mhúch Voidstrap DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Thosaigh Roblox gan DirectX 12, mar go dteastaíonn mód grafaicí eile ó VR nó ó shocrú eile ar an ríomhaire seo.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ard-ghinearálta</value>
   </data>

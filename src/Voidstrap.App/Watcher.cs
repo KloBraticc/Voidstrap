@@ -872,6 +872,7 @@ public partial class Watcher : IDisposable
     {
         const int CheckIntervalMs = 2000;
         const int SettleSeconds = 120;
+        bool startedOnDirectX12 = RobloxDirectX12.Active;
         try
         {
             while (!token.IsCancellationRequested)
@@ -887,6 +888,13 @@ public partial class Watcher : IDisposable
                         );
                         sessionStartedUtc = DateTime.UtcNow.AddSeconds(3);
                         continue;
+                    }
+                    if (startedOnDirectX12 && RobloxDirectX12.TurnOffAfterCrash(new Voidstrap.AppData.RobloxPlayerData().ExecutablePath))
+                    {
+                        RunOnApplicationDispatcher(static () =>
+                            Frontend.ShowMessageBox(Strings.Ui_Bootstrapper_DirectX12_Crashed, MessageBoxImage.Warning)
+                        );
+                        return;
                     }
                     IReadOnlyList<string> disabled = ModCrashGuard.HandleCrash();
                     RunOnApplicationDispatcher(() => ReportModCrash(disabled));
@@ -1075,6 +1083,7 @@ public partial class Watcher : IDisposable
         Task crashMonitor = MonitorModCrashAsync(sessionStartedUtc, _lifetimeCancellation.SafeToken());
         _ = DisableCrashHandlerWhenSettledAsync(sessionStartedUtc, _lifetimeCancellation.SafeToken());
         _ = RobloxPlayerGuard.WatchAsync(_lifetimeCancellation.SafeToken());
+        _ = RobloxDirectX12.WatchAsync(_watcherData.ProcessId, _lifetimeCancellation.SafeToken());
         _ = JoinAlerts.WatchAsync(_lifetimeCancellation.SafeToken());
         using CancellationTokenSource controllerCancellation = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCancellation.SafeToken());
         Task controllerFeedback = _watcherData.ControllerFeedbackSupported
@@ -1101,6 +1110,7 @@ public partial class Watcher : IDisposable
             App.Logger.WriteLine("Watcher::Run", "Another Roblox took over this session, handing the watcher to it");
             return;
         }
+        RobloxDirectX12.EndSession();
         if (DateTime.UtcNow - sessionStartedUtc < TimeSpan.FromSeconds(StartupCrashSeconds))
         {
             await Task.WhenAny(crashMonitor, Task.Delay(5000)).ConfigureAwait(false);

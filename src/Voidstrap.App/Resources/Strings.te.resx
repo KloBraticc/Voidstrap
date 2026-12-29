@@ -3223,6 +3223,27 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ఫోకస్ చేయబడినప్పుడు పూర్తి వేగం, మీరు ట్యాబ్ చేయబడినప్పుడు థ్రెటిల్ అవుతుంది.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox ను మార్చకుండా, Windows ద్వారా దాన్ని DirectX 12 లో నడుపుతుంది. FPS మీ పీసీపై ఆధారపడి ఉంటుంది, DirectX 11 కంటే తక్కువగా కూడా ఉండవచ్చు, కాబట్టి రెండింటినీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 ఆన్లో ఉన్నప్పుడు FastFlags లో మీరు ఎంచుకున్న “రెండరింగ్ మోడ్” ఉపయోగించబడదు.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ఈ పీసీ Roblox ను DirectX 12 లో నడపలేదు. గ్రాఫిక్స్ కార్డ్, దాని డ్రైవర్ లేదా ఈ Windows వెర్షన్ దీనికి మద్దతు ఇవ్వదు.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 లో Roblox క్రాష్ అయింది, కాబట్టి Voidstrap DirectX 12 ను ఆఫ్ చేసింది.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>DirectX 12 లో Roblox నడుస్తున్నప్పుడు మీ పీసీ క్రాష్ అయింది లేదా విద్యుత్ పోయింది, కాబట్టి Voidstrap DirectX 12 ను ఆఫ్ చేసింది.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR కు లేదా ఈ పీసీలోని మరో సెట్టింగ్కు వేరే గ్రాఫిక్స్ మోడ్ అవసరం కాబట్టి Roblox DirectX 12 లేకుండా ప్రారంభమైంది.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>అధునాతన జనరల్</value>
   </data>

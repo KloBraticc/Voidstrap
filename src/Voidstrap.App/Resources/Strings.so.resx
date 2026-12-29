@@ -3223,6 +3223,27 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Xawaaraha buuxa inta Roblox diiradda la saarayo, la ceejiyey inta laga saaray.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Waxay Roblox ku socodsiisaa DirectX 12 iyada oo loo marayo Windows, iyada oo aan Roblox la beddelin. FPS waxay ku xiran tahay kombiyuutarkaaga waxaana laga yaabaa inay ka hooseyso DirectX 11, markaa tijaabi labadaba.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"Habka Bandhigga" aad ka dooratay FastFlags lama isticmaalo inta DirectX 12 uu shidan yahay.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Kombiyuutarkani Roblox kuma socodsiin karo DirectX 12. Kaarka garaafyada, darawalkiisa ama noocan Windows ma taageero.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox wuu ku burburay DirectX 12, sidaas darteed Voidstrap wuxuu damiyay DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kombiyuutarkaagu wuu burburay ama koronto ayaa ka go'day intii Roblox uu ku socday DirectX 12, sidaas darteed Voidstrap wuxuu damiyay DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox wuxuu ku bilowday DirectX 12 la'aan, sababtoo ah VR ama dejin kale oo kombiyuutarkan ah ayaa u baahan hab garaaf oo ka duwan.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Sareeye Guud</value>
   </data>

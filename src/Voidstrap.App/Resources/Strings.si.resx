@@ -3223,6 +3223,27 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox නාභිගත කර ඇති අතර සම්පූර්ණ වේගය, ඔබව ටැබ් කර ඇති විට තෙරපුම.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox වෙනස් නොකර Windows හරහා එය DirectX 12 මත ධාවනය කරයි. FPS ඔබේ පරිගණකය අනුව වෙනස් වන අතර DirectX 11 ට වඩා අඩු විය හැක, එබැවින් දෙකම උත්සාහ කර බලන්න.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 සක්‍රියව ඇති විට FastFlags යටතේ ඔබ තේරූ “විදැහුම්කරණ මාදිලිය” භාවිත නොවේ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>මෙම පරිගණකයට DirectX 12 මත Roblox ධාවනය කළ නොහැක. ග්‍රැෆික් කාඩ්පත, එහි ධාවකය හෝ මෙම Windows අනුවාදය එයට සහාය නොදක්වයි.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 මත Roblox බිඳ වැටුණු නිසා Voidstrap විසින් DirectX 12 අක්‍රිය කරන ලදී.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 මත ධාවනය වෙමින් තිබියදී ඔබේ පරිගණකය බිඳ වැටුණු හෝ විදුලිය විසන්ධි වූ නිසා Voidstrap විසින් DirectX 12 අක්‍රිය කරන ලදී.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR හෝ මෙම පරිගණකයේ වෙනත් සැකසීමකට වෙනස් ග්‍රැෆික් මාදිලියක් අවශ්‍ය නිසා Roblox DirectX 12 නොමැතිව ආරම්භ විය.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>උසස් ජෙනරාල්</value>
   </data>

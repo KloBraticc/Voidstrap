@@ -3223,6 +3223,27 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox фокусталған кезде толық жылдамдық, қойындыдан шығарылған кезде азайтылады.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-ты өзгертпей, Windows арқылы DirectX 12-де іске қосады. FPS компьютеріңізге байланысты және DirectX 11-ге қарағанда төмен болуы мүмкін, сондықтан екеуін де байқап көріңіз.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 қосулы кезде FastFlags бөлімінде таңдалған «Рендеринг режимі» пайдаланылмайды.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Бұл компьютер Roblox-ты DirectX 12-де іске қоса алмайды. Графикалық карта, оның драйвері немесе Windows-тың осы нұсқасы оны қолдамайды.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12-де апатты түрде жабылды, сондықтан Voidstrap DirectX 12-ні өшірді.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12-де жұмыс істеп тұрғанда компьютеріңіз істен шықты немесе қуатсыз қалды, сондықтан Voidstrap DirectX 12-ні өшірді.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12-сіз іске қосылды, себебі VR немесе осы компьютердегі басқа параметр басқа графикалық режимді қажет етеді.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Жетілдірілген генерал</value>
   </data>

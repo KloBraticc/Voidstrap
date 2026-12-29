@@ -3415,6 +3415,27 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Kelajuan penuh semasa Roblox difokuskan, dihadkan apabila anda beralih ke tempat lain.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Menjalankan Roblox pada DirectX 12 melalui Windows, tanpa mengubah Roblox. FPS bergantung pada PC anda dan mungkin lebih rendah berbanding DirectX 11, jadi cubalah kedua-duanya.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"Mod pemaparan" yang anda pilih di bawah FastFlags tidak digunakan semasa DirectX 12 dihidupkan.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>PC ini tidak dapat menjalankan Roblox pada DirectX 12. Kad grafik, pemacunya atau versi Windows ini tidak menyokongnya.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ranap pada DirectX 12, jadi Voidstrap mematikan DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC anda ranap atau terputus kuasa semasa Roblox berjalan pada DirectX 12, jadi Voidstrap mematikan DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox bermula tanpa DirectX 12 kerana VR atau tetapan lain pada PC ini memerlukan mod grafik yang berbeza.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Umum lanjutan</value>
   </data>

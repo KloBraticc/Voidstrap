@@ -3223,6 +3223,27 @@
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Πλήρης ταχύτητα ενώ το Roblox είναι εστιασμένο, με γκάζι ενώ είστε εκτός καρτέλας.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Εκτελεί το Roblox σε DirectX 12 μέσω των Windows, χωρίς να αλλάζει το Roblox. Τα FPS εξαρτώνται από τον υπολογιστή σας και μπορεί να είναι χαμηλότερα από ό,τι με το DirectX 11, οπότε δοκιμάστε και τα δύο.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>Η «Λειτουργία απόδοσης» που επιλέξατε στα FastFlags δεν χρησιμοποιείται όσο το DirectX 12 είναι ενεργοποιημένο.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής δεν μπορεί να εκτελέσει το Roblox σε DirectX 12. Η κάρτα γραφικών, το πρόγραμμα οδήγησής της ή αυτή η έκδοση των Windows δεν το υποστηρίζει.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Το Roblox κατέρρευσε σε DirectX 12, οπότε το Voidstrap απενεργοποίησε το DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ο υπολογιστής σας κατέρρευσε ή έμεινε χωρίς ρεύμα ενώ το Roblox εκτελούνταν σε DirectX 12, οπότε το Voidstrap απενεργοποίησε το DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Το Roblox ξεκίνησε χωρίς DirectX 12, επειδή το VR ή κάποια άλλη ρύθμιση σε αυτόν τον υπολογιστή χρειάζεται διαφορετική λειτουργία γραφικών.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Προχωρημένος Στρατηγός</value>
   </data>

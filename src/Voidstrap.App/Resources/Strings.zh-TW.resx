@@ -3439,6 +3439,27 @@
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox 在焦點上時全速執行，切換到其他視窗時限速。</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>透過 Windows 讓 Roblox 在 DirectX 12 上執行，不會更動 Roblox。FPS 取決於你的電腦，可能低於 DirectX 11，因此請兩種都試試看。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>開啟 DirectX 12 時，不會使用你在 FastFlags 中選擇的「算繪模式」。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>這台電腦無法在 DirectX 12 上執行 Roblox。顯示卡、顯示卡驅動程式或這個 Windows 版本不支援。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox 在 DirectX 12 上當機，因此 Voidstrap 已關閉 DirectX 12。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox 在 DirectX 12 上執行時你的電腦當機或斷電，因此 Voidstrap 已關閉 DirectX 12。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox 未使用 DirectX 12 啟動，因為 VR 或這台電腦上的其他設定需要不同的圖形模式。</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>進階一般</value>
   </data>

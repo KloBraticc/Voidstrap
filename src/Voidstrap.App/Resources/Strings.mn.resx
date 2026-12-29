@@ -3223,6 +3223,27 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox анхаарлаа төвлөрүүлж байх үед бүрэн хурдтай, таныг табаас гарах үед багасна.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-г өөрчлөхгүйгээр Windows-оор дамжуулан DirectX 12 дээр ажиллуулна. FPS таны компьютероос хамаарах бөгөөд DirectX 11-ээс бага байж болзошгүй тул хоёуланг нь туршиж үзээрэй.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 асаалттай үед FastFlags хэсэгт таны сонгосон “Дүрслэх горим” ашиглагдахгүй.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Энэ компьютер Roblox-г DirectX 12 дээр ажиллуулах боломжгүй. График карт, түүний драйвер эсвэл Windows-ийн энэ хувилбар үүнийг дэмждэггүй.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12 дээр гэнэт зогссон тул Voidstrap DirectX 12-г унтраалаа.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 дээр ажиллаж байх үед таны компьютер гэнэт зогссон эсвэл тэжээл нь тасарсан тул Voidstrap DirectX 12-г унтраалаа.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR эсвэл энэ компьютерийн өөр тохиргоонд өөр график горим шаардлагатай тул Roblox DirectX 12-гүйгээр эхэллээ.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Дэвшилтэт генерал</value>
   </data>

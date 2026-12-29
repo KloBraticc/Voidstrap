@@ -290,6 +290,7 @@ namespace Voidstrap.Models.Persistable
         public int RobloxMemoryLimitMb { get; set; } = 4096;
         public bool ReduceMemoryOutOfFocus { get; set; } = false;
         public bool TasxOptimization { get; set; } = false;
+        public bool RobloxDirectX12 { get; set; } = false;
         public bool BackgroundUpdatesEnabled { get; set; } = true;
         public bool VoidNotify { get; set; } = true;
         public bool ShowServerDetailsUI { get; set; } = false;

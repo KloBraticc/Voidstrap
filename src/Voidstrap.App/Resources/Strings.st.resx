@@ -3223,6 +3223,27 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Lebelo le felletseng ha Roblox e tsepamisitse maikutlo, e ts'oaroa ha o ntse o ntšoa.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>E tsamaisa Roblox ho DirectX 12 ka Windows, ntle le ho fetola Roblox. FPS e itšetlehile ka PC ea hau 'me e ka ba tlase ho feta ka DirectX 11, kahoo leka tse peli.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"Mokhoa oa ho fana" eo u e khethileng tlas'a FastFlags ha e sebelisoe ha DirectX 12 e buletsoe.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>PC ena e ke ke ea tsamaisa Roblox ho DirectX 12. Karete ea litšoantšo, draevara ea eona kapa mofuta ona oa Windows ha o e tšehetse.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox e ile ea senyeha ho DirectX 12, kahoo Voidstrap e timile DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC ea hau e ile ea senyeha kapa ea felloa ke motlakase ha Roblox e ntse e sebetsa ho DirectX 12, kahoo Voidstrap e timile DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox e qalile ntle le DirectX 12, hobane VR kapa tlhophiso e 'ngoe ho PC ena e hloka mokhoa o fapaneng oa litšoantšo.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Kakaretso e tsoetseng pele</value>
   </data>

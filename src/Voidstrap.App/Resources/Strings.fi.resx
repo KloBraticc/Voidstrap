@@ -3433,6 +3433,27 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Täysi nopeus, kun Roblox on aktiivinen, rajoitettu, kun vaihdat muualle.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Suorittaa Robloxin DirectX 12:lla Windowsin kautta muuttamatta Robloxia. FPS riippuu tietokoneestasi ja voi olla matalampi kuin DirectX 11:llä, joten kokeile molempia.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>FastFlagsissa valitsemaasi asetusta ”Renderöintitila” ei käytetä, kun DirectX 12 on päällä.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Tämä tietokone ei voi suorittaa Robloxia DirectX 12:lla. Näytönohjain, sen ajuri tai tämä Windows-versio ei tue sitä.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox kaatui DirectX 12:lla, joten Voidstrap poisti DirectX 12:n käytöstä.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Tietokoneesi kaatui tai siitä katkesi virta, kun Roblox oli käynnissä DirectX 12:lla, joten Voidstrap poisti DirectX 12:n käytöstä.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox käynnistyi ilman DirectX 12:ta, koska VR tai jokin muu tämän tietokoneen asetus vaatii toisen grafiikkatilan.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Edistyneet yleiset</value>
   </data>

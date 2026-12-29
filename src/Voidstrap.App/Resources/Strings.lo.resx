@@ -3223,6 +3223,27 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>ຄວາມໄວເຕັມໃນຂະນະທີ່ Roblox ຖືກສຸມໃສ່, throttled ໃນຂະນະທີ່ທ່ານກໍາລັງ tabbed ອອກ.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>ເປີດ Roblox ດ້ວຍ DirectX 12 ຜ່ານ Windows ໂດຍບໍ່ປ່ຽນແປງ Roblox. FPS ຂຶ້ນກັບຄອມພິວເຕີຂອງເຈົ້າ ແລະ ອາດຕ່ຳກວ່າ DirectX 11, ສະນັ້ນລອງໃຊ້ທັງສອງ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"ໂໝດການສະແດງຜົນ" ທີ່ເຈົ້າເລືອກໃນ FastFlags ຈະບໍ່ຖືກໃຊ້ໃນຂະນະທີ່ DirectX 12 ເປີດຢູ່.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ຄອມພິວເຕີນີ້ບໍ່ສາມາດເປີດ Roblox ດ້ວຍ DirectX 12 ໄດ້. ບັດກາຟິກ, ໄດຣເວີຂອງມັນ ຫຼື Windows ເວີຊັນນີ້ບໍ່ຮອງຮັບ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ຂັດຂ້ອງໃນ DirectX 12, ສະນັ້ນ Voidstrap ຈຶ່ງປິດ DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>ຄອມພິວເຕີຂອງເຈົ້າຂັດຂ້ອງ ຫຼື ໄຟດັບ ໃນຂະນະທີ່ Roblox ເຮັດວຽກດ້ວຍ DirectX 12, ສະນັ້ນ Voidstrap ຈຶ່ງປິດ DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ເລີ່ມໂດຍບໍ່ໃຊ້ DirectX 12 ເພາະ VR ຫຼື ການຕັ້ງຄ່າອື່ນໃນຄອມພິວເຕີນີ້ຕ້ອງການໂໝດກາຟິກທີ່ຕ່າງກັນ.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ຂັ້ນສູງທົ່ວໄປ</value>
   </data>

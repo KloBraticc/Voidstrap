@@ -3475,6 +3475,27 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Visas greitis, kol Roblox aktyvus, ribojama, kai perjungiate kitur.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Paleidžia „Roblox“ su „DirectX 12“ per „Windows“, nekeisdama paties „Roblox“. FPS priklauso nuo jūsų kompiuterio ir gali būti mažesnis nei su „DirectX 11“, todėl išbandykite abu.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>Kol „DirectX 12“ įjungta, „FastFlags“ skiltyje pasirinktas „Atvaizdavimo režimas“ nenaudojamas.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Šis kompiuteris negali paleisti „Roblox“ su „DirectX 12“. Vaizdo plokštė, jos tvarkyklė arba ši „Windows“ versija to nepalaiko.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>„Roblox“ nulūžo naudojant „DirectX 12“, todėl „Voidstrap“ išjungė „DirectX 12“.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Jūsų kompiuteris nulūžo arba neteko maitinimo, kai „Roblox“ veikė su „DirectX 12“, todėl „Voidstrap“ išjungė „DirectX 12“.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>„Roblox“ paleista be „DirectX 12“, nes VR arba kitam šio kompiuterio nustatymui reikia kito grafikos režimo.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Išplėstiniai bendrieji</value>
   </data>

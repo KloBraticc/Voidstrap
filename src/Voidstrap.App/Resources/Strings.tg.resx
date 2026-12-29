@@ -3223,6 +3223,27 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Суръати пурра дар ҳоле, ки Roblox мутамарказ аст ва ҳангоми аз ҷадвал берун шуданатон пахш мешавад.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-ро бе тағйир додани он тавассути Windows дар DirectX 12 иҷро мекунад. FPS аз компютери шумо вобаста аст ва метавонад нисбат ба DirectX 11 пасттар бошад, бинобар ин ҳардуро санҷед.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>То даме ки DirectX 12 фаъол аст, «Усули намоиш»-и дар FastFlags интихобшуда истифода намешавад.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ин компютер Roblox-ро дар DirectX 12 иҷро карда наметавонад. Корти графикӣ, драйвери он ё ин версияи Windows онро дастгирӣ намекунад.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox дар DirectX 12 аз кор монд, бинобар ин Voidstrap DirectX 12-ро хомӯш кард.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ҳангоми кори Roblox дар DirectX 12 компютери шумо аз кор монд ё барқаш қатъ шуд, бинобар ин Voidstrap DirectX 12-ро хомӯш кард.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox бе DirectX 12 оғоз ёфт, зеро VR ё танзимоти дигари ин компютер ба режими графикии дигар ниёз дорад.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Генерали мукаммал</value>
   </data>

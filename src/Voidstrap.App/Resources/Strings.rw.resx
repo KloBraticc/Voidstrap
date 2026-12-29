@@ -3223,6 +3223,27 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Umuvuduko wuzuye mugihe Roblox yibanze, ihindagurika mugihe uri hanze.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Ikoresha Roblox kuri DirectX 12 binyuze muri Windows, itahinduye Roblox. FPS iterwa na mudasobwa yawe kandi ishobora kuba hasi ugereranyije na DirectX 11, gerageza byombi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"Uburyo bwo gutanga" wahisemo muri FastFlags ntikoreshwa igihe DirectX 12 ifunguye.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Iyi mudasobwa ntishobora gukoresha Roblox kuri DirectX 12. Ikarita ishushanya, porogaramu yayo cyangwa iyi verisiyo ya Windows ntibishyigikira.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox yahagaze bitunguranye kuri DirectX 12, nuko Voidstrap ifunga DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Mudasobwa yawe yahagaze bitunguranye cyangwa yabuze umuriro igihe Roblox yakoraga kuri DirectX 12, nuko Voidstrap ifunga DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox yatangiye idafite DirectX 12, kuko VR cyangwa irindi genamiterere kuri iyi mudasobwa rikeneye ubundi buryo bw'ibishushanyo.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Jenerali</value>
   </data>

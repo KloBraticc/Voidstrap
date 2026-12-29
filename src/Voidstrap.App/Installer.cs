@@ -738,6 +738,7 @@ internal sealed partial class Installer
                 TrySafe("classic client redirect", Voidstrap.Integrations.OrcHostsCleanup.RemoveWithElevation);
             }
             TrySafe("protocol handlers", RestoreRobloxHandlers);
+            TrySafe("DirectX 12 option", () => RobloxDirectX12.Restore(new Voidstrap.AppData.RobloxPlayerData().ExecutablePath));
             TrySafe(
                 "registry Software\\Voidstrap",
                 delegate

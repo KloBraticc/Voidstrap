@@ -3223,6 +3223,27 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ਫੋਕਸ ਹੋਣ 'ਤੇ ਪੂਰੀ ਸਪੀਡ, ਜਦੋਂ ਤੁਸੀਂ ਟੈਬ ਆਊਟ ਹੁੰਦੇ ਹੋ ਤਾਂ ਥ੍ਰੋਟਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox ਨੂੰ ਬਦਲੇ ਬਿਨਾਂ ਇਸਨੂੰ Windows ਰਾਹੀਂ DirectX 12 'ਤੇ ਚਲਾਉਂਦਾ ਹੈ। FPS ਤੁਹਾਡੇ PC 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਅਤੇ DirectX 11 ਨਾਲੋਂ ਘੱਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਦੋਵੇਂ ਅਜ਼ਮਾਓ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 ਚਾਲੂ ਹੋਣ ਦੌਰਾਨ FastFlags ਵਿੱਚ ਤੁਹਾਡਾ ਚੁਣਿਆ “ਰੈਂਡਰਿੰਗ ਮੋਡ” ਵਰਤਿਆ ਨਹੀਂ ਜਾਂਦਾ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ਇਹ PC Roblox ਨੂੰ DirectX 12 'ਤੇ ਨਹੀਂ ਚਲਾ ਸਕਦਾ। ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ, ਇਸਦਾ ਡਰਾਈਵਰ ਜਾਂ Windows ਦਾ ਇਹ ਸੰਸਕਰਣ ਇਸਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦਾ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 'ਤੇ Roblox ਕਰੈਸ਼ ਹੋ ਗਿਆ, ਇਸ ਲਈ Voidstrap ਨੇ DirectX 12 ਬੰਦ ਕਰ ਦਿੱਤਾ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>DirectX 12 'ਤੇ Roblox ਚੱਲਣ ਦੌਰਾਨ ਤੁਹਾਡਾ PC ਕਰੈਸ਼ ਹੋ ਗਿਆ ਜਾਂ ਬਿਜਲੀ ਚਲੀ ਗਈ, ਇਸ ਲਈ Voidstrap ਨੇ DirectX 12 ਬੰਦ ਕਰ ਦਿੱਤਾ।</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12 ਤੋਂ ਬਿਨਾਂ ਸ਼ੁਰੂ ਹੋਇਆ, ਕਿਉਂਕਿ VR ਜਾਂ ਇਸ PC ਦੀ ਕਿਸੇ ਹੋਰ ਸੈਟਿੰਗ ਨੂੰ ਵੱਖਰਾ ਗ੍ਰਾਫਿਕਸ ਮੋਡ ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ਐਡਵਾਂਸਡ ਜਨਰਲ</value>
   </data>

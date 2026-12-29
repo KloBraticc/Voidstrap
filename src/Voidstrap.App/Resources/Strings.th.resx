@@ -3436,6 +3436,27 @@
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>ความเร็วเต็มที่ขณะ Roblox อยู่ในโฟกัส และจำกัดเมื่อคุณสลับไปที่อื่น</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>ให้ Roblox ทำงานบน DirectX 12 ผ่าน Windows โดยไม่แก้ไข Roblox ค่า FPS ขึ้นอยู่กับพีซีของคุณและอาจต่ำกว่า DirectX 11 จึงควรลองทั้งสองแบบ</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>“โหมดการเรนเดอร์” ที่คุณเลือกใน FastFlags จะไม่ถูกใช้ขณะเปิด DirectX 12 อยู่</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>พีซีเครื่องนี้ไม่สามารถใช้ Roblox บน DirectX 12 ได้ การ์ดจอ ไดรเวอร์ หรือ Windows เวอร์ชันนี้ไม่รองรับ</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox แครชบน DirectX 12 Voidstrap จึงปิด DirectX 12 แล้ว</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>พีซีของคุณแครชหรือไฟดับขณะที่ Roblox ทำงานบน DirectX 12 Voidstrap จึงปิด DirectX 12 แล้ว</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox เริ่มทำงานโดยไม่ใช้ DirectX 12 เพราะ VR หรือการตั้งค่าอื่นบนพีซีเครื่องนี้ต้องใช้โหมดกราฟิกแบบอื่น</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ทั่วไปขั้นสูง</value>
   </data>

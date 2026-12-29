@@ -3223,6 +3223,27 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ကို အာရုံစိုက်နေချိန်၊ သင် tabbed လုပ်နေစဉ်အတွင်း အရှိန်အပြည့်။</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox ကို မပြောင်းလဲဘဲ Windows မှတစ်ဆင့် DirectX 12 ဖြင့် လုပ်ဆောင်ပေးသည်။ FPS သည် သင့် PC ပေါ်မူတည်ပြီး DirectX 11 ထက် နိမ့်နိုင်သောကြောင့် နှစ်ခုလုံး စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 ဖွင့်ထားစဉ် FastFlags တွင် သင်ရွေးထားသော “ပုံဖေါ်မုဒ်” ကို အသုံးမပြုပါ။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ဤ PC သည် Roblox ကို DirectX 12 ဖြင့် မလုပ်ဆောင်နိုင်ပါ။ ဂရပ်ဖစ်ကတ်၊ ၎င်း၏ ဒရိုင်ဘာ သို့မဟုတ် ဤ Windows ဗားရှင်းက မပံ့ပိုးပါ။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox သည် DirectX 12 တွင် ပျက်ကျသွားသောကြောင့် Voidstrap က DirectX 12 ကို ပိတ်လိုက်သည်။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox ကို DirectX 12 ဖြင့် လုပ်ဆောင်နေစဉ် သင့် PC ပျက်ကျသွားသည် သို့မဟုတ် ပါဝါပြတ်သွားသောကြောင့် Voidstrap က DirectX 12 ကို ပိတ်လိုက်သည်။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR သို့မဟုတ် ဤ PC ရှိ အခြားဆက်တင်တစ်ခုက မတူညီသော ဂရပ်ဖစ်မုဒ် လိုအပ်သောကြောင့် Roblox သည် DirectX 12 မပါဘဲ စတင်ခဲ့သည်။</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>အဆင့်မြင့် ဗိုလ်ချုပ်</value>
   </data>

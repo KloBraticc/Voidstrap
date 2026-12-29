@@ -3223,6 +3223,27 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Veloċità sħiħa waqt li Roblox huwa ffukat, throttled waqt li tkun tabbed out.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Iħaddem Roblox fuq DirectX 12 permezz ta' Windows, mingħajr ma jbiddel lil Roblox. L-FPS jiddependi fuq il-PC tiegħek u jista' jkun inqas milli b'DirectX 11, għalhekk ipprova t-tnejn.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>Il-"Modalità ta' Rendiment" li għażilt taħt FastFlags ma tintużax waqt li DirectX 12 ikun mixgħul.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Dan il-PC ma jistax iħaddem Roblox fuq DirectX 12. Il-karta grafika, id-driver tagħha jew din il-verżjoni ta' Windows ma tappoġġjahx.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox waqaf ħesrem fuq DirectX 12, għalhekk Voidstrap tefa DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Il-PC tiegħek waqaf ħesrem jew tilef l-enerġija waqt li Roblox kien qed jaħdem fuq DirectX 12, għalhekk Voidstrap tefa DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox beda mingħajr DirectX 12, għax il-VR jew setting ieħor fuq dan il-PC jeħtieġ modalità grafika differenti.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ġenerali Avvanzat</value>
   </data>

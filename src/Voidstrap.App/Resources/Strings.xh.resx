@@ -3223,6 +3223,27 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Isantya esipheleleyo ngelixa i-Roblox igxininisekile, ishukunyiswa ngelixa ukhutshwa.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Iqhuba iRoblox kwiDirectX 12 ngeWindows, ngaphandle kokutshintsha iRoblox. IFPS ixhomekeke kwiPC yakho kwaye inokuba ngaphantsi kunakwiDirectX 11, ngoko zama zombini.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"Imo yonikezelo" oyikhethe phantsi kweFastFlags ayisetyenziswa ngelixa iDirectX 12 ivuliwe.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Le PC ayikwazi ukuqhuba iRoblox kwiDirectX 12. Ikhadi lemizobo, umqhubi walo okanye olu guqulelo lweWindows aluyixhasi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>IRoblox iwile kwiDirectX 12, ngoko iVoidstrap iyicimile iDirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>IPC yakho iwile okanye iphelelwe ngumbane ngelixa iRoblox isebenza kwiDirectX 12, ngoko iVoidstrap iyicimile iDirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>IRoblox iqalise ngaphandle kweDirectX 12, kuba iVR okanye olunye useto kule PC lufuna imo yemizobo eyahlukileyo.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Jikelele okuphambili</value>
   </data>

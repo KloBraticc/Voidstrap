@@ -3270,6 +3270,27 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Buong bilis habang naka focus ang Roblox, nililimitahan kapag lumipat ka sa ibang window.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Pinapatakbo ang Roblox sa DirectX 12 sa pamamagitan ng Windows, nang hindi binabago ang Roblox. Nakadepende ang FPS sa PC mo at puwedeng mas mababa kaysa sa DirectX 11, kaya subukan ang pareho.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>Hindi ginagamit ang "Rendering mode" na pinili mo sa FastFlags habang naka-on ang DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Hindi kayang patakbuhin ng PC na ito ang Roblox sa DirectX 12. Hindi ito suportado ng graphics card, ng driver nito, o ng bersyong ito ng Windows.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Nag-crash ang Roblox sa DirectX 12, kaya in-off ng Voidstrap ang DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Nag-crash o nawalan ng kuryente ang PC mo habang tumatakbo ang Roblox sa DirectX 12, kaya in-off ng Voidstrap ang DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Nagsimula ang Roblox nang walang DirectX 12, dahil kailangan ng VR o ng ibang setting sa PC na ito ang ibang graphics mode.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Advanced na pangkalahatan</value>
   </data>

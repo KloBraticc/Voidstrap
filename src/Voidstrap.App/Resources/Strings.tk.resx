@@ -3223,6 +3223,27 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ünsi jemlän wagtynda doly tizlik, çykarylanda gysylýar.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-y üýtgetmän, Windows arkaly DirectX 12-de işledýär. FPS kompýuteriňize bagly we DirectX 11-den pes bolup biler, şonuň üçin ikisini hem synap görüň.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 açyk wagty FastFlags bölüminde saýlanan “Görkeziş tertibi” ulanylmaýar.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Bu kompýuter Roblox-y DirectX 12-de işledip bilmeýär. Grafika kartasy, onuň draýweri ýa-da Windows-yň bu wersiýasy muny goldamaýar.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12-de näsazlyk bilen ýapyldy, şonuň üçin Voidstrap DirectX 12-ni öçürdi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12-de işleýärkä kompýuteriňiz näsazlandy ýa-da togy kesildi, şonuň üçin Voidstrap DirectX 12-ni öçürdi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12-siz başlady, sebäbi VR ýa-da bu kompýuterdäki başga bir sazlama başga grafika tertibini talap edýär.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ösen general</value>
   </data>

@@ -3223,6 +3223,27 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ஃபோகஸ் செய்யப்பட்டிருக்கும் போது முழு வேகம், நீங்கள் வெளியேறும்போது த்ரோட்டில்.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox ஐ மாற்றாமல், Windows வழியாக DirectX 12 இல் இயக்குகிறது. FPS உங்கள் கணினியைப் பொறுத்தது, DirectX 11 ஐ விடக் குறைவாகவும் இருக்கலாம், எனவே இரண்டையும் முயன்று பாருங்கள்.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 இயக்கத்தில் இருக்கும்போது, FastFlags இல் நீங்கள் தேர்ந்தெடுத்த “ரெண்டரிங் பயன்முறை” பயன்படுத்தப்படாது.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>இந்தக் கணினியால் Roblox ஐ DirectX 12 இல் இயக்க முடியாது. கிராபிக்ஸ் அட்டை, அதன் இயக்கி அல்லது இந்த Windows பதிப்பு இதை ஆதரிக்கவில்லை.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 இல் Roblox செயலிழந்தது, எனவே Voidstrap DirectX 12 ஐ முடக்கியது.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 இல் இயங்கிக்கொண்டிருந்தபோது உங்கள் கணினி செயலிழந்தது அல்லது மின்சாரம் துண்டிக்கப்பட்டது, எனவே Voidstrap DirectX 12 ஐ முடக்கியது.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR அல்லது இந்தக் கணினியின் வேறொரு அமைப்புக்கு வேறு கிராபிக்ஸ் பயன்முறை தேவைப்படுவதால், Roblox DirectX 12 இல்லாமல் தொடங்கியது.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>மேம்பட்ட பொது</value>
   </data>

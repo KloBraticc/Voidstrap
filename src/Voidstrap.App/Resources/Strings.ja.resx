@@ -3448,6 +3448,27 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox がフォーカスされている間は全速、別のウィンドウに切り替えると制限します。</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox を変更せずに、Windows 経由で DirectX 12 で動かします。FPS はお使いの PC によって異なり、DirectX 11 より低くなる場合もあるため、両方お試しください。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 がオンの間は、FastFlags で選んだ「レンダリングモード」は使用されません。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>この PC では Roblox を DirectX 12 で動かせません。グラフィックカード、そのドライバー、またはこのバージョンの Windows が対応していません。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox が DirectX 12 でクラッシュしたため、Voidstrap が DirectX 12 をオフにしました。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox が DirectX 12 で動作中に PC がクラッシュしたか電源が切れたため、Voidstrap が DirectX 12 をオフにしました。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR またはこの PC の別の設定が異なるグラフィックモードを必要とするため、Roblox は DirectX 12 なしで起動しました。</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>詳細な一般設定</value>
   </data>

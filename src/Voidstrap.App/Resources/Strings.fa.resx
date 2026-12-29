@@ -3475,6 +3475,27 @@
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>سرعت کامل وقتی Roblox در فوکوس است، محدود وقتی به پنجره دیگری می‌روید.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox را بدون تغییر دادن آن، از طریق Windows روی DirectX 12 اجرا می‌کند. میزان FPS به رایانه شما بستگی دارد و ممکن است از DirectX 11 کمتر باشد، پس هر دو را امتحان کنید.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>تا وقتی DirectX 12 روشن است، «حالت رندر» انتخاب‌شده در FastFlags استفاده نمی‌شود.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>این رایانه نمی‌تواند Roblox را روی DirectX 12 اجرا کند. کارت گرافیک، درایور آن یا این نسخه Windows از آن پشتیبانی نمی‌کند.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox روی DirectX 12 از کار افتاد، برای همین Voidstrap گزینه DirectX 12 را خاموش کرد.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>هنگام اجرای Roblox روی DirectX 12 رایانه شما از کار افتاد یا برق آن قطع شد، برای همین Voidstrap گزینه DirectX 12 را خاموش کرد.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox بدون DirectX 12 شروع به کار کرد، چون VR یا تنظیم دیگری در این رایانه به حالت گرافیکی متفاوتی نیاز دارد.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>عمومی پیشرفته</value>
   </data>

@@ -3223,6 +3223,27 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Isivinini esigcwele ngenkathi i-Roblox igxilile, idonsa kanzima ngenkathi ukhishwa.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Isebenzisa i-Roblox ku-DirectX 12 nge-Windows, ngaphandle kokushintsha i-Roblox. I-FPS incike ku-PC yakho futhi ingaba ngaphansi kune-DirectX 11, ngakho zama kokubili.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"Imodi Yokunikezela" oyikhethe ngaphansi kwe-FastFlags ayisetshenziswa ngenkathi i-DirectX 12 ivuliwe.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Le PC ayikwazi ukusebenzisa i-Roblox ku-DirectX 12. Ikhadi lezithombe, umshayeli walo noma le nguqulo ye-Windows ayikusekeli.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>I-Roblox iphahlazekile ku-DirectX 12, ngakho i-Voidstrap icishe i-DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>I-PC yakho iphahlazekile noma iphelelwe amandla ngenkathi i-Roblox isebenza ku-DirectX 12, ngakho i-Voidstrap icishe i-DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>I-Roblox iqale ngaphandle kwe-DirectX 12, ngoba i-VR noma esinye isilungiselelo kule PC sidinga imodi yezithombe ehlukile.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Okujwayelekile okuthuthukisiwe</value>
   </data>

@@ -584,6 +584,8 @@ public partial class Bootstrapper
         Stopwatch launchTimer = Stopwatch.StartNew();
         App.Logger.WriteLine(LOG_IDENT, "Running bootstrapper");
         _safeMode = _launchMode == LaunchMode.Player && App.State.Prop.SafeLaunchPending;
+        if (_launchMode == LaunchMode.Player && RobloxDirectX12.Enabled)
+            _ = Task.Run(() => RobloxDirectX12.IsSupported(AppData.ExecutablePath));
         if (_safeMode)
         {
             App.Logger.WriteLine(
@@ -735,6 +737,7 @@ public partial class Bootstrapper
         else
         {
             WindowsRegistry.RegisterPlayer();
+            RobloxDirectX12.Prepare(AppData.ExecutablePath, !_safeMode);
         }
         RobloxInstallCompression.CompressBeforeLaunch(AppData);
         await mutex.ReleaseAsync();
@@ -1968,6 +1971,7 @@ public partial class Bootstrapper
                 || shouldHostHotkeys
                 || shouldManageController
                 || shouldHostSpotify
+                || RobloxDirectX12.Enabled
                 || CursorManager.OverrideActive
                 || JoinAlerts.Active
             ) && !(App.LaunchSettings.TestModeFlag?.Active ?? false)

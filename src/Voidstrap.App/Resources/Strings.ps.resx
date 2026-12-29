@@ -3223,6 +3223,27 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>بشپړ سرعت پداسې حال کې چې Roblox متمرکزه وي، په داسې حال کې چې تاسو ټب شوي یاست.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox د Windows له لارې په DirectX 12 چلوي، پرته له دې چې Roblox بدل کړي. FPS ستاسو په کمپیوټر پورې اړه لري او کیدای شي د DirectX 11 په پرتله ټیټ وي، نو دواړه وازمویئ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>کله چې DirectX 12 چالان وي، په FastFlags کې ستاسو غوره شوی «د وړاندې کولو حالت» نه کارول کیږي.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>دا کمپیوټر نشي کولی Roblox په DirectX 12 وچلوي. ګرافیک کارت، د هغه ډرایور یا د Windows دا نسخه یې ملاتړ نه کوي.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox په DirectX 12 کې سقوط وکړ، نو Voidstrap DirectX 12 بند کړ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>ستاسو کمپیوټر سقوط وکړ یا یې بریښنا پرې شوه کله چې Roblox په DirectX 12 چلیده، نو Voidstrap DirectX 12 بند کړ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox پرته له DirectX 12 پیل شو، ځکه چې VR یا په دې کمپیوټر کې بل تنظیم بل ګرافیکي حالت ته اړتیا لري.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>پرمختللی جنرال</value>
   </data>

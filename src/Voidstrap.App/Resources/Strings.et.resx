@@ -3223,6 +3223,27 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Täiskiirusel, kui Roblox on fokusseeritud, gaasiga, kui olete välja lülitatud.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Käitab Robloxi Windowsi kaudu DirectX 12 peal, ilma Robloxi muutmata. FPS sõltub sinu arvutist ja võib olla madalam kui DirectX 11 puhul, seega proovi mõlemat.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>FastFlagsi all valitud „Renderdusrežiim“ ei ole kasutusel, kuni DirectX 12 on sisse lülitatud.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>See arvuti ei saa Robloxi DirectX 12 peal käitada. Graafikakaart, selle draiver või see Windowsi versioon ei toeta seda.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox jooksis DirectX 12 peal kokku, seega lülitas Voidstrap DirectX 12 välja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Arvuti jooksis kokku või jäi vooluta, kui Roblox töötas DirectX 12 peal, seega lülitas Voidstrap DirectX 12 välja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox käivitus ilma DirectX 12-ta, sest VR või mõni muu selle arvuti seade vajab teistsugust graafikarežiimi.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Edasijõudnud kindral</value>
   </data>

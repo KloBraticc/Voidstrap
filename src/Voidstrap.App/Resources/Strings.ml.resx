@@ -3223,6 +3223,27 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ഫോക്കസ് ചെയ്തിരിക്കുമ്പോൾ പൂർണ്ണ വേഗത, നിങ്ങളെ ടാബ് ചെയ്യുമ്പോൾ ത്രോട്ടിൽ ചെയ്യുന്നു.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox മാറ്റാതെ തന്നെ Windows വഴി അതിനെ DirectX 12 ൽ പ്രവർത്തിപ്പിക്കുന്നു. FPS നിങ്ങളുടെ പിസിയെ ആശ്രയിച്ചിരിക്കും, DirectX 11 നെക്കാൾ കുറവാകാനും ഇടയുണ്ട്, അതിനാൽ രണ്ടും പരീക്ഷിക്കുക.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 ഓണായിരിക്കുമ്പോൾ FastFlags ൽ നിങ്ങൾ തിരഞ്ഞെടുത്ത “റെൻഡറിംഗ് മോഡ്” ഉപയോഗിക്കില്ല.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ഈ പിസിക്ക് Roblox DirectX 12 ൽ പ്രവർത്തിപ്പിക്കാൻ കഴിയില്ല. ഗ്രാഫിക്സ് കാർഡോ അതിന്റെ ഡ്രൈവറോ ഈ Windows പതിപ്പോ ഇതിനെ പിന്തുണയ്ക്കുന്നില്ല.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 ൽ Roblox ക്രാഷായി, അതിനാൽ Voidstrap DirectX 12 ഓഫാക്കി.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>DirectX 12 ൽ Roblox പ്രവർത്തിക്കുമ്പോൾ നിങ്ങളുടെ പിസി ക്രാഷാകുകയോ വൈദ്യുതി നിലയ്ക്കുകയോ ചെയ്തു, അതിനാൽ Voidstrap DirectX 12 ഓഫാക്കി.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR നോ ഈ പിസിയിലെ മറ്റൊരു ക്രമീകരണത്തിനോ വ്യത്യസ്തമായ ഗ്രാഫിക്സ് മോഡ് ആവശ്യമുള്ളതിനാൽ Roblox DirectX 12 ഇല്ലാതെ ആരംഭിച്ചു.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>അഡ്വാൻസ്ഡ് ജനറൽ</value>
   </data>

@@ -3223,6 +3223,27 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Ամբողջ արագությունը, երբ Roblox-ը կենտրոնացած է, շնչափող, երբ դուք ներդիրից դուրս եք:</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Աշխատեցնում է Roblox-ը DirectX 12-ով Windows-ի միջոցով՝ առանց Roblox-ը փոխելու։ FPS-ը կախված է Ձեր համակարգչից և կարող է ավելի ցածր լինել, քան DirectX 11-ով, ուստի փորձեք երկուսն էլ։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>FastFlags-ում Ձեր ընտրած «Ներկայացման ռեժիմ»-ը չի օգտագործվում, քանի դեռ DirectX 12-ը միացված է։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Այս համակարգիչը չի կարող աշխատեցնել Roblox-ը DirectX 12-ով։ Գրաֆիկական քարտը, դրա դրայվերը կամ Windows-ի այս տարբերակը չի աջակցում դրան։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox-ը խափանվեց DirectX 12-ով աշխատելիս, ուստի Voidstrap-ն անջատեց DirectX 12-ը։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ձեր համակարգիչը խափանվեց կամ հոսանքազրկվեց, երբ Roblox-ն աշխատում էր DirectX 12-ով, ուստի Voidstrap-ն անջատեց DirectX 12-ը։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox-ը գործարկվեց առանց DirectX 12-ի, քանի որ VR-ը կամ այս համակարգչի մեկ այլ կարգավորում պահանջում է այլ գրաֆիկական ռեժիմ։</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ընդլայնված գեներալ</value>
   </data>

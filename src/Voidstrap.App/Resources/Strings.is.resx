@@ -3223,6 +3223,27 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Fullur hraði á meðan Roblox er með fókus, inngjöf á meðan þú ert með flipann út.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Keyrir Roblox á DirectX 12 í gegnum Windows án þess að breyta Roblox. FPS fer eftir tölvunni þinni og getur verið lægra en með DirectX 11, svo prófaðu bæði.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>„Rendinghamur“ sem þú valdir undir FastFlags er ekki notaður á meðan kveikt er á DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Þessi tölva getur ekki keyrt Roblox á DirectX 12. Skjákortið, rekillinn fyrir það eða þessi útgáfa af Windows styður það ekki.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox hrundi á DirectX 12, svo Voidstrap slökkti á DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Tölvan þín hrundi eða missti rafmagn á meðan Roblox keyrði á DirectX 12, svo Voidstrap slökkti á DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ræstist án DirectX 12 af því að VR eða önnur stilling á þessari tölvu þarf annan grafíkham.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Háþróaður hershöfðingi</value>
   </data>

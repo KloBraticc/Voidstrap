@@ -3223,6 +3223,27 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Polna hitrost, medtem ko je Roblox osredotočen, zmanjšana, medtem ko ste izven zavihka.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Zažene Roblox na DirectX 12 prek sistema Windows, ne da bi spremenil Roblox. FPS je odvisen od tvojega računalnika in je lahko nižji kot z DirectX 11, zato preizkusi oboje.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>»Način upodabljanja«, izbran v FastFlags, se ne uporablja, dokler je DirectX 12 vklopljen.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ta računalnik ne more zagnati Robloxa na DirectX 12. Grafična kartica, njen gonilnik ali ta različica sistema Windows tega ne podpira.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox se je na DirectX 12 sesul, zato je Voidstrap izklopil DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Tvoj računalnik se je sesul ali ostal brez napajanja, medtem ko je Roblox deloval na DirectX 12, zato je Voidstrap izklopil DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox se je zagnal brez DirectX 12, ker VR ali druga nastavitev na tem računalniku potrebuje drugačen grafični način.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Napredno splošno</value>
   </data>

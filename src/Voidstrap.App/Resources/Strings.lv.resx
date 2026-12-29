@@ -3223,6 +3223,27 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Pilns ātrums, kamēr Roblox ir fokusēts, droseles, kamēr esat izvilkts.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Palaiž Roblox ar DirectX 12, izmantojot Windows, un nemaina pašu Roblox. FPS ir atkarīgs no jūsu datora un var būt zemāks nekā ar DirectX 11, tāpēc izmēģiniet abus.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>Kamēr DirectX 12 ir ieslēgts, sadaļā FastFlags izvēlētais “Renderēšanas režīms” netiek izmantots.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Šis dators nevar palaist Roblox ar DirectX 12. Grafikas karte, tās draiveris vai šī Windows versija to neatbalsta.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox avarēja ar DirectX 12, tāpēc Voidstrap izslēdza DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Jūsu dators avarēja vai zaudēja strāvu, kamēr Roblox darbojās ar DirectX 12, tāpēc Voidstrap izslēdza DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox tika palaists bez DirectX 12, jo VR vai citam šī datora iestatījumam ir vajadzīgs cits grafikas režīms.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Papildu vispārīgi</value>
   </data>

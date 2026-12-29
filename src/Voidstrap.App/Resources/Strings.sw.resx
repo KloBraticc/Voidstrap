@@ -3223,6 +3223,27 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Kasi kamili huku Roblox ikiwa imelenga, inasongwa huku ukitolewa.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Huendesha Roblox kwenye DirectX 12 kupitia Windows, bila kubadilisha Roblox. FPS inategemea kompyuta yako na inaweza kuwa chini kuliko kwa DirectX 11, kwa hivyo jaribu zote mbili.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>"Hali ya Utoaji" uliyochagua kwenye FastFlags haitumiki wakati DirectX 12 imewashwa.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Kompyuta hii haiwezi kuendesha Roblox kwenye DirectX 12. Haitumiki na kadi ya michoro, kiendeshi chake au toleo hili la Windows.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ilianguka kwenye DirectX 12, kwa hivyo Voidstrap imezima DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kompyuta yako ilianguka au kukosa umeme wakati Roblox ikiendeshwa kwenye DirectX 12, kwa hivyo Voidstrap imezima DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ilianza bila DirectX 12, kwa sababu VR au mpangilio mwingine kwenye kompyuta hii unahitaji hali tofauti ya michoro.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Jumla ya kina</value>
   </data>

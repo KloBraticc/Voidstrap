@@ -3223,6 +3223,27 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Voll Geschwindegkeet wärend Roblox fokusséiert ass, gedrosselt wärend Dir erausgeet.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Léisst Roblox iwwer Windows op DirectX 12 lafen, ouni Roblox z'änneren. D'FPS hänken vun Ärem PC of a kënne méi niddreg si wéi mat DirectX 11, probéiert also béid.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>De "Rendering Modus", deen Dir ënner FastFlags gewielt hutt, gëtt net benotzt, soulaang DirectX 12 un ass.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Dëse PC kann Roblox net op DirectX 12 lafe loossen. D'Grafikkaart, hire Treiber oder dës Windows-Versioun ënnerstëtzt et net.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ass op DirectX 12 ofgestierzt, dofir huet Voidstrap DirectX 12 ausgeschalt.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Äre PC ass ofgestierzt oder hat kee Stroum méi, wärend Roblox op DirectX 12 gelaf ass, dofir huet Voidstrap DirectX 12 ausgeschalt.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ass ouni DirectX 12 gestart, well VR oder eng aner Astellung op dësem PC en anere Grafikmodus brauch.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Erweidert Allgemeng</value>
   </data>

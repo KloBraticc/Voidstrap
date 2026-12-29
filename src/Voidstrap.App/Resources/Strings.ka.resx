@@ -3223,6 +3223,27 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>სრული სიჩქარე, როცა Roblox არის ფოკუსირებული, დათრგუნულია, როცა ჩანართი ხართ.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>უშვებს Roblox-ს DirectX 12-ზე Windows-ის მეშვეობით, Roblox-ის შეცვლის გარეშე. FPS დამოკიდებულია თქვენს კომპიუტერზე და შეიძლება DirectX 11-ზე დაბალი იყოს, ამიტომ სცადეთ ორივე.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>FastFlags-ში არჩეული „რენდერის რეჟიმი“ არ გამოიყენება, სანამ DirectX 12 ჩართულია.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ამ კომპიუტერს არ შეუძლია Roblox-ის გაშვება DirectX 12-ზე. გრაფიკული ბარათი, მისი დრაივერი ან Windows-ის ეს ვერსია მას მხარს არ უჭერს.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ავარიულად დაიხურა DirectX 12-ზე, ამიტომ Voidstrap-მა გამორთო DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>თქვენი კომპიუტერი ავარიულად გაითიშა ან დენი გაუწყდა, სანამ Roblox DirectX 12-ზე მუშაობდა, ამიტომ Voidstrap-მა გამორთო DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox გაეშვა DirectX 12-ის გარეშე, რადგან VR-ს ან ამ კომპიუტერის სხვა პარამეტრს განსხვავებული გრაფიკული რეჟიმი სჭირდება.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>მოწინავე გენერალი</value>
   </data>

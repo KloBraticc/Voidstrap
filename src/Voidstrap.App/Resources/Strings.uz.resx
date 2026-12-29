@@ -3223,6 +3223,27 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox diqqat markazida bo'lganda to'liq tezlik, yorliqdan tashqarida bo'shatilish.</value>
   </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-ni o'zgartirmasdan, uni Windows orqali DirectX 12 da ishga tushiradi. FPS kompyuteringizga bog'liq va DirectX 11 dagidan past bo'lishi mumkin, shuning uchun ikkalasini ham sinab ko'ring.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
+    <value>DirectX 12 yoqilganda FastFlags bo'limida siz tanlagan “Renderlash rejimi” ishlatilmaydi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Bu kompyuter Roblox-ni DirectX 12 da ishga tushira olmaydi. Grafik karta, uning drayveri yoki Windows-ning bu versiyasi buni qo'llab-quvvatlamaydi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12 da ishdan chiqdi, shuning uchun Voidstrap DirectX 12 ni o'chirdi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 da ishlayotganda kompyuteringiz ishdan chiqdi yoki quvvatsiz qoldi, shuning uchun Voidstrap DirectX 12 ni o'chirdi.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12 siz ishga tushdi, chunki VR yoki bu kompyuterdagi boshqa sozlama boshqa grafik rejimni talab qiladi.</value>
+  </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ilg'or general</value>
   </data>
