@@ -91,6 +91,7 @@ jobs:
             src/Voidstrap.App/obj/voidrpc/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidlog/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidstate/x86_64-pc-windows-msvc/release
+            src/Voidstrap.App/obj/voidmouse/x86_64-pc-windows-msvc/release
           key: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml') }}-${{ hashFiles('native/**/*.rs', 'native/**/*.hlsl', 'native/**/*.cpp', 'native/**/*.h') }}
           restore-keys: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml') }}-
       - name: Test native archive extraction
