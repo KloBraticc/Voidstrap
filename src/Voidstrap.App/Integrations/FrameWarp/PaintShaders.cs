@@ -120,8 +120,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 float seen = visible(matteNow, p) * saturate(min(inner.x, inner.y) * 0.25);
                 if (!isfinite(seen)) seen = 0;
                 float3 c = sharp(now, placeNow, p);
-                float3 fallback = picture(now, placeNow, q);
-                if (!all(isfinite(c))) c = fallback;
+                if (!all(isfinite(c))) c = picture(now, placeNow, q);
                 float2 before = 0;
                 float hidden = 1 - seen;
                 if (both)
