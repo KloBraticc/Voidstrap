@@ -24,6 +24,8 @@ public partial class Watcher : IDisposable
 {
     private const int SettingsPollMilliseconds = 2000;
 
+    private const string SessionMarkerPrefix = "Voidstrap-WatcherSession-";
+
     private readonly InterProcessLock _lock = new InterProcessLock(
         "Watcher",
         App.LaunchSettings.MatchmakerRejoinFlag.Active ? TimeSpan.FromSeconds(90) : TimeSpan.FromSeconds(5)
@@ -1034,12 +1036,32 @@ public partial class Watcher : IDisposable
         }
     }
 
+    internal static bool IsHostingSession(int processId)
+    {
+        try
+        {
+            if (!Mutex.TryOpenExisting(SessionMarkerPrefix + processId, out Mutex? marker))
+                return false;
+            marker.Dispose();
+            return true;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return true;
+        }
+        catch (IOException)
+        {
+            return false;
+        }
+    }
+
     public async Task Run()
     {
         if (_disposed || !_lock.IsAcquired || _watcherData == null)
         {
             return;
         }
+        using Mutex? sessionMarker = Voidstrap.Utility.Platform.IsWindows ? new Mutex(false, SessionMarkerPrefix + Environment.ProcessId) : null;
         Voidstrap.Integrations.Overlays.OverlayHub.MarkHostProcess();
         ActivityWatcher?.Start();
         Voidstrap.Integrations.Overlays.OverlayHub.Refresh();
