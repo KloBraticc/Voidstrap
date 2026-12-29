@@ -314,7 +314,9 @@ namespace Voidstrap.Integrations.Overlays
                 RetireOutput(_steered);
                 _steered = null;
             }
-            double placeMs = _steered?.Place.TimeMs ?? (_feed.ShownMs > 0 ? _feed.ShownMs : _feed.Newest?.CapturedMs ?? shownMs);
+            double placeMs = visibleWarp
+                ? _warpOutput!.SourceMs
+                : _steered?.Place.TimeMs ?? (_feed.ShownMs > 0 ? _feed.ShownMs : _feed.Newest?.CapturedMs ?? shownMs);
             FramePlace place = FramePlace.At(placeMs);
             _ageMs += ((shownMs - place.TimeMs) - _ageMs) * LagPace;
             if (visibleWarp)
@@ -381,6 +383,7 @@ namespace Voidstrap.Integrations.Overlays
             if (!_warp!.TryPaint(FramePlace.At(frame.CapturedMs), now, _warpMargin, output.World.Target, output.Front.Target))
                 return;
             output.PaintedAtMs = now;
+            output.SourceMs = frame.CapturedMs;
             output.TargetMs = targetMs;
             output.Submit();
         }

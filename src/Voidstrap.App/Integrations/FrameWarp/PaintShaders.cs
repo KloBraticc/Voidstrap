@@ -115,9 +115,13 @@ namespace Voidstrap.Integrations.FrameWarp
                     p = q + give * (middle + focal * (mu * a.xy - b.xy) - q);
                 }
 
+                if (!all(isfinite(p))) p = q;
                 float2 inner = min(p, size.xy - p);
                 float seen = visible(matteNow, p) * saturate(min(inner.x, inner.y) * 0.25);
+                if (!isfinite(seen)) seen = 0;
                 float3 c = sharp(now, placeNow, p);
+                float3 fallback = picture(now, placeNow, q);
+                if (!all(isfinite(c))) c = fallback;
                 float2 before = 0;
                 float hidden = 1 - seen;
                 if (both)
@@ -125,27 +129,33 @@ namespace Voidstrap.Integrations.FrameWarp
                     float3 r = rotated(float3((p - middle) / focal, 1), turnThen.xyz) + near * stepThen.xyz;
                     before = middle + focal * (1 + turnThen.w) * r.xy / max(r.z, 0.05);
                     float saw = all(before > 0) && all(before < size.xy) ? visible(matteThen, before) : 0;
+                    if (!isfinite(saw)) saw = 0;
                     if (saw > 0)
                     {
                         float3 old = picture(then, placeThen, before), off = abs(old - c);
-                        float alike = 1 - saturate(max(off.x, max(off.y, off.z)) * 12 - 0.4);
-                        float mine = seen * lerp(share >= 0.5 ? 1 : 0.0001, max(share, 0.0001), alike), other = saw * lerp(share >= 0.5 ? 0.0001 : 1, max(1 - share, 0.0001), alike);
-                        c = lerp(c, old, other / max(mine + other, 1e-6));
-                        hidden *= 1 - saw;
+                        if (all(isfinite(old)))
+                        {
+                            float alike = 1 - saturate(max(off.x, max(off.y, off.z)) * 12 - 0.4);
+                            float mine = seen * lerp(share >= 0.5 ? 1 : 0.0001, max(share, 0.0001), alike), other = saw * lerp(share >= 0.5 ? 0.0001 : 1, max(1 - share, 0.0001), alike);
+                            c = lerp(c, old, other / max(mine + other, 1e-6));
+                            hidden *= 1 - saw;
+                        }
                     }
                 }
                 if (hidden > 0)
                 {
                     float2 uv = p * beyond.xy + beyond.zw;
                     float4 behind = plate.SampleLevel(lin, uv, 0), filled = fill.SampleLevel(lin, uv, 0);
-                    float known = smoothstep(0.1, 0.2, behind.a), filledKnown = smoothstep(0.05, 0.2, filled.a);
-                    float3 background = lerp(c, filled.rgb, filledKnown);
-                    background = lerp(background, behind.rgb / max(behind.a, 0.01), known);
+                    float known = isfinite(behind.a) && all(isfinite(behind.rgb)) ? smoothstep(0.1, 0.2, behind.a) : 0;
+                    float filledKnown = isfinite(filled.a) && all(isfinite(filled.rgb)) ? smoothstep(0.05, 0.2, filled.a) : 0;
+                    float3 background = c;
+                    if (filledKnown > 0) background = lerp(background, filled.rgb, filledKnown);
+                    if (known > 0) background = lerp(background, behind.rgb / max(behind.a, 0.01), known);
                     c = lerp(c, background, hidden);
                 }
 
                 Layers o;
-                o.world = float4(c, 1);
+                o.world = all(isfinite(c)) ? float4(c, 1) : float4(0, 0, 0, 0);
                 bool newer = !both || share >= 0.5;
                 float2 at = clamp(pos.xy, 0.5, size.xy - 0.5);
                 float front = newer ? matteNow.SampleLevel(lin, at * size.zw, 0) : matteThen.SampleLevel(lin, at * size.zw, 0);

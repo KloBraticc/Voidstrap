@@ -11,7 +11,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public WarpOutput(IDXGIFactory2 factory, ID3D11Device device, int width, int height, int margin)
         {
-            World = new OutputImage(factory, device, width + margin * 2, height + margin * 2, 2);
+            World = new OutputImage(factory, device, width + margin * 2, height + margin * 2, 2, AlphaMode.Premultiplied);
             Front = new OutputImage(factory, device, width, height, 2, AlphaMode.Premultiplied);
             _mark = new GpuMark(device);
         }
@@ -23,6 +23,8 @@ namespace Voidstrap.Integrations.FrameWarp
         public double TargetMs { get; set; }
 
         public double PaintedAtMs { get; set; }
+
+        public double SourceMs { get; set; }
 
         public double FreeMs { get; set; }
 
