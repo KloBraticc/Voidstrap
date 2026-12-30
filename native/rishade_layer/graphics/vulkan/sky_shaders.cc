@@ -3859,7 +3859,7 @@ RISHADE_SYSV VkResult rishade_vk_intercept_vkCreateShaderModule(VkDevice device,
   const std::string* name = nullptr;
   if (const auto named = state.names.find(key); named != state.names.end()) {
     name = &named->second;
-  } else if (const auto meant = state.meanings.find(meaning); meant != state.meanings.end()) {
+  } else if (const auto meant = state.meanings.find(meaning); meaning != 0 && meant != state.meanings.end()) {
     name = &meant->second;
   }
   if (name != nullptr) {
