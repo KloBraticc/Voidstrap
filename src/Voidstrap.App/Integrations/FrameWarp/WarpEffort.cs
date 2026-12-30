@@ -8,10 +8,10 @@ namespace Voidstrap.Integrations.FrameWarp
         public static readonly WarpEffort[] Steps =
         [
             new(129600, 518400, 12),
-            new(129600, 518400, 20),
-            new(129600, 230400, 20),
-            new(57600, 230400, 20),
-            new(57600, 129600, 20),
+            new(129600, 518400, 17),
+            new(129600, 230400, 17),
+            new(57600, 230400, 17),
+            new(57600, 129600, 17),
             new(32400, 129600, 24),
             new(32400, 57600, 33),
         ];

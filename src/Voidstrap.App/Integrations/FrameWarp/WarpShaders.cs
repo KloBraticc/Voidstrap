@@ -1109,7 +1109,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     float steep = length(slope), crossed = lerp(moved, abs(dot(q - p, slope)) / max(steep, 1e-4), smoothstep(0.02, 0.06, steep));
                     float inside = within(q) ? 1 : 0, bare = saturate(free / sum * 2 - 0.5) * (1 - votesThen.SampleLevel(lin, q * full.zw, 0).z);
                     float odd = min(lerp(MOST, world, bare), strange), known = max(bare, trust), move = turned * inside;
-                    float2 zone = zoneBefore.SampleLevel(lin, cellUvFull(p), 0).zw;
+                    float2 zone = min(zoneBefore.SampleLevel(lin, cellUvFull(p), 0).zw, 1);
                     float3 like = paletteThen[shelved(toned(c))].xyz;
                     float home = homely(p), proven = max(bare * (1 - home * zone.x), trust), others = 1 - home * zone.y * like.y * smoothstep(0.6, 0.9, like.x);
                     float usual = max(known, lerp(GUESS, 1, smoothstep(0.1, 0.4, habit.SampleLevel(lin, cellUvFull(p), 0))));
@@ -1238,6 +1238,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 Texture2D<float4> zoneOld : register(t1);
 
                 #define GROWN 0.8
+                #define ENCLOSED 9
                 #define ATTACHED 2
 
                 float solid(int2 at)
@@ -1249,6 +1250,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 [numthreads(8, 8, 1)]
                 void CSGrow(uint3 id : SV_DispatchThreadID)
                 {
+                    static const int2 ways[8] = { int2(1, 0), int2(1, 1), int2(0, 1), int2(-1, 1), int2(-1, 0), int2(-1, -1), int2(0, -1), int2(1, -1) };
                     int2 at = int2(id.xy);
                     float own = solid(at), beside = own, attached = own, root = rooted((id.xy + 0.5) * grid.zw * full.xy);
                     [loop] for (int y = -ATTACHED; y <= ATTACHED; y++)
@@ -1261,10 +1263,23 @@ namespace Voidstrap.Integrations.FrameWarp
                             if (max(abs(x), abs(y)) < 2) beside = max(beside, other * GROWN);
                         }
                     root = saturate(root);
+                    float walls = 0;
+                    [loop] for (int k = 0; k < 8; k++)
+                    {
+                        float wall = 0;
+                        [loop] for (int far = 1; far <= ENCLOSED; far++)
+                        {
+                            int2 n = at + ways[k] * far;
+                            if (any(n < 0) || any(n >= int2(grid.xy))) break;
+                            wall = max(wall, solid(n));
+                        }
+                        walls += wall;
+                    }
+                    float deep = smoothstep(6.5, 7.5, walls) * root;
                     own *= root;
                     beside *= root;
                     attached *= root;
-                    zoneOut[id.xy] = float4(beside, own, zoneFirst[id.xy].z, attached);
+                    zoneOut[id.xy] = float4(beside, own, max(zoneFirst[id.xy].z, deep) + deep, attached);
                 }
 
                 Texture2D<float4> zoneLast : register(t3);
@@ -1353,7 +1368,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     float4 zone = zoneThen.SampleLevel(lin, cellUvFull(p), 0);
                     float body = settled(zone);
                     float bias = BIAS * body * (1 - like.z);
-                    votes += homely(p) * max(PULL * float2(like.y * saturate(like.x * 2 - 1) * zone.w * (1 - own.w), like.z * zone.z), float2(bias, 0));
+                    votes += homely(p) * max(PULL * float2(like.y * saturate(like.x * 2 - 1) * zone.w * (1 - own.w), like.z * min(zone.z, 1)), float2(bias, 0));
                     float2 proof = steady(own.xy);
                     float belief = proof.x * (1 - own.w) - proof.y;
                     beliefOut[id.xy] = max(lerp(leaning(votes), belief, 0.75 * abs(belief)), panelsFound[id.xy].x);
@@ -1379,7 +1394,7 @@ namespace Voidstrap.Integrations.FrameWarp
                         sum += w * smoothstep(proof, proof + 0.2, beliefIn[n]);
                         all_ += w;
                     }
-                    float front = sum / all_, near = homely(p), solid_ = zoneThen.SampleLevel(lin, cellUvFull(p), 0).y, own = steady(judgedOwn[at].xy).x, about = 0;
+                    float front = sum / all_, near = homely(p), filled = zoneThen.SampleLevel(lin, cellUvFull(p), 0).z - 1, solid_ = zoneThen.SampleLevel(lin, cellUvFull(p), 0).y, own = steady(judgedOwn[at].xy).x, about = 0;
                     [branch] if (near > 0)
                     {
                         [unroll] for (int i = 0; i < 8; i++)
@@ -1388,7 +1403,7 @@ namespace Voidstrap.Integrations.FrameWarp
                             about += step(proof + 0.1, beliefIn[clamp(at + far[i], 0, most)]) / 8;
                         }
                         front = lerp(front, front * lerp(smoothstep(0.1, 0.35, about), 1, own), near);
-                        front = max(front, near * solid_ * smoothstep(0.5, 0.75, about));
+                        front = max(front, near * max(solid_ * smoothstep(0.5, 0.75, about), smoothstep(0.4, 0.9, filled) * smoothstep(0.35, 0.6, palette[shelved(toned(c))].x)));
                     }
                     matteOut[at] = float2(front, front * (1 - near * palette[shelved(toned(c))].z * (1 - max(own, solid_))));
                 }
@@ -1438,7 +1453,7 @@ namespace Voidstrap.Integrations.FrameWarp
                         return;
                     }
                     float cover = covered(matteNow, p, 1.5);
-                    float beside = homely(p) * zoneNow.SampleLevel(lin, cellUvFull(p), 0).z;
+                    float beside = homely(p) * min(zoneNow.SampleLevel(lin, cellUvFull(p), 0).z, 1);
                     if (beside * old.a > 0.01) old *= 1 - CLEANED * beside * copied(old.rgb / old.a).x;
                     float sure = min(max(old.a, TRUST) + max((1 - beside) * TRUST, saturate(-beliefNow[at] * 3)), 1);
                     float adopt = (1 - smoothstep(0.05, 0.3, cover)) * (1 - votesNow[at].z * smoothstep(0.05, 0.3, covered(matteNow, p, BESIDE))) * (1 - panelsNow[at].y) * smoothstep(0.05, 0.3, now[at].a);

@@ -11,8 +11,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private const int FramesPerSearch = 3;
         private const double LeastShift = 0.05;
         private const float WidestShift = 0.7f;
-        private const double MostUnseen = 0.18;
-        private const double Untouched = 0.5;
+        private const double MostUnseen = 0.4;
+        private const double Untouched = 0.7;
         private const float WidestRoll = 0.5f;
         private const double PaceMs = 8;
         private const float UsualNear = 0.7f;
@@ -163,11 +163,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 then = default;
             double span = now.View.FrameMs - now.View.OldMs;
             float share = then.View == null || span <= 0 ? 1 : (float)Math.Clamp((shown.TimeMs - now.View.OldMs) / span, 0, 1);
-            LookAngles aim = Aim(now.View, share, nowMs, leadMs);
+            LookAngles aim = Aim(now.View.FrameMs, nowMs, leadMs);
             if (last != null && Knows(last) && last.FrameMs == now.View.FrameMs && last.Share == share && _tracker.Turn(aim - last.Aim).Length() * Focal < Math.Min(margin * LongestRest, RestParallax / Math.Max(_orbit.Centre.Length(), LeastShift)))
                 return false;
-            _painter.Paint(now, then, share, Bounded(_tracker.Turn(aim)), Vector3.Zero, _orbit.Centre, (float)now.View.Focal, _width, _height, margin, _warper.Cells, output.World.Target, output.Front.Target);
-            (output.OldMs, output.FrameMs, output.Share, output.Aim, output.Epoch, output.Focal) = (now.View.OldMs, now.View.FrameMs, share, aim, _epoch, now.View.Focal);
+            _painter.Paint(now, then, share, Bounded(_tracker.Turn(aim)), Vector3.Zero, _orbit.Centre, (float)now.View.Focal, _width, _height, margin, _warper.Cells, _warper.FlowPixels, output.World.Target, output.Front.Target);
+            (output.FrameMs, output.Share, output.Aim, output.Epoch, output.Focal) = (now.View.FrameMs, share, aim, _epoch, now.View.Focal);
             return true;
         }
 
@@ -180,9 +180,9 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             if (!Ready || !Knows(output))
                 return Matrix4x4.Identity;
-            var frame = FramePlace.At(output.FrameMs);
-            Vector3 shift = Bounded(_tracker.Turn(Led(output.OldMs, output.FrameMs, output.Share, nowMs) - output.Aim));
-            _tracker.Note(frame, nowMs);
+            LookAngles lead = Led(output.FrameMs, nowMs);
+            Vector3 shift = Bounded(_tracker.Turn(lead - output.Aim));
+            _tracker.Note(FramePlace.At(output.FrameMs), nowMs, lead);
             float angle = shift.Length(), focal = (float)output.Focal, x = _width * 0.5f, y = _height * 0.5f;
             Quaternion turn = angle > 0 ? Quaternion.CreateFromAxisAngle(-shift / angle, angle) : Quaternion.Identity;
             Matrix4x4 rotation = Matrix4x4.CreateFromQuaternion(turn);
@@ -213,21 +213,21 @@ namespace Voidstrap.Integrations.FrameWarp
 
         private int Before(int steps) => (_newest - steps + Kept) % Kept;
 
-        private LookAngles Aim(WarpView view, double share, double nowMs, double leadMs)
+        private LookAngles Aim(double frameMs, double nowMs, double leadMs)
         {
             if (!Ready)
                 return default;
-            LookAngles place = Led(view.OldMs, view.FrameMs, share, nowMs), aim = place + (place - Led(view.OldMs, view.FrameMs, share, nowMs - PaceMs)) * (leadMs / PaceMs);
+            LookAngles place = Led(frameMs, nowMs), aim = place + (place - Led(frameMs, nowMs - PaceMs)) * (leadMs / PaceMs);
             return aim * Math.Min(1, WidestShift / Math.Max(_tracker.Turn(aim).Length(), WidestShift));
         }
 
-        private LookAngles Led(double oldMs, double frameMs, double share, double nowMs)
+        private LookAngles Led(double frameMs, double nowMs)
         {
-            LookAngles whole = _tracker.Ahead(FramePlace.At(frameMs), nowMs), lead = share < 1 ? _tracker.Ahead(new FramePlace(oldMs, frameMs, share), nowMs) : whole;
+            LookAngles lead = _tracker.Ahead(FramePlace.At(frameMs), nowMs);
             Vector3 turn = _tracker.Turn(lead) / new Vector3(Reach(_height), Reach(_width), WidestRoll);
             double size = turn.Length(), over = size - Untouched;
             double kept = over > 0 && double.IsFinite(size) ? (Untouched + (1 - Untouched) * Math.Tanh(over / (1 - Untouched))) / size : 1;
-            return whole - lead * (1 - kept);
+            return lead * kept;
         }
 
         private float Reach(double length)

@@ -222,10 +222,10 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public Vector3 Between(double fromMs, double toMs) => Turn(Place(toMs) - Place(fromMs));
 
-        public void Note(in FramePlace frame, double nowMs)
+        public void Note(in FramePlace frame, double nowMs, LookAngles lead)
         {
-            LookAngles place = At(nowMs);
-            Accuracy.Aimed(nowMs, place, (place - Place(frame)).Length);
+            LookAngles place = Place(frame) + lead;
+            Accuracy.Aimed(nowMs, place, (At(nowMs) - Place(frame)).Length);
         }
 
         private LookAngles At(double nowMs)

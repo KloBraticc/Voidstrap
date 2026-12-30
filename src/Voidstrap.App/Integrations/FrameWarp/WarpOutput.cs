@@ -19,8 +19,6 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public OutputImage Front { get; }
 
-        public double OldMs { get; set; }
-
         public double FrameMs { get; set; }
 
         public float Share { get; set; }
@@ -32,6 +30,8 @@ namespace Voidstrap.Integrations.FrameWarp
         public int Epoch { get; set; }
 
         public double PaintedAtMs { get; set; }
+
+        public double SlotMs { get; set; }
 
         public double SourceMs { get; set; }
 

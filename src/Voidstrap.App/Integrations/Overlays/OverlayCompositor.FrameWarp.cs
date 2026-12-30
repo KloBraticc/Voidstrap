@@ -8,7 +8,9 @@ namespace Voidstrap.Integrations.Overlays
 {
     internal sealed partial class OverlayCompositor
     {
-        private const int WarpOutputCount = 3;
+        private const int WarpOutputCount = 5;
+        private const int MostPaints = 3;
+        private const int MostWaitingTimes = 8;
         private const double RadiansPerCount = Math.PI / 360;
         private const double WarpLingerMs = 5000;
         private const double SteerLeadMs = 1.3;
@@ -20,14 +22,15 @@ namespace Voidstrap.Integrations.Overlays
         private const double TookPace = 0.2;
         private const double OwnMovementMs = 1000;
         private const double LongestLeadMs = 15;
-        private const double LongestBehindMs = 100;
-        private const double MostFramesBehind = 3.5;
+        private const double LongestBehindMs = 150;
+        private const double MostFramesBehind = 5;
         private const double LongestStillMs = 300;
         private const double WarpHoldMs = 1000;
         private const double HeldLogMs = 10000;
 
         private readonly WaitHandle[] _drawingSignals = new WaitHandle[4];
         private readonly List<WarpOutput> _warpOutputs = [];
+        private readonly Queue<double> _waitingTimes = new();
         private WarpEngine? _warp;
         private WarpScreen? _warpScreen;
         private WarpFeed? _feed;
@@ -161,6 +164,7 @@ namespace Voidstrap.Integrations.Overlays
             if (_warp == null)
                 return;
             HideWarp();
+            _waitingTimes.Clear();
             _feed!.Reset();
             _warp.Restart();
             _look!.Listening = false;
@@ -266,8 +270,9 @@ namespace Voidstrap.Integrations.Overlays
             if (!_warp!.TryFinish(now))
                 return;
             _tookMs += (now - _pushedMs - _tookMs) * TookPace;
+            AddTimes(_warp.AnalysedMs);
             if (_warpOutput != null && _timeline.Generating && !double.IsNaN(_pairStartMs))
-                _timeline.PairReady(_pairStartMs);
+                _timeline.PairReady(_pairStartMs - _paintMs - _timeline.RefreshMs * 1.5);
             _looks++;
             _lagMs += (_warp.Tracker.LagMs - _lagMs) * (_warpReady ? LagPace : 1);
             if (_warp.Ready == _warpReady)
@@ -294,7 +299,11 @@ namespace Voidstrap.Integrations.Overlays
                 if (!_timeline.Generating)
                     ObserveFrame(frame.CapturedMs);
                 else if (_timesOnly)
-                    _timeline.AddFrame(frame.CapturedMs, QpcMs);
+                {
+                    _waitingTimes.Enqueue(frame.CapturedMs);
+                    if (_waitingTimes.Count > MostWaitingTimes)
+                        AddTimes(_waitingTimes.Peek());
+                }
                 else if (!AddHistory(frame))
                 {
                     frame.Dispose();
@@ -332,9 +341,11 @@ namespace Voidstrap.Integrations.Overlays
             foreach (WarpOutput output in _warpOutputs)
             {
                 output.Fresh &= steering && _warp!.Knows(output);
-                if (output.Fresh && output.Finished && (next == null || output.PaintedAtMs > next.PaintedAtMs))
+                if (output.Fresh && output.Finished && output.SlotMs <= freeMs && (next == null || output.SlotMs > next.SlotMs))
                     next = output;
             }
+            foreach (WarpOutput output in _warpOutputs)
+                output.Fresh &= next == null || output == next || output.SlotMs > next.SlotMs;
             double newestMs = _feed!.Newest?.CapturedMs ?? 0, patienceMs = _timeline.IntervalMs * MostFramesBehind;
             bool behind = next != null && newestMs - next.SourceMs > Math.Max(LongestBehindMs, patienceMs);
             if (steering && behind && _warp!.Knows(next!))
@@ -443,47 +454,62 @@ namespace Voidstrap.Integrations.Overlays
 
         private void PaintNext()
         {
-            if (_paintedForMs == _servedMs || _feed!.Newest is not CapturedFrame newest)
-                return;
+            while (TryPaintNext())
+            {
+            }
+        }
+
+        private bool TryPaintNext()
+        {
+            if (_feed!.Newest is not CapturedFrame newest)
+                return false;
             double now = QpcMs;
+            int painting = 0;
             WarpOutput? output = null, last = null;
             foreach (WarpOutput candidate in _warpOutputs)
             {
                 if (!candidate.Finished)
-                    return;
+                    painting++;
                 if (candidate == _warpOutput || candidate.Fresh)
                     last = last == null || candidate.PaintedAtMs > last.PaintedAtMs ? candidate : last;
-                if (candidate != _warpOutput && candidate.FreeMs <= now && (output == null || candidate.PaintedAtMs < output.PaintedAtMs))
+                else if (candidate.Finished && candidate.FreeMs <= now && (output == null || candidate.PaintedAtMs < output.PaintedAtMs))
                     output = candidate;
             }
-            if (output == null)
-                return;
+            if (output == null || painting >= MostPaints)
+                return false;
+            bool ahead = _warpOutput != null && _timesOnly && _timeline.Generating && _timeline.Count >= 2;
+            if (!ahead && (painting > 0 || _paintedForMs == _servedMs))
+                return false;
             double shownMs = NextShownMs();
-            FramePlace? place = _warpOutput == null ? _steered?.Place ?? FramePlace.At(newest.CapturedMs) : NextPlace(newest, shownMs);
-            if (place is not FramePlace shown)
-                return;
+            FramePlace shown = _warpOutput == null && _steered != null ? _steered.Place : FramePlace.At(newest.CapturedMs);
+            if (ahead)
+            {
+                if (!_timeline.TryPlan(1, shownMs + _paintMs - _timeline.SlotMs, out double slotMs, out double position))
+                    return false;
+                shown = new FramePlace(_timeline.FromMs, _timeline.ToMs, position);
+                shownMs = slotMs;
+            }
             _paintedForMs = _servedMs;
             double leadMs = Math.Clamp(Math.Max(shownMs - SteerLeadMs - now, _paintMs), 0, LongestLeadMs);
             if (!_warp!.TryPaint(shown, now, leadMs, _warpMargin, output, last))
             {
                 if (last != null && last.FrameMs >= shown.ToMs)
                     last.SourceMs = shown.TimeMs;
-                return;
+                return false;
             }
             if (shown.Share is > 0 and < 1)
                 _generated++;
             output.PaintedAtMs = now;
             output.SourceMs = shown.TimeMs;
+            output.SlotMs = shownMs;
             output.Submit();
+            return ahead;
         }
 
-        private FramePlace? NextPlace(CapturedFrame newest, double shownMs)
+        private void AddTimes(double untilMs)
         {
-            if (_timeline.Count < 2 || !_timeline.Generating)
-                return FramePlace.At(newest.CapturedMs);
-            if (!_timeline.TryPlan(1, shownMs + _paintMs - _timeline.SlotMs, out _, out double position))
-                return null;
-            return new FramePlace(_timeline.FromMs, _timeline.ToMs, position);
+            while (_waitingTimes.TryPeek(out double capturedMs) && capturedMs <= untilMs)
+                _timeline.AddFrame(_waitingTimes.Dequeue(), QpcMs);
         }
 
         private void KeepTimes(bool on)
@@ -491,6 +517,7 @@ namespace Voidstrap.Integrations.Overlays
             if (!_timeline.Lengthen(on))
                 return;
             _timesOnly = on;
+            _waitingTimes.Clear();
             _historyCount = 0;
             _analyzed = 0;
             _lastReal = null;

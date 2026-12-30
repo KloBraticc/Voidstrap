@@ -22,16 +22,21 @@ namespace Voidstrap.Integrations.FrameWarp
                 float4 lagZ;
                 float4 lagSlide;
                 float4 lagEdge;
+                float4 flow;
             };
 
             #define WIDEST 1.5
             #define USUAL 0.17
             #define BENT 0.03
-            #define VEILED 0.03
+            #define VEILED 0.006
             #define RIM 0.03
             #define EDGE 0.96
-            #define SOFTER 0.5
-            #define SOFTEST 0.12
+            #define SOFTER 0.7
+            #define SOFTEST 0.14
+            #define TAPS 12
+            #define SEAM 24
+            #define FARTHEST 0.12
+            #define AGREED 0.1
 
             SamplerState lin : register(s0);
             Texture2D<float4> now : register(t0);
@@ -42,6 +47,10 @@ namespace Voidstrap.Integrations.FrameWarp
             Texture2D<float4> plate : register(t5);
             Texture2D<float4> fill : register(t6);
             Texture2D<float> around : register(t7);
+            Texture2D<float4> moving : register(t8);
+            Texture2D<float4> frontNow : register(t4);
+            Texture2D<float4> frontThen : register(t5);
+            Texture2D<float2> matteShown : register(t6);
 
             float4 VSMain(uint id : SV_VertexID) : SV_Position
             {
@@ -101,15 +110,31 @@ namespace Voidstrap.Integrations.FrameWarp
             float4 continued(float2 p, float2 middle, float far)
             {
                 float2 away = (p - middle) / middle, reach = abs(away);
-                float2 e = middle + (p - middle) * EDGE / max(max(reach.x, reach.y), 1);
-                float2 along = (reach.x > reach.y ? float2(0, 1) : float2(1, 0)) * (min(far * SOFTER, SOFTEST * size.y) + 2);
+                float2 e = middle + (p - middle) * lerp(0.997, EDGE, saturate(far / (BENT * size.x))) / max(max(reach.x, reach.y), 1);
+                float2 along = (reach.x > reach.y ? float2(0, 1) : float2(1, 0)) * (min(far * SOFTER, SOFTEST * size.y) + 1) / TAPS;
                 float4 sum = 0;
-                [unroll] for (int k = -4; k <= 4; k++)
+                [loop] for (int k = -TAPS; k <= TAPS; k++)
                 {
-                    float4 c = fill.SampleLevel(lin, clamp(e + along * k * 0.5, 2, size.xy - 2) * beyond.xy + beyond.zw, 0);
-                    if (all(isfinite(c))) sum += float4(c.rgb * c.a, c.a) * (5 - abs(k));
+                    float4 c = fill.SampleLevel(lin, clamp(e + along * k, 2, size.xy - 2) * beyond.xy + beyond.zw, 0);
+                    if (all(isfinite(c))) sum += float4(c.rgb * c.a, c.a) * (TAPS + 1 - abs(k));
                 }
                 return sum.a > 0.5 ? float4(sum.rgb / sum.a, 1) : 0;
+            }
+
+            float3 seam(float2 p, float2 middle)
+            {
+                float2 away = (p - middle) / middle, reach = abs(away), edge_ = middle + (p - middle) / max(max(reach.x, reach.y), 1);
+                float2 along = (reach.x > reach.y ? float2(0, 1) : float2(1, 0)) * 12, over = normalize(p - middle) * 14;
+                float4 inside = 0, beside = 0;
+                [unroll] for (int k = -3; k <= 3; k++)
+                {
+                    float4 a = plate.SampleLevel(lin, (edge_ + along * k - over) * beyond.xy + beyond.zw, 0), b = plate.SampleLevel(lin, (edge_ + along * k + over) * beyond.xy + beyond.zw, 0);
+                    float w = isfinite(dot(a + b, 1)) ? min(a.a, b.a) : 0;
+                    if (w <= 0.1) continue;
+                    inside += float4(a.rgb / a.a, 1) * w;
+                    beside += float4(b.rgb / b.a, 1) * w;
+                }
+                return inside.a > 0.5 ? clamp(inside.rgb / inside.a - beside.rgb / beside.a, -0.3, 0.3) : 0;
             }
 
             float2 given(float2 over, float2 across)
@@ -161,7 +186,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 float beyondEdge = length(past) * (1 + dot(u, u)) / (1 + dot(ray, ray)), veil = smoothstep(0, VEILED * size.x, beyondEdge);
                 float clear = visible(matteNow, turned);
                 if (!isfinite(clear)) clear = 0;
-                float seen = clear * saturate(min(inner.x, inner.y) * 0.25);
+                float seen = clear * smoothstep(0, min(4 + length(p - q) * 0.5, SEAM), min(inner.x, inner.y));
                 float3 c = sharp(now, float4(0, 0, size.zw), turned);
                 if (!all(isfinite(c))) c = picture(now, float4(0, 0, size.zw), q);
                 float2 before = 0;
@@ -183,6 +208,26 @@ namespace Voidstrap.Integrations.FrameWarp
                             hidden *= 1 - saw;
                         }
                     }
+                    [branch] if (flow.z > 0 && seen > 0)
+                    {
+                        float2 rigid = before - p, stray = moving.SampleLevel(lin, p * cells.xy, 0).xy * flow.xy - rigid;
+                        [branch] if (dot(stray, stray) > 2.25 && length(stray) < FARTHEST * size.x)
+                        {
+                            float2 from = p - (1 - share) * stray, first = stray;
+                            stray = moving.SampleLevel(lin, from * cells.xy, 0).xy * flow.xy - rigid;
+                            from = p - (1 - share) * stray;
+                            float2 to = from + rigid + stray;
+                            float steady = 1 - smoothstep(0.3, 0.6, length(stray - first) / length(first));
+                            [branch] if (steady > 0 && all(min(from, to) > 1) && all(max(from, to) < size.xy - 1))
+                            {
+                                float3 a = picture(now, float4(0, 0, size.zw), from), b = picture(then, float4(0, 0, size.zw), to);
+                                float3 stays = abs(picture(now, float4(0, 0, size.zw), p) - picture(then, float4(0, 0, size.zw), before)), goes = abs(a - b);
+                                float still = max(stays.x, max(stays.y, stays.z)), gone = max(goes.x, max(goes.y, goes.z));
+                                steady *= visible(matteNow, from) * visible(matteThen, to) * saturate((still - gone) * 15 - 0.3) * (1 - smoothstep(AGREED, AGREED * 2, gone));
+                                if (isfinite(steady) && all(isfinite(a + b))) c = lerp(c, lerp(b, a, share), steady);
+                            }
+                        }
+                    }
                 }
                 [branch] if (hidden > 0)
                 {
@@ -198,7 +243,12 @@ namespace Voidstrap.Integrations.FrameWarp
                         float4 further = continued(p, middle, beyondEdge);
                         background = lerp(background, further.rgb, further.a * veil);
                     }
-                    if (known > 0) background = lerp(background, behind.rgb / max(behind.a, 0.01), known);
+                    [branch] if (known > 0)
+                    {
+                        float3 kept = behind.rgb / max(behind.a, 0.01);
+                        [branch] if (veil > 0) kept = saturate(kept + seam(p, middle) * exp(-beyondEdge / (0.15 * size.x)));
+                        background = lerp(background, kept, known);
+                    }
                     c = lerp(c, background, hidden);
                 }
 
@@ -208,7 +258,34 @@ namespace Voidstrap.Integrations.FrameWarp
             float4 PSFront(float4 pos : SV_Position) : SV_Target
             {
                 float4 clean = then.SampleLevel(lin, pos.xy * size.zw, 0);
-                float through = clean.a * (1 - smoothstep(0.25, 0.75, matteNow.SampleLevel(lin, pos.xy * size.zw, 0).x));
+                float own = smoothstep(0.25, 0.75, matteShown.SampleLevel(lin, pos.xy * size.zw, 0).x);
+                [branch] if (flow.z > 0)
+                {
+                    static const float2 around_[5] = { float2(0, 0), float2(1, 1), float2(-1, 1), float2(1, -1), float2(-1, -1) };
+                    float3 sum = 0;
+                    [unroll] for (int k = 0; k < 5; k++)
+                    {
+                        float2 at = pos.xy + around_[k] * 0.75 / cells.xy;
+                        float w = matteNow.SampleLevel(lin, at * size.zw, 0).x;
+                        sum += float3(moving.SampleLevel(lin, at * cells.xy, 0).xy, 1) * w * (k == 0 ? 2 : 1);
+                    }
+                    [branch] if (sum.z > 0.2)
+                    {
+                        float2 drift = sum.xy / sum.z * flow.xy, from = pos.xy - (1 - view.y) * drift, to = from + drift;
+                        [branch] if (dot(drift, drift) > 0.25 && length(drift) < FARTHEST * size.x)
+                        {
+                            float3 a = frontNow.SampleLevel(lin, from * size.zw, 0).rgb, b = frontThen.SampleLevel(lin, to * size.zw, 0).rgb, off = abs(a - b);
+                            float body = smoothstep(0.25, 0.75, lerp(matteThen.SampleLevel(lin, to * size.zw, 0).x, matteNow.SampleLevel(lin, from * size.zw, 0).x, view.y));
+                            float agreed = 1 - smoothstep(AGREED, AGREED * 2, max(off.x, max(off.y, off.z)));
+                            if (!all(isfinite(float4(a + b, agreed)))) agreed = 0;
+                            float3 front = lerp(own * clean.rgb, body * lerp(b, a, view.y), agreed);
+                            own = lerp(own, body, agreed);
+                            return float4(clamp(picture(now, place, pos.xy) - clean.a * clean.rgb, 0, 1) + clean.a * front, 1 - clean.a * (1 - own));
+                        }
+                    }
+                }
+
+                float through = clean.a * (1 - own);
                 return float4(clamp(picture(now, place, pos.xy) - through * clean.rgb, 0, 1 - through), 1 - through);
             }
             """;
