@@ -260,7 +260,7 @@
         </StackPanel>
       </StackPanel>
 
-      <StackPanel Margin="0,14,0,0" Visibility="{x:Static platform:PlatformFeatureVisibility.NotMacOS}">
+      <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.NotMacOS}">
         <StackPanel>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_AntiAliasing}" Description="{resources:Loc Ui_Mods_SmoothsJaggedEdgesUsingYourGpu}">
             <ComboBox Padding="10,5,10,5" MinWidth="140" ItemsSource="{Binding AntiAliasingMethodNames, Mode=OneTime}" SelectedIndex="{Binding AntiAliasingMethodIndex, Mode=TwoWay}" />
