@@ -3069,6 +3069,21 @@ Gib den unten angezeigten Satz genau ein, um diese Einschränkungen zu akzeptier
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Stärke</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Leicht</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Stark</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Voll</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Stattdessen simulieren</value>
   </data>

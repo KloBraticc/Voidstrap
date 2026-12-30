@@ -2911,6 +2911,21 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Kraaft</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Liicht</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Mëttel</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Staark</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Voll</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Desaktivéiert</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulatioun amplaz</value>
   </data>

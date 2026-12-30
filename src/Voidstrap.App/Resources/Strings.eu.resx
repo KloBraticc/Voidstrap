@@ -2911,6 +2911,21 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Indarra</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Arina</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Ertaina</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Indartsua</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Osoa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Desgaituta</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulatu beharrean</value>
   </data>

@@ -3157,6 +3157,21 @@
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>القوة</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>خفيفة</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>متوسطة</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>قوية</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>كاملة</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>المحاكاة بدلًا من ذلك</value>
   </data>

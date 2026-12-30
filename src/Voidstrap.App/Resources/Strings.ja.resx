@@ -3136,6 +3136,21 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>強さ</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>弱</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>強</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>代わりにシミュレート</value>
   </data>

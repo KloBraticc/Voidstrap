@@ -3130,6 +3130,21 @@ Upiši točno frazu prikazanu ispod kako bi prihvatio ova ograničenja i nastavi
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Jačina</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Blaga</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Umjerena</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Jaka</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Potpuna</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Umjesto toga simuliraj</value>
   </data>

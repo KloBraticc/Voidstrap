@@ -2911,6 +2911,21 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ताकत</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>हल्की</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>मध्यम</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>तेज़</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>इसके बजाय अनुकरण करें</value>
   </data>

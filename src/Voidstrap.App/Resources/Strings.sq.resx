@@ -2911,6 +2911,21 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Forca</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>E lehtë</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Mesatare</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>E fortë</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>E plotë</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Çaktivizuar</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simuloni në vend të kësaj</value>
   </data>

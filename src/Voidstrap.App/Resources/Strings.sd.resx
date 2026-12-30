@@ -2911,6 +2911,21 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>طاقت</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>هلڪي</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>وچولي</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>مضبوط</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>مڪمل</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>غير فعال</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ان جي بدران نقل ڪريو</value>
   </data>

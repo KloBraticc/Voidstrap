@@ -2911,6 +2911,21 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrkur</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Vægur</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Miðlungs</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Sterkur</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Fullur</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Óvirkt</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Herma í staðinn</value>
   </data>

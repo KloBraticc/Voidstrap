@@ -2911,6 +2911,21 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Ike</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Nta</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Etiti</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Siri ike</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Zuru ezu</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Agbanyụrụ</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Mee ihe kama ime</value>
   </data>

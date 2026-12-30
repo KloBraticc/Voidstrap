@@ -2911,6 +2911,21 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ශක්තිය</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>මෘදු</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>මධ්‍යම</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ප්‍රබල</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>සම්පූර්ණ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>අබල කර ඇත</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ඒ වෙනුවට අනුකරණය කරන්න</value>
   </data>

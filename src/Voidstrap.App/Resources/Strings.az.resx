@@ -2911,6 +2911,21 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Güc</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Zəif</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Güclü</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Tam</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Deaktiv edilib</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Bunun əvəzinə simulyasiya edin</value>
   </data>

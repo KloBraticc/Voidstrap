@@ -2911,6 +2911,21 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Qawwa</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ħafifa</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Moderata</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Qawwija</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Sħiħa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Diżattivat</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Issimula minflok</value>
   </data>

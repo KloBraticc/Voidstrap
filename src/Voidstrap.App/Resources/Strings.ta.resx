@@ -2911,6 +2911,21 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>வலிமை</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>லேசானது</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>மிதமானது</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>வலுவானது</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>முழுமை</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>முடக்கப்பட்டது</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>அதற்கு பதிலாக உருவகப்படுத்தவும்</value>
   </data>

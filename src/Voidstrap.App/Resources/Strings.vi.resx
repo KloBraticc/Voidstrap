@@ -3133,6 +3133,21 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Cường độ</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Nhẹ</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Vừa</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Mạnh</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Tối đa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Mô phỏng thay vào đó</value>
   </data>

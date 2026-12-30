@@ -1062,6 +1062,11 @@ namespace Voidstrap.Resources {
         public static string Ui_Mods_RecolorsTheScreenSoColorsAre => ResourceManager.GetString("Ui.Mods.RecolorsTheScreenSoColorsAre", resourceCulture);
 
         public static string Ui_Mods_Strength => ResourceManager.GetString("Ui.Mods.Strength", resourceCulture);
+        public static string Ui_Mods_Level_Mild => ResourceManager.GetString("Ui.Mods.Level.Mild", resourceCulture);
+        public static string Ui_Mods_Level_Moderate => ResourceManager.GetString("Ui.Mods.Level.Moderate", resourceCulture);
+        public static string Ui_Mods_Level_Strong => ResourceManager.GetString("Ui.Mods.Level.Strong", resourceCulture);
+        public static string Ui_Mods_Level_Full => ResourceManager.GetString("Ui.Mods.Level.Full", resourceCulture);
+        public static string Ui_Mods_Level_Disabled => ResourceManager.GetString("Ui.Mods.Level.Disabled", resourceCulture);
 
         public static string Ui_Mods_SimulateInstead => ResourceManager.GetString("Ui.Mods.SimulateInstead", resourceCulture);
 

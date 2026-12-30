@@ -3136,6 +3136,21 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>강도</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>약함</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>강함</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>최대</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>비활성화</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>대신 시뮬레이션</value>
   </data>

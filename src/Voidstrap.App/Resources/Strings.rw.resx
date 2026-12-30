@@ -2911,6 +2911,21 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Imbaraga</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Byoroheje</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Biringaniye</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Bikomeye</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Byuzuye</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Byahagaritswe</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Wigane aho</value>
   </data>

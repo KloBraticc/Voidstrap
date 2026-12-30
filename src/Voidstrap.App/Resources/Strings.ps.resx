@@ -2911,6 +2911,21 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ځواک</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>کمزوری</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>منځنی</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>قوي</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>بشپړ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>غیر فعال</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>پرځای یې سمول</value>
   </data>

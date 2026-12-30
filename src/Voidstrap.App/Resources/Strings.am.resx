@@ -2911,6 +2911,21 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ጥንካሬ</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ቀላል</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>መካከለኛ</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ጠንካራ</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ሙሉ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ተሰናክሏል</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>በምትኩ አስመስለው</value>
   </data>

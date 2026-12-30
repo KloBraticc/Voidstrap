@@ -2911,6 +2911,21 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Forto</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Milda</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Modera</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Forta</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Plena</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Malŝaltita</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simuli anstataŭe</value>
   </data>

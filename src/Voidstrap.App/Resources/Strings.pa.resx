@@ -2911,6 +2911,21 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ਤਾਕਤ</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ਹਲਕੀ</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>ਦਰਮਿਆਨੀ</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ਤੇਜ਼</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ਪੂਰੀ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ਅਯੋਗ</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ਇਸਦੀ ਬਜਾਏ ਸਿਮੂਲੇਟ ਕਰੋ</value>
   </data>

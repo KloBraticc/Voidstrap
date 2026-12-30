@@ -2911,6 +2911,21 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ताकद</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>सौम्य</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>मध्यम</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>तीव्र</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>त्याऐवजी अनुकरण करा</value>
   </data>

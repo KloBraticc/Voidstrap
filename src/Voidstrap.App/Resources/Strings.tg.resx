@@ -2911,6 +2911,21 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Қувват</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Суст</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Миёна</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Қавӣ</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Пурра</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Ғайрифаъол</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Ба ҷои он симулятсия кунед</value>
   </data>

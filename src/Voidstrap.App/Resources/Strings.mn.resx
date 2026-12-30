@@ -2911,6 +2911,21 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Хүч чадал</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Сул</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Дунд зэрэг</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Хүчтэй</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Бүрэн</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Идэвхгүй</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Оронд нь дуурай</value>
   </data>

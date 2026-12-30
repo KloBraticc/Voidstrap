@@ -2911,6 +2911,21 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>სიძლიერე</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>სუსტი</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>ზომიერი</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ძლიერი</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>სრული</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>გამორთულია</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ამის ნაცვლად სიმულაცია</value>
   </data>

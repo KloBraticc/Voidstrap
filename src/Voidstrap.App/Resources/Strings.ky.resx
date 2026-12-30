@@ -2911,6 +2911,21 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Күч</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Алсыз</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Орточо</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Күчтүү</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Толук</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Өчүрүлгөн</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Анын ордуна окшоштуруңуз</value>
   </data>

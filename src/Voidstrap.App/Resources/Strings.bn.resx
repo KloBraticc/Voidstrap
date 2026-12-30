@@ -2911,6 +2911,21 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>শক্তি</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>হালকা</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>মাঝারি</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>শক্তিশালী</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>সম্পূর্ণ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>নিষ্ক্রিয়</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>পরিবর্তে অনুকরণ</value>
   </data>

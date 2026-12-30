@@ -2911,6 +2911,21 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>शक्ति</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>हल्का</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>मध्यम</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>कडा</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>असक्षम</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>बरु सिमुलेट गर्नुहोस्</value>
   </data>

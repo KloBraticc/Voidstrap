@@ -2911,6 +2911,21 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>బలం</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>తేలికపాటి</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>మధ్యస్థం</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>బలమైన</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>పూర్తి</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>నిలిపివేయబడింది</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>బదులుగా అనుకరించండి</value>
   </data>

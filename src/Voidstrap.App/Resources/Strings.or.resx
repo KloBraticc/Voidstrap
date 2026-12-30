@@ -2911,6 +2911,21 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ଶକ୍ତି</value>
   </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ହାଲୁକା</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>ମଧ୍ୟମ</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ଶକ୍ତିଶାଳୀ</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ସମ୍ପୂର୍ଣ୍ଣ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ଅକ୍ଷମ</value>
+  </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ଏହା ପରିବର୍ତ୍ତେ ଅନୁକରଣ କରନ୍ତୁ |</value>
   </data>
