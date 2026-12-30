@@ -23,6 +23,8 @@ internal static class KeystrokeThemeLook
         CornerRadius = 8,
     };
 
+    public static bool HasStatistics(string source) => source.Contains(StatTextName, StringComparison.Ordinal);
+
     public static KeystrokesLook For(string themeName) => App.Settings.Prop.KeystrokesLooks.GetValueOrDefault(themeName) ?? new();
 
     public static void Store(string themeName, KeystrokesLook look)

@@ -484,6 +484,7 @@ namespace Voidstrap.Models.Persistable
         public bool KeystrokesShowMouseButtons { get; set; } = true;
         public bool KeystrokesShowSpaceAndShift { get; set; } = true;
         public bool KeystrokesShowCps { get; set; } = true;
+        public int KeystrokesStatisticsReset { get; set; }
         public KeystrokesRgbMode KeystrokesRgbMode { get; set; } = KeystrokesRgbMode.Off;
         public double KeystrokesRgbSpeed { get; set; } = 100;
         public bool KeystrokesRgbKeys { get; set; } = false;

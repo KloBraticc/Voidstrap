@@ -65,8 +65,6 @@ public partial class KeystrokeOverlayWindow : Window
 
     public static void CloseAll() => RunOnUi(CloseCore);
 
-    public static void ResetStatistics() => RunOnUi(() => _active?.ResetThemeStatistics());
-
     private static bool RunOnUi(Action action)
     {
         Dispatcher? dispatcher = Application.Current?.Dispatcher;
@@ -178,12 +176,6 @@ public partial class KeystrokeOverlayWindow : Window
     }
 
     private void OnKeyChanged(string name, bool isDown) => Dispatcher.BeginInvoke(DispatcherPriority.Input, () => _themeView.SetKey(name, isDown));
-
-    private void ResetThemeStatistics()
-    {
-        if (!_closed)
-            _themeView.ResetStatistics();
-    }
 
     private void OnOverlaySizeChanged(object sender, SizeChangedEventArgs e) => _anchor?.Refresh();
 

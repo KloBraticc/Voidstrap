@@ -41,7 +41,7 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     public KeystrokesViewModel()
     {
         ResetLookCommand = new RelayCommand(ResetLook);
-        ResetStatisticsCommand = new RelayCommand(KeystrokeOverlayWindow.ResetStatistics);
+        ResetStatisticsCommand = new RelayCommand(ResetStatistics);
         GrantMacInputCommand = new AsyncRelayCommand(GrantMacInputAsync);
         NewThemeCommand = new RelayCommand(NewTheme);
         EditThemeCommand = new RelayCommand(EditTheme);
@@ -112,6 +112,8 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     }
 
     public bool ThemeIsCustom => KeystrokeThemeManager.IsCustom(SelectedTheme);
+
+    public bool ThemeHasStatistics => KeystrokeThemeLook.HasStatistics(KeystrokeThemeManager.ActiveTheme.GetXml());
 
     public string ThemeName
     {
@@ -389,6 +391,7 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
         ThemeName = SelectedTheme;
         OnPropertyChanged(nameof(SelectedTheme));
         OnPropertyChanged(nameof(ThemeIsCustom));
+        OnPropertyChanged(nameof(ThemeHasStatistics));
         RaiseLook();
     }
 
@@ -401,6 +404,9 @@ public sealed class KeystrokesViewModel : NotifyPropertyChangedViewModel
     }
 
     private void ResetLook() => ChangeLook(new());
+
+    private void ResetStatistics() =>
+        Set(Settings.KeystrokesStatisticsReset, Settings.KeystrokesStatisticsReset + 1, static count => Settings.KeystrokesStatisticsReset = count);
 
     private void RaiseLook()
     {

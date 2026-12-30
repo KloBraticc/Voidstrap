@@ -36,6 +36,7 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     private string[] _defaultStatInputs = [];
     private string _themeDirectory = string.Empty;
     private string? _configured;
+    private int _statisticsReset;
     private KeystrokeRgbEffect? _rgb;
     private double _mouseX;
     private double _mouseY;
@@ -114,6 +115,11 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     public void LoadConfigured(bool force = false)
     {
         AppSettings settings = App.Settings.Prop;
+        if (_statisticsReset != settings.KeystrokesStatisticsReset)
+        {
+            _statisticsReset = settings.KeystrokesStatisticsReset;
+            ResetStatistics();
+        }
         KeystrokeTheme theme = KeystrokeThemeManager.ActiveTheme;
         string source = KeystrokeThemeLook.Apply(theme.GetXml(), KeystrokeThemeLook.For(theme.Name));
         string signature = string.Join(

@@ -1036,7 +1036,17 @@
                 <ui:ToggleSwitch x:Name="KeystrokesShowSpaceToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
             </Border>
-            <Border Style="{StaticResource Row}">
+            <Border x:Name="KeystrokesStatisticsRow" Style="{StaticResource Row}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{resources:Loc Stats_Title}" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <ui:Button Grid.Column="1" Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Padding="10,5" Appearance="Secondary" VerticalAlignment="Center" Focusable="False" Click="ResetKeystrokesStatistics_Click" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource LastRow}">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
@@ -1048,9 +1058,6 @@
                 </StackPanel>
                 <ui:ToggleSwitch x:Name="KeystrokesShowCpsToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
-            </Border>
-            <Border Style="{StaticResource LastRow}">
-              <ui:Button HorizontalAlignment="Right" Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Click="ResetKeystrokesStatistics_Click" />
             </Border>
           </StackPanel>
         </Border>

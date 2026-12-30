@@ -2750,6 +2750,7 @@ internal static class WindowAudit
         bool showMouse = settings.KeystrokesShowMouseButtons;
         bool showSpace = settings.KeystrokesShowSpaceAndShift;
         bool showCps = settings.KeystrokesShowCps;
+        int statisticsReset = settings.KeystrokesStatisticsReset;
         try
         {
             settings.KeystrokesShowKeys = true;
@@ -2872,7 +2873,31 @@ internal static class WindowAudit
                 optionalOk = view.StatTexts[0].Text.Text == "Total: 1";
                 view.SetKey("D", false);
             }
-            Emit(optionalOk ? "keystroke theme no-trail statistics: OK, optional trail omitted" : $"keystroke theme no-trail statistics: FAIL, {optionalError ?? "press state or values wrong"}");
+            Emit(optionalOk ? "keystroke theme statistics without trail: OK, optional trail omitted" : $"keystroke theme statistics without trail: FAIL, {optionalError ?? "press state or values wrong"}");
+
+            settings.KeystrokesShowKeys = false;
+            string? hiddenError = view.Load(
+                "<VoidstrapKeystrokes Version=\"1\"><StackPanel><Key Input=\"W\" PressTrailHeight=\"100\" /><Key Input=\"E\" PressTrailHeight=\"100\" PressTrailMs=\"NaN\" Visibility=\"Collapsed\" /><Key Input=\"F\" /></StackPanel></VoidstrapKeystrokes>",
+                directory
+            );
+            Pump(60);
+            double hiddenHeight = (view.Content as FrameworkElement)?.ActualHeight ?? 0;
+            bool hiddenOk = hiddenError == null && Math.Abs(hiddenHeight - 46) < 1 && view.Uses("W") && view.Uses("E");
+            Emit(hiddenOk ? "keystroke theme hidden trail keys: OK, no empty lane" : $"keystroke theme hidden trail keys: FAIL, height {hiddenHeight:0}, {hiddenError ?? "layout or inputs wrong"}");
+            settings.KeystrokesShowKeys = true;
+
+            view.LoadConfigured();
+            string? counted = view.Keys.FirstOrDefault(static key => key.Key.Visibility == Visibility.Visible)?.Input;
+            if (counted != null)
+            {
+                view.SetKey(counted, true);
+                view.SetKey(counted, false);
+                int before = view.CurrentInputCps(counted);
+                settings.KeystrokesStatisticsReset++;
+                view.LoadConfigured();
+                int after = view.CurrentInputCps(counted);
+                Emit(before == 1 && after == 0 ? "keystroke statistics reset: OK" : $"keystroke statistics reset: FAIL, before {before}, after {after}");
+            }
             view.Dispose();
 
             Voidstrap.UI.Elements.Bootstrapper.CustomDialog launcher = new();
@@ -2896,6 +2921,7 @@ internal static class WindowAudit
             settings.KeystrokesShowMouseButtons = showMouse;
             settings.KeystrokesShowSpaceAndShift = showSpace;
             settings.KeystrokesShowCps = showCps;
+            settings.KeystrokesStatisticsReset = statisticsReset;
             probe?.Close();
             Pump(80);
         }
