@@ -5155,6 +5155,9 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandat janë në Hz. 0 dB është neutrale, deri në plus ose minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Në Linux, barazuesi ndryshon këngët nga biblioteka juaj, por jo Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Pamja paraprake:</value>
   </data>

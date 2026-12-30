@@ -5155,6 +5155,9 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bande is in Hz. 0 dB is neutraal, tot plus of minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Op Linux verander die gelykmaker liedjies uit jou biblioteek, maar nie Spotify nie.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Voorskou:</value>
   </data>

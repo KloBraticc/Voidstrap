@@ -5155,6 +5155,9 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>பட்டைகள் Hz இல் உள்ளன. 0 dB நடுநிலையானது, கூட்டல் அல்லது கழித்தல் 12 dB வரை.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux இல் சமநிலைப்படுத்தி உங்கள் நூலகத்தின் பாடல்களை மாற்றும், ஆனால் Spotify ஐ மாற்றாது.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>முன்னோட்டம்:</value>
   </data>

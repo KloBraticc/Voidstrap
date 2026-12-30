@@ -5155,6 +5155,9 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Ribad on Hz. 0 dB on neutraalne, kuni pluss-miinus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxis muudab ekvalaiser sinu raamatukogu lugusid, kuid mitte Spotifyd.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Eelvaade:</value>
   </data>

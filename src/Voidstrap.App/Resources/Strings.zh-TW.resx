@@ -5320,6 +5320,9 @@
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>頻段單位為 Hz。0 dB 為中性，最多正負 12 dB。</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>在 Linux 上，等化器會調整你收藏庫中的歌曲，但不會調整 Spotify。</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>預覽：</value>
   </data>

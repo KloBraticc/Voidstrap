@@ -5250,6 +5250,9 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandes en Hz. 0 dB est neutre, jusqu'à plus ou moins 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Sous Linux, l'égaliseur modifie les morceaux de votre bibliothèque, mais pas Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Aperçu : </value>
   </data>

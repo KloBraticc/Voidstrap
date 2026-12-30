@@ -5320,6 +5320,9 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bantlar Hz cinsindendir. 0 dB nötrdür, artı veya eksi 12 dB'ye kadar.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux'ta ekolayzer kitaplığınızdaki şarkıları değiştirir, ancak Spotify'ı değiştirmez.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Önizleme: </value>
   </data>

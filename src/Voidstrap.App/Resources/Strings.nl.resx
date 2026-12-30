@@ -5287,6 +5287,9 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Banden in Hz. 0 dB is neutraal, tot plus of min 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Op Linux verandert de equalizer nummers uit je bibliotheek, maar niet Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Voorbeeld: </value>
   </data>

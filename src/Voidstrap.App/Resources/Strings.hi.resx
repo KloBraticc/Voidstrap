@@ -5155,6 +5155,9 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>बैंड Hz में हैं. 0 डीबी तटस्थ है, प्लस या माइनस 12 डीबी तक।</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux पर इक्वलाइज़र आपकी लाइब्रेरी के गाने बदलता है, लेकिन Spotify को नहीं।</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>पूर्व दर्शन:</value>
   </data>

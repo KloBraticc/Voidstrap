@@ -5155,6 +5155,9 @@
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Οι μπάντες είναι στα Hz. Το 0 dB είναι ουδέτερο, μέχρι συν ή πλην 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Στο Linux, ο εξισωτής αλλάζει τα τραγούδια της βιβλιοθήκης σας, αλλά όχι το Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Πρεμιέρα:</value>
   </data>

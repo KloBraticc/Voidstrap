@@ -5356,6 +5356,9 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Juostos nurodytos Hz. 0 dB yra neutralu, iki plius arba minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Sistemoje „Linux“ ekvalaizeris keičia jūsų bibliotekos dainas, bet ne Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Peržiūra: </value>
   </data>

@@ -5155,6 +5155,9 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Kooxaha ayaa ku jira Hz. 0 dB waa dhexdhexaad, ilaa lagu daray ama laga jaray 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux gudaheeda, equalizer wuxuu beddelaa heesaha maktabaddaada, laakiin ma beddelo Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Horudhac:</value>
   </data>

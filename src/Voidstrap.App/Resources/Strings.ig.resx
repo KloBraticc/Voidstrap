@@ -5155,6 +5155,9 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Ndị egwu dị na Hz. 0 dB na-anọpụ iche, ruo gbakwunyere ma ọ bụ mwepu 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Na Linux, ihe nha nhata na agbanwe egwu ndị dị n'ọbá gị, mana ọ bụghị Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Nhụchalụ:</value>
   </data>

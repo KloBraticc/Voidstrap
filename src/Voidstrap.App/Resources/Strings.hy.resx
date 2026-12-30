@@ -5155,6 +5155,9 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Ժապավենները Հց են: 0 դԲ-ը չեզոք է, մինչև գումարած կամ մինուս 12 դԲ:</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux-ում հավասարիչը փոխում է ձեր գրադարանի երգերը, բայց ոչ Spotify-ը։</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Նախադիտում:</value>
   </data>

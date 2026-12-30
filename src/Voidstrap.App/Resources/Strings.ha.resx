@@ -5155,6 +5155,9 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bands suna cikin Hz. 0 dB tsaka tsaki ne, har zuwa ƙari ko ragi 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>A Linux, mai daidaitawa yana sauya waƙoƙin laburarenka, amma ban da Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Dubawa:</value>
   </data>

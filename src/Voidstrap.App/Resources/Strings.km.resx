@@ -5155,6 +5155,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ក្រុមតន្រ្តីគឺគិតជា Hz ។ 0 dB គឺអព្យាក្រឹត រហូតដល់បូក ឬដក 12 dB។</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>នៅលើ Linux អេក្វាឡាយស័រកែប្រែចម្រៀងពីបណ្ណាល័យរបស់អ្នក ប៉ុន្តែមិនកែប្រែ Spotify ទេ។</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>មើលជាមុន៖</value>
   </data>

@@ -5155,6 +5155,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>සංගීත කණ්ඩායම් Hz වලින් ඇත. 0 dB මධ්‍යස්ථ, එකතු හෝ අඩු 12 dB දක්වා.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux හි සමකරනය ඔබේ පුස්තකාලයේ ගීත වෙනස් කරයි, නමුත් Spotify වෙනස් නොකරයි.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>පෙරදසුන:</value>
   </data>

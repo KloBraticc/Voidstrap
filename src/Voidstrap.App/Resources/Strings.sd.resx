@@ -5155,6 +5155,9 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>بينڊ Hz ۾ آهن. 0 ڊي بي غير جانبدار آهي، پلس يا مائنس 12 ڊي بي تائين.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux تي برابر ڪندڙ توهان جي لائبريري جا گانا تبديل ڪري ٿو، پر Spotify نه.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ڏيکاءُ:</value>
   </data>

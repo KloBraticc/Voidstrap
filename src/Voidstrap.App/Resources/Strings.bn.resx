@@ -5155,6 +5155,9 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ব্যান্ডগুলি হার্জে রয়েছে। 0 dB নিরপেক্ষ, প্লাস বা বিয়োগ 12 dB পর্যন্ত।</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux এ ইকুয়ালাইজার আপনার লাইব্রেরির গান পরিবর্তন করে, কিন্তু Spotify নয়।</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>পূর্বরূপ:</value>
   </data>

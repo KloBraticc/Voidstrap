@@ -5155,6 +5155,9 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Il-meded huma f'Hz. 0 dB huwa newtrali, sa aktar jew nieqes 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Fuq Linux, l-equalizer ibiddel il-kanzunetti mil-librerija tiegħek, iżda mhux Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Preview:</value>
   </data>

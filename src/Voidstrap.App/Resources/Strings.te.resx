@@ -5155,6 +5155,9 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>బ్యాండ్లు Hzలో ఉన్నాయి. 0 dB తటస్థంగా ఉంటుంది, ప్లస్ లేదా మైనస్ 12 dB వరకు ఉంటుంది.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux లో ఈక్వలైజర్ మీ లైబ్రరీలోని పాటలను మారుస్తుంది, కానీ Spotify ను మార్చదు.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ప్రివ్యూ:</value>
   </data>

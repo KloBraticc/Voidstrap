@@ -5155,6 +5155,9 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Бендовите се во Hz. 0 dB е неутрален, до плус или минус 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>На Linux еквилајзерот ги менува песните од вашата библиотека, но не и Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Преглед:</value>
   </data>

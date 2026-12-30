@@ -5323,6 +5323,9 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Pasma w Hz. 0 dB jest neutralne, do plus minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>W systemie Linux korektor zmienia utwory z twojej biblioteki, ale nie Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Podgląd: </value>
   </data>

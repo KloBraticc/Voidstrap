@@ -5151,6 +5151,9 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Nasa Hz ang mga band. Neutral ang 0 dB, hanggang plus o minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Sa Linux, binabago ng equalizer ang mga kanta sa iyong aklatan, pero hindi ang Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Silip: </value>
   </data>

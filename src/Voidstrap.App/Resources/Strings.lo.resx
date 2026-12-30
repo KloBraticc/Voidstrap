@@ -5155,6 +5155,9 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ແຖບຢູ່ໃນ Hz. 0 dB ເປັນກາງ, ເຖິງບວກ ຫຼືລົບ 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>ໃນ Linux, ອີຄວໄລເຊີປ່ຽນເພງຈາກຄັງຂອງທ່ານ, ແຕ່ບໍ່ປ່ຽນ Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ຕົວຢ່າງ:</value>
   </data>

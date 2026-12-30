@@ -5320,6 +5320,9 @@
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Лентите са в Hz. 0 dB е неутрално, до плюс или минус 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>В Linux еквалайзерът променя песните от Вашата библиотека, но не и Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Преглед: </value>
   </data>

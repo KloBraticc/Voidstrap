@@ -5155,6 +5155,9 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Lihlopha li ka Hz. 0 dB ha e nke lehlakore, ho fihlela ho kopanya kapa ho tlosa 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Ho Linux, equalizer e fetola lipina tse laebraring ea hau, empa eseng Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Sheba esale pele:</value>
   </data>

@@ -5155,6 +5155,9 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Band များသည် Hz တွင်ရှိသည်။ 0 dB သည် ကြားနေဖြစ်ပြီး အပေါင်း သို့မဟုတ် အနုတ် 12 dB အထိဖြစ်သည်။</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux တွင် အီကွလိုက်ဇာသည် သင့်စာကြည့်တိုက်ရှိ သီချင်းများကို ပြောင်းလဲပေးသော်လည်း Spotify ကို မပြောင်းလဲပါ။</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>အစမ်းကြည့်ရှုခြင်း-</value>
   </data>

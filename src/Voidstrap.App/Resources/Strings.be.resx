@@ -5155,6 +5155,9 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Дыяпазоны ў Гц. 0 дБ нейтральны, да плюс-мінус 12 дБ.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>У Linux эквалайзер змяняе песні з вашай бібліятэкі, але не Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Папярэдні прагляд:</value>
   </data>

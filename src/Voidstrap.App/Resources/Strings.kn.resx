@@ -5155,6 +5155,9 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ಬ್ಯಾಂಡ್ಗಳು Hz ನಲ್ಲಿವೆ. 0 ಡಿಬಿ ತಟಸ್ಥವಾಗಿದೆ, ಪ್ಲಸ್ ಅಥವಾ ಮೈನಸ್ 12 ಡಿಬಿ ವರೆಗೆ.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux ನಲ್ಲಿ ಈಕ್ವಲೈಸರ್ ನಿಮ್ಮ ಲೈಬ್ರರಿಯ ಹಾಡುಗಳನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ, ಆದರೆ Spotify ಅನ್ನು ಅಲ್ಲ.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ಪೂರ್ವವೀಕ್ಷಣೆ:</value>
   </data>

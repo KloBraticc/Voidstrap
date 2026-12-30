@@ -5155,6 +5155,9 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Amatsinda ari muri Hz. 0 dB ntaho ibogamiye, kugeza kuri plus cyangwa gukuramo 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Kuri Linux, kuringaniza bihindura indirimbo zo mu isomero ryawe, ariko ntibihindura Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Icyerekezo:</value>
   </data>

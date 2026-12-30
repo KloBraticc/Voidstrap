@@ -5155,6 +5155,9 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>બેન્ડ Hz માં છે. 0 dB તટસ્થ છે, વત્તા અથવા ઓછા 12 dB સુધી.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux પર ઇક્વલાઇઝર તમારી લાઇબ્રેરીનાં ગીતો બદલે છે, પરંતુ Spotify નહીં.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>પૂર્વાવલોકન:</value>
   </data>

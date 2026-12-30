@@ -2998,6 +2998,8 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Misc2_BandsAreInHz0DB => ResourceManager.GetString("Ui.Misc2.BandsAreInHz0DB", resourceCulture);
 
+        public static string Ui_Misc2_EqualizerLibraryOnly => ResourceManager.GetString("Ui.Misc2.EqualizerLibraryOnly", resourceCulture);
+
         public static string Ui_Misc2_Preview => ResourceManager.GetString("Ui.Misc2.Preview", resourceCulture);
 
         public static string Ui_Misc2_SelectAnAssetToPreviewIt => ResourceManager.GetString("Ui.Misc2.SelectAnAssetToPreviewIt", resourceCulture);

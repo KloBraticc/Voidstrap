@@ -5329,6 +5329,9 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>バンドの単位は Hz です。0 dB が中立で、最大プラスマイナス 12 dB です。</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux では、イコライザーはライブラリの曲に適用されますが、Spotify には適用されません。</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>プレビュー: </value>
   </data>

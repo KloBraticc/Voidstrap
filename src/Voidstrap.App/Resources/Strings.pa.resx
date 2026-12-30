@@ -5155,6 +5155,9 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ਬੈਂਡ Hz ਵਿੱਚ ਹਨ। 0 dB ਨਿਰਪੱਖ ਹੈ, ਪਲੱਸ ਜਾਂ ਘਟਾਓ 12 dB ਤੱਕ।</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux 'ਤੇ ਇਕੁਅਲਾਈਜ਼ਰ ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਦੇ ਗੀਤ ਬਦਲਦਾ ਹੈ, ਪਰ Spotify ਨਹੀਂ।</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ਝਲਕ:</value>
   </data>

@@ -5155,6 +5155,9 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Mae bandiau mewn Hz. Mae 0 dB yn niwtral, hyd at plws neu finws 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Ar Linux, mae'r cyfartaledd yn newid caneuon o'ch llyfrgell, ond nid Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Rhagolwg:</value>
   </data>

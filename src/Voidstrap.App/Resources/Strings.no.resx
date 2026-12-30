@@ -5155,6 +5155,9 @@ Skriv inn den eksakte setningen vist nedenfor for å godta disse restriksjonene 
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bånd er i Hz. 0 dB er nøytral, opp til pluss eller minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>På Linux endrer equalizeren sanger fra biblioteket ditt, men ikke Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Forhåndsvisning:</value>
   </data>

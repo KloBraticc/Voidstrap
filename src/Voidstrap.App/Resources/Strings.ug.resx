@@ -5155,6 +5155,9 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>مۇزىكا ئەترەتلىرى Hz. 0 dB نېيترال ، قوشۇش ياكى نۆلدىن تۆۋەن 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux تا تەڭشىگۈچ كۈتۈپخانىڭىزدىكى ناخشىلارنى ئۆزگەرتىدۇ، ئەمما Spotify نى ئۆزگەرتمەيدۇ.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ئالدىن كۆرۈش:</value>
   </data>

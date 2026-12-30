@@ -5155,6 +5155,9 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Amabhendi aku-Hz. I-0 dB ayithathi hlangothi, ifinyelela ku-plus noma susa u-12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Ku-Linux, isilinganisi sishintsha izingoma ezisemtapweni wakho, kodwa hhayi i-Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Buka kuqala:</value>
   </data>

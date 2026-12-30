@@ -5155,6 +5155,9 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Toparlar Hz. 0 dB bitarap, goşmaça ýa-da minus 12 dB çenli.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux ulgamynda ekwalaýzer kitaphanaňyzdaky aýdymlary üýtgedýär, ýöne Spotify-y üýtgetmeýär.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Öňünden syn:</value>
   </data>

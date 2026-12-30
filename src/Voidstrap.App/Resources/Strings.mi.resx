@@ -5154,6 +5154,9 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Kei te Hz nga roopu. He kūpapa te 0 dB, tae atu ki te 12 dB te taapiri, te iti ranei.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>I runga i a Linux, ka huri te kaiwhakariterite i ngā waiata o tō whare pukapuka, engari kāore a Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Arokite:</value>
   </data>

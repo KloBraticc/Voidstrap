@@ -5155,6 +5155,9 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Joslas ir Hz. 0 dB ir neitrāls, līdz plus vai mīnus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux sistēmā ekvalaizers maina dziesmas no tavas bibliotēkas, bet ne Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Priekšskatījums:</value>
   </data>

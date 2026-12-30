@@ -5155,6 +5155,9 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bånd er i Hz. 0 dB er neutral, op til plus eller minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>På Linux ændrer equalizeren sange fra dit bibliotek, men ikke Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Eksempel:</value>
   </data>

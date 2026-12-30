@@ -5155,6 +5155,9 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ബാൻഡുകൾ Hz ആണ്. 0 dB ന്യൂട്രൽ ആണ്, പ്ലസ് അല്ലെങ്കിൽ മൈനസ് 12 dB വരെ.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux-ൽ ഇക്വലൈസർ നിങ്ങളുടെ ലൈബ്രറിയിലെ പാട്ടുകൾ മാറ്റുന്നു, പക്ഷേ Spotify മാറ്റുന്നില്ല.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>പ്രിവ്യൂ:</value>
   </data>

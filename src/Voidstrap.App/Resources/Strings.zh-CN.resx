@@ -5320,6 +5320,9 @@
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>频段单位为 Hz。0 dB 为中性，最多正负 12 dB。</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>在 Linux 上，均衡器会调整您库中的歌曲，但不会调整 Spotify。</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>预览：</value>
   </data>

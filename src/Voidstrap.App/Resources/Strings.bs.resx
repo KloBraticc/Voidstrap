@@ -5155,6 +5155,9 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Opsezi su u Hz. 0 dB je neutralno, do plus ili minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Na Linuxu equalizer mijenja pjesme iz tvoje biblioteke, ali ne i Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Pregled:</value>
   </data>

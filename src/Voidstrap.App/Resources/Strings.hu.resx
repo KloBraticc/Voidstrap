@@ -5326,6 +5326,9 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>A sávok Hz-ben értendők. A 0 dB semleges, legfeljebb plusz vagy mínusz 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxon a hangszínszabályzó a könyvtárad dalait módosítja, a Spotify hangját viszont nem.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Előnézet: </value>
   </data>

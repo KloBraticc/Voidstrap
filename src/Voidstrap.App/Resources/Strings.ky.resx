@@ -5155,6 +5155,9 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Топтор Hz. 0 дБ нейтралдуу, плюс же минус 12 дБ чейин.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux тутумунда эквалайзер китепканаңыздагы ырларды өзгөртөт, бирок Spotify'ды өзгөртпөйт.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Алдын ала көрүү:</value>
   </data>

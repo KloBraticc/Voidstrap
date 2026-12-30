@@ -5155,6 +5155,9 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Pásma sú v Hz. 0 dB je neutrálny, až do plus alebo mínus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>V Linuxe ekvalizér mení skladby z vašej knižnice, ale nie Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Ukážka:</value>
   </data>

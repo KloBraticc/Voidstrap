@@ -5155,6 +5155,9 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandoj estas en Hz. 0 dB estas neŭtrala, ĝis plus aŭ minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>En Linukso la ekvalizilo ŝanĝas kantojn el via biblioteko, sed ne Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Antaŭrigardo:</value>
   </data>

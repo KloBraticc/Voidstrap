@@ -5155,6 +5155,9 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>באַנדס זענען אין הז. 0 דב איז נייטראַל, אַרויף צו פּלוס אָדער מינוס 12 דב.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>אויף Linux ענדערט דער עקוואַליזער לידער פֿון דיין ביבליאָטעק, אָבער נישט Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>פאָרויסיקע ווייַזונג:</value>
   </data>

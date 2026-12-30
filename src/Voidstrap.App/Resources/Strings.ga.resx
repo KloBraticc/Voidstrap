@@ -5155,6 +5155,9 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Tá na bannaí i Hz. Tá 0 dB neodrach, suas le móide nó lúide 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Ar Linux, athraíonn an cothromóir amhráin ó do leabharlann, ach ní athraíonn sé Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Réamhamharc:</value>
   </data>

@@ -5155,6 +5155,9 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandak Hz-tan daude. 0 dB neutroa da, gehi edo ken 12 dB arte.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxen, berdingailuak zure liburutegiko abestiak aldatzen ditu, baina ez Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Aurrebista:</value>
   </data>

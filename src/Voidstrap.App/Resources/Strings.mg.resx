@@ -5155,6 +5155,9 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Ny tarika dia amin'ny Hz. 0 dB dia tsy miandany, hatramin'ny plus na minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Ao amin'ny Linux, ny equalizer dia manova ny hira ao amin'ny tahirinao, fa tsy ny Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Preview:</value>
   </data>

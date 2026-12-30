@@ -5155,6 +5155,9 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Хамтлагууд нь Гц. 0 дБ нь төвийг сахисан, нэмэх эсвэл хасах 12 дБ хүртэл байна.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux дээр эквалайзер таны номын сангийн дууг өөрчилдөг ч Spotify-г өөрчилдөггүй.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Урьдчилан үзэх:</value>
   </data>

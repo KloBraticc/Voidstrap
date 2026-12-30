@@ -5155,6 +5155,9 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bands sinn an Hz. 0 dB ass neutral, bis zu plus oder minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Op Linux ännert den Equalizer Lidder aus denger Bibliothéik, awer net Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Virschau:</value>
   </data>

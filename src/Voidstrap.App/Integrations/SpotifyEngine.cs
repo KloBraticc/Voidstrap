@@ -714,6 +714,11 @@ public sealed partial class SpotifyEngine
             core.ProcessFailed += Core_ProcessFailed;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 await core.AddScriptToExecuteOnDocumentCreatedAsync(LinuxNoEmeGuard).WaitAsync(CreateLimit, cancellation.Token);
+            if (Voidstrap.Utility.Platform.IsWindows)
+            {
+                _equalizer = EqualizerSettings.Load().ActiveBands;
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(EqualizerScript).WaitAsync(CreateLimit, cancellation.Token);
+            }
             await core.AddScriptToExecuteOnDocumentCreatedAsync(Bridge).WaitAsync(CreateLimit, cancellation.Token);
             if (session != _session)
                 return false;
@@ -844,6 +849,7 @@ public sealed partial class SpotifyEngine
         {
             _failedLoads = 0;
             _reloadAt = null;
+            _ = SendEqualizerAsync();
             return;
         }
         int wait = Math.Min(60, 5 << Math.Min(_failedLoads++, 4));

@@ -5329,6 +5329,9 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>대역 단위는 Hz입니다. 0 dB가 중립이며 최대 플러스 마이너스 12 dB입니다.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux에서는 이퀄라이저가 라이브러리의 노래에 적용되지만 Spotify에는 적용되지 않습니다.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>미리 보기: </value>
   </data>

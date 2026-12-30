@@ -5155,6 +5155,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>הלהקות הן בהרץ. 0 dB הוא ניטרלי, עד פלוס מינוס 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>ב־Linux האקולייזר משנה שירים מהספרייה שלך, אבל לא את Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>תצוגה מקדימה:</value>
   </data>

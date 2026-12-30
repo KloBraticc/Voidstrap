@@ -5155,6 +5155,9 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Опсези су у Хз. 0 дБ је неутрално, до плус или минус 12 дБ.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>На Linux-у еквилајзер мења песме из ваше библиотеке, али не и Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Преглед:</value>
   </data>

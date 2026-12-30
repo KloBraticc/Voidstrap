@@ -5350,6 +5350,9 @@
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>النطاقات بوحدة Hz. القيمة 0 dB محايدة، حتى زائد أو ناقص 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>على Linux، يغيّر المعادل الصوتي أغاني مكتبتك فقط، وليس Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>معاينة: </value>
   </data>

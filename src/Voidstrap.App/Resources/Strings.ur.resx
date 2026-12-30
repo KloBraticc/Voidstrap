@@ -5155,6 +5155,9 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>بینڈ ہرٹز میں ہیں۔ 0 dB غیر جانبدار ہے، جمع یا مائنس 12 dB تک۔</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux پر ایکولائزر آپ کی لائبریری کے گانے بدلتا ہے، لیکن Spotify کو نہیں۔</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>پیش نظارہ:</value>
   </data>

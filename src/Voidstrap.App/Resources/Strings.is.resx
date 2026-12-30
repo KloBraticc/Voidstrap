@@ -5155,6 +5155,9 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Hljómsveitir eru í Hz. 0 dB er hlutlaust, allt að plús eða mínus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Á Linux breytir tónjafnarinn lögum úr safninu þínu, en ekki Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Forskoðun:</value>
   </data>

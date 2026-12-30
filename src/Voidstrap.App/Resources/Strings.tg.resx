@@ -5155,6 +5155,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Гурӯҳҳо дар Гз. 0 дБ бетараф аст, то плюс ё минус 12 дБ.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Дар Linux эквалайзер сурудҳои китобхонаи шуморо тағйир медиҳад, аммо Spotify-ро не.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Пешнамоиш:</value>
   </data>

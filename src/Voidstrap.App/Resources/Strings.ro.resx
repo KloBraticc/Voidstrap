@@ -5311,6 +5311,9 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Benzile sunt în Hz. 0 dB e neutru, până la plus sau minus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Pe Linux, egalizatorul modifică melodiile din biblioteca ta, dar nu și Spotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Previzualizare: </value>
   </data>

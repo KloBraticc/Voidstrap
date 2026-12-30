@@ -5314,6 +5314,9 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Kaistat ovat hertseinä. 0 dB on neutraali, enintään plus tai miinus 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxissa taajuuskorjain muuttaa kirjastosi kappaleita, mutta ei Spotifyta.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Esikatselu: </value>
   </data>

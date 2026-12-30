@@ -5155,6 +5155,9 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ባንዶች በ Hz ውስጥ ናቸው። 0 ዲቢቢ ገለልተኛ ነው፣ እስከ ፕላስ ወይም ሲቀነስ 12 ዲቢቢ።</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>በLinux ላይ አመጣጣኙ በቤተ መፃህፍትዎ ያሉ ዘፈኖችን ይቀይራል፣ Spotifyን ግን አይቀይርም።</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ቅድመ እይታ፡</value>
   </data>

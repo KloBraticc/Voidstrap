@@ -5155,6 +5155,9 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Amaqela akwi-Hz. I-0 dB ayithathi cala, ukuya kuthi ga dibanisa okanye thabatha 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>KwiLinux, umlinganisi utshintsha iingoma ezikwithala lakho, kodwa hayi iSpotify.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Imboniso:</value>
   </data>

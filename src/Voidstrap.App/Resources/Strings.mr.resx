@@ -5155,6 +5155,9 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>बँड Hz मध्ये आहेत. 0 dB तटस्थ आहे, अधिक किंवा उणे 12 dB पर्यंत.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux वर इक्वलायझर तुमच्या लायब्ररीतील गाणी बदलतो, पण Spotify नाही.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>पूर्वावलोकन:</value>
   </data>

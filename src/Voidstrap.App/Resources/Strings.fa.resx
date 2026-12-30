@@ -5356,6 +5356,9 @@
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>باندها بر حسب Hz هستند. 0 dB خنثی است، تا مثبت یا منفی 12 dB.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>در Linux، اکولایزر آهنگ‌های کتابخانه شما را تغییر می‌دهد، اما Spotify را نه.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>پیش‌نمایش: </value>
   </data>

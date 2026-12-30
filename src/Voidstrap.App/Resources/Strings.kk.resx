@@ -5155,6 +5155,9 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Жолақтар Гц. 0 дБ бейтарап, плюс немесе минус 12 дБ дейін.</value>
   </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux жүйесінде эквалайзер кітапханаңыздағы әндерді өзгертеді, бірақ Spotify-ды өзгертпейді.</value>
+  </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Алдын ала қарау:</value>
   </data>
