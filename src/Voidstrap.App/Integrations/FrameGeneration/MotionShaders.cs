@@ -559,23 +559,35 @@ namespace Voidstrap.Integrations.FrameGeneration
                     motionOut[id.xy] = lead >= 0 ? c.xy : c.zw;
                 }
 
-                RWTexture2D<float> cutOut : register(u0);
+                RWTexture2D<float2> sceneOut : register(u0);
 
                 [numthreads(1, 1, 1)]
-                void CSCut(uint3 id : SV_DispatchThreadID)
+                void CSScene(uint3 id : SV_DispatchThreadID)
                 {
-                    float error = 0;
+                    float error = 0, moving = 0;
                     [loop] for (uint k = 0; k < 256; k++)
-                        error += backwardFlow.Load(int3((uint2(k & 15, k >> 4) * 2 + 1) * uint2(grid.xy) / 32, 0)).z;
-                    cutOut[id.xy] = error / 256.0 > 0.03 ? 1 : 0;
+                    {
+                        float4 b = backwardFlow.Load(int3((uint2(k & 15, k >> 4) * 2 + 1) * uint2(grid.xy) / 32, 0));
+                        error += b.z;
+                        moving += l1(b.xy) > 1 ? 1 : 0;
+                    }
+                    sceneOut[id.xy] = float2(error / 256.0 > 0.03 ? 1 : 0, moving / 256.0);
                 }
+
+                #define HOLD_REACH 3
+                #define HOLD_CONTRAST 0.1
+                #define HOLD_PROOF 2
+                #define HOLD_MOVING 1
+                #define HOLD_CAMERA 0.2
+                #define HOLD_RISE 0.25
+                #define HOLD_FALL 0.0625
 
                 Texture2D<float4> prevColor : register(t2);
                 Texture2D<float4> currColor : register(t3);
                 Texture2D<float2> motion : register(t4);
                 Texture2D<float4> plan : register(t4);
                 Texture2D<float> held : register(t5);
-                Texture2D<float> cut : register(t6);
+                Texture2D<float2> scene : register(t6);
                 Texture2D<float> oldHeld : register(t4);
                 RWTexture2D<float4> planOut : register(u0);
                 RWTexture2D<float> heldOut : register(u0);
@@ -583,25 +595,40 @@ namespace Voidstrap.Integrations.FrameGeneration
                 [numthreads(8, 8, 1)]
                 void CSHold(uint3 id : SV_DispatchThreadID)
                 {
-                    float still = 0, low = 1, high = 0;
-                    [unroll] for (int i = 0; i < 4; i++)
-                    {
-                        float2 p = (id.xy + float2(i & 1, i >> 1) * 0.5 + args.xy * 0.25 + 0.125) * 4.0;
-                        float4 before = prevColor.GatherGreen(lin, p * work.zw), after = currColor.GatherGreen(lin, p * work.zw);
-                        still += dot(abs(before - after) < 0.002, 1);
-                        low = min(low, min(min(after.x, after.y), min(after.z, after.w)));
-                        high = max(high, max(max(after.x, after.y), max(after.z, after.w)));
-                    }
-                    float speed = 0;
+                    float2 near[9], around = 0;
+                    float least = 1e9, moving = 0;
                     [unroll] for (int k = 0; k < 9; k++)
-                        speed = max(speed, l1(forwardFlow[clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1)].xy));
-                    float before = oldHeld[id.xy];
-                    float target = still == 0 ? 0 : high - low > 0.1 && speed > 1 ? 1 : before;
-                    heldOut[id.xy] = lerp(before, target, 0.125);
+                    {
+                        near[k] = backwardFlow[clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1) * HOLD_REACH, 0, int2(grid.xy) - 1)].xy;
+                        moving += l1(near[k]) > 1 ? 1 : 0;
+                    }
+                    [unroll] for (int m = 0; m < 9; m++)
+                    {
+                        float apart = 0;
+                        [unroll] for (int j = 0; j < 9; j++) apart += min(l1(near[m] - near[j]), 16.0);
+                        if (l1(near[m]) > 1 && apart < least)
+                        {
+                            least = apart;
+                            around = near[m];
+                        }
+                    }
+                    float still = 0, proof = 0;
+                    [unroll] for (int i = 0; i < 16; i++)
+                    {
+                        float2 p = (id.xy + (int2(i & 3, i >> 2) + args.xy * 0.5 + 0.25) * 0.25) * 4.0;
+                        float4 before = prevColor.GatherGreen(lin, p * work.zw), after = currColor.GatherGreen(lin, p * work.zw);
+                        float4 same = abs(before - after) < 0.002;
+                        float moved = prevColor.SampleLevel(lin, (p + around) * work.zw, 0).g;
+                        still += dot(same, 1);
+                        proof += dot(same * (abs(after - moved) > HOLD_CONTRAST), 1);
+                    }
+                    float held = oldHeld[id.xy];
+                    bool known = moving >= HOLD_MOVING && scene[uint2(0, 0)].y > HOLD_CAMERA;
+                    heldOut[id.xy] = known && proof >= HOLD_PROOF ? lerp(held, 1, HOLD_RISE) : still < 64 && moving > 0 ? lerp(held, 0, HOLD_FALL) : held;
                 }
 
                 #define SPREAD_LIMIT 1.5
-                #define HOLD_LEVEL 0.4
+                #define HOLD_LEVEL 0.25
 
                 float beyond(float2 p)
                 {
@@ -621,7 +648,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 void CSPlan(uint3 id : SV_DispatchThreadID)
                 {
                     float t = args.x;
-                    if (cut[uint2(0, 0)] > 0.5)
+                    if (scene[uint2(0, 0)].x > 0.5)
                     {
                         planOut[id.xy] = float4(0, 0, t < 0.5 ? 1 : 0, 0);
                         return;
@@ -657,6 +684,25 @@ namespace Voidstrap.Integrations.FrameGeneration
                     return max(d.r, max(d.g, d.b)) < 0.006;
                 }
 
+                float fixedAround(float2 p)
+                {
+                    float2 pixels;
+                    currColor.GetDimensions(pixels.x, pixels.y);
+                    float4 size = float4(pixels, 1 / pixels);
+                    float4 near = 0;
+                    [unroll] for (int k = 0; k < 4; k++)
+                    {
+                        float2 at = (floor(p * size.xy) + int2(k & 1, k >> 1) * 2) * size.zw;
+                        near = max(near, abs(prevColor.GatherGreen(lin, at) - currColor.GatherGreen(lin, at)) < 0.002);
+                    }
+                    return max(max(near.x, near.y), max(near.z, near.w));
+                }
+
+                float3 crossfade(float2 x, float t)
+                {
+                    return lerp(prevColor.SampleLevel(pnt, x * work.zw, 0).rgb, currColor.SampleLevel(pnt, x * work.zw, 0).rgb, t);
+                }
+
                 float3 blend(float2 x, float2 v, float share, float t, bool careful)
                 {
                     float2 a = x - t * v, c = x + (1 - t) * v;
@@ -666,7 +712,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                         w *= 1.0 - saturate(2 * float2(beyond(a), beyond(c)));
                         if (held.SampleLevel(lin, cellUv(a), 0) > HOLD_LEVEL && fixedAt(a)) w.x *= 0.001;
                         if (held.SampleLevel(lin, cellUv(c), 0) > HOLD_LEVEL && fixedAt(c)) w.y *= 0.001;
-                        if (w.x + w.y < 1e-5) w = float2(1 - t, t);
+                        if (w.x + w.y < 0.002) return crossfade(x, t);
                         w /= w.x + w.y;
                     }
                     return prevColor.SampleLevel(lin, a * work.zw, 0).rgb * w.x + currColor.SampleLevel(lin, c * work.zw, 0).rgb * w.y;
@@ -698,8 +744,8 @@ namespace Voidstrap.Integrations.FrameGeneration
                         float3 p = plan.SampleLevel(lin, cellUv(x), 0).xyz;
                         return float4(blend(x, p.xy, p.z, t, false), 1);
                     }
-                    if (mode > 1 && held.SampleLevel(lin, cellUv(x), 0) > HOLD_LEVEL && fixedAt(x))
-                        return currColor.SampleLevel(pnt, inp.uv, 0);
+                    [branch] if (mode > 1 && held.SampleLevel(lin, cellUv(x), 0) > HOLD_LEVEL && fixedAround(inp.uv) > 0)
+                        return float4(crossfade(x, t), 1);
                     float2 f = cell - base;
                     float3 v[4], one = 0, two = 0, mean = 0;
                     float w[4], top = -1, far = -1, share = 0;

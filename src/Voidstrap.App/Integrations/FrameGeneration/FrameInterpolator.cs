@@ -17,7 +17,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private readonly ID3D11ComputeShader _voteShader;
         private readonly ID3D11ComputeShader _planShader;
         private readonly ID3D11ComputeShader _holdShader;
-        private readonly ID3D11ComputeShader _cutShader;
+        private readonly ID3D11ComputeShader _sceneShader;
         private readonly ID3D11VertexShader _vertexShader;
         private readonly ID3D11PixelShader _pixelShader;
         private GpuImage? _splats;
@@ -27,7 +27,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private GpuImage? _plan;
         private GpuImage? _hold;
         private GpuImage? _oldHold;
-        private GpuImage? _cut;
+        private GpuImage? _scene;
         private int _width;
         private int _height;
         private int _phase;
@@ -43,7 +43,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 _voteShader = _gpu.Compute(MotionShaders.Interpolation, "CSVote");
                 _planShader = _gpu.Compute(MotionShaders.Interpolation, "CSPlan");
                 _holdShader = _gpu.Compute(MotionShaders.Interpolation, "CSHold");
-                _cutShader = _gpu.Compute(MotionShaders.Interpolation, "CSCut");
+                _sceneShader = _gpu.Compute(MotionShaders.Interpolation, "CSScene");
                 _vertexShader = _gpu.Vertex(MotionShaders.Interpolation, "VSMain");
                 _pixelShader = _gpu.Pixel(MotionShaders.Interpolation, "PSInterpolate");
             }
@@ -68,7 +68,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             _plan = new GpuImage(_gpu.Device, w, h, Format.R16G16B16A16_Float);
             _hold = new GpuImage(_gpu.Device, w, h, Format.R8_UNorm);
             _oldHold = new GpuImage(_gpu.Device, w, h, Format.R8_UNorm);
-            _cut = new GpuImage(_gpu.Device, 1, 1, Format.R8_UNorm);
+            _scene = new GpuImage(_gpu.Device, 1, 1, Format.R16G16_Float);
             Reset();
         }
 
@@ -87,8 +87,8 @@ namespace Voidstrap.Integrations.FrameGeneration
             ID3D11ShaderResourceView forward = _motion.Forward.Read, backward = _motion.Backward.Read;
             _gpu.BeginCompute();
             _gpu.SetParams(_motion.CurrentLuma, _motion.Forward, new Vector4(_phase & 1, _phase >> 1, 0, 0));
-            _gpu.Run(_holdShader, _hold!, null, 8, forward, backward, previous, current, _oldHold!.Read);
-            _gpu.Run(_cutShader, _cut!, null, 1, forward, backward);
+            _gpu.Run(_sceneShader, _scene!, null, 1, forward, backward);
+            _gpu.Run(_holdShader, _hold!, null, 8, forward, backward, previous, current, _oldHold!.Read, null, _scene!.Read);
             _gpu.EndCompute();
         }
 
@@ -101,7 +101,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             _gpu.Run(_projectShader, _splats, null, 8, forward, backward);
             _gpu.Run(_selectShader, _pairs!, _leads, 8, forward, backward, _motion.PreviousLuma.Read, _motion.CurrentLuma.Read, _splats.Read);
             _gpu.Run(_voteShader, _vectors!, null, 8, _pairs!.Read, _leads!.Read);
-            _gpu.Run(_planShader, _plan!, null, 8, forward, backward, null, null, _vectors!.Read, _hold!.Read, _cut!.Read);
+            _gpu.Run(_planShader, _plan!, null, 8, forward, backward, null, null, _vectors!.Read, _hold!.Read, _scene!.Read);
             _gpu.EndCompute();
 
             _gpu.BeginDraw();
@@ -131,7 +131,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             _plan?.Dispose();
             _hold?.Dispose();
             _oldHold?.Dispose();
-            _cut?.Dispose();
+            _scene?.Dispose();
             _splats = null;
             _pairs = null;
             _leads = null;
@@ -139,7 +139,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             _plan = null;
             _hold = null;
             _oldHold = null;
-            _cut = null;
+            _scene = null;
         }
     }
 }
