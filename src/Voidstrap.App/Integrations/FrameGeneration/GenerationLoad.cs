@@ -3,6 +3,10 @@ namespace Voidstrap.Integrations.FrameGeneration
     internal sealed class GenerationLoad
     {
         private const int MostOwed = 2;
+        private const double MostMissed = 2;
+        private const double ForgivenPerMs = 0.0025;
+        private const double LongestOwedMs = 200;
+        private const double TogetherMs = 1;
         private const double TrialMs = 250;
         private const double LongestTrialMs = 1500;
         private const double SlowMs = 200;
@@ -10,13 +14,16 @@ namespace Voidstrap.Integrations.FrameGeneration
         private const double LongestHoldMs = 60000;
         private const double ShortestPauseMs = 1000;
         private const double LongestPauseMs = 10000;
-        private const double StableMs = 15000;
+        private const double StableMs = 5000;
 
         private int _owed;
+        private double _missed;
+        private double _missedAtMs;
+        private double _capturedAtMs;
+        private double _owedSinceMs;
         private bool _eased;
         private double _startedAtMs;
         private double _behindAtMs;
-        private double _readyAtMs;
         private double _slowSinceMs;
         private double _easeAtMs;
         private double _holdMs = ShortestHoldMs;
@@ -31,6 +38,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         {
             Proven = false;
             _owed = 0;
+            _missed = 0;
             _startedAtMs = nowMs;
             _behindAtMs = nowMs;
             _slowSinceMs = nowMs;
@@ -40,25 +48,42 @@ namespace Voidstrap.Integrations.FrameGeneration
         public void Resume(double nowMs)
         {
             _owed = 0;
-            _startedAtMs = _readyAtMs = _behindAtMs = _slowSinceMs = nowMs;
+            _missed = 0;
+            _startedAtMs = _behindAtMs = _slowSinceMs = nowMs;
         }
 
-        public void FrameCaptured() => _owed++;
+        public void FrameCaptured(double nowMs)
+        {
+            bool together = nowMs - _capturedAtMs < TogetherMs;
+            _capturedAtMs = nowMs;
+            if (together && _owed > 0)
+                return;
+            if (_owed == 0)
+                _owedSinceMs = nowMs;
+            if (_owed < MostOwed)
+            {
+                _owed++;
+                return;
+            }
+            double forgiven = Math.Max(0, _missed - (nowMs - _missedAtMs) * ForgivenPerMs);
+            _missed = nowMs - _owedSinceMs < LongestOwedMs ? forgiven + 1 : MostMissed;
+            _missedAtMs = nowMs;
+        }
 
         public void ImageReady(double nowMs)
         {
-            _readyAtMs = nowMs;
+            _owedSinceMs = nowMs;
             if (_owed > 0)
                 _owed--;
         }
 
-        public bool KeepsUp(double nowMs, double intervalMs)
+        public bool KeepsUp(double nowMs)
         {
             if (Proven)
-                return _owed < MostOwed || (_owed == MostOwed && nowMs - _readyAtMs < intervalMs * 1.5);
+                return _missed < MostMissed;
             if (_owed > 1)
                 _behindAtMs = nowMs;
-            _owed = Math.Min(_owed, MostOwed);
+            _missed = 0;
             Proven = nowMs - _behindAtMs >= TrialMs;
             return nowMs - _startedAtMs < LongestTrialMs;
         }

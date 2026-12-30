@@ -250,7 +250,7 @@ namespace Voidstrap.Integrations.Overlays
             try
             {
                 UpdateMode();
-                if (_timeline.Generating && !_load.KeepsUp(QpcMs, _timeline.IntervalMs))
+                if (_timeline.Generating && !_load.KeepsUp(QpcMs))
                     PauseFrameGen("the graphics card is too busy");
                 if (_timeline.Generating)
                     RenderAhead(untilMs);
@@ -293,7 +293,7 @@ namespace Voidstrap.Integrations.Overlays
             RenderImage next = _history[_historyCount] ??= CreateImage();
             if (!CopyFrame(frame, (HasEffects ? _raw! : next).Texture))
                 return false;
-            _load.FrameCaptured();
+            _load.FrameCaptured(QpcMs);
             _captureSrcMs = next.CapturedMs = frame.CapturedMs;
             if (HasEffects)
                 ApplyEffects(_raw!.Read, next.Target);
