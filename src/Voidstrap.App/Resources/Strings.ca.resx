@@ -11475,4 +11475,22 @@ Vols activar RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>L'inici de sessió s'ha cancel·lat a l'altre dispositiu.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Enregistraments</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>El meu ordre</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Encara no hi ha enregistraments. Enregistreu a Roblox o amb el capturador de Voidstrap i els vídeos apareixeran aquí.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Voleu moure els vídeos seleccionats a la Paperera de reciclatge? Vídeos: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Aquest vídeo s'està utilitzant. Tanqueu el programa que l'utilitza i torneu-ho a provar.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Voleu suprimir la col·lecció {0}? Els seus vídeos es queden al vostre PC.</value>
+  </data>
 </root>

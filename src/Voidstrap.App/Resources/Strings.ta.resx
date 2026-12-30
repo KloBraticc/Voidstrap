@@ -11475,4 +11475,22 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>உங்கள் மற்ற சாதனத்தில் உள்நுழைவு ரத்து செய்யப்பட்டது.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>பதிவுகள்</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>என் வரிசை</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>இன்னும் பதிவுகள் இல்லை. Roblox இல் அல்லது Voidstrap கிளிப்பர் மூலம் பதிவு செய்யுங்கள், உங்கள் வீடியோக்கள் இங்கே தோன்றும்.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>தேர்ந்தெடுத்த வீடியோக்களை மறுசுழற்சி தொட்டிக்கு நகர்த்தவா? வீடியோக்கள்: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>இந்த வீடியோ பயன்பாட்டில் உள்ளது. அதைப் பயன்படுத்தும் நிரலை மூடிவிட்டு மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} தொகுப்பை நீக்கவா? அதன் வீடியோக்கள் உங்கள் கணினியில் இருக்கும்.</value>
+  </data>
 </root>

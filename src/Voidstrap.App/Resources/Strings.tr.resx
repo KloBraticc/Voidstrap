@@ -11781,4 +11781,22 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Giriş diğer cihazında iptal edildi.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Kayıtlar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Benim sıram</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Henüz kayıt yok. Roblox'ta veya Voidstrap klip aracıyla kayıt yap, videoların burada görünür.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Seçilen videolar Geri Dönüşüm Kutusu'na taşınsın mı? Videolar: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bu video kullanımda. Onu kullanan programı kapat ve tekrar dene.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} koleksiyonu silinsin mi? Videoları bilgisayarında kalır.</value>
+  </data>
 </root>

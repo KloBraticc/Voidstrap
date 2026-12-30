@@ -11476,4 +11476,22 @@ Zapnúť RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Prihlásenie bolo na druhom zariadení zrušené.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Nahrávky</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Moje poradie</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Zatiaľ žiadne nahrávky. Nahrávajte v Robloxe alebo klipovačom Voidstrap a vaše videá sa objavia tu.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Presunúť vybraté videá do koša? Videá: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Toto video sa používa. Zatvorte program, ktorý ho používa, a skúste to znova.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Odstrániť kolekciu {0}? Jej videá zostanú vo vašom počítači.</value>
+  </data>
 </root>

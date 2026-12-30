@@ -11476,4 +11476,22 @@ Virkja RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Hætt var við innskráninguna í hinu tækinu þínu.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Upptökur</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mín röð</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Engar upptökur enn. Taktu upp í Roblox eða með Voidstrap klipparanum og myndböndin þín birtast hér.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Færa valin myndbönd í ruslafötuna? Myndbönd: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Þetta myndband er í notkun. Lokaðu forritinu sem notar það og reyndu aftur.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Eyða safninu {0}? Myndböndin verða áfram á tölvunni þinni.</value>
+  </data>
 </root>

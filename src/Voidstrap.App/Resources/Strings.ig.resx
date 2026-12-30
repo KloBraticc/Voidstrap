@@ -11470,4 +11470,22 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>A kagburu nbanye na ngwaọrụ gị ọzọ.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ndekọ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Usoro m</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Enwebeghị ndekọ. Dekọọ na Roblox ma ọ bụ jiri clipper Voidstrap, vidiyo gị ga-apụta ebe a.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Bugharịa vidiyo ndị ahọpụtara na Recycle Bin? Vidiyo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>A na-eji vidiyo a eme ihe. Mechie mmemme na-eji ya wee nwaa ọzọ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Hichapụ nchịkọta {0}? Vidiyo ya na-anọ na kọmputa gị.</value>
+  </data>
 </root>

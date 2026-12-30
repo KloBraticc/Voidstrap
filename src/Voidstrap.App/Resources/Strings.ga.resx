@@ -11476,4 +11476,22 @@ Cumasaigh RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Cealaíodh an síniú isteach ar do ghléas eile.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Taifeadtaí</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>M'ord féin</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Níl aon taifeadtaí fós ann. Taifead in Roblox nó le gearrthóir Voidstrap agus feicfear do chuid físeán anseo.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Bog na físeáin roghnaithe go dtí an Bosca Athchúrsála? Físeáin: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Tá an físeán seo in úsáid. Dún an clár atá á úsáid agus bain triail eile as.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Scrios an bailiúchán {0}? Fanann a chuid físeán ar do ríomhaire.</value>
+  </data>
 </root>

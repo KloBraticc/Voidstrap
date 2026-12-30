@@ -11781,4 +11781,22 @@
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>تم إلغاء تسجيل الدخول على جهازك الآخر.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>التسجيلات</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ترتيبي</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>لا توجد تسجيلات بعد. سجّل في Roblox أو بأداة مقاطع Voidstrap وستظهر مقاطعك هنا.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>هل تريد نقل المقاطع المحددة إلى سلة المحذوفات؟ المقاطع: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>هذا الفيديو قيد الاستخدام. أغلق البرنامج الذي يستخدمه وحاول مرة أخرى.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>هل تريد حذف المجموعة {0}؟ ستبقى مقاطعها على جهازك.</value>
+  </data>
 </root>

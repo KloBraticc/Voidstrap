@@ -11478,4 +11478,22 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Кирүү башка түзмөгүңүздө токтотулду.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Жазуулар</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Менин ирээтим</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Азырынча жазуу жок. Roblox'то же Voidstrap клиппери менен жаздырыңыз, видеолоруңуз ушул жерде көрүнөт.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Тандалган видеолор Себетке жылдырылсынбы? Видеолор: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Бул видео колдонулуп жатат. Аны колдонгон программаны жаап, кайра аракет кылыңыз.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} жыйнагы өчүрүлсүнбү? Видеолору компьютериңизде калат.</value>
+  </data>
 </root>

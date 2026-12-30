@@ -11780,4 +11780,22 @@ Aktivera RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Inloggningen avbröts på din andra enhet.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Inspelningar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Min ordning</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Inga inspelningar än. Spela in i Roblox eller med Voidstrap-klipparen så visas dina videor här.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Flytta de valda videorna till Papperskorgen? Videor: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Den här videon används. Stäng programmet som använder den och försök igen.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ta bort samlingen {0}? Videorna finns kvar på datorn.</value>
+  </data>
 </root>

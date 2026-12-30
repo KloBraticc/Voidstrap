@@ -11476,4 +11476,22 @@ RiShade සබල කරන්නද?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>ඔබේ අනෙක් උපාංගයේ පිවිසුම අවලංගු කරන ලදී.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>පටිගත කිරීම්</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>මගේ අනුපිළිවෙල</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>තවම පටිගත කිරීම් නැත. Roblox හි හෝ Voidstrap ක්ලිපරය සමඟ පටිගත කරන්න, ඔබේ වීඩියෝ මෙහි පෙනෙනු ඇත.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>තෝරාගත් වීඩියෝ ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යන්නද? වීඩියෝ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>මෙම වීඩියෝව භාවිතයේ ඇත. එය භාවිත කරන වැඩසටහන වසා නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} එකතුව මකන්නද? එහි වීඩියෝ ඔබේ පරිගණකයේ පවතී.</value>
+  </data>
 </root>

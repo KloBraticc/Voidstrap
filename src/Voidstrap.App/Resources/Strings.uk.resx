@@ -11781,4 +11781,22 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Вхід скасовано на іншому пристрої.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Записи</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Мій порядок</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Записів ще немає. Записуйте в Roblox або кліпером Voidstrap, і Ваші відео з'являться тут.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Перемістити вибрані відео до кошика? Відео: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Це відео використовується. Закрийте програму, яка його використовує, і спробуйте ще раз.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Видалити колекцію {0}? Її відео залишаться на Вашому ПК.</value>
+  </data>
 </root>

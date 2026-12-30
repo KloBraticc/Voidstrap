@@ -11476,4 +11476,22 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>ການເຂົ້າສູ່ລະບົບຖືກຍົກເລີກໃນອຸປະກອນອື່ນຂອງທ່ານ.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ການບັນທຶກ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ລຳດັບຂອງຂ້ອຍ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ຍັງບໍ່ມີການບັນທຶກ. ບັນທຶກໃນ Roblox ຫຼື ດ້ວຍ clipper ຂອງ Voidstrap ແລ້ວວິດີໂອຂອງທ່ານຈະສະແດງຢູ່ນີ້.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ຍ້າຍວິດີໂອທີ່ເລືອກໄປຖັງຂີ້ເຫຍື້ອບໍ? ວິດີໂອ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ວິດີໂອນີ້ກຳລັງຖືກໃຊ້. ປິດໂປຣແກຣມທີ່ກຳລັງໃຊ້ມັນ ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ລຶບຊຸດ {0} ບໍ? ວິດີໂອຂອງມັນຍັງຢູ່ໃນ PC ຂອງທ່ານ.</value>
+  </data>
 </root>

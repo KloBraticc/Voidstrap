@@ -621,6 +621,12 @@ namespace Voidstrap.Resources {
         public static string Ui_ModExplorer_Covered => ResourceManager.GetString("Ui.ModExplorer.Covered", resourceCulture);
         public static string Ui_ModExplorer_Skipped => ResourceManager.GetString("Ui.ModExplorer.Skipped", resourceCulture);
         public static string Ui_ModExplorer_NoRoblox => ResourceManager.GetString("Ui.ModExplorer.NoRoblox", resourceCulture);
+        public static string Ui_Recordings_Title => ResourceManager.GetString("Ui.Recordings.Title", resourceCulture);
+        public static string Ui_Recordings_Custom => ResourceManager.GetString("Ui.Recordings.Custom", resourceCulture);
+        public static string Ui_Recordings_Empty => ResourceManager.GetString("Ui.Recordings.Empty", resourceCulture);
+        public static string Ui_Recordings_DeleteConfirm => ResourceManager.GetString("Ui.Recordings.DeleteConfirm", resourceCulture);
+        public static string Ui_Recordings_InUse => ResourceManager.GetString("Ui.Recordings.InUse", resourceCulture);
+        public static string Ui_Recordings_DeleteCollection => ResourceManager.GetString("Ui.Recordings.DeleteCollection", resourceCulture);
         public static string Ui_Mods_ModExplorer => ResourceManager.GetString("Ui.Mods.ModExplorer", resourceCulture);
 
         public static string Ui_Mods_ViewAndManageFilesInYour => ResourceManager.GetString("Ui.Mods.ViewAndManageFilesInYour", resourceCulture);

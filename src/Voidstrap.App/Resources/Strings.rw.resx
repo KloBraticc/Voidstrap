@@ -11476,4 +11476,22 @@ Gufungura RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Kwinjira byahagaritswe ku kindi gikoresho cyawe.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ibyafashwe</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Uko mbitondeka</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nta byafashwe birahari. Fata amashusho muri Roblox cyangwa ukoresheje clipper ya Voidstrap, videwo zawe zizagaragara hano.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Kwimurira videwo zatoranyijwe mu gatebo k'imyanda? Videwo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Iyi videwo irakoreshwa. Funga porogaramu iyikoresha wongere ugerageze.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Gusiba icyegeranyo {0}? Videwo zacyo ziguma kuri mudasobwa yawe.</value>
+  </data>
 </root>

@@ -11781,4 +11781,22 @@ Bật RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Đăng nhập đã bị hủy trên thiết bị khác của bạn.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Bản ghi</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Thứ tự của tôi</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Chưa có bản ghi nào. Hãy quay trong Roblox hoặc bằng trình cắt clip của Voidstrap, video của bạn sẽ hiện ở đây.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Chuyển các video đã chọn vào Thùng rác? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video này đang được sử dụng. Hãy đóng chương trình đang dùng nó rồi thử lại.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Xóa bộ sưu tập {0}? Các video vẫn còn trên máy của bạn.</value>
+  </data>
 </root>

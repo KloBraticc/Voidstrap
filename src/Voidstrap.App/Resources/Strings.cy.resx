@@ -11475,4 +11475,22 @@ Galluogi RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Cafodd y mewngofnodi ei ganslo ar eich dyfais arall.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Recordiadau</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Fy nhrefn i</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Dim recordiadau eto. Recordiwch yn Roblox neu gyda chlipiwr Voidstrap a bydd eich fideos yn ymddangos yma.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Symud y fideos a ddewiswyd i'r Bin Ailgylchu? Fideos: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Mae'r fideo hwn yn cael ei ddefnyddio. Caewch y rhaglen sy'n ei ddefnyddio a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Dileu'r casgliad {0}? Mae ei fideos yn aros ar eich cyfrifiadur.</value>
+  </data>
 </root>

@@ -11475,4 +11475,22 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Уваход скасаваны на іншай прыладзе.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Запісы</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Мой парадак</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Запісаў пакуль няма. Запісвайце ў Roblox або кліперам Voidstrap, і вашы відэа з'явяцца тут.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Перамясціць выбраныя відэа ў Сметніцу? Відэа: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Гэта відэа выкарыстоўваецца. Закрыйце праграму, якая яго выкарыстоўвае, і паспрабуйце зноў.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Выдаліць калекцыю {0}? Яе відэа застануцца на вашым ПК.</value>
+  </data>
 </root>

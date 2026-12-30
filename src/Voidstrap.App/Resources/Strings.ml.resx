@@ -11476,4 +11476,22 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിൽ സൈൻ ഇൻ റദ്ദാക്കി.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>റെക്കോർഡിംഗുകൾ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>എന്റെ ക്രമം</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ഇതുവരെ റെക്കോർഡിംഗുകളില്ല. Roblox ലോ Voidstrap ക്ലിപ്പർ ഉപയോഗിച്ചോ റെക്കോർഡ് ചെയ്യുക, നിങ്ങളുടെ വീഡിയോകൾ ഇവിടെ കാണാം.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത വീഡിയോകൾ റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റണോ? വീഡിയോകൾ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ഈ വീഡിയോ ഉപയോഗത്തിലാണ്. അത് ഉപയോഗിക്കുന്ന പ്രോഗ്രാം അടച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} ശേഖരം ഇല്ലാതാക്കണോ? അതിലെ വീഡിയോകൾ നിങ്ങളുടെ പിസിയിൽ തുടരും.</value>
+  </data>
 </root>

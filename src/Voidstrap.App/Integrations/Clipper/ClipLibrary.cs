@@ -37,7 +37,7 @@ internal static class ClipLibrary
 
     private static string RewindFolder => Path.Combine(Folder, ".rewind");
 
-    private static readonly string[] Extensions = [".mp4", ".mov", ".m4v"];
+    internal static readonly string[] Extensions = [".mp4", ".mov", ".m4v"];
 
     public static string NewPath(string? title, bool recording, DateTime time, string extension) =>
         FreePath(Folder, CleanTitle(title) + (recording ? "_Rec_" : "_") + time.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture), extension);
@@ -181,7 +181,7 @@ internal static class ClipLibrary
         return cleaned.Length == 0 ? "Roblox" : cleaned;
     }
 
-    private static async Task<bool> TakePictureAsync(SavedClipInfo clip, string picture, long timeMs, int width, CancellationToken token)
+    internal static async Task<bool> TakePictureAsync(SavedClipInfo clip, string picture, long timeMs, int width, CancellationToken token)
     {
         const string LOG_IDENT = "ClipLibrary::TakePictureAsync";
         if (!await NativeClipper.PrepareAsync(token).ConfigureAwait(false))

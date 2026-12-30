@@ -11472,4 +11472,22 @@ Ma la shidaa RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Gelitaanka waxaa laga joojiyay qalabkaaga kale.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Duubitaannada</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Habaynteyda</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Weli ma jiraan duubitaanno. Ku duub Roblox ama clipper-ka Voidstrap, muuqaalladaaduna halkan ayay ka soo muuqan doonaan.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Ma loo raraa muuqaallada la doortay Recycle Bin? Muuqaallo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Muuqaalkan waa la isticmaalayaa. Xir barnaamijka isticmaalaya oo isku day mar kale.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ma tirtirtaa ururinta {0}? Muuqaalladeedu waxay ku harayaan kombiyuutarkaaga.</value>
+  </data>
 </root>

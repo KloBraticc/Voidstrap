@@ -11476,4 +11476,22 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>તમારા બીજા ઉપકરણ પર સાઇન ઇન રદ થયું.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>રેકોર્ડિંગ્સ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>મારો ક્રમ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>હજી કોઈ રેકોર્ડિંગ નથી. Roblox માં અથવા Voidstrap ક્લિપરથી રેકોર્ડ કરો અને તમારા વિડિયો અહીં દેખાશે.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>પસંદ કરેલા વિડિયો રિસાયકલ બિનમાં ખસેડવા? વિડિયો: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>આ વિડિયો ઉપયોગમાં છે. તેને વાપરતો પ્રોગ્રામ બંધ કરી ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} સંગ્રહ કાઢી નાખવો? તેના વિડિયો તમારા પીસી પર રહેશે.</value>
+  </data>
 </root>

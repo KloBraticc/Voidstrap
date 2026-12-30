@@ -11476,4 +11476,22 @@ RiShade فعال شي؟</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>ننوتل ستاسو په بله وسیله کې لغوه شول.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ثبتونه</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>زما ترتیب</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>تر اوسه کوم ثبت نشته. په Roblox کې یا د Voidstrap کلیپر سره ثبت کړئ، ستاسو ویډیوګانې به دلته ښکاره شي.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ټاکل شوې ویډیوګانې ریسایکل بین ته ولېږدول شي؟ ویډیوګانې: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>دا ویډیو کارول کېږي. هغه پروګرام بند کړئ چې کاروي یې او بیا هڅه وکړئ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>د {0} ټولګه ړنګه شي؟ ویډیوګانې یې ستاسو په کمپیوټر کې پاتې کېږي.</value>
+  </data>
 </root>

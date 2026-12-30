@@ -11781,4 +11781,22 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Kirjautuminen peruttiin toisella laitteellasi.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Tallenteet</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Oma järjestys</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ei vielä tallenteita. Tallenna Robloxissa tai Voidstrapin klipperillä, niin videosi näkyvät täällä.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Siirretäänkö valitut videot roskakoriin? Videot: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Tämä video on käytössä. Sulje sitä käyttävä ohjelma ja yritä uudelleen.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Poistetaanko kokoelma {0}? Sen videot jäävät tietokoneellesi.</value>
+  </data>
 </root>

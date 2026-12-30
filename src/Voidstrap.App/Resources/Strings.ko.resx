@@ -11782,4 +11782,22 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>다른 기기에서 로그인이 취소되었습니다.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>녹화</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>내 순서</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>아직 녹화가 없습니다. Roblox 또는 Voidstrap 클리퍼로 녹화하면 동영상이 여기에 표시됩니다.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>선택한 동영상을 휴지통으로 이동하시겠습니까? 동영상: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>이 동영상은 사용 중입니다. 사용 중인 프로그램을 닫고 다시 시도하십시오.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} 모음을 삭제하시겠습니까? 동영상은 PC에 남아 있습니다.</value>
+  </data>
 </root>

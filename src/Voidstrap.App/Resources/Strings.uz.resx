@@ -11477,4 +11477,22 @@ RiShade yoqilsinmi?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Kirish boshqa qurilmangizda bekor qilindi.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Yozuvlar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mening tartibim</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Hali yozuvlar yo‘q. Roblox’da yoki Voidstrap klipperi bilan yozing, videolaringiz shu yerda chiqadi.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Tanlangan videolar Savatga ko‘chirilsinmi? Videolar: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bu video ishlatilmoqda. Uni ishlatayotgan dasturni yopib, qayta urinib ko‘ring.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} to‘plami o‘chirilsinmi? Videolari kompyuteringizda qoladi.</value>
+  </data>
 </root>

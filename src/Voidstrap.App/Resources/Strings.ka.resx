@@ -11476,4 +11476,22 @@ Uptime: {1}
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>შესვლა გაუქმდა თქვენს მეორე მოწყობილობაზე.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ჩანაწერები</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ჩემი თანმიმდევრობა</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ჩანაწერები ჯერ არ არის. ჩაწერეთ Roblox-ში ან Voidstrap-ის კლიპერით და თქვენი ვიდეოები აქ გამოჩნდება.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>გადავიტანოთ არჩეული ვიდეოები სანაგვე ურნაში? ვიდეოები: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ეს ვიდეო გამოიყენება. დახურეთ პროგრამა, რომელიც მას იყენებს, და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>წაიშალოს კოლექცია {0}? მისი ვიდეოები თქვენს კომპიუტერში დარჩება.</value>
+  </data>
 </root>

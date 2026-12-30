@@ -11782,4 +11782,22 @@ Pavyzdys:
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Prisijungimas atšauktas kitame jūsų įrenginyje.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Įrašai</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mano tvarka</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Įrašų dar nėra. Įrašykite Roblox arba su Voidstrap įrašymo įrankiu, ir jūsų vaizdo įrašai atsiras čia.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Perkelti pasirinktus vaizdo įrašus į šiukšlinę? Vaizdo įrašai: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Šis vaizdo įrašas naudojamas. Uždarykite jį naudojančią programą ir bandykite dar kartą.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ištrinti kolekciją {0}? Jos vaizdo įrašai lieka jūsų kompiuteryje.</value>
+  </data>
 </root>

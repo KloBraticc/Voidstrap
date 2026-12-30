@@ -11475,4 +11475,22 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>သင့်အခြားစက်တွင် ဝင်ရောက်မှုကို ပယ်ဖျက်လိုက်သည်။</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ရိုက်ကူးမှုများ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ကျွန်ုပ်၏အစီအစဉ်</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ရိုက်ကူးမှု မရှိသေးပါ။ Roblox တွင် သို့မဟုတ် Voidstrap clipper ဖြင့် ရိုက်ကူးပါ၊ သင့်ဗီဒီယိုများ ဤနေရာတွင် ပေါ်လာမည်။</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ရွေးထားသောဗီဒီယိုများကို အမှိုက်ပုံးသို့ ရွှေ့မလား။ ဗီဒီယိုများ- {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ဤဗီဒီယိုကို အသုံးပြုနေသည်။ အသုံးပြုနေသော ပရိုဂရမ်ကို ပိတ်ပြီး ထပ်ကြိုးစားပါ။</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} စုစည်းမှုကို ဖျက်မလား။ ၎င်း၏ဗီဒီယိုများ သင့်ကွန်ပျူတာတွင် ကျန်ရှိမည်။</value>
+  </data>
 </root>

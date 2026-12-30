@@ -11780,4 +11780,22 @@ RiShade aktivieren?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Die Anmeldung wurde auf deinem anderen Gerät abgebrochen.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Aufnahmen</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Meine Reihenfolge</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Noch keine Aufnahmen. Nimm in Roblox oder mit dem Voidstrap Clipper auf, dann erscheinen deine Videos hier.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Die ausgewählten Videos in den Papierkorb verschieben? Videos: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Dieses Video wird gerade verwendet. Schließe das Programm, das es verwendet, und versuche es erneut.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Die Sammlung {0} löschen? Ihre Videos bleiben auf deinem PC.</value>
+  </data>
 </root>

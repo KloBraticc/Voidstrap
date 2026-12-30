@@ -11782,4 +11782,22 @@ RiShade inschakelen?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Het inloggen is op je andere apparaat geannuleerd.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Opnames</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mijn volgorde</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nog geen opnames. Neem op in Roblox of met de Voidstrap clipper en je video's verschijnen hier.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>De geselecteerde video's naar de Prullenbak verplaatsen? Video's: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Deze video is in gebruik. Sluit het programma dat hem gebruikt en probeer het opnieuw.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>De verzameling {0} verwijderen? De video's blijven op je pc staan.</value>
+  </data>
 </root>

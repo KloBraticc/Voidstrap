@@ -258,6 +258,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["LibraryPage"] = "Library",
         ["PrivateServersPage"] = "Private Servers",
         ["NewsPage"] = "News",
+        ["RecordingsPage"] = "Recordings",
         ["VoidstrapModsPage"] = "Voidstrap Mods",
         ["FriendsPage"] = "Friends",
         ["AccountsPage"] = "Account Manager",
@@ -805,6 +806,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             || ReferenceEquals(page, _accountsPage)
             || ReferenceEquals(page, _robloxNewsPage)
             || ReferenceEquals(page, _voidstrapModsPage)
+            || ReferenceEquals(page, _recordingsPage)
             || ReferenceEquals(page, _modPacksPage)
             || ReferenceEquals(page, _themeEditorPage)
             || ReferenceEquals(page, _effectsPage)
@@ -953,7 +955,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (content is not DownloadsPage)
             SetClientBackdrop(null);
         bool hasOwnSidebar = content is LibraryPage or PrivateServersPage or AccountsPage;
-        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or UserProfilePage or ThemeEditorPage or EffectsPage;
+        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or RecordingsPage or ExtensionPage or FriendsPage or AvatarPage or UserProfilePage or ThemeEditorPage or EffectsPage;
         SetRootNavigationShown(!hasOwnSidebar && !hidesSidebar);
         SidebarToggle.Visibility = hidesSidebar ? Visibility.Collapsed : Visibility.Visible;
         SynchronizeSidebarSelection(content);
@@ -1071,6 +1073,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         TopNavServers.Tag = content is PrivateServersPage ? "Active" : null;
         TopNavManager.Tag = content is DownloadsPage ? "Active" : null;
         TopNavNews.Tag = content is NewsPage ? "Active" : null;
+        TopNavRecordings.Tag = content is RecordingsPage ? "Active" : null;
         TopNavVoidstrapMods.Tag = content is VoidstrapModsPage ? "Active" : null;
     }
 
@@ -2195,6 +2198,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private DownloadsPage? _managerPage;
 
     private NewsPage? _newsPage;
+
+    private RecordingsPage? _recordingsPage;
+
+    private void TopNavRecordings_Click(object sender, RoutedEventArgs e) => OpenRecordingsPage();
 
     private void TopNavNews_Click(object sender, RoutedEventArgs e)
     {
@@ -5991,6 +5998,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _accountsPage?.Release();
         _accountsPage = null;
         _robloxNewsPage = null;
+        _recordingsPage?.Release();
+        _recordingsPage = null;
         try
         {
             RootNavigation.ClearCache();

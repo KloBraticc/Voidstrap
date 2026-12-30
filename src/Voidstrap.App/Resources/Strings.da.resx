@@ -11475,4 +11475,22 @@ Aktivér RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Login blev annulleret på din anden enhed.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Optagelser</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Min rækkefølge</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ingen optagelser endnu. Optag i Roblox eller med Voidstrap-klipperen, så vises dine videoer her.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Flyt de valgte videoer til Papirkurven? Videoer: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Denne video er i brug. Luk programmet, der bruger den, og prøv igen.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Slet samlingen {0}? Dens videoer bliver på din pc.</value>
+  </data>
 </root>

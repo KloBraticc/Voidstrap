@@ -11476,4 +11476,22 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସରେ ସାଇନ ଇନ ବାତିଲ ହେଲା।</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ରେକର୍ଡିଂ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ମୋର କ୍ରମ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରେକର୍ଡିଂ ନାହିଁ। Roblox ରେ କିମ୍ବା Voidstrap କ୍ଲିପର ସହିତ ରେକର୍ଡ କରନ୍ତୁ, ଆପଣଙ୍କ ଭିଡିଓ ଏଠାରେ ଦେଖାଯିବ।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ବଛାଯାଇଥିବା ଭିଡିଓ ରିସାଇକଲ ବିନକୁ ନେବେ? ଭିଡିଓ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ଏହି ଭିଡିଓ ବ୍ୟବହାରରେ ଅଛି। ଏହାକୁ ବ୍ୟବହାର କରୁଥିବା ପ୍ରୋଗ୍ରାମ ବନ୍ଦ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} ସଂଗ୍ରହ ବିଲୋପ କରିବେ? ଏହାର ଭିଡିଓ ଆପଣଙ୍କ ପିସିରେ ରହିବ।</value>
+  </data>
 </root>

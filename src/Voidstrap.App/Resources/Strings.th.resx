@@ -11781,4 +11781,22 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>การลงชื่อเข้าใช้ถูกยกเลิกบนอุปกรณ์อีกเครื่องของคุณ</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>การบันทึก</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ลำดับของฉัน</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ยังไม่มีการบันทึก บันทึกใน Roblox หรือด้วยคลิปเปอร์ของ Voidstrap แล้ววิดีโอของคุณจะแสดงที่นี่</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ย้ายวิดีโอที่เลือกไปยังถังรีไซเคิลหรือไม่ วิดีโอ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>วิดีโอนี้กำลังถูกใช้งาน ปิดโปรแกรมที่ใช้อยู่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ลบคอลเลกชัน {0} หรือไม่ วิดีโอยังคงอยู่ในพีซีของคุณ</value>
+  </data>
 </root>

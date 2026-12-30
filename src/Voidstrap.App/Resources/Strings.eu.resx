@@ -11475,4 +11475,22 @@ RiShade gaitu?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Saio-hasiera zure beste gailuan utzi da bertan behera.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Grabazioak</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Nire ordena</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Oraindik ez dago grabaziorik. Grabatu Robloxen edo Voidstrap klipperrarekin eta zure bideoak hemen agertuko dira.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Hautatutako bideoak zakarrontzira eraman? Bideoak: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bideo hau erabiltzen ari da. Itxi erabiltzen duen programa eta saiatu berriro.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} bilduma ezabatu? Bere bideoak zure ordenagailuan geratzen dira.</value>
+  </data>
 </root>

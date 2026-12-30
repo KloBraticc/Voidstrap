@@ -11475,4 +11475,22 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>كىرىش باشقا ئۈسكۈنىڭىزدە بىكار قىلىندى.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>خاتىرىلەر</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>مېنىڭ تەرتىپىم</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>تېخى خاتىرە يوق. Roblox تا ياكى Voidstrap كلىپچىسى بىلەن خاتىرىلەڭ، ۋىدىيولىرىڭىز بۇ يەردە كۆرۈنىدۇ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>تاللانغان ۋىدىيولار ئەخلەتخانىغا يۆتكەلسۇنمۇ؟ ۋىدىيولار: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>بۇ ۋىدىيو ئىشلىتىلىۋاتىدۇ. ئۇنى ئىشلىتىۋاتقان پروگراممىنى تاقاپ قايتا سىناڭ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} توپلىمى ئۆچۈرۈلسۇنمۇ؟ ۋىدىيولىرى كومپيۇتېرىڭىزدا قالىدۇ.</value>
+  </data>
 </root>

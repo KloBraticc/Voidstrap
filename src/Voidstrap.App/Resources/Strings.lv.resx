@@ -11476,4 +11476,22 @@ Iespējot RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Pierakstīšanās tika atcelta otrā ierīcē.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ieraksti</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mana secība</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Vēl nav ierakstu. Ieraksti Roblox vai ar Voidstrap klipu rīku, un tavi video parādīsies šeit.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Pārvietot atlasītos video uz atkritni? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Šis video tiek izmantots. Aizver programmu, kas to izmanto, un mēģini vēlreiz.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Dzēst kolekciju {0}? Tās video paliek tavā datorā.</value>
+  </data>
 </root>

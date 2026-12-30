@@ -11473,4 +11473,22 @@ Vula i-RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Ukungena kukhanseliwe kwenye idivayisi yakho.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Okurekhodiwe</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ukuhleleka kwami</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Akukabikho okurekhodiwe. Rekhoda ku-Roblox noma nge-clipper ye-Voidstrap, amavidiyo akho azovela lapha.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Hambisa amavidiyo akhethiwe kuMgqomo Wokuvuselela? Amavidiyo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Le vidiyo iyasetshenziswa. Vala uhlelo oluyisebenzisayo bese uzama futhi.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Sula iqoqo {0}? Amavidiyo alo ahlala kukhompyutha yakho.</value>
+  </data>
 </root>

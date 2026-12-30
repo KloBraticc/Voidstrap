@@ -11782,4 +11782,22 @@ Attivare RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>L'accesso è stato annullato sull'altro dispositivo.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Registrazioni</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Il mio ordine</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nessuna registrazione. Registra in Roblox o con il clipper di Voidstrap e i tuoi video appariranno qui.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Spostare i video selezionati nel Cestino? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Questo video è in uso. Chiudi il programma che lo usa e riprova.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Eliminare la raccolta {0}? I suoi video restano sul tuo PC.</value>
+  </data>
 </root>

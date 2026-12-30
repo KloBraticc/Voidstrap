@@ -11475,4 +11475,22 @@ RiShade فعال کریں؟</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>آپ کے دوسرے آلے پر سائن ان منسوخ کر دیا گیا۔</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ریکارڈنگز</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>میری ترتیب</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ابھی کوئی ریکارڈنگ نہیں۔ Roblox میں یا Voidstrap کلپر سے ریکارڈ کریں، آپ کی ویڈیوز یہاں نظر آئیں گی۔</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>منتخب ویڈیوز ری سائیکل بن میں منتقل کریں؟ ویڈیوز: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>یہ ویڈیو استعمال میں ہے۔ اسے استعمال کرنے والا پروگرام بند کر کے دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>مجموعہ {0} حذف کریں؟ اس کی ویڈیوز آپ کے پی سی پر رہیں گی۔</value>
+  </data>
 </root>

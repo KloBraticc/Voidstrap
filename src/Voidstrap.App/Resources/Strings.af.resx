@@ -11475,4 +11475,22 @@ Aktiveer RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Die aanmelding is op jou ander toestel gekanselleer.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Opnames</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>My volgorde</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nog geen opnames nie. Neem op in Roblox of met die Voidstrap-knipper en jou video's verskyn hier.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Skuif die gekose video's na die Herwinningsmandjie? Video's: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Hierdie video word gebruik. Maak die program toe wat dit gebruik en probeer weer.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Vee die versameling {0} uit? Sy video's bly op jou rekenaar.</value>
+  </data>
 </root>

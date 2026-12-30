@@ -11475,4 +11475,22 @@ Kas lubada RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Sisselogimine tühistati teises seadmes.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Salvestised</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Minu järjestus</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Salvestisi veel pole. Salvesta Robloxis või Voidstrapi klipperiga ja sinu videod ilmuvad siia.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Kas teisaldada valitud videod prügikasti? Videod: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>See video on kasutusel. Sulge seda kasutav programm ja proovi uuesti.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Kas kustutada kogu {0}? Selle videod jäävad sinu arvutisse.</value>
+  </data>
 </root>

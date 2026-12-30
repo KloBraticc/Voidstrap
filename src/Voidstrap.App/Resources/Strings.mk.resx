@@ -11476,4 +11476,22 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Најавувањето е откажано на другиот уред.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Снимки</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Мој редослед</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Сè уште нема снимки. Снимај во Roblox или со клиперот на Voidstrap и твоите видеа ќе се појават тука.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Да се преместат избраните видеа во корпата за отпадоци? Видеа: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ова видео се користи. Затвори ја програмата што го користи и обиди се повторно.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Да се избрише колекцијата {0}? Нејзините видеа остануваат на твојот компјутер.</value>
+  </data>
 </root>

@@ -11476,4 +11476,22 @@ Tixgħel RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Id-dħul tħassar fuq l-apparat l-ieħor tiegħek.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Reġistrazzjonijiet</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>L-ordni tiegħi</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Għad m'hemmx reġistrazzjonijiet. Irrekordja f'Roblox jew bil-clipper ta' Voidstrap u l-vidjos tiegħek jidhru hawn.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Tmexxi l-vidjos magħżula lejn ir-Recycle Bin? Vidjos: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Dan il-vidjo qed jintuża. Agħlaq il-programm li qed jużah u erġa' pprova.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Tħassar il-kollezzjoni {0}? Il-vidjos tagħha jibqgħu fuq il-PC tiegħek.</value>
+  </data>
 </root>

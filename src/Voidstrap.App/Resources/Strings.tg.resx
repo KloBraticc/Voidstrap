@@ -11477,4 +11477,22 @@ RiShade фаъол карда шавад?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Воридшавӣ дар дастгоҳи дигаратон бекор карда шуд.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Сабтҳо</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Тартиби ман</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ҳанӯз сабт нест. Дар Roblox ё бо клиппери Voidstrap сабт кунед ва видеоҳоятон дар ин ҷо пайдо мешаванд.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Видеоҳои интихобшуда ба сабад гузаронида шаванд? Видеоҳо: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ин видео истифода мешавад. Барномаеро, ки онро истифода мебарад, пӯшед ва дубора кӯшиш кунед.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Маҷмӯаи {0} нест карда шавад? Видеоҳои он дар компютери шумо мемонанд.</value>
+  </data>
 </root>

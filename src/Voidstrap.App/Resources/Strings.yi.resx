@@ -11475,4 +11475,22 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>דער אַרײַנלאָג איז אָפּגערופֿן געוואָרן אויף אײַער אַנדער מיטל.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>רעקאָרדירונגען</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>מײַן סדר</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>נאָך קיין רעקאָרדירונגען. רעקאָרדירט אין Roblox אָדער מיטן Voidstrap קליפּער, און אײַערע ווידעאָס וועלן זיך באַווײַזן דאָ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>אַריבערפֿירן די אויסגעקליבענע ווידעאָס אין מיסטקאַסטן? ווידעאָס: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>די ווידעאָ איז אין באַנוץ. פֿאַרמאַכט די פּראָגראַם וואָס ניצט זי און פּרוּווט נאָך אַ מאָל.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>אויסמעקן די זאַמלונג {0}? אירע ווידעאָס בלײַבן אויף אײַער קאָמפּיוטער.</value>
+  </data>
 </root>

@@ -11782,4 +11782,22 @@ Aktifkan RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Proses masuk dibatalkan di perangkat Anda yang lain.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Rekaman</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Urutan saya</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Belum ada rekaman. Rekam di Roblox atau dengan clipper Voidstrap, dan video Anda akan muncul di sini.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Pindahkan video yang dipilih ke Recycle Bin? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video ini sedang digunakan. Tutup program yang memakainya lalu coba lagi.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Hapus koleksi {0}? Videonya tetap ada di PC Anda.</value>
+  </data>
 </root>

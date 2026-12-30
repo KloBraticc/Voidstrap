@@ -11471,4 +11471,22 @@ Washa RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Kuingia kulighairiwa kwenye kifaa chako kingine.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Rekodi</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mpangilio wangu</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Bado hakuna rekodi. Rekodi ndani ya Roblox au kwa clipper ya Voidstrap na video zako zitaonekana hapa.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Hamisha video zilizochaguliwa hadi kwenye Pipa la Taka? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video hii inatumika. Funga programu inayoitumia kisha ujaribu tena.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Futa mkusanyiko {0}? Video zake zinabaki kwenye kompyuta yako.</value>
+  </data>
 </root>

@@ -11475,4 +11475,22 @@ RiShade চালু করবেন?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>আপনার অন্য ডিভাইসে সাইন ইন বাতিল করা হয়েছে।</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>রেকর্ডিং</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>আমার ক্রম</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>এখনও কোনো রেকর্ডিং নেই। Roblox এ বা Voidstrap ক্লিপার দিয়ে রেকর্ড করুন, ভিডিও এখানে দেখা যাবে।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>নির্বাচিত ভিডিও রিসাইকেল বিনে সরাবেন? ভিডিও: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>এই ভিডিও ব্যবহৃত হচ্ছে। যে প্রোগ্রাম এটি ব্যবহার করছে তা বন্ধ করে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} সংগ্রহটি মুছবেন? এর ভিডিও আপনার পিসিতে থাকবে।</value>
+  </data>
 </root>

@@ -11782,4 +11782,22 @@ Włączyć RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Logowanie anulowano na drugim urządzeniu.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Nagrania</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Moja kolejność</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nie ma jeszcze nagrań. Nagrywaj w Robloxie albo klipperem Voidstrap, a twoje filmy pojawią się tutaj.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Przenieść wybrane filmy do Kosza? Filmy: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ten film jest używany. Zamknij program, który go używa, i spróbuj ponownie.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Usunąć kolekcję {0}? Jej filmy zostaną na twoim komputerze.</value>
+  </data>
 </root>

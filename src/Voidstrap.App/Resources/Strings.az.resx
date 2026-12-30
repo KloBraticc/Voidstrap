@@ -11477,4 +11477,22 @@ RiShade aktiv edilsin?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Giriş digər cihazınızda ləğv edildi.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Yazılar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mənim sıram</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Hələ yazı yoxdur. Roblox-da və ya Voidstrap klipperi ilə çəkin, videolarınız burada görünəcək.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Seçilmiş videolar Zibil qutusuna köçürülsün? Videolar: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bu video istifadə olunur. Onu istifadə edən proqramı bağlayıb yenidən cəhd edin.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} kolleksiyası silinsin? Videoları kompüterinizdə qalacaq.</value>
+  </data>
 </root>

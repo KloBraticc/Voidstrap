@@ -107,6 +107,12 @@ public static class PlaySessionLog
         }
     }
 
+    public static IReadOnlyList<Entry> ForEveryone()
+    {
+        lock (Gate)
+            return TryReadCore(out StoreData data) ? data.Accounts.Values.SelectMany(static entries => entries).Where(static entry => entry.End > entry.Start).ToList() : [];
+    }
+
     private static bool TryReadCore(out StoreData data)
     {
         const string LOG_IDENT = "PlaySessionLog::Read";

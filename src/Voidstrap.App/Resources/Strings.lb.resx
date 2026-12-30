@@ -11476,4 +11476,22 @@ RiShade aktivéieren?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>D'Umeldung gouf op dengem aneren Apparat ofgebrach.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Opnamen</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Meng Reiefolleg</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nach keng Opnamen. Huel a Roblox oder mam Voidstrap Clipper op, da stinn deng Videoen hei.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Déi ausgewielt Videoen an de Pabeierkuerf réckelen? Videoen: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Dëse Video gëtt grad benotzt. Maach de Programm zou, deen e benotzt, a probéier et nach eng Kéier.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>D'Sammlung {0} läschen? Hir Videoe bleiwen op dengem PC.</value>
+  </data>
 </root>

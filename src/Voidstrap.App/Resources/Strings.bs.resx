@@ -11475,4 +11475,22 @@ Omogućiti RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Prijava je otkazana na drugom uređaju.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Snimci</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Moj redoslijed</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Još nema snimaka. Snimajte u Robloxu ili Voidstrap kliperom i vaši videi će se pojaviti ovdje.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Premjestiti odabrane videe u korpu za smeće? Videi: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ovaj video se koristi. Zatvorite program koji ga koristi i pokušajte ponovo.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Obrisati kolekciju {0}? Njeni videi ostaju na vašem računaru.</value>
+  </data>
 </root>

@@ -11476,4 +11476,22 @@ Omogočim RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Prijava je bila preklicana v drugi napravi.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Posnetki</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Moj vrstni red</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Posnetkov še ni. Snemajte v Robloxu ali s snemalnikom Voidstrap in vaši videoposnetki se bodo prikazali tukaj.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Premaknem izbrane videoposnetke v koš? Videoposnetki: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ta videoposnetek je v uporabi. Zaprite program, ki ga uporablja, in poskusite znova.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Izbrišem zbirko {0}? Njeni videoposnetki ostanejo v vašem računalniku.</value>
+  </data>
 </root>

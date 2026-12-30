@@ -11475,4 +11475,22 @@ Whakahohe i a RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>I whakakorea te takiuru i tō pūrere kē.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Hopukanga</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Taku raupapa</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Kāore anō he hopukanga. Hopukina i Roblox, mā te clipper Voidstrap rānei, ka puta ō ataata ki konei.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Nekehia ngā ataata kua tīpakohia ki te Ipupara? Ataata: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Kei te whakamahia tēnei ataata. Katia te papatono e whakamahi ana, ka ngana anō.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Mukua te kohinga {0}? Ka noho tonu ōna ataata ki tō rorohiko.</value>
+  </data>
 </root>

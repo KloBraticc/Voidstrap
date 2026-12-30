@@ -11476,4 +11476,22 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>ការចូលត្រូវបានបោះបង់នៅលើឧបករណ៍ផ្សេងរបស់អ្នក។</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ការថតទុក</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>លំដាប់របស់ខ្ញុំ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>មិនទាន់មានការថតនៅឡើយ។ ថតក្នុង Roblox ឬដោយឧបករណ៍ថតរបស់ Voidstrap នោះវីដេអូរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ផ្លាស់ទីវីដេអូដែលបានជ្រើសទៅធុងសំរាម? វីដេអូ៖ {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>វីដេអូនេះកំពុងប្រើ។ បិទកម្មវិធីដែលកំពុងប្រើវា ហើយព្យាយាមម្តងទៀត។</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>លុបបណ្តុំ {0}? វីដេអូរបស់វានៅតែមានក្នុងកុំព្យូទ័ររបស់អ្នក។</value>
+  </data>
 </root>

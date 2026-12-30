@@ -11476,4 +11476,22 @@ RiShade فعال ڪجي؟</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>توهان جي ٻي ڊوائيس تي سائن ان منسوخ ڪيو ويو.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>رڪارڊنگ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>منهنجي ترتيب</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>اڃا ڪا رڪارڊنگ ناهي. Roblox ۾ يا Voidstrap ڪلپر سان رڪارڊ ڪريو، توهان جون وڊيوز هتي نظر اينديون.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>چونڊيل وڊيوز ري سائيڪل بن ۾ منتقل ڪجن؟ وڊيوز: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>هي وڊيو استعمال ۾ آهي. ان کي استعمال ڪندڙ پروگرام بند ڪري ٻيهر ڪوشش ڪريو.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>مجموعو {0} حذف ڪجي؟ ان جون وڊيوز توهان جي ڪمپيوٽر تي رهنديون.</value>
+  </data>
 </root>

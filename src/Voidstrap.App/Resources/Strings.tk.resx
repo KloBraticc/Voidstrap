@@ -11475,4 +11475,22 @@ RiShade açylsynmy?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Giriş beýleki enjamyňyzda ýatyryldy.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Ýazgylar</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Meniň tertibim</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Heniz ýazgy ýok. Roblox-da ýa-da Voidstrap klipperi bilen ýazyň, wideolaryňyz şu ýerde görüner.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Saýlanan wideolar Zibil sebedine geçirilsinmi? Wideolar: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Bu wideo ulanylýar. Ony ulanýan programmany ýapyp, gaýtadan synanyşyň.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} ýygyndysy pozulsynmy? Wideolary kompýuteriňizde galar.</value>
+  </data>
 </root>

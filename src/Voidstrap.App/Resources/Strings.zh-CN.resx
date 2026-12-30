@@ -11781,4 +11781,22 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>已在您的另一台设备上取消登录。</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>录像</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>我的顺序</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>还没有录像。在 Roblox 中或使用 Voidstrap 剪辑工具录制，您的视频会显示在这里。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>将所选视频移到回收站？视频：{0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>此视频正在使用中。请关闭正在使用它的程序，然后重试。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>删除收藏集 {0}？其中的视频会保留在您的电脑上。</value>
+  </data>
 </root>

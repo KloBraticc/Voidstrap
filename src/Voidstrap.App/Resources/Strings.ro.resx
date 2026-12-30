@@ -11782,4 +11782,22 @@ Activezi RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Conectarea a fost anulată pe celălalt dispozitiv.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Înregistrări</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ordinea mea</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nu există încă înregistrări. Înregistrează în Roblox sau cu clipperul Voidstrap și videoclipurile tale apar aici.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Muți videoclipurile selectate în Coșul de reciclare? Videoclipuri: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Acest videoclip este în uz. Închide programul care îl folosește și încearcă din nou.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ștergi colecția {0}? Videoclipurile ei rămân pe PC-ul tău.</value>
+  </data>
 </root>

@@ -11782,4 +11782,22 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>A bejelentkezést megszakították a másik eszközödön.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Felvételek</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Saját sorrend</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Még nincsenek felvételek. Rögzíts a Robloxban vagy a Voidstrap klipperrel, és a videóid itt jelennek meg.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>A kijelölt videók áthelyezése a Lomtárba? Videók: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ez a videó használatban van. Zárd be az azt használó programot, és próbáld újra.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Törlöd a(z) {0} gyűjteményt? A videói a gépeden maradnak.</value>
+  </data>
 </root>

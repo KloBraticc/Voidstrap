@@ -11476,4 +11476,22 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Մուտքը չեղարկվել է ձեր մյուս սարքում։</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Տեսագրություններ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Իմ հերթականությունը</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Դեռ տեսագրություններ չկան։ Տեսագրեք Roblox-ում կամ Voidstrap-ի քլիփերով, և ձեր տեսանյութերը կհայտնվեն այստեղ։</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Տեղափոխե՞լ ընտրված տեսանյութերը աղբարկղ։ Տեսանյութեր՝ {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Այս տեսանյութն օգտագործվում է։ Փակեք այն օգտագործող ծրագիրը և նորից փորձեք։</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ջնջե՞լ {0} հավաքածուն։ Դրա տեսանյութերը կմնան ձեր համակարգչում։</value>
+  </data>
 </root>

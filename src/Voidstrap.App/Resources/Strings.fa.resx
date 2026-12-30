@@ -11781,4 +11781,22 @@ RiShade فعال شود؟</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>ورود در دستگاه دیگر شما لغو شد.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ضبط‌ها</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ترتیب من</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>هنوز ضبطی وجود ندارد. در Roblox یا با کلیپر Voidstrap ضبط کنید تا ویدیوهایتان اینجا نمایش داده شوند.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ویدیوهای انتخاب‌شده به سطل بازیافت منتقل شوند؟ ویدیوها: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>این ویدیو در حال استفاده است. برنامه‌ای را که از آن استفاده می‌کند ببندید و دوباره امتحان کنید.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>مجموعه {0} حذف شود؟ ویدیوهای آن روی رایانه شما می‌مانند.</value>
+  </data>
 </root>

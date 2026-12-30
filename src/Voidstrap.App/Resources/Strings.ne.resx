@@ -11476,4 +11476,22 @@ RiShade सक्षम गर्ने?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>तपाईंको अर्को यन्त्रमा साइन इन रद्द गरियो।</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>रेकर्डिङहरू</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>मेरो क्रम</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>अहिलेसम्म कुनै रेकर्डिङ छैन। Roblox मा वा Voidstrap क्लिपरले रेकर्ड गर्नुहोस्, तपाईंका भिडियो यहाँ देखिनेछन्।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>छानिएका भिडियो रिसाइकल बिनमा सार्ने? भिडियो: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>यो भिडियो प्रयोगमा छ। यसलाई प्रयोग गरिरहेको प्रोग्राम बन्द गरेर फेरि प्रयास गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} सङ्ग्रह मेटाउने? यसका भिडियो तपाईंको पीसीमा रहनेछन्।</value>
+  </data>
 </root>

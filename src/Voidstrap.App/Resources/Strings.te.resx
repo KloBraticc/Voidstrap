@@ -11475,4 +11475,22 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>మీ మరో పరికరంలో సైన్ ఇన్ రద్దు చేయబడింది.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>రికార్డింగ్‌లు</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>నా క్రమం</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ఇంకా రికార్డింగ్‌లు లేవు. Roblox లో లేదా Voidstrap క్లిప్పర్‌తో రికార్డ్ చేయండి, మీ వీడియోలు ఇక్కడ కనిపిస్తాయి.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ఎంచుకున్న వీడియోలను రీసైకిల్ బిన్‌కు తరలించాలా? వీడియోలు: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ఈ వీడియో వాడుకలో ఉంది. దాన్ని వాడుతున్న ప్రోగ్రామ్‌ను మూసి మళ్ళీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} సేకరణను తొలగించాలా? దాని వీడియోలు మీ పీసీలోనే ఉంటాయి.</value>
+  </data>
 </root>

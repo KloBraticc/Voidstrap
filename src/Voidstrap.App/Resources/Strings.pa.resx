@@ -11476,4 +11476,22 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>ਤੁਹਾਡੇ ਦੂਜੇ ਡਿਵਾਈਸ ਤੇ ਸਾਈਨ ਇਨ ਰੱਦ ਕੀਤਾ ਗਿਆ।</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ਰਿਕਾਰਡਿੰਗਾਂ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ਮੇਰੀ ਤਰਤੀਬ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ਹਾਲੇ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ। Roblox ਵਿੱਚ ਜਾਂ Voidstrap ਕਲਿੱਪਰ ਨਾਲ ਰਿਕਾਰਡ ਕਰੋ, ਤੁਹਾਡੀਆਂ ਵੀਡੀਓ ਇੱਥੇ ਦਿਖਣਗੀਆਂ।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ਚੁਣੀਆਂ ਵੀਡੀਓ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਭੇਜਣੀਆਂ ਹਨ? ਵੀਡੀਓ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ਇਹ ਵੀਡੀਓ ਵਰਤੋਂ ਵਿੱਚ ਹੈ। ਇਸਨੂੰ ਵਰਤ ਰਿਹਾ ਪ੍ਰੋਗਰਾਮ ਬੰਦ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ਸੰਗ੍ਰਹਿ {0} ਮਿਟਾਉਣਾ ਹੈ? ਇਸ ਦੀਆਂ ਵੀਡੀਓ ਤੁਹਾਡੇ ਪੀਸੀ ਤੇ ਰਹਿਣਗੀਆਂ।</value>
+  </data>
 </root>

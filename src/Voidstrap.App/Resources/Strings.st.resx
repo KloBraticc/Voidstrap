@@ -11471,4 +11471,22 @@ Bulela RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>Ho kena ho hlakotsoe sesebelisoeng sa hau se seng.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Likhatiso</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Tatellano ea ka</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ha ho likhatiso hajoale. Hatisa ho Roblox kapa ka clipper ea Voidstrap, 'me livideo tsa hau li tla hlaha mona.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Isa livideo tse khethiloeng ho Recycle Bin? Livideo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video ena e ntse e sebelisoa. Koala lenaneo le e sebelisang 'me u leke hape.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Hlakola pokello ea {0}? Livideo tsa eona li sala khomphuteng ea hau.</value>
+  </data>
 </root>

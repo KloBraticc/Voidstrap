@@ -11475,4 +11475,22 @@ Ekzemplo:
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>La ensaluto estis nuligita sur via alia aparato.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Registraĵoj</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mia ordo</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ankoraŭ neniuj registraĵoj. Registru en Roblox aŭ per la klipilo de Voidstrap kaj viaj videoj aperos ĉi tie.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Ĉu movi la elektitajn videojn al la Rubujo? Videoj: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ĉi tiu video estas uzata. Fermu la programon, kiu uzas ĝin, kaj provu denove.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ĉu forigi la kolekton {0}? Ĝiaj videoj restas en via komputilo.</value>
+  </data>
 </root>

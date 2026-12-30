@@ -11782,4 +11782,22 @@ Ativar o RiShade?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>O login foi cancelado no seu outro dispositivo.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Gravações</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Minha ordem</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ainda não há gravações. Grave no Roblox ou com o clipper do Voidstrap e seus vídeos aparecerão aqui.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Mover os vídeos selecionados para a Lixeira? Vídeos: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Este vídeo está em uso. Feche o programa que está usando e tente de novo.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Excluir a coleção {0}? Os vídeos dela continuam no seu PC.</value>
+  </data>
 </root>

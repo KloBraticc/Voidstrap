@@ -11470,4 +11470,22 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>הכניסה בוטלה במכשיר השני שלך.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>הקלטות</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>הסדר שלי</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>אין עדיין הקלטות. הקלט ב-Roblox או עם הקליפר של Voidstrap והסרטונים שלך יופיעו כאן.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>להעביר את הסרטונים שנבחרו לסל המיחזור? סרטונים: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>הסרטון הזה בשימוש. סגור את התוכנה שמשתמשת בו ונסה שוב.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>למחוק את האוסף {0}? הסרטונים שלו נשארים במחשב שלך.</value>
+  </data>
 </root>

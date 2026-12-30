@@ -11471,4 +11471,22 @@ Apeere:
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>A fagi lé ìwọlé lórí ẹ̀rọ rẹ mìíràn.</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Àwọn ìgbàsílẹ̀</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ètò mi</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Kò tíì sí ìgbàsílẹ̀. Gba sílẹ̀ nínú Roblox tàbí pẹ̀lú clipper Voidstrap, àwọn fídíò rẹ yóò hàn níbí.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Gbé àwọn fídíò tí a yàn lọ sí Recycle Bin? Àwọn fídíò: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>A ń lo fídíò yìí lọ́wọ́. Pa ètò tó ń lò ó kí o sì gbìyànjú lẹ́ẹ̀kansí.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Pa àkójọpọ̀ {0} rẹ́? Àwọn fídíò rẹ̀ yóò wà lórí kọ̀ǹpútà rẹ.</value>
+  </data>
 </root>

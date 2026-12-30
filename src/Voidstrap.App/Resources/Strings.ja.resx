@@ -11782,4 +11782,22 @@ RiShade を有効にしますか?</value>
   <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
     <value>別のデバイスでサインインがキャンセルされました。</value>
   </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>録画</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>自分の順番</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>まだ録画がありません。Roblox か Voidstrap のクリッパーで録画すると、ここに動画が表示されます。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>選択した動画をごみ箱に移動しますか？ 動画数: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>この動画は使用中です。使用しているプログラムを閉じて、もう一度お試しください。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>コレクション「{0}」を削除しますか？ 中の動画は PC に残ります。</value>
+  </data>
 </root>
