@@ -195,9 +195,9 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             IKeystrokeThemeHost host = RequireKeystrokes(dialog, xmlElement);
             XElement merged = MergeKeyStyle(host, xmlElement);
             string input = GetXmlAttribute(merged, "Input").Trim();
-            double trailHeight = Math.Clamp(ParseXmlAttribute<double>(merged, "PressTrailHeight", 0), 0, 400);
-            double trailMs = Math.Clamp(ParseXmlAttribute<double>(merged, "PressTrailMs", 450), 80, 2000);
-            double trailBlockHeight = ParseXmlAttribute<double>(merged, "PressTrailBlockHeight", 18);
+            double trailHeight = ParseTrailNumber(merged, "PressTrailHeight", 0, 0, 400);
+            double trailMs = ParseTrailNumber(merged, "PressTrailMs", 450, 80, 2000);
+            double trailBlockHeight = ParseTrailNumber(merged, "PressTrailBlockHeight", 18, 1, 400);
             (double width, double height) = DefaultKeySize(input);
             if (merged.Attribute("Width") == null)
                 merged.SetAttributeValue("Width", width);
@@ -280,6 +280,9 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             layers.Children.Add(content);
             key.Child = layers;
 
+            if (!KeystrokeKeyNames.IsAllowedBySettings(input, App.Settings.Prop))
+                key.Visibility = Visibility.Collapsed;
+
             KeystrokePressTrail? pressTrail = null;
             FrameworkElement keyRoot = key;
             if (trailHeight > 0)
@@ -290,22 +293,8 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Bottom,
                 };
-                pressTrail = new KeystrokePressTrail(
-                    trailCanvas,
-                    key.Width,
-                    trailHeight,
-                    trailMs,
-                    Math.Clamp(trailBlockHeight, 1, Math.Max(1, trailHeight)),
-                    trailBrush
-                );
+                pressTrail = new KeystrokePressTrail(trailCanvas, key.Width, trailHeight, trailMs, trailBlockHeight, trailBrush);
                 keyRoot = WrapKeyWithTrail(key, trailCanvas, trailHeight);
-            }
-
-            bool allowed = KeystrokeKeyNames.IsAllowedBySettings(input, App.Settings.Prop);
-            if (!allowed)
-            {
-                key.Visibility = Visibility.Collapsed;
-                keyRoot.Visibility = Visibility.Collapsed;
             }
 
             host.AddKey(
@@ -328,6 +317,12 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             return keyRoot;
         }
 
+        private static double ParseTrailNumber(XElement xmlElement, string name, double fallback, double min, double max)
+        {
+            double value = ParseXmlAttribute<double>(xmlElement, name, fallback);
+            return double.IsFinite(value) ? Math.Clamp(value, min, max) : fallback;
+        }
+
         private static FrameworkElement WrapKeyWithTrail(Border key, Canvas trail, double trailHeight)
         {
             Grid lane = new()
@@ -339,6 +334,8 @@ namespace Voidstrap.UI.Elements.Bootstrapper
                 HorizontalAlignment = key.HorizontalAlignment,
                 VerticalAlignment = key.VerticalAlignment,
                 Opacity = key.Opacity,
+                Visibility = key.Visibility,
+                LayoutTransform = key.LayoutTransform,
             };
             Grid.SetRow(lane, Grid.GetRow(key));
             Grid.SetColumn(lane, Grid.GetColumn(key));
@@ -355,6 +352,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             key.HorizontalAlignment = HorizontalAlignment.Center;
             key.VerticalAlignment = VerticalAlignment.Center;
             key.Opacity = 1;
+            key.LayoutTransform = Transform.Identity;
 
             lane.RowDefinitions.Add(new RowDefinition { Height = new GridLength(trailHeight) });
             lane.RowDefinitions.Add(new RowDefinition { Height = new GridLength(key.Height) });

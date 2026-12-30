@@ -24,10 +24,10 @@ internal static class KeystrokeXmlTemplates
           Foreground  PressedForeground  CpsForeground  PressedCpsForeground
           FontSize  FontWeight  FontFamily  CpsFontSize  CpsFormat  ShowCps
           PressedScale          size while held, 0.96 by default, 1 turns it off
-          PressTrailHeight      optional upward press-bar lane height, 0 by default (off)
+          PressTrailHeight      height of the lane the press bars rise in, 0 by default (off)
           PressTrailMs          lifetime of one press bar, 450 by default
           PressTrailBlockHeight minimum height of each emitted block, 18 by default
-          PressTrailBrush       press-bar brush, Accent by default
+          PressTrailBrush       press bar color, Accent by default
           Image  PressedImage   picture from the theme folder, theme://name.png
           ImageStretch  ImageOpacity
           Elements placed inside a Key are drawn behind its label.
@@ -136,7 +136,7 @@ internal static class KeystrokeXmlTemplates
               <Key Input="F" Margin="0,0,7,0" />
               <Key Input="J" Margin="0,0,7,0" />
               <Key Input="K" />
-              <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" Margin="14,0,0,5">
+              <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" Width="124" Margin="14,0,0,5">
                 <StatText Metric="MaxKps" Format="Max: {0}" FontFamily="Segoe UI" FontSize="19" FontWeight="SemiBold"
                           Foreground="#F3F4F6" Margin="0,0,0,1" />
                 <StatText Metric="Total" Format="Total: {0}" FontFamily="Segoe UI" FontSize="19" FontWeight="SemiBold"

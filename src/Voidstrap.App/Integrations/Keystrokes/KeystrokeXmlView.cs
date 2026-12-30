@@ -10,7 +10,7 @@ namespace Voidstrap.Integrations.Keystrokes;
 
 internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, IDisposable
 {
-    private const int StatsIntervalMs = 100;
+    private const int StatsIntervalMs = 500;
 
     private const int TrailIntervalMs = 16;
 
@@ -61,8 +61,6 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     public bool IsRunning { get; private set; }
 
     internal IReadOnlyList<KeystrokeKeyVisual> Keys => _keys;
-
-    internal KeystrokeTelemetry Telemetry => _telemetry;
 
     internal IReadOnlyList<KeystrokeStatVisual> StatTexts => _statTexts;
 
@@ -217,9 +215,11 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
             if (key.Input.Equals(name, StringComparison.OrdinalIgnoreCase))
                 ApplyState(key, true);
         }
+        UpdateCircleScale(name);
     }
 
-    public bool Uses(string name) => _trackedInputs.Contains(name);
+    public bool Uses(string name) =>
+        _trackedInputs.Contains(name) || _keys.Any(key => key.Input.Equals(name, StringComparison.OrdinalIgnoreCase));
 
     public void SetKey(string name, bool down)
     {
@@ -242,16 +242,17 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
             RefreshStatistics(now);
             StartStatsTimer();
         }
-        if (down && _keys.Any(static key => key.PressTrail != null))
-            StartTrailTimer();
-        if (!down && _keys.Any(static key => key.PressTrail is { ActiveCount: > 0 }))
-            StartTrailTimer();
-        if (KeystrokeKeyNames.IsClickButton(name))
-        {
-            double scale = _held.Any(KeystrokeKeyNames.IsClickButton) ? 1.2 : 1.0;
-            foreach (var circle in _circles)
-                circle.Scale.ScaleX = circle.Scale.ScaleY = scale;
-        }
+        StartTrailTimer();
+        UpdateCircleScale(name);
+    }
+
+    private void UpdateCircleScale(string name)
+    {
+        if (!KeystrokeKeyNames.IsClickButton(name))
+            return;
+        double scale = _held.Any(KeystrokeKeyNames.IsClickButton) ? 1.2 : 1.0;
+        foreach (var circle in _circles)
+            circle.Scale.ScaleX = circle.Scale.ScaleY = scale;
     }
 
     public void ReleaseKeys()
@@ -290,8 +291,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
         if (!IsRunning || !IsLoaded)
             return;
         _rgb?.Start();
-        if (_cpsTexts.Count > 0 || _statTexts.Count > 0)
-            _statsTimer.Start();
+        StartStatsTimer();
+        StartTrailTimer();
         if (_circles.Count > 0)
         {
             _lastMouseFrame = _clock.Elapsed.TotalMilliseconds;
@@ -311,7 +312,8 @@ internal sealed class KeystrokeXmlView : ContentControl, IKeystrokeThemeHost, ID
     {
         if (!IsRunning || !IsLoaded || _trailTimer.IsEnabled)
             return;
-        _trailTimer.Start();
+        if (_keys.Any(static key => key.PressTrail is { ActiveCount: > 0 }))
+            _trailTimer.Start();
     }
 
     private void Reset()
