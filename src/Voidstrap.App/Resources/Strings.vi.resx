@@ -11739,4 +11739,13 @@ Bật RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Đã thêm lối tắt cho {0} vào menu Start của bạn.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Tìm người dùng Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Nhập tên người dùng hoặc tên hiển thị</value>
+  </data>
 </root>

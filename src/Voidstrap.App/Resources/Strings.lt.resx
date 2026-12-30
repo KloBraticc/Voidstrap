@@ -11740,4 +11740,13 @@ Pavyzdys:
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Nuoroda į {0} pridėta prie meniu Pradėti.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Naudotojai</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Ieškoti Roblox naudotojų</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Įveskite naudotojo vardą arba rodomą vardą</value>
+  </data>
 </root>

@@ -459,6 +459,9 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Main_ToClose => ResourceManager.GetString("Ui.Main.ToClose", resourceCulture);
         public static string Ui_Main_SearchRobloxGames => ResourceManager.GetString("Ui.Main.SearchRobloxGames", resourceCulture);
+        public static string Ui_Main_PaletteUsers => ResourceManager.GetString("Ui.Main.PaletteUsers", resourceCulture);
+        public static string Ui_Main_SearchRobloxUsers => ResourceManager.GetString("Ui.Main.SearchRobloxUsers", resourceCulture);
+        public static string Ui_Main_PaletteUsersHint => ResourceManager.GetString("Ui.Main.PaletteUsersHint", resourceCulture);
         public static string Ui_Main_PaletteGamesHint => ResourceManager.GetString("Ui.Main.PaletteGamesHint", resourceCulture);
         public static string Ui_Main_PaletteGamesFailed => ResourceManager.GetString("Ui.Main.PaletteGamesFailed", resourceCulture);
         public static string Ui_Main_PalettePlace => ResourceManager.GetString("Ui.Main.PalettePlace", resourceCulture);

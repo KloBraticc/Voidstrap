@@ -11434,4 +11434,13 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} ପାଇଁ ସର୍ଟକଟ୍ ଆପଣଙ୍କ ଷ୍ଟାର୍ଟ ମେନୁରେ ଯୋଗ ହୋଇଛି।</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ଉପଯୋଗକର୍ତ୍ତା</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ଉପଯୋଗକର୍ତ୍ତା ସନ୍ଧାନ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ଉପଯୋଗକର୍ତ୍ତା ନାମ କିମ୍ବା ପ୍ରଦର୍ଶନ ନାମ ଟାଇପ କରନ୍ତୁ</value>
+  </data>
 </root>

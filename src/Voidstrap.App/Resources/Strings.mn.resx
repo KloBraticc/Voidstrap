@@ -11436,4 +11436,13 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} тоглоомын товчлол Эхлэх цэсэнд нэмэгдлээ.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Хэрэглэгчид</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox хэрэглэгч хайх</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Хэрэглэгчийн нэр эсвэл харагдах нэр бичнэ үү</value>
+  </data>
 </root>

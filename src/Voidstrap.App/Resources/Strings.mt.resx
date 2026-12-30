@@ -11434,4 +11434,13 @@ Tixgħel RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Shortcut għal {0} żdied mal-menu tal-Bidu tiegħek.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Utenti</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Fittex utenti Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ikteb isem tal-utent jew isem li jintwera</value>
+  </data>
 </root>

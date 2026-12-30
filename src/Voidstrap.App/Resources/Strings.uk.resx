@@ -11739,4 +11739,13 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Ярлик для {0} додано до меню «Пуск».</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Користувачі</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Пошук користувачів Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Введіть ім'я користувача або відображуване ім'я</value>
+  </data>
 </root>

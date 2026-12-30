@@ -11740,4 +11740,13 @@ Aktifkan RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Pintasan untuk {0} ditambahkan ke menu Start Anda.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Cari pengguna Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ketik nama pengguna atau nama tampilan</value>
+  </data>
 </root>

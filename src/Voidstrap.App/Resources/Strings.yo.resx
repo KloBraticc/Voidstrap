@@ -11429,4 +11429,13 @@ Apeere:
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>A ti fi ọ̀nà àbújá fún {0} kún àkójọ Ìbẹ̀rẹ̀ rẹ.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Àwọn olùmúlò</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Wá àwọn olùmúlò Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Tẹ orúkọ olùmúlò tàbí orúkọ ìfihàn</value>
+  </data>
 </root>

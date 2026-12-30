@@ -11433,4 +11433,13 @@ Galluogi RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Ychwanegwyd llwybr byr ar gyfer {0} i'ch dewislen Cychwyn.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Defnyddwyr</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Chwilio defnyddwyr Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Teipiwch enw defnyddiwr neu enw arddangos</value>
+  </data>
 </root>

@@ -11433,4 +11433,13 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} க்கான குறுக்குவழி உங்கள் தொடக்க மெனுவில் சேர்க்கப்பட்டது.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>பயனர்கள்</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox பயனர்களைத் தேடு</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>பயனர் பெயர் அல்லது காட்சிப் பெயரைத் தட்டச்சு செய்யவும்</value>
+  </data>
 </root>

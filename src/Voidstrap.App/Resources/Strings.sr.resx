@@ -11436,4 +11436,13 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Пречица за {0} је додата у Старт мени.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Корисници</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Претражи Roblox кориснике</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Унесите корисничко име или приказано име</value>
+  </data>
 </root>

@@ -11434,4 +11434,13 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0}-ի դյուրանցումն ավելացվել է «Սկսել» ցանկում։</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Օգտատերեր</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Որոնել Roblox օգտատերեր</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Մուտքագրեք օգտանուն կամ ցուցադրվող անուն</value>
+  </data>
 </root>

@@ -11433,4 +11433,13 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Η συντόμευση για το {0} προστέθηκε στο μενού Έναρξη.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Χρήστες</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Αναζήτηση χρηστών Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Πληκτρολογήστε όνομα χρήστη ή εμφανιζόμενο όνομα</value>
+  </data>
 </root>

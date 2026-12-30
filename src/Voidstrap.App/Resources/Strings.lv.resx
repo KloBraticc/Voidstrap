@@ -11434,4 +11434,13 @@ Iespējot RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Saīsne spēlei {0} pievienota sākuma izvēlnei.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Lietotāji</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Meklēt Roblox lietotājus</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ierakstiet lietotājvārdu vai parādāmo vārdu</value>
+  </data>
 </root>

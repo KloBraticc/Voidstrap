@@ -11433,4 +11433,13 @@ Kas lubada RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Otsetee mängule {0} lisati menüüsse Start.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Kasutajad</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Otsi Roblox kasutajaid</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Sisesta kasutajanimi või kuvatav nimi</value>
+  </data>
 </root>

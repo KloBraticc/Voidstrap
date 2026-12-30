@@ -11436,4 +11436,13 @@ RiShade қосылсын ба?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} ойынының таңбашасы Бастау мәзіріне қосылды.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Пайдаланушылар</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox пайдаланушыларын іздеу</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Пайдаланушы атын немесе көрсетілетін атын енгізіңіз</value>
+  </data>
 </root>

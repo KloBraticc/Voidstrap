@@ -11433,4 +11433,13 @@ RiShade ይንቃ?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>የ{0} አቋራጭ ወደ ጀምር ምናሌዎ ታክሏል።</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ተጠቃሚዎች</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>የRoblox ተጠቃሚዎችን ፈልግ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>የተጠቃሚ ስም ወይም የማሳያ ስም ይተይቡ</value>
+  </data>
 </root>

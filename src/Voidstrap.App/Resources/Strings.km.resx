@@ -11434,4 +11434,13 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>ផ្លូវកាត់សម្រាប់ {0} ត្រូវបានបន្ថែមទៅម៉ឺនុយចាប់ផ្តើមរបស់អ្នក។</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>អ្នកប្រើប្រាស់</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ស្វែងរកអ្នកប្រើប្រាស់ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>វាយឈ្មោះអ្នកប្រើប្រាស់ ឬឈ្មោះបង្ហាញ</value>
+  </data>
 </root>

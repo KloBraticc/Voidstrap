@@ -11738,4 +11738,13 @@ I-enable ang RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Naidagdag sa Start menu mo ang shortcut para sa {0}.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Mga user</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Maghanap ng mga user sa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>I-type ang username o display name</value>
+  </data>
 </root>

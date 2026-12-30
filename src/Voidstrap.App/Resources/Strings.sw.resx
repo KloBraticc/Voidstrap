@@ -11429,4 +11429,13 @@ Washa RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Njia ya mkato ya {0} imeongezwa kwenye menyu yako ya Anza.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Watumiaji</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Tafuta watumiaji wa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Andika jina la mtumiaji au jina la kuonyesha</value>
+  </data>
 </root>

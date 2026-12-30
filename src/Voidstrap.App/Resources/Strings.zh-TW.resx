@@ -11741,4 +11741,13 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>已將 {0} 的捷徑新增至開始功能表。</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>使用者</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>搜尋 Roblox 使用者</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>輸入使用者名稱或顯示名稱</value>
+  </data>
 </root>

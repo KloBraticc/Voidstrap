@@ -11428,4 +11428,13 @@ Alefa ve ny RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Nampiana tao amin'ny menu Start ny fanafohezana ho an'i {0}.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Mpampiasa</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Hikaroka mpampiasa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Soraty ny anaran'ny mpampiasa na ny anarana aseho</value>
+  </data>
 </root>

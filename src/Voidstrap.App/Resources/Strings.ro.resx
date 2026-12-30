@@ -11740,4 +11740,13 @@ Activezi RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Scurtătura pentru {0} a fost adăugată în meniul Start.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Utilizatori</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Caută utilizatori Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Scrie un nume de utilizator sau un nume afișat</value>
+  </data>
 </root>

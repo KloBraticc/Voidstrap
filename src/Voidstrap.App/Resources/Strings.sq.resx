@@ -11434,4 +11434,13 @@ Të aktivizohet RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Shkurtorja për {0} u shtua në menynë Start.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Përdoruesit</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Kërko përdorues Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Shkruani një emër përdoruesi ose emër të shfaqur</value>
+  </data>
 </root>

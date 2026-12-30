@@ -11433,4 +11433,13 @@ RiShade চালু করবেন?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} এর শর্টকাট আপনার স্টার্ট মেনুতে যোগ করা হয়েছে।</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ব্যবহারকারী</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ব্যবহারকারী খুঁজুন</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>একটি ব্যবহারকারীর নাম বা প্রদর্শন নাম লিখুন</value>
+  </data>
 </root>

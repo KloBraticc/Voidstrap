@@ -11434,4 +11434,13 @@ RiShade فعال شي؟</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>د {0} لنډلار ستاسو د پیل مینو ته اضافه شو.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>کاروونکي</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>د Roblox کاروونکي ولټوئ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>د کارن نوم یا د ښودنې نوم ولیکئ</value>
+  </data>
 </root>

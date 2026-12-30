@@ -11433,4 +11433,13 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>א דורכוועג פֿאַר {0} איז צוגעלייגט געוואָרן צום סטאַרט מעניו.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>באַניצער</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>זוכן Roblox באַניצער</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>שרייבט אַ באַניצער נאָמען אָדער ווײַז נאָמען</value>
+  </data>
 </root>

@@ -11433,4 +11433,13 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} အတွက် ဖြတ်လမ်းကို Start menu တွင် ထည့်ပြီးပါပြီ။</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>အသုံးပြုသူများ</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox အသုံးပြုသူများ ရှာရန်</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>အသုံးပြုသူအမည် သို့မဟုတ် ပြသမည့်အမည်ကို ရိုက်ထည့်ပါ</value>
+  </data>
 </root>

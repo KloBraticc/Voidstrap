@@ -11740,4 +11740,13 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} 바로가기가 시작 메뉴에 추가되었습니다.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>사용자</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox 사용자 검색</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>사용자 이름 또는 표시 이름을 입력하십시오</value>
+  </data>
 </root>

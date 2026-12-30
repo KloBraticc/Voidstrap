@@ -11434,4 +11434,13 @@ Gufungura RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Inzira ngufi ya {0} yongewe muri menu Tangira yawe.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Abakoresha</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Shakisha abakoresha Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Andika izina ry'ukoresha cyangwa izina rigaragara</value>
+  </data>
 </root>

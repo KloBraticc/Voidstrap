@@ -11740,4 +11740,13 @@ Omogućiti RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Prečac za {0} dodan je u izbornik Start.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Korisnici</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Pretraži Roblox korisnike</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Upiši korisničko ime ili prikazano ime</value>
+  </data>
 </root>

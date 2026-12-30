@@ -11434,4 +11434,13 @@ Cumasaigh RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Cuireadh aicearra le haghaidh {0} le do roghchlár Tosaigh.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Úsáideoirí</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Cuardaigh úsáideoirí Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Clóscríobh ainm úsáideora nó ainm taispeána</value>
+  </data>
 </root>

@@ -11434,4 +11434,13 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} എന്നതിനുള്ള കുറുക്കുവഴി നിങ്ങളുടെ ആരംഭ മെനുവിൽ ചേർത്തു.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ഉപയോക്താക്കൾ</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ഉപയോക്താക്കളെ തിരയുക</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ഒരു ഉപയോക്തൃനാമമോ പ്രദർശന നാമമോ ടൈപ്പ് ചെയ്യുക</value>
+  </data>
 </root>

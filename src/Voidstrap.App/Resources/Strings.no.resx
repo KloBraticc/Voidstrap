@@ -11434,4 +11434,13 @@ Aktivere RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Snarvei for {0} lagt til på Start-menyen.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Brukere</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Søk etter Roblox brukere</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Skriv inn et brukernavn eller visningsnavn</value>
+  </data>
 </root>

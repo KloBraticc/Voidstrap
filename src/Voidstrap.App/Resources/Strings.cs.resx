@@ -11739,4 +11739,13 @@ Zapnout RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Zástupce pro {0} byl přidán do nabídky Start.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Uživatelé</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Hledat uživatele Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Zadejte uživatelské jméno nebo zobrazované jméno</value>
+  </data>
 </root>

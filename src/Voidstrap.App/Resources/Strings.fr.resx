@@ -11738,4 +11738,13 @@ Activer RiShade ?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Un raccourci pour {0} a été ajouté à votre menu Démarrer.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Rechercher des utilisateurs Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Saisissez un nom d'utilisateur ou un nom d'affichage</value>
+  </data>
 </root>

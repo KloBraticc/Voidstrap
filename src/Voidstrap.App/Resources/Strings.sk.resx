@@ -11434,4 +11434,13 @@ Zapnúť RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Skratka na {0} bola pridaná do ponuky Štart.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Používatelia</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Hľadať používateľov Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Zadajte používateľské meno alebo zobrazované meno</value>
+  </data>
 </root>

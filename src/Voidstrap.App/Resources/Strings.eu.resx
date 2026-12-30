@@ -11433,4 +11433,13 @@ RiShade gaitu?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Gehitu da {0} jokoaren lasterbidea Hasi menuan.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Erabiltzaileak</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Bilatu Roblox erabiltzaileak</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Idatzi erabiltzaile izena edo bistaratzeko izena</value>
+  </data>
 </root>

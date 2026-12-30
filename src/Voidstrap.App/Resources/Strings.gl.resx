@@ -11434,4 +11434,13 @@ Activar RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Engadiuse un atallo de {0} ao teu menú Inicio.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Usuarios</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Buscar usuarios de Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Escribe un nome de usuario ou un nome visible</value>
+  </data>
 </root>

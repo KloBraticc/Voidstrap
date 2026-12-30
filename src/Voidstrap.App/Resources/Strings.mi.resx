@@ -11433,4 +11433,13 @@ Whakahohe i a RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Kua tāpirihia te pokatata mō {0} ki tō tahua Tīmata.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Kaiwhakamahi</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Rapua ngā kaiwhakamahi Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Patohia he ingoa kaiwhakamahi, he ingoa whakaatu rānei</value>
+  </data>
 </root>

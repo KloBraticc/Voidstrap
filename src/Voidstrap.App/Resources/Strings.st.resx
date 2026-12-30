@@ -11429,4 +11429,13 @@ Bulela RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Khutšoane ea {0} e kentsoe ho menu ea hau ea Qala.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Basebedisi</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Batla basebedisi ba Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ngola lebitso la mosebedisi kapa lebitso le bontshwang</value>
+  </data>
 </root>

@@ -11740,4 +11740,13 @@ RiShade を有効にしますか?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} のショートカットをスタートメニューに追加しました。</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox のユーザーを検索</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ユーザー名または表示名を入力してください</value>
+  </data>
 </root>

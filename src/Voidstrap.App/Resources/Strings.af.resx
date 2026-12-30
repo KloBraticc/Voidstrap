@@ -11433,4 +11433,13 @@ Aktiveer RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Kortpad vir {0} is by jou Begin-kieslys gevoeg.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Gebruikers</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Soek Roblox gebruikers</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Tik 'n gebruikersnaam of vertoonnaam</value>
+  </data>
 </root>

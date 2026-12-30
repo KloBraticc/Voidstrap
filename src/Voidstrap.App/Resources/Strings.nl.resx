@@ -11740,4 +11740,13 @@ RiShade inschakelen?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Snelkoppeling voor {0} toegevoegd aan je Startmenu.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Gebruikers</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox gebruikers zoeken</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Typ een gebruikersnaam of weergavenaam</value>
+  </data>
 </root>

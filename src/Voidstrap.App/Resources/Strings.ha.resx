@@ -11428,4 +11428,13 @@ A kunna RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>An ƙara gajeriyar hanyar {0} zuwa menu na Fara.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Masu amfani</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Nemi masu amfani da Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Rubuta sunan mai amfani ko sunan nunawa</value>
+  </data>
 </root>

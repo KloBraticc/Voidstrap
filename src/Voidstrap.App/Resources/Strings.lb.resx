@@ -11434,4 +11434,13 @@ RiShade aktivéieren?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>D'Ofkierzung fir {0} gouf an de Startmenü gesat.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Benotzer</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox Benotzer sichen</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Gëff e Benotzernumm oder en Uweisnumm an</value>
+  </data>
 </root>

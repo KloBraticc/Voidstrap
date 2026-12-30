@@ -11433,4 +11433,13 @@ RiShade açylsynmy?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} üçin gysga ýol Başlat menýusyna goşuldy.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Ulanyjylar</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ulanyjylaryny gözle</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ulanyjy adyny ýa-da görkezilýän ady ýazyň</value>
+  </data>
 </root>

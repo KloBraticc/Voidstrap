@@ -11740,4 +11740,13 @@ Włączyć RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Skrót do {0} został dodany do menu Start.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Użytkownicy</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Szukaj użytkowników Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Wpisz nazwę użytkownika lub nazwę wyświetlaną</value>
+  </data>
 </root>

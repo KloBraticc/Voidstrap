@@ -11433,4 +11433,13 @@ Ekzemplo:
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Ŝparvojo por {0} aldoniĝis al via Komenca menuo.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Uzantoj</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Serĉi Roblox uzantojn</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Tajpu uzantnomon aŭ montratan nomon</value>
+  </data>
 </root>

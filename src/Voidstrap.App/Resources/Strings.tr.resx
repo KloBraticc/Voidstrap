@@ -11739,4 +11739,13 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} için kısayol Başlat menüsüne eklendi.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Kullanıcılar</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox kullanıcılarını ara</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Bir kullanıcı adı veya görünen ad yazın</value>
+  </data>
 </root>

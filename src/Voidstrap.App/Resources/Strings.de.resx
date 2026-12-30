@@ -11738,4 +11738,13 @@ RiShade aktivieren?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Die Verknüpfung für {0} wurde zum Startmenü hinzugefügt.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Nutzer</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox Nutzer suchen</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Gib einen Benutzernamen oder Anzeigenamen ein</value>
+  </data>
 </root>

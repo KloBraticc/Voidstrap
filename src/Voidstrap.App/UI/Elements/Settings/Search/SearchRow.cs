@@ -27,6 +27,8 @@ internal sealed record SearchRow(HighlightedText Title)
 
     public bool HasShortcut => Shortcut.Length > 0;
 
+    public bool IsUser => Entry?.Group == SearchGroup.Users;
+
     public bool HasImage => ImageUrl != null;
 
     public override string ToString() => Title.Text;

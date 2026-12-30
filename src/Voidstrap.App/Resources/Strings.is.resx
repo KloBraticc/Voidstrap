@@ -11434,4 +11434,13 @@ Virkja RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Flýtileið fyrir {0} var bætt við upphafsvalmyndina þína.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Notendur</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Leita að Roblox notendum</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Sláðu inn notandanafn eða birtingarnafn</value>
+  </data>
 </root>

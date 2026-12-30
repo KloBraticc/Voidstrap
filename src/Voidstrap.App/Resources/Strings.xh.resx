@@ -11433,4 +11433,13 @@ Vula i-RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Indlela emfutshane ye-{0} yongezwe kwimenyu yakho yokuQala.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Abasebenzisi</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Khangela abasebenzisi be Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Chwetheza igama lomsebenzisi okanye igama eliboniswayo</value>
+  </data>
 </root>

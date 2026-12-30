@@ -11428,4 +11428,13 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Etinyela ụzọ mkpirisi maka {0} na menu Mmalite gị.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Ndị ọrụ</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Chọọ ndị ọrụ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Pịnye aha njirimara ma ọ bụ aha ngosi</value>
+  </data>
 </root>

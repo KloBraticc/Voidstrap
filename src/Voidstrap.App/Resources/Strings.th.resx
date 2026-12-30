@@ -11739,4 +11739,13 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>เพิ่มทางลัดสำหรับ {0} ไปยังเมนูเริ่มของคุณแล้ว</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ผู้ใช้</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ค้นหาผู้ใช้ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>พิมพ์ชื่อผู้ใช้หรือชื่อที่แสดง</value>
+  </data>
 </root>

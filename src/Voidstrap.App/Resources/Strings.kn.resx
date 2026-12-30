@@ -11434,4 +11434,13 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} ಗಾಗಿ ಶಾರ್ಟ್‌ಕಟ್ ನಿಮ್ಮ ಪ್ರಾರಂಭ ಮೆನುಗೆ ಸೇರಿಸಲಾಗಿದೆ.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ಬಳಕೆದಾರರು</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox ಬಳಕೆದಾರರನ್ನು ಹುಡುಕಿ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪ್ರದರ್ಶನ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ</value>
+  </data>
 </root>

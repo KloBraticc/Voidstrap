@@ -11430,4 +11430,13 @@ Ma la shidaa RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Gaagaabka {0} waa lagu daray liiska Start.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Isticmaalayaasha</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Raadi isticmaalayaasha Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Qor magaca isticmaalaha ama magaca muuqda</value>
+  </data>
 </root>

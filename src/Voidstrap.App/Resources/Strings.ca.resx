@@ -11433,4 +11433,13 @@ Vols activar RiShade?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>S'ha afegit la drecera de {0} al menú Inici.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Usuaris</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Cerca usuaris de Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Escriu un nom d'usuari o un nom visible</value>
+  </data>
 </root>

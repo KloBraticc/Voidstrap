@@ -11436,4 +11436,13 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} оюнунун кыска жолу Баштоо менюсуна кошулду.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Колдонуучулар</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox колдонуучуларын издөө</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Колдонуучу атын же көрсөтүлгөн атын териңиз</value>
+  </data>
 </root>

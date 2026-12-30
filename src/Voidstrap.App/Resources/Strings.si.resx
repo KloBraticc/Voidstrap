@@ -11434,4 +11434,13 @@ RiShade සබල කරන්නද?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>{0} සඳහා කෙටිමග ඔබේ ආරම්භක මෙනුවට එකතු කළා.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>පරිශීලකයින්</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox පරිශීලකයින් සොයන්න</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>පරිශීලක නාමයක් හෝ දර්ශන නාමයක් ටයිප් කරන්න</value>
+  </data>
 </root>

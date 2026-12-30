@@ -11435,4 +11435,13 @@ RiShade фаъол карда шавад?</value>
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>Миёнбури {0} ба менюи Оғоз илова шуд.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Корбарон</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Ҷустуҷӯи корбарони Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Номи корбар ё номи намоишӣ ворид кунед</value>
+  </data>
 </root>

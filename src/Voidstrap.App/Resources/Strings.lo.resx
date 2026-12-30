@@ -11434,4 +11434,13 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>ທາງລັດສຳລັບ {0} ໄດ້ຖືກເພີ່ມໃສ່ເມນູເລີ່ມຕົ້ນຂອງທ່ານ.</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ຜູ້ໃຊ້</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ຄົ້ນຫາຜູ້ໃຊ້ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ພິມຊື່ຜູ້ໃຊ້ ຫຼືຊື່ສະແດງ</value>
+  </data>
 </root>

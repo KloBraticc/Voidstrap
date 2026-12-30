@@ -11739,4 +11739,13 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
     <value>已将 {0} 的快捷方式添加到“开始”菜单。</value>
   </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>搜索 Roblox 用户</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>输入用户名或显示名称</value>
+  </data>
 </root>
