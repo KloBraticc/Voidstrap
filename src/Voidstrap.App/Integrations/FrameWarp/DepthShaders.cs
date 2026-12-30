@@ -17,6 +17,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 #define MOST_TOLD 100
                 #define TRUSTED 6
                 #define NEAREST 8
+                #define SHAKE 0.05
 
                 Texture2D<float4> flowIn : register(t0);
                 Texture2D<float4> tensorIn : register(t1);
@@ -126,6 +127,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
                     float2 found = placed(p, turned, moves, pick);
                     float told = min(bend / (missed / SAMPLES + NOISE) / SHARED, MOST_TOLD) * lasting(state.x) * open * smoothstep(1.2, 2, rival / (best + 0.002));
+                    float shaken = (SHAKE * length(still - p) + 0.02) / max(pace, 0.05);
+                    told /= 1 + told * SHARED * shaken * shaken;
                     if (any(found < 0) || any(found > work.xy)) told = 0;
                     float change = pick - near, jump = change * change * held * told / max(held + told, 1e-6);
                     held /= 1 + max(jump - 4, 0) * 0.25;

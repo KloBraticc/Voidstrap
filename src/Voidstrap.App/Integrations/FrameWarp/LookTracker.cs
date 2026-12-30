@@ -33,6 +33,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double HintShare = 0.1;
         private const double HintFirm = 0.15;
         private const double HintFast = 0.03;
+        private const double SeenSlipMs = 4;
+        private const double SeenPixels = 3 * Pixel;
+        private const double MostShiftMs = 5;
         private const double GuessDoubt = 0.6;
         private const double UsualOff = 0.06;
         private const double OddShare = 4;
@@ -228,6 +231,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 if (!Strange && _model.Ready)
                     _lift.Add(fit, Turn(push), passed);
             }
+            if (_filter.Tight)
+                seen = push + Within(seen - push, SeenSlipMs * Math.Max(Speed(readMs).Length, push.Length / passed) + SeenPixels + 2 * Math.Sqrt(_sway.Usual(passed).Yaw + _sway.Usual(passed).Pitch));
             double beforeMs = _readMs;
             Follow(push, seen, doubt, strange, capturedMs, readMs, nowMs);
             if (reliable)
@@ -354,6 +359,8 @@ namespace Voidstrap.Integrations.FrameWarp
             for (int round = 0; sure && round < Rounds; round++)
             {
                 wanted = _filter.Later(gap - shift + speed * later, speed);
+                if (_filter.Tight)
+                    wanted = Math.Clamp(wanted, -MostShiftMs, MostShiftMs);
                 later = Math.Max(latest, Math.Min(wanted, earliest));
                 shift = Bounded(Moved(readMs - later, readMs)) * _trust.Value;
                 speed = Speed(readMs - later);
@@ -369,6 +376,8 @@ namespace Voidstrap.Integrations.FrameWarp
         }
 
         private static double Eased(double change, double usual, double sway) => change * usual / Math.Max(usual + sway, change * change);
+
+        private static LookAngles Within(LookAngles off, double most) => off * Math.Min(1, most / Math.Max(off.Length, 1e-9));
 
         private static double Square(double value) => value * value;
     }

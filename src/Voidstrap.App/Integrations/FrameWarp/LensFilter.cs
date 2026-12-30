@@ -18,6 +18,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double PixelSquare = 0.1 * LookTracker.PixelSquare;
         private const double PushError = 0.02;
         private const double ZoomShare = 0.5;
+        private const double FastLook = 0.08;
+        private const double FastStrain = 5;
+        private const double PoorStrain = 5;
         public const double ZoomError = 0.0007;
         private const double WideError = 0.05;
         private const double Unturned = 0.001;
@@ -82,7 +85,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             CameraGauge gauge = look.Gauge;
             MouseTurn mouse = look.Mouse;
-            double strain = gauge.Strain * Overconfident;
+            double strain = gauge.Strain * Overconfident * (1 + FastStrain * Square(mouse.Push.Length() / FastLook) + PoorStrain * Square(Math.Max(0, gauge.Cost - 1)));
             Pass(look.Slide, look.Opened, Wander * Wander * look.PassedMs / 1000, mouse, ScaleWander * ScaleWander * look.PassedMs / 1000);
 
             Span<double> spread = stackalloc double[Rows * Rows], missed = stackalloc double[Rows], rows = stackalloc double[Rows * Size];

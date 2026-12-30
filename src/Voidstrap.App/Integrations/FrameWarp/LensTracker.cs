@@ -13,7 +13,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double JumpDoubt = 0.5;
         private const double ScaleDoubt = 0.8;
         private const double PaceKeep = 0.5;
-        private const double PaceFade = 0.9;
+        private const double PaceFade = 0.2;
         private const double LeastSlack = 0.004;
         private const double ZoomSlack = 0.02;
         private const double SlackMs = 16;
@@ -23,13 +23,14 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double LeastLucky = 0.5;
         private const double Alike = 0.5;
         private const double JumpProof = 4;
-        private const double ScaleProof = 3.5;
+        private const double ScaleProof = 14;
+        private const double ZoomedProof = 10;
+        private const double PatientLook = 0.7;
         private const double ReturnProof = 2.5;
         private const double LoseProof = 6;
         private const double BlindMs = 500;
         private const double BlindCost = 2;
         private const double Unlikely = 4;
-        private const double Aimed = 2;
         private const double AimedZoom = 0.15;
         private const double AimedMs = 400;
         private const double NoZoom = 0.01;
@@ -147,7 +148,7 @@ namespace Voidstrap.Integrations.FrameWarp
             LensFilter? better = null;
             Compare(_jump, JumpProof + Unlikely * (1 - _blind));
             Compare(_loose, LoseProof);
-            Compare(_rescale, Math.Abs(_rescale.Scale - _current.Scale) < LeastRescale ? double.MaxValue : ScaleProof + Unlikely * _blind * (1 - _zoomed) - Aimed * _zoomed);
+            Compare(_rescale, Math.Abs(_rescale.Scale - _current.Scale) < LeastRescale ? double.MaxValue : ScaleProof + Unlikely * _blind * (1 - _zoomed) - ZoomedProof * _zoomed);
             Compare(_return, ReturnProof);
             Compare(_home, ReturnProof);
             Compare(_aimed, AimedProof);
@@ -173,7 +174,7 @@ namespace Voidstrap.Integrations.FrameWarp
             {
                 if (!other.Alive)
                     return;
-                other.Score = Math.Max(other.Score, 0) + Math.Clamp((other.Follow(look) - usual) * alike, -most, most);
+                other.Score = Math.Max(other.Score, 0) + Math.Clamp((other.Follow(look) - usual) * alike, -most, other == _rescale || other == _aimed || other == _loose ? Math.Min(most, PatientLook + most * _zoomed) : most);
                 if (other.Score - proof <= worth)
                     return;
                 worth = other.Score - proof;
