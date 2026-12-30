@@ -18,6 +18,21 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double SureTrust = 0.9;
         private const double Followed = 0.5;
         private const double UsualSlipMs = 12;
+        private const double TightSlipMs = 5;
+        private const double TightMiss = 0.08;
+        private const double TightClear = 0.9;
+        private const double TightVague = 1.7;
+        private const double SettledMs = 700;
+        private const double FastTurn = 6 * Pixel;
+        private const double FairCost = 1;
+        private const double PoorCost = 1.6;
+        private const double NearLimit = 1.1;
+        private const double Stopped = 0.35;
+        private const double LeastStop = 0.02;
+        private const double HintSlipMs = 5;
+        private const double HintShare = 0.1;
+        private const double HintFirm = 0.15;
+        private const double HintFast = 0.03;
         private const double GuessDoubt = 0.6;
         private const double UsualOff = 0.06;
         private const double OddShare = 4;
@@ -44,6 +59,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private LookAngles _gap;
         private LookAngles _ease;
         private double _easeMs;
+        private double _settledMs;
 
         public LookTracker(MousePath path)
         {
@@ -114,16 +130,19 @@ namespace Voidstrap.Integrations.FrameWarp
             LookAngles miss = _trust.Miss;
             double own = 0.4 * Pixel + 2 * Math.Sqrt(sway.Yaw + sway.Pitch), doubt = 1 - _trust.Least, slip = _filter.Slip(Speed(_readMs).Length, Speed(readMs).Length);
             double odd = Math.Max(0, Math.Max(Math.Abs(miss.Yaw), Math.Abs(miss.Pitch)) - UsualOff) * OddShare;
+            if (_filter.Tight)
+                (slip, odd) = (Math.Min(slip, HintSlipMs * Math.Max(Speed(_readMs).Length, Speed(readMs).Length)), Math.Min(odd, HintShare));
+            double firm = _filter.Tight ? 1 - (1 - HintFirm) * Math.Min(1, push.Length / HintFast) : 1;
             return new CameraHint(
                 Turn(push),
-                own + slip + push.Length * (0.03 + doubt * 2 + odd) + doubt * 20 * Pixel,
-                own + push.Length * (0.05 + doubt) + doubt * 20 * Pixel,
+                (own + slip + push.Length * (0.03 + doubt * 2 + odd) + doubt * 20 * Pixel) * firm,
+                (own + push.Length * (0.05 + doubt) + doubt * 20 * Pixel) * firm,
                 orbit.Centre,
                 drift,
                 orbit.Known ? 1.5 * Pixel + 0.15 * drift.Length() : 0,
                 _lift.Wanted,
-                0.4 * Pixel + slip + push.Length * (0.03 + doubt * 2 + odd) + doubt * 20 * Pixel,
-                0.4 * Pixel + push.Length * (0.05 + doubt) + doubt * 20 * Pixel
+                (0.4 * Pixel + slip + push.Length * (0.03 + doubt * 2 + odd) + doubt * 20 * Pixel) * firm,
+                (0.4 * Pixel + push.Length * (0.05 + doubt) + doubt * 20 * Pixel) * firm
             );
         }
 
@@ -163,6 +182,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 Restart(capturedMs);
                 return;
             }
+            _settledMs = _model.Proven && _model.Usual() && _trust.Least > SureTrust ? _settledMs + passed : 0;
+            _filter.Tight = _settledMs > SettledMs;
             double readMs = _delay.ReadMs(capturedMs);
             LookAngles moved = Bounded(Moved(_readMs, readMs));
             LookAngles seen = moved * _trust.Value, push = seen, alone = seen, doubt = moved * moved, strange = default;
@@ -212,7 +233,25 @@ namespace Voidstrap.Integrations.FrameWarp
             if (reliable)
                 _trust.Judge(Bounded(Moved(beforeMs, _readMs)), alone, doubt + _sway.Usual(passed), passed, _model.Ready);
             _trust.Pass(passed);
-            _up.Follow(reliable ? fit.Turn : Turn(seen), 2 * _model.MousePace * passed, passed, Pixel);
+            Vector3 shown = reliable && !Strange ? fit.Turn : Turn(seen);
+            if (_filter.Tight)
+            {
+                Vector3 pushed = Turn(push);
+                double fair = Math.Clamp((PoorCost - fit.Cost) / (PoorCost - FairCost), 0, 1), whole = Moved(beforeMs, _readMs).Pitch * _trust.Value.Pitch, limited = Math.Abs(whole - push.Pitch) / LeastStop;
+                double heard = reliable ? fair * Math.Max(1 / (1 + Square(push.Length / FastTurn)), Math.Min(1, limited) * Stopped) : 0;
+                _up.Steady = true;
+                _up.Lean(shown, fair > 0 ? 2 * _model.MousePace * passed : 0, passed, Pixel);
+                bool stopped = fair > 0 && Math.Abs(whole) > LeastStop && Math.Abs(_up.Pitch) > NearLimit && Math.Sign(whole) == Math.Sign(_up.Pitch) && Flat(fit.Turn).Pitch / whole < Stopped;
+                shown = pushed + (shown - pushed) * (float)heard;
+                _up.Follow(shown, 0, passed, Pixel);
+                if (stopped)
+                    _up.Pin(Math.Sign(whole) * SteepestPitch);
+            }
+            else
+            {
+                _up.Steady = false;
+                _up.Follow(shown, 2 * _model.MousePace * passed, passed, Pixel);
+            }
             Put(capturedMs, _places[_placed - 1] + seen);
             if (reliable && !Strange && _model.Ready)
                 Accuracy.Seen(_readMs, _places[_placed - 1]);
@@ -242,9 +281,11 @@ namespace Voidstrap.Integrations.FrameWarp
             if (_trust.Least < SureTrust || !_model.Ready)
                 return 1;
             LookAngles sway = _sway.Usual(passed);
-            double pace = Math.Max(Speed(readMs).Length, push.Length / passed), slip = Math.Max(UsualSlipMs, _filter.DoubtMs) * pace;
-            double usual = sway.Yaw + sway.Pitch + Square(slip) + Square((_model.Proven ? UsualMiss : UnprovenMiss) * push.Length) + PixelSquare;
-            return usual / (usual + Square(miss.Length) * Math.Clamp((cost - ClearCost) / (VagueCost - ClearCost), 0, 1));
+            bool tight = _filter.Tight;
+            double pace = Math.Max(Speed(readMs).Length, push.Length / passed), slip = Math.Max(tight ? TightSlipMs : UsualSlipMs, _filter.DoubtMs) * pace;
+            double usual = sway.Yaw + sway.Pitch + Square(slip) + Square((tight ? TightMiss : _model.Proven ? UsualMiss : UnprovenMiss) * push.Length) + PixelSquare;
+            double clear = tight ? TightClear : ClearCost, vague = tight ? TightVague : VagueCost;
+            return usual / (usual + Square(miss.Length) * Math.Clamp((cost - clear) / (vague - clear), 0, 1));
         }
 
         private void Put(double capturedMs, LookAngles place)

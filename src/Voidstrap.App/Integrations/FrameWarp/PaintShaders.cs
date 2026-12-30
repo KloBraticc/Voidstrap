@@ -30,10 +30,10 @@ namespace Voidstrap.Integrations.FrameWarp
             #define BENT 0.03
             #define VEILED 0.006
             #define RIM 0.03
-            #define EDGE 0.96
-            #define SOFTER 0.7
-            #define SOFTEST 0.14
-            #define TAPS 12
+            #define SOFTER 0.5
+            #define SOFTEST 0.08
+            #define TAPS 32
+            #define DEEPEST 0.4
             #define SEAM 24
             #define FARTHEST 0.12
             #define AGREED 0.1
@@ -109,14 +109,17 @@ namespace Voidstrap.Integrations.FrameWarp
 
             float4 continued(float2 p, float2 middle, float far)
             {
-                float2 away = (p - middle) / middle, reach = abs(away);
-                float2 e = middle + (p - middle) * lerp(0.997, EDGE, saturate(far / (BENT * size.x))) / max(max(reach.x, reach.y), 1);
-                float2 along = (reach.x > reach.y ? float2(0, 1) : float2(1, 0)) * (min(far * SOFTER, SOFTEST * size.y) + 1) / TAPS;
+                float2 away = p - middle, reach = abs(away) / middle;
+                float2 edge_ = away / max(max(reach.x, reach.y), 1);
+                float outer = atan(length(away) / view.x), inner = atan(length(edge_) / view.x);
+                float2 e = middle + normalize(away) * view.x * tan(max(2 * inner - outer, inner * DEEPEST));
+                float wide = min(far * SOFTER, SOFTEST * size.y) + 2;
                 float4 sum = 0;
-                [loop] for (int k = -TAPS; k <= TAPS; k++)
+                [loop] for (int k = 0; k < TAPS; k++)
                 {
-                    float4 c = fill.SampleLevel(lin, clamp(e + along * k, 2, size.xy - 2) * beyond.xy + beyond.zw, 0);
-                    if (all(isfinite(c))) sum += float4(c.rgb * c.a, c.a) * (TAPS + 1 - abs(k));
+                    float2 o = float2(cos(k * 2.39996), sin(k * 2.39996)) * sqrt((k + 0.5) / TAPS) * wide;
+                    float4 c = fill.SampleLevel(lin, clamp(e + o, 2, size.xy - 2) * beyond.xy + beyond.zw, 0);
+                    if (all(isfinite(c))) sum += float4(c.rgb * c.a, c.a);
                 }
                 return sum.a > 0.5 ? float4(sum.rgb / sum.a, 1) : 0;
             }

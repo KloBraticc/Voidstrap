@@ -61,6 +61,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double ProbedOff = 0.12;
         private const double ProbedDoubt = 0.1;
         private const double UnprovenDoubt = 0.3;
+        private const double CalmTurn = 0.04;
+        private const double CalmCost = 1.2;
+        private const double CalmFall = 0.4;
 
         private readonly LensFilter _current = new();
         private readonly LensFilter _jump = new();
@@ -140,6 +143,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _awayMs += passedMs;
             LensLook look = Look(fine, probe, fit, hint, mouse, passedMs);
             double usual = _current.Follow(look), most = Math.Clamp(Lucky * passedMs / SlackMs, LeastLucky, Lucky), alike = Alike * Math.Min(1, passedMs / SlackMs), worth = 0;
+            alike *= Math.Clamp((CalmCost - fine.Cost) / CalmFall, 0, 1) / (1 + Math.Pow(Math.Max(mouse.Push.Length(), Math.Abs(fine.Mean.X) + Math.Abs(fine.Mean.Y)) / CalmTurn, 2));
             LensFilter? better = null;
             Compare(_jump, JumpProof + Unlikely * (1 - _blind));
             Compare(_loose, LoseProof);
