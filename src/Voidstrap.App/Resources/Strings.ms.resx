@@ -11734,6 +11734,9 @@ Dayakan RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Memutar setiap bingkai mengikut pergerakan tetikus terkini anda sejurus sebelum anda melihatnya, jadi kamera bertindak balas lebih pantas. Membina semula NVIDIA Reflex 2 untuk semua kad grafik.</value>
   </data>

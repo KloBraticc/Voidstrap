@@ -11734,6 +11734,9 @@ Attivare RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Ruota ogni fotogramma secondo il tuo ultimo movimento del mouse subito prima che tu lo veda, così la telecamera risponde più in fretta. Ricrea NVIDIA Reflex 2 per ogni scheda video.</value>
   </data>

@@ -11427,6 +11427,9 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Паварочвае кожны кадр паводле апошняга руху вашай мышы непасрэдна перад паказам, таму камера рэагуе хутчэй. Узнаўляе NVIDIA Reflex 2 для любой графічнай карты.</value>
   </data>

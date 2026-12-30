@@ -11428,6 +11428,9 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>ਤੁਹਾਡੇ ਦੇਖਣ ਤੋਂ ਠੀਕ ਪਹਿਲਾਂ ਹਰ ਫਰੇਮ ਨੂੰ ਤੁਹਾਡੇ ਮਾਊਸ ਦੀ ਤਾਜ਼ਾ ਹਿੱਲਜੁਲ ਅਨੁਸਾਰ ਘੁਮਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਕੈਮਰਾ ਤੇਜ਼ੀ ਨਾਲ ਜਵਾਬ ਦਿੰਦਾ ਹੈ। ਹਰ ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਲਈ NVIDIA Reflex 2 ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਉਂਦਾ ਹੈ।</value>
   </data>

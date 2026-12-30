@@ -11425,6 +11425,9 @@ Vula i-RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Iphendukisa uzimele ngamunye ngokunyakaza kwakamuva kwegundane lakho ngaphambi nje kokuba uwubone, ngakho ikhamera iphendula ngokushesha. Yakha kabusha i-NVIDIA Reflex 2 kuwo wonke amakhadi ezithombe.</value>
   </data>

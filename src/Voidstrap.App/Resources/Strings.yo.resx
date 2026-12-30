@@ -11423,6 +11423,9 @@ Apeere:
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Yi fireemu kọọkan pada gẹgẹ bi agbeka asin rẹ to kẹhin ki o to ri i, nitorina kamẹra n dahun yiyara. Tun NVIDIA Reflex 2 kọ fun gbogbo kaadi eya aworan.</value>
   </data>

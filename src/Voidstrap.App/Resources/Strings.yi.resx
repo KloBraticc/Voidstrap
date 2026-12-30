@@ -11427,6 +11427,9 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>דרייט יעדן ראַם לויט דיין לעצטער מויז באַוועגונג פּונקט איידער דו זעסט אים, אַזוי די קאַמעראַ רעאַגירט שנעלער. בויט איבער NVIDIA Reflex 2 פֿאַר יעדער גראַפיקס קאָרט.</value>
   </data>

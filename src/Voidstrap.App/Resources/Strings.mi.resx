@@ -11427,6 +11427,9 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Ka huri i ia anga ki tō nekehanga kiore hou i mua tonu i tō kitenga, kia tere ake te urupare a te kāmera. He hanganga hou o NVIDIA Reflex 2 mō ngā kāri whakairoiro katoa.</value>
   </data>

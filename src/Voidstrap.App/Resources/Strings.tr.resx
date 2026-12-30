@@ -11733,6 +11733,9 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Her kareyi, siz görmeden hemen önce son fare hareketinize göre döndürür, böylece kamera daha hızlı tepki verir. NVIDIA Reflex 2'yi tüm ekran kartları için yeniden oluşturur.</value>
   </data>

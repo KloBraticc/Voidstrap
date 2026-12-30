@@ -11428,6 +11428,9 @@ Activar RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Xira cada cadro segundo o último movemento do teu rato xusto antes de que o vexas, así a cámara responde máis rápido. Recrea NVIDIA Reflex 2 para calquera tarxeta gráfica.</value>
   </data>

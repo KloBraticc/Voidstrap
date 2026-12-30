@@ -11422,6 +11422,9 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>מסובב כל פריים לפי תנועת העכבר האחרונה שלך רגע לפני שהוא מוצג, כך שהמצלמה מגיבה מהר יותר. בונה מחדש את NVIDIA Reflex 2 לכל כרטיס מסך.</value>
   </data>

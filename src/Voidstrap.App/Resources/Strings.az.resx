@@ -11429,6 +11429,9 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Hər çərçivəni siz görməmişdən dərhal əvvəl son siçan hərəkətinizə görə döndərir, beləliklə kamera daha tez reaksiya verir. NVIDIA Reflex 2 texnologiyasını bütün qrafik kartları üçün yenidən yaradır.</value>
   </data>

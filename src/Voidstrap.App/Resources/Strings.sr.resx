@@ -11430,6 +11430,9 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Окреће сваки оквир према вашем последњем покрету миша непосредно пре него што га видите, па камера брже реагује. Поново ствара NVIDIA Reflex 2 за сваку графичку картицу.</value>
   </data>

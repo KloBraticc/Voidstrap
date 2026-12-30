@@ -11428,6 +11428,9 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Ја врти секоја рамка според вашето последно движење на глувчето непосредно пред да ја видите, па камерата реагира побрзо. Го пресоздава NVIDIA Reflex 2 за секоја графичка картичка.</value>
   </data>

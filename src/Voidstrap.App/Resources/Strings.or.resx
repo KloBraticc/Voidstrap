@@ -11428,6 +11428,9 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>ଆପଣ ଦେଖିବାର ଠିକ୍ ପୂର୍ବରୁ ପ୍ରତ୍ୟେକ ଫ୍ରେମ୍ କୁ ଆପଣଙ୍କ ମାଉସ୍ ର ସର୍ବଶେଷ ଗତି ଅନୁଯାୟୀ ଘୁରାଏ, ତେଣୁ କ୍ୟାମେରା ଶୀଘ୍ର ପ୍ରତିକ୍ରିୟା କରେ। ସମସ୍ତ ଗ୍ରାଫିକ୍ସ କାର୍ଡ ପାଇଁ NVIDIA Reflex 2 କୁ ପୁଣି ତିଆରି କରେ।</value>
   </data>

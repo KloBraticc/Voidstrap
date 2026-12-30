@@ -11733,6 +11733,9 @@
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>يدير كل إطار وفق آخر حركة للماوس قبل أن تراه مباشرة، فتستجيب الكاميرا بشكل أسرع. نسخة معاد بناؤها من NVIDIA Reflex 2 لكل بطاقات الرسوميات.</value>
   </data>

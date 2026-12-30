@@ -11428,6 +11428,9 @@ Gufungura RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Ihindura buri frame ikurikije uko imbeba yawe iheruka kugenda mbere gato y'uko uyibona, bityo kamera igasubiza vuba. Yongera kubaka NVIDIA Reflex 2 ku ikarita ishushanya iyo ari yo yose.</value>
   </data>

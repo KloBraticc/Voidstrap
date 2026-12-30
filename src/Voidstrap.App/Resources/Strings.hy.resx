@@ -11428,6 +11428,9 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Պտտում է յուրաքանչյուր շրջանակ ըստ ձեր մկնիկի վերջին շարժման՝ հենց այն տեսնելուց առաջ, ուստի տեսախցիկն ավելի արագ է արձագանքում: Վերստեղծում է NVIDIA Reflex 2-ը բոլոր գրաֆիկական քարտերի համար:</value>
   </data>

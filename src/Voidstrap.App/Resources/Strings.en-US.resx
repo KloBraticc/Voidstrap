@@ -11739,6 +11739,9 @@ Enable RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Turns every frame to your latest mouse movement right before you see it, so the camera reacts faster. A remake of NVIDIA Reflex 2 for every graphics card.</value>
   </data>

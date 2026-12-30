@@ -11427,6 +11427,9 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>آپ کے دیکھنے سے ذرا پہلے ہر فریم کو آپ کے ماؤس کی تازہ ترین حرکت کے مطابق گھماتا ہے، اس لیے کیمرہ تیزی سے ردعمل دیتا ہے۔ ہر گرافکس کارڈ کے لیے NVIDIA Reflex 2 کو دوبارہ بناتا ہے۔</value>
   </data>

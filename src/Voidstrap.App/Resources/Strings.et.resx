@@ -11427,6 +11427,9 @@ Kas lubada RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Pöörab iga kaadri teie viimase hiireliigutuse järgi vahetult enne, kui te seda näete, nii et kaamera reageerib kiiremini. Loob NVIDIA Reflex 2 uuesti iga graafikakaardi jaoks.</value>
   </data>

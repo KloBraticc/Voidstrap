@@ -11422,6 +11422,9 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Mamadika ny frame tsirairay araka ny fihetsiky ny totozinao farany alohan'ny hahitanao azy, ka mamaly haingana kokoa ny fakan-tsary. Mamerina manamboatra ny NVIDIA Reflex 2 ho an'ny karatra sary rehetra.</value>
   </data>

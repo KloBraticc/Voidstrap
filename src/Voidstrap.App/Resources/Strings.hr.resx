@@ -11734,6 +11734,9 @@ Omogućiti RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Zakreće svaku sličicu prema tvom zadnjem pokretu miša neposredno prije nego što je vidiš, pa kamera brže reagira. Ponovno stvara NVIDIA Reflex 2 za svaku grafičku karticu.</value>
   </data>

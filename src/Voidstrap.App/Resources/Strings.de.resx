@@ -11732,6 +11732,9 @@ RiShade aktivieren?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Dreht jedes Bild nach deiner neuesten Mausbewegung, kurz bevor du es siehst, damit die Kamera schneller reagiert. Bildet NVIDIA Reflex 2 für jede Grafikkarte nach.</value>
   </data>

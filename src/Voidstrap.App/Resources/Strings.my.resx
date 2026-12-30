@@ -11427,6 +11427,9 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>သင်မမြင်မီလေးတွင် ဖရိမ်တစ်ခုစီကို သင့်မောက်စ်၏ နောက်ဆုံးလှုပ်ရှားမှုအတိုင်း လှည့်ပေးသောကြောင့် ကင်မရာက ပိုမြန်စွာ တုံ့ပြန်သည်။ ဂရပ်ဖစ်ကတ်အားလုံးအတွက် NVIDIA Reflex 2 ကို ပြန်လည်ဖန်တီးထားသည်။</value>
   </data>

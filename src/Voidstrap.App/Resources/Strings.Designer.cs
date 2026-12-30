@@ -1049,6 +1049,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Mods_DisplaysHowManyFramesAreBeing => ResourceManager.GetString("Ui.Mods.DisplaysHowManyFramesAreBeing", resourceCulture);
 
         public static string Ui_Mods_FrameWarp => ResourceManager.GetString("Ui.Mods.FrameWarp", resourceCulture);
+        public static string Ui_Mods_FrameWarpV100 => ResourceManager.GetString("Ui.Mods.FrameWarpV100", resourceCulture);
 
         public static string Ui_Mods_FrameWarpDescription => ResourceManager.GetString("Ui.Mods.FrameWarpDescription", resourceCulture);
 

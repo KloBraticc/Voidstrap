@@ -11428,6 +11428,9 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>ඔබ දැකීමට මොහොතකට පෙර සෑම රාමුවක්ම ඔබේ මූසිකයේ නවතම චලනයට අනුව හරවයි, එබැවින් කැමරාව වඩා වේගයෙන් ප්‍රතිචාර දක්වයි. සෑම ග්‍රැෆික් කාඩ්පතකටම NVIDIA Reflex 2 නැවත ගොඩනඟයි.</value>
   </data>

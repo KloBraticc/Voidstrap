@@ -11428,6 +11428,9 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>നിങ്ങൾ കാണുന്നതിന് തൊട്ടുമുമ്പ് ഓരോ ഫ്രെയിമും നിങ്ങളുടെ ഏറ്റവും പുതിയ മൗസ് ചലനത്തിനനുസരിച്ച് തിരിക്കുന്നു, അതിനാൽ ക്യാമറ വേഗത്തിൽ പ്രതികരിക്കുന്നു. എല്ലാ ഗ്രാഫിക്സ് കാർഡുകൾക്കുമായി NVIDIA Reflex 2 പുനഃസൃഷ്ടിക്കുന്നു.</value>
   </data>

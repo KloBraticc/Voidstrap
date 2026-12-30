@@ -11428,6 +11428,9 @@ Iespējot RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Pagriež katru kadru atbilstoši jūsu pēdējai peles kustībai tieši pirms jūs to redzat, tāpēc kamera reaģē ātrāk. Atveido NVIDIA Reflex 2 jebkurai grafikas kartei.</value>
   </data>

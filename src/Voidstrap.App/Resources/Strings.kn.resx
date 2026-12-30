@@ -11428,6 +11428,9 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>ನೀವು ನೋಡುವ ಸ್ವಲ್ಪ ಮೊದಲು ಪ್ರತಿ ಫ್ರೇಮ್ ಅನ್ನು ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಮೌಸ್ ಚಲನೆಗೆ ತಕ್ಕಂತೆ ತಿರುಗಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಕ್ಯಾಮೆರಾ ವೇಗವಾಗಿ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ. ಪ್ರತಿ ಗ್ರಾಫಿಕ್ಸ್ ಕಾರ್ಡ್ ಗಾಗಿ NVIDIA Reflex 2 ಅನ್ನು ಮರುಸೃಷ್ಟಿಸುತ್ತದೆ.</value>
   </data>

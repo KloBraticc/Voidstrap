@@ -11424,6 +11424,9 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Wuxuu u wareejiyaa xayndaab kasta sida dhaqdhaqaaqii ugu dambeeyay ee jiirkaaga wax yar ka hor intaadan arkin, markaa kamaradu si dhakhso ah ayay u jawaabtaa. Wuxuu dib u dhisaa NVIDIA Reflex 2 kaar kasta oo garaafyada ah.</value>
   </data>

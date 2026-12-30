@@ -11428,6 +11428,9 @@ RiShade aktivéieren?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Dréit all Frame no Ärer leschter Mausbewegung, kuerz ier Dir e gesitt, sou datt d'Kamera méi séier reagéiert. Baut NVIDIA Reflex 2 fir all Grafikkaart no.</value>
   </data>

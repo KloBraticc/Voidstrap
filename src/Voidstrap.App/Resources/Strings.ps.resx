@@ -11428,6 +11428,9 @@ RiShade فعال شي؟</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>هر چوکاټ ستاسو د موږک د وروستي حرکت سره سم د لیدلو څخه لږ دمخه څرخوي، نو کیمره ګړندۍ غبرګون ښیي. د هر ګرافیک کارت لپاره NVIDIA Reflex 2 بیا جوړوي.</value>
   </data>

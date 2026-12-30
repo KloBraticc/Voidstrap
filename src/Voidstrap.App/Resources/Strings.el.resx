@@ -11427,6 +11427,9 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Στρέφει κάθε καρέ σύμφωνα με την τελευταία κίνηση του ποντικιού σας λίγο πριν το δείτε, ώστε η κάμερα να αντιδρά πιο γρήγορα. Αναδημιουργεί το NVIDIA Reflex 2 για κάθε κάρτα γραφικών.</value>
   </data>

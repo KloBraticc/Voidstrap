@@ -11733,6 +11733,9 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Завърта всеки кадър според последното Ви движение на мишката точно преди да го видите, така че камерата реагира по-бързо. Пресъздава NVIDIA Reflex 2 за всяка видеокарта.</value>
   </data>

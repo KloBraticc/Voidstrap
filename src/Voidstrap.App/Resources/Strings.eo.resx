@@ -11427,6 +11427,9 @@ Ekzemplo:
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Turnas ĉiun kadron laŭ via lasta musmovo tuj antaŭ ol vi vidas ĝin, do la kamerao reagas pli rapide. Rekreas NVIDIA Reflex 2 por ĉiu grafika karto.</value>
   </data>

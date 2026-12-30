@@ -11734,6 +11734,9 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Minden képkockát a legutóbbi egérmozdulatodhoz fordít, közvetlenül mielőtt meglátnád, így a kamera gyorsabban reagál. Az NVIDIA Reflex 2 újraalkotása minden videokártyához.</value>
   </data>

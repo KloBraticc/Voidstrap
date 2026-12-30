@@ -11427,6 +11427,9 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>మీరు చూసే ముందే ప్రతి ఫ్రేమ్ను మీ తాజా మౌస్ కదలికకు అనుగుణంగా తిప్పుతుంది, కాబట్టి కెమెరా వేగంగా స్పందిస్తుంది. ప్రతి గ్రాఫిక్స్ కార్డ్ కోసం NVIDIA Reflex 2 ను తిరిగి సృష్టిస్తుంది.</value>
   </data>

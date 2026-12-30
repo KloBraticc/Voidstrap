@@ -286,7 +286,7 @@
           <controls:OptionControl Header="{resources:Loc Ui_Mods_ShowGeneratedFrames}" Description="{resources:Loc Ui_Mods_DisplaysHowManyFramesAreBeing}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
             <ui:ToggleSwitch IsChecked="{Binding FrameGenOverlayShow, Mode=TwoWay}" />
           </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameWarp}" Description="{resources:Loc Ui_Mods_FrameWarpDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameWarpV100}" Description="{resources:Loc Ui_Mods_FrameWarpDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <ui:ToggleSwitch IsChecked="{Binding FrameWarpEnabled, Mode=TwoWay}" />
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_ShowCameraLatency}" Description="{resources:Loc Ui_Mods_ShowCameraLatencyDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">

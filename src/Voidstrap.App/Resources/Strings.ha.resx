@@ -11422,6 +11422,9 @@ A kunna RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Yana juya kowane firam bisa ga motsin linzamin kwamfutarku na ƙarshe kafin ku gan shi, don haka kyamara tana amsawa da sauri. Yana sake gina NVIDIA Reflex 2 don kowane katin zane-zane.</value>
   </data>

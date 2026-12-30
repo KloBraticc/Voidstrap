@@ -11428,6 +11428,9 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Rrotullon çdo kornizë sipas lëvizjes suaj të fundit të miut pak para se ta shihni, kështu kamera reagon më shpejt. Rikrijon NVIDIA Reflex 2 për çdo kartë grafike.</value>
   </data>

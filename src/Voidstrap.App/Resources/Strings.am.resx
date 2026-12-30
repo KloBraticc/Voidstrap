@@ -11427,6 +11427,9 @@ RiShade ይንቃ?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>እያንዳንዱን ፍሬም ከማየትዎ በፊት በቅርብ የመዳፊት እንቅስቃሴዎ መሠረት ያዞራል፣ ስለዚህ ካሜራው በፍጥነት ምላሽ ይሰጣል። NVIDIA Reflex 2ን ለሁሉም ግራፊክስ ካርዶች እንደገና ይሠራል።</value>
   </data>

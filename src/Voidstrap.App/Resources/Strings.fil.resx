@@ -11732,6 +11732,9 @@ I-enable ang RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Iniikot ang bawat frame ayon sa pinakahuling galaw ng mouse mo bago mo ito makita, kaya mas mabilis tumugon ang camera. Muling binuong NVIDIA Reflex 2 para sa lahat ng graphics card.</value>
   </data>

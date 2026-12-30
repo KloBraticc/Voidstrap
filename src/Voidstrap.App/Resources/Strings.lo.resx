@@ -11428,6 +11428,9 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>ໝຸນແຕ່ລະເຟມຕາມການເຄື່ອນໄຫວເມົາສ໌ຫຼ້າສຸດຂອງທ່ານກ່ອນທີ່ທ່ານຈະເຫັນມັນ, ດັ່ງນັ້ນກ້ອງຈຶ່ງຕອບສະໜອງໄວຂຶ້ນ. ສ້າງ NVIDIA Reflex 2 ຂຶ້ນໃໝ່ສຳລັບບັດກາຟິກທຸກລຸ້ນ.</value>
   </data>

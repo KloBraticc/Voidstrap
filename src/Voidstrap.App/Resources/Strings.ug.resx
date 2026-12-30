@@ -11427,6 +11427,9 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>ھەر بىر كادىرنى سىز كۆرۈشتىن سەل بۇرۇن چاشقىنەكنىڭ ئەڭ يېڭى ھەرىكىتى بويىچە بۇرايدۇ، شۇڭا كامېرا تېخىمۇ تېز ئىنكاس قايتۇرىدۇ. NVIDIA Reflex 2 نى بارلىق گرافىك كارتىلىرى ئۈچۈن قايتىدىن ياسايدۇ.</value>
   </data>

@@ -11733,6 +11733,9 @@ Ejemplo:
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Gira cada fotograma según tu último movimiento del ratón justo antes de que lo veas, así la cámara responde más rápido. Recrea NVIDIA Reflex 2 para cualquier tarjeta gráfica.</value>
   </data>

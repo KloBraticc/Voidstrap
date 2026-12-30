@@ -11428,6 +11428,9 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
   </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
+  </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Casann sé gach fráma de réir ghluaiseacht dheireanach do luiche díreach sula bhfeiceann tú é, agus mar sin freagraíonn an ceamara níos tapúla. Athchruthaíonn sé NVIDIA Reflex 2 do gach cárta grafaicí.</value>
   </data>
