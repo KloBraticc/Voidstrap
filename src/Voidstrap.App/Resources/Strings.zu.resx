@@ -3229,9 +3229,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Isebenzisa i-Roblox ku-DirectX 12 nge-Windows, ngaphandle kokushintsha i-Roblox. I-FPS incike ku-PC yakho futhi ingaba ngaphansi kune-DirectX 11, ngakho zama kokubili.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"Imodi Yokunikezela" oyikhethe ngaphansi kwe-FastFlags ayisetshenziswa ngenkathi i-DirectX 12 ivuliwe.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Le PC ayikwazi ukusebenzisa i-Roblox ku-DirectX 12. Ikhadi lezithombe, umshayeli walo noma le nguqulo ye-Windows ayikusekeli.</value>
   </data>

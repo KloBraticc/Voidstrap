@@ -3439,9 +3439,6 @@ Escribe exactamente la frase que se muestra abajo para aceptar estas restriccion
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Ejecuta Roblox con DirectX 12 a través de Windows, sin modificar Roblox. Los FPS dependen de tu PC y pueden ser más bajos que con DirectX 11, así que prueba ambos.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>El «Modo de renderizado» que elegiste en FastFlags no se usa mientras DirectX 12 está activado.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Este PC no puede ejecutar Roblox con DirectX 12. La tarjeta gráfica, su controlador o esta versión de Windows no es compatible.</value>
   </data>

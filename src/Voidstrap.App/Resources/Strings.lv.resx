@@ -3229,9 +3229,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Palaiž Roblox ar DirectX 12, izmantojot Windows, un nemaina pašu Roblox. FPS ir atkarīgs no jūsu datora un var būt zemāks nekā ar DirectX 11, tāpēc izmēģiniet abus.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Kamēr DirectX 12 ir ieslēgts, sadaļā FastFlags izvēlētais “Renderēšanas režīms” netiek izmantots.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Šis dators nevar palaist Roblox ar DirectX 12. Grafikas karte, tās draiveris vai šī Windows versija to neatbalsta.</value>
   </data>

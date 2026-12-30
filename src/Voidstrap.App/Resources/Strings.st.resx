@@ -3229,9 +3229,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>E tsamaisa Roblox ho DirectX 12 ka Windows, ntle le ho fetola Roblox. FPS e itšetlehile ka PC ea hau 'me e ka ba tlase ho feta ka DirectX 11, kahoo leka tse peli.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"Mokhoa oa ho fana" eo u e khethileng tlas'a FastFlags ha e sebelisoe ha DirectX 12 e buletsoe.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>PC ena e ke ke ea tsamaisa Roblox ho DirectX 12. Karete ea litšoantšo, draevara ea eona kapa mofuta ona oa Windows ha o e tšehetse.</value>
   </data>

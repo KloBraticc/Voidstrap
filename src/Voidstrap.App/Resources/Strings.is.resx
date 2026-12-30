@@ -3229,9 +3229,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Keyrir Roblox á DirectX 12 í gegnum Windows án þess að breyta Roblox. FPS fer eftir tölvunni þinni og getur verið lægra en með DirectX 11, svo prófaðu bæði.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>„Rendinghamur“ sem þú valdir undir FastFlags er ekki notaður á meðan kveikt er á DirectX 12.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Þessi tölva getur ekki keyrt Roblox á DirectX 12. Skjákortið, rekillinn fyrir það eða þessi útgáfa af Windows styður það ekki.</value>
   </data>

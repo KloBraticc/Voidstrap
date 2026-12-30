@@ -3229,9 +3229,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Waxay Roblox ku socodsiisaa DirectX 12 iyada oo loo marayo Windows, iyada oo aan Roblox la beddelin. FPS waxay ku xiran tahay kombiyuutarkaaga waxaana laga yaabaa inay ka hooseyso DirectX 11, markaa tijaabi labadaba.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"Habka Bandhigga" aad ka dooratay FastFlags lama isticmaalo inta DirectX 12 uu shidan yahay.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Kombiyuutarkani Roblox kuma socodsiin karo DirectX 12. Kaarka garaafyada, darawalkiisa ama noocan Windows ma taageero.</value>
   </data>

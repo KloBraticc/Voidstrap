@@ -3229,9 +3229,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>לאָזט לויפֿן Roblox אויף DirectX 12 דורך Windows, אָן צו ענדערן Roblox. די FPS ווענדט זיך אין דײַן קאָמפּיוטער און קען זײַן נידעריקער ווי מיט DirectX 11, טאָ פּרוּוו ביידע.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"רענדערינג מאָדע" וואָס דו האָסט אויסגעקליבן אונטער FastFlags ווערט נישט גענוצט בשעת DirectX 12 איז אָנגעצונדן.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>דער קאָמפּיוטער קען נישט לויפֿן Roblox אויף DirectX 12. די גראַפֿיק קאָרט, איר דרייווער אָדער די Windows ווערסיע שטיצט עס נישט.</value>
   </data>

@@ -3229,9 +3229,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Ó ń ṣiṣẹ́ Roblox lórí DirectX 12 nípasẹ̀ Windows, láì yí Roblox padà. FPS dá lórí kọ̀ǹpútà rẹ, ó sì lè kéré ju ti DirectX 11 lọ, nítorí náà dán méjèèjì wò.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>A kì í lo "Ipo Rendering" tí o yàn lábẹ́ FastFlags nígbà tí DirectX 12 bá wà ní títàn.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Kọ̀ǹpútà yìí kò lè ṣiṣẹ́ Roblox lórí DirectX 12. Káàdì àwòrán náà, awakọ̀ rẹ̀ tàbí ẹ̀yà Windows yìí kò ṣe àtìlẹ́yìn rẹ̀.</value>
   </data>

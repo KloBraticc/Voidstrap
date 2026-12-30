@@ -3229,9 +3229,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Käitab Robloxi Windowsi kaudu DirectX 12 peal, ilma Robloxi muutmata. FPS sõltub sinu arvutist ja võib olla madalam kui DirectX 11 puhul, seega proovi mõlemat.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>FastFlagsi all valitud „Renderdusrežiim“ ei ole kasutusel, kuni DirectX 12 on sisse lülitatud.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>See arvuti ei saa Robloxi DirectX 12 peal käitada. Graafikakaart, selle draiver või see Windowsi versioon ei toeta seda.</value>
   </data>

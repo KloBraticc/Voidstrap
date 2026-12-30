@@ -3445,9 +3445,6 @@
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>透過 Windows 讓 Roblox 在 DirectX 12 上執行，不會更動 Roblox。FPS 取決於你的電腦，可能低於 DirectX 11，因此請兩種都試試看。</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>開啟 DirectX 12 時，不會使用你在 FastFlags 中選擇的「算繪模式」。</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>這台電腦無法在 DirectX 12 上執行 Roblox。顯示卡、顯示卡驅動程式或這個 Windows 版本不支援。</value>
   </data>

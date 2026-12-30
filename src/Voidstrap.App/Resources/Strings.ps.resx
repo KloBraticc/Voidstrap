@@ -3229,9 +3229,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox د Windows له لارې په DirectX 12 چلوي، پرته له دې چې Roblox بدل کړي. FPS ستاسو په کمپیوټر پورې اړه لري او کیدای شي د DirectX 11 په پرتله ټیټ وي، نو دواړه وازمویئ.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>کله چې DirectX 12 چالان وي، په FastFlags کې ستاسو غوره شوی «د وړاندې کولو حالت» نه کارول کیږي.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>دا کمپیوټر نشي کولی Roblox په DirectX 12 وچلوي. ګرافیک کارت، د هغه ډرایور یا د Windows دا نسخه یې ملاتړ نه کوي.</value>
   </data>

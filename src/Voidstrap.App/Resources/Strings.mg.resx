@@ -3229,9 +3229,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Mampandeha ny Roblox amin'ny DirectX 12 amin'ny alalan'ny Windows, nefa tsy manova ny Roblox. Miankina amin'ny solosainao ny FPS ary mety ho ambany noho ny amin'ny DirectX 11, koa andramo izy roa.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Tsy ampiasaina ny "Fomba famandrihana" nofidinao ao amin'ny FastFlags raha mbola mandeha ny DirectX 12.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Tsy afaka mampandeha ny Roblox amin'ny DirectX 12 ity solosaina ity. Tsy mahazaka izany ny karatra sary, ny mpamiliny na ity dikan'ny Windows ity.</value>
   </data>

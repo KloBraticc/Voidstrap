@@ -3229,9 +3229,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox نى ئۆزگەرتمەي Windows ئارقىلىق DirectX 12 دە ئىجرا قىلىدۇ. FPS كومپيۇتېرىڭىزغا باغلىق بولۇپ، DirectX 11 دىن تۆۋەن بولۇشى مۇمكىن، شۇڭا ھەر ئىككىسىنى سىناپ بېقىڭ.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 ئوچۇق ۋاقىتتا FastFlags دا سىز تاللىغان «كۆرسىتىش ھالىتى» ئىشلىتىلمەيدۇ.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>بۇ كومپيۇتېر Roblox نى DirectX 12 دە ئىجرا قىلالمايدۇ. گرافىك كارتىسى، ئۇنىڭ قوزغاتقۇسى ياكى Windows نىڭ بۇ نەشرى قوللىمايدۇ.</value>
   </data>

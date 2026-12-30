@@ -3229,9 +3229,6 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox-ты өзгертпей, Windows арқылы DirectX 12-де іске қосады. FPS компьютеріңізге байланысты және DirectX 11-ге қарағанда төмен болуы мүмкін, сондықтан екеуін де байқап көріңіз.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 қосулы кезде FastFlags бөлімінде таңдалған «Рендеринг режимі» пайдаланылмайды.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Бұл компьютер Roblox-ты DirectX 12-де іске қоса алмайды. Графикалық карта, оның драйвері немесе Windows-тың осы нұсқасы оны қолдамайды.</value>
   </data>

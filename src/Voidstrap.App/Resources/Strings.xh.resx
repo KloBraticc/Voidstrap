@@ -3229,9 +3229,6 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Iqhuba iRoblox kwiDirectX 12 ngeWindows, ngaphandle kokutshintsha iRoblox. IFPS ixhomekeke kwiPC yakho kwaye inokuba ngaphantsi kunakwiDirectX 11, ngoko zama zombini.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"Imo yonikezelo" oyikhethe phantsi kweFastFlags ayisetyenziswa ngelixa iDirectX 12 ivuliwe.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Le PC ayikwazi ukuqhuba iRoblox kwiDirectX 12. Ikhadi lemizobo, umqhubi walo okanye olu guqulelo lweWindows aluyixhasi.</value>
   </data>

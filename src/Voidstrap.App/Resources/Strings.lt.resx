@@ -3481,9 +3481,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Paleidžia „Roblox“ su „DirectX 12“ per „Windows“, nekeisdama paties „Roblox“. FPS priklauso nuo jūsų kompiuterio ir gali būti mažesnis nei su „DirectX 11“, todėl išbandykite abu.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Kol „DirectX 12“ įjungta, „FastFlags“ skiltyje pasirinktas „Atvaizdavimo režimas“ nenaudojamas.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Šis kompiuteris negali paleisti „Roblox“ su „DirectX 12“. Vaizdo plokštė, jos tvarkyklė arba ši „Windows“ versija to nepalaiko.</value>
   </data>

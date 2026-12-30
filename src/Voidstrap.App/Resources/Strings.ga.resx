@@ -3229,9 +3229,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Ritheann sé Roblox ar DirectX 12 trí Windows, gan Roblox a athrú. Braitheann an FPS ar do ríomhaire agus d'fhéadfadh sé a bheith níos ísle ná le DirectX 11, mar sin bain triail as an dá cheann.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Ní úsáidtear an "Mód Rindreála" a roghnaigh tú faoi FastFlags fad is atá DirectX 12 ar siúl.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Ní féidir leis an ríomhaire seo Roblox a rith ar DirectX 12. Ní thacaíonn an cárta grafaicí, a thiománaí nó an leagan seo de Windows leis.</value>
   </data>

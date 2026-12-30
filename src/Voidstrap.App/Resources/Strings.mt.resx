@@ -3229,9 +3229,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Iħaddem Roblox fuq DirectX 12 permezz ta' Windows, mingħajr ma jbiddel lil Roblox. L-FPS jiddependi fuq il-PC tiegħek u jista' jkun inqas milli b'DirectX 11, għalhekk ipprova t-tnejn.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Il-"Modalità ta' Rendiment" li għażilt taħt FastFlags ma tintużax waqt li DirectX 12 ikun mixgħul.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Dan il-PC ma jistax iħaddem Roblox fuq DirectX 12. Il-karta grafika, id-driver tagħha jew din il-verżjoni ta' Windows ma tappoġġjahx.</value>
   </data>

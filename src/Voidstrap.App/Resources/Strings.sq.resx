@@ -3229,9 +3229,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Ekzekuton Roblox në DirectX 12 përmes Windows, pa e ndryshuar Roblox. FPS varet nga kompjuteri yt dhe mund të jetë më i ulët se me DirectX 11, prandaj provoji të dyja.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"Modaliteti i interpretimit" që zgjodhe te FastFlags nuk përdoret ndërsa DirectX 12 është i aktivizuar.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Ky kompjuter nuk mund ta ekzekutojë Roblox në DirectX 12. Karta grafike, drejtuesi i saj ose ky version i Windows nuk e mbështet.</value>
   </data>

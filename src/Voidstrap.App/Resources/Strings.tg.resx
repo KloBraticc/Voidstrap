@@ -3229,9 +3229,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox-ро бе тағйир додани он тавассути Windows дар DirectX 12 иҷро мекунад. FPS аз компютери шумо вобаста аст ва метавонад нисбат ба DirectX 11 пасттар бошад, бинобар ин ҳардуро санҷед.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>То даме ки DirectX 12 фаъол аст, «Усули намоиш»-и дар FastFlags интихобшуда истифода намешавад.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Ин компютер Roblox-ро дар DirectX 12 иҷро карда наметавонад. Корти графикӣ, драйвери он ё ин версияи Windows онро дастгирӣ намекунад.</value>
   </data>

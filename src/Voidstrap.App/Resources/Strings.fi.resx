@@ -3439,9 +3439,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Suorittaa Robloxin DirectX 12:lla Windowsin kautta muuttamatta Robloxia. FPS riippuu tietokoneestasi ja voi olla matalampi kuin DirectX 11:llä, joten kokeile molempia.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>FastFlagsissa valitsemaasi asetusta ”Renderöintitila” ei käytetä, kun DirectX 12 on päällä.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Tämä tietokone ei voi suorittaa Robloxia DirectX 12:lla. Näytönohjain, sen ajuri tai tämä Windows-versio ei tue sitä.</value>
   </data>

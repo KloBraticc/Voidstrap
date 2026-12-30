@@ -3229,9 +3229,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Աշխատեցնում է Roblox-ը DirectX 12-ով Windows-ի միջոցով՝ առանց Roblox-ը փոխելու։ FPS-ը կախված է Ձեր համակարգչից և կարող է ավելի ցածր լինել, քան DirectX 11-ով, ուստի փորձեք երկուսն էլ։</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>FastFlags-ում Ձեր ընտրած «Ներկայացման ռեժիմ»-ը չի օգտագործվում, քանի դեռ DirectX 12-ը միացված է։</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Այս համակարգիչը չի կարող աշխատեցնել Roblox-ը DirectX 12-ով։ Գրաֆիկական քարտը, դրա դրայվերը կամ Windows-ի այս տարբերակը չի աջակցում դրան։</value>
   </data>

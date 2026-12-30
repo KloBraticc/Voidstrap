@@ -3229,9 +3229,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Yn rhedeg Roblox ar DirectX 12 drwy Windows, heb newid Roblox. Mae'r FPS yn dibynnu ar eich cyfrifiadur a gall fod yn is na gyda DirectX 11, felly rhowch gynnig ar y ddau.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Nid yw'r "Modd Rendro" a ddewisoch o dan FastFlags yn cael ei ddefnyddio tra bo DirectX 12 ymlaen.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Ni all y cyfrifiadur hwn redeg Roblox ar DirectX 12. Nid yw'r cerdyn graffeg, ei yrrwr neu'r fersiwn hon o Windows yn ei gefnogi.</value>
   </data>

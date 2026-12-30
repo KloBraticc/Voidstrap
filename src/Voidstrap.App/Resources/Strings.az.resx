@@ -3229,9 +3229,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox-u dəyişmədən Windows vasitəsilə DirectX 12 üzərində işlədir. FPS kompüterinizdən asılıdır və DirectX 11 ilə müqayisədə aşağı ola bilər, ona görə hər ikisini sınayın.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 açıq olduqda FastFlags bölməsində seçdiyiniz “Rendering rejimi” istifadə olunmur.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Bu kompüter Roblox-u DirectX 12 üzərində işlədə bilmir. Qrafik kartı, onun drayveri və ya bu Windows versiyası bunu dəstəkləmir.</value>
   </data>

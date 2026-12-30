@@ -3229,9 +3229,6 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Na-agba Roblox na DirectX 12 site na Windows, na-agbanweghị Roblox. FPS dabere na PC gị ma nwee ike ịdị ala karịa nke DirectX 11, ya mere nwaa ha abụọ.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>A naghị eji "Ụdị nsụgharị" ị họọrọ na FastFlags mgbe DirectX 12 na-arụ ọrụ.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>PC a enweghị ike ịgba Roblox na DirectX 12. Kaadị eserese ya, draịva ya ma ọ bụ ụdị Windows a anaghị akwado ya.</value>
   </data>

@@ -3229,9 +3229,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Yana gudanar da Roblox a kan DirectX 12 ta hanyar Windows, ba tare da canza Roblox ba. FPS ya dogara da kwamfutarku kuma zai iya zama ƙasa da na DirectX 11, don haka ku gwada duka biyun.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Ba a amfani da "Yanayin nunawa" da kuka zaɓa a FastFlags yayin da DirectX 12 ke kunne.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Wannan kwamfutar ba za ta iya gudanar da Roblox a kan DirectX 12 ba. Katin zane-zane, direbansa ko wannan sigar Windows ba ta goyi bayansa ba.</value>
   </data>

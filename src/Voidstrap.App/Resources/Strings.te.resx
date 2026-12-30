@@ -3229,9 +3229,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox ను మార్చకుండా, Windows ద్వారా దాన్ని DirectX 12 లో నడుపుతుంది. FPS మీ పీసీపై ఆధారపడి ఉంటుంది, DirectX 11 కంటే తక్కువగా కూడా ఉండవచ్చు, కాబట్టి రెండింటినీ ప్రయత్నించండి.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 ఆన్లో ఉన్నప్పుడు FastFlags లో మీరు ఎంచుకున్న “రెండరింగ్ మోడ్” ఉపయోగించబడదు.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>ఈ పీసీ Roblox ను DirectX 12 లో నడపలేదు. గ్రాఫిక్స్ కార్డ్, దాని డ్రైవర్ లేదా ఈ Windows వెర్షన్ దీనికి మద్దతు ఇవ్వదు.</value>
   </data>

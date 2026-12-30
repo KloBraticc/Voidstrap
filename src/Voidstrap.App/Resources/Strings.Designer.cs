@@ -1238,7 +1238,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Bootstrapper_DirectX12_Description => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Description", resourceCulture);
 
-        public static string Ui_Bootstrapper_DirectX12_RenderingMode => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.RenderingMode", resourceCulture);
 
         public static string Ui_Bootstrapper_DirectX12_Unsupported => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Unsupported", resourceCulture);
 

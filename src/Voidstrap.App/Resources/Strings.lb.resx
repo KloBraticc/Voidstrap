@@ -3229,9 +3229,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Léisst Roblox iwwer Windows op DirectX 12 lafen, ouni Roblox z'änneren. D'FPS hänken vun Ärem PC of a kënne méi niddreg si wéi mat DirectX 11, probéiert also béid.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>De "Rendering Modus", deen Dir ënner FastFlags gewielt hutt, gëtt net benotzt, soulaang DirectX 12 un ass.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Dëse PC kann Roblox net op DirectX 12 lafe loossen. D'Grafikkaart, hire Treiber oder dës Windows-Versioun ënnerstëtzt et net.</value>
   </data>

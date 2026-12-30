@@ -3229,9 +3229,6 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox DirectX 12rekin exekutatzen du Windows bidez, Roblox aldatu gabe. FPSak zure PCaren araberakoak dira eta DirectX 11rekin baino baxuagoak izan daitezke, beraz, probatu biak.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>FastFlags atalean aukeratu duzun «Errendatzeko modua» ez da erabiltzen DirectX 12 aktibatuta dagoen bitartean.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>PC honek ezin du Roblox DirectX 12rekin exekutatu. Txartel grafikoak, haren kontrolatzaileak edo Windows bertsio honek ez du onartzen.</value>
   </data>

@@ -3229,9 +3229,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Robloxን ሳይቀይር በWindows በኩል በDirectX 12 ላይ ያስኬደዋል። FPS በእርስዎ ፒሲ ላይ የሚወሰን ሲሆን ከDirectX 11 ያነሰ ሊሆን ይችላል፣ ስለዚህ ሁለቱንም ይሞክሩ።</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 በርቶ ሳለ በFastFlags ውስጥ የመረጡት “የማቅረቢያ ሁነታ” ጥቅም ላይ አይውልም።</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>ይህ ፒሲ Robloxን በDirectX 12 ላይ ማስኬድ አይችልም። ግራፊክስ ካርዱ፣ ድራይቨሩ ወይም ይህ የWindows ስሪት አይደግፈውም።</value>
   </data>

@@ -3229,9 +3229,6 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Го извршува Roblox на DirectX 12 преку Windows, без да го менува Roblox. FPS зависи од вашиот компјутер и може да биде понизок отколку со DirectX 11, затоа пробајте ги двете.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>„Режим на рендерирање“ што го избравте во FastFlags не се користи додека DirectX 12 е вклучен.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Овој компјутер не може да го извршува Roblox на DirectX 12. Графичката картичка, нејзиниот драјвер или оваа верзија на Windows не го поддржува.</value>
   </data>

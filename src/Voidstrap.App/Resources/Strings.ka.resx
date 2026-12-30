@@ -3229,9 +3229,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>უშვებს Roblox-ს DirectX 12-ზე Windows-ის მეშვეობით, Roblox-ის შეცვლის გარეშე. FPS დამოკიდებულია თქვენს კომპიუტერზე და შეიძლება DirectX 11-ზე დაბალი იყოს, ამიტომ სცადეთ ორივე.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>FastFlags-ში არჩეული „რენდერის რეჟიმი“ არ გამოიყენება, სანამ DirectX 12 ჩართულია.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>ამ კომპიუტერს არ შეუძლია Roblox-ის გაშვება DirectX 12-ზე. გრაფიკული ბარათი, მისი დრაივერი ან Windows-ის ეს ვერსია მას მხარს არ უჭერს.</value>
   </data>

@@ -3229,9 +3229,6 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox ને બદલ્યા વિના Windows દ્વારા તેને DirectX 12 પર ચલાવે છે. FPS તમારા PC પર આધાર રાખે છે અને DirectX 11 કરતાં ઓછા હોઈ શકે છે, તેથી બંને અજમાવી જુઓ.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 ચાલુ હોય ત્યારે FastFlags માં તમે પસંદ કરેલ “રેન્ડરીંગ મોડ” વપરાતો નથી.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>આ PC Roblox ને DirectX 12 પર ચલાવી શકતું નથી. ગ્રાફિક્સ કાર્ડ, તેનું ડ્રાઇવર અથવા આ Windows આવૃત્તિ તેને સપોર્ટ કરતી નથી.</value>
   </data>

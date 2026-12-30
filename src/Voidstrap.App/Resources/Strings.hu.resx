@@ -3451,9 +3451,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>A Robloxot a Windowson keresztül DirectX 12-vel futtatja, a Roblox módosítása nélkül. Az FPS a gépedtől függ, és alacsonyabb is lehet, mint DirectX 11-gyel, ezért próbáld ki mindkettőt.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>A FastFlags alatt választott „Megjelenítési mód” nincs használatban, amíg a DirectX 12 be van kapcsolva.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Ez a gép nem tudja DirectX 12-vel futtatni a Robloxot. A videokártya, annak illesztőprogramja vagy ez a Windows-verzió nem támogatja.</value>
   </data>

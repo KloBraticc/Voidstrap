@@ -3229,9 +3229,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Rulas Roblox per DirectX 12 tra Windows, sen ŝanĝi Roblox. La FPS dependas de via komputilo kaj povas esti pli malalta ol per DirectX 11, do provu ambaŭ.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>La "Rendiga Reĝimo", kiun vi elektis sub FastFlags, ne estas uzata dum DirectX 12 estas ŝaltita.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Ĉi tiu komputilo ne povas ruli Roblox per DirectX 12. La grafika karto, ĝia pelilo aŭ ĉi tiu versio de Windows ne subtenas ĝin.</value>
   </data>

@@ -3229,9 +3229,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox ကို မပြောင်းလဲဘဲ Windows မှတစ်ဆင့် DirectX 12 ဖြင့် လုပ်ဆောင်ပေးသည်။ FPS သည် သင့် PC ပေါ်မူတည်ပြီး DirectX 11 ထက် နိမ့်နိုင်သောကြောင့် နှစ်ခုလုံး စမ်းကြည့်ပါ။</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 ဖွင့်ထားစဉ် FastFlags တွင် သင်ရွေးထားသော “ပုံဖေါ်မုဒ်” ကို အသုံးမပြုပါ။</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>ဤ PC သည် Roblox ကို DirectX 12 ဖြင့် မလုပ်ဆောင်နိုင်ပါ။ ဂရပ်ဖစ်ကတ်၊ ၎င်း၏ ဒရိုင်ဘာ သို့မဟုတ် ဤ Windows ဗားရှင်းက မပံ့ပိုးပါ။</value>
   </data>

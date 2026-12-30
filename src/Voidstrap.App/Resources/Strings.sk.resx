@@ -3229,9 +3229,6 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Spustí Roblox na DirectX 12 cez Windows bez toho, aby sa Roblox menil. FPS závisí od vášho počítača a môže byť nižšie ako s DirectX 11, preto vyskúšajte oboje.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>„Režim vykresľovania“ vybraný vo FastFlags sa pri zapnutom DirectX 12 nepoužíva.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Tento počítač nedokáže spustiť Roblox na DirectX 12. Grafická karta, jej ovládač alebo táto verzia Windows to nepodporuje.</value>
   </data>

@@ -3481,9 +3481,6 @@
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox را بدون تغییر دادن آن، از طریق Windows روی DirectX 12 اجرا می‌کند. میزان FPS به رایانه شما بستگی دارد و ممکن است از DirectX 11 کمتر باشد، پس هر دو را امتحان کنید.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>تا وقتی DirectX 12 روشن است، «حالت رندر» انتخاب‌شده در FastFlags استفاده نمی‌شود.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>این رایانه نمی‌تواند Roblox را روی DirectX 12 اجرا کند. کارت گرافیک، درایور آن یا این نسخه Windows از آن پشتیبانی نمی‌کند.</value>
   </data>

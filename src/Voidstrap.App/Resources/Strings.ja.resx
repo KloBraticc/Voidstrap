@@ -3454,9 +3454,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox を変更せずに、Windows 経由で DirectX 12 で動かします。FPS はお使いの PC によって異なり、DirectX 11 より低くなる場合もあるため、両方お試しください。</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 がオンの間は、FastFlags で選んだ「レンダリングモード」は使用されません。</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>この PC では Roblox を DirectX 12 で動かせません。グラフィックカード、そのドライバー、またはこのバージョンの Windows が対応していません。</value>
   </data>

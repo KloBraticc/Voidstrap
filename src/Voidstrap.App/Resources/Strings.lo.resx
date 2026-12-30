@@ -3229,9 +3229,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>ເປີດ Roblox ດ້ວຍ DirectX 12 ຜ່ານ Windows ໂດຍບໍ່ປ່ຽນແປງ Roblox. FPS ຂຶ້ນກັບຄອມພິວເຕີຂອງເຈົ້າ ແລະ ອາດຕ່ຳກວ່າ DirectX 11, ສະນັ້ນລອງໃຊ້ທັງສອງ.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"ໂໝດການສະແດງຜົນ" ທີ່ເຈົ້າເລືອກໃນ FastFlags ຈະບໍ່ຖືກໃຊ້ໃນຂະນະທີ່ DirectX 12 ເປີດຢູ່.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>ຄອມພິວເຕີນີ້ບໍ່ສາມາດເປີດ Roblox ດ້ວຍ DirectX 12 ໄດ້. ບັດກາຟິກ, ໄດຣເວີຂອງມັນ ຫຼື Windows ເວີຊັນນີ້ບໍ່ຮອງຮັບ.</value>
   </data>

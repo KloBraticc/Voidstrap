@@ -3228,9 +3228,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Ka whakahaere i a Roblox mā DirectX 12 mā roto i a Windows, me te kore e huri i a Roblox. Ka whakawhirinaki te FPS ki tō rorohiko, ā, ka iti iho pea i tō DirectX 11, nō reira whakamātauria ngā mea e rua.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>Kāore e whakamahia te "Aratau Whakaaturanga" i kōwhiria e koe i FastFlags i te wā e kā ana a DirectX 12.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Kāore e taea e tēnei rorohiko te whakahaere i a Roblox mā DirectX 12. Kāore te kaari whakairoiro, tōna taraiwa, tēnei putanga rānei o Windows e tautoko ana.</value>
   </data>

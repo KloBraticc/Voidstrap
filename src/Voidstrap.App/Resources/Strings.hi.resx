@@ -3229,9 +3229,6 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox में बदलाव किए बिना उसे Windows के ज़रिए DirectX 12 पर चलाता है। FPS आपके पीसी पर निर्भर करता है और DirectX 11 से कम हो सकता है, इसलिए दोनों आज़माएं।</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 चालू रहने पर FastFlags में आपका चुना हुआ “रेंडरिंग मोड” इस्तेमाल नहीं होता।</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>यह पीसी Roblox को DirectX 12 पर नहीं चला सकता। ग्राफ़िक्स कार्ड, उसका ड्राइवर या यह Windows संस्करण इसका समर्थन नहीं करता।</value>
   </data>

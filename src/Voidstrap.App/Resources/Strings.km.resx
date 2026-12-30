@@ -3229,9 +3229,6 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>ដំណើរការ Roblox លើ DirectX 12 តាមរយៈ Windows ដោយមិនកែប្រែ Roblox ទេ។ FPS អាស្រ័យលើកុំព្យូទ័ររបស់អ្នក ហើយអាចទាបជាង DirectX 11 ដូច្នេះសូមសាកល្បងទាំងពីរ។</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>“របៀបបង្ហាញ” ដែលអ្នកបានជ្រើសក្នុង FastFlags មិនត្រូវបានប្រើទេ ខណៈ DirectX 12 កំពុងបើក។</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>កុំព្យូទ័រនេះមិនអាចដំណើរការ Roblox លើ DirectX 12 បានទេ។ កាតក្រាហ្វិក កម្មវិធីបញ្ជារបស់វា ឬកំណែ Windows នេះមិនគាំទ្រវាទេ។</value>
   </data>

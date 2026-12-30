@@ -3229,9 +3229,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>מריץ את Roblox על DirectX 12 דרך Windows, בלי לשנות את Roblox. ה-FPS תלוי במחשב שלך ועלול להיות נמוך יותר מאשר עם DirectX 11, אז כדאי לנסות את שניהם.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>"מצב עיבוד" שבחרת תחת FastFlags לא בשימוש כל עוד DirectX 12 מופעל.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>המחשב הזה לא יכול להריץ את Roblox על DirectX 12. כרטיס המסך, מנהל ההתקן שלו או גרסת Windows הזו לא תומכים בכך.</value>
   </data>

@@ -3445,9 +3445,6 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Roblox'u değiştirmeden Windows üzerinden DirectX 12 ile çalıştırır. FPS bilgisayarınıza bağlıdır ve DirectX 11'den düşük olabilir, bu yüzden ikisini de deneyin.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>DirectX 12 açıkken FastFlags altında seçtiğiniz "İşleme modu" kullanılmaz.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Bu bilgisayar Roblox'u DirectX 12 ile çalıştıramaz. Ekran kartı, sürücüsü veya bu Windows sürümü bunu desteklemiyor.</value>
   </data>

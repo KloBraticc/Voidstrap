@@ -3412,9 +3412,6 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
     <value>Laat Roblox via Windows op DirectX 12 draaien, zonder Roblox te wijzigen. De FPS hangt af van je pc en kan lager zijn dan met DirectX 11, dus probeer ze allebei.</value>
   </data>
-  <data name="Ui.Bootstrapper.DirectX12.RenderingMode" xml:space="preserve">
-    <value>De "Rendermodus" die je bij FastFlags hebt gekozen, wordt niet gebruikt zolang DirectX 12 aanstaat.</value>
-  </data>
   <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
     <value>Deze pc kan Roblox niet op DirectX 12 draaien. De videokaart, het stuurprogramma ervan of deze Windows-versie ondersteunt het niet.</value>
   </data>
