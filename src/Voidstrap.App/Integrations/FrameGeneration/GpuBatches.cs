@@ -45,7 +45,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public bool TryFinish(out double busyMs, out double pairStartMs)
         {
-            busyMs = 0;
+            busyMs = double.NaN;
             pairStartMs = _pairStarts[Finished % Slots];
             long slot = Finished % Slots * 3;
             if (

@@ -13,18 +13,16 @@ namespace Voidstrap.Integrations.Overlays
         private const int FewestOutputs = 8;
         private const int MostOutputs = 12;
         private const int OutputPixels = 34_000_000;
-        private const double GpuWindowMs = 3000;
-        private const double HighestGpuShare = 0.15;
+        private const double GpuWindowMs = 1000;
         private const double CostlyGpuShare = 0.25;
         private const double UselessGpuShare = 0.5;
-        private static readonly int[] WorkSizes = [129600, 57600, 32400];
-        private static int _workSize;
 
         private readonly FrameTimeline _timeline = new();
         private readonly GenerationLoad _load = new();
         private readonly RenderImage?[] _history = new RenderImage?[FrameTimeline.Capacity + 1];
         private readonly WaitHandle[] _slotSignals = new WaitHandle[3];
         private FrameInterpolator? _interpolator;
+        private GenerationDetail? _detail;
         private GpuBatches? _batches;
         private ProcessGpuTime? _gpuTime;
         private SlotTimer? _slotTimer;
@@ -39,7 +37,7 @@ namespace Voidstrap.Integrations.Overlays
         private double _gpuTimeMs;
         private double _batchMs;
         private double _gpuShare;
-        private int _gpuOverloads;
+        private int _batchCount;
 
         private readonly Queue<OutputImage> _ready = new();
         private readonly Stack<OutputImage> _free = new();
@@ -66,10 +64,17 @@ namespace Voidstrap.Integrations.Overlays
             }
             if (_frameGenFailed || !MotionPreparation.Finished)
                 return;
+            if (RendersInSoftware())
+            {
+                _frameGenFailed = true;
+                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off, Windows has no graphics card driver it can use");
+                return;
+            }
             try
             {
                 _slotTimer ??= new SlotTimer();
                 _gpuTime ??= new ProcessGpuTime(_device!);
+                _detail ??= new GenerationDetail(SharesMemory());
                 _batches = new GpuBatches(_device!, _context!);
                 _interpolator = new FrameInterpolator(_device!, _context!);
                 ResizeFrameGen();
@@ -80,6 +85,14 @@ namespace Voidstrap.Integrations.Overlays
             {
                 FailFrameGen(ex);
             }
+        }
+
+        private bool RendersInSoftware()
+        {
+            using IDXGIDevice dxgiDevice = _device!.QueryInterface<IDXGIDevice>();
+            using IDXGIAdapter adapter = dxgiDevice.GetAdapter();
+            using IDXGIAdapter1 described = adapter.QueryInterface<IDXGIAdapter1>();
+            return (described.Description1.Flags & AdapterFlags.Software) != 0;
         }
 
         private void FailFrameGen(Exception ex)
@@ -118,7 +131,7 @@ namespace Voidstrap.Integrations.Overlays
 
         private void ResizeFrameGen()
         {
-            _interpolator?.Resize(_width, _height, WorkSizes[_workSize]);
+            _interpolator?.Resize(_width, _height, _detail!.WorkPixels);
             ResizeWarp();
             ResetFrameGen();
         }
@@ -203,9 +216,9 @@ namespace Voidstrap.Integrations.Overlays
             );
         }
 
-        private void PauseFrameGen(string reason)
+        private void PauseFrameGen(string reason, bool costly)
         {
-            double pauseMs = _load.Pause(QpcMs);
+            double pauseMs = _load.Pause(QpcMs, costly);
             _timeline.Pause(QpcMs + pauseMs);
             DropReady();
             _historyCount = 0;
@@ -251,7 +264,7 @@ namespace Voidstrap.Integrations.Overlays
             {
                 UpdateMode();
                 if (_timeline.Generating && !_load.KeepsUp(QpcMs))
-                    PauseFrameGen("the graphics card is too busy");
+                    PauseFrameGen("the graphics card is too busy", false);
                 if (_timeline.Generating)
                     RenderAhead(untilMs);
             }
@@ -437,8 +450,12 @@ namespace Voidstrap.Integrations.Overlays
         {
             while (_batches!.TryFinish(out double busyMs, out double pairStartMs))
             {
-                _gpuTimes.Add(busyMs);
-                _batchMs += busyMs;
+                _batchCount++;
+                if (!double.IsNaN(busyMs))
+                {
+                    _gpuTimes.Add(busyMs);
+                    _batchMs += busyMs;
+                }
                 if (!double.IsNaN(pairStartMs))
                     _timeline.PairReady(pairStartMs);
             }
@@ -449,29 +466,37 @@ namespace Voidstrap.Integrations.Overlays
             double gpuTimeMs = _gpuTime!.ReadMs();
             double usedMs = gpuTimeMs - _gpuTimeMs;
             _gpuTimeMs = gpuTimeMs;
-            _gpuTimes.Sort();
-            _gpuShare = 0;
-            if (window < GpuWindowMs * 1.2 && _gpuTimes.Count > 0)
+            double batchMs = double.NaN;
+            if (_gpuTimes.Count > 0)
             {
-                double batchMs = _gpuTimes[_gpuTimes.Count / 2] * _gpuTimes.Count;
-                _gpuShare = (double.IsNaN(usedMs) ? batchMs : Math.Min(batchMs, usedMs)) / window;
+                _gpuTimes.Sort();
+                batchMs = _gpuTimes[_gpuTimes.Count / 2] * _batchCount;
             }
+            bool measured = window < GpuWindowMs * 1.2 && _batchCount > 0;
             _gpuTimes.Clear();
+            _batchCount = 0;
             _gpuWindowStartMs = now;
-            _gpuOverloads = _gpuShare > HighestGpuShare ? _gpuOverloads + 1 : 0;
-            if (_gpuOverloads < 2)
-                return;
-            _gpuOverloads = 0;
-            if (_workSize == WorkSizes.Length - 1)
+            double share = (double.IsNaN(batchMs) || usedMs < batchMs ? usedMs : batchMs) / window;
+            _gpuShare = measured && double.IsFinite(share) ? share : 0;
+            if (_gpuShare > 0)
+                AdaptDetail(window);
+        }
+
+        private void AdaptDetail(double windowMs)
+        {
+            int before = _detail!.WorkPixels;
+            if (_detail.Adapt(_gpuShare, windowMs))
             {
-                if (_gpuShare > CostlyGpuShare && !_load.Reduce(QpcMs, _timeline.MostStep) && _gpuShare > UselessGpuShare)
-                    PauseFrameGen($"it needs {_gpuShare * 100:0} percent of the graphics card");
+                _interpolator!.Resize(_width, _height, _detail.WorkPixels);
+                _analyzed = 0;
+                App.Logger.WriteLine(
+                    LOG_IDENT,
+                    $"Frame Generation took {_gpuShare * 100:0} percent of the graphics card, using {(_detail.WorkPixels < before ? "less" : "more")} detailed motion now"
+                );
                 return;
             }
-            _workSize++;
-            _interpolator!.Resize(_width, _height, WorkSizes[_workSize]);
-            _analyzed = 0;
-            App.Logger.WriteLine(LOG_IDENT, $"Frame Generation took {_gpuShare * 100:0} percent of the graphics card, using less detailed motion now");
+            if (_detail.Exhausted && _gpuShare > CostlyGpuShare && !_load.Reduce(QpcMs, _timeline.MostStep) && _gpuShare > UselessGpuShare)
+                PauseFrameGen($"it needs {_gpuShare * 100:0} percent of the graphics card", true);
         }
 
         private void SyncReadout(bool rate, bool delay)

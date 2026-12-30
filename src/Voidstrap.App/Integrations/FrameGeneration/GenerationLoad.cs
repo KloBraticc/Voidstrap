@@ -14,6 +14,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private const double LongestHoldMs = 60000;
         private const double ShortestPauseMs = 1000;
         private const double LongestPauseMs = 10000;
+        private const double LongestCostlyPauseMs = 60000;
         private const double StableMs = 5000;
 
         private int _owed;
@@ -116,9 +117,10 @@ namespace Voidstrap.Integrations.FrameGeneration
             return true;
         }
 
-        public double Pause(double nowMs)
+        public double Pause(double nowMs, bool costly)
         {
-            _pauseMs = nowMs - _pausedAtMs < _pauseMs + StableMs ? Math.Min(_pauseMs * 2, LongestPauseMs) : ShortestPauseMs;
+            double longest = costly ? LongestCostlyPauseMs : LongestPauseMs;
+            _pauseMs = nowMs - _pausedAtMs < _pauseMs + StableMs ? Math.Min(_pauseMs * 2, longest) : ShortestPauseMs;
             _pausedAtMs = nowMs;
             return _pauseMs;
         }
