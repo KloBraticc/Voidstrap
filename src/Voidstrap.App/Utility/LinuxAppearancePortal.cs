@@ -48,6 +48,8 @@ internal static class LinuxAppearancePortal
 
 	private static volatile Action<Color>? _changed;
 
+	private static volatile Action? _schemeChanged;
+
 	private static bool? _prefersLight;
 
 	public static bool PrefersLight => _prefersLight ??= ReadPrefersLight();
@@ -65,13 +67,29 @@ internal static class LinuxAppearancePortal
 				await connection.ConnectAsync().ConfigureAwait(false);
 				return await ReadSettingAsync(connection.CreateProxy<ISettingsPortal>(PortalService, PortalPath), AppearanceNamespace, SchemeKey).ConfigureAwait(false);
 			});
-			return read.Wait(ReadTimeout) && read.Result is 2u;
+			if (read.Wait(ReadTimeout))
+				return read.Result is 2u;
+			_ = read.ContinueWith(FollowLateAnswer, TaskScheduler.Default);
+			return false;
 		}
 		catch (Exception ex)
 		{
 			App.Logger?.WriteLine(LogIdent, "The desktop color scheme could not be read: " + ex.GetBaseException().Message);
 			return false;
 		}
+	}
+
+	private static void FollowLateAnswer(Task<object?> read)
+	{
+		if (read.Exception is { } problem)
+		{
+			App.Logger?.WriteLine(LogIdent, "The desktop color scheme could not be read: " + problem.GetBaseException().Message);
+			return;
+		}
+		if (read.Result is not 2u)
+			return;
+		_prefersLight = true;
+		_schemeChanged?.Invoke();
 	}
 
 	public static Color? ReadAccent()
@@ -105,6 +123,7 @@ internal static class LinuxAppearancePortal
 				return;
 			_watching = true;
 			_changed = accentChanged;
+			_schemeChanged = schemeChanged;
 		}
 		_ = WatchAsync(address, accentChanged, schemeChanged);
 	}
