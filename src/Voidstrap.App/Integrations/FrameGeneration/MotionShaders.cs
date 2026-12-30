@@ -137,7 +137,9 @@ namespace Voidstrap.Integrations.FrameGeneration
                     if (index == 0)
                     {
                         uint k = topBest & 2047;
-                        flowOut[cell.xy] = float4((int2(k % SPAN, k / SPAN) - RADIUS + course) * args.x, (topBest >> 11) / 1048576.0, 0);
+                        int2 found = int2(k % SPAN, k / SPAN) - RADIUS;
+                        float error = (topBest >> 11) / 1048576.0 - STEP_COST * eased(args.w) * l1(found);
+                        flowOut[cell.xy] = float4((found + course) * args.x, error, 0);
                     }
                 }
 
@@ -166,9 +168,9 @@ namespace Voidstrap.Integrations.FrameGeneration
                             w[j * 20 + i * 2] = g.w;
                         }
                     float s[9];
-                    float best = 1e9;
+                    float best = 1e9, error = 0;
                     int pick = 4;
-                    [loop] for (int k = 0; k < 9; k++)
+                    [unroll] for (int k = 0; k < 9; k++)
                     {
                         float4 other[QUADS];
                         [unroll] for (int n = 0; n < QUADS; n++)
@@ -181,6 +183,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                         if (cost < best)
                         {
                             best = cost;
+                            error = s[k];
                             pick = k;
                         }
                     }
@@ -191,7 +194,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                         if (dx > 1e-5) sub.x = clamp(0.5 * (s[3] - s[5]) / dx, -0.5, 0.5);
                         if (dy > 1e-5) sub.y = clamp(0.5 * (s[1] - s[7]) / dy, -0.5, 0.5);
                     }
-                    return float4(start + int2(pick % 3 - 1, pick / 3 - 1) + sub, s[pick], 0);
+                    return float4(start + int2(pick % 3 - 1, pick / 3 - 1) + sub, error, 0);
                 }
 
                 [numthreads(8, 8, 1)]
@@ -213,21 +216,33 @@ namespace Voidstrap.Integrations.FrameGeneration
                     likely = options[5];
                     course = options[6];
                     float best = 1e9;
-                    float4 r = 0;
-                    int count = args.z > 0 ? 7 : args.y > 0 ? 6 : 5;
-                    [loop] for (int n = 0; n < count; n++)
+                    int2 start = 0, moved = 1;
+                    uint left = args.z > 0 ? 127 : args.y > 0 ? 63 : 31;
+                    [unroll] for (int i = 1; i < 7; i++)
+                        [unroll] for (int j = 0; j < i; j++)
+                            if (all(round(options[i]) == round(options[j]))) left &= ~(1u << i);
+                    [loop] while (left != 0)
                     {
-                        int2 d = int2(round(options[n]));
+                        uint n = firstbitlow(left);
+                        left &= left - 1;
+                        int2 d = 0;
+                        [unroll] for (uint o = 0; o < 7; o++)
+                            if (o == n) d = int2(round(options[o]));
                         float cost = match(corner + d) + stray(d);
                         if (cost < best)
                         {
                             best = cost;
-                            r.xy = d;
+                            start = d;
                         }
                     }
+                    float4 r = 0;
                     int rounds = args.x > 1 ? 2 : 1;
-                    [loop] for (int m = 0; m < rounds; m++)
-                        r = refine(corner, int2(round(r.xy)));
+                    [loop] for (int m = 0; m < rounds && any(moved != 0); m++)
+                    {
+                        r = refine(corner, start);
+                        moved = int2(round(r.xy)) - start;
+                        start += moved;
+                    }
                     flowOut[id.xy] = float4(r.xy * args.x, r.z, 0);
                 }
 
@@ -237,26 +252,53 @@ namespace Voidstrap.Integrations.FrameGeneration
                     int2 corner = int2(id.xy) * 4 - 2;
                     loadReference(corner);
                     float2 near[9];
+                    int2 whole[9];
+                    float spread[9];
                     float centre = 0;
                     [unroll] for (int k = 0; k < 9; k++)
                     {
                         float4 f = guideFlow.Load(int3(clamp(int2(id.xy) + int2(k % 3 - 1, k / 3 - 1), 0, int2(grid.xy) - 1), 0));
                         near[k] = f.xy / args.x;
+                        whole[k] = int2(round(near[k]));
                         if (k == 4) centre = f.z;
                     }
+                    uint left = 511 - 16;
                     float best = 1e9, error = centre;
                     float2 pick = near[4];
-                    [loop] for (int m = 0; m < 9; m++)
+                    [unroll] for (int m = 0; m < 9; m++)
                     {
-                        float spread = 0;
-                        [unroll] for (int j = 0; j < 9; j++) spread += min(l1(near[m] - near[j]), 8.0);
-                        float s = m == 4 ? centre : match(corner + int2(round(near[m])));
-                        float cost = s + SMOOTH_COST * spread;
-                        if (cost < best)
+                        spread[m] = 0;
+                        [unroll] for (int j = 0; j < 9; j++) spread[m] += min(l1(near[m] - near[j]), 8.0);
+                        [unroll] for (int e = 0; e < m; e++)
+                            if (all(whole[m] == whole[e])) left &= ~(1u << m);
+                        if (all(whole[m] == whole[4]))
                         {
-                            best = cost;
-                            pick = near[m];
-                            error = s;
+                            left &= ~(1u << m);
+                            if (spread[m] < best)
+                            {
+                                best = spread[m];
+                                pick = near[m];
+                            }
+                        }
+                    }
+                    best = centre + SMOOTH_COST * best;
+                    [loop] while (left != 0)
+                    {
+                        uint n = firstbitlow(left);
+                        left &= left - 1;
+                        int2 d = 0;
+                        [unroll] for (uint o = 0; o < 9; o++)
+                            if (o == n) d = whole[o];
+                        float s = match(corner + d);
+                        [unroll] for (int q = 0; q < 9; q++)
+                        {
+                            float cost = s + SMOOTH_COST * spread[q];
+                            if (all(whole[q] == d) && cost < best)
+                            {
+                                best = cost;
+                                pick = near[q];
+                                error = s;
+                            }
                         }
                     }
                     flowOut[id.xy] = float4(pick * args.x, error, 0);
@@ -452,9 +494,21 @@ namespace Voidstrap.Integrations.FrameGeneration
                     float2 fx = forwardFlow[id.xy].xy, bx = backwardFlow[id.xy].xy;
                     float s1 = -1e9, s2 = -1e9;
                     float2 v1 = 0, v2 = 0;
-                    [loop] for (uint k = 0; k < CANDIDATES; k++)
+                    float2 motions[CANDIDATES];
+                    uint left = (1u << CANDIDATES) - 1;
+                    [unroll] for (uint i = 0; i < CANDIDATES; i++)
                     {
-                        float2 v = candidate(int2(id.xy), k);
+                        motions[i] = candidate(int2(id.xy), i);
+                        [unroll] for (uint j = 0; j < i; j++)
+                            if (all(motions[i] == motions[j])) left &= ~(1u << i);
+                    }
+                    [loop] while (left != 0)
+                    {
+                        uint k = firstbitlow(left);
+                        left &= left - 1;
+                        float2 v = 0;
+                        [unroll] for (uint o = 0; o < CANDIDATES; o++)
+                            if (o == k) v = motions[o];
                         float4 F[4];
                         describe(x, v, t, still, fx, bx, F);
                         float s = score(F);
