@@ -89,6 +89,8 @@ namespace Voidstrap.Integrations.Overlays
 
         public static bool CompositorCrosshairActive => _compositorLive && OverlayCrosshair.CanComposite();
 
+        private const int MostMissingChecks = 4;
+
         internal static void SetCompositorLive(bool live)
         {
             _compositorLive = live;
@@ -1079,11 +1081,13 @@ namespace Voidstrap.Integrations.Overlays
 
         private static void WatchRoblox(CancellationTokenSource runCts)
         {
+            int missing = 0;
             try
             {
                 while (!runCts.IsCancellationRequested)
                 {
-                    if (!RobloxLightingOverlay.RobloxWindow.TryGet(out _))
+                    missing = RobloxLightingOverlay.RobloxWindow.TryGet(out _) ? 0 : missing + 1;
+                    if (missing >= MostMissingChecks)
                     {
                         runCts.Cancel();
                         break;

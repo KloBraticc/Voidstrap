@@ -55,6 +55,12 @@ namespace Voidstrap.Integrations.FrameGeneration
             _startedAtMs = _behindAtMs = _slowSinceMs = nowMs;
         }
 
+        public void Forgive()
+        {
+            _pausedAtMs = double.NegativeInfinity;
+            _pauseMs = ShortestPauseMs;
+        }
+
         public void FrameCaptured(double nowMs, double intervalMs, double delayMs)
         {
             bool together = nowMs - _capturedAtMs < TogetherMs;

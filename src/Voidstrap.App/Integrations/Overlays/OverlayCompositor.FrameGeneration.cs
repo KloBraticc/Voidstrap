@@ -18,6 +18,8 @@ namespace Voidstrap.Integrations.Overlays
         private const double UselessGpuShare = 0.5;
         private const double LongestShutterMs = 8;
         private const double LongestMomentGapMs = 2;
+        private const int MostFailures = 4;
+        private const long RetryMs = 2000;
 
         private readonly FrameTimeline _timeline = new();
         private readonly GenerationLoad _load = new();
@@ -34,7 +36,8 @@ namespace Voidstrap.Integrations.Overlays
         private int _analyzed;
         private bool _redraw;
         private bool _timesOnly;
-        private bool _frameGenFailed;
+        private int _frameGenFailures;
+        private long _frameGenRetryAt;
         private bool _unlimited;
         private long _extra;
         private readonly List<double> _gpuTimes = [];
@@ -71,11 +74,11 @@ namespace Voidstrap.Integrations.Overlays
                 App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage detached");
                 return;
             }
-            if (_frameGenFailed || !MotionPreparation.Finished)
+            if (_frameGenFailures >= MostFailures || Environment.TickCount64 < _frameGenRetryAt || !MotionPreparation.Finished)
                 return;
             if (RendersInSoftware())
             {
-                _frameGenFailed = true;
+                _frameGenFailures = MostFailures;
                 App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off, Windows has no graphics card driver it can use");
                 return;
             }
@@ -144,9 +147,14 @@ namespace Voidstrap.Integrations.Overlays
             const string LOG_IDENT = "OverlayCompositor::FailFrameGen";
             App.Logger.WriteException(LOG_IDENT, ex);
             _deviceLost |= _device!.DeviceRemovedReason.Failure;
-            _frameGenFailed = true;
+            _frameGenRetryAt = Environment.TickCount64 + (RetryMs << _frameGenFailures++);
             ReleaseFrameGen();
-            App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off for this session, the overlay keeps running without it");
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                _frameGenFailures < MostFailures
+                    ? "Frame Generation tries again in a moment, Roblox shows its own frames until then"
+                    : "Frame Generation stays off for this session, the overlay keeps running without it"
+            );
         }
 
         private void WarmUp()
@@ -182,6 +190,26 @@ namespace Voidstrap.Integrations.Overlays
             ResizeInterpolator();
             ResizeWarp();
             ResetFrameGen();
+        }
+
+        private void RestFrameGen()
+        {
+            KeepTimes(false);
+            _timeline.Rest();
+            DropReady();
+            _historyCount = 0;
+            _analyzed = 0;
+            _lastReal = null;
+            ResetWarp();
+        }
+
+        private void ResumeFrameGen()
+        {
+            _timeline.Resume();
+            _load.Resume(QpcMs);
+            _load.Forgive();
+            if (_frameGenFailures < MostFailures)
+                _frameGenRetryAt = 0;
         }
 
         private void ResetFrameGen()
@@ -646,7 +674,12 @@ namespace Voidstrap.Integrations.Overlays
                 App.Logger.WriteException(LOG_IDENT, ex);
                 _readoutFailed = true;
             }
-            _readoutMs = now;
+            RestartReadout();
+        }
+
+        private void RestartReadout()
+        {
+            _readoutMs = QpcMs;
             _readoutCaptured = _captured;
             _readoutPresented = _presented;
             _readoutExtra = _extra;

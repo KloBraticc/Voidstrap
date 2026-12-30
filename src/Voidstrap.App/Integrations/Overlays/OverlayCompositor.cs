@@ -25,6 +25,17 @@ namespace Voidstrap.Integrations.Overlays
         private const int HudY = 120;
         private const int BackBuffers = 3;
         private const long CaptureStallMs = 1500;
+        private const long CaptureReturnMs = 500;
+        private const long CaptureKeptMs = 5000;
+        private const int QuickReturnCheckMs = 50;
+        private const int VisibilityCheckMs = 250;
+        private const double ShortestRestartMs = 1000;
+        private const double LongestRestartMs = 8000;
+        private const int CoverEvery = 4;
+        private const double CoverMs = 5000;
+        private const double CaptureRetryMs = 2000;
+        private const double WindowRetryMs = 250;
+        private const int SteadyFrames = 10;
         private const double OverlayRefreshIntervalMs = 250.0;
 
         private Interop.WndProcDelegate? _wndProc;
@@ -66,6 +77,11 @@ namespace Voidstrap.Integrations.Overlays
         private long _lastFreshTick;
         private bool _stallHidden;
         private bool _stallProbed;
+        private bool _returning;
+        private int _captureRestarts;
+        private int _freshFrames;
+        private long _hiddenSinceMs;
+        private double _coverUntilMs;
 
         private ID3D11VertexShader? _vs;
         private ID3D11PixelShader? _psPass;
@@ -525,6 +541,13 @@ namespace Voidstrap.Integrations.Overlays
             return _wgc != null;
         }
 
+        private void CloseCapture()
+        {
+            _wgc?.Dispose();
+            _wgc = null;
+            _wgcHwnd = IntPtr.Zero;
+        }
+
         private void SetRecordingVisibility(bool visible)
         {
             if (_recordingVisible == visible || _hwnd == IntPtr.Zero)
@@ -778,10 +801,11 @@ namespace Voidstrap.Integrations.Overlays
             double nowMs = _clock.Elapsed.TotalMilliseconds;
             if (_wgc != null || nowMs < _windowCaptureRetryAtMs)
                 return _wgc != null;
-            _windowCaptureRetryAtMs = nowMs + 2000.0;
+            _windowCaptureRetryAtMs = nowMs + WindowRetryMs;
             ResolveRobloxHwnd();
             if (_robloxHwnd == IntPtr.Zero || !Interop.IsWindow(_robloxHwnd))
                 return false;
+            _windowCaptureRetryAtMs = nowMs + CaptureRetryMs;
             if (!OpenCapture())
                 return false;
             _duplication?.Dispose();
@@ -870,7 +894,7 @@ namespace Voidstrap.Integrations.Overlays
             long tick = Environment.TickCount64;
             if (!_hiddenByFocus && tick < _nextVisibilityCheckMs)
                 return true;
-            _nextVisibilityCheckMs = tick + 250;
+            _nextVisibilityCheckMs = tick + VisibilityCheckMs;
             if (_robloxHwnd == IntPtr.Zero)
                 ResolveRobloxHwnd();
             IntPtr fg = Interop.GetForegroundWindow();
@@ -884,15 +908,7 @@ namespace Voidstrap.Integrations.Overlays
             if (robloxActive || (fg == IntPtr.Zero && !_hiddenByFocus))
             {
                 if (_hiddenByFocus)
-                {
-                    _hiddenByFocus = false;
-                    _lastFreshTick = Environment.TickCount64;
-                    _stallHidden = false;
-                    _homepageRepaintDue = true;
-                    App.Logger.WriteLine(LOG_IDENT, "Roblox is in the foreground again, the overlay is rendering");
-                    _windowCaptureRetryAtMs = 0;
-                    TryRestoreWindowCapture();
-                }
+                    ReturnToGame();
                 return true;
             }
             if (!_hiddenByFocus)
@@ -903,12 +919,14 @@ namespace Voidstrap.Integrations.Overlays
                     $"Idle, Roblox is not the foreground window (roblox 0x{_robloxHwnd.ToInt64():X}, foreground 0x{fg.ToInt64():X}), nothing renders until it comes back"
                 );
                 HideOutput();
-                ResetFrameGen();
+                if (_wgc != null)
+                    RestFrameGen();
+                else
+                    ResetFrameGen();
                 _rawValid = false;
-                _wgc?.Dispose();
-                _wgc = null;
-                _wgcHwnd = IntPtr.Zero;
+                _hiddenSinceMs = tick;
             }
+            bool quick = KeepCapture(tick);
             double now = _clock.Elapsed.TotalSeconds;
             if (now - _lastHwndResolve > 5.0)
             {
@@ -916,8 +934,46 @@ namespace Voidstrap.Integrations.Overlays
                 _robloxHwnd = IntPtr.Zero;
                 ResolveRobloxHwnd();
             }
-            token.WaitHandle.WaitOne(250);
+            token.WaitHandle.WaitOne(quick ? QuickReturnCheckMs : VisibilityCheckMs);
             return false;
+        }
+
+        private void ReturnToGame()
+        {
+            _hiddenByFocus = false;
+            _returning = true;
+            _lastFreshTick = Environment.TickCount64;
+            _stallHidden = false;
+            _captureRestarts = 0;
+            _freshFrames = 0;
+            _captureRestartAllowedAtMs = 0;
+            _homepageRepaintDue = true;
+            RestartReadout();
+            ResumeFrameGen();
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                $"Roblox is in the foreground again after {_lastFreshTick - _hiddenSinceMs} ms, the overlay is rendering{(_wgc != null ? " with the same window capture" : "")}"
+            );
+            _windowCaptureRetryAtMs = 0;
+            RobloxLightingOverlay.RobloxWindow.Forget();
+            ResolveRobloxHwnd();
+            RebindCaptureIfWindowChanged();
+            TryRestoreWindowCapture();
+        }
+
+        private bool KeepCapture(long tick)
+        {
+            if (_wgc == null)
+                return false;
+            if (_wgc.IsClosed || tick - _hiddenSinceMs >= CaptureKeptMs)
+            {
+                ResetFrameGen();
+                CloseCapture();
+                return false;
+            }
+            while (_wgc.TakeFrame() is CapturedFrame frame)
+                frame.Dispose();
+            return true;
         }
 
         private void FollowRoblox()
@@ -1039,20 +1095,31 @@ namespace Voidstrap.Integrations.Overlays
             return 60.0;
         }
 
-        private void RestartWindowCapture()
+        private void RestartWindowCapture(bool probe)
         {
-            _captureRestartAllowedAtMs = _clock.Elapsed.TotalMilliseconds + 8000.0;
-            _wgc?.Dispose();
-            _wgc = null;
-            _wgcHwnd = IntPtr.Zero;
+            double nowMs = _clock.Elapsed.TotalMilliseconds;
+            _captureRestartAllowedAtMs = nowMs + (probe ? LongestRestartMs : Math.Min(ShortestRestartMs * (1 << Math.Min(_captureRestarts, 3)), LongestRestartMs));
+            _captureRestarts = probe ? 0 : _captureRestarts + 1;
+            _freshFrames = 0;
+            _deviceLost |= _device!.DeviceRemovedReason.Failure;
+            CloseCapture();
+            RobloxLightingOverlay.RobloxWindow.Forget();
             ResolveRobloxHwnd();
-            if (_robloxHwnd != IntPtr.Zero && Interop.IsWindow(_robloxHwnd))
+            bool cover = _captureRestarts % CoverEvery == 2;
+            if (cover)
+                _coverUntilMs = nowMs + CoverMs;
+            else if (_robloxHwnd != IntPtr.Zero && Interop.IsWindow(_robloxHwnd))
                 OpenCapture();
             if (_wgc == null)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Window capture recovery failed, using screen capture until it can retry");
+                App.Logger.WriteLine(
+                    LOG_IDENT,
+                    cover
+                        ? "Window capture still delivers nothing, screen capture covers Roblox for a moment so Windows hands out its frames again"
+                        : "Window capture recovery failed, using screen capture until it can retry"
+                );
                 CreateDuplicationForRect(_rectLeft, _rectTop);
-                _windowCaptureRetryAtMs = _clock.Elapsed.TotalMilliseconds + 2000.0;
+                _windowCaptureRetryAtMs = nowMs + CaptureRetryMs;
             }
             else
             {
@@ -1393,7 +1460,8 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             }
 
-            bool idle = (frameGen || warp) && !_aaAttached && !_mbAttached && !homepage && (_readout == null || _wgc != null);
+            bool covering = _clock.Elapsed.TotalMilliseconds < _coverUntilMs;
+            bool idle = (frameGen || warp) && !_aaAttached && !_mbAttached && !homepage && !covering && (_readout == null || _wgc != null);
             if (idle)
                 ShowNative();
             bool fresh = CaptureFrame(idle);
@@ -1437,7 +1505,7 @@ namespace Voidstrap.Integrations.Overlays
             long now = Environment.TickCount64;
             if (_lastFreshTick == 0)
                 _lastFreshTick = now;
-            if (_wgc == null || now - _lastFreshTick < CaptureStallMs)
+            if (_wgc == null || now - _lastFreshTick < (_returning ? CaptureReturnMs : CaptureStallMs))
                 return _stallHidden;
             if (OverlayHub.HomepageBackgroundActive && !_stallProbed)
             {
@@ -1445,7 +1513,7 @@ namespace Voidstrap.Integrations.Overlays
                 {
                     _stallProbed = true;
                     _lastFreshTick = now;
-                    RestartWindowCapture();
+                    RestartWindowCapture(true);
                 }
                 return _stallHidden;
             }
@@ -1459,7 +1527,7 @@ namespace Voidstrap.Integrations.Overlays
                 HideOutput();
             }
             if (_clock.Elapsed.TotalMilliseconds >= _captureRestartAllowedAtMs)
-                RestartWindowCapture();
+                RestartWindowCapture(false);
             return true;
         }
 
@@ -1467,6 +1535,11 @@ namespace Voidstrap.Integrations.Overlays
         {
             _lastFreshTick = Environment.TickCount64;
             _stallProbed = false;
+            if (_wgc != null && ++_freshFrames >= SteadyFrames)
+            {
+                _returning = false;
+                _captureRestarts = 0;
+            }
             if (!_stallHidden)
                 return;
             _stallHidden = false;

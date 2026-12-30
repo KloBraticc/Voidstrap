@@ -33,6 +33,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private double _switchSinceMs;
         private double _pausedUntilMs;
         private bool _beyond;
+        private bool _rested;
         private int _kept = Capacity;
         private double _spanMs;
 
@@ -82,6 +83,12 @@ namespace Voidstrap.Integrations.FrameGeneration
             _shownMs = 0;
         }
 
+        public void Rest()
+        {
+            _rested = true;
+            DropFrames();
+        }
+
         public bool Lengthen(bool on)
         {
             int kept = on ? LongCapacity : Capacity;
@@ -121,7 +128,9 @@ namespace Voidstrap.Integrations.FrameGeneration
             drift -= Math.Round(drift / RefreshMs) * RefreshMs;
             double interval = capturedMs - _capturedMs;
             _capturedMs = capturedMs;
-            if (interval > LongestGapMs)
+            if (_rested && _intervalCount > 0)
+                SlotMs += drift;
+            else if (interval > LongestGapMs)
             {
                 Restart();
                 SlotMs += drift;
@@ -134,6 +143,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 IntervalMs = AverageInterval();
             }
 
+            _rested = false;
             double time = capturedMs;
             if (Count > 0)
             {
