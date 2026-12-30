@@ -1445,7 +1445,7 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
     <value>فعال</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>معذور</value>
+    <value>غیر فعال</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>سیشن اور سرگرمی</value>

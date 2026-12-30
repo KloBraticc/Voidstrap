@@ -1445,7 +1445,7 @@ Voleu habilitar el mode de prova?</value>
     <value>Habilitat</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Inhabilitat</value>
+    <value>Desactivat</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessió i activitat</value>

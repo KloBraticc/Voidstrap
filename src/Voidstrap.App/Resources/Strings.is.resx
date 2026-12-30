@@ -1445,7 +1445,7 @@ Viltu virkja prófunarham?</value>
     <value>Virkt</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Öryrkjar</value>
+    <value>Óvirkt</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Fundur og starfsemi</value>

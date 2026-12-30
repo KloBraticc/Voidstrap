@@ -1445,7 +1445,7 @@ Wëllt Dir den Testmodus aktivéieren?</value>
     <value>Aktivéiert</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Behënnert</value>
+    <value>Desaktivéiert</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sëtzung an Aktivitéit</value>

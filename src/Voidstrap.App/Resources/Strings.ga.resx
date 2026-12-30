@@ -1445,7 +1445,7 @@ Ar mhaith leat mód tástála a chumasú?</value>
     <value>Cumasaithe</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>faoi mhíchumas</value>
+    <value>Díchumasaithe</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Seisiún agus gníomhaíocht</value>

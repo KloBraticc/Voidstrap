@@ -1445,7 +1445,7 @@ Proba modua gaitu nahi duzu?</value>
     <value>Gaituta</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Ezindua</value>
+    <value>Desgaituta</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Saioa eta jarduera</value>

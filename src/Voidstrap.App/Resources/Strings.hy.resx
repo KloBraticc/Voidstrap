@@ -1445,7 +1445,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Միացված է</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Հաշմանդամ</value>
+    <value>Անջատված</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Նիստ և գործունեություն</value>

@@ -1445,7 +1445,7 @@ Te-handefa fomba fitsapana ve ianao?</value>
     <value>afaka</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>sembana</value>
+    <value>Tsy mandeha</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Fivoriana sy hetsika</value>

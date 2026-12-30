@@ -1445,7 +1445,7 @@ Dëshironi të aktivizoni modalitetin e testimit?</value>
     <value>Aktivizuar</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>I paaftë</value>
+    <value>Çaktivizuar</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesioni dhe aktiviteti</value>

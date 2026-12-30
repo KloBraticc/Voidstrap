@@ -1445,7 +1445,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>מופעל</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>נָכֶה</value>
+    <value>מושבת</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>מושב ופעילות</value>

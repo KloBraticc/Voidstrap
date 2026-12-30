@@ -1445,7 +1445,7 @@ Hoffech chi alluogi modd prawf?</value>
     <value>Galluogwyd</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Anabl</value>
+    <value>Wedi'i analluogi</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesiwn a gweithgaredd</value>

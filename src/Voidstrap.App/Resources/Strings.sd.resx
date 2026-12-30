@@ -1445,7 +1445,7 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>چالو ڪيو</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>معذور</value>
+    <value>غير فعال</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>سيشن ۽ سرگرمي</value>

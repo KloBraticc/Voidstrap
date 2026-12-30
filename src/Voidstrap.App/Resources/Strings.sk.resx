@@ -1445,7 +1445,7 @@ Chcete povoliť testovací režim?</value>
     <value>Povolené</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Zakázané</value>
+    <value>Vypnuté</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Relácia a aktivita</value>

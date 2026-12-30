@@ -1445,7 +1445,7 @@ Ngaba ungathanda ukwenza imo yovavanyo isebenze?</value>
     <value>Ivuliwe</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Kukhubazekile</value>
+    <value>Icinyiwe</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Iseshoni kunye nomsebenzi</value>

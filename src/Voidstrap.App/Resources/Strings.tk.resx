@@ -1445,7 +1445,7 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
     <value>Işledildi</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Maýyp</value>
+    <value>Öçürilen</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessiýa we işjeňlik</value>

@@ -1445,7 +1445,7 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>فعال شوی</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>معلول</value>
+    <value>غیر فعال</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>ناسته او فعالیت</value>

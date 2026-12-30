@@ -1445,7 +1445,7 @@ Test rejimini aktiv etmək istərdinizmi?</value>
     <value>Aktivdir</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Əlil</value>
+    <value>Deaktiv edilib</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessiya və fəaliyyət</value>

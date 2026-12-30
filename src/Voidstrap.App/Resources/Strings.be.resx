@@ -1445,7 +1445,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Уключаны</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Інваліды</value>
+    <value>Адключана</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Сесія і дзейнасць</value>

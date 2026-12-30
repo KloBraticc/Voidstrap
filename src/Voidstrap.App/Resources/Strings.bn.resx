@@ -1445,7 +1445,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>সক্রিয়</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>অক্ষম</value>
+    <value>নিষ্ক্রিয়</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>অধিবেশন এবং কার্যকলাপ</value>

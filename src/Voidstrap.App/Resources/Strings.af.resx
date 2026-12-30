@@ -1445,7 +1445,7 @@ Wil jy toetsmodus aktiveer?</value>
     <value>Geaktiveer</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Gestrem</value>
+    <value>Gedeaktiveer</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessie en aktiwiteit</value>

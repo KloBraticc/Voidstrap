@@ -1445,7 +1445,7 @@ Dum ĝi estas ebligita, ĝi aŭtomate lanĉos Robloxpost fermo de Agordoj, kaj r
     <value>Ebligita</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Malebligita</value>
+    <value>Malŝaltita</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesio kaj agado</value>

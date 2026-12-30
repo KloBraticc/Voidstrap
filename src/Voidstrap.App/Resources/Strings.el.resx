@@ -1445,7 +1445,7 @@
     <value>Ενεργοποιημένο</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Ανάπηρος</value>
+    <value>Απενεργοποιημένο</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Συνεδρία και δραστηριότητα</value>

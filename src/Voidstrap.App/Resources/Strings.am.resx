@@ -1445,7 +1445,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ነቅቷል</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>ተሰናክሏል።</value>
+    <value>ተሰናክሏል</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>ክፍለ ጊዜ እና እንቅስቃሴ</value>

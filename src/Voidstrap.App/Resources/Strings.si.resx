@@ -1445,7 +1445,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>සබල කර ඇත</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>ආබාධිතයි</value>
+    <value>අබල කර ඇත</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>සැසිය සහ ක්‍රියාකාරකම්</value>

@@ -1445,7 +1445,7 @@ Vil du aktivere testtilstand?</value>
     <value>Aktiveret</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Handicappet</value>
+    <value>Deaktiveret</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Session og aktivitet</value>

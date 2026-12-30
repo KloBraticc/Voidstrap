@@ -1445,7 +1445,7 @@ Vil du aktivere testmodus?</value>
     <value>Aktivert</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Funksjonshemmet</value>
+    <value>Deaktivert</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Økt og aktivitet</value>

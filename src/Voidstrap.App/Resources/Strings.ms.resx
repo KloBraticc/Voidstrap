@@ -1355,7 +1355,7 @@ Adakah anda ingin mengaktifkan mod pengujian?</value>
     <value>Didayakan</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Dilumpuhkan</value>
+    <value>Dinyahdayakan</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesi dan aktiviti</value>
