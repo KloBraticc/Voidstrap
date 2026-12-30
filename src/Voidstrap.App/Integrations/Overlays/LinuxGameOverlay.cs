@@ -23,6 +23,7 @@ internal static class LinuxGameOverlay
     private const int IdleInterval = 250;
     private const int RefreshInterval = 250;
     private const int RecaptureInterval = 1000;
+    private const int UntrackedInterval = 33;
     private const int MaxEdge = 4096;
     private const long SlotSize = (long)MaxEdge * MaxEdge * 4;
     private const string LayerLibraryResource = "Voidstrap.Resources.Linux.libvoidstrap_overlay.so";
@@ -711,7 +712,7 @@ internal static class LinuxGameOverlay
             }
             bool resized = width != _surfaceWidth || height != _surfaceHeight;
             bool damaged = Voidstrap.Platform.Linux.LinuxWindowInterop.TryConsumeWindowDamage(_damage, _damageEvent);
-            if (!resized && !damaged && !_stale && _damage != 0 && now - _capturedAt < RecaptureInterval)
+            if (!resized && !damaged && !_stale && now - _capturedAt < (_damage != 0 ? RecaptureInterval : UntrackedInterval))
                 return true;
             int bytes = width * height * 4;
             if (_spare.Length < bytes)
