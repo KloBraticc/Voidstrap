@@ -459,7 +459,8 @@ public static class LaunchHandler
         if (settingsLock.IsAcquired || !(OperatingSystem.IsWindows() || linux))
             return settingsLock;
         Stopwatch waited = Stopwatch.StartNew();
-        while (waited.Elapsed < TimeSpan.FromSeconds(20))
+        TimeSpan longestWait = TimeSpan.FromSeconds(linux ? 5 : 20);
+        while (waited.Elapsed < longestWait)
         {
             if (linux ? Voidstrap.Platform.Linux.LinuxWindowInterop.TryRaiseVoidstrapWindow(Strings.Menu_Title) : FindVisibleSettingsWindow())
             {
@@ -2965,7 +2966,7 @@ public static class LaunchHandler
 
     private static async Task<bool> OfferInstalledRuntimeAsync(Voidstrap.Platform.Linux.LinuxPlatformHost host, CancellationToken cancellation)
     {
-        if (await Voidstrap.Utility.LinuxRuntimeChoice.FindInstalledAlternativeAsync(host, cancellation) is not { } runtime)
+        if (App.LaunchSettings.QuietFlag.Active || await Voidstrap.Utility.LinuxRuntimeChoice.FindInstalledAlternativeAsync(host, cancellation) is not { } runtime)
             return true;
         string selected = Voidstrap.Utility.LinuxRuntimeChoice.Label(Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime);
         string alternative = Voidstrap.Utility.LinuxRuntimeChoice.Label(runtime);
