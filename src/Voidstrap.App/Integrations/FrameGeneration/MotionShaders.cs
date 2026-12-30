@@ -73,6 +73,9 @@ namespace Voidstrap.Integrations.FrameGeneration
                 #define COURSE_REACH 6.0
                 #define COURSE_ROUGH 0.25
                 #define LIKELY_SHARE 0.2
+                #define ROUGH 0.09
+                #define LEAST_EASED 0.017
+                #define MOST_EASED 0.333
 
                 static float4 refQuads[QUADS];
                 static float refMean;
@@ -94,6 +97,11 @@ namespace Voidstrap.Integrations.FrameGeneration
                     }
                     refMean = dot(sum, 0.25 / QUADS);
                     refRough = dot(rough, 0.25 / QUADS);
+                }
+
+                float eased(float faint)
+                {
+                    return lerp(1, clamp(refRough / ROUGH, LEAST_EASED, MOST_EASED), faint);
                 }
 
                 float difference(float4 other[QUADS])
@@ -123,7 +131,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                     loadReference(corner);
                     int2 course = args.z > 0 ? int2(round(courseFlow.SampleLevel(lin, (cell.xy + 0.5) * grid.zw, 0).xy / args.x)) : 0;
                     int2 d = int2(thread.xy) - RADIUS;
-                    float cost = match(corner + course + d) + STEP_COST * l1(d);
+                    float cost = match(corner + course + d) + STEP_COST * eased(args.w) * l1(d);
                     InterlockedMin(topBest, (uint(min(cost, 0.99) * 1048576.0) << 11) | index);
                     GroupMemoryBarrierWithGroupSync();
                     if (index == 0)
@@ -140,7 +148,7 @@ namespace Voidstrap.Integrations.FrameGeneration
                 float stray(float2 d)
                 {
                     float far = l1(d - guide), known = min(l1(d - course), l1(d)), carried = l1(d - likely);
-                    if (args.z == 0) return STEP_COST * far;
+                    if (args.z == 0) return STEP_COST * eased(args.w) * far;
                     float strange = min(saturate(known * args.x / COURSE_REACH), saturate(carried * args.x / COURSE_REACH + LIKELY_SHARE));
                     return STEP_COST * min(far, min(known, carried)) + (COURSE_COST + COURSE_ROUGH * refRough) * strange;
                 }

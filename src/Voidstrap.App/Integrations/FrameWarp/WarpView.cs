@@ -5,11 +5,13 @@ using Vortice.DXGI;
 
 namespace Voidstrap.Integrations.FrameWarp
 {
-    internal sealed class WarpView(ID3D11Device device, int width, int height, int rimX, int rimY, int cellsX, int cellsY) : IDisposable
+    internal sealed class WarpView(ID3D11Device device, int pictureWidth, int pictureHeight, int width, int height, int rimX, int rimY, int cellsX, int cellsY) : IDisposable
     {
         public const int Sights = 64;
 
-        public GpuImage Matte { get; } = new(device, width, height, Format.R8_UNorm);
+        public GpuImage Clean { get; } = new(device, pictureWidth, pictureHeight, Format.R8G8B8A8_UNorm);
+
+        public GpuImage Matte { get; } = new(device, width, height, Format.R8G8_UNorm);
 
         public GpuImage Near { get; } = new(device, cellsX, cellsY, Format.R16G16_Float);
 
@@ -23,6 +25,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public double OldMs { get; set; }
 
+        public double Focal { get; set; }
+
         public Vector4 Turn { get; set; }
 
         public Vector3 Step { get; set; }
@@ -31,6 +35,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public void Dispose()
         {
+            Clean.Dispose();
             Matte.Dispose();
             Near.Dispose();
             Plate.Dispose();

@@ -12,15 +12,13 @@ namespace Voidstrap.Integrations.FrameWarp
         double SpreadBoth,
         double SpreadY,
         double Lift,
-        bool Zoomed,
-        bool Searched,
-        float Shorter = 0,
-        float Longer = 0
+        bool Searched
     )
     {
         public const int Values = 20;
         public const double Crowd = 300;
-        private const double LeastPart = 0.02;
+        private const double LeastPart = 0.1;
+        private const double Hidden = 25;
 
         public static CameraFit Read(ReadOnlySpan<float> v) =>
             new(
@@ -33,7 +31,6 @@ namespace Voidstrap.Integrations.FrameWarp
                 Crowd * v[13],
                 Crowd * v[14],
                 v[16] + v[17],
-                v[19] is > 0.5f and < 1.5f,
                 v[19] > 1.5f
             );
 
@@ -55,7 +52,12 @@ namespace Voidstrap.Integrations.FrameWarp
             spreadY = ownX * inverse;
             double offX = Turn.X - hint.Turn.X, offY = Turn.Y - hint.Turn.Y;
             double pullX = hintX * offX + hintBoth * offY, pullY = hintBoth * offX + hintY * offY;
-            return Turn + new Vector3((float)(spreadX * pullX - ownBoth * inverse * pullY), (float)(spreadY * pullY - ownBoth * inverse * pullX), 0);
+            var own = Turn + new Vector3((float)(spreadX * pullX - ownBoth * inverse * pullY), (float)(spreadY * pullY - ownBoth * inverse * pullX), 0);
+            if (x - hintX < x * LeastPart)
+                spreadX *= Hidden;
+            if (y - hintY < y * LeastPart)
+                spreadY *= Hidden;
+            return own;
         }
 
         private static double Weight(double spread) => spread > 0 ? 1 / (spread * spread) : 0;

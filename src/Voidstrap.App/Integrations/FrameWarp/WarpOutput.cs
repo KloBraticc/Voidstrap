@@ -25,6 +25,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public LookAngles Aim { get; set; }
 
+        public double Focal { get; set; }
+
         public int Epoch { get; set; }
 
         public double PaintedAtMs { get; set; }

@@ -9,6 +9,7 @@ namespace Voidstrap.Integrations.FrameWarp
         public const double LongestGapMs = 250;
         private const double SettleMs = 8;
         private const double SteepestPitch = 1.396;
+        private const double NearSteepest = 0.15;
         private const double SlideDoubt = 0.5;
         private const double PaceMs = 4;
         private const double SeenFloor = 0.16 * PixelSquare;
@@ -60,6 +61,18 @@ namespace Voidstrap.Integrations.FrameWarp
         public double LagMs => FrameMs - _readMs;
 
         public double Expected { set => _model.Expected = value; }
+
+        public double Scale { set => _model.Scale = value; }
+
+        public double Caution { get; set; } = 1;
+
+        public void Refocus()
+        {
+            Zooms++;
+            _gap = default;
+            _filter.Steady();
+            _trust.Begin();
+        }
 
         public bool Strange { get; private set; }
 
@@ -113,6 +126,25 @@ namespace Voidstrap.Integrations.FrameWarp
                 0.4 * Pixel + push.Length * (0.05 + doubt) + doubt * 20 * Pixel
             );
         }
+
+        public MouseTurn Mouse(double capturedMs)
+        {
+            double fromMs = _delay.UsualReadMs(FrameMs), toMs = _delay.UsualReadMs(capturedMs);
+            LookAngles sway = _sway.Usual(capturedMs - FrameMs), each = _model.Each, push = Counted(fromMs, toMs) * each;
+            double blocked = Math.Abs(_up.Pitch + push.Pitch) > SteepestPitch - NearSteepest ? 1 : 0;
+            return new MouseTurn(
+                _model.Ready && each != default,
+                Turn(Bounded(push)),
+                Turn(Pace(fromMs) * each),
+                Turn(Pace(toMs) * each),
+                _filter.JitterMs,
+                Math.Max(_filter.DoubtMs, _model.LagDoubtMs),
+                sway.Pitch + blocked,
+                sway.Yaw
+            );
+        }
+
+        private LookAngles Pace(double timeMs) => Counted(timeMs - PaceMs, timeMs + PaceMs) * (1 / (2 * PaceMs));
 
         private CameraHint Guess(LookAngles push, double passed)
         {
@@ -200,7 +232,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             LookAngles rest = _gap + _ease * Math.Exp(-Math.Max(0, nowMs - _easeMs) / SettleMs);
             double quiet = nowMs - _path.LastMs - LagMs - 60, knownMs = Math.Max(_readMs, nowMs - _path.LateMs);
-            return _places[_placed - 1] + Bounded(Moved(_readMs, knownMs)) * _trust.Value + rest * Math.Clamp(1 - quiet / 100, 0, 1);
+            return _places[_placed - 1] + Bounded(Moved(_readMs, knownMs)) * _trust.Value * Caution + rest * Math.Clamp(1 - quiet / 100, 0, 1);
         }
 
         public Vector3 Turn(LookAngles look) => _up.Turn(look);
@@ -250,7 +282,9 @@ namespace Voidstrap.Integrations.FrameWarp
 
         private LookAngles Speed(double timeMs) => Moved(timeMs - PaceMs, timeMs + PaceMs) * _trust.Value * (1 / (2 * PaceMs));
 
-        private LookAngles Moved(double fromMs, double toMs) => (_path.At(toMs, _model.Pointer) - _path.At(fromMs, _model.Pointer)) * _model.Gain;
+        private LookAngles Moved(double fromMs, double toMs) => Counted(fromMs, toMs) * _model.Gain;
+
+        private LookAngles Counted(double fromMs, double toMs) => _path.At(toMs, _model.Pointer) - _path.At(fromMs, _model.Pointer);
 
         private LookAngles Bounded(LookAngles moved)
         {

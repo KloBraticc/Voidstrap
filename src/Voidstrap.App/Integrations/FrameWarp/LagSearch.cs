@@ -9,10 +9,10 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double Closest = 0.9995;
         private const double Strange = 6;
         private const double Doubt = 2.5;
-        private const double UsualMs = 12;
-        private const double UsualFrames = 0.1;
+        private const double UsualMs = 10;
+        private const double UsualFrames = 0.9;
         private const double NearMs = 5;
-        private const double Spread = 0.5;
+        private const double Spread = 0.6;
         private const double KnownWeight = 4;
         private const double Hunch = 5 * LookTracker.Pixel;
         private const double Unusual = 0.3;
@@ -77,7 +77,7 @@ namespace Voidstrap.Integrations.FrameWarp
         public void Add(ReadOnlySpan<LookAngles> push, LookAngles seen, LookAngles weight, LookAngles usual, double busyMs, double activity, double passed)
         {
             double keep = Math.Exp(-busyMs / memoryMs);
-            LookAngles missed = seen - Gain * push[_best];
+            LookAngles missed = Missed(push, seen, usual.Yaw > 0 ? usual : Gain);
             weight = new LookAngles(weight.Yaw * Likely(missed.Yaw, _push[_best].Yaw, _match[_best].Yaw, _seen.Yaw), weight.Pitch * Likely(missed.Pitch, _push[_best].Pitch, _match[_best].Pitch, _seen.Pitch)) * activity;
             _seen = _seen * keep + weight * seen * seen;
             _frames = _frames * keep + activity;
@@ -99,6 +99,18 @@ namespace Voidstrap.Integrations.FrameWarp
             }
             _best = best;
             _bestKnown = known;
+        }
+
+        private LookAngles Missed(ReadOnlySpan<LookAngles> push, LookAngles seen, LookAngles gain)
+        {
+            LookAngles least = seen - Gain * push[_best];
+            foreach (LookAngles each in push)
+            {
+                LookAngles missed = seen - gain * each;
+                if (missed.Length < least.Length)
+                    least = missed;
+            }
+            return least;
         }
 
         private double Share(double push, double match, double seen) => push > 0 ? Math.Min(match * match / (push * (seen + _frames * Floor)), Closest) : 0;

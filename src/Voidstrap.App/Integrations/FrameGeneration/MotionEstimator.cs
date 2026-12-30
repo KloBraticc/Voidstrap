@@ -42,6 +42,8 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public MotionGpu Gpu { get; }
 
+        public bool Faint { get; init; }
+
         public GpuImage Backward => _directions[0].Result!;
 
         public GpuImage PreviousBackward => _directions[0].Previous!;
@@ -141,7 +143,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             for (int l = from.Length - 1; l >= 0; l--)
             {
                 GpuImage flow = direction.Levels[l];
-                Gpu.SetParams(from[l], flow, new Vector4(1 << l, likely != null ? 1 : 0, course != null ? 1 : 0, 0));
+                Gpu.SetParams(from[l], flow, new Vector4(1 << l, likely != null ? 1 : 0, course != null ? 1 : 0, Faint ? 1 : 0));
                 if (l == from.Length - 1)
                 {
                     Gpu.Run(_topShader, flow, null, 1, from[l].Read, to[l].Read, null, null, course?.Read);

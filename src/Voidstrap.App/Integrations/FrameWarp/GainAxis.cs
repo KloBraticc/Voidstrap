@@ -8,7 +8,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double NoiseMs = 1500;
         private const double Exactness = 0.05;
         private const double Wander = 0.03;
-        private const double Certain = 4;
+        private const double Certain = 6;
         private const double Outlier = 4;
         private const double LeastZoomDoubt = 0.05;
         private const double Slower = 0.4;
@@ -17,6 +17,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double Steady = 0.005;
         private const double RenewMs = 250;
         private const double Sure = 1;
+        private const double Custom = 0.2;
 
         private Sums _long;
         private Sums _recent;
@@ -34,6 +35,8 @@ namespace Voidstrap.Integrations.FrameWarp
             _recent = default;
             _noise = noise;
         }
+
+        public void Begin(GainAxis before, double value) => Begin(value, 1 / Square(Bias * value), before._noise);
 
         public void Begin(GainAxis before, double ratio, double doubt)
         {
@@ -60,6 +63,12 @@ namespace Voidstrap.Integrations.FrameWarp
             {
                 double size = Math.Abs(other.Value) * share, pull = 1 / (Square(share) / other.Info + Square(Exactness * size));
                 value = (value * info + sign * size * pull) / (info + pull);
+                info += pull;
+            }
+            if (expected > 0)
+            {
+                double pull = 1 / Square(Custom * expected);
+                value = (value * info + sign * expected * pull) / (info + pull);
                 info += pull;
             }
             double off = value * sign - expected;

@@ -15,8 +15,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private struct PaintParams
         {
             public Vector4 Size;
-            public Vector4 PlaceNow;
-            public Vector4 PlaceThen;
+            public Vector4 Place;
             public Vector4 View;
             public Vector4 BackX;
             public Vector4 BackY;
@@ -73,7 +72,7 @@ namespace Voidstrap.Integrations.FrameWarp
         )
         {
             WarpView view = now.View;
-            WarpPicture then = view.Cut ? default : past;
+            WarpPicture then = view.Cut ? default : past, shown = then.View == null || share >= 0.5f ? now : then;
             float old = then.View == null ? 0 : 1 - share;
             Quaternion back = Rotation(shift), before = Rotation(new Vector3(view.Turn.X, view.Turn.Y, view.Turn.Z)), late = Rotation(lag);
             Vector3 walk = view.Step - centre + Vector3.Transform(centre, before);
@@ -93,8 +92,7 @@ namespace Voidstrap.Integrations.FrameWarp
             var paint = new PaintParams
             {
                 Size = new Vector4(width, height, 1f / width, 1f / height),
-                PlaceNow = new Vector4(now.Left, now.Top, 1f / now.Width, 1f / now.Height),
-                PlaceThen = then.View == null ? default : new Vector4(then.Left, then.Top, 1f / then.Width, 1f / then.Height),
+                Place = new Vector4(shown.Left, shown.Top, 1f / shown.Width, 1f / shown.Height),
                 View = new Vector4(focal, share, margin, then.View == null ? 0 : 1),
                 BackX = new Vector4(x, zoom),
                 BackY = new Vector4(y, 0),
@@ -119,8 +117,9 @@ namespace Voidstrap.Integrations.FrameWarp
             context.IASetInputLayout(null);
             context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
             context.VSSetShader(_vertexShader);
-            _gpu.SetPixelInputs(now.Image, then.Image ?? now.Image, view.Matte.Read, (then.View ?? view).Matte.Read, view.Near.Read, view.Plate.Read, view.Fill.Read, view.Around.Read);
+            _gpu.SetPixelInputs(view.Clean.Read, (then.View ?? view).Clean.Read, view.Matte.Read, (then.View ?? view).Matte.Read, view.Near.Read, view.Plate.Read, view.Fill.Read, view.Around.Read);
             Draw(_worldShader, world, width + margin * 2, height + margin * 2);
+            _gpu.SetPixelInputs(shown.Image, shown.View.Clean.Read, shown.View.Matte.Read);
             Draw(_frontShader, front, width, height);
             _gpu.SetPixelInputs();
         }

@@ -29,6 +29,11 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double LeastSlipMs = 16;
         private const double LeastOffMs = 8;
         private const double UsedPace = 0.1;
+        private const double Rescaled = 0.02;
+        private const double Jumped = 0.1;
+        private const double GuessDoubtMs = 20;
+        private const double LeastGain = 0.5;
+        private const double MostGain = 2;
 
         private readonly LagSearch[] _quick = [new(QuickMs), new(QuickMs)];
         private readonly LagSearch[] _patient = [new(PatientMs), new(PatientMs)];
@@ -47,6 +52,10 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public double Expected { get; set; }
 
+        public double Scale { get; set; } = 1;
+
+        public LookAngles Each => Expected > 0 ? new LookAngles(Expected * Sign(Gain.Yaw), Expected * PitchShare * Sign(Gain.Pitch)) : default;
+
         public bool Pointer { get; private set; }
 
         public double LagMs { get; private set; }
@@ -60,6 +69,8 @@ namespace Voidstrap.Integrations.FrameWarp
         public bool Proven { get; private set; }
 
         public double MousePace { get; private set; }
+
+        public double LagDoubtMs => Proven ? 0 : Math.Max(GuessDoubtMs, Quick.KnownDoubtMs / 2);
 
         private ZoomLevel Level => _levels[0];
 
@@ -91,9 +102,19 @@ namespace Voidstrap.Integrations.FrameWarp
             LookChange change = Judge(at, slip * slip, passed * activity) ? LookChange.Delay : LookChange.None;
             if (!Proven)
                 return change;
+            double rescaled = Expected > 0 ? Math.Abs(Math.Log(Scale / Level.Scale)) : 0;
+            if (rescaled > Rescaled)
+            {
+                Rescale(rescaled > Jumped);
+                if (rescaled > Jumped && change == LookChange.None)
+                {
+                    LagMs = capturedMs - delay.UsualReadMs(capturedMs);
+                    change = LookChange.Zoom;
+                }
+            }
             LagSearch search = Surer(Pointer ? 1 : 0);
             double lagMs = _wrong < 0 ? double.NaN : search.LagMs, slipMs = Math.Max(LeastSlipMs, passed * QueueSlip) + search.DoubtMs / 2;
-            if (change == LookChange.None && Gain != default)
+            if (change == LookChange.None && Gain != default && Expected == 0)
             {
                 for (int i = 1; i <= ZoomWatch.Levels; i++)
                     _zoom.Know(i - 1, i < _levels.Count ? _levels[i].Yaw.Value / Level.Yaw.Value : 0);
@@ -112,11 +133,12 @@ namespace Voidstrap.Integrations.FrameWarp
             slide = _slides[at] - _slides[from];
             Level.Yaw.Add(moved.Yaw, seen.Yaw, doubt.Yaw, slide, passed, activity);
             Level.Pitch.Add(moved.Pitch, seen.Pitch, doubt.Pitch, slide, passed, activity);
-            double expected = Level.Usual ? Expected : 0;
+            double expected = Level.Usual ? Expected * Level.Scale : 0;
             LookAngles wanted = new(
                 Level.Yaw.Settled(expected, Level.Pitch, 1 / PitchShare),
                 Level.Pitch.Settled(expected * PitchShare, Level.Yaw, PitchShare)
             );
+            wanted = new LookAngles(Bounded(wanted.Yaw, expected), Bounded(wanted.Pitch, expected * PitchShare));
             Gain = Gain == default ? wanted : Gain + (wanted - Gain) * 0.3;
             return change;
         }
@@ -124,7 +146,7 @@ namespace Voidstrap.Integrations.FrameWarp
         public LookAngles Usual(double fromMs, double toMs)
         {
             double lagMs = LagSearch.Usual(toMs - fromMs);
-            return (path.At(toMs - lagMs, Pointer) - path.At(fromMs - lagMs, Pointer)) * new LookAngles(Expected, Expected * PitchShare);
+            return (path.At(toMs - lagMs, Pointer) - path.At(fromMs - lagMs, Pointer)) * new LookAngles(Expected, Expected * PitchShare) * Scale;
         }
 
         private LookAngles Moved(long from, long to, double lagMs) => path.At(ReadMs(to, lagMs), Pointer) - path.At(ReadMs(from, lagMs), Pointer);
@@ -155,6 +177,20 @@ namespace Voidstrap.Integrations.FrameWarp
             _zoom.Clear();
             Gain = default;
         }
+
+        private void Rescale(bool jumped)
+        {
+            var next = new ZoomLevel(Scale, true);
+            Gain = jumped ? default : Gain * (Scale / Level.Scale);
+            next.Yaw.Begin(Level.Yaw, Expected * Scale * Sign(Level.Yaw.Value));
+            next.Pitch.Begin(Level.Pitch, Expected * PitchShare * Scale * Sign(Level.Pitch.Value));
+            _levels.Clear();
+            _levels.Add(next);
+            if (jumped)
+                _since = _count - 1;
+        }
+
+        private static double Bounded(double gain, double expected) => expected > 0 ? Math.Clamp(Math.Abs(gain), LeastGain * expected, MostGain * expected) * Sign(gain) : gain;
 
         private void Forget()
         {
@@ -248,7 +284,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 Ready = false;
                 return false;
             }
-            Gain = new LookAngles(Expected, Expected * PitchShare);
+            Gain = new LookAngles(Expected, Expected * PitchShare) * Scale;
             if (Ready && (Math.Abs(quick.KnownLagMs - _usedMs) < LeastOffMs || quick.KnownEvidence - quick.KnownAt(_usedMs) < Better))
                 return false;
             Ready = true;
@@ -298,6 +334,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 turned += (_poses[(i + 1) % Frames] - _poses[i % Frames]).Length;
             return (_slides[at % Frames] - _slides[from % Frames]) / turned;
         }
+
+        private static double Sign(double gain) => gain < 0 ? -1 : 1;
 
         private static bool IsZoomed(ZoomLevel level) => !level.Usual;
 

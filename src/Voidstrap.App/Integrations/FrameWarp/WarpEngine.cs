@@ -17,6 +17,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double RestParallax = 1.5;
         private const double SeenTurn = 1.5;
         private const int LearningLooks = 6;
+        private const double SameFrameMs = 0.01;
+        private const double PoorCost = 1.5;
 
         private readonly FrameWarper _warper;
         private readonly WarpPainter _painter;
@@ -95,7 +97,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 return false;
             if (capturedMs - _analysedMs > LookTracker.LongestGapMs)
                 Restart();
-            _hint = _tracker.Expect(capturedMs, _orbit);
+            LensGuess lens = _lens.Expect(capturedMs - _analysedMs);
+            _hint = _tracker.Expect(capturedMs, _orbit) with { Zoom = lens.Zoom, ZoomDoubt = lens.ZoomDoubt };
             bool search = !Follows || _untilSearch-- <= 0;
             if (search)
                 _untilSearch = FramesPerSearch;
@@ -105,7 +108,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _pictures[_newest] = new WarpPicture(view, _images[_newest]!.Read, 0, 0, _width, _height);
             (view.OldMs, view.FrameMs) = (_analysedMs, capturedMs);
             _analysedMs = capturedMs;
-            if (!_warper.Push(_pictures[_newest] with { Image = source }, (float)Focal, _hint, search, _lens.Probe(_hint), view, old))
+            if (!_warper.Push(_pictures[_newest] with { Image = source }, (float)lens.Focal, _hint, search, _lens.Probe(_hint), view, old))
             {
                 _pictures[_newest] = _pictures[_newest] with { Image = null };
                 _tracker.Restart(capturedMs);
@@ -117,24 +120,29 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public bool TryFinish(double nowMs)
         {
-            if (!_warper.TryFinish(out CameraFit fit))
+            if (!_warper.TryFinish(out CameraFit fit, out CameraGauge gauge, out LensProbe probe))
                 return false;
             double seconds = (_analysedMs - _tracker.FrameMs) / 1000;
             bool usable = fit.Sound && _tracker.FrameMs > 0 && seconds > 0;
-            if (fit.Searched || !fit.Sound)
+            if (fit.Searched || !fit.Sound || fit.Cost > PoorCost)
                 _untilSearch = 0;
+            int changes = _lens.Changes;
+            if (usable)
+                fit = _lens.Add(gauge, probe, fit, _hint, _tracker.Mouse(_analysedMs), seconds * 1000);
+            else
+                _lens.Skip();
+            (_tracker.Scale, _tracker.Caution) = (_lens.Scale, _lens.Caution);
+            if (_lens.Changes != changes)
+                _tracker.Refocus();
             _tracker.Add(_analysedMs, fit, _hint, nowMs);
             WarpView view = _pictures[_newest].View;
+            view.Focal = Focal;
             (view.Turn, view.Step) = usable ? (new Vector4(fit.Turn, fit.Zoom), fit.Step) : default;
             _known = usable ? Math.Min(_known + 1, Kept - 1) : 1;
             if (usable && fit.Turn.Length() * Focal > SeenTurn)
                 _learned++;
-            if (usable && !_tracker.Strange)
-            {
-                if (_hint.Along > 0)
-                    _orbit.Add(fit.Turn, fit.Step, seconds);
-                _lens.Add(fit, seconds * 1000);
-            }
+            if (usable && !_tracker.Strange && _hint.Along > 0)
+                _orbit.Add(fit.Turn, fit.Step, seconds);
             return true;
         }
 
@@ -155,13 +163,13 @@ namespace Voidstrap.Integrations.FrameWarp
             LookAngles aim = Aim(now.View.FrameMs, nowMs, leadMs);
             if (last != null && Knows(last) && last.FrameMs == now.View.FrameMs && last.Share == share && _tracker.Turn(aim - last.Aim).Length() * Focal < Math.Min(margin * LongestRest, RestParallax / Math.Max(_orbit.Centre.Length(), LeastShift)))
                 return false;
-            _painter.Paint(now, then, share, Bounded(_tracker.Turn(aim)), Vector3.Zero, _orbit.Centre, (float)Focal, _width, _height, margin, _warper.Cells, output.World.Target, output.Front.Target);
-            (output.FrameMs, output.Share, output.Aim, output.Epoch) = (now.View.FrameMs, share, aim, _epoch);
+            _painter.Paint(now, then, share, Bounded(_tracker.Turn(aim)), Vector3.Zero, _orbit.Centre, (float)now.View.Focal, _width, _height, margin, _warper.Cells, output.World.Target, output.Front.Target);
+            (output.FrameMs, output.Share, output.Aim, output.Epoch, output.Focal) = (now.View.FrameMs, share, aim, _epoch, now.View.Focal);
             return true;
         }
 
         public Vector4 Between(double fromMs, double toMs) =>
-            Follows && _tracker.FrameMs > 0 && fromMs >= _tracker.FrameMs - LookTracker.LongestGapMs ? new Vector4(Bounded(_tracker.Between(fromMs, toMs)), (float)Focal) : default;
+            Follows && _tracker.FrameMs > 0 && fromMs >= _tracker.FrameMs - LookTracker.LongestGapMs ? new Vector4(Bounded(_tracker.Between(fromMs, toMs)), (float)FocalAt(toMs)) : default;
 
         public bool Knows(WarpOutput output) => output.Epoch == _epoch;
 
@@ -172,7 +180,7 @@ namespace Voidstrap.Integrations.FrameWarp
             var frame = FramePlace.At(output.FrameMs);
             Vector3 shift = Bounded(_tracker.Turn(_tracker.Ahead(frame, nowMs) - output.Aim));
             _tracker.Note(frame, nowMs);
-            float angle = shift.Length(), focal = (float)Focal, x = _width * 0.5f, y = _height * 0.5f;
+            float angle = shift.Length(), focal = (float)output.Focal, x = _width * 0.5f, y = _height * 0.5f;
             Quaternion turn = angle > 0 ? Quaternion.CreateFromAxisAngle(-shift / angle, angle) : Quaternion.Identity;
             Matrix4x4 rotation = Matrix4x4.CreateFromQuaternion(turn);
             Vector3 orbit = _orbit.Centre, step = (orbit - Vector3.Transform(orbit, turn)) * UsualNear;
@@ -188,6 +196,16 @@ namespace Voidstrap.Integrations.FrameWarp
                 0, 0, 1, 0,
                 flat.M31 * share, flat.M32 * share, 0, 1
             );
+        }
+
+        private double FocalAt(double frameMs)
+        {
+            foreach (WarpPicture picture in _pictures)
+            {
+                if (picture.Image != null && Math.Abs(picture.View.FrameMs - frameMs) < SameFrameMs && picture.View.Focal > 0)
+                    return picture.View.Focal;
+            }
+            return Focal;
         }
 
         private int Before(int steps) => (_newest - steps + Kept) % Kept;
