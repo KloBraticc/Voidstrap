@@ -11,6 +11,7 @@ internal static class KeystrokeThemeLook
     private const string KeyName = "Key";
     private const string MouseCircleName = "MouseCircle";
     private const string CpsTextName = "CpsText";
+    private const string StatTextName = "StatText";
 
     public static readonly KeystrokesLook Defaults = new()
     {
@@ -21,6 +22,8 @@ internal static class KeystrokeThemeLook
         BorderColor = "#363638",
         CornerRadius = 8,
     };
+
+    public static bool HasStatistics(string source) => source.Contains(StatTextName, StringComparison.Ordinal);
 
     public static KeystrokesLook For(string themeName) => App.Settings.Prop.KeystrokesLooks.GetValueOrDefault(themeName) ?? new();
 
@@ -80,6 +83,8 @@ internal static class KeystrokeThemeLook
             Set(circle, "BorderBrush", look.BorderColor);
         }
         foreach (XElement text in root.Descendants(CpsTextName))
+            Set(text, "Foreground", look.TextColor);
+        foreach (XElement text in root.Descendants(StatTextName))
             Set(text, "Foreground", look.TextColor);
         return root.ToString(SaveOptions.DisableFormatting);
     }

@@ -22,6 +22,8 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
         void AddCpsText(string input, TextBlock text, string format);
 
+        void AddStatText(KeystrokeStatVisual stat);
+
         void AddMouseCircle(FrameworkElement dot, double travel);
     }
 }
