@@ -17,6 +17,8 @@ public partial class ModExplorerPage : UiPage
 
     private string? _previewedPath;
 
+    private string _shownFolder = "";
+
     private bool _isLoaded;
 
     public ModExplorerPage()
@@ -29,6 +31,7 @@ public partial class ModExplorerPage : UiPage
     {
         _viewModel.RowsShown -= KeepSelection;
         _viewModel.RowsShown += KeepSelection;
+        ShowTrail();
         if (_isLoaded)
             return;
         _isLoaded = true;
@@ -41,8 +44,32 @@ public partial class ModExplorerPage : UiPage
         StopPreview();
     }
 
+    private void ShowTrail()
+    {
+        string folder = _viewModel.Folder;
+        if (folder.Length == 0)
+        {
+            Breadcrumb.SetTrail(this, null);
+            BreadcrumbHeader.SetLocalized(this, nameof(Strings.Ui_Mods_ModExplorer));
+            return;
+        }
+        List<BreadcrumbStep> steps = [new(Strings.Ui_Mods_ModExplorer, () => _viewModel.Folder = "")];
+        for (int end = folder.IndexOf(Path.DirectorySeparatorChar); end > 0; end = folder.IndexOf(Path.DirectorySeparatorChar, end + 1))
+        {
+            string parent = folder[..end];
+            steps.Add(new BreadcrumbStep(Path.GetFileName(parent), () => _viewModel.Folder = parent));
+        }
+        Breadcrumb.SetTrail(this, steps);
+        BreadcrumbHeader.Set(this, Path.GetFileName(folder));
+    }
+
     private void KeepSelection(IReadOnlyList<ModExplorerRow> rows)
     {
+        if (_viewModel.Folder != _shownFolder)
+        {
+            _shownFolder = _viewModel.Folder;
+            ShowTrail();
+        }
         _previewedPath = null;
         foreach (ModExplorerRow row in rows)
             Files.SelectedItems.Add(row);
@@ -76,7 +103,7 @@ public partial class ModExplorerPage : UiPage
             }
             byte[] content = await File.ReadAllBytesAsync(path, token);
             if (!token.IsCancellationRequested)
-                Preview.Preview(Path.GetFileName(path), content);
+                Preview.Preview(Path.GetFileName(path), content, _viewModel.ClientRoot);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)

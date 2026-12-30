@@ -3,7 +3,6 @@
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
     <Grid.ColumnDefinitions>
@@ -11,15 +10,17 @@
       <ColumnDefinition Width="14" />
       <ColumnDefinition Width="2*" MinWidth="260" MaxWidth="460" />
     </Grid.ColumnDefinitions>
-    <Grid Grid.ColumnSpan="3">
+    <Grid Grid.ColumnSpan="3" Margin="0,0,0,10">
       <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
-      <ui:TextBox Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_Mods_SearchThisFolder}" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=120}" />
-      <ComboBox Grid.Column="1" Margin="8,0,0,0" MinWidth="130" SelectedIndex="{Binding FilterIndex, Mode=TwoWay}">
+      <ui:Button Width="36" Height="36" Margin="0,0,8,0" Padding="0" Icon="ArrowUp24" ToolTip="{resources:Loc Ui_Mods_Up}" AutomationProperties.Name="{resources:Loc Ui_Mods_Up}" Command="{Binding UpCommand}" IsEnabled="{Binding CanGoUp}" />
+      <ui:TextBox Grid.Column="1" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_Mods_SearchThisFolder}" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=120}" />
+      <ComboBox Grid.Column="2" Margin="8,0,0,0" MinWidth="130" SelectedIndex="{Binding FilterIndex, Mode=TwoWay}">
         <ComboBoxItem Content="{resources:Loc Ui_Downloads_Filter_Everything}" />
         <ComboBoxItem Content="{resources:Loc Ui_ModGen_ImagesFilter}" />
         <ComboBoxItem Content="{resources:Loc Ui_Mods_Sounds}" />
@@ -27,31 +28,14 @@
         <ComboBoxItem Content="{resources:Loc Ui_ModExplorer_Models}" />
         <ComboBoxItem Content="{resources:Loc Ui_ModExplorer_Replaced}" />
       </ComboBox>
-      <ComboBox Grid.Column="2" Margin="8,0,0,0" MinWidth="100" SelectedIndex="{Binding SortIndex, Mode=TwoWay}">
+      <ComboBox Grid.Column="3" Margin="8,0,0,0" MinWidth="100" SelectedIndex="{Binding SortIndex, Mode=TwoWay}">
         <ComboBoxItem Content="{resources:Loc Common_Name}" />
         <ComboBoxItem Content="{resources:Loc Ui_Mods_Size}" />
       </ComboBox>
-      <ui:Button Grid.Column="3" Width="36" Height="36" Margin="8,0,0,0" Padding="0" Icon="ArrowClockwise24" ToolTip="{resources:Loc Common_Refresh}" AutomationProperties.Name="{resources:Loc Common_Refresh}" Command="{Binding RefreshCommand}" />
+      <ui:Button Grid.Column="4" Width="36" Height="36" Margin="8,0,0,0" Padding="0" Icon="ArrowClockwise24" ToolTip="{resources:Loc Common_Refresh}" AutomationProperties.Name="{resources:Loc Common_Refresh}" Command="{Binding RefreshCommand}" />
     </Grid>
-    <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,8">
-      <ui:Button Width="30" Height="30" Padding="0" Appearance="Transparent" Icon="ArrowUp24" ToolTip="{resources:Loc Ui_Mods_Up}" AutomationProperties.Name="{resources:Loc Ui_Mods_Up}" Command="{Binding UpCommand}" IsEnabled="{Binding CanGoUp}" />
-      <TextBlock DockPanel.Dock="Right" Margin="12,0,2,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding CountText}" />
-      <ItemsControl VerticalAlignment="Center" Focusable="False" ItemsSource="{Binding Crumbs}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate>
-            <StackPanel Orientation="Horizontal">
-              <ui:Button Height="28" Padding="6,0" Appearance="Transparent" Content="{Binding Name, Mode=OneTime}" Command="{Binding DataContext.OpenFolderCommand, RelativeSource={RelativeSource AncestorType=ui:UiPage}}" CommandParameter="{Binding Path, Mode=OneTime}" />
-              <ui:SymbolIcon Margin="2,1,2,0" FontSize="11" VerticalAlignment="Center" Symbol="ChevronRight24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </StackPanel>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-    </DockPanel>
-    <ui:InfoBar Grid.Row="2" Grid.ColumnSpan="3" Margin="0,0,0,8" Padding="12,8" IsOpen="{Binding HasMessage, Mode=TwoWay}" Severity="{Binding MessageSeverity}" Message="{Binding Message}" Visibility="{Binding HasMessage, Converter={StaticResource BooleanToVisibilityConverter}}" />
-    <Border Grid.Row="3" CornerRadius="8" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+    <ui:InfoBar Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,8" Padding="12,8" IsOpen="{Binding HasMessage, Mode=TwoWay}" Severity="{Binding MessageSeverity}" Message="{Binding Message}" Visibility="{Binding HasMessage, Converter={StaticResource BooleanToVisibilityConverter}}" />
+    <Border Grid.Row="2" CornerRadius="8" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
       <Grid>
         <ListBox x:Name="Files" Padding="6" Background="Transparent" BorderThickness="0" SelectionMode="Extended" AllowDrop="True" ItemsSource="{Binding Rows}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" SelectionChanged="Files_SelectionChanged" MouseDoubleClick="Files_MouseDoubleClick" PreviewKeyDown="Files_KeyDown" DragOver="Files_DragOver" Drop="Files_Drop">
           <ListBox.ItemContainerStyle>
@@ -129,8 +113,8 @@
         <ui:ProgressRing HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="True" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
       </Grid>
     </Border>
-    <GridSplitter Grid.Row="3" Grid.Column="1" Width="14" HorizontalAlignment="Stretch" Background="Transparent" Focusable="False" />
-    <Border Grid.Row="3" Grid.Column="2" Padding="12" CornerRadius="8" BorderThickness="1" AllowDrop="True" DragOver="Files_DragOver" Drop="Files_Drop" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+    <GridSplitter Grid.Row="2" Grid.Column="1" Width="14" HorizontalAlignment="Stretch" Background="Transparent" Focusable="False" />
+    <Border Grid.Row="2" Grid.Column="2" Padding="12" CornerRadius="8" BorderThickness="1" AllowDrop="True" DragOver="Files_DragOver" Drop="Files_Drop" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
       <DockPanel>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
           <TextBlock FontSize="12" TextWrapping="Wrap" Text="{Binding FileDetails}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding HasFile, Converter={StaticResource BooleanToVisibilityConverter}}" />

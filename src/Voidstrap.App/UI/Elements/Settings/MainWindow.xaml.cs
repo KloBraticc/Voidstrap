@@ -3572,6 +3572,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         BreadcrumbHost.MaxWidth = docked
             ? Math.Max(0.0, rightEdge - movableFull - BreadcrumbGap - dockedLeft)
             : Math.Max(0.0, ActualWidth - CaptionReserve - left);
+        PageBreadcrumb.MaxWidth = Math.Max(0.0, BreadcrumbHost.MaxWidth - BreadcrumbPanel.Margin.Right);
         double crumbTarget = docked ? dockedLeft - left : 0.0;
         double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right - 10.0 : 0.0;
         bool changed = docked != _breadcrumbDocked;

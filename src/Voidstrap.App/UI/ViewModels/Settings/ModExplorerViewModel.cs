@@ -8,8 +8,6 @@ namespace Voidstrap.UI.ViewModels.Settings;
 
 public sealed class ModExplorerViewModel : NotifyPropertyChangedViewModel, IDisposable
 {
-    public sealed record Crumb(string Name, string Path);
-
     private const int FilterImages = 1;
 
     private const int FilterSounds = 2;
@@ -53,7 +51,6 @@ public sealed class ModExplorerViewModel : NotifyPropertyChangedViewModel, IDisp
         _token = _lifetime.Token;
         RefreshCommand = new AsyncRelayCommand(LoadAsync);
         UpCommand = new RelayCommand(GoUp);
-        OpenFolderCommand = new RelayCommand<string>(path => Folder = path ?? "");
         ReplaceCommand = new AsyncRelayCommand(ChooseReplacementAsync);
         RestoreCommand = new AsyncRelayCommand(RestoreAsync);
         ExportCommand = new AsyncRelayCommand(ExportAsync);
@@ -65,8 +62,6 @@ public sealed class ModExplorerViewModel : NotifyPropertyChangedViewModel, IDisp
     public ICommand RefreshCommand { get; }
 
     public ICommand UpCommand { get; }
-
-    public ICommand OpenFolderCommand { get; }
 
     public ICommand ReplaceCommand { get; }
 
@@ -80,7 +75,7 @@ public sealed class ModExplorerViewModel : NotifyPropertyChangedViewModel, IDisp
 
     public IReadOnlyList<ModExplorerRow> Selection { get; private set; } = [];
 
-    public IReadOnlyList<Crumb> Crumbs { get; private set; } = [];
+    public string? ClientRoot => _root;
 
     public string Folder
     {
@@ -153,8 +148,6 @@ public sealed class ModExplorerViewModel : NotifyPropertyChangedViewModel, IDisp
         IsLoading || Rows.Count > 0 ? ""
         : _root == null ? Strings.Ui_ModExplorer_NoRoblox
         : Strings.Ui_Main_NoResults;
-
-    public string CountText => string.Format(Strings.Ui_ModExplorer_FileCount, Rows.Sum(row => row.IsFolder ? FilesIn(row.Path).Count() : 1));
 
     public bool CanGoUp => _folder.Length > 0;
 
@@ -386,10 +379,6 @@ public sealed class ModExplorerViewModel : NotifyPropertyChangedViewModel, IDisp
         string text = _searchText.Trim();
         bool isFlat = text.Length > 0 || _filterIndex > 0;
         Rows = isFlat ? FindRows(text) : FolderRows();
-        List<Crumb> crumbs = [new("Roblox", "")];
-        foreach (string part in _folder.Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
-            crumbs.Add(new Crumb(part, crumbs[^1].Path.Length == 0 ? part : Path.Combine(crumbs[^1].Path, part)));
-        Crumbs = crumbs;
         OnPropertyChanged(string.Empty);
         RowsShown?.Invoke(Rows.Where(row => selected.Contains(row.Path)).ToList());
     }
