@@ -1777,6 +1777,8 @@ public partial class SessionDock : Window
         ActivityData? data = _data;
         if (data == null || _closed)
             return;
+        InviteButton.Visibility = ServerInviteButton.Visibility =
+            data.ServerType == ServerType.Public ? Visibility.Visible : Visibility.Collapsed;
         _serverStarted ??= data.ServerStartedUtc;
         SetClock(SessionClock, data.TimeJoined == default ? "0:00" : FormatClock(DateTime.Now - data.TimeJoined));
         SetClock(ServerClock, _serverStarted.HasValue ? FormatClock(DateTimeOffset.UtcNow - _serverStarted.Value) : "--");

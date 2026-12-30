@@ -2437,11 +2437,11 @@ public partial class MenuContainer : WpfUiWindow
 
     private async void InviteDeeplinkMenuItem_Click(object sender, RoutedEventArgs e)
     {
-        string? deeplink = _activityWatcher?.Data?.GetInviteDeeplink();
-        if (string.IsNullOrEmpty(deeplink))
+        if (_activityWatcher?.Data is not { ServerType: ServerType.Public } data)
         {
             return;
         }
+        string deeplink = data.GetInviteDeeplink();
         try
         {
             if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(deeplink))
