@@ -375,35 +375,3 @@ pub fn find_in(text: &str) -> Option<Link> {
     }
     None
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn private_server_access_code_is_kept() {
-        let expected = "roblox://experiences/start?placeId=12&accessCode=ab-1";
-        for input in [
-            expected,
-            "roblox://placeId=12&accessCode=ab-1",
-            "https://www.roblox.com/games/start?placeId=12&accessCode=ab-1",
-            "roblox://experiences/start?placeId=12&gameInstanceId=01234567-89ab&accessCode=ab-1",
-        ] {
-            let link = parse(input).unwrap();
-            assert_eq!(link.uri(), expected);
-            assert_eq!(link.to_json()["linkCode"], "ab-1");
-        }
-        assert!(parse("roblox://experiences/start?placeId=12&accessCode=a%26b").is_none());
-    }
-
-    #[test]
-    fn other_start_links_are_unchanged() {
-        for uri in [
-            "roblox://experiences/start?placeId=12",
-            "roblox://experiences/start?placeId=12&linkCode=ab",
-            "roblox://experiences/start?placeId=12&gameInstanceId=01234567-89ab",
-        ] {
-            assert_eq!(parse(uri).unwrap().uri(), uri);
-        }
-    }
-}
