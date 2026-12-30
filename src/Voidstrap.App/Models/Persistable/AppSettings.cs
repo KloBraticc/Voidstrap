@@ -606,6 +606,7 @@ namespace Voidstrap.Models.Persistable
         public bool RobloxCursorOverride { get; set; }
         public int RobloxCursorOverrideSize { get; set; } = 32;
         public bool RobloxCursorOverrideCentered { get; set; }
+        public int RobloxCursorOverrideRevision { get; set; }
 
         // Custom Integrations
         public ObservableCollection<CustomIntegration> CustomIntegrations { get; set; } = [];

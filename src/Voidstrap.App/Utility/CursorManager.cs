@@ -243,9 +243,11 @@ internal static class CursorManager
             throw new InvalidDataException("The image is larger than 32 MB");
         if (AnimatedIcon.Load(sourcePath, 64).Count == 0)
             throw new InvalidDataException("The image could not be read");
-        ClearOverrideImage(kind);
         Directory.CreateDirectory(OverrideFolder);
-        Filesystem.CopyWritableFile(sourcePath, Path.Combine(OverrideFolder, OverrideFileName(kind) + Path.GetExtension(sourcePath).ToLowerInvariant()));
+        string incoming = Path.Combine(OverrideFolder, "incoming.tmp");
+        Filesystem.CopyWritableFile(sourcePath, incoming);
+        ClearOverrideImage(kind);
+        File.Move(incoming, Path.Combine(OverrideFolder, OverrideFileName(kind) + Path.GetExtension(sourcePath).ToLowerInvariant()), true);
     }
 
     internal static void ClearOverrideImage(CursorOverrideKind kind)
@@ -265,9 +267,8 @@ internal static class CursorManager
             IReadOnlyList<(BitmapSource Frame, int DelayMilliseconds)> frames = AnimatedIcon.Load(path, size);
             if (frames.Count > 0)
             {
-                (double X, double Y)? hotspot = AnimatedIcon.ReadHotspot(path);
-                double fallback = App.Settings.Prop.RobloxCursorOverrideCentered ? 0.5 : 0;
-                return (frames, hotspot?.X ?? fallback, hotspot?.Y ?? fallback, size);
+                (double X, double Y) hotspot = App.Settings.Prop.RobloxCursorOverrideCentered ? (0.5, 0.5) : AnimatedIcon.ReadHotspot(path) ?? (0, 0);
+                return (frames, hotspot.X, hotspot.Y, size);
             }
         }
         if (kind != CursorOverrideKind.Normal)

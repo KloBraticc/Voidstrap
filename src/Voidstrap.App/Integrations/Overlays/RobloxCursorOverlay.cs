@@ -14,6 +14,7 @@ internal static partial class RobloxCursorOverlay
     private const uint WsExNoActivate = 0x8000000;
     private const int CursorShowing = 0x1;
     private const uint SwpNoSize = 0x1;
+    private const uint SwpNoMove = 0x2;
     private const uint SwpNoZOrder = 0x4;
     private const uint SwpNoRedraw = 0x8;
     private const uint SwpNoActivate = 0x10;
@@ -28,10 +29,12 @@ internal static partial class RobloxCursorOverlay
     private const int VkRightButton = 0x02;
     private const int SmSwapButton = 23;
     private const int MinimumFrameDelay = 20;
-    private const int IdleWaitMilliseconds = 100;
+    private const int IdleWaitMilliseconds = 50;
+    private const int HiddenGraceMilliseconds = 50;
     private const int MinimumFrameWaitMilliseconds = 4;
     private const int HoverMarker = 1;
-    private const int MaximumCachedCursors = 32;
+    private const uint GwHwndPrevious = 3;
+    private const uint GaRoot = 2;
     private static readonly IntPtr HwndTopmost = new(-1);
     private static readonly IntPtr DpiAwarenessPerMonitorV2 = new(-4);
     private static readonly object Gate = new();
@@ -40,52 +43,35 @@ internal static partial class RobloxCursorOverlay
     private static bool _classRegistered;
     private static OverlayThread? _active;
     private static string? _activeSignature;
+    private static volatile bool _robloxCursorHidden;
 
     internal static void Reconcile()
     {
         const string LOG_IDENT = "RobloxCursorOverlay::Reconcile";
-        bool wanted = CursorManager.OverrideActive && OverlayHub.RobloxProcessRunning && !OverlayHub.ShuttingDown;
-        string? signature = wanted ? BuildSignature() : null;
-        lock (Gate)
-        {
-            if (_active != null && (!wanted || signature != _activeSignature))
-            {
-                _active.Stop();
-                _active = null;
-                _activeSignature = null;
-                App.Logger.WriteLine(LOG_IDENT, "Stopped the Roblox cursor override overlay");
-            }
-            if (!wanted || _active != null)
-                return;
-        }
+        bool running = OverlayHub.RobloxProcessRunning && !OverlayHub.ShuttingDown;
+        bool enabled = CursorManager.OverrideActive;
         try
         {
-            CursorFrames?[] sets = Kinds.Select(PrepareFrames).ToArray();
-            if (sets[0] == null)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "No cursor image could be loaded, the overlay stays off");
-                return;
-            }
             lock (Gate)
             {
-                if (_active != null)
+                if (!running)
+                    _robloxCursorHidden = false;
+                if (running && !enabled && _robloxCursorHidden && _active is { Finished: false })
                     return;
-                _active = new OverlayThread(sets);
+                bool wanted = running && enabled;
+                string? signature = wanted ? BuildSignature() : null;
+                if (_active != null && (_active.Finished || signature != _activeSignature))
+                {
+                    _active.Stop();
+                    _active = null;
+                    _activeSignature = null;
+                    App.Logger.WriteLine(LOG_IDENT, "Stopped the Roblox cursor override overlay");
+                }
+                if (!wanted || _active != null)
+                    return;
+                _active = new OverlayThread();
                 _activeSignature = signature;
             }
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                "Started the Roblox cursor override overlay, cursor "
-                    + sets[0]!.Pixels.Length
-                    + " frame(s) at "
-                    + sets[0]!.Width
-                    + "x"
-                    + sets[0]!.Height
-                    + ", hover image "
-                    + (sets[1] != null)
-                    + ", click image "
-                    + (sets[2] != null)
-            );
         }
         catch (Exception ex)
         {
@@ -109,7 +95,7 @@ internal static partial class RobloxCursorOverlay
             signature.Append(path).Append('|').Append(stamp).Append('|');
         }
         AppSettings settings = App.Settings.Prop;
-        return signature.Append(settings.RobloxCursorOverrideSize).Append('|').Append(settings.RobloxCursorOverrideCentered).Append('|').Append(settings.CursorType).ToString();
+        return signature.Append(settings.RobloxCursorOverrideRevision).Append('|').Append(settings.RobloxCursorOverrideSize).Append('|').Append(settings.RobloxCursorOverrideCentered).Append('|').Append(settings.CursorType).ToString();
     }
 
     private static CursorFrames? PrepareFrames(CursorOverrideKind kind)
@@ -177,29 +163,33 @@ internal static partial class RobloxCursorOverlay
 
     private sealed class OverlayThread
     {
-        private readonly CursorFrames?[] _sets;
         private readonly CancellationTokenSource _cancellation = new();
         private readonly IDisposable _trackerLease;
-        private readonly Thread _thread;
-        private readonly Dictionary<IntPtr, int> _markers = new();
+        private readonly HashSet<CursorOverrideKind> _loggedKinds = [];
+        private readonly HashSet<IntPtr> _windowsAlwaysAbove = [];
+        private IntPtr _roblox;
+        private IntPtr _markedCursor;
+        private int _marker;
         private IntPtr _screenDc;
         private bool _presentFailureLogged;
-        private readonly HashSet<CursorOverrideKind> _loggedKinds = [];
+        private int _raiseCount;
+        private volatile bool _finished;
 
-        public OverlayThread(CursorFrames?[] sets)
+        public OverlayThread()
         {
-            _sets = sets;
             _trackerLease = RobloxWindowTracker.Acquire();
-            _thread = new Thread(Run) { IsBackground = true, Name = "Voidstrap cursor overlay", Priority = ThreadPriority.AboveNormal };
-            _thread.Start();
+            new Thread(Run) { IsBackground = true, Name = "Voidstrap cursor overlay", Priority = ThreadPriority.AboveNormal }.Start();
         }
+
+        public bool Finished => _finished;
 
         public void Stop()
         {
-            _cancellation.Cancel();
-            _thread.Join(1000);
-            _trackerLease.Dispose();
-            _cancellation.Dispose();
+            lock (_cancellation)
+            {
+                if (!_finished)
+                    _cancellation.Cancel();
+            }
         }
 
         private void Run()
@@ -212,10 +202,17 @@ internal static partial class RobloxCursorOverlay
             List<IntPtr> created = [];
             try
             {
+                CursorFrames?[] sources = Kinds.Select(PrepareFrames).ToArray();
+                if (sources[0] is not CursorFrames normal)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "No cursor image could be loaded, the overlay stays off");
+                    return;
+                }
+                if (token.IsCancellationRequested)
+                    return;
                 SetThreadDpiAwarenessContext(DpiAwarenessPerMonitorV2);
                 IntPtr instance = GetModuleHandleW(IntPtr.Zero);
                 EnsureWindowClass(instance);
-                CursorFrames normal = _sets[0]!;
                 window = CreateWindowExW(
                     WsExLayered | WsExTransparent | WsExTopmost | WsExToolWindow | WsExNoActivate,
                     ClassName,
@@ -237,10 +234,10 @@ internal static partial class RobloxCursorOverlay
                 }
                 _screenDc = GetDC(IntPtr.Zero);
                 memoryDc = CreateCompatibleDC(_screenDc);
-                FrameSet?[] sets = new FrameSet?[_sets.Length];
-                for (int index = 0; index < _sets.Length; index++)
+                FrameSet?[] sets = new FrameSet?[sources.Length];
+                for (int index = 0; index < sources.Length; index++)
                 {
-                    if (_sets[index] is not CursorFrames frames)
+                    if (sources[index] is not CursorFrames frames)
                         continue;
                     IntPtr[] bitmaps = new IntPtr[frames.Pixels.Length];
                     for (int frame = 0; frame < bitmaps.Length; frame++)
@@ -251,7 +248,15 @@ internal static partial class RobloxCursorOverlay
                     sets[index] = new FrameSet { Frames = frames, Bitmaps = bitmaps };
                 }
                 originalBitmap = SelectObject(memoryDc, sets[0]!.Bitmaps[0]);
+                App.Logger.WriteLine(
+                    LOG_IDENT,
+                    $"Started the Roblox cursor override overlay, cursor {normal.Pixels.Length} frame(s) at {normal.Width}x{normal.Height}, hover image {sources[1] != null}, click image {sources[2] != null}"
+                );
                 Loop(window, memoryDc, sets, token);
+                App.Logger.WriteLine(
+                    LOG_IDENT,
+                    $"The cursor overlay ended, raised above other windows {_raiseCount} time(s), Roblox cursor hidden {_robloxCursorHidden}"
+                );
             }
             catch (Exception ex)
             {
@@ -271,51 +276,60 @@ internal static partial class RobloxCursorOverlay
                     DeleteObject(bitmap);
                 if (_screenDc != IntPtr.Zero)
                     ReleaseDC(IntPtr.Zero, _screenDc);
+                _trackerLease.Dispose();
+                lock (_cancellation)
+                {
+                    _finished = true;
+                    _cancellation.Dispose();
+                }
             }
         }
 
         private void Loop(IntPtr window, IntPtr memoryDc, FrameSet?[] sets, CancellationToken token)
         {
             bool shown = false;
-            int lastLeft = int.MinValue;
-            int lastTop = int.MinValue;
+            NativePoint last = default;
             FrameSet? current = null;
             int frame = -1;
             long started = Environment.TickCount64;
-            BlendFunction blend = new BlendFunction { SourceConstantAlpha = 255, AlphaFormat = AcSrcAlpha };
+            long lastVisible = started;
             while (!token.IsCancellationRequested)
             {
                 PumpMessages();
-                PointerState state = ReadPointer(out int x, out int y, out IntPtr cursor);
+                PointerState state = ReadPointer(out NativePoint pointer, out int marker);
+                long now = Environment.TickCount64;
                 if (state == PointerState.Visible)
                 {
-                    CursorOverrideKind kind = ResolveKind(cursor, sets);
+                    lastVisible = now;
+                    CursorOverrideKind kind = ResolveKind(marker, sets);
                     if (_loggedKinds.Add(kind))
                         App.Logger.WriteLine("RobloxCursorOverlay::Loop", "Showing the " + kind + " cursor for the first time this session");
                     FrameSet wanted = sets[(int)kind] ?? sets[0]!;
-                    bool resized = !ReferenceEquals(wanted, current);
-                    int wantedFrame = wanted.FrameAt(Environment.TickCount64 - started);
-                    if (resized || wantedFrame != frame)
+                    int wantedFrame = wanted.FrameAt(now - started);
+                    NativePoint position = new NativePoint { X = pointer.X - wanted.Frames.HotspotX, Y = pointer.Y - wanted.Frames.HotspotY };
+                    if (!ReferenceEquals(wanted, current) || wantedFrame != frame)
                     {
-                        current = wanted;
-                        frame = wantedFrame;
-                        Present(window, memoryDc, current, frame, blend);
+                        if (Present(window, memoryDc, wanted, wantedFrame, position))
+                        {
+                            current = wanted;
+                            frame = wantedFrame;
+                            last = position;
+                        }
                     }
-                    int left = x - wanted.Frames.HotspotX;
-                    int top = y - wanted.Frames.HotspotY;
                     if (!shown)
                     {
-                        SetWindowPos(window, HwndTopmost, left, top, 0, 0, SwpNoSize | SwpNoActivate | SwpNoOwnerZOrder | SwpShowWindow);
+                        SetWindowPos(window, HwndTopmost, position.X, position.Y, 0, 0, SwpNoSize | SwpNoActivate | SwpNoOwnerZOrder | SwpShowWindow);
+                        _windowsAlwaysAbove.Clear();
                         shown = true;
                     }
-                    else if (left != lastLeft || top != lastTop || resized)
+                    else if (position.X != last.X || position.Y != last.Y)
                     {
-                        SetWindowPos(window, IntPtr.Zero, left, top, 0, 0, SwpNoSize | SwpNoZOrder | SwpNoActivate | SwpNoOwnerZOrder | SwpNoSendChanging | SwpNoRedraw);
+                        SetWindowPos(window, IntPtr.Zero, position.X, position.Y, 0, 0, SwpNoSize | SwpNoZOrder | SwpNoActivate | SwpNoOwnerZOrder | SwpNoSendChanging | SwpNoRedraw);
                     }
-                    lastLeft = left;
-                    lastTop = top;
+                    last = position;
+                    KeepOnTop(window, position, wanted.Frames);
                 }
-                else if (shown)
+                else if (shown && (state != PointerState.Hidden || now - lastVisible >= HiddenGraceMilliseconds))
                 {
                     ShowWindow(window, SwHide);
                     shown = false;
@@ -327,25 +341,95 @@ internal static partial class RobloxCursorOverlay
             }
         }
 
-        private void Present(IntPtr window, IntPtr memoryDc, FrameSet set, int frame, BlendFunction blend)
+        private PointerState ReadPointer(out NativePoint pointer, out int marker)
+        {
+            pointer = default;
+            marker = 0;
+            IntPtr tracked = RobloxWindowTracker.Current.Hwnd;
+            if (tracked != IntPtr.Zero)
+                _roblox = tracked;
+            NativePoint origin = default;
+            if (_roblox == IntPtr.Zero || !GetClientRect(_roblox, out NativeRect client) || !ClientToScreen(_roblox, ref origin))
+                return PointerState.RobloxInactive;
+            CursorInfo info = new CursorInfo { Size = Marshal.SizeOf<CursorInfo>() };
+            if (!GetCursorInfo(ref info))
+                return PointerState.Hidden;
+            bool foreground = GetForegroundWindow() == _roblox;
+            pointer = info.Position;
+            bool inside = pointer.X >= origin.X && pointer.Y >= origin.Y && pointer.X < origin.X + client.Right && pointer.Y < origin.Y + client.Bottom;
+            if (!inside)
+                return foreground ? PointerState.Elsewhere : PointerState.RobloxInactive;
+            if ((info.Flags & CursorShowing) == 0)
+                return PointerState.Hidden;
+            marker = ReadMarker(info.Cursor);
+            if (marker != 0)
+            {
+                _robloxCursorHidden = true;
+                return PointerState.Visible;
+            }
+            if (!foreground)
+                return PointerState.RobloxInactive;
+            return GetAncestor(WindowFromPoint(pointer), GaRoot) == _roblox ? PointerState.Visible : PointerState.Elsewhere;
+        }
+
+        private void KeepOnTop(IntPtr window, NativePoint position, CursorFrames frames)
+        {
+            NativeRect bounds = new NativeRect { Left = position.X, Top = position.Y, Right = position.X + frames.Width, Bottom = position.Y + frames.Height };
+            IntPtr cover = FindCover(window, bounds);
+            if (cover == IntPtr.Zero)
+                return;
+            SetWindowPos(window, HwndTopmost, 0, 0, 0, 0, SwpNoSize | SwpNoMove | SwpNoActivate | SwpNoOwnerZOrder | SwpNoSendChanging);
+            if (_raiseCount++ == 0)
+                App.Logger.WriteLine("RobloxCursorOverlay::KeepOnTop", "Another window covered the cursor, raised it back above " + DescribeWindow(cover));
+            while ((cover = FindCover(window, bounds)) != IntPtr.Zero)
+                _windowsAlwaysAbove.Add(cover);
+        }
+
+        private IntPtr FindCover(IntPtr window, NativeRect bounds)
+        {
+            for (IntPtr above = GetWindow(window, GwHwndPrevious); above != IntPtr.Zero; above = GetWindow(above, GwHwndPrevious))
+            {
+                if (
+                    !_windowsAlwaysAbove.Contains(above)
+                    && IsWindowVisible(above)
+                    && GetWindowRect(above, out NativeRect rect)
+                    && rect.Left < bounds.Right
+                    && rect.Right > bounds.Left
+                    && rect.Top < bounds.Bottom
+                    && rect.Bottom > bounds.Top
+                )
+                    return above;
+            }
+            return IntPtr.Zero;
+        }
+
+        private static string DescribeWindow(IntPtr window)
+        {
+            char[] name = new char[128];
+            return new string(name, 0, Math.Clamp(GetClassNameW(window, name, name.Length), 0, name.Length));
+        }
+
+        private bool Present(IntPtr window, IntPtr memoryDc, FrameSet set, int frame, NativePoint position)
         {
             SelectObject(memoryDc, set.Bitmaps[frame]);
             NativePoint origin = default;
             NativeSize size = new NativeSize { Width = set.Frames.Width, Height = set.Frames.Height };
-            if (!UpdateLayeredWindowSized(window, _screenDc, IntPtr.Zero, ref size, memoryDc, ref origin, 0, ref blend, UlwAlpha) && !_presentFailureLogged)
+            BlendFunction blend = new BlendFunction { SourceConstantAlpha = 255, AlphaFormat = AcSrcAlpha };
+            if (UpdateLayeredWindow(window, _screenDc, ref position, ref size, memoryDc, ref origin, 0, ref blend, UlwAlpha))
+                return true;
+            if (!_presentFailureLogged)
             {
                 _presentFailureLogged = true;
                 App.Logger.WriteLine("RobloxCursorOverlay::Present", "Could not draw the cursor frame, error " + Marshal.GetLastPInvokeError());
             }
+            return false;
         }
 
-        private CursorOverrideKind ResolveKind(IntPtr cursor, FrameSet?[] sets)
+        private static CursorOverrideKind ResolveKind(int marker, FrameSet?[] sets)
         {
             if (sets[2] != null && IsPrimaryButtonDown())
                 return CursorOverrideKind.Click;
-            if (sets[1] == null)
-                return CursorOverrideKind.Normal;
-            return ReadMarker(cursor) == HoverMarker ? CursorOverrideKind.Hover : CursorOverrideKind.Normal;
+            return sets[1] != null && marker == HoverMarker ? CursorOverrideKind.Hover : CursorOverrideKind.Normal;
         }
 
         private static bool IsPrimaryButtonDown()
@@ -356,15 +440,12 @@ internal static partial class RobloxCursorOverlay
 
         private int ReadMarker(IntPtr cursor)
         {
-            if (cursor == IntPtr.Zero)
-                return 0;
-            if (_markers.TryGetValue(cursor, out int cached))
-                return cached;
-            int marker = ClassifyCursor(cursor);
-            if (_markers.Count >= MaximumCachedCursors)
-                _markers.Clear();
-            _markers[cursor] = marker;
-            return marker;
+            if (cursor != _markedCursor)
+            {
+                _markedCursor = cursor;
+                _marker = cursor == IntPtr.Zero ? 0 : ClassifyCursor(cursor);
+            }
+            return _marker;
         }
 
         private int ClassifyCursor(IntPtr cursor)
@@ -449,30 +530,9 @@ internal static partial class RobloxCursorOverlay
     private enum PointerState
     {
         RobloxInactive,
+        Elsewhere,
         Hidden,
         Visible,
-    }
-
-    private static PointerState ReadPointer(out int x, out int y, out IntPtr cursor)
-    {
-        x = y = 0;
-        cursor = IntPtr.Zero;
-        RobloxWindowRect rect = RobloxWindowTracker.Current;
-        if (!rect.Valid || rect.Hwnd == IntPtr.Zero || GetForegroundWindow() != rect.Hwnd)
-            return PointerState.RobloxInactive;
-        CursorInfo info = new CursorInfo { Size = Marshal.SizeOf<CursorInfo>() };
-        if (!GetCursorInfo(ref info) || (info.Flags & CursorShowing) == 0)
-            return PointerState.Hidden;
-        if (!GetClientRect(rect.Hwnd, out NativeRect client))
-            return PointerState.Hidden;
-        NativePoint origin = default;
-        if (!ClientToScreen(rect.Hwnd, ref origin))
-            return PointerState.Hidden;
-        x = info.X;
-        y = info.Y;
-        cursor = info.Cursor;
-        bool inside = x >= origin.X && y >= origin.Y && x < origin.X + client.Right && y < origin.Y + client.Bottom;
-        return inside ? PointerState.Visible : PointerState.Hidden;
     }
 
     private static void PumpMessages()
@@ -562,8 +622,7 @@ internal static partial class RobloxCursorOverlay
         public int Size;
         public int Flags;
         public IntPtr Cursor;
-        public int X;
-        public int Y;
+        public NativePoint Position;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -626,6 +685,26 @@ internal static partial class RobloxCursorOverlay
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool ClientToScreen(IntPtr hwnd, ref NativePoint point);
 
+    [LibraryImport("user32.dll", EntryPoint = "WindowFromPoint")]
+    private static partial IntPtr WindowFromPoint(NativePoint point);
+
+    [LibraryImport("user32.dll", EntryPoint = "GetAncestor")]
+    private static partial IntPtr GetAncestor(IntPtr hwnd, uint flags);
+
+    [LibraryImport("user32.dll", EntryPoint = "GetWindow")]
+    private static partial IntPtr GetWindow(IntPtr hwnd, uint command);
+
+    [LibraryImport("user32.dll", EntryPoint = "IsWindowVisible")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool IsWindowVisible(IntPtr hwnd);
+
+    [LibraryImport("user32.dll", EntryPoint = "GetWindowRect")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetWindowRect(IntPtr hwnd, out NativeRect rect);
+
+    [LibraryImport("user32.dll", EntryPoint = "GetClassNameW", StringMarshalling = StringMarshalling.Utf16)]
+    private static partial int GetClassNameW(IntPtr hwnd, [Out] char[] name, int capacity);
+
     [LibraryImport("user32.dll", EntryPoint = "SetWindowPos")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool SetWindowPos(IntPtr hwnd, IntPtr insertAfter, int x, int y, int width, int height, uint flags);
@@ -670,10 +749,10 @@ internal static partial class RobloxCursorOverlay
 
     [LibraryImport("user32.dll", EntryPoint = "UpdateLayeredWindow", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool UpdateLayeredWindowSized(
+    private static partial bool UpdateLayeredWindow(
         IntPtr hwnd,
         IntPtr destination,
-        IntPtr position,
+        ref NativePoint position,
         ref NativeSize size,
         IntPtr source,
         ref NativePoint sourcePoint,
