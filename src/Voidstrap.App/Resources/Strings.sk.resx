@@ -9819,16 +9819,16 @@ Príklad:
     <value>Zakázať skladateľ počas hrania</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Spúšťa shadery na následné spracovanie RiShade Vulkan, efekty hĺbky a predvoľby oblohy/počasia v Mocktaile bez zásahu do shaderov Robloxu.</value>
+    <value>Spúšťa shadery na následné spracovanie RiShade Vulkan, efekty hĺbky a predvoľby oblohy/počasia v Sober / Mocktaile bez zásahu do shaderov Robloxu.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadery RiShade (Mocktail)</value>
+    <value>Shadery RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Následné spracovanie Vulkan, efekty hĺbky a predvoľby oblohy/počasia pre Mocktail.</value>
+    <value>Následné spracovanie Vulkan, efekty hĺbky a predvoľby oblohy/počasia pre Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Rozšírenie RiShade nepodporuje Sober. Ak chcete používať shadery RiShade, prepnite behové prostredie hráča na Mocktail.</value>
+    <value>Ak chcete používať shadery RiShade, prepnite behové prostredie hráča na Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Obloha a počasie</value>
@@ -9909,7 +9909,7 @@ Príklad:
     <value>Polárna žiara</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade používa svoj Vulkan shaderový reťazec v Mocktaile bez zásahu do shaderov Robloxu. Sober nie je podporovaný.
+    <value>RiShade používa svoj Vulkan shaderový reťazec v Sober / Mocktaile bez zásahu do shaderov Robloxu.
 
 Zapnúť RiShade?</value>
   </data>
@@ -10226,7 +10226,7 @@ Zapnúť RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Spúšťa skutočné shadery ReShade v Soberi a Mocktaile cez Vulkan s hĺbkou z vykresľovacích prechodov Robloxu.</value>
+    <value>Spúšťa skutočné shadery ReShade v Soberi, Rosemary a Mocktaile cez Vulkan s hĺbkou z vykresľovacích prechodov Robloxu.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade sa napojí na vykresľovacie prechody Vulkan v Robloxe a berie hĺbkový buffer spolu s obrázkami swapchainu, takže hĺbkové efekty fungujú bez zásahu do shaderov Robloxu.</value>
@@ -10244,7 +10244,7 @@ Zapnúť RiShade?</value>
     <value>Efekty</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Zaškrtnuté efekty bežia v poradí výberu pri ďalšom spustení Soberu alebo Mocktailu.</value>
+    <value>Zaškrtnuté efekty bežia v poradí výberu pri ďalšom spustení Soberu, Rosemary alebo Mocktailu.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Otvoriť priečinok shaderov</value>
@@ -10265,7 +10265,7 @@ Zapnúť RiShade?</value>
     <value>ReShade beží v Soberi a Mocktaile. Prepnite behové prostredie hráča na jedno z nich.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade je zapnutý a RiShade s ReShade nemôžu v Mocktaile bežať spolu, preto sa ReShade vynecháva. Vypnite RiShade alebo použite Sober.</value>
+    <value>RiShade je zapnutý a RiShade s ReShade nemôžu v Sober / Mocktaile bežať spolu, preto sa ReShade vynecháva. Vypnite RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inšpirácia a kredity</value>
@@ -11379,6 +11379,42 @@ Zapnúť RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hlasitosť {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nie je nainštalovaný. Tentoraz môže Roblox otvoriť {1} a {0} zostane predvolený.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Použiť {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail sa nestihol spustiť včas.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Posledný dokončený krok: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vrstva Vulkan {0} nie je nainštalovaná.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox sa spustí bez týchto efektov.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kópia pôvodného súboru zostáva zachovaná.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nie je súčasťou nainštalovaného Robloxu</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nenačítava súbory {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} je nainštalovaný pre tohto používateľa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} je nainštalovaný pre celý systém</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Je nainštalovaná ďalšia kópia Sober, ktorá sa nepoužíva.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

@@ -23,6 +23,8 @@ struct ShaderPackEntry {
 
 std::uint64_t HashShaderCode(const void* code, std::size_t size);
 
+std::uint64_t HashShaderMeaning(const void* code, std::size_t size);
+
 bool ReadShaderPack(std::string_view bytes, std::vector<ShaderPackEntry>* entries);
 
 bool ReadWholeFile(const std::wstring& path, std::size_t limit, std::string* bytes);

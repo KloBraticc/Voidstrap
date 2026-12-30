@@ -1483,7 +1483,7 @@ public partial class Bootstrapper
                     App.Logger.WriteLine(
                         LOG_IDENT,
                         configuration.SkippedAssets.Count
-                            + " mod files have no matching asset in the installed Sober Roblox package and were not applied: "
+                            + " mod files were not applied: "
                             + string.Join(", ", configuration.SkippedAssets.Take(20))
                     );
                 }

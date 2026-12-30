@@ -9819,16 +9819,16 @@ Piemērs:
     <value>Atspējot kompozīciju atskaņošanas laikā</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Palaiž RiShade Vulkan pēcapstrādes ēnotājus, dziļuma efektus un debesu/laikapstākļu sākotnējos iestatījumus Mocktail, nemainot Roblox ēnotājus.</value>
+    <value>Palaiž RiShade Vulkan pēcapstrādes ēnotājus, dziļuma efektus un debesu/laikapstākļu sākotnējos iestatījumus Sober / Mocktail, nemainot Roblox ēnotājus.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ēnotāji (Mocktail)</value>
+    <value>RiShade ēnotāji</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan pēcapstrāde, dziļuma efekti un debesu/laikapstākļu sākotnējie iestatījumi Mocktail.</value>
+    <value>Vulkan pēcapstrāde, dziļuma efekti un debesu/laikapstākļu sākotnējie iestatījumi Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade paplašinājums neatbalsta Sober. Lai izmantotu RiShade ēnotājus, pārslēdziet spēlētāja izpildlaiku uz Mocktail.</value>
+    <value>Lai izmantotu RiShade ēnotājus, pārslēdziet spēlētāja izpildlaiku uz Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Debesis un laikapstākļi</value>
@@ -9909,7 +9909,7 @@ Piemērs:
     <value>Ziemeļblāzma</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade izmanto savu Vulkan ēnotāju konveijeru Mocktail, nemainot Roblox ēnotājus. Sober netiek atbalstīts.
+    <value>RiShade izmanto savu Vulkan ēnotāju konveijeru Sober / Mocktail, nemainot Roblox ēnotājus.
 
 Iespējot RiShade?</value>
   </data>
@@ -10226,7 +10226,7 @@ Iespējot RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Palaiž īstus ReShade ēnotājus Sober un Mocktail ar Vulkan, dziļumu ņemot no Roblox renderēšanas posmiem.</value>
+    <value>Palaiž īstus ReShade ēnotājus Sober, Rosemary un Mocktail ar Vulkan, dziļumu ņemot no Roblox renderēšanas posmiem.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade pieslēdzas Roblox Vulkan renderēšanas posmiem un paņem dziļuma buferi kopā ar swapchain attēliem, tāpēc dziļuma efekti darbojas, nemainot Roblox ēnotājus.</value>
@@ -10244,7 +10244,7 @@ Iespējot RiShade?</value>
     <value>Efekti</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Atzīmētie efekti darbojas izvēles secībā nākamajā Sober vai Mocktail palaišanā.</value>
+    <value>Atzīmētie efekti darbojas izvēles secībā nākamajā Sober, Rosemary vai Mocktail palaišanā.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Atvērt ēnotāju mapi</value>
@@ -10265,7 +10265,7 @@ Iespējot RiShade?</value>
     <value>ReShade darbojas Sober un Mocktail. Pārslēdziet spēlētāja izpildlaiku uz vienu no tiem.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade vai izmantojiet Sober.</value>
+    <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Sober / Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Iedvesma un kredīti</value>
@@ -11379,6 +11379,42 @@ Iespējot RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Skaļums {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nav instalēts. Šoreiz Roblox var atvērt {1}, un {0} paliek noklusējums.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Izmantot {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nepaspēja laikus startēt.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Pēdējais pabeigtais solis: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan slānis {0} nav instalēts.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox startēs bez šiem efektiem.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Sākotnējā faila kopija tiek saglabāta.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nav daļa no instalētā Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox neielādē {0} failus</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ir instalēts šim lietotājam</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ir instalēts visai sistēmai</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Ir instalēta vēl viena Sober kopija, kas netiek izmantota.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

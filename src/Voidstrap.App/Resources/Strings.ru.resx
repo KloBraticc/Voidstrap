@@ -10125,16 +10125,16 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Отключить композитор во время игры</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Запускает шейдеры постобработки RiShade Vulkan, эффекты глубины и пресеты неба/погоды в Mocktail, не затрагивая шейдеры Roblox.</value>
+    <value>Запускает шейдеры постобработки RiShade Vulkan, эффекты глубины и пресеты неба/погоды в Sober / Mocktail, не затрагивая шейдеры Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шейдеры RiShade (Mocktail)</value>
+    <value>Шейдеры RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Постобработка Vulkan, эффекты глубины и пресеты неба/погоды для Mocktail.</value>
+    <value>Постобработка Vulkan, эффекты глубины и пресеты неба/погоды для Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Расширение RiShade не поддерживает Sober. Переключите среду выполнения игрока на Mocktail, чтобы использовать шейдеры RiShade.</value>
+    <value>Переключите среду выполнения игрока на Sober / Mocktail, чтобы использовать шейдеры RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Небо и погода</value>
@@ -10215,7 +10215,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Северное сияние</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade использует свой конвейер шейдеров Vulkan в Mocktail, не затрагивая шейдеры Roblox. Sober не поддерживается.
+    <value>RiShade использует свой конвейер шейдеров Vulkan в Sober / Mocktail, не затрагивая шейдеры Roblox.
 
 Включить RiShade?</value>
   </data>
@@ -10532,7 +10532,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>{0} ч</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Запускает настоящие шейдеры ReShade в Sober и Mocktail через Vulkan, беря глубину из проходов рендеринга Roblox.</value>
+    <value>Запускает настоящие шейдеры ReShade в Sober, Rosemary и Mocktail через Vulkan, беря глубину из проходов рендеринга Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade подключается к проходам рендеринга Vulkan в Roblox и берёт буфер глубины вместе с изображениями swapchain, поэтому эффекты глубины работают без изменения шейдеров Roblox.</value>
@@ -10550,7 +10550,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Эффекты</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Отмеченные эффекты работают в порядке выбора при следующем запуске Sober или Mocktail.</value>
+    <value>Отмеченные эффекты работают в порядке выбора при следующем запуске Sober, Rosemary или Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Открыть папку шейдеров</value>
@@ -10571,7 +10571,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>ReShade работает в Sober и Mocktail. Переключите среду выполнения игрока на одну из них.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade включён, а RiShade и ReShade не могут работать вместе в Mocktail, поэтому ReShade пропущен. Выключите RiShade или используйте Sober.</value>
+    <value>RiShade включён, а RiShade и ReShade не могут работать вместе в Sober / Mocktail, поэтому ReShade пропущен. Выключите RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Вдохновение и кредиты</value>
@@ -11685,6 +11685,42 @@ Voidstrap блокирует программы, другие папки и Ва
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Громкость {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не установлен. В этот раз Roblox может открыть {1}, а {0} останется по умолчанию.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Использовать {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не успел запуститься вовремя.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Последний завершённый шаг: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Слой Vulkan {0} не установлен.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox запустится без этих эффектов.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Копия исходного файла сохраняется.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не входит в установленный Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не загружает файлы {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} установлен для этого пользователя</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} установлен для всей системы</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Установлена ещё одна копия Sober, она не используется.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

@@ -23,6 +23,8 @@ internal static class GitHubCache
     private const long FailureCooldownMs = 5L * 60L * 1000L;
     private static readonly ConcurrentDictionary<string, long> FailedUntil = new(StringComparer.Ordinal);
 
+    public static void ForgetFailures() => FailedUntil.Clear();
+
     public static async Task<string?> GetStringAsync(
         string url,
         TimeSpan maxAge,

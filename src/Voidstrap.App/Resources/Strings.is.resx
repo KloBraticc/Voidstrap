@@ -9819,16 +9819,16 @@ Dæmi:
     <value>Slökktu á tónskáldi meðan þú spilar</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Mocktail án þess að snerta skyggja Roblox.</value>
+    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Sober / Mocktail án þess að snerta skyggja Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-skyggjar (Mocktail)</value>
+    <value>RiShade-skyggjar</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Mocktail.</value>
+    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade-viðbótin styður ekki Sober. Skiptu keyrsluumhverfi spilarans yfir í Mocktail til að nota RiShade-skyggja.</value>
+    <value>Skiptu keyrsluumhverfi spilarans yfir í Sober / Mocktail til að nota RiShade-skyggja.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himinn og veður</value>
@@ -9909,7 +9909,7 @@ Dæmi:
     <value>Norðurljós</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Mocktail án þess að snerta skyggja Roblox. Sober er ekki stutt.
+    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Sober / Mocktail án þess að snerta skyggja Roblox.
 
 Virkja RiShade?</value>
   </data>
@@ -10226,7 +10226,7 @@ Virkja RiShade?</value>
     <value>{0} klst</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir alvöru ReShade-skyggja í Sober og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
+    <value>Keyrir alvöru ReShade-skyggja í Sober, Rosemary og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade tengist Vulkan-birtingarumferðum Roblox og tekur dýptarbiðminnið ásamt swapchain-myndunum, svo dýptaráhrif virka án þess að snerta skyggja Roblox.</value>
@@ -10244,7 +10244,7 @@ Virkja RiShade?</value>
     <value>Áhrif</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valin áhrif keyra í valröð næst þegar Sober eða Mocktail ræsist.</value>
+    <value>Valin áhrif keyra í valröð næst þegar Sober, Rosemary eða Mocktail ræsist.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Opna skyggjamöppu</value>
@@ -10265,7 +10265,7 @@ Virkja RiShade?</value>
     <value>ReShade keyrir í Sober og Mocktail. Skiptu keyrsluumhverfi spilarans yfir í annað þeirra.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Mocktail, svo ReShade er sleppt. Slökktu á RiShade eða notaðu Sober.</value>
+    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Sober / Mocktail, svo ReShade er sleppt. Slökktu á RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Innblástur og inneign</value>
@@ -11379,6 +11379,42 @@ Virkja RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hljóðstyrkur {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} er ekki uppsett. {1} getur opnað Roblox í þetta sinn og {0} er áfram sjálfgefið.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Nota {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail náði ekki að ræsast í tæka tíð.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Síðasta skref sem lauk: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-lagið {0} er ekki uppsett.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ræsist án þessara áhrifa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Afrit af upprunalegu skránni er geymt.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ekki hluti af uppsettu Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox hleður ekki {0} skrám</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} er uppsett fyrir þennan notanda</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} er uppsett fyrir allt kerfið</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Annað eintak af Sober er uppsett og er ekki notað.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

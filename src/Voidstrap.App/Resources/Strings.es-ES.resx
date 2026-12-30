@@ -10124,16 +10124,16 @@ Ejemplo:
     <value>Deshabilitar el compositor mientras juegas</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ejecuta sombreadores de posprocesado Vulkan de RiShade, efectos de profundidad y ajustes preestablecidos de cielo/clima en Mocktail sin tocar los sombreadores de Roblox.</value>
+    <value>Ejecuta sombreadores de posprocesado Vulkan de RiShade, efectos de profundidad y ajustes preestablecidos de cielo/clima en Sober / Mocktail sin tocar los sombreadores de Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Sombreadores RiShade (Mocktail)</value>
+    <value>Sombreadores RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Posprocesado Vulkan, efectos de profundidad y ajustes preestablecidos de cielo/clima para Mocktail.</value>
+    <value>Posprocesado Vulkan, efectos de profundidad y ajustes preestablecidos de cielo/clima para Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>La extensión RiShade no es compatible con Sober. Cambia el entorno de ejecución del jugador a Mocktail para usar los sombreadores de RiShade.</value>
+    <value>Cambia el entorno de ejecución del jugador a Sober / Mocktail para usar los sombreadores de RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cielo y clima</value>
@@ -10214,7 +10214,7 @@ Ejemplo:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade usa su canal de sombreadores Vulkan en Mocktail sin tocar los sombreadores de Roblox. Sober no es compatible.
+    <value>RiShade usa su canal de sombreadores Vulkan en Sober / Mocktail sin tocar los sombreadores de Roblox.
 
 ¿Activar RiShade?</value>
   </data>
@@ -10531,7 +10531,7 @@ Ejemplo:
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ejecuta sombreadores reales de ReShade en Sober y Mocktail mediante Vulkan, con la profundidad de los pases de renderizado de Roblox.</value>
+    <value>Ejecuta sombreadores reales de ReShade en Sober, Rosemary y Mocktail mediante Vulkan, con la profundidad de los pases de renderizado de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se engancha a los pases de renderizado Vulkan de Roblox y toma el búfer de profundidad junto a las imágenes de la swapchain, así los efectos de profundidad funcionan sin tocar los sombreadores de Roblox.</value>
@@ -10549,7 +10549,7 @@ Ejemplo:
     <value>Efectos</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Los efectos marcados se ejecutan en el orden elegido la próxima vez que se inicie Sober o Mocktail.</value>
+    <value>Los efectos marcados se ejecutan en el orden elegido la próxima vez que se inicie Sober, Rosemary o Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Abrir carpeta de sombreadores</value>
@@ -10570,7 +10570,7 @@ Ejemplo:
     <value>ReShade funciona en Sober y Mocktail. Cambia el entorno de ejecución del jugador a uno de ellos.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade está activado, y RiShade y ReShade no pueden funcionar juntos en Mocktail, así que se omite ReShade. Desactiva RiShade o usa Sober.</value>
+    <value>RiShade está activado, y RiShade y ReShade no pueden funcionar juntos en Sober / Mocktail, así que se omite ReShade. Desactiva RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiración y créditos</value>
@@ -11684,6 +11684,42 @@ Ejemplo:
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volumen {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} no está instalado. {1} puede abrir Roblox esta vez, y {0} sigue siendo el predeterminado.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Usar {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail no terminó de iniciarse a tiempo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Último paso completado: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>La capa de Vulkan {0} no está instalada.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox se iniciará sin esos efectos.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Se conserva una copia del archivo original.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>no forma parte del Roblox instalado</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox no carga archivos {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} está instalado para este usuario</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} está instalado para todo el sistema</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Hay otra copia de Sober instalada que no se usa.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

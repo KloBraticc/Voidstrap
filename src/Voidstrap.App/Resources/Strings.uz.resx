@@ -9820,16 +9820,16 @@ Misol:
     <value>O'ynaganingizda kompozitorni o'chiring</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox sheyderlariga tegmasdan Mocktail'da RiShade Vulkan keyingi ishlov sheyderlari, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalarini ishga tushiradi.</value>
+    <value>Roblox sheyderlariga tegmasdan Sober / Mocktail'da RiShade Vulkan keyingi ishlov sheyderlari, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalarini ishga tushiradi.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade sheyderlari (Mocktail)</value>
+    <value>RiShade sheyderlari</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail uchun Vulkan keyingi ishlovi, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalari.</value>
+    <value>Sober / Mocktail uchun Vulkan keyingi ishlovi, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalari.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade kengaytmasi Sober'ni qo'llab-quvvatlamaydi. RiShade sheyderlaridan foydalanish uchun o'yinchi ish muhitini Mocktail'ga almashtiring.</value>
+    <value>RiShade sheyderlaridan foydalanish uchun o'yinchi ish muhitini Sober / Mocktail'ga almashtiring.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Osmon va ob-havo</value>
@@ -9910,7 +9910,7 @@ Misol:
     <value>Qutb yog'dusi</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox sheyderlariga tegmasdan Mocktail'da o'zining Vulkan sheyder konveyeridan foydalanadi. Sober qo'llab-quvvatlanmaydi.
+    <value>RiShade Roblox sheyderlariga tegmasdan Sober / Mocktail'da o'zining Vulkan sheyder konveyeridan foydalanadi.
 
 RiShade yoqilsinmi?</value>
   </data>
@@ -10227,7 +10227,7 @@ RiShade yoqilsinmi?</value>
     <value>{0} s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober va Mocktail'da Vulkan orqali haqiqiy ReShade sheyderlarini ishga tushiradi, chuqurlikni Roblox render bosqichlaridan oladi.</value>
+    <value>Sober, Rosemary va Mocktail'da Vulkan orqali haqiqiy ReShade sheyderlarini ishga tushiradi, chuqurlikni Roblox render bosqichlaridan oladi.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox'ning Vulkan render bosqichlariga ulanib, chuqurlik buferini swapchain tasvirlari bilan birga oladi, shuning uchun chuqurlik effektlari Roblox sheyderlariga tegmasdan ishlaydi.</value>
@@ -10245,7 +10245,7 @@ RiShade yoqilsinmi?</value>
     <value>Effektlar</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Belgilangan effektlar Sober yoki Mocktail keyingi safar ishga tushganda tanlangan tartibda ishlaydi.</value>
+    <value>Belgilangan effektlar Sober, Rosemary yoki Mocktail keyingi safar ishga tushganda tanlangan tartibda ishlaydi.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Sheyder papkasini ochish</value>
@@ -10266,7 +10266,7 @@ RiShade yoqilsinmi?</value>
     <value>ReShade Sober va Mocktail'da ishlaydi. O'yinchi ish muhitini ulardan biriga almashtiring.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade yoqilgan, RiShade va ReShade esa Mocktail'da birga ishlay olmaydi, shuning uchun ReShade o'tkazib yuboriladi. RiShade'ni o'chiring yoki Sober'dan foydalaning.</value>
+    <value>RiShade yoqilgan, RiShade va ReShade esa Sober / Mocktail'da birga ishlay olmaydi, shuning uchun ReShade o'tkazib yuboriladi. RiShade'ni o'chiring.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ilhom va kreditlar</value>
@@ -11380,6 +11380,42 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ovoz balandligi {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} oʻrnatilmagan. Bu safar Roblox-ni {1} ochishi mumkin, {0} esa standart boʻlib qoladi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} dan foydalanish</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail oʻz vaqtida ishga tushmadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Oxirgi tugallangan qadam: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan qatlami oʻrnatilmagan.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox bu effektlarsiz ishga tushadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Asl faylning nusxasi saqlanadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>oʻrnatilgan Roblox tarkibiga kirmaydi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} fayllarini yuklamaydi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} shu foydalanuvchi uchun oʻrnatilgan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} butun tizim uchun oʻrnatilgan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-ning yana bir nusxasi oʻrnatilgan va u ishlatilmaydi.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

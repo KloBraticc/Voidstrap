@@ -9814,16 +9814,16 @@ Mfano:
     <value>Zima mtunzi wakati wa kucheza</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Huendesha shader za uchakataji wa baadaye za RiShade Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwenye Mocktail bila kugusa shader za Roblox.</value>
+    <value>Huendesha shader za uchakataji wa baadaye za RiShade Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwenye Sober / Mocktail bila kugusa shader za Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader za RiShade (Mocktail)</value>
+    <value>Shader za RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Uchakataji wa baadaye wa Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwa Mocktail.</value>
+    <value>Uchakataji wa baadaye wa Vulkan, athari za kina na mipangilio ya awali ya anga/hali ya hewa kwa Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober haitumiki na kiendelezi cha RiShade. Badilisha mazingira ya utekelezaji wa mchezaji kuwa Mocktail ili kutumia shader za RiShade.</value>
+    <value>Badilisha mazingira ya utekelezaji wa mchezaji kuwa Sober / Mocktail ili kutumia shader za RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Anga na hali ya hewa</value>
@@ -9904,7 +9904,7 @@ Mfano:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade hutumia mfumo wake wa shader za Vulkan kwenye Mocktail bila kugusa shader za Roblox. Sober haitumiki.
+    <value>RiShade hutumia mfumo wake wa shader za Vulkan kwenye Sober / Mocktail bila kugusa shader za Roblox.
 
 Washa RiShade?</value>
   </data>
@@ -10221,7 +10221,7 @@ Washa RiShade?</value>
     <value>{0}s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Huendesha shader halisi za ReShade katika Sober na Mocktail kupitia Vulkan, kwa kina kutoka kwa hatua za uchoraji za Roblox.</value>
+    <value>Huendesha shader halisi za ReShade katika Sober, Rosemary na Mocktail kupitia Vulkan, kwa kina kutoka kwa hatua za uchoraji za Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade hujiunga na hatua za uchoraji za Vulkan za Roblox na huchukua bafa ya kina pamoja na picha za swapchain, hivyo athari za kina hufanya kazi bila kugusa shader za Roblox.</value>
@@ -10239,7 +10239,7 @@ Washa RiShade?</value>
     <value>Athari</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Athari zilizochaguliwa huendeshwa kwa mpangilio zilivyochaguliwa Sober au Mocktail itakapoanza tena.</value>
+    <value>Athari zilizochaguliwa huendeshwa kwa mpangilio zilivyochaguliwa Sober, Rosemary au Mocktail itakapoanza tena.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Fungua folda ya shader</value>
@@ -10260,7 +10260,7 @@ Washa RiShade?</value>
     <value>ReShade hufanya kazi katika Sober na Mocktail. Badilisha mazingira ya mchezaji kuwa mojawapo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Mocktail, hivyo ReShade imerukwa. Zima RiShade au tumia Sober.</value>
+    <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Sober / Mocktail, hivyo ReShade imerukwa. Zima RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Msukumo na mikopo</value>
@@ -11374,6 +11374,42 @@ Washa RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Sauti {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} haijasakinishwa. {1} inaweza kufungua Roblox safari hii, na {0} inabaki kuwa chaguomsingi lako.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Tumia {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail haikumaliza kuanza kwa wakati.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Hatua ya mwisho iliyokamilika: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Safu ya Vulkan ya {0} haijasakinishwa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox itaanza bila madoido hayo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Nakala ya faili asili inahifadhiwa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>si sehemu ya Roblox iliyosakinishwa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox haipakii faili za {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} imesakinishwa kwa mtumiaji huyu</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} imesakinishwa kwa mfumo mzima</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Nakala nyingine ya Sober imesakinishwa na haitumiki.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

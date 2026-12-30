@@ -10124,16 +10124,16 @@ Esimerkki:
     <value>Poista kompositori käytöstä pelaamisen aikana</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Suorittaa RiShaden Vulkan-jälkikäsittelyvarjostimia, syvyystehosteita ja taivas-/säämäärityksiä Mocktailissa koskematta Robloxin varjostimiin.</value>
+    <value>Suorittaa RiShaden Vulkan-jälkikäsittelyvarjostimia, syvyystehosteita ja taivas-/säämäärityksiä Sober / Mocktailissa koskematta Robloxin varjostimiin.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-varjostimet (Mocktail)</value>
+    <value>RiShade-varjostimet</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-jälkikäsittely, syvyystehosteet ja taivas-/säämääritykset Mocktailille.</value>
+    <value>Vulkan-jälkikäsittely, syvyystehosteet ja taivas-/säämääritykset Sober / Mocktailille.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade-laajennus ei tue Soberia. Vaihda pelaajan ajoympäristöksi Mocktail käyttääksesi RiShade-varjostimia.</value>
+    <value>Vaihda pelaajan ajoympäristöksi Sober / Mocktail käyttääksesi RiShade-varjostimia.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Taivas ja sää</value>
@@ -10214,7 +10214,7 @@ Esimerkki:
     <value>Revontulet</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade käyttää Vulkan-varjostinputkeaan Mocktailissa koskematta Robloxin varjostimiin. Soberia ei tueta.
+    <value>RiShade käyttää Vulkan-varjostinputkeaan Sober / Mocktailissa koskematta Robloxin varjostimiin.
 
 Otetaanko RiShade käyttöön?</value>
   </data>
@@ -10531,7 +10531,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>{0} t</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ajaa oikeita ReShade-varjostimia Soberissa ja Mocktailissa Vulkanin kautta, syvyys Robloxin renderöintivaiheista.</value>
+    <value>Ajaa oikeita ReShade-varjostimia Soberissa, Rosemaryssa ja Mocktailissa Vulkanin kautta, syvyys Robloxin renderöintivaiheista.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade kytkeytyy Robloxin Vulkan-renderöintivaiheisiin ja ottaa syvyyspuskurin swapchain-kuvien rinnalla, joten syvyystehosteet toimivat koskematta Robloxin varjostimiin.</value>
@@ -10549,7 +10549,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>Tehosteet</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valitut tehosteet toimivat valintajärjestyksessä Soberin tai Mocktailin seuraavalla käynnistyksellä.</value>
+    <value>Valitut tehosteet toimivat valintajärjestyksessä Soberin, Rosemaryn tai Mocktailin seuraavalla käynnistyksellä.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Avaa varjostinkansio</value>
@@ -10570,7 +10570,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>ReShade toimii Soberissa ja Mocktailissa. Vaihda pelaajan ajoympäristöksi jompikumpi.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade on päällä, eivätkä RiShade ja ReShade voi toimia yhdessä Mocktailissa, joten ReShade ohitetaan. Sammuta RiShade tai käytä Soberia.</value>
+    <value>RiShade on päällä, eivätkä RiShade ja ReShade voi toimia yhdessä Sober / Mocktailissa, joten ReShade ohitetaan. Sammuta RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiraatiota ja krediittejä</value>
@@ -11684,6 +11684,42 @@ Otetaanko RiShade käyttöön?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Äänenvoimakkuus {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ei ole asennettuna. {1} voi avata Robloxin tällä kertaa, ja {0} pysyy oletuksena.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Käytä: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ei käynnistynyt ajoissa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Viimeisin valmis vaihe: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-kerrosta {0} ei ole asennettu.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox käynnistyy ilman näitä tehosteita.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Alkuperäisen tiedoston kopio säilytetään.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ei kuulu asennettuun Robloxiin</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ei lataa {0}-tiedostoja</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} on asennettu tälle käyttäjälle</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} on asennettu koko järjestelmään</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Toinen Sober-kopio on asennettuna, eikä sitä käytetä.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

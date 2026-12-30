@@ -24,7 +24,13 @@ namespace Voidstrap.Integrations.Overlays
             if (window == null)
                 return;
 
-            OverlayWindows.AddOrUpdate(window, OverlayMarker);
+            if (OverlayWindows.TryAdd(window, OverlayMarker))
+                window.IsVisibleChanged += OnOverlayVisibleChanged;
+        }
+
+        private static void OnOverlayVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            LinuxGameOverlay.RefreshWindows();
         }
 
         public static bool IsOverlayWindow(Window window)

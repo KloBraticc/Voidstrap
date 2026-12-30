@@ -10125,16 +10125,16 @@ Contoh:
     <value>Nonaktifkan kompositor saat bermain</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Menjalankan shader pascaproses Vulkan RiShade, efek kedalaman, dan preset langit/cuaca di Mocktail tanpa menyentuh shader Roblox.</value>
+    <value>Menjalankan shader pascaproses Vulkan RiShade, efek kedalaman, dan preset langit/cuaca di Sober / Mocktail tanpa menyentuh shader Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Pascaproses Vulkan, efek kedalaman, dan preset langit/cuaca untuk Mocktail.</value>
+    <value>Pascaproses Vulkan, efek kedalaman, dan preset langit/cuaca untuk Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober tidak didukung oleh ekstensi RiShade. Ganti runtime pemain ke Mocktail untuk menggunakan shader RiShade.</value>
+    <value>Ganti runtime pemain ke Sober / Mocktail untuk menggunakan shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Langit &amp; Cuaca</value>
@@ -10215,7 +10215,7 @@ Contoh:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade menggunakan pipeline shader Vulkan miliknya di Mocktail tanpa menyentuh shader Roblox. Sober tidak didukung.
+    <value>RiShade menggunakan pipeline shader Vulkan miliknya di Sober / Mocktail tanpa menyentuh shader Roblox.
 
 Aktifkan RiShade?</value>
   </data>
@@ -10532,7 +10532,7 @@ Aktifkan RiShade?</value>
     <value>{0}j</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Menjalankan shader ReShade asli di Sober dan Mocktail lewat Vulkan, dengan kedalaman dari render pass Roblox.</value>
+    <value>Menjalankan shader ReShade asli di Sober, Rosemary dan Mocktail lewat Vulkan, dengan kedalaman dari render pass Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade terhubung ke render pass Vulkan Roblox dan mengambil depth buffer bersama gambar swapchain, jadi efek kedalaman berjalan tanpa menyentuh shader Roblox.</value>
@@ -10550,7 +10550,7 @@ Aktifkan RiShade?</value>
     <value>Efek</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Efek yang dicentang berjalan sesuai urutan dipilih saat Sober atau Mocktail dimulai berikutnya.</value>
+    <value>Efek yang dicentang berjalan sesuai urutan dipilih saat Sober, Rosemary atau Mocktail dimulai berikutnya.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buka folder shader</value>
@@ -10571,7 +10571,7 @@ Aktifkan RiShade?</value>
     <value>ReShade berjalan di Sober dan Mocktail. Ganti runtime pemain ke salah satunya.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade aktif, dan RiShade serta ReShade tidak bisa berjalan bersama di Mocktail, jadi ReShade dilewati. Matikan RiShade atau gunakan Sober.</value>
+    <value>RiShade aktif, dan RiShade serta ReShade tidak bisa berjalan bersama di Sober / Mocktail, jadi ReShade dilewati. Matikan RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasi dan penghargaan</value>
@@ -11685,6 +11685,42 @@ Aktifkan RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} belum terpasang. {1} dapat membuka Roblox kali ini, dan {0} tetap menjadi bawaan Anda.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Gunakan {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail tidak selesai dimulai tepat waktu.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Langkah terakhir yang selesai: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Lapisan Vulkan {0} belum terpasang.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox akan dimulai tanpa efek tersebut.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Salinan berkas asli disimpan.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>bukan bagian dari Roblox yang terpasang</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox tidak memuat berkas {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} terpasang untuk pengguna ini</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} terpasang untuk seluruh sistem</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Salinan Sober lain terpasang dan tidak digunakan.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

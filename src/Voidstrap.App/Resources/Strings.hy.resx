@@ -9819,16 +9819,16 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Անջատել կոմպոզիտորը խաղալիս</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Գործարկում է RiShade Vulkan հետմշակման շեյդերները, խորության էֆեկտները և երկնքի/եղանակի նախադրվածքները Mocktail-ում՝ առանց Roblox-ի շեյդերները փոխելու։</value>
+    <value>Գործարկում է RiShade Vulkan հետմշակման շեյդերները, խորության էֆեկտները և երկնքի/եղանակի նախադրվածքները Sober / Mocktail-ում՝ առանց Roblox-ի շեյդերները փոխելու։</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade շեյդերներ (Mocktail)</value>
+    <value>RiShade շեյդերներ</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan հետմշակում, խորության էֆեկտներ և երկնքի/եղանակի նախադրվածքներ Mocktail-ի համար։</value>
+    <value>Vulkan հետմշակում, խորության էֆեկտներ և երկնքի/եղանակի նախադրվածքներ Sober / Mocktail-ի համար։</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade ընդլայնումը չի աջակցում Sober-ը։ RiShade շեյդերներն օգտագործելու համար խաղացողի գործարկման միջավայրը փոխեք Mocktail-ի։</value>
+    <value>RiShade շեյդերներն օգտագործելու համար խաղացողի գործարկման միջավայրը փոխեք Sober / Mocktail-ի։</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Երկինք և եղանակ</value>
@@ -9909,7 +9909,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Բևեռափայլ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade-ն Mocktail-ում օգտագործում է իր Vulkan շեյդերների խողովակաշարը՝ առանց Roblox-ի շեյդերները փոխելու։ Sober-ը չի աջակցվում։
+    <value>RiShade-ն Sober / Mocktail-ում օգտագործում է իր Vulkan շեյդերների խողովակաշարը՝ առանց Roblox-ի շեյդերները փոխելու։
 
 Միացնե՞լ RiShade-ը։</value>
   </data>
@@ -10226,7 +10226,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>{0} ժ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Գործարկում է իրական ReShade շեյդերներ Sober-ում և Mocktail-ում Vulkan-ի միջոցով՝ խորությունը վերցնելով Roblox-ի ռենդերի անցումներից։</value>
+    <value>Գործարկում է իրական ReShade շեյդերներ Sober-ում, Rosemary-ում և Mocktail-ում Vulkan-ի միջոցով՝ խորությունը վերցնելով Roblox-ի ռենդերի անցումներից։</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade-ը միանում է Roblox-ի Vulkan ռենդերի անցումներին և վերցնում խորության բուֆերը swapchain պատկերների հետ, այնպես որ խորության էֆեկտներն աշխատում են առանց Roblox-ի շեյդերները փոխելու։</value>
@@ -10244,7 +10244,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Էֆեկտներ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Նշված էֆեկտներն աշխատում են ընտրության հերթականությամբ Sober-ի կամ Mocktail-ի հաջորդ գործարկման ժամանակ։</value>
+    <value>Նշված էֆեկտներն աշխատում են ընտրության հերթականությամբ Sober-ի, Rosemary-ի կամ Mocktail-ի հաջորդ գործարկման ժամանակ։</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Բացել շեյդերների թղթապանակը</value>
@@ -10265,7 +10265,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>ReShade-ն աշխատում է Sober-ում և Mocktail-ում։ Փոխեք խաղացողի գործարկման միջավայրը դրանցից մեկին։</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade-ը միացված է, և RiShade-ն ու ReShade-ը չեն կարող միասին աշխատել Mocktail-ում, ուստի ReShade-ը բաց է թողնվում։ Անջատեք RiShade-ը կամ օգտագործեք Sober։</value>
+    <value>RiShade-ը միացված է, և RiShade-ն ու ReShade-ը չեն կարող միասին աշխատել Sober / Mocktail-ում, ուստի ReShade-ը բաց է թողնվում։ Անջատեք RiShade-ը։</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ոգեշնչում և վարկեր</value>
@@ -11379,6 +11379,42 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ձայն {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0}-ը տեղադրված չէ։ Այս անգամ {1}-ը կարող է բացել Roblox-ը, իսկ {0}-ը կմնա լռելյայն։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Օգտագործել {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail-ը ժամանակին չգործարկվեց։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Վերջին ավարտված քայլը՝ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan շերտը տեղադրված չէ։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox-ը կգործարկվի առանց այդ էֆեկտների։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Սկզբնական ֆայլի պատճենը պահպանված է։</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>տեղադրված Roblox-ի մաս չէ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox-ը չի բեռնում {0} ֆայլեր</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0}-ը տեղադրված է այս օգտատիրոջ համար</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0}-ը տեղադրված է ամբողջ համակարգի համար</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Տեղադրված է Sober-ի մեկ այլ պատճեն, որը չի օգտագործվում։</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

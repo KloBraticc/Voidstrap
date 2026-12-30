@@ -10125,16 +10125,16 @@ Voorbeeld:
     <value>Schakel de compositor uit tijdens het spelen</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Voert RiShade Vulkan-nabewerkingsshaders, diepte-effecten en lucht-/weervoorinstellingen uit in Mocktail zonder de shaders van Roblox aan te raken.</value>
+    <value>Voert RiShade Vulkan-nabewerkingsshaders, diepte-effecten en lucht-/weervoorinstellingen uit in Sober / Mocktail zonder de shaders van Roblox aan te raken.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-shaders (Mocktail)</value>
+    <value>RiShade-shaders</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-nabewerking, diepte-effecten en lucht-/weervoorinstellingen voor Mocktail.</value>
+    <value>Vulkan-nabewerking, diepte-effecten en lucht-/weervoorinstellingen voor Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober wordt niet ondersteund door de RiShade-extensie. Zet de speler-runtime op Mocktail om RiShade-shaders te gebruiken.</value>
+    <value>Zet de speler-runtime op Sober / Mocktail om RiShade-shaders te gebruiken.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Lucht en weer</value>
@@ -10215,7 +10215,7 @@ Voorbeeld:
     <value>Poollicht</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade gebruikt zijn Vulkan-shaderpijplijn in Mocktail zonder de shaders van Roblox aan te raken. Sober wordt niet ondersteund.
+    <value>RiShade gebruikt zijn Vulkan-shaderpijplijn in Sober / Mocktail zonder de shaders van Roblox aan te raken.
 
 RiShade inschakelen?</value>
   </data>
@@ -10532,7 +10532,7 @@ RiShade inschakelen?</value>
     <value>{0} u</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Voert echte ReShade-shaders uit in Sober en Mocktail via Vulkan, met diepte uit de renderpasses van Roblox.</value>
+    <value>Voert echte ReShade-shaders uit in Sober, Rosemary en Mocktail via Vulkan, met diepte uit de renderpasses van Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade haakt in op de Vulkan-renderpasses van Roblox en pakt de dieptebuffer samen met de swapchain-afbeeldingen, zodat diepte-effecten werken zonder de shaders van Roblox aan te raken.</value>
@@ -10550,7 +10550,7 @@ RiShade inschakelen?</value>
     <value>Effecten</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Aangevinkte effecten draaien in de gekozen volgorde bij de volgende start van Sober of Mocktail.</value>
+    <value>Aangevinkte effecten draaien in de gekozen volgorde bij de volgende start van Sober, Rosemary of Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Shadermap openen</value>
@@ -10571,7 +10571,7 @@ RiShade inschakelen?</value>
     <value>ReShade werkt in Sober en Mocktail. Zet de speler-runtime op een van beide.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade staat aan, en RiShade en ReShade kunnen niet samen in Mocktail draaien, dus ReShade wordt overgeslagen. Zet RiShade uit of gebruik Sober.</value>
+    <value>RiShade staat aan, en RiShade en ReShade kunnen niet samen in Sober / Mocktail draaien, dus ReShade wordt overgeslagen. Zet RiShade uit.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiratie en credits</value>
@@ -11685,6 +11685,42 @@ RiShade inschakelen?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} is niet geïnstalleerd. {1} kan Roblox deze keer openen, en {0} blijft je standaard.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} gebruiken</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail was niet op tijd klaar met starten.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Laatst voltooide stap: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>De Vulkan-laag {0} is niet geïnstalleerd.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox start zonder die effecten.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Er wordt een kopie van het oorspronkelijke bestand bewaard.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>geen onderdeel van de geïnstalleerde Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox laadt geen {0}-bestanden</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} is geïnstalleerd voor deze gebruiker</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} is geïnstalleerd voor het hele systeem</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Er is nog een kopie van Sober geïnstalleerd die niet wordt gebruikt.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

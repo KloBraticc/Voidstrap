@@ -9818,16 +9818,16 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>דיסייבאַל קאָמפּאָסיטאָר בשעת פּלייינג</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>לויפט RiShade Vulkan נאָכפּראַצעסירונג שיידערס, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען אויף Mocktail אָן אָנרירן די Roblox שיידערס.</value>
+    <value>לויפט RiShade Vulkan נאָכפּראַצעסירונג שיידערס, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען אויף Sober / Mocktail אָן אָנרירן די Roblox שיידערס.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade שיידערס (Mocktail)</value>
+    <value>RiShade שיידערס</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan נאָכפּראַצעסירונג, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען פֿאַר Mocktail.</value>
+    <value>Vulkan נאָכפּראַצעסירונג, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען פֿאַר Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober ווערט נישט געשטיצט פֿון דער RiShade פֿאַרלענגערונג. בײַט די שפּילער לויפֿצײַט צו Mocktail כּדי צו ניצן RiShade שיידערס.</value>
+    <value>בײַט די שפּילער לויפֿצײַט צו Sober / Mocktail כּדי צו ניצן RiShade שיידערס.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>הימל און וועטער</value>
@@ -9908,7 +9908,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>צפֿון־ליכט</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ניצט זײַן Vulkan שיידער־רער אויף Mocktail אָן אָנרירן די Roblox שיידערס. Sober ווערט נישט געשטיצט.
+    <value>RiShade ניצט זײַן Vulkan שיידער־רער אויף Sober / Mocktail אָן אָנרירן די Roblox שיידערס.
 
 אַקטיווירן RiShade?</value>
   </data>
@@ -10225,7 +10225,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>{0} ש</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>לויפֿט אמתע ReShade שיידערס אין Sober און Mocktail דורך Vulkan, מיט טיפֿקייט פֿון Roblox׳ רענדער־פּאַסן.</value>
+    <value>לויפֿט אמתע ReShade שיידערס אין Sober, Rosemary און Mocktail דורך Vulkan, מיט טיפֿקייט פֿון Roblox׳ רענדער־פּאַסן.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade כאַפּט זיך צו צו Roblox׳ Vulkan רענדער־פּאַסן און נעמט דעם טיפֿקייט־באַפֿער צוזאַמען מיט די swapchain בילדער, אַזוי אַז טיפֿקייט־עפֿעקטן אַרבעטן אָן אָנרירן Roblox׳ שיידערס.</value>
@@ -10243,7 +10243,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>עפֿעקטן</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>אויסגעקליבענע עפֿעקטן לויפֿן אין דער אויסקלײַב־סדר ביים קומענדיקן אָנהייב פֿון Sober אָדער Mocktail.</value>
+    <value>אויסגעקליבענע עפֿעקטן לויפֿן אין דער אויסקלײַב־סדר ביים קומענדיקן אָנהייב פֿון Sober, Rosemary אָדער Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>עפֿן שיידער־טעקע</value>
@@ -10264,7 +10264,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>ReShade לויפֿט אין Sober און Mocktail. בײַט די שפּילער לויפֿצײַט צו איינעם פֿון זיי.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade אָדער נוץ Sober.</value>
+    <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Sober / Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ינספּיראַציע און קרעדיץ</value>
@@ -11378,6 +11378,42 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>קלאַנג שטאַרקייט {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} איז נישט אינסטאַלירט. {1} קען דאָס מאָל עפֿענען Roblox, און {0} בלײַבט דײַן פֿעליקער אויסקלײַב.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ניצן {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail האָט נישט פֿאַרענדיקט דאָס אָנהייבן אין צײַט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>לעצטער פֿאַרענדיקטער שריט: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>די Vulkan שיכט {0} איז נישט אינסטאַלירט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox וועט זיך אָנהייבן אָן די עפֿעקטן.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>אַ קאָפּיע פֿון דער אָריגינעלער טעקע ווערט אָפּגעהיט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>נישט קיין טייל פֿון דעם אינסטאַלירטן Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox לאָדט נישט קיין {0} טעקעס</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} איז אינסטאַלירט פֿאַר דעם באַניצער</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} איז אינסטאַלירט פֿאַר דער גאַנצער סיסטעם</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>אַן אַנדער קאָפּיע פֿון Sober איז אינסטאַלירט און ווערט נישט געניצט.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

@@ -9821,16 +9821,16 @@ SteamVR-г одоо суулгах уу?</value>
     <value>Тоглож байх үед композиторыг идэвхгүй болгох</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox-ийн шэйдерт хүрэлгүйгээр Mocktail дээр RiShade Vulkan дараах боловсруулалтын шэйдер, гүний эффект болон тэнгэр/цаг агаарын урьдчилсан тохиргоог ажиллуулна.</value>
+    <value>Roblox-ийн шэйдерт хүрэлгүйгээр Sober / Mocktail дээр RiShade Vulkan дараах боловсруулалтын шэйдер, гүний эффект болон тэнгэр/цаг агаарын урьдчилсан тохиргоог ажиллуулна.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade шэйдерүүд (Mocktail)</value>
+    <value>RiShade шэйдерүүд</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail-д зориулсан Vulkan дараах боловсруулалт, гүний эффект болон тэнгэр/цаг агаарын урьдчилсан тохиргоо.</value>
+    <value>Sober / Mocktail-д зориулсан Vulkan дараах боловсруулалт, гүний эффект болон тэнгэр/цаг агаарын урьдчилсан тохиргоо.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade өргөтгөл Sober-ийг дэмждэггүй. RiShade шэйдер ашиглахын тулд тоглогчийн ажиллах орчныг Mocktail болгож солино уу.</value>
+    <value>RiShade шэйдер ашиглахын тулд тоглогчийн ажиллах орчныг Sober / Mocktail болгож солино уу.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Тэнгэр ба цаг агаар</value>
@@ -9911,7 +9911,7 @@ SteamVR-г одоо суулгах уу?</value>
     <value>Туйлын туяа</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade нь Roblox-ийн шэйдерт хүрэлгүйгээр Mocktail дээр өөрийн Vulkan шэйдерийн дамжлагыг ашиглана. Sober дэмжигдэхгүй.
+    <value>RiShade нь Roblox-ийн шэйдерт хүрэлгүйгээр Sober / Mocktail дээр өөрийн Vulkan шэйдерийн дамжлагыг ашиглана.
 
 RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
@@ -10228,7 +10228,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>{0} ц</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober болон Mocktail дээр Vulkan-аар жинхэнэ ReShade шэйдер ажиллуулж, гүнийг Roblox-ийн рендер дамжлагаас авна.</value>
+    <value>Sober, Rosemary болон Mocktail дээр Vulkan-аар жинхэнэ ReShade шэйдер ажиллуулж, гүнийг Roblox-ийн рендер дамжлагаас авна.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade нь Roblox-ийн Vulkan рендер дамжлагад холбогдож, swapchain зурагтай хамт гүний буферийг авдаг тул гүний эффектүүд Roblox-ийн шэйдерт хүрэлгүй ажиллана.</value>
@@ -10246,7 +10246,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>Эффектүүд</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Сонгосон эффектүүд Sober эсвэл Mocktail дараа эхлэхэд сонгосон дарааллаар ажиллана.</value>
+    <value>Сонгосон эффектүүд Sober, Rosemary эсвэл Mocktail дараа эхлэхэд сонгосон дарааллаар ажиллана.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Шэйдерийн хавтас нээх</value>
@@ -10267,7 +10267,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>ReShade нь Sober болон Mocktail дээр ажиллана. Тоглогчийн ажиллах орчныг аль нэгэнд нь сольно уу.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade асаалттай бөгөөд RiShade, ReShade хоёр Mocktail дээр хамт ажиллах боломжгүй тул ReShade-ийг алгаслаа. RiShade-ийг унтраах эсвэл Sober ашиглана уу.</value>
+    <value>RiShade асаалттай бөгөөд RiShade, ReShade хоёр Sober / Mocktail дээр хамт ажиллах боломжгүй тул ReShade-ийг алгаслаа. RiShade-ийг унтраана уу.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Урам зориг, кредит</value>
@@ -11381,6 +11381,42 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Дууны түвшин {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} суулгаагүй байна. Энэ удаад {1} Roblox-ыг нээж чадна, {0} таны үндсэн сонголт хэвээр үлдэнэ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} ашиглах</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail хугацаандаа эхэлж дууссангүй.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Сүүлд дууссан алхам: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan давхарга суулгаагүй байна.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox эдгээр эффектгүйгээр эхэлнэ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Эх файлын хуулбарыг хадгалсан.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>суулгасан Roblox-ын хэсэг биш</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} файлуудыг ачаалдаггүй</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} энэ хэрэглэгчид суулгагдсан</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} бүх системд суулгагдсан</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-ийн өөр хуулбар суулгагдсан бөгөөд ашиглагдахгүй.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

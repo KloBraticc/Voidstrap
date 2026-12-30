@@ -9813,16 +9813,16 @@ Ohatra:
     <value>Atsaharo ny compositor rehefa milalao</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Mampandeha ny shader fanodinana farany Vulkan an'ny RiShade, ny vokatry ny halalina ary ny fikirakira mialoha ny lanitra/toetrandro ao amin'ny Mocktail nefa tsy mikitika ny shader an'ny Roblox.</value>
+    <value>Mampandeha ny shader fanodinana farany Vulkan an'ny RiShade, ny vokatry ny halalina ary ny fikirakira mialoha ny lanitra/toetrandro ao amin'ny Sober / Mocktail nefa tsy mikitika ny shader an'ny Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Fanodinana farany Vulkan, vokatry ny halalina ary fikirakira mialoha ny lanitra/toetrandro ho an'ny Mocktail.</value>
+    <value>Fanodinana farany Vulkan, vokatry ny halalina ary fikirakira mialoha ny lanitra/toetrandro ho an'ny Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Tsy tohanan'ny fanitarana RiShade ny Sober. Ovay ho Mocktail ny tontolon'ny mpilalao mba hampiasana ny shader RiShade.</value>
+    <value>Ovay ho Sober / Mocktail ny tontolon'ny mpilalao mba hampiasana ny shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Lanitra sy toetrandro</value>
@@ -9903,7 +9903,7 @@ Ohatra:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Mampiasa ny fantsona shader Vulkan-ny ao amin'ny Mocktail ny RiShade nefa tsy mikitika ny shader an'ny Roblox. Tsy tohanana ny Sober.
+    <value>Mampiasa ny fantsona shader Vulkan-ny ao amin'ny Sober / Mocktail ny RiShade nefa tsy mikitika ny shader an'ny Roblox.
 
 Alefa ve ny RiShade?</value>
   </data>
@@ -10220,7 +10220,7 @@ Alefa ve ny RiShade?</value>
     <value>{0}o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Mampandeha shader ReShade tena izy ao amin'ny Sober sy Mocktail amin'ny Vulkan, miaraka amin'ny halalina avy amin'ny dingana fanaovana sary an'ny Roblox.</value>
+    <value>Mampandeha shader ReShade tena izy ao amin'ny Sober, Rosemary sy Mocktail amin'ny Vulkan, miaraka amin'ny halalina avy amin'ny dingana fanaovana sary an'ny Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Mifandray amin'ny dingana fanaovana sary Vulkan an'ny Roblox ny ReShade ary maka ny tahiry halalina miaraka amin'ny sary swapchain, ka mandeha ny vokatry ny halalina tsy mikitika ny shader an'ny Roblox.</value>
@@ -10238,7 +10238,7 @@ Alefa ve ny RiShade?</value>
     <value>Vokatra</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mandeha araka ny filaharana nifidianana azy ny vokatra voamarika amin'ny fanombohana manaraka ny Sober na Mocktail.</value>
+    <value>Mandeha araka ny filaharana nifidianana azy ny vokatra voamarika amin'ny fanombohana manaraka ny Sober, Rosemary na Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Sokafy ny lahatahiry shader</value>
@@ -10259,7 +10259,7 @@ Alefa ve ny RiShade?</value>
     <value>Mandeha amin'ny Sober sy Mocktail ny ReShade. Ovay ho iray amin'ireo ny tontolon'ny mpilalao.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Mandeha ny RiShade, ary tsy afaka miara-mandeha ao amin'ny Mocktail ny RiShade sy ReShade, ka nodinganina ny ReShade. Vonoy ny RiShade na ampiasao ny Sober.</value>
+    <value>Mandeha ny RiShade, ary tsy afaka miara-mandeha ao amin'ny Sober / Mocktail ny RiShade sy ReShade, ka nodinganina ny ReShade. Vonoy ny RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration sy credits</value>
@@ -11373,6 +11373,42 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hamafin'ny feo {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Tsy voapetraka ny {0}. Afaka manokatra Roblox amin'ity indray mitoraka ity ny {1}, ary mijanona ho safidinao mahazatra ny {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Ampiasao ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Tsy vita ara-potoana ny fanombohan'ny Mocktail.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Dingana vita farany: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Tsy voapetraka ny sosona Vulkan {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Hanomboka tsy misy ireo vokatra ireo ny Roblox.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Voatahiry ny dika mitovy amin'ny rakitra tany am-boalohany.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>tsy anisan'ny Roblox voapetraka</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Tsy mamaky rakitra {0} ny Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Voapetraka ho an'ity mpampiasa ity ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Voapetraka ho an'ny rafitra manontolo ny {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Misy dika hafa amin'ny Sober voapetraka nefa tsy ampiasaina.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

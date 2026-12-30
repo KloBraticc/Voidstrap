@@ -98,7 +98,8 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
     {
         AppSettings settings = App.Settings.Prop;
         bool mocktailPowerBoost = MocktailPerformanceEngine.IsPowerBoostActiveForMocktail(settings);
-        if (!LinuxSoberResources.TryGetScope(out LinuxSoberScope scope))
+        LinuxSoberScope scope = _scope ?? default;
+        if (!LinuxSoberResources.HasProcesses(scope) && !LinuxSoberResources.TryGetScope(out scope))
         {
             _scope = null;
             IReadOnlyList<int> directPids = LinuxMocktailRuntimeProvider.GetMocktailProcessIds();

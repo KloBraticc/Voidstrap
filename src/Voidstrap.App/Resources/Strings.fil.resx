@@ -10123,16 +10123,16 @@ Halimbawa:
     <value>Huwag paganahin ang kompositor habang naglalaro</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Pinapatakbo ang mga RiShade Vulkan post processing shader, depth effect, at sky/weather preset sa Mocktail nang hindi ginagalaw ang mga shader ng Roblox.</value>
+    <value>Pinapatakbo ang mga RiShade Vulkan post processing shader, depth effect, at sky/weather preset sa Sober / Mocktail nang hindi ginagalaw ang mga shader ng Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Mga RiShade Shader (Mocktail)</value>
+    <value>Mga RiShade Shader</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan post processing, depth effect, at sky/weather preset para sa Mocktail.</value>
+    <value>Vulkan post processing, depth effect, at sky/weather preset para sa Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Hindi sinusuportahan ng RiShade extension ang Sober. Ilipat ang player runtime sa Mocktail para magamit ang mga RiShade shader.</value>
+    <value>Ilipat ang player runtime sa Sober / Mocktail para magamit ang mga RiShade shader.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Langit at Panahon</value>
@@ -10213,7 +10213,7 @@ Halimbawa:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Ginagamit ng RiShade ang Vulkan shader pipeline nito sa Mocktail nang hindi ginagalaw ang mga shader ng Roblox. Hindi suportado ang Sober.
+    <value>Ginagamit ng RiShade ang Vulkan shader pipeline nito sa Sober / Mocktail nang hindi ginagalaw ang mga shader ng Roblox.
 
 I-enable ang RiShade?</value>
   </data>
@@ -10530,7 +10530,7 @@ I-enable ang RiShade?</value>
     <value>{0}o</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Pinapatakbo ang totoong ReShade shader sa Sober at Mocktail gamit ang Vulkan, na may depth mula sa render pass ng Roblox.</value>
+    <value>Pinapatakbo ang totoong ReShade shader sa Sober, Rosemary at Mocktail gamit ang Vulkan, na may depth mula sa render pass ng Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Kumakabit ang ReShade sa Vulkan render pass ng Roblox at kinukuha ang depth buffer kasama ng swapchain image, kaya gumagana ang depth effect nang hindi ginagalaw ang shader ng Roblox.</value>
@@ -10548,7 +10548,7 @@ I-enable ang RiShade?</value>
     <value>Mga effect</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Tumatakbo ang mga naka-check na effect ayon sa pagkakapili sa susunod na pagbukas ng Sober o Mocktail.</value>
+    <value>Tumatakbo ang mga naka-check na effect ayon sa pagkakapili sa susunod na pagbukas ng Sober, Rosemary o Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Buksan ang shader folder</value>
@@ -10569,7 +10569,7 @@ I-enable ang RiShade?</value>
     <value>Gumagana ang ReShade sa Sober at Mocktail. Ilipat ang player runtime sa isa sa mga ito.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade o gamitin ang Sober.</value>
+    <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Sober / Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirasyon at mga kredito</value>
@@ -11683,6 +11683,42 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volume {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Hindi naka-install ang {0}. Mabubuksan ng {1} ang Roblox sa pagkakataong ito, at mananatiling default mo ang {0}.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Gamitin ang {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Hindi natapos sa oras ang pagsisimula ng Mocktail.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Huling natapos na hakbang: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Hindi naka-install ang {0} Vulkan layer.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Magsisimula ang Roblox nang wala ang mga effect na iyon.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>May itinabing kopya ng orihinal na file.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>hindi bahagi ng naka-install na Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Hindi nilo-load ng Roblox ang mga {0} file</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Naka-install ang {0} para sa user na ito</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Naka-install ang {0} para sa buong system</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>May isa pang kopya ng Sober na naka-install at hindi ginagamit.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

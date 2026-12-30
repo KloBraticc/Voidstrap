@@ -1159,16 +1159,20 @@ public partial class Watcher : IDisposable
 
     private static async Task WaitForProcessExitAsync(int processId, CancellationToken token)
     {
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            string? linuxName = UnixSystem.ProcessName(processId);
+            while (linuxName != null && string.Equals(UnixSystem.ProcessName(processId), linuxName, StringComparison.Ordinal))
+                await Task.Delay(ExitPollMilliseconds, token).ConfigureAwait(false);
+            return;
+        }
         string? processName = null;
         try
         {
             using Process process = Process.GetProcessById(processId);
             processName = process.ProcessName;
-            if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                await process.WaitForExitAsync(token).ConfigureAwait(false);
-                return;
-            }
+            await process.WaitForExitAsync(token).ConfigureAwait(false);
+            return;
         }
         catch (ArgumentException)
         {

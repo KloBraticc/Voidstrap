@@ -9814,16 +9814,16 @@ Apeere:
     <value>Pa olupilẹṣẹ ṣiṣẹ nigba ti ndun</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Ó ń ṣiṣẹ́ àwọn shader ìṣàtúnṣe-lẹ́yìn RiShade Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ lórí Mocktail láìfọwọ́kan àwọn shader Roblox.</value>
+    <value>Ó ń ṣiṣẹ́ àwọn shader ìṣàtúnṣe-lẹ́yìn RiShade Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ lórí Sober / Mocktail láìfọwọ́kan àwọn shader Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Àwọn shader RiShade (Mocktail)</value>
+    <value>Àwọn shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ìṣàtúnṣe-lẹ́yìn Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ fún Mocktail.</value>
+    <value>Ìṣàtúnṣe-lẹ́yìn Vulkan, àwọn ipa ìjìnlẹ̀ àti àwọn ètò ojú ọ̀run/ojú ọjọ́ fún Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Ìfàgùn RiShade kò ṣe àtìlẹyìn fún Sober. Yí àyíká ìṣiṣẹ́ olùṣeré padà sí Mocktail láti lo àwọn shader RiShade.</value>
+    <value>Yí àyíká ìṣiṣẹ́ olùṣeré padà sí Sober / Mocktail láti lo àwọn shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ojú ọ̀run àti ojú ọjọ́</value>
@@ -9904,7 +9904,7 @@ Apeere:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ń lo ọ̀nà shader Vulkan rẹ̀ lórí Mocktail láìfọwọ́kan àwọn shader Roblox. A kò ṣe àtìlẹyìn fún Sober.
+    <value>RiShade ń lo ọ̀nà shader Vulkan rẹ̀ lórí Sober / Mocktail láìfọwọ́kan àwọn shader Roblox.
 
 Ṣé kí a mú RiShade ṣiṣẹ́?</value>
   </data>
@@ -10221,7 +10221,7 @@ Apeere:
     <value>{0}w</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Ó ń ṣiṣẹ́ àwọn shader ReShade gidi nínú Sober àti Mocktail nípasẹ̀ Vulkan, pẹ̀lú ìjìnlẹ̀ láti àwọn ìpele àwòrán Roblox.</value>
+    <value>Ó ń ṣiṣẹ́ àwọn shader ReShade gidi nínú Sober, Rosemary àti Mocktail nípasẹ̀ Vulkan, pẹ̀lú ìjìnlẹ̀ láti àwọn ìpele àwòrán Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ń so mọ́ àwọn ìpele àwòrán Vulkan ti Roblox, ó sì ń mú buffer ìjìnlẹ̀ pẹ̀lú àwọn àwòrán swapchain, nítorí náà àwọn ipa ìjìnlẹ̀ ń ṣiṣẹ́ láìfọwọ́kan àwọn shader Roblox.</value>
@@ -10239,7 +10239,7 @@ Apeere:
     <value>Àwọn ipa</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Àwọn ipa tí a yàn ń ṣiṣẹ́ ní ìtẹ̀léra tí a yàn wọ́n nígbà tí Sober tàbí Mocktail bá tún bẹ̀rẹ̀.</value>
+    <value>Àwọn ipa tí a yàn ń ṣiṣẹ́ ní ìtẹ̀léra tí a yàn wọ́n nígbà tí Sober, Rosemary tàbí Mocktail bá tún bẹ̀rẹ̀.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Ṣí fódà shader</value>
@@ -10260,7 +10260,7 @@ Apeere:
     <value>ReShade ń ṣiṣẹ́ nínú Sober àti Mocktail. Yí àyíká olùṣeré padà sí ọ̀kan nínú wọn.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade wà ní títàn, RiShade àti ReShade kò lè ṣiṣẹ́ papọ̀ nínú Mocktail, nítorí náà a fo ReShade. Pa RiShade tàbí lo Sober.</value>
+    <value>RiShade wà ní títàn, RiShade àti ReShade kò lè ṣiṣẹ́ papọ̀ nínú Sober / Mocktail, nítorí náà a fo ReShade. Pa RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Awokose ati kirediti</value>
@@ -11374,6 +11374,42 @@ Apeere:
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ìwọ̀n ohùn {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>A kò tíì fi {0} sórí ẹ̀rọ. {1} lè ṣí Roblox ní àkókò yìí, {0} sì ṣì jẹ́ àṣàyàn àkọ́kọ́ rẹ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Lo {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail kò parí ìbẹ̀rẹ̀ ní àkókò.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Ìgbésẹ̀ tó parí kẹ́yìn: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>A kò tíì fi ìpele Vulkan {0} sórí ẹ̀rọ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox yóò bẹ̀rẹ̀ láìsí àwọn ipa yẹn.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>A tọ́jú ẹ̀dà fáìlì àkọ́kọ́.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>kì í ṣe ara Roblox tí a fi sórí ẹ̀rọ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox kì í ṣí àwọn fáìlì {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>A ti fi {0} sórí ẹ̀rọ fún oníṣe yìí</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>A ti fi {0} sórí ẹ̀rọ fún gbogbo ètò</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Ẹ̀dà Sober mìíràn wà lórí ẹ̀rọ, a kò sì lò ó.</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>

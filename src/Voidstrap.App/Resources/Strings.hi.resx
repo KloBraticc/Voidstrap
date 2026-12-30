@@ -9819,16 +9819,16 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>खेलते समय कंपोज़िटर को अक्षम करें</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox शेडर को छुए बिना Mocktail पर RiShade Vulkan पोस्ट प्रोसेसिंग शेडर, डेप्थ इफ़ेक्ट और आकाश/मौसम प्रीसेट चलाता है।</value>
+    <value>Roblox शेडर को छुए बिना Sober / Mocktail पर RiShade Vulkan पोस्ट प्रोसेसिंग शेडर, डेप्थ इफ़ेक्ट और आकाश/मौसम प्रीसेट चलाता है।</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade शेडर (Mocktail)</value>
+    <value>RiShade शेडर</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail के लिए Vulkan पोस्ट प्रोसेसिंग, डेप्थ इफ़ेक्ट और आकाश/मौसम प्रीसेट।</value>
+    <value>Sober / Mocktail के लिए Vulkan पोस्ट प्रोसेसिंग, डेप्थ इफ़ेक्ट और आकाश/मौसम प्रीसेट।</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade एक्सटेंशन Sober को सपोर्ट नहीं करता। RiShade शेडर इस्तेमाल करने के लिए प्लेयर रनटाइम को Mocktail पर बदलें।</value>
+    <value>RiShade शेडर इस्तेमाल करने के लिए प्लेयर रनटाइम को Sober / Mocktail पर बदलें।</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>आकाश और मौसम</value>
@@ -9909,7 +9909,7 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>ध्रुवीय ज्योति</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox शेडर को छुए बिना Mocktail पर अपनी Vulkan शेडर पाइपलाइन का उपयोग करता है। Sober समर्थित नहीं है।
+    <value>RiShade, Roblox शेडर को छुए बिना Sober / Mocktail पर अपनी Vulkan शेडर पाइपलाइन का उपयोग करता है।
 
 RiShade चालू करें?</value>
   </data>
@@ -10226,7 +10226,7 @@ RiShade चालू करें?</value>
     <value>{0}घं</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober और Mocktail में Vulkan के ज़रिए असली ReShade शेडर चलाता है, Roblox के रेंडर पास से डेप्थ लेकर।</value>
+    <value>Sober, Rosemary और Mocktail में Vulkan के ज़रिए असली ReShade शेडर चलाता है, Roblox के रेंडर पास से डेप्थ लेकर।</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox के Vulkan रेंडर पास से जुड़ता है और swapchain इमेज के साथ डेप्थ बफ़र लेता है, ताकि Roblox के शेडर छुए बिना डेप्थ इफ़ेक्ट चलें।</value>
@@ -10244,7 +10244,7 @@ RiShade चालू करें?</value>
     <value>इफ़ेक्ट</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>चुने गए इफ़ेक्ट चुनने के क्रम में Sober या Mocktail के अगली बार शुरू होने पर चलते हैं।</value>
+    <value>चुने गए इफ़ेक्ट चुनने के क्रम में Sober, Rosemary या Mocktail के अगली बार शुरू होने पर चलते हैं।</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>शेडर फ़ोल्डर खोलें</value>
@@ -10265,7 +10265,7 @@ RiShade चालू करें?</value>
     <value>ReShade Sober और Mocktail में चलता है। इस्तेमाल के लिए प्लेयर रनटाइम इनमें से किसी एक पर बदलें।</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade चालू है, और RiShade व ReShade Mocktail में साथ नहीं चल सकते, इसलिए ReShade छोड़ दिया गया है। RiShade बंद करें या Sober इस्तेमाल करें।</value>
+    <value>RiShade चालू है, और RiShade व ReShade Sober / Mocktail में साथ नहीं चल सकते, इसलिए ReShade छोड़ दिया गया है। RiShade बंद करें।</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>प्रेरणा और श्रेय</value>
@@ -11379,6 +11379,42 @@ RiShade चालू करें?</value>
   </data>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>वॉल्यूम {0}%</value>
+  </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} इंस्टॉल नहीं है। इस बार {1} Roblox खोल सकता है, और {0} आपका डिफ़ॉल्ट बना रहेगा।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} इस्तेमाल करें</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail समय पर शुरू नहीं हो पाया।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>आखिरी पूरा हुआ चरण: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan लेयर इंस्टॉल नहीं है।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox उन इफ़ेक्ट के बिना शुरू होगा।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>मूल फ़ाइल की एक कॉपी रखी गई है।</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>इंस्टॉल किए गए Roblox का हिस्सा नहीं</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} फ़ाइलें लोड नहीं करता</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} इस उपयोगकर्ता के लिए इंस्टॉल है</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} पूरे सिस्टम के लिए इंस्टॉल है</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober की एक और कॉपी इंस्टॉल है और उसका इस्तेमाल नहीं होता।</value>
   </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
