@@ -434,7 +434,6 @@
             <ui:Button Grid.Row="1" Grid.Column="1" Margin="6,0,0,0" Icon="Add24" ToolTip="{resources:Loc Ui_Pages_AddThisGameToYourLibrary}" Command="{Binding AddGameCommand}" />
           </Grid>
           </Border>
-          <TextBlock Margin="2,6,0,0" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{Binding StatusText}" Visibility="{Binding StatusVisibility}" />
         </StackPanel>
       </Border>
       <Border x:Name="SidebarResizer" Grid.Row="0" Grid.RowSpan="5" Width="8" Margin="0,0,-4,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" Panel.ZIndex="50" ToolTip="{resources:Loc Ui_Main_ResizeSidebar}" MouseLeftButtonDown="SidebarResizer_MouseLeftButtonDown" MouseMove="SidebarResizer_MouseMove" MouseLeftButtonUp="SidebarResizer_MouseLeftButtonUp" />
@@ -445,7 +444,10 @@
         <RowDefinition Height="Auto" />
         <RowDefinition Height="*" />
       </Grid.RowDefinitions>
-      <ProgressBar Grid.Row="0" Height="10" Margin="0,0,0,6" IsIndeterminate="True" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}" />
+      <StackPanel Grid.Row="0">
+        <ProgressBar Height="10" Margin="0,0,0,6" IsIndeterminate="True" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}" />
+        <ui:InfoBar Margin="2,0,14,10" Padding="12,8" IsOpen="{Binding IsStatusOpen, Mode=TwoWay}" Severity="{Binding StatusSeverity}" Message="{Binding StatusText}" Visibility="{Binding IsStatusOpen, Converter={StaticResource BoolToVis}}" />
+      </StackPanel>
 
       <ui:DynamicScrollViewer x:Name="DashboardScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="{Binding DashboardVisibility}" ScrollChanged="DashboardScroll_ScrollChanged">
         <StackPanel Margin="2,0,4,10">
@@ -691,7 +693,6 @@
               </DockPanel>
             </Grid>
           </Border>
-          <TextBlock Margin="2,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding StatusText}" Visibility="{Binding StatusVisibility}" />
           <Border Margin="0,12,0,0" Padding="0,10,0,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
             <UniformGrid Columns="5">
               <StackPanel Orientation="Horizontal" Margin="0,0,10,0">

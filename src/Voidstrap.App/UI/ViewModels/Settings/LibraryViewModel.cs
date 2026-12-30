@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Core.Search;
+using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.ViewModels.Settings;
 
@@ -1374,6 +1375,10 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
     }
 
+    private static readonly TimeSpan SuccessDuration = TimeSpan.FromSeconds(6);
+
+    private int _successCount;
+
     public string StatusText
     {
         get => _statusText;
@@ -1382,13 +1387,37 @@ public class LibraryViewModel : INotifyPropertyChanged
             if (_statusText != value)
             {
                 _statusText = value;
+                StatusSeverity = InfoBarSeverity.Warning;
                 OnPropertyChanged(nameof(StatusText));
-                OnPropertyChanged(nameof(StatusVisibility));
+                OnPropertyChanged(nameof(StatusSeverity));
+                OnPropertyChanged(nameof(IsStatusOpen));
             }
         }
     }
 
-    public Visibility StatusVisibility => string.IsNullOrEmpty(StatusText) ? Visibility.Collapsed : Visibility.Visible;
+    public InfoBarSeverity StatusSeverity { get; private set; } = InfoBarSeverity.Warning;
+
+    public bool IsStatusOpen
+    {
+        get => !string.IsNullOrEmpty(StatusText);
+        set
+        {
+            if (!value)
+                StatusText = "";
+        }
+    }
+
+    private async Task ShowSuccessAsync(string message)
+    {
+        StatusText = "";
+        StatusText = message;
+        StatusSeverity = InfoBarSeverity.Success;
+        OnPropertyChanged(nameof(StatusSeverity));
+        int shown = ++_successCount;
+        await Task.Delay(SuccessDuration);
+        if (shown == _successCount && StatusSeverity == InfoBarSeverity.Success)
+            StatusText = "";
+    }
 
     public bool IsLoading
     {
@@ -2601,11 +2630,13 @@ public class LibraryViewModel : INotifyPropertyChanged
         if (placeId == 0)
             return;
         string? created = await GameShortcut.CreateAsync(game.Name, Integrations.LaunchInterceptor.BuildExperienceUri(placeId), place, game.UniverseId);
-        string message =
-            created == null ? Strings.Library_ShortcutFailed
-            : place == GameShortcutPlace.StartMenu ? Strings.Library_StartMenuShortcutCreated
-            : Strings.Library_ShortcutCreated;
-        StatusText = string.Format(message, created ?? game.Name);
+        if (created == null)
+        {
+            StatusText = string.Format(Strings.Library_ShortcutFailed, game.Name);
+            return;
+        }
+        string message = place == GameShortcutPlace.StartMenu ? Strings.Library_StartMenuShortcutCreated : Strings.Library_ShortcutCreated;
+        _ = ShowSuccessAsync(string.Format(message, created));
     }
 
     private static string GameUrl(LibraryGameEntry game) => $"https://www.roblox.com/games/{game.PlaceId}";
