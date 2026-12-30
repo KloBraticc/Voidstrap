@@ -970,6 +970,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 #define SELDOM 0.03
                 #define ASTRAY 0.3
                 #define NEARBY 0.36
+                #define JOINED 0.8
                 #define BODY 0.15
                 #define HAND 0.22
 
@@ -1030,11 +1031,12 @@ namespace Voidstrap.Integrations.FrameWarp
                     return int2(t.y + WARMTHS * (t.x % SHELVES), t.z + GREENS * (t.x / SHELVES));
                 }
 
-                float homely(float2 p)
+                float homely(float2 p, float joined)
                 {
                     float away_ = length(p - full.xy * float2(0.5, 0.95));
                     if (length(orbit.xyz) >= 0.1) away_ = min(away_, length(p - full.xy * 0.5 - lens.y * orbit.xy / max(orbit.z, 0.05)));
-                    return 1 - smoothstep(NEARBY, NEARBY * 1.4, away_ * full.w);
+                    float reach = lerp(NEARBY, JOINED, smoothstep(0.3, 0.9, joined));
+                    return 1 - smoothstep(reach, reach * 1.4, away_ * full.w);
                 }
 
                 float central(float2 p)
@@ -1109,9 +1111,10 @@ namespace Voidstrap.Integrations.FrameWarp
                     float steep = length(slope), crossed = lerp(moved, abs(dot(q - p, slope)) / max(steep, 1e-4), smoothstep(0.02, 0.06, steep));
                     float inside = within(q) ? 1 : 0, bare = saturate(free / sum * 2 - 0.5) * (1 - votesThen.SampleLevel(lin, q * full.zw, 0).z);
                     float odd = min(lerp(MOST, world, bare), strange), known = max(bare, trust), move = turned * inside;
-                    float2 zone = min(zoneBefore.SampleLevel(lin, cellUvFull(p), 0).zw, 1);
+                    float4 zoned = zoneBefore.SampleLevel(lin, cellUvFull(p), 0);
+                    float2 zone = min(zoned.zw, 1);
                     float3 like = paletteThen[shelved(toned(c))].xyz;
-                    float home = homely(p), proven = max(bare * (1 - home * zone.x), trust), others = 1 - home * zone.y * like.y * smoothstep(0.6, 0.9, like.x);
+                    float home = homely(p, zoned.w), proven = max(bare * (1 - home * zone.x), trust), others = 1 - home * zone.y * like.y * smoothstep(0.6, 0.9, like.x);
                     float usual = max(known, lerp(GUESS, 1, smoothstep(0.1, 0.4, habit.SampleLevel(lin, cellUvFull(p), 0))));
                     float front = move * lerp(1, saturate(crossed - 0.75), home) * usual * saturate((min(odd, self) - still * 3) * 25 - 0.4);
                     float back = move * others * max(saturate(free / sum * 2 - 0.5) * saturate((min(self, still) - came * 3) * 25 - 0.4), proven * saturate((still - odd * 3) * 25 - 0.4));
@@ -1173,16 +1176,24 @@ namespace Voidstrap.Integrations.FrameWarp
                     return (votes.x - votes.y) / (votes.x + votes.y + PRIOR);
                 }
 
-                RWTexture2D<float2> coarseOut : register(u0);
+                Texture2D<float4> lessSeen : register(t3);
+                Texture2D<float4> paletteSeen : register(t4);
+                RWTexture2D<float4> coarseOut : register(u0);
+
+                #define OWNED 0.6
+                #define SURELY 0.85
+                #define WORLDLY 0.95
 
                 [numthreads(8, 8, 1)]
                 void CSCoarse(uint3 id : SV_DispatchThreadID)
                 {
-                    float2 sum = 0;
+                    float4 sum = 0;
                     [unroll] for (int k = 0; k < 16; k++)
                     {
-                        float2 uv = (id.xy + (float2(k & 3, k >> 2) + 0.5) * 0.25) * grid.zw, own = votesFirst.SampleLevel(lin, uv, 0).xy;
-                        sum += float2(smoothstep(0.1, 0.4, leaning(votesIn.SampleLevel(lin, uv, 0).xy)), smoothstep(0.03, 0.2, own.x) - smoothstep(0.03, 0.2, own.y));
+                        float2 uv = (id.xy + (float2(k & 3, k >> 2) + 0.5) * 0.25) * grid.zw;
+                        float4 own = votesFirst.SampleLevel(lin, uv, 0);
+                        float2 like = paletteSeen[shelved(toned(lessSeen.SampleLevel(lin, uv, 0).rgb))].xy;
+                        sum += float4(smoothstep(0.1, 0.4, leaning(votesIn.SampleLevel(lin, uv, 0).xy)), smoothstep(0.03, 0.2, own.x) - smoothstep(0.03, 0.2, own.y), like.y * smoothstep(OWNED, SURELY, like.x) * (1 - WORLDLY * own.w) * (1 - smoothstep(0.03, 0.2, own.y)), own.z);
                     }
                     coarseOut[id.xy] = sum / 16;
                 }
@@ -1236,15 +1247,20 @@ namespace Voidstrap.Integrations.FrameWarp
 
                 Texture2D<float4> zoneFirst : register(t0);
                 Texture2D<float4> zoneOld : register(t1);
+                Texture2D<float4> tints : register(t2);
 
                 #define GROWN 0.8
                 #define ENCLOSED 9
                 #define ATTACHED 2
 
+                #define TINTED 0.4
+                #define COLOURED 0.7
+
                 float solid(int2 at)
                 {
-                    float2 zone = zoneFirst[clamp(at, 0, int2(grid.xy) - 1)].xy;
-                    return max(smoothstep(0.3, 0.9, zone.x), smoothstep(0.5, 0.8, zone.y));
+                    int2 n = clamp(at, 0, int2(grid.xy) - 1);
+                    float2 zone = zoneFirst[n].xy;
+                    return max(max(smoothstep(0.3, 0.9, zone.x), smoothstep(0.5, 0.8, zone.y)), smoothstep(TINTED, COLOURED, tints[n].z * smoothstep(0.1, 0.4, tints[n].w)) * homely((n + 0.5) * grid.zw * full.xy, 1));
                 }
 
                 [numthreads(8, 8, 1)]
@@ -1293,7 +1309,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     if (any(at >= int2(full.xy))) return;
                     float2 p = at + 0.5;
                     float4 zone = zoneLast.SampleLevel(lin, cellUvFull(p), 0);
-                    if (zone.z * homely(p) < 0.1) return;
+                    if (zone.z * homely(p, zone.w) < 0.1) return;
                     float2 proof = steady(votesIn[at].xy);
                     float front = matteFresh[at];
                     bool own = (front > 0.7 && proof.x > 0.5) || (zone.y > 0.8 && proof.y < 0.1), other = front < 0.2 && proof.x < 0.1 && (proof.y > 0.5 || max(zone.w, central(p)) < 0.1);
@@ -1368,7 +1384,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     float4 zone = zoneThen.SampleLevel(lin, cellUvFull(p), 0);
                     float body = settled(zone);
                     float bias = BIAS * body * (1 - like.z);
-                    votes += homely(p) * max(PULL * float2(like.y * saturate(like.x * 2 - 1) * zone.w * (1 - own.w), like.z * min(zone.z, 1)), float2(bias, 0));
+                    votes += homely(p, zone.w) * max(PULL * float2(like.y * saturate(like.x * 2 - 1) * zone.w * (1 - own.w), like.z * min(zone.z, 1)), float2(bias, 0));
                     float2 proof = steady(own.xy);
                     float belief = proof.x * (1 - own.w) - proof.y;
                     beliefOut[id.xy] = max(lerp(leaning(votes), belief, 0.75 * abs(belief)), panelsFound[id.xy].x);
@@ -1394,7 +1410,8 @@ namespace Voidstrap.Integrations.FrameWarp
                         sum += w * smoothstep(proof, proof + 0.2, beliefIn[n]);
                         all_ += w;
                     }
-                    float front = sum / all_, near = homely(p), filled = zoneThen.SampleLevel(lin, cellUvFull(p), 0).z - 1, solid_ = zoneThen.SampleLevel(lin, cellUvFull(p), 0).y, own = steady(judgedOwn[at].xy).x, about = 0;
+                    float4 zone = zoneThen.SampleLevel(lin, cellUvFull(p), 0);
+                    float front = sum / all_, near = homely(p, zone.w), filled = zone.z - 1, solid_ = zone.y, own = steady(judgedOwn[at].xy).x, about = 0;
                     [branch] if (near > 0)
                     {
                         [unroll] for (int i = 0; i < 8; i++)
@@ -1453,7 +1470,8 @@ namespace Voidstrap.Integrations.FrameWarp
                         return;
                     }
                     float cover = covered(matteNow, p, 1.5);
-                    float beside = homely(p) * min(zoneNow.SampleLevel(lin, cellUvFull(p), 0).z, 1);
+                    float4 zone = zoneNow.SampleLevel(lin, cellUvFull(p), 0);
+                    float beside = homely(p, zone.w) * min(zone.z, 1);
                     if (beside * old.a > 0.01) old *= 1 - CLEANED * beside * copied(old.rgb / old.a).x;
                     float sure = min(max(old.a, TRUST) + max((1 - beside) * TRUST, saturate(-beliefNow[at] * 3)), 1);
                     float adopt = (1 - smoothstep(0.05, 0.3, cover)) * (1 - votesNow[at].z * smoothstep(0.05, 0.3, covered(matteNow, p, BESIDE))) * (1 - panelsNow[at].y) * smoothstep(0.05, 0.3, now[at].a);
