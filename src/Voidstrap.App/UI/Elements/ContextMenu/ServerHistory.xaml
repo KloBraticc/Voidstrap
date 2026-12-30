@@ -2,12 +2,10 @@
   <Window.Resources>
     <BooleanToVisibilityConverter x:Key="WhenTrue" />
     <DataTemplate x:Key="ServerStatus" DataType="{x:Type models:HistoryVisit}">
-      <Border Padding="8,3" CornerRadius="10" Background="{DynamicResource ControlFillColorSecondaryBrush}" Visibility="{Binding HasStatus, Converter={StaticResource WhenTrue}}">
-        <StackPanel Orientation="Horizontal">
-          <Ellipse x:Name="Dot" Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource TextFillColorTertiaryBrush}" />
-          <TextBlock FontSize="12" Text="{Binding StatusText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-        </StackPanel>
-      </Border>
+      <StackPanel Orientation="Horizontal" Visibility="{Binding HasStatus, Converter={StaticResource WhenTrue}}">
+        <Ellipse x:Name="Dot" Width="7" Height="7" Margin="0,1,6,0" VerticalAlignment="Center" Fill="{DynamicResource TextFillColorTertiaryBrush}" />
+        <TextBlock FontSize="12" Text="{Binding StatusText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+      </StackPanel>
       <DataTemplate.Triggers>
         <DataTrigger Binding="{Binding IsRunning}" Value="True">
           <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource SystemFillColorSuccessBrush}" />
@@ -23,6 +21,30 @@
         </DataTrigger>
       </DataTemplate.Triggers>
     </DataTemplate>
+    <Style x:Key="VisitsToggle" TargetType="{x:Type ToggleButton}">
+      <Setter Property="OverridesDefaultStyle" Value="True" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ToggleButton}">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <TextBlock FontSize="12" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" />
+              <ui:SymbolIcon x:Name="Arrow" Margin="4,1,0,0" FontSize="11" VerticalAlignment="Center" Symbol="ChevronDown24" Foreground="{TemplateBinding Foreground}" />
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Arrow" Property="Symbol" Value="ChevronUp24" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
   </Window.Resources>
   <Window.InputBindings>
     <KeyBinding Key="Escape" Command="{Binding CloseWindowCommand}" />
@@ -76,7 +98,7 @@
             <Setter Property="Template">
               <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListViewItem}">
-                  <Border Margin="0,0,14,8" Padding="14,12" CornerRadius="8" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                  <Border Margin="0,0,14,0" Padding="4,14" BorderThickness="0,0,0,1" Background="Transparent" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
                     <ContentPresenter />
                   </Border>
                 </ControlTemplate>
@@ -86,54 +108,52 @@
         </ItemsControl.ItemContainerStyle>
         <ItemsControl.ItemTemplate>
           <DataTemplate DataType="{x:Type models:HistoryGame}">
-            <StackPanel>
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Border Width="64" Height="64" VerticalAlignment="Center" CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                  <Grid>
-                    <ui:SymbolIcon Symbol="Games24" FontSize="26" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" Stretch="UniformToFill" />
-                  </Grid>
-                </Border>
-                <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
-                  <TextBlock FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" ToolTip="{Binding Name}" />
-                  <TextBlock Margin="0,1,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Creator}" Visibility="{Binding HasCreator, Converter={StaticResource WhenTrue}}" />
-                  <TextBlock Margin="0,6,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Latest.FullDetailText}" ToolTip="{Binding Latest.FullDetailText}" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Border Width="72" Height="72" VerticalAlignment="Top" CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+                <Grid>
+                  <ui:SymbolIcon Symbol="Games24" FontSize="26" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" Stretch="UniformToFill" />
+                </Grid>
+              </Border>
+              <StackPanel Grid.Column="1" Margin="16,0,12,0" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock MaxWidth="360" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                  <ContentControl Margin="12,1,0,0" VerticalAlignment="Center" Focusable="False" Content="{Binding Latest}" ContentTemplate="{StaticResource ServerStatus}" />
                 </StackPanel>
-                <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                  <ContentControl HorizontalAlignment="Right" Focusable="False" Content="{Binding Latest}" ContentTemplate="{StaticResource ServerStatus}" />
-                  <StackPanel Margin="0,8,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
-                    <ui:Button Width="34" Height="34" Margin="0,0,6,0" Padding="0" Icon="Link24" ToolTip="{resources:Loc ContextMenu_GameHistory_CopyLink}" AutomationProperties.Name="{resources:Loc ContextMenu_GameHistory_CopyLink}" Command="{Binding DataContext.CopyLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding Latest}" />
-                    <ui:Button Height="34" Margin="0,0,6,0" Padding="12,0" Icon="Play24" Content="{resources:Loc Ui_Pages_Play}" Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" />
-                    <ui:Button Height="34" Padding="12,0" Appearance="Primary" Icon="ArrowEnterLeft24" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.RejoinCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding Latest}" Visibility="{Binding Latest.CanRejoin, Converter={StaticResource WhenTrue}}" />
-                  </StackPanel>
-                </StackPanel>
-              </Grid>
-              <Expander Margin="0,10,0,0" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" Expanded="Visits_Expanded" Header="{Binding VisitsText}" Visibility="{Binding HasEarlierVisits, Converter={StaticResource WhenTrue}}">
-                <ItemsControl ItemsSource="{Binding EarlierVisits}" Focusable="False">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate DataType="{x:Type models:HistoryVisit}">
-                      <Grid Margin="0,4">
-                        <Grid.ColumnDefinitions>
-                          <ColumnDefinition Width="*" />
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FullDetailText}" ToolTip="{Binding FullDetailText}" />
-                        <ContentControl Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Focusable="False" Content="{Binding}" ContentTemplate="{StaticResource ServerStatus}" />
-                        <ui:Button Grid.Column="2" Width="30" Height="30" Margin="8,0,0,0" Padding="0" Icon="Link24" ToolTip="{resources:Loc ContextMenu_GameHistory_CopyLink}" AutomationProperties.Name="{resources:Loc ContextMenu_GameHistory_CopyLink}" Command="{Binding DataContext.CopyLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" />
-                        <ui:Button Grid.Column="3" Height="30" Margin="6,0,0,0" Padding="10,0" FontSize="12" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.RejoinCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" IsEnabled="{Binding CanRejoin}" />
-                      </Grid>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </Expander>
-            </StackPanel>
+                <TextBlock Margin="0,4,0,0" FontSize="12.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Latest.FullDetailText}" ToolTip="{Binding Latest.FullDetailText}" />
+                <ToggleButton Margin="0,5,0,0" Style="{StaticResource VisitsToggle}" Content="{Binding VisitsText}" IsChecked="{Binding IsExpanded, Mode=TwoWay}" Checked="Visits_Expanded" Visibility="{Binding HasEarlierVisits, Converter={StaticResource WhenTrue}}" />
+              </StackPanel>
+              <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal">
+                <ui:Button Width="34" Height="34" Margin="0,0,6,0" Padding="0" Appearance="Transparent" Icon="Link24" ToolTip="{resources:Loc ContextMenu_GameHistory_CopyLink}" AutomationProperties.Name="{resources:Loc ContextMenu_GameHistory_CopyLink}" Command="{Binding DataContext.CopyLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding Latest}" />
+                <ui:Button Height="34" MinWidth="92" Padding="12,0" Appearance="Primary" Icon="Play24" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.RejoinCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding Latest}" Visibility="{Binding Latest.CanRejoin, Converter={StaticResource WhenTrue}}" />
+                <ui:Button Height="34" MinWidth="92" Padding="12,0" Icon="Play24" Content="{resources:Loc Ui_Pages_Play}" Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" Visibility="{Binding Latest.CanRejoin, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+              </StackPanel>
+              <ItemsControl Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="16,8,0,0" Focusable="False" ItemsSource="{Binding EarlierVisits}" Visibility="{Binding IsExpanded, Converter={StaticResource WhenTrue}}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="{x:Type models:HistoryVisit}">
+                    <Grid Height="30">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="92" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding FullDetailText}" ToolTip="{Binding FullDetailText}" />
+                      <ContentControl Grid.Column="1" Margin="8,0,12,0" VerticalAlignment="Center" Focusable="False" Content="{Binding}" ContentTemplate="{StaticResource ServerStatus}" />
+                      <ui:Button Grid.Column="2" Height="26" Padding="10,0" HorizontalAlignment="Stretch" FontSize="12" Appearance="Transparent" Content="{resources:Loc ContextMenu_GameHistory_Rejoin}" Command="{Binding DataContext.RejoinCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" Visibility="{Binding CanRejoin, Converter={StaticResource WhenTrue}}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ListView>

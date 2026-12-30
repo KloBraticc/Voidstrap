@@ -18,8 +18,6 @@ internal sealed class HistoryGame(string key) : NotifyPropertyChangedViewModel
 
     public string Creator => Latest.Session.UniverseDetails?.Data?.Creator?.Name ?? "";
 
-    public bool HasCreator => Creator.Length > 0;
-
     public string? IconUrl => Latest.Session.UniverseDetails?.Thumbnail?.ImageUrl;
 
     public TimeSpan Played => Visits.Aggregate(TimeSpan.Zero, static (total, visit) => total + visit.Played);
