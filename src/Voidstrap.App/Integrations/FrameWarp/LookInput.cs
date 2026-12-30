@@ -17,7 +17,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double ScaleKeep = 0.95;
         private const double LooseReports = 1.5;
         private const double UnheardCounts = 60;
+        private const int UnheardReports = 4;
         private const int MostRestarts = 3;
+        private const double ForgiveMs = 10000;
         private const double LongestReportGapMs = 40;
         private const double NoticedLateMs = 4;
 
@@ -52,6 +54,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private double _releasedMs = double.NegativeInfinity;
         private MouseHook? _hook;
         private int _restarts;
+        private double _restartedMs;
+        private bool _refused;
+        private int _unheardReports;
         private bool _rightPressed;
         private bool _dragging;
         private LookAngles _reported;
@@ -118,7 +123,7 @@ namespace Voidstrap.Integrations.FrameWarp
             lock (_gate)
             {
                 _listening = false;
-                _restarts = MostRestarts;
+                _refused = true;
                 StopHook();
             }
         }
@@ -156,6 +161,12 @@ namespace Voidstrap.Integrations.FrameWarp
             lock (_gate)
             {
                 TakeMoves();
+                if (report.TimeMs - _restartedMs > ForgiveMs)
+                {
+                    _restarts = 0;
+                    if (_listening && _hook == null)
+                        StartHook();
+                }
                 if (_hook != null)
                 {
                     Confirm(report);
@@ -210,9 +221,10 @@ namespace Voidstrap.Integrations.FrameWarp
             }
             var counts = new LookAngles(report.DeltaX, report.DeltaY);
             _reported += counts;
-            _unheard = _guessed == default ? _unheard + counts.Length : 0;
-            if (_unheard > UnheardCounts)
-                Listen();
+            bool heard = _guessed != default;
+            (_unheard, _unheardReports) = heard ? (0, 0) : (_unheard + counts.Length, _unheardReports + 1);
+            if (_unheard > UnheardCounts && _unheardReports >= UnheardReports)
+                Listen(report.TimeMs);
             if (_hook == null || report.TimeMs - _confirmedMs < ConfirmGapMs)
                 return;
             LookAngles plain = _guessed * (1 / _scale);
@@ -229,22 +241,24 @@ namespace Voidstrap.Integrations.FrameWarp
             _confirmedMs = report.TimeMs;
         }
 
-        private void Listen()
+        private void Listen(double nowMs)
         {
             const string LOG_IDENT = "LookInput::Listen";
             StopHook();
             _restarts++;
+            _restartedMs = nowMs;
             StartHook();
             App.Logger.WriteLine(LOG_IDENT, "Windows stopped passing on the mouse movements, " + (_hook != null ? "listening again" : "using the usual mouse reports"));
         }
 
         private void StartHook()
         {
-            if (_restarts >= MostRestarts)
+            if (_refused || _restarts >= MostRestarts)
                 return;
             _hook = MouseHook.Start();
-            if (_hook == null)
-                _restarts = MostRestarts;
+            _refused = _hook == null;
+            if (_hook != null)
+                Path.LateMs = 0;
         }
 
         private void StopHook()
@@ -253,6 +267,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _hook?.Dispose();
             _hook = null;
             _unheard = 0;
+            _unheardReports = 0;
             _reported = _guessed = _owed = default;
         }
 

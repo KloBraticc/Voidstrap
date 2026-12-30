@@ -91,6 +91,7 @@ namespace Voidstrap.Integrations.Overlays
                 _gpuTime ??= new ProcessGpuTime(_device!);
                 _look = new LookInput();
                 _look.ReadSettings();
+                string source = _look.Source;
                 _warpScreen = new WarpScreen(_hwnd);
                 _feed = new WarpFeed(_device!, _factory!, _warpScreen);
                 if (_wgc != null && !OpenCapture())
@@ -100,7 +101,7 @@ namespace Voidstrap.Integrations.Overlays
                 ResizeFrameGen();
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Frame Warp stage attached, mouse sensitivity {_look.Sensitivity:0.###}, {_look.Source}, step {_warpLoad.Step + 1} of {WarpEffort.Steps.Length}, it starts once it knows how the camera follows the mouse"
+                    $"Frame Warp stage attached, mouse sensitivity {_look.Sensitivity:0.###}, {source}, step {_warpLoad.Step + 1} of {WarpEffort.Steps.Length}, it starts once it knows how the camera follows the mouse"
                 );
             }
             catch (Exception ex)
