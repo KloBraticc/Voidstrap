@@ -1,18 +1,24 @@
 use std::cell::RefCell;
-use std::collections::HashSet;
-use std::fs::{self, File};
-use std::io::{self, BufReader, BufWriter, Read, Seek};
+use std::cmp::Reverse;
+use std::collections::{HashMap, HashSet};
+use std::fs::{self, File, OpenOptions};
+use std::io::{self, BufReader, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicUsize, Ordering};
+use std::sync::Arc;
 use zip::ZipArchive;
 
 pub const OK: i32 = 0;
 pub const FAILED: i32 = 1;
 pub const CANCELLED: i32 = 2;
 
-const PARALLEL_MIN_BYTES: u64 = 8 * 1024 * 1024;
-const MAX_THREADS: usize = 4;
-const WRITE_BUFFER: usize = 256 * 1024;
+const PARALLEL_MIN_BYTES: u64 = 4 * 1024 * 1024;
+const PARALLEL_MIN_FILES: usize = 32;
+const MAX_THREADS: usize = 8;
+const READ_BUFFER: usize = 64 * 1024;
+const WRITE_BUFFER: usize = 1024 * 1024;
+
+static HELPERS: AtomicUsize = AtomicUsize::new(0);
 
 thread_local! {
     static LAST_ERROR: RefCell<String> = const { RefCell::new(String::new()) };
@@ -75,12 +81,103 @@ fn windows_reserved_name(component: &str) -> bool {
         })
 }
 
-fn ensure_directory(root: &Path, relative: &Path) -> Result<(), ExtractError> {
+#[derive(Clone)]
+struct SharedFile {
+    file: Arc<File>,
+    length: u64,
+    position: u64,
+}
+
+impl SharedFile {
+    fn open(path: &Path) -> io::Result<Self> {
+        let file = File::open(path)?;
+        let length = file.metadata()?.len();
+        Ok(Self { file: Arc::new(file), length, position: 0 })
+    }
+}
+
+impl Read for SharedFile {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        #[cfg(windows)]
+        let read = std::os::windows::fs::FileExt::seek_read(&*self.file, buffer, self.position)?;
+        #[cfg(unix)]
+        let read = std::os::unix::fs::FileExt::read_at(&*self.file, buffer, self.position)?;
+        self.position += read as u64;
+        Ok(read)
+    }
+}
+
+impl Seek for SharedFile {
+    fn seek(&mut self, target: SeekFrom) -> io::Result<u64> {
+        let position = match target {
+            SeekFrom::Start(position) => Some(position),
+            SeekFrom::End(offset) => self.length.checked_add_signed(offset),
+            SeekFrom::Current(offset) => self.position.checked_add_signed(offset),
+        };
+        self.position = position.ok_or(io::ErrorKind::InvalidInput)?;
+        Ok(self.position)
+    }
+}
+
+type Archive = ZipArchive<BufferedFile>;
+
+struct BufferedFile(BufReader<SharedFile>);
+
+impl BufferedFile {
+    fn new(file: SharedFile) -> Self {
+        Self(BufReader::with_capacity(READ_BUFFER, file))
+    }
+}
+
+impl Clone for BufferedFile {
+    fn clone(&self) -> Self {
+        Self::new(self.0.get_ref().clone())
+    }
+}
+
+impl Read for BufferedFile {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        self.0.read(buffer)
+    }
+}
+
+impl Seek for BufferedFile {
+    fn seek(&mut self, target: SeekFrom) -> io::Result<u64> {
+        self.0.seek(target)
+    }
+}
+
+struct Item {
+    index: usize,
+    target: PathBuf,
+    size: u64,
+}
+
+struct Helper;
+
+impl Helper {
+    fn claim(limit: usize) -> Option<Self> {
+        HELPERS
+            .try_update(Ordering::Relaxed, Ordering::Relaxed, |active| (active < limit).then_some(active + 1))
+            .ok()
+            .map(|_| Self)
+    }
+}
+
+impl Drop for Helper {
+    fn drop(&mut self) {
+        HELPERS.fetch_sub(1, Ordering::Relaxed);
+    }
+}
+
+fn ensure_directory(root: &Path, relative: &Path, ready: &mut HashSet<PathBuf>) -> Result<(), ExtractError> {
     let mut current = root.to_path_buf();
-    ensure_one_directory(&current)?;
     for component in relative.components() {
         current.push(component);
-        ensure_one_directory(&current)?;
+        if !ready.contains(&current) {
+            ensure_one_directory(&current)?;
+            ready.insert(current.clone());
+        }
     }
     Ok(())
 }
@@ -96,50 +193,99 @@ fn ensure_one_directory(path: &Path) -> Result<(), ExtractError> {
     }
 }
 
-fn open_archive(path: &Path) -> Result<ZipArchive<BufReader<File>>, ExtractError> {
-    let file = File::open(path)?;
-    Ok(ZipArchive::new(BufReader::with_capacity(64 * 1024, file))?)
+fn create_target(path: &Path) -> Result<File, ExtractError> {
+    match OpenOptions::new().write(true).create_new(true).open(path) {
+        Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
+            if fs::symlink_metadata(path).is_ok_and(|metadata| metadata.file_type().is_symlink() || !metadata.is_file()) {
+                return Err(ExtractError::Failed("Extraction target is not a regular file".into()));
+            }
+            Ok(File::create(path)?)
+        }
+        result => Ok(result?),
+    }
 }
 
-fn extract_range<R: Read + Seek>(
-    archive: &mut ZipArchive<R>,
-    indices: &[usize],
-    root: &Path,
-    filter: Option<&HashSet<String>>,
-    stop: &dyn Fn() -> bool,
-) -> Result<(), ExtractError> {
-    for &index in indices {
+fn plan(archive: &mut Archive, root: &Path, filter: Option<&HashSet<String>>, stop: &dyn Fn() -> bool) -> Result<Vec<Item>, ExtractError> {
+    let mut ready = HashSet::new();
+    let mut items: Vec<Item> = Vec::with_capacity(archive.len());
+    let mut places: HashMap<String, usize> = HashMap::with_capacity(archive.len());
+    for index in 0..archive.len() {
         if stop() {
             return Err(ExtractError::Cancelled);
         }
-        let mut entry = archive.by_index(index)?;
-        let name = entry.name()?.into_owned();
+        let entry = archive.by_index_raw(index)?;
+        let name = entry.name()?;
         let (relative, is_dir) = match normalize_entry_name(&name) {
             EntryName::Skip => continue,
             EntryName::Unsafe => return Err(ExtractError::Failed(format!("Unsafe entry path {name}"))),
             EntryName::Path(relative, is_dir) => (relative, is_dir || entry.is_dir()),
         };
-        if let Some(filter) = filter {
-            if is_dir || !filter.contains(&relative.to_lowercase()) {
-                continue;
-            }
-        }
-        let target = root.join(&relative);
-        if is_dir {
-            ensure_directory(root, Path::new(&relative))?;
+        if filter.is_some_and(|filter| is_dir || !filter.contains(&relative.to_lowercase())) {
             continue;
         }
-        if let Some(parent) = Path::new(&relative).parent() {
-            ensure_directory(root, parent)?;
+        let key = if cfg!(windows) { relative.to_lowercase() } else { relative.clone() };
+        let relative = Path::new(&relative);
+        if is_dir {
+            ensure_directory(root, relative, &mut ready)?;
+            continue;
         }
-        if fs::symlink_metadata(&target).is_ok_and(|metadata| metadata.file_type().is_symlink() || !metadata.is_file()) {
-            return Err(ExtractError::Failed("Extraction target is not a regular file".into()));
+        if let Some(parent) = relative.parent() {
+            ensure_directory(root, parent, &mut ready)?;
         }
-        let out = File::create(&target)?;
-        out.set_len(entry.size())?;
-        let mut writer = BufWriter::with_capacity(WRITE_BUFFER, out);
-        io::copy(&mut entry, &mut writer)?;
-        writer.into_inner().map_err(|e| ExtractError::Failed(e.to_string()))?;
+        let item = Item { index, target: root.join(relative), size: entry.size() };
+        match places.get(&key) {
+            Some(&place) => items[place] = item,
+            None => {
+                places.insert(key, items.len());
+                items.push(item);
+            }
+        }
+    }
+    Ok(items)
+}
+
+fn read_full(source: &mut impl Read, buffer: &mut [u8]) -> io::Result<usize> {
+    let mut filled = 0;
+    while filled < buffer.len() {
+        match source.read(&mut buffer[filled..]) {
+            Ok(0) => break,
+            Ok(read) => filled += read,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+            Err(error) => return Err(error),
+        }
+    }
+    Ok(filled)
+}
+
+fn extract_item(archive: &mut Archive, item: &Item, buffer: &mut Vec<u8>) -> Result<(), ExtractError> {
+    let mut entry = archive.by_index(item.index)?;
+    let mut target = create_target(&item.target)?;
+    if item.size >= WRITE_BUFFER as u64 {
+        target.set_len(item.size)?;
+    }
+    let wanted = (item.size + 1).min(WRITE_BUFFER as u64) as usize;
+    if buffer.len() < wanted {
+        buffer.resize(wanted, 0);
+    }
+    loop {
+        let read = read_full(&mut entry, buffer)?;
+        target.write_all(&buffer[..read])?;
+        if read < buffer.len() {
+            return Ok(());
+        }
+    }
+}
+
+fn work(mut archive: Archive, items: &[Item], next: &AtomicUsize, failed: &AtomicBool, cancel: &(dyn Fn() -> bool + Sync)) -> Result<(), ExtractError> {
+    let mut buffer = Vec::new();
+    while let Some(item) = items.get(next.fetch_add(1, Ordering::Relaxed)) {
+        if failed.load(Ordering::Relaxed) || cancel() {
+            return Err(ExtractError::Cancelled);
+        }
+        if let Err(error) = extract_item(&mut archive, item, &mut buffer) {
+            failed.store(true, Ordering::Relaxed);
+            return Err(error);
+        }
     }
     Ok(())
 }
@@ -150,50 +296,43 @@ pub fn extract(
     filter: Option<&HashSet<String>>,
     cancel: &(dyn Fn() -> bool + Sync),
 ) -> Result<(), ExtractError> {
-    ensure_directory(dest, Path::new(""))?;
-    let mut archive = open_archive(zip_path)?;
-    let count = archive.len();
-    let size = fs::metadata(zip_path)?.len();
-    let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(MAX_THREADS);
-    let indices: Vec<usize> = (0..count).collect();
-    if threads <= 1 || size < PARALLEL_MIN_BYTES || count < threads * 2 {
-        return extract_range(&mut archive, &indices, dest, filter, cancel);
-    }
-    drop(archive);
-    let failed = AtomicBool::new(false);
-    let stop = || failed.load(Ordering::Relaxed) || cancel();
-    let chunks: Vec<Vec<usize>> = (0..threads)
-        .map(|t| indices.iter().copied().filter(|i| i % threads == t).collect())
-        .collect();
+    ensure_one_directory(dest)?;
+    let mut archive = ZipArchive::new(BufferedFile::new(SharedFile::open(zip_path)?))?;
+    let mut items = plan(&mut archive, dest, filter, cancel)?;
+    items.sort_by_key(|item| Reverse(item.size));
+    let total = items.iter().fold(0u64, |sum, item| sum.saturating_add(item.size));
+    let cores = std::thread::available_parallelism().map_or(1, |count| count.get());
+    let wanted = if total >= PARALLEL_MIN_BYTES || items.len() >= PARALLEL_MIN_FILES { cores.min(MAX_THREADS).min(items.len()) } else { 1 };
+    let (next, failed) = (AtomicUsize::new(0), AtomicBool::new(false));
     let results: Vec<Result<(), ExtractError>> = std::thread::scope(|scope| {
-        let handles: Vec<_> = chunks
-            .iter()
-            .map(|chunk| {
-                let stop = &stop;
-                let failed = &failed;
-                scope.spawn(move || {
-                    let result = open_archive(zip_path).and_then(|mut a| extract_range(&mut a, chunk, dest, filter, stop));
-                    if result.is_err() {
-                        failed.store(true, Ordering::Relaxed);
-                    }
-                    result
-                })
+        let threads: Vec<_> = (1..wanted)
+            .map_while(|_| Helper::claim(cores))
+            .filter_map(|helper| {
+                let archive = archive.clone();
+                let (items, next, failed) = (&items, &next, &failed);
+                std::thread::Builder::new()
+                    .spawn_scoped(scope, move || {
+                        let _helper = helper;
+                        work(archive, items, next, failed, cancel)
+                    })
+                    .ok()
             })
             .collect();
-        handles
+        let own = work(archive, &items, &next, &failed, cancel);
+        threads
             .into_iter()
-            .map(|h| h.join().unwrap_or_else(|_| Err(ExtractError::Failed("Extraction thread panicked".into()))))
+            .map(|thread| thread.join().unwrap_or_else(|_| Err(ExtractError::Failed("Extraction thread panicked".into()))))
+            .chain([own])
             .collect()
     });
-    for result in &results {
-        if let Err(ExtractError::Failed(message)) = result {
-            return Err(ExtractError::Failed(message.clone()));
+    let mut cancelled = cancel();
+    for result in results {
+        match result {
+            Err(ExtractError::Cancelled) => cancelled = true,
+            result => result?,
         }
     }
-    if cancel() {
-        return Err(ExtractError::Cancelled);
-    }
-    Ok(())
+    if cancelled { Err(ExtractError::Cancelled) } else { Ok(()) }
 }
 
 unsafe fn utf16_string(ptr: *const u16, len: usize) -> Option<String> {
@@ -324,6 +463,59 @@ mod tests {
         extract(&archive, &output, None, &|| false).unwrap();
         assert_eq!(fs::read(output.join("content/data.txt")).unwrap(), b"package data");
         assert!(matches!(extract(&archive, &output, None, &|| true), Err(ExtractError::Cancelled)));
+    }
+
+    #[test]
+    fn extracts_many_files_in_parallel_and_replaces_existing_ones() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("package.zip");
+        let output = temp.path().join("output");
+        let content = |index: usize| -> Vec<u8> { (0..if index == 99 { 3_000_000 } else { index * 2_000 }).map(|byte| (byte * index) as u8).collect() };
+        let mut archive = zip::ZipWriter::new(File::create(&path).unwrap());
+        for index in 0..100 {
+            archive.start_file(format!("folder{}/deep/file{index}.bin", index % 7), SimpleFileOptions::default()).unwrap();
+            archive.write_all(&content(index)).unwrap();
+        }
+        archive.finish().unwrap();
+        for _ in 0..2 {
+            extract(&path, &output, None, &|| false).unwrap();
+            for index in 0..100 {
+                let file = output.join(format!("folder{}/deep/file{index}.bin", index % 7));
+                assert!(fs::read(&file).unwrap() == content(index), "{file:?}");
+                fs::write(&file, vec![9; 5_000_000 / (index + 1)]).unwrap();
+            }
+        }
+    }
+
+    #[test]
+    fn keeps_the_last_entry_when_a_name_repeats() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("package.zip");
+        let mut archive = zip::ZipWriter::new(File::create(&path).unwrap());
+        for (name, data) in [("data\\file.txt", "first, longer"), ("data/file.txt", "last")] {
+            archive.start_file(name, SimpleFileOptions::default()).unwrap();
+            archive.write_all(data.as_bytes()).unwrap();
+        }
+        archive.finish().unwrap();
+        extract(&path, &temp.path().join("output"), None, &|| false).unwrap();
+        assert_eq!(fs::read(temp.path().join("output/data/file.txt")).unwrap(), b"last");
+    }
+
+    #[test]
+    fn reports_damaged_content() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("package.zip");
+        let mut archive = zip::ZipWriter::new(File::create(&path).unwrap());
+        for index in 0..40 {
+            archive.start_file(format!("{index}.txt"), SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored)).unwrap();
+            archive.write_all(format!("content of {index}").as_bytes()).unwrap();
+        }
+        archive.finish().unwrap();
+        let mut bytes = fs::read(&path).unwrap();
+        let place = bytes.windows(13).position(|part| part == b"content of 25").unwrap();
+        bytes[place] ^= 1;
+        fs::write(&path, bytes).unwrap();
+        assert!(matches!(extract(&path, &temp.path().join("output"), None, &|| false), Err(ExtractError::Failed(_))));
     }
 
     #[test]
