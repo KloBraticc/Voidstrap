@@ -156,7 +156,7 @@ public static partial class LaunchInterceptor
 
     public static bool ContainsSpecificGameInstance(string args)
     {
-        if (PrivateServerCodePattern.IsMatch(args))
+        if (IsPrivateServerJoin(args))
         {
             return true;
         }

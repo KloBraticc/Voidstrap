@@ -75,6 +75,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             ["KeyStyle"] = HandleXmlElement_KeyStyle,
             ["Key"] = HandleXmlElement_Key,
             ["CpsText"] = HandleXmlElement_CpsText,
+            ["StatText"] = HandleXmlElement_StatText,
             ["MouseCircle"] = HandleXmlElement_MouseCircle
         };
 

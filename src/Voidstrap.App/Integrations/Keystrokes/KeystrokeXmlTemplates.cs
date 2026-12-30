@@ -11,6 +11,8 @@ internal static class KeystrokeXmlTemplates
         <KeyStyle ... />                    look shared by every Key, placed directly under the root
         <Key Input="W" ... />               one key, anything set here wins over KeyStyle
         <CpsText Input="LMB" />             clicks per second as text, Format="{0} CPS"
+        <StatText Metric="Kps" />           live stat: Kps, MaxKps, Total or Bpm; Format="{0}"
+                                            optional Inputs="D,F,J,K" limits the counted inputs
         <MouseCircle Size="88" />           circle with a dot that follows the mouse
 
         Key and KeyStyle:
@@ -22,6 +24,10 @@ internal static class KeystrokeXmlTemplates
           Foreground  PressedForeground  CpsForeground  PressedCpsForeground
           FontSize  FontWeight  FontFamily  CpsFontSize  CpsFormat  ShowCps
           PressedScale          size while held, 0.96 by default, 1 turns it off
+          PressTrailHeight      height of the lane the press bars rise in, 0 by default (off)
+          PressTrailMs          lifetime of one press bar, 450 by default
+          PressTrailBlockHeight minimum height of each emitted block, 18 by default
+          PressTrailBrush       press bar color, Accent by default
           Image  PressedImage   picture from the theme folder, theme://name.png
           ImageStretch  ImageOpacity
           Elements placed inside a Key are drawn behind its label.
@@ -40,6 +46,8 @@ internal static class KeystrokeXmlTemplates
         {SystemAccentColorPrimaryBrush}. A gradient goes in a child, for example
         <Key.Background><LinearGradientBrush>...</LinearGradientBrush></Key.Background>.
         Keys hidden in the overlay settings disappear on their own, and so does the CPS line.
+        StatText values: Kps = presses in the last second; MaxKps = highest Kps since reset;
+        Total = presses since reset; Bpm = live tempo estimate, 0 while idle.
         """;
 
     public const string Classic = """
@@ -110,6 +118,34 @@ internal static class KeystrokeXmlTemplates
               <CpsText Input="LMB" Format="{0} L" FontSize="16" FontWeight="SemiBold" Foreground="#FFFFFF" />
               <TextBlock Text="  |  " FontSize="16" Foreground="#606068" />
               <CpsText Input="RMB" Format="{0} R" FontSize="16" FontWeight="SemiBold" Foreground="#FFFFFF" />
+            </StackPanel>
+          </Border>
+        </VoidstrapKeystrokes>
+        """;
+
+    public const string Jkps = """
+        <VoidstrapKeystrokes Version="1">
+          <KeyStyle Background="#101116" PressedBackground="#2A2C36" BorderBrush="#383B46" BorderThickness="1"
+                    CornerRadius="10" Width="54" Height="56" Foreground="#D9DBE1" PressedForeground="#FFFFFF"
+                    FontFamily="Segoe UI" FontSize="26" FontWeight="SemiBold" PressedScale="1" ShowCps="False"
+                    PressTrailHeight="300" PressTrailMs="1200" PressTrailBlockHeight="40"
+                    PressTrailBrush="#F4F4F4" />
+          <Border Background="#D01B1C22" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="12" Padding="14,10,16,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+              <Key Input="D" Margin="0,0,7,0" />
+              <Key Input="F" Margin="0,0,7,0" />
+              <Key Input="J" Margin="0,0,7,0" />
+              <Key Input="K" />
+              <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" Width="124" Margin="14,0,0,5">
+                <StatText Metric="MaxKps" Format="Max: {0}" FontFamily="Segoe UI" FontSize="19" FontWeight="SemiBold"
+                          Foreground="#F3F4F6" Margin="0,0,0,1" />
+                <StatText Metric="Total" Format="Total: {0}" FontFamily="Segoe UI" FontSize="19" FontWeight="SemiBold"
+                          Foreground="#F3F4F6" Margin="0,0,0,1" />
+                <StatText Metric="Bpm" Format="BPM: {0}" FontFamily="Segoe UI" FontSize="19" FontWeight="SemiBold"
+                          Foreground="#F3F4F6" Margin="0,0,0,1" />
+                <StatText Metric="Kps" Format="KPS: {0}" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold"
+                          Foreground="#FFE8D2" />
+              </StackPanel>
             </StackPanel>
           </Border>
         </VoidstrapKeystrokes>

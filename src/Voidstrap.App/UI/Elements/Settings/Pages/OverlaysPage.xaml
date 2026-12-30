@@ -183,6 +183,10 @@
             </StackPanel>
           </controls:OptionControl>
 
+          <controls:OptionControl Header="{resources:Loc Stats_Title}" Visibility="{Binding ThemeHasStatistics, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ui:Button Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Command="{Binding ResetStatisticsCommand}" />
+          </controls:OptionControl>
+
           <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardSound}" Description="{resources:Loc Ui_Keystrokes_KeyboardSoundHint}">
             <ui:ToggleSwitch IsChecked="{Binding KeyboardSound, Mode=TwoWay}" />
           </controls:OptionControl>

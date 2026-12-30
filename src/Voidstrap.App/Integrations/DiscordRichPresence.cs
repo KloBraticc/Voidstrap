@@ -1837,10 +1837,7 @@ public partial class DiscordRichPresence : IDisposable
         if (!App.Settings.Prop.HideRPCButtons)
         {
             string? text = null;
-            if (
-                data.ServerType == ServerType.Public
-                || (data.ServerType == ServerType.Reserved && !string.IsNullOrEmpty(data.RPCLaunchData))
-            )
+            if (data.ServerType == ServerType.Public)
             {
                 try
                 {

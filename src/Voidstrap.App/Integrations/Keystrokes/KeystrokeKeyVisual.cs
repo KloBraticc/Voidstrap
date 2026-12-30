@@ -26,4 +26,6 @@ internal sealed class KeystrokeKeyVisual
     public required Brush PressedCpsForeground { get; init; }
 
     public double PressedScale { get; init; } = 1.0;
+
+    public KeystrokePressTrail? PressTrail { get; init; }
 }
