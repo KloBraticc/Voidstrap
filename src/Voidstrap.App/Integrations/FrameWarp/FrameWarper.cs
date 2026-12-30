@@ -13,6 +13,8 @@ namespace Voidstrap.Integrations.FrameWarp
     {
         private const double FlowNoise = 0.09;
         private const double LiftSpread = 0.15;
+        private const float CutCost = 3;
+        private const float NearOrbit = 0.1f;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct CameraParams
@@ -42,6 +44,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly ID3D11VertexShader _vertexShader;
         private readonly ID3D11PixelShader _shrinkShader;
         private RenderImage? _frame;
+        private WarpView? _view;
         private GpuImage? _depth;
         private GpuImage? _oldDepth;
         private GpuImage? _habit;
@@ -168,12 +171,12 @@ namespace Voidstrap.Integrations.FrameWarp
             (_depth, _oldDepth) = (_oldDepth, _depth);
             _gpu.SetParams(luma, flow, default);
             _gpu.Run(_depthShader, _depth!, null, 8, flow.Read, _camera.Tensor.Read, _camera.Fit.Read, _oldDepth!.Read, _camera.Frozen.Read);
-            _camera.Refine(_depth!);
+            _camera.Refine(_depth!, hint.Orbit.Length() < NearOrbit);
             _gpu.SetParams(luma, flow, default);
             _gpu.Run(_spreadShader, view.Near, null, 8, _depth!.Read, luma.Read, _camera.Fit.Read, _camera.Frozen.Read);
             _matte.Expect(old);
             _panels.Run(_frame, view.Near, _camera.Fit, luma, _matte.LowPlate, _matte.HighPlate, view.FrameMs, view.OldMs);
-            _matte.Run(_frame, view.Near, _camera.Fit, old, view.Matte, luma, _oldHabit!, _panels.Found);
+            _matte.Run(_frame, view.Near, _camera.Fit, old, view.Matte, luma, _habit!, _panels.Found);
             _gpu.SetParams(luma, flow, new Vector4((float)(view.FrameMs % 100), 0, 0, 0));
             _gpu.Run(_plateShader, view.Plate, null, 8, _frame.Read, view.Matte.Read, old.Plate.Read, view.Near.Read, _camera.Fit.Read, _matte.Belief.Read, _matte.Judged.Read, _panels.Found.Read);
             (_habit, _oldHabit) = (_oldHabit, _habit);
@@ -185,6 +188,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _fill.Run(view.Plate, view.Fill);
             _gpu.EndCompute();
             _camera.Publish(probe > 0);
+            _view = view;
             Busy = true;
             return true;
         }
@@ -194,6 +198,7 @@ namespace Voidstrap.Integrations.FrameWarp
             fit = default;
             if (!Busy || !_camera.TryRead(out fit))
                 return false;
+            _view!.Cut = !(fit.Cost <= CutCost);
             Busy = false;
             return true;
         }

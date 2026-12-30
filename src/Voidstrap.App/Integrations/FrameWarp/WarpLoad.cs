@@ -2,20 +2,25 @@ namespace Voidstrap.Integrations.FrameWarp
 {
     internal sealed class WarpLoad
     {
-        private const double MostShare = 0.1;
-        private const double LittleShare = 0.05;
-        private const double PatienceMs = 3000;
-        private const double MostPatienceMs = 60000;
+        private const double MostShare = 0.18;
+        private const double LittleShare = 0.07;
+        private const double PatienceMs = 10000;
+        private const double MostPatienceMs = 300000;
         private const double BusyPatience = 3;
         private const double PromptMs = 40;
         private const double PromptFrames = 3;
         private const double Prompt = 0.7;
+        private const double Enough = 1;
+        private const double Extreme = 4;
+        private const double SettleMs = 1500;
 
         private static int s_step = -1;
         private static int s_usual = -1;
 
         private double _changedAtMs;
         private double _patienceMs = PatienceMs;
+        private double _burden;
+        private double _delay;
         private bool _raised;
 
         public WarpLoad(bool sharesMemory)
@@ -32,12 +37,18 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             int before = s_step;
             double heavy = share / MostShare, slow = tookMs / Math.Max(PromptMs, PromptFrames * intervalMs);
-            if (heavy > 1)
+            if (_changedAtMs == 0)
+                _changedAtMs = nowMs;
+            if (nowMs - _changedAtMs < SettleMs && heavy <= Extreme)
+                return false;
+            _burden = Math.Max(0, _burden + heavy - 1);
+            _delay = Math.Max(0, _delay + slow - 1);
+            if (_burden > Enough)
             {
-                s_step = Math.Min(s_step + (heavy > 4 ? 3 : heavy > 2 ? 2 : 1), WarpEffort.Steps.Length - 1);
+                s_step = Math.Min(s_step + (heavy > Extreme ? 3 : heavy > 2 ? 2 : 1), WarpEffort.Steps.Length - 1);
                 s_usual = -1;
             }
-            else if (slow > 1 && s_step < WarpEffort.LightestStep)
+            else if (_delay > Enough && s_step < WarpEffort.LightestStep)
             {
                 s_usual = s_step;
                 s_step = WarpEffort.LightestStep;
@@ -56,6 +67,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 _patienceMs = Math.Min(_patienceMs * 2, MostPatienceMs);
             _raised = s_step < before;
             _changedAtMs = nowMs;
+            _burden = _delay = 0;
             return !WarpEffort.Steps[before].SameDetail(Effort);
         }
     }

@@ -37,7 +37,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     int2 at = int2(id.xy);
                     float2 p = at + 1;
                     float2 move = placedFull(p, fitNow[uint2(0, 0)], fitNow[uint2(1, 0)].xyz, nearCells.SampleLevel(lin, cellUvFull(p), 0).x) - p;
-                    float4 old = traceThen[at];
+                    float4 old = sound(traceThen[at]);
                     float2 g = float2(tone(at + int2(1, 0)), tone(at + int2(0, 1))) - tone(at);
                     float size = length(g), kept = length(old.xy);
                     float2 mainly = kept * old.z > size ? old.xy / max(kept, 1e-4) : g / max(size, 1e-4);

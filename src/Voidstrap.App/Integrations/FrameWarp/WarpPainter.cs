@@ -27,13 +27,18 @@ namespace Voidstrap.Integrations.FrameWarp
             public Vector4 Edge;
             public Vector4 Cells;
             public Vector4 Beyond;
+            public Vector4 LagX;
+            public Vector4 LagY;
+            public Vector4 LagZ;
+            public Vector4 LagSlide;
+            public Vector4 LagEdge;
         }
 
         private readonly MotionGpu _gpu;
         private readonly ID3D11Buffer _constants;
         private readonly ID3D11VertexShader _vertexShader;
-        private readonly ID3D11PixelShader _pixelShader;
-        private readonly ID3D11RenderTargetView[] _targets = new ID3D11RenderTargetView[2];
+        private readonly ID3D11PixelShader _worldShader;
+        private readonly ID3D11PixelShader _frontShader;
 
         public WarpPainter(MotionGpu gpu)
         {
@@ -47,14 +52,16 @@ namespace Voidstrap.Integrations.FrameWarp
                 }
             );
             _vertexShader = gpu.Vertex(PaintShaders.Source, "VSMain");
-            _pixelShader = gpu.Pixel(PaintShaders.Source, "PSPaint");
+            _worldShader = gpu.Pixel(PaintShaders.Source, "PSPaint");
+            _frontShader = gpu.Pixel(PaintShaders.Source, "PSFront");
         }
 
         public void Paint(
             in WarpPicture now,
-            in WarpPicture then,
+            in WarpPicture past,
             float share,
             Vector3 shift,
+            Vector3 lag,
             Vector3 centre,
             float focal,
             int width,
@@ -66,17 +73,22 @@ namespace Voidstrap.Integrations.FrameWarp
         )
         {
             WarpView view = now.View;
-            float angle = shift.Length(), old = then.View == null ? 0 : 1 - share;
-            Quaternion forth = angle > 0 ? Quaternion.CreateFromAxisAngle(-shift / angle, angle) : Quaternion.Identity, back = Quaternion.Conjugate(forth);
-            var turn = new Vector3(view.Turn.X, view.Turn.Y, view.Turn.Z);
-            float turned = turn.Length();
-            Quaternion before = turned > 0 ? Quaternion.CreateFromAxisAngle(turn / turned, turned) : Quaternion.Identity;
+            WarpPicture then = view.Cut ? default : past;
+            float old = then.View == null ? 0 : 1 - share;
+            Quaternion back = Rotation(shift), before = Rotation(new Vector3(view.Turn.X, view.Turn.Y, view.Turn.Z)), late = Rotation(lag);
             Vector3 walk = view.Step - centre + Vector3.Transform(centre, before);
             walk = Vector3.Transform(walk, Quaternion.Conjugate(before)) * old;
             Vector3 slide = Vector3.Transform(centre, back) - centre + walk;
             float zoom = 1 + view.Turn.W * old;
             Vector3 x = Vector3.Transform(Vector3.UnitX, back), y = Vector3.Transform(Vector3.UnitY, back), z = Vector3.Transform(Vector3.UnitZ, back);
-            Vector4 over = Overflow(x, y, z, focal, zoom, width, height);
+            Vector3 lagX = Vector3.Transform(Vector3.UnitX, late), lagY = Vector3.Transform(Vector3.UnitY, late), lagZ = Vector3.Transform(Vector3.UnitZ, late);
+            Vector4 over = Overflow(x, y, z, focal, zoom, width, height), lagOver = over;
+            bool lags = lag != Vector3.Zero;
+            if (lags)
+            {
+                Quaternion whole = Quaternion.Concatenate(back, late);
+                lagOver = Overflow(Vector3.Transform(Vector3.UnitX, whole), Vector3.Transform(Vector3.UnitY, whole), Vector3.Transform(Vector3.UnitZ, whole), focal, zoom, width, height);
+            }
             Vector2 plate = new(view.Plate.Width, view.Plate.Height), layer = new(view.Matte.Width, view.Matte.Height);
             var paint = new PaintParams
             {
@@ -93,25 +105,42 @@ namespace Voidstrap.Integrations.FrameWarp
                 Edge = over,
                 Cells = new Vector4(cells / new Vector2(width, height), 1.5f / view.Matte.Width, 1.5f / view.Matte.Height),
                 Beyond = new Vector4(layer / plate / new Vector2(width, height), (plate.X - layer.X) / plate.X / 2, (plate.Y - layer.Y) / plate.Y / 2),
+                LagX = new Vector4(lagX, lags ? 1 : 0),
+                LagY = new Vector4(lagY, 0),
+                LagZ = new Vector4(lagZ, 0),
+                LagSlide = new Vector4(centre - Vector3.Transform(centre, late), 0),
+                LagEdge = lagOver,
             };
             ID3D11DeviceContext context = _gpu.Context;
             context.UpdateSubresource(paint, _constants);
             _gpu.BeginDraw();
             context.PSSetConstantBuffer(0, _constants);
-            (_targets[0], _targets[1]) = (world, front);
             context.OMSetBlendState(null);
-            context.OMSetRenderTargets(_targets);
-            context.RSSetViewport(new Viewport(0, 0, width + margin * 2, height + margin * 2, 0, 1));
             context.IASetInputLayout(null);
             context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
             context.VSSetShader(_vertexShader);
-            context.PSSetShader(_pixelShader);
             _gpu.SetPixelInputs(now.Image, then.Image ?? now.Image, view.Matte.Read, (then.View ?? view).Matte.Read, view.Near.Read, view.Plate.Read, view.Fill.Read, view.Around.Read);
-            context.Draw(3, 0);
+            Draw(_worldShader, world, width + margin * 2, height + margin * 2);
+            Draw(_frontShader, front, width, height);
             _gpu.SetPixelInputs();
         }
 
         public void Dispose() => _constants.Dispose();
+
+        private static Quaternion Rotation(Vector3 turn)
+        {
+            float angle = turn.Length();
+            return angle > 0 ? Quaternion.CreateFromAxisAngle(turn / angle, angle) : Quaternion.Identity;
+        }
+
+        private void Draw(ID3D11PixelShader shader, ID3D11RenderTargetView target, int width, int height)
+        {
+            ID3D11DeviceContext context = _gpu.Context;
+            context.OMSetRenderTargets(target);
+            context.RSSetViewport(new Viewport(0, 0, width, height, 0, 1));
+            context.PSSetShader(shader);
+            context.Draw(3, 0);
+        }
 
         private static Vector4 Overflow(Vector3 x, Vector3 y, Vector3 z, float focal, float zoom, int width, int height)
         {

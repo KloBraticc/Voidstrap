@@ -18,6 +18,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 float4 edge;
                 float4 cells;
                 float4 beyond;
+                float4 lagX;
+                float4 lagY;
+                float4 lagZ;
+                float4 lagSlide;
+                float4 lagEdge;
             };
 
             #define WIDEST 1.5
@@ -83,39 +88,54 @@ namespace Voidstrap.Integrations.FrameWarp
                 return float2(around.SampleLevel(lin, float2(at.x, side), 0), around.SampleLevel(lin, float2(at.y, side + 0.25), 0)) * cells.zw * size.xy / 1.5;
             }
 
+            float3 seenBefore(float2 u, float near)
+            {
+                return lagX.xyz * u.x + lagY.xyz * u.y + lagZ.xyz + near * lagSlide.xyz;
+            }
+
             float2 given(float2 over, float2 across)
             {
                 return over <= 0 ? 1e6 : 1 / max(over, min(over * WIDEST, across * USUAL));
             }
 
-            struct Layers
-            {
-                float4 world : SV_Target0;
-                float4 front : SV_Target1;
-            };
-
-            Layers PSPaint(float4 pos : SV_Position)
+            float4 PSPaint(float4 pos : SV_Position) : SV_Target
             {
                 float focal = view.x, share = view.y, margin = view.z;
-                bool both = view.w > 0;
+                bool both = view.w > 0, late = lagX.w > 0;
                 float2 q = pos.xy - margin, middle = size.xy * 0.5;
                 float2 u = (q - middle) / (focal * backX.w);
                 float3 a = backX.xyz * u.x + backY.xyz * u.y + backZ.xyz;
                 float2 along = saturate(q * size.zw), high = max(size.xy - q, 0) + 0.001, low = max(q, 0) + 0.001;
-                low *= given(edge.xy - known(along.yx, 0.125), size.xy);
-                high *= given(edge.zw - known(along.yx, 0.625), size.xy);
+                low *= given(min(edge.xy, lagEdge.xy - known(along.yx, 0.125)), size.xy);
+                high *= given(min(edge.zw, lagEdge.zw - known(along.yx, 0.625)), size.xy);
                 float2 give = (1 - exp(-min(low, 30))) * (1 - exp(-min(high, 30)));
-                float2 p = q;
-                float near = 0;
+                float2 p = q, held = q;
+                float near = 0, own = 0;
                 [unroll] for (int k = 0; k < 3; k++)
                 {
-                    near = nearNow.SampleLevel(lin, clamp(p, 0, size.xy) * cells.xy, 0).x;
+                    float deep = 1;
+                    [branch] if (late)
+                    {
+                        float3 v = seenBefore((p - middle) / focal, near);
+                        deep = max(v.z, 0.05);
+                        held = middle + focal * v.xy / deep;
+                    }
+                    else held = p;
+                    own = nearNow.SampleLevel(lin, clamp(held, 0, size.xy) * cells.xy, 0).x;
+                    near = own * deep;
                     float3 b = near * slide.xyz;
                     float mu = (1 + b.z) / max(a.z, 0.05);
                     p = q + give * (middle + focal * (mu * a.xy - b.xy) - q);
                 }
 
                 if (!all(isfinite(p))) p = q;
+                held = p;
+                [branch] if (late)
+                {
+                    float3 v = seenBefore((p - middle) / focal, near);
+                    held = middle + focal * v.xy / max(v.z, 0.05);
+                    if (!all(isfinite(held))) held = p;
+                }
                 float2 inner = min(p, size.xy - p);
                 float seen = visible(matteNow, p) * saturate(min(inner.x, inner.y) * 0.25);
                 if (!isfinite(seen)) seen = 0;
@@ -123,9 +143,9 @@ namespace Voidstrap.Integrations.FrameWarp
                 if (!all(isfinite(c))) c = picture(now, placeNow, q);
                 float2 before = 0;
                 float hidden = 1 - seen;
-                if (both)
+                [branch] if (both && (share < 1 || seen < 1))
                 {
-                    float3 r = rotated(float3((p - middle) / focal, 1), turnThen.xyz) + near * stepThen.xyz;
+                    float3 r = rotated(float3((held - middle) / focal, 1), turnThen.xyz) + own * stepThen.xyz;
                     before = middle + focal * (1 + turnThen.w) * r.xy / max(r.z, 0.05);
                     float saw = all(before > 0) && all(before < size.xy) ? visible(matteThen, before) : 0;
                     if (!isfinite(saw)) saw = 0;
@@ -141,9 +161,9 @@ namespace Voidstrap.Integrations.FrameWarp
                         }
                     }
                 }
-                if (hidden > 0)
+                [branch] if (hidden > 0)
                 {
-                    float2 uv = p * beyond.xy + beyond.zw;
+                    float2 uv = held * beyond.xy + beyond.zw;
                     float4 behind = plate.SampleLevel(lin, uv, 0), filled = fill.SampleLevel(lin, uv, 0);
                     float known = isfinite(behind.a) && all(isfinite(behind.rgb)) ? smoothstep(0.1, 0.2, behind.a) : 0;
                     float filledKnown = isfinite(filled.a) && all(isfinite(filled.rgb)) ? smoothstep(0.05, 0.2, filled.a) : 0;
@@ -153,15 +173,17 @@ namespace Voidstrap.Integrations.FrameWarp
                     c = lerp(c, background, hidden);
                 }
 
-                Layers o;
-                o.world = all(isfinite(c)) ? float4(c, 1) : float4(0, 0, 0, 0);
-                bool newer = !both || share >= 0.5;
-                float2 at = clamp(pos.xy, 0.5, size.xy - 0.5);
+                return all(isfinite(c)) ? float4(c, 1) : float4(0, 0, 0, 0);
+            }
+
+            float4 PSFront(float4 pos : SV_Position) : SV_Target
+            {
+                bool newer = view.w <= 0 || view.y >= 0.5;
+                float2 at = pos.xy;
                 float front = newer ? matteNow.SampleLevel(lin, at * size.zw, 0) : matteThen.SampleLevel(lin, at * size.zw, 0);
                 float3 own = newer ? picture(now, placeNow, at) : picture(then, placeThen, at);
-                front = any(pos.xy < 0) || any(pos.xy > size.xy) ? 0 : smoothstep(0.25, 0.75, front);
-                o.front = float4(own * front, front);
-                return o;
+                front = smoothstep(0.25, 0.75, front);
+                return float4(own * front, front);
             }
             """;
     }

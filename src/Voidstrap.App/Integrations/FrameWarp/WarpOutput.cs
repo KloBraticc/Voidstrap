@@ -7,7 +7,6 @@ namespace Voidstrap.Integrations.FrameWarp
     internal sealed class WarpOutput : IDisposable
     {
         private readonly GpuMark _mark;
-        private bool _waiting;
 
         public WarpOutput(IDXGIFactory2 factory, ID3D11Device device, int width, int height, int margin)
         {
@@ -20,7 +19,13 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public OutputImage Front { get; }
 
-        public double TargetMs { get; set; }
+        public double FrameMs { get; set; }
+
+        public float Share { get; set; }
+
+        public LookAngles Aim { get; set; }
+
+        public int Epoch { get; set; }
 
         public double PaintedAtMs { get; set; }
 
@@ -28,25 +33,18 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public double FreeMs { get; set; }
 
-        public bool HasPicture { get; private set; }
+        public bool Fresh { get; set; }
 
-        public bool Poll()
-        {
-            if (!_waiting)
-                return true;
-            if (!_mark.TryTake())
-                return false;
-            _waiting = false;
-            return true;
-        }
+        public bool Finished => !_mark.Waiting;
+
+        public bool TryFinish() => _mark.TryTake();
 
         public void Submit()
         {
             World.Chain.Present(0, PresentFlags.None);
             Front.Chain.Present(0, PresentFlags.None);
             _mark.Send();
-            _waiting = true;
-            HasPicture = true;
+            Fresh = true;
         }
 
         public void Dispose()

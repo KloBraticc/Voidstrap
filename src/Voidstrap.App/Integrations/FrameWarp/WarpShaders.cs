@@ -22,6 +22,8 @@ namespace Voidstrap.Integrations.FrameWarp
                 float4 beyond;
             };
 
+            #define CUT 3
+
             static float view = lens.x;
 
             SamplerState lin : register(s0);
@@ -73,9 +75,19 @@ namespace Voidstrap.Integrations.FrameWarp
                 return 1 - saturate(frozen) / (1 + moved * 8);
             }
 
+            float lasting(float cost)
+            {
+                return cost > CUT ? 0 : 1;
+            }
+
             float fairness(float cost)
             {
                 return saturate(2.5 - 1.5 * cost);
+            }
+
+            float4 sound(float4 v)
+            {
+                return all(isfinite(v)) ? v : 0;
             }
 
             float2 applied(float3 W, float2 r)
@@ -357,6 +369,11 @@ namespace Voidstrap.Integrations.FrameWarp
 
                 static bool fresh, even;
 
+                float4 prior(uint i)
+                {
+                    return sound(before[uint2(i, 0)]);
+                }
+
                 float2 usualNear(uint row)
                 {
                     float2 all = 0;
@@ -396,7 +413,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 float4 proposal(uint k, uint total)
                 {
                     if (k < 4) return k == 0 ? 0 : float4(guess.xyz, 0);
-                    if (k < 6) return before[uint2(0, 0)];
+                    if (k < 6) return prior(0);
                     float best = 0;
                     float4 m = 0;
                     [loop] for (uint i = 0; i < 6; i++)
@@ -555,8 +572,8 @@ namespace Voidstrap.Integrations.FrameWarp
                     }
                     if (thread == 0)
                     {
-                        turn = kind == 0 || probe ? before[uint2(0, 0)] : kind == 1 ? float4(due, 0) : seeds[uint2(0, kind - 2)];
-                        step = kind == 0 || probe ? before[uint2(1, 0)].xyz : kind == 1 ? slid + cross(centre, due) : seeds[uint2(1, kind - 2)].xyz;
+                        turn = kind == 0 || probe ? prior(0) : kind == 1 ? float4(due, 0) : seeds[uint2(0, kind - 2)];
+                        step = kind == 0 || probe ? prior(1).xyz : kind == 1 ? slid + cross(centre, due) : seeds[uint2(1, kind - 2)].xyz;
                         raised = 0;
                         turn.xy *= lens.x / view;
                         step.xy *= lens.x / view;
@@ -622,7 +639,7 @@ namespace Voidstrap.Integrations.FrameWarp
                             float3 dt;
                             float dl;
                             Equations whole = gathered();
-                            solve(whole, turn, step, raised, probe ? FREE : 1, !fresh, last.z, kind == 1 && guess.w > 0 && before[uint2(3, 0)].w >= PROVEN, dm, dt, dl, doubt);
+                            solve(whole, turn, step, raised, probe ? FREE : 1, !fresh, last.z, kind == 1 && guess.w > 0 && prior(3).w >= PROVEN, dm, dt, dl, doubt);
                             if (round < ROUNDS - 1 && dot(dm.xyz, dm.xyz) + dot(dt, dt) < 1)
                             {
                                 turn += dm;
@@ -643,9 +660,9 @@ namespace Voidstrap.Integrations.FrameWarp
                         state.x += probe ? 0 : min(strange * 0.001, 0.1);
                         fitOut[uint2(0, kind)] = turn;
                         fitOut[uint2(1, kind)] = float4(step, fresh);
-                        fitOut[uint2(2, kind)] = float4(state, before[uint2(4, 0)].w == 1 ? before[uint2(0, 0)].w : 0, 0);
-                        fitOut[uint2(3, kind)] = before[uint2(3, 0)].w;
-                        fitOut[uint2(4, kind)] = float4(raised, 0, before[uint2(4, 0)].y, kind);
+                        fitOut[uint2(2, kind)] = float4(state, prior(4).w == 1 ? prior(0).w : 0, 0);
+                        fitOut[uint2(3, kind)] = prior(3).w;
+                        fitOut[uint2(4, kind)] = float4(raised, 0, prior(4).y, kind);
                     }
                 }
 
@@ -665,10 +682,10 @@ namespace Voidstrap.Integrations.FrameWarp
                         low = cost;
                         best = i;
                     }
-                    float4 m = choices[uint2(0, best)], lift = choices[uint2(4, best)];
+                    float4 m = sound(choices[uint2(0, best)]), lift = sound(choices[uint2(4, best)]);
                     if (best == 1 && !zoomed) m.w = lift.w = 0;
                     fitOut[uint2(0, 0)] = m;
-                    [unroll] for (uint k = 1; k < 3; k++) fitOut[uint2(k, 0)] = choices[uint2(k, best)];
+                    [unroll] for (uint k = 1; k < 3; k++) fitOut[uint2(k, 0)] = sound(choices[uint2(k, best)]);
                     fitOut[uint2(3, 0)] = choices[uint2(1, best)].w > 0 && choices[uint2(2, best)].x > GARBAGE ? 0 : choices[uint2(3, best)].w + 1;
                     fitOut[uint2(4, 0)] = lift;
                 }
@@ -800,7 +817,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     held /= 1 + max(jump - 4, 0) * 0.25;
                     float both = held + info;
                     near = clamp(near + (change * info - 0.1) / max(both, 1), 0, 8) * pow(clamp(state.y, 0.2, 5), -0.02);
-                    depthOut[id.xy] = float2(near * both, both);
+                    depthOut[id.xy] = sound(float4(near * both, both, 0, 0)).xy;
                 }
 
                 #define FAR 0.3
@@ -1092,17 +1109,18 @@ namespace Voidstrap.Integrations.FrameWarp
                     float2 uv = (q + beyond.xy) * beyond.zw;
                     float4 old = all(uv > 0) && all(uv < 1) ? plateThen.SampleLevel(lin, uv, 0) : 0;
                     float strayed = length(q - placedFull(p, fitDone[uint2(0, 0)], 0, 0));
+                    old = sound(old) * lasting(fitDone[uint2(2, 0)].x);
                     old *= max(exp(-length(q - p) * FADE), min(KEPT / max(old.a, 0.01), 1)) * exp(-strayed * ASTRAY);
                     if (any(p < 0) || any(p > full.xy))
                     {
-                        plateOut[id.xy] = old;
+                        plateOut[id.xy] = sound(old);
                         return;
                     }
                     float cover = covered(matteNow, p, 1.5);
                     if (cover > 0.05 && old.a > 0.01) old *= 1 - cover * (1 - panelsNow[at].y) * copied(p, old.rgb / old.a);
                     float sure = min(old.a + max(TRUST, saturate(-beliefNow[at] * 3)), 1);
                     float adopt = (1 - smoothstep(0.05, 0.3, cover)) * (1 - votesNow[at].z * smoothstep(0.05, 0.3, covered(matteNow, p, BESIDE))) * (1 - panelsNow[at].y);
-                    plateOut[id.xy] = lerp(old, float4(now[at].rgb, 1) * sure, adopt);
+                    plateOut[id.xy] = sound(lerp(old, float4(now[at].rgb, 1) * sure, adopt));
                 }
 
                 #define SIGHTS 24
@@ -1154,7 +1172,7 @@ namespace Voidstrap.Integrations.FrameWarp
                     }
                     sum /= 16;
                     frozenOut[id.xy] = sum.x;
-                    habitOut[id.xy] = lerp(sum.y, habitThen[id.xy], exp(-args.x / HABIT));
+                    habitOut[id.xy] = lerp(sum.y, sound(habitThen[id.xy].xxxx).x, exp(-args.x / HABIT));
                 }
 
                 float4 VSMain(uint id : SV_VertexID) : SV_Position

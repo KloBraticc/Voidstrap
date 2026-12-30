@@ -2,7 +2,6 @@ using Voidstrap.Integrations.Overlays;
 using Voidstrap.Integrations.RiShade;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
-using Interop = Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop;
 
 namespace Voidstrap.Integrations.FrameWarp
 {
@@ -16,10 +15,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly WarpScreen _screen;
         private readonly GpuMark _mark;
         private readonly List<OutputImage> _copies = [];
-        private readonly Queue<(CapturedFrame Frame, double FreeMs)> _left = new();
         private CaptureDevice? _capture;
-        private DirectSurfaces? _direct;
-        private CapturedFrame? _shown;
         private OutputImage? _shownCopy;
         private OutputImage? _drawing;
         private OutputImage? _drawn;
@@ -31,12 +27,9 @@ namespace Voidstrap.Integrations.FrameWarp
             _screen = screen;
             _mark = new GpuMark(device);
             _capture = CaptureDevice.TryCreate(device);
-            _direct = DirectSurfaces.TryCreate(Source, screen.Compositor);
         }
 
         public ID3D11Device Source => _capture?.Device ?? _device;
-
-        public bool Direct => _direct != null;
 
         public CapturedFrame? Newest { get; private set; }
 
@@ -63,36 +56,13 @@ namespace Voidstrap.Integrations.FrameWarp
             {
                 App.Logger.WriteLine(LOG_IDENT, "The frames of Roblox cannot be shared, Frame Warp captures them on the device it draws with from now on: " + ex.Message);
                 Reset();
-                _direct?.Dispose();
                 _capture.Dispose();
                 _capture = null;
-                _direct = DirectSurfaces.TryCreate(_device, _screen.Compositor);
                 return null;
             }
         }
 
         public void Keep(CapturedFrame frame) => _capture?.Keep(frame);
-
-        public bool Show(in Interop.RECT margins, int width, int height, double freeMs)
-        {
-            if (Newest == null || Newest.CapturedMs == ShownMs)
-                return ShownMs > 0;
-            var area = new Interop.RECT
-            {
-                Left = margins.Left,
-                Top = margins.Top,
-                Right = Math.Min(margins.Left + width, Newest.Width),
-                Bottom = Math.Min(margins.Top + height, Newest.Height),
-            };
-            NativeObject? surface = Bind(Newest, area);
-            if (surface == null)
-                return ShownMs > 0;
-            Leave(freeMs);
-            _shown = Newest.Share();
-            ShownMs = Newest.CapturedMs;
-            _screen.Fill(surface);
-            return true;
-        }
 
         public bool ShowCopy(double freeMs)
         {
@@ -136,18 +106,12 @@ namespace Voidstrap.Integrations.FrameWarp
             ShownMs = 0;
         }
 
-        public void Retire(double nowMs)
-        {
-            while (_left.TryPeek(out (CapturedFrame Frame, double FreeMs) oldest) && oldest.FreeMs <= nowMs)
-                _left.Dequeue().Frame.Dispose();
-            _capture?.Free();
-        }
+        public void Retire() => _capture?.Free();
 
         public void Reset()
         {
             _screen.Fill(null);
             Leave(0);
-            Retire(0);
             Newest?.Dispose();
             Newest = null;
             _drawing = _drawn = null;
@@ -155,39 +119,18 @@ namespace Voidstrap.Integrations.FrameWarp
             foreach (OutputImage copy in _copies)
                 copy.Dispose();
             _copies.Clear();
-            _direct?.Clear();
             _capture?.Clear();
         }
 
         public void Dispose()
         {
             Reset();
-            _direct?.Dispose();
             _capture?.Dispose();
             _mark.Dispose();
         }
 
-        private NativeObject? Bind(CapturedFrame frame, in Interop.RECT area)
-        {
-            const string LOG_IDENT = "WarpFeed::Bind";
-            try
-            {
-                return _direct!.Show(frame.Texture, area, Buffers);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "The frames of Roblox cannot be shown directly, Frame Warp copies them from now on: " + ex.Message);
-                _direct!.Dispose();
-                _direct = null;
-                return null;
-            }
-        }
-
         private void Leave(double freeMs)
         {
-            if (_shown != null)
-                _left.Enqueue((_shown, freeMs));
-            _shown = null;
             _shownCopy?.FreeMs = freeMs;
             _shownCopy = null;
         }

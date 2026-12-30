@@ -91,8 +91,6 @@ namespace Voidstrap.Integrations.FrameWarp
             return brush;
         }
 
-        public NativeObject CreateSurface(IntPtr handle) => _surfaceInterop.Get(3, handle);
-
         public NativeObject CreateChainSurface(IntPtr chain) => _surfaceInterop.Get(4, chain);
 
         public static void Fill(NativeObject picture, NativeObject? surface) => picture.Set(13, surface?.Address ?? IntPtr.Zero);

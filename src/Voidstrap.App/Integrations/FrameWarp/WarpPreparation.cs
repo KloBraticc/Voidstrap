@@ -37,6 +37,7 @@ namespace Voidstrap.Integrations.FrameWarp
             (PanelShaders.Source, "CSPanel", "cs_5_0"),
             (PaintShaders.Source, "VSMain", "vs_5_0"),
             (PaintShaders.Source, "PSPaint", "ps_5_0"),
+            (PaintShaders.Source, "PSFront", "ps_5_0"),
             (MotionShaders.Flow, "CSFlow", "cs_5_0"),
             (MotionShaders.Flow, "CSSmooth", "cs_5_0"),
             (MotionShaders.Flow, "CSFlowTop", "cs_5_0"),

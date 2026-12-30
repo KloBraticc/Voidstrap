@@ -14,6 +14,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const int Tracked = 2;
         private const int Searches = 2;
         private const int Probes = 3;
+        private const int FarShare = 8;
 
         private readonly MotionEstimator _motion;
         private readonly MotionGpu _gpu;
@@ -116,15 +117,18 @@ namespace Voidstrap.Integrations.FrameWarp
             _gpu.Dispatch(_fitShader, _choices!, null, Probes, 1, flow.Read, _tensor!.Read, _frozen!.Read, _carried!.Read, _fit!.Read, _seeds!.Read);
         }
 
-        public void Refine(GpuImage depth)
+        public void Refine(GpuImage depth, bool whole)
         {
             GpuImage flow = _motion.Backward, luma = _motion.CurrentLuma;
+            int rows = whole ? _tiles!.Height : (_tiles!.Height + FarShare - 1) / FarShare;
+            if (!whole)
+                _gpu.Context.ClearUnorderedAccessView(_tiles.Write, new Color4(0, 0, 0, 0));
             for (int i = 0; i < Refinements; i++)
             {
                 _gpu.SetParams(luma, flow, new Vector4(i == 0 ? 0.7f : 0.35f, 0, 0, 0));
-                _gpu.Run(_alignShader, _tiles!, null, 8, luma.Read, _motion.PreviousLuma.Read, _fit!.Read, _frozen!.Read, depth.Read);
+                _gpu.Dispatch(_alignShader, _tiles, null, _tiles.Width / Parts, rows, luma.Read, _motion.PreviousLuma.Read, _fit!.Read, _frozen!.Read, depth.Read);
                 (_fit, _spareFit) = (_spareFit, _fit);
-                RunSingle(_solveShader, _fit!, _tiles!.Read, null, _spareFit!.Read);
+                RunSingle(_solveShader, _fit!, _tiles.Read, null, _spareFit!.Read);
             }
         }
 

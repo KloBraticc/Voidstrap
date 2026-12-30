@@ -27,6 +27,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public Vector3 Step { get; set; }
 
+        public bool Cut { get; set; }
+
         public void Dispose()
         {
             Matte.Dispose();

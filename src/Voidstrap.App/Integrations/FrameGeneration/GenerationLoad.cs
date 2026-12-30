@@ -37,6 +37,12 @@ namespace Voidstrap.Integrations.FrameGeneration
             _easeAtMs = nowMs + _holdMs;
         }
 
+        public void Resume(double nowMs)
+        {
+            _owed = 0;
+            _startedAtMs = _readyAtMs = _behindAtMs = _slowSinceMs = nowMs;
+        }
+
         public void FrameCaptured() => _owed++;
 
         public void ImageReady(double nowMs)

@@ -205,13 +205,18 @@ namespace Voidstrap.Integrations.Overlays
         {
             double pauseMs = _load.Pause(QpcMs);
             _timeline.Pause(QpcMs + pauseMs);
-            while (_ready.TryDequeue(out OutputImage? image))
-                _free.Push(image);
+            DropReady();
             _historyCount = 0;
             _analyzed = 0;
             _lastReal = null;
             SyncQueue();
             App.Logger.WriteLine(LOG_IDENT, $"Frame Generation paused for {pauseMs / 1000:0} s, {reason}, Roblox shows its own frames");
+        }
+
+        private void DropReady()
+        {
+            while (_ready.TryDequeue(out OutputImage? image))
+                _free.Push(image);
         }
 
         private void Generate(CancellationToken token)
