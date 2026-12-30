@@ -1,10 +1,74 @@
 use super::{CHUNK, Error, MAX_ENTRIES, MAX_EXTRACTED, SEVENZ_DAMAGED, Sink, too_big, too_many};
 use sevenz_rust2::{ArchiveReader, EncoderMethod, Password};
+use std::fs::File;
+use std::io::{self, Read, Seek, SeekFrom};
 use std::path::Path;
 
 const PASSWORD: &str = "The 7z package is password protected.";
 const MEMORY: &str = "The 7z package needs more memory than this device allows.";
 const MAX_MEMORY: u64 = 256 * 1024 * 1024;
+const BLOCK: usize = 64 * 1024;
+const BLOCKS: usize = 8;
+
+struct Block {
+    start: u64,
+    data: Vec<u8>,
+}
+
+struct Source {
+    file: File,
+    length: u64,
+    position: u64,
+    blocks: Vec<Block>,
+}
+
+impl Source {
+    fn open(path: &Path) -> io::Result<Source> {
+        let file = File::open(path)?;
+        let length = file.metadata()?.len();
+        Ok(Source { file, length, position: 0, blocks: Vec::with_capacity(BLOCKS) })
+    }
+
+    fn load(&mut self, start: u64) -> io::Result<()> {
+        if let Some(found) = self.blocks.iter().position(|block| block.start == start) {
+            self.blocks[..=found].rotate_right(1);
+            return Ok(());
+        }
+        let mut data = if self.blocks.len() < BLOCKS { Vec::with_capacity(BLOCK) } else { self.blocks.pop().map(|block| block.data).unwrap_or_default() };
+        data.clear();
+        self.file.seek(SeekFrom::Start(start))?;
+        (&self.file).take(BLOCK as u64).read_to_end(&mut data)?;
+        self.blocks.insert(0, Block { start, data });
+        Ok(())
+    }
+}
+
+impl Read for Source {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        let offset = (self.position % BLOCK as u64) as usize;
+        let start = self.position - offset as u64;
+        if self.blocks.first().is_none_or(|block| block.start != start) {
+            self.load(start)?;
+        }
+        let data = self.blocks[0].data.get(offset..).unwrap_or_default();
+        let n = data.len().min(buf.len());
+        buf[..n].copy_from_slice(&data[..n]);
+        self.position += n as u64;
+        Ok(n)
+    }
+}
+
+impl Seek for Source {
+    fn seek(&mut self, target: SeekFrom) -> io::Result<u64> {
+        let position = match target {
+            SeekFrom::Start(position) => Some(position),
+            SeekFrom::End(offset) => self.length.checked_add_signed(offset),
+            SeekFrom::Current(offset) => self.position.checked_add_signed(offset),
+        };
+        self.position = position.ok_or(io::ErrorKind::InvalidInput)?;
+        Ok(self.position)
+    }
+}
 
 fn map(e: sevenz_rust2::Error) -> Error {
     match e {
@@ -35,7 +99,7 @@ fn memory(id: &[u8], props: &[u8]) -> Result<u64, Error> {
 }
 
 pub fn decode(path: &Path, sink: &mut dyn Sink) -> Result<(), Error> {
-    let mut reader = ArchiveReader::open(path, Password::empty()).map_err(map)?;
+    let mut reader = ArchiveReader::new(Source::open(path)?, Password::empty()).map_err(map)?;
     let archive = reader.archive();
     for block in &archive.blocks {
         for coder in &block.coders {

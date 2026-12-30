@@ -1,7 +1,6 @@
 use super::{CHUNK, Error, Sink, ZIP_BAD};
 use crc32fast::Hasher;
-use miniz_oxide::inflate::stream::{InflateState, inflate};
-use miniz_oxide::{DataFormat, MZError, MZFlush, MZStatus};
+use flate2::{Decompress, FlushDecompress, Status};
 use std::fs::File;
 use std::io::{BufRead, BufReader, ErrorKind, Read};
 use std::path::Path;
@@ -129,33 +128,27 @@ pub fn decode_reader(input: impl Read, sink: &mut dyn Sink) -> Result<(), Error>
             written = csize;
             consumed = csize;
         } else {
-            let mut state = InflateState::new_boxed(DataFormat::Raw);
+            let mut state = Decompress::new(false);
             loop {
                 let input = r.fill_buf()?;
                 let eof = input.is_empty();
-                let res = inflate(&mut state, input, &mut out, if eof { MZFlush::Finish } else { MZFlush::None });
-                r.consume(res.bytes_consumed);
-                consumed += res.bytes_consumed as u64;
-                if res.bytes_written > 0 {
-                    hash.update(&out[..res.bytes_written]);
-                    written += res.bytes_written as u64;
+                let (before, flush) = ((state.total_in(), state.total_out()), if eof { FlushDecompress::Finish } else { FlushDecompress::None });
+                let status = state.decompress(input, &mut out, flush).map_err(|_| bad())?;
+                let read = (state.total_in() - before.0) as usize;
+                let n = (state.total_out() - before.1) as usize;
+                r.consume(read);
+                consumed += read as u64;
+                if n > 0 {
+                    hash.update(&out[..n]);
+                    written += n as u64;
                     if !directory {
-                        sink.data(&out[..res.bytes_written])?;
+                        sink.data(&out[..n])?;
                     }
                 }
-                match res.status {
-                    Ok(MZStatus::StreamEnd) => break,
-                    Ok(_) => {
-                        if eof && res.bytes_written == 0 {
-                            return Err(bad());
-                        }
-                    }
-                    Err(MZError::Buf) => {
-                        if eof || (res.bytes_consumed == 0 && res.bytes_written == 0) {
-                            return Err(bad());
-                        }
-                    }
-                    Err(_) => return Err(bad()),
+                match status {
+                    Status::StreamEnd => break,
+                    Status::Ok | Status::BufError if n == 0 && (eof || read == 0) => return Err(bad()),
+                    Status::Ok | Status::BufError => {}
                 }
             }
         }
