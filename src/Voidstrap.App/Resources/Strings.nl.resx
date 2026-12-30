@@ -11767,4 +11767,19 @@ RiShade inschakelen?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>De Roblox-bestanden zijn niet gevonden. Start Roblox één keer via Voidstrap en vernieuw daarna.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Snel inloggen</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Open op een apparaat waarop je al bij Roblox bent ingelogd Quick Sign In in het menu en voer deze code in, of scan de afbeelding.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Wachten op je andere apparaat</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} gevonden. Bevestig het inloggen op je andere apparaat.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Het inloggen is op je andere apparaat geannuleerd.</value>
+  </data>
 </root>

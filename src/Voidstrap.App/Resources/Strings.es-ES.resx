@@ -11766,4 +11766,19 @@ Ejemplo:
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>No se encontraron los archivos de Roblox. Inicia Roblox una vez con Voidstrap y actualiza.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Inicio de sesión rápido</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>En un dispositivo donde ya hayas iniciado sesión en Roblox, abre Quick Sign In en el menú e introduce este código, o escanea la imagen.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Esperando a tu otro dispositivo</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Se encontró {0}. Confirma el inicio de sesión en tu otro dispositivo.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>El inicio de sesión se canceló en tu otro dispositivo.</value>
+  </data>
 </root>

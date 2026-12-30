@@ -11767,4 +11767,19 @@ Aktifkan RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>File Roblox tidak ditemukan. Jalankan Roblox sekali lewat Voidstrap, lalu segarkan.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Masuk cepat</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Di perangkat yang sudah masuk ke Roblox, buka Quick Sign In di menu dan masukkan kode ini, atau pindai gambarnya.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Menunggu perangkat Anda yang lain</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ditemukan. Konfirmasikan proses masuk di perangkat Anda yang lain.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Proses masuk dibatalkan di perangkat Anda yang lain.</value>
+  </data>
 </root>

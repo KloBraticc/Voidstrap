@@ -11461,4 +11461,19 @@ Gufungura RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Amadosiye ya Roblox ntiyabonetse. Tangiza Roblox rimwe ukoresheje Voidstrap, hanyuma uvugurure.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Kwinjira vuba</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ku gikoresho wamaze kwinjiriramo muri Roblox, fungura Quick Sign In muri menu wandike iyi kode, cyangwa usikane ishusho.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Dutegereje ikindi gikoresho cyawe</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Habonetse {0}. Emeza kwinjira ku kindi gikoresho cyawe.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kwinjira byahagaritswe ku kindi gikoresho cyawe.</value>
+  </data>
 </root>

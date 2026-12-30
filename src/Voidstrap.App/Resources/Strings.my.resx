@@ -11460,4 +11460,19 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox ဖိုင်များကို မတွေ့ပါ။ Voidstrap ဖြင့် Roblox ကို တစ်ကြိမ်ဖွင့်ပြီး ပြန်လည်စတင်ပါ။</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>အမြန်ဝင်ရောက်ခြင်း</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox သို့ ဝင်ထားပြီးသော စက်တွင် မီနူးမှ Quick Sign In ကိုဖွင့်ပြီး ဤကုဒ်ကို ထည့်ပါ သို့မဟုတ် ပုံကို စကင်ဖတ်ပါ။</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>သင့်အခြားစက်ကို စောင့်နေသည်</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ကို တွေ့ပါပြီ။ သင့်အခြားစက်တွင် ဝင်ရောက်မှုကို အတည်ပြုပါ။</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>သင့်အခြားစက်တွင် ဝင်ရောက်မှုကို ပယ်ဖျက်လိုက်သည်။</value>
+  </data>
 </root>

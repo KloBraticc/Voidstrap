@@ -7784,6 +7784,11 @@ namespace Voidstrap.Resources {
         public static string Accounts_LastUsed => ResourceManager.GetString("Accounts.LastUsed", resourceCulture);
         public static string Accounts_Added => ResourceManager.GetString("Accounts.Added", resourceCulture);
         public static string Accounts_CopyId => ResourceManager.GetString("Accounts.CopyId", resourceCulture);
+        public static string Accounts_QuickSignIn => ResourceManager.GetString("Accounts.QuickSignIn", resourceCulture);
+        public static string Accounts_QuickSignIn_Steps => ResourceManager.GetString("Accounts.QuickSignIn.Steps", resourceCulture);
+        public static string Accounts_QuickSignIn_Waiting => ResourceManager.GetString("Accounts.QuickSignIn.Waiting", resourceCulture);
+        public static string Accounts_QuickSignIn_Found => ResourceManager.GetString("Accounts.QuickSignIn.Found", resourceCulture);
+        public static string Accounts_QuickSignIn_Cancelled => ResourceManager.GetString("Accounts.QuickSignIn.Cancelled", resourceCulture);
         public static string Accounts_OpenProfile => ResourceManager.GetString("Accounts.OpenProfile", resourceCulture);
         public static string Accounts_CopyUsername => ResourceManager.GetString("Accounts.CopyUsername", resourceCulture);
         public static string Accounts_SignInAgain => ResourceManager.GetString("Accounts.SignInAgain", resourceCulture);

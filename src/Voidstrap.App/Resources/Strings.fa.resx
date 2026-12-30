@@ -11766,4 +11766,19 @@ RiShade فعال شود؟</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>پرونده‌های Roblox پیدا نشد. یک بار Roblox را با Voidstrap اجرا کنید و سپس تازه‌سازی کنید.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ورود سریع</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>در دستگاهی که از قبل وارد Roblox شده‌اید، Quick Sign In را از منو باز کنید و این کد را وارد کنید یا تصویر را اسکن کنید.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>در انتظار دستگاه دیگر شما</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} پیدا شد. ورود را در دستگاه دیگرتان تأیید کنید.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ورود در دستگاه دیگر شما لغو شد.</value>
+  </data>
 </root>

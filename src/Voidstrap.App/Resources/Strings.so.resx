@@ -11457,4 +11457,19 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Faylasha Roblox lama helin. Mar ku bilow Roblox Voidstrap, dabadeed cusboonaysii.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Gelitaan degdeg ah</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Qalab aad hore ugu gashay Roblox, ka fur Quick Sign In liiska oo geli koodkan, ama iskaan garee sawirka.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Waxaa la sugayaa qalabkaaga kale</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Waa la helay {0}. Ku xaqiiji gelitaanka qalabkaaga kale.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Gelitaanka waxaa laga joojiyay qalabkaaga kale.</value>
+  </data>
 </root>

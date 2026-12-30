@@ -11455,4 +11455,19 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Ahụghị faịlụ Roblox. Malite Roblox otu ugboro site na Voidstrap, wee megharịa.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Nbanye ngwa ngwa</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Na ngwaọrụ ebe ị banyelarị na Roblox, mepee Quick Sign In na menu ma tinye koodu a, ma ọ bụ nyochaa foto ahụ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Na-eche ngwaọrụ gị ọzọ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Ahụrụ {0}. Kwado nbanye na ngwaọrụ gị ọzọ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>A kagburu nbanye na ngwaọrụ gị ọzọ.</value>
+  </data>
 </root>

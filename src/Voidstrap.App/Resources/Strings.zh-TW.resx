@@ -11768,4 +11768,19 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>找不到 Roblox 檔案。請先透過 Voidstrap 啟動一次 Roblox，然後重新整理。</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>快速登入</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>在已登入 Roblox 的裝置上，開啟選單中的 Quick Sign In 並輸入此代碼，或掃描圖片。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>正在等待你的另一台裝置</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>已找到 {0}。請在另一台裝置上確認登入。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>已在你的另一台裝置上取消登入。</value>
+  </data>
 </root>

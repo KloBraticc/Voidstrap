@@ -11455,4 +11455,19 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>קובצי Roblox לא נמצאו. הפעל את Roblox פעם אחת דרך Voidstrap ואז רענן.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>כניסה מהירה</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>במכשיר שבו כבר נכנסת ל-Roblox, פתח את Quick Sign In בתפריט והזן את הקוד הזה, או סרוק את התמונה.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ממתין למכשיר השני שלך</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>נמצא {0}. אשר את הכניסה במכשיר השני שלך.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>הכניסה בוטלה במכשיר השני שלך.</value>
+  </data>
 </root>

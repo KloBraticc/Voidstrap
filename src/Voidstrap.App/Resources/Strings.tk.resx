@@ -11460,4 +11460,19 @@ RiShade açylsynmy?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox faýllary tapylmady. Roblox-y Voidstrap arkaly bir gezek başladyň, soň täzeläň.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Çalt giriş</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox-a eýýäm giren enjamyňyzda menýudan Quick Sign In açyň we bu kody giriziň ýa-da suraty skanirläň.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Beýleki enjamyňyza garaşylýar</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} tapyldy. Girişi beýleki enjamyňyzda tassyklaň.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Giriş beýleki enjamyňyzda ýatyryldy.</value>
+  </data>
 </root>

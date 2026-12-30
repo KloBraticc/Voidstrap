@@ -11460,4 +11460,19 @@ Vols activar RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>No s'han trobat els fitxers de Roblox. Inicieu Roblox un cop amb Voidstrap i actualitzeu.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Inici de sessió ràpid</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>En un dispositiu on ja tingueu la sessió iniciada a Roblox, obriu Quick Sign In al menú i introduïu aquest codi, o escanegeu la imatge.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>S'està esperant l'altre dispositiu</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>S'ha trobat {0}. Confirmeu l'inici de sessió a l'altre dispositiu.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>L'inici de sessió s'ha cancel·lat a l'altre dispositiu.</value>
+  </data>
 </root>

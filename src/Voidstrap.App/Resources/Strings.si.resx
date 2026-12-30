@@ -11461,4 +11461,19 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox ගොනු හමු නොවීය. Voidstrap හරහා Roblox එක් වරක් ආරම්භ කර නැවුම් කරන්න.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ඉක්මන් පිවිසුම</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ඔබ දැනටමත් Roblox වෙත පිවිස ඇති උපාංගයක, මෙනුවේ Quick Sign In විවෘත කර මෙම කේතය ඇතුළත් කරන්න, නැතහොත් පින්තූරය ස්කෑන් කරන්න.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ඔබේ අනෙක් උපාංගය බලා සිටී</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} හමු විය. ඔබේ අනෙක් උපාංගයේ පිවිසුම තහවුරු කරන්න.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ඔබේ අනෙක් උපාංගයේ පිවිසුම අවලංගු කරන ලදී.</value>
+  </data>
 </root>

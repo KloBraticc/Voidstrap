@@ -11461,4 +11461,19 @@ RiShade فعال شي؟</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>د Roblox فایلونه ونه موندل شول. یو ځل Roblox د Voidstrap له لارې پیل کړئ، بیا یې تازه کړئ.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>چټک ننوتل</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>په هغه وسیله کې چې تاسو دمخه Roblox ته ننوتي یاست، په مینو کې Quick Sign In پرانیزئ او دا کوډ دننه کړئ، یا انځور سکین کړئ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ستاسو بلې وسیلې ته انتظار</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} وموندل شو. په خپله بله وسیله کې ننوتل تایید کړئ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ننوتل ستاسو په بله وسیله کې لغوه شول.</value>
+  </data>
 </root>

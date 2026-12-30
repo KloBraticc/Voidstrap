@@ -11461,4 +11461,19 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox ଫାଇଲ ମିଳିଲା ନାହିଁ। Voidstrap ମାଧ୍ୟମରେ ଥରେ Roblox ଆରମ୍ଭ କରନ୍ତୁ, ତାପରେ ରିଫ୍ରେଶ କରନ୍ତୁ।</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ଶୀଘ୍ର ସାଇନ ଇନ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ଯେଉଁ ଡିଭାଇସରେ ଆପଣ ପୂର୍ବରୁ Roblox ରେ ସାଇନ ଇନ ଅଛନ୍ତି, ସେଠାରେ ମେନୁରୁ Quick Sign In ଖୋଲି ଏହି କୋଡ ଦିଅନ୍ତୁ, କିମ୍ବା ଛବି ସ୍କାନ କରନ୍ତୁ।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସକୁ ଅପେକ୍ଷା</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ମିଳିଲା। ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସରେ ସାଇନ ଇନ ନିଶ୍ଚିତ କରନ୍ତୁ।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସରେ ସାଇନ ଇନ ବାତିଲ ହେଲା।</value>
+  </data>
 </root>

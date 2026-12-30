@@ -11456,4 +11456,19 @@ Bulela RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Lifaele tsa Roblox ha lia fumanoa. Qala Roblox hang ka Voidstrap, ebe u khatholla.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Ho kena kapele</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Sesebelisoeng seo u seng u kene ho Roblox ho sona, bula Quick Sign In ho menu 'me u kenye khoutu ena, kapa u hlahlobe setšoantšo.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Re emetse sesebelisoa sa hau se seng</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Ho fumanoe {0}. Netefatsa ho kena sesebelisoeng sa hau se seng.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Ho kena ho hlakotsoe sesebelisoeng sa hau se seng.</value>
+  </data>
 </root>

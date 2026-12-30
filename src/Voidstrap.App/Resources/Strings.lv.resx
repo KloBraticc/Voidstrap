@@ -11461,4 +11461,19 @@ Iespējot RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox faili nav atrasti. Vienreiz palaid Roblox caur Voidstrap un atsvaidzini.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Ātrā pierakstīšanās</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ierīcē, kurā jau esi pierakstījies Roblox, izvēlnē atver Quick Sign In un ievadi šo kodu vai noskenē attēlu.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Gaida tavu otru ierīci</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Atrasts {0}. Apstiprini pierakstīšanos otrā ierīcē.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Pierakstīšanās tika atcelta otrā ierīcē.</value>
+  </data>
 </root>

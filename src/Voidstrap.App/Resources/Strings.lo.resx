@@ -11461,4 +11461,19 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>ບໍ່ພົບໄຟລ໌ Roblox. ເປີດ Roblox ຜ່ານ Voidstrap ໜຶ່ງຄັ້ງ ແລ້ວໂຫຼດໃໝ່.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ເຂົ້າສູ່ລະບົບດ່ວນ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ໃນອຸປະກອນທີ່ທ່ານເຂົ້າ Roblox ຢູ່ແລ້ວ, ເປີດ Quick Sign In ໃນເມນູ ແລ້ວໃສ່ລະຫັດນີ້ ຫຼື ສະແກນຮູບ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ກຳລັງລໍຖ້າອຸປະກອນອື່ນຂອງທ່ານ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>ພົບ {0}. ຢືນຢັນການເຂົ້າສູ່ລະບົບໃນອຸປະກອນອື່ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ການເຂົ້າສູ່ລະບົບຖືກຍົກເລີກໃນອຸປະກອນອື່ນຂອງທ່ານ.</value>
+  </data>
 </root>

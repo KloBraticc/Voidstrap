@@ -11767,4 +11767,19 @@ RiShade を有効にしますか?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox のファイルが見つかりません。Voidstrap から Roblox を一度起動し、更新してください。</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>クイックサインイン</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>すでに Roblox にサインインしているデバイスで、メニューの Quick Sign In を開いてこのコードを入力するか、画像をスキャンしてください。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>別のデバイスを待っています</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} が見つかりました。別のデバイスでサインインを確認してください。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>別のデバイスでサインインがキャンセルされました。</value>
+  </data>
 </root>

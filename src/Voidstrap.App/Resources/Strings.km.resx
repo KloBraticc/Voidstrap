@@ -11461,4 +11461,19 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>រកមិនឃើញឯកសារ Roblox ទេ។ ចាប់ផ្តើម Roblox ម្តងតាម Voidstrap រួចធ្វើឱ្យស្រស់។</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ចូលរហ័ស</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>នៅលើឧបករណ៍ដែលអ្នកបានចូល Roblox រួចហើយ សូមបើក Quick Sign In ក្នុងម៉ឺនុយ ហើយបញ្ចូលកូដនេះ ឬស្កេនរូបភាព។</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>កំពុងរង់ចាំឧបករណ៍ផ្សេងរបស់អ្នក</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>រកឃើញ {0}។ បញ្ជាក់ការចូលនៅលើឧបករណ៍ផ្សេងរបស់អ្នក។</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ការចូលត្រូវបានបោះបង់នៅលើឧបករណ៍ផ្សេងរបស់អ្នក។</value>
+  </data>
 </root>

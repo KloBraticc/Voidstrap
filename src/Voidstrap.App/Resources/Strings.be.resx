@@ -11460,4 +11460,19 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Файлы Roblox не знойдзены. Запусціце Roblox адзін раз праз Voidstrap і абнавіце.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Хуткі ўваход</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>На прыладзе, дзе вы ўжо ўвайшлі ў Roblox, адкрыйце ў меню Quick Sign In і ўвядзіце гэты код або адсканіруйце выяву.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Чаканне іншай прылады</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Знойдзены {0}. Пацвердзіце ўваход на іншай прыладзе.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Уваход скасаваны на іншай прыладзе.</value>
+  </data>
 </root>

@@ -11461,4 +11461,19 @@ Virkja RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox skrárnar fundust ekki. Ræstu Roblox einu sinni í gegnum Voidstrap og endurnýjaðu svo.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Hraðinnskráning</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Í tæki þar sem þú ert þegar skráð(ur) inn á Roblox skaltu opna Quick Sign In í valmyndinni og slá inn þennan kóða, eða skanna myndina.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Beðið eftir hinu tækinu þínu</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} fannst. Staðfestu innskráninguna í hinu tækinu þínu.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Hætt var við innskráninguna í hinu tækinu þínu.</value>
+  </data>
 </root>

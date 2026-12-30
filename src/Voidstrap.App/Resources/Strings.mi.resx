@@ -11460,4 +11460,19 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Kāore i kitea ngā kōnae Roblox. Tīmatahia a Roblox kia kotahi mā Voidstrap, kātahi ka whakahou.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Takiuru tere</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>I tētahi pūrere kua takiuru kē koe ki Roblox, huakina te Quick Sign In i te tahua ka tāuru i tēnei waehere, matawaihia rānei te pikitia.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>E tatari ana ki tō pūrere kē</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Kua kitea a {0}. Whakaūngia te takiuru i tō pūrere kē.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>I whakakorea te takiuru i tō pūrere kē.</value>
+  </data>
 </root>

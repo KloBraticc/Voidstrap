@@ -11460,4 +11460,19 @@ RiShade ይንቃ?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>የRoblox ፋይሎች አልተገኙም። Roblox ን አንድ ጊዜ በVoidstrap ያስጀምሩ፣ ከዚያ ያድሱ።</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ፈጣን መግቢያ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>አስቀድመው ወደ Roblox በገቡበት መሣሪያ ላይ በምናሌው ውስጥ Quick Sign In ይክፈቱና ይህን ኮድ ያስገቡ ወይም ምስሉን ይቃኙ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ሌላውን መሣሪያዎን በመጠበቅ ላይ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ተገኝቷል። መግቢያውን በሌላው መሣሪያዎ ላይ ያረጋግጡ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>መግቢያው በሌላው መሣሪያዎ ላይ ተሰርዟል።</value>
+  </data>
 </root>

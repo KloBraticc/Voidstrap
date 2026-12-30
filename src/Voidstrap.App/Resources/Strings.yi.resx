@@ -11460,4 +11460,19 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>די Roblox טעקעס זענען נישט געפֿונען. הייבט אָן Roblox איין מאָל דורך Voidstrap, דערנאָך דערפֿרישט.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>שנעלער אַרײַנלאָג</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>אויף אַ מיטל וווּ איר זענט שוין אַרײַנגעלאָגט אין Roblox, עפֿנט Quick Sign In אין מעניו און גיט אַרײַן דעם קאָד, אָדער סקאַנירט דאָס בילד.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>וואַרט אויף אײַער אַנדער מיטל</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>געפֿונען {0}. באַשטעטיקט דעם אַרײַנלאָג אויף אײַער אַנדער מיטל.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>דער אַרײַנלאָג איז אָפּגערופֿן געוואָרן אויף אײַער אַנדער מיטל.</value>
+  </data>
 </root>

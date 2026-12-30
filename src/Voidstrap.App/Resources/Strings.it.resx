@@ -11767,4 +11767,19 @@ Attivare RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>I file di Roblox non sono stati trovati. Avvia Roblox una volta con Voidstrap, poi aggiorna.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Accesso rapido</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Su un dispositivo dove hai già effettuato l'accesso a Roblox, apri Quick Sign In nel menu e inserisci questo codice, oppure scansiona l'immagine.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>In attesa dell'altro dispositivo</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Trovato {0}. Conferma l'accesso sull'altro dispositivo.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>L'accesso è stato annullato sull'altro dispositivo.</value>
+  </data>
 </root>

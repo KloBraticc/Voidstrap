@@ -11461,4 +11461,19 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox-ի ֆայլերը չեն գտնվել։ Մեկ անգամ գործարկեք Roblox-ը Voidstrap-ով, ապա թարմացրեք։</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Արագ մուտք</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Այն սարքում, որտեղ արդեն մուտք եք գործել Roblox, ընտրացանկում բացեք Quick Sign In-ը և մուտքագրեք այս կոդը կամ սկանավորեք պատկերը։</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Սպասում ենք ձեր մյուս սարքին</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Գտնվեց {0}։ Հաստատեք մուտքը ձեր մյուս սարքում։</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Մուտքը չեղարկվել է ձեր մյուս սարքում։</value>
+  </data>
 </root>

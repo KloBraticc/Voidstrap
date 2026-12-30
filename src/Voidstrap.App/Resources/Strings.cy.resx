@@ -11460,4 +11460,19 @@ Galluogi RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Ni chafwyd hyd i ffeiliau Roblox. Dechreuwch Roblox unwaith drwy Voidstrap, yna adnewyddwch.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Mewngofnodi cyflym</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ar ddyfais lle rydych eisoes wedi mewngofnodi i Roblox, agorwch Quick Sign In yn y ddewislen a rhowch y cod hwn, neu sganiwch y llun.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Yn aros am eich dyfais arall</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Wedi dod o hyd i {0}. Cadarnhewch y mewngofnodi ar eich dyfais arall.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Cafodd y mewngofnodi ei ganslo ar eich dyfais arall.</value>
+  </data>
 </root>

@@ -11460,4 +11460,19 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Τα αρχεία του Roblox δεν βρέθηκαν. Ξεκίνα το Roblox μία φορά μέσω του Voidstrap και μετά κάνε ανανέωση.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Γρήγορη σύνδεση</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Σε μια συσκευή όπου είσαι ήδη συνδεδεμένος στο Roblox, άνοιξε το Quick Sign In στο μενού και γράψε αυτόν τον κωδικό ή σάρωσε την εικόνα.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Αναμονή για την άλλη συσκευή σου</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Βρέθηκε ο λογαριασμός {0}. Επιβεβαίωσε τη σύνδεση στην άλλη συσκευή σου.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Η σύνδεση ακυρώθηκε στην άλλη συσκευή σου.</value>
+  </data>
 </root>

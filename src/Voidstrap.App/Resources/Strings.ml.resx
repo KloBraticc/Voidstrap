@@ -11461,4 +11461,19 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox ഫയലുകൾ കണ്ടെത്തിയില്ല. Voidstrap വഴി ഒരിക്കൽ Roblox തുടങ്ങുക, എന്നിട്ട് പുതുക്കുക.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ദ്രുത സൈൻ ഇൻ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>നിങ്ങൾ ഇതിനകം Roblox ൽ സൈൻ ഇൻ ചെയ്ത ഉപകരണത്തിൽ, മെനുവിൽ Quick Sign In തുറന്ന് ഈ കോഡ് നൽകുക, അല്ലെങ്കിൽ ചിത്രം സ്കാൻ ചെയ്യുക.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിനായി കാത്തിരിക്കുന്നു</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} കണ്ടെത്തി. നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിൽ സൈൻ ഇൻ സ്ഥിരീകരിക്കുക.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിൽ സൈൻ ഇൻ റദ്ദാക്കി.</value>
+  </data>
 </root>

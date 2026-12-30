@@ -11766,4 +11766,19 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>未找到 Roblox 文件。请先通过 Voidstrap 启动一次 Roblox，然后刷新。</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>快速登录</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>在已登录 Roblox 的设备上，打开菜单中的 Quick Sign In 并输入此代码，或扫描图片。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>正在等待您的另一台设备</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>已找到 {0}。请在另一台设备上确认登录。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>已在您的另一台设备上取消登录。</value>
+  </data>
 </root>

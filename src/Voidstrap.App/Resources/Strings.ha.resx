@@ -11455,4 +11455,19 @@ A kunna RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Ba a sami fayilolin Roblox ba. Fara Roblox sau ɗaya ta Voidstrap, sannan sabunta.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Shiga cikin sauri</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>A na'urar da ka riga ka shiga Roblox, buɗe Quick Sign In a menu ka shigar da wannan lambar, ko ka duba hoton.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Ana jiran ɗayan na'urarka</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>An sami {0}. Tabbatar da shiga a ɗayan na'urarka.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>An soke shiga a ɗayan na'urarka.</value>
+  </data>
 </root>

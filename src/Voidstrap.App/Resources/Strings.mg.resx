@@ -11455,4 +11455,19 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Tsy hita ny rakitra Roblox. Alefaso indray mandeha amin'ny Voidstrap i Roblox, avy eo havaozy.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Fidirana haingana</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Amin'ny fitaovana efa niditra tao amin'ny Roblox, sokafy ny Quick Sign In ao amin'ny menio ary ampidiro ity kaody ity, na skanao ny sary.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Miandry ny fitaovanao hafa</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Hita i {0}. Hamafiso ny fidirana ao amin'ny fitaovanao hafa.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Nofoanana tao amin'ny fitaovanao hafa ny fidirana.</value>
+  </data>
 </root>

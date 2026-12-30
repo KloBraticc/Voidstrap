@@ -11460,4 +11460,19 @@ RiShade চালু করবেন?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox ফাইল পাওয়া যায়নি। Voidstrap দিয়ে একবার Roblox চালু করুন, তারপর রিফ্রেশ করুন।</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>দ্রুত সাইন ইন</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>যে ডিভাইসে আপনি আগেই Roblox এ সাইন ইন করেছেন, সেখানে মেনু থেকে Quick Sign In খুলে এই কোড লিখুন, অথবা ছবিটি স্ক্যান করুন।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>আপনার অন্য ডিভাইসের অপেক্ষায়</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} পাওয়া গেছে। অন্য ডিভাইসে সাইন ইন নিশ্চিত করুন।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>আপনার অন্য ডিভাইসে সাইন ইন বাতিল করা হয়েছে।</value>
+  </data>
 </root>

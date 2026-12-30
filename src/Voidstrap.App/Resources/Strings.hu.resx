@@ -11767,4 +11767,19 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>A Roblox fájljai nem találhatók. Indítsd el egyszer a Robloxot a Voidstrappel, majd frissíts.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Gyors bejelentkezés</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Egy olyan eszközön, ahol már be vagy jelentkezve a Robloxba, nyisd meg a menüben a Quick Sign In pontot, és írd be ezt a kódot, vagy olvasd be a képet.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Várakozás a másik eszközödre</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} megtalálva. Erősítsd meg a bejelentkezést a másik eszközödön.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>A bejelentkezést megszakították a másik eszközödön.</value>
+  </data>
 </root>

@@ -11461,4 +11461,19 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Skedarët e Roblox nuk u gjetën. Nisni Roblox një herë përmes Voidstrap, pastaj rifreskoni.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Hyrje e shpejtë</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Në një pajisje ku keni hyrë tashmë në Roblox, hapni Quick Sign In në meny dhe shkruani këtë kod, ose skanoni figurën.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Po pritet pajisja juaj tjetër</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>U gjet {0}. Konfirmoni hyrjen në pajisjen tjetër.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Hyrja u anulua në pajisjen tjetër.</value>
+  </data>
 </root>

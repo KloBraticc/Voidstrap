@@ -11461,4 +11461,19 @@ RiShade aktivéieren?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>D'Roblox-Dateien goufen net fonnt. Start Roblox eemol iwwer Voidstrap an aktualiséier dann.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Séier Umeldung</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Op engem Apparat, op deem s du schonn bei Roblox ugemellt bass, maach Quick Sign In am Menü op a gëff dëse Code an, oder scann d'Bild.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Waart op däin aneren Apparat</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} fonnt. Confirméier d'Umeldung op dengem aneren Apparat.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>D'Umeldung gouf op dengem aneren Apparat ofgebrach.</value>
+  </data>
 </root>

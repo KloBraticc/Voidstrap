@@ -11461,4 +11461,19 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox ಫೈಲ್‌ಗಳು ಸಿಗಲಿಲ್ಲ. Voidstrap ಮೂಲಕ ಒಮ್ಮೆ Roblox ಪ್ರಾರಂಭಿಸಿ, ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ತ್ವರಿತ ಸೈನ್ ಇನ್</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ನೀವು ಈಗಾಗಲೇ Roblox ಗೆ ಸೈನ್ ಇನ್ ಆಗಿರುವ ಸಾಧನದಲ್ಲಿ, ಮೆನುವಿನಲ್ಲಿ Quick Sign In ತೆರೆದು ಈ ಕೋಡ್ ನಮೂದಿಸಿ, ಅಥವಾ ಚಿತ್ರವನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಇನ್ನೊಂದು ಸಾಧನಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ಸಿಕ್ಕಿದೆ. ನಿಮ್ಮ ಇನ್ನೊಂದು ಸಾಧನದಲ್ಲಿ ಸೈನ್ ಇನ್ ಖಚಿತಪಡಿಸಿ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಇನ್ನೊಂದು ಸಾಧನದಲ್ಲಿ ಸೈನ್ ಇನ್ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ.</value>
+  </data>
 </root>

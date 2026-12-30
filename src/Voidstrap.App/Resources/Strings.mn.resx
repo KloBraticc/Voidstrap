@@ -11463,4 +11463,19 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox-ийн файл олдсонгүй. Voidstrap-аар Roblox-ийг нэг удаа эхлүүлээд шинэчилнэ үү.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Хурдан нэвтрэх</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox-д аль хэдийн нэвтэрсэн төхөөрөмж дээрээ цэснээс Quick Sign In нээж энэ кодыг оруулах эсвэл зургийг уншуулна уу.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Таны нөгөө төхөөрөмжийг хүлээж байна</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} олдлоо. Нөгөө төхөөрөмж дээрээ нэвтрэлтийг баталгаажуулна уу.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Нөгөө төхөөрөмж дээр нэвтрэлтийг цуцалсан.</value>
+  </data>
 </root>

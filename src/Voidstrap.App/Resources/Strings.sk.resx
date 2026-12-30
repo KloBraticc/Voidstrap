@@ -11461,4 +11461,19 @@ Zapnúť RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Súbory Robloxu sa nenašli. Spustite Roblox raz cez Voidstrap a obnovte.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Rýchle prihlásenie</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Na zariadení, kde ste už prihlásení do Robloxu, otvorte v ponuke Quick Sign In a zadajte tento kód, alebo naskenujte obrázok.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Čaká sa na vaše druhé zariadenie</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Našiel sa {0}. Potvrďte prihlásenie na druhom zariadení.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Prihlásenie bolo na druhom zariadení zrušené.</value>
+  </data>
 </root>

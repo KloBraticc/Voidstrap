@@ -11766,4 +11766,19 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Файли Roblox не знайдено. Запустіть Roblox один раз через Voidstrap і оновіть.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Швидкий вхід</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>На пристрої, де Ви вже увійшли в Roblox, відкрийте в меню Quick Sign In і введіть цей код або відскануйте картинку.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Очікування іншого пристрою</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Знайдено {0}. Підтвердьте вхід на іншому пристрої.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Вхід скасовано на іншому пристрої.</value>
+  </data>
 </root>

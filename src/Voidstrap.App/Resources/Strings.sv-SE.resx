@@ -11765,4 +11765,19 @@ Aktivera RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox-filerna hittades inte. Starta Roblox en gång via Voidstrap och uppdatera sedan.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Snabb inloggning</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Öppna Quick Sign In i menyn på en enhet där du redan är inloggad på Roblox och ange koden, eller skanna bilden.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Väntar på din andra enhet</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Hittade {0}. Bekräfta inloggningen på din andra enhet.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Inloggningen avbröts på din andra enhet.</value>
+  </data>
 </root>

@@ -11462,4 +11462,19 @@ Enable RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>The Roblox files were not found. Start Roblox once through Voidstrap, then refresh.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Quick sign in</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>On a device where you are already signed in to Roblox, open Quick Sign In in the menu and enter this code, or scan the picture.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Waiting for your other device</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Found {0}. Confirm the sign in on your other device.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>The sign in was cancelled on your other device.</value>
+  </data>
 </root>

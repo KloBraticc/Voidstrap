@@ -11767,4 +11767,19 @@ Omogućiti RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox datoteke nisu pronađene. Pokreni Roblox jednom kroz Voidstrap, zatim osvježi.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Brza prijava</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Na uređaju na kojem si već prijavljen na Roblox otvori Quick Sign In u izborniku i unesi ovaj kod, ili skeniraj sliku.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Čeka se tvoj drugi uređaj</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Pronađen je {0}. Potvrdi prijavu na drugom uređaju.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Prijava je otkazana na drugom uređaju.</value>
+  </data>
 </root>

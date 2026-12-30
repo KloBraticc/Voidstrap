@@ -11460,4 +11460,19 @@ Kas lubada RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Robloxi faile ei leitud. Käivita Roblox üks kord Voidstrapi kaudu ja värskenda.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Kiire sisselogimine</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ava seadmes, kus oled juba Robloxi sisse logitud, menüüst Quick Sign In ja sisesta see kood või skanni pilt.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Oodatakse sinu teist seadet</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Leiti {0}. Kinnita sisselogimine teises seadmes.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Sisselogimine tühistati teises seadmes.</value>
+  </data>
 </root>

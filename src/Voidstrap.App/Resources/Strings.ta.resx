@@ -11460,4 +11460,19 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox கோப்புகள் கிடைக்கவில்லை. Voidstrap மூலம் ஒருமுறை Roblox ஐத் தொடங்கி, புதுப்பிக்கவும்.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>விரைவு உள்நுழைவு</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>நீங்கள் ஏற்கனவே Roblox இல் உள்நுழைந்துள்ள சாதனத்தில், மெனுவில் Quick Sign In ஐத் திறந்து இந்தக் குறியீட்டை உள்ளிடவும், அல்லது படத்தை ஸ்கேன் செய்யவும்.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>உங்கள் மற்ற சாதனத்திற்காகக் காத்திருக்கிறது</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} கிடைத்தது. உங்கள் மற்ற சாதனத்தில் உள்நுழைவை உறுதிப்படுத்தவும்.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>உங்கள் மற்ற சாதனத்தில் உள்நுழைவு ரத்து செய்யப்பட்டது.</value>
+  </data>
 </root>

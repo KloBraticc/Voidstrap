@@ -11461,4 +11461,19 @@ Cumasaigh RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Níor aimsíodh comhaid Roblox. Tosaigh Roblox uair amháin trí Voidstrap, ansin athnuaigh.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Síniú isteach tapa</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ar ghléas ina bhfuil tú sínithe isteach i Roblox cheana, oscail Quick Sign In sa roghchlár agus iontráil an cód seo, nó scan an pictiúr.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Ag fanacht le do ghléas eile</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Aimsíodh {0}. Deimhnigh an síniú isteach ar do ghléas eile.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Cealaíodh an síniú isteach ar do ghléas eile.</value>
+  </data>
 </root>

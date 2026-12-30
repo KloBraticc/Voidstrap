@@ -11766,4 +11766,19 @@ Bật RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Không tìm thấy các tệp Roblox. Hãy mở Roblox một lần qua Voidstrap rồi làm mới.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Đăng nhập nhanh</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Trên thiết bị bạn đã đăng nhập Roblox, hãy mở Quick Sign In trong menu và nhập mã này, hoặc quét hình.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Đang chờ thiết bị khác của bạn</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Đã tìm thấy {0}. Hãy xác nhận đăng nhập trên thiết bị khác của bạn.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Đăng nhập đã bị hủy trên thiết bị khác của bạn.</value>
+  </data>
 </root>

@@ -11461,4 +11461,19 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox ਫਾਈਲਾਂ ਨਹੀਂ ਮਿਲੀਆਂ। Voidstrap ਰਾਹੀਂ ਇੱਕ ਵਾਰ Roblox ਸ਼ੁਰੂ ਕਰੋ, ਫਿਰ ਰਿਫ੍ਰੈਸ਼ ਕਰੋ।</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ਤੇਜ਼ ਸਾਈਨ ਇਨ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ਜਿਸ ਡਿਵਾਈਸ ਤੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ Roblox ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੋ, ਉੱਥੇ ਮੀਨੂ ਵਿੱਚ Quick Sign In ਖੋਲ੍ਹੋ ਅਤੇ ਇਹ ਕੋਡ ਪਾਓ, ਜਾਂ ਤਸਵੀਰ ਸਕੈਨ ਕਰੋ।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਦੂਜੇ ਡਿਵਾਈਸ ਦੀ ਉਡੀਕ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ਮਿਲਿਆ। ਆਪਣੇ ਦੂਜੇ ਡਿਵਾਈਸ ਤੇ ਸਾਈਨ ਇਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਦੂਜੇ ਡਿਵਾਈਸ ਤੇ ਸਾਈਨ ਇਨ ਰੱਦ ਕੀਤਾ ਗਿਆ।</value>
+  </data>
 </root>

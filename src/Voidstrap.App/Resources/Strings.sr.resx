@@ -11463,4 +11463,19 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox датотеке нису пронађене. Покрените Roblox једном преко Voidstrap-а, па освежите.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Брза пријава</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>На уређају на којем сте већ пријављени на Roblox отворите Quick Sign In у менију и унесите овај код, или скенирајте слику.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Чека се ваш други уређај</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Пронађен је {0}. Потврдите пријаву на другом уређају.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Пријава је отказана на другом уређају.</value>
+  </data>
 </root>

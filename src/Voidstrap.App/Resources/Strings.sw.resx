@@ -11456,4 +11456,19 @@ Washa RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Faili za Roblox hazikupatikana. Anzisha Roblox mara moja kupitia Voidstrap, kisha onyesha upya.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Kuingia haraka</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Kwenye kifaa ambacho tayari umeingia Roblox, fungua Quick Sign In kwenye menyu na uweke msimbo huu, au changanua picha.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Inasubiri kifaa chako kingine</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Imepata {0}. Thibitisha kuingia kwenye kifaa chako kingine.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kuingia kulighairiwa kwenye kifaa chako kingine.</value>
+  </data>
 </root>

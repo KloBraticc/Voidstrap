@@ -11767,4 +11767,19 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox 파일을 찾을 수 없습니다. Voidstrap으로 Roblox를 한 번 실행한 뒤 새로 고치십시오.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>빠른 로그인</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>이미 Roblox에 로그인된 기기의 메뉴에서 Quick Sign In을 열고 이 코드를 입력하거나 그림을 스캔하십시오.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>다른 기기를 기다리는 중</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} 계정을 찾았습니다. 다른 기기에서 로그인을 확인하십시오.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>다른 기기에서 로그인이 취소되었습니다.</value>
+  </data>
 </root>

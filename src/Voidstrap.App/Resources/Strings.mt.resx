@@ -11461,4 +11461,19 @@ Tixgħel RiShade?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Il-fajls ta' Roblox ma nstabux. Ibda Roblox darba permezz ta' Voidstrap, imbagħad aġġorna.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Dħul malajr</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Fuq apparat fejn diġà dħalt f'Roblox, iftaħ Quick Sign In fil-menu u daħħal dan il-kodiċi, jew skennja l-istampa.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Qed nistennew l-apparat l-ieħor tiegħek</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Instab {0}. Ikkonferma d-dħul fuq l-apparat l-ieħor tiegħek.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Id-dħul tħassar fuq l-apparat l-ieħor tiegħek.</value>
+  </data>
 </root>

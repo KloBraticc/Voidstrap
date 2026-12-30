@@ -11462,4 +11462,19 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox fayllari topilmadi. Roblox’ni Voidstrap orqali bir marta ishga tushiring, so‘ng yangilang.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Tezkor kirish</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox’ga allaqachon kirgan qurilmangizda menyudan Quick Sign In’ni oching va bu kodni kiriting yoki rasmni skanerlang.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Boshqa qurilmangiz kutilmoqda</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} topildi. Kirishni boshqa qurilmangizda tasdiqlang.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kirish boshqa qurilmangizda bekor qilindi.</value>
+  </data>
 </root>

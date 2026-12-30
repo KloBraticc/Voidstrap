@@ -11460,4 +11460,19 @@ RiShade فعال کریں؟</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox کی فائلیں نہیں ملیں۔ Voidstrap سے ایک بار Roblox چلائیں، پھر ریفریش کریں۔</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>فوری سائن ان</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>جس آلے پر آپ پہلے سے Roblox میں سائن ان ہیں، وہاں مینو میں Quick Sign In کھولیں اور یہ کوڈ درج کریں، یا تصویر اسکین کریں۔</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>آپ کے دوسرے آلے کا انتظار ہے</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} مل گیا۔ اپنے دوسرے آلے پر سائن ان کی تصدیق کریں۔</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>آپ کے دوسرے آلے پر سائن ان منسوخ کر دیا گیا۔</value>
+  </data>
 </root>

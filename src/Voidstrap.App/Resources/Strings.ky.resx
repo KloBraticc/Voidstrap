@@ -11463,4 +11463,19 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox файлдары табылган жок. Roblox оюнун Voidstrap аркылуу бир жолу ачып, жаңыртыңыз.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Тез кирүү</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox'ко мурунтан кирген түзмөктө менюдан Quick Sign In ачып, бул кодду киргизиңиз же сүрөттү сканерлеңиз.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Башка түзмөгүңүз күтүлүүдө</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} табылды. Кирүүнү башка түзмөгүңүздө ырастаңыз.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Кирүү башка түзмөгүңүздө токтотулду.</value>
+  </data>
 </root>

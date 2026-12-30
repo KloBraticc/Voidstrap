@@ -11767,4 +11767,19 @@ Pavyzdys:
   <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
     <value>Roblox failai nerasti. Kartą paleiskite Roblox per Voidstrap ir atnaujinkite.</value>
   </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Greitas prisijungimas</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Įrenginyje, kuriame jau esate prisijungę prie Roblox, meniu atidarykite Quick Sign In ir įveskite šį kodą arba nuskaitykite paveikslėlį.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Laukiama kito jūsų įrenginio</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Rasta {0}. Patvirtinkite prisijungimą kitame įrenginyje.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Prisijungimas atšauktas kitame jūsų įrenginyje.</value>
+  </data>
 </root>
