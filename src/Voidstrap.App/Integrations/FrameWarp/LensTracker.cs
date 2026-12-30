@@ -43,6 +43,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public void Resize(int height)
         {
+            if (_usual == Usual * height)
+                return;
             _usual = Usual * height;
             Focal = _usual;
             _doubt = FirstDoubt * FirstDoubt;

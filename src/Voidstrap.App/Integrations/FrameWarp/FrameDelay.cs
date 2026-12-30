@@ -2,7 +2,7 @@ namespace Voidstrap.Integrations.FrameWarp
 {
     internal sealed class FrameDelay
     {
-        public const double LeastMs = 1;
+        public const double LeastMs = 3;
         public const double MostMs = 400;
         private const int Frames = 256;
         private const int Depths = 4;
@@ -12,6 +12,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double ClearlyBetter = 0.7;
         private const double LeastEvidence = 30;
         private const double MostMissMs = 20;
+        private const int Averaged = 7;
+        private const double LongInterval = 3;
+        private const double IntervalPace = 0.1;
 
         private readonly double[] _captured = new double[Frames];
         private readonly double[] _read = new double[Frames];
@@ -19,13 +22,19 @@ namespace Voidstrap.Integrations.FrameWarp
         private readonly double[] _misses = new double[Depths];
         private long _count;
         private int _depth;
+        private double _intervalMs = UsualIntervalMs;
 
         public FrameDelay() => Array.Fill(_offsets, LagSearch.Usual(UsualIntervalMs));
 
         public void Saw(double capturedMs)
         {
-            if (_count > 0 && capturedMs <= _captured[(_count - 1) % Frames])
-                return;
+            if (_count > 0)
+            {
+                double interval = capturedMs - _captured[(_count - 1) % Frames];
+                if (interval <= 0)
+                    return;
+                _intervalMs += (Math.Min(interval, LongInterval * _intervalMs) - _intervalMs) * IntervalPace;
+            }
             long at = _count++ % Frames;
             _captured[at] = capturedMs;
             _read[at] = double.NaN;
@@ -42,14 +51,18 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public void Begin(double lagMs)
         {
-            double captured = Start(_count - 1, 0), readMs = captured - lagMs, interval = captured - Start(_count - 1, 1);
+            long newest = _count - 1, first = Math.Max(Oldest, newest - Averaged);
             Array.Fill(_read, double.NaN);
+            Array.Clear(_misses);
             _depth = 0;
             for (int i = 0; i < Depths; i++)
             {
-                _offsets[i] = Start(_count - 1, i) - readMs;
-                _misses[i] = 0;
-                if (_offsets[i] > -Queued * interval)
+                double earlier = 0;
+                for (long at = first; at <= newest; at++)
+                    earlier += Start(at, 0) - Start(at, i);
+                earlier /= newest - first + 1;
+                _offsets[i] = lagMs - earlier;
+                if (i > 0 && _offsets[i] > -Queued * earlier / i)
                     _depth = i;
             }
         }
@@ -82,7 +95,13 @@ namespace Voidstrap.Integrations.FrameWarp
 
         private long Oldest => Math.Max(0, _count - Frames);
 
-        private double Start(long at, int depth) => _captured[Math.Max(Oldest, at - depth) % Frames];
+        private double Start(long at, int depth)
+        {
+            double start = _captured[at % Frames];
+            for (; depth > 0; depth--, at--)
+                start -= at > Oldest ? Math.Min(_captured[at % Frames] - _captured[(at - 1) % Frames], LongInterval * _intervalMs) : _intervalMs;
+            return start;
+        }
 
         private long Find(double capturedMs)
         {

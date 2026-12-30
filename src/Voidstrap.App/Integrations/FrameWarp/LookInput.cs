@@ -50,7 +50,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private double _activeMs;
         private int _still;
         private double _releasedMs = double.NegativeInfinity;
-        private MouseHook? _hook = MouseHook.Start();
+        private MouseHook? _hook;
         private int _restarts;
         private bool _rightPressed;
         private bool _dragging;
@@ -68,7 +68,11 @@ namespace Voidstrap.Integrations.FrameWarp
         private volatile bool _listening;
         private volatile bool _inverted;
 
-        public LookInput() => RawMouse.Reported += OnReported;
+        public LookInput()
+        {
+            StartHook();
+            RawMouse.Reported += OnReported;
+        }
 
         public MousePath Path { get; } = new();
 
@@ -82,7 +86,17 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public bool Listening
         {
-            set => _listening = value;
+            set
+            {
+                lock (_gate)
+                {
+                    _listening = value;
+                    if (value && _hook == null)
+                        StartHook();
+                    else if (!value)
+                        StopHook();
+                }
+            }
         }
 
         private LookAngles Side => new(1, _inverted ? -1 : 1);
@@ -103,8 +117,9 @@ namespace Voidstrap.Integrations.FrameWarp
             RawMouse.Reported -= OnReported;
             lock (_gate)
             {
-                _hook?.Dispose();
-                _hook = null;
+                _listening = false;
+                _restarts = MostRestarts;
+                StopHook();
             }
         }
 
@@ -126,8 +141,10 @@ namespace Voidstrap.Integrations.FrameWarp
                 }
                 if (!Heard() || move.X == 0 && move.Y == 0)
                     continue;
-                area ??= GetClipCursor(out CursorArea current) ? current : default;
-                Look(move.TimeMs, move.CursorX, move.CursorY, area.Value);
+                if (area == null && GetClipCursor(out CursorArea current))
+                    area = current;
+                if (area is CursorArea known)
+                    Look(move.TimeMs, move.CursorX, move.CursorY, known);
                 _last = _curve.Counts(move.X, move.Y) * _scale;
                 _guessed += _last;
                 Move(move.TimeMs, _last, new LookAngles(move.X, move.Y));
@@ -215,11 +232,28 @@ namespace Voidstrap.Integrations.FrameWarp
         private void Listen()
         {
             const string LOG_IDENT = "LookInput::Listen";
+            StopHook();
+            _restarts++;
+            StartHook();
+            App.Logger.WriteLine(LOG_IDENT, "Windows stopped passing on the mouse movements, " + (_hook != null ? "listening again" : "using the usual mouse reports"));
+        }
+
+        private void StartHook()
+        {
+            if (_restarts >= MostRestarts)
+                return;
+            _hook = MouseHook.Start();
+            if (_hook == null)
+                _restarts = MostRestarts;
+        }
+
+        private void StopHook()
+        {
+            Heard();
             _hook?.Dispose();
-            _hook = _restarts++ < MostRestarts ? MouseHook.Start() : null;
+            _hook = null;
             _unheard = 0;
             _reported = _guessed = _owed = default;
-            App.Logger.WriteLine(LOG_IDENT, "Windows stopped passing on the mouse movements, " + (_hook != null ? "listening again" : "using the usual mouse reports"));
         }
 
         private void Look(double nowMs, int x, int y, in CursorArea area)

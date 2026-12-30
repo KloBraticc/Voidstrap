@@ -80,9 +80,9 @@ namespace Voidstrap.Integrations.FrameWarp
             double toPitch = _pitchSpread * pitch + _bothSpread * roll, toRoll = _bothSpread * pitch + _rollSpread * roll;
             double usual = pitch * toPitch + roll * toRoll + noise, share = 1 / Math.Max(usual, seen * seen / Strange);
             _up += Ahead * (float)Math.Clamp(share * toPitch * seen, -MostChange, MostChange) + _side * (float)Math.Clamp(share * toRoll * seen, -MostChange, MostChange);
-            _pitchSpread -= share * toPitch * toPitch;
+            _pitchSpread = Math.Max(_pitchSpread - share * toPitch * toPitch, 0);
             _bothSpread -= share * toPitch * toRoll;
-            _rollSpread -= share * toRoll * toRoll;
+            _rollSpread = Math.Max(_rollSpread - share * toRoll * toRoll, 0);
             Set(Math.Atan2(_up.Z, Math.Sqrt(_up.X * _up.X + _up.Y * _up.Y)), Math.Atan2(_up.X, _up.Y));
         }
 

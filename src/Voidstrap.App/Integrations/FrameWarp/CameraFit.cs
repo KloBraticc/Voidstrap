@@ -37,7 +37,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 v[19] > 1.5f
             );
 
-        public bool Sound => double.IsFinite(Turn.LengthSquared() + Step.LengthSquared() + Zoom + Cost + SpreadX + SpreadBoth + SpreadY) && Turn.LengthSquared() < 1 && SpreadX > 0 && SpreadY > 0;
+        public bool Sound => double.IsFinite(Turn.LengthSquared() + Step.LengthSquared() + Zoom + Cost + SpreadX + SpreadBoth + SpreadY) && Turn.LengthSquared() < 1 && SpreadX is > 0 and < 1 && SpreadY is > 0 and < 1;
 
         public Vector3 Alone(in CameraHint hint, out double spreadX, out double spreadY)
         {

@@ -27,6 +27,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double BriefMs = 500;
         private const double QueueSlip = 1.2;
         private const double LeastSlipMs = 16;
+        private const double LeastOffMs = 8;
+        private const double UsedPace = 0.1;
 
         private readonly LagSearch[] _quick = [new(QuickMs), new(QuickMs)];
         private readonly LagSearch[] _patient = [new(PatientMs), new(PatientMs)];
@@ -40,6 +42,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private long _count;
         private long _since;
         private double _wrong;
+        private double _usedMs;
+        private double _foundMs;
 
         public double Expected { get; set; }
 
@@ -202,6 +206,8 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             int source = Pointer ? 1 : 0;
             LagSearch search = Surer(source);
+            double usedMs = _times[at] - delay.UsualReadMs(_times[at]);
+            _usedMs = Ready ? _usedMs + (usedMs - _usedMs) * UsedPace : usedMs;
             if (!Proven)
             {
                 LagSearch other = Surer(source ^ 1);
@@ -211,7 +217,6 @@ namespace Voidstrap.Integrations.FrameWarp
                     Pointer = !Pointer;
                     search = other;
                 }
-                double usedMs = _times[at] - delay.UsualReadMs(_times[at]);
                 return Worth(search) >= Enough && search.DoubtMs <= WidestDoubtMs ? Prove(search, usedMs) : Expected > 0 && Guess(usedMs);
             }
             LagSearch patient = _patient[source];
@@ -225,7 +230,7 @@ namespace Voidstrap.Integrations.FrameWarp
             LookAngles seen = _poses[at] - _poses[from], doubt = _doubts[at] - _doubts[from] + slip * 2 + new LookAngles(LookTracker.PixelSquare, LookTracker.PixelSquare);
             LookAngles used = seen - Moved(from, at, double.NaN) * Gain, found = seen - Moved(from, at, search.LagMs) * Gain, better = used * used - found * found;
             _wrong = _wrong * Math.Exp(-busyMs / CompareMs) + Math.Clamp((better.Yaw / doubt.Yaw + better.Pitch / doubt.Pitch) / 2, -MostPerFrame, MostPerFrame);
-            if (_wrong < Wrong)
+            if (_wrong < Wrong || Math.Abs(search.LagMs - _usedMs) < LeastOffMs / 2)
                 return false;
             Settle(search);
             return true;
@@ -234,7 +239,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private bool Guess(double usedMs)
         {
             LagSearch quick = Quick;
-            if (quick.KnownEvidence < (Ready ? Doubtful : Likely))
+            double movedMs = Math.Abs(quick.KnownLagMs - _foundMs);
+            _foundMs = quick.KnownLagMs;
+            if (Ready ? quick.KnownEvidence < Doubtful : quick.KnownEvidence < Likely || quick.KnownDoubtMs > WidestDoubtMs || movedMs > LeastOffMs)
             {
                 if (quick.KnownEvidence < 0 && quick.Samples > LeastSamples)
                     Forget();
@@ -242,10 +249,10 @@ namespace Voidstrap.Integrations.FrameWarp
                 return false;
             }
             Gain = new LookAngles(Expected, Expected * PitchShare);
-            if (Ready && quick.KnownEvidence - quick.KnownAt(usedMs) < Better)
+            if (Ready && (Math.Abs(quick.KnownLagMs - _usedMs) < LeastOffMs || quick.KnownEvidence - quick.KnownAt(_usedMs) < Better))
                 return false;
             Ready = true;
-            LagMs = quick.KnownLagMs;
+            LagMs = _usedMs = quick.KnownLagMs;
             return true;
         }
 
@@ -265,7 +272,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private void Settle(LagSearch search)
         {
             _wrong = 0;
-            LagMs = search.LagMs;
+            LagMs = _usedMs = search.LagMs;
             Sway = search.Unexplained * (1 / (LagSpanMs * LagSpanMs));
         }
 

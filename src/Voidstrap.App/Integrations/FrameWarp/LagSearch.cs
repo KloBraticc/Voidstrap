@@ -37,9 +37,11 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public double LagMs => Lean(_evidence, _best);
 
-        public double DoubtMs => Width();
+        public double DoubtMs => Width(_evidence, _best);
 
         public double KnownLagMs => Lean(_known, _bestKnown);
+
+        public double KnownDoubtMs => Width(_known, _bestKnown);
 
         public double KnownEvidence => _known[_bestKnown];
 
@@ -102,7 +104,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private double Share(double push, double match, double seen) => push > 0 ? Math.Min(match * match / (push * (seen + _frames * Floor)), Closest) : 0;
 
         private double Followed(double push, double match, double seen, double usual) =>
-            -0.5 * Math.Log(1 - Math.Min(usual * (2 * match - usual * push) / (seen + _frames * Floor), Closest));
+            push > 0 ? -0.5 * Math.Log(1 - Math.Min(usual * (2 * match - usual * push) / (seen + _frames * Floor), Closest)) : 0;
 
         private double Odd(LookAngles push, LookAngles match, LookAngles usual)
         {
@@ -131,13 +133,13 @@ namespace Voidstrap.Integrations.FrameWarp
             return bend < 0 ? Math.Clamp((before + at) / 2 - rise / (2 * bend), (before + at) / 2, (at + after) / 2) : at;
         }
 
-        private double Width()
+        private static double Width(double[] evidence, int best)
         {
             int first = 0, last = Lags - 1;
-            double least = Evidence - Doubt;
-            while (first < _best && _evidence[first] < least)
+            double least = evidence[best] - Doubt;
+            while (first < best && evidence[first] < least)
                 first++;
-            while (last > _best && _evidence[last] < least)
+            while (last > best && evidence[last] < least)
                 last--;
             return s_lags[last] - s_lags[first];
         }

@@ -12,6 +12,7 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double SlideDoubt = 0.5;
         private const double PaceMs = 4;
         private const double SeenFloor = 0.16 * PixelSquare;
+        private const double MostSpread = 1;
         private const double UsualStep = 3;
         private const double SureTrust = 0.9;
         private const double Followed = 0.5;
@@ -121,7 +122,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public void Add(double capturedMs, in CameraFit fit, in CameraHint hint, double nowMs)
         {
-            bool reliable = fit.Sound;
+            Vector3 own = fit.Alone(hint, out double spreadX, out double spreadY);
+            bool reliable = fit.Sound && own.LengthSquared() < 1;
             Strange = false;
             double passed = capturedMs - FrameMs;
             if (FrameMs == 0 || passed > LongestGapMs)
@@ -132,12 +134,12 @@ namespace Voidstrap.Integrations.FrameWarp
             double readMs = _delay.ReadMs(capturedMs);
             LookAngles moved = Bounded(Moved(_readMs, readMs));
             LookAngles seen = moved * _trust.Value, push = seen, alone = seen, doubt = moved * moved, strange = default;
-            double slide = SlideDoubt * fit.Step.Length();
+            double slide = Math.Min(SlideDoubt * fit.Step.Length(), MostSpread);
             if (reliable)
             {
                 seen = Flat(fit.Turn);
-                alone = Flat(fit.Alone(hint, out double spreadX, out double spreadY));
-                var spread = new LookAngles(spreadY + SeenFloor, spreadX + SeenFloor);
+                alone = Flat(own);
+                var spread = new LookAngles(Math.Min(spreadY, MostSpread) + SeenFloor, Math.Min(spreadX, MostSpread) + SeenFloor);
                 LookAngles miss = alone - push;
                 double belief = Belief(miss, push, fit.Cost, readMs, passed);
                 spread += miss * miss * (1 - belief);
@@ -147,11 +149,11 @@ namespace Voidstrap.Integrations.FrameWarp
                 if (change != LookChange.None)
                 {
                     _delay.Begin(_model.LagMs);
+                    _gap = default;
                     if (change == LookChange.Zoom)
                     {
                         Zooms++;
                         _filter.Steady();
-                        _gap = default;
                     }
                     else
                     {

@@ -140,6 +140,7 @@ namespace Voidstrap.Integrations.FrameWarp
                 _lateYaw -= yawA * lateYaw + yawB * latePitch;
                 _latePitch -= pitchA * lateYaw + pitchB * latePitch;
                 _late -= lateA * lateYaw + lateB * latePitch;
+                (_yaw, _pitch, _late) = (Math.Max(_yaw, 0), Math.Max(_pitch, 0), Math.Max(_late, 0));
             }
             return (new LookAngles(yawA * gap.Yaw + yawB * gap.Pitch, pitchA * gap.Yaw + pitchB * gap.Pitch), lateA * gap.Yaw + lateB * gap.Pitch);
         }
