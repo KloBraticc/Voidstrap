@@ -181,7 +181,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 return $"{Saturation:0}";
             }
-            return "Disabled";
+            return Strings.Menu_Sober_Disabled;
         }
     }
 
@@ -209,7 +209,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 return $"{Contrast:0}";
             }
-            return "Disabled";
+            return Strings.Menu_Sober_Disabled;
         }
     }
 
@@ -236,7 +236,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 return $"{ColorTemperature:0}";
             }
-            return "Disabled";
+            return Strings.Menu_Sober_Disabled;
         }
     }
 
@@ -531,7 +531,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             double val = ColorBlindnessSeverity;
             if (val <= 0.0)
-                return "Disabled";
+                return Strings.Menu_Sober_Disabled;
             if (val <= 25.0)
                 return "Mild";
             if (val <= 50.0)
