@@ -11421,4 +11421,16 @@ Aktivér RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Viser, hvor lang tid kameraet er om at følge din mus, uden og med Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Føj til menuen Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Dine spilgenveje</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Spil på dit skrivebord og i menuen Start, også dem der er fastgjort fra Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Genvej til {0} blev tilføjet til menuen Start.</value>
+  </data>
 </root>

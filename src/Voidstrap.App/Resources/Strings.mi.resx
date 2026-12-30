@@ -11421,4 +11421,16 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Ka whakaatu i te roa o te kāmera ki te whai i tō kiore, me te kore me te whai i a Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Tāpiri ki te tahua Tīmata</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Ō pokatata kēmu</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Ngā kēmu i tō papamahi me te tahua Tīmata, tae atu ki ērā kua pinea mai i Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Kua tāpirihia te pokatata mō {0} ki tō tahua Tīmata.</value>
+  </data>
 </root>

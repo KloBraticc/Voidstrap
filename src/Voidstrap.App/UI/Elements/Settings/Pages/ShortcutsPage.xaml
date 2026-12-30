@@ -1,4 +1,4 @@
-<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.ShortcutsPage" xmlns:uianim="clr-namespace:Wpf.Ui.Animations;assembly=Wpf.Ui" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:dmodels="clr-namespace:Voidstrap.UI.ViewModels.Settings" xmlns:local="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" Title="ShortcutsPage" Scrollable="True" Loaded="Page_Loaded" Unloaded="Page_Unloaded">
+<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.ShortcutsPage" xmlns:uianim="clr-namespace:Wpf.Ui.Animations;assembly=Wpf.Ui" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:dmodels="clr-namespace:Voidstrap.UI.ViewModels.Settings" xmlns:local="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:platform="clr-namespace:Voidstrap.UI" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" Title="ShortcutsPage" Scrollable="True" Loaded="Page_Loaded" Unloaded="Page_Unloaded">
   <FrameworkElement.Resources>
     <ResourceDictionary>
       <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
@@ -144,8 +144,43 @@
         <StackPanel Margin="0,16,0,0" Orientation="Horizontal">
           <ui:Button x:Name="LaunchGameButton" Appearance="Primary" Icon="Play24" Content="{resources:Loc Ui_Pages_LaunchGame}" IsEnabled="{Binding CanLaunchGame}" Click="BtnLaunchGame_Click" />
           <ui:Button x:Name="CreateGameShortcutButton" Margin="8,0,0,0" Icon="Desktop24" Content="{resources:Loc Ui_Pages_CreateDesktopShortcut}" IsEnabled="{Binding CanLaunchGame}" Click="BtnCreateShortcut_Click" />
+          <ui:Button Margin="8,0,0,0" Icon="AppsAddIn24" Content="{resources:Loc Ui_Shortcuts_AddToStartMenu}" IsEnabled="{Binding CanLaunchGame}" Click="BtnAddToStartMenu_Click" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}" />
         </StackPanel>
       </StackPanel>
     </ui:CardExpander>
+    <StackPanel Visibility="{Binding HasPinnedGames, Converter={StaticResource BoolToVisibilityConverter}}">
+      <TextBlock Margin="0,24,0,0" FontSize="20" FontWeight="Medium" Text="{resources:Loc Ui_Shortcuts_PinnedGames_Title}" />
+      <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Shortcuts_PinnedGames_Description}" TextWrapping="Wrap" />
+      <ItemsControl ItemsSource="{Binding PinnedGameEntries}" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <ui:Card Margin="0,8,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Width="40" Height="40" CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" util:RoundedClip.Radius="8">
+                  <Grid>
+                    <ui:SymbolIcon Symbol="Games24" FontSize="20" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <Image Source="{Binding Icon}" Stretch="UniformToFill" />
+                  </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                  <TextBlock FontWeight="Medium" Text="{Binding Game.Name, Mode=OneTime}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Game.FilePath, Mode=OneTime}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_Shortcuts_Desktop}" Visibility="{Binding Game.IsInStartMenu, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneTime}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Common_Shortcuts_StartMenu}" Visibility="{Binding Game.IsInStartMenu, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneTime}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                  <ui:Button Icon="Play24" Content="{resources:Loc Ui_Pages_Play}" Command="{Binding DataContext.PlayPinnedGameCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                  <ui:Button Margin="8,0,0,0" Icon="Delete24" ToolTip="{resources:Loc Common_Delete}" AutomationProperties.Name="{resources:Loc Common_Delete}" Command="{Binding DataContext.RemovePinnedGameCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                </StackPanel>
+              </Grid>
+            </ui:Card>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
   </StackPanel>
 </ui:UiPage>

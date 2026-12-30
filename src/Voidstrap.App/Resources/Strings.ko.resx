@@ -11728,4 +11728,16 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>카메라가 마우스를 따라오는 데 걸리는 시간을 Frame Warp를 끈 경우와 켠 경우로 표시합니다.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>시작 메뉴에 추가</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>내 게임 바로가기</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>바탕 화면과 시작 메뉴에 있는 게임입니다. Roblox에서 고정한 게임도 포함됩니다.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} 바로가기가 시작 메뉴에 추가되었습니다.</value>
+  </data>
 </root>

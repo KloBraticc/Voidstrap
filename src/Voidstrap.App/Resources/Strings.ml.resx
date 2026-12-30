@@ -11422,4 +11422,16 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Frame Warp ഇല്ലാതെയും ഉള്ളപ്പോഴും ക്യാമറ നിങ്ങളുടെ മൗസിനെ പിന്തുടരാൻ എത്ര സമയമെടുക്കുന്നുവെന്ന് കാണിക്കുന്നു.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ആരംഭ മെനുവിലേക്ക് ചേർക്കുക</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>നിങ്ങളുടെ ഗെയിം കുറുക്കുവഴികൾ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>നിങ്ങളുടെ ഡെസ്ക്ടോപ്പിലും ആരംഭ മെനുവിലുമുള്ള ഗെയിമുകൾ, Roblox ൽ നിന്ന് പിൻ ചെയ്തവ ഉൾപ്പെടെ.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} എന്നതിനുള്ള കുറുക്കുവഴി നിങ്ങളുടെ ആരംഭ മെനുവിൽ ചേർത്തു.</value>
+  </data>
 </root>

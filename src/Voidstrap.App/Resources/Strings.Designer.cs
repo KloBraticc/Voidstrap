@@ -3412,6 +3412,9 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Shortcuts_DesktopWriteFailed => ResourceManager.GetString("Ui.Shortcuts.DesktopWriteFailed", resourceCulture);
 
+        public static string Ui_Shortcuts_AddToStartMenu => ResourceManager.GetString("Ui.Shortcuts.AddToStartMenu", resourceCulture);
+        public static string Ui_Shortcuts_PinnedGames_Title => ResourceManager.GetString("Ui.Shortcuts.PinnedGames.Title", resourceCulture);
+        public static string Ui_Shortcuts_PinnedGames_Description => ResourceManager.GetString("Ui.Shortcuts.PinnedGames.Description", resourceCulture);
         public static string Ui_Shortcuts_ShortcutCreated => ResourceManager.GetString("Ui.Shortcuts.ShortcutCreated", resourceCulture);
 
         public static string Ui_Shortcuts_InvalidPrivateServer => ResourceManager.GetString("Ui.Shortcuts.InvalidPrivateServer", resourceCulture);
@@ -8720,6 +8723,7 @@ namespace Voidstrap.Resources {
         }
         public static string Library_CreateShortcut => ResourceManager.GetString("Library.CreateShortcut", resourceCulture);
         public static string Library_ShortcutCreated => ResourceManager.GetString("Library.ShortcutCreated", resourceCulture);
+        public static string Library_StartMenuShortcutCreated => ResourceManager.GetString("Library.StartMenuShortcutCreated", resourceCulture);
         public static string Library_ShortcutFailed => ResourceManager.GetString("Library.ShortcutFailed", resourceCulture);
         public static string Library_Vote_Like => ResourceManager.GetString("Library.Vote.Like", resourceCulture);
         public static string Library_Vote_Dislike => ResourceManager.GetString("Library.Vote.Dislike", resourceCulture);

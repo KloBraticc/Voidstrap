@@ -20,7 +20,7 @@ using Voidstrap.Utility;
 
 namespace Voidstrap;
 
-internal sealed partial class Installer
+internal sealed class Installer
 {
     private sealed class DeferredCleanupPayload
     {
@@ -1864,9 +1864,6 @@ internal sealed partial class Installer
         }
     }
 
-    [LibraryImport("shell32.dll")]
-    private static partial void SHChangeNotify(int wEventId, uint uFlags, IntPtr dwItem1, IntPtr dwItem2);
-
     private static void RefreshAppIcons()
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
@@ -1899,7 +1896,7 @@ internal sealed partial class Installer
         catch { }
         try
         {
-            SHChangeNotify(0x08000000, 0u, IntPtr.Zero, IntPtr.Zero);
+            ShellNotify.RefreshIcons();
         }
         catch (Exception ex2)
         {

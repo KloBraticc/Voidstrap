@@ -11424,4 +11424,16 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Приказује колико камери треба да испрати ваш миш, без Frame Warp и са њим.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Додај у Старт мени</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Твоје пречице за игре</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Игре на радној површини и у Старт менију, укључујући оне закачене из Roblox-а.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Пречица за {0} је додата у Старт мени.</value>
+  </data>
 </root>

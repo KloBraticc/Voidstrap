@@ -11727,4 +11727,16 @@ RiShade فعال شود؟</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>نشان می‌دهد چقدر طول می‌کشد تا دوربین ماوس شما را دنبال کند، بدون Frame Warp و با آن.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>افزودن به منوی استارت</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>میان‌برهای بازی شما</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>بازی‌های روی دسکتاپ و منوی استارت شما، از جمله بازی‌هایی که از Roblox سنجاق شده‌اند.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>میان‌بر {0} به منوی استارت شما اضافه شد.</value>
+  </data>
 </root>

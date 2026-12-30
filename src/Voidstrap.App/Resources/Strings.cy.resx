@@ -11421,4 +11421,16 @@ Galluogi RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Yn dangos faint o amser mae'r camera yn ei gymryd i ddilyn eich llygoden, heb Frame Warp a gydag ef.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ychwanegu at y ddewislen Cychwyn</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Eich llwybrau byr gemau</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Gemau ar eich bwrdd gwaith ac yn y ddewislen Cychwyn, gan gynnwys y rhai a biniwyd o Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Ychwanegwyd llwybr byr ar gyfer {0} i'ch dewislen Cychwyn.</value>
+  </data>
 </root>

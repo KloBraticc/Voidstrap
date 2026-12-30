@@ -11728,4 +11728,16 @@ Dayakan RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Memaparkan berapa lama kamera mengambil masa untuk mengikut tetikus anda, tanpa dan dengan Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Tambah ke menu Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Pintasan permainan anda</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Permainan pada desktop dan menu Start anda, termasuk yang disemat dari Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Pintasan untuk {0} ditambah ke menu Start anda.</value>
+  </data>
 </root>

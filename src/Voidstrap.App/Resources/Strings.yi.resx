@@ -11421,4 +11421,16 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>ווייזט ווי לאַנג די קאַמעראַ נעמט צו נאָכפֿאָלגן דיין מויז, אָן און מיט Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>צולייגן צום סטאַרט מעניו</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>דיינע שפּיל דורכוועגן</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>שפּילן אויף דיין דעסקטאַפּ און אין סטאַרט מעניו, אַרייַנגערעכנט די וואָס זענען צוגעשפּיליעט פֿון Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>א דורכוועג פֿאַר {0} איז צוגעלייגט געוואָרן צום סטאַרט מעניו.</value>
+  </data>
 </root>

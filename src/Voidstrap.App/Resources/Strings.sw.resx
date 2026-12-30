@@ -11417,4 +11417,16 @@ Washa RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Huonyesha muda ambao kamera huchukua kufuata kipanya chako, bila Frame Warp na ikiwa nayo.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ongeza kwenye menyu ya Anza</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Njia zako za mkato za michezo</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Michezo kwenye eneo lako la kazi na menyu ya Anza, ikiwemo iliyobandikwa kutoka Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Njia ya mkato ya {0} imeongezwa kwenye menyu yako ya Anza.</value>
+  </data>
 </root>

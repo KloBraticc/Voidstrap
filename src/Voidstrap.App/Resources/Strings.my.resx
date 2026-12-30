@@ -11421,4 +11421,16 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Frame Warp မပါဘဲနှင့် ပါလျက် ကင်မရာက သင့်မောက်စ်နောက်လိုက်ရန် အချိန်မည်မျှကြာသည်ကို ပြသည်။</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Start menu သို့ ထည့်ရန်</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>သင့်ဂိမ်းဖြတ်လမ်းများ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>သင့်ဒက်စ်တော့နှင့် Start menu ရှိ ဂိမ်းများ၊ Roblox မှ ပင်ထိုးထားသည့် ဂိမ်းများ အပါအဝင်။</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} အတွက် ဖြတ်လမ်းကို Start menu တွင် ထည့်ပြီးပါပြီ။</value>
+  </data>
 </root>

@@ -11727,4 +11727,16 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Показва колко време е нужно на камерата да последва мишката Ви, без и с Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Добавяне към менюто „Старт“</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Вашите преки пътища към игри</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Игри на работния ви плот и в менюто „Старт“, включително закачените от Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Пряк път за {0} е добавен към менюто „Старт“.</value>
+  </data>
 </root>

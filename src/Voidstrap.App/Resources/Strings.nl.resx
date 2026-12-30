@@ -11728,4 +11728,16 @@ RiShade inschakelen?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Toont hoelang de camera erover doet om je muis te volgen, zonder en met Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Toevoegen aan Startmenu</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Je gamesnelkoppelingen</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Games op je bureaublad en in het Startmenu, ook de games die vanuit Roblox zijn vastgemaakt.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Snelkoppeling voor {0} toegevoegd aan je Startmenu.</value>
+  </data>
 </root>

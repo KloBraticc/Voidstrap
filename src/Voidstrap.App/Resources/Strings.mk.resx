@@ -11422,4 +11422,16 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Прикажува колку време ѝ треба на камерата да го следи вашето глувче, без и со Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Додај во менито „Старт“</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Твоите кратенки за игри</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Игри на работната површина и во менито „Старт“, вклучувајќи ги закачените од Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Кратенка за {0} е додадена во менито „Старт“.</value>
+  </data>
 </root>

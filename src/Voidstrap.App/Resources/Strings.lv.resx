@@ -11422,4 +11422,16 @@ Iespējot RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Rāda, cik ilgs laiks kamerai vajadzīgs, lai sekotu jūsu pelei, bez Frame Warp un ar to.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Pievienot sākuma izvēlnei</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Tavas spēļu saīsnes</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Spēles tavā darbvirsmā un sākuma izvēlnē, arī tās, kas piespraustas no Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Saīsne spēlei {0} pievienota sākuma izvēlnei.</value>
+  </data>
 </root>

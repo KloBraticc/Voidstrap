@@ -11418,4 +11418,16 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Wuxuu muujiyaa inta ay kamaradu ku qaadato inay raacdo jiirkaaga, Frame Warp la'aantiis iyo isaga oo la socda.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ku dar liiska Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Gaagaabka ciyaarahaaga</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Ciyaaraha ku jira desktopkaaga iyo liiska Start, oo ay ku jiraan kuwa laga dhejiyay Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Gaagaabka {0} waa lagu daray liiska Start.</value>
+  </data>
 </root>

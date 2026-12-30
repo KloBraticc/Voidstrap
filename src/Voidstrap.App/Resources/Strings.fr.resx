@@ -11726,4 +11726,16 @@ Activer RiShade ?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Indique combien de temps la caméra met à suivre votre souris, sans et avec Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ajouter au menu Démarrer</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Vos raccourcis de jeux</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Les jeux de votre bureau et du menu Démarrer, y compris ceux épinglés depuis Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Un raccourci pour {0} a été ajouté à votre menu Démarrer.</value>
+  </data>
 </root>

@@ -11421,4 +11421,16 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>دکھاتا ہے کہ کیمرے کو آپ کے ماؤس کی پیروی میں کتنا وقت لگتا ہے، Frame Warp کے بغیر اور اس کے ساتھ۔</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>اسٹارٹ مینو میں شامل کریں</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>آپ کے گیم شارٹ کٹس</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>آپ کے ڈیسک ٹاپ اور اسٹارٹ مینو میں موجود گیمز، بشمول وہ جو Roblox سے پن کی گئی ہیں۔</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} کا شارٹ کٹ آپ کے اسٹارٹ مینو میں شامل کر دیا گیا۔</value>
+  </data>
 </root>

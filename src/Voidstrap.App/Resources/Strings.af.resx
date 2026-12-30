@@ -11421,4 +11421,16 @@ Aktiveer RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Wys hoe lank die kamera neem om jou muis te volg, sonder en met Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Voeg by Begin-kieslys</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Jou spelkortpaaie</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Speletjies op jou werkskerm en in die Begin-kieslys, insluitend dié wat vanuit Roblox vasgespeld is.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Kortpad vir {0} is by jou Begin-kieslys gevoeg.</value>
+  </data>
 </root>

@@ -11727,4 +11727,16 @@ Bật RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Hiển thị camera mất bao lâu để theo chuột của bạn, khi không có và khi có Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Thêm vào menu Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Lối tắt trò chơi của bạn</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Các trò chơi trên màn hình nền và trong menu Start, kể cả những trò được ghim từ Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Đã thêm lối tắt cho {0} vào menu Start của bạn.</value>
+  </data>
 </root>

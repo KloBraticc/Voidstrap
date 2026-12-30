@@ -11422,4 +11422,16 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Taispeánann sé cé chomh fada a thógann sé ar an gceamara do luch a leanúint, gan Frame Warp agus leis.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Cuir leis an roghchlár Tosaigh</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Do chuid aicearraí cluiche</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Cluichí ar do dheasc agus sa roghchlár Tosaigh, lena n-áirítear na cinn a pionnáladh ó Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Cuireadh aicearra le haghaidh {0} le do roghchlár Tosaigh.</value>
+  </data>
 </root>

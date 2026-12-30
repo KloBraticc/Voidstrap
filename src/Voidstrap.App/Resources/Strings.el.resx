@@ -11421,4 +11421,16 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Δείχνει πόσο αργεί η κάμερα να ακολουθήσει το ποντίκι σας, χωρίς και με το Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Προσθήκη στο μενού Έναρξη</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Οι συντομεύσεις παιχνιδιών σου</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Παιχνίδια στην επιφάνεια εργασίας σου και στο μενού Έναρξη, μαζί με όσα καρφιτσώθηκαν από το Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Η συντόμευση για το {0} προστέθηκε στο μενού Έναρξη.</value>
+  </data>
 </root>

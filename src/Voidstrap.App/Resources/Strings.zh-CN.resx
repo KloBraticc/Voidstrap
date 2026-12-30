@@ -11727,4 +11727,16 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>显示镜头跟上鼠标需要多长时间，包括未使用和使用 Frame Warp 的情况。</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>添加到“开始”菜单</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>您的游戏快捷方式</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>您桌面和“开始”菜单中的游戏，包括从 Roblox 固定的游戏。</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>已将 {0} 的快捷方式添加到“开始”菜单。</value>
+  </data>
 </root>

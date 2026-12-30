@@ -11422,4 +11422,16 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Frame Warp ବିନା ଏବଂ ସହିତ କ୍ୟାମେରା ଆପଣଙ୍କ ମାଉସ୍ କୁ ଅନୁସରଣ କରିବାକୁ କେତେ ସମୟ ନିଏ ତାହା ଦେଖାଏ।</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ଷ୍ଟାର୍ଟ ମେନୁରେ ଯୋଡ଼ନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଖେଳ ସର୍ଟକଟ୍</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଡେସ୍କଟପ୍ ଓ ଷ୍ଟାର୍ଟ ମେନୁରେ ଥିବା ଖେଳ, Roblox ରୁ ପିନ୍ ହୋଇଥିବା ଖେଳ ସହିତ।</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} ପାଇଁ ସର୍ଟକଟ୍ ଆପଣଙ୍କ ଷ୍ଟାର୍ଟ ମେନୁରେ ଯୋଗ ହୋଇଛି।</value>
+  </data>
 </root>

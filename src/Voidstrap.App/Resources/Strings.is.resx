@@ -11422,4 +11422,16 @@ Virkja RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Sýnir hversu lengi myndavélin er að fylgja músinni þinni, án og með Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Bæta við upphafsvalmynd</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Leikjaflýtileiðirnar þínar</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Leikir á skjáborðinu þínu og í upphafsvalmyndinni, þar á meðal þeir sem voru festir úr Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Flýtileið fyrir {0} var bætt við upphafsvalmyndina þína.</value>
+  </data>
 </root>

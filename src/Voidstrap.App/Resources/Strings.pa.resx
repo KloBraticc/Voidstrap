@@ -11422,4 +11422,16 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ Frame Warp ਤੋਂ ਬਿਨਾਂ ਅਤੇ ਇਸਦੇ ਨਾਲ ਕੈਮਰੇ ਨੂੰ ਤੁਹਾਡੇ ਮਾਊਸ ਦਾ ਪਿੱਛਾ ਕਰਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ।</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ਸਟਾਰਟ ਮੀਨੂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਗੇਮ ਸ਼ਾਰਟਕੱਟ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਡੈਸਕਟਾਪ ਅਤੇ ਸਟਾਰਟ ਮੀਨੂ ਵਿਚਲੀਆਂ ਗੇਮਾਂ, Roblox ਤੋਂ ਪਿੰਨ ਕੀਤੀਆਂ ਸਮੇਤ।</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} ਲਈ ਸ਼ਾਰਟਕੱਟ ਤੁਹਾਡੇ ਸਟਾਰਟ ਮੀਨੂ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।</value>
+  </data>
 </root>

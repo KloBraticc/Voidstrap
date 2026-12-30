@@ -11419,4 +11419,16 @@ Vula i-RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Ibonisa ukuthi ikhamera ithatha isikhathi esingakanani ukulandela igundane lakho, ngaphandle kwe-Frame Warp nangayo.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Engeza kumenyu yokuQala</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Izinqamuleli zemidlalo yakho</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Imidlalo ekudeskithophu yakho nakumenyu yokuQala, kuhlanganise naleyo ephinwe ku-Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Isinqamuleli sika-{0} sengezwe kumenyu yakho yokuQala.</value>
+  </data>
 </root>

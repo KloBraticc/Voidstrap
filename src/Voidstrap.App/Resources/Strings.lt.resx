@@ -11728,4 +11728,16 @@ Pavyzdys:
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Rodo, per kiek laiko kamera paseka jūsų pelę, be Frame Warp ir su juo.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Pridėti prie meniu Pradėti</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Jūsų žaidimų nuorodos</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Žaidimai jūsų darbalaukyje ir meniu Pradėti, įskaitant prisegtus iš Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Nuoroda į {0} pridėta prie meniu Pradėti.</value>
+  </data>
 </root>

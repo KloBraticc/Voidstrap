@@ -11728,4 +11728,16 @@ Włączyć RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Pokazuje, ile czasu kamera potrzebuje, by podążyć za twoją myszą, bez Frame Warp i z nim.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Dodaj do menu Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Twoje skróty do gier</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Gry na pulpicie i w menu Start, także te przypięte z Robloxa.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Skrót do {0} został dodany do menu Start.</value>
+  </data>
 </root>

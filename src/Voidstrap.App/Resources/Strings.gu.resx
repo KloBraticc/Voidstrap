@@ -11422,4 +11422,16 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Frame Warp વિના અને તેની સાથે કેમેરાને તમારા માઉસને અનુસરવામાં કેટલો સમય લાગે છે તે બતાવે છે.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>સ્ટાર્ટ મેનૂમાં ઉમેરો</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>તમારા ગેમ શોર્ટકટ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>તમારા ડેસ્કટોપ અને સ્ટાર્ટ મેનૂમાંની ગેમ્સ, Roblox માંથી પિન કરેલી ગેમ્સ સહિત.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} માટે શોર્ટકટ તમારા સ્ટાર્ટ મેનૂમાં ઉમેરાયું.</value>
+  </data>
 </root>

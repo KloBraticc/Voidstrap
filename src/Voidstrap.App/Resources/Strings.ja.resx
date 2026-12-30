@@ -11728,4 +11728,16 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>カメラがマウスに追従するまでの時間を、Frame Warp なしの場合とありの場合で表示します。</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>スタートメニューに追加</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ゲームのショートカット一覧</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>デスクトップとスタートメニューにあるゲームです。Roblox からピン留めしたものも含まれます。</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} のショートカットをスタートメニューに追加しました。</value>
+  </data>
 </root>

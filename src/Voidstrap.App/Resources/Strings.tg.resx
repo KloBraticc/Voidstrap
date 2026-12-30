@@ -11423,4 +11423,16 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Нишон медиҳад, ки камера барои пайравӣ ба муши шумо чӣ қадар вақт сарф мекунад, бе Frame Warp ва бо он.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ба менюи Оғоз илова кардан</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Миёнбурҳои бозиҳои шумо</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Бозиҳо дар мизи корӣ ва менюи Оғоз, аз ҷумла онҳое, ки аз Roblox часпонида шудаанд.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Миёнбури {0} ба менюи Оғоз илова шуд.</value>
+  </data>
 </root>

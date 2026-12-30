@@ -11421,4 +11421,16 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Паказвае, наколькі камера адстае ад вашай мышы, без Frame Warp і з ім.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Дадаць у меню «Пуск»</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Вашы ярлыкі гульняў</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Гульні на працоўным стале і ў меню «Пуск», у тым ліку замацаваныя з Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Ярлык для {0} дададзены ў меню «Пуск».</value>
+  </data>
 </root>

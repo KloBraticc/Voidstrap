@@ -11422,4 +11422,16 @@ Activar RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Mostra canto tarda a cámara en seguir o teu rato, sen Frame Warp e con el.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Engadir ao menú Inicio</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Os teus atallos de xogos</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Xogos do teu escritorio e do menú Inicio, incluídos os fixados desde Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Engadiuse un atallo de {0} ao teu menú Inicio.</value>
+  </data>
 </root>

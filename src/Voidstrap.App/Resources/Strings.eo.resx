@@ -11421,4 +11421,16 @@ Ekzemplo:
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Montras, kiom longe la kamerao bezonas por sekvi vian muson, sen kaj kun Frame Warp.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Aldoni al la Komenca menuo</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Viaj ludaj ŝparvojoj</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Ludoj sur via labortablo kaj en la Komenca menuo, inkluzive de tiuj alpinglitaj el Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Ŝparvojo por {0} aldoniĝis al via Komenca menuo.</value>
+  </data>
 </root>

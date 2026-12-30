@@ -11416,4 +11416,16 @@ A kunna RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Yana nuna tsawon lokacin da kyamara ke ɗauka don bin linzamin kwamfutarku, ba tare da Frame Warp ba da kuma tare da shi.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ƙara zuwa menu na Fara</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Gajerun hanyoyin wasanninku</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Wasannin da ke kan tebur da menu na Fara, har da waɗanda aka liƙa daga Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>An ƙara gajeriyar hanyar {0} zuwa menu na Fara.</value>
+  </data>
 </root>

@@ -11422,4 +11422,16 @@ Omogočim RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Prikaže, koliko časa kamera potrebuje, da sledi vaši miški, brez Frame Warp in z njim.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Dodaj v meni Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Tvoje bližnjice do iger</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Igre na namizju in v meniju Start, vključno s tistimi, ki so pripete iz Robloxa.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Bližnjica za {0} je bila dodana v meni Start.</value>
+  </data>
 </root>

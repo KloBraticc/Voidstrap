@@ -11421,4 +11421,16 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>كامېرانىڭ چاشقىنىكىڭىزگە ئەگىشىشىگە قانچىلىك ۋاقىت كېتىدىغانلىقىنى Frame Warp بولمىغاندا ۋە بولغاندا كۆرسىتىدۇ.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>باشلاش تىزىملىكىگە قوشۇش</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ئويۇن قىسقا يوللىرىڭىز</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ئۈستەل يۈزىڭىز ۋە باشلاش تىزىملىكىدىكى ئويۇنلار، Roblox دىن مىقلانغانلىرىنىمۇ ئۆز ئىچىگە ئالىدۇ.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} نىڭ قىسقا يولى باشلاش تىزىملىكىڭىزگە قوشۇلدى.</value>
+  </data>
 </root>

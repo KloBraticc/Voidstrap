@@ -11727,4 +11727,16 @@ Zapnout RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Zobrazuje, jak dlouho kamera potřebuje, aby následovala vaši myš, bez Frame Warp a s ním.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Přidat do nabídky Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Vaši zástupci her</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Hry na ploše a v nabídce Start, včetně těch připnutých z Robloxu.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Zástupce pro {0} byl přidán do nabídky Start.</value>
+  </data>
 </root>

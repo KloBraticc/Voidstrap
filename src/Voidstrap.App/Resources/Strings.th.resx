@@ -11727,4 +11727,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>แสดงเวลาที่กล้องใช้ในการตามเมาส์ของคุณ ทั้งแบบไม่มีและมี Frame Warp</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>เพิ่มไปยังเมนูเริ่ม</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ทางลัดเกมของคุณ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>เกมบนเดสก์ท็อปและในเมนูเริ่มของคุณ รวมถึงเกมที่ปักหมุดจาก Roblox</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>เพิ่มทางลัดสำหรับ {0} ไปยังเมนูเริ่มของคุณแล้ว</value>
+  </data>
 </root>

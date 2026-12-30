@@ -11422,4 +11422,16 @@ Gufungura RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Yerekana igihe kamera ifata ngo ikurikire imbeba yawe, nta Frame Warp ndetse no hamwe na yo.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ongera muri menu Tangira</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Inzira ngufi z'imikino yawe</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Imikino iri kuri desktop yawe no muri menu Tangira, harimo n'iyometswe uvuye muri Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Inzira ngufi ya {0} yongewe muri menu Tangira yawe.</value>
+  </data>
 </root>

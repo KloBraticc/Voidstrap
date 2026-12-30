@@ -11423,4 +11423,16 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Kameranın siçanınızı nə qədər gec izlədiyini Frame Warp olmadan və onunla göstərir.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Başlat menyusuna əlavə et</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Oyun qısayollarınız</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Masaüstünüzdəki və Başlat menyusundakı oyunlar, Roblox-dan sancılanlar da daxil olmaqla.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} üçün qısayol Başlat menyunuza əlavə edildi.</value>
+  </data>
 </root>

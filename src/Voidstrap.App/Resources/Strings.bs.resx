@@ -11421,4 +11421,16 @@ Omogućiti RiShade?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Prikazuje koliko kamera kasni za vašim mišem, bez Frame Warpa i s njim.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Dodaj u Start meni</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Vaše prečice za igre</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Igre na vašoj radnoj površini i u Start meniju, uključujući one zakačene iz Robloxa.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Prečica za {0} je dodana u vaš Start meni.</value>
+  </data>
 </root>

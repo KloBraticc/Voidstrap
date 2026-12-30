@@ -11727,4 +11727,16 @@
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>يعرض المدة التي تحتاجها الكاميرا لتتبع الماوس، بدون Frame Warp ومعه.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>إضافة إلى قائمة ابدأ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>اختصارات ألعابك</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>الألعاب الموجودة على سطح مكتبك وفي قائمة ابدأ، بما فيها الألعاب المثبتة من Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>تمت إضافة اختصار {0} إلى قائمة ابدأ.</value>
+  </data>
 </root>

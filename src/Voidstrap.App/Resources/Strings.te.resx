@@ -11421,4 +11421,16 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>Frame Warp లేకుండా మరియు దానితో కెమెరా మీ మౌస్ను అనుసరించడానికి ఎంత సమయం పడుతుందో చూపిస్తుంది.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ప్రారంభ మెనుకు జోడించండి</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>మీ గేమ్ షార్ట్‌కట్‌లు</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>మీ డెస్క్‌టాప్ మరియు ప్రారంభ మెనులోని గేమ్‌లు, Roblox నుండి పిన్ చేసిన వాటితో సహా.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} షార్ట్‌కట్ మీ ప్రారంభ మెనుకు జోడించబడింది.</value>
+  </data>
 </root>

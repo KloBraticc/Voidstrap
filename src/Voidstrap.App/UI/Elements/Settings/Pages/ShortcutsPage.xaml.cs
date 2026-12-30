@@ -1,20 +1,6 @@
-using System;
-using System.CodeDom.Compiler;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Security.Cryptography;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Web;
 using System.Windows;
-using System.Windows.Markup;
-using System.Windows.Threading;
+using Voidstrap.Integrations;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
 
@@ -23,8 +9,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 public partial class ShortcutsPage : UiPage
 {
     private readonly string instanceFilePath = Path.Combine(Paths.UserData, "instance_id.txt");
-
-    private static readonly HttpClient _httpClient = Voidstrap.Utility.VpnHttpClient.Create(TimeSpan.FromSeconds(15));
 
     private static readonly HttpClient _noRedirectClient = Voidstrap.Utility.VpnHttpClient.Create(
         TimeSpan.FromSeconds(15),
@@ -68,8 +52,8 @@ public partial class ShortcutsPage : UiPage
         SetGameActionsEnabled(false);
         try
         {
-            (string LaunchUrl, string PlaceId)? launch = await BuildLaunchAsync();
-            if (launch is null)
+            string? launchUrl = await BuildLaunchAsync();
+            if (launchUrl is null)
                 return;
             SaveGameSettings();
             ProcessStartInfo startInfo = new ProcessStartInfo
@@ -80,7 +64,7 @@ public partial class ShortcutsPage : UiPage
                 WorkingDirectory = Path.GetDirectoryName(Paths.LaunchExecutable) ?? string.Empty,
             };
             startInfo.ArgumentList.Add("-player");
-            startInfo.ArgumentList.Add(launch.Value.LaunchUrl);
+            startInfo.ArgumentList.Add(launchUrl);
             using Process? process = Process.Start(startInfo);
             if (process == null)
                 throw new InvalidOperationException("The launcher could not be started.");
@@ -103,63 +87,34 @@ public partial class ShortcutsPage : UiPage
         }
     }
 
-    private async void BtnCreateShortcut_Click(object sender, RoutedEventArgs e)
+    private async void BtnCreateShortcut_Click(object sender, RoutedEventArgs e) => await CreateShortcutAsync(GameShortcutPlace.Desktop);
+
+    private async void BtnAddToStartMenu_Click(object sender, RoutedEventArgs e) => await CreateShortcutAsync(GameShortcutPlace.StartMenu);
+
+    private async Task CreateShortcutAsync(GameShortcutPlace place)
     {
         SetGameActionsEnabled(false);
         try
         {
-            ShortcutsViewModel shortcutsViewModel = (ShortcutsViewModel)base.DataContext;
-            (string LaunchUrl, string PlaceId)? launch = await BuildLaunchAsync();
-            if (launch is null)
+            ShortcutsViewModel viewModel = (ShortcutsViewModel)DataContext;
+            string? launchUrl = await BuildLaunchAsync();
+            if (launchUrl is null)
                 return;
             SaveGameSettings();
-            string displayName = SafeShortcutName(
-                shortcutsViewModel.IsSubplaceMode ? shortcutsViewModel.SelectedSubplace?.DisplayName : shortcutsViewModel.ResolvedGameName
-            );
-            string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-            string shortcutPath = Path.Combine(folderPath, displayName + Voidstrap.Utility.Shortcut.Suffix);
-            string executable = File.Exists(Paths.Application) ? Paths.Application : Paths.LaunchExecutable;
-            string iconPath = string.Empty;
-            try
-            {
-                iconPath = await DownloadAndForceIcoAsync(await FetchGameIconUrlAsync(launch.Value.PlaceId), displayName);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("Shortcuts::CreateShortcut", "Game icon lookup failed, using the Voidstrap icon instead");
-                App.Logger.WriteException("Shortcuts::CreateShortcut", ex);
-            }
-            if (string.IsNullOrEmpty(iconPath) || !File.Exists(iconPath))
-            {
-                iconPath = executable;
-            }
-            if (Voidstrap.Utility.Shortcut.Exists(shortcutPath))
-                Voidstrap.Utility.Shortcut.Delete(shortcutPath);
-            string arguments = "-player \"" + launch.Value.LaunchUrl.Replace("\"", "") + "\"";
-            Voidstrap.Utility.Shortcut.Create(executable, arguments, shortcutPath, iconPath);
-            if (!Voidstrap.Utility.Shortcut.Exists(shortcutPath))
-            {
-                Frontend.ShowMessageBox(Voidstrap.Resources.Strings.Ui_Shortcuts_DesktopWriteFailed);
-                return;
-            }
+            string? name = viewModel.IsSubplaceMode ? viewModel.SelectedSubplace?.DisplayName : viewModel.ResolvedGameName;
+            string? created = await GameShortcut.CreateAsync(name, launchUrl, place);
+            await viewModel.LoadPinnedGamesAsync();
             Frontend.ShowMessageBox(
-                string.Format(
-                    System.Globalization.CultureInfo.CurrentCulture,
-                    Voidstrap.Resources.Strings.Ui_Shortcuts_ShortcutCreated,
-                    displayName
-                )
+                created != null
+                    ? string.Format(CultureInfo.CurrentCulture, Strings.Ui_Shortcuts_ShortcutCreated, created)
+                : place == GameShortcutPlace.Desktop ? Strings.Ui_Shortcuts_DesktopWriteFailed
+                : string.Format(CultureInfo.CurrentCulture, Strings.Library_ShortcutFailed, viewModel.DisplayGameName)
             );
         }
         catch (Exception ex)
         {
-            App.Logger.WriteException("Shortcuts::CreateShortcut", ex);
-            Frontend.ShowMessageBox(
-                string.Format(
-                    System.Globalization.CultureInfo.CurrentCulture,
-                    Voidstrap.Resources.Strings.Ui_Shortcuts_ShortcutFailed,
-                    Describe(ex)
-                )
-            );
+            App.Logger.WriteException("ShortcutsPage::CreateShortcut", ex);
+            Frontend.ShowMessageBox(string.Format(CultureInfo.CurrentCulture, Strings.Ui_Shortcuts_ShortcutFailed, Describe(ex)));
         }
         finally
         {
@@ -167,7 +122,7 @@ public partial class ShortcutsPage : UiPage
         }
     }
 
-    private async Task<(string LaunchUrl, string PlaceId)?> BuildLaunchAsync()
+    private async Task<string?> BuildLaunchAsync()
     {
         ShortcutsViewModel viewModel = (ShortcutsViewModel)base.DataContext;
         string gameId = viewModel.GameID?.Trim() ?? "";
@@ -192,20 +147,17 @@ public partial class ShortcutsPage : UiPage
                 Frontend.ShowMessageBox(Voidstrap.Resources.Strings.Ui_Shortcuts_InvalidPrivateServer);
                 return null;
             }
-            return (
-                "roblox://experiences/start?placeId="
-                    + Uri.EscapeDataString(placeId)
-                    + "&privateServerLinkCode="
-                    + Uri.EscapeDataString(code),
-                placeId
-            );
+            return "roblox://experiences/start?placeId="
+                + Uri.EscapeDataString(placeId)
+                + "&privateServerLinkCode="
+                + Uri.EscapeDataString(code);
         }
         if (!long.TryParse(gameId, out long parsedGameId) || parsedGameId <= 0)
         {
             Frontend.ShowMessageBox(Voidstrap.Resources.Strings.Ui_Shortcuts_InvalidGameId);
             return null;
         }
-        string launchUrl = "roblox://experiences/start?placeId=" + gameId;
+        string launchUrl = LaunchInterceptor.BuildExperienceUri(parsedGameId);
         string instanceId = viewModel.GameInstanceId?.Trim() ?? "";
         if (instanceId.Length > 128 || instanceId.Any(char.IsControl))
         {
@@ -214,46 +166,7 @@ public partial class ShortcutsPage : UiPage
         }
         if (instanceId.Length != 0)
             launchUrl += "&gameInstanceId=" + Uri.EscapeDataString(instanceId);
-        return (launchUrl, gameId);
-    }
-
-    private static string SafeShortcutName(string? value)
-    {
-        string name = string.IsNullOrWhiteSpace(value) ? "Roblox Game" : value.Trim();
-        foreach (char invalid in Path.GetInvalidFileNameChars())
-            name = name.Replace(invalid, '_');
-        name = name.Trim(' ', '.');
-        if (name.Length == 0)
-            name = "Roblox Game";
-        if (
-            new[]
-            {
-                "CON",
-                "PRN",
-                "AUX",
-                "NUL",
-                "COM1",
-                "COM2",
-                "COM3",
-                "COM4",
-                "COM5",
-                "COM6",
-                "COM7",
-                "COM8",
-                "COM9",
-                "LPT1",
-                "LPT2",
-                "LPT3",
-                "LPT4",
-                "LPT5",
-                "LPT6",
-                "LPT7",
-                "LPT8",
-                "LPT9",
-            }.Contains(name.Split('.')[0], StringComparer.OrdinalIgnoreCase)
-        )
-            name += " Game";
-        return name.Length > 80 ? name[..80].TrimEnd(' ', '.') : name;
+        return launchUrl;
     }
 
     private void SaveGameSettings()
@@ -289,8 +202,10 @@ public partial class ShortcutsPage : UiPage
         try
         {
             ShortcutsViewModel viewModel = (ShortcutsViewModel)DataContext;
+            Task pinnedGames = viewModel.LoadPinnedGamesAsync();
             if (viewModel.IsSubplaceMode)
                 await viewModel.LoadSubplacesAsync();
+            await pinnedGames;
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
@@ -368,120 +283,6 @@ public partial class ShortcutsPage : UiPage
             return ("", "");
         }
         return long.TryParse(placeId, out long parsedPlaceId) && parsedPlaceId > 0 ? (placeId, code) : ("", "");
-    }
-
-    private static async Task<string?> FetchGameIconUrlAsync(string gameId)
-    {
-        if (string.IsNullOrWhiteSpace(gameId))
-        {
-            return null;
-        }
-        string url =
-            "https://thumbnails.roblox.com/v1/places/gameicons?placeIds="
-            + Uri.EscapeDataString(gameId.Trim())
-            + "&returnPolicy=PlaceHolder&size=150x150&format=Png&isCircular=false";
-        using CancellationTokenSource requestCts = new CancellationTokenSource(TimeSpan.FromSeconds(12));
-        for (int i = 0; i < 3; i++)
-        {
-            try
-            {
-                using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, url);
-                using HttpResponseMessage response = await _httpClient
-                    .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, requestCts.Token)
-                    .ConfigureAwait(continueOnCapturedContext: false);
-                response.EnsureSuccessStatusCode();
-                string json = await Voidstrap
-                    .Utility.Http.ReadStringBoundedAsync(response.Content, 262144, requestCts.Token)
-                    .ConfigureAwait(false);
-                using JsonDocument doc = JsonDocument.Parse(json);
-                if (
-                    !doc.RootElement.TryGetProperty("data", out JsonElement property)
-                    || property.ValueKind != JsonValueKind.Array
-                    || property.GetArrayLength() == 0
-                )
-                    return null;
-                JsonElement first = property[0];
-                if (
-                    (first.TryGetProperty("state", out var value) ? value.GetString() : null) == "Completed"
-                    && first.TryGetProperty("imageUrl", out var value2)
-                )
-                    return value2.GetString();
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("Shortcuts::FetchGameIcon", "Icon lookup attempt failed: " + ex.Message);
-                if (i == 2)
-                    return null;
-            }
-            try
-            {
-                await Task.Delay(500, requestCts.Token);
-            }
-            catch (OperationCanceledException)
-            {
-                return null;
-            }
-        }
-        return null;
-    }
-
-    private static async Task<string> DownloadAndForceIcoAsync(string? imageUrl, string baseName)
-    {
-        try
-        {
-            if (string.IsNullOrWhiteSpace(imageUrl))
-            {
-                return string.Empty;
-            }
-            string text = Path.Combine(Paths.UserData, "Icons");
-            Directory.CreateDirectory(text);
-            using CancellationTokenSource imageCts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, imageUrl);
-            using HttpResponseMessage response = await _httpClient
-                .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, imageCts.Token)
-                .ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-            byte[] imageBytes = await Voidstrap
-                .Utility.Http.ReadBytesBoundedAsync(response.Content, 4 * 1024 * 1024, imageCts.Token)
-                .ConfigureAwait(false);
-            if (
-                !Voidstrap.Utility.Raster.TryIdentify(imageBytes, out int imageWidth, out int imageHeight)
-                || (long)imageWidth * imageHeight > 16_777_216
-            )
-                throw new InvalidDataException("Game icon dimensions are invalid");
-            string iconId = Convert.ToHexString(SHA256.HashData(imageBytes))[..12];
-            string iconPath = Path.Combine(text, baseName + "_" + iconId + ".ico");
-            if (Voidstrap.Utility.Platform.UsesPortableUi)
-            {
-                string portablePath = Path.Combine(text, baseName + ".png");
-                File.WriteAllBytes(portablePath, Voidstrap.Utility.Raster.Decode(imageBytes).EncodePng());
-                return portablePath;
-            }
-            byte[] payload = Voidstrap
-                .Utility.Raster.Decode(imageBytes)
-                .ResizeToPad(256, 256, Voidstrap.Utility.RasterFilter.Lanczos3)
-                .EncodePng();
-            using FileStream output = new FileStream(iconPath, FileMode.Create, FileAccess.Write, FileShare.None);
-            using BinaryWriter writer = new BinaryWriter(output);
-            writer.Write((ushort)0);
-            writer.Write((ushort)1);
-            writer.Write((ushort)1);
-            writer.Write((byte)0);
-            writer.Write((byte)0);
-            writer.Write((byte)0);
-            writer.Write((byte)0);
-            writer.Write((ushort)1);
-            writer.Write((ushort)32);
-            writer.Write((uint)payload.Length);
-            writer.Write((uint)22);
-            writer.Write(payload);
-            return iconPath;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("Shortcuts::DownloadIcon", "Could not build the game icon: " + ex.Message);
-            return string.Empty;
-        }
     }
 
     [GeneratedRegex("/games/(\\d+)(?:/|$)", RegexOptions.IgnoreCase, "en-US")]

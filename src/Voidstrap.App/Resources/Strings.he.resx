@@ -11416,4 +11416,16 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
     <value>מציג כמה זמן לוקח למצלמה לעקוב אחרי העכבר שלך, בלי Frame Warp ואיתו.</value>
   </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>הוספה לתפריט התחל</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>קיצורי הדרך שלך למשחקים</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>משחקים בשולחן העבודה ובתפריט התחל, כולל אלה שהוצמדו מתוך Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>קיצור דרך עבור {0} נוסף לתפריט התחל.</value>
+  </data>
 </root>
