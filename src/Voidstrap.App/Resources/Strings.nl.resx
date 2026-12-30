@@ -2047,23 +2047,8 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Oudste</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Naam, oplopend</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Naam, aflopend</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Alle servers</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Openbaar</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privé</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Gereserveerd</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Link kopiëren</value>
@@ -11751,5 +11736,35 @@ RiShade inschakelen?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Speeltijd</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Bestanden: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Lettertypen</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modellen</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Vervangen</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Originele afbeeldingsgrootte behouden</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Vervang ook de @2x- en @3x-versies</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Dit bestand heeft een {0}-bestand nodig.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>De mod {0} verandert dit bestand ook en gaat voor jouw versie.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap slaat dit bestand over bij het starten omdat Roblox een gewijzigde kopie zou negeren of weigeren.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>De Roblox-bestanden zijn niet gevonden. Start Roblox één keer via Voidstrap en vernieuw daarna.</value>
   </data>
 </root>

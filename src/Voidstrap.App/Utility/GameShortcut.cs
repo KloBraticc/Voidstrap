@@ -62,7 +62,7 @@ internal static class GameShortcut
             string path = existing.Find(static game => IsPin(game.FilePath))?.FilePath ?? FreePath(PinnedGames.FolderOf(place), name);
             PinnedGames.Write(path, launchUri, icon, placeId, universeId, place);
             foreach (PinnedGame old in existing.Where(static game => !IsPin(game.FilePath)))
-                PinnedGames.Remove(old);
+                await PinnedGames.RemoveAsync(old).ConfigureAwait(false);
             return Path.GetFileNameWithoutExtension(path);
         }
         catch (Exception ex)

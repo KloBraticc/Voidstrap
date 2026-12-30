@@ -1984,23 +1984,8 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ئەڭ كونا</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ئىسمى ، ئۆرلىشى</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ئىسمى ، تۆۋەنلىشى</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>بارلىق مۇلازىمېتىرلار</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>جامائەت</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>شەخسىي</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>زاپاسلاندى</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ئۇلانمىنى كۆچۈرۈڭ</value>
@@ -11444,5 +11429,35 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>ئوينىغان ۋاقىت</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ھۆججەتلەر: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>خەت نۇسخىلىرى</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>مودېللار</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ئالماشتۇرۇلغان</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>رەسىمنىڭ ئەسلى چوڭلۇقىنى ساقلاش</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x ۋە @3x نەشرىنىمۇ ئالماشتۇرۇش</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>بۇ ھۆججەتكە {0} ھۆججىتى كېرەك.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} مودىمۇ بۇ ھۆججەتنى ئۆزگەرتىدۇ ۋە سىزنىڭ نەشرىڭىزدىن ئۈستۈن تۇرىدۇ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox ئۆزگەرتىلگەن نۇسخىغا پەرۋا قىلمايدۇ ياكى رەت قىلىدۇ، شۇڭا Voidstrap قوزغالغاندا بۇ ھۆججەتنى ئاتلاپ ئۆتىدۇ.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ھۆججەتلىرى تېپىلمىدى. Voidstrap ئارقىلىق Roblox نى بىر قېتىم قوزغىتىپ، ئاندىن يېڭىلاڭ.</value>
   </data>
 </root>

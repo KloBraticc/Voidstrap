@@ -1984,23 +1984,8 @@ Skriv inn den eksakte setningen vist nedenfor for å godta disse restriksjonene 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Eldst</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Navn, stigende</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Navn, synkende</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Alle servere</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Offentlig</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reservert</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopier lenken</value>
@@ -11445,5 +11430,35 @@ Aktivere RiShade?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Spilletid</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Filer: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Skrifttyper</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeller</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Erstattet</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Behold bildets opprinnelige størrelse</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Erstatt også @2x- og @3x-versjonene</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Denne filen trenger en {0}-fil.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modden {0} endrer også denne filen og går foran din versjon.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap hopper over denne filen ved oppstart fordi Roblox ville ignorert eller avvist en endret kopi.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-filene ble ikke funnet. Start Roblox én gang gjennom Voidstrap, og oppdater.</value>
   </data>
 </root>

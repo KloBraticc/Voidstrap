@@ -45,6 +45,7 @@ internal static class AppPages
         SubPage(typeof(AdvancedFastFlagsPage), typeof(FastFlagsPage), "Ui_FastFlags_AdvancedFFlags", SymbolRegular.Flag24, "AdvancedFastFlags"),
         SubPage(typeof(OverlaysPage), typeof(ModsPage), "Ui_Mods_Overlays", SymbolRegular.WrenchScrewdriver20, "Overlays"),
         SubPage(typeof(ModGeneratorPage), typeof(ModsPage), "Ui_ModGen_ModGenerator", SymbolRegular.WrenchScrewdriver20, "ModGenerator"),
+        SubPage(typeof(ModExplorerPage), typeof(ModsPage), "Ui_Mods_ModExplorer", SymbolRegular.DocumentSearch24, "ModExplorer"),
         SubPage(typeof(EmoteManagerPage), typeof(ModsPage), "Ui_EmoteMgr_Title", SymbolRegular.WrenchScrewdriver20, "EmoteManager"),
         SubPage(typeof(KeybindingsPage), typeof(OverlaysPage), "Ui_Keybindings_Title", SymbolRegular.Keyboard24, "Keybindings"),
 

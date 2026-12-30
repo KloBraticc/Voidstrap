@@ -30,7 +30,7 @@
     </ResourceDictionary>
   </FrameworkElement.Resources>
   <StackPanel Margin="0,0,14,14">
-    <StackPanel Visibility="{Binding MainContentVisibility}">
+    <StackPanel>
       <TextBlock uianim:Transitions.HoldStill="True" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Menu_Mods_Description}" TextWrapping="Wrap" />
       <UniformGrid Margin="0,16,0,0" Rows="1" VerticalAlignment="Stretch">
         <UniformGrid.Resources>
@@ -51,7 +51,7 @@
             <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Menu_Mods_OpenModsFolder_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
         </ui:CardAction>
-        <ui:CardAction Margin="4,0,0,0" Icon="DocumentSearch24" Command="{Binding ToggleModExplorerCommand}">
+        <ui:CardAction Margin="4,0,0,0" Icon="DocumentSearch24" Click="OpenModExplorer_Click">
           <StackPanel>
             <TextBlock FontSize="14" Text="{resources:Loc Ui_Mods_ModExplorer}" FontWeight="Medium" />
             <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_ViewAndManageFilesInYour}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
@@ -483,157 +483,5 @@
         </TabItem>
       </TabControl>
     </StackPanel>
-    <Border Height="640" Padding="16" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Visibility="{Binding ModExplorerVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-      <Grid>
-      <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="*" />
-        <RowDefinition Height="Auto" />
-      </Grid.RowDefinitions>
-      <Grid Grid.Row="0" Margin="0,0,0,14">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <StackPanel>
-          <TextBlock FontSize="22" FontWeight="SemiBold" Text="{resources:Loc Ui_Mods_ModExplorer}" />
-          <TextBlock Margin="0,3,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Mods_BrowseRobloxAssetsPreviewFilesAnd}" />
-        </StackPanel>
-        <ui:Button Grid.Column="1" Width="36" Height="36" Padding="0" Icon="Dismiss24" ToolTip="{resources:Loc Ui_Mods_CloseModExplorer}" Command="{Binding ToggleModExplorerCommand}" Click="ModExplorerClose_Click" />
-      </Grid>
-      <Grid Grid.Row="1" Margin="0,0,0,12">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <ui:Button Grid.Column="0" Width="36" Height="36" Padding="0" Margin="0,0,8,0" Icon="ArrowLeft24" ToolTip="{resources:Loc Menu_FastFlagEditor_Warning_Back}" Command="{Binding GoBackCommand}" IsEnabled="{Binding ExplorerCanGoBack}" />
-        <Border Grid.Column="1" MinWidth="180" Padding="12,0" Margin="0,0,12,0" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4">
-          <TextBlock VerticalAlignment="Center" FontWeight="Medium" Text="{Binding ExplorerPathDisplay}" TextTrimming="CharacterEllipsis" ToolTip="{Binding CurrentExplorerPath}" />
-        </Border>
-        <ui:TextBox Grid.Column="2" Width="280" PlaceholderText="{resources:Loc Ui_Mods_SearchThisFolder}" Icon="Search24" Text="{Binding ExplorerSearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-      </Grid>
-      <Grid Grid.Row="2" MinHeight="320">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="3*" MinWidth="280" />
-          <ColumnDefinition Width="10" />
-          <ColumnDefinition Width="2*" MinWidth="260" />
-        </Grid.ColumnDefinitions>
-        <Border Grid.Column="0" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
-          <Grid>
-            <TextBlock Panel.ZIndex="1" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" FontSize="13" MaxWidth="360" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding ExplorerStatusMessage}" Visibility="{Binding ExplorerHasStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
-            <DataGrid Name="ModGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeColumns="True" CanUserSortColumns="True" SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column" GridLinesVisibility="Horizontal" Background="#00FFFFFF" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}" RowBackground="#00FFFFFF" AlternatingRowBackground="{DynamicResource SubtleFillColorSecondaryBrush}" HorizontalGridLinesBrush="{DynamicResource ControlElevationBorderBrush}" RowHeight="42" ItemsSource="{Binding ModFiles}" SelectedItem="{Binding SelectedModFile}" SelectionChanged="ModGrid_SelectionChanged" MouseDoubleClick="ModGrid_MouseDoubleClick" KeyDown="ModGrid_KeyDown"
-                  EnableRowVirtualization="True" EnableColumnVirtualization="True"
-                  VirtualizingPanel.IsVirtualizing="True"
-                  VirtualizingPanel.VirtualizationMode="Recycling"
-                  VirtualizingPanel.ScrollUnit="Item"
-                  ScrollViewer.CanContentScroll="True"
-                  ScrollViewer.VerticalScrollBarVisibility="Auto"
-                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-          <DataGrid.Columns>
-            <DataGridTemplateColumn Header="{resources:Loc Common_Name}" Width="*">
-              <DataGridTemplateColumn.CellTemplate>
-                <DataTemplate>
-                  <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Margin="8,0,8,0" Symbol="{Binding Icon}" />
-                    <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
-                  </StackPanel>
-                </DataTemplate>
-              </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-            <DataGridTextColumn Header="{resources:Loc ContextMenu_ServerInformation_Type}" Width="60" Binding="{Binding Type}" />
-            <DataGridTemplateColumn Header="{resources:Loc FlagSearch_Label34}" Width="90">
-              <DataGridTemplateColumn.CellTemplate>
-                <DataTemplate>
-                  <TextBlock VerticalAlignment="Center" Margin="4,0" FontWeight="SemiBold" Text="{Binding Status}">
-                    <FrameworkElement.Style>
-                      <Style TargetType="{x:Type TextBlock}">
-                        <Style.Triggers>
-                          <DataTrigger Value="Success" Binding="{Binding StatusColor}">
-                            <Setter Property="Foreground" Value="#4CAF50" />
-                          </DataTrigger>
-                          <DataTrigger Value="Warning" Binding="{Binding StatusColor}">
-                            <Setter Property="Foreground" Value="#FFC107" />
-                          </DataTrigger>
-                          <DataTrigger Value="Danger" Binding="{Binding StatusColor}">
-                            <Setter Property="Foreground" Value="#F44336" />
-                          </DataTrigger>
-                        </Style.Triggers>
-                      </Style>
-                    </FrameworkElement.Style>
-                  </TextBlock>
-                </DataTemplate>
-              </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-            <DataGridTextColumn Header="{resources:Loc Ui_Mods_Size}" Width="80" Binding="{Binding SizeText}" />
-            <DataGridTextColumn Header="{resources:Loc Ui_Mods_Modified}" Width="125" Binding="{Binding ModifiedTime}" />
-          </DataGrid.Columns>
-        </DataGrid>
-          </Grid>
-        </Border>
-        <GridSplitter Grid.Column="1" Width="10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFFFF" ResizeBehavior="PreviousAndNext" ResizeDirection="Columns">
-          <Control.Template>
-            <ControlTemplate TargetType="{x:Type GridSplitter}">
-              <Grid Background="#00FFFFFF">
-                <Border Width="4" Height="44" CornerRadius="2" VerticalAlignment="Center" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <Ellipse Width="3" Height="3" Margin="0,1.5" Fill="{DynamicResource TextFillColorTertiaryBrush}" />
-                    <Ellipse Width="3" Height="3" Margin="0,1.5" Fill="{DynamicResource TextFillColorTertiaryBrush}" />
-                    <Ellipse Width="3" Height="3" Margin="0,1.5" Fill="{DynamicResource TextFillColorTertiaryBrush}" />
-                  </StackPanel>
-                </Border>
-              </Grid>
-            </ControlTemplate>
-          </Control.Template>
-        </GridSplitter>
-        <Border Grid.Column="2" Padding="12" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
-          <controls:AssetPreviewPanel x:Name="ModPreviewPanel" Grid.Row="0" />
-          <Border Grid.Row="1" Margin="0,12,0,0" Padding="10" Background="{DynamicResource ControlFillColorSecondaryBrush}" CornerRadius="4">
-            <StackPanel>
-              <TextBlock Text="{resources:Loc Ui_Mods_FileOperations}" FontWeight="Bold" Margin="0,0,0,8" />
-              <WrapPanel>
-                <FrameworkElement.Resources>
-                  <ResourceDictionary>
-                    <Style x:Key="{x:Type ui:Button}" TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
-                      <Setter Property="Padding" Value="8,4" />
-                      <Setter Property="FontSize" Value="11" />
-                      <Setter Property="Margin" Value="0,0,4,4" />
-                    </Style>
-                  </ResourceDictionary>
-                </FrameworkElement.Resources>
-                <ui:Button Content="{resources:Loc Ui_Mods_Details}" Icon="Info24" Command="{Binding ShowFileDetailsCommand}" IsEnabled="{Binding ExplorerHasSelection}" />
-                <ui:Button Content="{resources:Loc Ui_Mods_Replace}" Icon="ArrowSwap24" Appearance="Primary" ToolTip="{resources:Loc Ui_Mods_ChooseALocalReplacementForThis}" Command="{Binding ReplaceFileCommand}" IsEnabled="{Binding ExplorerSelectedFile}" />
-                <ui:Button Content="{resources:Loc Ui_Mods_Adjust}" Icon="Edit24" ToolTip="{resources:Loc Ui_Mods_RotateFlipOrResizeThisImage}" Command="{Binding AdjustImageCommand}" Visibility="{Binding ExplorerSelectedImage, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                <ui:Button Content="{resources:Loc Ui_Mods_Recolor}" Icon="Color24" ToolTip="{resources:Loc Ui_Mods_TintThisImage}" Command="{Binding RecolorImageCommand}" Visibility="{Binding ExplorerSelectedImage, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                <ui:Button Content="{resources:Loc Common_Export}" Icon="ArrowDownload24" ToolTip="{resources:Loc Ui_Mods_SaveThisFileToYourComputer}" Command="{Binding ExportFileCommand}" IsEnabled="{Binding ExplorerSelectedFile}" />
-              </WrapPanel>
-            </StackPanel>
-          </Border>
-        </Grid>
-        </Border>
-      </Grid>
-      <Grid Grid.Row="3" Margin="0,12,0,0">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Horizontal">
-          <ui:Button Content="{resources:Loc ContextMenu_ServerBrowser_Refresh}" Icon="ArrowClockwise24" Appearance="Primary" Margin="0,0,8,0" Command="{Binding RefreshModFilesCommand}" />
-          <ui:Button Content="{resources:Loc SettingsProfiles_Folder}" Icon="FolderOpen24" Margin="0,0,8,0" Command="{Binding OpenModFileFolderCommand}" />
-          <ui:Button Content="{resources:Loc Common_Delete}" Icon="Delete24" Appearance="Danger" Command="{Binding DeleteModFileCommand}" IsEnabled="{Binding ExplorerHasSelection}" />
-        </StackPanel>
-        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Margin="0,0,14,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding ExplorerItemCountText}" />
-          <ui:Button Content="{resources:Loc Ui_Mods_FindMods2}" Icon="DocumentSearch24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://gamebanana.com/games/2879" />
-        </StackPanel>
-      </Grid>
-      </Grid>
-    </Border>
   </StackPanel>
 </ui:UiPage>

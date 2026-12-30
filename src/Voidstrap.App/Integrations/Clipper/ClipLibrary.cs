@@ -1,10 +1,4 @@
 using System.Windows.Media.Imaging;
-#if CROSSPLAT
-using Voidstrap.Core;
-using Voidstrap.Platform;
-#else
-using Microsoft.VisualBasic.FileIO;
-#endif
 
 namespace Voidstrap.Integrations.Clipper;
 
@@ -130,7 +124,7 @@ internal static class ClipLibrary
         try
         {
             if (File.Exists(path))
-                await Task.Run(() => TrashAsync(path)).ConfigureAwait(false);
+                await Task.Run(() => RecycleBin.SendAsync(path)).ConfigureAwait(false);
             File.Delete(ThumbnailPath(path));
             return true;
         }
@@ -220,27 +214,4 @@ internal static class ClipLibrary
             if (!names.Contains(Path.GetFileNameWithoutExtension(thumbnail.Name)))
                 thumbnail.Delete();
     }
-
-#if CROSSPLAT
-    private static async Task TrashAsync(string path)
-    {
-        SystemProcessService processes = new();
-        if (processes.FindExecutable("gio") is { } gio)
-        {
-            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(10));
-            OperationResult<ProcessExecution> result = await processes
-                .ExecuteAsync(new ProcessCommand(gio, ["trash", "--", path]), timeout.Token)
-                .ConfigureAwait(false);
-            if (result.Value?.ExitCode == 0)
-                return;
-        }
-        File.Delete(path);
-    }
-#else
-    private static Task TrashAsync(string path)
-    {
-        FileSystem.DeleteFile(path, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
-        return Task.CompletedTask;
-    }
-#endif
 }

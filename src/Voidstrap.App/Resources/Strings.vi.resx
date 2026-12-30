@@ -2080,23 +2080,8 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Cũ nhất</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Tên, tăng dần</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Tên, giảm dần</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Tất cả máy chủ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Công khai</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Riêng tư</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Dành riêng</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Sao chép liên kết</value>
@@ -11750,5 +11735,35 @@ Bật RiShade?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Thời gian chơi</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Tệp: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Phông chữ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mô hình</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Đã thay</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Giữ kích thước ảnh gốc</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Thay cả phiên bản @2x và @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Tệp này cần một tệp {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} cũng thay đổi tệp này và được ưu tiên hơn phiên bản của bạn.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap bỏ qua tệp này khi khởi chạy vì Roblox sẽ bỏ qua hoặc từ chối bản sao đã sửa.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Không tìm thấy các tệp Roblox. Hãy mở Roblox một lần qua Voidstrap rồi làm mới.</value>
   </data>
 </root>

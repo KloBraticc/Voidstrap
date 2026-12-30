@@ -1984,23 +1984,8 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Эң эски</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Аты-жөнү, жогорулоо</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Аты-жөнү, төмөндөө</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Бардык серверлер</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Коомдук</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Жеке</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Резервге коюлган</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Шилтемени көчүрүү</value>
@@ -11447,5 +11432,35 @@ RiShade күйгүзүлсүнбү?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Ойногон убакыт</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Файлдар: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Ариптер</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Моделдер</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Алмаштырылган</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Сүрөттүн баштапкы өлчөмүн сактоо</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x жана @3x версияларын да алмаштыруу</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Бул файлга {0} файлы керек.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} моду да бул файлды өзгөртөт жана сиздин версияңыздан артык турат.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox өзгөртүлгөн көчүрмөнү көз жаздымда калтырат же четке кагат, ошондуктан Voidstrap ишке киргизгенде бул файлды өткөрүп жиберет.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox файлдары табылган жок. Roblox оюнун Voidstrap аркылуу бир жолу ачып, жаңыртыңыз.</value>
   </data>
 </root>

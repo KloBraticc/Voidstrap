@@ -1984,23 +1984,8 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>అతి పురాతనమైనది</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>పేరు, ఆరోహణ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>పేరు, అవరోహణ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>అన్ని సర్వర్లు</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>పబ్లిక్</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ప్రైవేట్</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>రిజర్వ్ చేయబడింది</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>లింక్ని కాపీ చేయండి</value>
@@ -11444,5 +11429,35 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>ఆడిన సమయం</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ఫైళ్లు: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ఫాంట్‌లు</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>మోడళ్లు</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>మార్చినవి</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>చిత్రం అసలు పరిమాణాన్ని ఉంచండి</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x మరియు @3x వెర్షన్‌లను కూడా మార్చండి</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ఈ ఫైల్‌కు {0} ఫైల్ అవసరం.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} మోడ్ కూడా ఈ ఫైల్‌ను మారుస్తుంది మరియు మీ వెర్షన్ కంటే ముందుంటుంది.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>మార్చిన కాపీని Roblox విస్మరిస్తుంది లేదా తిరస్కరిస్తుంది కాబట్టి Voidstrap ప్రారంభంలో ఈ ఫైల్‌ను దాటవేస్తుంది.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ఫైళ్లు కనుగొనబడలేదు. Voidstrap ద్వారా ఒకసారి Roblox ప్రారంభించి, రిఫ్రెష్ చేయండి.</value>
   </data>
 </root>

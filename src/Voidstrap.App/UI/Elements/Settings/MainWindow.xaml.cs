@@ -267,6 +267,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["NvidiaFastFlagsPage"] = "NVIDIA FastFlags",
         ["AdvancedFastFlagsPage"] = "Advanced FFlags",
         ["ModGeneratorPage"] = "Mod Generator",
+        ["ModExplorerPage"] = "Mod Explorer",
         ["EmoteManagerPage"] = "Emote Manager",
         ["AdvancedMatchmakerPage"] = "Advanced Matchmaker",
         ["AdvancedGeneralPage"] = "Advanced General",

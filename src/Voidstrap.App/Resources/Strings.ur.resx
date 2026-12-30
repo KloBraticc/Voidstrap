@@ -1984,23 +1984,8 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>قدیم ترین</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>نام، صعودی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>نام، نزول</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>تمام سرورز</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>عوامی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>نجی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>محفوظ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>لنک کاپی کریں۔</value>
@@ -11444,5 +11429,35 @@ RiShade فعال کریں؟</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>کھیلنے کا وقت</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>فائلیں: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>فونٹس</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ماڈلز</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>تبدیل شدہ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>تصویر کا اصل سائز برقرار رکھیں</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x اور @3x ورژن بھی تبدیل کریں</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>اس فائل کو {0} فائل درکار ہے۔</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>موڈ {0} بھی یہ فائل بدلتا ہے اور آپ کے ورژن پر ترجیح رکھتا ہے۔</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap آغاز پر یہ فائل چھوڑ دیتا ہے کیونکہ Roblox تبدیل شدہ کاپی کو نظر انداز یا مسترد کر دے گا۔</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox کی فائلیں نہیں ملیں۔ Voidstrap سے ایک بار Roblox چلائیں، پھر ریفریش کریں۔</value>
   </data>
 </root>

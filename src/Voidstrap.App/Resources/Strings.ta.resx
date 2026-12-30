@@ -1984,23 +1984,8 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>பழமையானது</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>பெயர், ஏறுமுகம்</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>பெயர், இறங்கு</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>அனைத்து சேவையகங்கள்</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>பொது</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>தனியார்</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ஒதுக்கப்பட்டது</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>இணைப்பை நகலெடுக்கவும்</value>
@@ -11444,5 +11429,35 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>விளையாடிய நேரம்</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>கோப்புகள்: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>எழுத்துருக்கள்</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>மாதிரிகள்</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>மாற்றப்பட்டவை</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>படத்தின் அசல் அளவை வைத்திரு</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x மற்றும் @3x பதிப்புகளையும் மாற்று</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>இந்தக் கோப்புக்கு {0} கோப்பு தேவை.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} மோடும் இந்தக் கோப்பை மாற்றுகிறது, அது உங்கள் பதிப்பை விட முன்னுரிமை பெறும்.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>மாற்றப்பட்ட நகலை Roblox புறக்கணிக்கும் அல்லது நிராகரிக்கும் என்பதால் Voidstrap தொடங்கும்போது இந்தக் கோப்பைத் தவிர்க்கிறது.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox கோப்புகள் கிடைக்கவில்லை. Voidstrap மூலம் ஒருமுறை Roblox ஐத் தொடங்கி, புதுப்பிக்கவும்.</value>
   </data>
 </root>

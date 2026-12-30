@@ -1984,23 +1984,8 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Is sine</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Ainm, ardaitheach</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Ainm, íslitheach</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Gach freastalaithe</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Poiblí</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Príobháideach</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Curtha in áirithe</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Cóipeáil an nasc</value>
@@ -11445,5 +11430,35 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Am imeartha</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Comhaid: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Clónna</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Samhlacha</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Athchurtha</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Coinnigh méid bunaidh na híomhá</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Athchuir na leaganacha @2x agus @3x freisin</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Teastaíonn comhad {0} don chomhad seo.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Athraíonn an mod {0} an comhad seo freisin agus tá tosaíocht aige ar do leagan.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Léimeann Voidstrap an comhad seo ag an tosú mar go ndéanfadh Roblox neamhaird de chóip athraithe nó go ndiúltódh sé di.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Níor aimsíodh comhaid Roblox. Tosaigh Roblox uair amháin trí Voidstrap, ansin athnuaigh.</value>
   </data>
 </root>

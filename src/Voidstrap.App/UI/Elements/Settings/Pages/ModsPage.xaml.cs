@@ -11,8 +11,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages;
 
 public partial class ModsPage : UiPage, ISubPageHost
 {
-    private const long MaxPreviewFileBytes = 32L * 1024 * 1024;
-
     private ModsViewModel ViewModel;
 
     private Point _managedModDragStart;
@@ -22,8 +20,6 @@ public partial class ModsPage : UiPage, ISubPageHost
     private Border? _managedModDragCard;
 
     private Border? _managedModDropCard;
-
-    private CancellationTokenSource? _previewCancellation;
 
     public ModsPage()
     {
@@ -41,6 +37,7 @@ public partial class ModsPage : UiPage, ISubPageHost
         UiPage? page =
             pageType == typeof(OverlaysPage) ? new OverlaysPage(ViewModel)
             : pageType == typeof(ModGeneratorPage) ? new ModGeneratorPage(ViewModel)
+            : pageType == typeof(ModExplorerPage) ? new ModExplorerPage()
             : pageType == typeof(EmoteManagerPage) ? new EmoteManagerPage(ViewModel)
             : null;
         if (page != null)
@@ -50,7 +47,6 @@ public partial class ModsPage : UiPage, ISubPageHost
     internal void ShowMyModsTab()
     {
         PendingMyModsTab = false;
-        ViewModel.ModExplorerVisible = false;
         if (MyModsTab.Visibility == Visibility.Visible)
             ModsTabs.SelectedItem = MyModsTab;
         UpdateBreadcrumb();
@@ -73,14 +69,11 @@ public partial class ModsPage : UiPage, ISubPageHost
             if (PendingMyModsTab)
             {
                 PendingMyModsTab = false;
-                ViewModel.ModExplorerVisible = false;
                 if (MyModsTab.Visibility == Visibility.Visible)
                     ModsTabs.SelectedItem = MyModsTab;
             }
             ViewModel.CommunityMods.ManagedModsChanged -= OnCommunityModInstalled;
             ViewModel.CommunityMods.ManagedModsChanged += OnCommunityModInstalled;
-            ViewModel.PropertyChanged -= OnModsPropertyChanged;
-            ViewModel.PropertyChanged += OnModsPropertyChanged;
             Wpf.Ui.Controls.Breadcrumb.RemoveBackRequestedHandler(this, OnBreadcrumbBack);
             Wpf.Ui.Controls.Breadcrumb.AddBackRequestedHandler(this, OnBreadcrumbBack);
             StudioPluginsPane.DetailChanged -= OnStudioPluginDetailChanged;
@@ -107,12 +100,7 @@ public partial class ModsPage : UiPage, ISubPageHost
     private void ModsPage_Unloaded(object sender, RoutedEventArgs e)
     {
         Voidstrap.Utility.LinuxRuntimeChoice.Changed -= OnLinuxRuntimeChanged;
-        CancellationTokenSource? previewCancellation = _previewCancellation;
-        _previewCancellation = null;
-        previewCancellation?.Cancel();
-        previewCancellation?.Dispose();
         ViewModel.CommunityMods.ManagedModsChanged -= OnCommunityModInstalled;
-        ViewModel.PropertyChanged -= OnModsPropertyChanged;
         Wpf.Ui.Controls.Breadcrumb.RemoveBackRequestedHandler(this, OnBreadcrumbBack);
         StudioPluginsPane.DetailChanged -= OnStudioPluginDetailChanged;
         ModsTabs.SelectionChanged -= ModsTabs_SelectionChanged;
@@ -140,6 +128,11 @@ public partial class ModsPage : UiPage, ISubPageHost
         OpenSubPage(typeof(ModGeneratorPage));
     }
 
+    private void OpenModExplorer_Click(object sender, RoutedEventArgs e)
+    {
+        OpenSubPage(typeof(ModExplorerPage));
+    }
+
     private void OpenEmoteManager_Click(object sender, RoutedEventArgs e)
     {
         OpenSubPage(typeof(EmoteManagerPage));
@@ -155,17 +148,9 @@ public partial class ModsPage : UiPage, ISubPageHost
         UpdateBreadcrumb();
     }
 
-    private void OnModsPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(ModsViewModel.ModExplorerVisible))
-            UpdateBreadcrumb();
-    }
-
     private void UpdateBreadcrumb()
     {
-        if (ViewModel.ModExplorerVisible)
-            Voidstrap.UI.BreadcrumbHeader.SetLocalized(this, nameof(Voidstrap.Resources.Strings.Ui_Mods_ModExplorer));
-        else if (ReferenceEquals(ModsTabs.SelectedItem, StudioPluginsTab) && StudioPluginsPane.DetailTitle is { } plugin)
+        if (ReferenceEquals(ModsTabs.SelectedItem, StudioPluginsTab) && StudioPluginsPane.DetailTitle is { } plugin)
             Voidstrap.UI.BreadcrumbHeader.Set(this, plugin);
         else
             Voidstrap.UI.BreadcrumbHeader.Clear(this);
@@ -173,9 +158,7 @@ public partial class ModsPage : UiPage, ISubPageHost
 
     private void OnBreadcrumbBack(object sender, RoutedEventArgs e)
     {
-        if (ViewModel.ModExplorerVisible)
-            ViewModel.ModExplorerVisible = false;
-        else if (ReferenceEquals(ModsTabs.SelectedItem, StudioPluginsTab) && StudioPluginsPane.DetailTitle != null)
+        if (ReferenceEquals(ModsTabs.SelectedItem, StudioPluginsTab) && StudioPluginsPane.DetailTitle != null)
             StudioPluginsPane.CloseDetail();
     }
 
@@ -204,104 +187,6 @@ public partial class ModsPage : UiPage, ISubPageHost
     private void OnCommunityModInstalled(object? sender, EventArgs e)
     {
         ViewModel.RefreshManagedModsCommand.Execute(null);
-    }
-
-    private async void ModGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        CancellationTokenSource? previous = _previewCancellation;
-        _previewCancellation = null;
-        previous?.Cancel();
-        previous?.Dispose();
-        object selectedItem = ModGrid.SelectedItem;
-        if (!(selectedItem is ModFile { IsFolder: false } file))
-        {
-            ModPreviewPanel.ClearPreview();
-            return;
-        }
-        try
-        {
-            FileInfo info = new FileInfo(file.FullPath);
-            if (!info.Exists || info.Length <= 0 || info.Length > MaxPreviewFileBytes)
-            {
-                ModPreviewPanel.ShowInfo(Strings.Ui_FileTooLargePreview);
-                return;
-            }
-            CancellationTokenSource current = new CancellationTokenSource();
-            _previewCancellation = current;
-            byte[] data = await ReadPreviewBytesAsync(file.FullPath, current.Token);
-            if (
-                current.IsCancellationRequested
-                || !ReferenceEquals(_previewCancellation, current)
-                || ModGrid.SelectedItem is not ModFile selected
-                || selected.FullPath != file.FullPath
-            )
-                return;
-            ModPreviewPanel.Preview(file.Name, data);
-        }
-        catch (OperationCanceledException) { }
-        catch
-        {
-            ModPreviewPanel.ShowInfo(Strings.Ui_CouldNotLoadPreview);
-        }
-    }
-
-    private static async Task<byte[]> ReadPreviewBytesAsync(string path, CancellationToken token)
-    {
-        await using FileStream stream = new FileStream(
-            path,
-            FileMode.Open,
-            FileAccess.Read,
-            FileShare.Read,
-            81920,
-            FileOptions.Asynchronous | FileOptions.SequentialScan
-        );
-        if (stream.Length <= 0 || stream.Length > MaxPreviewFileBytes)
-            throw new InvalidDataException("The preview file size is invalid");
-        byte[] data = new byte[checked((int)stream.Length)];
-        int offset = 0;
-        while (offset < data.Length)
-        {
-            int read = await stream.ReadAsync(data.AsMemory(offset), token);
-            if (read == 0)
-                throw new EndOfStreamException();
-            offset += read;
-        }
-        if (await stream.ReadAsync(new byte[1], token) != 0)
-            throw new InvalidDataException("The preview file changed while it was being read");
-        return data;
-    }
-
-    private void ModGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-    {
-        if (ModGrid.SelectedItem is ModFile { IsFolder: not false } modFile)
-        {
-            ViewModel.CurrentExplorerPath = modFile.FullPath;
-            ViewModel.RefreshModFiles();
-        }
-    }
-
-    private void ModGrid_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Enter && ModGrid.SelectedItem is ModFile { IsFolder: true } folder)
-        {
-            ViewModel.CurrentExplorerPath = folder.FullPath;
-            ViewModel.RefreshModFiles();
-            e.Handled = true;
-        }
-        else if (e.Key == Key.Delete && ViewModel.ExplorerHasSelection)
-        {
-            ViewModel.DeleteModFileCommand.Execute(null);
-            e.Handled = true;
-        }
-    }
-
-    private void ModExplorerClose_Click(object sender, RoutedEventArgs e)
-    {
-        CancellationTokenSource? previewCancellation = _previewCancellation;
-        _previewCancellation = null;
-        previewCancellation?.Cancel();
-        previewCancellation?.Dispose();
-        ModPreviewPanel.ClearPreview();
     }
 
     private void OpenButtonMenu_Click(object sender, RoutedEventArgs e)

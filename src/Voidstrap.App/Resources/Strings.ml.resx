@@ -1984,23 +1984,8 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ഏറ്റവും പഴയത്</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>പേര്, ആരോഹണം</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>പേര്, അവരോഹണം</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>എല്ലാ സെർവറുകളും</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>പൊതു</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>സ്വകാര്യം</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>സംവരണം ചെയ്തു</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ലിങ്ക് പകർത്തുക</value>
@@ -11445,5 +11430,35 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>കളിച്ച സമയം</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ഫയലുകൾ: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ഫോണ്ടുകൾ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>മോഡലുകൾ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>മാറ്റിയവ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ചിത്രത്തിന്റെ യഥാർത്ഥ വലുപ്പം നിലനിർത്തുക</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x, @3x പതിപ്പുകളും മാറ്റുക</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ഈ ഫയലിന് ഒരു {0} ഫയൽ വേണം.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} എന്ന മോഡും ഈ ഫയൽ മാറ്റുന്നു, അത് നിങ്ങളുടെ പതിപ്പിനെ മറികടക്കുന്നു.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>മാറ്റം വരുത്തിയ പകർപ്പ് Roblox അവഗണിക്കുകയോ നിരസിക്കുകയോ ചെയ്യുന്നതിനാൽ Voidstrap തുടങ്ങുമ്പോൾ ഈ ഫയൽ ഒഴിവാക്കുന്നു.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ഫയലുകൾ കണ്ടെത്തിയില്ല. Voidstrap വഴി ഒരിക്കൽ Roblox തുടങ്ങുക, എന്നിട്ട് പുതുക്കുക.</value>
   </data>
 </root>

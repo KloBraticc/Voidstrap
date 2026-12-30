@@ -1984,23 +1984,8 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>אָולדאַסט</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>נאָמען, ארויף</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>נאָמען, אראפנידערן</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>אַלע סערווערס</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ציבור</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>פּריוואַט</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>רעזערווירט</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>קאָפּי לינק</value>
@@ -11444,5 +11429,35 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>שפּיל צײַט</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>טעקעס: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>שריפֿטן</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>מאָדעלן</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>פֿאַרביטן</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>האַלטן די אָריגינעלע בילד גרייס</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>אויך פֿאַרבייטן די @2x און @3x ווערסיעס</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>די טעקע דאַרף אַ {0} טעקע.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>דער מאָד {0} ענדערט אויך די טעקע און גייט פֿאַר דײַן ווערסיע.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap היפּט איבער די טעקע בײַם אָנהייב ווײַל Roblox וואָלט איגנאָרירט אָדער אָפּגעוואָרפֿן אַ געענדערטע קאָפּיע.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>די Roblox טעקעס זענען נישט געפֿונען. הייבט אָן Roblox איין מאָל דורך Voidstrap, דערנאָך דערפֿרישט.</value>
   </data>
 </root>

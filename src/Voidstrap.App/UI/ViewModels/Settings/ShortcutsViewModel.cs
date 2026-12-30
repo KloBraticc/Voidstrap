@@ -399,7 +399,7 @@ public class ShortcutsViewModel : NotifyPropertyChangedViewModel
             return;
         try
         {
-            await Task.Run(() => PinnedGames.Remove(entry.Game));
+            await PinnedGames.RemoveAsync(entry.Game);
         }
         catch (Exception ex)
         {

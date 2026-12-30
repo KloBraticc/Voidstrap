@@ -2,9 +2,6 @@ using System.Collections.Specialized;
 using System.Web;
 using Voidstrap.Core;
 using Voidstrap.Integrations;
-#if !CROSSPLAT
-using Microsoft.VisualBasic.FileIO;
-#endif
 
 namespace Voidstrap.Utility;
 
@@ -67,12 +64,7 @@ internal static class PinnedGames
         ShellNotify.RefreshItem(path);
     }
 
-    public static void Remove(PinnedGame game)
-    {
-#if !CROSSPLAT
-        FileSystem.DeleteFile(game.FilePath, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
-#endif
-    }
+    public static Task RemoveAsync(PinnedGame game) => RecycleBin.SendAsync(game.FilePath);
 
     private static IEnumerable<PinnedGame> Find(string folder, EnumerationOptions options, GameShortcutPlace place)
     {

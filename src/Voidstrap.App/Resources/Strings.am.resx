@@ -1984,23 +1984,8 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>በጣም የቆየ</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ስም ፣ ወደ ላይ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ስም ፣ መውረድ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ሁሉም አገልጋዮች</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>የህዝብ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>የግል</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>የተያዘ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>አገናኝ ቅዳ</value>
@@ -11444,5 +11429,35 @@ RiShade ይንቃ?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>የተጫወቱበት ጊዜ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ፋይሎች፦ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ፊደላት</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ሞዴሎች</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>የተተኩ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>የመጀመሪያውን የምስል መጠን ጠብቅ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>የ@2x እና @3x ስሪቶችንም ተካ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ይህ ፋይል የ{0} ፋይል ይፈልጋል።</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} ሞድ ይህን ፋይልም ይቀይራል እና ከእርስዎ ስሪት ይቀድማል።</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox የተቀየረ ቅጂን ችላ ስለሚል ወይም ስለማይቀበል Voidstrap ሲጀምር ይህን ፋይል ይዘላል።</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>የRoblox ፋይሎች አልተገኙም። Roblox ን አንድ ጊዜ በVoidstrap ያስጀምሩ፣ ከዚያ ያድሱ።</value>
   </data>
 </root>

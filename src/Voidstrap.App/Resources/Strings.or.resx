@@ -1984,23 +1984,8 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ପୁରାତନ</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ନାମ, ଆରୋହଣ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ନାମ, ଅବତରଣ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ସମସ୍ତ ସର୍ଭରଗୁଡ଼ିକ |</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ଜନସାଧାରଣ |</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ବ୍ୟକ୍ତିଗତ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ସଂରକ୍ଷିତ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ଲିଙ୍କ୍ କପି କରନ୍ତୁ |</value>
@@ -11445,5 +11430,35 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>ଖେଳିବା ସମୟ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ଫାଇଲ: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ଫଣ୍ଟ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ମଡେଲ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ବଦଳାଯାଇଛି</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ଛବିର ମୂଳ ଆକାର ରଖନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x ଏବଂ @3x ସଂସ୍କରଣ ମଧ୍ୟ ବଦଳାନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ଏହି ଫାଇଲ ପାଇଁ {0} ଫାଇଲ ଆବଶ୍ୟକ।</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} ମୋଡ ମଧ୍ୟ ଏହି ଫାଇଲ ବଦଳାଏ ଏବଂ ଆପଣଙ୍କ ସଂସ୍କରଣ ଉପରେ ପ୍ରାଥମିକତା ପାଏ।</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox ବଦଳାଯାଇଥିବା ନକଲକୁ ଅଣଦେଖା କିମ୍ବା ପ୍ରତ୍ୟାଖ୍ୟାନ କରିବ, ତେଣୁ Voidstrap ଆରମ୍ଭରେ ଏହି ଫାଇଲ ଛାଡ଼ିଦିଏ।</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ଫାଇଲ ମିଳିଲା ନାହିଁ। Voidstrap ମାଧ୍ୟମରେ ଥରେ Roblox ଆରମ୍ଭ କରନ୍ତୁ, ତାପରେ ରିଫ୍ରେଶ କରନ୍ତୁ।</value>
   </data>
 </root>

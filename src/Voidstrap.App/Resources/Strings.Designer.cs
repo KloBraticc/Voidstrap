@@ -611,6 +611,16 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_BrowseCommunityModsOnGamebanana => ResourceManager.GetString("Ui.Mods.BrowseCommunityModsOnGamebanana", resourceCulture);
 
+        public static string Ui_ModExplorer_FileCount => ResourceManager.GetString("Ui.ModExplorer.FileCount", resourceCulture);
+        public static string Ui_ModExplorer_Fonts => ResourceManager.GetString("Ui.ModExplorer.Fonts", resourceCulture);
+        public static string Ui_ModExplorer_Models => ResourceManager.GetString("Ui.ModExplorer.Models", resourceCulture);
+        public static string Ui_ModExplorer_Replaced => ResourceManager.GetString("Ui.ModExplorer.Replaced", resourceCulture);
+        public static string Ui_ModExplorer_KeepSize => ResourceManager.GetString("Ui.ModExplorer.KeepSize", resourceCulture);
+        public static string Ui_ModExplorer_AllScales => ResourceManager.GetString("Ui.ModExplorer.AllScales", resourceCulture);
+        public static string Ui_ModExplorer_WrongType => ResourceManager.GetString("Ui.ModExplorer.WrongType", resourceCulture);
+        public static string Ui_ModExplorer_Covered => ResourceManager.GetString("Ui.ModExplorer.Covered", resourceCulture);
+        public static string Ui_ModExplorer_Skipped => ResourceManager.GetString("Ui.ModExplorer.Skipped", resourceCulture);
+        public static string Ui_ModExplorer_NoRoblox => ResourceManager.GetString("Ui.ModExplorer.NoRoblox", resourceCulture);
         public static string Ui_Mods_ModExplorer => ResourceManager.GetString("Ui.Mods.ModExplorer", resourceCulture);
 
         public static string Ui_Mods_ViewAndManageFilesInYour => ResourceManager.GetString("Ui.Mods.ViewAndManageFilesInYour", resourceCulture);

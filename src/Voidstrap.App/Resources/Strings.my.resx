@@ -1984,23 +1984,8 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>အသက်အကြီးဆုံး</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>အမည်၊ ကြီးလိုက်</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>အမည်၊ အဆင်း</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ဆာဗာအားလုံး</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>အများသူငှာ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>သီးသန့်</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>လက်ဝယ်ရှိတယ်။</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>လင့်ခ်ကို ကူးယူပါ။</value>
@@ -11444,5 +11429,35 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>ကစားချိန်</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ဖိုင်များ- {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ဖောင့်များ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>မော်ဒယ်များ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>အစားထိုးပြီး</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>မူရင်းပုံအရွယ်အစားကို ထိန်းထားရန်</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x နှင့် @3x ဗားရှင်းများကိုပါ အစားထိုးရန်</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ဤဖိုင်အတွက် {0} ဖိုင် လိုအပ်သည်။</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} mod ကလည်း ဤဖိုင်ကို ပြောင်းလဲပြီး သင့်ဗားရှင်းထက် ဦးစားပေးခံရသည်။</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox က ပြောင်းထားသောမိတ္တူကို လျစ်လျူရှု သို့မဟုတ် ငြင်းပယ်မည်ဖြစ်၍ Voidstrap သည် စတင်ချိန်တွင် ဤဖိုင်ကို ကျော်သည်။</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ဖိုင်များကို မတွေ့ပါ။ Voidstrap ဖြင့် Roblox ကို တစ်ကြိမ်ဖွင့်ပြီး ပြန်လည်စတင်ပါ။</value>
   </data>
 </root>

@@ -1984,23 +1984,8 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>સૌથી જૂનું</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>નામ, ચડતા</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>નામ, ઉતરતા</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>બધા સર્વર્સ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>જાહેર</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ખાનગી</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>આરક્ષિત</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>લિંક કૉપિ કરો</value>
@@ -11445,5 +11430,35 @@ RiShade ચાલુ કરીએ?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>રમવાનો સમય</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ફાઇલો: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ફોન્ટ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>મોડેલ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>બદલેલી</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>છબીનું મૂળ કદ રાખો</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x અને @3x આવૃત્તિઓ પણ બદલો</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>આ ફાઇલ માટે {0} ફાઇલ જોઈએ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} મોડ પણ આ ફાઇલ બદલે છે અને તમારી આવૃત્તિ કરતાં અગ્રતા ધરાવે છે.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox બદલેલી નકલને અવગણશે અથવા નકારશે, તેથી Voidstrap શરૂ થતી વખતે આ ફાઇલ છોડી દે છે.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ફાઇલો મળી નથી. Voidstrap દ્વારા એકવાર Roblox શરૂ કરો, પછી રિફ્રેશ કરો.</value>
   </data>
 </root>

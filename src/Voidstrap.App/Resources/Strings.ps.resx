@@ -1984,23 +1984,8 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>زوړ</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>نوم، پورته کېدل</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>نوم، نزول</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ټول سرورونه</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>عامه</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>شخصي</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ساتل شوی</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>لینک کاپي کړئ</value>
@@ -11445,5 +11430,35 @@ RiShade فعال شي؟</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>د لوبې وخت</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>فایلونه: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>لیکبڼې</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ماډلونه</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>بدل شوي</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>د انځور اصلي کچه وساتئ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>د @2x او @3x نسخې هم بدلې کړئ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>دا فایل د {0} فایل ته اړتیا لري.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>د {0} موډ هم دا فایل بدلوي او ستاسو له نسخې مخکې دی.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap د پیل پر مهال دا فایل پرېږدي ځکه چې Roblox به بدله شوې کاپي له پامه وغورځوي یا رد کړي.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>د Roblox فایلونه ونه موندل شول. یو ځل Roblox د Voidstrap له لارې پیل کړئ، بیا یې تازه کړئ.</value>
   </data>
 </root>

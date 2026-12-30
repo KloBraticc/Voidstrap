@@ -1984,23 +1984,8 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Plej malnova</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nomo, supreniranta</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nomo, descendanta</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Ĉiuj serviloj</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publiko</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privata</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervita</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiu ligilon</value>
@@ -11444,5 +11429,35 @@ Ekzemplo:
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Ludita tempo</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Dosieroj: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Tiparoj</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeloj</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Anstataŭigitaj</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Konservi la originan bildgrandon</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Anstataŭigi ankaŭ la versiojn @2x kaj @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ĉi tiu dosiero bezonas {0}-dosieron.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>La modifo {0} ankaŭ ŝanĝas ĉi tiun dosieron kaj superas vian version.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap preterlasas ĉi tiun dosieron ĉe lanĉo, ĉar Roblox ignorus aŭ rifuzus ŝanĝitan kopion.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>La dosieroj de Roblox ne troviĝis. Lanĉu Roblox unufoje per Voidstrap, poste aktualigu.</value>
   </data>
 </root>

@@ -1984,23 +1984,8 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>প্রাচীনতম</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>নাম, আরোহী</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>নাম, অবরোহী</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>সমস্ত সার্ভার</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>পাবলিক</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ব্যক্তিগত</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>সংরক্ষিত</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>লিঙ্ক কপি করুন</value>
@@ -11444,5 +11429,35 @@ RiShade চালু করবেন?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>খেলার সময়</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ফাইল: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ফন্ট</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>মডেল</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>প্রতিস্থাপিত</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ছবির আসল আকার রাখুন</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x ও @3x সংস্করণও প্রতিস্থাপন করুন</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>এই ফাইলের জন্য একটি {0} ফাইল দরকার।</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} মডটিও এই ফাইল বদলায় এবং আপনার সংস্করণের আগে প্রাধান্য পায়।</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox পরিবর্তিত কপি উপেক্ষা বা প্রত্যাখ্যান করবে বলে Voidstrap চালুর সময় এই ফাইল বাদ দেয়।</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ফাইল পাওয়া যায়নি। Voidstrap দিয়ে একবার Roblox চালু করুন, তারপর রিফ্রেশ করুন।</value>
   </data>
 </root>

@@ -1984,23 +1984,8 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>පැරණිම</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>නම, ආරෝහණ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>නම, බැසයාම</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>සියලුම සේවාදායකයන්</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>පොදු</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>පුද්ගලිකයි</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>වෙන් කර ඇත</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>සබැඳිය පිටපත් කරන්න</value>
@@ -11445,5 +11430,35 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>ක්‍රීඩා කළ කාලය</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ගොනු: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>අකුරු</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ආකෘති</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ප්‍රතිස්ථාපිත</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>රූපයේ මුල් ප්‍රමාණය තබාගන්න</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x සහ @3x අනුවාද ද ප්‍රතිස්ථාපනය කරන්න</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>මෙම ගොනුවට {0} ගොනුවක් අවශ්‍යයි.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} මොඩ් එක ද මෙම ගොනුව වෙනස් කරන අතර ඔබේ අනුවාදයට වඩා ප්‍රමුඛ වේ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox වෙනස් කළ පිටපතක් නොසලකා හරින හෝ ප්‍රතික්ෂේප කරන නිසා Voidstrap ආරම්භයේදී මෙම ගොනුව මඟ හරියි.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ගොනු හමු නොවීය. Voidstrap හරහා Roblox එක් වරක් ආරම්භ කර නැවුම් කරන්න.</value>
   </data>
 </root>

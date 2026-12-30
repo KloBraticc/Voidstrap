@@ -2071,23 +2071,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>เก่าที่สุด</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ชื่อ จากน้อยไปมาก</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ชื่อ จากมากไปน้อย</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>เซิร์ฟเวอร์ทั้งหมด</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>สาธารณะ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ส่วนตัว</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>สงวนไว้</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>คัดลอกลิงก์</value>
@@ -11750,5 +11735,35 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>เวลาที่เล่น</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ไฟล์: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ฟอนต์</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>โมเดล</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>แทนที่แล้ว</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>คงขนาดภาพเดิม</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>แทนที่เวอร์ชัน @2x และ @3x ด้วย</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ไฟล์นี้ต้องใช้ไฟล์ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>ม็อด {0} ก็เปลี่ยนไฟล์นี้และมีผลเหนือเวอร์ชันของคุณ</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ข้ามไฟล์นี้ตอนเปิด เพราะ Roblox จะไม่สนใจหรือปฏิเสธสำเนาที่ถูกแก้ไข</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>ไม่พบไฟล์ Roblox เปิด Roblox ผ่าน Voidstrap หนึ่งครั้งแล้วรีเฟรช</value>
   </data>
 </root>

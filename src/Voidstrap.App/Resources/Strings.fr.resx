@@ -2010,20 +2010,8 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Plus anciens</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nom, croissant</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nom, décroissant</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Tous les serveurs</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privé</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Réservé</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copier le lien</value>
@@ -6502,9 +6490,6 @@ Erreur : {0}</value>
   </data>
   <data name="Notifications.Title" xml:space="preserve">
     <value>Notifications</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publique</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
     <value>Maximum {0}</value>
@@ -11749,5 +11734,35 @@ Activer RiShade ?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Temps de jeu</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fichiers : {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Polices</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modèles</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Remplacés</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Conserver la taille d'origine de l'image</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Remplacer aussi les versions @2x et @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ce fichier nécessite un fichier {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Le mod {0} modifie aussi ce fichier et passe avant votre version.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ignore ce fichier au lancement car Roblox ne tiendrait pas compte d'une copie modifiée ou la refuserait.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Les fichiers de Roblox sont introuvables. Lancez Roblox une fois avec Voidstrap, puis actualisez.</value>
   </data>
 </root>

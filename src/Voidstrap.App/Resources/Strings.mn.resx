@@ -1984,23 +1984,8 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Хамгийн ахмад</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Нэр, дээшлэх</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Нэр, буурах</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Бүх серверүүд</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Олон нийтийн</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Хувийн</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Захиалагдсан</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Холбоосыг хуулах</value>
@@ -11447,5 +11432,35 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Тоглосон хугацаа</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Файл: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Фонт</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Загвар</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Сольсон</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Зургийн анхны хэмжээг хадгалах</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x болон @3x хувилбарыг мөн солих</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Энэ файлд {0} файл хэрэгтэй.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} мод мөн энэ файлыг өөрчилдөг бөгөөд таны хувилбараас давуу.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox өөрчилсөн хуулбарыг үл тоох эсвэл татгалзах тул Voidstrap эхлэхдээ энэ файлыг алгасдаг.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-ийн файл олдсонгүй. Voidstrap-аар Roblox-ийг нэг удаа эхлүүлээд шинэчилнэ үү.</value>
   </data>
 </root>

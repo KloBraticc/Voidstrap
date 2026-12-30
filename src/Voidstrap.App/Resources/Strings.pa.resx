@@ -1984,23 +1984,8 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ਸਭ ਤੋਂ ਪੁਰਾਣਾ</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ਨਾਮ, ਚੜ੍ਹਦਾ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ਨਾਮ, ਉਤਰਦੇ ਹੋਏ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ਸਾਰੇ ਸਰਵਰ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ਜਨਤਕ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ਨਿਜੀ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ਰਾਖਵਾਂ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ਲਿੰਕ ਕਾਪੀ ਕਰੋ</value>
@@ -11445,5 +11430,35 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>ਖੇਡਣ ਦਾ ਸਮਾਂ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ਫਾਈਲਾਂ: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ਫੌਂਟ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ਮਾਡਲ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ਬਦਲੀਆਂ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ਤਸਵੀਰ ਦਾ ਅਸਲ ਆਕਾਰ ਰੱਖੋ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x ਅਤੇ @3x ਸੰਸਕਰਣ ਵੀ ਬਦਲੋ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ਇਸ ਫਾਈਲ ਲਈ {0} ਫਾਈਲ ਚਾਹੀਦੀ ਹੈ।</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} ਮੋਡ ਵੀ ਇਹ ਫਾਈਲ ਬਦਲਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਸੰਸਕਰਣ ਤੋਂ ਉੱਪਰ ਰਹਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox ਬਦਲੀ ਕਾਪੀ ਨੂੰ ਅਣਡਿੱਠਾ ਜਾਂ ਰੱਦ ਕਰੇਗਾ, ਇਸ ਲਈ Voidstrap ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ ਇਹ ਫਾਈਲ ਛੱਡ ਦਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ਫਾਈਲਾਂ ਨਹੀਂ ਮਿਲੀਆਂ। Voidstrap ਰਾਹੀਂ ਇੱਕ ਵਾਰ Roblox ਸ਼ੁਰੂ ਕਰੋ, ਫਿਰ ਰਿਫ੍ਰੈਸ਼ ਕਰੋ।</value>
   </data>
 </root>

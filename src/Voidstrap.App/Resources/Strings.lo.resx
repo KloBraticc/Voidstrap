@@ -1984,23 +1984,8 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ເກົ່າແກ່ທີ່ສຸດ</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ຊື່, ຕັ້ງຊັນຂຶ້ນ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ຊື່, ລົງ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ເຄື່ອງແມ່ຂ່າຍທັງຫມົດ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ສາທາລະນະ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ສ່ວນຕົວ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ສະຫງວນໄວ້</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ສຳເນົາລິ້ງ</value>
@@ -11445,5 +11430,35 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>ເວລາທີ່ຫຼິ້ນ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ໄຟລ໌: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ຟອນ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ໂມເດວ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ປ່ຽນແທນແລ້ວ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ຮັກສາຂະໜາດຮູບເດີມ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>ປ່ຽນແທນເວີຊັນ @2x ແລະ @3x ນຳ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ໄຟລ໌ນີ້ຕ້ອງການໄຟລ໌ {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>ມອດ {0} ກໍປ່ຽນໄຟລ໌ນີ້ ແລະ ມີຄວາມສຳຄັນກວ່າເວີຊັນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ຂ້າມໄຟລ໌ນີ້ຕອນເປີດ ເພາະ Roblox ຈະບໍ່ສົນໃຈ ຫຼື ປະຕິເສດສຳເນົາທີ່ປ່ຽນ.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>ບໍ່ພົບໄຟລ໌ Roblox. ເປີດ Roblox ຜ່ານ Voidstrap ໜຶ່ງຄັ້ງ ແລ້ວໂຫຼດໃໝ່.</value>
   </data>
 </root>

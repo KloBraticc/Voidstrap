@@ -2110,23 +2110,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>قدیمی‌ترین</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>نام، صعودی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>نام، نزولی</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>همهٔ سرورها</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>عمومی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>خصوصی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>رزروشده</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>کپی پیوند</value>
@@ -11750,5 +11735,35 @@ RiShade فعال شود؟</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>زمان بازی</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>پرونده‌ها: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>قلم‌ها</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>مدل‌ها</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>جایگزین‌شده</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>حفظ اندازه اصلی تصویر</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>نسخه‌های @2x و @3x هم جایگزین شوند</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>این پرونده به یک پرونده {0} نیاز دارد.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>مود {0} هم این پرونده را تغییر می‌دهد و بر نسخه شما اولویت دارد.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap هنگام اجرا از این پرونده می‌گذرد، چون Roblox نسخه تغییریافته را نادیده می‌گیرد یا رد می‌کند.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>پرونده‌های Roblox پیدا نشد. یک بار Roblox را با Voidstrap اجرا کنید و سپس تازه‌سازی کنید.</value>
   </data>
 </root>

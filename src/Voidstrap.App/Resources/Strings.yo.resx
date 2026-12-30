@@ -1984,23 +1984,8 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Atijọ julọ</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Orukọ, goke</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Orukọ, sọkalẹ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Gbogbo olupin</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Gbangba</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Ikọkọ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Ni ipamọ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Daakọ ọna asopọ</value>
@@ -11440,5 +11425,35 @@ Apeere:
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Àkókò eré</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Àwọn fáìlì: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Àwọn fọ́ǹtì</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Àwọn àwòṣe</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Tí a rọ́pò</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Pa ìwọ̀n àwòrán àtilẹ̀wá mọ́</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Rọ́pò àwọn ẹ̀yà @2x àti @3x pẹ̀lú</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Fáìlì yìí nílò fáìlì {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} náà ń yí fáìlì yìí padà, ó sì borí ẹ̀yà rẹ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ń fo fáìlì yìí nígbà ìbẹ̀rẹ̀ nítorí Roblox yóò kọ ẹ̀dà tí a yí padà tàbí pa á tì.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>A kò rí àwọn fáìlì Roblox. Bẹ̀rẹ̀ Roblox lẹ́ẹ̀kan nípasẹ̀ Voidstrap, lẹ́yìn náà tún un ṣe.</value>
   </data>
 </root>

@@ -1984,23 +1984,8 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>қадимтарин</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Ном, боло</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Ном, фуромадан</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Ҳама серверҳо</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>оммавй</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>хусусӣ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Захира карда шудааст</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Истиноди нусхабардорӣ</value>
@@ -11446,5 +11431,35 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Вақти бозӣ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Файлҳо: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Шрифтҳо</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Моделҳо</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Иваз шуда</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Андозаи аслии тасвирро нигоҳ доштан</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Версияҳои @2x ва @3x-ро низ иваз кардан</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ба ин файл файли {0} лозим аст.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Моди {0} низ ин файлро тағйир медиҳад ва аз версияи шумо бартарӣ дорад.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ҳангоми оғоз ин файлро мегузаронад, зеро Roblox нусхаи тағйирёфтаро сарфи назар ё рад мекунад.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Файлҳои Roblox ёфт нашуданд. Roblox-ро як бор тавассути Voidstrap оғоз кунед ва навсозӣ намоед.</value>
   </data>
 </root>

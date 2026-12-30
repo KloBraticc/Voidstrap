@@ -2065,20 +2065,8 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Cele mai vechi</value>
   </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nume, crescător</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nume, descrescător</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Toate serverele</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervat</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copiază linkul</value>
@@ -6509,9 +6497,6 @@ Eroare: {0}</value>
   </data>
   <data name="FlagSearch.Label29" xml:space="preserve">
     <value>Ctrl+A</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Public</value>
   </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>Apăsări de taste</value>
@@ -11751,5 +11736,35 @@ Activezi RiShade?</value>
   </data>
   <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
     <value>Timp jucat</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fișiere: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fonturi</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modele</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Înlocuite</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Păstrează dimensiunea originală a imaginii</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Înlocuiește și versiunile @2x și @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Acest fișier are nevoie de un fișier {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modul {0} schimbă și el acest fișier și are prioritate față de versiunea ta.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap sare peste acest fișier la lansare, deoarece Roblox ar ignora sau ar respinge o copie modificată.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Fișierele Roblox nu au fost găsite. Pornește Roblox o dată prin Voidstrap, apoi reîmprospătează.</value>
   </data>
 </root>
