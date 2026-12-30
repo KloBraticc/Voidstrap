@@ -2884,8 +2884,17 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Mmepụta frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Na-agbakwụnye okpokolo agba emepụtara n'etiti ndị dị adị. Na-agbakwụnye ntakịrị oge ntinye. Ọ na-akwụsịtụ mgbe Roblox na-agbadị ọsọ ka ihuenyo gị.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Na-agbakwụnye okpokolo agba emepụtara n'etiti ndị dị adị. Na-agbakwụnye ntakịrị oge ntinye. Ọ na-akwụsịtụ mgbe Roblox na-agbadị ọsọ ka ihuenyo gị. Gbanye + Enweghị oke anaghị akwụsịtụ maka nke ahụ. Ọ na-emepụta okpokolo agba karịa Hz nke ihuenyo gị ma na-ejikọta ha n'ime foto ọ bụla, ya mere mmegharị na-adị nro karịa. Ọ na-eji kaadị eserese gị eme ihe karịa ma na-agbakwụnye ntakịrị oge ọzọ.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Gbanyụọ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Gbanye</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Gbanye + Enweghị oke</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Gosi okpokolo agba emepụtara</value>

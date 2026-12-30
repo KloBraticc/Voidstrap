@@ -1013,6 +1013,7 @@ public partial class MenuContainer : WpfUiWindow
         _frameGenUsed |= enabled && PlatformFeatureVisibility.IsSupported(Voidstrap.Platform.FeatureId.FrameGeneration);
         FrameGenParentMenuItem.Visibility = _frameGenUsed ? Visibility.Visible : Visibility.Collapsed;
         FrameGenMenuItem.IsChecked = enabled;
+        FrameGenUnlimitedMenuItem.IsChecked = Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Unlimited;
         FrameGenOverlayMenuItem.IsChecked = App.Settings.Prop.FrameGenOverlayShow;
         bool warp = Voidstrap.Integrations.FrameWarp.FrameWarpSettings.Enabled;
         _frameWarpUsed |= warp;
@@ -2416,6 +2417,13 @@ public partial class MenuContainer : WpfUiWindow
     private void FrameGenMenuItem_Click(object sender, RoutedEventArgs e)
     {
         Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetEnabled(FrameGenMenuItem.IsChecked);
+        SyncFrameGenItems();
+    }
+
+    private void FrameGenUnlimitedMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetMode(FrameGenUnlimitedMenuItem.IsChecked ? 2 : 1);
+        SyncFrameGenItems();
     }
 
     private void FrameGenOverlayMenuItem_Click(object sender, RoutedEventArgs e)

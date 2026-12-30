@@ -2884,8 +2884,17 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadr döretmek V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Hakykylaryň arasynda döredilen ramkalary goşýar. Biraz giriş gijikdirmesini goşýar. Roblox eýýäm ekranyňyz ýaly çalt işleýän bolsa, säginýär.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Hakykylaryň arasynda döredilen ramkalary goşýar. Biraz giriş gijikdirmesini goşýar. Roblox eýýäm ekranyňyz ýaly çalt işleýän bolsa, säginýär. Açyk + Çäksiz munuň üçin säginmeýär. Ol ekranyňyzyň Hz sanyndan köp ramka döredýär we olary her suratda birleşdirýär, şonuň üçin hereket has ýumşak görünýär. Ol grafik kartyňyzy has köp ulanýar we ýene biraz gijikdirme goşýar.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Öçük</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Açyk</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Açyk + Çäksiz</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Döredilen çarçuwalary görkeziň</value>

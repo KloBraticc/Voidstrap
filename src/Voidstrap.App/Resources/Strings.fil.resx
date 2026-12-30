@@ -2931,8 +2931,17 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Pagbuo ng frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Nagdaragdag ng mga ginawang frame sa pagitan ng mga totoo. Nagdaragdag ng kaunting input delay. Humihinto muna kapag kasingbilis na ng screen mo ang Roblox.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Nagdaragdag ng mga ginawang frame sa pagitan ng mga totoo. Nagdaragdag ng kaunting input delay. Humihinto muna kapag kasingbilis na ng screen mo ang Roblox. Hindi humihinto ang Naka-on + Walang limitasyon dahil doon. Gumagawa ito ng mas maraming frame kaysa sa Hz ng screen mo at pinagsasama ang mga ito sa bawat larawan, kaya mas makinis tingnan ang galaw. Mas ginagamit nito ang graphics card mo at nagdaragdag ng kaunti pang delay.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Naka-off</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Naka-on</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Naka-on + Walang limitasyon</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ipakita ang mga ginawang frame</value>

@@ -3136,8 +3136,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>تولید فریم V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>بین فریم‌های واقعی فریم‌های تولیدشده اضافه می‌کند. کمی تأخیر ورودی اضافه می‌کند. تا وقتی Roblox به اندازه صفحه شما سریع اجرا می‌شود، مکث می‌کند.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>بین فریم‌های واقعی فریم‌های تولیدشده اضافه می‌کند. کمی تأخیر ورودی اضافه می‌کند. تا وقتی Roblox به اندازه صفحه شما سریع اجرا می‌شود، مکث می‌کند. روشن + نامحدود برای این مکث نمی‌کند. فریم‌هایی بیشتر از هرتز صفحه شما می‌سازد و آن‌ها را در هر تصویر ادغام می‌کند تا حرکت روان‌تر دیده شود. از کارت گرافیک شما بیشتر استفاده می‌کند و کمی تأخیر بیشتر اضافه می‌کند.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>روشن + نامحدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>نمایش فریم‌های تولیدشده</value>

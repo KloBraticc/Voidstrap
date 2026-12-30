@@ -1036,7 +1036,13 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_FrameGenerationV200 => ResourceManager.GetString("Ui.Mods.FrameGenerationV200", resourceCulture);
 
-        public static string Ui_Mods_FrameGenerationV200Description => ResourceManager.GetString("Ui.Mods.FrameGenerationV200Description", resourceCulture);
+        public static string Ui_Mods_FrameGeneration_Description => ResourceManager.GetString("Ui.Mods.FrameGeneration.Description", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_Off => ResourceManager.GetString("Ui.Mods.FrameGeneration.Off", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_On => ResourceManager.GetString("Ui.Mods.FrameGeneration.On", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_Unlimited => ResourceManager.GetString("Ui.Mods.FrameGeneration.Unlimited", resourceCulture);
 
         public static string Ui_Mods_ShowGeneratedFrames => ResourceManager.GetString("Ui.Mods.ShowGeneratedFrames", resourceCulture);
 

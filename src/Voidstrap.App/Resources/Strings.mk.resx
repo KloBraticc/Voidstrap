@@ -2884,8 +2884,17 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Генерација на рамки V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Додава генерирани рамки помеѓу реални. Додава мало задоцнување на внесувањето. Паузира додека Roblox веќе работи брзо колку вашиот екран.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Додава генерирани рамки помеѓу реални. Додава мало задоцнување на внесувањето. Паузира додека Roblox веќе работи брзо колку вашиот екран. Вклучено + Неограничено не паузира поради тоа. Создава повеќе рамки отколку што вашиот екран има Hz и ги спојува во секоја слика, па движењето изгледа помазно. Повеќе ја користи вашата графичка картичка и додава уште малку задоцнување.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Исклучено</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Вклучено</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Вклучено + Неограничено</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Прикажи генерирани рамки</value>

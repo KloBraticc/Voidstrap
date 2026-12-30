@@ -2884,8 +2884,17 @@ Skriv inn den eksakte setningen vist nedenfor for å godta disse restriksjonene 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Rammegenerasjon V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Legger til genererte rammer mellom ekte. Legger til en liten inngangsforsinkelse. Tar pause når Roblox allerede kjører like raskt som skjermen din.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Legger til genererte rammer mellom ekte. Legger til en liten inngangsforsinkelse. Tar pause når Roblox allerede kjører like raskt som skjermen din. På + Ubegrenset tar ikke pause for det. Den lager flere rammer enn skjermen din har Hz og smelter dem sammen i hvert bilde, så bevegelser ser jevnere ut. Den bruker mer av grafikkortet ditt og gir litt mer forsinkelse.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>På + Ubegrenset</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Vis genererte rammer</value>

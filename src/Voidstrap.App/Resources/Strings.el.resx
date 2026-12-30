@@ -2884,8 +2884,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Παραγωγή καρέ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Προσθέτει δημιουργημένα πλαίσια μεταξύ πραγματικών. Προσθέτει μια μικρή καθυστέρηση εισαγωγής. Κάνει παύση όσο το Roblox τρέχει ήδη τόσο γρήγορα όσο η οθόνη σας.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Προσθέτει δημιουργημένα πλαίσια μεταξύ πραγματικών. Προσθέτει μια μικρή καθυστέρηση εισαγωγής. Κάνει παύση όσο το Roblox τρέχει ήδη τόσο γρήγορα όσο η οθόνη σας. Το Ενεργό + Απεριόριστο δεν κάνει παύση γι' αυτό. Δημιουργεί περισσότερα πλαίσια από τα Hz της οθόνης σας και τα συγχωνεύει σε κάθε εικόνα, ώστε η κίνηση να φαίνεται πιο ομαλή. Χρησιμοποιεί περισσότερο την κάρτα γραφικών σας και προσθέτει λίγη ακόμη καθυστέρηση.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Ανενεργό</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ενεργό</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ενεργό + Απεριόριστο</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Εμφάνιση δημιουργημένων πλαισίων</value>

@@ -2884,8 +2884,17 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ਫਰੇਮ ਜਨਰੇਸ਼ਨ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>ਅਸਲ ਫਰੇਮਾਂ ਵਿਚਕਾਰ ਤਿਆਰ ਕੀਤੇ ਫਰੇਮਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਥੋੜ੍ਹੀ ਜਿਹੀ ਇੰਪੁੱਟ ਦੇਰੀ ਜੋੜਦਾ ਹੈ। ਜਦੋਂ Roblox ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਜਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਚੱਲਦਾ ਹੈ, ਇਹ ਰੁਕ ਜਾਂਦਾ ਹੈ।</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ਅਸਲ ਫਰੇਮਾਂ ਵਿਚਕਾਰ ਤਿਆਰ ਕੀਤੇ ਫਰੇਮਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਥੋੜ੍ਹੀ ਜਿਹੀ ਇੰਪੁੱਟ ਦੇਰੀ ਜੋੜਦਾ ਹੈ। ਜਦੋਂ Roblox ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਜਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਚੱਲਦਾ ਹੈ, ਇਹ ਰੁਕ ਜਾਂਦਾ ਹੈ। ਚਾਲੂ + ਅਸੀਮਤ ਇਸ ਲਈ ਨਹੀਂ ਰੁਕਦਾ। ਇਹ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਦੇ Hz ਤੋਂ ਵੱਧ ਫਰੇਮ ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਹਰ ਤਸਵੀਰ ਵਿੱਚ ਮਿਲਾ ਦਿੰਦਾ ਹੈ, ਇਸ ਲਈ ਹਿਲਜੁਲ ਵਧੇਰੇ ਨਿਰਵਿਘਨ ਦਿਖਦੀ ਹੈ। ਇਹ ਤੁਹਾਡੇ ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਦੀ ਵੱਧ ਵਰਤੋਂ ਕਰਦਾ ਹੈ ਅਤੇ ਥੋੜ੍ਹੀ ਹੋਰ ਦੇਰੀ ਜੋੜਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ਬੰਦ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ਚਾਲੂ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ਚਾਲੂ + ਅਸੀਮਤ</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ਤਿਆਰ ਕੀਤੇ ਫਰੇਮ ਦਿਖਾਓ</value>

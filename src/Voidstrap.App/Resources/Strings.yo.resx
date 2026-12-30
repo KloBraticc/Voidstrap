@@ -2884,8 +2884,17 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ṣiṣẹda fireemu V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Ṣafikun awọn fireemu ti ipilẹṣẹ laarin awọn gidi. Ṣe afikun idaduro titẹ sii diẹ. O duro fun igba diẹ nigbati Roblox ba ti n ṣiṣẹ ni iyara bi iboju rẹ.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Ṣafikun awọn fireemu ti ipilẹṣẹ laarin awọn gidi. Ṣe afikun idaduro titẹ sii diẹ. O duro fun igba diẹ nigbati Roblox ba ti n ṣiṣẹ ni iyara bi iboju rẹ. Tan-an + Kolopin kì í dúró nítorí ìyẹn. Ó ń ṣe awọn fireemu ju iye Hz iboju rẹ lọ, ó sì ń da wọn pọ̀ sínú àwòrán kọ̀ọ̀kan, nítorí náà ìṣípòpadà máa ń dán mọ́rán sí i. Ó ń lo káàdì àwòrán rẹ púpọ̀ sí i, ó sì ń fi ìdádúró díẹ̀ sí i kún un.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Paa</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Tan-an</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Tan-an + Kolopin</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ṣe afihan awọn fireemu ti ipilẹṣẹ</value>

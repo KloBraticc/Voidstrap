@@ -2884,8 +2884,17 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>فريم ٺاهڻ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>حقيقي فريم جي وچ ۾ ٺاهيل فريم شامل ڪري ٿو. ٿورڙي ان پٽ دير شامل ڪري ٿو. جڏهن Roblox اڳ ۾ ئي توهان جي اسڪرين جيترو تيز هلي ٿو ته هي رڪجي وڃي ٿو.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>حقيقي فريم جي وچ ۾ ٺاهيل فريم شامل ڪري ٿو. ٿورڙي ان پٽ دير شامل ڪري ٿو. جڏهن Roblox اڳ ۾ ئي توهان جي اسڪرين جيترو تيز هلي ٿو ته هي رڪجي وڃي ٿو. چالو + لامحدود ان لاءِ نه ٿو رڪجي. اهو توهان جي اسڪرين جي Hz کان وڌيڪ فريم ٺاهي ٿو ۽ انهن کي هر تصوير ۾ ملائي ٿو، تنهنڪري حرڪت وڌيڪ هموار نظر اچي ٿي. اهو توهان جي گرافڪس ڪارڊ کي وڌيڪ استعمال ڪري ٿو ۽ ٿوري وڌيڪ دير شامل ڪري ٿو.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>چالو</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>چالو + لامحدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ٺاهيل فريم ڏيکاريو</value>

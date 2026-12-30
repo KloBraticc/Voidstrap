@@ -2884,8 +2884,17 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Gjenerimi i kornizave V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Shton korniza të krijuara midis atyre reale. Shton një vonesë të vogël të hyrjes. Ndalet përkohësisht kur Roblox punon tashmë aq shpejt sa ekrani juaj.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Shton korniza të krijuara midis atyre reale. Shton një vonesë të vogël të hyrjes. Ndalet përkohësisht kur Roblox punon tashmë aq shpejt sa ekrani juaj. Aktiv + I pakufizuar nuk ndalet për këtë. Krijon më shumë korniza sesa ka Hz ekrani juaj dhe i bashkon në çdo pamje, kështu që lëvizja duket më e rrjedhshme. Përdor më shumë kartën tuaj grafike dhe shton edhe pak vonesë.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Joaktiv</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Aktiv + I pakufizuar</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Shfaq kornizat e krijuara</value>

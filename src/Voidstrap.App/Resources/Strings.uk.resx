@@ -3112,8 +3112,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Генерація кадрів V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Додає згенеровані кадри між справжніми. Трохи збільшує затримку введення. Призупиняється, коли Roblox уже працює так само швидко, як Ваш екран.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Додає згенеровані кадри між справжніми. Трохи збільшує затримку введення. Призупиняється, коли Roblox уже працює так само швидко, як Ваш екран. Увімк. + Без обмежень не призупиняється через це. Режим створює більше кадрів, ніж герц у Вашого екрана, і поєднує їх у кожній картинці, тому рух виглядає плавнішим. Він сильніше навантажує Вашу відеокарту й додає ще трохи затримки.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Вимк.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Увімк.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Увімк. + Без обмежень</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Показувати згенеровані кадри</value>

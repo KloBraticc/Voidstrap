@@ -2884,8 +2884,17 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Raami genereerimine V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Lisab loodud kaadrid päris kaadrite vahele. Lisab väikese sisestusviivituse. Peatub, kui Roblox töötab juba sama kiiresti kui teie ekraan.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Lisab loodud kaadrid päris kaadrite vahele. Lisab väikese sisestusviivituse. Peatub, kui Roblox töötab juba sama kiiresti kui teie ekraan. Sees + Piiramatu ei peatu selle pärast. See loob rohkem kaadreid, kui teie ekraanil on Hz, ja ühendab need igasse pilti, nii et liikumine näeb sujuvam välja. See kasutab rohkem teie graafikakaarti ja lisab veidi rohkem viivitust.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Väljas</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Sees</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Sees + Piiramatu</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Kuva loodud raamid</value>

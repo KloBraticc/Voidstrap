@@ -2884,8 +2884,17 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Uzalishaji wa fremu V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Huongeza fremu zinazozalishwa kati ya zile halisi. Huongeza ucheleweshaji kidogo wa ingizo. Husimama Roblox inapokuwa tayari inaendeshwa kwa kasi ya skrini yako.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Huongeza fremu zinazozalishwa kati ya zile halisi. Huongeza ucheleweshaji kidogo wa ingizo. Husimama Roblox inapokuwa tayari inaendeshwa kwa kasi ya skrini yako. Imewashwa + Bila kikomo haisimami kwa sababu hiyo. Hutengeneza fremu nyingi kuliko Hz za skrini yako na kuziunganisha katika kila picha, hivyo mwendo unaonekana laini zaidi. Hutumia zaidi kadi yako ya michoro na huongeza ucheleweshaji kidogo zaidi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Imezimwa</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Imewashwa</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Imewashwa + Bila kikomo</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Onyesha fremu zilizoundwa</value>

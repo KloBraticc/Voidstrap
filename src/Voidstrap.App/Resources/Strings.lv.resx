@@ -2884,8 +2884,17 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadru ģenerēšana V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Pievieno ģenerētus kadrus starp reāliem. Pievieno nelielu ievades aizkavi. Apstājas, kamēr Roblox jau darbojas tikpat ātri kā jūsu ekrāns.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Pievieno ģenerētus kadrus starp reāliem. Pievieno nelielu ievades aizkavi. Apstājas, kamēr Roblox jau darbojas tikpat ātri kā jūsu ekrāns. Ieslēgts + Neierobežots tādēļ neapstājas. Tas izveido vairāk kadru, nekā jūsu ekrānam ir Hz, un apvieno tos katrā attēlā, tāpēc kustība izskatās plūstošāka. Tas vairāk izmanto jūsu videokarti un pievieno vēl nedaudz aizkaves.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Izslēgts</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ieslēgts</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ieslēgts + Neierobežots</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Rādīt ģenerētos kadrus</value>

@@ -2884,8 +2884,17 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>კადრების გენერაცია V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>ამატებს გენერირებულ ჩარჩოებს რეალურებს შორის. ამატებს შეყვანის მცირე შეფერხებას. ჩერდება, როცა Roblox უკვე თქვენი ეკრანის სისწრაფით მუშაობს.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ამატებს გენერირებულ ჩარჩოებს რეალურებს შორის. ამატებს შეყვანის მცირე შეფერხებას. ჩერდება, როცა Roblox უკვე თქვენი ეკრანის სისწრაფით მუშაობს. ჩართული + შეუზღუდავი ამის გამო არ ჩერდება. ის ქმნის იმაზე მეტ ჩარჩოს, ვიდრე თქვენს ეკრანს Hz აქვს, და აერთიანებს მათ ყოველ სურათში, ამიტომ მოძრაობა უფრო გლუვად ჩანს. ის მეტად იყენებს თქვენს ვიდეობარათს და კიდევ ცოტა შეფერხებას ამატებს.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>გამორთული</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ჩართული</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ჩართული + შეუზღუდავი</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>გენერირებული ჩარჩოების ჩვენება</value>

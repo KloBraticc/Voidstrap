@@ -2884,8 +2884,17 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Frame Generatioun V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Füügt generéiert Rummen tëscht realen. Füügt e bëssen Input Verzögerung. Mécht Paus, wann Roblox scho sou séier leeft wéi Ären Écran.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Füügt generéiert Rummen tëscht realen. Füügt e bëssen Input Verzögerung. Mécht Paus, wann Roblox scho sou séier leeft wéi Ären Écran. Un + Onlimitéiert mécht dofir keng Paus. Et erstellt méi Rummen, wéi Ären Écran Hz huet, a fusionéiert se an all Bild, sou datt Beweegung méi flësseg ausgesäit. Et benotzt méi vun Ärer Grafikkaart a füügt nach e bëssen Verzögerung derbäi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Un</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Un + Onlimitéiert</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Show generéiert Rummen</value>

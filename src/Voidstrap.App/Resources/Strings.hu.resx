@@ -3106,8 +3106,17 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Képkocka-generálás V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Generált képkockákat szúr a valódiak közé. Kissé növeli a bemeneti késleltetést. Szünetel, amíg a Roblox már olyan gyorsan fut, mint a képernyőd.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Generált képkockákat szúr a valódiak közé. Kissé növeli a bemeneti késleltetést. Szünetel, amíg a Roblox már olyan gyorsan fut, mint a képernyőd. A Be + Korlátlan emiatt nem szünetel. Több képkockát készít, mint ahány Hz-es a képernyőd, és minden képbe összeolvasztja őket, így a mozgás simábbnak látszik. Jobban használja a videokártyádat, és kicsit több késleltetést ad hozzá.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Be + Korlátlan</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Generált képkockák megjelenítése</value>

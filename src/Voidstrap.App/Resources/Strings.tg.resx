@@ -2884,8 +2884,17 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Тавлиди кадрҳо V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Дар байни чаҳорчӯбаҳои воқеӣ чаҳорчӯбаҳои тавлидшуда илова мекунад. Каме таъхири вурудро илова мекунад. Вақте ки Roblox аллакай бо суръати экрани шумо кор мекунад, таваққуф мекунад.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Дар байни чаҳорчӯбаҳои воқеӣ чаҳорчӯбаҳои тавлидшуда илова мекунад. Каме таъхири вурудро илова мекунад. Вақте ки Roblox аллакай бо суръати экрани шумо кор мекунад, таваққуф мекунад. Фаъол + Бемаҳдуд барои ин таваққуф намекунад. Он аз шумораи Hz-и экрани шумо бештар чаҳорчӯба месозад ва онҳоро дар ҳар тасвир якҷоя мекунад, бинобар ин ҳаракат ҳамвортар менамояд. Он корти графикии шуморо бештар истифода мебарад ва боз каме таъхир илова мекунад.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Хомӯш</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Фаъол</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Фаъол + Бемаҳдуд</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Чорчӯбҳои тавлидшударо нишон диҳед</value>

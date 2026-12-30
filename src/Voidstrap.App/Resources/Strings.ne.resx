@@ -2884,8 +2884,17 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>फ्रेम जेनरेशन V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>वास्तविक फ्रेमहरू बीच उत्पन्न फ्रेमहरू थप्छ। थोरै इनपुट ढिलाइ थप्छ। Roblox पहिले नै तपाईंको स्क्रिन जत्तिकै छिटो चलिरहेको बेला यो रोकिन्छ।</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>वास्तविक फ्रेमहरू बीच उत्पन्न फ्रेमहरू थप्छ। थोरै इनपुट ढिलाइ थप्छ। Roblox पहिले नै तपाईंको स्क्रिन जत्तिकै छिटो चलिरहेको बेला यो रोकिन्छ। चालू + असीमित त्यसका लागि रोकिँदैन। यसले तपाईंको स्क्रिनको Hz भन्दा बढी फ्रेम बनाउँछ र ती प्रत्येक चित्रमा मिलाउँछ, त्यसैले चाल अझ सहज देखिन्छ। यसले तपाईंको ग्राफिक्स कार्ड बढी प्रयोग गर्छ र अलि थप ढिलाइ थप्छ।</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>बन्द</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>चालू + असीमित</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>उत्पन्न फ्रेमहरू देखाउनुहोस्</value>

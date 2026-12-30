@@ -3100,8 +3100,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>帧生成 V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>在真实帧之间插入生成帧。会略微增加输入延迟。当 Roblox 的运行速度已经和您的屏幕一样快时会暂停。</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>在真实帧之间插入生成帧。会略微增加输入延迟。当 Roblox 的运行速度已经和您的屏幕一样快时会暂停。“开 + 无限”不会因此暂停。它会生成多于您屏幕 Hz 的帧，并把它们合并到每次画面中，让动作看起来更流畅。它会占用更多显卡性能，并再增加一点延迟。</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>开 + 无限</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>显示生成帧</value>

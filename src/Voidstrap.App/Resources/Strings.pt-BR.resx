@@ -3088,8 +3088,17 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Geração de quadros V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Adiciona quadros gerados entre os reais. Aumenta um pouco o atraso de entrada. Pausa enquanto o Roblox já roda tão rápido quanto a sua tela.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Adiciona quadros gerados entre os reais. Aumenta um pouco o atraso de entrada. Pausa enquanto o Roblox já roda tão rápido quanto a sua tela. Ligado + Ilimitado não pausa por causa disso. Ele cria mais quadros do que os Hz da sua tela e os mescla em cada imagem, então o movimento parece mais suave. Ele usa mais a sua placa de vídeo e adiciona um pouco mais de atraso.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ligado</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ligado + Ilimitado</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostrar quadros gerados</value>

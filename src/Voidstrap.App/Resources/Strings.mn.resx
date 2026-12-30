@@ -2884,8 +2884,17 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Хүрээ үүсгэх V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Үүсгэсэн хүрээг бодитуудын хооронд нэмнэ. Оролтын бага зэрэг саатал нэмнэ. Roblox таны дэлгэцтэй адил хурдан ажиллаж байх үед түр зогсоно.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Үүсгэсэн хүрээг бодитуудын хооронд нэмнэ. Оролтын бага зэрэг саатал нэмнэ. Roblox таны дэлгэцтэй адил хурдан ажиллаж байх үед түр зогсоно. Асаалттай + Хязгааргүй үүний улмаас түр зогсохгүй. Энэ нь таны дэлгэцийн Hz-ээс олон хүрээ үүсгэж, тэдгээрийг зураг бүрт нэгтгэдэг тул хөдөлгөөн илүү жигд харагдана. Энэ нь таны график картыг илүү ашиглаж, саатлыг дахин бага зэрэг нэмнэ.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Унтраалттай</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Асаалттай</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Асаалттай + Хязгааргүй</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Үүсгэсэн хүрээг харуулах</value>

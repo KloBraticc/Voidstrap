@@ -2884,8 +2884,17 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Çərçivə generasiyası V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Yaradılmış çərçivələri real olanlar arasında əlavə edir. Bir az giriş gecikməsi əlavə edir. Roblox artıq ekranınız qədər sürətli işləyəndə fasilə verir.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Yaradılmış çərçivələri real olanlar arasında əlavə edir. Bir az giriş gecikməsi əlavə edir. Roblox artıq ekranınız qədər sürətli işləyəndə fasilə verir. Aktiv + Limitsiz buna görə fasilə vermir. O, ekranınızın Hz sayından çox çərçivə yaradır və onları hər şəkildə birləşdirir, buna görə hərəkət daha hamar görünür. Qrafik kartınızdan daha çox istifadə edir və bir az daha çox gecikmə əlavə edir.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Söndürülüb</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Aktiv + Limitsiz</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaradılmış çərçivələri göstərin</value>

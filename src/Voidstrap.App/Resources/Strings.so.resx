@@ -2884,8 +2884,17 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Soo saarista xayndaabyada V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Wuxuu ku daraa xayndaabyo la soo saaray oo u dhexeeya kuwa dhabta ah. Waxay ku daraysaa dib u dhac yar. Way hakataa marka Roblox uu horeyba ugu socdo xawaaraha shaashaddaada.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Wuxuu ku daraa xayndaabyo la soo saaray oo u dhexeeya kuwa dhabta ah. Waxay ku daraysaa dib u dhac yar. Way hakataa marka Roblox uu horeyba ugu socdo xawaaraha shaashaddaada. Shidan + Aan xad lahayn uma hakato taas. Waxay samaysaa xayndaabyo ka badan Hz-ga shaashaddaada waxayna isku dartaa sawir kasta, markaa dhaqdhaqaaqu wuxuu u muuqdaa mid siman. Waxay in badan isticmaashaa kaadhka garaafyadaada waxayna ku dartaa dib u dhac yar oo dheeraad ah.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Daran</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Shidan</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Shidan + Aan xad lahayn</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Tus xayndaabyo la sameeyay</value>

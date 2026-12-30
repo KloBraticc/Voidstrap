@@ -3130,8 +3130,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>توليد الإطارات V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>يضيف إطارات مولّدة بين الإطارات الحقيقية. يضيف تأخيرًا بسيطًا في الإدخال. يتوقف مؤقتًا عندما يعمل Roblox بسرعة شاشتك بالفعل.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>يضيف إطارات مولّدة بين الإطارات الحقيقية. يضيف تأخيرًا بسيطًا في الإدخال. يتوقف مؤقتًا عندما يعمل Roblox بسرعة شاشتك بالفعل. تشغيل + غير محدود لا يتوقف لهذا السبب. ينشئ إطارات أكثر من عدد هرتز شاشتك ويدمجها في كل صورة، فتبدو الحركة أكثر سلاسة. يستخدم قدرًا أكبر من بطاقة الرسومات ويضيف تأخيرًا أكثر قليلًا.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>تشغيل + غير محدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>إظهار الإطارات المولّدة</value>

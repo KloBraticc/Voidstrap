@@ -2884,8 +2884,17 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>فریم جنریشن V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>اصلی فریموں کے درمیان تیار کردہ فریموں کو جوڑتا ہے۔ تھوڑا سا ان پٹ تاخیر شامل کرتا ہے۔ جب Roblox پہلے ہی آپ کی اسکرین جتنا تیز چل رہا ہو تو یہ رک جاتا ہے۔</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>اصلی فریموں کے درمیان تیار کردہ فریموں کو جوڑتا ہے۔ تھوڑا سا ان پٹ تاخیر شامل کرتا ہے۔ جب Roblox پہلے ہی آپ کی اسکرین جتنا تیز چل رہا ہو تو یہ رک جاتا ہے۔ چالو + لامحدود اس کے لیے نہیں رکتا۔ یہ آپ کی اسکرین کے Hz سے زیادہ فریم بناتا ہے اور انہیں ہر تصویر میں ملا دیتا ہے، اس لیے حرکت زیادہ ہموار نظر آتی ہے۔ یہ آپ کا گرافکس کارڈ زیادہ استعمال کرتا ہے اور تھوڑی مزید تاخیر شامل کرتا ہے۔</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>چالو</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>چالو + لامحدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تیار کردہ فریم دکھائیں۔</value>

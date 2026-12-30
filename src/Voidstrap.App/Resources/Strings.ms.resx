@@ -3076,8 +3076,17 @@ Taip frasa yang ditunjukkan di bawah dengan tepat untuk menerima sekatan ini dan
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Penjanaan bingkai V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Menambah bingkai yang dijana antara bingkai sebenar. Menambah sedikit lengah input. Berhenti seketika apabila Roblox sudah berjalan sepantas skrin anda.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Menambah bingkai yang dijana antara bingkai sebenar. Menambah sedikit lengah input. Berhenti seketika apabila Roblox sudah berjalan sepantas skrin anda. Hidup + Tanpa had tidak berhenti kerana itu. Ia menghasilkan lebih banyak bingkai daripada Hz skrin anda dan menggabungkannya ke dalam setiap gambar, jadi pergerakan kelihatan lebih lancar. Ia menggunakan lebih banyak kad grafik anda dan menambah sedikit lagi lengah.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Mati</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Hidup</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Hidup + Tanpa had</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Paparkan bingkai yang dijana</value>

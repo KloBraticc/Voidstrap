@@ -2884,8 +2884,17 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ఫ్రేమ్ జనరేషన్ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>నిజమైన వాటి మధ్య రూపొందించబడిన ఫ్రేమ్లను జోడిస్తుంది. కొద్దిగా ఇన్పుట్ ఆలస్యాన్ని జోడిస్తుంది. Roblox ఇప్పటికే మీ స్క్రీన్ అంత వేగంగా నడుస్తున్నప్పుడు ఇది ఆగి ఉంటుంది.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>నిజమైన వాటి మధ్య రూపొందించబడిన ఫ్రేమ్లను జోడిస్తుంది. కొద్దిగా ఇన్పుట్ ఆలస్యాన్ని జోడిస్తుంది. Roblox ఇప్పటికే మీ స్క్రీన్ అంత వేగంగా నడుస్తున్నప్పుడు ఇది ఆగి ఉంటుంది. ఆన్ + అపరిమితం దాని కోసం ఆగదు. ఇది మీ స్క్రీన్ Hz కంటే ఎక్కువ ఫ్రేమ్లను తయారు చేసి వాటిని ప్రతి చిత్రంలో కలుపుతుంది, కాబట్టి కదలిక మరింత మృదువుగా కనిపిస్తుంది. ఇది మీ గ్రాఫిక్స్ కార్డ్ను ఎక్కువగా ఉపయోగిస్తుంది మరియు మరికొంత ఆలస్యాన్ని జోడిస్తుంది.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ఆఫ్</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ఆన్</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ఆన్ + అపరిమితం</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>రూపొందించిన ఫ్రేమ్లను చూపండి</value>

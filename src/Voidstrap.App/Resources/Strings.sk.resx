@@ -2884,8 +2884,17 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generovanie snímok V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Pridáva vygenerované snímky medzi skutočné. Pridáva malé oneskorenie vstupu. Pozastaví sa, keď Roblox už beží rovnako rýchlo ako vaša obrazovka.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Pridáva vygenerované snímky medzi skutočné. Pridáva malé oneskorenie vstupu. Pozastaví sa, keď Roblox už beží rovnako rýchlo ako vaša obrazovka. Zapnuté + Neobmedzené sa kvôli tomu nepozastaví. Vytvára viac snímok, než koľko má vaša obrazovka Hz, a spája ich do každého obrazu, takže pohyb vyzerá plynulejšie. Viac zaťažuje vašu grafickú kartu a pridáva o niečo väčšie oneskorenie.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Vypnuté</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Zapnuté</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Zapnuté + Neobmedzené</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Zobraziť vygenerované snímky</value>

@@ -2884,8 +2884,17 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadra generacio V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Aldonas generitajn kadrojn inter realaj. Aldonas iom da enigo prokrasto. Paŭzas dum Roblox jam funkcias tiel rapide kiel via ekrano.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Aldonas generitajn kadrojn inter realaj. Aldonas iom da enigo prokrasto. Paŭzas dum Roblox jam funkcias tiel rapide kiel via ekrano. Ŝaltita + Senlima ne paŭzas pro tio. Ĝi kreas pli da kadroj ol via ekrano havas Hz kaj kunfandas ilin en ĉiun bildon, do movado aspektas pli glata. Ĝi uzas pli de via grafikkarto kaj aldonas iom pli da prokrasto.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Malŝaltita</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ŝaltita</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ŝaltita + Senlima</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Montru generitajn kadrojn</value>

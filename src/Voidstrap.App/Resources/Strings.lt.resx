@@ -3136,8 +3136,17 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadrų generavimas V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Prideda sugeneruotus kadrus tarp tikrųjų. Šiek tiek padidina įvesties delsą. Pristabdoma, kol Roblox jau veikia taip pat greitai kaip jūsų ekranas.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Prideda sugeneruotus kadrus tarp tikrųjų. Šiek tiek padidina įvesties delsą. Pristabdoma, kol Roblox jau veikia taip pat greitai kaip jūsų ekranas. Įjungta + Neribota dėl to nesustoja. Sukuriama daugiau kadrų, nei jūsų ekranas turi Hz, ir jie sujungiami kiekviename vaizde, todėl judesys atrodo sklandesnis. Labiau naudojama jūsų vaizdo plokštė ir dar šiek tiek padidėja delsa.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Išjungta</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Įjungta</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Įjungta + Neribota</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Rodyti sugeneruotus kadrus</value>

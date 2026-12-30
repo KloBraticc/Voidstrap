@@ -2884,8 +2884,17 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadr yaratish V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Haqiqiy ramkalar orasiga yaratilgan ramkalarni qo'shadi. Bir oz kiritish kechikishini qo'shadi. Roblox allaqachon ekraningiz kabi tez ishlayotganda to'xtab turadi.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Haqiqiy ramkalar orasiga yaratilgan ramkalarni qo'shadi. Bir oz kiritish kechikishini qo'shadi. Roblox allaqachon ekraningiz kabi tez ishlayotganda to'xtab turadi. Yoqilgan + Cheksiz buning uchun toʻxtamaydi. U ekraningiz Hz sonidan koʻproq ramka yaratadi va ularni har bir tasvirda birlashtiradi, shuning uchun harakat silliqroq koʻrinadi. U videokartangizdan koʻproq foydalanadi va yana biroz kechikish qoʻshadi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Oʻchirilgan</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Yoqilgan</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Yoqilgan + Cheksiz</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaratilgan ramkalarni ko'rsatish</value>

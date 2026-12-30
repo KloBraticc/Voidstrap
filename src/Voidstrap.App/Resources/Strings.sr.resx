@@ -2884,8 +2884,17 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Генерисање оквира V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Додаје генерисане оквире између стварних. Додаје мало кашњење уноса. Паузира док Roblox већ ради брзином вашег екрана.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Додаје генерисане оквире између стварних. Додаје мало кашњење уноса. Паузира док Roblox већ ради брзином вашег екрана. Укључено + Неограничено се због тога не паузира. Прави више оквира него што ваш екран има Hz и спаја их у сваку слику, па кретање изгледа глађе. Више користи вашу графичку картицу и додаје још мало кашњења.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Искључено</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Укључено</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Укључено + Неограничено</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Прикажи генерисане оквире</value>

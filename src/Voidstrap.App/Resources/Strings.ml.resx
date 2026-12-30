@@ -2884,8 +2884,17 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ഫ്രെയിം ജനറേഷൻ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>യഥാർത്ഥമായവയ്ക്കിടയിൽ സൃഷ്ടിച്ച ഫ്രെയിമുകൾ ചേർക്കുന്നു. ഒരു ചെറിയ ഇൻപുട്ട് കാലതാമസം ചേർക്കുന്നു. Roblox ഇതിനകം നിങ്ങളുടെ സ്ക്രീനിന്റെ അത്ര വേഗത്തിൽ പ്രവർത്തിക്കുമ്പോൾ ഇത് താൽക്കാലികമായി നിർത്തുന്നു.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>യഥാർത്ഥമായവയ്ക്കിടയിൽ സൃഷ്ടിച്ച ഫ്രെയിമുകൾ ചേർക്കുന്നു. ഒരു ചെറിയ ഇൻപുട്ട് കാലതാമസം ചേർക്കുന്നു. Roblox ഇതിനകം നിങ്ങളുടെ സ്ക്രീനിന്റെ അത്ര വേഗത്തിൽ പ്രവർത്തിക്കുമ്പോൾ ഇത് താൽക്കാലികമായി നിർത്തുന്നു. ഓൺ + പരിധിയില്ലാത്തത് അതിനായി നിർത്തുന്നില്ല. ഇത് നിങ്ങളുടെ സ്ക്രീനിന്റെ Hz നേക്കാൾ കൂടുതൽ ഫ്രെയിമുകൾ സൃഷ്ടിക്കുകയും അവ ഓരോ ചിത്രത്തിലും ലയിപ്പിക്കുകയും ചെയ്യുന്നു, അതിനാൽ ചലനം കൂടുതൽ സുഗമമായി കാണപ്പെടുന്നു. ഇത് നിങ്ങളുടെ ഗ്രാഫിക്സ് കാർഡ് കൂടുതൽ ഉപയോഗിക്കുകയും കുറച്ചുകൂടി കാലതാമസം ചേർക്കുകയും ചെയ്യുന്നു.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ഓഫ്</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ഓൺ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ഓൺ + പരിധിയില്ലാത്തത്</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>സൃഷ്ടിച്ച ഫ്രെയിമുകൾ കാണിക്കുക</value>

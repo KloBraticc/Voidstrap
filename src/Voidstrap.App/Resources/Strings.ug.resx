@@ -2884,8 +2884,17 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>رامكا ھاسىل قىلىش V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>ھەقىقىيلار ئارىسىدا ھاسىل قىلىنغان رامكىلارنى قوشىدۇ. ئازراق كىرگۈزۈشنى كېچىكتۈردى. Roblox ئاللىقاچان ئېكرانىڭىزدەك تېز ئىجرا بولۇۋاتقاندا ۋاقىتلىق توختايدۇ.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ھەقىقىيلار ئارىسىدا ھاسىل قىلىنغان رامكىلارنى قوشىدۇ. ئازراق كىرگۈزۈشنى كېچىكتۈردى. Roblox ئاللىقاچان ئېكرانىڭىزدەك تېز ئىجرا بولۇۋاتقاندا ۋاقىتلىق توختايدۇ. ئوچۇق + چەكلىمىسىز بۇنىڭ ئۈچۈن توختىمايدۇ. ئۇ ئېكرانىڭىزنىڭ Hz سانىدىن كۆپ رامكا ھاسىل قىلىپ، ئۇلارنى ھەر بىر رەسىمگە بىرلەشتۈرىدۇ، شۇڭا ھەرىكەت تېخىمۇ راۋان كۆرۈنىدۇ. ئۇ گرافىك كارتىڭىزنى كۆپرەك ئىشلىتىدۇ ۋە يەنە ئازراق كېچىكىش قوشىدۇ.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>تاقاق</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ئوچۇق</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ئوچۇق + چەكلىمىسىز</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ھاسىل قىلىنغان رامكىلارنى كۆرسەت</value>

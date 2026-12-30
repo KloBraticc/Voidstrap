@@ -2884,8 +2884,17 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Famoronana Frame V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Mampisy frame novokarina eo anelanelan'ny tena izy. Manampy fahatarana kely ny fampidirana. Miato izy rehefa efa mandeha haingana toy ny efijerinao i Roblox.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mampisy frame novokarina eo anelanelan'ny tena izy. Manampy fahatarana kely ny fampidirana. Miato izy rehefa efa mandeha haingana toy ny efijerinao i Roblox. Tsy miato noho izany ny Mandeha + Tsy misy fetra. Mamorona frame maro kokoa noho ny Hz ananan'ny efijerinao izy ary mampifangaro azy ireo ao anatin'ny sary tsirairay, ka malefaka kokoa ny fihetsehana. Mampiasa bebe kokoa ny karatra sarinao izy ary manampy fahatarana kely fanampiny.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Maty</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Mandeha</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Mandeha + Tsy misy fetra</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Asehoy ireo frame novokarina</value>

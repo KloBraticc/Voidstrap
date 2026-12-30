@@ -3106,8 +3106,17 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Tạo khung hình V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Thêm khung hình được tạo giữa các khung hình thật. Tăng nhẹ độ trễ đầu vào. Tạm dừng khi Roblox đã chạy nhanh bằng màn hình của bạn.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Thêm khung hình được tạo giữa các khung hình thật. Tăng nhẹ độ trễ đầu vào. Tạm dừng khi Roblox đã chạy nhanh bằng màn hình của bạn. Bật + Không giới hạn không tạm dừng vì điều đó. Chế độ này tạo nhiều khung hình hơn số Hz của màn hình bạn và gộp chúng vào từng hình ảnh, nên chuyển động trông mượt hơn. Nó dùng card đồ họa của bạn nhiều hơn và tăng thêm một chút độ trễ.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Bật + Không giới hạn</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Hiển thị khung hình được tạo</value>

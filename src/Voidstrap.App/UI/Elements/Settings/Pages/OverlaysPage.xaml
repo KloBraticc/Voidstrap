@@ -276,8 +276,12 @@
               </StackPanel>
             </controls:OptionControl>
           </StackPanel>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameGenerationV200}" Description="{resources:Loc Ui_Mods_FrameGenerationV200Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
-            <ui:ToggleSwitch IsChecked="{Binding FrameGenEnabled, Mode=TwoWay}" />
+          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameGenerationV200}" Description="{resources:Loc Ui_Mods_FrameGeneration_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
+            <ComboBox Padding="10,5,10,5" MinWidth="140" SelectedIndex="{Binding FrameGenModeIndex, Mode=TwoWay}">
+              <ComboBoxItem Content="{resources:Loc Ui_Mods_FrameGeneration_Off}" />
+              <ComboBoxItem Content="{resources:Loc Ui_Mods_FrameGeneration_On}" />
+              <ComboBoxItem Content="{resources:Loc Ui_Mods_FrameGeneration_Unlimited}" />
+            </ComboBox>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_ShowGeneratedFrames}" Description="{resources:Loc Ui_Mods_DisplaysHowManyFramesAreBeing}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
             <ui:ToggleSwitch IsChecked="{Binding FrameGenOverlayShow, Mode=TwoWay}" />

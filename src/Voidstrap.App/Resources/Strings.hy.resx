@@ -2884,8 +2884,17 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Կադրերի ստեղծում V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Ավելացնում է ստեղծված շրջանակներ իրականների միջև: Ավելացնում է մի փոքր մուտքագրման ուշացում: Դադարում է, երբ Roblox-ն արդեն աշխատում է ձեր էկրանի արագությամբ:</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Ավելացնում է ստեղծված շրջանակներ իրականների միջև: Ավելացնում է մի փոքր մուտքագրման ուշացում: Դադարում է, երբ Roblox-ն արդեն աշխատում է ձեր էկրանի արագությամբ: Միացված + Անսահմանափակ ռեժիմը դրա համար չի դադարում: Այն ստեղծում է ավելի շատ շրջանակներ, քան ձեր էկրանի Hz-ն է, և միավորում է դրանք յուրաքանչյուր պատկերում, ուստի շարժումն ավելի սահուն է երևում: Այն ավելի շատ է օգտագործում ձեր տեսաքարտը և ավելացնում է մի փոքր ավելի ուշացում:</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Անջատված</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Միացված</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Միացված + Անսահմանափակ</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Ցույց տալ ստեղծված շրջանակները</value>

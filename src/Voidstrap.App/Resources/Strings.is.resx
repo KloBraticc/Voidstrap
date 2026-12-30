@@ -2884,8 +2884,17 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Myndun ramma V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Bætir mynduðum ramma á milli raunverulegra. Bætir við smá innsláttartöf. Gerir hlé þegar Roblox keyrir nú þegar jafn hratt og skjárinn þinn.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Bætir mynduðum ramma á milli raunverulegra. Bætir við smá innsláttartöf. Gerir hlé þegar Roblox keyrir nú þegar jafn hratt og skjárinn þinn. Kveikt + Ótakmarkað gerir ekki hlé vegna þess. Það býr til fleiri ramma en skjárinn þinn hefur Hz og sameinar þá í hverja mynd, þannig að hreyfing lítur mýkri út. Það notar meira af skjákortinu þínu og bætir við aðeins meiri töf.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Slökkt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Kveikt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Kveikt + Ótakmarkað</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Sýna mynda ramma</value>

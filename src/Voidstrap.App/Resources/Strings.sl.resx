@@ -2884,8 +2884,17 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ustvarjanje sličic V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Doda ustvarjene okvirje med prave. Doda majhno zakasnitev vnosa. Začasno se ustavi, ko Roblox že deluje tako hitro kot vaš zaslon.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Doda ustvarjene okvirje med prave. Doda majhno zakasnitev vnosa. Začasno se ustavi, ko Roblox že deluje tako hitro kot vaš zaslon. Vklopljeno + Neomejeno se zaradi tega ne ustavi. Ustvari več okvirjev, kot ima vaš zaslon Hz, in jih združi v vsaki sliki, zato je gibanje videti bolj gladko. Bolj uporablja vašo grafično kartico in doda še malo zakasnitve.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Izklopljeno</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Vklopljeno</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Vklopljeno + Neomejeno</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Prikaži ustvarjene okvirje</value>

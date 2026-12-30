@@ -2884,8 +2884,17 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Billedgenerering V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Tilføjer genererede rammer mellem rigtige. Tilføjer en lille input forsinkelse. Holder pause, når Roblox allerede kører lige så hurtigt som din skærm.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Tilføjer genererede rammer mellem rigtige. Tilføjer en lille input forsinkelse. Holder pause, når Roblox allerede kører lige så hurtigt som din skærm. Til + Ubegrænset holder ikke pause af den grund. Den laver flere rammer, end din skærm har Hz, og fletter dem sammen i hvert billede, så bevægelser ser mere jævne ud. Den bruger mere af dit grafikkort og giver lidt mere forsinkelse.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Fra</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Til</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Til + Ubegrænset</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Vis genererede rammer</value>

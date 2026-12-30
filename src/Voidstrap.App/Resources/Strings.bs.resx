@@ -2884,8 +2884,17 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generacija okvira V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Dodaje generirane okvire između stvarnih. Dodaje malo kašnjenje unosa. Pauzira dok Roblox već radi brzinom vašeg ekrana.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Dodaje generirane okvire između stvarnih. Dodaje malo kašnjenje unosa. Pauzira dok Roblox već radi brzinom vašeg ekrana. Uključeno + Neograničeno se zbog toga ne pauzira. Pravi više okvira nego što vaš ekran ima Hz i spaja ih u svaku sliku, pa kretanje izgleda glađe. Više koristi vašu grafičku karticu i dodaje malo više kašnjenja.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Uključeno</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Uključeno + Neograničeno</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Prikaži generirane okvire</value>

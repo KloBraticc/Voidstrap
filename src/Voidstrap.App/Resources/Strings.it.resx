@@ -3082,8 +3082,17 @@ Digita esattamente la frase mostrata qui sotto per accettare queste restrizioni 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generazione fotogrammi V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Aggiunge fotogrammi generati tra quelli reali. Aggiunge un piccolo ritardo di input. Si mette in pausa quando Roblox va già veloce quanto il tuo schermo.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Aggiunge fotogrammi generati tra quelli reali. Aggiunge un piccolo ritardo di input. Si mette in pausa quando Roblox va già veloce quanto il tuo schermo. Attivata + Illimitata non si mette in pausa per questo. Crea più fotogrammi degli Hz del tuo schermo e li fonde in ogni immagine, così il movimento appare più fluido. Usa di più la tua scheda grafica e aggiunge un po' più di ritardo.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Disattivata</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Attivata</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Attivata + Illimitata</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostra fotogrammi generati</value>

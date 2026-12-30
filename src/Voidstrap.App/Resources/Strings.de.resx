@@ -3042,8 +3042,17 @@ Gib den unten angezeigten Satz genau ein, um diese Einschränkungen zu akzeptier
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Bildgenerierung V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Fügt generierte Bilder zwischen echte ein. Erhöht die Eingabeverzögerung leicht. Pausiert, solange Roblox bereits so schnell läuft wie dein Bildschirm.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Fügt generierte Bilder zwischen echte ein. Erhöht die Eingabeverzögerung leicht. Pausiert, solange Roblox bereits so schnell läuft wie dein Bildschirm. An + Unbegrenzt macht dafür keine Pause. Es erzeugt mehr Bilder, als dein Bildschirm Hz hat, und verschmilzt sie bei jeder Bildschirmaktualisierung, sodass Bewegungen flüssiger aussehen. Es beansprucht deine Grafikkarte stärker und erhöht die Verzögerung noch etwas.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>An + Unbegrenzt</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Generierte Bilder anzeigen</value>

@@ -2884,8 +2884,17 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ফ্রেম তৈরি V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>বাস্তবের মধ্যে তৈরি ফ্রেম যোগ করে। একটু ইনপুট বিলম্ব যোগ করে। Roblox আগে থেকেই আপনার স্ক্রিনের সমান দ্রুত চললে এটি বিরতি নেয়।</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>বাস্তবের মধ্যে তৈরি ফ্রেম যোগ করে। একটু ইনপুট বিলম্ব যোগ করে। Roblox আগে থেকেই আপনার স্ক্রিনের সমান দ্রুত চললে এটি বিরতি নেয়। চালু + সীমাহীন এর জন্য থামে না। এটি আপনার স্ক্রিনের Hz-এর চেয়ে বেশি ফ্রেম তৈরি করে এবং প্রতিটি ছবিতে সেগুলো মিশিয়ে দেয়, তাই নড়াচড়া আরও মসৃণ দেখায়। এটি আপনার গ্রাফিক্স কার্ড বেশি ব্যবহার করে এবং একটু বেশি বিলম্ব যোগ করে।</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>বন্ধ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>চালু</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>চালু + সীমাহীন</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>উত্পন্ন ফ্রেম দেখান</value>

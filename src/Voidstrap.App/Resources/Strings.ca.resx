@@ -2884,8 +2884,17 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generació de fotogrames V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Afegeix fotogrames generats entre fotogrames reals. Afegeix un petit retard d'entrada. Es posa en pausa mentre Roblox ja va tan ràpid com la vostra pantalla.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Afegeix fotogrames generats entre fotogrames reals. Afegeix un petit retard d'entrada. Es posa en pausa mentre Roblox ja va tan ràpid com la vostra pantalla. Activat + Il·limitat no es posa en pausa per això. Crea més fotogrames que els Hz de la vostra pantalla i els fusiona en cada imatge, de manera que el moviment es veu més fluid. Utilitza més la vostra targeta gràfica i afegeix una mica més de retard.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Desactivat</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Activat</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Activat + Il·limitat</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostra els fotogrames generats</value>

@@ -2884,8 +2884,17 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>د چوکاټونو جوړول V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>د ریښتیني چوکاټونو ترمینځ رامینځته شوي چوکاټونه اضافه کوي. یو څه د ننوتلو ځنډ اضافه کوي. کله چې Roblox لا دمخه ستاسو د سکرین په څیر ګړندی چلیږي، دا ودریږي.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>د ریښتیني چوکاټونو ترمینځ رامینځته شوي چوکاټونه اضافه کوي. یو څه د ننوتلو ځنډ اضافه کوي. کله چې Roblox لا دمخه ستاسو د سکرین په څیر ګړندی چلیږي، دا ودریږي. چالان + لامحدود د دې لپاره نه دریږي. دا ستاسو د سکرین له Hz څخه ډېر چوکاټونه جوړوي او په هر انځور کې یې سره یوځای کوي، نو حرکت نور هم نرم ښکاري. دا ستاسو د ګرافیک کارت ډېر کاروي او لږ نور ځنډ اضافه کوي.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>چالان</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>چالان + لامحدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تولید شوي چوکاټونه وښایاست</value>

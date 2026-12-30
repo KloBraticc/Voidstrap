@@ -2884,8 +2884,17 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ဘောင်ထုတ်လုပ်ခြင်း V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>အစစ်အမှန်များကြားတွင် ထုတ်လုပ်ထားသောဘောင်များကို ပေါင်းထည့်သည်။ ထည့်သွင်းမှု နှောင့်နှေးမှု အနည်းငယ် ထည့်ပေးသည်။ Roblox သည် သင့်မျက်နှာပြင်ကဲ့သို့ မြန်ဆန်စွာ လည်ပတ်နေပြီဆိုလျှင် ခေတ္တရပ်ထားသည်။</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>အစစ်အမှန်များကြားတွင် ထုတ်လုပ်ထားသောဘောင်များကို ပေါင်းထည့်သည်။ ထည့်သွင်းမှု နှောင့်နှေးမှု အနည်းငယ် ထည့်ပေးသည်။ Roblox သည် သင့်မျက်နှာပြင်ကဲ့သို့ မြန်ဆန်စွာ လည်ပတ်နေပြီဆိုလျှင် ခေတ္တရပ်ထားသည်။ ဖွင့် + အကန့်အသတ်မဲ့ သည် ထိုအတွက် ခေတ္တမရပ်ပါ။ ၎င်းသည် သင့်မျက်နှာပြင်၏ Hz ထက် ပိုများသော ဘောင်များကို ဖန်တီးပြီး ပုံတိုင်းတွင် ပေါင်းစပ်ပေးသောကြောင့် လှုပ်ရှားမှုသည် ပိုမိုချောမွေ့စွာ မြင်ရသည်။ ၎င်းသည် သင့်ဂရပ်ဖစ်ကတ်ကို ပိုမိုအသုံးပြုပြီး နှောင့်နှေးမှု အနည်းငယ် ထပ်တိုးစေသည်။</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ပိတ်</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ဖွင့်</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ဖွင့် + အကန့်အသတ်မဲ့</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ထုတ်လုပ်ထားသောဘောင်များကိုပြသပါ။</value>

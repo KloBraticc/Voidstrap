@@ -3030,8 +3030,17 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Génération d'images V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Ajoute des images générées entre les vraies. Ajoute un léger délai de réponse. Se met en pause quand Roblox tourne déjà aussi vite que votre écran.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Ajoute des images générées entre les vraies. Ajoute un léger délai de réponse. Se met en pause quand Roblox tourne déjà aussi vite que votre écran. Activé + Illimité ne se met pas en pause pour cela. Ce mode crée plus d'images que votre écran n'a de Hz et les fusionne à chaque affichage, pour des mouvements plus fluides. Il utilise davantage votre carte graphique et ajoute un peu plus de délai.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Activé + Illimité</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Afficher les images générées</value>

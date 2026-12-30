@@ -3094,8 +3094,17 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ruutujen generointi V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Lisää generoituja ruutuja oikeiden väliin. Lisää hieman syöteviivettä. Pysähtyy, kun Roblox toimii jo yhtä nopeasti kuin näyttösi.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Lisää generoituja ruutuja oikeiden väliin. Lisää hieman syöteviivettä. Pysähtyy, kun Roblox toimii jo yhtä nopeasti kuin näyttösi. Päällä + Rajoittamaton ei pysähdy sen takia. Se luo enemmän ruutuja kuin näytössäsi on hertsejä ja yhdistää ne jokaiseen kuvaan, joten liike näyttää sulavammalta. Se käyttää enemmän näytönohjaintasi ja lisää hieman enemmän viivettä.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Päällä</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Päällä + Rajoittamaton</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Näytä generoidut ruudut</value>

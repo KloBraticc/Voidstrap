@@ -2884,8 +2884,17 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ફ્રેમ જનરેશન V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>વાસ્તવિક વચ્ચે જનરેટ કરેલી ફ્રેમ ઉમેરે છે. થોડો ઇનપુટ વિલંબ ઉમેરે છે. Roblox પહેલેથી તમારી સ્ક્રીન જેટલું ઝડપથી ચાલતું હોય ત્યારે તે થોભે છે.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>વાસ્તવિક વચ્ચે જનરેટ કરેલી ફ્રેમ ઉમેરે છે. થોડો ઇનપુટ વિલંબ ઉમેરે છે. Roblox પહેલેથી તમારી સ્ક્રીન જેટલું ઝડપથી ચાલતું હોય ત્યારે તે થોભે છે. ચાલુ + અમર્યાદિત તેના માટે થોભતું નથી. તે તમારી સ્ક્રીનના Hz કરતાં વધુ ફ્રેમ બનાવે છે અને તેને દરેક ચિત્રમાં ભેળવે છે, તેથી હલનચલન વધુ સરળ દેખાય છે. તે તમારા ગ્રાફિક્સ કાર્ડનો વધુ ઉપયોગ કરે છે અને થોડો વધુ વિલંબ ઉમેરે છે.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>બંધ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ચાલુ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ચાલુ + અમર્યાદિત</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>જનરેટ કરેલી ફ્રેમ્સ બતાવો</value>

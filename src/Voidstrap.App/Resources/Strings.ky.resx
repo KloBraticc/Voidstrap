@@ -2884,8 +2884,17 @@ Windows кийинки сертификатты жок кылууну ыраст
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Кадр түзүү V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Чыныгы кадрлардын ортосуна түзүлгөн кадрларды кошот. Бир аз киргизүү кечигүүсүн кошот. Roblox экраныңыздай тез иштеп жатканда тындырылат.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Чыныгы кадрлардын ортосуна түзүлгөн кадрларды кошот. Бир аз киргизүү кечигүүсүн кошот. Roblox экраныңыздай тез иштеп жатканда тындырылат. Күйүк + Чексиз бул үчүн тындырылбайт. Ал экраныңыздын Hz санынан көп кадр жаратат жана аларды ар бир сүрөткө бириктирет, ошондуктан кыймыл жылмакайыраак көрүнөт. Ал видеокартаңызды көбүрөөк колдонот жана дагы бир аз кечигүү кошот.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Өчүк</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Күйүк</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Күйүк + Чексиз</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Түзүлгөн кадрларды көрсөтүү</value>

@@ -3097,8 +3097,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>การสร้างเฟรม V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>เพิ่มเฟรมที่สร้างขึ้นระหว่างเฟรมจริง เพิ่มความหน่วงอินพุตเล็กน้อย หยุดชั่วคราวเมื่อ Roblox ทำงานเร็วเท่ากับหน้าจอของคุณอยู่แล้ว</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>เพิ่มเฟรมที่สร้างขึ้นระหว่างเฟรมจริง เพิ่มความหน่วงอินพุตเล็กน้อย หยุดชั่วคราวเมื่อ Roblox ทำงานเร็วเท่ากับหน้าจอของคุณอยู่แล้ว เปิด + ไม่จำกัด จะไม่หยุดด้วยเหตุนั้น โดยจะสร้างเฟรมมากกว่าจำนวน Hz ของหน้าจอคุณ แล้วรวมเฟรมเหล่านั้นไว้ในทุกภาพ การเคลื่อนไหวจึงดูลื่นไหลขึ้น โหมดนี้ใช้การ์ดจอของคุณมากขึ้นและเพิ่มความหน่วงอีกเล็กน้อย</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>เปิด + ไม่จำกัด</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>แสดงเฟรมที่สร้างขึ้น</value>

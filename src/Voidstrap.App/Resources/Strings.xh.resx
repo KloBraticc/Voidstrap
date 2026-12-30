@@ -2884,8 +2884,17 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ukuveliswa kwesakhelo V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Yongeza izakhelo ezenziweyo phakathi kwezo zokwenyani. Yongeza ulibaziseko oluncinane. Iyanqumama xa iRoblox sele ibaleka ngokukhawuleza njengesikrini sakho.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Yongeza izakhelo ezenziweyo phakathi kwezo zokwenyani. Yongeza ulibaziseko oluncinane. Iyanqumama xa iRoblox sele ibaleka ngokukhawuleza njengesikrini sakho. Ivuliwe + Akukho mda ayinqumami ngenxa yoko. Yenza izakhelo ezininzi kuneHz yesikrini sakho ize izidibanise kumfanekiso ngamnye, ngoko ke intshukumo ibonakala igudile ngakumbi. Isebenzisa ngakumbi ikhadi lakho legraphics kwaye yongeza ulibaziseko oluncinane ngakumbi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Icimile</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ivuliwe</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ivuliwe + Akukho mda</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Bonisa izakhelo ezenziweyo</value>
