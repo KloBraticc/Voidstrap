@@ -1984,29 +1984,8 @@ Skriv inn den eksakte setningen vist nedenfor for å godta disse restriksjonene 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Eldst</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Lengste besøk</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Navn, stigende</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Navn, synkende</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Alle servere</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Offentlig</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reservert</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ikke registrert</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopier lenken</value>
@@ -2016,12 +1995,6 @@ Skriv inn den eksakte setningen vist nedenfor for å godta disse restriksjonene 
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ingen besøk å vise.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ukjent</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Sjekket: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Kunne ikke starte Roblox.</value>
@@ -3222,6 +3195,24 @@ Skriv inn den eksakte setningen vist nedenfor for å godta disse restriksjonene 
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Full fart mens Roblox er fokusert, strupes mens du er tabbet ut.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Kjører Roblox på DirectX 12 gjennom Windows uten å endre Roblox. FPS avhenger av PC-en din og kan være lavere enn med DirectX 11, så prøv begge.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Denne PC-en kan ikke kjøre Roblox på DirectX 12. Grafikkortet, driveren eller denne Windows-versjonen støtter det ikke.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox krasjet på DirectX 12, så Voidstrap slo av DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC-en din krasjet eller mistet strømmen mens Roblox kjørte på DirectX 12, så Voidstrap slo av DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox startet uten DirectX 12 fordi VR eller en annen innstilling på denne PC-en trenger en annen grafikkmodus.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Avansert Generelt</value>
@@ -11424,5 +11415,131 @@ Aktivere RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>En annen kopi av Sober er installert og brukes ikke.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Dreier hvert bilde etter den siste musebevegelsen din rett før du ser det, så kameraet reagerer raskere. Gjenskaper NVIDIA Reflex 2 for alle grafikkort.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Vis kameraforsinkelse</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Viser hvor lang tid kameraet bruker på å følge musen din, uten og med Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Legg til på Start-menyen</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Spillsnarveiene dine</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Spill på skrivebordet og i Start-menyen, også de som er festet fra Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Snarvei for {0} lagt til på Start-menyen.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Brukere</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Søk etter Roblox brukere</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Skriv inn et brukernavn eller visningsnavn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Sjekker server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server kjører</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server full</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server stengt</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Besøk: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Spilletid</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Filer: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Skrifttyper</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeller</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Erstattet</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Behold bildets opprinnelige størrelse</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Erstatt også @2x- og @3x-versjonene</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Denne filen trenger en {0}-fil.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modden {0} endrer også denne filen og går foran din versjon.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap hopper over denne filen ved oppstart fordi Roblox ville ignorert eller avvist en endret kopi.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-filene ble ikke funnet. Start Roblox én gang gjennom Voidstrap, og oppdater.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Hurtig innlogging</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>På en enhet der du allerede er logget inn på Roblox, åpner du Quick Sign In i menyen og skriver inn denne koden, eller skanner bildet.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Venter på den andre enheten din</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Fant {0}. Bekreft innloggingen på den andre enheten din.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Innloggingen ble avbrutt på den andre enheten din.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Opptak</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Min rekkefølge</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ingen opptak ennå. Ta opp i Roblox eller med Voidstrap-klipperen, så vises videoene dine her.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Flytte de valgte videoene til papirkurven? Videoer: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Denne videoen er i bruk. Lukk programmet som bruker den, og prøv igjen.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Slette samlingen {0}? Videoene blir værende på PC-en din.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Innhold</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Denne filtypen har ingen forhåndsvisning.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Noen former kunne ikke lastes ned, så det vises bokser i stedet.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trekanter: {0:N0}</value>
   </data>
 </root>

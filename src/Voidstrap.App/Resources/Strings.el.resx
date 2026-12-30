@@ -1984,29 +1984,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Το πιο παλιό</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Οι μεγαλύτερες επισκέψεις</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Όνομα, αύξουσα</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Όνομα, φθίνουσα</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Όλοι οι διακομιστές</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Κοινό</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Ιδιωτικός</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Ρεζερβέ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Δεν έχει καταγραφεί</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Αντιγραφή συνδέσμου</value>
@@ -2016,12 +1995,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Δεν υπάρχουν επισκέψεις για εμφάνιση.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Αγνωστος</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ελεγμένο: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η εκκίνηση του Roblox.</value>
@@ -3222,6 +3195,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Πλήρης ταχύτητα ενώ το Roblox είναι εστιασμένο, με γκάζι ενώ είστε εκτός καρτέλας.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Εκτελεί το Roblox σε DirectX 12 μέσω των Windows, χωρίς να αλλάζει το Roblox. Τα FPS εξαρτώνται από τον υπολογιστή σας και μπορεί να είναι χαμηλότερα από ό,τι με το DirectX 11, οπότε δοκιμάστε και τα δύο.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής δεν μπορεί να εκτελέσει το Roblox σε DirectX 12. Η κάρτα γραφικών, το πρόγραμμα οδήγησής της ή αυτή η έκδοση των Windows δεν το υποστηρίζει.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Το Roblox κατέρρευσε σε DirectX 12, οπότε το Voidstrap απενεργοποίησε το DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ο υπολογιστής σας κατέρρευσε ή έμεινε χωρίς ρεύμα ενώ το Roblox εκτελούνταν σε DirectX 12, οπότε το Voidstrap απενεργοποίησε το DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Το Roblox ξεκίνησε χωρίς DirectX 12, επειδή το VR ή κάποια άλλη ρύθμιση σε αυτόν τον υπολογιστή χρειάζεται διαφορετική λειτουργία γραφικών.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Προχωρημένος Στρατηγός</value>
@@ -11423,5 +11414,131 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Υπάρχει εγκατεστημένο άλλο ένα αντίγραφο του Sober που δεν χρησιμοποιείται.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Στρέφει κάθε καρέ σύμφωνα με την τελευταία κίνηση του ποντικιού σας λίγο πριν το δείτε, ώστε η κάμερα να αντιδρά πιο γρήγορα. Αναδημιουργεί το NVIDIA Reflex 2 για κάθε κάρτα γραφικών.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Εμφάνιση καθυστέρησης κάμερας</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Δείχνει πόσο αργεί η κάμερα να ακολουθήσει το ποντίκι σας, χωρίς και με το Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Προσθήκη στο μενού Έναρξη</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Οι συντομεύσεις παιχνιδιών σου</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Παιχνίδια στην επιφάνεια εργασίας σου και στο μενού Έναρξη, μαζί με όσα καρφιτσώθηκαν από το Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Η συντόμευση για το {0} προστέθηκε στο μενού Έναρξη.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Χρήστες</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Αναζήτηση χρηστών Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Πληκτρολογήστε όνομα χρήστη ή εμφανιζόμενο όνομα</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Έλεγχος διακομιστή</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Ο διακομιστής λειτουργεί</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Ο διακομιστής είναι γεμάτος</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Ο διακομιστής έκλεισε</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Επισκέψεις: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Χρόνος παιχνιδιού</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Αρχεία: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Γραμματοσειρές</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Μοντέλα</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Αντικαταστάθηκαν</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Διατήρηση αρχικού μεγέθους εικόνας</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Αντικατάσταση και των εκδόσεων @2x και @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Αυτό το αρχείο χρειάζεται αρχείο {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Το mod {0} αλλάζει επίσης αυτό το αρχείο και υπερισχύει της δικής σου έκδοσης.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Το Voidstrap παραλείπει αυτό το αρχείο στην εκκίνηση, γιατί το Roblox θα αγνοούσε ή θα απέρριπτε ένα αλλαγμένο αντίγραφο.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Τα αρχεία του Roblox δεν βρέθηκαν. Ξεκίνα το Roblox μία φορά μέσω του Voidstrap και μετά κάνε ανανέωση.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Γρήγορη σύνδεση</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Σε μια συσκευή όπου είσαι ήδη συνδεδεμένος στο Roblox, άνοιξε το Quick Sign In στο μενού και γράψε αυτόν τον κωδικό ή σάρωσε την εικόνα.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Αναμονή για την άλλη συσκευή σου</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Βρέθηκε ο λογαριασμός {0}. Επιβεβαίωσε τη σύνδεση στην άλλη συσκευή σου.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Η σύνδεση ακυρώθηκε στην άλλη συσκευή σου.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Εγγραφές</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Η σειρά μου</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμα εγγραφές. Κάνε εγγραφή στο Roblox ή με το Voidstrap clipper και τα βίντεό σου θα εμφανιστούν εδώ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Μετακίνηση των επιλεγμένων βίντεο στον Κάδο Ανακύκλωσης; Βίντεο: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Αυτό το βίντεο χρησιμοποιείται. Κλείσε το πρόγραμμα που το χρησιμοποιεί και δοκίμασε ξανά.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Διαγραφή της συλλογής {0}; Τα βίντεό της μένουν στον υπολογιστή σου.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Περιεχόμενα</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Δεν υπάρχει προεπισκόπηση για αυτόν τον τύπο αρχείου.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η λήψη ορισμένων σχημάτων, γι' αυτό εμφανίζονται κουτιά στη θέση τους.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Τρίγωνα: {0:N0}</value>
   </data>
 </root>

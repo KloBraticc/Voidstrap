@@ -90,26 +90,26 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
 namespace Voidstrap.Integrations.RiShade
 {
-	public sealed class RiShadeWgc : IDisposable
+	internal sealed class RiShadeWgc : IDisposable
 	{
+		public const int UsualBuffers = 3;
+
 		public bool IsClosed => true;
 
 		public WaitHandle FrameReady { get; } = new ManualResetEvent(false);
 
-		public static RiShadeWgc? TryCreate(Vortice.Direct3D11.ID3D11Device device, IntPtr targetHwnd)
+		public static RiShadeWgc? TryCreate(Vortice.Direct3D11.ID3D11Device device, IntPtr targetHwnd, int buffers = UsualBuffers)
 		{
 			return null;
 		}
 
-		public bool TryCopyFrame(
-			Vortice.Direct3D11.ID3D11DeviceContext context,
-			Vortice.Direct3D11.ID3D11Texture2D? destination,
-			int width,
-			int height,
-			out double capturedMs
-		)
+		public CapturedFrame? TakeFrame()
 		{
-			capturedMs = 0;
+			return null;
+		}
+
+		public bool Fits(CapturedFrame frame, int width, int height, in Voidstrap.Integrations.AntiAliasing.AntiAliasingInterop.RECT margins)
+		{
 			return false;
 		}
 

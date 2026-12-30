@@ -13,6 +13,14 @@ public static partial class RbxmModelParser
 
     private const byte FloatType = 4;
 
+    private const byte DoubleType = 5;
+
+    private const byte BrickColorType = 11;
+
+    private const byte SharedStringType = 28;
+
+    private static readonly HashSet<string> BinaryProperties = new(StringComparer.Ordinal) { "AttributesSerialize", "MeshData", "MeshData2" };
+
     private const byte Vector3Type = 14;
 
     private const byte CFrameType = 16;
@@ -40,6 +48,7 @@ public static partial class RbxmModelParser
         Dictionary<int, int[]> classRefs = new();
         Dictionary<int, RbxmInstance> instances = new();
         Dictionary<int, int> parents = new();
+        List<byte[]> shared = [];
         int totalInstances = 0;
         int pos = 32;
         while (pos + 16 <= data.Length)
@@ -62,11 +71,14 @@ public static partial class RbxmModelParser
             {
                 switch (chunk)
                 {
+                    case "SSTR":
+                        ReadSharedStrings(body, shared);
+                        break;
                     case "INST":
                         ReadTreeClass(body, classRefs, instances, ref totalInstances);
                         break;
                     case "PROP":
-                        ReadTreeProperty(body, classRefs, instances);
+                        ReadTreeProperty(body, classRefs, instances, shared);
                         break;
                     case "PRNT":
                         ReadParents(body, parents);
@@ -111,7 +123,32 @@ public static partial class RbxmModelParser
             instances[referent] = new RbxmInstance { ClassName = className };
     }
 
-    private static void ReadTreeProperty(byte[] p, Dictionary<int, int[]> classRefs, Dictionary<int, RbxmInstance> instances)
+    private static void ReadSharedStrings(byte[] p, List<byte[]> shared)
+    {
+        const int hashSize = 16;
+        int pos = 4;
+        int count = (int)ReadU32(p, ref pos);
+        for (int i = 0; i < count && pos + hashSize + 4 <= p.Length; i++)
+        {
+            pos += hashSize;
+            shared.Add(ReadBytes(p, ref pos));
+        }
+    }
+
+    private static byte[] ReadBytes(byte[] p, ref int pos)
+    {
+        int length = (int)ReadU32(p, ref pos);
+        if (length < 0 || length > p.Length - pos)
+        {
+            pos = p.Length;
+            return [];
+        }
+        byte[] value = p.AsSpan(pos, length).ToArray();
+        pos += length;
+        return value;
+    }
+
+    private static void ReadTreeProperty(byte[] p, Dictionary<int, int[]> classRefs, Dictionary<int, RbxmInstance> instances, List<byte[]> shared)
     {
         int pos = 0;
         int classId = (int)ReadU32(p, ref pos);
@@ -124,6 +161,29 @@ public static partial class RbxmModelParser
             return;
         switch (type)
         {
+            case StringType when BinaryProperties.Contains(name):
+                for (int i = 0; i < count && pos + 4 <= p.Length; i++)
+                {
+                    byte[] value = ReadBytes(p, ref pos);
+                    if (value.Length > 0 && instances.TryGetValue(referents[i], out RbxmInstance? instance))
+                        instance.Bytes[name] = value;
+                }
+                break;
+            case SharedStringType when BinaryProperties.Contains(name):
+                if ((long)count * 4 > p.Length - pos)
+                    return;
+                uint[] sharedIndexes = ReadInterleavedU32(p, ref pos, count);
+                for (int i = 0; i < count; i++)
+                    if (sharedIndexes[i] < shared.Count && shared[(int)sharedIndexes[i]].Length > 0 && instances.TryGetValue(referents[i], out RbxmInstance? instance))
+                        instance.Bytes[name] = shared[(int)sharedIndexes[i]];
+                break;
+            case DoubleType:
+                if ((long)count * 8 > p.Length - pos)
+                    return;
+                for (int i = 0; i < count; i++)
+                    if (instances.TryGetValue(referents[i], out RbxmInstance? instance))
+                        instance.Numbers[name] = BitConverter.ToDouble(p, pos + i * 8);
+                break;
             case StringType:
                 for (int i = 0; i < count && pos < p.Length; i++)
                 {
@@ -168,6 +228,7 @@ public static partial class RbxmModelParser
                         instance.Numbers[name] = (int)((integers[i] >> 1) ^ (0 - (integers[i] & 1)));
                 break;
             case EnumType:
+            case BrickColorType:
                 if ((long)count * 4 > p.Length - pos)
                     return;
                 uint[] tokens = ReadInterleavedU32(p, ref pos, count);

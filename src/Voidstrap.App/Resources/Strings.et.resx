@@ -1984,29 +1984,8 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Vanim</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Pikimad külastused</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nimi, tõusev</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nimi, kahanevalt</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Kõik serverid</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Avalik</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privaatne</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reserveeritud</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ei salvestatud</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopeeri link</value>
@@ -2016,12 +1995,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Näidata pole külastusi.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Tundmatu</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrollitud: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxei saanud käivitada.</value>
@@ -3222,6 +3195,24 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Täiskiirusel, kui Roblox on fokusseeritud, gaasiga, kui olete välja lülitatud.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Käitab Robloxi Windowsi kaudu DirectX 12 peal, ilma Robloxi muutmata. FPS sõltub sinu arvutist ja võib olla madalam kui DirectX 11 puhul, seega proovi mõlemat.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>See arvuti ei saa Robloxi DirectX 12 peal käitada. Graafikakaart, selle draiver või see Windowsi versioon ei toeta seda.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox jooksis DirectX 12 peal kokku, seega lülitas Voidstrap DirectX 12 välja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Arvuti jooksis kokku või jäi vooluta, kui Roblox töötas DirectX 12 peal, seega lülitas Voidstrap DirectX 12 välja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox käivitus ilma DirectX 12-ta, sest VR või mõni muu selle arvuti seade vajab teistsugust graafikarežiimi.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Edasijõudnud kindral</value>
@@ -11423,5 +11414,131 @@ Kas lubada RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Paigaldatud on veel üks Soberi koopia, mida ei kasutata.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Pöörab iga kaadri teie viimase hiireliigutuse järgi vahetult enne, kui te seda näete, nii et kaamera reageerib kiiremini. Loob NVIDIA Reflex 2 uuesti iga graafikakaardi jaoks.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kuva kaamera viivitus</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Näitab, kui kaua kulub kaameral teie hiire järgimiseks, ilma Frame Warpita ja koos sellega.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Lisa menüüsse Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Sinu mängude otseteed</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Mängud sinu töölaual ja menüüs Start, sealhulgas Robloxist kinnitatud mängud.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Otsetee mängule {0} lisati menüüsse Start.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Kasutajad</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Otsi Roblox kasutajaid</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Sisesta kasutajanimi või kuvatav nimi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Serveri kontrollimine</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server töötab</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server on täis</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server on suletud</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Külastused: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Mängitud aeg</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Failid: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fondid</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mudelid</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Asendatud</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Säilita pildi algne suurus</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Asenda ka @2x ja @3x versioonid</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>See fail vajab {0} faili.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} muudab samuti seda faili ja on sinu versioonist ülem.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap jätab selle faili käivitamisel vahele, sest Roblox eiraks muudetud koopiat või lükkaks selle tagasi.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Robloxi faile ei leitud. Käivita Roblox üks kord Voidstrapi kaudu ja värskenda.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Kiire sisselogimine</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Ava seadmes, kus oled juba Robloxi sisse logitud, menüüst Quick Sign In ja sisesta see kood või skanni pilt.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Oodatakse sinu teist seadet</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Leiti {0}. Kinnita sisselogimine teises seadmes.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Sisselogimine tühistati teises seadmes.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Salvestised</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Minu järjestus</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Salvestisi veel pole. Salvesta Robloxis või Voidstrapi klipperiga ja sinu videod ilmuvad siia.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Kas teisaldada valitud videod prügikasti? Videod: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>See video on kasutusel. Sulge seda kasutav programm ja proovi uuesti.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Kas kustutada kogu {0}? Selle videod jäävad sinu arvutisse.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Sisu</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Sellel failitüübil pole eelvaadet.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Mõnda kujundit ei saanud alla laadida, seega kuvatakse nende asemel kastid.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Kolmnurgad: {0:N0}</value>
   </data>
 </root>

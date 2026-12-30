@@ -1984,29 +1984,8 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Najstariji</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Najduže posete</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Ime, rastuće</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Ime, silazno</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Svi serveri</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Javno</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privatno</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervirano</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nije snimljeno</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopiraj link</value>
@@ -2016,12 +1995,6 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nema posjeta za prikaz.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Nepoznato</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Provjereno: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Nije moguće pokrenuti Roblox.</value>
@@ -3222,6 +3195,24 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Puna brzina dok je Roblox fokusiran, prigušen dok ste na kartici.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Pokreće Roblox na DirectX 12 kroz Windows, bez mijenjanja Robloxa. FPS zavisi od vašeg računara i može biti niži nego sa DirectX 11, zato isprobajte oboje.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ovaj računar ne može pokretati Roblox na DirectX 12. Grafička kartica, njen drajver ili ova verzija Windowsa to ne podržava.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox se srušio na DirectX 12, pa je Voidstrap isključio DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Vaš računar se srušio ili je ostao bez napajanja dok je Roblox radio na DirectX 12, pa je Voidstrap isključio DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox je pokrenut bez DirectX 12, jer VR ili neka druga postavka na ovom računaru zahtijeva drugačiji grafički režim.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Napredno općenito</value>
@@ -11423,5 +11414,131 @@ Omogućiti RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Instalirana je još jedna kopija Sobera i ne koristi se.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Zakreće svaki okvir prema vašem posljednjem pokretu miša neposredno prije nego što ga vidite, pa kamera brže reaguje. Ponovo stvara NVIDIA Reflex 2 za svaku grafičku karticu.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Prikaži kašnjenje kamere</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Prikazuje koliko kamera kasni za vašim mišem, bez Frame Warpa i s njim.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Dodaj u Start meni</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Vaše prečice za igre</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Igre na vašoj radnoj površini i u Start meniju, uključujući one zakačene iz Robloxa.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Prečica za {0} je dodana u vaš Start meni.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Korisnici</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Pretraži Roblox korisnike</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Upišite korisničko ime ili prikazano ime</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Provjera servera</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server radi</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server je pun</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server je zatvoren</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Posjete: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Vrijeme igranja</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Datoteke: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fontovi</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeli</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Zamijenjeno</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Zadrži originalnu veličinu slike</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Zamijeni i verzije @2x i @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ova datoteka treba {0} datoteku.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} također mijenja ovu datoteku i ima prednost nad vašom verzijom.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap preskače ovu datoteku pri pokretanju jer bi Roblox zanemario ili odbio izmijenjenu kopiju.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox datoteke nisu pronađene. Pokrenite Roblox jednom kroz Voidstrap, pa osvježite.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Brza prijava</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Na uređaju na kojem ste već prijavljeni na Roblox otvorite Quick Sign In u meniju i unesite ovaj kod, ili skenirajte sliku.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Čeka se vaš drugi uređaj</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Pronađen je {0}. Potvrdite prijavu na drugom uređaju.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Prijava je otkazana na drugom uređaju.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Snimci</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Moj redoslijed</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Još nema snimaka. Snimajte u Robloxu ili Voidstrap kliperom i vaši videi će se pojaviti ovdje.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Premjestiti odabrane videe u korpu za smeće? Videi: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ovaj video se koristi. Zatvorite program koji ga koristi i pokušajte ponovo.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Obrisati kolekciju {0}? Njeni videi ostaju na vašem računaru.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ova vrsta datoteke nema pregled.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Neki oblici se nisu mogli preuzeti, pa se umjesto njih prikazuju kutije.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trouglovi: {0:N0}</value>
   </data>
 </root>

@@ -459,6 +459,9 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Main_ToClose => ResourceManager.GetString("Ui.Main.ToClose", resourceCulture);
         public static string Ui_Main_SearchRobloxGames => ResourceManager.GetString("Ui.Main.SearchRobloxGames", resourceCulture);
+        public static string Ui_Main_PaletteUsers => ResourceManager.GetString("Ui.Main.PaletteUsers", resourceCulture);
+        public static string Ui_Main_SearchRobloxUsers => ResourceManager.GetString("Ui.Main.SearchRobloxUsers", resourceCulture);
+        public static string Ui_Main_PaletteUsersHint => ResourceManager.GetString("Ui.Main.PaletteUsersHint", resourceCulture);
         public static string Ui_Main_PaletteGamesHint => ResourceManager.GetString("Ui.Main.PaletteGamesHint", resourceCulture);
         public static string Ui_Main_PaletteGamesFailed => ResourceManager.GetString("Ui.Main.PaletteGamesFailed", resourceCulture);
         public static string Ui_Main_PalettePlace => ResourceManager.GetString("Ui.Main.PalettePlace", resourceCulture);
@@ -608,6 +611,26 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_BrowseCommunityModsOnGamebanana => ResourceManager.GetString("Ui.Mods.BrowseCommunityModsOnGamebanana", resourceCulture);
 
+        public static string Ui_ModExplorer_FileCount => ResourceManager.GetString("Ui.ModExplorer.FileCount", resourceCulture);
+        public static string Ui_ModExplorer_Fonts => ResourceManager.GetString("Ui.ModExplorer.Fonts", resourceCulture);
+        public static string Ui_ModExplorer_Models => ResourceManager.GetString("Ui.ModExplorer.Models", resourceCulture);
+        public static string Ui_ModExplorer_Replaced => ResourceManager.GetString("Ui.ModExplorer.Replaced", resourceCulture);
+        public static string Ui_ModExplorer_KeepSize => ResourceManager.GetString("Ui.ModExplorer.KeepSize", resourceCulture);
+        public static string Ui_ModExplorer_AllScales => ResourceManager.GetString("Ui.ModExplorer.AllScales", resourceCulture);
+        public static string Ui_ModExplorer_WrongType => ResourceManager.GetString("Ui.ModExplorer.WrongType", resourceCulture);
+        public static string Ui_ModExplorer_Covered => ResourceManager.GetString("Ui.ModExplorer.Covered", resourceCulture);
+        public static string Ui_ModExplorer_Skipped => ResourceManager.GetString("Ui.ModExplorer.Skipped", resourceCulture);
+        public static string Ui_ModExplorer_NoRoblox => ResourceManager.GetString("Ui.ModExplorer.NoRoblox", resourceCulture);
+        public static string Ui_Preview_Contents => ResourceManager.GetString("Ui.Preview.Contents", resourceCulture);
+        public static string Ui_Preview_NotSupported => ResourceManager.GetString("Ui.Preview.NotSupported", resourceCulture);
+        public static string Ui_Preview_MissingShapes => ResourceManager.GetString("Ui.Preview.MissingShapes", resourceCulture);
+        public static string Ui_Preview_Triangles => ResourceManager.GetString("Ui.Preview.Triangles", resourceCulture);
+        public static string Ui_Recordings_Title => ResourceManager.GetString("Ui.Recordings.Title", resourceCulture);
+        public static string Ui_Recordings_Custom => ResourceManager.GetString("Ui.Recordings.Custom", resourceCulture);
+        public static string Ui_Recordings_Empty => ResourceManager.GetString("Ui.Recordings.Empty", resourceCulture);
+        public static string Ui_Recordings_DeleteConfirm => ResourceManager.GetString("Ui.Recordings.DeleteConfirm", resourceCulture);
+        public static string Ui_Recordings_InUse => ResourceManager.GetString("Ui.Recordings.InUse", resourceCulture);
+        public static string Ui_Recordings_DeleteCollection => ResourceManager.GetString("Ui.Recordings.DeleteCollection", resourceCulture);
         public static string Ui_Mods_ModExplorer => ResourceManager.GetString("Ui.Mods.ModExplorer", resourceCulture);
 
         public static string Ui_Mods_ViewAndManageFilesInYour => ResourceManager.GetString("Ui.Mods.ViewAndManageFilesInYour", resourceCulture);
@@ -1019,6 +1042,14 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_DisplaysHowManyFramesAreBeing => ResourceManager.GetString("Ui.Mods.DisplaysHowManyFramesAreBeing", resourceCulture);
 
+        public static string Ui_Mods_FrameWarp => ResourceManager.GetString("Ui.Mods.FrameWarp", resourceCulture);
+
+        public static string Ui_Mods_FrameWarpDescription => ResourceManager.GetString("Ui.Mods.FrameWarpDescription", resourceCulture);
+
+        public static string Ui_Mods_ShowCameraLatency => ResourceManager.GetString("Ui.Mods.ShowCameraLatency", resourceCulture);
+
+        public static string Ui_Mods_ShowCameraLatencyDescription => ResourceManager.GetString("Ui.Mods.ShowCameraLatencyDescription", resourceCulture);
+
         public static string Ui_Mods_ColorBlindness => ResourceManager.GetString("Ui.Mods.ColorBlindness", resourceCulture);
 
         public static string Ui_Mods_RecolorsTheScreenSoColorsAre => ResourceManager.GetString("Ui.Mods.RecolorsTheScreenSoColorsAre", resourceCulture);
@@ -1222,6 +1253,19 @@ namespace Voidstrap.Resources {
         public static string Ui_Bootstrapper_TASXOptimization => ResourceManager.GetString("Ui.Bootstrapper.TASXOptimization", resourceCulture);
 
         public static string Ui_Bootstrapper_FullSpeedWhileRobloxIsFocused => ResourceManager.GetString("Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12 => ResourceManager.GetString("Ui.Bootstrapper.DirectX12", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Description => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Description", resourceCulture);
+
+
+        public static string Ui_Bootstrapper_DirectX12_Unsupported => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Unsupported", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Crashed => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Crashed", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Restarted => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Restarted", resourceCulture);
+
+        public static string Ui_Bootstrapper_DirectX12_Unavailable => ResourceManager.GetString("Ui.Bootstrapper.DirectX12.Unavailable", resourceCulture);
 
         public static string Ui_Bootstrapper_AdvancedGeneral => ResourceManager.GetString("Ui.Bootstrapper.AdvancedGeneral", resourceCulture);
 
@@ -3390,6 +3434,9 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Shortcuts_DesktopWriteFailed => ResourceManager.GetString("Ui.Shortcuts.DesktopWriteFailed", resourceCulture);
 
+        public static string Ui_Shortcuts_AddToStartMenu => ResourceManager.GetString("Ui.Shortcuts.AddToStartMenu", resourceCulture);
+        public static string Ui_Shortcuts_PinnedGames_Title => ResourceManager.GetString("Ui.Shortcuts.PinnedGames.Title", resourceCulture);
+        public static string Ui_Shortcuts_PinnedGames_Description => ResourceManager.GetString("Ui.Shortcuts.PinnedGames.Description", resourceCulture);
         public static string Ui_Shortcuts_ShortcutCreated => ResourceManager.GetString("Ui.Shortcuts.ShortcutCreated", resourceCulture);
 
         public static string Ui_Shortcuts_InvalidPrivateServer => ResourceManager.GetString("Ui.Shortcuts.InvalidPrivateServer", resourceCulture);
@@ -7748,6 +7795,11 @@ namespace Voidstrap.Resources {
         public static string Accounts_LastUsed => ResourceManager.GetString("Accounts.LastUsed", resourceCulture);
         public static string Accounts_Added => ResourceManager.GetString("Accounts.Added", resourceCulture);
         public static string Accounts_CopyId => ResourceManager.GetString("Accounts.CopyId", resourceCulture);
+        public static string Accounts_QuickSignIn => ResourceManager.GetString("Accounts.QuickSignIn", resourceCulture);
+        public static string Accounts_QuickSignIn_Steps => ResourceManager.GetString("Accounts.QuickSignIn.Steps", resourceCulture);
+        public static string Accounts_QuickSignIn_Waiting => ResourceManager.GetString("Accounts.QuickSignIn.Waiting", resourceCulture);
+        public static string Accounts_QuickSignIn_Found => ResourceManager.GetString("Accounts.QuickSignIn.Found", resourceCulture);
+        public static string Accounts_QuickSignIn_Cancelled => ResourceManager.GetString("Accounts.QuickSignIn.Cancelled", resourceCulture);
         public static string Accounts_OpenProfile => ResourceManager.GetString("Accounts.OpenProfile", resourceCulture);
         public static string Accounts_CopyUsername => ResourceManager.GetString("Accounts.CopyUsername", resourceCulture);
         public static string Accounts_SignInAgain => ResourceManager.GetString("Accounts.SignInAgain", resourceCulture);
@@ -8170,6 +8222,18 @@ namespace Voidstrap.Resources {
         public static string Ui_VoidstrapMods_ModInformation => ResourceManager.GetString("Ui.VoidstrapMods.ModInformation", resourceCulture);
         public static string Ui_VoidstrapMods_Trust => ResourceManager.GetString("Ui.VoidstrapMods.Trust", resourceCulture);
         public static string Ui_VoidstrapMods_ByAuthor => ResourceManager.GetString("Ui.VoidstrapMods.ByAuthor", resourceCulture);
+        public static string ContextMenu_GameHistory_Latest => ResourceManager.GetString("ContextMenu.GameHistory.Latest", resourceCulture);
+        public static string ContextMenu_GameHistory_Oldest => ResourceManager.GetString("ContextMenu.GameHistory.Oldest", resourceCulture);
+        public static string ContextMenu_GameHistory_AllServers => ResourceManager.GetString("ContextMenu.GameHistory.AllServers", resourceCulture);
+        public static string ContextMenu_GameHistory_Empty => ResourceManager.GetString("ContextMenu.GameHistory.Empty", resourceCulture);
+        public static string ContextMenu_GameHistory_CopyLink => ResourceManager.GetString("ContextMenu.GameHistory.CopyLink", resourceCulture);
+        public static string ContextMenu_GameHistory_LaunchFailed => ResourceManager.GetString("ContextMenu.GameHistory.LaunchFailed", resourceCulture);
+        public static string ContextMenu_GameHistory_Checking => ResourceManager.GetString("ContextMenu.GameHistory.Checking", resourceCulture);
+        public static string ContextMenu_GameHistory_Running => ResourceManager.GetString("ContextMenu.GameHistory.Running", resourceCulture);
+        public static string ContextMenu_GameHistory_Full => ResourceManager.GetString("ContextMenu.GameHistory.Full", resourceCulture);
+        public static string ContextMenu_GameHistory_Ended => ResourceManager.GetString("ContextMenu.GameHistory.Ended", resourceCulture);
+        public static string ContextMenu_GameHistory_Visits => ResourceManager.GetString("ContextMenu.GameHistory.Visits", resourceCulture);
+        public static string ContextMenu_GameHistory_TimePlayed => ResourceManager.GetString("ContextMenu.GameHistory.TimePlayed", resourceCulture);
         public static string ContextMenu_GameHistory_LoadFailed => ResourceManager.GetString("ContextMenu.GameHistory.LoadFailed", resourceCulture);
 
         public static string Ui_VoidstrapMods_LibraryInstall {
@@ -8699,6 +8763,7 @@ namespace Voidstrap.Resources {
         }
         public static string Library_CreateShortcut => ResourceManager.GetString("Library.CreateShortcut", resourceCulture);
         public static string Library_ShortcutCreated => ResourceManager.GetString("Library.ShortcutCreated", resourceCulture);
+        public static string Library_StartMenuShortcutCreated => ResourceManager.GetString("Library.StartMenuShortcutCreated", resourceCulture);
         public static string Library_ShortcutFailed => ResourceManager.GetString("Library.ShortcutFailed", resourceCulture);
         public static string Library_Vote_Like => ResourceManager.GetString("Library.Vote.Like", resourceCulture);
         public static string Library_Vote_Dislike => ResourceManager.GetString("Library.Vote.Dislike", resourceCulture);

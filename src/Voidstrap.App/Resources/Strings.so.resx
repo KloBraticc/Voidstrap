@@ -1984,29 +1984,8 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ugu da'da weyn</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Booqashooyinka ugu dheer</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Magaca, kor u kaca</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Magaca, soo degaya</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Dhammaan adeegayaasha</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Dadweynaha</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Gaar ah</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>La xafiday</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Lama duubin</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Koobiga isku xirka</value>
@@ -2016,12 +1995,6 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ma jiraan booqashooyin lagu muujiyo</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Lama garanayo</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>La hubiyay: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Lama bilaabi karo Roblox.</value>
@@ -3222,6 +3195,24 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Xawaaraha buuxa inta Roblox diiradda la saarayo, la ceejiyey inta laga saaray.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Waxay Roblox ku socodsiisaa DirectX 12 iyada oo loo marayo Windows, iyada oo aan Roblox la beddelin. FPS waxay ku xiran tahay kombiyuutarkaaga waxaana laga yaabaa inay ka hooseyso DirectX 11, markaa tijaabi labadaba.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Kombiyuutarkani Roblox kuma socodsiin karo DirectX 12. Kaarka garaafyada, darawalkiisa ama noocan Windows ma taageero.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox wuu ku burburay DirectX 12, sidaas darteed Voidstrap wuxuu damiyay DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kombiyuutarkaagu wuu burburay ama koronto ayaa ka go'day intii Roblox uu ku socday DirectX 12, sidaas darteed Voidstrap wuxuu damiyay DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox wuxuu ku bilowday DirectX 12 la'aan, sababtoo ah VR ama dejin kale oo kombiyuutarkan ah ayaa u baahan hab garaaf oo ka duwan.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Sareeye Guud</value>
@@ -11420,5 +11411,131 @@ Ma la shidaa RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Nuqul kale oo Sober ah ayaa rakiban, lamana isticmaalo.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Wuxuu u wareejiyaa xayndaab kasta sida dhaqdhaqaaqii ugu dambeeyay ee jiirkaaga wax yar ka hor intaadan arkin, markaa kamaradu si dhakhso ah ayay u jawaabtaa. Wuxuu dib u dhisaa NVIDIA Reflex 2 kaar kasta oo garaafyada ah.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Tus daahitaanka kamarada</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Wuxuu muujiyaa inta ay kamaradu ku qaadato inay raacdo jiirkaaga, Frame Warp la'aantiis iyo isaga oo la socda.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ku dar liiska Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Gaagaabka ciyaarahaaga</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Ciyaaraha ku jira desktopkaaga iyo liiska Start, oo ay ku jiraan kuwa laga dhejiyay Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Gaagaabka {0} waa lagu daray liiska Start.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Isticmaalayaasha</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Raadi isticmaalayaasha Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Qor magaca isticmaalaha ama magaca muuqda</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Waa la hubinayaa serverka</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serverku wuu shaqaynayaa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serverku waa buuxaa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serverku waa xiran yahay</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Booqashooyin: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Waqtiga ciyaarta</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Faylal: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Farta</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Moodallo</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>La beddelay</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Hay cabbirka asalka ah ee sawirka</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Sidoo kale beddel noocyada @2x iyo @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Faylkani wuxuu u baahan yahay fayl {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod-ka {0} sidoo kale wuu beddelaa faylkan wuuna ka sarreeyaa nuqulkaaga.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap wuu ka boodaa faylkan marka la bilaabayo sababtoo ah Roblox wuu iska indho tiri lahaa ama diidi lahaa nuqul la beddelay.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Faylasha Roblox lama helin. Mar ku bilow Roblox Voidstrap, dabadeed cusboonaysii.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Gelitaan degdeg ah</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Qalab aad hore ugu gashay Roblox, ka fur Quick Sign In liiska oo geli koodkan, ama iskaan garee sawirka.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Waxaa la sugayaa qalabkaaga kale</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Waa la helay {0}. Ku xaqiiji gelitaanka qalabkaaga kale.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Gelitaanka waxaa laga joojiyay qalabkaaga kale.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Duubitaannada</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Habaynteyda</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Weli ma jiraan duubitaanno. Ku duub Roblox ama clipper-ka Voidstrap, muuqaalladaaduna halkan ayay ka soo muuqan doonaan.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Ma loo raraa muuqaallada la doortay Recycle Bin? Muuqaallo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Muuqaalkan waa la isticmaalayaa. Xir barnaamijka isticmaalaya oo isku day mar kale.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ma tirtirtaa ururinta {0}? Muuqaalladeedu waxay ku harayaan kombiyuutarkaaga.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Waxa ku jira</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Noocan faylka ma laha horudhac.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Qaabab qaarkood lama soo dejin karin, markaa sanduuqyo ayaa lagu beddelay.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Saddex xagal: {0:N0}</value>
   </data>
 </root>

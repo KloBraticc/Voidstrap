@@ -1926,29 +1926,8 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Pinakaluma</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Pinakamahabang pagbisita</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Pangalan, pataas</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Pangalan, pababa</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Lahat ng server</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Pampubliko</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Pribado</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Nakareserba</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Hindi naitala</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopyahin ang link</value>
@@ -1958,12 +1937,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Walang pagbisitang maipapakita.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Hindi alam</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Sinuri: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Hindi mailunsad ang Roblox.</value>
@@ -3269,6 +3242,24 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Buong bilis habang naka focus ang Roblox, nililimitahan kapag lumipat ka sa ibang window.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Pinapatakbo ang Roblox sa DirectX 12 sa pamamagitan ng Windows, nang hindi binabago ang Roblox. Nakadepende ang FPS sa PC mo at puwedeng mas mababa kaysa sa DirectX 11, kaya subukan ang pareho.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Hindi kayang patakbuhin ng PC na ito ang Roblox sa DirectX 12. Hindi ito suportado ng graphics card, ng driver nito, o ng bersyong ito ng Windows.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Nag-crash ang Roblox sa DirectX 12, kaya in-off ng Voidstrap ang DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Nag-crash o nawalan ng kuryente ang PC mo habang tumatakbo ang Roblox sa DirectX 12, kaya in-off ng Voidstrap ang DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Nagsimula ang Roblox nang walang DirectX 12, dahil kailangan ng VR o ng ibang setting sa PC na ito ang ibang graphics mode.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Advanced na pangkalahatan</value>
@@ -11728,5 +11719,131 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>May isa pang kopya ng Sober na naka-install at hindi ginagamit.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Iniikot ang bawat frame ayon sa pinakahuling galaw ng mouse mo bago mo ito makita, kaya mas mabilis tumugon ang camera. Muling binuong NVIDIA Reflex 2 para sa lahat ng graphics card.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Ipakita ang delay ng camera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ipinapakita kung gaano katagal bago sumunod ang camera sa mouse mo, nang wala at may Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Idagdag sa Start menu</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Mga shortcut ng laro mo</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Mga laro sa desktop at Start menu mo, kasama ang mga naka-pin mula sa Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Naidagdag sa Start menu mo ang shortcut para sa {0}.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Mga user</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Maghanap ng mga user sa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>I-type ang username o display name</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Sinusuri ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Tumatakbo ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Puno ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Sarado ang server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Mga bisita: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Oras ng laro</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Mga file: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Mga font</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mga modelo</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Pinalitan</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Panatilihin ang orihinal na laki ng larawan</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Palitan din ang mga bersyong @2x at @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Kailangan ng file na ito ng {0} file.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Binabago rin ng mod na {0} ang file na ito at nangingibabaw sa bersyon mo.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Nilalaktawan ng Voidstrap ang file na ito sa pagbukas dahil babalewalain o tatanggihan ng Roblox ang binagong kopya.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Hindi nahanap ang mga file ng Roblox. Buksan ang Roblox nang isang beses sa Voidstrap, tapos mag-refresh.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Mabilis na pag-sign in</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Sa device kung saan naka-sign in ka na sa Roblox, buksan ang Quick Sign In sa menu at ilagay ang code na ito, o i-scan ang larawan.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Hinihintay ang isa mo pang device</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Nahanap ang {0}. Kumpirmahin ang pag-sign in sa isa mo pang device.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Kinansela ang pag-sign in sa isa mo pang device.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Mga recording</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ayos ko</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Wala pang recording. Mag-record sa Roblox o gamit ang Voidstrap clipper at lalabas dito ang mga video mo.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Ilipat ang mga napiling video sa Recycle Bin? Mga video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ginagamit ang video na ito. Isara ang program na gumagamit nito at subukan ulit.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Burahin ang koleksyong {0}? Mananatili sa PC mo ang mga video nito.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Nilalaman</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Walang preview ang ganitong uri ng file.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>May ilang hugis na hindi na-download, kaya mga kahon ang ipinapakita sa halip.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Mga tatsulok: {0:N0}</value>
   </data>
 </root>

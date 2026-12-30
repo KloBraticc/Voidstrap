@@ -1984,29 +1984,8 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>L-eqdem</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>L-itwal żjarat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Isem, axxendenti</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Isem, dixxendenti</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Is-servers kollha</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Pubbliku</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Riżervat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Mhux irreġistrat</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Ikkopja l-link</value>
@@ -2016,12 +1995,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ebda żjarat x'juri.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Mhux magħruf</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Iċċekkjat: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ma setgħetx tniedi Roblox.</value>
@@ -3222,6 +3195,24 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Veloċità sħiħa waqt li Roblox huwa ffukat, throttled waqt li tkun tabbed out.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Iħaddem Roblox fuq DirectX 12 permezz ta' Windows, mingħajr ma jbiddel lil Roblox. L-FPS jiddependi fuq il-PC tiegħek u jista' jkun inqas milli b'DirectX 11, għalhekk ipprova t-tnejn.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Dan il-PC ma jistax iħaddem Roblox fuq DirectX 12. Il-karta grafika, id-driver tagħha jew din il-verżjoni ta' Windows ma tappoġġjahx.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox waqaf ħesrem fuq DirectX 12, għalhekk Voidstrap tefa DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Il-PC tiegħek waqaf ħesrem jew tilef l-enerġija waqt li Roblox kien qed jaħdem fuq DirectX 12, għalhekk Voidstrap tefa DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox beda mingħajr DirectX 12, għax il-VR jew setting ieħor fuq dan il-PC jeħtieġ modalità grafika differenti.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ġenerali Avvanzat</value>
@@ -11424,5 +11415,131 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Hemm kopja oħra ta' Sober installata u mhix qed tintuża.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Idawwar kull frejm skont l-aħħar moviment tal-ġurdien tiegħek eżatt qabel tarah, u għalhekk il-kamera tirrispondi aktar malajr. Jerġa' joħloq NVIDIA Reflex 2 għal kull karta grafika.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Uri d-dewmien tal-kamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Juri kemm iddum il-kamera biex issegwi l-ġurdien tiegħek, mingħajr u b'Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Żid mal-menu tal-Bidu</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Ix-shortcuts tal-logħob tiegħek</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Logħob fuq id-desktop u fil-menu tal-Bidu, inkluż dak imwaħħal minn Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Shortcut għal {0} żdied mal-menu tal-Bidu tiegħek.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Utenti</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Fittex utenti Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ikteb isem tal-utent jew isem li jintwera</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Qed jiġi ċċekkjat is-server</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Is-server qed jaħdem</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Is-server mimli</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Is-server magħluq</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Żjarat: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Ħin milgħub</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fajls: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mudelli</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Mibdula</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Żomm id-daqs oriġinali tal-immaġni</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Ibdel ukoll il-verżjonijiet @2x u @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Dan il-fajl jeħtieġ fajl {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Il-mod {0} jibdel ukoll dan il-fajl u jirbaħ fuq il-verżjoni tiegħek.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap jaqbeż dan il-fajl fil-bidu għax Roblox jinjora jew jirrifjuta kopja mibdula.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Il-fajls ta' Roblox ma nstabux. Ibda Roblox darba permezz ta' Voidstrap, imbagħad aġġorna.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Dħul malajr</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Fuq apparat fejn diġà dħalt f'Roblox, iftaħ Quick Sign In fil-menu u daħħal dan il-kodiċi, jew skennja l-istampa.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Qed nistennew l-apparat l-ieħor tiegħek</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Instab {0}. Ikkonferma d-dħul fuq l-apparat l-ieħor tiegħek.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Id-dħul tħassar fuq l-apparat l-ieħor tiegħek.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Reġistrazzjonijiet</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>L-ordni tiegħi</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Għad m'hemmx reġistrazzjonijiet. Irrekordja f'Roblox jew bil-clipper ta' Voidstrap u l-vidjos tiegħek jidhru hawn.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Tmexxi l-vidjos magħżula lejn ir-Recycle Bin? Vidjos: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Dan il-vidjo qed jintuża. Agħlaq il-programm li qed jużah u erġa' pprova.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Tħassar il-kollezzjoni {0}? Il-vidjos tagħha jibqgħu fuq il-PC tiegħek.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Kontenut</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Dan it-tip ta' fajl m'għandux previżjoni.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Xi forom ma setgħux jitniżżlu, għalhekk minflok jintwerew kaxxi.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trijangoli: {0:N0}</value>
   </data>
 </root>

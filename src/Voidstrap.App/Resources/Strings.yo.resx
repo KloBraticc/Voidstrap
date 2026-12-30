@@ -1984,29 +1984,8 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Atijọ julọ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Awọn abẹwo to gun julọ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Orukọ, goke</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Orukọ, sọkalẹ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Gbogbo olupin</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Gbangba</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Ikọkọ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Ni ipamọ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ko ṣe igbasilẹ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Daakọ ọna asopọ</value>
@@ -2016,12 +1995,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ko si awọn abẹwo lati ṣafihan.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Aimọ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ṣayẹwo: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ko le ṣe ifilọlẹ Roblox.</value>
@@ -3222,6 +3195,24 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Iyara ni kikun nigba ti Roblox wa ni idojukọ, throttled nigba ti o ba ti wa ni tabbed jade.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Ó ń ṣiṣẹ́ Roblox lórí DirectX 12 nípasẹ̀ Windows, láì yí Roblox padà. FPS dá lórí kọ̀ǹpútà rẹ, ó sì lè kéré ju ti DirectX 11 lọ, nítorí náà dán méjèèjì wò.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Kọ̀ǹpútà yìí kò lè ṣiṣẹ́ Roblox lórí DirectX 12. Káàdì àwòrán náà, awakọ̀ rẹ̀ tàbí ẹ̀yà Windows yìí kò ṣe àtìlẹ́yìn rẹ̀.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox bàjẹ́ lórí DirectX 12, nítorí náà Voidstrap ti pa DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kọ̀ǹpútà rẹ bàjẹ́ tàbí iná rẹ̀ lọ nígbà tí Roblox ń ṣiṣẹ́ lórí DirectX 12, nítorí náà Voidstrap ti pa DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox bẹ̀rẹ̀ láìsí DirectX 12, nítorí pé VR tàbí ètò mìíràn lórí kọ̀ǹpútà yìí nílò ipò àwòrán tó yàtọ̀.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>To ti ni ilọsiwaju Gbogbogbo</value>
@@ -11419,5 +11410,131 @@ Apeere:
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Ẹ̀dà Sober mìíràn wà lórí ẹ̀rọ, a kò sì lò ó.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Yi fireemu kọọkan pada gẹgẹ bi agbeka asin rẹ to kẹhin ki o to ri i, nitorina kamẹra n dahun yiyara. Tun NVIDIA Reflex 2 kọ fun gbogbo kaadi eya aworan.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Ṣe afihan idaduro kamẹra</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ṣe afihan bi o ṣe pẹ to ki kamẹra to tẹle asin rẹ, laisi Frame Warp ati pẹlu rẹ.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Fi kún àkójọ Ìbẹ̀rẹ̀</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Àwọn ọ̀nà àbújá eré rẹ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Àwọn eré tó wà lórí tábìlì rẹ àti nínú àkójọ Ìbẹ̀rẹ̀, pẹ̀lú àwọn tí a so mọ́ láti Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>A ti fi ọ̀nà àbújá fún {0} kún àkójọ Ìbẹ̀rẹ̀ rẹ.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Àwọn olùmúlò</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Wá àwọn olùmúlò Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Tẹ orúkọ olùmúlò tàbí orúkọ ìfihàn</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Ń ṣàyẹ̀wò olupin</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Olupin ń ṣiṣẹ́</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Olupin ti kún</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Olupin ti pa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Àbẹ̀wò: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Àkókò eré</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Àwọn fáìlì: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Àwọn fọ́ǹtì</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Àwọn àwòṣe</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Tí a rọ́pò</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Pa ìwọ̀n àwòrán àtilẹ̀wá mọ́</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Rọ́pò àwọn ẹ̀yà @2x àti @3x pẹ̀lú</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Fáìlì yìí nílò fáìlì {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} náà ń yí fáìlì yìí padà, ó sì borí ẹ̀yà rẹ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ń fo fáìlì yìí nígbà ìbẹ̀rẹ̀ nítorí Roblox yóò kọ ẹ̀dà tí a yí padà tàbí pa á tì.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>A kò rí àwọn fáìlì Roblox. Bẹ̀rẹ̀ Roblox lẹ́ẹ̀kan nípasẹ̀ Voidstrap, lẹ́yìn náà tún un ṣe.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Ìwọlé kíákíá</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Lórí ẹ̀rọ tí o ti wọlé sí Roblox, ṣí Quick Sign In nínú àkójọ kí o sì tẹ kóòdù yìí, tàbí ṣe àyẹ̀wò àwòrán náà.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Ń dúró de ẹ̀rọ rẹ mìíràn</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>A rí {0}. Fìdí ìwọlé múlẹ̀ lórí ẹ̀rọ rẹ mìíràn.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>A fagi lé ìwọlé lórí ẹ̀rọ rẹ mìíràn.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Àwọn ìgbàsílẹ̀</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ètò mi</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Kò tíì sí ìgbàsílẹ̀. Gba sílẹ̀ nínú Roblox tàbí pẹ̀lú clipper Voidstrap, àwọn fídíò rẹ yóò hàn níbí.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Gbé àwọn fídíò tí a yàn lọ sí Recycle Bin? Àwọn fídíò: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>A ń lo fídíò yìí lọ́wọ́. Pa ètò tó ń lò ó kí o sì gbìyànjú lẹ́ẹ̀kansí.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Pa àkójọpọ̀ {0} rẹ́? Àwọn fídíò rẹ̀ yóò wà lórí kọ̀ǹpútà rẹ.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Àkóónú</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Irú fáìlì yìí kò ní àwòtẹ́lẹ̀.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>A kò lè gba àwọn ìrísí kan sílẹ̀, nítorí náà a fi àpótí hàn dípò wọn.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Onígun mẹ́ta: {0:N0}</value>
   </data>
 </root>

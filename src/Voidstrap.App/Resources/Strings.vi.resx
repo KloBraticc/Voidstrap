@@ -2080,29 +2080,8 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Cũ nhất</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Lượt chơi lâu nhất</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Tên, tăng dần</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Tên, giảm dần</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Tất cả máy chủ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Công khai</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Riêng tư</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Dành riêng</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Không được ghi lại</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Sao chép liên kết</value>
@@ -2112,12 +2091,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Không có lượt chơi nào để hiển thị.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Không rõ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Đã kiểm tra: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Không thể khởi chạy Roblox.</value>
@@ -3444,6 +3417,24 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Tốc độ tối đa khi Roblox đang được chọn, bị giới hạn khi bạn chuyển sang cửa sổ khác.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Chạy Roblox trên DirectX 12 thông qua Windows mà không thay đổi Roblox. FPS tùy thuộc vào PC của bạn và có thể thấp hơn so với DirectX 11, vì vậy hãy thử cả hai.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>PC này không thể chạy Roblox trên DirectX 12. Card đồ họa, trình điều khiển của nó hoặc phiên bản Windows này không hỗ trợ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox bị sập trên DirectX 12 nên Voidstrap đã tắt DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC của bạn bị sập hoặc mất điện khi Roblox đang chạy trên DirectX 12 nên Voidstrap đã tắt DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox đã khởi động mà không dùng DirectX 12 vì VR hoặc một cài đặt khác trên PC này cần chế độ đồ họa khác.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Chung nâng cao</value>
@@ -11729,5 +11720,131 @@ Bật RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Có một bản Sober khác được cài đặt và không được dùng.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Xoay mỗi khung hình theo chuyển động chuột mới nhất của bạn ngay trước khi bạn nhìn thấy, nên camera phản hồi nhanh hơn. Tái tạo NVIDIA Reflex 2 cho mọi card đồ họa.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Hiển thị độ trễ camera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Hiển thị camera mất bao lâu để theo chuột của bạn, khi không có và khi có Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Thêm vào menu Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Lối tắt trò chơi của bạn</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Các trò chơi trên màn hình nền và trong menu Start, kể cả những trò được ghim từ Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Đã thêm lối tắt cho {0} vào menu Start của bạn.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Tìm người dùng Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Nhập tên người dùng hoặc tên hiển thị</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Đang kiểm tra máy chủ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Máy chủ đang chạy</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Máy chủ đầy</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Máy chủ đã đóng</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Lượt vào: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Thời gian chơi</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Tệp: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Phông chữ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mô hình</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Đã thay</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Giữ kích thước ảnh gốc</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Thay cả phiên bản @2x và @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Tệp này cần một tệp {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod {0} cũng thay đổi tệp này và được ưu tiên hơn phiên bản của bạn.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap bỏ qua tệp này khi khởi chạy vì Roblox sẽ bỏ qua hoặc từ chối bản sao đã sửa.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Không tìm thấy các tệp Roblox. Hãy mở Roblox một lần qua Voidstrap rồi làm mới.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Đăng nhập nhanh</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Trên thiết bị bạn đã đăng nhập Roblox, hãy mở Quick Sign In trong menu và nhập mã này, hoặc quét hình.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Đang chờ thiết bị khác của bạn</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Đã tìm thấy {0}. Hãy xác nhận đăng nhập trên thiết bị khác của bạn.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Đăng nhập đã bị hủy trên thiết bị khác của bạn.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Bản ghi</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Thứ tự của tôi</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Chưa có bản ghi nào. Hãy quay trong Roblox hoặc bằng trình cắt clip của Voidstrap, video của bạn sẽ hiện ở đây.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Chuyển các video đã chọn vào Thùng rác? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video này đang được sử dụng. Hãy đóng chương trình đang dùng nó rồi thử lại.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Xóa bộ sưu tập {0}? Các video vẫn còn trên máy của bạn.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Nội dung</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Loại tệp này không có bản xem trước.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Không tải xuống được một số hình khối nên các hộp được hiển thị thay thế.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Tam giác: {0:N0}</value>
   </data>
 </root>

@@ -1984,29 +1984,8 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Më e vjetra</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Vizitat më të gjata</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Emri, në rritje</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Emri, zbritës</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Të gjithë serverët</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publike</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Rezervuar</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>I pa regjistruar</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopjo lidhjen</value>
@@ -2016,12 +1995,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nuk ka vizita për të shfaqur.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>E panjohur</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Kontrolluar: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox nuk mund të nisej.</value>
@@ -3222,6 +3195,24 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Shpejtësia e plotë ndërsa Roblox është e fokusuar, e frenuar ndërsa jeni të bllokuar.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Ekzekuton Roblox në DirectX 12 përmes Windows, pa e ndryshuar Roblox. FPS varet nga kompjuteri yt dhe mund të jetë më i ulët se me DirectX 11, prandaj provoji të dyja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ky kompjuter nuk mund ta ekzekutojë Roblox në DirectX 12. Karta grafike, drejtuesi i saj ose ky version i Windows nuk e mbështet.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox u rrëzua në DirectX 12, prandaj Voidstrap e çaktivizoi DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Kompjuteri yt u rrëzua ose mbeti pa energji ndërsa Roblox po punonte në DirectX 12, prandaj Voidstrap e çaktivizoi DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox u nis pa DirectX 12, sepse VR ose një cilësim tjetër në këtë kompjuter kërkon një modalitet tjetër grafik.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Gjeneral i avancuar</value>
@@ -11424,5 +11415,131 @@ Të aktivizohet RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Është e instaluar një kopje tjetër e Sober që nuk përdoret.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Rrotullon çdo kornizë sipas lëvizjes suaj të fundit të miut pak para se ta shihni, kështu kamera reagon më shpejt. Rikrijon NVIDIA Reflex 2 për çdo kartë grafike.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Shfaq vonesën e kamerës</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Tregon sa kohë i duhet kamerës të ndjekë miun tuaj, pa dhe me Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Shto në menynë Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Shkurtoret e lojërave të tua</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Lojërat në desktopin tënd dhe në menynë Start, përfshirë ato të fiksuara nga Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Shkurtorja për {0} u shtua në menynë Start.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Përdoruesit</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Kërko përdorues Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Shkruani një emër përdoruesi ose emër të shfaqur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Po kontrollohet serveri</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serveri është aktiv</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serveri është plot</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serveri është mbyllur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Vizita: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Koha e lojës</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Skedarë: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Fontet</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modelet</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Të zëvendësuar</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Ruaj madhësinë origjinale të figurës</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Zëvendëso edhe versionet @2x dhe @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ky skedar ka nevojë për një skedar {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Modi {0} gjithashtu e ndryshon këtë skedar dhe ka përparësi ndaj versionit tuaj.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap e kapërcen këtë skedar në nisje sepse Roblox do ta shpërfillte ose refuzonte një kopje të ndryshuar.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Skedarët e Roblox nuk u gjetën. Nisni Roblox një herë përmes Voidstrap, pastaj rifreskoni.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Hyrje e shpejtë</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Në një pajisje ku keni hyrë tashmë në Roblox, hapni Quick Sign In në meny dhe shkruani këtë kod, ose skanoni figurën.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Po pritet pajisja juaj tjetër</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>U gjet {0}. Konfirmoni hyrjen në pajisjen tjetër.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Hyrja u anulua në pajisjen tjetër.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Regjistrimet</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Renditja ime</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ende nuk ka regjistrime. Regjistroni në Roblox ose me klipperin e Voidstrap dhe videot tuaja do të shfaqen këtu.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Të zhvendosen videot e zgjedhura në koshin e riciklimit? Video: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Kjo video është në përdorim. Mbyllni programin që e përdor dhe provoni sërish.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Të fshihet koleksioni {0}? Videot e tij mbeten në kompjuterin tuaj.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Përmbajtja</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ky lloj skedari nuk ka shikim paraprak.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Disa forma nuk u shkarkuan dot, prandaj në vend të tyre shfaqen kuti.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Trekëndësha: {0:N0}</value>
   </data>
 </root>

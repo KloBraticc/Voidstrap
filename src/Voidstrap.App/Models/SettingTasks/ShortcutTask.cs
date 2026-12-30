@@ -236,47 +236,18 @@ public class ShortcutTask : BoolBaseTask, INotifyPropertyChanged
         int stride = checked(pixelsSource.PixelWidth * 4);
         byte[] pixels = new byte[checked(stride * pixelsSource.PixelHeight)];
         pixelsSource.CopyPixels(pixels, stride, 0);
-        byte[] png = new Raster(pixelsSource.PixelWidth, pixelsSource.PixelHeight, pixels).ResizeToPad(256, 256).EncodePng();
-        string folder = Path.Combine(Paths.Config, "ShortcutIcons");
-        Directory.CreateDirectory(folder);
+        Raster picture = new Raster(pixelsSource.PixelWidth, pixelsSource.PixelHeight, pixels);
+        bool windows = Voidstrap.Utility.Platform.IsWindows;
+        byte[] png = picture.ResizeToPad(256, 256).EncodePng();
         string path = Path.Combine(
-            folder,
-            _key
-                + "_"
-                + Convert.ToHexString(SHA256.HashData(png)).Substring(0, 16)
-                + (Voidstrap.Utility.Platform.IsWindows ? ".ico" : ".png")
+            Paths.Config,
+            "ShortcutIcons",
+            _key + "_" + Convert.ToHexString(SHA256.HashData(png)).Substring(0, 16) + (windows ? ".ico" : ".png")
         );
-        if (!File.Exists(path))
-        {
-            string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-            try
-            {
-                using (var stream = File.Create(temporary))
-                {
-                    if (Voidstrap.Utility.Platform.IsWindows)
-                    {
-                        using var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, true);
-                        writer.Write((ushort)0);
-                        writer.Write((ushort)1);
-                        writer.Write((ushort)1);
-                        writer.Write((byte)0);
-                        writer.Write((byte)0);
-                        writer.Write((ushort)0);
-                        writer.Write((ushort)1);
-                        writer.Write((ushort)32);
-                        writer.Write((uint)png.Length);
-                        writer.Write((uint)22);
-                    }
-                    stream.Write(png);
-                }
-                File.Move(temporary, path, true);
-            }
-            finally
-            {
-                if (File.Exists(temporary))
-                    File.Delete(temporary);
-            }
-        }
+        if (windows)
+            IconFile.Write(picture, path, IconFile.ShellSizes, IconFit.Pad);
+        else if (!File.Exists(path))
+            AtomicFile.Write(path, png);
         return path;
     }
 

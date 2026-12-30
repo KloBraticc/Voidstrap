@@ -1170,7 +1170,7 @@ public partial class App : Application
             && (LaunchSettings.RobloxLaunchMode == LaunchMode.Player || LaunchSettings.MenuFlag.Active);
         if (!LaunchSettings.WatcherFlag.Active && !headlessLaunch && !deferSettingsCleanup)
         {
-            LaunchHandler.CloseOtherInstances();
+            LaunchHandler.CloseOtherInstances(closeSessions: true);
         }
         LogResolvedPaths();
 

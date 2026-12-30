@@ -45,6 +45,9 @@ internal static class RobloxProcesses
 
     public static bool StudioRunning() => AnyAndDispose(Studio());
 
+    internal static Task<bool> WaitForExitAsync(Process process, TimeSpan timeout, CancellationToken token) =>
+        Task.Run(() => process.WaitForExit(timeout), token);
+
     private static bool AnyAndDispose(List<Process> processes)
     {
         bool running = processes.Count > 0;

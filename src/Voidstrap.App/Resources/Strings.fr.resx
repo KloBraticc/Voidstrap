@@ -2010,26 +2010,8 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Plus anciens</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Visites les plus longues</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Nom, croissant</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Nom, décroissant</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Tous les serveurs</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privé</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Réservé</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Non enregistré</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Copier le lien</value>
@@ -2039,12 +2021,6 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Aucune visite à afficher.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Inconnu</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Vérifié : {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Impossible de lancer Roblox.</value>
@@ -3365,6 +3341,24 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Pleine vitesse quand Roblox a le focus, ralenti quand vous êtes ailleurs.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Fait tourner Roblox sous DirectX 12 via Windows, sans modifier Roblox. Les FPS dépendent de votre PC et peuvent être plus bas qu'avec DirectX 11, alors essayez les deux.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ce PC ne peut pas faire tourner Roblox sous DirectX 12. La carte graphique, son pilote ou cette version de Windows ne le prend pas en charge.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox a planté sous DirectX 12, Voidstrap a donc désactivé DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Votre PC a planté ou n'a plus été alimenté pendant que Roblox tournait sous DirectX 12, Voidstrap a donc désactivé DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox a démarré sans DirectX 12, car la VR ou un autre réglage de ce PC nécessite un mode graphique différent.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Général avancé</value>
@@ -6496,9 +6490,6 @@ Erreur : {0}</value>
   </data>
   <data name="Notifications.Title" xml:space="preserve">
     <value>Notifications</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Publique</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
     <value>Maximum {0}</value>
@@ -11728,5 +11719,131 @@ Activer RiShade ?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Une autre copie de Sober est installée et n'est pas utilisée.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Oriente chaque image selon votre dernier mouvement de souris juste avant que vous la voyiez, la caméra réagit donc plus vite. Recrée NVIDIA Reflex 2 pour toutes les cartes graphiques.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Afficher la latence de la caméra</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Indique combien de temps la caméra met à suivre votre souris, sans et avec Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ajouter au menu Démarrer</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Vos raccourcis de jeux</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Les jeux de votre bureau et du menu Démarrer, y compris ceux épinglés depuis Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Un raccourci pour {0} a été ajouté à votre menu Démarrer.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Rechercher des utilisateurs Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Saisissez un nom d'utilisateur ou un nom d'affichage</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Vérification du serveur</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Serveur actif</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Serveur plein</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Serveur fermé</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Visites : {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Temps de jeu</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fichiers : {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Polices</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modèles</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Remplacés</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Conserver la taille d'origine de l'image</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Remplacer aussi les versions @2x et @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ce fichier nécessite un fichier {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Le mod {0} modifie aussi ce fichier et passe avant votre version.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ignore ce fichier au lancement car Roblox ne tiendrait pas compte d'une copie modifiée ou la refuserait.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Les fichiers de Roblox sont introuvables. Lancez Roblox une fois avec Voidstrap, puis actualisez.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Connexion rapide</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Sur un appareil où vous êtes déjà connecté à Roblox, ouvrez Quick Sign In dans le menu et saisissez ce code, ou scannez l'image.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>En attente de votre autre appareil</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} trouvé. Confirmez la connexion sur votre autre appareil.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>La connexion a été annulée sur votre autre appareil.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Enregistrements</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Mon ordre</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Aucun enregistrement pour le moment. Enregistrez dans Roblox ou avec le clipper Voidstrap et vos vidéos apparaîtront ici.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Déplacer les vidéos sélectionnées vers la Corbeille ? Vidéos : {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Cette vidéo est en cours d'utilisation. Fermez le programme qui l'utilise et réessayez.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Supprimer la collection {0} ? Ses vidéos restent sur votre PC.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Contenu</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ce type de fichier n'a pas d'aperçu.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Certaines formes n'ont pas pu être téléchargées, des boîtes s'affichent donc à la place.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Triangles : {0:N0}</value>
   </data>
 </root>

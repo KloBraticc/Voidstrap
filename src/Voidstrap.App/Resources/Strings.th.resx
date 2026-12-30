@@ -2071,29 +2071,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>เก่าที่สุด</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>เข้าเล่นนานที่สุด</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ชื่อ จากน้อยไปมาก</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ชื่อ จากมากไปน้อย</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>เซิร์ฟเวอร์ทั้งหมด</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>สาธารณะ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ส่วนตัว</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>สงวนไว้</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ไม่ได้บันทึก</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>คัดลอกลิงก์</value>
@@ -2103,12 +2082,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ไม่มีการเข้าเล่นที่จะแสดง</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ไม่ทราบ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ตรวจสอบเมื่อ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>ไม่สามารถเปิด Roblox ได้</value>
@@ -3435,6 +3408,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>ความเร็วเต็มที่ขณะ Roblox อยู่ในโฟกัส และจำกัดเมื่อคุณสลับไปที่อื่น</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>ให้ Roblox ทำงานบน DirectX 12 ผ่าน Windows โดยไม่แก้ไข Roblox ค่า FPS ขึ้นอยู่กับพีซีของคุณและอาจต่ำกว่า DirectX 11 จึงควรลองทั้งสองแบบ</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>พีซีเครื่องนี้ไม่สามารถใช้ Roblox บน DirectX 12 ได้ การ์ดจอ ไดรเวอร์ หรือ Windows เวอร์ชันนี้ไม่รองรับ</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox แครชบน DirectX 12 Voidstrap จึงปิด DirectX 12 แล้ว</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>พีซีของคุณแครชหรือไฟดับขณะที่ Roblox ทำงานบน DirectX 12 Voidstrap จึงปิด DirectX 12 แล้ว</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox เริ่มทำงานโดยไม่ใช้ DirectX 12 เพราะ VR หรือการตั้งค่าอื่นบนพีซีเครื่องนี้ต้องใช้โหมดกราฟิกแบบอื่น</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ทั่วไปขั้นสูง</value>
@@ -11729,5 +11720,131 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>มี Sober อีกชุดหนึ่งติดตั้งอยู่และไม่ได้ใช้งาน</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>หมุนแต่ละเฟรมตามการเคลื่อนไหวล่าสุดของเมาส์ก่อนที่คุณจะเห็น กล้องจึงตอบสนองเร็วขึ้น สร้าง NVIDIA Reflex 2 ขึ้นใหม่สำหรับการ์ดจอทุกรุ่น</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>แสดงความหน่วงของกล้อง</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>แสดงเวลาที่กล้องใช้ในการตามเมาส์ของคุณ ทั้งแบบไม่มีและมี Frame Warp</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>เพิ่มไปยังเมนูเริ่ม</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ทางลัดเกมของคุณ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>เกมบนเดสก์ท็อปและในเมนูเริ่มของคุณ รวมถึงเกมที่ปักหมุดจาก Roblox</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>เพิ่มทางลัดสำหรับ {0} ไปยังเมนูเริ่มของคุณแล้ว</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ผู้ใช้</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ค้นหาผู้ใช้ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>พิมพ์ชื่อผู้ใช้หรือชื่อที่แสดง</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบเซิร์ฟเวอร์</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>เซิร์ฟเวอร์กำลังทำงาน</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>เซิร์ฟเวอร์เต็ม</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ปิดแล้ว</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>จำนวนครั้งที่เข้า: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>เวลาที่เล่น</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ไฟล์: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ฟอนต์</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>โมเดล</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>แทนที่แล้ว</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>คงขนาดภาพเดิม</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>แทนที่เวอร์ชัน @2x และ @3x ด้วย</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ไฟล์นี้ต้องใช้ไฟล์ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>ม็อด {0} ก็เปลี่ยนไฟล์นี้และมีผลเหนือเวอร์ชันของคุณ</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ข้ามไฟล์นี้ตอนเปิด เพราะ Roblox จะไม่สนใจหรือปฏิเสธสำเนาที่ถูกแก้ไข</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>ไม่พบไฟล์ Roblox เปิด Roblox ผ่าน Voidstrap หนึ่งครั้งแล้วรีเฟรช</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด่วน</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>บนอุปกรณ์ที่คุณลงชื่อเข้าใช้ Roblox อยู่แล้ว ให้เปิด Quick Sign In ในเมนูแล้วใส่รหัสนี้ หรือสแกนรูปภาพ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>กำลังรออุปกรณ์อีกเครื่องของคุณ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>พบ {0} แล้ว ยืนยันการลงชื่อเข้าใช้บนอุปกรณ์อีกเครื่องของคุณ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>การลงชื่อเข้าใช้ถูกยกเลิกบนอุปกรณ์อีกเครื่องของคุณ</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>การบันทึก</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ลำดับของฉัน</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ยังไม่มีการบันทึก บันทึกใน Roblox หรือด้วยคลิปเปอร์ของ Voidstrap แล้ววิดีโอของคุณจะแสดงที่นี่</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ย้ายวิดีโอที่เลือกไปยังถังรีไซเคิลหรือไม่ วิดีโอ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>วิดีโอนี้กำลังถูกใช้งาน ปิดโปรแกรมที่ใช้อยู่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ลบคอลเลกชัน {0} หรือไม่ วิดีโอยังคงอยู่ในพีซีของคุณ</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>เนื้อหา</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ไฟล์ประเภทนี้ไม่มีตัวอย่าง</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ดาวน์โหลดรูปทรงบางส่วนไม่ได้ จึงแสดงเป็นกล่องแทน</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>สามเหลี่ยม: {0:N0}</value>
   </data>
 </root>

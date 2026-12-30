@@ -3057,7 +3057,7 @@ public static class LaunchHandler
     private static bool AwaitsPlayerConfirmation(LaunchMode launchMode) =>
         launchMode == LaunchMode.Player && RobloxPlayerGuard.NeedsConfirmation();
 
-    internal static void CloseOtherInstances(bool preserveSettings = false)
+    internal static void CloseOtherInstances(bool preserveSettings = false, bool closeSessions = false)
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
             return;
@@ -3084,6 +3084,14 @@ public static class LaunchHandler
                     }
                     if (preserveSettings && process.MainWindowTitle == Strings.Menu_Title)
                         continue;
+                    if (!closeSessions && Watcher.IsHostingSession(process.Id) && process.Responding)
+                    {
+                        App.Logger.WriteLine(
+                            "LaunchHandler::CloseOtherInstances",
+                            $"Leaving pid {process.Id} open, it ends by itself when its Roblox closes"
+                        );
+                        continue;
+                    }
 
                     App.Logger.WriteLine("LaunchHandler::CloseOtherInstances", $"Closing other {"Voidstrap"} window (pid {process.Id})");
                     if (!process.CloseMainWindow() || !process.WaitForExit(1500))

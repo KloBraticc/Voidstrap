@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -23,7 +22,7 @@ using Voidstrap.Utility;
 
 namespace Voidstrap.Models.Entities;
 
-public class ActivityData : INotifyPropertyChanged
+public class ActivityData
 {
     public class UserLog
     {
@@ -72,45 +71,6 @@ public class ActivityData : INotifyPropertyChanged
 
     [JsonIgnore]
     public string DisplayTimeJoined { get; private set; } = "Unknown";
-
-    [JsonIgnore]
-    public string DisplayTimeLeft { get; private set; } = "Unknown";
-
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-    [JsonIgnore]
-    public bool? ServerOnline { get; private set; }
-
-    [JsonIgnore]
-    public string ServerStatus { get; private set; } =
-        Strings.ResourceManager.GetString("ContextMenu.GameHistory.StatusUnknown", Locale.CurrentCulture) ?? string.Empty;
-
-    [JsonIgnore]
-    public string ServerStatusCheckedAt { get; private set; } = string.Empty;
-
-    public void SetServerStatus(bool? online)
-    {
-        ServerOnline = online;
-        ServerStatus =
-            Strings.ResourceManager.GetString(
-                "ContextMenu.GameHistory."
-                    + (
-                        online.HasValue
-                            ? online.Value
-                                ? "Online"
-                                : "Offline"
-                            : "StatusUnknown"
-                    ),
-                Locale.CurrentCulture
-            ) ?? string.Empty;
-        ServerStatusCheckedAt = string.Format(
-            Locale.CurrentCulture,
-            Strings.ResourceManager.GetString("ContextMenu.GameHistory.CheckedAt", Locale.CurrentCulture) ?? "{0}",
-            DateTime.Now.ToString("T", Locale.CurrentCulture)
-        );
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ServerStatus)));
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ServerStatusCheckedAt)));
-    }
 
     public long PlaceId { get; set; }
 
@@ -170,39 +130,20 @@ public class ActivityData : INotifyPropertyChanged
     public Dictionary<int, UserMessage> MessageLogs { get; internal set; } = new Dictionary<int, UserMessage>();
 
     [JsonIgnore]
-    public string GameHistoryDescription
-    {
-        get
-        {
-            string text = UniverseDetails?.Data?.Creator?.Name ?? string.Empty;
-            if (ServerType != ServerType.Public)
-            {
-                text = text + " • " + ServerType.ToTranslatedString();
-            }
-            return text;
-        }
-    }
-
-    [JsonIgnore]
     public ICommand RejoinServerCommand => new RelayCommand(RejoinServer);
 
     public void ComputeDisplayTimes()
     {
         DisplayTimeJoined = TimeJoined != default ? TimeJoined.ToString("g", Locale.CurrentCulture) : string.Empty;
-        DisplayTimeLeft =
-            TimeLeft?.ToString("g", Locale.CurrentCulture)
-            ?? Voidstrap.Resources.Strings.ResourceManager.GetString("ContextMenu.GameHistory.EndUnknown", Locale.CurrentCulture)
-            ?? string.Empty;
     }
 
     public string GetInviteDeeplink(bool launchData = true)
     {
         string text = App.GameInviteLink(PlaceId);
-        text = (
-            (ServerType != ServerType.Private)
-                ? (text + "&gameInstanceId=" + Uri.EscapeDataString(JobId ?? string.Empty))
-                : (text + "&accessCode=" + Uri.EscapeDataString(AccessCode ?? string.Empty))
-        );
+        if (ServerType == ServerType.Private && !string.IsNullOrEmpty(AccessCode))
+            text += "&accessCode=" + Uri.EscapeDataString(AccessCode);
+        else if (ServerType != ServerType.Private && !string.IsNullOrEmpty(JobId))
+            text += "&gameInstanceId=" + Uri.EscapeDataString(JobId);
         if (launchData && !string.IsNullOrEmpty(RPCLaunchData))
         {
             text = text + "&launchData=" + HttpUtility.UrlEncode(RPCLaunchData);

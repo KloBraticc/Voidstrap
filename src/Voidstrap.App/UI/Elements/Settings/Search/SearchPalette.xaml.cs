@@ -17,11 +17,13 @@ public partial class SearchPalette : UserControl
 
     private const int MaximumGames = 40;
 
+    private const int MaximumUsers = 40;
+
     private const int PageStep = 8;
 
-    private static readonly TimeSpan GameSearchDelay = TimeSpan.FromMilliseconds(300);
+    private static readonly TimeSpan OnlineSearchDelay = TimeSpan.FromMilliseconds(300);
 
-    private static readonly TimeSpan GameSearchTimeout = TimeSpan.FromSeconds(15);
+    private static readonly TimeSpan OnlineSearchTimeout = TimeSpan.FromSeconds(15);
 
     private Task<AppSearch>? _search;
 
@@ -124,7 +126,12 @@ public partial class SearchPalette : UserControl
     {
         Stop();
         _refreshCts = new CancellationTokenSource();
-        Placeholder.Text = IsShowingGames ? Strings.Ui_Main_SearchRobloxGames : Strings.Ui_Main_SearchTitle;
+        Placeholder.Text = _group switch
+        {
+            SearchGroup.Games => Strings.Ui_Main_SearchRobloxGames,
+            SearchGroup.Users => Strings.Ui_Main_SearchRobloxUsers,
+            _ => Strings.Ui_Main_SearchTitle,
+        };
         Placeholder.Visibility = HasText ? Visibility.Collapsed : Visibility.Visible;
         _refresh = RefreshAsync(SearchBox.Text.Trim(), _refreshCts.Token);
     }
@@ -145,8 +152,8 @@ public partial class SearchPalette : UserControl
             SearchResults<SearchEntry> results = await Task.Run(() => search.Search(text, boosts, token), token);
             token.ThrowIfCancellationRequested();
             ShowSuggestion(text, results);
-            if (IsShowingGames)
-                await ShowGamesAsync(text, results, token);
+            if (_group is { } group && IsOnline(group))
+                await ShowOnlineAsync(group, text, results, token);
             else
                 ShowResults(text, results);
         }
@@ -169,13 +176,13 @@ public partial class SearchPalette : UserControl
             AddSection(rows, Strings.Ui_Session_Recent, recent.Where(static entry => entry.Group == SearchGroup.Games).Take(RecentRows), query);
             AddSection(rows, Strings.Ui_Pages_Library, search.Entries.Where(static entry => entry.Group == SearchGroup.Games).Take(RowsPerFilter), query);
         }
-        else
+        else if (_group != SearchGroup.Users)
         {
             AddSection(rows, Strings.Ui_Session_Recent, recent.Take(RecentRows), query);
             foreach (IGrouping<string, SearchEntry> section in search.Entries.Where(static entry => entry.StartSection.Length > 0).GroupBy(static entry => entry.StartSection))
                 AddSection(rows, section.Key, section, query);
         }
-        ShowRows("", rows, 0, Strings.Ui_Main_PaletteGamesHint);
+        ShowRows("", rows, 0, _group == SearchGroup.Users ? Strings.Ui_Main_PaletteUsersHint : Strings.Ui_Main_PaletteGamesHint);
         CountText.Text = "";
     }
 
@@ -189,31 +196,45 @@ public partial class SearchPalette : UserControl
         }
         int count = results.Hits.Count(hit => _group == null || hit.Item.Group == _group);
         if (_group == null)
-            rows.Add(new SearchRow(HighlightedText.Plain(Strings.Ui_Main_SearchRobloxGames)) { Key = "Search.Games", OpensGroup = SearchGroup.Games, Icon = SymbolRegular.Games24, Subtitle = HighlightedText.Plain(text) });
+        {
+            rows.Add(OnlineRow(SearchGroup.Games, Strings.Ui_Main_SearchRobloxGames, SymbolRegular.Games24, text));
+            rows.Add(OnlineRow(SearchGroup.Users, Strings.Ui_Main_SearchRobloxUsers, SymbolRegular.Person24, text));
+        }
         ShowRows(text, rows, count, string.Format(Strings.Ui_Main_PaletteNoResults, text));
     }
 
-    private async Task ShowGamesAsync(string text, SearchResults<SearchEntry> results, CancellationToken token)
+    private static bool IsOnline(SearchGroup group) => group is SearchGroup.Games or SearchGroup.Users;
+
+    private static SearchRow OnlineRow(SearchGroup group, string title, SymbolRegular icon, string text) =>
+        new(HighlightedText.Plain(title))
+        {
+            Key = "Search." + group,
+            OpensGroup = group,
+            Icon = icon,
+            Subtitle = HighlightedText.Plain(text),
+        };
+
+    private async Task ShowOnlineAsync(SearchGroup group, string text, SearchResults<SearchEntry> results, CancellationToken token)
     {
-        const string LOG_IDENT = "SearchPalette::ShowGamesAsync";
+        const string LOG_IDENT = "SearchPalette::ShowOnlineAsync";
         List<SearchRow> rows = [];
-        AddSection(rows, Strings.Ui_Pages_Library, results.Hits.Select(static hit => hit.Item).Where(static entry => entry.Group == SearchGroup.Games).Take(RowsPerSection), results.Query);
+        AddSection(rows, Strings.Ui_Pages_Library, results.Hits.Select(static hit => hit.Item).Where(entry => entry.Group == group).Take(RowsPerSection), results.Query);
         ShowRows(text, rows, rows.Count(static row => !row.IsHeader), null);
         CountText.Text = Strings.Ui_Main_PaletteSearching;
-        await Task.Delay(GameSearchDelay, token);
+        await Task.Delay(OnlineSearchDelay, token);
         try
         {
             using CancellationTokenSource request = CancellationTokenSource.CreateLinkedTokenSource(token);
-            request.CancelAfter(GameSearchTimeout);
-            List<SearchEntry> games = await FindGamesAsync(text, request.Token);
+            request.CancelAfter(OnlineSearchTimeout);
+            List<SearchEntry> found = await (group == SearchGroup.Users ? FindUsersAsync(text, request.Token) : FindGamesAsync(text, request.Token));
             token.ThrowIfCancellationRequested();
             HashSet<string> known = rows.Select(static row => row.Key).ToHashSet(StringComparer.Ordinal);
-            AddSection(rows, Strings.Ui_Main_PaletteGames, games.Where(game => !known.Contains(game.Id)), results.Query);
+            AddSection(rows, TitleOf(group), found.Where(entry => !known.Contains(entry.Id)), results.Query);
             ShowRows(text, [.. rows], rows.Count(static row => !row.IsHeader), string.Format(Strings.Ui_Main_PaletteNoResults, text));
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "The game search failed: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, $"The {group} search failed: " + ex.Message);
             ShowRows(text, [.. rows], rows.Count(static row => !row.IsHeader), Strings.Ui_Main_PaletteGamesFailed, canRetry: true);
             if (rows.Count > 0)
                 CountText.Text = Strings.Ui_Main_PaletteGamesFailed;
@@ -227,6 +248,17 @@ public partial class SearchPalette : UserControl
                 List<RobloxGame> games = await RobloxGameSearch.FindAsync(text, MaximumGames, token).ConfigureAwait(false);
                 Dictionary<long, string> icons = await UniverseDetails.FetchIconUrlsAsync(games.Select(static game => game.UniverseId), token).ConfigureAwait(false);
                 return games.Select(game => GameSource.Describe(game, icons.GetValueOrDefault(game.UniverseId))).ToList();
+            },
+            token
+        );
+
+    private static Task<List<SearchEntry>> FindUsersAsync(string text, CancellationToken token) =>
+        Task.Run(
+            async () =>
+            {
+                List<RobloxUser> users = await RobloxUserSearch.FindAsync(text, MaximumUsers, token).ConfigureAwait(false);
+                Dictionary<long, string> headshots = await RobloxChat.GetHeadshotUrlsAsync(users.Select(static user => user.Id), token).ConfigureAwait(false);
+                return users.Select(user => UserSource.Describe(user, headshots.GetValueOrDefault(user.Id))).ToList();
             },
             token
         );
@@ -264,8 +296,8 @@ public partial class SearchPalette : UserControl
         List<SearchChip> chips = [new(null, Strings.Ui_Downloads_Filter_Everything, 0, _group == null)];
         foreach (SearchGroup group in Enum.GetValues<SearchGroup>())
         {
-            int count = group == SearchGroup.Games ? 0 : results?.Hits.Count(hit => hit.Item.Group == group) ?? 0;
-            if (count > 0 || group == SearchGroup.Games || group == _group)
+            int count = IsOnline(group) ? 0 : results?.Hits.Count(hit => hit.Item.Group == group) ?? 0;
+            if (count > 0 || IsOnline(group) || group == _group)
                 chips.Add(new SearchChip(group, TitleOf(group), count, _group == group));
         }
         Chips.ItemsSource = chips;
@@ -279,6 +311,7 @@ public partial class SearchPalette : UserControl
         SearchGroup.FastFlags => Strings.Menu_FastFlags_Title,
         SearchGroup.Mods => Strings.Menu_Mods_Title,
         SearchGroup.Accounts => Strings.Accounts_Title,
+        SearchGroup.Users => Strings.Ui_Main_PaletteUsers,
         _ => Strings.Ui_Main_PaletteGames,
     };
 

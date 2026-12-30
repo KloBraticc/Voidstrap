@@ -1984,29 +1984,8 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ամենահին</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ամենաերկար այցելությունները</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Անունը, աճող</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Անունը՝ նվազող</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Բոլոր սերվերները</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Հանրային</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Մասնավոր</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Վերապահված է</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Չի գրանցված</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Պատճենել հղումը</value>
@@ -2016,12 +1995,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Այցելություններ չկան:</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Անհայտ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ստուգված՝ {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Չհաջողվեց գործարկել Roblox-ը:</value>
@@ -3222,6 +3195,24 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Ամբողջ արագությունը, երբ Roblox-ը կենտրոնացած է, շնչափող, երբ դուք ներդիրից դուրս եք:</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Աշխատեցնում է Roblox-ը DirectX 12-ով Windows-ի միջոցով՝ առանց Roblox-ը փոխելու։ FPS-ը կախված է Ձեր համակարգչից և կարող է ավելի ցածր լինել, քան DirectX 11-ով, ուստի փորձեք երկուսն էլ։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Այս համակարգիչը չի կարող աշխատեցնել Roblox-ը DirectX 12-ով։ Գրաֆիկական քարտը, դրա դրայվերը կամ Windows-ի այս տարբերակը չի աջակցում դրան։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox-ը խափանվեց DirectX 12-ով աշխատելիս, ուստի Voidstrap-ն անջատեց DirectX 12-ը։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Ձեր համակարգիչը խափանվեց կամ հոսանքազրկվեց, երբ Roblox-ն աշխատում էր DirectX 12-ով, ուստի Voidstrap-ն անջատեց DirectX 12-ը։</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox-ը գործարկվեց առանց DirectX 12-ի, քանի որ VR-ը կամ այս համակարգչի մեկ այլ կարգավորում պահանջում է այլ գրաֆիկական ռեժիմ։</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Ընդլայնված գեներալ</value>
@@ -11424,5 +11415,131 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Տեղադրված է Sober-ի մեկ այլ պատճեն, որը չի օգտագործվում։</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Պտտում է յուրաքանչյուր շրջանակ ըստ ձեր մկնիկի վերջին շարժման՝ հենց այն տեսնելուց առաջ, ուստի տեսախցիկն ավելի արագ է արձագանքում: Վերստեղծում է NVIDIA Reflex 2-ը բոլոր գրաֆիկական քարտերի համար:</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Ցույց տալ տեսախցիկի ուշացումը</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Ցույց է տալիս, թե որքան ժամանակ է պետք տեսախցիկին ձեր մկնիկին հետևելու համար՝ առանց Frame Warp-ի և դրա հետ:</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ավելացնել «Սկսել» ցանկում</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Ձեր խաղերի դյուրանցումները</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Խաղեր ձեր աշխատասեղանին և «Սկսել» ցանկում, ներառյալ Roblox-ից ամրացվածները։</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0}-ի դյուրանցումն ավելացվել է «Սկսել» ցանկում։</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Օգտատերեր</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Որոնել Roblox օգտատերեր</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Մուտքագրեք օգտանուն կամ ցուցադրվող անուն</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Սերվերը ստուգվում է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Սերվերն աշխատում է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Սերվերը լի է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Սերվերը փակ է</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Այցեր՝ {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Խաղացած ժամանակ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Ֆայլեր՝ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Տառատեսակներ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Մոդելներ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Փոխարինված</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Պահպանել պատկերի սկզբնական չափը</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Փոխարինել նաև @2x և @3x տարբերակները</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Այս ֆայլին պետք է {0} ֆայլ։</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} մոդը նույնպես փոխում է այս ֆայլը և գերակա է ձեր տարբերակից։</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap-ը մեկնարկին բաց է թողնում այս ֆայլը, քանի որ Roblox-ը կանտեսի կամ կմերժի փոփոխված պատճենը։</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-ի ֆայլերը չեն գտնվել։ Մեկ անգամ գործարկեք Roblox-ը Voidstrap-ով, ապա թարմացրեք։</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Արագ մուտք</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Այն սարքում, որտեղ արդեն մուտք եք գործել Roblox, ընտրացանկում բացեք Quick Sign In-ը և մուտքագրեք այս կոդը կամ սկանավորեք պատկերը։</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Սպասում ենք ձեր մյուս սարքին</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Գտնվեց {0}։ Հաստատեք մուտքը ձեր մյուս սարքում։</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Մուտքը չեղարկվել է ձեր մյուս սարքում։</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Տեսագրություններ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Իմ հերթականությունը</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Դեռ տեսագրություններ չկան։ Տեսագրեք Roblox-ում կամ Voidstrap-ի քլիփերով, և ձեր տեսանյութերը կհայտնվեն այստեղ։</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Տեղափոխե՞լ ընտրված տեսանյութերը աղբարկղ։ Տեսանյութեր՝ {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Այս տեսանյութն օգտագործվում է։ Փակեք այն օգտագործող ծրագիրը և նորից փորձեք։</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Ջնջե՞լ {0} հավաքածուն։ Դրա տեսանյութերը կմնան ձեր համակարգչում։</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Բովանդակություն</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Այս տեսակի ֆայլը նախադիտում չունի։</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Որոշ ձևեր հնարավոր չեղավ ներբեռնել, ուստի դրանց փոխարեն ցուցադրվում են տուփեր։</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Եռանկյուններ՝ {0:N0}</value>
   </data>
 </root>

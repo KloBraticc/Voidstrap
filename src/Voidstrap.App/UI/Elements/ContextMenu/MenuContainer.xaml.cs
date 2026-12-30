@@ -79,6 +79,7 @@ public partial class MenuContainer : WpfUiWindow
 
     private bool _closed;
     private bool _frameGenUsed;
+    private bool _frameWarpUsed;
     private bool _sessionDockHotkeyRegistered;
     private bool _riShadeHotkeyRegistered;
     private IDisposable? _portableRiShadeHome;
@@ -1015,6 +1016,11 @@ public partial class MenuContainer : WpfUiWindow
         FrameGenParentMenuItem.Visibility = _frameGenUsed ? Visibility.Visible : Visibility.Collapsed;
         FrameGenMenuItem.IsChecked = enabled;
         FrameGenOverlayMenuItem.IsChecked = App.Settings.Prop.FrameGenOverlayShow;
+        bool warp = Voidstrap.Integrations.FrameWarp.FrameWarpSettings.Enabled;
+        _frameWarpUsed |= warp;
+        FrameWarpParentMenuItem.Visibility = _frameWarpUsed ? Visibility.Visible : Visibility.Collapsed;
+        FrameWarpMenuItem.IsChecked = warp;
+        FrameWarpOverlayMenuItem.IsChecked = App.Settings.Prop.FrameWarpOverlayShow;
     }
 
     private void SyncMenuState()
@@ -2417,6 +2423,17 @@ public partial class MenuContainer : WpfUiWindow
     private void FrameGenOverlayMenuItem_Click(object sender, RoutedEventArgs e)
     {
         App.Settings.Prop.FrameGenOverlayShow = FrameGenOverlayMenuItem.IsChecked;
+        App.Settings.SaveDeferred();
+    }
+
+    private void FrameWarpMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        Voidstrap.Integrations.FrameWarp.FrameWarpManager.SetEnabled(FrameWarpMenuItem.IsChecked);
+    }
+
+    private void FrameWarpOverlayMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        App.Settings.Prop.FrameWarpOverlayShow = FrameWarpOverlayMenuItem.IsChecked;
         App.Settings.SaveDeferred();
     }
 

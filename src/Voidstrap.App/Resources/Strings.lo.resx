@@ -1984,29 +1984,8 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ເກົ່າແກ່ທີ່ສຸດ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ການຢ້ຽມຢາມດົນທີ່ສຸດ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ຊື່, ຕັ້ງຊັນຂຶ້ນ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ຊື່, ລົງ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ເຄື່ອງແມ່ຂ່າຍທັງຫມົດ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ສາທາລະນະ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ສ່ວນຕົວ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>ສະຫງວນໄວ້</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ບໍ່ໄດ້ບັນທຶກ</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>ສຳເນົາລິ້ງ</value>
@@ -2016,12 +1995,6 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ບໍ່ມີການຢ້ຽມຢາມເພື່ອສະແດງ.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ບໍ່ຮູ້ຈັກ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>ກວດແລ້ວ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>ບໍ່ສາມາດເປີດ Robloxໄດ້.</value>
@@ -3222,6 +3195,24 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>ຄວາມໄວເຕັມໃນຂະນະທີ່ Roblox ຖືກສຸມໃສ່, throttled ໃນຂະນະທີ່ທ່ານກໍາລັງ tabbed ອອກ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>ເປີດ Roblox ດ້ວຍ DirectX 12 ຜ່ານ Windows ໂດຍບໍ່ປ່ຽນແປງ Roblox. FPS ຂຶ້ນກັບຄອມພິວເຕີຂອງເຈົ້າ ແລະ ອາດຕ່ຳກວ່າ DirectX 11, ສະນັ້ນລອງໃຊ້ທັງສອງ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ຄອມພິວເຕີນີ້ບໍ່ສາມາດເປີດ Roblox ດ້ວຍ DirectX 12 ໄດ້. ບັດກາຟິກ, ໄດຣເວີຂອງມັນ ຫຼື Windows ເວີຊັນນີ້ບໍ່ຮອງຮັບ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ຂັດຂ້ອງໃນ DirectX 12, ສະນັ້ນ Voidstrap ຈຶ່ງປິດ DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>ຄອມພິວເຕີຂອງເຈົ້າຂັດຂ້ອງ ຫຼື ໄຟດັບ ໃນຂະນະທີ່ Roblox ເຮັດວຽກດ້ວຍ DirectX 12, ສະນັ້ນ Voidstrap ຈຶ່ງປິດ DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ເລີ່ມໂດຍບໍ່ໃຊ້ DirectX 12 ເພາະ VR ຫຼື ການຕັ້ງຄ່າອື່ນໃນຄອມພິວເຕີນີ້ຕ້ອງການໂໝດກາຟິກທີ່ຕ່າງກັນ.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>ຂັ້ນສູງທົ່ວໄປ</value>
@@ -11424,5 +11415,131 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>ມີ Sober ອີກສຳເນົາໜຶ່ງຕິດຕັ້ງຢູ່ ແລະ ບໍ່ໄດ້ຖືກໃຊ້.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>ໝຸນແຕ່ລະເຟມຕາມການເຄື່ອນໄຫວເມົາສ໌ຫຼ້າສຸດຂອງທ່ານກ່ອນທີ່ທ່ານຈະເຫັນມັນ, ດັ່ງນັ້ນກ້ອງຈຶ່ງຕອບສະໜອງໄວຂຶ້ນ. ສ້າງ NVIDIA Reflex 2 ຂຶ້ນໃໝ່ສຳລັບບັດກາຟິກທຸກລຸ້ນ.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ສະແດງຄວາມຊັກຊ້າຂອງກ້ອງ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ສະແດງວ່າກ້ອງໃຊ້ເວລາດົນປານໃດເພື່ອຕາມເມົາສ໌ຂອງທ່ານ, ໂດຍບໍ່ມີ ແລະ ມີ Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ເພີ່ມໃສ່ເມນູເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ທາງລັດເກມຂອງທ່ານ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>ເກມໃນໜ້າຈໍພື້ນໂຕະ ແລະ ເມນູເລີ່ມຕົ້ນຂອງທ່ານ, ລວມທັງເກມທີ່ປັກໝຸດຈາກ Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>ທາງລັດສຳລັບ {0} ໄດ້ຖືກເພີ່ມໃສ່ເມນູເລີ່ມຕົ້ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ຜູ້ໃຊ້</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>ຄົ້ນຫາຜູ້ໃຊ້ Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ພິມຊື່ຜູ້ໃຊ້ ຫຼືຊື່ສະແດງ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ກຳລັງກວດສອບເຊີບເວີ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ເຊີບເວີກຳລັງເຮັດວຽກ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ເຊີບເວີເຕັມ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ເຊີບເວີປິດແລ້ວ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ການເຂົ້າຫຼິ້ນ: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ເວລາທີ່ຫຼິ້ນ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ໄຟລ໌: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ຟອນ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ໂມເດວ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ປ່ຽນແທນແລ້ວ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>ຮັກສາຂະໜາດຮູບເດີມ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>ປ່ຽນແທນເວີຊັນ @2x ແລະ @3x ນຳ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ໄຟລ໌ນີ້ຕ້ອງການໄຟລ໌ {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>ມອດ {0} ກໍປ່ຽນໄຟລ໌ນີ້ ແລະ ມີຄວາມສຳຄັນກວ່າເວີຊັນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap ຂ້າມໄຟລ໌ນີ້ຕອນເປີດ ເພາະ Roblox ຈະບໍ່ສົນໃຈ ຫຼື ປະຕິເສດສຳເນົາທີ່ປ່ຽນ.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>ບໍ່ພົບໄຟລ໌ Roblox. ເປີດ Roblox ຜ່ານ Voidstrap ໜຶ່ງຄັ້ງ ແລ້ວໂຫຼດໃໝ່.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ເຂົ້າສູ່ລະບົບດ່ວນ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>ໃນອຸປະກອນທີ່ທ່ານເຂົ້າ Roblox ຢູ່ແລ້ວ, ເປີດ Quick Sign In ໃນເມນູ ແລ້ວໃສ່ລະຫັດນີ້ ຫຼື ສະແກນຮູບ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ກຳລັງລໍຖ້າອຸປະກອນອື່ນຂອງທ່ານ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>ພົບ {0}. ຢືນຢັນການເຂົ້າສູ່ລະບົບໃນອຸປະກອນອື່ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ການເຂົ້າສູ່ລະບົບຖືກຍົກເລີກໃນອຸປະກອນອື່ນຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ການບັນທຶກ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ລຳດັບຂອງຂ້ອຍ</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ຍັງບໍ່ມີການບັນທຶກ. ບັນທຶກໃນ Roblox ຫຼື ດ້ວຍ clipper ຂອງ Voidstrap ແລ້ວວິດີໂອຂອງທ່ານຈະສະແດງຢູ່ນີ້.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ຍ້າຍວິດີໂອທີ່ເລືອກໄປຖັງຂີ້ເຫຍື້ອບໍ? ວິດີໂອ: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ວິດີໂອນີ້ກຳລັງຖືກໃຊ້. ປິດໂປຣແກຣມທີ່ກຳລັງໃຊ້ມັນ ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ລຶບຊຸດ {0} ບໍ? ວິດີໂອຂອງມັນຍັງຢູ່ໃນ PC ຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ເນື້ອໃນ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ໄຟລ໌ປະເພດນີ້ບໍ່ມີຕົວຢ່າງ.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ບໍ່ສາມາດດາວໂຫຼດບາງຮູບຊົງໄດ້, ຈຶ່ງສະແດງກ່ອງແທນ.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ສາມຫຼ່ຽມ: {0:N0}</value>
   </data>
 </root>

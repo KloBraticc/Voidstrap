@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Specialized;
+using System.Globalization;
 using System.Linq;
+using System.Web;
 using Voidstrap.Platform;
 
 namespace Voidstrap.Core;
@@ -59,8 +62,21 @@ public static class RobloxDeeplink
 			return false;
 		}
 
-		deeplink = parsed;
+		deeplink = ResolvePinnedShortcut(parsed);
 		return true;
+	}
+
+	private static Uri ResolvePinnedShortcut(Uri link)
+	{
+		if (!link.Host.Equals("pinned_shortcut", StringComparison.OrdinalIgnoreCase))
+			return link;
+		NameValueCollection query = HttpUtility.ParseQueryString(link.Query);
+		if (!long.TryParse(query["placeId"], NumberStyles.None, CultureInfo.InvariantCulture, out long placeId) || placeId <= 0)
+			return link;
+		string origin = "PinnedShortcut";
+		if (query["location"] is { Length: > 0 and <= 32 } location && location.All(char.IsAsciiLetterOrDigit))
+			origin += "From" + location;
+		return new Uri($"roblox://experiences/start?placeId={placeId}&joinAttemptOrigin={origin}");
 	}
 
 	private static string ExtractCandidate(string value, char? openingQuote)

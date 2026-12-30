@@ -2080,29 +2080,8 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Legrégebbi</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Leghosszabb látogatások</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Név, növekvő</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Név, csökkenő</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Minden szerver</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Nyilvános</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privát</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Fenntartott</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Nincs rögzítve</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Hivatkozás másolása</value>
@@ -2112,12 +2091,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Nincs megjeleníthető látogatás.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Ismeretlen</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Ellenőrizve: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Nem sikerült elindítani a Robloxot.</value>
@@ -3444,6 +3417,24 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Teljes sebesség, amíg a Roblox fókuszban van, korlátozott, ha máshová váltasz.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>A Robloxot a Windowson keresztül DirectX 12-vel futtatja, a Roblox módosítása nélkül. Az FPS a gépedtől függ, és alacsonyabb is lehet, mint DirectX 11-gyel, ezért próbáld ki mindkettőt.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Ez a gép nem tudja DirectX 12-vel futtatni a Robloxot. A videokártya, annak illesztőprogramja vagy ez a Windows-verzió nem támogatja.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>A Roblox összeomlott DirectX 12-vel, ezért a Voidstrap kikapcsolta a DirectX 12-t.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>A géped összeomlott vagy elment az áram, miközben a Roblox DirectX 12-vel futott, ezért a Voidstrap kikapcsolta a DirectX 12-t.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>A Roblox DirectX 12 nélkül indult el, mert a VR vagy egy másik beállítás ezen a gépen más grafikus módot igényel.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Speciális általános</value>
@@ -11730,5 +11721,131 @@ Bekapcsolod a RiShade-et?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>A Sober egy másik példánya is telepítve van, de nincs használatban.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Minden képkockát a legutóbbi egérmozdulatodhoz fordít, közvetlenül mielőtt meglátnád, így a kamera gyorsabban reagál. Az NVIDIA Reflex 2 újraalkotása minden videokártyához.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kamera késleltetésének megjelenítése</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Megmutatja, mennyi idő alatt követi a kamera az egeredet Frame Warp nélkül és vele.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Hozzáadás a Start menühöz</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>A játékaid parancsikonjai</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Az asztalodon és a Start menüben lévő játékok, a Robloxból kitűzöttekkel együtt.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>A(z) {0} parancsikonja hozzáadva a Start menühöz.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Felhasználók</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox felhasználók keresése</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Írj be egy felhasználónevet vagy megjelenített nevet</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Szerver ellenőrzése</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>A szerver fut</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>A szerver tele van</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>A szerver bezárt</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Látogatások: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Játékidő</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Fájlok: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Betűtípusok</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modellek</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Lecserélt</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Eredeti képméret megtartása</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>A @2x és @3x változatok cseréje is</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Ehhez a fájlhoz {0} fájl kell.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>A(z) {0} mod is módosítja ezt a fájlt, és elsőbbsége van a te változatoddal szemben.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>A Voidstrap indításkor kihagyja ezt a fájlt, mert a Roblox figyelmen kívül hagyná vagy elutasítaná a módosított másolatot.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>A Roblox fájljai nem találhatók. Indítsd el egyszer a Robloxot a Voidstrappel, majd frissíts.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Gyors bejelentkezés</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Egy olyan eszközön, ahol már be vagy jelentkezve a Robloxba, nyisd meg a menüben a Quick Sign In pontot, és írd be ezt a kódot, vagy olvasd be a képet.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Várakozás a másik eszközödre</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} megtalálva. Erősítsd meg a bejelentkezést a másik eszközödön.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>A bejelentkezést megszakították a másik eszközödön.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Felvételek</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Saját sorrend</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Még nincsenek felvételek. Rögzíts a Robloxban vagy a Voidstrap klipperrel, és a videóid itt jelennek meg.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>A kijelölt videók áthelyezése a Lomtárba? Videók: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ez a videó használatban van. Zárd be az azt használó programot, és próbáld újra.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Törlöd a(z) {0} gyűjteményt? A videói a gépeden maradnak.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Tartalom</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Ehhez a fájltípushoz nincs előnézet.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Néhány alakzatot nem sikerült letölteni, ezért helyettük dobozok láthatók.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Háromszögek: {0:N0}</value>
   </data>
 </root>

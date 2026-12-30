@@ -1984,29 +1984,8 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>በጣም የቆየ</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ረጅሙ ጉብኝቶች</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>ስም ፣ ወደ ላይ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>ስም ፣ መውረድ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ሁሉም አገልጋዮች</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>የህዝብ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>የግል</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>የተያዘ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>አልተመዘገበም።</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>አገናኝ ቅዳ</value>
@@ -2016,12 +1995,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ምንም የሚታዩ ጉብኝቶች የሉም።</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>ያልታወቀ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>የተረጋገጠ: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxማስጀመር አልተቻለም።</value>
@@ -3222,6 +3195,24 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox በሚያተኩርበት ጊዜ ሙሉ ፍጥነት፣ ታግዶ ሳሉ ስሮትልል።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Robloxን ሳይቀይር በWindows በኩል በDirectX 12 ላይ ያስኬደዋል። FPS በእርስዎ ፒሲ ላይ የሚወሰን ሲሆን ከDirectX 11 ያነሰ ሊሆን ይችላል፣ ስለዚህ ሁለቱንም ይሞክሩ።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ይህ ፒሲ Robloxን በDirectX 12 ላይ ማስኬድ አይችልም። ግራፊክስ ካርዱ፣ ድራይቨሩ ወይም ይህ የWindows ስሪት አይደግፈውም።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox በDirectX 12 ላይ ስለተበላሸ Voidstrap DirectX 12ን አጥፍቶታል።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox በDirectX 12 ላይ እየሰራ ሳለ ፒሲዎ ስለተበላሸ ወይም ኃይል ስለተቋረጠበት Voidstrap DirectX 12ን አጥፍቶታል።</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>ቪአር ወይም በዚህ ፒሲ ላይ ያለ ሌላ ቅንብር የተለየ የግራፊክስ ሁነታ ስለሚፈልግ Roblox ያለ DirectX 12 ተጀምሯል።</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>የላቀ አጠቃላይ</value>
@@ -11423,5 +11414,131 @@ RiShade ይንቃ?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>ሌላ የSober ቅጂ ተጭኗል፣ ግን ጥቅም ላይ አይውልም።</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>እያንዳንዱን ፍሬም ከማየትዎ በፊት በቅርብ የመዳፊት እንቅስቃሴዎ መሠረት ያዞራል፣ ስለዚህ ካሜራው በፍጥነት ምላሽ ይሰጣል። NVIDIA Reflex 2ን ለሁሉም ግራፊክስ ካርዶች እንደገና ይሠራል።</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>የካሜራ መዘግየትን አሳይ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ካሜራው መዳፊትዎን ለመከተል ምን ያህል ጊዜ እንደሚወስድ ያለ Frame Warp እና ከእሱ ጋር ያሳያል።</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ወደ ጀምር ምናሌ አክል</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>የእርስዎ የጨዋታ አቋራጮች</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>በዴስክቶፕዎ እና በጀምር ምናሌ ውስጥ ያሉ ጨዋታዎች፣ ከRoblox የተሰኩትንም ጨምሮ።</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>የ{0} አቋራጭ ወደ ጀምር ምናሌዎ ታክሏል።</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ተጠቃሚዎች</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>የRoblox ተጠቃሚዎችን ፈልግ</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>የተጠቃሚ ስም ወይም የማሳያ ስም ይተይቡ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>አገልጋዩን በመፈተሽ ላይ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>አገልጋዩ እየሰራ ነው</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>አገልጋዩ ሞልቷል</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>አገልጋዩ ተዘግቷል</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ጉብኝቶች፦ {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>የተጫወቱበት ጊዜ</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ፋይሎች፦ {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ፊደላት</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ሞዴሎች</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>የተተኩ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>የመጀመሪያውን የምስል መጠን ጠብቅ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>የ@2x እና @3x ስሪቶችንም ተካ</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ይህ ፋይል የ{0} ፋይል ይፈልጋል።</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} ሞድ ይህን ፋይልም ይቀይራል እና ከእርስዎ ስሪት ይቀድማል።</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox የተቀየረ ቅጂን ችላ ስለሚል ወይም ስለማይቀበል Voidstrap ሲጀምር ይህን ፋይል ይዘላል።</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>የRoblox ፋይሎች አልተገኙም። Roblox ን አንድ ጊዜ በVoidstrap ያስጀምሩ፣ ከዚያ ያድሱ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ፈጣን መግቢያ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>አስቀድመው ወደ Roblox በገቡበት መሣሪያ ላይ በምናሌው ውስጥ Quick Sign In ይክፈቱና ይህን ኮድ ያስገቡ ወይም ምስሉን ይቃኙ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ሌላውን መሣሪያዎን በመጠበቅ ላይ</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ተገኝቷል። መግቢያውን በሌላው መሣሪያዎ ላይ ያረጋግጡ።</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>መግቢያው በሌላው መሣሪያዎ ላይ ተሰርዟል።</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ቅጂዎች</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>የእኔ ቅደም ተከተል</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>እስካሁን ምንም ቅጂ የለም። በRoblox ወይም በVoidstrap ክሊፐር ይቅረጹ፣ ቪዲዮዎችዎ እዚህ ይታያሉ።</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>የተመረጡትን ቪዲዮዎች ወደ ሪሳይክል ቢን ይውሰዱ? ቪዲዮዎች፦ {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ይህ ቪዲዮ በአገልግሎት ላይ ነው። የሚጠቀምበትን ፕሮግራም ይዝጉና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>ስብስቡ {0} ይሰረዝ? ቪዲዮዎቹ በኮምፒውተርዎ ላይ ይቆያሉ።</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ይዘት</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ይህ የፋይል ዓይነት ቅድመ እይታ የለውም።</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>አንዳንድ ቅርጾችን ማውረድ አልተቻለም፣ ስለዚህ በምትካቸው ሳጥኖች ይታያሉ።</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>ሦስት ማዕዘኖች፦ {0:N0}</value>
   </data>
 </root>

@@ -12,6 +12,8 @@ internal enum IconFit
 
 internal static class IconFile
 {
+    public static readonly int[] ShellSizes = [16, 20, 24, 32, 40, 48, 64, 256];
+
     public static void Write(Raster source, string path, IReadOnlyList<int> sizes, IconFit fit)
     {
         List<byte[]> frames = new List<byte[]>(sizes.Count);

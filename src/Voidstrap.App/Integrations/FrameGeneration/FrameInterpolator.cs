@@ -78,9 +78,9 @@ namespace Voidstrap.Integrations.FrameGeneration
             _gpu.Context.ClearUnorderedAccessView(_hold!.Write, new Color4(0, 0, 0, 0));
         }
 
-        public void Push(ID3D11ShaderResourceView? previous, ID3D11ShaderResourceView current)
+        public void Push(ID3D11ShaderResourceView? previous, ID3D11ShaderResourceView current, Vector4 turn = default)
         {
-            if (!_motion.Push(current))
+            if (!_motion.Push(current, null, turn with { W = turn.W * _gpu.Work.X / _width }))
                 return;
             (_oldHold, _hold) = (_hold, _oldHold);
             _phase = (_phase + 1) & 3;

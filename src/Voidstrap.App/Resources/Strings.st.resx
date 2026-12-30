@@ -1984,29 +1984,8 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Ea khale ka ho fetisisa</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Ketelo e telele ka ho fetisisa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Lebitso, ho nyoloha</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Lebitso, ho theoha</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Li-server tsohle</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Phatlalatsa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Ea lekunutu</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reserved</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Ha ea tlalehoa</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Kopitsa sehokelo</value>
@@ -2016,12 +1995,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Ha hona maeto a ka hlahang.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Tse sa tsejoeng</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>E hlahlojoa: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Ha e khone ho qala Roblox.</value>
@@ -3222,6 +3195,24 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Lebelo le felletseng ha Roblox e tsepamisitse maikutlo, e ts'oaroa ha o ntse o ntšoa.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>E tsamaisa Roblox ho DirectX 12 ka Windows, ntle le ho fetola Roblox. FPS e itšetlehile ka PC ea hau 'me e ka ba tlase ho feta ka DirectX 11, kahoo leka tse peli.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>PC ena e ke ke ea tsamaisa Roblox ho DirectX 12. Karete ea litšoantšo, draevara ea eona kapa mofuta ona oa Windows ha o e tšehetse.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox e ile ea senyeha ho DirectX 12, kahoo Voidstrap e timile DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>PC ea hau e ile ea senyeha kapa ea felloa ke motlakase ha Roblox e ntse e sebetsa ho DirectX 12, kahoo Voidstrap e timile DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox e qalile ntle le DirectX 12, hobane VR kapa tlhophiso e 'ngoe ho PC ena e hloka mokhoa o fapaneng oa litšoantšo.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Kakaretso e tsoetseng pele</value>
@@ -11419,5 +11410,131 @@ Bulela RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Khopi e nngwe ya Sober e kentswe mme ha e sebediswe.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>E sotha foreimi e 'ngoe le e 'ngoe ho latela motsamao oa morao-rao oa toeba ea hau pele u e bona, kahoo k'hamera e arabela ka potlako. E aha NVIDIA Reflex 2 bocha bakeng sa karete e 'ngoe le e 'ngoe ea litšoantšo.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Bontša tieho ea k'hamera</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>E bontša hore na k'hamera e nka nako e kae ho latela toeba ea hau, ntle le Frame Warp le ka eona.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Kenya ho menu ea Qala</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Likhutšoane tsa lipapali tsa hau</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Lipapali tse deskthopeng ea hau le ho menu ea Qala, ho kenyeletsoa le tse hokeletsoeng ho tsoa ho Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Khutšoane ea {0} e kentsoe ho menu ea hau ea Qala.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Basebedisi</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Batla basebedisi ba Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Ngola lebitso la mosebedisi kapa lebitso le bontshwang</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>E hlahloba seva</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Seva e ea sebetsa</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Seva e tletse</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Seva e koetsoe</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Maeto: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Nako ea ho bapala</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Lifaele: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Lifonte</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Mehlala</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>E nketsoe sebaka</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Boloka boholo ba pele ba setšoantšo</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Nkela le liphetolelo tsa @2x le @3x sebaka</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Faele ena e hloka faele ea {0}.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Mod ea {0} le eona e fetola faele ena 'me e hlola mofuta oa hau.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap e tlola faele ena ha e qala hobane Roblox e ne e tla hlokomoloha kapa e hane khopi e fetotsoeng.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Lifaele tsa Roblox ha lia fumanoa. Qala Roblox hang ka Voidstrap, ebe u khatholla.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Ho kena kapele</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Sesebelisoeng seo u seng u kene ho Roblox ho sona, bula Quick Sign In ho menu 'me u kenye khoutu ena, kapa u hlahlobe setšoantšo.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Re emetse sesebelisoa sa hau se seng</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Ho fumanoe {0}. Netefatsa ho kena sesebelisoeng sa hau se seng.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Ho kena ho hlakotsoe sesebelisoeng sa hau se seng.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Likhatiso</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Tatellano ea ka</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Ha ho likhatiso hajoale. Hatisa ho Roblox kapa ka clipper ea Voidstrap, 'me livideo tsa hau li tla hlaha mona.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Isa livideo tse khethiloeng ho Recycle Bin? Livideo: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Video ena e ntse e sebelisoa. Koala lenaneo le e sebelisang 'me u leke hape.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Hlakola pokello ea {0}? Livideo tsa eona li sala khomphuteng ea hau.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Dikahare</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Mofuta ona wa faele ha o na ponelopele.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Dibopeho tse ding di sitilwe ho jarollwa, kahoo ho bontshwa mabokose sebakeng sa tsona.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Dikgutlotharo: {0:N0}</value>
   </data>
 </root>

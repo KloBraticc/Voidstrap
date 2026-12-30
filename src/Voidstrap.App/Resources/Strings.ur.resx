@@ -1984,29 +1984,8 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>قدیم ترین</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>طویل ترین دورے</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>نام، صعودی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>نام، نزول</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>تمام سرورز</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>عوامی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>نجی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>محفوظ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ریکارڈ نہیں کیا گیا۔</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>لنک کاپی کریں۔</value>
@@ -2016,12 +1995,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>دکھانے کے لیے کوئی وزٹ نہیں۔</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامعلوم</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>چیک کیا گیا: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxلانچ نہیں ہو سکا۔</value>
@@ -3222,6 +3195,24 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>مکمل رفتار جب Roblox فوکس ہو، تھروٹل ہو جائے جب آپ کو ٹیب آؤٹ کیا جائے۔</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox کو تبدیل کیے بغیر اسے Windows کے ذریعے DirectX 12 پر چلاتا ہے۔ FPS آپ کے پی سی پر منحصر ہے اور DirectX 11 سے کم ہو سکتا ہے، اس لیے دونوں آزمائیں۔</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>یہ پی سی Roblox کو DirectX 12 پر نہیں چلا سکتا۔ گرافکس کارڈ، اس کا ڈرائیور یا Windows کا یہ ورژن اس کی حمایت نہیں کرتا۔</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 پر Roblox کریش ہو گیا، اس لیے Voidstrap نے DirectX 12 بند کر دیا۔</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>DirectX 12 پر Roblox چلتے وقت آپ کا پی سی کریش ہو گیا یا بجلی چلی گئی، اس لیے Voidstrap نے DirectX 12 بند کر دیا۔</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox DirectX 12 کے بغیر شروع ہوا، کیونکہ VR یا اس پی سی کی کسی اور ترتیب کو مختلف گرافکس موڈ چاہیے۔</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>اعلی درجے کی جنرل</value>
@@ -11423,5 +11414,131 @@ RiShade فعال کریں؟</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Sober کی ایک اور نقل انسٹال ہے اور استعمال نہیں ہوتی۔</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>آپ کے دیکھنے سے ذرا پہلے ہر فریم کو آپ کے ماؤس کی تازہ ترین حرکت کے مطابق گھماتا ہے، اس لیے کیمرہ تیزی سے ردعمل دیتا ہے۔ ہر گرافکس کارڈ کے لیے NVIDIA Reflex 2 کو دوبارہ بناتا ہے۔</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>کیمرے کی تاخیر دکھائیں</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>دکھاتا ہے کہ کیمرے کو آپ کے ماؤس کی پیروی میں کتنا وقت لگتا ہے، Frame Warp کے بغیر اور اس کے ساتھ۔</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>اسٹارٹ مینو میں شامل کریں</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>آپ کے گیم شارٹ کٹس</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>آپ کے ڈیسک ٹاپ اور اسٹارٹ مینو میں موجود گیمز، بشمول وہ جو Roblox سے پن کی گئی ہیں۔</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} کا شارٹ کٹ آپ کے اسٹارٹ مینو میں شامل کر دیا گیا۔</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>صارفین</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox صارفین تلاش کریں</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>صارف نام یا ڈسپلے نام ٹائپ کریں</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>سرور چیک ہو رہا ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>سرور چل رہا ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>سرور بھرا ہوا ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>سرور بند ہے</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>دورے: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>کھیلنے کا وقت</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>فائلیں: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>فونٹس</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>ماڈلز</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>تبدیل شدہ</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>تصویر کا اصل سائز برقرار رکھیں</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x اور @3x ورژن بھی تبدیل کریں</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>اس فائل کو {0} فائل درکار ہے۔</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>موڈ {0} بھی یہ فائل بدلتا ہے اور آپ کے ورژن پر ترجیح رکھتا ہے۔</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap آغاز پر یہ فائل چھوڑ دیتا ہے کیونکہ Roblox تبدیل شدہ کاپی کو نظر انداز یا مسترد کر دے گا۔</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox کی فائلیں نہیں ملیں۔ Voidstrap سے ایک بار Roblox چلائیں، پھر ریفریش کریں۔</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>فوری سائن ان</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>جس آلے پر آپ پہلے سے Roblox میں سائن ان ہیں، وہاں مینو میں Quick Sign In کھولیں اور یہ کوڈ درج کریں، یا تصویر اسکین کریں۔</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>آپ کے دوسرے آلے کا انتظار ہے</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} مل گیا۔ اپنے دوسرے آلے پر سائن ان کی تصدیق کریں۔</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>آپ کے دوسرے آلے پر سائن ان منسوخ کر دیا گیا۔</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ریکارڈنگز</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>میری ترتیب</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ابھی کوئی ریکارڈنگ نہیں۔ Roblox میں یا Voidstrap کلپر سے ریکارڈ کریں، آپ کی ویڈیوز یہاں نظر آئیں گی۔</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>منتخب ویڈیوز ری سائیکل بن میں منتقل کریں؟ ویڈیوز: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>یہ ویڈیو استعمال میں ہے۔ اسے استعمال کرنے والا پروگرام بند کر کے دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>مجموعہ {0} حذف کریں؟ اس کی ویڈیوز آپ کے پی سی پر رہیں گی۔</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>مواد</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>اس قسم کی فائل کا پیش منظر نہیں ہے۔</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>کچھ شکلیں ڈاؤن لوڈ نہیں ہو سکیں، اس لیے ان کی جگہ ڈبے دکھائے گئے ہیں۔</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>مثلث: {0:N0}</value>
   </data>
 </root>

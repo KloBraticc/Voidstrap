@@ -1984,29 +1984,8 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>အသက်အကြီးဆုံး</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>အကြာဆုံးလည်ပတ်မှု</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>အမည်၊ ကြီးလိုက်</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>အမည်၊ အဆင်း</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ဆာဗာအားလုံး</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>အများသူငှာ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>သီးသန့်</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>လက်ဝယ်ရှိတယ်။</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>မှတ်တမ်းတင်မထားပါဘူး။</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>လင့်ခ်ကို ကူးယူပါ။</value>
@@ -2016,12 +1995,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>ပြသရန် လာရောက်ခြင်း မရှိပါ။</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>မသိ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>စစ်ဆေးထားသည်- {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxကို ဖွင့်၍မရပါ။</value>
@@ -3222,6 +3195,24 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ကို အာရုံစိုက်နေချိန်၊ သင် tabbed လုပ်နေစဉ်အတွင်း အရှိန်အပြည့်။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox ကို မပြောင်းလဲဘဲ Windows မှတစ်ဆင့် DirectX 12 ဖြင့် လုပ်ဆောင်ပေးသည်။ FPS သည် သင့် PC ပေါ်မူတည်ပြီး DirectX 11 ထက် နိမ့်နိုင်သောကြောင့် နှစ်ခုလုံး စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ဤ PC သည် Roblox ကို DirectX 12 ဖြင့် မလုပ်ဆောင်နိုင်ပါ။ ဂရပ်ဖစ်ကတ်၊ ၎င်း၏ ဒရိုင်ဘာ သို့မဟုတ် ဤ Windows ဗားရှင်းက မပံ့ပိုးပါ။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox သည် DirectX 12 တွင် ပျက်ကျသွားသောကြောင့် Voidstrap က DirectX 12 ကို ပိတ်လိုက်သည်။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox ကို DirectX 12 ဖြင့် လုပ်ဆောင်နေစဉ် သင့် PC ပျက်ကျသွားသည် သို့မဟုတ် ပါဝါပြတ်သွားသောကြောင့် Voidstrap က DirectX 12 ကို ပိတ်လိုက်သည်။</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR သို့မဟုတ် ဤ PC ရှိ အခြားဆက်တင်တစ်ခုက မတူညီသော ဂရပ်ဖစ်မုဒ် လိုအပ်သောကြောင့် Roblox သည် DirectX 12 မပါဘဲ စတင်ခဲ့သည်။</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>အဆင့်မြင့် ဗိုလ်ချုပ်</value>
@@ -11423,5 +11414,131 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Sober နောက်ထပ်မိတ္တူတစ်ခု ထည့်သွင်းထားပြီး အသုံးမပြုပါ။</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>သင်မမြင်မီလေးတွင် ဖရိမ်တစ်ခုစီကို သင့်မောက်စ်၏ နောက်ဆုံးလှုပ်ရှားမှုအတိုင်း လှည့်ပေးသောကြောင့် ကင်မရာက ပိုမြန်စွာ တုံ့ပြန်သည်။ ဂရပ်ဖစ်ကတ်အားလုံးအတွက် NVIDIA Reflex 2 ကို ပြန်လည်ဖန်တီးထားသည်။</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ကင်မရာ နှောင့်နှေးမှုကို ပြပါ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Frame Warp မပါဘဲနှင့် ပါလျက် ကင်မရာက သင့်မောက်စ်နောက်လိုက်ရန် အချိန်မည်မျှကြာသည်ကို ပြသည်။</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Start menu သို့ ထည့်ရန်</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>သင့်ဂိမ်းဖြတ်လမ်းများ</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>သင့်ဒက်စ်တော့နှင့် Start menu ရှိ ဂိမ်းများ၊ Roblox မှ ပင်ထိုးထားသည့် ဂိမ်းများ အပါအဝင်။</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} အတွက် ဖြတ်လမ်းကို Start menu တွင် ထည့်ပြီးပါပြီ။</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>အသုံးပြုသူများ</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox အသုံးပြုသူများ ရှာရန်</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>အသုံးပြုသူအမည် သို့မဟုတ် ပြသမည့်အမည်ကို ရိုက်ထည့်ပါ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>ဆာဗာကို စစ်ဆေးနေသည်</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>ဆာဗာ အလုပ်လုပ်နေသည်</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>ဆာဗာ ပြည့်နေသည်</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>ဆာဗာ ပိတ်သွားပြီ</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ဝင်ရောက်မှု- {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ကစားချိန်</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ဖိုင်များ- {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ဖောင့်များ</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>မော်ဒယ်များ</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>အစားထိုးပြီး</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>မူရင်းပုံအရွယ်အစားကို ထိန်းထားရန်</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x နှင့် @3x ဗားရှင်းများကိုပါ အစားထိုးရန်</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ဤဖိုင်အတွက် {0} ဖိုင် လိုအပ်သည်။</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} mod ကလည်း ဤဖိုင်ကို ပြောင်းလဲပြီး သင့်ဗားရှင်းထက် ဦးစားပေးခံရသည်။</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox က ပြောင်းထားသောမိတ္တူကို လျစ်လျူရှု သို့မဟုတ် ငြင်းပယ်မည်ဖြစ်၍ Voidstrap သည် စတင်ချိန်တွင် ဤဖိုင်ကို ကျော်သည်။</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ဖိုင်များကို မတွေ့ပါ။ Voidstrap ဖြင့် Roblox ကို တစ်ကြိမ်ဖွင့်ပြီး ပြန်လည်စတင်ပါ။</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>အမြန်ဝင်ရောက်ခြင်း</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox သို့ ဝင်ထားပြီးသော စက်တွင် မီနူးမှ Quick Sign In ကိုဖွင့်ပြီး ဤကုဒ်ကို ထည့်ပါ သို့မဟုတ် ပုံကို စကင်ဖတ်ပါ။</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>သင့်အခြားစက်ကို စောင့်နေသည်</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} ကို တွေ့ပါပြီ။ သင့်အခြားစက်တွင် ဝင်ရောက်မှုကို အတည်ပြုပါ။</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>သင့်အခြားစက်တွင် ဝင်ရောက်မှုကို ပယ်ဖျက်လိုက်သည်။</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ရိုက်ကူးမှုများ</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ကျွန်ုပ်၏အစီအစဉ်</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ရိုက်ကူးမှု မရှိသေးပါ။ Roblox တွင် သို့မဟုတ် Voidstrap clipper ဖြင့် ရိုက်ကူးပါ၊ သင့်ဗီဒီယိုများ ဤနေရာတွင် ပေါ်လာမည်။</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ရွေးထားသောဗီဒီယိုများကို အမှိုက်ပုံးသို့ ရွှေ့မလား။ ဗီဒီယိုများ- {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ဤဗီဒီယိုကို အသုံးပြုနေသည်။ အသုံးပြုနေသော ပရိုဂရမ်ကို ပိတ်ပြီး ထပ်ကြိုးစားပါ။</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} စုစည်းမှုကို ဖျက်မလား။ ၎င်း၏ဗီဒီယိုများ သင့်ကွန်ပျူတာတွင် ကျန်ရှိမည်။</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>ပါဝင်သည့်အရာများ</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ဤဖိုင်အမျိုးအစားအတွက် အစမ်းကြည့်ရှုမှု မရှိပါ။</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ပုံသဏ္ဌာန်အချို့ကို ဒေါင်းလုဒ်မလုပ်နိုင်သဖြင့် ၎င်းတို့အစား သေတ္တာများကို ပြထားသည်။</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>တြိဂံများ: {0:N0}</value>
   </data>
 </root>

@@ -1984,29 +1984,8 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>אָולדאַסט</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>לאָנגעסט וויזיץ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>נאָמען, ארויף</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>נאָמען, אראפנידערן</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>אַלע סערווערס</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>ציבור</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>פּריוואַט</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>רעזערווירט</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ניט רעקאָרדעד</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>קאָפּי לינק</value>
@@ -2016,12 +1995,6 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>קיין וויזיץ צו ווייַזן.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>אומבאַקאַנט</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>אָפּגעשטעלט: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>קען נישט קאַטער Roblox.</value>
@@ -3222,6 +3195,24 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>גאַנץ גיכקייַט בשעת Roblox איז פאָוקיסט, גערגליד בשעת איר זענט טאַבבעד.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>לאָזט לויפֿן Roblox אויף DirectX 12 דורך Windows, אָן צו ענדערן Roblox. די FPS ווענדט זיך אין דײַן קאָמפּיוטער און קען זײַן נידעריקער ווי מיט DirectX 11, טאָ פּרוּוו ביידע.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>דער קאָמפּיוטער קען נישט לויפֿן Roblox אויף DirectX 12. די גראַפֿיק קאָרט, איר דרייווער אָדער די Windows ווערסיע שטיצט עס נישט.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox איז צעבראָכן געוואָרן אויף DirectX 12, דערפֿאַר האָט Voidstrap אויסגעלאָשן DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>דײַן קאָמפּיוטער האָט זיך צעבראָכן אָדער פֿאַרלוירן שטראָם בשעת Roblox איז געלאָפֿן אויף DirectX 12, דערפֿאַר האָט Voidstrap אויסגעלאָשן DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox האָט זיך אָנגעהויבן אָן DirectX 12, ווײַל VR אָדער אַן אַנדער אײַנשטעלונג אויף דעם קאָמפּיוטער דאַרף אַן אַנדער גראַפֿיק מאָדע.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>אַוואַנסירטע אַלגעמיינע</value>
@@ -11423,5 +11414,131 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>אַן אַנדער קאָפּיע פֿון Sober איז אינסטאַלירט און ווערט נישט געניצט.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>דרייט יעדן ראַם לויט דיין לעצטער מויז באַוועגונג פּונקט איידער דו זעסט אים, אַזוי די קאַמעראַ רעאַגירט שנעלער. בויט איבער NVIDIA Reflex 2 פֿאַר יעדער גראַפיקס קאָרט.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>ווייַז די פאַרהאַלטונג פון דער קאַמעראַ</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>ווייזט ווי לאַנג די קאַמעראַ נעמט צו נאָכפֿאָלגן דיין מויז, אָן און מיט Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>צולייגן צום סטאַרט מעניו</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>דיינע שפּיל דורכוועגן</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>שפּילן אויף דיין דעסקטאַפּ און אין סטאַרט מעניו, אַרייַנגערעכנט די וואָס זענען צוגעשפּיליעט פֿון Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>א דורכוועג פֿאַר {0} איז צוגעלייגט געוואָרן צום סטאַרט מעניו.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>באַניצער</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>זוכן Roblox באַניצער</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>שרייבט אַ באַניצער נאָמען אָדער ווײַז נאָמען</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>קאָנטראָלירט סערווער</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>סערווער לויפֿט</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>סערווער פֿול</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>סערווער פֿאַרמאַכט</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>באַזוכן: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>שפּיל צײַט</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>טעקעס: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>שריפֿטן</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>מאָדעלן</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>פֿאַרביטן</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>האַלטן די אָריגינעלע בילד גרייס</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>אויך פֿאַרבייטן די @2x און @3x ווערסיעס</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>די טעקע דאַרף אַ {0} טעקע.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>דער מאָד {0} ענדערט אויך די טעקע און גייט פֿאַר דײַן ווערסיע.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap היפּט איבער די טעקע בײַם אָנהייב ווײַל Roblox וואָלט איגנאָרירט אָדער אָפּגעוואָרפֿן אַ געענדערטע קאָפּיע.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>די Roblox טעקעס זענען נישט געפֿונען. הייבט אָן Roblox איין מאָל דורך Voidstrap, דערנאָך דערפֿרישט.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>שנעלער אַרײַנלאָג</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>אויף אַ מיטל וווּ איר זענט שוין אַרײַנגעלאָגט אין Roblox, עפֿנט Quick Sign In אין מעניו און גיט אַרײַן דעם קאָד, אָדער סקאַנירט דאָס בילד.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>וואַרט אויף אײַער אַנדער מיטל</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>געפֿונען {0}. באַשטעטיקט דעם אַרײַנלאָג אויף אײַער אַנדער מיטל.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>דער אַרײַנלאָג איז אָפּגערופֿן געוואָרן אויף אײַער אַנדער מיטל.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>רעקאָרדירונגען</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>מײַן סדר</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>נאָך קיין רעקאָרדירונגען. רעקאָרדירט אין Roblox אָדער מיטן Voidstrap קליפּער, און אײַערע ווידעאָס וועלן זיך באַווײַזן דאָ.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>אַריבערפֿירן די אויסגעקליבענע ווידעאָס אין מיסטקאַסטן? ווידעאָס: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>די ווידעאָ איז אין באַנוץ. פֿאַרמאַכט די פּראָגראַם וואָס ניצט זי און פּרוּווט נאָך אַ מאָל.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>אויסמעקן די זאַמלונג {0}? אירע ווידעאָס בלײַבן אויף אײַער קאָמפּיוטער.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>אינהאַלט</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>דער טיפּ טעקע האָט נישט קיין פאָרויסקוק.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>עטלעכע פאָרמען האָט מען נישט געקענט אַראָפּלאָדן, דעריבער ווערן אָנשטאָט זיי געוויזן קעסטלעך.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>דרײַעקן: {0:N0}</value>
   </data>
 </root>

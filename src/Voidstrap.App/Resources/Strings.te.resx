@@ -1984,29 +1984,8 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>అతి పురాతనమైనది</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>సుదీర్ఘ సందర్శనలు</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>పేరు, ఆరోహణ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>పేరు, అవరోహణ</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>అన్ని సర్వర్లు</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>పబ్లిక్</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>ప్రైవేట్</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>రిజర్వ్ చేయబడింది</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>నమోదు కాలేదు</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>లింక్ని కాపీ చేయండి</value>
@@ -2016,12 +1995,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>చూపించడానికి సందర్శనలు లేవు.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>తెలియదు</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>తనిఖీ చేయబడింది: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Robloxని ప్రారంభించడం సాధ్యపడలేదు.</value>
@@ -3222,6 +3195,24 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox ఫోకస్ చేయబడినప్పుడు పూర్తి వేగం, మీరు ట్యాబ్ చేయబడినప్పుడు థ్రెటిల్ అవుతుంది.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox ను మార్చకుండా, Windows ద్వారా దాన్ని DirectX 12 లో నడుపుతుంది. FPS మీ పీసీపై ఆధారపడి ఉంటుంది, DirectX 11 కంటే తక్కువగా కూడా ఉండవచ్చు, కాబట్టి రెండింటినీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ఈ పీసీ Roblox ను DirectX 12 లో నడపలేదు. గ్రాఫిక్స్ కార్డ్, దాని డ్రైవర్ లేదా ఈ Windows వెర్షన్ దీనికి మద్దతు ఇవ్వదు.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>DirectX 12 లో Roblox క్రాష్ అయింది, కాబట్టి Voidstrap DirectX 12 ను ఆఫ్ చేసింది.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>DirectX 12 లో Roblox నడుస్తున్నప్పుడు మీ పీసీ క్రాష్ అయింది లేదా విద్యుత్ పోయింది, కాబట్టి Voidstrap DirectX 12 ను ఆఫ్ చేసింది.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR కు లేదా ఈ పీసీలోని మరో సెట్టింగ్కు వేరే గ్రాఫిక్స్ మోడ్ అవసరం కాబట్టి Roblox DirectX 12 లేకుండా ప్రారంభమైంది.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>అధునాతన జనరల్</value>
@@ -11423,5 +11414,131 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Sober మరో కాపీ ఇన్‌స్టాల్ అయి ఉంది, అది ఉపయోగించబడదు.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>మీరు చూసే ముందే ప్రతి ఫ్రేమ్ను మీ తాజా మౌస్ కదలికకు అనుగుణంగా తిప్పుతుంది, కాబట్టి కెమెరా వేగంగా స్పందిస్తుంది. ప్రతి గ్రాఫిక్స్ కార్డ్ కోసం NVIDIA Reflex 2 ను తిరిగి సృష్టిస్తుంది.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>కెమెరా ఆలస్యాన్ని చూపండి</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Frame Warp లేకుండా మరియు దానితో కెమెరా మీ మౌస్ను అనుసరించడానికి ఎంత సమయం పడుతుందో చూపిస్తుంది.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>ప్రారంభ మెనుకు జోడించండి</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>మీ గేమ్ షార్ట్‌కట్‌లు</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>మీ డెస్క్‌టాప్ మరియు ప్రారంభ మెనులోని గేమ్‌లు, Roblox నుండి పిన్ చేసిన వాటితో సహా.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} షార్ట్‌కట్ మీ ప్రారంభ మెనుకు జోడించబడింది.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>వినియోగదారులు</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox వినియోగదారులను శోధించు</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>వినియోగదారు పేరు లేదా ప్రదర్శన పేరు టైప్ చేయండి</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>సర్వర్ తనిఖీ అవుతోంది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>సర్వర్ నడుస్తోంది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>సర్వర్ నిండింది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>సర్వర్ మూసివేయబడింది</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>సందర్శనలు: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>ఆడిన సమయం</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ఫైళ్లు: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>ఫాంట్‌లు</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>మోడళ్లు</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>మార్చినవి</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>చిత్రం అసలు పరిమాణాన్ని ఉంచండి</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x మరియు @3x వెర్షన్‌లను కూడా మార్చండి</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ఈ ఫైల్‌కు {0} ఫైల్ అవసరం.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} మోడ్ కూడా ఈ ఫైల్‌ను మారుస్తుంది మరియు మీ వెర్షన్ కంటే ముందుంటుంది.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>మార్చిన కాపీని Roblox విస్మరిస్తుంది లేదా తిరస్కరిస్తుంది కాబట్టి Voidstrap ప్రారంభంలో ఈ ఫైల్‌ను దాటవేస్తుంది.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox ఫైళ్లు కనుగొనబడలేదు. Voidstrap ద్వారా ఒకసారి Roblox ప్రారంభించి, రిఫ్రెష్ చేయండి.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>త్వరిత సైన్ ఇన్</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>మీరు ఇప్పటికే Roblox లో సైన్ ఇన్ అయిన పరికరంలో, మెనులో Quick Sign In తెరిచి ఈ కోడ్ నమోదు చేయండి, లేదా చిత్రాన్ని స్కాన్ చేయండి.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>మీ మరో పరికరం కోసం వేచి ఉంది</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} కనుగొనబడింది. మీ మరో పరికరంలో సైన్ ఇన్‌ను నిర్ధారించండి.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>మీ మరో పరికరంలో సైన్ ఇన్ రద్దు చేయబడింది.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>రికార్డింగ్‌లు</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>నా క్రమం</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ఇంకా రికార్డింగ్‌లు లేవు. Roblox లో లేదా Voidstrap క్లిప్పర్‌తో రికార్డ్ చేయండి, మీ వీడియోలు ఇక్కడ కనిపిస్తాయి.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ఎంచుకున్న వీడియోలను రీసైకిల్ బిన్‌కు తరలించాలా? వీడియోలు: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ఈ వీడియో వాడుకలో ఉంది. దాన్ని వాడుతున్న ప్రోగ్రామ్‌ను మూసి మళ్ళీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} సేకరణను తొలగించాలా? దాని వీడియోలు మీ పీసీలోనే ఉంటాయి.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>విషయాలు</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ఈ రకమైన ఫైల్‌కు ప్రివ్యూ లేదు.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>కొన్ని ఆకారాలు డౌన్‌లోడ్ కాలేదు, కాబట్టి వాటి బదులు పెట్టెలు చూపబడుతున్నాయి.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>త్రిభుజాలు: {0:N0}</value>
   </data>
 </root>

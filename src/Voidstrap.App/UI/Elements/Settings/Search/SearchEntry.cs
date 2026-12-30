@@ -12,6 +12,7 @@ internal enum SearchGroup
     Mods,
     Accounts,
     Games,
+    Users,
 }
 
 internal sealed record SearchEntry(string Id, SearchGroup Group, string Title, SymbolRegular Icon, Action<MainWindow> Open)

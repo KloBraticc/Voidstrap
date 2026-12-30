@@ -2074,29 +2074,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>最早</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>停留最久</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>名称升序</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>名称降序</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>所有服务器</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>公共</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>私人</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>保留</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>未记录</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>复制链接</value>
@@ -2106,12 +2085,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>没有可显示的访问记录。</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>未知</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>检查时间：{0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>无法启动 Roblox。</value>
@@ -3438,6 +3411,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox 处于焦点时全速运行，切换到其他窗口时限速。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>通过 Windows 让 Roblox 在 DirectX 12 上运行，不会更改 Roblox。FPS 取决于您的电脑，可能低于 DirectX 11，因此请两种都试试。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>此电脑无法在 DirectX 12 上运行 Roblox。显卡、显卡驱动程序或此 Windows 版本不支持。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox 在 DirectX 12 上崩溃，因此 Voidstrap 已关闭 DirectX 12。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox 在 DirectX 12 上运行时您的电脑崩溃或断电，因此 Voidstrap 已关闭 DirectX 12。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox 未使用 DirectX 12 启动，因为 VR 或此电脑上的其他设置需要不同的图形模式。</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>高级常规</value>
@@ -11729,5 +11720,131 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>还安装了另一份 Sober,未被使用。</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>在您看到画面之前，按照您最新的鼠标移动转动每一帧，让镜头反应更快。为所有显卡重新实现 NVIDIA Reflex 2。</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>显示镜头延迟</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>显示镜头跟上鼠标需要多长时间，包括未使用和使用 Frame Warp 的情况。</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>添加到“开始”菜单</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>您的游戏快捷方式</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>您桌面和“开始”菜单中的游戏，包括从 Roblox 固定的游戏。</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>已将 {0} 的快捷方式添加到“开始”菜单。</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>搜索 Roblox 用户</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>输入用户名或显示名称</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>正在检查服务器</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>服务器运行中</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>服务器已满</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>服务器已关闭</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>游玩次数：{0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>游戏时长</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>文件：{0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>已替换</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>保持原始图片大小</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>同时替换 @2x 和 @3x 版本</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>此文件需要 {0} 文件。</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>模组 {0} 也会更改此文件，并优先于您的版本。</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap 启动时会跳过此文件，因为 Roblox 会忽略或拒绝修改过的副本。</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>未找到 Roblox 文件。请先通过 Voidstrap 启动一次 Roblox，然后刷新。</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>快速登录</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>在已登录 Roblox 的设备上，打开菜单中的 Quick Sign In 并输入此代码，或扫描图片。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>正在等待您的另一台设备</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>已找到 {0}。请在另一台设备上确认登录。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>已在您的另一台设备上取消登录。</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>录像</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>我的顺序</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>还没有录像。在 Roblox 中或使用 Voidstrap 剪辑工具录制，您的视频会显示在这里。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>将所选视频移到回收站？视频：{0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>此视频正在使用中。请关闭正在使用它的程序，然后重试。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>删除收藏集 {0}？其中的视频会保留在您的电脑上。</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>此类文件没有预览。</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>部分形状无法下载，因此以方块代替显示。</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>三角形：{0:N0}</value>
   </data>
 </root>

@@ -523,7 +523,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         "Roblox will open straight from your browser, without Voidstrap starting first. Launching from Voidstrap still updates Roblox and applies your mods, then Voidstrap closes as soon as Roblox starts.\n\n"
         + "These stop working:\n"
         + "•  Overlays, including the FPS counter, crosshair, classic topbar and homepage background\n"
-        + "•  RiShade shaders, anti aliasing, frame generation and fake fullscreen\n"
+        + "•  RiShade shaders, anti aliasing, frame generation, Frame Warp and fake fullscreen\n"
         + "•  Discord Rich Presence\n"
         + "•  Game history, server location and Smart Join\n"
         + "•  Custom window title, game icon and borderless window\n"

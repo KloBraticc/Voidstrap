@@ -1984,29 +1984,8 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Хамгийн ахмад</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Хамгийн урт айлчлалууд</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Нэр, дээшлэх</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Нэр, буурах</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Бүх серверүүд</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Олон нийтийн</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Хувийн</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Захиалагдсан</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Бүртгээгүй</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Холбоосыг хуулах</value>
@@ -2016,12 +1995,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Үзүүлэх айлчлал байхгүй.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Тодорхойгүй</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Шалгасан: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox-г эхлүүлж чадсангүй.</value>
@@ -3222,6 +3195,24 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox анхаарлаа төвлөрүүлж байх үед бүрэн хурдтай, таныг табаас гарах үед багасна.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox-г өөрчлөхгүйгээр Windows-оор дамжуулан DirectX 12 дээр ажиллуулна. FPS таны компьютероос хамаарах бөгөөд DirectX 11-ээс бага байж болзошгүй тул хоёуланг нь туршиж үзээрэй.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Энэ компьютер Roblox-г DirectX 12 дээр ажиллуулах боломжгүй. График карт, түүний драйвер эсвэл Windows-ийн энэ хувилбар үүнийг дэмждэггүй.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox DirectX 12 дээр гэнэт зогссон тул Voidstrap DirectX 12-г унтраалаа.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox DirectX 12 дээр ажиллаж байх үед таны компьютер гэнэт зогссон эсвэл тэжээл нь тасарсан тул Voidstrap DirectX 12-г унтраалаа.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR эсвэл энэ компьютерийн өөр тохиргоонд өөр график горим шаардлагатай тул Roblox DirectX 12-гүйгээр эхэллээ.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Дэвшилтэт генерал</value>
@@ -11426,5 +11417,131 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Sober-ийн өөр хуулбар суулгагдсан бөгөөд ашиглагдахгүй.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Таныг харахын өмнөхөн кадр бүрийг хулганы тань хамгийн сүүлийн хөдөлгөөнд тааруулан эргүүлдэг тул камер илүү хурдан хариу үйлдэл үзүүлнэ. NVIDIA Reflex 2-ыг бүх график картад зориулан дахин бүтээсэн.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Камерын саатлыг харуулах</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Камер таны хулганыг дагахад хэр удаж байгааг Frame Warp-гүй болон Frame Warp-тай үед харуулна.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Эхлэх цэсэнд нэмэх</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Таны тоглоомын товчлолууд</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Таны ажлын талбар болон Эхлэх цэсэнд байгаа тоглоомууд, Roblox дээрээс бэхэлснийг оролцуулаад.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} тоглоомын товчлол Эхлэх цэсэнд нэмэгдлээ.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Хэрэглэгчид</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox хэрэглэгч хайх</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Хэрэглэгчийн нэр эсвэл харагдах нэр бичнэ үү</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Сервер шалгаж байна</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Сервер ажиллаж байна</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Сервер дүүрсэн</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Сервер хаагдсан</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Зочлолт: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Тоглосон хугацаа</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Файл: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Фонт</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Загвар</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Сольсон</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Зургийн анхны хэмжээг хадгалах</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x болон @3x хувилбарыг мөн солих</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Энэ файлд {0} файл хэрэгтэй.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>{0} мод мөн энэ файлыг өөрчилдөг бөгөөд таны хувилбараас давуу.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox өөрчилсөн хуулбарыг үл тоох эсвэл татгалзах тул Voidstrap эхлэхдээ энэ файлыг алгасдаг.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-ийн файл олдсонгүй. Voidstrap-аар Roblox-ийг нэг удаа эхлүүлээд шинэчилнэ үү.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Хурдан нэвтрэх</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Roblox-д аль хэдийн нэвтэрсэн төхөөрөмж дээрээ цэснээс Quick Sign In нээж энэ кодыг оруулах эсвэл зургийг уншуулна уу.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Таны нөгөө төхөөрөмжийг хүлээж байна</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} олдлоо. Нөгөө төхөөрөмж дээрээ нэвтрэлтийг баталгаажуулна уу.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Нөгөө төхөөрөмж дээр нэвтрэлтийг цуцалсан.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Бичлэгүүд</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Миний дараалал</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Одоогоор бичлэг алга. Roblox дотор эсвэл Voidstrap клиппереэр бичвэл таны видео энд гарна.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Сонгосон видеог хогийн сав руу зөөх үү? Видео: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Энэ видео ашиглагдаж байна. Ашиглаж буй програмыг хаагаад дахин оролдоно уу.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>{0} цуглуулгыг устгах уу? Видеонууд нь таны компьютерт үлдэнэ.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Агуулга</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Энэ төрлийн файлыг урьдчилан харах боломжгүй.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Зарим хэлбэрийг татаж чадсангүй, тиймээс оронд нь хайрцаг харуулж байна.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Гурвалжин: {0:N0}</value>
   </data>
 </root>

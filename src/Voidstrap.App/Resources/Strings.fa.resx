@@ -2110,29 +2110,8 @@
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>قدیمی‌ترین</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>طولانی‌ترین بازدید</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>نام، صعودی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>نام، نزولی</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>همهٔ سرورها</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>عمومی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>خصوصی</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>رزروشده</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>ثبت نشده</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>کپی پیوند</value>
@@ -2142,12 +2121,6 @@
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>بازدیدی برای نمایش وجود ندارد.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>نامشخص</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>بررسی‌شده: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>اجرای Roblox ممکن نشد.</value>
@@ -3474,6 +3447,24 @@
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>سرعت کامل وقتی Roblox در فوکوس است، محدود وقتی به پنجره دیگری می‌روید.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox را بدون تغییر دادن آن، از طریق Windows روی DirectX 12 اجرا می‌کند. میزان FPS به رایانه شما بستگی دارد و ممکن است از DirectX 11 کمتر باشد، پس هر دو را امتحان کنید.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>این رایانه نمی‌تواند Roblox را روی DirectX 12 اجرا کند. کارت گرافیک، درایور آن یا این نسخه Windows از آن پشتیبانی نمی‌کند.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox روی DirectX 12 از کار افتاد، برای همین Voidstrap گزینه DirectX 12 را خاموش کرد.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>هنگام اجرای Roblox روی DirectX 12 رایانه شما از کار افتاد یا برق آن قطع شد، برای همین Voidstrap گزینه DirectX 12 را خاموش کرد.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox بدون DirectX 12 شروع به کار کرد، چون VR یا تنظیم دیگری در این رایانه به حالت گرافیکی متفاوتی نیاز دارد.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>عمومی پیشرفته</value>
@@ -11729,5 +11720,131 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>نسخهٔ دیگری از Sober نصب شده است و استفاده نمی‌شود.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>هر فریم را درست پیش از دیدن آن بر اساس آخرین حرکت ماوس شما می‌چرخاند تا دوربین سریع‌تر واکنش نشان دهد. NVIDIA Reflex 2 را برای همه کارت‌های گرافیک بازسازی می‌کند.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>نمایش تأخیر دوربین</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>نشان می‌دهد چقدر طول می‌کشد تا دوربین ماوس شما را دنبال کند، بدون Frame Warp و با آن.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>افزودن به منوی استارت</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>میان‌برهای بازی شما</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>بازی‌های روی دسکتاپ و منوی استارت شما، از جمله بازی‌هایی که از Roblox سنجاق شده‌اند.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>میان‌بر {0} به منوی استارت شما اضافه شد.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>کاربران</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>جستجوی کاربران Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>نام کاربری یا نام نمایشی را وارد کنید</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>در حال بررسی سرور</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>سرور فعال است</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>سرور پر است</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>سرور بسته شده</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>بازدیدها: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>زمان بازی</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>پرونده‌ها: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>قلم‌ها</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>مدل‌ها</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>جایگزین‌شده</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>حفظ اندازه اصلی تصویر</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>نسخه‌های @2x و @3x هم جایگزین شوند</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>این پرونده به یک پرونده {0} نیاز دارد.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>مود {0} هم این پرونده را تغییر می‌دهد و بر نسخه شما اولویت دارد.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap هنگام اجرا از این پرونده می‌گذرد، چون Roblox نسخه تغییریافته را نادیده می‌گیرد یا رد می‌کند.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>پرونده‌های Roblox پیدا نشد. یک بار Roblox را با Voidstrap اجرا کنید و سپس تازه‌سازی کنید.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>ورود سریع</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>در دستگاهی که از قبل وارد Roblox شده‌اید، Quick Sign In را از منو باز کنید و این کد را وارد کنید یا تصویر را اسکن کنید.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>در انتظار دستگاه دیگر شما</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} پیدا شد. ورود را در دستگاه دیگرتان تأیید کنید.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>ورود در دستگاه دیگر شما لغو شد.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ضبط‌ها</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ترتیب من</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>هنوز ضبطی وجود ندارد. در Roblox یا با کلیپر Voidstrap ضبط کنید تا ویدیوهایتان اینجا نمایش داده شوند.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>ویدیوهای انتخاب‌شده به سطل بازیافت منتقل شوند؟ ویدیوها: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>این ویدیو در حال استفاده است. برنامه‌ای را که از آن استفاده می‌کند ببندید و دوباره امتحان کنید.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>مجموعه {0} حذف شود؟ ویدیوهای آن روی رایانه شما می‌مانند.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>محتوا</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>این نوع فایل پیش‌نمایش ندارد.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>بعضی شکل‌ها دانلود نشدند، برای همین به جای آن‌ها جعبه نشان داده می‌شود.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>مثلث‌ها: {0:N0}</value>
   </data>
 </root>

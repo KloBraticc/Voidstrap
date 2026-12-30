@@ -1,0 +1,26 @@
+<UserControl x:Class="Voidstrap.UI.Elements.Controls.RecordingPlayer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:appUi="clr-namespace:Voidstrap.UI" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Focusable="True" FocusVisualStyle="{x:Null}" PreviewKeyDown="Player_PreviewKeyDown" Unloaded="Player_Unloaded" IsVisibleChanged="Player_IsVisibleChanged">
+  <DockPanel>
+    <Grid DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <ui:Button x:Name="PlayButton" Width="38" Height="34" Padding="0" Appearance="Primary" Icon="Play24" ToolTip="{resources:Loc Ui_Pages_Play}" AutomationProperties.Name="{resources:Loc Ui_Pages_Play}" Click="Play_Click" />
+      <Slider x:Name="Seek" Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsMoveToPointEnabled="True" Focusable="False" ValueChanged="Seek_ValueChanged" />
+      <TextBlock x:Name="TimeText" Grid.Column="2" MinWidth="92" VerticalAlignment="Center" TextAlignment="Right" FontSize="12.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+      <StackPanel Grid.Column="3" Margin="14,0,0,0" Orientation="Horizontal" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsIntegration}">
+        <ui:SymbolIcon Symbol="Speaker224" FontSize="16" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Slider x:Name="Loudness" Width="90" Margin="8,0,0,0" VerticalAlignment="Center" Minimum="0" Maximum="1" Value="0.7" IsMoveToPointEnabled="True" Focusable="False" AutomationProperties.Name="{resources:Loc Ui_Mods_Volume}" ValueChanged="Loudness_ValueChanged" />
+      </StackPanel>
+    </Grid>
+    <Border CornerRadius="8" ClipToBounds="True" Background="Black" MouseLeftButtonDown="Picture_MouseLeftButtonDown">
+      <Grid>
+        <Image x:Name="Still" Stretch="Uniform" />
+        <ContentControl x:Name="VideoHost" Focusable="False" />
+        <TextBlock x:Name="ProblemText" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Bottom" TextWrapping="Wrap" Foreground="White" Visibility="Collapsed" />
+      </Grid>
+    </Border>
+  </DockPanel>
+</UserControl>

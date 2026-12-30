@@ -1984,29 +1984,8 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>ყველაზე ძველი</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>ყველაზე გრძელი ვიზიტები</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>სახელი, აღმავალი</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>სახელი, დაღმავალი</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>ყველა სერვერი</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>საჯარო</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>პირადი</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>დაცულია</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>არ არის ჩაწერილი</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>დააკოპირეთ ბმული</value>
@@ -2016,12 +1995,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>საჩვენებელი ვიზიტები არ არის.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>უცნობი</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>შემოწმებულია: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox-ის გაშვება ვერ მოხერხდა.</value>
@@ -3222,6 +3195,24 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>სრული სიჩქარე, როცა Roblox არის ფოკუსირებული, დათრგუნულია, როცა ჩანართი ხართ.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>უშვებს Roblox-ს DirectX 12-ზე Windows-ის მეშვეობით, Roblox-ის შეცვლის გარეშე. FPS დამოკიდებულია თქვენს კომპიუტერზე და შეიძლება DirectX 11-ზე დაბალი იყოს, ამიტომ სცადეთ ორივე.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>ამ კომპიუტერს არ შეუძლია Roblox-ის გაშვება DirectX 12-ზე. გრაფიკული ბარათი, მისი დრაივერი ან Windows-ის ეს ვერსია მას მხარს არ უჭერს.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ავარიულად დაიხურა DirectX 12-ზე, ამიტომ Voidstrap-მა გამორთო DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>თქვენი კომპიუტერი ავარიულად გაითიშა ან დენი გაუწყდა, სანამ Roblox DirectX 12-ზე მუშაობდა, ამიტომ Voidstrap-მა გამორთო DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox გაეშვა DirectX 12-ის გარეშე, რადგან VR-ს ან ამ კომპიუტერის სხვა პარამეტრს განსხვავებული გრაფიკული რეჟიმი სჭირდება.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>მოწინავე გენერალი</value>
@@ -11424,5 +11415,131 @@ Uptime: {1}
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>დაინსტალირებულია Sober-ის სხვა ასლიც, რომელიც არ გამოიყენება.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>აბრუნებს თითოეულ კადრს თქვენი თაგვის ბოლო მოძრაობის მიხედვით ზუსტად მანამდე, სანამ მას დაინახავთ, ამიტომ კამერა უფრო სწრაფად რეაგირებს. ხელახლა ქმნის NVIDIA Reflex 2-ს ყველა გრაფიკული ბარათისთვის.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>კამერის შეყოვნების ჩვენება</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>აჩვენებს, რამდენი დრო სჭირდება კამერას, რომ თქვენს თაგვს მიჰყვეს, Frame Warp-ის გარეშე და მასთან ერთად.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>დაწყების მენიუში დამატება</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>თქვენი თამაშების მალსახმობები</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>თამაშები თქვენს სამუშაო მაგიდასა და დაწყების მენიუში, მათ შორის Roblox-იდან მიმაგრებული.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0}-ის მალსახმობი დაემატა დაწყების მენიუს.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>მომხმარებლები</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox მომხმარებლების ძიება</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>შეიყვანეთ მომხმარებლის სახელი ან საჩვენებელი სახელი</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>სერვერის შემოწმება</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>სერვერი მუშაობს</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>სერვერი სავსეა</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>სერვერი დახურულია</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>ვიზიტები: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>თამაშის დრო</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ფაილები: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>შრიფტები</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>მოდელები</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>ჩანაცვლებული</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>სურათის საწყისი ზომის შენარჩუნება</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x და @3x ვერსიების ჩანაცვლებაც</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>ამ ფაილს სჭირდება {0} ფაილი.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>მოდი {0} ასევე ცვლის ამ ფაილს და უპირატესია თქვენს ვერსიაზე.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap გაშვებისას ტოვებს ამ ფაილს, რადგან Roblox შეცვლილ ასლს უგულებელყოფს ან უარყოფს.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox-ის ფაილები ვერ მოიძებნა. ერთხელ გაუშვით Roblox Voidstrap-ით და განაახლეთ.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>სწრაფი შესვლა</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>მოწყობილობაზე, სადაც უკვე შესული ხართ Roblox-ში, მენიუში გახსენით Quick Sign In და შეიყვანეთ ეს კოდი, ან დაასკანერეთ სურათი.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>ველოდებით თქვენს მეორე მოწყობილობას</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>ნაპოვნია {0}. დაადასტურეთ შესვლა მეორე მოწყობილობაზე.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>შესვლა გაუქმდა თქვენს მეორე მოწყობილობაზე.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>ჩანაწერები</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>ჩემი თანმიმდევრობა</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>ჩანაწერები ჯერ არ არის. ჩაწერეთ Roblox-ში ან Voidstrap-ის კლიპერით და თქვენი ვიდეოები აქ გამოჩნდება.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>გადავიტანოთ არჩეული ვიდეოები სანაგვე ურნაში? ვიდეოები: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>ეს ვიდეო გამოიყენება. დახურეთ პროგრამა, რომელიც მას იყენებს, და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>წაიშალოს კოლექცია {0}? მისი ვიდეოები თქვენს კომპიუტერში დარჩება.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>შიგთავსი</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>ამ ტიპის ფაილს გადახედვა არ აქვს.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>ზოგიერთი ფორმის ჩამოტვირთვა ვერ მოხერხდა, ამიტომ მათ ნაცვლად ყუთებია ნაჩვენები.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>სამკუთხედები: {0:N0}</value>
   </data>
 </root>

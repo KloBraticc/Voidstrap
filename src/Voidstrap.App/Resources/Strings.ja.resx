@@ -2083,29 +2083,8 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>古い順</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>滞在時間が長い順</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>名前 (昇順)</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>名前 (降順)</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>すべてのサーバー</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>公開</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>プライベート</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>予約済み</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>記録なし</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>リンクをコピー</value>
@@ -2115,12 +2094,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>表示する訪問履歴はありません。</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>不明</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>確認日時: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Roblox を起動できませんでした。</value>
@@ -3447,6 +3420,24 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Roblox がフォーカスされている間は全速、別のウィンドウに切り替えると制限します。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Roblox を変更せずに、Windows 経由で DirectX 12 で動かします。FPS はお使いの PC によって異なり、DirectX 11 より低くなる場合もあるため、両方お試しください。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>この PC では Roblox を DirectX 12 で動かせません。グラフィックカード、そのドライバー、またはこのバージョンの Windows が対応していません。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox が DirectX 12 でクラッシュしたため、Voidstrap が DirectX 12 をオフにしました。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Roblox が DirectX 12 で動作中に PC がクラッシュしたか電源が切れたため、Voidstrap が DirectX 12 をオフにしました。</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>VR またはこの PC の別の設定が異なるグラフィックモードを必要とするため、Roblox は DirectX 12 なしで起動しました。</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>詳細な一般設定</value>
@@ -11730,5 +11721,131 @@ RiShade を有効にしますか?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Sober がもう 1 つインストールされていますが、使用されません。</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>表示される直前に、最新のマウスの動きに合わせて各フレームの向きを変えるため、カメラの反応が速くなります。NVIDIA Reflex 2 をすべてのグラフィックカード向けに再現した機能です。</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>カメラの遅延を表示</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>カメラがマウスに追従するまでの時間を、Frame Warp なしの場合とありの場合で表示します。</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>スタートメニューに追加</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>ゲームのショートカット一覧</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>デスクトップとスタートメニューにあるゲームです。Roblox からピン留めしたものも含まれます。</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>{0} のショートカットをスタートメニューに追加しました。</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox のユーザーを検索</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>ユーザー名または表示名を入力してください</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>サーバーを確認中</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>サーバー稼働中</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>サーバー満員</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>サーバー終了</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>訪問回数: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>プレイ時間</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>ファイル: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>フォント</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>置き換え済み</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>元の画像サイズを保つ</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>@2x と @3x のバージョンも置き換える</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>このファイルには {0} ファイルが必要です。</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>MOD「{0}」もこのファイルを変更しており、そちらが優先されます。</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Roblox が変更されたコピーを無視または拒否するため、Voidstrap は起動時にこのファイルをスキップします。</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Roblox のファイルが見つかりません。Voidstrap から Roblox を一度起動し、更新してください。</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>クイックサインイン</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>すでに Roblox にサインインしているデバイスで、メニューの Quick Sign In を開いてこのコードを入力するか、画像をスキャンしてください。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>別のデバイスを待っています</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} が見つかりました。別のデバイスでサインインを確認してください。</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>別のデバイスでサインインがキャンセルされました。</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>録画</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>自分の順番</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>まだ録画がありません。Roblox か Voidstrap のクリッパーで録画すると、ここに動画が表示されます。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>選択した動画をごみ箱に移動しますか？ 動画数: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>この動画は使用中です。使用しているプログラムを閉じて、もう一度お試しください。</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>コレクション「{0}」を削除しますか？ 中の動画は PC に残ります。</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>この種類のファイルにはプレビューがありません。</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>一部の形状をダウンロードできなかったため、代わりに箱を表示しています。</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>三角形: {0:N0}</value>
   </data>
 </root>

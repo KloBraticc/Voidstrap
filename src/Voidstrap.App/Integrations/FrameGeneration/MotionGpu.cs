@@ -7,7 +7,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 {
     internal sealed class MotionGpu : IDisposable
     {
-        private const int Slots = 8;
+        private const int Slots = 16;
 
         private readonly List<IDisposable> _owned = [];
         private readonly ID3D11SamplerState[] _samplers;
@@ -90,6 +90,15 @@ namespace Voidstrap.Integrations.FrameGeneration
             GpuImage? output2,
             int groupSize,
             params ReadOnlySpan<ID3D11ShaderResourceView?> inputs
+        ) => Dispatch(shader, output, output2, (output.Width + groupSize - 1) / groupSize, (output.Height + groupSize - 1) / groupSize, inputs);
+
+        public void Dispatch(
+            ID3D11ComputeShader shader,
+            GpuImage output,
+            GpuImage? output2,
+            int groupsX,
+            int groupsY,
+            params ReadOnlySpan<ID3D11ShaderResourceView?> inputs
         )
         {
             _writes[0] = output.Write;
@@ -98,7 +107,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             Bind(inputs);
             Context.CSSetShaderResources(0, _reads);
             Context.CSSetShader(shader);
-            Context.Dispatch((uint)((output.Width + groupSize - 1) / groupSize), (uint)((output.Height + groupSize - 1) / groupSize), 1);
+            Context.Dispatch((uint)groupsX, (uint)groupsY, 1);
         }
 
         public void Dispose()

@@ -145,7 +145,10 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
         set
         {
             if (CursorManager.OverrideActive != value)
+            {
                 Run(Strings.Ui_Mods_CouldNotUseCursorImage, () => CursorManager.SetOverrideEnabled(value));
+                Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
+            }
             OnPropertyChanged();
             OnPropertyChanged(nameof(IsStyleEditable));
         }
@@ -175,6 +178,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
                 return;
             App.Settings.Prop.RobloxCursorOverrideSize = size;
             App.Settings.SaveDeferred();
+            Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
             OnPropertyChanged();
         }
     }
@@ -245,6 +249,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
                 return;
             App.Settings.Prop.RobloxCursorOverrideCentered = value;
             App.Settings.SaveDeferred();
+            Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
             OnPropertyChanged();
         }
     }
@@ -354,12 +359,20 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
         if (dialog.ShowDialog() != true)
             return;
         Run(Strings.Ui_Mods_CouldNotUseCursorImage, () => CursorManager.SetOverrideImage(kind, dialog.FileName));
-        RefreshOverridePreviews();
+        ApplyOverrideImages();
     }
 
     private void RemoveOverrideImage(CursorOverrideKind kind)
     {
         Run(Strings.Ui_Mods_CouldNotUseCursorImage, () => CursorManager.ClearOverrideImage(kind));
+        ApplyOverrideImages();
+    }
+
+    private void ApplyOverrideImages()
+    {
+        App.Settings.Prop.RobloxCursorOverrideRevision++;
+        App.Settings.SaveDeferred();
+        Voidstrap.Integrations.Overlays.OverlayHub.RefreshCrosshair();
         RefreshOverridePreviews();
     }
 

@@ -1984,29 +1984,8 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>Eelst</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Längsten Visiten</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Numm, opsteigend</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Numm, erofgaang</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>All Serveren</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>Ëffentlech</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>Privat</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reservéiert</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Net opgeholl</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Link kopéieren</value>
@@ -2016,12 +1995,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Keng Visiten ze weisen.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>Onbekannt</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Iwwerpréift: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Konnt Robloxnet starten.</value>
@@ -3222,6 +3195,24 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Voll Geschwindegkeet wärend Roblox fokusséiert ass, gedrosselt wärend Dir erausgeet.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Léisst Roblox iwwer Windows op DirectX 12 lafen, ouni Roblox z'änneren. D'FPS hänken vun Ärem PC of a kënne méi niddreg si wéi mat DirectX 11, probéiert also béid.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Dëse PC kann Roblox net op DirectX 12 lafe loossen. D'Grafikkaart, hire Treiber oder dës Windows-Versioun ënnerstëtzt et net.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Roblox ass op DirectX 12 ofgestierzt, dofir huet Voidstrap DirectX 12 ausgeschalt.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Äre PC ass ofgestierzt oder hat kee Stroum méi, wärend Roblox op DirectX 12 gelaf ass, dofir huet Voidstrap DirectX 12 ausgeschalt.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Roblox ass ouni DirectX 12 gestart, well VR oder eng aner Astellung op dësem PC en anere Grafikmodus brauch.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Erweidert Allgemeng</value>
@@ -11424,5 +11415,131 @@ RiShade aktivéieren?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Eng aner Kopie vu Sober ass installéiert a gëtt net benotzt.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Dréit all Frame no Ärer leschter Mausbewegung, kuerz ier Dir e gesitt, sou datt d'Kamera méi séier reagéiert. Baut NVIDIA Reflex 2 fir all Grafikkaart no.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Kameraverzögerung weisen</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Weist, wéi laang d'Kamera brauch, fir Ärer Maus ze follegen, ouni a mat Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>An de Startmenü setzen</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Deng Spillofkierzungen</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Spiller um Desktop an am Startmenü, och déi, déi aus Roblox ugepinnt goufen.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>D'Ofkierzung fir {0} gouf an de Startmenü gesat.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Benotzer</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Roblox Benotzer sichen</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Gëff e Benotzernumm oder en Uweisnumm an</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Server gëtt iwwerpréift</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Server leeft</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Server voll</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Server zou</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Besicher: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Spillzäit</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Dateien: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Schrëften</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modeller</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Ersat</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Original Bildgréisst behalen</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Och d'@2x- an @3x-Versiounen ersetzen</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Dës Datei brauch eng {0}-Datei.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>De Mod {0} ännert dës Datei och an huet Virrang virun denger Versioun.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Voidstrap iwwerspréngt dës Datei beim Start, well Roblox eng geännert Kopie géif ignoréieren oder oflehnen.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>D'Roblox-Dateien goufen net fonnt. Start Roblox eemol iwwer Voidstrap an aktualiséier dann.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Séier Umeldung</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Op engem Apparat, op deem s du schonn bei Roblox ugemellt bass, maach Quick Sign In am Menü op a gëff dëse Code an, oder scann d'Bild.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Waart op däin aneren Apparat</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>{0} fonnt. Confirméier d'Umeldung op dengem aneren Apparat.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>D'Umeldung gouf op dengem aneren Apparat ofgebrach.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Opnamen</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Meng Reiefolleg</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Nach keng Opnamen. Huel a Roblox oder mam Voidstrap Clipper op, da stinn deng Videoen hei.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Déi ausgewielt Videoen an de Pabeierkuerf réckelen? Videoen: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Dëse Video gëtt grad benotzt. Maach de Programm zou, deen e benotzt, a probéier et nach eng Kéier.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>D'Sammlung {0} läschen? Hir Videoe bleiwen op dengem PC.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Inhalt</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Fir dësen Dateityp gëtt et keng Virschau.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>E puer Forme konnten net erofgeluede ginn, dofir gi stattdesse Këschte gewisen.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Dräiecker: {0:N0}</value>
   </data>
 </root>

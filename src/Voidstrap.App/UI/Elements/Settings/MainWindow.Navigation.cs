@@ -53,6 +53,12 @@ public partial class MainWindow
 
     internal void OpenThemeEditorPage() => ShowPage(ref _themeEditorPage);
 
+    internal void OpenRecordingsPage()
+    {
+        PagesMenuPopup.IsOpen = false;
+        ShowPage(ref _recordingsPage).ShowList();
+    }
+
     internal void OpenModPacksPage()
     {
         PagesMenuPopup.IsOpen = false;

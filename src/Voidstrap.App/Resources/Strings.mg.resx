@@ -1984,29 +1984,8 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="ContextMenu.GameHistory.Oldest" xml:space="preserve">
     <value>tranainy</value>
   </data>
-  <data name="ContextMenu.GameHistory.MostPlayed" xml:space="preserve">
-    <value>Fitsidihana lava indrindra</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameAscending" xml:space="preserve">
-    <value>Anarana, miakatra</value>
-  </data>
-  <data name="ContextMenu.GameHistory.NameDescending" xml:space="preserve">
-    <value>Anarana, midina</value>
-  </data>
   <data name="ContextMenu.GameHistory.AllServers" xml:space="preserve">
     <value>Ny mpizara rehetra</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
-    <value>-bahoaka</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Private" xml:space="preserve">
-    <value>TSY MIANKINA</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Reserved" xml:space="preserve">
-    <value>Reserved</value>
-  </data>
-  <data name="ContextMenu.GameHistory.EndUnknown" xml:space="preserve">
-    <value>Tsy voarakitra</value>
   </data>
   <data name="ContextMenu.GameHistory.CopyLink" xml:space="preserve">
     <value>Mandika rohy</value>
@@ -2016,12 +1995,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
     <value>Tsy misy fitsidihana aseho.</value>
-  </data>
-  <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
-    <value>TSY FANTATRA</value>
-  </data>
-  <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
-    <value>Voamarina: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
     <value>Tsy afaka nandefa Roblox.</value>
@@ -3222,6 +3195,24 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
     <value>Hafainganam-pandeha feno raha mifantoka amin'ny Roblox, voatsindry rehefa voasakana ianao.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12" xml:space="preserve">
+    <value>DirectX 12</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Description" xml:space="preserve">
+    <value>Mampandeha ny Roblox amin'ny DirectX 12 amin'ny alalan'ny Windows, nefa tsy manova ny Roblox. Miankina amin'ny solosainao ny FPS ary mety ho ambany noho ny amin'ny DirectX 11, koa andramo izy roa.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unsupported" xml:space="preserve">
+    <value>Tsy afaka mampandeha ny Roblox amin'ny DirectX 12 ity solosaina ity. Tsy mahazaka izany ny karatra sary, ny mpamiliny na ity dikan'ny Windows ity.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Crashed" xml:space="preserve">
+    <value>Nianjera ny Roblox tamin'ny DirectX 12, ka novonoin'ny Voidstrap ny DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Restarted" xml:space="preserve">
+    <value>Nianjera na tapaka herinaratra ny solosainao raha nandeha tamin'ny DirectX 12 ny Roblox, ka novonoin'ny Voidstrap ny DirectX 12.</value>
+  </data>
+  <data name="Ui.Bootstrapper.DirectX12.Unavailable" xml:space="preserve">
+    <value>Nanomboka tsy nisy DirectX 12 ny Roblox, satria mila fomba sary hafa ny VR na fikirana hafa amin'ity solosaina ity.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>Jeneraly Advanced</value>
@@ -11418,5 +11409,131 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
     <value>Misy dika hafa amin'ny Sober voapetraka nefa tsy ampiasaina.</value>
+  </data>
+  <data name="Ui.Mods.FrameWarp" xml:space="preserve">
+    <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
+    <value>Mamadika ny frame tsirairay araka ny fihetsiky ny totozinao farany alohan'ny hahitanao azy, ka mamaly haingana kokoa ny fakan-tsary. Mamerina manamboatra ny NVIDIA Reflex 2 ho an'ny karatra sary rehetra.</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatency" xml:space="preserve">
+    <value>Asehoy ny fahataran'ny fakan-tsary</value>
+  </data>
+  <data name="Ui.Mods.ShowCameraLatencyDescription" xml:space="preserve">
+    <value>Mampiseho ny fotoana ilain'ny fakan-tsary hanarahana ny totozinao, tsy misy sy misy Frame Warp.</value>
+  </data>
+  <data name="Ui.Shortcuts.AddToStartMenu" xml:space="preserve">
+    <value>Ampio amin'ny menu Start</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Title" xml:space="preserve">
+    <value>Ireo fanafohezana lalaonao</value>
+  </data>
+  <data name="Ui.Shortcuts.PinnedGames.Description" xml:space="preserve">
+    <value>Lalao eo amin'ny birao sy ao amin'ny menu Start, anisan'izany ireo nopetahana avy amin'ny Roblox.</value>
+  </data>
+  <data name="Library.StartMenuShortcutCreated" xml:space="preserve">
+    <value>Nampiana tao amin'ny menu Start ny fanafohezana ho an'i {0}.</value>
+  </data>
+  <data name="Ui.Main.PaletteUsers" xml:space="preserve">
+    <value>Mpampiasa</value>
+  </data>
+  <data name="Ui.Main.SearchRobloxUsers" xml:space="preserve">
+    <value>Hikaroka mpampiasa Roblox</value>
+  </data>
+  <data name="Ui.Main.PaletteUsersHint" xml:space="preserve">
+    <value>Soraty ny anaran'ny mpampiasa na ny anarana aseho</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Checking" xml:space="preserve">
+    <value>Manamarina ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Running" xml:space="preserve">
+    <value>Mandeha ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Full" xml:space="preserve">
+    <value>Feno ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Ended" xml:space="preserve">
+    <value>Mihidy ny mpizara</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Visits" xml:space="preserve">
+    <value>Fitsidihana: {0}</value>
+  </data>
+  <data name="ContextMenu.GameHistory.TimePlayed" xml:space="preserve">
+    <value>Fotoana nilalaovana</value>
+  </data>
+  <data name="Ui.ModExplorer.FileCount" xml:space="preserve">
+    <value>Rakitra: {0}</value>
+  </data>
+  <data name="Ui.ModExplorer.Fonts" xml:space="preserve">
+    <value>Endritsoratra</value>
+  </data>
+  <data name="Ui.ModExplorer.Models" xml:space="preserve">
+    <value>Modely</value>
+  </data>
+  <data name="Ui.ModExplorer.Replaced" xml:space="preserve">
+    <value>Nosoloina</value>
+  </data>
+  <data name="Ui.ModExplorer.KeepSize" xml:space="preserve">
+    <value>Tazony ny haben'ny sary tany am-boalohany</value>
+  </data>
+  <data name="Ui.ModExplorer.AllScales" xml:space="preserve">
+    <value>Soloy koa ny dikan-teny @2x sy @3x</value>
+  </data>
+  <data name="Ui.ModExplorer.WrongType" xml:space="preserve">
+    <value>Mila rakitra {0} ity rakitra ity.</value>
+  </data>
+  <data name="Ui.ModExplorer.Covered" xml:space="preserve">
+    <value>Manova ity rakitra ity koa ny mod {0} ary mandresy ny anao.</value>
+  </data>
+  <data name="Ui.ModExplorer.Skipped" xml:space="preserve">
+    <value>Dinganin'i Voidstrap ity rakitra ity rehefa manomboka satria tsy horaharahain'i Roblox na holaviny ny dika novaina.</value>
+  </data>
+  <data name="Ui.ModExplorer.NoRoblox" xml:space="preserve">
+    <value>Tsy hita ny rakitra Roblox. Alefaso indray mandeha amin'ny Voidstrap i Roblox, avy eo havaozy.</value>
+  </data>
+  <data name="Accounts.QuickSignIn" xml:space="preserve">
+    <value>Fidirana haingana</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Steps" xml:space="preserve">
+    <value>Amin'ny fitaovana efa niditra tao amin'ny Roblox, sokafy ny Quick Sign In ao amin'ny menio ary ampidiro ity kaody ity, na skanao ny sary.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Waiting" xml:space="preserve">
+    <value>Miandry ny fitaovanao hafa</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Found" xml:space="preserve">
+    <value>Hita i {0}. Hamafiso ny fidirana ao amin'ny fitaovanao hafa.</value>
+  </data>
+  <data name="Accounts.QuickSignIn.Cancelled" xml:space="preserve">
+    <value>Nofoanana tao amin'ny fitaovanao hafa ny fidirana.</value>
+  </data>
+  <data name="Ui.Recordings.Title" xml:space="preserve">
+    <value>Rakikira</value>
+  </data>
+  <data name="Ui.Recordings.Custom" xml:space="preserve">
+    <value>Ny filaharako</value>
+  </data>
+  <data name="Ui.Recordings.Empty" xml:space="preserve">
+    <value>Tsy mbola misy rakikira. Raketo ao amin'ny Roblox na amin'ny clipper Voidstrap, dia hiseho eto ny horonan-tsarinao.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteConfirm" xml:space="preserve">
+    <value>Afindra any amin'ny Dabam-pako ve ireo horonan-tsary voafidy? Horonan-tsary: {0}</value>
+  </data>
+  <data name="Ui.Recordings.InUse" xml:space="preserve">
+    <value>Ampiasaina ity horonan-tsary ity. Akatony ny programa mampiasa azy dia andramo indray.</value>
+  </data>
+  <data name="Ui.Recordings.DeleteCollection" xml:space="preserve">
+    <value>Hofafana ve ny fanangonana {0}? Mijanona ao amin'ny solosainao ny horonan-tsariny.</value>
+  </data>
+  <data name="Ui.Preview.Contents" xml:space="preserve">
+    <value>Votoaty</value>
+  </data>
+  <data name="Ui.Preview.NotSupported" xml:space="preserve">
+    <value>Tsy misy topi-maso ho an'ity karazan-drakitra ity.</value>
+  </data>
+  <data name="Ui.Preview.MissingShapes" xml:space="preserve">
+    <value>Tsy azo nalaina ny endrika sasany, ka boaty no aseho ho solony.</value>
+  </data>
+  <data name="Ui.Preview.Triangles" xml:space="preserve">
+    <value>Telolafy: {0:N0}</value>
   </data>
 </root>
