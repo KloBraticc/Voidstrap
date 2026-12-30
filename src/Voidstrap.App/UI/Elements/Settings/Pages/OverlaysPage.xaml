@@ -78,7 +78,7 @@
         </StackPanel>
       </ui:CardExpander>
 
-      <controls:OptionControl Margin="0,8,0,0" Header="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Title}" Description="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
+      <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Title}" Description="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
         <ui:ToggleSwitch IsChecked="{Binding AllowMusicIslandShortcutsOutsideGame, Mode=TwoWay}" />
       </controls:OptionControl>
 
