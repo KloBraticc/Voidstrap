@@ -347,6 +347,8 @@ public partial class DiscordRichPresence : IDisposable
             presence.Timestamps?.Start?.Ticks.ToString() ?? string.Empty,
             presence.Timestamps?.End?.Ticks.ToString() ?? string.Empty,
             presence.Party?.ID ?? string.Empty,
+            presence.Party?.Size.ToString() ?? string.Empty,
+            presence.Party?.Max.ToString() ?? string.Empty,
             presence.Secrets?.JoinSecret ?? string.Empty,
             buttons
         );
