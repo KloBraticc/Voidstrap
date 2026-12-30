@@ -3091,8 +3091,17 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generování snímků V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Přidá generované snímky mezi skutečné. Mírně zvýší zpoždění vstupu. Pozastaví se, když Roblox už běží stejně rychle jako vaše obrazovka.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Plynulejší pohyb s malým zpožděním. Neomezeně překračuje Hz vaší obrazovky a více vytěžuje GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Zapnuto</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Zapnuto + Neomezeně</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Zobrazit generované snímky</value>
@@ -3108,6 +3117,21 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Síla</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Mírná</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Střední</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Silná</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Plná</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Vypnuto</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Místo toho simulovat</value>
@@ -5286,6 +5310,9 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Pásma v Hz. 0 dB je neutrální, až plus minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>V Linuxu ekvalizér mění skladby z vaší knihovny, ale ne Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Náhled: </value>
@@ -10124,16 +10151,16 @@ Příklad:
     <value>Během hraní deaktivujte sazbu</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Spouští shadery pro následné zpracování RiShade Vulkan, efekty hloubky a předvolby oblohy/počasí v Mocktailu, aniž by měnil shadery Robloxu.</value>
+    <value>Spouští shadery pro následné zpracování RiShade Vulkan, efekty hloubky a předvolby oblohy/počasí v Sober / Mocktailu, aniž by měnil shadery Robloxu.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadery RiShade (Mocktail)</value>
+    <value>Shadery RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Následné zpracování Vulkan, efekty hloubky a předvolby oblohy/počasí pro Mocktail.</value>
+    <value>Následné zpracování Vulkan, efekty hloubky a předvolby oblohy/počasí pro Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Rozšíření RiShade nepodporuje Sober. Chcete-li používat shadery RiShade, přepněte běhové prostředí hráče na Mocktail.</value>
+    <value>Chcete-li používat shadery RiShade, přepněte běhové prostředí hráče na Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Obloha a počasí</value>
@@ -10214,7 +10241,7 @@ Příklad:
     <value>Polární záře</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade používá svůj Vulkan shaderový řetězec v Mocktailu, aniž by měnil shadery Robloxu. Sober není podporován.
+    <value>RiShade používá svůj Vulkan shaderový řetězec v Sober / Mocktailu, aniž by měnil shadery Robloxu.
 
 Zapnout RiShade?</value>
   </data>
@@ -10531,7 +10558,7 @@ Zapnout RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Spouští skutečné shadery ReShade v Soberu a Mocktailu přes Vulkan s hloubkou z vykreslovacích průchodů Robloxu.</value>
+    <value>Spouští skutečné shadery ReShade v Soberu, Rosemary a Mocktailu přes Vulkan s hloubkou z vykreslovacích průchodů Robloxu.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se napojí na vykreslovací průchody Vulkan v Robloxu a bere hloubkový buffer spolu s obrázky swapchainu, takže hloubkové efekty fungují bez zásahu do shaderů Robloxu.</value>
@@ -10549,7 +10576,7 @@ Zapnout RiShade?</value>
     <value>Efekty</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Zaškrtnuté efekty běží v pořadí výběru při dalším spuštění Soberu nebo Mocktailu.</value>
+    <value>Zaškrtnuté efekty běží v pořadí výběru při dalším spuštění Soberu, Rosemary nebo Mocktailu.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Otevřít složku shaderů</value>
@@ -10570,7 +10597,7 @@ Zapnout RiShade?</value>
     <value>ReShade běží v Soberu a Mocktailu. Přepněte běhové prostředí hráče na jedno z nich.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade je zapnutý a RiShade s ReShade nemohou v Mocktailu běžet společně, proto je ReShade vynechán. Vypněte RiShade nebo použijte Sober.</value>
+    <value>RiShade je zapnutý a RiShade s ReShade nemohou v Sober / Mocktailu běžet společně, proto je ReShade vynechán. Vypněte RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirace a kredity</value>
@@ -11685,8 +11712,47 @@ Zapnout RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hlasitost {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} není nainstalován. Tentokrát může Roblox otevřít {1} a {0} zůstane výchozí.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Použít {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail se nestihl včas spustit.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Poslední dokončený krok: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vrstva Vulkan {0} není nainstalována.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox se spustí bez těchto efektů.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopie původního souboru je zachována.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>není součástí nainstalovaného Robloxu</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nenačítá soubory {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} je nainstalován pro tohoto uživatele</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} je nainstalován pro celý systém</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Je nainstalována další kopie Sober, která se nepoužívá.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Natočí každý snímek podle vašeho posledního pohybu myši těsně předtím, než ho uvidíte, takže kamera reaguje rychleji. Napodobuje NVIDIA Reflex 2 pro každou grafickou kartu.</value>

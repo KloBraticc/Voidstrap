@@ -376,7 +376,7 @@ public static class McpToolCatalog
             ),
             T(
                 "manage_rishade",
-                "Read RiShade status, turn it on or off, and change its look. Windows: switch the active ReShade preset. Linux (Mocktail only, Sober is not supported): set the sky and the 16 Vulkan shader strengths, which a running game picks up live.",
+                "Read RiShade status, turn it on or off, and change its look. Windows: switch the active ReShade preset. Linux (Sober and Mocktail): set the sky and the 16 Vulkan shader strengths, which a running game picks up live.",
                 Kind.Write,
                 new JsonObject
                 {

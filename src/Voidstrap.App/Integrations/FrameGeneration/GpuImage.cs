@@ -1,3 +1,4 @@
+using Vortice.Direct3D;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 
@@ -5,7 +6,7 @@ namespace Voidstrap.Integrations.FrameGeneration
 {
     internal sealed class GpuImage : IDisposable
     {
-        public GpuImage(ID3D11Device device, int width, int height, Format format)
+        public GpuImage(ID3D11Device device, int width, int height, Format format, int layers = 0)
         {
             Width = width;
             Height = height;
@@ -15,15 +16,21 @@ namespace Voidstrap.Integrations.FrameGeneration
                     Width = (uint)width,
                     Height = (uint)height,
                     MipLevels = 1,
-                    ArraySize = 1,
+                    ArraySize = (uint)Math.Max(1, layers),
                     Format = format,
                     SampleDescription = new SampleDescription(1, 0),
                     Usage = ResourceUsage.Default,
                     BindFlags = BindFlags.ShaderResource | BindFlags.UnorderedAccess,
                 }
             );
-            Read = device.CreateShaderResourceView(Texture);
-            Write = device.CreateUnorderedAccessView(Texture);
+            Read = device.CreateShaderResourceView(
+                Texture,
+                layers == 0 ? null : new ShaderResourceViewDescription(Texture, ShaderResourceViewDimension.Texture2DArray, format)
+            );
+            Write = device.CreateUnorderedAccessView(
+                Texture,
+                layers == 0 ? null : new UnorderedAccessViewDescription(Texture, UnorderedAccessViewDimension.Texture2DArray, format)
+            );
         }
 
         public int Width { get; }

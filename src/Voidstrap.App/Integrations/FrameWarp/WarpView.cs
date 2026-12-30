@@ -15,6 +15,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public GpuImage Near { get; } = new(device, cellsX, cellsY, Format.R16G16_Float);
 
+        public GpuImage Flow { get; } = new(device, cellsX, cellsY, Format.R16G16B16A16_Float);
+
         public GpuImage Plate { get; } = new(device, width + rimX * 2, height + rimY * 2, Format.R16G16B16A16_Float);
 
         public GpuImage Around { get; } = new(device, Sights, 4, Format.R16_Float);
@@ -38,6 +40,7 @@ namespace Voidstrap.Integrations.FrameWarp
             Clean.Dispose();
             Matte.Dispose();
             Near.Dispose();
+            Flow.Dispose();
             Plate.Dispose();
             Fill.Dispose();
             Around.Dispose();

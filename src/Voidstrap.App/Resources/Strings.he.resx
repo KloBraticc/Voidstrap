@@ -1445,7 +1445,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>מופעל</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>נָכֶה</value>
+    <value>מושבת</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>מושב ופעילות</value>
@@ -2884,8 +2884,17 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>יצירת פריימים V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>מוסיף פריימים שנוצרו בין אלה האמיתיים. מוסיף קצת עיכוב קלט. מושהה כאשר Roblox כבר פועל באותה מהירות כמו המסך שלך.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>תנועה חלקה יותר עם מעט עיכוב. ללא הגבלה עובר את ה-Hz של המסך שלך ומשתמש יותר ב-GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>כבוי</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>פועל</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>פועל + ללא הגבלה</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>הצג מסגרות שנוצרו</value>
@@ -2901,6 +2910,21 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>כּוֹחַ</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>קלה</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>בינונית</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>חזקה</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>מלאה</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>מושבת</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>לדמות במקום זאת</value>
@@ -5130,6 +5154,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>הלהקות הן בהרץ. 0 dB הוא ניטרלי, עד פלוס מינוס 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>ב־Linux האקולייזר משנה שירים מהספרייה שלך, אבל לא את Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>תצוגה מקדימה:</value>
@@ -9813,16 +9840,16 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>השבת את הקומפוזיטור בזמן משחק</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>מריץ שיידרים של עיבוד לאחר RiShade Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר ב-Mocktail בלי לגעת בשיידרים של Roblox.</value>
+    <value>מריץ שיידרים של עיבוד לאחר RiShade Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר ב-Sober / Mocktail בלי לגעת בשיידרים של Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>שיידרים של RiShade ‏(Mocktail)</value>
+    <value>שיידרים של RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>עיבוד לאחר Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר עבור Mocktail.</value>
+    <value>עיבוד לאחר Vulkan, אפקטי עומק והגדרות קבועות של שמיים/מזג אוויר עבור Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>התוסף RiShade אינו תומך ב-Sober. החלף את סביבת הריצה של השחקן ל-Mocktail כדי להשתמש בשיידרים של RiShade.</value>
+    <value>החלף את סביבת הריצה של השחקן ל-Sober / Mocktail כדי להשתמש בשיידרים של RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>שמיים ומזג אוויר</value>
@@ -9903,7 +9930,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>זוהר קוטבי</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade משתמש בצינור השיידרים של Vulkan שלו ב-Mocktail בלי לגעת בשיידרים של Roblox. אין תמיכה ב-Sober.
+    <value>RiShade משתמש בצינור השיידרים של Vulkan שלו ב-Sober / Mocktail בלי לגעת בשיידרים של Roblox.
 
 להפעיל את RiShade?</value>
   </data>
@@ -10220,7 +10247,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>{0} ש׳</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>מריץ שיידרים אמיתיים של ReShade ב-Sober וב-Mocktail דרך Vulkan, עם עומק ממעברי הרינדור של Roblox.</value>
+    <value>מריץ שיידרים אמיתיים של ReShade ב-Sober, ב-Rosemary וב-Mocktail דרך Vulkan, עם עומק ממעברי הרינדור של Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade מתחבר למעברי הרינדור של Vulkan ב-Roblox ולוקח את מאגר העומק יחד עם תמונות ה-swapchain, כך שאפקטי עומק עובדים בלי לגעת בשיידרים של Roblox.</value>
@@ -10238,7 +10265,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>אפקטים</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>אפקטים מסומנים פועלים לפי סדר הבחירה בהפעלה הבאה של Sober או Mocktail.</value>
+    <value>אפקטים מסומנים פועלים לפי סדר הבחירה בהפעלה הבאה של Sober, Rosemary או Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>פתח את תיקיית השיידרים</value>
@@ -10259,7 +10286,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>ReShade פועל ב-Sober וב-Mocktail. החלף את סביבת הריצה של השחקן לאחד מהם.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade מופעל, ו-RiShade ו-ReShade לא יכולים לפעול יחד ב-Mocktail, לכן ReShade מדולג. כבה את RiShade או השתמש ב-Sober.</value>
+    <value>RiShade מופעל, ו-RiShade ו-ReShade לא יכולים לפעול יחד ב-Sober / Mocktail, לכן ReShade מדולג. כבה את RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>השראה וקרדיטים</value>
@@ -11374,8 +11401,47 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>עוצמת קול {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} לא מותקן. {1} יכול לפתוח את Roblox הפעם, ו-{0} נשאר ברירת המחדל שלך.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>שימוש ב-{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail לא סיים להיפתח בזמן.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>השלב האחרון שהושלם: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>שכבת Vulkan ‏{0} לא מותקנת.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ייפתח בלי האפקטים האלה.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>עותק של הקובץ המקורי נשמר.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>לא חלק מ-Roblox המותקן</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox לא טוען קובצי {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} מותקן עבור המשתמש הזה</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} מותקן עבור כל המערכת</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>מותקן עותק נוסף של Sober שאינו בשימוש.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>מסובב כל פריים לפי תנועת העכבר האחרונה שלך רגע לפני שהוא מוצג, כך שהמצלמה מגיבה מהר יותר. בונה מחדש את NVIDIA Reflex 2 לכל כרטיס מסך.</value>

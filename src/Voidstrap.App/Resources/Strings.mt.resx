@@ -1445,7 +1445,7 @@ Tixtieq li tippermetti l-mod tat-test?</value>
     <value>Ippermettiet</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>B'diżabilità</value>
+    <value>Diżattivat</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessjoni u attività</value>
@@ -2884,8 +2884,17 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ġenerazzjoni tal-qafas V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Iżżid frejms iġġenerati bejn dawk reali. Iżżid ftit dewmien tad-dħul. Tieqaf meta Roblox diġà jaħdem b'ħeffa daqs l-iskrin tiegħek.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Moviment aktar lixx bi ftit dewmien. Bla limitu imur lil hinn mill-Hz tal-iskrin tiegħek u juża aktar GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Mitfi</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Mixgħul</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Mixgħul + Bla limitu</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Uri frejms iġġenerati</value>
@@ -2901,6 +2910,21 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Qawwa</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ħafifa</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Moderata</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Qawwija</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Sħiħa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Diżattivat</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Issimula minflok</value>
@@ -5130,6 +5154,9 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Il-meded huma f'Hz. 0 dB huwa newtrali, sa aktar jew nieqes 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Fuq Linux, l-equalizer ibiddel il-kanzunetti mil-librerija tiegħek, iżda mhux Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Preview:</value>
@@ -9819,16 +9846,16 @@ Eżempju:
     <value>Iddiżattiva l-kompożitur waqt il-logħob</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Iħaddem shaders ta' wara l-ipproċessar Vulkan ta' RiShade, effetti tal-fond u presets tas-sema/temp fuq Mocktail mingħajr ma jmiss ix-shaders ta' Roblox.</value>
+    <value>Iħaddem shaders ta' wara l-ipproċessar Vulkan ta' RiShade, effetti tal-fond u presets tas-sema/temp fuq Sober / Mocktail mingħajr ma jmiss ix-shaders ta' Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shaders ta' RiShade (Mocktail)</value>
+    <value>Shaders ta' RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ipproċessar ta' wara Vulkan, effetti tal-fond u presets tas-sema/temp għal Mocktail.</value>
+    <value>Ipproċessar ta' wara Vulkan, effetti tal-fond u presets tas-sema/temp għal Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober mhuwiex appoġġat mill-estensjoni RiShade. Aqleb l-ambjent tat-tħaddim tal-plejer għal Mocktail biex tuża x-shaders ta' RiShade.</value>
+    <value>Aqleb l-ambjent tat-tħaddim tal-plejer għal Sober / Mocktail biex tuża x-shaders ta' RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Sema u temp</value>
@@ -9909,7 +9936,7 @@ Eżempju:
     <value>Awrora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade juża l-pipeline tax-shaders Vulkan tiegħu fuq Mocktail mingħajr ma jmiss ix-shaders ta' Roblox. Sober mhuwiex appoġġat.
+    <value>RiShade juża l-pipeline tax-shaders Vulkan tiegħu fuq Sober / Mocktail mingħajr ma jmiss ix-shaders ta' Roblox.
 
 Tixgħel RiShade?</value>
   </data>
@@ -10226,7 +10253,7 @@ Tixgħel RiShade?</value>
     <value>{0} s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Iħaddem shaders veri ta' ReShade f'Sober u Mocktail permezz ta' Vulkan, bil-fond mill-passaġġi tar-rendering ta' Roblox.</value>
+    <value>Iħaddem shaders veri ta' ReShade f'Sober, Rosemary u Mocktail permezz ta' Vulkan, bil-fond mill-passaġġi tar-rendering ta' Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade jaqbad mal-passaġġi tar-rendering Vulkan ta' Roblox u jieħu l-buffer tal-fond flimkien mal-immaġni tas-swapchain, għalhekk l-effetti tal-fond jaħdmu mingħajr ma jmissu x-shaders ta' Roblox.</value>
@@ -10244,7 +10271,7 @@ Tixgħel RiShade?</value>
     <value>Effetti</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>L-effetti mmarkati jaħdmu fl-ordni li ntgħażlu d-darba li jmiss li jibda Sober jew Mocktail.</value>
+    <value>L-effetti mmarkati jaħdmu fl-ordni li ntgħażlu d-darba li jmiss li jibda Sober, Rosemary jew Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Iftaħ il-folder tax-shaders</value>
@@ -10265,7 +10292,7 @@ Tixgħel RiShade?</value>
     <value>ReShade jaħdem f'Sober u Mocktail. Aqleb l-ambjent tal-plejer għal wieħed minnhom.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade mixgħul, u RiShade u ReShade ma jistgħux jaħdmu flimkien f'Mocktail, għalhekk ReShade jinqabeż. Itfi RiShade jew uża Sober.</value>
+    <value>RiShade mixgħul, u RiShade u ReShade ma jistgħux jaħdmu flimkien f'Sober / Mocktail, għalhekk ReShade jinqabeż. Itfi RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ispirazzjoni u krediti</value>
@@ -11380,8 +11407,47 @@ Tixgħel RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volum {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} mhux installat. {1} jista' jiftaħ Roblox din id-darba, u {0} jibqa' l-għażla awtomatika tiegħek.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Uża {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ma spiċċax jibda fil-ħin.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>L-aħħar pass komplut: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Is-saff Vulkan {0} mhux installat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox se jibda mingħajr dawk l-effetti.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Tinżamm kopja tal-fajl oriġinali.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>mhux parti minn Roblox installat</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ma jgħabbix fajls {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} huwa installat għal dan l-utent</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} huwa installat għas-sistema kollha</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Hemm kopja oħra ta' Sober installata u mhix qed tintuża.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Idawwar kull frejm skont l-aħħar moviment tal-ġurdien tiegħek eżatt qabel tarah, u għalhekk il-kamera tirrispondi aktar malajr. Jerġa' joħloq NVIDIA Reflex 2 għal kull karta grafika.</value>

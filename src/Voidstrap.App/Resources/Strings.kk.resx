@@ -2884,8 +2884,17 @@ Windows келесіде сертификатты жоюды растауды с
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Кадр генерациясы V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Жасалған кадрларды нақтылардың арасына қосады. Кішкене енгізу кідірісін қосады. Roblox экраныңыздай жылдам жұмыс істеп тұрғанда кідіреді.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Аздап кідіріспен тегісірек қозғалыс. Шексіз экраныңыздың Hz санынан асып, GPU-ды көбірек пайдаланады.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Өшірулі</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Қосулы</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Қосулы + Шексіз</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Жасалған кадрларды көрсету</value>
@@ -2901,6 +2910,21 @@ Windows келесіде сертификатты жоюды растауды с
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Күш</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Әлсіз</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Орташа</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Күшті</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Толық</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Өшірілген</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Оның орнына модельдеңіз</value>
@@ -5130,6 +5154,9 @@ Windows келесіде сертификатты жоюды растауды с
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Жолақтар Гц. 0 дБ бейтарап, плюс немесе минус 12 дБ дейін.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux жүйесінде эквалайзер кітапханаңыздағы әндерді өзгертеді, бірақ Spotify-ды өзгертпейді.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Алдын ала қарау:</value>
@@ -9821,16 +9848,16 @@ SteamVR қазір орнатыңыз ба?</value>
     <value>Ойнату кезінде композиторды өшіріңіз</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox шейдерлеріне тимей, Mocktail-да RiShade Vulkan кейінгі өңдеу шейдерлерін, тереңдік әсерлерін және аспан/ауа райы алдын ала баптауларын іске қосады.</value>
+    <value>Roblox шейдерлеріне тимей, Sober / Mocktail-да RiShade Vulkan кейінгі өңдеу шейдерлерін, тереңдік әсерлерін және аспан/ауа райы алдын ала баптауларын іске қосады.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade шейдерлері (Mocktail)</value>
+    <value>RiShade шейдерлері</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail үшін Vulkan кейінгі өңдеу, тереңдік әсерлері және аспан/ауа райы алдын ала баптаулары.</value>
+    <value>Sober / Mocktail үшін Vulkan кейінгі өңдеу, тереңдік әсерлері және аспан/ауа райы алдын ала баптаулары.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade кеңейтімі Sober-ді қолдамайды. RiShade шейдерлерін пайдалану үшін ойыншының орындау ортасын Mocktail-ға ауыстырыңыз.</value>
+    <value>RiShade шейдерлерін пайдалану үшін ойыншының орындау ортасын Sober / Mocktail-ға ауыстырыңыз.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Аспан және ауа райы</value>
@@ -9911,7 +9938,7 @@ SteamVR қазір орнатыңыз ба?</value>
     <value>Солтүстік шұғыла</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox шейдерлеріне тимей, Mocktail-да өзінің Vulkan шейдер конвейерін пайдаланады. Sober қолдау көрсетілмейді.
+    <value>RiShade Roblox шейдерлеріне тимей, Sober / Mocktail-да өзінің Vulkan шейдер конвейерін пайдаланады.
 
 RiShade қосылсын ба?</value>
   </data>
@@ -10228,7 +10255,7 @@ RiShade қосылсын ба?</value>
     <value>{0} сағ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober мен Mocktail-да Vulkan арқылы нағыз ReShade шейдерлерін іске қосады, тереңдікті Roblox рендер өтулерінен алады.</value>
+    <value>Sober, Rosemary мен Mocktail-да Vulkan арқылы нағыз ReShade шейдерлерін іске қосады, тереңдікті Roblox рендер өтулерінен алады.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-тың Vulkan рендер өтулеріне қосылып, тереңдік буферін swapchain суреттерімен бірге алады, сондықтан тереңдік әсерлері Roblox шейдерлеріне тимей жұмыс істейді.</value>
@@ -10246,7 +10273,7 @@ RiShade қосылсын ба?</value>
     <value>Әсерлер</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Белгіленген әсерлер Sober немесе Mocktail келесі іске қосылғанда таңдалған ретпен жұмыс істейді.</value>
+    <value>Белгіленген әсерлер Sober, Rosemary немесе Mocktail келесі іске қосылғанда таңдалған ретпен жұмыс істейді.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Шейдер қалтасын ашу</value>
@@ -10267,7 +10294,7 @@ RiShade қосылсын ба?</value>
     <value>ReShade Sober мен Mocktail-да жұмыс істейді. Ойыншының орындау ортасын солардың біріне ауыстырыңыз.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade қосулы, ал RiShade мен ReShade Mocktail-да бірге жұмыс істей алмайды, сондықтан ReShade өткізіледі. RiShade-ті өшіріңіз немесе Sober пайдаланыңыз.</value>
+    <value>RiShade қосулы, ал RiShade мен ReShade Sober / Mocktail-да бірге жұмыс істей алмайды, сондықтан ReShade өткізіледі. RiShade-ті өшіріңіз.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Шабыт және несиелер</value>
@@ -11382,8 +11409,47 @@ RiShade қосылсын ба?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Дыбыс деңгейі {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} орнатылмаған. Бұл жолы Roblox-ты {1} аша алады, ал {0} әдепкі болып қалады.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} пайдалану</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail уақытында іске қосылмады.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Соңғы аяқталған қадам: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan қабаты орнатылмаған.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox бұл әсерлерсіз іске қосылады.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Бастапқы файлдың көшірмесі сақталады.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>орнатылған Roblox құрамына кірмейді</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} файлдарын жүктемейді</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} осы пайдаланушы үшін орнатылған</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} бүкіл жүйе үшін орнатылған</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-дің тағы бір көшірмесі орнатылған, ол пайдаланылмайды.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Әр кадрды сіз көрер алдында тінтуіріңіздің соңғы қозғалысына қарай бұрады, сондықтан камера жылдамырақ жауап береді. NVIDIA Reflex 2 мүмкіндігін барлық графикалық карталар үшін қайта жасайды.</value>

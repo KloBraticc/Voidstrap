@@ -10,9 +10,11 @@ namespace Voidstrap.Utility;
 internal static class LinuxAppearancePortal
 {
 #if !CROSSPLAT
+    public static bool PrefersLight => false;
+
     public static Color? ReadAccent() => null;
 
-    public static void WatchAccent(Action<Color> changed)
+    public static void Watch(Action<Color> accentChanged, Action schemeChanged)
     {
     }
 
@@ -30,6 +32,8 @@ internal static class LinuxAppearancePortal
 
 	private const string AccentKey = "accent-color";
 
+	private const string SchemeKey = "color-scheme";
+
 	private static readonly ObjectPath PortalPath = new("/org/freedesktop/portal/desktop");
 
 	private static readonly TimeSpan ReadTimeout = TimeSpan.FromMilliseconds(600);
@@ -43,6 +47,50 @@ internal static class LinuxAppearancePortal
 	private static bool _watching;
 
 	private static volatile Action<Color>? _changed;
+
+	private static volatile Action? _schemeChanged;
+
+	private static bool? _prefersLight;
+
+	public static bool PrefersLight => _prefersLight ??= ReadPrefersLight();
+
+	private static bool ReadPrefersLight()
+	{
+		string? address = Voidstrap.Utility.LinuxSessionBus.Address;
+		if (string.IsNullOrEmpty(address))
+			return false;
+		try
+		{
+			Task<object?> read = Task.Run(async () =>
+			{
+				using Connection connection = Voidstrap.Utility.LinuxSessionBus.Open(address);
+				await connection.ConnectAsync().ConfigureAwait(false);
+				return await ReadSettingAsync(connection.CreateProxy<ISettingsPortal>(PortalService, PortalPath), AppearanceNamespace, SchemeKey).ConfigureAwait(false);
+			});
+			if (read.Wait(ReadTimeout))
+				return read.Result is 2u;
+			_ = read.ContinueWith(FollowLateAnswer, TaskScheduler.Default);
+			return false;
+		}
+		catch (Exception ex)
+		{
+			App.Logger?.WriteLine(LogIdent, "The desktop color scheme could not be read: " + ex.GetBaseException().Message);
+			return false;
+		}
+	}
+
+	private static void FollowLateAnswer(Task<object?> read)
+	{
+		if (read.Exception is { } problem)
+		{
+			App.Logger?.WriteLine(LogIdent, "The desktop color scheme could not be read: " + problem.GetBaseException().Message);
+			return;
+		}
+		if (read.Result is not 2u)
+			return;
+		_prefersLight = true;
+		_schemeChanged?.Invoke();
+	}
 
 	public static Color? ReadAccent()
 	{
@@ -64,7 +112,7 @@ internal static class LinuxAppearancePortal
 		return null;
 	}
 
-	public static void WatchAccent(Action<Color> changed)
+	public static void Watch(Action<Color> accentChanged, Action schemeChanged)
 	{
 		string? address = Voidstrap.Utility.LinuxSessionBus.Address;
 		if (string.IsNullOrEmpty(address))
@@ -74,9 +122,10 @@ internal static class LinuxAppearancePortal
 			if (_watching)
 				return;
 			_watching = true;
-			_changed = changed;
+			_changed = accentChanged;
+			_schemeChanged = schemeChanged;
 		}
-		_ = WatchAsync(address, changed);
+		_ = WatchAsync(address, accentChanged, schemeChanged);
 	}
 
 	// The window does not wait for a desktop that is still busy, such as right after signing in
@@ -106,17 +155,17 @@ internal static class LinuxAppearancePortal
 		using Connection connection = Voidstrap.Utility.LinuxSessionBus.Open(address);
 		await connection.ConnectAsync().ConfigureAwait(false);
 		ISettingsPortal settings = connection.CreateProxy<ISettingsPortal>(PortalService, PortalPath);
-		Color? exact = ToColor(AppearanceNamespace, await ReadSettingAsync(settings, AppearanceNamespace).ConfigureAwait(false));
+		Color? exact = ToColor(AppearanceNamespace, await ReadSettingAsync(settings, AppearanceNamespace, AccentKey).ConfigureAwait(false));
 		if (exact.HasValue)
 			return exact;
-		return ToColor(GnomeInterfaceNamespace, await ReadSettingAsync(settings, GnomeInterfaceNamespace).ConfigureAwait(false));
+		return ToColor(GnomeInterfaceNamespace, await ReadSettingAsync(settings, GnomeInterfaceNamespace, AccentKey).ConfigureAwait(false));
 	}
 
-	private static async Task<object?> ReadSettingAsync(ISettingsPortal settings, string ns)
+	private static async Task<object?> ReadSettingAsync(ISettingsPortal settings, string ns, string key)
 	{
 		try
 		{
-			return await settings.ReadOneAsync(ns, AccentKey).ConfigureAwait(false);
+			return await settings.ReadOneAsync(ns, key).ConfigureAwait(false);
 		}
 		catch (DBusException ex) when (ex.ErrorName == "org.freedesktop.DBus.Error.UnknownMethod")
 		{
@@ -127,7 +176,7 @@ internal static class LinuxAppearancePortal
 		}
 		try
 		{
-			return await settings.ReadAsync(ns, AccentKey).ConfigureAwait(false);
+			return await settings.ReadAsync(ns, key).ConfigureAwait(false);
 		}
 		catch (DBusException)
 		{
@@ -135,7 +184,7 @@ internal static class LinuxAppearancePortal
 		}
 	}
 
-	private static async Task WatchAsync(string address, Action<Color> changed)
+	private static async Task WatchAsync(string address, Action<Color> changed, Action schemeChanged)
 	{
 		Connection? connection = null;
 		try
@@ -145,6 +194,12 @@ internal static class LinuxAppearancePortal
 			ISettingsPortal settings = connection.CreateProxy<ISettingsPortal>(PortalService, PortalPath);
 			IDisposable watch = await settings.WatchSettingChangedAsync(change =>
 			{
+				if (change.Key == SchemeKey && change.Namespace == AppearanceNamespace)
+				{
+					_prefersLight = change.Value is 2u;
+					schemeChanged();
+					return;
+				}
 				if (change.Key != AccentKey)
 					return;
 				Color? color = ToColor(change.Namespace, change.Value);

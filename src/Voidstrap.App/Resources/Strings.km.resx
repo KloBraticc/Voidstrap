@@ -2884,8 +2884,17 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>ការបង្កើតស៊ុម V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>បន្ថែមស៊ុមដែលបានបង្កើតរវាងធាតុពិត។ បន្ថែមការពន្យាពេលបញ្ចូលបន្តិច។ ផ្អាកនៅពេល Roblox ដំណើរការលឿនស្មើអេក្រង់របស់អ្នករួចហើយ។</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ចលនារលូនជាងមុន ជាមួយការពន្យាពេលបន្តិច។ គ្មានដែនកំណត់ លើសពី Hz របស់អេក្រង់អ្នក ហើយប្រើ GPU ច្រើនជាង។</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>បើក</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>បើក + គ្មានដែនកំណត់</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>បង្ហាញស៊ុមដែលបានបង្កើត</value>
@@ -2901,6 +2910,21 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>កម្លាំង</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ស្រាល</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>មធ្យម</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ខ្លាំង</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ពេញលេញ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>បានបិទ</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>ក្លែងធ្វើជំនួសវិញ។</value>
@@ -5130,6 +5154,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ក្រុមតន្រ្តីគឺគិតជា Hz ។ 0 dB គឺអព្យាក្រឹត រហូតដល់បូក ឬដក 12 dB។</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>នៅលើ Linux អេក្វាឡាយស័រកែប្រែចម្រៀងពីបណ្ណាល័យរបស់អ្នក ប៉ុន្តែមិនកែប្រែ Spotify ទេ។</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>មើលជាមុន៖</value>
@@ -9819,16 +9846,16 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>បិទកម្មវិធីតែងពេលកំពុងលេង</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>ដំណើរការ shader ក្រោយដំណើរការ RiShade Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុ នៅលើ Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។</value>
+    <value>ដំណើរការ shader ក្រោយដំណើរការ RiShade Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុ នៅលើ Sober / Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>ការដំណើរការក្រោយ Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុសម្រាប់ Mocktail។</value>
+    <value>ការដំណើរការក្រោយ Vulkan ប្រសិទ្ធភាពជម្រៅ និងការកំណត់ជាមុនមេឃ/អាកាសធាតុសម្រាប់ Sober / Mocktail។</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>កម្មវិធីបន្ថែម RiShade មិនគាំទ្រ Sober ទេ។ ប្ដូរបរិស្ថានដំណើរការអ្នកលេងទៅ Mocktail ដើម្បីប្រើ shader RiShade។</value>
+    <value>ប្ដូរបរិស្ថានដំណើរការអ្នកលេងទៅ Sober / Mocktail ដើម្បីប្រើ shader RiShade។</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>មេឃ និងអាកាសធាតុ</value>
@@ -9909,7 +9936,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>អ័រូរ៉ា</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ប្រើបំពង់ shader Vulkan របស់វានៅលើ Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។ Sober មិនត្រូវបានគាំទ្រទេ។
+    <value>RiShade ប្រើបំពង់ shader Vulkan របស់វានៅលើ Sober / Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។
 
 បើក RiShade ឬ?</value>
   </data>
@@ -10226,7 +10253,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>{0}ម</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ដំណើរការ shader ReShade ពិតនៅក្នុង Sober និង Mocktail តាម Vulkan ដោយយកជម្រៅពី render pass របស់ Roblox។</value>
+    <value>ដំណើរការ shader ReShade ពិតនៅក្នុង Sober, Rosemary និង Mocktail តាម Vulkan ដោយយកជម្រៅពី render pass របស់ Roblox។</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ភ្ជាប់ទៅ render pass Vulkan របស់ Roblox ហើយយក depth buffer ជាមួយរូបភាព swapchain ដូច្នេះប្រសិទ្ធភាពជម្រៅដំណើរការដោយមិនប៉ះ shader របស់ Roblox។</value>
@@ -10244,7 +10271,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ប្រសិទ្ធភាព</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>ប្រសិទ្ធភាពដែលបានធីកដំណើរការតាមលំដាប់ជ្រើស នៅពេល Sober ឬ Mocktail ចាប់ផ្ដើមលើកក្រោយ។</value>
+    <value>ប្រសិទ្ធភាពដែលបានធីកដំណើរការតាមលំដាប់ជ្រើស នៅពេល Sober, Rosemary ឬ Mocktail ចាប់ផ្ដើមលើកក្រោយ។</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>បើកថត shader</value>
@@ -10265,7 +10292,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ReShade ដំណើរការក្នុង Sober និង Mocktail។ ប្ដូរបរិស្ថានដំណើរការអ្នកលេងទៅមួយក្នុងចំណោមពួកវា។</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade កំពុងបើក ហើយ RiShade និង ReShade មិនអាចដំណើរការជាមួយគ្នាក្នុង Mocktail ទេ ដូច្នេះ ReShade ត្រូវបានរំលង។ បិទ RiShade ឬប្រើ Sober។</value>
+    <value>RiShade កំពុងបើក ហើយ RiShade និង ReShade មិនអាចដំណើរការជាមួយគ្នាក្នុង Sober / Mocktail ទេ ដូច្នេះ ReShade ត្រូវបានរំលង។ បិទ RiShade។</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ការលើកទឹកចិត្ត និងក្រេឌីត</value>
@@ -11380,8 +11407,47 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>កម្រិតសំឡេង {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>មិនបានដំឡើង {0} ទេ។ លើកនេះ {1} អាចបើក Roblox បាន ហើយ {0} នៅតែជាលំនាំដើមរបស់អ្នក។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ប្រើ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail មិនបានចាប់ផ្ដើមចប់ទាន់ពេលទេ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>ជំហានចុងក្រោយដែលបានបញ្ចប់៖ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>មិនបានដំឡើងស្រទាប់ Vulkan {0} ទេ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox នឹងចាប់ផ្ដើមដោយគ្មានបែបផែនទាំងនោះ។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>ច្បាប់ចម្លងនៃឯកសារដើមត្រូវបានរក្សាទុក។</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>មិនមែនជាផ្នែកនៃ Roblox ដែលបានដំឡើងទេ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox មិនផ្ទុកឯកសារ {0} ទេ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ត្រូវបានដំឡើងសម្រាប់អ្នកប្រើនេះ</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ត្រូវបានដំឡើងសម្រាប់ប្រព័ន្ធទាំងមូល</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>មានច្បាប់ចម្លង Sober មួយទៀតត្រូវបានដំឡើង ហើយមិនត្រូវបានប្រើទេ។</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>បង្វិលស៊ុមនីមួយៗតាមចលនាកណ្ដុរចុងក្រោយរបស់អ្នក មុនពេលអ្នកឃើញវាបន្តិច ដូច្នេះកាមេរ៉ាឆ្លើយតបលឿនជាងមុន។ បង្កើត NVIDIA Reflex 2 ឡើងវិញសម្រាប់កាតក្រាហ្វិកទាំងអស់។</value>

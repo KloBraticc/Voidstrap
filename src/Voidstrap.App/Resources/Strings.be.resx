@@ -1445,7 +1445,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Уключаны</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Інваліды</value>
+    <value>Адключана</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Сесія і дзейнасць</value>
@@ -2884,8 +2884,17 @@ Windows папросіць вас пацвердзіць выдаленне се
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Генерацыя кадраў V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Дадае згенераваныя кадры паміж рэальнымі. Дадае невялікую затрымку ўводу. Прыпыняецца, калі Roblox ужо працуе так жа хутка, як ваш экран.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Больш плаўны рух з невялікай затрымкай. Рэжым «Без абмежаванняў» перавышае Гц вашага экрана і мацней нагружае GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Выкл</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Укл</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Укл + Без абмежаванняў</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Паказаць згенераваныя кадры</value>
@@ -2901,6 +2910,21 @@ Windows папросіць вас пацвердзіць выдаленне се
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Сіла</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Слабая</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Умераная</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Моцная</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Поўная</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Адключана</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Замест гэтага імітаваць</value>
@@ -5130,6 +5154,9 @@ Windows папросіць вас пацвердзіць выдаленне се
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Дыяпазоны ў Гц. 0 дБ нейтральны, да плюс-мінус 12 дБ.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>У Linux эквалайзер змяняе песні з вашай бібліятэкі, але не Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Папярэдні прагляд:</value>
@@ -9818,16 +9845,16 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Адключыць кампазітар падчас гульні</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Запускае шэйдары постапрацоўкі RiShade Vulkan, эфекты глыбіні і прадусталёўкі неба/надвор'я ў Mocktail, не кранаючы шэйдары Roblox.</value>
+    <value>Запускае шэйдары постапрацоўкі RiShade Vulkan, эфекты глыбіні і прадусталёўкі неба/надвор'я ў Sober / Mocktail, не кранаючы шэйдары Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шэйдары RiShade (Mocktail)</value>
+    <value>Шэйдары RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Постапрацоўка Vulkan, эфекты глыбіні і прадусталёўкі неба/надвор'я для Mocktail.</value>
+    <value>Постапрацоўка Vulkan, эфекты глыбіні і прадусталёўкі неба/надвор'я для Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Пашырэнне RiShade не падтрымлівае Sober. Пераключыце асяроддзе выканання гульца на Mocktail, каб выкарыстоўваць шэйдары RiShade.</value>
+    <value>Пераключыце асяроддзе выканання гульца на Sober / Mocktail, каб выкарыстоўваць шэйдары RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Неба і надвор'е</value>
@@ -9908,7 +9935,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Палярнае ззянне</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade выкарыстоўвае свой канвеер шэйдараў Vulkan у Mocktail, не кранаючы шэйдары Roblox. Sober не падтрымліваецца.
+    <value>RiShade выкарыстоўвае свой канвеер шэйдараў Vulkan у Sober / Mocktail, не кранаючы шэйдары Roblox.
 
 Уключыць RiShade?</value>
   </data>
@@ -10225,7 +10252,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>{0} г</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Запускае сапраўдныя шэйдары ReShade у Sober і Mocktail праз Vulkan з глыбінёй з праходаў рэндэрынгу Roblox.</value>
+    <value>Запускае сапраўдныя шэйдары ReShade у Sober, Rosemary і Mocktail праз Vulkan з глыбінёй з праходаў рэндэрынгу Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade падключаецца да праходаў рэндэрынгу Vulkan у Roblox і бярэ буфер глыбіні разам з выявамі swapchain, таму эфекты глыбіні працуюць без змены шэйдараў Roblox.</value>
@@ -10243,7 +10270,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Эфекты</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Адзначаныя эфекты працуюць у парадку выбару пры наступным запуску Sober або Mocktail.</value>
+    <value>Адзначаныя эфекты працуюць у парадку выбару пры наступным запуску Sober, Rosemary або Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Адкрыць папку шэйдараў</value>
@@ -10264,7 +10291,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>ReShade працуе ў Sober і Mocktail. Пераключыце асяроддзе гульца на адно з іх.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade уключаны, а RiShade і ReShade не могуць працаваць разам у Mocktail, таму ReShade прапушчаны. Выключыце RiShade або выкарыстоўвайце Sober.</value>
+    <value>RiShade уключаны, а RiShade і ReShade не могуць працаваць разам у Sober / Mocktail, таму ReShade прапушчаны. Выключыце RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Натхненне і крэдыты</value>
@@ -11379,8 +11406,47 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Гучнасць {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не ўсталяваны. Гэтым разам Roblox можа адкрыць {1}, а {0} застанецца стандартным.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Выкарыстаць {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не паспеў запусціцца своечасова.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Апошні завершаны крок: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Слой Vulkan {0} не ўсталяваны.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox запусціцца без гэтых эфектаў.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Копія зыходнага файла захавана.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не ўваходзіць ва ўсталяваны Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не загружае файлы {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} усталяваны для гэтага карыстальніка</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} усталяваны для ўсёй сістэмы</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Усталявана яшчэ адна копія Sober, яна не выкарыстоўваецца.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Паварочвае кожны кадр паводле апошняга руху вашай мышы непасрэдна перад паказам, таму камера рэагуе хутчэй. Узнаўляе NVIDIA Reflex 2 для любой графічнай карты.</value>

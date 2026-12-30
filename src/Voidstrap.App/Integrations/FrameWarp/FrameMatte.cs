@@ -104,7 +104,7 @@ namespace Voidstrap.Integrations.FrameWarp
             _spareVotes = Half(Format.R16G16_Float);
             _firstVotes = Half(Format.R16G16B16A16_Float);
             _less = Half(Format.R8G8B8A8_UNorm);
-            _coarse = new GpuImage(_gpu.Device, cellsX, cellsY, Format.R16G16_Float);
+            _coarse = new GpuImage(_gpu.Device, cellsX, cellsY, Format.R16G16B16A16_Float);
             _zone = new GpuImage(_gpu.Device, cellsX, cellsY, Format.R16G16B16A16_Float);
             _oldZone = new GpuImage(_gpu.Device, cellsX, cellsY, Format.R16G16B16A16_Float);
             _firstZone = new GpuImage(_gpu.Device, cellsX, cellsY, Format.R16G16B16A16_Float);
@@ -144,10 +144,10 @@ namespace Voidstrap.Integrations.FrameWarp
                 from = _votes!;
                 (_votes, _spareVotes) = (_spareVotes, _votes);
             }
-            _gpu.Run(_coarseShader, _coarse!, null, 8, null, from.Read, _judged!.Read);
+            _gpu.Run(_coarseShader, _coarse!, null, 8, null, from.Read, _judged!.Read, _less!.Read, _palette!.Read);
             _gpu.Run(_zoneShader, _firstZone!, null, 8, _coarse!.Read, habit.Read);
             (_zone, _oldZone) = (_oldZone, _zone);
-            _gpu.Run(_growShader, _zone!, null, 8, _firstZone!.Read, _oldZone!.Read);
+            _gpu.Run(_growShader, _zone!, null, 8, _firstZone!.Read, _oldZone!.Read, _coarse!.Read);
             _gpu.Run(_beliefShader, _belief!, null, 8, frame.Read, from.Read, _palette!.Read, _zone!.Read, _less!.Read, panels.Read, _judged!.Read);
             _gpu.Run(_matteShader, matte, null, 8, frame.Read, _belief!.Read, _palette!.Read, _zone!.Read, _judged!.Read, habit.Read);
         }

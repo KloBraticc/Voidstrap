@@ -2420,6 +2420,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         _checkingForUpdates = true;
+        bool retry = false;
+        GitHubCache.ForgetFailures();
         try
         {
             string currentText = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0.0";
@@ -2457,12 +2459,21 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         catch (Exception ex)
         {
             App.Logger.WriteException("MainWindow::CheckForUpdates", ex);
-            Frontend.ShowMessageBox("Error checking for updates:\n" + ex.Message);
+            retry =
+                Frontend.ShowMessageBox(
+                    "Error checking for updates:\n" + ex.Message,
+                    MessageBoxImage.Warning,
+                    Strings.Ui_Session_TryAgain,
+                    "",
+                    Strings.Common_Close
+                ) == MessageBoxResult.Yes;
         }
         finally
         {
             _checkingForUpdates = false;
         }
+        if (retry)
+            await CheckForUpdatesAsync();
     }
 
     private async void AppMenuReleases_Click(object sender, RoutedEventArgs e)
@@ -3535,6 +3546,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void PageBreadcrumb_HasSubPageChanged(object? sender, EventArgs e) => PlaceBreadcrumb(true);
 
     private void PlaceBreadcrumb() => PlaceBreadcrumb(false);
+
+    internal void ReserveCaptionButtons(double width)
+    {
+        TopNavPanel.Margin = new Thickness(10.0 + width, 0, 0, 0);
+        PlaceBreadcrumb();
+    }
 
     private void BreadcrumbHost_SizeChanged(object sender, SizeChangedEventArgs e)
     {

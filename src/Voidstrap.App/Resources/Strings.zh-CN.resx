@@ -3100,8 +3100,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>帧生成 V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>在真实帧之间插入生成帧。会略微增加输入延迟。当 Roblox 的运行速度已经和您的屏幕一样快时会暂停。</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>画面动作更流畅，延迟略有增加。“无限”会超过您屏幕的 Hz，并占用更多 GPU。</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>开 + 无限</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>显示生成帧</value>
@@ -3117,6 +3126,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>强度</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>轻度</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>中度</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>强</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>完全</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>已禁用</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>改为模拟</value>
@@ -5295,6 +5319,9 @@
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>频段单位为 Hz。0 dB 为中性，最多正负 12 dB。</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>在 Linux 上，均衡器会调整您库中的歌曲，但不会调整 Spotify。</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>预览：</value>
@@ -10124,16 +10151,16 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>播放时禁用合成器</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>在 Mocktail 上运行 RiShade Vulkan 后处理着色器、深度效果和天空/天气预设，不改动 Roblox 的着色器。</value>
+    <value>在 Sober / Mocktail 上运行 RiShade Vulkan 后处理着色器、深度效果和天空/天气预设，不改动 Roblox 的着色器。</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade 着色器 (Mocktail)</value>
+    <value>RiShade 着色器</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>适用于 Mocktail 的 Vulkan 后处理、深度效果和天空/天气预设。</value>
+    <value>适用于 Sober / Mocktail 的 Vulkan 后处理、深度效果和天空/天气预设。</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade 扩展不支持 Sober。请将玩家运行时切换为 Mocktail 以使用 RiShade 着色器。</value>
+    <value>请将玩家运行时切换为 Sober / Mocktail 以使用 RiShade 着色器。</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>天空与天气</value>
@@ -10214,7 +10241,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>极光</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade 在 Mocktail 上使用其 Vulkan 着色器管线，不改动 Roblox 的着色器。不支持 Sober。
+    <value>RiShade 在 Sober / Mocktail 上使用其 Vulkan 着色器管线，不改动 Roblox 的着色器。
 
 启用 RiShade？</value>
   </data>
@@ -10531,7 +10558,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>{0}时</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>通过 Vulkan 在 Sober 和 Mocktail 中运行真正的 ReShade 着色器，并从 Roblox 的渲染通道获取深度。</value>
+    <value>通过 Vulkan 在 Sober、Rosemary 和 Mocktail 中运行真正的 ReShade 着色器，并从 Roblox 的渲染通道获取深度。</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade 挂接 Roblox 的 Vulkan 渲染通道，与交换链图像一起获取深度缓冲，因此深度效果无需改动 Roblox 的着色器即可运行。</value>
@@ -10549,7 +10576,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>效果</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>勾选的效果会在 Sober 或 Mocktail 下次启动时按选择顺序运行。</value>
+    <value>勾选的效果会在 Sober、Rosemary 或 Mocktail 下次启动时按选择顺序运行。</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>打开着色器文件夹</value>
@@ -10570,7 +10597,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>ReShade 可在 Sober 和 Mocktail 中运行。请将玩家运行时切换为其中之一。</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade 已开启，而 RiShade 与 ReShade 不能在 Mocktail 中同时运行，因此跳过 ReShade。请关闭 RiShade 或使用 Sober。</value>
+    <value>RiShade 已开启，而 RiShade 与 ReShade 不能在 Sober / Mocktail 中同时运行，因此跳过 ReShade。请关闭 RiShade。</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>灵感和学分</value>
@@ -11685,8 +11712,47 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>音量 {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>未安装 {0}。这次可以用 {1} 打开 Roblox,{0} 仍是您的默认选项。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>使用 {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail 未能及时完成启动。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>最后完成的步骤:{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>未安装 {0} Vulkan 层。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox 将在没有这些效果的情况下启动。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>原文件的副本会保留。</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>不属于已安装的 Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox 不加载 {0} 文件</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} 已为此用户安装</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} 已为整个系统安装</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>还安装了另一份 Sober,未被使用。</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>在您看到画面之前，按照您最新的鼠标移动转动每一帧，让镜头反应更快。为所有显卡重新实现 NVIDIA Reflex 2。</value>

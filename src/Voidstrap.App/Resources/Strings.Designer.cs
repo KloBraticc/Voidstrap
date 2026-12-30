@@ -1036,13 +1036,20 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_FrameGenerationV200 => ResourceManager.GetString("Ui.Mods.FrameGenerationV200", resourceCulture);
 
-        public static string Ui_Mods_FrameGenerationV200Description => ResourceManager.GetString("Ui.Mods.FrameGenerationV200Description", resourceCulture);
+        public static string Ui_Mods_FrameGeneration_Description => ResourceManager.GetString("Ui.Mods.FrameGeneration.Description", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_Off => ResourceManager.GetString("Ui.Mods.FrameGeneration.Off", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_On => ResourceManager.GetString("Ui.Mods.FrameGeneration.On", resourceCulture);
+
+        public static string Ui_Mods_FrameGeneration_Unlimited => ResourceManager.GetString("Ui.Mods.FrameGeneration.Unlimited", resourceCulture);
 
         public static string Ui_Mods_ShowGeneratedFrames => ResourceManager.GetString("Ui.Mods.ShowGeneratedFrames", resourceCulture);
 
         public static string Ui_Mods_DisplaysHowManyFramesAreBeing => ResourceManager.GetString("Ui.Mods.DisplaysHowManyFramesAreBeing", resourceCulture);
 
         public static string Ui_Mods_FrameWarp => ResourceManager.GetString("Ui.Mods.FrameWarp", resourceCulture);
+        public static string Ui_Mods_FrameWarpV100 => ResourceManager.GetString("Ui.Mods.FrameWarpV100", resourceCulture);
 
         public static string Ui_Mods_FrameWarpDescription => ResourceManager.GetString("Ui.Mods.FrameWarpDescription", resourceCulture);
 
@@ -1055,6 +1062,11 @@ namespace Voidstrap.Resources {
         public static string Ui_Mods_RecolorsTheScreenSoColorsAre => ResourceManager.GetString("Ui.Mods.RecolorsTheScreenSoColorsAre", resourceCulture);
 
         public static string Ui_Mods_Strength => ResourceManager.GetString("Ui.Mods.Strength", resourceCulture);
+        public static string Ui_Mods_Level_Mild => ResourceManager.GetString("Ui.Mods.Level.Mild", resourceCulture);
+        public static string Ui_Mods_Level_Moderate => ResourceManager.GetString("Ui.Mods.Level.Moderate", resourceCulture);
+        public static string Ui_Mods_Level_Strong => ResourceManager.GetString("Ui.Mods.Level.Strong", resourceCulture);
+        public static string Ui_Mods_Level_Full => ResourceManager.GetString("Ui.Mods.Level.Full", resourceCulture);
+        public static string Ui_Mods_Level_Disabled => ResourceManager.GetString("Ui.Mods.Level.Disabled", resourceCulture);
 
         public static string Ui_Mods_SimulateInstead => ResourceManager.GetString("Ui.Mods.SimulateInstead", resourceCulture);
 
@@ -2985,6 +2997,8 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc2_EnableEqualizer => ResourceManager.GetString("Ui.Misc2.EnableEqualizer", resourceCulture);
 
         public static string Ui_Misc2_BandsAreInHz0DB => ResourceManager.GetString("Ui.Misc2.BandsAreInHz0DB", resourceCulture);
+
+        public static string Ui_Misc2_EqualizerLibraryOnly => ResourceManager.GetString("Ui.Misc2.EqualizerLibraryOnly", resourceCulture);
 
         public static string Ui_Misc2_Preview => ResourceManager.GetString("Ui.Misc2.Preview", resourceCulture);
 
@@ -7357,6 +7371,7 @@ namespace Voidstrap.Resources {
             }
         }
 
+        public static string FlagSearch_NotFound => ResourceManager.GetString("FlagSearch.NotFound", resourceCulture);
         public static string FlagSearch_Label1 => ResourceManager.GetString("FlagSearch.Label1", resourceCulture);
         public static string FlagSearch_Label2 => ResourceManager.GetString("FlagSearch.Label2", resourceCulture);
         public static string FlagSearch_Label3 => ResourceManager.GetString("FlagSearch.Label3", resourceCulture);
@@ -9245,5 +9260,17 @@ namespace Voidstrap.Resources {
         public static string Ui_Clipper_FileType => ResourceManager.GetString("Ui.Clipper.FileType", resourceCulture);
 
         public static string Ui_Clipper_AudioFormat => ResourceManager.GetString("Ui.Clipper.AudioFormat", resourceCulture);
+        public static string Ui_LinuxLaunch_RuntimeMissing => ResourceManager.GetString("Ui.LinuxLaunch.RuntimeMissing", resourceCulture);
+        public static string Ui_LinuxLaunch_UseRuntime => ResourceManager.GetString("Ui.LinuxLaunch.UseRuntime", resourceCulture);
+        public static string Ui_LinuxLaunch_MocktailTimeout => ResourceManager.GetString("Ui.LinuxLaunch.MocktailTimeout", resourceCulture);
+        public static string Ui_LinuxLaunch_LastStep => ResourceManager.GetString("Ui.LinuxLaunch.LastStep", resourceCulture);
+        public static string Ui_LinuxLaunch_LayerMissing => ResourceManager.GetString("Ui.LinuxLaunch.LayerMissing", resourceCulture);
+        public static string Ui_LinuxLaunch_WithoutEffects => ResourceManager.GetString("Ui.LinuxLaunch.WithoutEffects", resourceCulture);
+        public static string Ui_LinuxLaunch_OriginalKept => ResourceManager.GetString("Ui.LinuxLaunch.OriginalKept", resourceCulture);
+        public static string Ui_LinuxLaunch_ModFileNotInRoblox => ResourceManager.GetString("Ui.LinuxLaunch.ModFileNotInRoblox", resourceCulture);
+        public static string Ui_LinuxLaunch_ModFileUnsupported => ResourceManager.GetString("Ui.LinuxLaunch.ModFileUnsupported", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberForUser => ResourceManager.GetString("Ui.LinuxLaunch.SoberForUser", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberForSystem => ResourceManager.GetString("Ui.LinuxLaunch.SoberForSystem", resourceCulture);
+        public static string Ui_LinuxLaunch_SoberSecondCopy => ResourceManager.GetString("Ui.LinuxLaunch.SoberSecondCopy", resourceCulture);
 }
 }

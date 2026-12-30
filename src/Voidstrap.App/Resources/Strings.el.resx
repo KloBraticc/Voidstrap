@@ -1445,7 +1445,7 @@
     <value>Ενεργοποιημένο</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Ανάπηρος</value>
+    <value>Απενεργοποιημένο</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Συνεδρία και δραστηριότητα</value>
@@ -2884,8 +2884,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Παραγωγή καρέ V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Προσθέτει δημιουργημένα πλαίσια μεταξύ πραγματικών. Προσθέτει μια μικρή καθυστέρηση εισαγωγής. Κάνει παύση όσο το Roblox τρέχει ήδη τόσο γρήγορα όσο η οθόνη σας.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Πιο ομαλή κίνηση με μικρή καθυστέρηση. Το Απεριόριστο ξεπερνά τα Hz της οθόνης σας και χρησιμοποιεί περισσότερο τη GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Ανενεργό</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ενεργό</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ενεργό + Απεριόριστο</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Εμφάνιση δημιουργημένων πλαισίων</value>
@@ -2901,6 +2910,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Δύναμη</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ήπια</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Μέτρια</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Ισχυρή</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Πλήρης</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Απενεργοποιημένο</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Αντιθέτως, προσομοίωση</value>
@@ -5130,6 +5154,9 @@
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Οι μπάντες είναι στα Hz. Το 0 dB είναι ουδέτερο, μέχρι συν ή πλην 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Στο Linux, ο εξισωτής αλλάζει τα τραγούδια της βιβλιοθήκης σας, αλλά όχι το Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Πρεμιέρα:</value>
@@ -9818,16 +9845,16 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Απενεργοποιήστε το compositor κατά την αναπαραγωγή</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Εκτελεί σκιαστές μετεπεξεργασίας RiShade Vulkan, εφέ βάθους και προεπιλογές ουρανού/καιρού στο Mocktail χωρίς να αγγίζει τους σκιαστές του Roblox.</value>
+    <value>Εκτελεί σκιαστές μετεπεξεργασίας RiShade Vulkan, εφέ βάθους και προεπιλογές ουρανού/καιρού στο Sober / Mocktail χωρίς να αγγίζει τους σκιαστές του Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Σκιαστές RiShade (Mocktail)</value>
+    <value>Σκιαστές RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Μετεπεξεργασία Vulkan, εφέ βάθους και προεπιλογές ουρανού/καιρού για το Mocktail.</value>
+    <value>Μετεπεξεργασία Vulkan, εφέ βάθους και προεπιλογές ουρανού/καιρού για το Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Το Sober δεν υποστηρίζεται από την επέκταση RiShade. Αλλάξτε το περιβάλλον εκτέλεσης του παίκτη σε Mocktail για να χρησιμοποιήσετε τους σκιαστές RiShade.</value>
+    <value>Αλλάξτε το περιβάλλον εκτέλεσης του παίκτη σε Sober / Mocktail για να χρησιμοποιήσετε τους σκιαστές RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ουρανός και καιρός</value>
@@ -9908,7 +9935,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Σέλας</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Το RiShade χρησιμοποιεί τη δική του διοχέτευση σκιαστών Vulkan στο Mocktail χωρίς να αγγίζει τους σκιαστές του Roblox. Το Sober δεν υποστηρίζεται.
+    <value>Το RiShade χρησιμοποιεί τη δική του διοχέτευση σκιαστών Vulkan στο Sober / Mocktail χωρίς να αγγίζει τους σκιαστές του Roblox.
 
 Ενεργοποίηση RiShade;</value>
   </data>
@@ -10225,7 +10252,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>{0}ω</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Εκτελεί πραγματικούς σκιαστές ReShade στο Sober και στο Mocktail μέσω Vulkan, με βάθος από τα περάσματα απόδοσης του Roblox.</value>
+    <value>Εκτελεί πραγματικούς σκιαστές ReShade στο Sober, στο Rosemary και στο Mocktail μέσω Vulkan, με βάθος από τα περάσματα απόδοσης του Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Το ReShade συνδέεται στα περάσματα απόδοσης Vulkan του Roblox και παίρνει το buffer βάθους μαζί με τις εικόνες του swapchain, ώστε τα εφέ βάθους να λειτουργούν χωρίς αλλαγή στους σκιαστές του Roblox.</value>
@@ -10243,7 +10270,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Εφέ</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Τα επιλεγμένα εφέ εκτελούνται με τη σειρά επιλογής στην επόμενη εκκίνηση του Sober ή του Mocktail.</value>
+    <value>Τα επιλεγμένα εφέ εκτελούνται με τη σειρά επιλογής στην επόμενη εκκίνηση του Sober, του Rosemary ή του Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Άνοιγμα φακέλου σκιαστών</value>
@@ -10264,7 +10291,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Το ReShade λειτουργεί σε Sober και Mocktail. Αλλάξτε το περιβάλλον εκτέλεσης του παίκτη σε ένα από αυτά.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Το RiShade είναι ενεργό και τα RiShade και ReShade δεν μπορούν να τρέξουν μαζί στο Mocktail, οπότε το ReShade παραλείπεται. Απενεργοποιήστε το RiShade ή χρησιμοποιήστε το Sober.</value>
+    <value>Το RiShade είναι ενεργό και τα RiShade και ReShade δεν μπορούν να τρέξουν μαζί στο Sober / Mocktail, οπότε το ReShade παραλείπεται. Απενεργοποιήστε το RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Έμπνευση και πιστώσεις</value>
@@ -11379,8 +11406,47 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ένταση ήχου {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Το {0} δεν είναι εγκατεστημένο. Το {1} μπορεί να ανοίξει το Roblox αυτή τη φορά και το {0} παραμένει η προεπιλογή σας.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Χρήση {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Το Mocktail δεν ολοκλήρωσε την εκκίνηση εγκαίρως.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Τελευταίο ολοκληρωμένο βήμα: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Το επίπεδο Vulkan {0} δεν είναι εγκατεστημένο.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Το Roblox θα ξεκινήσει χωρίς αυτά τα εφέ.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Διατηρείται αντίγραφο του αρχικού αρχείου.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>δεν ανήκει στο εγκατεστημένο Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Το Roblox δεν φορτώνει αρχεία {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Το {0} είναι εγκατεστημένο για αυτόν τον χρήστη</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Το {0} είναι εγκατεστημένο για όλο το σύστημα</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Υπάρχει εγκατεστημένο άλλο ένα αντίγραφο του Sober που δεν χρησιμοποιείται.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Στρέφει κάθε καρέ σύμφωνα με την τελευταία κίνηση του ποντικιού σας λίγο πριν το δείτε, ώστε η κάμερα να αντιδρά πιο γρήγορα. Αναδημιουργεί το NVIDIA Reflex 2 για κάθε κάρτα γραφικών.</value>

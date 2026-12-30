@@ -29,18 +29,33 @@ namespace Voidstrap.Integrations.Overlays
                 App.Logger.WriteLine(LOG_IDENT, $"Could not read the stored shader {entry}: {ex.Message}");
             }
             byte[] code = Build(source, entry, profile);
+            string temporary = $"{path}.{Guid.NewGuid():N}";
             try
             {
                 Directory.CreateDirectory(Folder);
-                string temporary = $"{path}.{Guid.NewGuid():N}";
                 File.WriteAllBytes(temporary, [.. SHA256.HashData(code), .. code]);
                 File.Move(temporary, path, true);
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Could not store the shader {entry}: {ex.Message}");
+                if (!File.Exists(path))
+                    App.Logger.WriteLine(LOG_IDENT, $"Could not store the shader {entry}: {ex.Message}");
+                RemoveTemporary(temporary);
             }
             return code;
+        }
+
+        private static void RemoveTemporary(string path)
+        {
+            const string LOG_IDENT = "OverlayShaderCompiler::RemoveTemporary";
+            try
+            {
+                File.Delete(path);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Could not remove {Path.GetFileName(path)}: {ex.Message}");
+            }
         }
 
         private static bool TryUnpack(byte[] file, out byte[] code)

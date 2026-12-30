@@ -119,6 +119,7 @@ namespace Voidstrap.Integrations.Overlays
         private long _generatedAtLastLog;
         private long _late;
         private long _lateAtLastLog;
+        private long _extraAtLastLog;
         private long _looks;
         private long _looksAtLastLog;
         private double _lastStatsLog;
@@ -174,7 +175,7 @@ namespace Voidstrap.Integrations.Overlays
 
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Compositor started. Anti Aliasing {AntiAliasingSettings.MethodNames[AntiAliasingSettings.MethodIndex]}, Motion Blur {MotionBlurSettings.Describe()}, Frame Generation {(FrameGenSettings.Enabled ? "on" : "off")}, Frame Warp {(FrameWarpSettings.Enabled ? "on" : "off")}, display {_refreshHz:0}Hz"
+                    $"Compositor started. Anti Aliasing {AntiAliasingSettings.MethodNames[AntiAliasingSettings.MethodIndex]}, Motion Blur {MotionBlurSettings.Describe()}, Frame Generation {(FrameGenSettings.Unlimited ? "unlimited" : FrameGenSettings.Enabled ? "on" : "off")}, Frame Warp {(FrameWarpSettings.Enabled ? "on" : "off")}, display {_refreshHz:0}Hz"
                 );
                 OverlayHub.SetCompositorLive(true);
 
@@ -1626,12 +1627,16 @@ namespace Voidstrap.Integrations.Overlays
             double generated = (_generated - _generatedAtLastLog) / window;
             double late = (_late - _lateAtLastLog) / window;
             double looks = (_looks - _looksAtLastLog) / window;
+            double extra = (_extra - _extraAtLastLog) / window;
             _capturedAtLastLog = _captured;
             _presentedAtLastLog = _presented;
             _generatedAtLastLog = _generated;
             _lateAtLastLog = _late;
             _looksAtLastLog = _looks;
+            _extraAtLastLog = _extra;
             string made = _interpolator == null ? "" : $", {generated:0} fps generated, {late:0} fps ready too late, GPU share {_gpuShare * 100:0.0} percent";
+            if (_unlimited)
+                made += $", unlimited shows {presented + extra:0} moments a second";
             if (_warp != null)
                 made += $", camera checked {looks:0} times a second, GPU share {_warpShare * 100:0.0} percent";
             if (_warpReady)

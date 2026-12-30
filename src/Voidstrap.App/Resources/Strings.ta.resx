@@ -2884,8 +2884,17 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>சட்ட உருவாக்கம் V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>உண்மையானவற்றுக்கு இடையே உருவாக்கப்பட்ட பிரேம்களைச் சேர்க்கிறது. ஒரு சிறிய உள்ளீடு தாமதத்தை சேர்க்கிறது. Roblox ஏற்கனவே உங்கள் திரையின் வேகத்தில் இயங்கும்போது இது இடைநிறுத்தப்படும்.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>சிறிது தாமதத்துடன் மேலும் மென்மையான அசைவு. வரம்பற்றது உங்கள் திரையின் Hz ஐத் தாண்டிச் செல்கிறது மற்றும் அதிக GPU ஐப் பயன்படுத்துகிறது.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ஆஃப்</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>ஆன்</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>ஆன் + வரம்பற்றது</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>உருவாக்கப்பட்ட பிரேம்களைக் காட்டு</value>
@@ -2901,6 +2910,21 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>வலிமை</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>லேசானது</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>மிதமானது</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>வலுவானது</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>முழுமை</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>முடக்கப்பட்டது</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>அதற்கு பதிலாக உருவகப்படுத்தவும்</value>
@@ -5130,6 +5154,9 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>பட்டைகள் Hz இல் உள்ளன. 0 dB நடுநிலையானது, கூட்டல் அல்லது கழித்தல் 12 dB வரை.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux இல் சமநிலைப்படுத்தி உங்கள் நூலகத்தின் பாடல்களை மாற்றும், ஆனால் Spotify ஐ மாற்றாது.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>முன்னோட்டம்:</value>
@@ -9818,16 +9845,16 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>விளையாடும்போது கம்போசிட்டரை முடக்கவும்</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox ஷேடர்களைத் தொடாமல் Mocktail-இல் RiShade Vulkan பிந்தைய செயலாக்க ஷேடர்கள், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகளை இயக்குகிறது.</value>
+    <value>Roblox ஷேடர்களைத் தொடாமல் Sober / Mocktail-இல் RiShade Vulkan பிந்தைய செயலாக்க ஷேடர்கள், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகளை இயக்குகிறது.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ஷேடர்கள் (Mocktail)</value>
+    <value>RiShade ஷேடர்கள்</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail-க்கான Vulkan பிந்தைய செயலாக்கம், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகள்.</value>
+    <value>Sober / Mocktail-க்கான Vulkan பிந்தைய செயலாக்கம், ஆழ விளைவுகள் மற்றும் வானம்/வானிலை முன்னமைவுகள்.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade நீட்டிப்பு Sober-ஐ ஆதரிக்காது. RiShade ஷேடர்களைப் பயன்படுத்த பிளேயர் இயக்கச்சூழலை Mocktail-க்கு மாற்றவும்.</value>
+    <value>RiShade ஷேடர்களைப் பயன்படுத்த பிளேயர் இயக்கச்சூழலை Sober / Mocktail-க்கு மாற்றவும்.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>வானம் &amp; வானிலை</value>
@@ -9908,7 +9935,7 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>துருவ ஒளி</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox ஷேடர்களைத் தொடாமல் Mocktail-இல் தனது Vulkan ஷேடர் பைப்லைனைப் பயன்படுத்துகிறது. Sober ஆதரிக்கப்படவில்லை.
+    <value>RiShade, Roblox ஷேடர்களைத் தொடாமல் Sober / Mocktail-இல் தனது Vulkan ஷேடர் பைப்லைனைப் பயன்படுத்துகிறது.
 
 RiShade-ஐ இயக்கவா?</value>
   </data>
@@ -10225,7 +10252,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>{0}ம</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox இன் ரெண்டர் பாஸ்களிலிருந்து ஆழத்தை எடுத்து Vulkan வழியாக Sober மற்றும் Mocktail இல் உண்மையான ReShade ஷேடர்களை இயக்குகிறது.</value>
+    <value>Roblox இன் ரெண்டர் பாஸ்களிலிருந்து ஆழத்தை எடுத்து Vulkan வழியாக Sober, Rosemary மற்றும் Mocktail இல் உண்மையான ReShade ஷேடர்களை இயக்குகிறது.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade, Roblox இன் Vulkan ரெண்டர் பாஸ்களுடன் இணைந்து swapchain படங்களுடன் ஆழ இடையகத்தைப் பெறுகிறது, எனவே Roblox ஷேடர்களைத் தொடாமல் ஆழ விளைவுகள் இயங்குகின்றன.</value>
@@ -10243,7 +10270,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>விளைவுகள்</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>தேர்ந்தெடுத்த விளைவுகள் Sober அல்லது Mocktail அடுத்து தொடங்கும்போது தேர்வு வரிசையில் இயங்கும்.</value>
+    <value>தேர்ந்தெடுத்த விளைவுகள் Sober, Rosemary அல்லது Mocktail அடுத்து தொடங்கும்போது தேர்வு வரிசையில் இயங்கும்.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>ஷேடர் கோப்புறையைத் திற</value>
@@ -10264,7 +10291,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>ReShade, Sober மற்றும் Mocktail இல் இயங்கும். பிளேயர் இயக்கச்சூழலை அவற்றில் ஒன்றுக்கு மாற்றவும்.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade இயக்கத்தில் உள்ளது, RiShade மற்றும் ReShade Mocktail இல் ஒன்றாக இயங்க முடியாது, எனவே ReShade தவிர்க்கப்பட்டது. RiShade ஐ அணைக்கவும் அல்லது Sober ஐப் பயன்படுத்தவும்.</value>
+    <value>RiShade இயக்கத்தில் உள்ளது, RiShade மற்றும் ReShade Sober / Mocktail இல் ஒன்றாக இயங்க முடியாது, எனவே ReShade தவிர்க்கப்பட்டது. RiShade ஐ அணைக்கவும்.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>உத்வேகம் மற்றும் வரவுகள்</value>
@@ -11379,8 +11406,47 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>ஒலியளவு {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} நிறுவப்படவில்லை. இந்த முறை {1} Roblox ஐத் திறக்கலாம், {0} உங்கள் இயல்புநிலையாகவே இருக்கும்.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} பயன்படுத்து</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail சரியான நேரத்தில் தொடங்கி முடிக்கவில்லை.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>கடைசியாக முடிந்த படி: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan அடுக்கு நிறுவப்படவில்லை.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox அந்த விளைவுகள் இல்லாமல் தொடங்கும்.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>அசல் கோப்பின் நகல் வைக்கப்படுகிறது.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>நிறுவப்பட்ட Roblox இன் பகுதி அல்ல</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} கோப்புகளை ஏற்றாது</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} இந்தப் பயனருக்காக நிறுவப்பட்டுள்ளது</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} முழு கணினிக்கும் நிறுவப்பட்டுள்ளது</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober இன் மற்றொரு நகல் நிறுவப்பட்டுள்ளது, அது பயன்படுத்தப்படவில்லை.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>நீங்கள் பார்ப்பதற்குச் சற்று முன் ஒவ்வொரு பிரேமையும் உங்கள் சமீபத்திய சுட்டி அசைவுக்கு ஏற்பத் திருப்புகிறது, எனவே கேமரா வேகமாகப் பதிலளிக்கிறது. எல்லா கிராபிக்ஸ் அட்டைகளுக்கும் NVIDIA Reflex 2 ஐ மீண்டும் உருவாக்குகிறது.</value>

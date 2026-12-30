@@ -38,6 +38,8 @@ namespace Voidstrap.Integrations.Overlays
 
         public long Batch { get; set; }
 
+        public int Moments { get; set; } = 1;
+
         public FramePlace Place { get; set; }
 
         public double FreeMs { get; set; }

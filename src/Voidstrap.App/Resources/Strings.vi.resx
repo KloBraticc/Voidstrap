@@ -3106,8 +3106,17 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Tạo khung hình V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Thêm khung hình được tạo giữa các khung hình thật. Tăng nhẹ độ trễ đầu vào. Tạm dừng khi Roblox đã chạy nhanh bằng màn hình của bạn.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Chuyển động mượt hơn với một chút độ trễ. Không giới hạn vượt quá Hz của màn hình bạn và dùng nhiều GPU hơn.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Bật + Không giới hạn</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Hiển thị khung hình được tạo</value>
@@ -3123,6 +3132,21 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Cường độ</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Nhẹ</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Vừa</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Mạnh</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Tối đa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Tắt</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Mô phỏng thay vào đó</value>
@@ -5301,6 +5325,9 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Các dải tính bằng Hz. 0 dB là trung tính, tối đa cộng hoặc trừ 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Trên Linux, bộ chỉnh âm thay đổi các bài hát trong thư viện của bạn, nhưng không thay đổi Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Xem trước: </value>
@@ -10124,16 +10151,16 @@ Ví dụ:
     <value>Vô hiệu hóa bộ tổng hợp trong khi chơi</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Chạy shader hậu xử lý Vulkan của RiShade, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết trên Mocktail mà không chạm vào shader của Roblox.</value>
+    <value>Chạy shader hậu xử lý Vulkan của RiShade, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết trên Sober / Mocktail mà không chạm vào shader của Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shader RiShade (Mocktail)</value>
+    <value>Shader RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Hậu xử lý Vulkan, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết cho Mocktail.</value>
+    <value>Hậu xử lý Vulkan, hiệu ứng chiều sâu và cài đặt sẵn bầu trời/thời tiết cho Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Tiện ích RiShade không hỗ trợ Sober. Hãy chuyển môi trường chạy của người chơi sang Mocktail để dùng shader RiShade.</value>
+    <value>Hãy chuyển môi trường chạy của người chơi sang Sober / Mocktail để dùng shader RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Bầu trời &amp; Thời tiết</value>
@@ -10214,7 +10241,7 @@ Ví dụ:
     <value>Cực quang</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade dùng đường ống shader Vulkan của mình trên Mocktail mà không chạm vào shader của Roblox. Không hỗ trợ Sober.
+    <value>RiShade dùng đường ống shader Vulkan của mình trên Sober / Mocktail mà không chạm vào shader của Roblox.
 
 Bật RiShade?</value>
   </data>
@@ -10531,7 +10558,7 @@ Bật RiShade?</value>
     <value>{0} giờ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Chạy shader ReShade thật trong Sober và Mocktail qua Vulkan, với độ sâu lấy từ các render pass của Roblox.</value>
+    <value>Chạy shader ReShade thật trong Sober, Rosemary và Mocktail qua Vulkan, với độ sâu lấy từ các render pass của Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade móc vào các render pass Vulkan của Roblox và lấy bộ đệm độ sâu cùng ảnh swapchain, nên hiệu ứng độ sâu hoạt động mà không chạm vào shader của Roblox.</value>
@@ -10549,7 +10576,7 @@ Bật RiShade?</value>
     <value>Hiệu ứng</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Các hiệu ứng được chọn chạy theo thứ tự chọn vào lần khởi động Sober hoặc Mocktail tiếp theo.</value>
+    <value>Các hiệu ứng được chọn chạy theo thứ tự chọn vào lần khởi động Sober, Rosemary hoặc Mocktail tiếp theo.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Mở thư mục shader</value>
@@ -10570,7 +10597,7 @@ Bật RiShade?</value>
     <value>ReShade chạy trong Sober và Mocktail. Hãy chuyển môi trường chạy của người chơi sang một trong hai.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade đang bật, và RiShade với ReShade không thể chạy cùng nhau trong Mocktail, nên ReShade bị bỏ qua. Tắt RiShade hoặc dùng Sober.</value>
+    <value>RiShade đang bật, và RiShade với ReShade không thể chạy cùng nhau trong Sober / Mocktail, nên ReShade bị bỏ qua. Tắt RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Cảm hứng và tín dụng</value>
@@ -11685,8 +11712,47 @@ Bật RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Âm lượng {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} chưa được cài đặt. Lần này {1} có thể mở Roblox, và {0} vẫn là mặc định của bạn.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Dùng {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail không khởi động xong đúng lúc.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Bước hoàn thành gần nhất: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Lớp Vulkan {0} chưa được cài đặt.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox sẽ khởi động mà không có các hiệu ứng đó.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Một bản sao của tệp gốc được giữ lại.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>không thuộc bản Roblox đã cài đặt</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox không tải tệp {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} được cài đặt cho người dùng này</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} được cài đặt cho toàn hệ thống</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Có một bản Sober khác được cài đặt và không được dùng.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Xoay mỗi khung hình theo chuyển động chuột mới nhất của bạn ngay trước khi bạn nhìn thấy, nên camera phản hồi nhanh hơn. Tái tạo NVIDIA Reflex 2 cho mọi card đồ họa.</value>

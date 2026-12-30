@@ -1445,7 +1445,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ነቅቷል</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>ተሰናክሏል።</value>
+    <value>ተሰናክሏል</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>ክፍለ ጊዜ እና እንቅስቃሴ</value>
@@ -2884,8 +2884,17 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>የፍሬም ማመንጨት V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>በእውነተኛዎቹ መካከል የተፈጠሩ ፍሬሞችን ያክላል። ትንሽ የግቤት መዘግየት ይጨምራል። Roblox አስቀድሞ እንደ ማያ ገጽዎ በፍጥነት እየሰራ ከሆነ ለአፍታ ይቆማል።</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>ትንሽ መዘግየት ያለው ይበልጥ ለስላሳ እንቅስቃሴ። ያልተገደበ ከማያ ገጽዎ Hz በላይ ይሄዳል እና ተጨማሪ GPU ይጠቀማል።</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>ጠፍቷል</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>በርቷል</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>በርቷል + ያልተገደበ</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>የተፈጠሩ ፍሬሞችን አሳይ</value>
@@ -2901,6 +2910,21 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ጥንካሬ</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ቀላል</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>መካከለኛ</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>ጠንካራ</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>ሙሉ</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>ተሰናክሏል</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>በምትኩ አስመስለው</value>
@@ -5130,6 +5154,9 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>ባንዶች በ Hz ውስጥ ናቸው። 0 ዲቢቢ ገለልተኛ ነው፣ እስከ ፕላስ ወይም ሲቀነስ 12 ዲቢቢ።</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>በLinux ላይ አመጣጣኙ በቤተ መፃህፍትዎ ያሉ ዘፈኖችን ይቀይራል፣ Spotifyን ግን አይቀይርም።</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>ቅድመ እይታ፡</value>
@@ -9818,16 +9845,16 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>በሚጫወቱበት ጊዜ አቀናባሪን ያሰናክሉ።</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>የRoblox ሼደሮችን ሳይነካ የRiShade Vulkan የድህረ-ሂደት ሼደሮችን፣ የጥልቀት ውጤቶችን እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮችን በMocktail ላይ ያሂዳል።</value>
+    <value>የRoblox ሼደሮችን ሳይነካ የRiShade Vulkan የድህረ-ሂደት ሼደሮችን፣ የጥልቀት ውጤቶችን እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮችን በSober / Mocktail ላይ ያሂዳል።</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade ሼደሮች (Mocktail)</value>
+    <value>RiShade ሼደሮች</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>ለMocktail የVulkan ድህረ-ሂደት፣ የጥልቀት ውጤቶች እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮች።</value>
+    <value>ለSober / Mocktail የVulkan ድህረ-ሂደት፣ የጥልቀት ውጤቶች እና የሰማይ/የአየር ሁኔታ ቅድመ-ቅንብሮች።</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober በRiShade ቅጥያ አይደገፍም። የRiShade ሼደሮችን ለመጠቀም የተጫዋቹን የአሂድ አካባቢ ወደ Mocktail ይቀይሩ።</value>
+    <value>የRiShade ሼደሮችን ለመጠቀም የተጫዋቹን የአሂድ አካባቢ ወደ Sober / Mocktail ይቀይሩ።</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>ሰማይ እና የአየር ሁኔታ</value>
@@ -9908,7 +9935,7 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>አውሮራ</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade የRoblox ሼደሮችን ሳይነካ በMocktail ላይ የVulkan ሼደር ሂደቱን ይጠቀማል። Sober አይደገፍም።
+    <value>RiShade የRoblox ሼደሮችን ሳይነካ በSober / Mocktail ላይ የVulkan ሼደር ሂደቱን ይጠቀማል።
 
 RiShade ይንቃ?</value>
   </data>
@@ -10225,7 +10252,7 @@ RiShade ይንቃ?</value>
     <value>{0}ሰ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>እውነተኛ የReShade ሼደሮችን በSober እና Mocktail በVulkan ያሂዳል፣ ጥልቀትን ከRoblox የማሳያ ደረጃዎች ይወስዳል።</value>
+    <value>እውነተኛ የReShade ሼደሮችን በSober፣ በRosemary እና Mocktail በVulkan ያሂዳል፣ ጥልቀትን ከRoblox የማሳያ ደረጃዎች ይወስዳል።</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade ወደ Roblox የVulkan ማሳያ ደረጃዎች ይገባና የጥልቀት ቋትን ከswapchain ምስሎች ጋር ይወስዳል፣ ስለዚህ የጥልቀት ውጤቶች የRoblox ሼደሮችን ሳይነኩ ይሰራሉ።</value>
@@ -10243,7 +10270,7 @@ RiShade ይንቃ?</value>
     <value>ውጤቶች</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>የተመረጡ ውጤቶች በተመረጡበት ቅደም ተከተል Sober ወይም Mocktail በሚቀጥለው ሲጀምር ይሰራሉ።</value>
+    <value>የተመረጡ ውጤቶች በተመረጡበት ቅደም ተከተል Sober፣ Rosemary ወይም Mocktail በሚቀጥለው ሲጀምር ይሰራሉ።</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>የሼደር አቃፊን ክፈት</value>
@@ -10264,7 +10291,7 @@ RiShade ይንቃ?</value>
     <value>ReShade በSober እና Mocktail ይሰራል። ለመጠቀም የተጫዋች አሂድ አካባቢን ወደ አንዱ ይቀይሩ።</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade በርቷል፣ RiShade እና ReShade በMocktail አብረው መስራት አይችሉም፣ ስለዚህ ReShade ተዘሏል። RiShadeን ያጥፉ ወይም Soberን ይጠቀሙ።</value>
+    <value>RiShade በርቷል፣ RiShade እና ReShade በSober / Mocktail አብረው መስራት አይችሉም፣ ስለዚህ ReShade ተዘሏል። RiShadeን ያጥፉ።</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ተነሳሽነት እና ምስጋናዎች</value>
@@ -11379,8 +11406,47 @@ RiShade ይንቃ?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>የድምጽ መጠን {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} አልተጫነም። {1} በዚህ ጊዜ Robloxን ሊከፍት ይችላል፣ {0} ነባሪዎ ሆኖ ይቆያል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0}ን ተጠቀም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail በጊዜው መጀመሩን አልጨረሰም።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>የመጨረሻው የተጠናቀቀ ደረጃ፦ {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>የ{0} Vulkan ንብርብር አልተጫነም።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ያለ እነዚያ ተጽዕኖዎች ይጀምራል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>የዋናው ፋይል ቅጂ ተቀምጧል።</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>የተጫነው Roblox አካል አይደለም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox የ{0} ፋይሎችን አይጭንም</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ለዚህ ተጠቃሚ ተጭኗል</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ለመላው ስርዓት ተጭኗል</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>ሌላ የSober ቅጂ ተጭኗል፣ ግን ጥቅም ላይ አይውልም።</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>እያንዳንዱን ፍሬም ከማየትዎ በፊት በቅርብ የመዳፊት እንቅስቃሴዎ መሠረት ያዞራል፣ ስለዚህ ካሜራው በፍጥነት ምላሽ ይሰጣል። NVIDIA Reflex 2ን ለሁሉም ግራፊክስ ካርዶች እንደገና ይሠራል።</value>

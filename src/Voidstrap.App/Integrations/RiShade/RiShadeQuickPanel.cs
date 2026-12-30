@@ -29,7 +29,7 @@ internal sealed class RiShadeQuickPanel : Window
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         DockPanel header = new() { Margin = new Thickness(0, 0, 0, 4), LastChildFill = true };
         Button closeTop = new() { Content = "×", Width = 32, Height = 30, FontSize = 18, Margin = new Thickness(8, 0, 0, 0) };
-        closeTop.Click += (_, _) => Close();
+        closeTop.Click += (_, _) => CloseAfterInput();
         DockPanel.SetDock(closeTop, Dock.Right);
         header.Children.Add(closeTop);
         TextBlock title = new()
@@ -81,7 +81,11 @@ internal sealed class RiShadeQuickPanel : Window
         };
         StackPanel controls = new();
         foreach ((string label, string setting) in LinuxRiShadeShaders.ShaderSliders)
-            AddSlider(controls, label, setting);
+        {
+            Slider? slider = AddSlider(controls, label, setting);
+            if (slider != null && setting == nameof(Voidstrap.Models.Persistable.AppSettings.RiShadeReflections))
+                AddReflectEverything(controls, slider);
+        }
         scroll.Content = controls;
         Grid.SetRow(scroll, 2);
         root.Children.Add(scroll);
@@ -93,7 +97,7 @@ internal sealed class RiShadeQuickPanel : Window
             Padding = new Thickness(12, 8, 12, 8),
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
-        close.Click += (_, _) => Close();
+        close.Click += (_, _) => CloseAfterInput();
         Grid.SetRow(close, 3);
         root.Children.Add(close);
         Content = root;
@@ -101,17 +105,17 @@ internal sealed class RiShadeQuickPanel : Window
         {
             if (e.Key == System.Windows.Input.Key.Escape)
             {
-                Close();
+                CloseAfterInput();
                 e.Handled = true;
             }
         };
     }
 
-    private void AddSlider(Panel parent, string label, string settingName)
+    private static Slider? AddSlider(Panel parent, string label, string settingName)
     {
         System.Reflection.PropertyInfo? property = typeof(Voidstrap.Models.Persistable.AppSettings).GetProperty(settingName);
         if (property == null)
-            return;
+            return null;
         int value = (int)(property.GetValue(App.Settings.Prop) ?? 0);
         DockPanel row = new() { Margin = new Thickness(0, 4, 0, 6) };
         TextBlock name = new() { Text = label, Width = 145, VerticalAlignment = VerticalAlignment.Center };
@@ -131,6 +135,29 @@ internal sealed class RiShadeQuickPanel : Window
         row.Children.Add(name);
         row.Children.Add(slider);
         parent.Children.Add(row);
+        return slider;
     }
 
+    private static void AddReflectEverything(Panel parent, Slider reflections)
+    {
+        CheckBox toggle = new()
+        {
+            Content = new TextBlock { Text = Voidstrap.Resources.Strings.Ui_RiShade_Linux_ReflectEverything, FontSize = 12, TextWrapping = TextWrapping.Wrap },
+            Foreground = Brushes.White,
+            IsChecked = App.Settings.Prop.RiShadeReflectEverything,
+            Margin = new Thickness(0, 0, 0, 6),
+        };
+        toggle.Click += (_, _) =>
+        {
+            bool enabled = toggle.IsChecked == true;
+            App.Settings.Prop.RiShadeReflectEverything = enabled;
+            if (enabled && reflections.Value <= 0)
+                reflections.Value = 50;
+            App.Settings.SaveDeferred();
+            LinuxRiShadeShaders.WriteLiveSettings();
+        };
+        parent.Children.Add(toggle);
+    }
+
+    private void CloseAfterInput() => Dispatcher.BeginInvoke(new Action(Close));
 }

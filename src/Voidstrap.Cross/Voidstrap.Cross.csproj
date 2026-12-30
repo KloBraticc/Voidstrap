@@ -132,7 +132,11 @@
 		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-voidlayer.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(VoidLayerLibrary)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
 	</Target>
 
-	<Target Name="BuildRiShadeLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(RiShadeLayerLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="$(MSBuildProjectDirectory)/../../native/rishade_layer/graphics/vulkan/layer_entry.cc;$(MSBuildProjectDirectory)/../../native/rishade_layer/graphics/vulkan/sky_shaders.cc;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh" Outputs="$(RiShadeLayerLibrary)">
+	<ItemGroup>
+		<RiShadeLayerSources Include="$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.cc;$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.h;$(MSBuildProjectDirectory)/../../native/rishade_layer/**/*.inc;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh" />
+	</ItemGroup>
+
+	<Target Name="BuildRiShadeLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(RiShadeLayerLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="@(RiShadeLayerSources)" Outputs="$(RiShadeLayerLibrary)">
 		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(RiShadeLayerLibrary)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
 	</Target>
 

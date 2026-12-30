@@ -34,6 +34,9 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double GuessDoubtMs = 20;
         private const double LeastGain = 0.5;
         private const double MostGain = 2;
+        private const double Trusted = 0.3;
+        private const double TrustedMs = 250;
+        private const double DoubtedMs = 1500;
 
         private readonly LagSearch[] _quick = [new(QuickMs), new(QuickMs)];
         private readonly LagSearch[] _patient = [new(PatientMs), new(PatientMs)];
@@ -49,6 +52,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private double _wrong;
         private double _usedMs;
         private double _foundMs;
+        private double _agreedMs;
+        private double _oddMs;
 
         public double Expected { get; set; }
 
@@ -140,8 +145,11 @@ namespace Voidstrap.Integrations.FrameWarp
             );
             wanted = new LookAngles(Bounded(wanted.Yaw, expected), Bounded(wanted.Pitch, expected * PitchShare));
             Gain = Gain == default ? wanted : Gain + (wanted - Gain) * 0.3;
+            Hold(wanted, expected, passed * activity);
             return change;
         }
+
+        public bool Usual() => Expected > 0 && Level.Usual && (Gain - Each * Level.Scale).Length < 0.03 * Expected;
 
         public LookAngles Usual(double fromMs, double toMs)
         {
@@ -176,6 +184,20 @@ namespace Voidstrap.Integrations.FrameWarp
             LagMs = _zoom.LagMs;
             _zoom.Clear();
             Gain = default;
+        }
+
+        private void Hold(LookAngles wanted, double expected, double busyMs)
+        {
+            if (expected <= 0)
+                return;
+            LookAngles usual = new(expected * Sign(wanted.Yaw), expected * PitchShare * Sign(wanted.Pitch));
+            bool alike = (wanted - usual).Length < Trusted * expected;
+            _agreedMs = alike ? _agreedMs + busyMs : _agreedMs;
+            _oddMs = alike ? Math.Max(0, _oddMs - busyMs * 2) : _oddMs + busyMs;
+            if (_oddMs > DoubtedMs)
+                _agreedMs = _oddMs = 0;
+            if (_agreedMs > TrustedMs)
+                Gain = usual;
         }
 
         private void Rescale(bool jumped)

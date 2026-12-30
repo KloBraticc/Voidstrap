@@ -181,7 +181,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 return $"{Saturation:0}";
             }
-            return "Disabled";
+            return Strings.Ui_Mods_Level_Disabled;
         }
     }
 
@@ -209,7 +209,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 return $"{Contrast:0}";
             }
-            return "Disabled";
+            return Strings.Ui_Mods_Level_Disabled;
         }
     }
 
@@ -236,7 +236,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 return $"{ColorTemperature:0}";
             }
-            return "Disabled";
+            return Strings.Ui_Mods_Level_Disabled;
         }
     }
 
@@ -531,14 +531,14 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             double val = ColorBlindnessSeverity;
             if (val <= 0.0)
-                return "Disabled";
+                return Strings.Ui_Mods_Level_Disabled;
             if (val <= 25.0)
-                return "Mild";
+                return Strings.Ui_Mods_Level_Mild;
             if (val <= 50.0)
-                return "Moderate";
+                return Strings.Ui_Mods_Level_Moderate;
             if (val <= 75.0)
-                return "Strong";
-            return "Full";
+                return Strings.Ui_Mods_Level_Strong;
+            return Strings.Ui_Mods_Level_Full;
         }
     }
 
@@ -1152,15 +1152,20 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
-    public bool FrameGenEnabled
+    public int FrameGenModeIndex
     {
-        get { return Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled; }
+        get { return Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex; }
         set
         {
-            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetEnabled(value);
-            OnPropertyChanged(nameof(FrameGenEnabled));
+            if (value < 0)
+                return;
+            Voidstrap.Integrations.FrameGeneration.FrameGenManager.SetMode(value);
+            OnPropertyChanged(nameof(FrameGenModeIndex));
+            OnPropertyChanged(nameof(FrameGenOpen));
         }
     }
+
+    public bool FrameGenOpen => Voidstrap.Integrations.FrameGeneration.FrameGenSettings.Enabled;
 
     public bool FrameGenOverlayShow
     {
@@ -2372,7 +2377,22 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         if (item is null)
             return;
         bool enable = !item.Enabled;
-        List<string> conflicts = [];
+        if (enable)
+        {
+            IReadOnlyList<string> conflicts = await Task.Run(() => ManagedModStore.DescribeConflicts(item.Id));
+            if (
+                conflicts.Count > 0
+                && Frontend.ShowMessageBox(
+                    string.Format(Voidstrap.Resources.Strings.Ui_AppCode_ConflictWarning, string.Join("\n", conflicts)),
+                    MessageBoxImage.Warning,
+                    MessageBoxButton.OKCancel
+                ) != MessageBoxResult.OK
+            )
+            {
+                await LoadManagedModsAsync();
+                return;
+            }
+        }
         await _managedModsMutationGate.WaitAsync();
         try
         {
@@ -2381,8 +2401,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
                 ApplyAssetCacheState(item.Id, enable);
                 ExternalModConfigs.SetEnabled(item.Id, enable);
                 ManagedModStore.SetEnabled(item.Id, enable);
-                if (enable)
-                    conflicts.AddRange(ManagedModStore.DescribeConflicts(item.Id));
             });
             await LoadManagedModsAsync();
         }
@@ -2393,13 +2411,6 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         finally
         {
             _managedModsMutationGate.Release();
-        }
-        if (conflicts.Count > 0)
-        {
-            Frontend.ShowMessageBox(
-                string.Format(Voidstrap.Resources.Strings.Ui_AppCode_ConflictWarning, string.Join("\n", conflicts)),
-                MessageBoxImage.Warning
-            );
         }
     }
 

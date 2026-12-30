@@ -1445,7 +1445,7 @@ Ngaba ungathanda ukwenza imo yovavanyo isebenze?</value>
     <value>Ivuliwe</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Kukhubazekile</value>
+    <value>Icinyiwe</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Iseshoni kunye nomsebenzi</value>
@@ -2884,8 +2884,17 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ukuveliswa kwesakhelo V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Yongeza izakhelo ezenziweyo phakathi kwezo zokwenyani. Yongeza ulibaziseko oluncinane. Iyanqumama xa iRoblox sele ibaleka ngokukhawuleza njengesikrini sakho.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Intshukumo egudileyo ngakumbi enolibaziseko oluncinane. Akukho mda idlula iHz yesikrini sakho kwaye isebenzisa iGPU ngakumbi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Icimile</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ivuliwe</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ivuliwe + Akukho mda</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Bonisa izakhelo ezenziweyo</value>
@@ -2901,6 +2910,21 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Amandla</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Buthathaka</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Phakathi</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Yomelele</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Zele</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Icinyiwe</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Lingisa endaweni yoko</value>
@@ -5130,6 +5154,9 @@ Chwetheza ibinzana elichanekileyo eliboniswe ngezantsi ukuze wamkele ezi zithint
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Amaqela akwi-Hz. I-0 dB ayithathi cala, ukuya kuthi ga dibanisa okanye thabatha 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>KwiLinux, umlinganisi utshintsha iingoma ezikwithala lakho, kodwa hayi iSpotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Imboniso:</value>
@@ -9818,16 +9845,16 @@ Umzekelo:
     <value>Khubaza isihlanganisi ngelixa udlala</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Iqhuba ii-shader zokulungiswa emva kwe-RiShade Vulkan, iziphumo zobunzulu kunye noseto lwangaphambili lwesibhakabhaka/lwemozulu kwi-Mocktail ngaphandle kokuchukumisa ii-shader ze-Roblox.</value>
+    <value>Iqhuba ii-shader zokulungiswa emva kwe-RiShade Vulkan, iziphumo zobunzulu kunye noseto lwangaphambili lwesibhakabhaka/lwemozulu kwi-Sober / Mocktail ngaphandle kokuchukumisa ii-shader ze-Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ii-shader ze-RiShade (Mocktail)</value>
+    <value>Ii-shader ze-RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ukulungiswa emva kwe-Vulkan, iziphumo zobunzulu kunye noseto lwangaphambili lwesibhakabhaka/lwemozulu lwe-Mocktail.</value>
+    <value>Ukulungiswa emva kwe-Vulkan, iziphumo zobunzulu kunye noseto lwangaphambili lwesibhakabhaka/lwemozulu lwe-Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>I-Sober ayixhaswa lulwandiso lwe-RiShade. Tshintshela indawo yokusebenza yomdlali kwi-Mocktail ukuze usebenzise ii-shader ze-RiShade.</value>
+    <value>Tshintshela indawo yokusebenza yomdlali kwi-Sober / Mocktail ukuze usebenzise ii-shader ze-RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Isibhakabhaka nemozulu</value>
@@ -9908,7 +9935,7 @@ Umzekelo:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>I-RiShade isebenzisa umbhobho wayo we-shader ye-Vulkan kwi-Mocktail ngaphandle kokuchukumisa ii-shader ze-Roblox. I-Sober ayixhaswa.
+    <value>I-RiShade isebenzisa umbhobho wayo we-shader ye-Vulkan kwi-Sober / Mocktail ngaphandle kokuchukumisa ii-shader ze-Roblox.
 
 Vula i-RiShade?</value>
   </data>
@@ -10225,7 +10252,7 @@ Vula i-RiShade?</value>
     <value>{0}y</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Iqhuba ii-shader zokwenene ze-ReShade kwi-Sober nakwi-Mocktail nge-Vulkan, ngobunzulu obuthathwe kumanyathelo okuzoba e-Roblox.</value>
+    <value>Iqhuba ii-shader zokwenene ze-ReShade kwi-Sober, kwi-Rosemary nakwi-Mocktail nge-Vulkan, ngobunzulu obuthathwe kumanyathelo okuzoba e-Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>I-ReShade iqhagamshela kumanyathelo okuzoba e-Vulkan e-Roblox kwaye ithathe i-buffer yobunzulu kunye nemifanekiso ye-swapchain, ngoko iziphumo zobunzulu zisebenza ngaphandle kokuchukumisa ii-shader ze-Roblox.</value>
@@ -10243,7 +10270,7 @@ Vula i-RiShade?</value>
     <value>Iziphumo</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Iziphumo ezikhethiweyo zisebenza ngokolandelelwano lokukhetha xa i-Sober okanye i-Mocktail iqala kwakhona.</value>
+    <value>Iziphumo ezikhethiweyo zisebenza ngokolandelelwano lokukhetha xa i-Sober, i-Rosemary okanye i-Mocktail iqala kwakhona.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Vula isiqulathi se-shader</value>
@@ -10264,7 +10291,7 @@ Vula i-RiShade?</value>
     <value>I-ReShade isebenza kwi-Sober nakwi-Mocktail. Tshintshela indawo yokusebenza yomdlali kwenye yazo.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>I-RiShade ivuliwe, kwaye i-RiShade ne-ReShade azinakusebenza kunye kwi-Mocktail, ngoko i-ReShade itsitywa. Cima i-RiShade okanye usebenzise i-Sober.</value>
+    <value>I-RiShade ivuliwe, kwaye i-RiShade ne-ReShade azinakusebenza kunye kwi-Sober / Mocktail, ngoko i-ReShade itsitywa. Cima i-RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Impembelelo kunye neekhredithi</value>
@@ -11379,8 +11406,47 @@ Vula i-RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ivolyum {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ayifakelwanga. {1} ingavula iRoblox ngeli xesha, kwaye {0} ihlala iyeyakho engagqibekanga.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Sebenzisa {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>IMocktail ayigqibanga ukuqala ngexesha.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Inyathelo lokugqibela eligqityiweyo: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Umaleko weVulkan we-{0} awufakelwanga.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>IRoblox iza kuqala ngaphandle kwezo ziphumo.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Ikopi yefayile yokuqala igciniwe.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ayiyonxalenye yeRoblox efakelweyo</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>IRoblox ayilayishi iifayile ze-{0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} ifakelwe lo msebenzisi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} ifakelwe inkqubo yonke</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Enye ikopi yeSober ifakelwe kwaye ayisetyenziswa.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Ijikelezisa isakhelo ngasinye ngokwentshukumo yamva yempuku yakho kanye phambi kokuba usibone, ngoko ke ikhamera iphendula ngokukhawuleza. Yakha kwakhona i-NVIDIA Reflex 2 kuwo onke amakhadi emizobo.</value>

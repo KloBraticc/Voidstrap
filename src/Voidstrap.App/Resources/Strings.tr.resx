@@ -3100,8 +3100,17 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kare üretimi V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Gerçek kareler arasına üretilmiş kareler ekler. Biraz giriş gecikmesi ekler. Roblox zaten ekranınız kadar hızlı çalışırken duraklar.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Biraz gecikmeyle daha akıcı hareket. Sınırsız, ekranınızın Hz değerini aşar ve daha fazla GPU kullanır.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Açık + Sınırsız</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Üretilen kareleri göster</value>
@@ -3117,6 +3126,21 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Güç</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Hafif</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Güçlü</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Tam</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Devre dışı</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Bunun yerine simüle et</value>
@@ -5295,6 +5319,9 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bantlar Hz cinsindendir. 0 dB nötrdür, artı veya eksi 12 dB'ye kadar.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux'ta ekolayzer kitaplığınızdaki şarkıları değiştirir, ancak Spotify'ı değiştirmez.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Önizleme: </value>
@@ -10124,16 +10151,16 @@ Farklı bir klasör seçip tekrar deneyin.</value>
     <value>Oynatma sırasında besteciyi devre dışı bırak</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox gölgelendiricilerine dokunmadan Mocktail'de RiShade Vulkan son işleme gölgelendiricilerini, derinlik efektlerini ve gökyüzü/hava hazır ayarlarını çalıştırır.</value>
+    <value>Roblox gölgelendiricilerine dokunmadan Sober / Mocktail'de RiShade Vulkan son işleme gölgelendiricilerini, derinlik efektlerini ve gökyüzü/hava hazır ayarlarını çalıştırır.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade Gölgelendiricileri (Mocktail)</value>
+    <value>RiShade Gölgelendiricileri</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail için Vulkan son işleme, derinlik efektleri ve gökyüzü/hava hazır ayarları.</value>
+    <value>Sober / Mocktail için Vulkan son işleme, derinlik efektleri ve gökyüzü/hava hazır ayarları.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober, RiShade uzantısı tarafından desteklenmiyor. RiShade gölgelendiricilerini kullanmak için oyuncu çalışma ortamını Mocktail olarak değiştirin.</value>
+    <value>RiShade gölgelendiricilerini kullanmak için oyuncu çalışma ortamını Sober / Mocktail olarak değiştirin.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Gökyüzü ve Hava</value>
@@ -10214,7 +10241,7 @@ Farklı bir klasör seçip tekrar deneyin.</value>
     <value>Kutup ışıkları</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox gölgelendiricilerine dokunmadan Mocktail'de kendi Vulkan gölgelendirici hattını kullanır. Sober desteklenmez.
+    <value>RiShade, Roblox gölgelendiricilerine dokunmadan Sober / Mocktail'de kendi Vulkan gölgelendirici hattını kullanır.
 
 RiShade etkinleştirilsin mi?</value>
   </data>
@@ -10531,7 +10558,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>{0} sa</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober ve Mocktail'de Vulkan üzerinden gerçek ReShade gölgelendiricilerini çalıştırır, derinliği Roblox'un render geçişlerinden alır.</value>
+    <value>Sober, Rosemary ve Mocktail'de Vulkan üzerinden gerçek ReShade gölgelendiricilerini çalıştırır, derinliği Roblox'un render geçişlerinden alır.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade, Roblox'un Vulkan render geçişlerine bağlanır ve derinlik arabelleğini swapchain görüntüleriyle birlikte alır; böylece derinlik efektleri Roblox'un gölgelendiricilerine dokunmadan çalışır.</value>
@@ -10549,7 +10576,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>Efektler</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>İşaretli efektler, Sober veya Mocktail bir sonraki açıldığında seçilme sırasıyla çalışır.</value>
+    <value>İşaretli efektler, Sober, Rosemary veya Mocktail bir sonraki açıldığında seçilme sırasıyla çalışır.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Gölgelendirici klasörünü aç</value>
@@ -10570,7 +10597,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>ReShade Sober ve Mocktail'de çalışır. Oyuncu çalışma ortamını bunlardan birine geçirin.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade açık ve RiShade ile ReShade Mocktail'de birlikte çalışamaz, bu yüzden ReShade atlanıyor. RiShade'i kapatın veya Sober kullanın.</value>
+    <value>RiShade açık ve RiShade ile ReShade Sober / Mocktail'de birlikte çalışamaz, bu yüzden ReShade atlanıyor. RiShade'i kapatın.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>İlham ve kredi</value>
@@ -11685,8 +11712,47 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ses düzeyi %{0}</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} yüklü değil. Bu sefer Roblox'u {1} açabilir, {0} varsayılan olarak kalır.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} kullan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail zamanında başlatılamadı.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Son tamamlanan adım: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan katmanı yüklü değil.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox bu efektler olmadan başlayacak.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Orijinal dosyanın bir kopyası saklanır.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>yüklü Roblox'un parçası değil</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} dosyalarını yüklemez</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} bu kullanıcı için yüklü</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} tüm sistem için yüklü</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober'in başka bir kopyası yüklü ve kullanılmıyor.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Her kareyi, siz görmeden hemen önce son fare hareketinize göre döndürür, böylece kamera daha hızlı tepki verir. NVIDIA Reflex 2'yi tüm ekran kartları için yeniden oluşturur.</value>

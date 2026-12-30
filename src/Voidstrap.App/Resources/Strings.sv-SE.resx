@@ -3066,8 +3066,17 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Bildrutegenerering V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Lägger till genererade bildrutor mellan de riktiga. Ger lite indatafördröjning. Pausar när Roblox redan körs lika snabbt som din skärm.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mjukare rörelser med lite fördröjning. Obegränsat går förbi din skärms Hz och använder mer av grafikkortet.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>På + Obegränsat</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Visa genererade bildrutor</value>
@@ -3083,6 +3092,21 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrka</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Svag</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Måttlig</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Stark</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Inaktiverad</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulera i stället</value>
@@ -5261,6 +5285,9 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Banden är i Hz. 0 dB är neutralt, upp till plus eller minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>På Linux ändrar utjämnaren låtar från ditt bibliotek, men inte Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Förhandsvisning: </value>
@@ -10123,16 +10150,16 @@ Exempel:
     <value>Inaktivera kompositör medan du spelar</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Kör RiShades Vulkan-efterbehandlingsshaders, djupeffekter och förinställningar för himmel/väder i Mocktail utan att röra Roblox shaders.</value>
+    <value>Kör RiShades Vulkan-efterbehandlingsshaders, djupeffekter och förinställningar för himmel/väder i Sober / Mocktail utan att röra Roblox shaders.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-shaders (Mocktail)</value>
+    <value>RiShade-shaders</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-efterbehandling, djupeffekter och förinställningar för himmel/väder för Mocktail.</value>
+    <value>Vulkan-efterbehandling, djupeffekter och förinställningar för himmel/väder för Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober stöds inte av RiShade-tillägget. Byt spelarens körmiljö till Mocktail för att använda RiShade-shaders.</value>
+    <value>Byt spelarens körmiljö till Sober / Mocktail för att använda RiShade-shaders.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himmel och väder</value>
@@ -10213,7 +10240,7 @@ Exempel:
     <value>Norrsken</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade använder sin Vulkan-shaderpipeline i Mocktail utan att röra Roblox shaders. Sober stöds inte.
+    <value>RiShade använder sin Vulkan-shaderpipeline i Sober / Mocktail utan att röra Roblox shaders.
 
 Aktivera RiShade?</value>
   </data>
@@ -10530,7 +10557,7 @@ Aktivera RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Kör riktiga ReShade-shaders i Sober och Mocktail via Vulkan, med djup från Roblox renderpass.</value>
+    <value>Kör riktiga ReShade-shaders i Sober, Rosemary och Mocktail via Vulkan, med djup från Roblox renderpass.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade kopplar in sig i Roblox Vulkan-renderpass och hämtar djupbufferten tillsammans med swapchain-bilderna, så djupeffekter fungerar utan att röra Roblox shaders.</value>
@@ -10548,7 +10575,7 @@ Aktivera RiShade?</value>
     <value>Effekter</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Markerade effekter körs i vald ordning nästa gång Sober eller Mocktail startar.</value>
+    <value>Markerade effekter körs i vald ordning nästa gång Sober, Rosemary eller Mocktail startar.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Öppna shadermappen</value>
@@ -10569,7 +10596,7 @@ Aktivera RiShade?</value>
     <value>ReShade körs i Sober och Mocktail. Byt spelarens körmiljö till en av dem.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade är på, och RiShade och ReShade kan inte köras tillsammans i Mocktail, så ReShade hoppas över. Stäng av RiShade eller använd Sober.</value>
+    <value>RiShade är på, och RiShade och ReShade kan inte köras tillsammans i Sober / Mocktail, så ReShade hoppas över. Stäng av RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiration och krediter</value>
@@ -11684,8 +11711,47 @@ Aktivera RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volym {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} är inte installerat. {1} kan öppna Roblox den här gången, och {0} förblir ditt standardval.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Använd {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail hann inte starta klart i tid.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Senast slutförda steg: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-lagret {0} är inte installerat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox startar utan de effekterna.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>En kopia av originalfilen behålls.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ingår inte i installerade Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox läser inte in {0}-filer</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} är installerat för den här användaren</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} är installerat för hela systemet</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>En annan kopia av Sober är installerad och används inte.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Vrider varje bildruta efter din senaste musrörelse precis innan du ser den, så att kameran reagerar snabbare. Återskapar NVIDIA Reflex 2 för alla grafikkort.</value>

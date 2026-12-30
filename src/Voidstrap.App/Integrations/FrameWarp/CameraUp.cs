@@ -11,6 +11,11 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double UsualTilt = 0.15;
         private const double TiltMs = 1000;
         private const double LevelMs = 4000;
+        private const double SteadyLevelMs = 2000;
+        private const double LeanError = 0.04;
+        private const double PinnedPitch = 0.0004;
+        private const double Limit = 1.4;
+        private const double Polar = 1.2;
         private const double RockingMs = 500;
         private const double TurnError = 0.02;
         private const double Creep = 1e-7;
@@ -24,6 +29,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private double _bothSpread;
         private double _rollSpread = UnknownRoll;
         private double _rocking;
+
+        public bool Steady { get; set; }
 
         public double Pitch { get; private set; }
 
@@ -56,16 +63,31 @@ namespace Voidstrap.Integrations.FrameWarp
             return size < 1e-7f ? 2 * axis : axis * (2 * MathF.Atan2(size, both.W) / size);
         }
 
-        public void Follow(Vector3 turn, double mostYaw, double passed, double pixel)
+        public void Pin(double pitch)
         {
-            double yaw = Vector3.Dot(turn, _up), swing = Math.Clamp(yaw, -mostYaw, mostYaw), lean = Lean(turn), noise = Square(LeanPixels * pixel);
+            _pitchSpread = PinnedPitch;
+            _bothSpread = 0;
+            Set(pitch, Roll);
+        }
+
+        public void Lean(Vector3 turn, double mostYaw, double passed, double pixel)
+        {
+            double yaw = Vector3.Dot(turn, _up), swing = Math.Clamp(yaw, -mostYaw, mostYaw), lean = Lean(turn), noise = Square(LeanPixels * pixel) + (Steady ? Square(LeanError * turn.Length()) : 0);
             double rocking = Math.Max(0, lean * lean - _pitchSpread * swing * swing - noise) / (passed * passed);
             _rocking += (1 - Math.Exp(-passed / RockingMs)) * (rocking - _rocking);
             Learn(swing, 0, lean, noise + _rocking * passed * passed);
+        }
+
+        public void Follow(Vector3 turn, double mostYaw, double passed, double pixel)
+        {
+            double yaw = Vector3.Dot(turn, _up);
+            if (mostYaw > 0)
+                Lean(turn, mostYaw, passed, pixel);
             _up = Vector3.Transform(_up, Quaternion.Conjugate(Rotation(turn)));
-            Set(Math.Asin(Math.Clamp(_up.Z, -1f, 1f)), Math.Atan2(_up.X, _up.Y));
+            double risen = Math.Asin(Math.Clamp(_up.Z, -1f, 1f));
+            Set(risen, Math.Abs(risen) > Polar ? Roll : Math.Atan2(_up.X, _up.Y));
             Swing(yaw, Square(TurnError * turn.Length()) + Creep);
-            double flat = Math.Cos(Pitch), level = 1 - Math.Exp(-passed / LevelMs);
+            double flat = Math.Cos(Pitch), level = 1 - Math.Exp(-passed / (Steady ? SteadyLevelMs : LevelMs));
             Learn(0, 1, -Roll * flat, Square(UsualTilt * flat) * TiltMs / passed);
             _rollSpread = Math.Min(Square(Math.Sqrt(_rollSpread) + Math.Abs(Roll) * flat * level), UnknownPitch);
             Set(Pitch, Roll * (1 - level));
@@ -83,7 +105,8 @@ namespace Voidstrap.Integrations.FrameWarp
             _pitchSpread = Math.Max(_pitchSpread - share * toPitch * toPitch, 0);
             _bothSpread -= share * toPitch * toRoll;
             _rollSpread = Math.Max(_rollSpread - share * toRoll * toRoll, 0);
-            Set(Math.Atan2(_up.Z, Math.Sqrt(_up.X * _up.X + _up.Y * _up.Y)), Math.Atan2(_up.X, _up.Y));
+            double risen = Math.Atan2(_up.Z, Math.Sqrt(_up.X * _up.X + _up.Y * _up.Y));
+            Set(risen, Math.Abs(risen) > Polar ? Roll : Math.Atan2(_up.X, _up.Y));
         }
 
         private void Swing(double yaw, double noise)
@@ -98,7 +121,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         private void Set(double pitch, double roll)
         {
-            (Pitch, Roll) = (Math.Clamp(pitch, -Steepest, Steepest), roll);
+            double most = Steady ? Limit : Steepest;
+            (Pitch, Roll) = (Math.Clamp(pitch, -most, most), roll);
             (double rise, double flat) = Math.SinCos(Pitch);
             (double sin, double cos) = Math.SinCos(roll);
             _up = new Vector3((float)(sin * flat), (float)(cos * flat), (float)rise);

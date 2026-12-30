@@ -3112,8 +3112,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Генерація кадрів V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Додає згенеровані кадри між справжніми. Трохи збільшує затримку введення. Призупиняється, коли Roblox уже працює так само швидко, як Ваш екран.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Плавніший рух із невеликою затримкою. Режим «Без обмежень» перевищує герци Вашого екрана й сильніше навантажує відеокарту.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Вимк.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Увімк.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Увімк. + Без обмежень</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Показувати згенеровані кадри</value>
@@ -3129,6 +3138,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Сила</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Слабка</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Помірна</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Сильна</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Повна</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Вимкнено</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Натомість імітувати</value>
@@ -5307,6 +5331,9 @@
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Смуги в Гц. 0 дБ нейтрально, до плюс мінус 12 дБ.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>У Linux еквалайзер змінює пісні з Вашої бібліотеки, але не Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Попередній перегляд: </value>
@@ -10124,16 +10151,16 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Вимкнути композитор під час відтворення</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Запускає шейдери постобробки RiShade Vulkan, ефекти глибини та пресети неба/погоди в Mocktail, не змінюючи шейдери Roblox.</value>
+    <value>Запускає шейдери постобробки RiShade Vulkan, ефекти глибини та пресети неба/погоди в Sober / Mocktail, не змінюючи шейдери Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Шейдери RiShade (Mocktail)</value>
+    <value>Шейдери RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Постобробка Vulkan, ефекти глибини та пресети неба/погоди для Mocktail.</value>
+    <value>Постобробка Vulkan, ефекти глибини та пресети неба/погоди для Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Розширення RiShade не підтримує Sober. Перемкніть середовище виконання гравця на Mocktail, щоб використовувати шейдери RiShade.</value>
+    <value>Перемкніть середовище виконання гравця на Sober / Mocktail, щоб використовувати шейдери RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Небо та погода</value>
@@ -10214,7 +10241,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Полярне сяйво</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade використовує свій конвеєр шейдерів Vulkan у Mocktail, не змінюючи шейдери Roblox. Sober не підтримується.
+    <value>RiShade використовує свій конвеєр шейдерів Vulkan у Sober / Mocktail, не змінюючи шейдери Roblox.
 
 Увімкнути RiShade?</value>
   </data>
@@ -10531,7 +10558,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>{0} год</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Запускає справжні шейдери ReShade у Sober і Mocktail через Vulkan, беручи глибину з проходів рендерингу Roblox.</value>
+    <value>Запускає справжні шейдери ReShade у Sober, Rosemary і Mocktail через Vulkan, беручи глибину з проходів рендерингу Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade підключається до проходів рендерингу Vulkan у Roblox і бере буфер глибини разом із зображеннями swapchain, тож ефекти глибини працюють без змін у шейдерах Roblox.</value>
@@ -10549,7 +10576,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>Ефекти</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Позначені ефекти працюють у порядку вибору під час наступного запуску Sober або Mocktail.</value>
+    <value>Позначені ефекти працюють у порядку вибору під час наступного запуску Sober, Rosemary або Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Відкрити теку шейдерів</value>
@@ -10570,7 +10597,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>ReShade працює в Sober і Mocktail. Перемкніть середовище виконання гравця на одне з них.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade увімкнено, а RiShade і ReShade не можуть працювати разом у Mocktail, тому ReShade пропущено. Вимкніть RiShade або використовуйте Sober.</value>
+    <value>RiShade увімкнено, а RiShade і ReShade не можуть працювати разом у Sober / Mocktail, тому ReShade пропущено. Вимкніть RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Натхнення та кредити</value>
@@ -11685,8 +11712,47 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Гучність {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} не встановлено. Цього разу Roblox може відкрити {1}, а {0} залишиться типовим.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Використати {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail не встиг запуститися вчасно.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Останній завершений крок: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Шар Vulkan {0} не встановлено.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox запуститься без цих ефектів.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Копія початкового файлу зберігається.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>не входить до встановленого Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox не завантажує файли {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} встановлено для цього користувача</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} встановлено для всієї системи</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Встановлено ще одну копію Sober, вона не використовується.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Повертає кожен кадр за останнім рухом Вашої миші безпосередньо перед показом, тому камера реагує швидше. Відтворює NVIDIA Reflex 2 для будь-якої відеокарти.</value>

@@ -12,12 +12,19 @@ namespace Voidstrap.Integrations.FrameGeneration
         private static int _transitionGeneration;
         private static CancellationTokenSource? _transitionTimeout;
 
-        public static void SetEnabled(bool enabled)
+        public static void SetEnabled(bool enabled) => SetMode(!enabled ? 0 : App.Settings.Prop.FrameGenUnlimited ? 2 : 1);
+
+        public static void SetMode(int modeIndex)
         {
-            const string LOG_IDENT = "FrameGenManager::SetEnabled";
-            App.Settings.Prop.FrameGenModeIndex = enabled ? 1 : 0;
+            const string LOG_IDENT = "FrameGenManager::SetMode";
+            App.Settings.Prop.FrameGenModeIndex = modeIndex > 0 ? 1 : 0;
+            if (modeIndex > 0)
+                App.Settings.Prop.FrameGenUnlimited = modeIndex > 1;
             App.Settings.SaveDeferred();
-            App.Logger.WriteLine(LOG_IDENT, enabled ? "Frame Generation turned on" : "Frame Generation turned off");
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                modeIndex > 1 ? "Frame Generation turned on, unlimited" : modeIndex > 0 ? "Frame Generation turned on" : "Frame Generation turned off"
+            );
             OverlayHub.Refresh();
         }
 

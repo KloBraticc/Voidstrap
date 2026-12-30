@@ -39,6 +39,8 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public Vector4 Work { get; set; }
 
+        public void SetMoments(ReadOnlySpan<float> positions) => positions.CopyTo(_params.Moments);
+
         public ID3D11ComputeShader Compute(string source, string entry) =>
             Own(Device.CreateComputeShader(OverlayShaderCompiler.Compile(source, entry, "cs_5_0")));
 
@@ -99,6 +101,16 @@ namespace Voidstrap.Integrations.FrameGeneration
             int groupsX,
             int groupsY,
             params ReadOnlySpan<ID3D11ShaderResourceView?> inputs
+        ) => Dispatch(shader, output, output2, groupsX, groupsY, 1, inputs);
+
+        public void Dispatch(
+            ID3D11ComputeShader shader,
+            GpuImage output,
+            GpuImage? output2,
+            int groupsX,
+            int groupsY,
+            int groupsZ,
+            params ReadOnlySpan<ID3D11ShaderResourceView?> inputs
         )
         {
             _writes[0] = output.Write;
@@ -107,7 +119,7 @@ namespace Voidstrap.Integrations.FrameGeneration
             Bind(inputs);
             Context.CSSetShaderResources(0, _reads);
             Context.CSSetShader(shader);
-            Context.Dispatch((uint)groupsX, (uint)groupsY, 1);
+            Context.Dispatch((uint)groupsX, (uint)groupsY, (uint)groupsZ);
         }
 
         public void Dispose()

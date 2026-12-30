@@ -95,6 +95,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public Vector2 Cells => new(_motion.FlowScale.Z, _motion.FlowScale.W);
 
+        public Vector2 FlowPixels => new Vector2(_motion.FlowScale.X, _motion.FlowScale.Y) * _scale;
+
         public int LayerWidth => _frame!.Width;
 
         public int LayerHeight => _frame!.Height;
@@ -146,7 +148,7 @@ namespace Voidstrap.Integrations.FrameWarp
 
         public void Clear(WarpView view)
         {
-            foreach (GpuImage image in (ReadOnlySpan<GpuImage>)[view.Matte, view.Near, view.Plate, view.Fill, view.Around])
+            foreach (GpuImage image in (ReadOnlySpan<GpuImage>)[view.Matte, view.Near, view.Flow, view.Plate, view.Fill, view.Around])
                 _gpu.Context.ClearUnorderedAccessView(image.Write, new Color4(0, 0, 0, 0));
             _gpu.Context.ClearUnorderedAccessView(view.Clean.Write, new Color4(0, 0, 0, 1));
         }
@@ -185,6 +187,7 @@ namespace Voidstrap.Integrations.FrameWarp
             }
             _camera.Estimate(old.Near, search, probe);
             GpuImage flow = _motion.Backward, luma = _motion.CurrentLuma;
+            _gpu.Context.CopyResource(view.Flow.Texture, flow.Texture);
             (_depth, _oldDepth) = (_oldDepth, _depth);
             _gpu.SetParams(luma, flow, default);
             _gpu.Run(_depthShader, _depth!, null, 8, flow.Read, _camera.Tensor.Read, _camera.Fit.Read, _oldDepth!.Read, _camera.Frozen.Read, luma.Read, _motion.PreviousLuma.Read, _planes!.Read);

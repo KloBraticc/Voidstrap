@@ -184,6 +184,8 @@ internal static class JsonFile
             if (string.IsNullOrEmpty(directory))
                 throw new InvalidOperationException("JSON file has no parent directory");
             Directory.CreateDirectory(directory);
+            if (!OperatingSystem.IsWindows() && File.Exists(fullPath))
+                File.OpenHandle(fullPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite).Dispose();
             string temporary = fullPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {

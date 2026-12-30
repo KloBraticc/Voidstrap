@@ -2884,8 +2884,17 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>फ्रेम निर्मिती V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>वास्तविक फ्रेम्स दरम्यान व्युत्पन्न फ्रेम जोडते. थोडासा इनपुट विलंब जोडतो. Roblox आधीच तुमच्या स्क्रीनइतक्या वेगाने चालत असताना हे थांबते.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>थोड्या विलंबासह अधिक गुळगुळीत हालचाल. अमर्यादित तुमच्या स्क्रीनच्या Hz च्या पुढे जाते आणि जास्त GPU वापरते.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>चालू + अमर्यादित</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>व्युत्पन्न केलेल्या फ्रेम्स दाखवा</value>
@@ -2901,6 +2910,21 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ताकद</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>सौम्य</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>मध्यम</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>तीव्र</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>अक्षम</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>त्याऐवजी अनुकरण करा</value>
@@ -5130,6 +5154,9 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>बँड Hz मध्ये आहेत. 0 dB तटस्थ आहे, अधिक किंवा उणे 12 dB पर्यंत.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux वर इक्वलायझर तुमच्या लायब्ररीतील गाणी बदलतो, पण Spotify नाही.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>पूर्वावलोकन:</value>
@@ -9819,16 +9846,16 @@ Voidstrap लायब्ररी स्थापित करण्याप�
     <value>प्ले करताना कंपोझिटर अक्षम करा</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox शेडरना स्पर्श न करता Mocktail वर RiShade Vulkan पोस्ट प्रोसेसिंग शेडर, खोली प्रभाव आणि आकाश/हवामान प्रीसेट चालवते.</value>
+    <value>Roblox शेडरना स्पर्श न करता Sober / Mocktail वर RiShade Vulkan पोस्ट प्रोसेसिंग शेडर, खोली प्रभाव आणि आकाश/हवामान प्रीसेट चालवते.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade शेडर (Mocktail)</value>
+    <value>RiShade शेडर</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail साठी Vulkan पोस्ट प्रोसेसिंग, खोली प्रभाव आणि आकाश/हवामान प्रीसेट.</value>
+    <value>Sober / Mocktail साठी Vulkan पोस्ट प्रोसेसिंग, खोली प्रभाव आणि आकाश/हवामान प्रीसेट.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade विस्तार Sober ला समर्थन देत नाही. RiShade शेडर वापरण्यासाठी प्लेयर रनटाइम Mocktail वर बदला.</value>
+    <value>RiShade शेडर वापरण्यासाठी प्लेयर रनटाइम Sober / Mocktail वर बदला.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>आकाश आणि हवामान</value>
@@ -9909,7 +9936,7 @@ Voidstrap लायब्ररी स्थापित करण्याप�
     <value>ध्रुवीय प्रकाश</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade, Roblox शेडरना स्पर्श न करता Mocktail वर आपली Vulkan शेडर पाइपलाइन वापरते. Sober समर्थित नाही.
+    <value>RiShade, Roblox शेडरना स्पर्श न करता Sober / Mocktail वर आपली Vulkan शेडर पाइपलाइन वापरते.
 
 RiShade सुरू करायचे?</value>
   </data>
@@ -10226,7 +10253,7 @@ RiShade सुरू करायचे?</value>
     <value>{0}ता</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober आणि Mocktail मध्ये Vulkan द्वारे खरे ReShade शेडर चालवते, Roblox च्या रेंडर पासमधून खोली घेऊन.</value>
+    <value>Sober, Rosemary आणि Mocktail मध्ये Vulkan द्वारे खरे ReShade शेडर चालवते, Roblox च्या रेंडर पासमधून खोली घेऊन.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox च्या Vulkan रेंडर पासना जोडते आणि swapchain प्रतिमांसोबत डेप्थ बफर घेते, त्यामुळे Roblox शेडरना स्पर्श न करता खोली प्रभाव काम करतात.</value>
@@ -10244,7 +10271,7 @@ RiShade सुरू करायचे?</value>
     <value>प्रभाव</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>निवडलेले प्रभाव Sober किंवा Mocktail पुढच्या वेळी सुरू झाल्यावर निवडीच्या क्रमाने चालतात.</value>
+    <value>निवडलेले प्रभाव Sober, Rosemary किंवा Mocktail पुढच्या वेळी सुरू झाल्यावर निवडीच्या क्रमाने चालतात.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>शेडर फोल्डर उघडा</value>
@@ -10265,7 +10292,7 @@ RiShade सुरू करायचे?</value>
     <value>ReShade Sober आणि Mocktail मध्ये चालते. प्लेयर रनटाइम यापैकी एकावर बदला.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade चालू आहे, आणि RiShade व ReShade Mocktail मध्ये एकत्र चालू शकत नाहीत, म्हणून ReShade वगळले आहे. RiShade बंद करा किंवा Sober वापरा.</value>
+    <value>RiShade चालू आहे, आणि RiShade व ReShade Sober / Mocktail मध्ये एकत्र चालू शकत नाहीत, म्हणून ReShade वगळले आहे. RiShade बंद करा.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>प्रेरणा आणि क्रेडिट्स</value>
@@ -11380,8 +11407,47 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>व्हॉल्यूम {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} इंस्टॉल केलेले नाही. या वेळी {1} Roblox उघडू शकते, आणि {0} तुमचे डीफॉल्ट राहील.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} वापरा</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail वेळेत सुरू झाले नाही.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>शेवटचा पूर्ण झालेला टप्पा: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan लेयर इंस्टॉल केलेला नाही.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox त्या इफेक्ट्सशिवाय सुरू होईल.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>मूळ फाइलची एक प्रत ठेवली आहे.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>इंस्टॉल केलेल्या Roblox चा भाग नाही</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} फाइल्स लोड करत नाही</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} या वापरकर्त्यासाठी इंस्टॉल केलेले आहे</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} संपूर्ण सिस्टमसाठी इंस्टॉल केलेले आहे</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober ची आणखी एक प्रत इंस्टॉल केलेली आहे आणि ती वापरली जात नाही.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>तुम्हाला दिसण्याच्या अगदी आधी प्रत्येक फ्रेम तुमच्या माऊसच्या नवीनतम हालचालीनुसार फिरवते, त्यामुळे कॅमेरा अधिक वेगाने प्रतिसाद देतो. सर्व ग्राफिक्स कार्डसाठी NVIDIA Reflex 2 पुन्हा तयार करते.</value>

@@ -3136,8 +3136,17 @@
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>تولید فریم V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>بین فریم‌های واقعی فریم‌های تولیدشده اضافه می‌کند. کمی تأخیر ورودی اضافه می‌کند. تا وقتی Roblox به اندازه صفحه شما سریع اجرا می‌شود، مکث می‌کند.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>حرکت روان‌تر با کمی تأخیر. «نامحدود» از هرتز صفحه شما فراتر می‌رود و بیشتر از GPU استفاده می‌کند.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>روشن + نامحدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>نمایش فریم‌های تولیدشده</value>
@@ -3153,6 +3162,21 @@
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>شدت</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>خفیف</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>قوی</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>کامل</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>غیرفعال</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>به‌جای آن شبیه‌سازی کن</value>
@@ -5331,6 +5355,9 @@
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>باندها بر حسب Hz هستند. 0 dB خنثی است، تا مثبت یا منفی 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>در Linux، اکولایزر آهنگ‌های کتابخانه شما را تغییر می‌دهد، اما Spotify را نه.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>پیش‌نمایش: </value>
@@ -10124,16 +10151,16 @@ SteamVR را الان نصب کنم؟</value>
     <value>هنگام بازی، Compositor را غیرفعال کنید</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>سایه‌زن‌های پس‌پردازش Vulkan در RiShade، جلوه‌های عمق و پیش‌تنظیم‌های آسمان/آب‌وهوا را بدون تغییر سایه‌زن‌های Roblox در Mocktail اجرا می‌کند.</value>
+    <value>سایه‌زن‌های پس‌پردازش Vulkan در RiShade، جلوه‌های عمق و پیش‌تنظیم‌های آسمان/آب‌وهوا را بدون تغییر سایه‌زن‌های Roblox در Sober / Mocktail اجرا می‌کند.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>سایه‌زن‌های RiShade (Mocktail)</value>
+    <value>سایه‌زن‌های RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>پس‌پردازش Vulkan، جلوه‌های عمق و پیش‌تنظیم‌های آسمان/آب‌وهوا برای Mocktail.</value>
+    <value>پس‌پردازش Vulkan، جلوه‌های عمق و پیش‌تنظیم‌های آسمان/آب‌وهوا برای Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>افزونه RiShade از Sober پشتیبانی نمی‌کند. برای استفاده از سایه‌زن‌های RiShade، محیط اجرای بازیکن را به Mocktail تغییر دهید.</value>
+    <value>برای استفاده از سایه‌زن‌های RiShade، محیط اجرای بازیکن را به Sober / Mocktail تغییر دهید.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>آسمان و آب‌وهوا</value>
@@ -10214,7 +10241,7 @@ SteamVR را الان نصب کنم؟</value>
     <value>شفق قطبی</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade از خط لوله سایه‌زن Vulkan خود در Mocktail بدون تغییر سایه‌زن‌های Roblox استفاده می‌کند. Sober پشتیبانی نمی‌شود.
+    <value>RiShade از خط لوله سایه‌زن Vulkan خود در Sober / Mocktail بدون تغییر سایه‌زن‌های Roblox استفاده می‌کند.
 
 RiShade فعال شود؟</value>
   </data>
@@ -10531,7 +10558,7 @@ RiShade فعال شود؟</value>
     <value>{0} س</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>سایه‌زن‌های واقعی ReShade را در Sober و Mocktail از طریق Vulkan اجرا می‌کند، با عمق گرفته‌شده از گذرهای رندر Roblox.</value>
+    <value>سایه‌زن‌های واقعی ReShade را در Sober، Rosemary و Mocktail از طریق Vulkan اجرا می‌کند، با عمق گرفته‌شده از گذرهای رندر Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade به گذرهای رندر Vulkan در Roblox متصل می‌شود و بافر عمق را همراه تصاویر swapchain می‌گیرد، تا جلوه‌های عمق بدون تغییر سایه‌زن‌های Roblox کار کنند.</value>
@@ -10549,7 +10576,7 @@ RiShade فعال شود؟</value>
     <value>جلوه‌ها</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>جلوه‌های انتخاب‌شده به ترتیب انتخاب در اجرای بعدی Sober یا Mocktail اجرا می‌شوند.</value>
+    <value>جلوه‌های انتخاب‌شده به ترتیب انتخاب در اجرای بعدی Sober، Rosemary یا Mocktail اجرا می‌شوند.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>باز کردن پوشه سایه‌زن‌ها</value>
@@ -10570,7 +10597,7 @@ RiShade فعال شود؟</value>
     <value>ReShade در Sober و Mocktail اجرا می‌شود. محیط اجرای بازیکن را به یکی از آن‌ها تغییر دهید.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade روشن است و RiShade و ReShade نمی‌توانند در Mocktail با هم اجرا شوند، پس ReShade نادیده گرفته می‌شود. RiShade را خاموش کنید یا از Sober استفاده کنید.</value>
+    <value>RiShade روشن است و RiShade و ReShade نمی‌توانند در Sober / Mocktail با هم اجرا شوند، پس ReShade نادیده گرفته می‌شود. RiShade را خاموش کنید.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>الهام و اعتبار</value>
@@ -11685,8 +11712,47 @@ RiShade فعال شود؟</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>حجم صدا {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} نصب نیست. این بار {1} می‌تواند Roblox را باز کند و {0} پیش‌فرض شما می‌ماند.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>استفاده از {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>راه‌اندازی Mocktail به‌موقع تمام نشد.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>آخرین مرحلهٔ تکمیل‌شده: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>لایهٔ Vulkan ‏{0} نصب نیست.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox بدون آن جلوه‌ها اجرا می‌شود.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>یک نسخه از فایل اصلی نگه داشته می‌شود.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>بخشی از Roblox نصب‌شده نیست</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox فایل‌های {0} را بارگذاری نمی‌کند</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} برای این کاربر نصب شده است</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} برای کل سیستم نصب شده است</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>نسخهٔ دیگری از Sober نصب شده است و استفاده نمی‌شود.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>هر فریم را درست پیش از دیدن آن بر اساس آخرین حرکت ماوس شما می‌چرخاند تا دوربین سریع‌تر واکنش نشان دهد. NVIDIA Reflex 2 را برای همه کارت‌های گرافیک بازسازی می‌کند.</value>

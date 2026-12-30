@@ -2884,8 +2884,17 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Kadr yaratish V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Haqiqiy ramkalar orasiga yaratilgan ramkalarni qo'shadi. Bir oz kiritish kechikishini qo'shadi. Roblox allaqachon ekraningiz kabi tez ishlayotganda to'xtab turadi.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Biroz kechikish bilan silliqroq harakat. Cheksiz ekraningiz Hz sonidan oshadi va koʻproq GPU ishlatadi.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Oʻchirilgan</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Yoqilgan</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Yoqilgan + Cheksiz</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Yaratilgan ramkalarni ko'rsatish</value>
@@ -2901,6 +2910,21 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Kuch</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Yengil</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Oʻrtacha</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Kuchli</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Toʻliq</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>O'chirilgan</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Buning o'rniga simulyatsiya qiling</value>
@@ -5130,6 +5154,9 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bantlar Hz. 0 dB neytral, ortiqcha yoki minus 12 dB gacha.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux tizimida ekvalayzer kutubxonangizdagi qoʻshiqlarni oʻzgartiradi, lekin Spotify-ni emas.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Ko‘rib chiqish:</value>
@@ -9820,16 +9847,16 @@ Misol:
     <value>O'ynaganingizda kompozitorni o'chiring</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox sheyderlariga tegmasdan Mocktail'da RiShade Vulkan keyingi ishlov sheyderlari, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalarini ishga tushiradi.</value>
+    <value>Roblox sheyderlariga tegmasdan Sober / Mocktail'da RiShade Vulkan keyingi ishlov sheyderlari, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalarini ishga tushiradi.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade sheyderlari (Mocktail)</value>
+    <value>RiShade sheyderlari</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail uchun Vulkan keyingi ishlovi, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalari.</value>
+    <value>Sober / Mocktail uchun Vulkan keyingi ishlovi, chuqurlik effektlari va osmon/ob-havo oldindan sozlamalari.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade kengaytmasi Sober'ni qo'llab-quvvatlamaydi. RiShade sheyderlaridan foydalanish uchun o'yinchi ish muhitini Mocktail'ga almashtiring.</value>
+    <value>RiShade sheyderlaridan foydalanish uchun o'yinchi ish muhitini Sober / Mocktail'ga almashtiring.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Osmon va ob-havo</value>
@@ -9910,7 +9937,7 @@ Misol:
     <value>Qutb yog'dusi</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade Roblox sheyderlariga tegmasdan Mocktail'da o'zining Vulkan sheyder konveyeridan foydalanadi. Sober qo'llab-quvvatlanmaydi.
+    <value>RiShade Roblox sheyderlariga tegmasdan Sober / Mocktail'da o'zining Vulkan sheyder konveyeridan foydalanadi.
 
 RiShade yoqilsinmi?</value>
   </data>
@@ -10227,7 +10254,7 @@ RiShade yoqilsinmi?</value>
     <value>{0} s</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober va Mocktail'da Vulkan orqali haqiqiy ReShade sheyderlarini ishga tushiradi, chuqurlikni Roblox render bosqichlaridan oladi.</value>
+    <value>Sober, Rosemary va Mocktail'da Vulkan orqali haqiqiy ReShade sheyderlarini ishga tushiradi, chuqurlikni Roblox render bosqichlaridan oladi.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox'ning Vulkan render bosqichlariga ulanib, chuqurlik buferini swapchain tasvirlari bilan birga oladi, shuning uchun chuqurlik effektlari Roblox sheyderlariga tegmasdan ishlaydi.</value>
@@ -10245,7 +10272,7 @@ RiShade yoqilsinmi?</value>
     <value>Effektlar</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Belgilangan effektlar Sober yoki Mocktail keyingi safar ishga tushganda tanlangan tartibda ishlaydi.</value>
+    <value>Belgilangan effektlar Sober, Rosemary yoki Mocktail keyingi safar ishga tushganda tanlangan tartibda ishlaydi.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Sheyder papkasini ochish</value>
@@ -10266,7 +10293,7 @@ RiShade yoqilsinmi?</value>
     <value>ReShade Sober va Mocktail'da ishlaydi. O'yinchi ish muhitini ulardan biriga almashtiring.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade yoqilgan, RiShade va ReShade esa Mocktail'da birga ishlay olmaydi, shuning uchun ReShade o'tkazib yuboriladi. RiShade'ni o'chiring yoki Sober'dan foydalaning.</value>
+    <value>RiShade yoqilgan, RiShade va ReShade esa Sober / Mocktail'da birga ishlay olmaydi, shuning uchun ReShade o'tkazib yuboriladi. RiShade'ni o'chiring.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ilhom va kreditlar</value>
@@ -11381,8 +11408,47 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Ovoz balandligi {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} oʻrnatilmagan. Bu safar Roblox-ni {1} ochishi mumkin, {0} esa standart boʻlib qoladi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} dan foydalanish</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail oʻz vaqtida ishga tushmadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Oxirgi tugallangan qadam: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan qatlami oʻrnatilmagan.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox bu effektlarsiz ishga tushadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Asl faylning nusxasi saqlanadi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>oʻrnatilgan Roblox tarkibiga kirmaydi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} fayllarini yuklamaydi</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} shu foydalanuvchi uchun oʻrnatilgan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} butun tizim uchun oʻrnatilgan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-ning yana bir nusxasi oʻrnatilgan va u ishlatilmaydi.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Har bir kadrni siz ko'rishingizdan sal oldin sichqonchangizning so'nggi harakatiga qarab buradi, shuning uchun kamera tezroq javob beradi. NVIDIA Reflex 2 ni barcha grafik kartalar uchun qaytadan yaratadi.</value>

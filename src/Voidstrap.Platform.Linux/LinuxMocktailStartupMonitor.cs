@@ -8,7 +8,8 @@ internal enum MocktailStartupState
 	Started,
 	Ended,
 	Failed,
-	RestartRequired
+	RestartRequired,
+	TimedOut
 }
 
 internal sealed record MocktailStartupResult(
@@ -39,9 +40,16 @@ internal sealed class LinuxMocktailStartupMonitor
 
 	private readonly string _latestLog;
 	private readonly string? _previousSession;
+	private readonly TimeSpan _updateLimit;
 
 	public LinuxMocktailStartupMonitor(string logDirectory)
+		: this(logDirectory, UpdateLimit)
 	{
+	}
+
+	internal LinuxMocktailStartupMonitor(string logDirectory, TimeSpan updateLimit)
+	{
+		_updateLimit = updateLimit;
 		_latestLog = Path.Combine(logDirectory, "latest.log");
 		_previousSession = ResolveSession();
 	}
@@ -86,10 +94,12 @@ internal sealed class LinuxMocktailStartupMonitor
 			exitedChecks = exited ? exitedChecks + 1 : 0;
 			if (exitedChecks >= ExitConfirmations)
 				return await DescribeExitAsync(launcher.Completion, log, activeSince is not null, cancellationToken).ConfigureAwait(false);
+			if (!exited && activeSince is null && log is not null && elapsed.Elapsed >= _updateLimit)
+				return new MocktailStartupResult(MocktailStartupState.TimedOut, false, true, FindLastStep(log));
 			if (!exited
 				&& ((log is null && elapsed.Elapsed >= UnloggedStartGrace)
 					|| (activeSince is { } since && elapsed.Elapsed - since >= FirstFrameLimit)
-					|| elapsed.Elapsed >= UpdateLimit))
+					|| elapsed.Elapsed >= _updateLimit))
 				return new MocktailStartupResult(MocktailStartupState.Started, activeSince is not null, log is not null);
 
 			if (!updateReported && log is not null && activeSince is null && elapsed.Elapsed >= UpdateNoticeDelay)
@@ -154,6 +164,14 @@ internal sealed class LinuxMocktailStartupMonitor
 				return Shorten(reason);
 		}
 		return null;
+	}
+
+	internal static string? FindLastStep(string log)
+	{
+		string? line = log
+			.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+			.LastOrDefault(static text => text.StartsWith('[') && !text.StartsWith("[diagnostic]", StringComparison.Ordinal));
+		return line is null ? null : Shorten(line);
 	}
 
 	private static string? LastLine(string? output)

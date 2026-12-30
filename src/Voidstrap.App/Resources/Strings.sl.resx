@@ -2884,8 +2884,17 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Ustvarjanje sličic V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Doda ustvarjene okvirje med prave. Doda majhno zakasnitev vnosa. Začasno se ustavi, ko Roblox že deluje tako hitro kot vaš zaslon.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Bolj gladko gibanje z malo zakasnitve. Neomejeno preseže Hz vašega zaslona in bolj obremeni GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Izklopljeno</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Vklopljeno</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Vklopljeno + Neomejeno</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Prikaži ustvarjene okvirje</value>
@@ -2901,6 +2910,21 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Moč</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Blaga</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Zmerna</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Močna</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Polna</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Onemogočen</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Namesto tega simulirajte</value>
@@ -5130,6 +5154,9 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Pasovi so v Hz. 0 dB je nevtralen, do plus ali minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>V Linuxu izenačevalnik spreminja pesmi iz vaše knjižnice, ne pa tudi Spotifyja.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Predogled:</value>
@@ -9819,16 +9846,16 @@ primer:
     <value>Onemogoči skladalnik med predvajanjem</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Zažene RiShade Vulkan senčilnike za naknadno obdelavo, učinke globine in prednastavitve neba/vremena v Mocktailu, ne da bi spreminjal senčilnike Robloxa.</value>
+    <value>Zažene RiShade Vulkan senčilnike za naknadno obdelavo, učinke globine in prednastavitve neba/vremena v Sober / Mocktailu, ne da bi spreminjal senčilnike Robloxa.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Senčilniki RiShade (Mocktail)</value>
+    <value>Senčilniki RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan naknadna obdelava, učinki globine in prednastavitve neba/vremena za Mocktail.</value>
+    <value>Vulkan naknadna obdelava, učinki globine in prednastavitve neba/vremena za Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Razširitev RiShade ne podpira Soberja. Za uporabo senčilnikov RiShade preklopite izvajalno okolje igralca na Mocktail.</value>
+    <value>Za uporabo senčilnikov RiShade preklopite izvajalno okolje igralca na Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Nebo in vreme</value>
@@ -9909,7 +9936,7 @@ primer:
     <value>Polarni sij</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade uporablja svoj cevovod senčilnikov Vulkan v Mocktailu, ne da bi spreminjal senčilnike Robloxa. Sober ni podprt.
+    <value>RiShade uporablja svoj cevovod senčilnikov Vulkan v Sober / Mocktailu, ne da bi spreminjal senčilnike Robloxa.
 
 Omogočim RiShade?</value>
   </data>
@@ -10226,7 +10253,7 @@ Omogočim RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Zažene prave senčilnike ReShade v Soberju in Mocktailu prek Vulkana, z globino iz upodabljalnih prehodov Robloxa.</value>
+    <value>Zažene prave senčilnike ReShade v Soberju, Rosemaryju in Mocktailu prek Vulkana, z globino iz upodabljalnih prehodov Robloxa.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se priklopi na upodabljalne prehode Vulkan v Robloxu in vzame medpomnilnik globine skupaj s slikami swapchain, zato učinki globine delujejo brez spreminjanja senčilnikov Robloxa.</value>
@@ -10244,7 +10271,7 @@ Omogočim RiShade?</value>
     <value>Učinki</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Označeni učinki tečejo v izbranem vrstnem redu ob naslednjem zagonu Soberja ali Mocktaila.</value>
+    <value>Označeni učinki tečejo v izbranem vrstnem redu ob naslednjem zagonu Soberja, Rosemaryja ali Mocktaila.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Odpri mapo senčilnikov</value>
@@ -10265,7 +10292,7 @@ Omogočim RiShade?</value>
     <value>ReShade deluje v Soberju in Mocktailu. Preklopite izvajalno okolje igralca na enega od njiju.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade je vklopljen, RiShade in ReShade pa v Mocktailu ne moreta delovati skupaj, zato je ReShade izpuščen. Izklopite RiShade ali uporabite Sober.</value>
+    <value>RiShade je vklopljen, RiShade in ReShade pa v Sober / Mocktailu ne moreta delovati skupaj, zato je ReShade izpuščen. Izklopite RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Navdih in zasluge</value>
@@ -11380,8 +11407,47 @@ Omogočim RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Glasnost {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ni nameščen. Tokrat lahko Roblox odpre {1}, {0} pa ostane privzet.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Uporabi {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail se ni pravočasno zagnal.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Zadnji dokončani korak: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Plast Vulkan {0} ni nameščena.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox se bo zagnal brez teh učinkov.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopija izvirne datoteke je ohranjena.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ni del nameščenega Robloxa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ne nalaga datotek {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} je nameščen za tega uporabnika</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} je nameščen za celoten sistem</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Nameščena je še ena kopija programa Sober, ki se ne uporablja.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Zasuka vsako sličico po vašem zadnjem premiku miške, tik preden jo vidite, zato se kamera odziva hitreje. Poustvari NVIDIA Reflex 2 za vsako grafično kartico.</value>

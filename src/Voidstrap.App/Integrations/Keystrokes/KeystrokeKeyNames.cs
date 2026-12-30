@@ -4,11 +4,28 @@ namespace Voidstrap.Integrations.Keystrokes;
 
 internal static class KeystrokeKeyNames
 {
+    private static readonly HashSet<string> SupportedInputs = CreateSupportedInputs();
+
     public const string LeftMouse = "LMB";
     public const string RightMouse = "RMB";
     public const string MiddleMouse = "MMB";
     public const string BackMouse = "MB4";
     public const string ForwardMouse = "MB5";
+
+    private static HashSet<string> CreateSupportedInputs()
+    {
+        HashSet<string> names = new(StringComparer.OrdinalIgnoreCase);
+        for (int virtualKey = 0; virtualKey < 256; virtualKey++)
+        {
+            if (FromVirtualKey(virtualKey) is { } name)
+                names.Add(name);
+        }
+        names.UnionWith([LeftMouse, RightMouse, MiddleMouse, BackMouse, ForwardMouse]);
+        return names;
+    }
+
+    public static bool IsSupportedInput(string? name) =>
+        !string.IsNullOrWhiteSpace(name) && SupportedInputs.Contains(name.Trim());
 
     public static bool IsMouseButton(string name) =>
         name.ToUpperInvariant() is LeftMouse or RightMouse or MiddleMouse or BackMouse or ForwardMouse;

@@ -2884,8 +2884,17 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Raami genereerimine V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Lisab loodud kaadrid päris kaadrite vahele. Lisab väikese sisestusviivituse. Peatub, kui Roblox töötab juba sama kiiresti kui teie ekraan.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Sujuvam liikumine väikese viivitusega. Piiramatu ületab teie ekraani Hz ja kasutab rohkem GPU-d.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Väljas</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Sees</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Sees + Piiramatu</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Kuva loodud raamid</value>
@@ -2901,6 +2910,21 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Tugevus</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Nõrk</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Mõõdukas</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Tugev</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Täielik</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Keelatud</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Selle asemel simuleerige</value>
@@ -5130,6 +5154,9 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Ribad on Hz. 0 dB on neutraalne, kuni pluss-miinus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxis muudab ekvalaiser sinu raamatukogu lugusid, kuid mitte Spotifyd.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Eelvaade:</value>
@@ -9818,16 +9845,16 @@ Näide:
     <value>Keelake kompositor mängimise ajal</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Käitab Mocktailis RiShade Vulkani järeltöötluse varjutajaid, sügavusefekte ning taeva/ilma eelseadeid ilma Robloxi varjutajaid muutmata.</value>
+    <value>Käitab Sober / Mocktailis RiShade Vulkani järeltöötluse varjutajaid, sügavusefekte ning taeva/ilma eelseadeid ilma Robloxi varjutajaid muutmata.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade'i varjutajad (Mocktail)</value>
+    <value>RiShade'i varjutajad</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkani järeltöötlus, sügavusefektid ning taeva/ilma eelseaded Mocktaili jaoks.</value>
+    <value>Vulkani järeltöötlus, sügavusefektid ning taeva/ilma eelseaded Sober / Mocktaili jaoks.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade'i laiendus ei toeta Soberit. RiShade'i varjutajate kasutamiseks lülita mängija käituskeskkond Mocktailile.</value>
+    <value>RiShade'i varjutajate kasutamiseks lülita mängija käituskeskkond Sober / Mocktailile.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Taevas ja ilm</value>
@@ -9908,7 +9935,7 @@ Näide:
     <value>Virmalised</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade kasutab Mocktailis oma Vulkani varjutajate konveierit, muutmata Robloxi varjutajaid. Soberit ei toetata.
+    <value>RiShade kasutab Sober / Mocktailis oma Vulkani varjutajate konveierit, muutmata Robloxi varjutajaid.
 
 Kas lubada RiShade?</value>
   </data>
@@ -10225,7 +10252,7 @@ Kas lubada RiShade?</value>
     <value>{0} t</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Käitab Soberis ja Mocktailis Vulkani kaudu päris ReShade'i varjutajaid, sügavus tuleb Robloxi renderduskäikudest.</value>
+    <value>Käitab Soberis, Rosemarys ja Mocktailis Vulkani kaudu päris ReShade'i varjutajaid, sügavus tuleb Robloxi renderduskäikudest.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade haakub Robloxi Vulkani renderduskäikudega ja võtab sügavuspuhvri koos swapchaini piltidega, nii töötavad sügavusefektid Robloxi varjutajaid muutmata.</value>
@@ -10243,7 +10270,7 @@ Kas lubada RiShade?</value>
     <value>Efektid</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Märgitud efektid töötavad valimise järjekorras Soberi või Mocktaili järgmisel käivitusel.</value>
+    <value>Märgitud efektid töötavad valimise järjekorras Soberi, Rosemary või Mocktaili järgmisel käivitusel.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Ava varjutajate kaust</value>
@@ -10264,7 +10291,7 @@ Kas lubada RiShade?</value>
     <value>ReShade töötab Soberis ja Mocktailis. Lülita mängija käituskeskkond ühele neist.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade on sees ning RiShade ja ReShade ei saa Mocktailis koos töötada, seega jäetakse ReShade vahele. Lülita RiShade välja või kasuta Soberit.</value>
+    <value>RiShade on sees ning RiShade ja ReShade ei saa Sober / Mocktailis koos töötada, seega jäetakse ReShade vahele. Lülita RiShade välja.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiratsioon ja krediit</value>
@@ -11379,8 +11406,47 @@ Kas lubada RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Helitugevus {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} pole paigaldatud. Seekord saab Robloxi avada {1} ja {0} jääb vaikevalikuks.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Kasuta: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ei käivitunud õigel ajal.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Viimane lõpetatud samm: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkani kiht {0} pole paigaldatud.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox käivitub ilma nende efektideta.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Algse faili koopia säilitatakse.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ei kuulu paigaldatud Robloxi juurde</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox ei laadi {0} faile</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} on paigaldatud sellele kasutajale</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} on paigaldatud kogu süsteemile</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Paigaldatud on veel üks Soberi koopia, mida ei kasutata.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Pöörab iga kaadri teie viimase hiireliigutuse järgi vahetult enne, kui te seda näete, nii et kaamera reageerib kiiremini. Loob NVIDIA Reflex 2 uuesti iga graafikakaardi jaoks.</value>

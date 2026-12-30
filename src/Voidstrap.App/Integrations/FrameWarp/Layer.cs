@@ -10,6 +10,9 @@ namespace Voidstrap.Integrations.FrameWarp
         public void Show(bool visible) =>
             Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, byte, int>)visual[19])(Address, visible ? (byte)1 : (byte)0));
 
+        public void Fade(float opacity) =>
+            Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, float, int>)visual[23])(Address, opacity));
+
         public void Resize(int width, int height) =>
             Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, Vector2, int>)visual[36])(Address, new Vector2(width, height)));
 

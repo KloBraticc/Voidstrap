@@ -3106,8 +3106,17 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Képkocka-generálás V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Generált képkockákat szúr a valódiak közé. Kissé növeli a bemeneti késleltetést. Szünetel, amíg a Roblox már olyan gyorsan fut, mint a képernyőd.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Simább mozgás kis késleltetéssel. A Korlátlan túllépi a képernyőd Hz értékét, és jobban terheli a GPU-t.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Be + Korlátlan</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Generált képkockák megjelenítése</value>
@@ -3123,6 +3132,21 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Erősség</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Enyhe</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Mérsékelt</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Erős</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Teljes</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Kikapcsolva</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Szimulálás helyette</value>
@@ -5301,6 +5325,9 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>A sávok Hz-ben értendők. A 0 dB semleges, legfeljebb plusz vagy mínusz 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxon a hangszínszabályzó a könyvtárad dalait módosítja, a Spotify hangját viszont nem.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Előnézet: </value>
@@ -10125,16 +10152,16 @@ Példa:
     <value>Lejátszás közben tiltsa le a kompozíciót</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>RiShade Vulkan utófeldolgozó shadereket, mélységeffektusokat és ég/időjárás előbeállításokat futtat a Mocktailben a Roblox shaderjeinek módosítása nélkül.</value>
+    <value>RiShade Vulkan utófeldolgozó shadereket, mélységeffektusokat és ég/időjárás előbeállításokat futtat a Sober / Mocktailben a Roblox shaderjeinek módosítása nélkül.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade shaderek (Mocktail)</value>
+    <value>RiShade shaderek</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan utófeldolgozás, mélységeffektusok és ég/időjárás előbeállítások a Mocktailhez.</value>
+    <value>Vulkan utófeldolgozás, mélységeffektusok és ég/időjárás előbeállítások a Sober / Mocktailhez.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>A RiShade bővítmény nem támogatja a Sobert. A RiShade shaderek használatához állítsd a játékos futtatókörnyezetét Mocktailre.</value>
+    <value>A RiShade shaderek használatához állítsd a játékos futtatókörnyezetét Sober / Mocktailre.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Ég és időjárás</value>
@@ -10215,7 +10242,7 @@ Példa:
     <value>Sarki fény</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>A RiShade a saját Vulkan shader-folyamatát használja a Mocktailben a Roblox shaderjeinek módosítása nélkül. A Sober nem támogatott.
+    <value>A RiShade a saját Vulkan shader-folyamatát használja a Sober / Mocktailben a Roblox shaderjeinek módosítása nélkül.
 
 Bekapcsolod a RiShade-et?</value>
   </data>
@@ -10532,7 +10559,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>{0} ó</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Valódi ReShade shadereket futtat a Soberben és a Mocktailben Vulkanon át, a mélységet a Roblox renderelési lépéseiből veszi.</value>
+    <value>Valódi ReShade shadereket futtat a Soberben, a Rosemaryben és a Mocktailben Vulkanon át, a mélységet a Roblox renderelési lépéseiből veszi.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>A ReShade rákapcsolódik a Roblox Vulkan renderelési lépéseire, és a swapchain képek mellett a mélységpuffert is átveszi, így a mélységeffektusok a Roblox shadereinek módosítása nélkül működnek.</value>
@@ -10550,7 +10577,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>Effektusok</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>A bejelölt effektusok a kiválasztás sorrendjében futnak a Sober vagy a Mocktail következő indításakor.</value>
+    <value>A bejelölt effektusok a kiválasztás sorrendjében futnak a Sober, a Rosemary vagy a Mocktail következő indításakor.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Shadermappa megnyitása</value>
@@ -10571,7 +10598,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>A ReShade a Soberben és a Mocktailben fut. Állítsd a játékos futtatókörnyezetét az egyikre.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>A RiShade be van kapcsolva, és a RiShade és a ReShade nem futhat együtt a Mocktailben, ezért a ReShade kimarad. Kapcsold ki a RiShade-et, vagy használd a Sobert.</value>
+    <value>A RiShade be van kapcsolva, és a RiShade és a ReShade nem futhat együtt a Sober / Mocktailben, ezért a ReShade kimarad. Kapcsold ki a RiShade-et.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiráció és kreditek</value>
@@ -11686,8 +11713,47 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hangerő {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>A(z) {0} nincs telepítve. Ezúttal a(z) {1} is megnyithatja a Robloxot, és a(z) {0} marad az alapértelmezett.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} használata</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>A Mocktail nem indult el időben.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Utolsó befejezett lépés: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>A(z) {0} Vulkan réteg nincs telepítve.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>A Roblox ezek nélkül az effektek nélkül indul el.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Az eredeti fájlról másolat készült.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nem része a telepített Robloxnak</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>A Roblox nem tölt be {0} fájlokat</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>A(z) {0} telepítve van ennek a felhasználónak</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>A(z) {0} telepítve van az egész rendszerre</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>A Sober egy másik példánya is telepítve van, de nincs használatban.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Minden képkockát a legutóbbi egérmozdulatodhoz fordít, közvetlenül mielőtt meglátnád, így a kamera gyorsabban reagál. Az NVIDIA Reflex 2 újraalkotása minden videokártyához.</value>

@@ -1445,7 +1445,7 @@ Viltu virkja prófunarham?</value>
     <value>Virkt</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Öryrkjar</value>
+    <value>Óvirkt</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Fundur og starfsemi</value>
@@ -2884,8 +2884,17 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Myndun ramma V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Bætir mynduðum ramma á milli raunverulegra. Bætir við smá innsláttartöf. Gerir hlé þegar Roblox keyrir nú þegar jafn hratt og skjárinn þinn.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mýkri hreyfing með smá töf. Ótakmarkað fer fram úr Hz skjásins þíns og notar meira af GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Slökkt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Kveikt</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Kveikt + Ótakmarkað</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Sýna mynda ramma</value>
@@ -2901,6 +2910,21 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrkur</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Vægur</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Miðlungs</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Sterkur</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Fullur</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Óvirkt</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Herma í staðinn</value>
@@ -5130,6 +5154,9 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Hljómsveitir eru í Hz. 0 dB er hlutlaust, allt að plús eða mínus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Á Linux breytir tónjafnarinn lögum úr safninu þínu, en ekki Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Forskoðun:</value>
@@ -9819,16 +9846,16 @@ Dæmi:
     <value>Slökktu á tónskáldi meðan þú spilar</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Mocktail án þess að snerta skyggja Roblox.</value>
+    <value>Keyrir RiShade Vulkan-eftirvinnsluskyggja, dýptaráhrif og forstillingar himins/veðurs í Sober / Mocktail án þess að snerta skyggja Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade-skyggjar (Mocktail)</value>
+    <value>RiShade-skyggjar</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Mocktail.</value>
+    <value>Vulkan-eftirvinnsla, dýptaráhrif og forstillingar himins/veðurs fyrir Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade-viðbótin styður ekki Sober. Skiptu keyrsluumhverfi spilarans yfir í Mocktail til að nota RiShade-skyggja.</value>
+    <value>Skiptu keyrsluumhverfi spilarans yfir í Sober / Mocktail til að nota RiShade-skyggja.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Himinn og veður</value>
@@ -9909,7 +9936,7 @@ Dæmi:
     <value>Norðurljós</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Mocktail án þess að snerta skyggja Roblox. Sober er ekki stutt.
+    <value>RiShade notar Vulkan-skyggjaleiðslu sína í Sober / Mocktail án þess að snerta skyggja Roblox.
 
 Virkja RiShade?</value>
   </data>
@@ -10226,7 +10253,7 @@ Virkja RiShade?</value>
     <value>{0} klst</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Keyrir alvöru ReShade-skyggja í Sober og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
+    <value>Keyrir alvöru ReShade-skyggja í Sober, Rosemary og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade tengist Vulkan-birtingarumferðum Roblox og tekur dýptarbiðminnið ásamt swapchain-myndunum, svo dýptaráhrif virka án þess að snerta skyggja Roblox.</value>
@@ -10244,7 +10271,7 @@ Virkja RiShade?</value>
     <value>Áhrif</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Valin áhrif keyra í valröð næst þegar Sober eða Mocktail ræsist.</value>
+    <value>Valin áhrif keyra í valröð næst þegar Sober, Rosemary eða Mocktail ræsist.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Opna skyggjamöppu</value>
@@ -10265,7 +10292,7 @@ Virkja RiShade?</value>
     <value>ReShade keyrir í Sober og Mocktail. Skiptu keyrsluumhverfi spilarans yfir í annað þeirra.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Mocktail, svo ReShade er sleppt. Slökktu á RiShade eða notaðu Sober.</value>
+    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Sober / Mocktail, svo ReShade er sleppt. Slökktu á RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Innblástur og inneign</value>
@@ -11380,8 +11407,47 @@ Virkja RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Hljóðstyrkur {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} er ekki uppsett. {1} getur opnað Roblox í þetta sinn og {0} er áfram sjálfgefið.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Nota {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail náði ekki að ræsast í tæka tíð.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Síðasta skref sem lauk: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Vulkan-lagið {0} er ekki uppsett.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ræsist án þessara áhrifa.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Afrit af upprunalegu skránni er geymt.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ekki hluti af uppsettu Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox hleður ekki {0} skrám</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} er uppsett fyrir þennan notanda</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} er uppsett fyrir allt kerfið</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Annað eintak af Sober er uppsett og er ekki notað.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Snýr hverjum ramma eftir nýjustu músarhreyfingu þinni rétt áður en þú sérð hann, svo myndavélin bregst hraðar við. Endurgerir NVIDIA Reflex 2 fyrir öll skjákort.</value>

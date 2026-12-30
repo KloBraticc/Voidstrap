@@ -16,6 +16,8 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double GrainPace = 0.05;
         private const double BurstShare = 4;
         private const double SteadyMs = 2;
+        private const double TightLateMs = 5;
+        private const double TightJitterMs = 3.5;
 
         private double _yaw;
         private double _both;
@@ -28,6 +30,10 @@ namespace Voidstrap.Integrations.FrameWarp
         private double _surprise;
         private double _leftMs;
         private bool _moving;
+
+        public bool Tight { get; set; }
+
+        private double MostLate => Square(Tight ? TightLateMs : LooseMs);
 
         public double JitterMs => Math.Sqrt(_jitter);
 
@@ -59,7 +65,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             _yaw += doubt.Yaw;
             _pitch += doubt.Pitch;
-            _late = Math.Min(Square(Math.Sqrt(_late) + (1 - trust) * LostShare * passed) + Square(WanderShare * passed), Square(LooseMs));
+            _late = Math.Min(Square(Math.Sqrt(_late) + (1 - trust) * LostShare * passed) + Square(WanderShare * passed), MostLate);
         }
 
         public void Learn(LookAngles gap, LookAngles speed, double capturedMs, double readMs, double passed, LookAngles sway, LookAngles burst)
@@ -88,12 +94,12 @@ namespace Voidstrap.Integrations.FrameWarp
             if (Math.Abs(_surprise) > MostSurprise)
             {
                 double slip = Math.Min(Math.Abs(along), LargestSlip);
-                _late = Math.Min(_late + along * along / square, Square(LooseMs));
+                _late = Math.Min(_late + along * along / square, MostLate);
                 Widen(slip * x, slip * y);
                 _surprise = 0;
             }
             if (!double.IsNaN(before))
-                _jitter += JitterPace * (Math.Clamp((Square(along / pace - before) - (_grain + 2 * (sway.Yaw * x * x + sway.Pitch * y * y)) / square) / 2, LeastJitter, Math.Max(1, passed * passed / 4)) - _jitter);
+                _jitter += JitterPace * (Math.Clamp((Square(along / pace - before) - (_grain + 2 * (sway.Yaw * x * x + sway.Pitch * y * y)) / square) / 2, LeastJitter, Math.Min(Tight ? Square(TightJitterMs) : double.MaxValue, Math.Max(1, passed * passed / 4))) - _jitter);
             if (aside * aside > OutlierSpread * (spreadAside + _grain))
                 Widen(aside * y, aside * x);
             _grain += GrainPace * (Math.Clamp(aside * aside - spreadAside, Square(0.1 * Pixel), Square(2 * Pixel)) - _grain);

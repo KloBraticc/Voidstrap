@@ -1445,7 +1445,7 @@ Voleu habilitar el mode de prova?</value>
     <value>Habilitat</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Inhabilitat</value>
+    <value>Desactivat</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessió i activitat</value>
@@ -2884,8 +2884,17 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generació de fotogrames V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Afegeix fotogrames generats entre fotogrames reals. Afegeix un petit retard d'entrada. Es posa en pausa mentre Roblox ja va tan ràpid com la vostra pantalla.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Moviment més fluid amb una mica de retard. Il·limitat supera els Hz de la vostra pantalla i fa servir més la GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Desactivat</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Activat</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Activat + Il·limitat</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Mostra els fotogrames generats</value>
@@ -2901,6 +2910,21 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Força</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Lleu</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Moderada</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Forta</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Completa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Desactivat</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>En lloc d'això, simula</value>
@@ -5130,6 +5154,9 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Les bandes estan en Hz. 0 dB és neutre, fins a més o menys 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>A Linux, l'equalitzador canvia les cançons de la teva biblioteca, però no Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Vista prèvia:</value>
@@ -9818,16 +9845,16 @@ Exemple:
     <value>Desactiva el compositor mentre es reprodueix</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Executa els ombrejadors de postprocessament Vulkan de RiShade, efectes de profunditat i preajustos de cel/temps a Mocktail sense tocar els ombrejadors de Roblox.</value>
+    <value>Executa els ombrejadors de postprocessament Vulkan de RiShade, efectes de profunditat i preajustos de cel/temps a Sober / Mocktail sense tocar els ombrejadors de Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Ombrejadors RiShade (Mocktail)</value>
+    <value>Ombrejadors RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Postprocessament Vulkan, efectes de profunditat i preajustos de cel/temps per a Mocktail.</value>
+    <value>Postprocessament Vulkan, efectes de profunditat i preajustos de cel/temps per a Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>L'extensió RiShade no és compatible amb Sober. Canvia l'entorn d'execució del jugador a Mocktail per utilitzar els ombrejadors de RiShade.</value>
+    <value>Canvia l'entorn d'execució del jugador a Sober / Mocktail per utilitzar els ombrejadors de RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cel i temps</value>
@@ -9908,7 +9935,7 @@ Exemple:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade utilitza el seu flux d'ombrejadors Vulkan a Mocktail sense tocar els ombrejadors de Roblox. Sober no és compatible.
+    <value>RiShade utilitza el seu flux d'ombrejadors Vulkan a Sober / Mocktail sense tocar els ombrejadors de Roblox.
 
 Vols activar RiShade?</value>
   </data>
@@ -10225,7 +10252,7 @@ Vols activar RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Executa ombrejadors reals de ReShade a Sober i Mocktail amb Vulkan, amb la profunditat dels passos de renderitzat de Roblox.</value>
+    <value>Executa ombrejadors reals de ReShade a Sober, Rosemary i Mocktail amb Vulkan, amb la profunditat dels passos de renderitzat de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade s'enganxa als passos de renderitzat Vulkan de Roblox i agafa el buffer de profunditat amb les imatges de la swapchain, així els efectes de profunditat funcionen sense tocar els ombrejadors de Roblox.</value>
@@ -10243,7 +10270,7 @@ Vols activar RiShade?</value>
     <value>Efectes</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Els efectes marcats s'executen en l'ordre triat el proper cop que s'iniciï Sober o Mocktail.</value>
+    <value>Els efectes marcats s'executen en l'ordre triat el proper cop que s'iniciï Sober, Rosemary o Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Obre la carpeta d'ombrejadors</value>
@@ -10264,7 +10291,7 @@ Vols activar RiShade?</value>
     <value>ReShade funciona a Sober i Mocktail. Canvia l'entorn del jugador a un d'ells per fer-lo servir.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade està activat, i RiShade i ReShade no poden funcionar junts a Mocktail, així que ReShade s'omet. Desactiva RiShade o fes servir Sober.</value>
+    <value>RiShade està activat, i RiShade i ReShade no poden funcionar junts a Sober / Mocktail, així que ReShade s'omet. Desactiva RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiració i crèdits</value>
@@ -11379,8 +11406,47 @@ Vols activar RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volum {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} no està instal·lat. {1} pot obrir Roblox aquesta vegada, i {0} continua sent el predeterminat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Utilitza {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail no ha acabat d'iniciar-se a temps.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Últim pas completat: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>La capa de Vulkan {0} no està instal·lada.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox s'iniciarà sense aquests efectes.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Es conserva una còpia del fitxer original.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>no forma part del Roblox instal·lat</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox no carrega fitxers {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} està instal·lat per a aquest usuari</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} està instal·lat per a tot el sistema</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Hi ha una altra còpia de Sober instal·lada que no s'utilitza.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Gira cada fotograma segons el darrer moviment del vostre ratolí just abans que el vegeu, així la càmera respon més ràpid. Recrea NVIDIA Reflex 2 per a qualsevol targeta gràfica.</value>

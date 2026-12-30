@@ -231,7 +231,8 @@ namespace Voidstrap.Integrations.FrameWarp
 
                             float wrongSign = saturate((offSign - ODD) / ODD), wrongWorld = saturate((offWorld - ODD) / ODD);
                             float gain = s.count > 0 ? (dot(awayWorld, awayWorld) - dot(awaySign, awaySign)) / (2 * GRAIN) : 0;
-                            gain = clamp(gain - lerp(FADE, FADING, g.a), -SURE, SURE * 0.75);
+                            float visible = smoothstep(ALIKE, ODD, most(abs(g.rgb + (g.a - 1) * w)));
+                            gain = clamp(gain - lerp(FADE, FADING, g.a) * visible, -SURE, SURE * 0.75);
                             s.lead = clamp(s.lead + sure * (gain > 0 ? gain * lerp(1, CALM, calm) : gain), 0, calm > 0.5 && offSign > ALIKE ? 0 : PROVEN);
                             float odd = held ? wrongSign * firm : wrongWorld * wrongSign * sure;
                             s.doubt = lerp(s.doubt, held ? wrongSign : wrongWorld, (held ? 0.5 : 0.25) * firm);

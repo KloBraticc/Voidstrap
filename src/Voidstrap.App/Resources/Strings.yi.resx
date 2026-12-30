@@ -1445,7 +1445,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>ענייבאַלד</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>פאַרקריפּלט</value>
+    <value>אויסגעלאָשן</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>סעסיע און טעטיקייט</value>
@@ -2884,8 +2884,17 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>שאַפן ראַמען V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>מוסיף דזשענערייטאַד ראָמען צווישן פאַקטיש אָנעס. מוסיף אַ ביסל אַרייַנשרייַב פאַרהאַלטן. עס פּויזעט ווען Roblox לויפט שוין אַזוי שנעל ווי דיין עקראַן.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>גלאַטערע באַוועגונג מיט אַ ביסל פאַרהאַלטן. אומבאַגרענעצט גייט ווייטער ווי די Hz פון דיין עקראַן און ניצט מער GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>אויסגעשאַלטן</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>אָנגעשאַלטן</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>אָנגעשאַלטן + אומבאַגרענעצט</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>ווייַזן דזשענערייטאַד ראָמען</value>
@@ -2901,6 +2910,21 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>שטאַרקייט</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>מילד</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>מיטל</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>שטאַרק</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>פֿול</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>אויסגעלאָשן</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>סימולירן אַנשטאָט</value>
@@ -5130,6 +5154,9 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>באַנדס זענען אין הז. 0 דב איז נייטראַל, אַרויף צו פּלוס אָדער מינוס 12 דב.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>אויף Linux ענדערט דער עקוואַליזער לידער פֿון דיין ביבליאָטעק, אָבער נישט Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>פאָרויסיקע ווייַזונג:</value>
@@ -9818,16 +9845,16 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>דיסייבאַל קאָמפּאָסיטאָר בשעת פּלייינג</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>לויפט RiShade Vulkan נאָכפּראַצעסירונג שיידערס, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען אויף Mocktail אָן אָנרירן די Roblox שיידערס.</value>
+    <value>לויפט RiShade Vulkan נאָכפּראַצעסירונג שיידערס, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען אויף Sober / Mocktail אָן אָנרירן די Roblox שיידערס.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade שיידערס (Mocktail)</value>
+    <value>RiShade שיידערס</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan נאָכפּראַצעסירונג, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען פֿאַר Mocktail.</value>
+    <value>Vulkan נאָכפּראַצעסירונג, טיפקייט־עפֿעקטן און הימל/וועטער פֿאָרויסשטעלונגען פֿאַר Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober ווערט נישט געשטיצט פֿון דער RiShade פֿאַרלענגערונג. בײַט די שפּילער לויפֿצײַט צו Mocktail כּדי צו ניצן RiShade שיידערס.</value>
+    <value>בײַט די שפּילער לויפֿצײַט צו Sober / Mocktail כּדי צו ניצן RiShade שיידערס.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>הימל און וועטער</value>
@@ -9908,7 +9935,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>צפֿון־ליכט</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade ניצט זײַן Vulkan שיידער־רער אויף Mocktail אָן אָנרירן די Roblox שיידערס. Sober ווערט נישט געשטיצט.
+    <value>RiShade ניצט זײַן Vulkan שיידער־רער אויף Sober / Mocktail אָן אָנרירן די Roblox שיידערס.
 
 אַקטיווירן RiShade?</value>
   </data>
@@ -10225,7 +10252,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>{0} ש</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>לויפֿט אמתע ReShade שיידערס אין Sober און Mocktail דורך Vulkan, מיט טיפֿקייט פֿון Roblox׳ רענדער־פּאַסן.</value>
+    <value>לויפֿט אמתע ReShade שיידערס אין Sober, Rosemary און Mocktail דורך Vulkan, מיט טיפֿקייט פֿון Roblox׳ רענדער־פּאַסן.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade כאַפּט זיך צו צו Roblox׳ Vulkan רענדער־פּאַסן און נעמט דעם טיפֿקייט־באַפֿער צוזאַמען מיט די swapchain בילדער, אַזוי אַז טיפֿקייט־עפֿעקטן אַרבעטן אָן אָנרירן Roblox׳ שיידערס.</value>
@@ -10243,7 +10270,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>עפֿעקטן</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>אויסגעקליבענע עפֿעקטן לויפֿן אין דער אויסקלײַב־סדר ביים קומענדיקן אָנהייב פֿון Sober אָדער Mocktail.</value>
+    <value>אויסגעקליבענע עפֿעקטן לויפֿן אין דער אויסקלײַב־סדר ביים קומענדיקן אָנהייב פֿון Sober, Rosemary אָדער Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>עפֿן שיידער־טעקע</value>
@@ -10264,7 +10291,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>ReShade לויפֿט אין Sober און Mocktail. בײַט די שפּילער לויפֿצײַט צו איינעם פֿון זיי.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade אָדער נוץ Sober.</value>
+    <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Sober / Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>ינספּיראַציע און קרעדיץ</value>
@@ -11379,8 +11406,47 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>קלאַנג שטאַרקייט {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} איז נישט אינסטאַלירט. {1} קען דאָס מאָל עפֿענען Roblox, און {0} בלײַבט דײַן פֿעליקער אויסקלײַב.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>ניצן {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail האָט נישט פֿאַרענדיקט דאָס אָנהייבן אין צײַט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>לעצטער פֿאַרענדיקטער שריט: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>די Vulkan שיכט {0} איז נישט אינסטאַלירט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox וועט זיך אָנהייבן אָן די עפֿעקטן.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>אַ קאָפּיע פֿון דער אָריגינעלער טעקע ווערט אָפּגעהיט.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>נישט קיין טייל פֿון דעם אינסטאַלירטן Roblox</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox לאָדט נישט קיין {0} טעקעס</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} איז אינסטאַלירט פֿאַר דעם באַניצער</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} איז אינסטאַלירט פֿאַר דער גאַנצער סיסטעם</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>אַן אַנדער קאָפּיע פֿון Sober איז אינסטאַלירט און ווערט נישט געניצט.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>דרייט יעדן ראַם לויט דיין לעצטער מויז באַוועגונג פּונקט איידער דו זעסט אים, אַזוי די קאַמעראַ רעאַגירט שנעלער. בויט איבער NVIDIA Reflex 2 פֿאַר יעדער גראַפיקס קאָרט.</value>

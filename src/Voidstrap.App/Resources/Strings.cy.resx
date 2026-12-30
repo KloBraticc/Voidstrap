@@ -1445,7 +1445,7 @@ Hoffech chi alluogi modd prawf?</value>
     <value>Galluogwyd</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Anabl</value>
+    <value>Wedi'i analluogi</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesiwn a gweithgaredd</value>
@@ -2884,8 +2884,17 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Cynhyrchu fframiau V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Yn ychwanegu fframiau a gynhyrchir rhwng rhai go iawn. Yn ychwanegu ychydig o oedi mewnbwn. Mae'n oedi pan fydd Roblox eisoes yn rhedeg mor gyflym â'ch sgrin.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Symudiad llyfnach gydag ychydig o oedi. Mae Diderfyn yn mynd y tu hwnt i Hz eich sgrin ac yn defnyddio mwy o'r GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>I ffwrdd</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Ymlaen</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Ymlaen + Diderfyn</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Dangos fframiau a gynhyrchir</value>
@@ -2901,6 +2910,21 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Cryfder</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ysgafn</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Cymedrol</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Cryf</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Llawn</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Wedi'i analluogi</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Efelychu yn lle hynny</value>
@@ -5130,6 +5154,9 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Mae bandiau mewn Hz. Mae 0 dB yn niwtral, hyd at plws neu finws 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Ar Linux, mae'r cyfartaledd yn newid caneuon o'ch llyfrgell, ond nid Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Rhagolwg:</value>
@@ -9818,16 +9845,16 @@ Enghraifft:
     <value>Analluogi'r cyfansoddwr wrth chwarae</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Yn rhedeg arlliwwyr ôl-brosesu Vulkan RiShade, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar Mocktail heb gyffwrdd ag arlliwwyr Roblox.</value>
+    <value>Yn rhedeg arlliwwyr ôl-brosesu Vulkan RiShade, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar Sober / Mocktail heb gyffwrdd ag arlliwwyr Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Arlliwwyr RiShade (Mocktail)</value>
+    <value>Arlliwwyr RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Ôl-brosesu Vulkan, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar gyfer Mocktail.</value>
+    <value>Ôl-brosesu Vulkan, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar gyfer Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Nid yw estyniad RiShade yn cefnogi Sober. Newidiwch amser rhedeg y chwaraewr i Mocktail i ddefnyddio arlliwwyr RiShade.</value>
+    <value>Newidiwch amser rhedeg y chwaraewr i Sober / Mocktail i ddefnyddio arlliwwyr RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Awyr a thywydd</value>
@@ -9908,7 +9935,7 @@ Enghraifft:
     <value>Gwawl</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>Mae RiShade yn defnyddio ei biblinell arlliwwyr Vulkan ar Mocktail heb gyffwrdd ag arlliwwyr Roblox. Nid yw Sober yn cael ei gefnogi.
+    <value>Mae RiShade yn defnyddio ei biblinell arlliwwyr Vulkan ar Sober / Mocktail heb gyffwrdd ag arlliwwyr Roblox.
 
 Galluogi RiShade?</value>
   </data>
@@ -10225,7 +10252,7 @@ Galluogi RiShade?</value>
     <value>{0}a</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Yn rhedeg arlliwwyr ReShade go iawn yn Sober a Mocktail drwy Vulkan, gyda dyfnder o basiau rendro Roblox.</value>
+    <value>Yn rhedeg arlliwwyr ReShade go iawn yn Sober, Rosemary a Mocktail drwy Vulkan, gyda dyfnder o basiau rendro Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>Mae ReShade yn bachu i basiau rendro Vulkan Roblox ac yn cymryd y byffer dyfnder gyda delweddau'r swapchain, felly mae effeithiau dyfnder yn gweithio heb newid arlliwwyr Roblox.</value>
@@ -10243,7 +10270,7 @@ Galluogi RiShade?</value>
     <value>Effeithiau</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Mae effeithiau wedi'u ticio yn rhedeg yn y drefn y'u dewiswyd y tro nesaf y bydd Sober neu Mocktail yn cychwyn.</value>
+    <value>Mae effeithiau wedi'u ticio yn rhedeg yn y drefn y'u dewiswyd y tro nesaf y bydd Sober, Rosemary neu Mocktail yn cychwyn.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Agor ffolder arlliwwyr</value>
@@ -10264,7 +10291,7 @@ Galluogi RiShade?</value>
     <value>Mae ReShade yn rhedeg yn Sober a Mocktail. Newidiwch amser rhedeg y chwaraewr i un ohonyn nhw.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>Mae RiShade ymlaen, ac ni all RiShade a ReShade redeg gyda'i gilydd yn Mocktail, felly caiff ReShade ei hepgor. Diffoddwch RiShade neu defnyddiwch Sober.</value>
+    <value>Mae RiShade ymlaen, ac ni all RiShade a ReShade redeg gyda'i gilydd yn Sober / Mocktail, felly caiff ReShade ei hepgor. Diffoddwch RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Ysbrydoliaeth a chredydau</value>
@@ -11379,8 +11406,47 @@ Galluogi RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Lefel sain {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>Nid yw {0} wedi'i osod. Gall {1} agor Roblox y tro hwn, ac mae {0} yn aros yn ddiofyn.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Defnyddio {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Ni orffennodd Mocktail gychwyn mewn pryd.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Cam olaf a gwblhawyd: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Nid yw haen Vulkan {0} wedi'i gosod.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Bydd Roblox yn cychwyn heb yr effeithiau hynny.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Cedwir copi o'r ffeil wreiddiol.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ddim yn rhan o'r Roblox sydd wedi'i osod</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Nid yw Roblox yn llwytho ffeiliau {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>Mae {0} wedi'i osod ar gyfer y defnyddiwr hwn</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>Mae {0} wedi'i osod ar gyfer y system gyfan</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Mae copi arall o Sober wedi'i osod ac nid yw'n cael ei ddefnyddio.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Yn troi pob ffrâm yn ôl symudiad diweddaraf eich llygoden ychydig cyn i chi ei gweld, felly mae'r camera yn ymateb yn gyflymach. Yn ail-greu NVIDIA Reflex 2 ar gyfer pob cerdyn graffeg.</value>

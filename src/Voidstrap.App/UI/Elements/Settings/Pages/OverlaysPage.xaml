@@ -78,7 +78,7 @@
         </StackPanel>
       </ui:CardExpander>
 
-      <controls:OptionControl Margin="0,8,0,0" Header="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Title}" Description="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
+      <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Title}" Description="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
         <ui:ToggleSwitch IsChecked="{Binding AllowMusicIslandShortcutsOutsideGame, Mode=TwoWay}" />
       </controls:OptionControl>
 
@@ -183,6 +183,10 @@
             </StackPanel>
           </controls:OptionControl>
 
+          <controls:OptionControl Header="{resources:Loc Stats_Title}" Visibility="{Binding ThemeHasStatistics, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ui:Button Icon="ArrowReset24" Content="{resources:Loc Common_Reset}" Command="{Binding ResetStatisticsCommand}" />
+          </controls:OptionControl>
+
           <controls:OptionControl Header="{resources:Loc Ui_Keystrokes_KeyboardSound}" Description="{resources:Loc Ui_Keystrokes_KeyboardSoundHint}">
             <ui:ToggleSwitch IsChecked="{Binding KeyboardSound, Mode=TwoWay}" />
           </controls:OptionControl>
@@ -242,25 +246,25 @@
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/overlays/#visual-filters" Header="{resources:Loc Ui_Mods_Saturation}" Description="{resources:Loc Ui_Mods_100IsNormal}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <StackPanel Orientation="Horizontal">
               <Slider Width="200" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding Saturation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding SaturationDisplay}" />
+              <TextBlock MinWidth="64" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding SaturationDisplay}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_Contrast}" Description="{resources:Loc Ui_Mods_100IsNormal}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <StackPanel Orientation="Horizontal">
               <Slider Width="200" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding Contrast, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ContrastDisplay}" />
+              <TextBlock MinWidth="64" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ContrastDisplay}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_Warmth}" Description="{resources:Loc Ui_Mods_NegativeIsCoolerPositiveIsWarmer}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
             <StackPanel Orientation="Horizontal">
               <Slider Width="200" Minimum="-100" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding ColorTemperature, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ColorTemperatureDisplay}" />
+              <TextBlock MinWidth="64" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ColorTemperatureDisplay}" />
             </StackPanel>
           </controls:OptionControl>
         </StackPanel>
       </StackPanel>
 
-      <StackPanel Margin="0,14,0,0" Visibility="{x:Static platform:PlatformFeatureVisibility.NotMacOS}">
+      <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.NotMacOS}">
         <StackPanel>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_AntiAliasing}" Description="{resources:Loc Ui_Mods_SmoothsJaggedEdgesUsingYourGpu}">
             <ComboBox Padding="10,5,10,5" MinWidth="140" ItemsSource="{Binding AntiAliasingMethodNames, Mode=OneTime}" SelectedIndex="{Binding AntiAliasingMethodIndex, Mode=TwoWay}" />
@@ -276,18 +280,62 @@
               </StackPanel>
             </controls:OptionControl>
           </StackPanel>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameGenerationV200}" Description="{resources:Loc Ui_Mods_FrameGenerationV200Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
-            <ui:ToggleSwitch IsChecked="{Binding FrameGenEnabled, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_ShowGeneratedFrames}" Description="{resources:Loc Ui_Mods_DisplaysHowManyFramesAreBeing}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
-            <ui:ToggleSwitch IsChecked="{Binding FrameGenOverlayShow, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_FrameWarp}" Description="{resources:Loc Ui_Mods_FrameWarpDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
-            <ui:ToggleSwitch IsChecked="{Binding FrameWarpEnabled, Mode=TwoWay}" />
-          </controls:OptionControl>
-          <controls:OptionControl Header="{resources:Loc Ui_Mods_ShowCameraLatency}" Description="{resources:Loc Ui_Mods_ShowCameraLatencyDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
-            <ui:ToggleSwitch IsChecked="{Binding FrameWarpOverlayShow, Mode=TwoWay}" />
-          </controls:OptionControl>
+          <ui:CardExpander Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding FrameGenOpen, Mode=OneWay}" Visibility="{x:Static platform:PlatformFeatureVisibility.FrameGeneration}">
+            <HeaderedContentControl.Header>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock FontSize="14" Text="{resources:Loc Ui_Mods_FrameGenerationV200}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_FrameGeneration_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" Margin="12,0,0,0" Padding="10,5,10,5" MinWidth="140" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_FrameGenerationV200}" SelectedIndex="{Binding FrameGenModeIndex, Mode=TwoWay}">
+                  <ComboBoxItem Content="{resources:Loc Ui_Mods_FrameGeneration_Off}" />
+                  <ComboBoxItem Content="{resources:Loc Ui_Mods_FrameGeneration_On}" />
+                  <ComboBoxItem Content="{resources:Loc Ui_Mods_FrameGeneration_Unlimited}" />
+                </ComboBox>
+              </Grid>
+            </HeaderedContentControl.Header>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Mods_ShowGeneratedFrames}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_DisplaysHowManyFramesAreBeing}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+              </StackPanel>
+              <ui:ToggleSwitch Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_ShowGeneratedFrames}" IsChecked="{Binding FrameGenOverlayShow, Mode=TwoWay}" />
+            </Grid>
+          </ui:CardExpander>
+          <ui:CardExpander Margin="0,8,0,0" Style="{StaticResource NoUserExpansionCardExpanderStyle}" IsExpanded="{Binding FrameWarpEnabled, Mode=OneWay}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+            <HeaderedContentControl.Header>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock FontSize="14" Text="{resources:Loc Ui_Mods_FrameWarpV100}" />
+                  <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_FrameWarpDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ui:ToggleSwitch Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_FrameWarpV100}" IsChecked="{Binding FrameWarpEnabled, Mode=TwoWay}" />
+              </Grid>
+            </HeaderedContentControl.Header>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Mods_ShowCameraLatency}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Ui_Mods_ShowCameraLatencyDescription}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+              </StackPanel>
+              <ui:ToggleSwitch Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="{resources:Loc Ui_Mods_ShowCameraLatency}" IsChecked="{Binding FrameWarpOverlayShow, Mode=TwoWay}" />
+            </Grid>
+          </ui:CardExpander>
         </StackPanel>
       </StackPanel>
 
@@ -316,7 +364,7 @@
           <controls:OptionControl Header="{resources:Loc Ui_Mods_Strength}">
             <StackPanel Orientation="Horizontal">
               <Slider Width="200" Minimum="0" Maximum="100" TickFrequency="25" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding ColorBlindnessSeverity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Width="44" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ColorBlindnessSeverityDisplay}" />
+              <TextBlock MinWidth="64" Margin="8,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ColorBlindnessSeverityDisplay}" />
             </StackPanel>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_SimulateInstead}" Description="{resources:Loc Ui_Mods_ShowsWhatColorBlindPeopleSee}">

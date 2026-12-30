@@ -10,6 +10,11 @@ namespace Voidstrap.Integrations.FrameGeneration
         private const double LongestGapMs = 250;
         private const double LongestPairMs = 170;
         private const double LongestIntervalMs = 105;
+        private const double StartShare = 0.87;
+        private const double StopShare = 0.95;
+        private const double SteadyRefreshes = 0.03;
+        private const double MostEarly = 0.8;
+        private const double LongestUnlimitedDelayMs = 40;
 
         private readonly double[] _frames = new double[LongCapacity];
         private readonly double[] _captures = new double[LongCapacity];
@@ -27,6 +32,7 @@ namespace Voidstrap.Integrations.FrameGeneration
         private double _refreshCount;
         private double _switchSinceMs;
         private double _pausedUntilMs;
+        private bool _beyond;
         private int _kept = Capacity;
         private double _spanMs;
 
@@ -40,11 +46,19 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public bool Generating { get; private set; }
 
+        public bool Unlimited { get; set; }
+
+        public double DelayMs => _delayMs;
+
+        public double ShownMs => _shownMs;
+
+        public double FreshMs { get; private set; }
+
         public double FromMs => _captures[0];
 
         public double ToMs => _captures[1];
 
-        public int MostStep => Math.Max(1, (int)(IntervalMs * 0.87 / RefreshMs));
+        public int MostStep => Math.Max(1, (int)(IntervalMs * StartShare / RefreshMs));
 
         public double NextSlotMs => SlotMs + RefreshMs + Math.Clamp(RefreshMs * 0.22, 0.4, 3);
 
@@ -147,10 +161,9 @@ namespace Voidstrap.Integrations.FrameGeneration
 
         public bool UpdateMode(double nowMs)
         {
-            double share = _intervalCount >= 8 ? RefreshMs / IntervalMs : 1;
-            bool wanted = Generating
-                ? share < 0.95 && IntervalMs < LongestIntervalMs * 1.2
-                : share < 0.87 && IntervalMs < LongestIntervalMs && nowMs >= _pausedUntilMs;
+            double share = _intervalCount >= 8 ? RefreshMs / IntervalMs : double.PositiveInfinity;
+            double most = Unlimited ? double.MaxValue : Generating && !_beyond ? StopShare : StartShare;
+            bool wanted = share < most && IntervalMs < LongestIntervalMs * (Generating ? 1.2 : 1) && (Generating || nowMs >= _pausedUntilMs);
             if (wanted == Generating)
             {
                 _switchSinceMs = 0;
@@ -161,14 +174,27 @@ namespace Voidstrap.Integrations.FrameGeneration
             if (nowMs - _switchSinceMs < (wanted ? 400 : 1500))
                 return false;
             Generating = wanted;
+            _beyond = share >= StartShare;
             _switchSinceMs = 0;
             return true;
         }
 
         public bool TryPlan(int step, double leadMs, out double slotMs, out double position)
         {
+            bool planned = TryPlan(step, leadMs, out slotMs);
+            position = planned ? Position() : 0;
+            return planned;
+        }
+
+        public double Position()
+        {
+            double position = Reach(_shownMs), length = _frames[1] - _frames[0], near = Math.Min(0.5, length * 0.04) / length;
+            return position < near ? 0 : position > 1 - near ? 1 : position;
+        }
+
+        public bool TryPlan(int step, double leadMs, out double slotMs)
+        {
             slotMs = 0;
-            position = 0;
             if (Count < 2)
                 return false;
             double newest = _frames[Count - 1];
@@ -181,11 +207,20 @@ namespace Voidstrap.Integrations.FrameGeneration
                 return false;
             _plannedMs = slotMs;
             _delayMs = delay;
-            _shownMs = Math.Min(target, newest);
-            while (Count > 2 && _shownMs >= _frames[1])
-                RemoveOldest();
-            position = Position();
+            target = Math.Min(target, newest);
+            FreshMs = _shownMs > 0 ? target - _shownMs : 0;
+            _shownMs = target;
             return true;
+        }
+
+        public bool Leaves(double timeMs) => Count > 2 && timeMs >= _frames[1];
+
+        public double Reach(double timeMs)
+        {
+            while (Leaves(timeMs))
+                RemoveOldest();
+            double start = _frames[0], length = _frames[1] - start, position = Math.Clamp((timeMs - start) / length, 0, 1);
+            return length <= LongestPairMs ? position : position < 0.5 ? 0 : 1;
         }
 
         public double StartPair(double nowMs) => _frames[0] + nowMs - _arrivals[1];
@@ -200,20 +235,20 @@ namespace Voidstrap.Integrations.FrameGeneration
             _delayCount = 0;
         }
 
-        private double Position()
-        {
-            double start = _frames[0], length = _frames[1] - start;
-            double position = Math.Clamp((_shownMs - start) / length, 0, 1);
-            if (length > LongestPairMs)
-                return position < 0.5 ? 0 : 1;
-            double near = Math.Min(0.5, length * 0.04) / length;
-            return position < near ? 0 : position > 1 - near ? 1 : position;
-        }
-
         private double NextDelay(double elapsed)
         {
-            double wanted = WantedDelay();
+            double wanted = MeetRealFrames(WantedDelay());
             return _delayMs == 0 ? wanted : Math.Clamp(wanted, _delayMs - elapsed * 0.02, _delayMs + elapsed * 0.08);
+        }
+
+        private double MeetRealFrames(double delay)
+        {
+            double refreshes = IntervalMs / RefreshMs;
+            if (_kept != Capacity || Math.Abs(refreshes - Math.Round(refreshes)) > SteadyRefreshes)
+                return delay;
+            double early = (SlotMs - delay - _frames[Count - 1]) / RefreshMs;
+            early -= Math.Floor(early);
+            return delay + (early < MostEarly ? early : early - 1) * RefreshMs;
         }
 
         private double WantedDelay()
@@ -223,8 +258,9 @@ namespace Voidstrap.Integrations.FrameGeneration
                 return IntervalMs;
             Array.Copy(_delays, _sorted, count);
             Array.Sort(_sorted, 0, count);
-            double largest = _sorted[count == DelaySamples ? count - 2 : count - 1] + RefreshMs * 0.1;
-            return Math.Clamp(largest, 0, (Math.Max(IntervalMs, _spanMs) + RefreshMs) * 2);
+            double largest = _sorted[count == DelaySamples ? count - 2 : count - 1] + (Unlimited ? Math.Min(RefreshMs * 0.6, 3) : RefreshMs * 0.1);
+            double longest = (Math.Max(IntervalMs, _spanMs) + RefreshMs) * 2;
+            return Math.Clamp(largest, 0, Unlimited ? Math.Max(longest, LongestUnlimitedDelayMs) : longest);
         }
 
         private double AverageInterval()

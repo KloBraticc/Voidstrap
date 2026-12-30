@@ -1445,7 +1445,7 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
     <value>فعال</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>معذور</value>
+    <value>غیر فعال</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>سیشن اور سرگرمی</value>
@@ -2884,8 +2884,17 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>فریم جنریشن V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>اصلی فریموں کے درمیان تیار کردہ فریموں کو جوڑتا ہے۔ تھوڑا سا ان پٹ تاخیر شامل کرتا ہے۔ جب Roblox پہلے ہی آپ کی اسکرین جتنا تیز چل رہا ہو تو یہ رک جاتا ہے۔</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>تھوڑی تاخیر کے ساتھ زیادہ ہموار حرکت۔ لامحدود آپ کی اسکرین کے Hz سے آگے جاتا ہے اور زیادہ GPU استعمال کرتا ہے۔</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>چالو</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>چالو + لامحدود</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>تیار کردہ فریم دکھائیں۔</value>
@@ -2901,6 +2910,21 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>طاقت</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>ہلکی</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>درمیانی</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>تیز</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>مکمل</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>غیر فعال</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>اس کے بجائے نقل کریں۔</value>
@@ -5130,6 +5154,9 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>بینڈ ہرٹز میں ہیں۔ 0 dB غیر جانبدار ہے، جمع یا مائنس 12 dB تک۔</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linux پر ایکولائزر آپ کی لائبریری کے گانے بدلتا ہے، لیکن Spotify کو نہیں۔</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>پیش نظارہ:</value>
@@ -9818,16 +9845,16 @@ SteamVR ابھی انسٹال کریں؟</value>
     <value>چلتے وقت کمپوزیٹر کو غیر فعال کریں۔</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Roblox شیڈرز کو چھوئے بغیر Mocktail پر RiShade Vulkan پوسٹ پروسیسنگ شیڈرز، گہرائی کے اثرات اور آسمان/موسم کے پری سیٹس چلاتا ہے۔</value>
+    <value>Roblox شیڈرز کو چھوئے بغیر Sober / Mocktail پر RiShade Vulkan پوسٹ پروسیسنگ شیڈرز، گہرائی کے اثرات اور آسمان/موسم کے پری سیٹس چلاتا ہے۔</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade شیڈرز (Mocktail)</value>
+    <value>RiShade شیڈرز</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Mocktail کے لیے Vulkan پوسٹ پروسیسنگ، گہرائی کے اثرات اور آسمان/موسم کے پری سیٹس۔</value>
+    <value>Sober / Mocktail کے لیے Vulkan پوسٹ پروسیسنگ، گہرائی کے اثرات اور آسمان/موسم کے پری سیٹس۔</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade ایکسٹینشن Sober کو سپورٹ نہیں کرتی۔ RiShade شیڈرز استعمال کرنے کے لیے پلیئر رن ٹائم کو Mocktail پر تبدیل کریں۔</value>
+    <value>RiShade شیڈرز استعمال کرنے کے لیے پلیئر رن ٹائم کو Sober / Mocktail پر تبدیل کریں۔</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>آسمان اور موسم</value>
@@ -9908,7 +9935,7 @@ SteamVR ابھی انسٹال کریں؟</value>
     <value>قطبی روشنی</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade، Roblox شیڈرز کو چھوئے بغیر Mocktail پر اپنی Vulkan شیڈر پائپ لائن استعمال کرتا ہے۔ Sober سپورٹڈ نہیں ہے۔
+    <value>RiShade، Roblox شیڈرز کو چھوئے بغیر Sober / Mocktail پر اپنی Vulkan شیڈر پائپ لائن استعمال کرتا ہے۔
 
 RiShade فعال کریں؟</value>
   </data>
@@ -10225,7 +10252,7 @@ RiShade فعال کریں؟</value>
     <value>{0} گ</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Sober اور Mocktail میں Vulkan کے ذریعے اصلی ReShade شیڈرز چلاتا ہے، گہرائی Roblox کے رینڈر پاسز سے لے کر۔</value>
+    <value>Sober، Rosemary اور Mocktail میں Vulkan کے ذریعے اصلی ReShade شیڈرز چلاتا ہے، گہرائی Roblox کے رینڈر پاسز سے لے کر۔</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade، Roblox کے Vulkan رینڈر پاسز سے جڑ کر swapchain تصاویر کے ساتھ ڈیپتھ بفر لیتا ہے، اس لیے Roblox شیڈرز کو چھوئے بغیر گہرائی کے اثرات کام کرتے ہیں۔</value>
@@ -10243,7 +10270,7 @@ RiShade فعال کریں؟</value>
     <value>اثرات</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>منتخب اثرات Sober یا Mocktail کے اگلی بار شروع ہونے پر انتخاب کی ترتیب میں چلتے ہیں۔</value>
+    <value>منتخب اثرات Sober، Rosemary یا Mocktail کے اگلی بار شروع ہونے پر انتخاب کی ترتیب میں چلتے ہیں۔</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>شیڈر فولڈر کھولیں</value>
@@ -10264,7 +10291,7 @@ RiShade فعال کریں؟</value>
     <value>ReShade، Sober اور Mocktail میں چلتا ہے۔ پلیئر رن ٹائم ان میں سے کسی ایک پر بدلیں۔</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade آن ہے، اور RiShade و ReShade، Mocktail میں ایک ساتھ نہیں چل سکتے، اس لیے ReShade چھوڑ دیا گیا۔ RiShade بند کریں یا Sober استعمال کریں۔</value>
+    <value>RiShade آن ہے، اور RiShade و ReShade، Sober / Mocktail میں ایک ساتھ نہیں چل سکتے، اس لیے ReShade چھوڑ دیا گیا۔ RiShade بند کریں۔</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>حوصلہ افزائی اور کریڈٹ</value>
@@ -11379,8 +11406,47 @@ RiShade فعال کریں؟</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>والیوم {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} انسٹال نہیں ہے۔ اس بار {1} Roblox کھول سکتا ہے، اور {0} آپ کا ڈیفالٹ رہے گا۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>{0} استعمال کریں</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail وقت پر شروع نہیں ہو سکا۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>آخری مکمل مرحلہ: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan لیئر انسٹال نہیں ہے۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox ان اثرات کے بغیر شروع ہوگا۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>اصل فائل کی ایک نقل رکھی جاتی ہے۔</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>انسٹال شدہ Roblox کا حصہ نہیں</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox {0} فائلیں لوڈ نہیں کرتا</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} اس صارف کے لیے انسٹال ہے</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} پورے سسٹم کے لیے انسٹال ہے</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober کی ایک اور نقل انسٹال ہے اور استعمال نہیں ہوتی۔</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>آپ کے دیکھنے سے ذرا پہلے ہر فریم کو آپ کے ماؤس کی تازہ ترین حرکت کے مطابق گھماتا ہے، اس لیے کیمرہ تیزی سے ردعمل دیتا ہے۔ ہر گرافکس کارڈ کے لیے NVIDIA Reflex 2 کو دوبارہ بناتا ہے۔</value>

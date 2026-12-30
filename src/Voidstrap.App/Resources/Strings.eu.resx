@@ -1445,7 +1445,7 @@ Proba modua gaitu nahi duzu?</value>
     <value>Gaituta</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>Ezindua</value>
+    <value>Desgaituta</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Saioa eta jarduera</value>
@@ -2884,8 +2884,17 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Fotograma sortzea V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Sortutako fotogramak gehitzen ditu errealen artean. Sarrerako atzerapen txiki bat gehitzen du. Pausatu egiten da Roblox dagoeneko zure pantaila bezain azkar dabilenean.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mugimendu leunagoa atzerapen txiki batekin. Mugagabea zure pantailaren Hz-etatik haratago doa eta GPU gehiago erabiltzen du.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Desaktibatuta</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Aktibatuta</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Aktibatuta + Mugagabea</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Erakutsi sortutako fotogramak</value>
@@ -2901,6 +2910,21 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Indarra</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Arina</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Ertaina</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Indartsua</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Osoa</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Desgaituta</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulatu beharrean</value>
@@ -5130,6 +5154,9 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Bandak Hz-tan daude. 0 dB neutroa da, gehi edo ken 12 dB arte.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Linuxen, berdingailuak zure liburutegiko abestiak aldatzen ditu, baina ez Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Aurrebista:</value>
@@ -9818,16 +9845,16 @@ Adibidea:
     <value>Desgaitu konposatzailea erreproduzitzen ari zaren bitartean</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>RiShade-ren Vulkan post-prozesatze itzalgailuak, sakonera-efektuak eta zeru/eguraldi aurrezarpenak exekutatzen ditu Mocktail-en, Roblox-en itzalgailuak ukitu gabe.</value>
+    <value>RiShade-ren Vulkan post-prozesatze itzalgailuak, sakonera-efektuak eta zeru/eguraldi aurrezarpenak exekutatzen ditu Sober / Mocktail-en, Roblox-en itzalgailuak ukitu gabe.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>RiShade itzalgailuak (Mocktail)</value>
+    <value>RiShade itzalgailuak</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Vulkan post-prozesatzea, sakonera-efektuak eta zeru/eguraldi aurrezarpenak Mocktail-entzat.</value>
+    <value>Vulkan post-prozesatzea, sakonera-efektuak eta zeru/eguraldi aurrezarpenak Sober / Mocktail-entzat.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>RiShade luzapenak ez du Sober onartzen. Aldatu jokalariaren exekuzio-ingurunea Mocktail-era RiShade itzalgailuak erabiltzeko.</value>
+    <value>Aldatu jokalariaren exekuzio-ingurunea Sober / Mocktail-era RiShade itzalgailuak erabiltzeko.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Zerua eta eguraldia</value>
@@ -9908,7 +9935,7 @@ Adibidea:
     <value>Aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade-k bere Vulkan itzalgailu-katea erabiltzen du Mocktail-en, Roblox-en itzalgailuak ukitu gabe. Sober ez da onartzen.
+    <value>RiShade-k bere Vulkan itzalgailu-katea erabiltzen du Sober / Mocktail-en, Roblox-en itzalgailuak ukitu gabe.
 
 RiShade gaitu?</value>
   </data>
@@ -10225,7 +10252,7 @@ RiShade gaitu?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>ReShade itzalgailu errealak exekutatzen ditu Sober eta Mocktail-en Vulkan bidez, sakonera Roblox-en errendatze-pausoetatik hartuta.</value>
+    <value>ReShade itzalgailu errealak exekutatzen ditu Sober, Rosemary eta Mocktail-en Vulkan bidez, sakonera Roblox-en errendatze-pausoetatik hartuta.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade Roblox-en Vulkan errendatze-pausoetara lotzen da eta sakonera-bufferra swapchain irudiekin batera hartzen du, beraz sakonera-efektuek Roblox-en itzalgailuak ukitu gabe funtzionatzen dute.</value>
@@ -10243,7 +10270,7 @@ RiShade gaitu?</value>
     <value>Efektuak</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Markatutako efektuak aukeratutako ordenan exekutatzen dira Sober edo Mocktail hurrengoan abiaraztean.</value>
+    <value>Markatutako efektuak aukeratutako ordenan exekutatzen dira Sober, Rosemary edo Mocktail hurrengoan abiaraztean.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Ireki itzalgailuen karpeta</value>
@@ -10264,7 +10291,7 @@ RiShade gaitu?</value>
     <value>ReShade Sober eta Mocktail-en dabil. Aldatu jokalariaren exekuzio-ingurunea horietako batera.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade aktibatuta dago, eta RiShade eta ReShade ezin dira batera ibili Mocktail-en, beraz ReShade saltatu egiten da. Desaktibatu RiShade edo erabili Sober.</value>
+    <value>RiShade aktibatuta dago, eta RiShade eta ReShade ezin dira batera ibili Sober / Mocktail-en, beraz ReShade saltatu egiten da. Desaktibatu RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirazioa eta kredituak</value>
@@ -11379,8 +11406,47 @@ RiShade gaitu?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Bolumena {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} ez dago instalatuta. {1} aplikazioak Roblox ireki dezake oraingoan, eta {0} izango da lehenetsia.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Erabili {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail ez da garaiz abiarazi.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Osatutako azken urratsa: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>{0} Vulkan geruza ez dago instalatuta.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox efektu horiek gabe abiaraziko da.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Jatorrizko fitxategiaren kopia bat gordetzen da.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>ez da instalatutako Robloxen parte</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox-ek ez ditu {0} fitxategiak kargatzen</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} erabiltzaile honentzat instalatuta dago</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} sistema osorako instalatuta dago</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Sober-en beste kopia bat instalatuta dago, eta ez da erabiltzen.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Fotograma bakoitza zure saguaren azken mugimenduaren arabera biratzen du, ikusi baino pixka bat lehenago, kamerak azkarrago erantzun dezan. NVIDIA Reflex 2 berregiten du edozein txartel grafikorentzat.</value>

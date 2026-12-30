@@ -3103,8 +3103,17 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generowanie klatek V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Dodaje wygenerowane klatki pomiędzy prawdziwymi. Lekko zwiększa opóźnienie sterowania. Wstrzymuje się, gdy Roblox działa już tak szybko jak twój ekran.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Płynniejszy ruch z niewielkim opóźnieniem. Tryb „Bez limitu” wykracza poza Hz twojego ekranu i bardziej obciąża GPU.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Włączone</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Włączone + Bez limitu</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Pokaż wygenerowane klatki</value>
@@ -3120,6 +3129,21 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Siła</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Łagodna</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Umiarkowana</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Mocna</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Pełna</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Wyłączone</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Zamiast tego symuluj</value>
@@ -5298,6 +5322,9 @@ Wpisz dokładnie frazę pokazaną poniżej, aby zaakceptować te ograniczenia i 
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Pasma w Hz. 0 dB jest neutralne, do plus minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>W systemie Linux korektor zmienia utwory z twojej biblioteki, ale nie Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Podgląd: </value>
@@ -10125,16 +10152,16 @@ Przykład:
     <value>Wyłącz kompozytora podczas gry</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Uruchamia shadery postprocessingu Vulkan od RiShade, efekty głębi oraz ustawienia nieba/pogody w Mocktail bez ingerencji w shadery Roblox.</value>
+    <value>Uruchamia shadery postprocessingu Vulkan od RiShade, efekty głębi oraz ustawienia nieba/pogody w Sober / Mocktail bez ingerencji w shadery Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadery RiShade (Mocktail)</value>
+    <value>Shadery RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Postprocessing Vulkan, efekty głębi oraz ustawienia nieba/pogody dla Mocktail.</value>
+    <value>Postprocessing Vulkan, efekty głębi oraz ustawienia nieba/pogody dla Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Rozszerzenie RiShade nie obsługuje Sober. Przełącz środowisko uruchomieniowe gracza na Mocktail, aby używać shaderów RiShade.</value>
+    <value>Przełącz środowisko uruchomieniowe gracza na Sober / Mocktail, aby używać shaderów RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Niebo i pogoda</value>
@@ -10215,7 +10242,7 @@ Przykład:
     <value>Zorza polarna</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade używa własnego potoku shaderów Vulkan w Mocktail bez ingerencji w shadery Roblox. Sober nie jest obsługiwany.
+    <value>RiShade używa własnego potoku shaderów Vulkan w Sober / Mocktail bez ingerencji w shadery Roblox.
 
 Włączyć RiShade?</value>
   </data>
@@ -10532,7 +10559,7 @@ Włączyć RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Uruchamia prawdziwe shadery ReShade w Sober i Mocktail przez Vulkan, z głębią z przebiegów renderowania Roblox.</value>
+    <value>Uruchamia prawdziwe shadery ReShade w Sober, Rosemary i Mocktail przez Vulkan, z głębią z przebiegów renderowania Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade podpina się pod przebiegi renderowania Vulkan w Roblox i pobiera bufor głębi razem z obrazami swapchain, więc efekty głębi działają bez ingerencji w shadery Roblox.</value>
@@ -10550,7 +10577,7 @@ Włączyć RiShade?</value>
     <value>Efekty</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Zaznaczone efekty działają w kolejności wyboru przy następnym uruchomieniu Sober lub Mocktail.</value>
+    <value>Zaznaczone efekty działają w kolejności wyboru przy następnym uruchomieniu Sober, Rosemary lub Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Otwórz folder shaderów</value>
@@ -10571,7 +10598,7 @@ Włączyć RiShade?</value>
     <value>ReShade działa w Sober i Mocktail. Przełącz środowisko gracza na jedno z nich.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade jest włączony, a RiShade i ReShade nie mogą działać razem w Mocktail, więc ReShade jest pomijany. Wyłącz RiShade lub użyj Sober.</value>
+    <value>RiShade jest włączony, a RiShade i ReShade nie mogą działać razem w Sober / Mocktail, więc ReShade jest pomijany. Wyłącz RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspiracje i zasługi</value>
@@ -11686,8 +11713,47 @@ Włączyć RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Głośność {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nie jest zainstalowany. Tym razem Roblox może otworzyć {1}, a {0} pozostanie domyślny.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Użyj {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nie uruchomił się na czas.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Ostatni ukończony krok: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Warstwa Vulkan {0} nie jest zainstalowana.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox uruchomi się bez tych efektów.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Kopia oryginalnego pliku zostaje zachowana.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nie należy do zainstalowanego Robloxa</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nie wczytuje plików {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} jest zainstalowany dla tego użytkownika</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} jest zainstalowany dla całego systemu</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Zainstalowana jest też inna kopia Sober, która nie jest używana.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Obraca każdą klatkę według twojego ostatniego ruchu myszy tuż przed jej wyświetleniem, dzięki czemu kamera reaguje szybciej. Odtwarza NVIDIA Reflex 2 dla każdej karty graficznej.</value>

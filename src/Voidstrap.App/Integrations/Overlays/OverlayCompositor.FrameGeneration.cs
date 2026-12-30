@@ -13,18 +13,19 @@ namespace Voidstrap.Integrations.Overlays
         private const int FewestOutputs = 8;
         private const int MostOutputs = 12;
         private const int OutputPixels = 34_000_000;
-        private const double GpuWindowMs = 3000;
-        private const double HighestGpuShare = 0.15;
+        private const double GpuWindowMs = 1000;
         private const double CostlyGpuShare = 0.25;
         private const double UselessGpuShare = 0.5;
-        private static readonly int[] WorkSizes = [129600, 57600, 32400];
-        private static int _workSize;
+        private const double LongestShutterMs = 8;
+        private const double LongestMomentGapMs = 2;
 
         private readonly FrameTimeline _timeline = new();
         private readonly GenerationLoad _load = new();
+        private readonly MomentLoad _moments = new();
         private readonly RenderImage?[] _history = new RenderImage?[FrameTimeline.Capacity + 1];
         private readonly WaitHandle[] _slotSignals = new WaitHandle[3];
         private FrameInterpolator? _interpolator;
+        private GenerationDetail? _detail;
         private GpuBatches? _batches;
         private ProcessGpuTime? _gpuTime;
         private SlotTimer? _slotTimer;
@@ -34,12 +35,14 @@ namespace Voidstrap.Integrations.Overlays
         private bool _redraw;
         private bool _timesOnly;
         private bool _frameGenFailed;
+        private bool _unlimited;
+        private long _extra;
         private readonly List<double> _gpuTimes = [];
         private double _gpuWindowStartMs;
         private double _gpuTimeMs;
         private double _batchMs;
         private double _gpuShare;
-        private int _gpuOverloads;
+        private int _batchCount;
 
         private readonly Queue<OutputImage> _ready = new();
         private readonly Stack<OutputImage> _free = new();
@@ -52,12 +55,16 @@ namespace Voidstrap.Integrations.Overlays
         private double _readoutMs;
         private long _readoutCaptured;
         private long _readoutPresented;
+        private long _readoutExtra;
         private long _readoutGenerated;
 
         private void SyncFrameGen(bool on)
         {
             if (on == (_interpolator != null))
+            {
+                SyncUnlimited();
                 return;
+            }
             if (!on)
             {
                 ReleaseFrameGen();
@@ -66,20 +73,70 @@ namespace Voidstrap.Integrations.Overlays
             }
             if (_frameGenFailed || !MotionPreparation.Finished)
                 return;
+            if (RendersInSoftware())
+            {
+                _frameGenFailed = true;
+                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stays off, Windows has no graphics card driver it can use");
+                return;
+            }
             try
             {
                 _slotTimer ??= new SlotTimer();
                 _gpuTime ??= new ProcessGpuTime(_device!);
+                _detail ??= new GenerationDetail(SharesMemory());
+                _unlimited = FrameGenSettings.Unlimited;
                 _batches = new GpuBatches(_device!, _context!);
                 _interpolator = new FrameInterpolator(_device!, _context!);
                 ResizeFrameGen();
                 WarmUp();
-                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage attached, it starts once Roblox runs below the display rate");
+                App.Logger.WriteLine(LOG_IDENT, "Frame Generation stage attached, " + DescribeMode());
             }
             catch (Exception ex)
             {
                 FailFrameGen(ex);
             }
+        }
+
+        private void SyncUnlimited()
+        {
+            if (_interpolator == null)
+                return;
+            if (_unlimited)
+                _moments.Retry(QpcMs);
+            _timeline.Unlimited = _unlimited && _moments.Count > 1 && !Steering;
+            if (_unlimited == FrameGenSettings.Unlimited)
+                return;
+            try
+            {
+                _unlimited = !_unlimited;
+                ResizeInterpolator();
+                _timeline.DropFrames();
+                _historyCount = 0;
+                _lastReal = null;
+                WarmUp();
+                App.Logger.WriteLine(LOG_IDENT, "Frame Generation mode changed, " + DescribeMode());
+            }
+            catch (Exception ex)
+            {
+                FailFrameGen(ex);
+            }
+        }
+
+        private void ResizeInterpolator()
+        {
+            _interpolator?.Resize(_width, _height, _detail!.WorkPixels, _unlimited ? Moments.Most : 1);
+            _analyzed = 0;
+        }
+
+        private string DescribeMode() =>
+            _unlimited ? "unlimited, every refresh of the display shows several generated moments" : "it starts once Roblox runs below the display rate";
+
+        private bool RendersInSoftware()
+        {
+            using IDXGIDevice dxgiDevice = _device!.QueryInterface<IDXGIDevice>();
+            using IDXGIAdapter adapter = dxgiDevice.GetAdapter();
+            using IDXGIAdapter1 described = adapter.QueryInterface<IDXGIAdapter1>();
+            return (described.Description1.Flags & AdapterFlags.Software) != 0;
         }
 
         private void FailFrameGen(Exception ex)
@@ -94,17 +151,20 @@ namespace Voidstrap.Integrations.Overlays
 
         private void WarmUp()
         {
-            RenderImage before = _history[0] = CreateImage(), after = _history[1] = CreateImage();
+            RenderImage before = _history[0] ??= CreateImage(), after = _history[1] ??= CreateImage();
             _context!.ClearRenderTargetView(before.Target, new Color4(0, 0, 0, 1));
             _context.ClearRenderTargetView(after.Target, new Color4(1, 1, 1, 1));
             OutputImage image = TakeOutput();
             _batches!.Begin();
             _interpolator!.Push(null, before.Read);
             _interpolator.Push(before.Read, after.Read);
-            _interpolator.Render(before.Read, after.Read, 0.5f, image.Target);
+            _interpolator.Render(before.Read, after.Read, [0.5f], 1, image.Target);
+            if (_unlimited)
+                _interpolator.Render(before.Read, after.Read, [0.5f, 1], 0.5f, image.Target);
             image.Chain.Present(0, PresentFlags.None);
             _batches.End(double.NaN);
             _free.Push(image);
+            _analyzed = 0;
         }
 
         private void ReleaseFrameGen()
@@ -113,12 +173,13 @@ namespace Voidstrap.Integrations.Overlays
             _interpolator = null;
             _batches?.Dispose();
             _batches = null;
+            _unlimited = _timeline.Unlimited = false;
             ResetFrameGen();
         }
 
         private void ResizeFrameGen()
         {
-            _interpolator?.Resize(_width, _height, WorkSizes[_workSize]);
+            ResizeInterpolator();
             ResizeWarp();
             ResetFrameGen();
         }
@@ -203,9 +264,10 @@ namespace Voidstrap.Integrations.Overlays
             );
         }
 
-        private void PauseFrameGen(string reason)
+        private void PauseFrameGen(string reason, bool costly)
         {
-            double pauseMs = _load.Pause(QpcMs);
+            double pauseMs = _load.Pause(QpcMs, costly);
+            _moments.Ease(QpcMs);
             _timeline.Pause(QpcMs + pauseMs);
             DropReady();
             _historyCount = 0;
@@ -251,7 +313,7 @@ namespace Voidstrap.Integrations.Overlays
             {
                 UpdateMode();
                 if (_timeline.Generating && !_load.KeepsUp(QpcMs, _timeline.IntervalMs))
-                    PauseFrameGen("the graphics card is too busy");
+                    PauseFrameGen("the graphics card is too busy", false);
                 if (_timeline.Generating)
                     RenderAhead(untilMs);
             }
@@ -293,7 +355,7 @@ namespace Voidstrap.Integrations.Overlays
             RenderImage next = _history[_historyCount] ??= CreateImage();
             if (!CopyFrame(frame, (HasEffects ? _raw! : next).Texture))
                 return false;
-            _load.FrameCaptured();
+            _load.FrameCaptured(QpcMs, _timeline.IntervalMs, _timeline.DelayMs);
             _captureSrcMs = next.CapturedMs = frame.CapturedMs;
             if (HasEffects)
                 ApplyEffects(_raw!.Read, next.Target);
@@ -329,6 +391,7 @@ namespace Voidstrap.Integrations.Overlays
                 return;
             ShowOutput(next);
             _presented++;
+            _extra += next.Moments - 1;
         }
 
         private OutputImage? NextOutput(double untilMs)
@@ -351,7 +414,7 @@ namespace Voidstrap.Integrations.Overlays
                 }
                 next = _ready.Dequeue();
             }
-            _load.Adapt(QpcMs, _batches!.WaitMs, _timeline.IntervalMs, _timeline.MostStep);
+            AdaptPace();
             if (next == null)
                 return null;
             _load.ImageReady(QpcMs);
@@ -361,6 +424,15 @@ namespace Voidstrap.Integrations.Overlays
             return null;
         }
 
+        private void AdaptPace()
+        {
+            double now = QpcMs, waitMs = _batches!.WaitMs;
+            if (!_unlimited || _moments.Count == 1)
+                _load.Adapt(now, waitMs, _timeline.IntervalMs, _timeline.MostStep);
+            else if (_load.TakeSlow(now, waitMs, _timeline.IntervalMs))
+                _moments.Ease(now);
+        }
+
         private void RenderAhead(double untilMs)
         {
             if (_batches!.Sent - _batches.Finished > 2)
@@ -368,46 +440,107 @@ namespace Voidstrap.Integrations.Overlays
             bool started = false;
             double pairStartMs = double.NaN;
             int most = Math.Clamp(OutputPixels / (_width * _height), FewestOutputs, MostOutputs);
-            int step = Math.Min(_load.Step, _timeline.MostStep);
+            int step = Math.Min(_load.Step, _timeline.MostStep), left = _unlimited ? _moments.Burst : int.MaxValue;
             while (
-                QpcMs < untilMs
+                left > 0
+                && QpcMs < untilMs
                 && (_free.Count > 0 || _outputs < most)
-                && _timeline.TryPlan(step, _batches.WaitMs, out double slotMs, out double position)
+                && _timeline.TryPlan(step, _batches.WaitMs, out double slotMs)
             )
             {
-                while (_historyCount > _timeline.Count)
-                    DropOldestImage();
                 if (!started)
                     _batches.Begin();
                 started = true;
-                if (AnalyzePair())
-                    pairStartMs = _timeline.StartPair(QpcMs);
-                RenderImage? real =
-                    position <= 0 ? _history[0]
-                    : position >= 1 ? _history[1]
-                    : null;
-                if (real != null && real == _lastReal && (_warp != null || !_redraw))
+                OutputImage? image =
+                    _unlimited && _moments.Count > 1 && _timeline.FreshMs > 0 ? RenderMoments(step, ref pairStartMs) : RenderMoment(ref pairStartMs);
+                if (image == null)
                     continue;
-                OutputImage image = TakeOutput();
-                image.Place = new FramePlace(_history[0]!.CapturedMs, _history[1]!.CapturedMs, position);
+                left -= image.Moments;
                 image.SlotMs = slotMs;
                 image.Batch = _batches.Sent;
                 _ready.Enqueue(image);
-                if (real != null)
-                    DrawBlit(_psPass!, image.Target, real.Read);
-                else
-                {
-                    _interpolator!.Render(_history[0]!.Read, _history[1]!.Read, (float)position, image.Target);
-                    if (_load.Proven)
-                        _generated++;
-                }
-                _lastReal = real;
-                _redraw &= _warp != null;
                 if (!FinishImage(image))
                     return;
             }
             if (started)
                 _batches.End(pairStartMs);
+        }
+
+        private OutputImage? RenderMoment(ref double pairStartMs)
+        {
+            double position = _timeline.Position();
+            PreparePair(ref pairStartMs);
+            RenderImage? real =
+                position <= 0 ? _history[0]
+                : position >= 1 ? _history[1]
+                : null;
+            if (real != null && real == _lastReal && (_warp != null || !_redraw))
+                return null;
+            OutputImage image = TakeOutput(position, 1);
+            if (real != null)
+                DrawBlit(_psPass!, image.Target, real.Read);
+            else
+                Interpolate([(float)position], 1, image);
+            _lastReal = real;
+            return image;
+        }
+
+        private OutputImage RenderMoments(int step, ref double pairStartMs)
+        {
+            int moments = _moments.Count, done = 0, count = 0;
+            double untilMs = _timeline.ShownMs, spanMs = Math.Min(_timeline.FreshMs, ShutterMs(moments) * step);
+            Span<float> positions = stackalloc float[Moments.Most];
+            OutputImage? image = null;
+            _lastReal = null;
+            for (int i = 1; i <= moments; i++)
+            {
+                double atMs = untilMs - spanMs * (moments - i) / moments;
+                if (count > 0 && _timeline.Leaves(atMs))
+                {
+                    image = Merge(positions[..count], done += count, image, moments, ref pairStartMs);
+                    count = 0;
+                }
+                positions[count++] = (float)_timeline.Reach(atMs);
+            }
+            return Merge(positions[..count], done + count, image, moments, ref pairStartMs);
+        }
+
+        private OutputImage Merge(ReadOnlySpan<float> positions, int done, OutputImage? image, int moments, ref double pairStartMs)
+        {
+            PreparePair(ref pairStartMs);
+            image ??= TakeOutput(positions[^1], moments);
+            image.Place = PlaceAt(positions[^1]);
+            Interpolate(positions, positions.Length / (float)done, image);
+            return image;
+        }
+
+        private double ShutterMs(int moments) => Math.Min(Math.Min(_timeline.RefreshMs, LongestShutterMs), moments * LongestMomentGapMs);
+
+        private void Interpolate(ReadOnlySpan<float> positions, float weight, OutputImage image)
+        {
+            _interpolator!.Render(_history[0]!.Read, _history[1]!.Read, positions, weight, image.Target);
+            if (_load.Proven)
+                _generated += positions.Length;
+        }
+
+        private void PreparePair(ref double pairStartMs)
+        {
+            while (_historyCount > _timeline.Count)
+                DropOldestImage();
+            if (AnalyzePair())
+                pairStartMs = _timeline.StartPair(QpcMs);
+        }
+
+        private FramePlace PlaceAt(double position) => new(_history[0]!.CapturedMs, _history[1]!.CapturedMs, position);
+
+        private OutputImage TakeOutput(double position, int moments)
+        {
+            OutputImage image = TakeOutput();
+            image.Place = PlaceAt(position);
+            image.Moments = moments;
+            _moments.Made(moments);
+            _redraw &= _warp != null;
+            return image;
         }
 
         private OutputImage TakeOutput()
@@ -437,8 +570,12 @@ namespace Voidstrap.Integrations.Overlays
         {
             while (_batches!.TryFinish(out double busyMs, out double pairStartMs))
             {
-                _gpuTimes.Add(busyMs);
-                _batchMs += busyMs;
+                _batchCount++;
+                if (!double.IsNaN(busyMs))
+                {
+                    _gpuTimes.Add(busyMs);
+                    _batchMs += busyMs;
+                }
                 if (!double.IsNaN(pairStartMs))
                     _timeline.PairReady(pairStartMs);
             }
@@ -449,29 +586,39 @@ namespace Voidstrap.Integrations.Overlays
             double gpuTimeMs = _gpuTime!.ReadMs();
             double usedMs = gpuTimeMs - _gpuTimeMs;
             _gpuTimeMs = gpuTimeMs;
-            _gpuTimes.Sort();
-            _gpuShare = 0;
-            if (window < GpuWindowMs * 1.2 && _gpuTimes.Count > 0)
+            double batchMs = double.NaN;
+            if (_gpuTimes.Count > 0)
             {
-                double batchMs = _gpuTimes[_gpuTimes.Count / 2] * _gpuTimes.Count;
-                _gpuShare = (double.IsNaN(usedMs) ? batchMs : Math.Min(batchMs, usedMs)) / window;
+                _gpuTimes.Sort();
+                batchMs = _gpuTimes[_gpuTimes.Count / 2] * _batchCount;
             }
+            bool measured = window < GpuWindowMs * 1.2 && _batchCount > 0;
             _gpuTimes.Clear();
+            _batchCount = 0;
             _gpuWindowStartMs = now;
-            _gpuOverloads = _gpuShare > HighestGpuShare ? _gpuOverloads + 1 : 0;
-            if (_gpuOverloads < 2)
-                return;
-            _gpuOverloads = 0;
-            if (_workSize == WorkSizes.Length - 1)
+            double share = (double.IsNaN(batchMs) || usedMs < batchMs ? usedMs : batchMs) / window;
+            _gpuShare = measured && double.IsFinite(share) ? share : 0;
+            if (_gpuShare > 0)
+                AdaptDetail(window);
+        }
+
+        private void AdaptDetail(double windowMs)
+        {
+            int before = _detail!.WorkPixels;
+            double idle = _gpuTime!.ReadIdle(), share = _unlimited ? _moments.Single(_gpuShare) : _gpuShare;
+            if (_unlimited && _load.Step == 1)
+                _moments.Adapt(QpcMs, _gpuShare, idle, windowMs);
+            if (_detail.Adapt(share, windowMs))
             {
-                if (_gpuShare > CostlyGpuShare && !_load.Reduce(QpcMs, _timeline.MostStep) && _gpuShare > UselessGpuShare)
-                    PauseFrameGen($"it needs {_gpuShare * 100:0} percent of the graphics card");
+                ResizeInterpolator();
+                App.Logger.WriteLine(
+                    LOG_IDENT,
+                    $"Frame Generation took {_gpuShare * 100:0} percent of the graphics card, using {(_detail.WorkPixels < before ? "less" : "more")} detailed motion now"
+                );
                 return;
             }
-            _workSize++;
-            _interpolator!.Resize(_width, _height, WorkSizes[_workSize]);
-            _analyzed = 0;
-            App.Logger.WriteLine(LOG_IDENT, $"Frame Generation took {_gpuShare * 100:0} percent of the graphics card, using less detailed motion now");
+            if (_detail.Exhausted && _gpuShare > CostlyGpuShare && !_load.Reduce(QpcMs, _timeline.MostStep) && _gpuShare > UselessGpuShare)
+                PauseFrameGen($"it needs {_gpuShare * 100:0} percent of the graphics card", true);
         }
 
         private void SyncReadout(bool rate, bool delay)
@@ -502,13 +649,14 @@ namespace Voidstrap.Integrations.Overlays
             _readoutMs = now;
             _readoutCaptured = _captured;
             _readoutPresented = _presented;
+            _readoutExtra = _extra;
             _readoutGenerated = _generated;
         }
 
         private string DescribeRate(double seconds)
         {
-            double captured = (_captured - _readoutCaptured) / seconds, presented = (_presented - _readoutPresented) / seconds;
-            return _generated > _readoutGenerated ? $"{captured:0} → {presented:0} FPS" : $"{captured:0} FPS";
+            double captured = (_captured - _readoutCaptured) / seconds, presented = (_presented - _readoutPresented + _extra - _readoutExtra) / seconds;
+            return _generated > _readoutGenerated || _extra > _readoutExtra ? $"{captured:0} → {presented:0} FPS" : $"{captured:0} FPS";
         }
 
         private void ShowNative()

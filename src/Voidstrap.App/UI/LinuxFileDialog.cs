@@ -289,7 +289,7 @@ namespace Voidstrap.UI
             Dictionary<string, object> options = new() { ["handle_token"] = token, ["modal"] = true };
 
             bool save = string.Equals(request.Kind, "SaveFile", StringComparison.Ordinal);
-            if (string.Equals(request.Kind, "OpenFolder", StringComparison.Ordinal))
+            if (string.Equals(request.Kind, "PickFolder", StringComparison.Ordinal))
                 options["directory"] = true;
             else if (!save && request.AllowMultipleSelection)
                 options["multiple"] = true;
@@ -307,7 +307,7 @@ namespace Voidstrap.UI
             }
 
             List<(string, (uint, string)[])> filters = BuildPortalFilters(request.Filter);
-            if (filters.Count > 0 && !string.Equals(request.Kind, "OpenFolder", StringComparison.Ordinal))
+            if (filters.Count > 0 && !string.Equals(request.Kind, "PickFolder", StringComparison.Ordinal))
             {
                 options["filters"] = filters.ToArray();
                 int selected = request.FilterIndex - 1;
@@ -353,7 +353,7 @@ namespace Voidstrap.UI
                 arguments.Add("--save");
                 arguments.Add("--confirm-overwrite");
             }
-            else if (string.Equals(request.Kind, "OpenFolder", StringComparison.Ordinal))
+            else if (string.Equals(request.Kind, "PickFolder", StringComparison.Ordinal))
             {
                 arguments.Add("--directory");
             }
@@ -387,7 +387,7 @@ namespace Voidstrap.UI
             if (start.Length == 0)
                 start = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
-            if (string.Equals(request.Kind, "OpenFolder", StringComparison.Ordinal))
+            if (string.Equals(request.Kind, "PickFolder", StringComparison.Ordinal))
             {
                 arguments.Add("--getexistingdirectory");
                 arguments.Add(start);

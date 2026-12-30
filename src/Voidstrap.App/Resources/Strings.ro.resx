@@ -3091,8 +3091,17 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Ui.Mods.FrameGenerationV200" xml:space="preserve">
     <value>Generare de cadre V2.0.0</value>
   </data>
-  <data name="Ui.Mods.FrameGenerationV200Description" xml:space="preserve">
-    <value>Adaugă cadre generate între cele reale. Adaugă o mică întârziere la comenzi. Se întrerupe cât timp Roblox rulează deja la fel de repede ca ecranul tău.</value>
+  <data name="Ui.Mods.FrameGeneration.Description" xml:space="preserve">
+    <value>Mișcare mai fluidă cu o mică întârziere. Nelimitat depășește Hz ecranului tău și folosește mai mult placa video.</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Off" xml:space="preserve">
+    <value>Oprit</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.On" xml:space="preserve">
+    <value>Pornit</value>
+  </data>
+  <data name="Ui.Mods.FrameGeneration.Unlimited" xml:space="preserve">
+    <value>Pornit + Nelimitat</value>
   </data>
   <data name="Ui.Mods.ShowGeneratedFrames" xml:space="preserve">
     <value>Afișează cadrele generate</value>
@@ -3108,6 +3117,21 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Intensitate</value>
+  </data>
+  <data name="Ui.Mods.Level.Mild" xml:space="preserve">
+    <value>Ușoară</value>
+  </data>
+  <data name="Ui.Mods.Level.Moderate" xml:space="preserve">
+    <value>Moderată</value>
+  </data>
+  <data name="Ui.Mods.Level.Strong" xml:space="preserve">
+    <value>Puternică</value>
+  </data>
+  <data name="Ui.Mods.Level.Full" xml:space="preserve">
+    <value>Completă</value>
+  </data>
+  <data name="Ui.Mods.Level.Disabled" xml:space="preserve">
+    <value>Dezactivat</value>
   </data>
   <data name="Ui.Mods.SimulateInstead" xml:space="preserve">
     <value>Simulează în schimb</value>
@@ -5286,6 +5310,9 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Ui.Misc2.BandsAreInHz0DB" xml:space="preserve">
     <value>Benzile sunt în Hz. 0 dB e neutru, până la plus sau minus 12 dB.</value>
+  </data>
+  <data name="Ui.Misc2.EqualizerLibraryOnly" xml:space="preserve">
+    <value>Pe Linux, egalizatorul modifică melodiile din biblioteca ta, dar nu și Spotify.</value>
   </data>
   <data name="Ui.Misc2.Preview" xml:space="preserve">
     <value>Previzualizare: </value>
@@ -10125,16 +10152,16 @@ Exemplu:
     <value>Dezactivează compozitorul în timpul redării</value>
   </data>
   <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
-    <value>Rulează shaderele de post-procesare Vulkan RiShade, efecte de adâncime și presetări de cer/vreme în Mocktail fără a modifica shaderele Roblox.</value>
+    <value>Rulează shaderele de post-procesare Vulkan RiShade, efecte de adâncime și presetări de cer/vreme în Sober / Mocktail fără a modifica shaderele Roblox.</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
-    <value>Shadere RiShade (Mocktail)</value>
+    <value>Shadere RiShade</value>
   </data>
   <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
-    <value>Post-procesare Vulkan, efecte de adâncime și presetări de cer/vreme pentru Mocktail.</value>
+    <value>Post-procesare Vulkan, efecte de adâncime și presetări de cer/vreme pentru Sober / Mocktail.</value>
   </data>
   <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
-    <value>Sober nu este acceptat de extensia RiShade. Comută mediul de rulare al jucătorului la Mocktail pentru a folosi shaderele RiShade.</value>
+    <value>Comută mediul de rulare al jucătorului la Sober / Mocktail pentru a folosi shaderele RiShade.</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
     <value>Cer și vreme</value>
@@ -10215,7 +10242,7 @@ Exemplu:
     <value>Auroră</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
-    <value>RiShade folosește propriul pipeline de shadere Vulkan în Mocktail fără a modifica shaderele Roblox. Sober nu este acceptat.
+    <value>RiShade folosește propriul pipeline de shadere Vulkan în Sober / Mocktail fără a modifica shaderele Roblox.
 
 Activezi RiShade?</value>
   </data>
@@ -10532,7 +10559,7 @@ Activezi RiShade?</value>
     <value>{0} h</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
-    <value>Rulează shadere ReShade reale în Sober și Mocktail prin Vulkan, cu adâncimea din trecerile de randare ale Roblox.</value>
+    <value>Rulează shadere ReShade reale în Sober, Rosemary și Mocktail prin Vulkan, cu adâncimea din trecerile de randare ale Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
     <value>ReShade se conectează la trecerile de randare Vulkan ale Roblox și preia bufferul de adâncime împreună cu imaginile swapchain, astfel efectele de adâncime funcționează fără a modifica shaderele Roblox.</value>
@@ -10550,7 +10577,7 @@ Activezi RiShade?</value>
     <value>Efecte</value>
   </data>
   <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
-    <value>Efectele bifate rulează în ordinea alegerii la următoarea pornire a Sober sau Mocktail.</value>
+    <value>Efectele bifate rulează în ordinea alegerii la următoarea pornire a Sober, Rosemary sau Mocktail.</value>
   </data>
   <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
     <value>Deschide folderul de shadere</value>
@@ -10571,7 +10598,7 @@ Activezi RiShade?</value>
     <value>ReShade rulează în Sober și Mocktail. Comută mediul de rulare al jucătorului la unul dintre ele.</value>
   </data>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
-    <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Mocktail, deci ReShade este omis. Oprește RiShade sau folosește Sober.</value>
+    <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Sober / Mocktail, deci ReShade este omis. Oprește RiShade.</value>
   </data>
   <data name="Ui.About.Credits.Title" xml:space="preserve">
     <value>Inspirație și credite</value>
@@ -11686,8 +11713,47 @@ Activezi RiShade?</value>
   <data name="Ui.MusicIsland.FeedbackVolume" xml:space="preserve">
     <value>Volum {0}%</value>
   </data>
+  <data name="Ui.LinuxLaunch.RuntimeMissing" xml:space="preserve">
+    <value>{0} nu este instalat. {1} poate deschide Roblox de data aceasta, iar {0} rămâne implicit.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.UseRuntime" xml:space="preserve">
+    <value>Folosește {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.MocktailTimeout" xml:space="preserve">
+    <value>Mocktail nu a terminat pornirea la timp.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LastStep" xml:space="preserve">
+    <value>Ultimul pas finalizat: {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.LayerMissing" xml:space="preserve">
+    <value>Stratul Vulkan {0} nu este instalat.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.WithoutEffects" xml:space="preserve">
+    <value>Roblox va porni fără aceste efecte.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.OriginalKept" xml:space="preserve">
+    <value>Se păstrează o copie a fișierului original.</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileNotInRoblox" xml:space="preserve">
+    <value>nu face parte din Roblox instalat</value>
+  </data>
+  <data name="Ui.LinuxLaunch.ModFileUnsupported" xml:space="preserve">
+    <value>Roblox nu încarcă fișiere {0}</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForUser" xml:space="preserve">
+    <value>{0} este instalat pentru acest utilizator</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberForSystem" xml:space="preserve">
+    <value>{0} este instalat pentru întregul sistem</value>
+  </data>
+  <data name="Ui.LinuxLaunch.SoberSecondCopy" xml:space="preserve">
+    <value>Este instalată și o altă copie Sober, care nu este folosită.</value>
+  </data>
   <data name="Ui.Mods.FrameWarp" xml:space="preserve">
     <value>Frame Warp</value>
+  </data>
+  <data name="Ui.Mods.FrameWarpV100" xml:space="preserve">
+    <value>Frame Warp V1.0.0</value>
   </data>
   <data name="Ui.Mods.FrameWarpDescription" xml:space="preserve">
     <value>Rotește fiecare cadru după ultima ta mișcare a mouse-ului chiar înainte să îl vezi, astfel încât camera răspunde mai repede. Recreează NVIDIA Reflex 2 pentru orice placă video.</value>

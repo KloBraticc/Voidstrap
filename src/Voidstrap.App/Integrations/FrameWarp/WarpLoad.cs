@@ -2,8 +2,8 @@ namespace Voidstrap.Integrations.FrameWarp
 {
     internal sealed class WarpLoad
     {
-        private const double MostShare = 0.18;
-        private const double LittleShare = 0.07;
+        private const double MostShare = 0.24;
+        private const double LittleShare = 0.1;
         private const double PatienceMs = 10000;
         private const double MostPatienceMs = 300000;
         private const double BusyPatience = 3;

@@ -15,6 +15,7 @@ public partial class KeystrokeThemeEditorWindow
     private const string AllKeysPart = "KeyStyle";
     private const string MousePart = "MouseCircle";
     private const string CpsPart = "CpsText";
+    private const string StatPart = "StatText";
     private const string InputField = "Input";
     private const string RadiusField = "CornerRadius";
 
@@ -27,6 +28,7 @@ public partial class KeystrokeThemeEditorWindow
         [AllKeysPart] = SharedFields,
         [MousePart] = ["Size", "Background", "DotFill", "BorderBrush"],
         [CpsPart] = [InputField, "FontSize", "Foreground"],
+        [StatPart] = ["FontSize", "Foreground"],
     };
 
     private XDocument? _themeParts;
@@ -44,6 +46,7 @@ public partial class KeystrokeThemeEditorWindow
                 AllKeysPart => Strings.Ui_Keystrokes_Editor_AllKeys,
                 MousePart => Strings.Ui_Keystrokes_Editor_ExampleMouse,
                 CpsPart => $"{Strings.Ui_Keystrokes_Editor_ExampleCps}: {(string?)Element.Attribute(InputField) ?? KeystrokeKeyNames.LeftMouse}",
+                StatPart => $"{Strings.Stats_Title}: {(string?)Element.Attribute("Metric")}",
                 _ => (string?)Element.Attribute(InputField) ?? KeyPart,
             };
     }

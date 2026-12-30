@@ -17,6 +17,10 @@ namespace Voidstrap.Integrations.FrameWarp
         private const double MostScale = 1.2;
         private const double PixelSquare = 0.1 * LookTracker.PixelSquare;
         private const double PushError = 0.02;
+        private const double ZoomShare = 0.5;
+        private const double FastLook = 0.08;
+        private const double FastStrain = 5;
+        private const double PoorStrain = 5;
         public const double ZoomError = 0.0007;
         private const double WideError = 0.05;
         private const double Unturned = 0.001;
@@ -81,7 +85,7 @@ namespace Voidstrap.Integrations.FrameWarp
         {
             CameraGauge gauge = look.Gauge;
             MouseTurn mouse = look.Mouse;
-            double strain = gauge.Strain * Overconfident;
+            double strain = gauge.Strain * Overconfident * (1 + FastStrain * Square(mouse.Push.Length() / FastLook) + PoorStrain * Square(Math.Max(0, gauge.Cost - 1)));
             Pass(look.Slide, look.Opened, Wander * Wander * look.PassedMs / 1000, mouse, ScaleWander * ScaleWander * look.PassedMs / 1000);
 
             Span<double> spread = stackalloc double[Rows * Rows], missed = stackalloc double[Rows], rows = stackalloc double[Rows * Size];
@@ -90,7 +94,7 @@ namespace Voidstrap.Integrations.FrameWarp
             Fill(spread, gauge, strain);
             spread[0] += PixelSquare + mouse.OwnX + Square(PushError * mouse.Push.X);
             spread[Rows + 1] += PixelSquare + mouse.OwnY + Square(PushError * mouse.Push.Y);
-            spread[2 * Rows + 2] += look.Bias + ZoomError * ZoomError;
+            spread[2 * Rows + 2] += look.Bias + ZoomError * ZoomError + Square(ZoomShare * gauge.Mean.Z);
             double turned = Math.Sqrt(gauge.Mean.X * gauge.Mean.X + gauge.Mean.Y * gauge.Mean.Y);
             spread[3 * Rows + 3] += WideError * WideError + look.Green + Square(Unturned / Math.Max(turned, 1e-4));
             if (known)
